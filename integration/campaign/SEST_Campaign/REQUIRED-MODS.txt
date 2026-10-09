@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-145 mods. Each supplies a file a mission names directly - by
+144 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -157,7 +157,6 @@ Workshop id   supplies                         mod
 3395022688    a unit a mission places          Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
 3411341227    a unit a mission places          Tu-95K-22 Bear G MOD
 3715323261    a unit a mission places          Tu-95MS (X-101)
-3663564190    a weapon a loadout hangs         Type 003 Aircraft Carrier - PLANS Fujian CV-18
 3486502935    a unit a mission places          Type 003 Fujian / Type 004 CVN Aircraft Carriers
 3470643173    a unit a mission places          Type 12 SSM-ER Anti-Ship Missile System
 3468959181    a unit a mission places          U-2 "Dragon Lady"
