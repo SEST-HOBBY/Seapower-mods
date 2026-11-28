@@ -98318,9 +98318,9 @@
       "eligible": 814,
       "historical_known": 814,
       "current_known": 814,
-      "sest_eligible": 39,
-      "sest_historical_known": 39,
-      "sest_current_known": 39,
+      "sest_eligible": 38,
+      "sest_historical_known": 38,
+      "sest_current_known": 38,
       "unknown": []
     },
     "land": {
@@ -213121,8 +213121,8 @@
       {
         "kind": "aircraft",
         "id": "usn_f-35c_blk4",
-        "owner": "3737267013",
-        "path": "mods-source/3737267013/aircraft/usn_f-35c_blk4.ini",
+        "owner": "3607989779",
+        "path": "mods-source/3607989779/aircraft/usn_f-35c_blk4.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "150000000",
@@ -214431,8 +214431,8 @@
       {
         "kind": "aircraft",
         "id": "usn_p8_2027",
-        "owner": "SEST_Allied_Fixes",
-        "path": "integration/allied-fixes/SEST_Allied_Fixes/aircraft/usn_p8_2027.ini",
+        "owner": "3606774881",
+        "path": "mods-source/3606774881/aircraft/usn_p8_2027.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "148000000",

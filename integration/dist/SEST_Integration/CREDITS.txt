@@ -90,14 +90,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-553 of the unit files here are another author's file with
+552 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 553 below
+every file of its kind in the collection, and the 552 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -363,7 +363,7 @@ listed whatever the percentage: they are still that author's.
        97%  land_units/airbase_rnzaf_ohakea.ini from airfield_us_large.ini
 
   F-35C Lightning II Alt. Loadouts  (workshop 3607989779)
-       92%  aircraft/usn_f-35c.ini
+       93%  aircraft/usn_f-35c.ini
        98%  ammunition/usn_gbu-53.ini
 
   F/A-18 Murder Hornet with AIM-174B  (workshop 3430135740)
@@ -748,7 +748,6 @@ listed whatever the percentage: they are still that author's.
        97%  aircraft/usn_fa-18e.ini
        97%  aircraft/usn_fa-18f.ini
        99%  aircraft/usn_mh-60r.ini
-      100%  aircraft/usn_p8_2027.ini
        99%  ammunition/usn_aim-9x.ini
       100%  ammunition/usn_rgm-109j.ini
        96%  ammunition/usn_rim-174b.ini
