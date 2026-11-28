@@ -449,12 +449,15 @@ game's own values back. *Not yet confirmed in game.*
 
 **Smaller allied fixes**
 - P-8 anti-ship fit pointed at a Harpoon nobody defines.
-- Both P-8s' Harpoons get a guidance channel *(28 October 2026)*. The
-  radio-command AGM-84N needs a linked sensor: the Boeing P-8 mod's Poseidon
-  could not launch it, and U.S. Navy 2027's launched it with no midcourse
-  updates. Both wing pylons now link U.S. Navy 2027's GPS receiver. Not yet
-  seen in game (Southern Watch 05's P-8 on AntiShip is the test, test card
-  H.25).
+- The Boeing P-8's Harpoons get a guidance channel *(28 October 2026)*. The
+  AGM-84N was radio command then and needed a linked sensor: the Boeing P-8
+  mod's Poseidon could not launch it, and U.S. Navy 2027's launched it with
+  no midcourse updates, so both wing pylons linked U.S. Navy 2027's GPS
+  receiver. *29 November 2026:* U.S. Navy 2027 rebuilt its P-8A on US Naval
+  Aviation's, with a guidance link of its own, and made the Harpoon SATCOM
+  mid-course, which needs no channel. SEST no longer ships a copy of that
+  P-8A; the Boeing P-8 keeps its link. Not yet seen in game (Southern Watch
+  05's P-8 on AntiShip is the test, test card H.25).
 - HMS Ocean can now operate the Apache.
 - RNZAF and ROKN P-8 squadrons named nations with no flag.
 

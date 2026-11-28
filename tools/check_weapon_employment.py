@@ -121,6 +121,53 @@ def txt(p):
     return Path(p).read_text(encoding="utf-8-sig", errors="replace")
 
 
+_SECTION = re.compile(r"^\[([^\]]+)\][^\n]*\n", re.M)
+
+
+def _sections(text):
+    """-> (text before the first section, [(name, header line, body)])."""
+    heads = list(_SECTION.finditer(text))
+    out = [(m.group(1), m.group(0), text[m.end():(heads[i + 1].start() if i + 1 < len(heads)
+                                                   else len(text))])
+           for i, m in enumerate(heads)]
+    return (text[:heads[0].start()] if heads else text), out
+
+
+def unit_txt(f, depth=0):
+    """A unit file as the game loads it: a file opening with '#!alias
+    <folder>/<base>.ini' is its base with the file's own sections laid over
+    it, key by key (U.S. Navy 2027's usn_p8_2027 since the 29 Nov 2026
+    export: three loadouts over US Naval Aviation's usn_p-8a). A key the
+    file writes replaces the base's line; a new key or section is added.
+    Bases are followed four deep, as build_pack.chain_owners does."""
+    t = txt(f)
+    m = re.match(r"\s*#!alias[ \t]+(\S+)", t)
+    base = winning_file(m.group(1)) if m and depth < 4 else None
+    if not base:
+        return t
+    head, merged = _sections(unit_txt(base, depth + 1).replace("\r\n", "\n"))
+    index = {name: i for i, (name, _h, _b) in enumerate(merged)}
+    for name, header, body in _sections(t.replace("\r\n", "\n"))[1]:
+        if name not in index:
+            index[name] = len(merged)
+            merged.append((name, header, body if body.endswith("\n") else body + "\n"))
+            continue
+        lines = merged[index[name]][2].split("\n")
+        for line in body.split("\n"):
+            k = re.match(r"\s*([^=#/;\s][^=]*?)\s*=", line)
+            if not k:
+                continue
+            at = next((i for i, l in enumerate(lines)
+                       if re.match(rf"\s*{re.escape(k.group(1))}\s*=", l)), None)
+            if at is None:
+                last = max((i for i, l in enumerate(lines) if l.strip()), default=-1)
+                lines.insert(last + 1, line)
+            else:
+                lines[at] = line
+        merged[index[name]] = (name, merged[index[name]][1], "\n".join(lines))
+    return head + "".join(h + b for _n, h, b in merged)
+
+
 _ammo = {}
 
 
@@ -235,7 +282,7 @@ def mission_units(name):
             f = winning_file(f"{kind}/{uid}.ini")
             if f:
                 queue += [s for s in re.findall(r"^([a-z0-9_.\-]+)=Squadron\d+,\d+",
-                                                txt(f), re.M) if s not in seen]
+                                                unit_txt(f), re.M) if s not in seen]
                 break
     return seen
 
@@ -307,7 +354,7 @@ def file_findings(f, kind, where):
     def record(bucket, check, row):
         found.append((bucket, check, row))
 
-    t = txt(f)
+    t = unit_txt(f)
     sensors = unit_sensors(t)
     blocks = weapon_blocks(t)
     by_name = dict(blocks)

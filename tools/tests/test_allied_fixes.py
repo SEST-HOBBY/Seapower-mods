@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """SEST Allied Fixes: the P-8 Harpoon's guidance channel (28 Oct 2026).
 
-usn_agm-84n is radio command (MidCourseCorrection=1). Sea Power 0.8.7 will
+usn_agm-84n was radio command (MidCourseCorrection=1). Sea Power 0.8.7 will
 not launch such a round from a hardpoint that links no sensor, and guides it
 in flight only through a linked radar with a weapon channel (the game code
 is summarised above P8_GUIDANCE in integration/allied-fixes/build_patch.py).
-usn_p8 linked nothing, usn_p8_2027 only a FLIR; both now link a
-GPS_Receiver to their wing pylons.
+usn_p8 linked nothing and usn_p8_2027 only a FLIR, so both were given a
+GPS_Receiver on their wing pylons.
+29 Nov 2026 export: U.S. Navy 2027 rebuilt usn_p8_2027 on US Naval
+Aviation's usn_p-8a and made the Harpoon SATCOM mid-course
+(MidCourseCorrection=4), which needs no channel. SEST no longer ships
+usn_p8_2027 (RETIRED in the builder); usn_p8 keeps the link it was tested
+with.
 Also the RAN S-70B-2's airframe (30 Oct 2026): the author's current file,
 on the SH-60 model, with only the Redback fit added (RanSeahawkAirframe).
 These check the built files, so run them after a build, from the
@@ -28,8 +33,9 @@ import check_weapon_employment as employment  # noqa: E402
 
 ALLIED = ROOT / "integration/allied-fixes/SEST_Allied_Fixes"
 DIST = ROOT / "integration/dist/SEST_Integration"
-UPSTREAM = {"usn_p8": ROOT / "mods-source/3602046770/aircraft/usn_p8.ini",
-            "usn_p8_2027": ROOT / "mods-source/3606774881/aircraft/usn_p8_2027.ini"}
+UPSTREAM = {"usn_p8": ROOT / "mods-source/3602046770/aircraft/usn_p8.ini"}
+P8_2027 = ROOT / "mods-source/3606774881/aircraft/usn_p8_2027.ini"
+P8A = ROOT / "mods-source/3737267013/aircraft/usn_p-8a.ini"   # its #!alias base
 GPS = "GPS_Receiver"
 
 
@@ -65,7 +71,9 @@ class P8HarpoonChannel(unittest.TestCase):
     def test_every_radio_command_round_on_the_wing_pylons_has_a_guiding_radar(self):
         # The guiding radar must be a radar (only radars carry Mode=) with a
         # weapon channel: a FLIR's default channel lets the round launch, but
-        # the game takes only a radar as its guide.
+        # the game takes only a radar as its guide. Since the 29 Nov 2026
+        # export the Harpoon is MidCourseCorrection=4 and asks for none, so
+        # the list of rounds that need one may be empty; the link stays.
         defs = employment.sensor_defs()
         for uid in UPSTREAM:
             with self.subTest(uid=uid):
@@ -79,8 +87,8 @@ class P8HarpoonChannel(unittest.TestCase):
                         rounds |= set(re.findall(r"^Station\d+=([^|\s]+)", body, re.M))
                 needy = sorted(r for r in rounds
                                if ((employment.ammo(r) or {}).get("mcc") in (1, 3)))
-                # Not vacuous: the AntiShip Harpoons are radio command.
-                self.assertIn("usn_agm-84n", needy)
+                # Not vacuous: the AntiShip Harpoons hang on these pylons.
+                self.assertIn("usn_agm-84n", rounds)
                 self.assertEqual(channel, [GPS], f"{uid}: {needy} need a guidance channel")
 
     def test_the_gps_receiver_is_a_command_channel_that_stays_on(self):
@@ -117,13 +125,30 @@ class P8HarpoonChannel(unittest.TestCase):
                "ModuleType=Sensor", "", "NumberOfAssociatedSensors=1",
                "AssociatedSensors=SensorSystem6"]))
 
-    def test_usn_p8_2027_is_upstream_but_the_link(self):
-        # Shipped again for this alone; its stations have said usn_agm-84n
-        # since the 2026-09-20 export.
-        removed, added = changed_lines(upstream("usn_p8_2027"), built("usn_p8_2027"))
-        self.assertEqual(removed, Counter(["AssociatedSensors=SensorSystem5"]))
-        self.assertEqual(added, Counter(["NumberOfAssociatedSensors=2",
-                                         "AssociatedSensors=SensorSystem5,SensorSystem6"]))
+    def test_usn_p8_2027_is_the_authors_own_file(self):
+        # 29 Nov 2026 export: three loadouts over an #!alias of US Naval
+        # Aviation's usn_p-8a. A SEST copy would put the old aircraft back
+        # over it, so neither the pack nor the consolidated folder holds one.
+        for folder in (ALLIED, DIST):
+            self.assertFalse((folder / "aircraft" / "usn_p8_2027.ini").exists(), folder)
+        text = P8_2027.read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"\A#!alias aircraft/usn_p-8a\.ini\s")
+        self.assertNotRegex(text, r"(?m)^\[(?:SensorSystem\d+|WeaponSystem2)\]")
+        # The base's wing pylons link a sensor of its own, defined in the
+        # collection, and the alias hangs the Harpoon on them.
+        base = P8A.read_text(encoding="utf-8-sig")
+        self.assertRegex(pylons(base), r"(?m)^SystemName=WingHardpoint\s*$")
+        linked = employment.assoc_names(pylons(base), employment.unit_sensors(base))
+        self.assertTrue(linked)
+        for name in linked:
+            self.assertIn(name, employment.sensor_defs())
+        fit = dict(employment.weapon_blocks(text))["2AntiShip"]
+        self.assertEqual(len(re.findall(r"(?m)^Station[1-4]=usn_agm-84n\b", fit)), 4)
+
+    def test_the_harpoon_asks_for_no_launcher_channel(self):
+        # Why the link could go: MidCourseCorrection 4 is not radio command
+        # (1) or datalink (3), the two modes whose rounds wait for a channel.
+        self.assertEqual((employment.ammo("usn_agm-84n") or {}).get("mcc"), 4)
 
     def test_the_consolidated_pack_ships_them(self):
         for uid in UPSTREAM:
@@ -131,10 +156,11 @@ class P8HarpoonChannel(unittest.TestCase):
                 self.assertEqual((DIST / "aircraft" / f"{uid}.ini").read_bytes(),
                                  (ALLIED / "aircraft" / f"{uid}.ini").read_bytes())
 
-    def test_usn_p8_2027_is_not_retired(self):
+    def test_usn_p8_2027_is_retired(self):
         bp = builder()
-        self.assertNotIn("usn_p8_2027.ini", [name for _mod, name, _why in bp.RETIRED])
-        self.assertEqual(sorted(bp.P8_GUIDANCE), ["usn_p8.ini", "usn_p8_2027.ini"])
+        self.assertIn(("3606774881", "usn_p8_2027.ini"),
+                      [(mod, name) for mod, name, _why in bp.RETIRED])
+        self.assertEqual(sorted(bp.P8_GUIDANCE), ["usn_p8.ini"])
 
 
 class P8HarpoonChannelGuards(unittest.TestCase):
@@ -145,7 +171,6 @@ class P8HarpoonChannelGuards(unittest.TestCase):
     def setUpClass(cls):
         cls.bp = builder()
         cls.p8 = upstream("usn_p8").replace("usn_agm-84g", "usn_agm-84n")   # after TARGETS
-        cls.p8_2027 = upstream("usn_p8_2027")
 
     def stops(self, text, name):
         with self.assertRaises(SystemExit) as caught:
@@ -154,7 +179,6 @@ class P8HarpoonChannelGuards(unittest.TestCase):
 
     def test_it_reproduces_the_built_files(self):
         self.assertEqual(self.bp.link_gps(self.p8, "usn_p8.ini"), built("usn_p8"))
-        self.assertEqual(self.bp.link_gps(self.p8_2027, "usn_p8_2027.ini"), built("usn_p8_2027"))
 
     def test_upstream_adds_a_sensor(self):
         self.stops(self.p8.replace("NumberOfSensorSystems=5", "NumberOfSensorSystems=6"),
@@ -167,19 +191,12 @@ class P8HarpoonChannelGuards(unittest.TestCase):
         self.stops(self.p8.replace("SystemName=WingHardpoint\n",
                                    "SystemName=WingHardpoint\nAssociatedSensors=SensorSystem5\n"),
                    "usn_p8.ini")
-        self.stops(self.p8_2027.replace("AssociatedSensors=SensorSystem5\n",
-                                        "AssociatedSensors=SensorSystem5,SensorSystem6\n"),
-                   "usn_p8_2027.ini")
-
-    def test_the_sixth_sensor_is_no_longer_the_gps(self):
-        self.stops(self.p8_2027.replace(f"SystemName={GPS}", "SystemName=AN/ASQ-999"),
-                   "usn_p8_2027.ini")
 
     def test_the_harpoons_move(self):
         self.stops(self.p8.replace("[WeaponSystem2AntiShip]", "[WeaponSystem1AntiShipX]"),
                    "usn_p8.ini")
-        self.stops(self.p8_2027.replace("Station4=usn_agm-84n", "Station4=usn_agm-158c"),
-                   "usn_p8_2027.ini")
+        self.stops(self.p8.replace("Station4=usn_agm-84n", "Station4=usn_agm-158c"),
+                   "usn_p8.ini")
 
 
 class GpsReceiverGuards(unittest.TestCase):

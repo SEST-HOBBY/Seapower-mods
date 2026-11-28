@@ -87,7 +87,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `tu-95-as-15` | Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke) | `store` | airfield_small_1 deck / usn_p-3c / usn_rockeye | Southern Departure |
 | `type-003-004-maneuverwarfare` | Type 003 Fujian / Type 004 CVN Aircraft Carriers | `unit` | plan_j-15 | Cold Route |
 | `us-naval-aviation` | United States Naval Aviation | `unit` | usmc_kc-130j | The Gateway |
-| `us-navy-2027` | U.S. Navy 2027 Capabilities mod | `roster` | usn_ddg_arleigh_flt2A_119_2027 at 480 points | requisition roster |
+| `us-navy-2027` | U.S. Navy 2027 Capabilities mod | `roster` | usn_p8_2027 at 55 points | requisition roster |
 | `SEST_ADF_Persistent_ISR` | SEST ADF Persistent ISR | `unit` | raaf_mq-4c_triton | Southern Departure |
 | `SEST_Allied_Fixes` | SEST Allied Fixes | `unit` | ran_ffh_anzac deck / ran_S-70B-2_Seahawk | Southern Departure |
 | `SEST_B52_ARRW` | SEST B-52 ARRW | `store` | airbase_raaf_williamtown deck / usaf_f-15ex_SEII / dts_agm-183a | Tasman Crossing |

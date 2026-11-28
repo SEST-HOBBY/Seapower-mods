@@ -32,6 +32,16 @@ GPS_Receiver to their wing pylons - usn_p8 gains the sensor, which
 usn_p8_2027 already carries - so usn_p8_2027 is shipped again, for that one
 line. This is the fix the owner's PC already ran (GPT's PR #50 dist).
 
+UPDATE, 29 Nov 2026 export: U.S. Navy 2027 rebuilt usn_p8_2027 as an #!alias
+of US Naval Aviation's usn_p-8a (3737267013), whose wing pylons link that
+mod's own GPS_Link, and moved usn_agm-84n to MidCourseCorrection=4, Euromod
+Anchorchain's SATCOM mid-course, which asks nothing of the launcher (RETIRED
+below has the game code). usn_p8_2027 is retired again: SEST's copy was the
+whole of the old file and would have replaced the author's new aircraft.
+usn_p8 keeps its sixth sensor and its link. The Harpoon no longer needs
+them, but that is the file the owner tested, and it is how U.S. Navy 2027's
+own Super Hornets still carry the round.
+
 Not included, having checked each one:
   - usn_e-2d, fr_e2c, fr_e2d, usn_ch-46d, usaf_ac-130a_83, jmsdf_kv_107*
     all declare a loadout with no matching block, but every one of them is an
@@ -84,15 +94,36 @@ TARGETS = [
 
 # Targets retired because upstream adopted the fix: (workshop id, aircraft
 # file, why). Each is unlinked below so a pack folder built before the
-# retirement does not keep serving a stale copy. Empty since 28 Oct 2026:
+# retirement does not keep serving a stale copy.
 # U.S. Navy 2027's usn_p8_2027 was retired on the 2026-09-20 export, when its
-# AntiShip block began writing Station1..4=usn_agm-84n itself, and is shipped
-# again for its guidance channel (P8_GUIDANCE) - its stations stay upstream's.
-RETIRED = []
+# AntiShip block began writing Station1..4=usn_agm-84n itself, shipped again
+# from 28 Oct 2026 for its guidance channel (P8_GUIDANCE), and retired again
+# on the 29 Nov 2026 export:
+# - The author's file is now three loadouts over "#!alias aircraft/
+#   usn_p-8a.ini". That base is US Naval Aviation's (3737267013), and its
+#   [WeaponSystem2] WingHardpoint links its own [SensorSystem5] GPS_Link. The
+#   copy SEST shipped was the whole of the old file, so it would have put the
+#   old aircraft, model paths and loadouts back over the new one.
+# - The link has nothing left to do. usn_agm-84n is MidCourseCorrection=4
+#   since the same export. In Seapower-Scripts.dll (ea653e49, Build 261123)
+#   AmmunitionParameters.loadWeaponParameters (IL_0502-IL_0523) makes a round
+#   _requiresGuidance when its GuidanceType is 2 or 5 or its mid-course mode
+#   has AllowsLauncherGuidance; the Harpoon is GuidanceType=3.
+#   MidCourseCorrection.FromIndex knows 1 to 3 and answers None for the rest.
+#   Euromod Anchorchain's SATCOM.dll 1.0.2 (807097ec) prefixes FromIndex to
+#   answer its own SATCOMMCC for 4, and that class leaves
+#   AllowsLauncherGuidance false. With the plug-in or without it the round
+#   asks for no launcher channel, so a hardpoint fires it whatever it links.
+RETIRED = [("3606774881", "usn_p8_2027.ini",
+            "U.S. Navy 2027 rebuilt it on US Naval Aviation's usn_p-8a, which links its "
+            "own GPS_Link, and its Harpoon is SATCOM mid-course now")]
 
-# The P-8 Harpoon's guidance channel (28 Oct 2026). usn_agm-84n is
-# MidCourseCorrection=1, radio command. What Sea Power 0.8.7 does with that,
-# read from Seapower-Scripts.dll on 28 Oct 2026:
+# The P-8 Harpoon's guidance channel (28 Oct 2026). These are the findings
+# of that day, when usn_agm-84n was MidCourseCorrection=1, radio command.
+# Since the 29 Nov 2026 export it is 4, SATCOM, and needs no channel (see
+# RETIRED): usn_p8_2027 left the table below and usn_p8 keeps the link it was
+# tested with. What Sea Power 0.8.7 does with a radio-command round, read
+# from Seapower-Scripts.dll on 28 Oct 2026:
 # - AmmunitionParameters.loadWeaponParameters (IL_0497-IL_0523): 1 maps to
 #   MidCourseCorrection.RadioCommand, whose AllowsLauncherGuidance makes the
 #   round _requiresGuidance.
@@ -145,20 +176,19 @@ GPS_BLOCK = ("[SensorSystem6] # Harpoon midcourse provider\n"
              "MountPosition=0,0,0\n"
              "ModuleType=Sensor\n"
              "\n")
+GPS_OWNER = "3606774881"   # U.S. Navy 2027, whose sensors.ini defines GPS_Receiver
 # aircraft file -> (workshop id, links the wing pylons have upstream, links SEST writes)
 P8_GUIDANCE = {
     "usn_p8.ini": ("3602046770", [], ["SensorSystem6"]),
-    "usn_p8_2027.ini": ("3606774881", ["SensorSystem5"], ["SensorSystem5", "SensorSystem6"]),
 }
 
 INFO_INI = """\
 [Language_en]
 Name=SEST Allied Fixes
-Description=Small allied corrections: the P-8's anti-ship fit pointed at a \
-Harpoon no mod defines (loaded empty), neither P-8 linked a guidance \
-channel for its radio-command Harpoons, so one could not launch them and the \
-other launched them with no midcourse updates (both now link U.S. Navy \
-2027's GPS receiver to the wing pylons), HMS Ocean could not operate the \
+Description=Small allied corrections: the Boeing P-8's anti-ship fit pointed \
+at a Harpoon no mod defines (loaded empty) and its wing pylons linked no \
+guidance channel for them (they now link U.S. Navy 2027's GPS receiver), HMS \
+Ocean could not operate the \
 Apache AH1 her sister hulls already support, the RNZAF and ROKN P-8 \
 squadrons named nations the game has no flag for, and the A-10C's infrared \
 head was never registered as a sensor module while its squadron file \
@@ -300,7 +330,7 @@ def check_gps_receiver(root=ROOT):
             sys.exit(f"{f.relative_to(root)}: [{GPS_SENSOR}] is no longer a radio-command "
                      "channel - re-check the P-8 Harpoon guidance link")
         owners.append(f.parts[-3])
-    if P8_GUIDANCE["usn_p8_2027.ini"][0] not in owners:
+    if GPS_OWNER not in owners:
         sys.exit(f"U.S. Navy 2027 no longer defines [{GPS_SENSOR}] - the P-8 Harpoon "
                  "guidance link has no channel")
 
@@ -495,9 +525,9 @@ def main():
         print(f"  aircraft/{name}  ({n}x {MISSING} -> {REPLACE}{extra})")
         built += 1
 
-    # The P-8s whose stations are already right upstream - usn_p8_2027 since
-    # the 2026-09-20 export - ship for the Harpoon guidance link alone; every
-    # other line is upstream's.
+    # A P-8 whose stations are already right upstream ships for the Harpoon
+    # guidance link alone; every other line is upstream's. None since the
+    # 29 Nov 2026 export retired usn_p8_2027 (see RETIRED).
     for name, (mod, _had, _links) in P8_GUIDANCE.items():
         if any(name == target for _m, target in TARGETS):
             continue                        # linked above, after its station fix
