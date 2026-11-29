@@ -168,6 +168,7 @@ Compile 'WorldBattleFlowTests.exe' @((J $here 'tests' 'WorldBattleFlowTests.cs')
 Compile 'MissionAwardsTests.exe' @((J $here 'tests' 'MissionAwardsTests.cs'))
 Compile 'WorldStormsTests.exe' @((J $here 'tests' 'WorldStormsTests.cs'))
 Compile 'WorldCommanderBookTests.exe' @((J $here 'tests' 'WorldCommanderBookTests.cs'))
+Compile 'WorldBattleBriefingTests.exe' @((J $here 'tests' 'WorldBattleBriefingTests.cs'))
 # The pure local-weather policy is compiled in, so its types are used directly.
 Compile 'LocalWeatherTests.exe' @((J $here 'tests' 'LocalWeatherTests.cs'), (J $here 'runtime' 'LocalWeatherPolicy.cs'), (J $here 'runtime' 'StormMapGeometry.cs'))
 Compile 'SeaIceTests.exe' @((J $here 'tests' 'SeaIceTests.cs'), (J $here 'tests' 'SeaIceGolden.g.cs'), (J $here 'runtime' 'SeaIceModel.cs'), (J $here 'runtime' 'SeaIceRules.cs'), (J $here 'runtime' 'SeaIceWake.cs'), (J $here 'runtime' 'SeaIceData.g.cs'), (J $here 'runtime' 'SeaIceArcticData.g.cs'), (J $here 'runtime' 'SeaIceAntarcticData.g.cs'), (J $here 'runtime' 'SeaIceMapRules.cs'), (J $here 'runtime' 'CampaignIceRules.cs'), (J $here 'runtime' 'StormMapGeometry.cs'))
@@ -190,6 +191,9 @@ $sourceFiles += @((J $root 'tools' 'make_sea_ice_data.py'), (J $root 'tools' 'se
 $sourceFiles += @((J $root 'integration' 'test-campaigns' 'make_test_campaigns.py'),
     (J $root 'integration' 'test-campaigns' 'Test_Campaigns' 'dynamic_campaigns' 'sest-test-hormuz-weather' 'sest-weather.json'),
     (J $root 'integration' 'test-campaigns' 'Test_Campaigns' 'dynamic_campaigns' 'sest-test-hormuz-weather' 'campaign.json'))
+# The battle-briefing test reads the pack's built gco_briefing manifest; its builder and the builder's test are sources too.
+$sourceFiles += @((J $root 'integration' 'world-sandbox' 'build_battle_briefings.py'), (J $root 'tools' 'tests' 'test_battle_briefings.py'),
+    (J $root 'integration' 'world-sandbox' 'SEST_World_Campaign' 'gco_briefing' 'manifest.json'))
 $sourceFiles += @((J $here 'Install-SEST-Beta.ps1'), (J $here 'Repair-SEST-Beta-Startup.ps1'), (J $here 'tests' 'check_runtime_contract.py'), (J $here 'runtime_pairing.py'), (J $here 'verify.py'), (J $here 'package.py'))
 
 $files = [ordered]@{}

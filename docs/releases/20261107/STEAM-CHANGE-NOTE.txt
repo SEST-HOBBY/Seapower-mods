@@ -18,5 +18,6 @@ The SEST Integration Pack now appears as Modern Naval Operations. Its world camp
 [*]GCO’s Career page now shows Dynamic Campaign Mod’s own navies, officer portraits, strengths and flaws instead of “This navy has no portraits yet”. They are read from Dynamic Campaign Mod’s own folder; nothing of it is copied.
 [*]Fixed two radars the game could not read (the DRUA-33 and the S-500’s 96L6), named the Liaoning’s Ka-28 and merged doubled encyclopedia categories.
 [*]Every photo on a mission briefing now names its photographer or source and its licence. Photos whose credit is not yet recorded (the J-15, the Type 056 corvette and the KJ-500 among them) are off the briefings until it is; they stay in the Gallery. Six missions have a new banner photo.
+[*]Battles that GCO generates now open like the hand-built missions: a real photo of one of your ships or aircraft, with its photographer and licence, above the order, and a chart of the area with your groups and the reported enemy beside it. Photo credits are in gco_briefing/GCO-BRIEFING-CREDITS.txt.
 [/list]
 R16 code features target Sea Power 0.9.3 Build 261123 public beta. Returning subscribers can refresh the collection and run SETUP from the existing item with the game closed.

@@ -149,6 +149,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// names DCM's own folder. Independent of every other switch; binds
 			// DCM on its own, never throws and logs one line either way.
 			WorldCommanderBook.Start(assembly, Policy.TextOption(lines, "WorldCommanderBook", "1") == "1");
+			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
+			// battle Dynamic Campaign Mod generates with DCM's own text-only
+			// briefing. On, a Global Command Operations battle opens with a
+			// credited photograph above DCM's order and a drawn chart beside it,
+			// from the pack's gco_briefing folder (WorldBattleBriefing.cs).
+			// WorldBattleBriefingChart=drawn (default) | symbols (the game's own
+			// symbol map) | off (photo card only). Independent of every other
+			// switch; binds DCM on its own, never throws, and on any fault the
+			// battle keeps DCM's briefing with one log line.
+			WorldBattleBriefing.Start(assembly, Policy.TextOption(lines, "WorldBattleBriefing", "1") == "1", fullName,
+				Policy.TextOption(lines, "WorldBattleBriefingChart", "drawn"));
 			// Beta only, default on: WorldStorms=0 in [Runtime] keeps Dynamic
 			// Campaign Mod's weather exactly as it is; a campaign gets placed
 			// storms only when its folder holds sest-weather.json. Independent of

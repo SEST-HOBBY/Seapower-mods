@@ -1509,6 +1509,16 @@ def main():
     if regional.returncode:
         sys.exit(regional.stdout + regional.stderr + "\nRegional campaign build failed")
     print(regional.stdout.strip())
+    # The credited photos and base charts the SEST runtime puts on each
+    # generated battle's briefing (gco_briefing/). The photo for a unit type
+    # follows the catalogue the regional build has just written; rendering is
+    # skipped when nothing it is made from has changed.
+    briefings = subprocess.run([sys.executable, str(Path(__file__).resolve().parent /
+                                                        "build_battle_briefings.py")],
+                               capture_output=True, text=True)
+    if briefings.returncode:
+        sys.exit(briefings.stdout + briefings.stderr + "\nBattle briefing build failed")
+    print(briefings.stdout.rstrip())
     # The read-me's four counts are those of the one world the player starts,
     # the combined campaign build_regions.py has just written. Typed in, the
     # buy entries said 1,586 through two rebuilds that moved them (1,593 on the

@@ -251,6 +251,11 @@ internal static class StormSidecar
         return DateTime.SpecifyKind(t, DateTimeKind.Utc);
     }
 
+    // The same strict reader for the runtime's other data files
+    // (WorldBattleBriefing's manifest): objects as Dictionary<string, object>,
+    // arrays as List<object>, numbers as double.
+    internal static object ParseJson(string text) => new Json(text).Document();
+
     // Strict JSON (RFC 8259): one value, no comments, no trailing commas,
     // no duplicate keys, finite numbers.
     private sealed class Json

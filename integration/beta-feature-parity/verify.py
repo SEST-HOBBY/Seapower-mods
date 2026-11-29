@@ -76,6 +76,13 @@ run('world-commander-book', [a.mono, out / 'WorldCommanderBookTests.exe', flat, 
     root / 'mods-source/3813157776',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns'])
+# DCM's own MissionWriter.Write for GCO battles, with the pack's built
+# gco_briefing folder; the other campaign is one the hook must leave alone.
+run('world-battle-briefing', [a.mono, out / 'WorldBattleBriefingTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
+    root / 'integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json',
+    root / 'integration/world-sandbox/SEST_World_Campaign',
+    root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/campaign.json'])
+run('battle-briefing-builder', [sys.executable, '-m', 'unittest', 'discover', '-s', root / 'tools/tests', '-p', 'test_battle_briefings.py'])
 # With DCM's real book a fleet navy id it does not list stops a campaign from loading.
 run('campaign-navy-ids-in-commander-book', [sys.executable, '-m', 'unittest', 'discover', '-s', root / 'tools/tests', '-p', 'test_world_commander_book.py'])
 run('local-battle-weather', [a.mono, out / 'LocalWeatherTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
