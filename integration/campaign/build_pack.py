@@ -63,6 +63,7 @@ import re
 import sys
 import tempfile
 import textwrap
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -7387,13 +7388,25 @@ def event_page(event):
 GALLERY = ROOT / "integration" / "gallery" / "source"
 REC_STATUSES = {"exact", "family_reference", "family_or_component_reference",
                 "upgrade_base_reference"}
+# The catalogue's own word for a photo reviewed as the unit's exact class
+# (79 entries, the Commons photos of October 2026); "exact" above is what
+# profile_pictures() calls the same thing, and no catalogue entry carries it.
+# For 73 of the 79 the profile table names the same photo, so these entries
+# are read only after it (recognition): put ahead of it they would swap the
+# RAAF's own E-7A photo for another on eight briefings. Read last, they give
+# a class whose profile photo has no credit yet the credited photo the
+# catalogue holds for it (RAAF East Sale, the KC-130J).
+REC_EXACT = "exact_class_photo"
 REC_MAX = 8
 REC_WIDTH = 400
 
 
 @functools.lru_cache(maxsize=None)
-def gallery_catalogue():
-    """{unit id (lower case): (entry, asset)} for the copy the game loads."""
+def gallery_catalogue(credited=True, statuses=None):
+    """{unit id (lower case): (entry, asset)} for the copy the game loads.
+    credited=False also returns the photos a briefing may not show
+    (briefing_photo_ok); only plan_banners asks for those."""
+    statuses = statuses or frozenset(REC_STATUSES)
     js = GALLERY / "catalogue.js"
     if not js.is_file():
         return {}
@@ -7404,8 +7417,9 @@ def gallery_catalogue():
     out, other = {}, {}
     for e in cat["entries"]:
         a = assets.get(e.get("asset_id") or "")
-        if (not a or e.get("mapping_status") not in REC_STATUSES
-                or (a.get("quality_review") or {}).get("priority") == "P1"):
+        if (not a or e.get("mapping_status") not in statuses
+                or (a.get("quality_review") or {}).get("priority") == "P1"
+                or credited and not briefing_photo_ok(a)):
             continue
         if e.get("is_winning_copy"):
             out[e["unit_id"].lower()] = (e, a)
@@ -7423,29 +7437,80 @@ def gallery_catalogue():
 
 # English names for creators the gallery records in another script: the
 # game's font (and make_art's) has no CJK glyphs, so 海上自衛隊 would draw as
-# boxes. PHOTO_CREDITS.txt keeps the original.
-CREDIT_NAMES = {"hobart": "Japan Maritime Self-Defense Force",
-                "type003": "China News Service"}
+# boxes. PHOTO_CREDITS.txt keeps the original. Keyed by the creator as the
+# catalogue has it (less any URL), and only where the repo's own credit files
+# already carry the English name of that same publisher: VISUAL_CREDITS.txt
+# credits the Hobart photo to the Japan Maritime Self-Defense Force, and
+# PHOTO_CREDITS.txt credits z20 to China News Service and the mod.go.jp
+# press-release photos (h6n, yy20, tu214r) to the Japan Ministry of Defense.
+# A person's name is never romanised here: with no Latin form on record the
+# photo stays off the briefings (briefing_photo_ok).
+CREATOR_LATIN = {"海上自衛隊": "Japan Maritime Self-Defense Force",
+                 "中国新闻社": "China News Service",
+                 "防衛省": "Japan Ministry of Defense",
+                 "日本防衛省・統合幕僚監部": "Japan Ministry of Defense",
+                 "日本防衛省·統合幕僚監部": "Japan Ministry of Defense"}
+# What the gallery writes where a credit has not been recorded yet.
+NO_CREATOR, NO_LICENCE = "Credit to be added", "Not recorded"
+# Other things the gallery's creator field holds that name nobody: a pointer
+# to another record ("See source credit record", RNZAF Base Ohakea) or an
+# author Commons does not know ("Unknown author Unknown author", the Boris
+# Chilikin tanker). An unknown author with a body named beside it ("Unknown
+# author, UK Ministry of Defence") is a credit and stays.
+NO_CREATOR_RE = re.compile(r"\(?see source (?:credit record|page)\)?|(?:unknown author\s*)+"
+                           r"|photographer's name: unknown", re.I)
+
+
+def credit_name(asset):
+    """The photo's creator as a briefing can print it, or "" when it cannot:
+    no creator on record, or a name the gallery holds only in a script the
+    game's font has no glyphs for. A creator recorded in two scripts
+    ("대한민국 국군 Republic of Korea Armed Forces") keeps its Latin part."""
+    raw = re.sub(r"https?://\S+", "", asset.get("creator") or "")
+    raw = re.sub(r"\s+", " ", raw).strip(" ,;")
+    # over 200 characters is a licence template scraped into the field
+    if not raw or raw == NO_CREATOR or NO_CREATOR_RE.fullmatch(raw) or len(raw) > 200:
+        return ""
+    if raw in CREATOR_LATIN:
+        return CREATOR_LATIN[raw]
+
+    def foreign(c):
+        return (c.isalpha() and "LATIN" not in unicodedata.name(c, "")
+                or "\u2e80" <= c <= "\u9fff" or "\uac00" <= c <= "\ud7af"
+                or "\uff00" <= c <= "\uffef")
+    if not any(foreign(c) for c in raw):
+        return raw
+    who = re.sub(r"\s+", " ", "".join(" " if foreign(c) else c for c in raw)).strip(" ,;.·")
+    if who.startswith("(") and who.endswith(")"):
+        who = who[1:-1].strip()
+    return who if re.search(r"[A-Za-z]{2}", who) else ""
+
+
+def briefing_photo_ok(asset):
+    """True when a briefing can show the photo with its creator and licence
+    beside it - the owner's rule for every card (29 Nov 2026). Until then
+    21 photos the SEST author supplied before writing their credits (the
+    J-15, the DF-21) read "Photo supplied by the SEST author", and eight
+    whose creator is recorded only in Chinese or Japanese read "see
+    PHOTO_CREDITS.txt". Such a photo is passed over, so the class takes
+    another photo or none; it stays in the Gallery, and comes back here by
+    itself once integration/gallery/added-photo-credits.csv has its credit."""
+    lic = (asset.get("license") or "").strip()
+    return bool(credit_name(asset)) and lic not in ("", NO_LICENCE)
 
 
 def photo_credit(asset):
-    if asset.get("asset_id") in CREDIT_NAMES:
-        return (f"Photo: {CREDIT_NAMES[asset['asset_id']]} · "
-                f"{(asset.get('license') or '').strip()} · resized")
-    # photos the SEST author supplied before writing their credit
-    if asset.get("origin") == "sest_author_supplied" and asset.get("creator") == "Credit to be added":
-        return "Photo supplied by the SEST author"
-    who = re.sub(r"https?://\S+", "", asset.get("creator") or "")
-    who = re.sub(r"[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]+", "", who)   # no CJK glyphs in game
-    who = re.sub(r"\s+", " ", who).strip(" ,;") or "see PHOTO_CREDITS.txt"
+    who, lic = credit_name(asset), (asset.get("license") or "").strip()
+    if not briefing_photo_ok(asset):
+        raise SystemExit(f"photo {asset.get('asset_id')!r} has no printable creator and "
+                         "licence, and a briefing may not show it without both")
     if len(who) > 70:
         who = who[:67].rstrip() + "..."
-    lic = (asset.get("license") or "").strip()
-    return f"Photo: {who}" + (f" · {lic}" if lic and lic != "Not recorded" else "") + " · resized"
+    return f"Photo: {who} · {lic} · resized"
 
 
 @functools.lru_cache(maxsize=None)
-def profile_pictures():
+def profile_pictures(credited=True):
     """{unit id (lower case): (entry, asset)} from the gallery's encyclopedia
     profile table (integration/gallery/profiles.tsv), for units the catalogue
     has no winning entry for: a photo two reviewers passed as the same type
@@ -7464,7 +7529,8 @@ def profile_pictures():
         if len(cols) < 3 or cols[2] not in ("same_type", "same_family"):
             continue
         a = assets.get(cols[1])
-        if not a or (a.get("quality_review") or {}).get("priority") == "P1":
+        if (not a or (a.get("quality_review") or {}).get("priority") == "P1"
+                or credited and not briefing_photo_ok(a)):
             continue
         out[cols[0].lower()] = ({"unit_id": cols[0], "label": a["label"],
                                  "mapping_status": "exact" if cols[2] == "same_type"
@@ -7472,15 +7538,21 @@ def profile_pictures():
     return out
 
 
-def recognition(mission):
-    """[(stem, entry, asset)] for the briefing, the player's side first.
+def recognition(mission, credited=True):
+    """[(stem, entry, asset, side)] for the briefing, the player's side first.
+
+    Only photos that can be shown with a creator and a licence
+    (briefing_photo_ok). credited=False is the list as it was before that
+    rule, which plan_banners reads to keep every other briefing's banner
+    where it was.
 
     Each side has half the slots, and a side that cannot fill its half
     leaves the rest to the other. Until 20 Oct 2026 the player's side took
     every slot it could, and once 54 more classes had photos (the P-8A, the
     Type 054A) it crowded the opposition out - Red Line 03 lost the RAAF
     F-35A it exists to recognise."""
-    cat, prof = gallery_catalogue(), profile_pictures()
+    cat, prof = gallery_catalogue(credited), profile_pictures(credited)
+    late = gallery_catalogue(True, frozenset({REC_EXACT})) if credited else {}
     sides, seen = {"blue": [], "red": []}, set()
     # Military classes before civilian traffic (civ_*) within a side: a
     # merchant on a side's roster is background the briefing can drop when
@@ -7493,7 +7565,8 @@ def recognition(mission):
             # answered it before the first contact.
             if u["side"] != side or u.get("spawn_if") or u.get("recognise") is False:
                 continue
-            hit = cat.get(u["type"].lower()) or prof.get(u["type"].lower())
+            uid = u["type"].lower()
+            hit = cat.get(uid) or prof.get(uid) or late.get(uid)
             if not hit or hit[1]["asset_id"] in seen:
                 continue
             seen.add(hit[1]["asset_id"])
@@ -7629,9 +7702,19 @@ def plan_banners(missions):
 
     order = sorted((m for m in missions if m.get("group") != "dispatch"),
                    key=lambda m: m["date"])
-    owned = [[(rank(e, a, s), i, a["asset_id"]) for i, (_st, e, a, s) in enumerate(recognition(m))
-              if a["asset_id"] not in BANNER_SKIP]
-             for m in order]
+
+    def own(credited):
+        return [[(rank(e, a, s), i, a["asset_id"])
+                 for i, (_st, e, a, s) in enumerate(recognition(m, credited))
+                 if a["asset_id"] not in BANNER_SKIP]
+                for m in order]
+    # The plan is first made as if every photo could be shown, the way it was
+    # made until 29 Nov 2026, and a briefing keeps that photo when it has its
+    # creator and licence. So a photo that may not be shown (the J-15, the
+    # Type 056) moves only the briefings that had it - planned without it
+    # from the start, five more missions down the calendar changed banner too.
+    owned = own(False)
+    redo = []
     for k, m in enumerate(order):
         cands = list(owned[k])
         seen = {c[2] for c in cands}
@@ -7655,7 +7738,31 @@ def plan_banners(missions):
             pick = CAMPAIGN_BANNER.get(slug)
         if pick:
             used[pick] += 1
-            BANNER_PLAN[m["key"]] = pick
+            if briefing_photo_ok(assets[pick]):
+                BANNER_PLAN[m["key"]] = pick
+            else:
+                redo.append(k)
+    # The briefings whose photo may not be shown take, of their own forces'
+    # credited photos and then the pool's, the first no briefing of the
+    # campaign carries; with none left, the one carried least.
+    shown = collections.Counter(BANNER_PLAN.values())
+    credited = own(True)
+    for k in redo:
+        cands = list(credited[k])
+        seen = {c[2] for c in cands}
+        cands += [(4, len(cands) + i, a) for i, a in enumerate(pool)
+                  if a not in seen and a not in BANNER_SKIP and briefing_photo_ok(assets[a])]
+        good = [c for c in cands if c[0] <= 4] or cands
+        fresh = [c for c in good if c[2] not in shown]
+        if fresh:
+            pick = min(fresh)[2]
+        elif good:
+            pick = min(good, key=lambda c: (shown[c[2]], c[0], c[1]))[2]
+        else:
+            pick = CAMPAIGN_BANNER.get(slug)
+        if pick:
+            shown[pick] += 1
+            BANNER_PLAN[order[k]["key"]] = pick
 
 
 def banner(mission):
@@ -7668,7 +7775,7 @@ def banner(mission):
         own = [p for p in recognition(mission) if p[3] == "blue"]
         aid = own[0][2]["asset_id"] if own else None
     a = assets.get(aid or "")
-    return (f"sest_banner_{aid}", a) if a else None
+    return (f"sest_banner_{aid}", a) if a and briefing_photo_ok(a) else None
 
 
 def _subject_box(im):
@@ -7829,7 +7936,7 @@ def recognition_xml(picked, protected=None):
         return ""
     cells = []
     for stem, entry, asset, side in picked:
-        note = "" if entry["mapping_status"] == "exact" else " (class photo)"
+        note = "" if entry["mapping_status"] in ("exact", REC_EXACT) else " (class photo)"
         # some units carry their file id as their name; the photo's subject reads better
         label = entry["label"]
         if "_" in label or label.lower() == entry["unit_id"].lower():

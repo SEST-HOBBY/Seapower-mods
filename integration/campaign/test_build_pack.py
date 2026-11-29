@@ -7504,5 +7504,134 @@ class RussianRegistration(unittest.TestCase):
     def test_a_russian_commander_has_an_adjective(self):
         self.assertEqual(bp.service_awards.describe("Russia"), "a Russian commander")
 
+
+class BriefingPhotoCredits(unittest.TestCase):
+    """Every photograph on a briefing card names its creator and its licence
+    (29 Nov 2026). Until then the J-15 banner of Red Line O2 and Tasman
+    Shield 04 read "Photo supplied by the SEST author", and five banners and
+    53 recognition captions read "Photo: see PHOTO_CREDITS.txt" where the
+    creator is recorded only in Chinese or Japanese."""
+
+    BANNED = ("supplied by the SEST author", "Credit to be added", "Not recorded",
+              "see PHOTO_CREDITS", "Photo: See source", "Photo: (see source",
+              "Photo: Unknown author ·", "Photo: Unknown author Unknown")
+    # label or side, then "Photo: <creator> · <licence> · cropped|resized"
+    CREDIT = re.compile(r"\. Photo: (?P<who>.+?) · (?P<lic>[^·]+?) · (?:cropped|resized)$")
+    LINE = re.compile(r'<Image Source="\{Binding Assets\[(sest_(?:banner|rec)_[^\]]+)\]\}"'
+                      r'.*?<TextBlock FontSize="12" [^>]*Text="([^"]*)"/>')
+    BUILT = (bp.ROOT / "integration" / "campaign" / "SEST_Campaign",
+             bp.ROOT / "integration" / "dist" / "SEST_Integration")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.assets = bp.gallery_assets()
+        cls.licences = {(a.get("license") or "").strip() for a in cls.assets.values()
+                        } - {"", bp.NO_LICENCE}
+
+    def setUp(self):
+        if not self.assets:
+            self.skipTest("no gallery source in this checkout")
+
+    def check_page(self, text, where):
+        """The page's photo credits, each checked; returns how many."""
+        for banned in self.BANNED:
+            self.assertFalse(banned in text, f"{where}: {banned!r}")
+        lines = self.LINE.findall(text)
+        self.assertEqual(len(lines), len(re.findall(r"Binding Assets\[sest_(?:banner|rec)_", text)),
+                         f"{where}: a photo without a credit line")
+        for stem, caption in lines:
+            with self.subTest(briefing=where, photo=stem):
+                caption = (caption.replace("&amp;", "&").replace("&quot;", '"')
+                           .replace("&lt;", "<").replace("&gt;", ">"))
+                hit = self.CREDIT.search(caption)
+                self.assertTrue(hit, caption)
+                self.assertRegex(hit["who"], r"[A-Za-z]")
+                self.assertIn(hit["lic"], self.licences)
+                # nothing the game's font has no glyph for
+                self.assertFalse([c for c in hit["who"] if c.isalpha()
+                                  and "LATIN" not in bp.unicodedata.name(c, "")], caption)
+        return len(lines)
+
+    def test_every_planned_banner_and_recognition_photo_is_credited(self):
+        self.addCleanup(bp.set_campaign, bp.campaign_specs()[0])
+        self.addCleanup(bp.BANNER_PLAN.clear)
+        banners = photos = 0
+        for spec in bp.campaign_specs():
+            bp.set_campaign(spec)
+            bp.plan_banners(spec["MISSIONS"])
+            for m in spec["MISSIONS"]:
+                where = f"{spec['SLUG']} {m['num']}"
+                picked = bp.recognition(m)
+                self.assertTrue(bp.banner(m), f"{where}: no banner")
+                for _stem, _entry, asset, _side in picked + [(None, None, bp.banner(m)[1], None)]:
+                    self.assertTrue(bp.briefing_photo_ok(asset), f"{where}: {asset['asset_id']}")
+                page = bp.banner_xml(m) + bp.recognition_xml(picked, bp.protected_classes(m))
+                photos += self.check_page(page, where)
+                banners += 1
+        self.assertGreater(banners, 80)
+        self.assertGreater(photos, 400)
+
+    def test_every_built_briefing_is_credited(self):
+        pages = [p for root in self.BUILT for p in sorted(root.rglob("BriefingText_en.xml"))]
+        if not pages:
+            self.skipTest("pack not built")
+        for page in pages:
+            n = self.check_page(page.read_text(encoding="utf-8"), str(page.relative_to(bp.ROOT)))
+            self.assertGreaterEqual(n, 1, page)
+
+    def test_an_uncredited_photo_is_never_chosen_or_printed(self):
+        blank = {"asset_id": "x", "creator": bp.NO_CREATOR, "license": bp.NO_LICENCE,
+                 "origin": "sest_author_supplied"}
+        self.assertFalse(bp.briefing_photo_ok(blank))
+        self.assertFalse(bp.briefing_photo_ok(dict(blank, creator="A. Person")))
+        self.assertFalse(bp.briefing_photo_ok(dict(blank, license="CC0")))
+        self.assertTrue(bp.briefing_photo_ok(dict(blank, creator="A. Person", license="CC0")))
+        with self.assertRaises(SystemExit):
+            bp.photo_credit(blank)
+        for table in (bp.gallery_catalogue(), bp.profile_pictures(),
+                      bp.gallery_catalogue(True, frozenset({bp.REC_EXACT}))):
+            for uid, (_entry, asset) in table.items():
+                self.assertTrue(bp.briefing_photo_ok(asset), uid)
+        # the photos themselves stay in the gallery
+        self.assertIn("j15", self.assets)
+        self.assertFalse(bp.briefing_photo_ok(self.assets["j15"]))
+
+    def test_a_creator_is_printed_in_latin_only_where_the_credits_record_one(self):
+        name = lambda creator: bp.credit_name({"creator": creator})
+        self.assertEqual(name("https://www.mod.go.jp/msdf/index.html  海上自衛隊"),
+                         "Japan Maritime Self-Defense Force")
+        self.assertEqual(name("대한민국 국군 Republic of Korea Armed Forces"),
+                         "Republic of Korea Armed Forces")
+        self.assertEqual(name("Денис Абрамов (Denis Abramov)"), "Denis Abramov")
+        self.assertEqual(name("Thomas Dahlstrøm Nielsen"), "Thomas Dahlstrøm Nielsen")
+        # a person's name on record in one script only is not romanised, and
+        # what is left of it once the script is removed is not a name
+        for creator in ("樱井千一", "颐园居", "辽宁号航母123", "日本防衛省·", "И. Руденко", ""):
+            self.assertEqual(name(creator), "", creator)
+        # a pointer to another record, or an author nobody knows, names nobody
+        for creator in ("See source credit record", "(see source page)",
+                        "Unknown author Unknown author", "Unknown author"):
+            self.assertEqual(name(creator), "", creator)
+        self.assertEqual(name("Unknown author, UK Ministry of Defence"),
+                         "Unknown author, UK Ministry of Defence")
+        # every English name in the table is one the gallery's own credit
+        # files carry
+        credits = "".join((bp.GALLERY / f).read_text(encoding="utf-8")
+                          for f in ("PHOTO_CREDITS.txt", "VISUAL_CREDITS.txt"))
+        for latin in set(bp.CREATOR_LATIN.values()):
+            self.assertIn(f"Creator: {latin}", credits)
+
+    def test_the_catalogues_exact_class_photos_stand_behind_the_profile_table(self):
+        late = bp.gallery_catalogue(True, frozenset({bp.REC_EXACT}))
+        if "e7a_wedgetail" not in late or "airbase_raaf_east_sale" not in late:
+            self.skipTest("the gallery no longer maps these")
+        mission = {"units": [{"side": "blue", "type": "E7A_Wedgetail"},
+                             {"side": "blue", "type": "airbase_raaf_east_sale"}]}
+        picked = {p[1]["unit_id"]: p[2]["asset_id"] for p in bp.recognition(mission)}
+        self.assertEqual(picked["E7A_Wedgetail"], "e7_raaf")          # the profile table's
+        self.assertEqual(picked["airbase_raaf_east_sale"], "raaf_east_sale")
+        self.assertNotIn("(class photo)", bp.recognition_xml(bp.recognition(mission)))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
