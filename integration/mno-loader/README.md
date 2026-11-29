@@ -140,21 +140,53 @@ integration/mno-loader/build.sh <output folder> <references folder>
 
 The references folder is an extracted capture's `references/` (with `capture.json` one level up). The script checks every reference against `capture.json` and the key ones against the hashes `build-roslyn.ps1` pins, compiles with Roslyn from the .NET 8 SDK using the `build-roslyn.ps1` switches (no standard library, deterministic, optimised, C# 12, against the game's Mono profile), runs the claim generator on mono, and writes `MNO.Compat.dll`, `MNO.Preparer.dll`, `_info.ini`, the two licence notices, `generated/` and `build-receipt.json`. Two builds from the same inputs are byte-identical. The output folder must be outside the repository.
 
+## The SEST beta mods under Keel (Keel flavour)
+
+R16 builds SEST.RuntimeFixes.dll, SEST.ContactsFix.dll and SEST.IdentifyDataPaths.dll (the pack's `plugins` folder) against the fork's `AnchorChain.dll`. Under Keel, `AnchorChain.dll` is Anchor Chain's own (Workshop 1.3.0, or Keel's bundled 1.1.0), which has none of the fork's types. The only fork-only member these three mods use is `AnchorChain.BetaAssemblyPolicy.OriginalLocation` (6 call sites in the runtime, 2 in the UI follow-up, 1 in Identify Data Paths). They use no `BetaCompatibilityCalls` bridge and no other fork type, and name none by string. The other SEST Anchor Chain plugin R16 installs, `SEST.MenuBackground.dll`, was built against a stand-in for Anchor Chain 1.1.0 and names only `ACPlugin` and `IAnchorChainMod`, so it runs under Keel as it is. `SEST.BetaSafeBootstrap.dll` is the fork loader's own BepInEx entry and has no Keel flavour.
+
+```
+integration/mno-loader/build-keel-mods.sh <output folder> <MNO Loader build folder> <references folder>
+```
+
+builds the Keel flavour of the three mods from the same sources:
+
+- they compile against the captured Workshop Anchor Chain 1.3.0 (c92dd936) and the `MNO.Compat.dll` of the given MNO Loader build, with the fork flavour's other references and `build.sh`'s compiler switches
+- `src/KeelMods/BetaAssemblyPolicyShim.cs` is added to each mod: an internal `AnchorChain.BetaAssemblyPolicy` whose `OriginalLocation` calls `MNO.Compat.Paths.OriginalLocation` (Keel's `SourceOf`, else `Location`), so the unchanged call sites compile to a call inside the mod itself
+- the sources are copied to a staging folder, where each mod's plugin file gets one line above its `[ACPlugin]`: `[ACDependency("io.github.sest-hobby.mno-compat", "1.0.0", null)]`. Keel's planner reads `[ACDependency]` on an Anchor Chain plugin as a hard dependency, and MNO Compat's `[BepInPlugin]` entry in the MNO Loader folder meets it, so with that folder off Keel keeps the mods out with a reason instead of letting them fail on a missing `MNO.Compat`. The script stops unless the staged file is the original plus exactly that line.
+- the UI follow-up and Identify Data Paths pin the Keel flavour's own SEST.RuntimeFixes.dll hash, as the fork flavour pins its own, so the three are installed together
+
+The plugin GUIDs, names, versions, before/after lists and assembly versions stay R16's. No file in the repository is written, so the fork flavour (`build-roslyn.ps1`, `build.py`, the R16 candidate and its receipts) is untouched. Two builds from the same inputs are byte-identical. Installing the Keel flavour into the pack's `plugins` folder is SETUP's job and is not done here.
+
 ## Tests
 
 ```
-integration/mno-loader/tests/run-tests.sh <build folder> <scratch folder> <references folder>
+integration/mno-loader/tests/run-tests.sh <build folder> <scratch folder> <references folder> [Keel source folder]
 ```
 
-`tests/PreparerTests.cs` plays Keel's part through reflection only. It reads the metadata as data, calls `BeginPass` and then `Prepare` for every DLL in the captured Workshop set in a stable order, applies Keel's rules to each answer and compares the outcome with the R16 fork, which it builds from the unchanged sources and loads by reflection. It also runs a second pass on the same cache, a pass with a wrong `NativeModuleSha256`, a re-uploaded pin, a seeded loaded name, four probe DLLs built from `tests/probes` (entry shapes no captured image has: an internal `[ACPlugin]` class, an `[ACPlugin]` class without `IAnchorChainMod`, one class with both attributes, and a public Anchor Chain entry with a BepInEx backup) and `OriginalLocation` with and without a stand-in for Keel. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
+`tests/PreparerTests.cs` plays Keel's part through reflection only. It reads the metadata as data, calls `BeginPass` and then `Prepare` for every DLL in the captured Workshop set in a stable order, applies Keel's rules to each answer and compares the outcome with the R16 fork, which it builds from the unchanged sources and loads by reflection. It also runs a second pass on the same cache, a pass with a wrong `NativeModuleSha256`, a re-uploaded pin, a seeded loaded name, four probe DLLs built from `tests/probes` (entry shapes no captured image has: an internal `[ACPlugin]` class, an `[ACPlugin]` class without `IAnchorChainMod`, one class with both attributes, and a public Anchor Chain entry with a BepInEx backup), the Keel flavour of the three SEST mods (each must be `Unchanged` with no warnings) and `OriginalLocation` with and without a stand-in for Keel.
+
+The script builds the Keel flavour twice (the two must be byte-identical) and the fork flavour of the same three mods with the same compiler. `tests/KeelModTests.cs` then reads each Keel-flavour image with Cecil and checks that it:
+
+- references R16's assemblies plus MNO.Compat, with `AnchorChain` 1.3.0.0, and never AnchorChain.Preloader, MNO.Preparer or Keel
+- has no type or member reference to a type that is in the fork's `AnchorChain.dll` but in no Anchor Chain release given, and no such name in a string
+- resolves every type and member against the game, BepInEx core, MNO.Compat and Workshop Anchor Chain 1.3.0, and again against Keel's bundled 1.1.0 (`lib/AnchorChain.keel.bin` of the Keel source folder, read as data; without it those checks are reported as not run)
+- has the fork flavour's types, fields, attributes and IL in every method body, plus the shim, which calls only `MNO.Compat.Paths.OriginalLocation`, at every site where R16 calls the fork
+- is one public Anchor Chain entry that Keel finds, with R16's `[ACPlugin]` and the one `[ACDependency]` on MNO Compat, which MNO Compat 1.0.0 meets
+
+The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 12 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
 
 ## Licence
 
 MNO Loader is under the MIT licence, Copyright (c) 2026 SocRefleX27 / SEST-DEV; see `LICENSE.md`. The files that the build links from `integration/beta-anchorchain/source` (the policy, adapter and bridge files listed above) keep their own MIT notice, Copyright (c) 2025 SeaPower-Modders, in `integration/beta-anchorchain/LICENSE.md`. Both DLLs contain code under both notices, so `build.sh` copies both into the mod folder, as `LICENSE.md` and `LICENSE-beta-anchorchain.md`, and lists them in `build-receipt.json`.
+
+## PC test pack
+
+`pc-test/` holds the owner's test of MNO Loader on a local build of Keel with the hook patch: the walkthrough, the four step scripts, the play test checklist and `build-pack.sh`. See `pc-test/README.md`.
 
 ## Still open
 
 - Keel's side of the hook exists only as a proposed patch (keel-preparer-hook.patch, not merged upstream). An offline run of that patch's own scanner and preparer pass against this build and the captured Workshop set (on mono) agreed on every key and value: 26 claims read, 11 images accepted, none rejected, the adapted companion loaded first, `SourceOf` and `OriginalLocation` giving the Workshop paths. That run is not part of this repository, because it uses Keel's code.
 - The adapted images import `MNO.Compat.Paths.OriginalLocation` through runtime reflection, so their base-library reference is the running runtime's. Under the game's Mono this is mscorlib, as intended. Under .NET 8 it would be System.Private.CoreLib, and MNO's own reference check then keeps the image out, so the preparer must run on Mono.
 - Whether Mono hands UAVWorkshopEntry the preloaded adapted JiutianReferenceUnits instead of loading the Workshop copy has not been tested in the game.
-- SETUP (trust line, load order, hash lock) and the SEST mods' move to MNO.Compat are not part of this folder.
+- SETUP (trust line, load order, hash lock, installing the Keel flavour of the SEST mods, and taking the R16 fork loader out: `BepInEx/plugins/SEST.BetaSafeBootstrap.dll` and the `BepInEx/config/SEST-BetaAnchorChain` payload with its `enable.flag`) is not part of this folder.
+- The Keel flavour has not run in the game. Identify Data Paths still checks that BepInEx's `0Harmony.dll` is 1a21cc03, the copy R16 was reviewed with; whether the BepInEx that KeelSetup installs carries the same file has not been checked.

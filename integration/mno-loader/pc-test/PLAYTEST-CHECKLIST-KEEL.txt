@@ -1,0 +1,214 @@
+MNO ON R.A.T.S. KEEL - PLAY TEST CHECKLIST (K1 to K20)
+Run this after 2-Install-MNO-on-Keel.cmd said "MNO ON KEEL INSTALLED".
+For each check: DO is what to do, SEE is what should happen, WRITE is what to put in
+Desktop\MNO-Keel-Notes.txt (pass, fail or not tried, plus what you saw).
+The PowerShell blocks only read files (K20 changes Keel's settings and says so); run them
+with the game open or closed.
+If your game is not in C:\Program Files (x86)\Steam\steamapps\common\Sea Power, change
+the $g line (K20: the $cfg line) of every block to your folder.
+Keel's report: Ctrl+Shift+K in the game, or the file BepInEx\Keel-report.txt.
+In the report a started mod is [RUNNING]; one kept out is [NOT STARTED] or [SKIPPED].
+
+
+K1  KEEL TEST BUILD STARTS, R16 LOADER STAYS OFF
+DO    Start Sea Power to the main menu and wait until Keel's loading window has gone. Then run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\LogOutput.log" -Pattern 'Starting R.A.T.S. Keel', 'Keel 0\.8', 'Beta safe loader', 'BETA SAFE BOOTSTRAP', 'bounded Anchor Chain', 'preloader patcher' | ForEach-Object { $_.Line }
+SEE   "Starting R.A.T.S. Keel 0.8.900.0 from SeaPowerKeel-MNO-Test (...)" and a Keel line with
+      0.8.900. SEST's line says "Beta safe loader INACTIVE" (or there is none), and there is
+      NO "BETA SAFE BOOTSTRAP READY" and NO "Starting bounded Anchor Chain".
+      One SEST warning says "R.A.T.S. Keel's preloader patcher is installed ... run
+      KeelSetup.exe Restore, then restart." That is expected in this test. Do not run
+      Restore now: step 8 (4-Restore-R16.cmd) does it.
+WRITE The version on the "Starting R.A.T.S. Keel" line, and every SEST line shown.
+
+K2  KEEL CARD AND MODS MENU
+DO    Look at Keel's card at the main menu, then open Ctrl+Shift+K, then open Mods.
+SEE   The report window's header shows 0.8.900. Mods lists "Keel 0.8.900 local test build
+      (MNO preparer hook)", "MNO Loader" and "MNO SEST mods for Keel (PC test)", switched on,
+      at the top. The Workshop "Keel" entry may be on or off; either is fine.
+WRITE What the card's two lines say (ready line and summary), and the header version.
+
+K3  MNO LOADER IS TRUSTED AND RAN
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'Preparer MNO Loader', 'Preparers done' | ForEach-Object { $_.Line }
+SEE   "Note: Preparer MNO Loader (io.github.sest-hobby.mno-loader, SHA-256 ...): trusted, N ms;
+      26 claimed, P prepared, H held (claimed), U held (unclaimed), 0 rejected, M not present."
+      Rejected must be 0. No line says "did not run".
+WRITE The whole line.
+
+K4  PREPARED IMAGES (USE, WITH AUDIT)
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'prepared by MNO Loader', 'loaded first:' -Context 4, 0 | ForEach-Object { @($_.Context.PreContext | Where-Object { $_ -match '^\[' })[-1]; $_.Line; '' }
+SEE   One block per adapted mod you have: its row [RUNNING], then "prepared by MNO Loader:
+      <audit>; image SHA-256 ..., from ...\BepInEx\cache\Keel-prepared\io.github.sest-hobby.mno-loader\...".
+      Expect Dynamic Campaign Mod (side-colour=8, terrain-background=1 in its audit), Enhanced
+      Decoy, Multi-Stage Missiles, J-36, Osprey, Z-21, Better Tac Map, Jiutian (its
+      UAVWorkshopEntry row also shows "loaded first: JiutianReferenceUnits.dll"), Topographic
+      Map, and Identify, Coordinated Strike, Missile Control, Test Range or Optimal Target
+      where installed. The count matches P in K3.
+      If step 3 (1-Build-Keel.cmd) said Keel's Workshop folder has no method history, warnings
+      about changed game methods are missing from the whole report; write that down here.
+WRITE The mod names that show "prepared by", and any adapted mod that is not [RUNNING].
+
+K5  HOLDS (NOT STARTED, WITH THE AUTHOR'S REASON)
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'Held by MNO Loader' -Context 1, 0 | ForEach-Object { $_.Context.PreContext[0]; $_.Line; '' }
+SEE   [NOT STARTED] rows with "Held by MNO Loader: ..." and the reason, for the reviewed holds you
+      have installed: Saronic Corsair strike USV, Alpine scoped runtime fixes, MV-75/Cheyenne II
+      systems, EC-2 comms jamming, K5 Kraken contact strike (each "... hook body changed"), and
+      Exterior Cameras, XQ-58 shadow contacts, MV-75 crew escape ("author game-assembly guard
+      rejects 0.9.3"). Their unit data still loads (check one of those units in the editor).
+WRITE The names held and their reasons, and any reason that is unclear.
+
+K6  ALLOW-LIST, DUPLICATES AND AIRBORNE SIDE GUNS
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'Held by MNO Loader', 'Another copy', 'UAVWorkshopEntry', 'SideGun', 'DoorGunner' -Context 1, 0 | ForEach-Object { if ($_.Line -match '^\s') { $_.Context.PreContext[0] }; $_.Line; '' }
+SEE   Each block is a mod's row, then its reason. BepInEx-only Workshop plugins that are not
+      reviewed pins are [NOT STARTED] with "Held by MNO Loader" and a reason that names the
+      allow-list. A second Sensor View copy and the extra Rigging copies are kept out as
+      duplicates: "Held by MNO Loader: <folder>\<file> is byte-identical to ..." (same bytes)
+      or "... is a second <name>; ... loads, earlier in Mod Manager order". The reason ends
+      "Untick one of the two items": ignore that advice during this test. The five Jiutian
+      companions are kept out with "started by UAVWorkshopEntry.dll". Airborne Side Guns
+      (HelicopterDoorGunner) is [RUNNING].
+WRITE Each kept-out name with its reason in a few words, and the Airborne Side Guns state.
+
+K7  SEST MODS: THE KEEL COPIES RUN, THE R16 COPIES STAY OUT
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'SEST', 'MNO Compat' -Context 0, 1 | ForEach-Object { $_.Line; $_.Context.PostContext[0] }
+SEE   [RUNNING] SEST Runtime Fixes Beta 1.8.0, SEST UI Follow-up Beta 1.6.0 and SEST Identify Data
+      Paths 1.1.0 from MNO-SEST-Keel; MNO Compat 1.0.0 [RUNNING] from MNO-Loader; SEST Menu
+      Background [RUNNING] from the SEST pack. The pack's own copies of the three (Workshop
+      3812461539) are [NOT STARTED] with "Held by MNO Loader: plugins\SEST.RuntimeFixes.dll
+      (8 characters) is a second SEST.RuntimeFixes; plugins\SEST.RuntimeFixes.dll (8 other
+      characters) loads, earlier in Mod Manager order. Untick one of the two items" (and the
+      same for the other two), or [SKIPPED] "Another copy runs". Both copies sit in a folder
+      called plugins; the row above the reason names the mod folder. Ignore the
+      "Untick" advice during this test. None of them is [FAILED] or [ERRORS].
+      Then run:
+        Select-String -LiteralPath "$g\BepInEx\LogOutput.log" -Pattern 'SEST Runtime', 'inactive', 'modifier files' | ForEach-Object { $_.Line }
+SEE   No SEST line says "inactive: owning pack". In this test the three mods' pack is the
+      MNO-SEST-Keel folder, not the SEST pack, so SEST Runtime's "modifier files" line may say
+      "none from this pack" or "its catalogs and stubs will not apply this session". That line
+      counts only MNO-SEST-Keel's own files, which has none; whether the SEST pack's catalogs
+      apply is checked in K8 to K10.
+WRITE The state and folder of each SEST row, and the "modifier files" line.
+
+K8  THE KNOWN R16 SYMPTOMS ARE GONE
+DO    Start any campaign battle (Dynamic Campaign Mod or GCO) and open the preparation checklist.
+SEE   No beta-feature watermark on the screen. The air preparation map is filled (your air
+      units and their stations show), not empty.
+WRITE Pass or fail for each of the two, and a screenshot name if it fails.
+
+K9  DYNAMIC CAMPAIGN MOD BATTLE START
+DO    Dynamic Campaign Mod: start a battle from the campaign map.
+SEE   As R16 P1 to P3: the clock does not run while the preparation checklist is open; after
+      Start preparation it stays paused until you start it; your own units show on the map from
+      the first paused moment. The campaign map draws with the right side colours.
+WRITE P1, P2, P3 and the map, each pass or fail.
+
+K10 GCO WORLD CAMPAIGN
+DO    Start a fresh "Global Command Operations (GCO)" world. Press F11. Draw a ring and a ruler,
+      save, reload. On GCO's first page click RED, then start Theatre Commander.
+SEE   As R16 G1 and G3: the map draws, side colours are right, F11 opens, ring and ruler come
+      back after the reload; RED redraws the page with Red's flags and FLEETS 8, and you command
+      Red.
+WRITE G1 and G3, pass or fail.
+
+K11 TOPOGRAPHIC MAP
+DO    In a battle, switch on the Topographic Map layer and zoom over land and over the sea.
+SEE   Height colours and contour lines draw; no error box; the game does not slow down more than
+      with R16.
+WRITE Pass or fail, and anything that looked different from R16.
+
+K12 IDENTIFY DATA PATHS
+DO    In a battle, identify a contact with Identify. Quit to the main menu and open the same
+      scenario again.
+SEE   Identify works and keeps what you identified (its data stays in %LOCALAPPDATA%\SEST\
+      IdentifyExpanded, as with R16). In K7, SEST Identify Data Paths is [RUNNING]. If step 2
+      printed a note about 0Harmony.dll, check here whether it still started.
+WRITE Pass or fail, and the SEST Identify Data Paths state.
+
+K13 ENHANCED DECOY CHAFF
+DO    As R16 M3: a ship with chaff and flares, Realistic Countermeasures off, then on. Order
+      chaff; let an incoming radar missile come in.
+SEE   The BepInEx log shows "Enabled v0.5.4" and no "Initialization rolled back". Off: the chaff
+      order fires the mod's salvo, chaff also goes out on its own against the radar missile and
+      draws it off. On: a chaff order fires chaff only (mod's salvo and range limits).
+WRITE Off and On, each pass or fail, and any decoy that vanished while still falling.
+
+K14 J-36, OSPREY, Z-21 AND JIUTIAN
+DO    In a quick scenario, use each: J-36 systems, an Osprey (tilt-rotor mechanics), a Z-21 (gun
+      fire on the move) and the Jiutian UAV (launch the drones).
+SEE   Each works as with R16; no error box; none of them is [FAILED] in the report.
+WRITE One line per unit: pass, fail or not tried.
+
+K15 BETTER TAC MAP
+DO    Open the tactical map in a battle and use Better Tac Map's features.
+SEE   They work as with R16. Better Tac Map's row in the report is [RUNNING] and shows "prepared
+      by MNO Loader".
+WRITE Pass or fail.
+
+K16 ECHIDNA AND GHOST SHARK, STARTED BY KEEL
+DO    Run:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'Echidna', 'Ghost' | ForEach-Object { $_.Line }
+      Then, as R16 M1: in the editor place RAN Echidna and Ghost Shark; in a scenario use
+      Echidna's mast power and Ghost Shark's tube launch.
+SEE   Their rows are [RUNNING] (Keel starts them now; SEST does not). Both show English names, and
+      mast power and tube launch work.
+WRITE The rows' states, and pass or fail for each feature.
+
+K17 ARCTIC ICE
+DO    Polar North (or an MNO Ice scenario): patchy ice, sail between floes, then into one; open
+      Layers on the battle map.
+SEE   As R16 I1, I2 and I4: separate floes; full speed between floes, slowing and grinding in
+      one; the "Sea ice" layer draws.
+WRITE I1, I2, I4, each pass or fail.
+
+K18 MODS MENU RELOAD
+DO    At the main menu open Mods, switch one small mod off (not MNO Loader, not Keel), apply, then
+      switch it on again and apply.
+SEE   Keel reloads ("Mods menu reload in progress ..."); afterwards K3 shows the preparer line
+      again, no mod runs twice, and no new [FAILED] rows appear.
+WRITE Pass or fail, and which mod you switched.
+
+K19 RESTART: THE CACHE IS REUSED
+DO    Before you quit, run this and keep the output; quit, start the game again to the main
+      menu, and run it again:
+        $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
+        Get-ChildItem -LiteralPath "$g\BepInEx\cache\Keel-prepared" -Recurse -File | Select-Object LastWriteTime, Length, Name | Format-Table -AutoSize
+SEE   The same files with the same times both times: MNO Loader did not rewrite an image it had
+      cached. K3's line again shows 0 rejected.
+WRITE Pass or fail, and the number of files.
+
+K20 UNTRUST TEST, THEN TRUST AGAIN
+DO    Quit the game. Run this; it keeps a copy of Keel's settings and takes the trust out:
+        $cfg = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power\BepInEx\config\dev.sewerlabs.seapowerkeel.cfg"
+        Copy-Item -LiteralPath $cfg -Destination "$cfg.mno-trusted" -Force
+        [IO.File]::WriteAllText($cfg, [regex]::Replace([IO.File]::ReadAllText($cfg), 'io\.github\.sest-hobby\.mno-loader=[0-9a-f]{64}', 'io.github.sest-hobby.mno-loader-untrusted-test'))
+        Select-String -LiteralPath $cfg -Pattern 'TrustedPreparers' | ForEach-Object { $_.Line }
+      Start the game to the main menu, open Ctrl+Shift+K, and look at the notes and the rows.
+SEE   A note: "Preparer MNO Loader (...) did not run: it is not trusted yet. To let Keel run this
+      file, add io.github.sest-hobby.mno-loader=<SHA-256> to [Loading] TrustedPreparers ...
+      It is FailClosed, so Keel started no plugin from the mod folders in this pass." Every
+      mod-folder plugin, the DLLs MNO claims included, is [NOT STARTED] with "Not started: MNO
+      Loader checks every mod before it starts, and it did not run (it is not trusted yet)."
+      Nothing adapted loads.
+DO    Quit the game. Put the trust back:
+        $cfg = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power\BepInEx\config\dev.sewerlabs.seapowerkeel.cfg"
+        Copy-Item -LiteralPath "$cfg.mno-trusted" -Destination $cfg -Force
+        Remove-Item -LiteralPath "$cfg.mno-trusted"
+        Select-String -LiteralPath $cfg -Pattern 'TrustedPreparers' | ForEach-Object { $_.Line }
+      Start the game once more to the main menu.
+SEE   The line shows io.github.sest-hobby.mno-loader=<64 characters>, and K3 passes again.
+WRITE The note's wording while untrusted, whether any mod still started, and that K3 passed
+      after the trust came back.
+
+Then quit the game and run 3-Collect-Keel-Results.cmd (README-FIRST-KEEL.txt step 6).
