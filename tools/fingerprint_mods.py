@@ -37,12 +37,17 @@ OUT = ROOT / "data" / "mod-fingerprints.json"
 # Must match $TextExtensions and $MaxFileBytes in tools/export-mod-configs.ps1.
 EXTS = {".ini", ".txt", ".json", ".cfg", ".xml", ".md", ".yaml", ".yml", ".csv"}
 MAX_BYTES = 2 * 1024 * 1024
+# Files a mod's own code writes into its Workshop folder when it runs; must match
+# $RuntimeFiles in tools/export-mod-configs.ps1.
+RUNTIME_FILES = {"helicopterdoorgunnerreport.txt"}
 
 
 def fingerprint(mod_dir):
     parts = []
     for f in sorted(mod_dir.rglob("*")):
         if not f.is_file() or f.suffix.lower() not in EXTS:
+            continue
+        if f.name.lower() in RUNTIME_FILES:
             continue
         if f.stat().st_size > MAX_BYTES:
             continue

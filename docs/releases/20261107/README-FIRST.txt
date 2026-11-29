@@ -1,5 +1,5 @@
 MODERN NAVAL OPERATIONS - OWNER'S PC WALKTHROUGH
-R16 - 28 November 2026 - Workshop data from the 28 Nov 07:21 capture
+R16 - 29 November 2026 - Workshop data from the 29 Nov 08:50 capture
 Game target: Sea Power 0.9.3 Build 261123 public beta. Dynamic Campaign Mod 1.0.4.
 Do not run Upload-PC.cmd. This is a PC test build, not a posting.
 

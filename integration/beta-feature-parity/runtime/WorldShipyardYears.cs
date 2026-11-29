@@ -648,7 +648,7 @@ internal static class WorldShipyardYears
         { "usn_lcs_freedom_suw_late", (2019, 0) },
         { "usn_lha_tarawa", (1976, 2015) },
         { "usn_lha_tarawa_refit", (1998, 0) },
-        { "usn_lha_tarawa_y2k", (2000, 2015) },
+        { "usn_lha_tarawa_y2k", (1992, 2015) },
         { "usn_lha_tripoli", (2016, 0) },
         { "usn_lhd_wasp", (2015, 0) },
         { "usn_lhd_wasp_early", (1989, 2015) },

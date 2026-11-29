@@ -8244,6 +8244,10 @@
         "AircraftCosts": "22400000",
         "CurrentYearCost": "55000000"
       },
+      "usmc_ch-53e": {
+        "AircraftCosts": "85000000",
+        "CurrentYearCost": "85000000"
+      },
       "usmc_ch53_standalone": {
         "AircraftCosts": "85000000",
         "CurrentYearCost": "85000000"
@@ -18041,6 +18045,47 @@
         {
           "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "usmc_ch-53e",
+      "origin": "completion",
+      "source": null,
+      "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "85000000",
+        "CurrentYearCost": "85000000"
+      },
+      "completion": {
+        "model": "heavy_helo",
+        "historical": "85000000",
+        "current": "85000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "42500000",
+        "current_high": "170000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -98297,9 +98342,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2312,
-      "historical_known": 2312,
-      "current_known": 2312,
+      "eligible": 2311,
+      "historical_known": 2311,
+      "current_known": 2311,
       "sest_eligible": 148,
       "sest_historical_known": 148,
       "sest_current_known": 148,
@@ -98315,9 +98360,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 814,
-      "historical_known": 814,
-      "current_known": 814,
+      "eligible": 815,
+      "historical_known": 815,
+      "current_known": 815,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -136372,30 +136417,6 @@
       },
       {
         "kind": "weapon",
-        "id": "usa_agm-114l",
-        "owner": "3559495372",
-        "path": "mods-source/3559495372/ammunition/usa_agm-114l.ini",
-        "category": "ATGM",
-        "type": "Missile",
-        "historical": "70000",
-        "current": "150000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "usa_agm-114l_misaka",
         "owner": "3425450153",
         "path": "mods-source/3425450153/ammunition/usa_agm-114l_misaka.ini",
@@ -169885,8 +169906,8 @@
       {
         "kind": "vessel",
         "id": "ara_cv_veinticinco_de_mayo",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/vessels/ara_cv_veinticinco_de_mayo.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/vessels/ara_cv_veinticinco_de_mayo.ini",
         "category": "CVL",
         "type": "Vessel",
         "historical": "71000000",
@@ -195713,8 +195734,8 @@
       {
         "kind": "aircraft",
         "id": "ara_a-4p",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/ara_a-4p.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/ara_a-4p.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "1000000",
@@ -195737,8 +195758,8 @@
       {
         "kind": "aircraft",
         "id": "ara_a-4q",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/ara_a-4q.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/ara_a-4q.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "1000000",
@@ -195885,8 +195906,8 @@
       {
         "kind": "aircraft",
         "id": "ara_s-61d",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/ara_s-61d.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/ara_s-61d.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1800000",
@@ -197791,8 +197812,8 @@
       {
         "kind": "aircraft",
         "id": "fr_alouette_II",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/fr_alouette_II.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/fr_alouette_II.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "210000",
@@ -197815,8 +197836,8 @@
       {
         "kind": "aircraft",
         "id": "fr_alouette_III",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/fr_alouette_III.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/fr_alouette_III.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "210000",
@@ -197863,8 +197884,8 @@
       {
         "kind": "aircraft",
         "id": "fr_as-350",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/fr_as-350.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/fr_as-350.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "210000",
@@ -199207,8 +199228,8 @@
       {
         "kind": "aircraft",
         "id": "fr_super_etendard",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/fr_super_etendard.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/fr_super_etendard.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "6500000",
@@ -199759,8 +199780,8 @@
       {
         "kind": "aircraft",
         "id": "iaf_md500",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/iaf_md500.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/iaf_md500.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "210000",
@@ -199927,8 +199948,8 @@
       {
         "kind": "aircraft",
         "id": "iqaf_md500",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/iqaf_md500.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/iqaf_md500.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "210000",
@@ -200051,8 +200072,8 @@
       {
         "kind": "aircraft",
         "id": "iriaf_ah-1j",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/iriaf_ah-1j.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/iriaf_ah-1j.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1100000",
@@ -200577,8 +200598,8 @@
       {
         "kind": "aircraft",
         "id": "jmsdf_hss-2",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/jmsdf_hss-2.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/jmsdf_hss-2.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1800000",
@@ -206125,8 +206146,8 @@
       {
         "kind": "aircraft",
         "id": "raf_gr1",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/raf_gr1.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/raf_gr1.ini",
         "category": "Aircraft",
         "type": "VTOL",
         "historical": "75000000",
@@ -206163,8 +206184,8 @@
       {
         "kind": "aircraft",
         "id": "raf_gr3",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/raf_gr3.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/raf_gr3.ini",
         "category": "Aircraft",
         "type": "VTOL",
         "historical": "75000000",
@@ -206239,8 +206260,8 @@
       {
         "kind": "aircraft",
         "id": "raf_scout_ah1",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/raf_scout_ah1.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/raf_scout_ah1.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "260000",
@@ -206377,8 +206398,8 @@
       {
         "kind": "aircraft",
         "id": "ran_a-4g",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/ran_a-4g.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/ran_a-4g.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "1000000",
@@ -207161,8 +207182,8 @@
       {
         "kind": "aircraft",
         "id": "rn_frs1",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_frs1.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_frs1.ini",
         "category": "Aircraft",
         "type": "VTOL",
         "historical": "75000000",
@@ -207261,8 +207282,8 @@
       {
         "kind": "aircraft",
         "id": "rn_lynx_has2",
-        "owner": "3491248180",
-        "path": "mods-source/3491248180/aircraft/rn_lynx_has2.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_lynx_has2.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -207697,8 +207718,8 @@
       {
         "kind": "aircraft",
         "id": "rn_sea_king_has5",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_sea_king_has5.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_sea_king_has5.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1800000",
@@ -207913,8 +207934,8 @@
       {
         "kind": "aircraft",
         "id": "rn_wasp_has1",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_wasp_has1.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_wasp_has1.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "260000",
@@ -207961,8 +207982,8 @@
       {
         "kind": "aircraft",
         "id": "rn_wessex_has1",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_wessex_has1.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_wessex_has1.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "600000",
@@ -207985,8 +208006,8 @@
       {
         "kind": "aircraft",
         "id": "rn_wessex_has3",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_wessex_has3.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_wessex_has3.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "600000",
@@ -208009,8 +208030,8 @@
       {
         "kind": "aircraft",
         "id": "rn_wessex_hu5",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/rn_wessex_hu5.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/rn_wessex_hu5.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "600000",
@@ -211939,8 +211960,8 @@
       {
         "kind": "aircraft",
         "id": "usmc_ah-1t",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usmc_ah-1t.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usmc_ah-1t.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1100000",
@@ -212035,8 +212056,8 @@
       {
         "kind": "aircraft",
         "id": "usmc_av-8a",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usmc_av-8a.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usmc_av-8a.ini",
         "category": "Aircraft",
         "type": "VTOL",
         "historical": "75000000",
@@ -212207,6 +212228,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "usmc_ch-53e",
+        "owner": "3737267013",
+        "path": "mods-source/3737267013/aircraft/usmc_ch-53e.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "85000000",
+        "current": "85000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+          "current": "heavy-lift helicopter/tiltrotor fitted replacement proxy"
+        },
+        "completion": {
+          "model": "heavy_helo",
+          "historical": "85000000",
+          "current": "85000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "42500000",
+          "current_high": "170000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "42500000",
+        "current_high": "170000000"
       },
       {
         "kind": "aircraft",
@@ -212651,8 +212710,8 @@
       {
         "kind": "aircraft",
         "id": "usn_ch-46",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usn_ch-46.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usn_ch-46.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1600000",
@@ -214647,8 +214706,8 @@
       {
         "kind": "aircraft",
         "id": "usn_s-2e",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usn_s-2e.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usn_s-2e.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "800000",
@@ -214719,8 +214778,8 @@
       {
         "kind": "aircraft",
         "id": "usn_sh-2f",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usn_sh-2f.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usn_sh-2f.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "5000000",
@@ -214767,8 +214826,8 @@
       {
         "kind": "aircraft",
         "id": "usn_sh-3h",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usn_sh-3h.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usn_sh-3h.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "1800000",
@@ -214925,8 +214984,8 @@
       {
         "kind": "aircraft",
         "id": "usn_v-19a",
-        "owner": "vanilla",
-        "path": "mods-source/_vanilla/original/aircraft/usn_v-19a.ini",
+        "owner": "3373960386",
+        "path": "mods-source/3373960386/aircraft/usn_v-19a.ini",
         "category": "Aircraft",
         "type": "VTOL",
         "historical": "85000000",
@@ -237700,10 +237759,10 @@
     "filled_fields": {
       "weapon": 2116,
       "vessel": 296,
-      "aircraft": 372,
+      "aircraft": 374,
       "land": 1039
     },
-    "known_fields_preserved": 5549,
+    "known_fields_preserved": 5547,
     "category_counts": {
       "Ballistic": 25,
       "Decoy": 62,
@@ -237712,7 +237771,7 @@
       "AAM": 262,
       "Rocket": 30,
       "Pod": 221,
-      "ATGM": 42,
+      "ATGM": 41,
       "Ignore": 35,
       "Torpedo": 227,
       "Land Attack": 79,
@@ -237793,7 +237852,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 812,
+      "Aircraft": 813,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,
