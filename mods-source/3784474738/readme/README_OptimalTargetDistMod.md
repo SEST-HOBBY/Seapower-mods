@@ -140,8 +140,16 @@ altitude and launcher checks still apply. This does not guarantee a hit.
 Automatic target priorities and IsInterceptable flags remain native.
 The target missile keeps its original guidance, flight state and fuze behavior.
 
-Both target-validation hooks are checked before installation; unknown game layouts
-disable this feature with an English diagnostic. Restart the game after updating.
+Version 1.2.4 supports both the original inline check and the newer
+`MatchesTargetCategory` helper called by the ship's ammunition selector. The mod
+checks both the selection and seeker methods at startup. An unrecognized layout
+disables manual AAW interception and writes a diagnostic to the game log.
+Restart the game after updating.
+
+Offline tests with the same DLL on Public builds 26712472, 26599003 and 26103404
+and archived Stable Beta build 26223125 exercised a ship selecting a PL-15 with
+an aircraft target, seeker acceptance, explicit weapon exclusions and the
+existing ExtendedGuidance candidate check.
 
 ## Shared launch groups compatibility (1.2.3, 2026-11-20)
 

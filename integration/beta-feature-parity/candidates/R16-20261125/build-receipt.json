@@ -29,9 +29,9 @@
   "files": {
     "AnchorChain.dll": "b0795c527f6bffb058a8893776ee402bc91737d4e1c82952d344bf6c9cf9ce7e",
     "SEST.BetaSafeBootstrap.dll": "770d9cebb6de33bc906c21b8676dd0404af6ae5c327bdc93f360132bff613476",
-    "SEST.RuntimeFixes.dll": "e95ff916bc13759615a6abf5e20a8f2b4c5f1bb0a51ab7723fc1e623551c2b9b",
-    "SEST.ContactsFix.dll": "2d8e94b8a79251edd1c155160a60f709b89d063d828724872ef4817e38937c32",
-    "SEST.IdentifyDataPaths.dll": "cb981639f308d3165307dc3233ea07e36c091a346c03b0343093df48dfff46fc"
+    "SEST.RuntimeFixes.dll": "f694d1b26d3396d7a8debebd31379b5ac6bc7b4dfea97423301c104a84fba763",
+    "SEST.ContactsFix.dll": "b73dd3ef70dfa94bd6293d1126f3e433779708406ff2e221a05e6577453236d9",
+    "SEST.IdentifyDataPaths.dll": "026290898f354770c71ea1364fdd8e144801d1c9a7f782bcea51ea8468fa084d"
   },
   "source_files": {
     "integration/beta-anchorchain/SEST.BetaSafeBootstrap.cs": "0cfeb93a98b9cc1cb74b614f73904d139dbe6c7fb1a2f46701937f062c77542a",
@@ -64,7 +64,7 @@
     "integration/beta-feature-parity/Install-SEST-Beta.ps1": "752954da8fd3ac5c9208db969e44b8c14414de3a7655139b31ddacb1b8c09196",
     "integration/beta-feature-parity/package.py": "a8399243bd173c9c164fe2deee4f3b66a3921e766f0489aef5303fbc358eb855",
     "integration/beta-feature-parity/R11-PC-TESTS.txt": "75f1cc1768766d1a985ee97654994e91a01ccc9deffb06a34c0b3ef014ebc7a0",
-    "integration/beta-feature-parity/README.md": "f2213aa8aeb5d69bc4408ae76fb83df4f6b8b337c4b8afa3eb35a416b88f7bb0",
+    "integration/beta-feature-parity/README.md": "4db564b8579a9a6c6cad62c90e48d7b84c15adca4afa50a5d3b385ff7c279b52",
     "integration/beta-feature-parity/Repair-SEST-Beta-Startup.ps1": "69e9b6885d4dcfac4113d7f3959f5a915f52a177f71886bfccbfb7d1298713e5",
     "integration/beta-feature-parity/runtime_pairing.py": "cfe5d7211478acc175e595627153e624801ce453938cb613f243ab5c8fc1113e",
     "integration/beta-feature-parity/runtime/Api.cs": "cd90c198791ebdb50d8cfd9ec56f73c27e745a857037fd02f76481a5abce5f12",
@@ -129,7 +129,7 @@
     "integration/beta-feature-parity/runtime/WorldOperations.cs": "384aa6415c02a00898d785261b391b2d9add50fddcf33d42cea34d5a734f412f",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "1f3dc69a2a1afa40826e032d536100559f9c3937e4a62c4a40a8ffd92512b5b7",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "a997f0d60111df1e99b98d4cacb72da7172fdf04b1c1cd06fd58962662ac0be2",
-    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "41937982cd488313beca56fe84d4e6cb2527d1e3e764248abd7c8fdde2131bb4",
+    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "75d37eafc8266d67cec5f38c70cb356e73f67e639e1894135986f0ef05f67233",
     "integration/beta-feature-parity/runtime/WorldSideChoice.cs": "50a6b6423379a540ea7b71b73b1cc56db5c22574433a7c17d61a18cce26221e7",
     "integration/beta-feature-parity/runtime/WorldStorms.cs": "26a19a8bfd5c346da09e2d2e6ba37fa609f3e17b0a0ba5fbee5cc13adf731092",
     "integration/beta-feature-parity/runtime/WorldStormsMap.cs": "f755fd83506a47cdbfa9b05cb1c8bd0a9c59bb364d0d75e96be7f65f13e6df1e",
@@ -139,7 +139,7 @@
     "integration/beta-feature-parity/tests/BetaApiTests.CampaignSalvo.cs": "4548933e89a01094130353d243bc278821cb1791967bf702245923f57131e570",
     "integration/beta-feature-parity/tests/BetaApiTests.cs": "d886a13efc9c5e16a1c20169209e76cc7d4df022e081220e180b888a442999f2",
     "integration/beta-feature-parity/tests/BetaApiTests.CurrentCapture.cs": "a0b387d808226fd3df99eabfc4d1e6d883a73fb11e794f6495bfe4c7ead84f1e",
-    "integration/beta-feature-parity/tests/BetaApiTests.CurrentStartup.cs": "3f8fae2be502e68836f031b5139427e3f1dcf07fd1b7e1d5bb7de8226a5cccc8",
+    "integration/beta-feature-parity/tests/BetaApiTests.CurrentStartup.cs": "691837fc97ddfe8acffab0a4d86074d90ab9e9f001d0371ecf2717fa5bbdf420",
     "integration/beta-feature-parity/tests/BetaApiTests.EnhancedDecoy.cs": "fe54d87399dfeacf36133553e582376b09f08b89461065374d945ac32fb4bf9c",
     "integration/beta-feature-parity/tests/BetaApiTests.J36Systems.cs": "231825fd3d2813796e1b65321ab6b73ddce6df44e08646ff03273cb1704dd288",
     "integration/beta-feature-parity/tests/BetaApiTests.Jiutian261123.cs": "45ae3d452847941c1d1bb0dcc59cb5f4a83bf41b9246e10c3f704f02a92170ca",

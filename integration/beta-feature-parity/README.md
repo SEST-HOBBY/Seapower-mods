@@ -1531,6 +1531,9 @@ is still separate.
   including the fourth timer write after failed launch. The incompatible
   optional AAW interception subfeature stays uninstalled (`Ready=false`);
   native target rules remain and the other plugin features are retained.
+  Since 1.2.3 the author's file accepts the shared-launch layout itself and
+  loads unadapted; 1.2.4 (`176d88d7…`, 29 Nov) also follows 261123's
+  `MatchesTargetCategory`, so its AAW interception installs (`Ready=true`).
 - Identify Expanded: all three sender-selection player checks reject an
   unassigned object before reaching the native taskforce getter. This fixes
   the captured `FindSender` null-reference path for stop/surrender broadcasts.
