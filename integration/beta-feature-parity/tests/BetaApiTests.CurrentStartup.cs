@@ -88,15 +88,18 @@ static partial class BetaApiTests
 
     static void R6_OptimalTargetCurrent(R6Context context)
     {
-        // OptimalTargetDist 1.2.3 (3d1bb0f7, 24 Nov) accepts 261123's shared
+        // OptimalTargetDist 1.2.4 (176d88d7, 29 Nov) accepts 261123's shared
         // launch-timer layout itself, which is what SEST's 1.2.2 (61068dd0)
         // adapter forced; the adapter stays pinned to 1.2.2 and is inert, and
-        // 1.2.3 loads as its author wrote it, from its Workshop path.
+        // 1.2.4 loads as its author wrote it, from its Workshop path. 1.2.4
+        // also follows the air-target rejection that 261123 moved into
+        // ObjectBase.MatchesTargetCategory, so its AAW interception installs
+        // (1.2.3 found no layout it knew and left it off).
         string source = Path.Combine(context.Workshop, "3784474738", "OptimalTargetDist.dll");
         string hash; using (var sha = System.Security.Cryptography.SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(source))).Replace("-", "").ToLowerInvariant();
-        Check(hash == "3d1bb0f7dc50fe59a24eae9e81e7d1005d4ea5e5a94498be2d896e1448341d20", "OptimalTargetDist fixture is the inspected 1.2.3 author image");
+        Check(hash == "176d88d787b36b17f6c0e7b063d54f0c6bfc5eb4eca656b8ad6d6210455fcf19", "OptimalTargetDist fixture is the inspected 1.2.4 author image");
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, Console.WriteLine);
-        Check(prepared != null && Path.GetFullPath(prepared) == Path.GetFullPath(source), "OptimalTargetDist 1.2.3 loads unadapted from its Workshop file");
+        Check(prepared != null && Path.GetFullPath(prepared) == Path.GetFullPath(source), "OptimalTargetDist 1.2.4 loads unadapted from its Workshop file");
         var assembly = Assembly.LoadFile(source);
         var shared = assembly.GetType("OptimalTargetDistAnchorChain.SharedLaunchGroups", true);
         var update = typeof(WeaponSystemLauncher).GetMethod("OnUpdate", CurrentAll);
@@ -105,9 +108,18 @@ static partial class BetaApiTests
         Check(rewritten.Count(i => i.operand is MethodInfo m && m.Name == "GetKey" && m.DeclaringType == shared) == 7,
             "Author transpiler accepts and groups all seven actual shared-launch accesses on 261123, including failed launch");
         var aaw = assembly.GetType("OptimalTargetDistAnchorChain.AawInterception", true);
+        InteropWithoutUnityProfiler();
         CurrentInvoke(aaw, "Install");
-        Check(true, "The author's AAW interception installer runs its own 261123 check without an exception (Ready=" +
-            aaw.GetProperty("Ready", CurrentAll).GetValue(null) + ")");
+        Check((bool)aaw.GetProperty("Ready", CurrentAll).GetValue(null), "The author's AAW interception installer accepts 261123 and reports Ready");
+        const string aawOwner = "io.github.euromod.optimal-target-distance.aaw";
+        Func<List<string>> aawPatched = () => Harmony.GetAllPatchedMethods()
+            .Where(m => { var info = Harmony.GetPatchInfo(m); return info != null && info.Transpilers.Any(t => t.owner == aawOwner); })
+            .Select(m => m.DeclaringType.Name + "." + m.Name).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        Check(string.Join(",", aawPatched()) == "ObjectBase.MatchesTargetCategory,SeekerBase.isValidTarget",
+            "AAW interception patches ObjectBase.MatchesTargetCategory and SeekerBase.isValidTarget (" + string.Join(",", aawPatched()) + ")");
+        // Leave the game methods as later checks expect them.
+        new Harmony(aawOwner).UnpatchSelf();
+        Check(aawPatched().Count == 0, "AAW interception is removed again after the check");
         CurrentStartupHolds(context);
         CurrentGameHashGuards(context);
         NativePeDiscovery(context);

@@ -1,0 +1,16 @@
+Distant missile audio
+
+The package now adds only distant missile rumble and the existing missile
+explosion processing. Original jet and missile engine sounds remain in control.
+Replacement engine voices, their Doppler/delay/filtering, VLS ignition lead,
+near motor overrides and the added sonic booms are disabled in the package.
+The previously configured explosion clips, levels and propagation stay intact.
+
+The rumble is an additional loop while the missile motor burns. It fades in
+from 300 to 1200 metres, with no added near layer or Mach-dependent pitch.
+It never mutes or changes the original engine source. Nulka remains excluded.
+
+The menu option is now Distant missile audio. Off disables both retained
+layers; assigned WAV files and original game playback remain available.
+The existing .missiles preference is retained. Sonar, alarms and gun audio
+are separate. Restart Sea Power after installing or changing this option.
