@@ -74,7 +74,7 @@ elevator), and for the deck diagnostics `Spawn._startTime` (a double),
 eleven deck phases, `FlightDeck.OnUpdate` and `Spawn.onUpdate`.
 `R6_OspreyDeckOps` runs the adapted entry point against the real game
 assembly beside the adapted Osprey Mechanics 1.1.46 (`7761f0a9`,
-`AssemblyAdapters.OspreyMechanics.cs`, audit `hover-fuel=1`): it returns
+`AssemblyAdapters.OspreyMechanics.cs`, audit `climb-pitch=1, hover-fuel=1`): it returns
 without an exception, logs the author's `1.1.37 loaded` line and no
 `disabled` line, and asks Harmony for exactly its 22 patched methods, each
 hook parameter checked against its target. The test records those requests
@@ -87,6 +87,33 @@ Workshop DLL and asset paths preserved.`, and `Player.log` has
 routing and native armed loadouts preserved.` with no
 `[MV-22 Deck Operations] Patches disabled:` and no `Deck diagnostics
 disabled` or `Engine-stop diagnostics disabled` line.
+
+Osprey Mechanics 1.1.46 itself (`7761f0a9`) loaded on 261123 through its
+hover-fuel adapter but then switched itself off in game: `BepInEx.log` had
+`MissingMethodException: FixedWingFlightPhysics.GetMaxClimbPitch(float,bool)`
+from `HoverFlight.Install`, and the author's catch in `TriggerEntryPoint`
+calls `UnpatchSelf`. 261123 has only `GetMaxClimbPitch(float speedTradeSecs,
+[opt] bool applyClimbRateCap = true, [opt] float throttle = 1, [opt] float
+tradeTo = -1)`. The adapter (audit now `climb-pitch=1, hover-fuel=1`) widens
+that one `Type[]` to `(float, bool, float, float)`: ten added instructions
+and one changed constant in `HoverFlight.Install`. The author's prefix
+`CruiseClimbLimit` and postfix `CruiseClimbComputed` bind `__instance`,
+`speedTradeSecs`, `applyClimbRateCap` and `__result` by name, which 261123
+keeps, so they fit unchanged; the prefix caps the speed-trade time at 30 s
+when the game asks with the climb-rate cap on, which on 261123 is
+`GetDesiredPitch`'s out-of-combat cruise climb (180 s, cap on; not while
+`IsRouteClimbing`, where the game uses `GetRouteClimbPitch`). Every other
+lookup in the image was run or checked against the 261123 game assembly and
+resolves as written. `R6_OspreyMechanics` now runs the adapted
+`TriggerEntryPoint`: no exception, no error line, the author's `V-22 rig
+1.1.46 ready` line, and exactly 30 patch requests on 25 game methods with
+all 48 hook parameters bound. One name the image reads at run time is gone:
+`FixedWingFlightPhysics._dragPower`, used only for the `drag=` value in the
+author's `V-22 cruise climb` trace line, which prints empty. PC check:
+`LogOutput.log` has `ADAPTED OspreyMechanics in private cache: climb-pitch=1,
+hover-fuel=1; original Workshop DLL and asset paths preserved.` and
+`[Info   :OspreyMechanics] V-22 rig 1.1.46 ready; ...`, with no
+`[Error  :OspreyMechanics]` line.
 
 ## Original R15 reference build
 
@@ -350,6 +377,70 @@ hash-locked (b816459d); `BetaApiTests.WorldSideChoice.cs` pins every member.
 rebuilt for red|blue" per click; "GCO side choice unavailable; Dynamic Campaign
 Mod's own start page retained: ..." once on any failure, after which DCM's
 page is used.
+
+## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
+
+Dynamic Campaign Mod 1.0.4 reads a campaign's navies, traits and portraits
+from `<mod>/commanders/navies.json`, `commanders/traits.json` and
+`portraits/manifest.json` three folders above its `campaign.json`
+(`CommanderBook.ForCampaign`), and its awards from `<mod>/career/awards.json`
+(`AwardBook.ForCampaign`). When that mod has no commanders folder both try
+the public static string `CommanderBook.Fallback`, and with that empty they
+use the built-in books: one generic navy ("navy"), no traits, no portraits.
+DCM itself never assigns the field. GCO ships in SEST's folder, so its Career
+page said "This navy has no portraits yet" and listed no strengths or flaws.
+
+`WorldCommanderBook` sets `CommanderBook.Fallback`, once, to the folder of the
+loaded DCM image (`BetaAssemblyPolicy.OriginalLocation`, never a fixed path),
+so GCO reads DCM's 29 navies, 44 traits, 86 portrait entries and awards where
+they are. Nothing of DCM's is copied, shipped or patched: one field is written.
+It is set as DCM's assembly loads, before any of its code runs, or at once
+when DCM is already loaded; `GameMain.Update` every 2 s is the fallback.
+`CampaignDefinition.Load` asks `ForCampaign` every time the campaign menu
+lists a campaign and again when one is started (`CampaignMenuPatch.Start`),
+and a save is attached to that fresh definition, so no definition read
+earlier with the built-in book is kept. The field is written only when the
+image is the inspected one (b816459d), the field, `Builtin` and both lookups
+are as captured, the field is empty and `commanders/navies.json` is beside the
+image; after the write DCM's own two lookups are run once, and the write is
+taken back when either throws or still answers with the built-in book.
+
+Known effects, all DCM's own behaviour with a real book:
+
+- The field is global. Every dynamic campaign whose mod has no commanders
+  folder gets DCM's book, which is what the field is for. With a real book
+  `CampaignDefinition.Load` checks each fleet's `navy` and every
+  `sectorNavies` value and refuses the campaign ("... names the navy ...,
+  which commanders/navies.json doesn't list.") for an id the book lacks; with
+  the built-in book it checked nothing. GCO's ids (usn, rn, jmsdf, ran,
+  soviet, plan) are all in DCM's book; `tools/tests/test_world_commander_book.py`
+  pins every dynamic campaign in the repository. A third-party campaign with
+  an unknown fleet navy would be listed as unable to start;
+  `WorldCommanderBook=0` restores it.
+- Career navies (`PlayerCommander.NavyOf`, DCM's data): US usn, UK rn, France
+  marine_nationale, Japan jmsdf, Australia ran, China plan. DCM's book has no
+  navy for India, Russia or Iran, so they take the first navy of their side's
+  nations: India usn, Russia plan, Iran plan. SEST adds no mapping here.
+- A Career or Theatre save made under the built-in book stores the navy id
+  "navy". It still loads: DCM null-checks every lookup of a stored id. The
+  player's navy becomes his nation's (as above) and an already drawn
+  commander is shown with the book's first navy (usn) for his rank names; new
+  commanders come from the real navies.
+
+`WorldCommanderBook=0` under `[Runtime]` leaves the field empty (on when the
+line is absent; independent of every other switch). One line per launch says
+what was done, each starting "commander book: ": "switched off
+(WorldCommanderBook=0)"; "Dynamic Campaign Mod is not loaded; nothing set,
+and it is set when the mod loads"; "CommanderBook.Fallback set to <folder>";
+"already set to Dynamic Campaign Mod's own folder"; "not set:
+CommanderBook.Fallback is already <value>, set by another mod"; "not set: the
+loaded Dynamic Campaign Mod is not the inspected 1.0.4 image (b816459d)";
+"not set: <folder>/commanders/navies.json is missing"; "not set: Dynamic
+Campaign Mod could not read its own book"; and "commander book unavailable;
+..." on any other fault. `BetaApiTests.WorldCommanderBook.cs` pins the field,
+its two readers and the load path in the image; `WorldCommanderBookTests.cs`
+runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
+campaign (portrait pictures are not in the repository: manifest entries only).
 
 ## Placed storms in the world campaign (`runtime/WorldStorms.cs`, `runtime/StormSidecar.cs`)
 

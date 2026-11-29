@@ -5,7 +5,8 @@ The SEST Integration Pack now appears as Modern Naval Operations. Its world camp
 [list]
 [*]The campaign menu, opening brief and F11 world information use the GCO name. The five authored Task Force campaigns keep their own entries.
 [*]GCO brings together eight command stages, fleet recruitment, Admiralty assignments, finite fuel and ammunition, campaign expenditure and per-save service ribbons.
-[*]GCO’s first page now has a COMMAND: BLUE / RED choice. GCO has 18 fleets and 15 Career starts across both sides, and its map runs from 79°S on the Antarctic coast to 81°N.
+[*]GCO’s first page now has a COMMAND: BLUE / RED choice. GCO has 18 fleets and 15 Career starts across both sides, and its map runs from 79°S on the Antarctic coast to 89°N.
+[*]GCO now reaches the Arctic Ocean: its map ran to 81°N and now runs to 89°N. North of about 85°N the sea is heavy pack ice all year, and most of it is from 83°N: submarines can cross under it between the Atlantic and the Pacific, and surface ships there move very slowly.
 [*]R16 moves SEST’s code features to Sea Power 0.9.3 Build 261123 public beta and runs Bungalow’s Dynamic Campaign Mod 1.0.4 on that build through an adapter that SEST applies to a private copy on your PC. Dynamic Campaign Mod stays a required item; nothing of it is shipped here.
 [*]Seasonal ice on the strategic map and in polar engagements, plus named-storm and local-weather support for campaigns with authored storms. The ice edge follows NSIDC’s measured monthly edge for 2016-2025 from the Greenland Sea east to the Beaufort Sea, and all round Antarctica.
 [*]Refreshed the Workshop load order and compatibility for Dynamic Campaign Mod 1.0.4, Group Manager, Identify Expanded, Topographic Map, Pop-Out Windows, the AEP update and the Be-12.
@@ -13,6 +14,8 @@ The SEST Integration Pack now appears as Modern Naval Operations. Its world camp
 [*]Updated compatibility with the 28 November author updates to U.S. Navy 2027 Capabilities, F-35C Lightning II Alt. Loadouts, Sukhoi Su-27, 1143.5 Kuznetsov and Euromod - Main Pack. U.S. Navy 2027’s rebuilt P-8A loads as its author ships it.
 [*]Follows Anchor Chain 1.3.0 and the 28 November updates to Flight Deck Ops, Euromod - Modern US Navy, Lockheed AC-130, US Naval Aviation and Euromod - Anchorchain Expansion Pack. The Virginia and Los Angeles submarines use Euromod’s renamed combat systems.
 [*]MV-22 Deck Operations works again on 0.9.3: its launch-point wait, ready-up times and Wasp recovery route were switched off by a changed game function. SETUP also clears the “not compatible” label on Coordinated Strike Tool.
+[*]The MV-22’s own mechanics plugin (hover flight, cruise climb, dipping sonar, rear-ramp stores and transport loadouts) starts again on 0.9.3. One changed game function had made the plugin switch all of itself off at startup.
+[*]GCO’s Career page now shows Dynamic Campaign Mod’s own navies, officer portraits, strengths and flaws instead of “This navy has no portraits yet”. They are read from Dynamic Campaign Mod’s own folder; nothing of it is copied.
 [*]Fixed two radars the game could not read (the DRUA-33 and the S-500’s 96L6), named the Liaoning’s Ka-28 and merged doubled encyclopedia categories.
 [/list]
 R16 code features target Sea Power 0.9.3 Build 261123 public beta. Returning subscribers can refresh the collection and run SETUP from the existing item with the game closed.

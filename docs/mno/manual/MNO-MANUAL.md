@@ -161,7 +161,7 @@ MNO has two layers:
 
 ### 4.1 Global Command Operations (GCO): the world campaign
 
-**What it is.** GCO is a persistent world campaign for Bungalow's Dynamic Campaign Mod. It was called *Global Maritime Operations 2028* before. The world begins on 1 October 2028 and covers the map from 79° South (the Antarctic coast) to 81° North. It is a fictional scenario: deployments and alliances are design choices.
+**What it is.** GCO is a persistent world campaign for Bungalow's Dynamic Campaign Mod. It was called *Global Maritime Operations 2028* before. The world begins on 1 October 2028 and covers the map from 79° South (the Antarctic coast) to 89° North, one degree short of the Pole. North of about 85° North the Arctic Ocean is heavy pack ice all year, and most of it is from 83° North: submarines pass under it at full speed, and surface ships there crawl. It is a fictional scenario: deployments and alliances are design choices.
 
 **What it contains.**
 
@@ -187,6 +187,7 @@ MNO has two layers:
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
 3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO only (`WorldSideChoice=0` under `[Runtime]` removes it).
 4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 15 starts across both sides (for example a US task force in the Luzon Strait, a Russian submarine off North Channel, a Chinese group near Scarborough Shoal); the navy you pick sets your side.
+   - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Russian or Iranian navy: an Indian officer gets US Navy names and ranks, a Russian or Iranian one the PLA Navy's.
 5. Read the opening brief. SEST shows a short brief first, then every Dynamic Campaign Mod section in full.
 
 **Saves.**

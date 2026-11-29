@@ -142,6 +142,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldSideChoice.Start(assembly);
 			}
+			// Beta only, default on: WorldCommanderBook=0 in [Runtime] leaves
+			// Dynamic Campaign Mod's CommanderBook.Fallback empty, so a campaign
+			// from another mod (Global Command Operations) keeps DCM's built-in
+			// book: one generic navy, no traits, no portraits. On, the field
+			// names DCM's own folder. Independent of every other switch; binds
+			// DCM on its own, never throws and logs one line either way.
+			WorldCommanderBook.Start(assembly, Policy.TextOption(lines, "WorldCommanderBook", "1") == "1");
 			// Beta only, default on: WorldStorms=0 in [Runtime] keeps Dynamic
 			// Campaign Mod's weather exactly as it is; a campaign gets placed
 			// storms only when its folder holds sest-weather.json. Independent of

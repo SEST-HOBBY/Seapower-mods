@@ -25,30 +25,39 @@ Defense Fleet, the Royal Australian Navy, the Indian Navy; Russia's
 Northern, Baltic, Black Sea and Pacific Fleets, the PLA Navy's three theatre
 fleets and Iran's navy). Their split of the world's oceans is a scenario
 choice. "navy" names a navy in Dynamic Campaign Mod's own commander book
-(commanders/navies.json): it draws the commanders' names, ranks and
-portraits. A navy the book does not have is left out; DCM then takes the
-navy of the base's nation, or of the side's first nation.
+(commanders/navies.json in DCM's folder): it draws the commanders' names,
+ranks and portraits. DCM 1.0.4 reads that book only for a campaign inside
+its own folder; for GCO, which ships in SEST's folder, it uses a built-in
+book with one generic navy ("navy") and ignores these ids, unless
+CommanderBook.Fallback names DCM's folder. SEST's runtime sets that field
+(integration/beta-feature-parity/runtime/WorldCommanderBook.cs,
+WorldCommanderBook=0 under [Runtime] turns it off). With the real book DCM
+checks every fleet's "navy" and refuses the campaign for an id the book
+lacks, so tools/tests/test_world_commander_book.py pins these ids. A navy
+the book does not have (India, Russia, Iran) is left out; DCM then takes
+the navy of the base's nation, or of the side's first nation with one (usn
+for blue, plan for red).
 
 Career starts are scenario choices too: each puts the player's first ships
 at a named place with a first order of DCM's own kinds (hold, intercept,
 defend), shaped as Dynamic Campaign Mod's own campaigns write them.
 """
 REGIONS_FILE = "sea_regions_world.json"
-LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -79.0, 81.0, -100.0, 258.0
+LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -79.0, 89.0, -100.0, 258.0
 
 # id: (name, [(south, north, west, east), ...]) in continuous longitude.
 REGIONS = {
-    "canadian_arctic": ("Canadian Arctic and Baffin Bay", [(66, 81, -100, -35)]),
+    "canadian_arctic": ("Canadian Arctic and Baffin Bay", [(66, 89, -100, -35)]),
     "north_atlantic_west": ("Western North Atlantic", [(45, 66, -100, -35)]),
     "western_atlantic": ("US East Coast", [(30, 45, -100, -35)]),
     "caribbean_gulf": ("Gulf of Mexico and Caribbean", [(5, 30, -100, -55)]),
     "central_atlantic": ("Central Atlantic", [(5, 30, -55, -35)]),
     "south_atlantic_west": ("South American Waters", [(-79, 5, -100, -35)]),
-    "greenland_sea": ("Greenland Sea and GIUK Gap", [(60, 81, -35, -6)]),
+    "greenland_sea": ("Greenland Sea and GIUK Gap", [(60, 89, -35, -6)]),
     "northeast_atlantic": ("Eastern North Atlantic", [(36, 60, -35, -6)]),
     "eastern_central_atlantic": ("Canaries and West Africa", [(5, 36, -35, -6)]),
     "south_atlantic": ("South Atlantic and Gulf of Guinea", [(-79, 5, -35, 20), (5, 8, -6, 20)]),
-    "norwegian_barents": ("Norwegian, Barents and White Seas", [(66, 81, -6, 60), (63, 66, 32, 45)]),
+    "norwegian_barents": ("Norwegian, Barents and White Seas", [(66, 89, -6, 60), (63, 66, 32, 45)]),
     "north_sea_baltic": ("North Sea and Baltic", [(50, 66, -6, 32)]),
     "channel_biscay": ("Channel and Bay of Biscay", [(43.5, 50, -6, 3)]),
     "mediterranean_west": ("Western Mediterranean", [(30, 43.5, -6, 15), (43.5, 46, 3, 15)]),
@@ -69,8 +78,8 @@ REGIONS = {
     "philippine_sea": ("Philippine Sea", [(0, 23, 121, 145), (23, 33, 131, 145)]),
     "japan_pacific": ("Pacific off Japan", [(33, 45, 142, 160)]),
     "okhotsk": ("Sea of Okhotsk and Kurils", [(52, 66, 135, 170), (45, 52, 142, 170)]),
-    "siberian_arctic": ("Kara, Laptev and East Siberian Seas", [(66, 81, 60, 170)]),
-    "bering": ("Bering, Chukchi and Beaufort Seas", [(52, 81, 170, 200), (66, 81, 200, 258)]),
+    "siberian_arctic": ("Kara, Laptev and East Siberian Seas", [(66, 89, 60, 170)]),
+    "bering": ("Bering, Chukchi and Beaufort Seas", [(52, 89, 170, 200), (66, 89, 200, 258)]),
     "gulf_of_alaska": ("Gulf of Alaska", [(52, 66, 200, 235)]),
     "north_pacific": ("North Pacific", [(33, 52, 170, 235), (33, 45, 160, 170)]),
     "central_pacific": ("Central Pacific and Hawaii", [(0, 33, 145, 235)]),

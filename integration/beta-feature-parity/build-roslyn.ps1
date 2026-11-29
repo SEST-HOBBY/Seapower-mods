@@ -167,6 +167,7 @@ Compile 'WorldOperationsTests.exe' @((J $here 'tests' 'WorldOperationsTests.cs')
 Compile 'WorldBattleFlowTests.exe' @((J $here 'tests' 'WorldBattleFlowTests.cs'))
 Compile 'MissionAwardsTests.exe' @((J $here 'tests' 'MissionAwardsTests.cs'))
 Compile 'WorldStormsTests.exe' @((J $here 'tests' 'WorldStormsTests.cs'))
+Compile 'WorldCommanderBookTests.exe' @((J $here 'tests' 'WorldCommanderBookTests.cs'))
 # The pure local-weather policy is compiled in, so its types are used directly.
 Compile 'LocalWeatherTests.exe' @((J $here 'tests' 'LocalWeatherTests.cs'), (J $here 'runtime' 'LocalWeatherPolicy.cs'), (J $here 'runtime' 'StormMapGeometry.cs'))
 Compile 'SeaIceTests.exe' @((J $here 'tests' 'SeaIceTests.cs'), (J $here 'tests' 'SeaIceGolden.g.cs'), (J $here 'runtime' 'SeaIceModel.cs'), (J $here 'runtime' 'SeaIceRules.cs'), (J $here 'runtime' 'SeaIceWake.cs'), (J $here 'runtime' 'SeaIceData.g.cs'), (J $here 'runtime' 'SeaIceArcticData.g.cs'), (J $here 'runtime' 'SeaIceAntarcticData.g.cs'), (J $here 'runtime' 'SeaIceMapRules.cs'), (J $here 'runtime' 'CampaignIceRules.cs'), (J $here 'runtime' 'StormMapGeometry.cs'))

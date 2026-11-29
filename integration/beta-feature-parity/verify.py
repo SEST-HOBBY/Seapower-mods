@@ -70,6 +70,14 @@ run('world-battle-preparation-and-exit', [a.mono, out / 'WorldBattleFlowTests.ex
 run('runtime-mission-awards', [a.mono, out / 'MissionAwardsTests.exe', flat, runtime, workshop])
 run('world-placed-storms', [a.mono, out / 'WorldStormsTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/sest-weather.json'])
+# DCM's own data comes from mods-source (the capture holds the image only);
+# the campaign is the shipped GCO one, read by DCM's own Load.
+run('world-commander-book', [a.mono, out / 'WorldCommanderBookTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
+    root / 'mods-source/3813157776',
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
+    root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns'])
+# With DCM's real book a fleet navy id it does not list stops a campaign from loading.
+run('campaign-navy-ids-in-commander-book', [sys.executable, '-m', 'unittest', 'discover', '-s', root / 'tools/tests', '-p', 'test_world_commander_book.py'])
 run('local-battle-weather', [a.mono, out / 'LocalWeatherTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather',
     root / 'integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json'])

@@ -5,7 +5,7 @@
   "start": "2028-10-01T00:00:00Z",
   "bounds": {
     "latMin": -79.0,
-    "latMax": 81.0,
+    "latMax": 89.0,
     "lonMin": -100.0,
     "lonMax": 258.0
   },
