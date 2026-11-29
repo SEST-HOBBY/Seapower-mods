@@ -8,7 +8,9 @@
 # launch, turns off
 # one mod's debug logging that can
 # freeze a mission, marks the mods made for an older game version compatible
-# so the Mod Manager stops warning about them at start-up, unbinds Contact
+# so the Mod Manager stops warning about them at start-up (and Coordinated
+# Strike Tool, whose declared range of game versions ends before 0.9.0, on
+# the game version and with the file it was reviewed with), unbinds Contact
 # Log's default F6 and F8 keys if you have that mod (its F6 clashes with
 # Topographic Map's F6, its F8 probe with Coordinated Strike Tool's F8
 # planner), and writes the Mod Manager order: this pack first, then the
@@ -141,9 +143,10 @@ function CompatRead([string]$text) {
     # section (the name is case-sensitive, and the game ignores a repeat of
     # it in the same file); key names in any case, the first of a repeated
     # key wins. At and Len locate the ApproximateVersion value in $text,
-    # Line the start of its line, Eol that line's ending.
+    # Line the start of its line, Eol that line's ending. Hi holds the same
+    # four for the LessThanVersion value ($null when there is none).
     $c = @{ ExactVersion = ''; ApproximateVersion = ''; GreaterThanVersion = ''; GreaterThanEqualToVersion = ''
-            LessThanVersion = ''; LessThanEqualToVersion = ''; ExcludeVersions = ''; At = -1; Len = 0; Line = -1; Eol = '' }
+            LessThanVersion = ''; LessThanEqualToVersion = ''; ExcludeVersions = ''; At = -1; Len = 0; Line = -1; Eol = ''; Hi = $null }
     $keys = 'ExactVersion', 'ApproximateVersion', 'GreaterThanVersion', 'GreaterThanEqualToVersion', 'LessThanVersion', 'LessThanEqualToVersion', 'ExcludeVersions'
     $seen = @{}; $in = $false; $prev = "`r`n"
     foreach ($ln in [regex]::Matches($text, '([^\r\n]*)(\r\n|\n|\r|$)')) {
@@ -166,11 +169,12 @@ function CompatRead([string]$text) {
             if (-not [string]::Equals($key, $n, [StringComparison]::OrdinalIgnoreCase) -or $seen.ContainsKey($n)) { continue }
             $seen[$n] = $true
             $c[$n] = (@($p[1..($p.Count - 1)] | ForEach-Object { $_.Trim() })) -join '='
-            if ($n -eq 'ApproximateVersion') {
+            if ($n -eq 'ApproximateVersion' -or $n -eq 'LessThanVersion') {
                 $s = $raw.IndexOf([char]'=') + 1; $f = CompatCut $raw
                 while ($s -lt $f -and [char]::IsWhiteSpace($raw[$s])) { $s++ }
                 while ($f -gt $s -and [char]::IsWhiteSpace($raw[$f - 1])) { $f-- }
-                $c.At = $ln.Index + $s; $c.Len = $f - $s; $c.Line = $ln.Index; $c.Eol = $eol
+                if ($n -eq 'LessThanVersion') { $c.Hi = @{ At = $ln.Index + $s; Len = $f - $s; Line = $ln.Index; Eol = $eol } }
+                else { $c.At = $ln.Index + $s; $c.Len = $f - $s; $c.Line = $ln.Index; $c.Eol = $eol }
             }
         }
     }
@@ -242,19 +246,72 @@ function CompatReviewed { return @('3732654992') }
 function CompatHasCode([string]$dir) {
     return [bool]@(Get-ChildItem -LiteralPath $dir -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Extension -ieq '.dll' }).Count
 }
+# Reviewed ranges. A mod that declares a range of game versions the installed
+# game is outside of is left alone: a written upper bound may be its author
+# saying it is not for this game. A Workshop id listed here has its
+# LessThanVersion raised instead, to Below (the patch after the reviewed
+# game version, so the next game version lists the mod again by itself),
+# its lower bound kept as written. Only on the game version in Game, only
+# while the author's file declares exactly Low and High and nothing else,
+# and only while the one .dll anywhere in its folder is Dll with that
+# SHA-256: a code mod is reviewed as that file on that game. When any of it
+# stops being so, an earlier mark is taken off again (CompatRangeCode). Add
+# an id only after that .dll has been seen loading and working on that game.
+#   3806686336  Coordinated Strike Tool 1.3.1: declares 0.8.2 <= game < 0.9.0;
+#               seen adapted and loading in the game on 0.9.3 Build 261116
+#               (18 Nov 2026). On Build 261123 only SEST's loader checks
+#               have been run against it, outside the game. Game is a
+#               version, not a build, so the mark is also made there and
+#               on any later 0.9.3 build; it takes off the game's label at
+#               start-up and does not decide what loads.
+function CompatRanges {
+    return @{ '3806686336' = @{ Game = '0.9.3'; Low = '0.8.2'; High = '0.9.0'; Below = '0.9.4'; Dll = 'CoordinatedStrikeTool.dll'
+                                Sha256 = '093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941' } }
+}
+function CompatRangeWhat($c) {
+    # The range keys CompatRead found, as a report names them.
+    return (@('GreaterThanVersion', 'GreaterThanEqualToVersion', 'LessThanVersion', 'LessThanEqualToVersion', 'ExcludeVersions') |
+            Where-Object { $c[$_] } | ForEach-Object { $_ + '=' + $c[$_] }) -join ', '
+}
+function CompatDllIs([string]$dir, [string]$name, [string]$sha256) {
+    # $true when the only .dll anywhere in $dir is $name with that SHA-256.
+    $d = @(Get-ChildItem -LiteralPath $dir -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Extension -ieq '.dll' })
+    if ($d.Count -ne 1 -or $d[0].Name -ine $name) { return $false }
+    $h = [Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($h.ComputeHash([IO.File]::ReadAllBytes($d[0].FullName))) -replace '-', '') -ieq $sha256 }
+    finally { $h.Dispose() }
+}
+function CompatRangeNot($rv, $c, [string]$high, $game, [string]$dir) {
+    # Why the review $rv (an entry of CompatRanges) does not cover what
+    # CompatRead found ($c) with the upper bound $high, on this game and
+    # with the files now in $dir; '' when it does.
+    if ($c.ExactVersion -or $c.ApproximateVersion -or (CompatRangeWhat $c) -cne ('GreaterThanEqualToVersion=' + $rv.Low + ', LessThanVersion=' + $high)) { return 'not the declaration reviewed' }
+    if ((CompatCmp $game (CompatVer $rv.Game)) -ne 0) { return 'reviewed on game version ' + $rv.Game + ' only' }
+    if (-not (CompatDllIs $dir $rv.Dll $rv.Sha256)) { return 'its .dll is not the one reviewed' }
+    return ''
+}
 function CompatPlan([string]$text, $game, [string]$id, [string]$dir) {
     # One mod's _info.ini: @{ C = what CompatRead found; Why = CompatVerdict's
     # answer; Mark = $true when SETUP rewrites its ApproximateVersion (made
     # for an older game version, or a reviewed newer one with no .dll);
+    # Range = the CompatRanges entry when SETUP raises its LessThanVersion
+    # (a reviewed range that excludes the game), otherwise $null;
     # What = the declaration, for a report }.
     $c = CompatRead $text
     $why = CompatVerdict $c $game
-    $p = @{ C = $c; Why = $why; Mark = ($why -eq 'older'); What = $c.ApproximateVersion }
+    $p = @{ C = $c; Why = $why; Mark = ($why -eq 'older'); Range = $null; What = $c.ApproximateVersion }
     if ($why -eq 'exact') { $p.What = 'ExactVersion=' + $c.ExactVersion }
     elseif ($why -eq 'odd') { $p.What = 'ApproximateVersion=' + $c.ApproximateVersion }
     elseif ($why -eq 'range') {
-        $p.What = (@('GreaterThanVersion', 'GreaterThanEqualToVersion', 'LessThanVersion', 'LessThanEqualToVersion', 'ExcludeVersions') |
-                   Where-Object { $c[$_] } | ForEach-Object { $_ + '=' + $c[$_] }) -join ', '
+        $p.What = CompatRangeWhat $c
+        $rv = $null; if ($id) { $rv = (CompatRanges)[$id] }
+        if ($rv) {
+            # Listed: marked only if the review covers it and the game then
+            # accepts the raised bound; if not, the report says why not.
+            $no = CompatRangeNot $rv $c $rv.High $game $dir
+            if (-not $no -and (CompatVerdict (CompatRead (CompatMark $text $c.Hi $rv.Below '')) $game) -ne 'ok') { $no = 'not the declaration reviewed' }
+            if ($no) { $p.What += ', ' + $no } else { $p.Range = $rv }
+        }
     }
     elseif ($why -eq 'newer' -and @(CompatReviewed) -contains $id) {
         if (CompatHasCode $dir) { $p.What += ', now holds a .dll' } else { $p.Mark = $true }
@@ -308,6 +365,26 @@ function CompatCode($p, [byte[]]$kept, [string]$marker, $game, [string]$id, [str
     if ($null -eq $t) { return 'gone' }
     $a = CompatPlan $t $game $id $dir
     if ($a.Mark) { return '' }
+    $p.What = $a.What
+    return 'back'
+}
+function CompatRangeCode($p, [byte[]]$kept, [string]$marker, $game, [string]$id, [string]$dir) {
+    # $p: the CompatPlan of a file marked before (it carries $marker) whose
+    # mod is a reviewed range (CompatRanges). '' when the mark stands: the
+    # file holds the raised bound and the review still covers the game and
+    # the mod's .dll (and the author's kept file, $kept as for CompatBack,
+    # when there is one). 'back': it does not and the author's file is kept,
+    # so that file goes back as it is ($p.What becomes its declaration, with
+    # why it is not marked). 'gone': it does not and there is no author's
+    # file to put back, so the mod is named and left as it is. '' for any
+    # other mod.
+    $rv = $null; if ($id) { $rv = (CompatRanges)[$id] }
+    if (-not $rv) { return '' }
+    $stands = -not (CompatRangeNot $rv $p.C $rv.Below $game $dir)
+    $t = CompatKept $kept $marker
+    if ($null -eq $t) { if ($stands) { return '' }; return 'gone' }
+    $a = CompatPlan $t $game $id $dir
+    if ($stands -and $a.Range) { return '' }
     $p.What = $a.What
     return 'back'
 }
@@ -631,8 +708,16 @@ try {
     # before that now holds a .dll gets its author's kept file back if SETUP
     # would leave that file alone; with no author's file kept it is named and
     # left marked (CompatCode).
-    # An ExactVersion or a range is named and left alone too. Only the mods
-    # the pack lists; Steam puts a mod's own file back when the mod updates.
+    # An ExactVersion or a range is named and left alone too, unless it is
+    # a reviewed range (CompatRanges; Coordinated Strike Tool, which declares
+    # 0.8.2 <= game < 0.9.0): on the game version it was reviewed on, with
+    # the .dll it was reviewed with, its LessThanVersion is raised to the
+    # patch after that game version, its lower bound left as written, with
+    # the same comment and kept file. Marked before and no longer covered by
+    # the review (another game version, another .dll), its author's kept
+    # file goes back; with none kept it is named and left (CompatRangeCode).
+    # Only the mods the pack lists; Steam puts a mod's own file back when the
+    # mod updates.
     # A mod whose file cannot be read, judged, kept or written is one [!!]
     # warning, and the next mod is checked.
     $dynamicListed = $false     # Dynamic Campaign Mod left as not declared for this game version
@@ -649,7 +734,7 @@ try {
         $newVer = $gameV[0] + '.' + $gameV[1] + '.0'
         $keep = KeepDir
         $older = 0; $again = 0; $already = 0; $back = 0; $leftOlder = $false; $reviewed = @(); $newer = @(); $left = @()
-        $codeBack = @(); $codeLeft = @(); $broken = @()
+        $codeBack = @(); $codeLeft = @(); $broken = @(); $ranged = @(); $rangeBack = @(); $rangeLeft = @()
         foreach ($i in $ids) {
             try {
                 $inf = J $content $i '_info.ini'
@@ -670,6 +755,16 @@ try {
                         continue
                     }
                     if ($code -eq 'gone') { $codeLeft += $names[$i]; continue }
+                    # A reviewed range marked before: the mark stands only
+                    # while its review covers this game and the mod's .dll.
+                    $code = CompatRangeCode $plan $kb $CompatMarker $gameV $i (J $content $i)
+                    if ($code -eq 'back') {
+                        [IO.File]::WriteAllBytes($inf, $kb)
+                        Remove-Item -LiteralPath $kp -Force
+                        $rangeBack += ($names[$i] + ' (' + $plan.What + ')')
+                        continue
+                    }
+                    if ($code -eq 'gone') { $rangeLeft += $names[$i]; continue }
                 }
                 if ($plan.Why -eq 'ok') { if ($was) { $already++ }; continue }
                 if ($was -and $plan.Why -eq 'newer') {
@@ -684,6 +779,17 @@ try {
                     }
                 }
                 if ($plan.Mark -and -not (CompatIsUtf8 ([IO.File]::ReadAllBytes($inf)))) { $plan.Mark = $false; $plan.What += ', not UTF-8 text' }
+                if ($plan.Range -and -not (CompatIsUtf8 ([IO.File]::ReadAllBytes($inf)))) { $plan.Range = $null; $plan.What += ', not UTF-8 text' }
+                if ($plan.Range) {
+                    # A reviewed range: the author's file is kept, then only
+                    # its LessThanVersion value is raised, under the comment.
+                    New-Item -ItemType Directory -Force -Path $keep | Out-Null
+                    [IO.File]::WriteAllBytes((J $keep ($i + '._info.ini')), [IO.File]::ReadAllBytes($inf))
+                    $note = $CompatMarker + ' (its author''s LessThanVersion was ' + $plan.C.LessThanVersion + '; reviewed on game version ' + $plan.Range.Game + '); SETUP -RestoreModFiles puts it back'
+                    WriteText $inf (CompatMark $r.Text $plan.C.Hi $plan.Range.Below $note) $r.Bom
+                    $ranged += $names[$i]
+                    continue
+                }
                 if (-not $plan.Mark) {
                     if ($plan.Why -eq 'newer') { $newer += ($names[$i] + ' (' + $plan.What + ')') } else { $left += ($names[$i] + ' (' + $plan.What + ')') }
                     if ($i -eq '3813157776') { $dynamicListed = $true }
@@ -711,7 +817,9 @@ try {
         if ($reviewed.Count) { Say ('  [done] made for a newer game version but reviewed, so marked compatible with ' + $gameVer + ': ' + ($reviewed -join ', ')) 'Green' }
         if ($back) { Say ('  [done] ' + $back + ' mod file(s) SETUP had marked for a later game version than ' + $gameVer + ' put back as their authors shipped them') 'Green' }
         if ($codeBack.Count) { Say ('  [done] reviewed mod(s) whose folder now holds a .dll put back as their authors shipped them: ' + ($codeBack -join ', ')) 'Green' }
-        if (-not $older -and -not $reviewed.Count) {
+        if ($ranged.Count) { Say ('  [done] declared for a range of game versions that ends before ' + $gameVer + ' but reviewed on it, so marked compatible with ' + $gameVer + ': ' + ($ranged -join ', ')) 'Green' }
+        if ($rangeBack.Count) { Say ('  [done] reviewed mod(s) marked before, on a game version or with a .dll their review does not cover now, put back as their authors shipped them: ' + ($rangeBack -join ', ')) 'Green' }
+        if (-not $older -and -not $reviewed.Count -and -not $ranged.Count) {
             # $broken holds the mods whose file could not be read, judged,
             # kept or written: each is a [!!] warning below, and this line
             # does not speak for them.
@@ -723,6 +831,7 @@ try {
         if ($newer.Count) { Say ('         Not marked, made for a newer game version than ' + $gameVer + ' (listed as not compatible until the game catches up): ' + ($newer -join ', ')) }
         if ($left.Count) { Say ('         Not marked, declared in a way SETUP does not change (listed as not compatible): ' + ($left -join ', ')) }
         if ($codeLeft.Count) { Say ('         Left as marked before, reviewed mod(s) whose folder now holds a .dll, with no author''s file kept to put back: ' + ($codeLeft -join ', ')) }
+        if ($rangeLeft.Count) { Say ('         Left as marked before, reviewed mod(s) on a game version or with a .dll their review does not cover now, with no author''s file kept to put back: ' + ($rangeLeft -join ', ')) }
         foreach ($f in $broken) {
             $warnings++
             Say ('  [!!]   Could not check or mark ' + $f) 'Yellow'

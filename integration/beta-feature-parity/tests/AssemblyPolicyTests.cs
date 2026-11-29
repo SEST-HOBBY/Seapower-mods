@@ -108,10 +108,12 @@ static class AssemblyPolicyTests
             Check(inspected > 60 && allowed > 20, "Complete captured managed Workshop set passes metadata preparation without broad exclusion");
             // R14 held the 0.9 Osprey Mechanics for naming Aircraft.UpdateFuelConsumption(float),
             // and its deck code with it. On 261123 its pinned hover-fuel adapter
-            // admits the library, so the deck code is no longer held for it.
+            // admits the library, so the deck code is no longer held for it. The
+            // deck code has its own pinned adapter for its Utils.GetLoadouts lookup.
             Check(messages.Any(x => x == "ADAPTED OspreyMechanics in private cache: hover-fuel=1; original Workshop DLL and asset paths preserved.") &&
+                messages.Any(x => x == "ADAPTED OspreyDeckOps in private cache: loadouts-lookup=1; original Workshop DLL and asset paths preserved.") &&
                 !messages.Any(x => x.StartsWith("SKIPPED before CLR load: OspreyMechanics.dll") || x.StartsWith("SKIPPED before CLR load: OspreyDeckOps.dll")),
-                "Osprey Mechanics loads through its 261123 adapter and its deck code is not held for it");
+                "Osprey Mechanics and its deck code each load through their 261123 adapter and neither is held");
             NativeMemberCheckFixture(native);
             Console.WriteLine("Metadata discovery: " + inspected + " other DLLs inspected, " + allowed + " plugin assemblies admitted; no plugin entrypoints executed.");
             Console.WriteLine("Assembly pre-load/Identify beta geometry checks passed: " + checks + "; no Unity gameplay.");

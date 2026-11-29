@@ -323,7 +323,7 @@ static class KeelModTests
         // PreparerTests pass): what they take from Anchor Chain is in each
         // Anchor Chain a Keel game can bind, and every bridge is in MNO.Compat.
         var cached = Directory.Exists(cacheRoot) ? Directory.GetFiles(cacheRoot, "*.dll", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal).ToList() : new List<string>();
-        Check(cached.Count == 12, "the MNO cache holds the 12 adapted images: 11 Use and the LoadFirst companion (" + cached.Count + ")");
+        Check(cached.Count == 13, "the MNO cache holds the 13 adapted images: 12 Use and the LoadFirst companion (" + cached.Count + ")");
         foreach (string image in cached) {
             string name = Path.GetFileNameWithoutExtension(image);
             foreach (var (label, folder) in anchors) {

@@ -12,6 +12,7 @@ The SEST Integration Pack now appears as Modern Naval Operations. Its world camp
 [*]Updated compatibility with Royal Australian Defence Forces v0.8.1, Italian Navy mod and Euromod - Main Pack. Cross-deck compatibility now reads the ship’s flight-deck list separately from its embarked air group.
 [*]Updated compatibility with the 28 November author updates to U.S. Navy 2027 Capabilities, F-35C Lightning II Alt. Loadouts, Sukhoi Su-27, 1143.5 Kuznetsov and Euromod - Main Pack. U.S. Navy 2027’s rebuilt P-8A loads as its author ships it.
 [*]Follows Anchor Chain 1.3.0 and the 28 November updates to Flight Deck Ops, Euromod - Modern US Navy, Lockheed AC-130, US Naval Aviation and Euromod - Anchorchain Expansion Pack. The Virginia and Los Angeles submarines use Euromod’s renamed combat systems.
+[*]MV-22 Deck Operations works again on 0.9.3: its launch-point wait, ready-up times and Wasp recovery route were switched off by a changed game function. SETUP also clears the “not compatible” label on Coordinated Strike Tool.
 [*]Fixed two radars the game could not read (the DRUA-33 and the S-500’s 96L6), named the Liaoning’s Ka-28 and merged doubled encyclopedia categories.
 [/list]
 R16 code features target Sea Power 0.9.3 Build 261123 public beta. Returning subscribers can refresh the collection and run SETUP from the existing item with the game closed.

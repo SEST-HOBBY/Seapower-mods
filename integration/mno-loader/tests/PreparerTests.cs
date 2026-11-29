@@ -129,10 +129,10 @@ static class PreparerTests
             foreach (string hash in (string[])adapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(adapter)) {
                 adapted.Add(hash); expectedAudit[hash] = Field(adapter, "ExpectedAudit");
             }
-        Check(adapters.Count == 12, "the fork has 12 ImageAdapters (found " + adapters.Count + ")");
+        Check(adapters.Count == 13, "the fork has 13 ImageAdapters (found " + adapters.Count + ")");
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
         adapted.Add(identifyHash); adapted.Add(strikeHash);
-        Check(adapted.Count == 14, "14 adapted hashes (12 ImageAdapters, Identify 9f0ec630, Strike 093b8ad6)");
+        Check(adapted.Count == 15, "15 adapted hashes (13 ImageAdapters, Identify 9f0ec630, Strike 093b8ad6)");
         var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
         var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
         var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
@@ -143,7 +143,7 @@ static class PreparerTests
         var companionHashes = new List<string>();
         foreach (DictionaryEntry e in nested) foreach (object c in (Array)e.Value) companionHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
         var expectedClaims = new HashSet<string>(adapted.Concat(mnoHolds).Concat(pins).Concat(entries).Concat(companionHashes.Where(adapted.Contains)), StringComparer.Ordinal);
-        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 14 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions ("
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions ("
             + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 

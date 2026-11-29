@@ -56,8 +56,10 @@ Four checks; each finding is a FAIL line and the run exits 1:
      and not held in its StartupPolicy.cs. Any of them moving (an author
      update, a new game, a retired adapter, a hold) fails it again until it
      is reviewed; a new exclusion always fails. The Mod Manager
-     still lists a reviewed mod as not compatible at every start-up (its
-     Ignore button stores nothing): only the mod's author can change that;
+     lists a reviewed mod as not compatible at every start-up (its
+     Ignore button stores nothing) until its author changes the declaration
+     or SETUP marks the installed copy, which it does only for a range in its
+     own reviewed list (CompatRanges in sest-setup.ps1);
   4. mods-source/_vanilla/changelog.txt is not from a newer game than the
      snapshot's changelog, which would mean the export landed and the
      snapshot did not. The versions are compared, not the builds: when the
@@ -149,7 +151,8 @@ STARTUP_HOLDS = "integration/beta-anchorchain/source/StartupPolicy.cs"
 DLL_LINE = re.compile(r"^\s{2}(.+?)\s{2,}\d+\s+([0-9a-f]{64}|unreadable)\s")
 
 # Workshop exclusions reviewed by hand (check 3): an author's own declaration that
-# excludes the game, which SETUP leaves alone and SEST does not edit, on a code mod
+# excludes the game, which SEST does not edit in mods-source and SETUP marks on the
+# player's installed copy only when its own reviewed list names it, on a code mod
 # SEST's loader adapts and verifies on that game. Each entry names everything the
 # review looked at; it stops applying when any of it changes. Add one only after the
 # mod has been seen ADAPTED and loading in a BepInEx.log on that game.
@@ -542,7 +545,7 @@ def audit(root, version, reviewed=None):
     if held:
         lines.append(f"INFO: {len(held)} reviewed author exclusion(s), reported and not failed: each mod's own "
                      f"declaration excludes {version}, so the Mod Manager lists it as not compatible at every "
-                     "start-up and only its author can change that; SEST's loader adapts its pinned DLL and the "
+                     "start-up until SETUP marks the installed copy; SEST's loader adapts its pinned DLL and the "
                      "review's game, declaration, _info.ini and DLL hashes all still hold:")
         for wid, name, finding, note in held:
             lines.append(f"  {wid}  {name}: {finding} (reviewed {note})")

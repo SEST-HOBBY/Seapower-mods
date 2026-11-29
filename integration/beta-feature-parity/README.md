@@ -49,6 +49,45 @@ Realistic Countermeasures on, 261123's automatic release launches through
 `LaunchRound`, which no author hook sees; manual orders still go through the
 mod.
 
+**MV-22 Deck Operations 1.1.37** (`OspreyDeckOps.dll` `fcbe4762`, Workshop
+3806466625) now installs its patches on 261123. Its entry point looks up
+five patch targets and gives up when any is missing, which on the PC showed
+as `[MV-22 Deck Operations] Patches disabled:
+System.MissingMethodException: An MV-22 deck operations patch target was not
+found.` Four of the five exist as written. The fifth is
+`Utils.GetLoadouts` asked for by `(IniHandler)`; 261123 has only
+`GetLoadouts(IniHandler ini, bool addDefault = false)`. The adapter
+(`AssemblyAdapters.OspreyDeckOps.cs`, audit `loadouts-lookup=1`) widens that
+one lookup to `(IniHandler, bool)` and changes nothing else: only
+`Mod.TriggerEntryPoint` differs from the author's image, by five added
+instructions and one changed constant. The author's postfix
+`DeckLoadoutsReadyUp(IniHandler __0, Dictionary<string, Loadout> __result)`
+binds the first argument and the result, so it fits unchanged; it writes the
+MV-22 ready-up times into the dictionary `GetLoadouts` returns, which on
+261123 is a new copy for each call and for either `addDefault` value. Every
+other lookup in the image was checked against the 261123 game assembly and
+resolves as written: `ClearRunway.GetTaxiPath` and
+`FlightDeck.FindValidRoutes` (the Wasp recovery route repair),
+`AlignAtElevator.IsFinished` and `stoppingEngines` (engine stop before the
+elevator), and for the deck diagnostics `Spawn._startTime` (a double),
+`FlightDeck.getObjectToLaunch`, `onEnter` and `_flightDeckTask` on the
+eleven deck phases, `FlightDeck.OnUpdate` and `Spawn.onUpdate`.
+`R6_OspreyDeckOps` runs the adapted entry point against the real game
+assembly beside the adapted Osprey Mechanics 1.1.46 (`7761f0a9`,
+`AssemblyAdapters.OspreyMechanics.cs`, audit `hover-fuel=1`): it returns
+without an exception, logs the author's `1.1.37 loaded` line and no
+`disabled` line, and asks Harmony for exactly its 22 patched methods, each
+hook parameter checked against its target. The test records those requests
+instead of installing them, because compiling the game methods outside the
+Unity player fails in `Globals`' constructor; the detours themselves and the
+behaviour on deck are for the PC test. PC check: `LogOutput.log` has
+`ADAPTED OspreyDeckOps in private cache: loadouts-lookup=1; original
+Workshop DLL and asset paths preserved.`, and `Player.log` has
+`[MV-22 Deck Operations] 1.1.37 loaded; shared cached identity lookup; deck
+routing and native armed loadouts preserved.` with no
+`[MV-22 Deck Operations] Patches disabled:` and no `Deck diagnostics
+disabled` or `Engine-stop diagnostics disabled` line.
+
 ## Original R15 reference build
 
 Runtime 1.8.0 / UI 1.6.0 / bootstrap 0.7.0, revision
@@ -1630,6 +1669,10 @@ managed API checks pass, against 63 in R5.
 | AutomaticSAR | automatic search and rescue for ships, submarines and helicopters |
 | OspreyMechanics 1.1.45 and OspreyDeckOps 1.1.36 | the V-22 rig, hover flight, SV-22 dipping sonar and deck operations |
 
+(R16 note: this row is the 261026 record. On 261123 the current images are
+OspreyMechanics 1.1.46 and OspreyDeckOps 1.1.37, each with its own adapter;
+see the MV-22 Deck Operations paragraph in the R16 section at the top.)
+
 Still not restored, by design: MultiStageMissiles 1.7.17 (the beta's flyout is
 Burst-compiled over native buffers; only the author can port it, and until
 then MissileControlMod's staged rounds stage natively and the SS-N-26 hands
@@ -1798,6 +1841,8 @@ PC checks:
 - MV-22B, with OspreyMechanics adapted in R6: right-click an Osprey; the SAR items should be offered and a VTOL SAR run should hover over each raft.
 
 #### OspreyMechanics 1.1.45
+
+R16 note: the text below is the 261026 record for OspreyMechanics 1.1.45 and OspreyDeckOps 1.1.36, kept as written; its audit and log strings do not apply to 261123. On 261123 OspreyMechanics 1.1.46 adapts with audit `hover-fuel=1` and OspreyDeckOps 1.1.37 with audit `loadouts-lookup=1` (its `Utils.GetLoadouts` lookup); see the MV-22 Deck Operations paragraph in the R16 section at the top.
 
 Restores: On beta Build 261026 the MV-22B, JGSDF MV-22B and SV-22 should behave as they did on stable Build 261021:
 - Full V-22 model rig: nacelle tilt, rotors and rotor-blur discs, blade and wing fold, gear and doors, cabin doors and rear ramp.

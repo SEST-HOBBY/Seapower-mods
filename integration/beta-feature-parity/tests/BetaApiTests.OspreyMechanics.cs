@@ -15,7 +15,8 @@ static partial class BetaApiTests
 {
     // Osprey Mechanics 1.1.46 (7761f0a9) on 0.9.3-261123: the hover flight's one
     // distance-based fuel burn becomes the native rate-based burn at the
-    // author's floored hover speed, and Osprey Deck Ops loads beside it.
+    // author's floored hover speed. Osprey Deck Ops beside it has its own
+    // adapter (BetaApiTests.OspreyDeckOps.cs).
     static void R6_OspreyMechanics(R6Context context)
     {
         string folder = Path.Combine(context.Workshop, "3806466625");
@@ -41,18 +42,9 @@ static partial class BetaApiTests
             Check(body.Instructions.Count(i => i.Operand is MethodReference c && c.DeclaringType.FullName == typeof(BetaCompatibilityCalls).FullName) == 1,
                 "The hover flight calls one SEST bridge");
         }
-        // The deck code needs no rewrite: its own operands resolve, and its
-        // library is now vouched for by the adapter, so it loads as written.
-        var messages = new List<string>();
-        byte[] deckBytes = File.ReadAllBytes(deck);
-        string deckHash; using (var sha = System.Security.Cryptography.SHA256.Create()) deckHash = BitConverter.ToString(sha.ComputeHash(deckBytes)).Replace("-", "").ToLowerInvariant();
-        Check(deckHash == "fcbe476223a1cc394911f0bd82451da810949f9791b73b2a3f0902641e3e406e", "Osprey Deck Ops fixture is the inspected author image");
-        Check(BetaAssemblyPolicy.Prepare(deck, context.Native, context.Cache, messages.Add) == deck && messages.Count == 0,
-            "Osprey Deck Ops loads unadapted beside its adapted library: " + string.Join(" | ", messages));
-        using (var deckModule = ModuleDefinition.ReadModule(deck, new ReaderParameters { AssemblyResolver = context.Resolver })) {
-            Check(deckModule.AssemblyReferences.Any(r => r.Name == "OspreyMechanics"), "Osprey Deck Ops references Osprey Mechanics by name");
-            Check(InteropMissingOperands(deckModule) == 0, "Every Osprey Deck Ops native operand resolves on 261123");
-        }
+        // The deck code beside it has its own adapter and checks
+        // (R6_OspreyDeckOps), which run first and load this same image.
+        Check(BetaAssemblyPolicy.AdapterNames().Contains("OspreyDeckOps") && File.Exists(deck), "Osprey Deck Ops beside it is adapted by its own adapter");
         var assembly = Assembly.LoadFile(prepared);
         Check(BetaAssemblyPolicy.OriginalLocation(assembly) == source, "Osprey Mechanics original asset provenance retained");
         Check(assembly.GetTypes().Length > 20, "Adapted Osprey Mechanics completes CLR type discovery on 261123");
