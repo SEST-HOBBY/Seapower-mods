@@ -145,7 +145,13 @@ Costs tab, has not run in the game yet.
 shipped an Anchor Chain (`071df2d9…`) that hands over to a second loader,
 `AnchorChain.Runtime.dll` 0.5.5 (R.A.T.S. Keel); its author rolled it back the
 same day, so the pin is the original 1.2.0 again. Neither file would have run
-on 0.9.2, and SEST's loader admits neither as a plugin. Anchor Chain's preloader, Identify,
+on 0.9.2, and SEST's loader admits neither as a plugin. On 28 November the author
+shipped Anchor Chain 1.3.0 (`c92dd936…`), and the pin follows it. Its public
+members are the same as 1.2.0's; the one change is a private `KeelBridge` class
+that offers, on the main menu, to switch the installation to R.A.T.S. Keel.
+SEST's loader never loads the upstream image, so the offer does not appear
+through SEST; a player who accepts it elsewhere hands the mod list to Keel,
+which stops SEST's loader. Anchor Chain's preloader, Identify,
 Contact Log, Squad Panel, Combat Costs, Harmony, BepInEx and Cecil are
 unchanged. SEST's Anchor Chain fork exports every public member of Anchor
 Chain 1.2.0, so plugins built against 1.2.0 bind to it. The enable flag is

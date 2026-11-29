@@ -1258,7 +1258,7 @@
       "faction": "usa",
       "type": "fixed-wing",
       "status": "active",
-      "notes": "AC-130 gunship family."
+      "notes": "AC-130 gunship family. 29 Nov 2026: now ships code, AirborneSideGuns.dll (assembly HelicopterDoorGunner, Anchor Chain plugin helicopter-door-gunner 1.2.0, sha256 f07a5833), so its gunner station needs Anchor Chain; SEST loads the author's file in place and ships none of it. On 0.9.3 build 261123 its manual gun-arc change reports not installed (0 sites found); everything else patches. The plugin writes HelicopterDoorGunnerReport.txt into its own folder when it runs. Open upstream: the AC-130H and AC-130A (1983) 40 mm magazines now name ods_ac130_40mm, which no exported file defines; check in game before relying on those two airframes."
     },
     {
       "id": "flanker-family",

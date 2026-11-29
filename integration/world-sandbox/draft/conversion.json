@@ -8321,7 +8321,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 260,
-    "aircraft": 177
+    "aircraft": 178
    },
    "blue Australia": {
     "ships": 48,
@@ -8687,7 +8687,7 @@
   "usn_p8_2027": "Role MPA",
   "usn_ssbn_ohio": "Displacement 18750 t",
   "usn_ssgn_ohio_2027": "Displacement 18750 t",
-  "usn_ssn_los_angeles_flt3_2026": "Displacement 6920 t",
+  "usn_ssn_los_angeles_flt3_2026": "Displacement 7150 t",
   "usn_ssn_seawolf_2027": "Displacement 9100 t",
   "usn_ssn_seawolf_carter": "Displacement 13000 t",
   "usn_ssn_virginia_block3": "Displacement 7900 t",
@@ -9235,6 +9235,7 @@
   "usmc_av_8b": "Role Bomber",
   "usmc_av_8b_plus": "Role Bomber",
   "usmc_ch-46e": "Role Transport",
+  "usmc_ch-53e": "Role ASW",
   "usmc_ch53_standalone": "Role ASW",
   "usmc_f-35b": "Role Fighter",
   "usmc_f-35b_blk4": "Role Fighter",
@@ -9316,7 +9317,7 @@
   "usn_rf-8a": "Role Recon",
   "usn_rf-8g": "Role Recon",
   "usn_rq7705": "Role Recon",
-  "usn_s-2e": "Role AEW",
+  "usn_s-2e": "Role MPA",
   "usn_s-3a": "Role MPA",
   "usn_s-3b": "Role MPA",
   "usn_sh-2f": "Role ASW",
@@ -10173,8 +10174,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1674,
-  "values": 1674,
+  "catalogue": 1675,
+  "values": 1675,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

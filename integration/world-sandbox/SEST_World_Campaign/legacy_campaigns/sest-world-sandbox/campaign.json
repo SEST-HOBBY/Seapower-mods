@@ -7109,7 +7109,7 @@
     "usn_p8_2027": 89,
     "usn_ssbn_ohio": 382,
     "usn_ssgn_ohio_2027": 382,
-    "usn_ssn_los_angeles_flt3_2026": 195,
+    "usn_ssn_los_angeles_flt3_2026": 199,
     "usn_ssn_seawolf_2027": 234,
     "usn_ssn_seawolf_carter": 298,
     "usn_ssn_virginia_block3": 213,
@@ -7657,6 +7657,7 @@
     "usmc_av_8b": 78,
     "usmc_av_8b_plus": 78,
     "usmc_ch-46e": 23,
+    "usmc_ch-53e": 39,
     "usmc_ch53_standalone": 39,
     "usmc_f-35b": 46,
     "usmc_f-35b_blk4": 46,
@@ -7738,7 +7739,7 @@
     "usn_rf-8a": 28,
     "usn_rf-8g": 28,
     "usn_rq7705": 28,
-    "usn_s-2e": 242,
+    "usn_s-2e": 89,
     "usn_s-3a": 89,
     "usn_s-3b": 89,
     "usn_sh-2f": 39,
@@ -10628,6 +10629,13 @@
       "aircraft": true
     },
     {
+      "unit": "usmc_ch-53e",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usmc_ch53_standalone",
       "side": "blue",
       "nation": "US",
@@ -11195,6 +11203,13 @@
       "aircraft": true
     },
     {
+      "unit": "usn_s-2e",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usn_s-3a",
       "side": "blue",
       "nation": "US",
@@ -11385,13 +11400,6 @@
     },
     {
       "unit": "usn_e_2c_group2_plus",
-      "side": "blue",
-      "nation": "US",
-      "tier": 1,
-      "aircraft": true
-    },
-    {
-      "unit": "usn_s-2e",
       "side": "blue",
       "nation": "US",
       "tier": 1,

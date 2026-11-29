@@ -62,6 +62,11 @@ param(
     [long]$MaxFileBytes = 2MB
 )
 
+# Files a mod's own code writes into its Workshop folder when it runs. They are
+# not the author's configuration, so they are neither exported nor fingerprinted.
+# Must match RUNTIME_FILES in tools/fingerprint_mods.py.
+$RuntimeFiles = @('helicopterdoorgunnerreport.txt')
+
 $ErrorActionPreference = "Stop"
 
 # $PSScriptRoot can be empty inside param() defaults on Windows PowerShell,
@@ -147,6 +152,7 @@ if ($CheckUpdates) {
         $parts = New-Object System.Collections.Generic.List[string]
         foreach ($f in Get-ChildItem -LiteralPath $dir -Recurse -File -Force -ErrorAction SilentlyContinue) {
             if ($TextExtensions -notcontains $f.Extension.ToLower()) { continue }
+            if ($RuntimeFiles -contains $f.Name.ToLower()) { continue }
             if ($f.Length -gt $MaxFileBytes) { continue }
             $rel = $f.FullName.Substring($dir.Length).TrimStart('\', '/').Replace('\', '/').ToLower()
             # The author's bytes: a _info.ini mark-mods-compatible.ps1 rewrote
@@ -231,7 +237,7 @@ if ($skipped) { Write-Host "Skipping $skipped SEST-published item(s) - this proj
 Write-Host "Exporting text configs from $($modDirs.Count) workshop items..."
 foreach ($mod in $modDirs) {
     $files = @(Get-ChildItem -LiteralPath $mod.FullName -Recurse -File -Force |
-        Where-Object { $TextExtensions -contains $_.Extension.ToLower() -and $_.Length -le $MaxFileBytes })
+        Where-Object { $TextExtensions -contains $_.Extension.ToLower() -and $RuntimeFiles -notcontains $_.Name.ToLower() -and $_.Length -le $MaxFileBytes })
     $copied = 0; $bytes = 0
     $kept = @{}
     foreach ($f in $files) {
