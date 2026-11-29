@@ -1,0 +1,5 @@
+[assembly: System.Reflection.AssemblyTitle("MNO Compat")]
+[assembly: System.Reflection.AssemblyDescription("Bridge methods for images adapted by MNO Loader, and Paths.OriginalLocation")]
+[assembly: System.Reflection.AssemblyCopyright("MIT. Copyright (c) 2026 SocRefleX27 / SEST-DEV; includes MIT code Copyright (c) 2025 SeaPower-Modders")]
+[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]

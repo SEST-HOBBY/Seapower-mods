@@ -1,0 +1,551 @@
+// MNO Loader preparer tests. This program plays R.A.T.S. Keel's part through
+// reflection only: it reads MNO.Preparer.dll's metadata as data, creates the
+// type named by Keel.Preparer, calls BeginPass and then Prepare for every DLL
+// in the captured Workshop set, and applies Keel's rules to each answer. It
+// compares the answers with the R16 fork (integration/beta-anchorchain),
+// whose AnchorChain.dll it also loads by reflection.
+//
+//   mono PreparerTests.exe <MNO build folder> <fork AnchorChain.dll> <references folder> <scratch folder> [probe folder]
+//
+// The probe folder holds one folder per probe DLL (run-tests.sh builds them
+// from tests/probes): entry shapes that no captured image has.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using Mono.Cecil;
+
+static class PreparerTests
+{
+    const string Build = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
+    const string AirborneSideGuns = "f07a5833";
+    static int checks, failures;
+
+    static void Check(bool ok, string what)
+    {
+        checks++;
+        if (!ok) { failures++; Console.WriteLine("FAIL " + what); }
+    }
+
+    static string Sha(string path)
+    {
+        using var stream = File.OpenRead(path);
+        using var sha = SHA256.Create();
+        return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+    }
+
+    sealed class Claim { public string Native, Fallback; }
+
+    sealed class Row
+    {
+        public string Dll, Sha, Decision, Path, Audit, Reason;
+        public string[] LoadFirst = new string[0], Warn = new string[0];
+        public bool Called;
+        public override string ToString() => Decision + (Path != null ? " " + Path : "") + (Audit != null ? " [" + Audit + "]" : "")
+            + (LoadFirst.Length > 0 ? " first:" + String.Join(",", LoadFirst.Select(System.IO.Path.GetFileName)) : "")
+            + (Reason != null ? " (" + Reason + ")" : "");
+    }
+
+    static string managed, core, workshop, modFolder;
+
+    static int Main(string[] args)
+    {
+        string build = Path.GetFullPath(args[0]), forkDll = Path.GetFullPath(args[1]), refs = Path.GetFullPath(args[2]);
+        string scratch = Path.GetFullPath(args[3]);
+        managed = Path.Combine(refs, "managed"); core = Path.Combine(refs, "bepinex", "core");
+        workshop = Path.Combine(refs, "workshop", "library-1");
+        string native = Path.Combine(managed, "Seapower-Scripts.dll");
+        if (Directory.Exists(scratch)) Directory.Delete(scratch, true);
+        modFolder = Path.Combine(scratch, "mods", "MNO Loader");
+        Directory.CreateDirectory(modFolder);
+        foreach (string name in new[] { "MNO.Preparer.dll", "MNO.Compat.dll" }) File.Copy(Path.Combine(build, name), Path.Combine(modFolder, name));
+        AppDomain.CurrentDomain.AssemblyResolve += (s, e) => {
+            string simple = new AssemblyName(e.Name).Name;
+            foreach (string folder in new[] { modFolder, core, Path.Combine(refs, "bepinex", "plugins") }) {
+                string path = Path.Combine(folder, simple + ".dll");
+                if (File.Exists(path)) return Assembly.LoadFrom(path);
+            }
+            return null;
+        };
+        var workshopBefore = Directory.GetFiles(workshop, "*.dll", SearchOption.AllDirectories).ToDictionary(p => p, Sha);
+        string nativeSha = Sha(native);
+        Check(nativeSha == Build, "the captured game is 0.9.3-261123 (ea653e49)");
+
+        // 1. The declaration, read as data the way Keel's scanner reads it.
+        string preparerPath = Path.Combine(modFolder, "MNO.Preparer.dll");
+        var metadata = new List<KeyValuePair<string, string>>();
+        using (var image = ModuleDefinition.ReadModule(preparerPath))
+            foreach (var attribute in image.Assembly.CustomAttributes.Where(a => a.AttributeType.FullName == "System.Reflection.AssemblyMetadataAttribute"))
+                metadata.Add(new KeyValuePair<string, string>((string)attribute.ConstructorArguments[0].Value, (string)attribute.ConstructorArguments[1].Value));
+        string Single(string key) { var v = metadata.Where(m => m.Key == key).Select(m => m.Value).ToList(); Check(v.Count == 1, key + " appears once"); return v.FirstOrDefault(); }
+        string typeName = Single("Keel.Preparer");
+        Check(typeName == "MNO.Loader.Preparer", "Keel.Preparer names MNO.Loader.Preparer");
+        Check(Single("Keel.PreparerId") == "io.github.sest-hobby.mno-loader", "Keel.PreparerId is io.github.sest-hobby.mno-loader");
+        Check(Single("Keel.PreparerFailClosed") == "true", "Keel.PreparerFailClosed is true");
+        var shape = new Regex("^([0-9a-f]{64})\\|native=([0-9a-f]{64})\\|fallback=(hold|original)$");
+        var claims = new Dictionary<string, Claim>(StringComparer.Ordinal);
+        var claimLines = metadata.Where(m => m.Key == "Keel.Claim").Select(m => m.Value).ToList();
+        foreach (string line in claimLines) {
+            var match = shape.Match(line);
+            Check(match.Success, "claim is well formed with a full native hash: " + line);
+            if (!match.Success) continue;
+            Check(!claims.ContainsKey(match.Groups[1].Value), "one claim line per hash: " + match.Groups[1].Value);
+            claims[match.Groups[1].Value] = new Claim { Native = match.Groups[2].Value, Fallback = match.Groups[3].Value };
+        }
+        Check(claims.Values.All(c => c.Native == Build && c.Fallback == "hold"), "every claim is native=ea653e49 in full, fallback=hold");
+
+        // 2. The preparer type, by reflection only.
+        var assembly = Assembly.LoadFrom(preparerPath);
+        var type = assembly.GetType(typeName, true);
+        var dictionary = typeof(IReadOnlyDictionary<string, object>);
+        var begin = type.GetMethod("BeginPass", BindingFlags.Public | BindingFlags.Instance, null, new[] { dictionary }, null);
+        var prepare = type.GetMethod("Prepare", BindingFlags.Public | BindingFlags.Instance, null, new[] { dictionary }, null);
+        Check(type.IsPublic && type.GetConstructor(Type.EmptyTypes) != null, "the preparer type is public with a parameterless constructor");
+        Check(begin != null && begin.ReturnType == typeof(void), "void BeginPass(IReadOnlyDictionary<string, object>)");
+        Check(prepare != null && prepare.ReturnType == dictionary, "IReadOnlyDictionary<string, object> Prepare(IReadOnlyDictionary<string, object>)");
+        var reflected = assembly.GetCustomAttributesData().Where(a => a.AttributeType == typeof(AssemblyMetadataAttribute))
+            .Select(a => (string)a.ConstructorArguments[0].Value + "=" + (string)a.ConstructorArguments[1].Value).OrderBy(x => x, StringComparer.Ordinal);
+        Check(reflected.SequenceEqual(metadata.Select(m => m.Key + "=" + m.Value).OrderBy(x => x, StringComparer.Ordinal)), "reflection and Cecil read the same metadata");
+        var generated = (string[])type.GetMethod("ClaimLines").Invoke(null, null);
+        Check(generated.OrderBy(x => x, StringComparer.Ordinal).SequenceEqual(claimLines.OrderBy(x => x, StringComparer.Ordinal)),
+            "the Keel.Claim metadata equals the claim table the preparer computes from its own tables");
+
+        // 3. The claims against the R16 fork's own tables.
+        var fork = Assembly.LoadFrom(forkDll);
+        var policy = fork.GetType("AnchorChain.BetaAssemblyPolicy", true);
+        const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+        var adapters = ((IEnumerable)policy.GetProperty("Adapters", any).GetValue(null)).Cast<object>().ToList();
+        Type adapterType = adapters[0].GetType();
+        string Field(object o, string name) => (string)adapterType.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(o);
+        var expectedAudit = new Dictionary<string, string>(StringComparer.Ordinal);
+        var adapted = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var adapter in adapters)
+            foreach (string hash in (string[])adapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(adapter)) {
+                adapted.Add(hash); expectedAudit[hash] = Field(adapter, "ExpectedAudit");
+            }
+        Check(adapters.Count == 12, "the fork has 12 ImageAdapters (found " + adapters.Count + ")");
+        string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
+        adapted.Add(identifyHash); adapted.Add(strikeHash);
+        Check(adapted.Count == 14, "14 adapted hashes (12 ImageAdapters, Identify 9f0ec630, Strike 093b8ad6)");
+        var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
+        var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
+        var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
+        Check(holds.Count == 11 && mnoHolds.Count == 8, "8 startup holds once the 3 Keel holds are dropped");
+        var pins = ((IDictionary)policy.GetField("WorkshopBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
+        var nested = (IDictionary)policy.GetField("NestedLoaderCompanions", any).GetValue(null);
+        var entries = nested.Keys.Cast<string>().ToList();
+        var companionHashes = new List<string>();
+        foreach (DictionaryEntry e in nested) foreach (object c in (Array)e.Value) companionHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
+        var expectedClaims = new HashSet<string>(adapted.Concat(mnoHolds).Concat(pins).Concat(entries).Concat(companionHashes.Where(adapted.Contains)), StringComparer.Ordinal);
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 14 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions ("
+            + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
+        Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
+
+        // 4. The captured set in a stable order (folder, then path) and the fork's answers for it.
+        var dlls = Directory.GetDirectories(workshop).OrderBy(d => Path.GetFileName(d), StringComparer.Ordinal)
+            .SelectMany(d => Directory.GetFiles(d, "*.dll", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal)).ToArray();
+        var shaOf = dlls.ToDictionary(p => p, Sha);
+        var loadedNames = new[] { "BepInEx", "0Harmony", "Mono.Cecil", "MonoMod.Utils", "MonoMod.RuntimeDetour", "Seapower-Scripts", "UnityEngine.CoreModule", "SeaPowerKeel", "AnchorChain" };
+        var forkRows = ForkPass(policy, dlls, native, Path.Combine(scratch, "fork-cache"), loadedNames, out var forkAudits, out var forkCompanions);
+
+        // 5. Pass 1, as Keel.
+        string cacheRoot = Path.Combine(scratch, "BepInEx", "cache", "Keel-prepared", "io.github.sest-hobby.mno-loader");
+        var preparer = Activator.CreateInstance(type);
+        Check(Throws(() => prepare.Invoke(preparer, new object[] { Input(dlls[0], shaOf[dlls[0]], claims, nativeSha) }), typeof(InvalidOperationException)),
+            "Prepare before BeginPass throws");
+        var time = System.Diagnostics.Stopwatch.StartNew();
+        var rows = KeelPass(preparer, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
+        Console.WriteLine("pass 1: " + rows.Count + " DLLs in " + time.ElapsedMilliseconds + " ms; " + Count(rows));
+        Check((int)type.GetProperty("CacheWrites").GetValue(preparer) > 0, "pass 1 wrote cache images");
+
+        // 5a. Every DLL starts, or not, as under the fork.
+        foreach (string dll in dlls) {
+            var row = rows[dll];
+            string mine = MnoClass(row, dll), theirs = forkRows[dll];
+            Check(mine == theirs, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
+        }
+        // 5b. Claimed hashes in the captured set.
+        foreach (string dll in dlls) {
+            string hash = shaOf[dll];
+            if (!claims.ContainsKey(hash)) continue;
+            var row = rows[dll];
+            if (mnoHolds.Contains(hash)) Check(row.Decision == "KeepOut", "hold " + Rel(dll) + " is KeepOut: " + row);
+            else if (companionHashes.Contains(hash)) Check(row.Decision == "KeepOut" && row.Reason.Contains("started by UAVWorkshopEntry.dll"),
+                "adapted companion " + Rel(dll) + " is kept out as its own plugin entry (its entry loads it): " + row);
+            else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
+            else if (entries.Contains(hash)) Check(row.Decision == "Unchanged" && row.LoadFirst.Length == 1, "entry " + Rel(dll) + " is Unchanged with one LoadFirst: " + row);
+            else Check(row.Decision == "Unchanged", "pin " + Rel(dll) + " is Unchanged: " + row);
+        }
+        var present = new HashSet<string>(shaOf.Values);
+        Console.WriteLine("claimed but not in the captured set: " + String.Join(", ", claims.Keys.Where(h => !present.Contains(h)).Select(h => h.Substring(0, 8))));
+        // 5c. Adapted images: audits, re-checks, references.
+        var inspect = policy.GetMethod("InvalidNativeFields", any);
+        var members = policy.GetMethod("UnresolvedNativeMembers", any);
+        using var game = ModuleDefinition.ReadModule(native);
+        var anchorTypes = AllTypes(Path.Combine(workshop, "3380210757", "AnchorChain.dll"));
+        Check(Sha(Path.Combine(workshop, "3380210757", "AnchorChain.dll")) == "c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4", "the captured Anchor Chain is 1.3.0 c92dd936");
+        var images = new List<(string Image, string Source, string Audit)>();
+        foreach (var row in rows.Values.Where(r => r.Decision == "Use")) images.Add((row.Path, row.Dll, row.Audit));
+        foreach (var row in rows.Values) foreach (string first in row.LoadFirst) {
+            string hash = RelativeHash(cacheRoot, first);
+            string source = dlls.First(d => shaOf[d] == hash && Path.GetDirectoryName(d) == Path.GetDirectoryName(row.Dll));
+            images.Add((first, source, Record(cacheRoot, hash)["audit"]));
+        }
+        Check(images.Count == forkAudits.Count, images.Count + " adapted images, as the fork adapted " + forkAudits.Count);
+        foreach (var (image, source, audit) in images) {
+            string hash = shaOf[source];
+            using var imageResolver = new DefaultAssemblyResolver();
+            foreach (string folder in new[] { Path.GetDirectoryName(source), managed, core, modFolder }) imageResolver.AddSearchDirectory(folder);
+            using var module = ModuleDefinition.ReadModule(image, new ReaderParameters { AssemblyResolver = imageResolver });
+            using var original = ModuleDefinition.ReadModule(source, new ReaderParameters { AssemblyResolver = imageResolver });
+            string name = module.Assembly.Name.Name;
+            if (expectedAudit.TryGetValue(hash, out string expected)) Check(audit == expected, name + " audit equals the fork's ExpectedAudit: " + audit + " / " + expected);
+            Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
+            var layout = (List<string>)inspect.Invoke(null, new object[] { module, game });
+            Check(layout.Count == 0, name + " passes the native-field re-check (" + String.Join("; ", layout) + ")");
+            var missing = (List<string>)members.Invoke(null, new object[] { module, game });
+            Check(missing.Count == 0, name + " passes the missing-member re-check (" + String.Join("; ", missing.Take(3)) + ")");
+            Check(name == original.Assembly.Name.Name && module.Assembly.Name.Version == original.Assembly.Name.Version, name + " keeps its assembly name and version");
+            Check(Plugins(module).SequenceEqual(Plugins(original)), name + " keeps its plugin set");
+            var allowed = new HashSet<string>(original.AssemblyReferences.Select(r => r.Name)
+                .Concat(Directory.GetFiles(managed, "*.dll").Concat(Directory.GetFiles(core, "*.dll")).Select(Path.GetFileNameWithoutExtension)).Append("MNO.Compat"));
+            var refNames = module.AssemblyReferences.Select(r => r.Name).ToList();
+            Check(refNames.All(allowed.Contains), name + " references only the original's, the game's, BepInEx core's and MNO.Compat (" + String.Join(", ", refNames) + ")");
+            if (refNames.Distinct().Count() != refNames.Count)
+                Console.WriteLine("note: " + name + " references " + String.Join(", ", module.AssemblyReferences.GroupBy(r => r.Name).Where(g => g.Count() > 1).SelectMany(g => g).Select(r => r.FullName)));
+            Check(!refNames.Contains("MNO.Preparer"), name + " does not reference the preparer");
+            var originalAnchor = new HashSet<string>(original.GetTypeReferences().Where(t => Scope(t) == "AnchorChain").Select(t => t.FullName));
+            var anchor = module.GetTypeReferences().Where(t => Scope(t) == "AnchorChain").Select(t => t.FullName).ToList();
+            Check(anchor.All(originalAnchor.Contains), name + " names no Anchor Chain type the original does not");
+            Check(anchor.All(anchorTypes.Contains), name + " names only Anchor Chain types that Anchor Chain 1.3.0 has (" + String.Join(", ", anchor.Where(t => !anchorTypes.Contains(t))) + ")");
+            int bridges = 0;
+            using (var resolver = new DefaultAssemblyResolver()) {
+                resolver.AddSearchDirectory(modFolder); resolver.AddSearchDirectory(managed); resolver.AddSearchDirectory(core);
+                using var check = ModuleDefinition.ReadModule(image, new ReaderParameters { AssemblyResolver = resolver });
+                foreach (var member in check.GetMemberReferences().Where(m => Scope(m) == "MNO.Compat")) {
+                    bridges++;
+                    IMemberDefinition resolved = null;
+                    try { resolved = member.Resolve(); } catch (Exception) { }
+                    Check(resolved != null, name + " bridge " + member.FullName + " resolves in MNO.Compat");
+                }
+            }
+            if (audit.Contains("locations=")) Check(refNames.Contains("MNO.Compat"), name + " reads its location through MNO.Compat");
+            Check(refNames.Contains("MNO.Compat") == (bridges > 0), name + " references MNO.Compat only when it calls it (" + bridges + " calls)");
+        }
+        // 5d. The entry's LoadFirst names the fork's adapted companions.
+        foreach (var pair in forkCompanions) {
+            var mine = rows[pair.Key].LoadFirst.Select(Path.GetFileName).ToList();
+            var theirs = pair.Value.Where(p => !p.StartsWith(workshop, StringComparison.Ordinal)).Select(Path.GetFileName).ToList();
+            Check(mine.SequenceEqual(theirs), Rel(pair.Key) + " LoadFirst " + String.Join(",", mine) + " is the fork's adapted companions " + String.Join(",", theirs));
+        }
+        // 5e. Named cases.
+        var side = rows.Values.Single(r => r.Sha.StartsWith(AirborneSideGuns, StringComparison.Ordinal));
+        Check(side.Decision == "Unchanged" && side.Warn.Length == 0, "AirborneSideGuns (HelicopterDoorGunner, f07a5833) is Unchanged after its checks: " + side);
+        var stub = rows.Values.Single(r => Path.GetFileName(r.Dll) == "SeaPowerKeel.Stub.dll");
+        Check(stub.Decision == "Unchanged", "Keel's own files are left to Keel: " + stub);
+        // Keel's scanner never offers AnchorChain.dll to a preparer; asked
+        // directly, MNO leaves it to Keel and does not check its hash (only the
+        // SETUP hash lock pins c92dd936).
+        var anchorRow = rows.Values.Single(r => r.Dll.EndsWith("3380210757" + Path.DirectorySeparatorChar + "AnchorChain.dll", StringComparison.Ordinal));
+        Check(anchorRow.Decision == "Unchanged" && anchorRow.Warn.Length == 0, "Workshop Anchor Chain 1.3.0, asked directly, is left to Keel: " + anchorRow);
+        var contact = rows.Values.Single(r => Path.GetFileName(r.Dll) == "ContactLog.dll");
+        Check(contact.Decision == "Unchanged", "an Anchor Chain plugin is not affected by the BepInEx allow-list: " + contact);
+        var mixed = rows.Values.Single(r => Path.GetFileName(r.Dll) == "J16Systems.dll");
+        Check(mixed.Decision == "Unchanged", "an Anchor Chain plugin with a BepInEx backup entry is not affected by the allow-list: " + mixed);
+        var sensor = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SensorView.dll").ToList();
+        Check(sensor.Count == 2 && sensor[0].Decision == "Unchanged" && sensor[1].Decision == "KeepOut" && sensor[1].Reason.Contains("byte-identical"),
+            "the second Sensor View copy is kept out as byte-identical: " + String.Join(" | ", sensor));
+        var rigging = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SeaPowerRigging.dll").ToList();
+        Check(rigging.Count == 4 && rigging[0].Decision == "Unchanged" && rigging.Skip(1).All(r => r.Decision == "KeepOut"),
+            "one SeaPowerRigging loads, the 3 later copies are kept out");
+        var guidance = rows.Values.Single(r => Path.GetFileName(r.Dll) == "ExtendedGuidance.dll");
+        Check(guidance.Decision == "Skip", "ExtendedGuidance is Skip (SEST profile): " + guidance);
+        var loadout = rows.Values.Single(r => Path.GetFileName(r.Dll) == "LoadoutManager0_8_7.dll");
+        Check(loadout.Decision == "KeepOut" && loadout.Reason.Contains("game member"), "an unclaimed DLL naming a missing game member is kept out: " + loadout);
+        var companions = rows.Values.Where(r => Path.GetDirectoryName(r.Dll).EndsWith("3836566168", StringComparison.Ordinal) && Path.GetFileName(r.Dll) != "UAVWorkshopEntry.dll").ToList();
+        Check(companions.Count == 5 && companions.All(r => r.Decision == "KeepOut" && r.Reason.StartsWith("started by UAVWorkshopEntry.dll", StringComparison.Ordinal)),
+            "the five UAV companions carry [BepInPlugin] and are kept out as entries (UAVWorkshopEntry starts them)");
+
+        // 6. Pass 2, a new session on the same cache: every image is reused.
+        var stamps = images.ToDictionary(i => i.Image, i => (File.GetLastWriteTimeUtc(i.Image), Sha(i.Image)));
+        var second = Activator.CreateInstance(type);
+        time.Restart();
+        var rows2 = KeelPass(second, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
+        Console.WriteLine("pass 2: " + time.ElapsedMilliseconds + " ms; " + Count(rows2));
+        Check((int)type.GetProperty("CacheWrites").GetValue(second) == 0, "pass 2 writes nothing");
+        Check((int)type.GetProperty("CacheReuses").GetValue(second) == images.Count, "pass 2 reuses all " + images.Count + " cached images (" + type.GetProperty("CacheReuses").GetValue(second) + ")");
+        Check(stamps.All(s => File.GetLastWriteTimeUtc(s.Key) == s.Value.Item1 && Sha(s.Key) == s.Value.Item2), "cached images are untouched by pass 2");
+        Check(dlls.All(d => rows2[d].ToString() == rows[d].ToString()), "pass 2 gives the same decisions, paths and audits");
+
+        // 7. A changed cache image is written again.
+        var topo = rows.Values.Single(r => r.Decision == "Use" && Path.GetFileName(r.Dll) == "SeaPowerTopo.dll");
+        Check(Path.GetFileName(Path.GetDirectoryName(topo.Path)) == "3826122523", "Topographic Map's cache image keeps its Workshop folder name");
+        File.AppendAllText(topo.Path, "x");
+        var third = Activator.CreateInstance(type);
+        var rows3 = KeelPass(third, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
+        Check((int)type.GetProperty("CacheWrites").GetValue(third) == 1, "a tampered cache image is the only one written again");
+        Check(rows3[topo.Dll].Decision == "Use" && Sha(topo.Path) == stamps[topo.Path].Item2, "the rewritten Topographic Map image is byte-identical to the first");
+
+        // 8. A wrong NativeModuleSha256: Keel applies each claim's fallback and never calls Prepare for it.
+        var wrong = Activator.CreateInstance(type);
+        string other = new string('0', 64);
+        var rowsWrong = KeelPass(wrong, begin, prepare, Path.Combine(scratch, "cache-other-build"), other, dlls, shaOf, loadedNames, claims);
+        Check(rowsWrong.Values.All(r => r.Decision != "Use"), "no Use on another game build");
+        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha)).All(r => !r.Called && r.Decision == "KeepOut" && r.Reason == "claim fallback=hold"),
+            "every claimed DLL falls back per its claim (hold) without a Prepare call");
+        Check(rowsWrong.Values.Where(r => !claims.ContainsKey(r.Sha)).All(r => r.Called && r.ToString() == rows[r.Dll].ToString()),
+            "unclaimed DLLs are still checked against the installed game, with the same answers");
+        Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == 0, "nothing is adapted or cached on another build");
+        var direct = Answer(prepare.Invoke(wrong, new object[] { Input(topo.Dll, shaOf[topo.Dll], claims, nativeSha) }));
+        Check(direct["Decision"] as string == "KeepOut", "asked anyway on another build, the preparer keeps a claimed adapter out: " + direct["Reason"]);
+
+        // 9. Seeded names, a re-uploaded pin, and contract errors.
+        var seeded = Activator.CreateInstance(type);
+        begin.Invoke(seeded, new object[] { Pass(Path.Combine(scratch, "cache-seeded"), nativeSha, new[] { contact.Dll }, new[] { "ContactLog" }) });
+        var seededAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(contact.Dll, shaOf[contact.Dll], claims, nativeSha) }));
+        Check(seededAnswer["Decision"] as string == "KeepOut" && ((string)seededAnswer["Reason"]).Contains("already loaded"),
+            "a name in LoadedAssemblyNames keeps a later copy out: " + seededAnswer["Reason"]);
+        string reupload = Path.Combine(scratch, "mods", "3843495110", "EchidnaRadarPower.dll");
+        Directory.CreateDirectory(Path.GetDirectoryName(reupload));
+        File.Copy(Path.Combine(workshop, "3843495110", "EchidnaRadarPower.dll"), reupload);
+        using (var stream = new FileStream(reupload, FileMode.Append)) stream.Write(new byte[16], 0, 16);
+        var pinAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(reupload, Sha(reupload), claims, nativeSha) }));
+        Check(pinAnswer["Decision"] as string == "KeepOut" && ((string)pinAnswer["Reason"]).Contains("not a reviewed pin"),
+            "an unpinned BepInEx-only plugin (a re-upload of a pin at a new hash) is kept out: " + pinAnswer["Reason"]);
+        var echidna = rows.Values.Single(r => Path.GetFileName(r.Dll) == "EchidnaRadarPower.dll");
+        Check(echidna.Decision == "Unchanged", "the reviewed pin itself is Unchanged: " + echidna);
+        foreach (string own in new[] { "MNO.Preparer.dll", "MNO.Compat.dll" }) {
+            string path = Path.Combine(modFolder, own);
+            var ownAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(path, Sha(path), claims, nativeSha) }));
+            Check(ownAnswer["Decision"] as string == "Unchanged", "MNO Loader's own " + own + " is Unchanged, not caught by its allow-list: " + ownAnswer["Reason"]);
+        }
+        var badPass = Pass(Path.Combine(scratch, "cache-bad"), nativeSha, dlls, loadedNames);
+        badPass["ContractVersion"] = 2;
+        Check(Throws(() => begin.Invoke(Activator.CreateInstance(type), new object[] { badPass }), typeof(NotSupportedException)), "an unknown ContractVersion fails BeginPass");
+
+        // 9a. The probe shapes: the allow-list runs whenever Keel would start
+        // a BepInEx entry, which is whenever the DLL has no exported Anchor
+        // Chain entry (Keel checks [BepInPlugin] on a BaseUnityPlugin class
+        // first, and starts an Anchor Chain class only when it is public and
+        // implements IAnchorChainMod).
+        if (args.Length > 4) {
+            string probes = Path.GetFullPath(args[4]);
+            var expected = new Dictionary<string, string> {
+                ["ProbeInternalAc"] = "KeepOut", ["ProbeAcWithoutInterface"] = "KeepOut", ["ProbeOneClassBoth"] = "KeepOut", ["ProbeExportedAc"] = "Unchanged",
+            };
+            var probeGate = Activator.CreateInstance(type);
+            var probeDlls = expected.Keys.Select(n => Path.Combine(probes, n, n + ".dll")).ToArray();
+            Check(probeDlls.All(File.Exists), "the four probe DLLs were built");
+            begin.Invoke(probeGate, new object[] { Pass(Path.Combine(scratch, "cache-probes"), nativeSha, probeDlls, new string[0]) });
+            foreach (var pair in expected) {
+                string path = Path.Combine(probes, pair.Key, pair.Key + ".dll");
+                if (!File.Exists(path)) continue;
+                var probeAnswer = Answer(prepare.Invoke(probeGate, new object[] { Input(path, Sha(path), claims, nativeSha) }));
+                string got = probeAnswer["Decision"] as string, why = probeAnswer["Reason"] as string;
+                Check(got == pair.Value && (got != "KeepOut" || why.Contains("not a reviewed pin")),
+                    "probe " + pair.Key + " is " + pair.Value + (pair.Value == "KeepOut" ? " as not a reviewed pin" : "") + ": " + got + " (" + why + ")");
+            }
+        }
+        else Check(false, "no probe folder given; the probe checks did not run");
+
+        // 10. MNO.Compat's OriginalLocation, without and with Keel's SourceOf.
+        var paths = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "MNO.Compat").GetType("MNO.Compat.Paths", true);
+        var locate = paths.GetMethod("OriginalLocation");
+        Check((string)locate.Invoke(null, new object[] { typeof(PreparerTests).Assembly }) == typeof(PreparerTests).Assembly.Location, "without Keel, OriginalLocation is Location");
+        FakeKeel("/fake/original/Plugin.dll");
+        Check((string)locate.Invoke(null, new object[] { typeof(PreparerTests).Assembly }) == "/fake/original/Plugin.dll", "with Keel, OriginalLocation is Keel.SourceOf");
+
+        // 11. The Workshop files were never touched.
+        Check(workshopBefore.All(p => Sha(p.Key) == p.Value), "no captured Workshop file changed");
+
+        Console.WriteLine("MNO Loader preparer checks: " + checks + " run, " + failures + " failed.");
+        return failures == 0 ? 0 : 1;
+    }
+
+    static string Rel(string path) => path.StartsWith(workshop, StringComparison.Ordinal) ? path.Substring(workshop.Length + 1) : path;
+
+    static string Count(Dictionary<string, Row> rows) => String.Join(", ", rows.Values.GroupBy(r => r.Decision).OrderBy(g => g.Key).Select(g => g.Key + "=" + g.Count()));
+
+    static bool Throws(Action action, Type expected)
+    {
+        try { action(); return false; }
+        catch (TargetInvocationException e) { return expected.IsInstanceOfType(e.InnerException); }
+    }
+
+    static Dictionary<string, object> Pass(string cacheRoot, string nativeSha, string[] dlls, string[] loaded) => new() {
+        ["GameManagedPath"] = managed, ["GameVersion"] = "0.9.3-261123", ["NativeModuleSha256"] = nativeSha, ["CacheRoot"] = cacheRoot,
+        ["Dlls"] = dlls, ["LoadedAssemblyNames"] = loaded, ["Reload"] = false, ["ContractVersion"] = 1,
+    };
+
+    static Dictionary<string, object> Input(string dll, string sha, Dictionary<string, Claim> claims, string nativeSha)
+    {
+        string assemblyName = null;
+        var plugins = new List<Dictionary<string, object>>();
+        try {
+            using var module = ModuleDefinition.ReadModule(dll);
+            assemblyName = module.Assembly.Name.Name;
+            foreach (var type in module.GetTypes())
+                foreach (var attribute in type.CustomAttributes) {
+                    string kind = attribute.AttributeType.FullName == "AnchorChain.ACPlugin" ? "AnchorChain" : attribute.AttributeType.FullName == "BepInEx.BepInPlugin" ? "BepInEx" : null;
+                    if (kind == null || attribute.ConstructorArguments.Count < 3) continue;
+                    plugins.Add(new Dictionary<string, object> { ["Guid"] = attribute.ConstructorArguments[0].Value, ["Name"] = attribute.ConstructorArguments[1].Value,
+                        ["Version"] = attribute.ConstructorArguments[2].Value, ["Kind"] = kind, ["TypeName"] = type.FullName });
+                }
+        }
+        catch (Exception) { }
+        // Keel's FolderPath is the mod folder: the Workshop item folder for the captured set.
+        string folder = Path.GetDirectoryName(dll);
+        for (string up = folder; up != null; up = Path.GetDirectoryName(up))
+            if (Path.GetDirectoryName(up) == workshop) { folder = up; break; }
+        bool claimed = claims.TryGetValue(sha, out var claim) && claim.Native == nativeSha;
+        return new Dictionary<string, object> {
+            ["OriginalPath"] = dll, ["Sha256OfOriginal"] = sha, ["FolderPath"] = folder, ["FolderLabel"] = Path.GetFileName(folder),
+            ["AssemblyName"] = assemblyName, ["Claimed"] = claimed, ["IsLibrary"] = plugins.Count == 0, ["Plugins"] = plugins.ToArray(),
+        };
+    }
+
+    static IReadOnlyDictionary<string, object> Answer(object result) => (IReadOnlyDictionary<string, object>)result;
+
+    // Keel's part for one pass: claims first, then Prepare, then Keel's checks on each answer.
+    static Dictionary<string, Row> KeelPass(object preparer, MethodInfo begin, MethodInfo prepare, string cacheRoot, string nativeSha,
+        string[] dlls, Dictionary<string, string> shaOf, string[] loaded, Dictionary<string, Claim> claims)
+    {
+        Directory.CreateDirectory(cacheRoot);
+        begin.Invoke(preparer, new object[] { Pass(cacheRoot, nativeSha, dlls, loaded) });
+        var rows = new Dictionary<string, Row>();
+        var known = new[] { "Unchanged", "Use", "KeepOut", "Skip" };
+        foreach (string dll in dlls) {
+            string sha = shaOf[dll];
+            var row = new Row { Dll = dll, Sha = sha };
+            rows[dll] = row;
+            if (claims.TryGetValue(sha, out var claim) && claim.Native != nativeSha) {
+                row.Decision = claim.Fallback == "hold" ? "KeepOut" : "Unchanged";
+                row.Reason = "claim fallback=" + claim.Fallback;
+                continue;
+            }
+            bool claimed = claim != null;
+            var answer = Answer(prepare.Invoke(preparer, new object[] { Input(dll, sha, claims, nativeSha) }));
+            row.Called = true;
+            row.Decision = answer.TryGetValue("Decision", out object d) ? d as string : null;
+            row.Path = answer["Path"] as string; row.Audit = answer["Audit"] as string; row.Reason = answer["Reason"] as string;
+            row.LoadFirst = answer["LoadFirst"] as string[]; row.Warn = answer["Warn"] as string[];
+            Check(known.Contains(row.Decision), "known decision for " + Rel(dll) + ": " + row.Decision);
+            Check(row.LoadFirst != null && row.Warn != null, "LoadFirst and Warn are string arrays for " + Rel(dll));
+            row.LoadFirst ??= new string[0]; row.Warn ??= new string[0];
+            if (row.Decision == "Use") {
+                Check(claimed, "Use only on a claimed hash: " + Rel(dll));
+                Check(row.Path != null && Under(cacheRoot, row.Path) && File.Exists(row.Path) && RelativeHash(cacheRoot, row.Path) == sha, "Use path is the claimed hash's folder under CacheRoot: " + row.Path);
+                Check(!String.IsNullOrEmpty(row.Audit), "Use carries an audit: " + Rel(dll));
+            }
+            else Check(row.Path == null && row.Audit == null, "only Use carries Path and Audit: " + Rel(dll));
+            if (row.Decision == "KeepOut" || row.Decision == "Skip") Check(!String.IsNullOrEmpty(row.Reason), "a reason for " + row.Decision + " of " + Rel(dll));
+            foreach (string first in row.LoadFirst) {
+                string hash = Under(cacheRoot, first) ? RelativeHash(cacheRoot, first) : null;
+                Check(hash != null && claims.ContainsKey(hash) && File.Exists(first), "LoadFirst is a claimed cache image: " + first);
+            }
+        }
+        return rows;
+    }
+
+    static bool Under(string root, string path)
+    {
+        string full = Path.GetFullPath(path), prefix = Path.GetFullPath(root).TrimEnd('/') + "/";
+        return full.StartsWith(prefix, StringComparison.Ordinal);
+    }
+
+    static string RelativeHash(string root, string path) => Path.GetFullPath(path).Substring(Path.GetFullPath(root).TrimEnd('/').Length + 1).Split('/')[0];
+
+    static Dictionary<string, string> Record(string root, string hash) => File.ReadAllLines(Path.Combine(root, hash, "mno-cache.txt"))
+        .Where(l => l.Contains('=')).ToDictionary(l => l.Substring(0, l.IndexOf('=')), l => l.Substring(l.IndexOf('=') + 1));
+
+    // NotStarted, Start or AdaptedStart, from MNO's answer.
+    static string MnoClass(Row row, string dll)
+    {
+        if (row.Decision == "Use") return "AdaptedStart";
+        if (row.Decision != "Unchanged") return "NotStarted";
+        string file = Path.GetFileName(dll);
+        if (file.StartsWith("SeaPowerKeel", StringComparison.OrdinalIgnoreCase) || file == "AnchorChain.dll" || file == "AnchorChain.Preloader.dll") return "NotStarted";
+        try { using var module = ModuleDefinition.ReadModule(dll); if (Plugins(module).Count == 0) return "NotStarted"; }
+        catch (BadImageFormatException) { return "NotStarted"; }
+        return "Start";
+    }
+
+    // The fork's loop (Main.cs LoadPluginsCore), up to the CLR load: Prepare, the duplicate gate, LoadedElsewhere.
+    static Dictionary<string, string> ForkPass(Type policy, string[] dlls, string native, string cache, string[] loaded,
+        out Dictionary<string, string> audits, out Dictionary<string, string[]> companions)
+    {
+        const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+        var prepareMethod = policy.GetMethod("Prepare", any);
+        var gateType = policy.GetNestedType("DuplicateGate", BindingFlags.NonPublic);
+        object gate = Activator.CreateInstance(gateType, true);
+        var admit = gateType.GetMethod("Admit", BindingFlags.NonPublic | BindingFlags.Instance);
+        var elsewhere = gateType.GetMethod("LoadedElsewhere", any);
+        var preloads = policy.GetMethod("CompanionPreloads", any);
+        var result = new Dictionary<string, string>();
+        audits = new Dictionary<string, string>();
+        companions = new Dictionary<string, string[]>();
+        // As OrderSharedRigging: the first reviewed SeaPowerRigging copy goes first.
+        var order = dlls.ToList();
+        var rigging = order.FirstOrDefault(p => Path.GetFileName(p) == "SeaPowerRigging.dll" && Sha(p) == "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b");
+        if (rigging != null) { order.Remove(rigging); order.Insert(0, rigging); }
+        var log = new List<string>();
+        Action<string> add = log.Add;
+        foreach (string dll in order) {
+            string outcome = "NotStarted";
+            try {
+                string prepared = (string)prepareMethod.Invoke(null, new object[] { dll, native, cache, add });
+                if (prepared != null && (bool)admit.Invoke(gate, new object[] { dll, prepared, add }) &&
+                    elsewhere.Invoke(null, new object[] { dll, prepared, loaded }) == null) {
+                    outcome = prepared == dll ? "Start" : "AdaptedStart";
+                    var list = (IReadOnlyList<string>)preloads.Invoke(null, new object[] { dll });
+                    if (list.Count > 0) companions[dll] = list.ToArray();
+                }
+            }
+            catch (TargetInvocationException e) { Console.WriteLine("fork refused " + Rel(dll) + ": " + e.InnerException?.Message); }
+            result[dll] = outcome;
+        }
+        foreach (string line in log.Where(l => l.StartsWith("ADAPTED ", StringComparison.Ordinal))) {
+            int at = line.IndexOf(" in private cache: ", StringComparison.Ordinal);
+            string name = line.Substring(8, at - 8), rest = line.Substring(at + 19);
+            audits[name] = rest.Substring(0, rest.IndexOf("; ", StringComparison.Ordinal));
+        }
+        return result;
+    }
+
+    static List<string> Plugins(ModuleDefinition module) => module.GetTypes().SelectMany(t => t.CustomAttributes
+        .Where(a => a.AttributeType.FullName == "AnchorChain.ACPlugin" || a.AttributeType.FullName == "BepInEx.BepInPlugin")
+        .Select(a => t.FullName + ":" + a.AttributeType.Name + ":" + String.Join(",", a.ConstructorArguments.Select(c => c.Value?.ToString()))))
+        .OrderBy(x => x, StringComparer.Ordinal).ToList();
+
+    static HashSet<string> AllTypes(string path)
+    {
+        using var module = ModuleDefinition.ReadModule(path);
+        return new HashSet<string>(module.GetTypes().Select(t => t.FullName), StringComparer.Ordinal);
+    }
+
+    static string Scope(MemberReference member)
+    {
+        TypeReference type = member as TypeReference ?? member.DeclaringType;
+        while (type is TypeSpecification specification) type = specification.ElementType;
+        while (type?.DeclaringType != null) type = type.DeclaringType;
+        return (type?.Scope as AssemblyNameReference)?.Name;
+    }
+
+    // A stand-in for Keel's public static SeaPowerKeel.Keel.SourceOf(Assembly), made at run time.
+    static void FakeKeel(string answer)
+    {
+        var builder = AppDomain.CurrentDomain.DefineDynamicAssembly(new AssemblyName("SeaPowerKeel"), AssemblyBuilderAccess.Run);
+        var module = builder.DefineDynamicModule("SeaPowerKeel");
+        var keel = module.DefineType("SeaPowerKeel.Keel", System.Reflection.TypeAttributes.Public | System.Reflection.TypeAttributes.Abstract | System.Reflection.TypeAttributes.Sealed);
+        var method = keel.DefineMethod("SourceOf", System.Reflection.MethodAttributes.Public | System.Reflection.MethodAttributes.Static, typeof(string), new[] { typeof(Assembly) });
+        var il = method.GetILGenerator();
+        il.Emit(System.Reflection.Emit.OpCodes.Ldstr, answer);
+        il.Emit(System.Reflection.Emit.OpCodes.Ret);
+        keel.CreateType();
+    }
+}

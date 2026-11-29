@@ -1,0 +1,407 @@
+// MNO Loader: the decision for one DLL that R.A.T.S. Keel offers to the
+// preparer. It reuses the R16 checks and adapters, which are linked unchanged
+// from integration/beta-anchorchain/source, and turns their old
+// "path or null" answer into a Keel decision: Unchanged, Use, KeepOut or Skip.
+//
+// This file is part of class BetaAssemblyPolicy because the linked R16 files
+// declare that class in namespace AnchorChain. The assembly is MNO.Preparer,
+// so nothing here is the Anchor Chain assembly or collides with it.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+namespace AnchorChain;
+
+// Everything one Keel pass gives the preparer, read once in BeginPass.
+internal sealed class MnoPass
+{
+    internal string ManagedPath, NativePath, NativeSha256, NativeFileSha256, CacheRoot, PreparerSha256, CompatSha256, PreparerFolder;
+    // True only when both Keel's NativeModuleSha256 and the file on disk are
+    // the reviewed 0.9.3-261123 build. Adapters and pins run only then.
+    internal bool BuildMatches;
+    internal ModuleDefinition Native;
+    internal BetaAssemblyPolicy.DuplicateGate Gate;
+    internal List<string> LoadedNames = new();
+    // Simple names an adapted image may newly reference: the game's Managed
+    // folder, BepInEx core and MNO Compat (Keel checks the same set).
+    internal HashSet<string> AllowedReferences = new(StringComparer.OrdinalIgnoreCase);
+    internal int CacheWrites, CacheReuses;
+}
+
+internal sealed class MnoDecision
+{
+    internal const string Unchanged = "Unchanged", Use = "Use", KeepOut = "KeepOut", Skip = "Skip";
+    internal string Decision, Path, Audit, Reason;
+    internal readonly List<string> LoadFirst = new();
+    internal readonly List<string> Warn = new();
+
+    internal static MnoDecision Make(string decision, string reason) => new() { Decision = decision, Reason = reason };
+}
+
+public static partial class BetaAssemblyPolicy
+{
+    // The one game build MNO's adapters, holds and pins were reviewed on.
+    internal const string MnoNativeBuild = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
+    // The startup holds MNO keeps under Keel: the author verdicts. The three
+    // R.A.T.S. Keel holds were SEST decisions against a second loader; under
+    // Keel they are dropped by design.
+    internal static bool IsMnoHold(string hash) => StartupHolds.ContainsKey(hash) && !ByDesignHolds.Contains(hash);
+
+    // The images MNO rewrites: every ImageAdapter hash, plus the Identify and
+    // Coordinated Strike paths inside AdaptCapturedImage.
+    internal static bool IsAdaptedHash(string hash) => hash == IdentifyHash || hash == StrikeHash || AdapterFor(hash) != null;
+
+    // Files Keel itself never starts as plugins (its scanner leaves them out
+    // by name and never offers them to a preparer). MNO does not hold them:
+    // Keel needs AnchorChain.dll as the library for every Anchor Chain mod.
+    private static bool KeelNeverStarts(string file) =>
+        file.StartsWith("SeaPowerKeel", StringComparison.OrdinalIgnoreCase) ||
+        String.Equals(file, "AnchorChain.dll", StringComparison.OrdinalIgnoreCase) ||
+        String.Equals(file, "AnchorChain.Preloader.dll", StringComparison.OrdinalIgnoreCase);
+
+    internal static MnoDecision MnoPrepare(MnoPass pass, string source, bool keelClaimed, string keelSha)
+    {
+        source = Path.GetFullPath(source);
+        string file = Path.GetFileName(source);
+        if (!File.Exists(source)) return MnoDecision.Make(MnoDecision.KeepOut, "the file is missing");
+        string hash = Hash(source);
+        if (!String.IsNullOrEmpty(keelSha) && !String.Equals(keelSha, hash, StringComparison.OrdinalIgnoreCase))
+            return MnoDecision.Make(MnoDecision.KeepOut, "the file changed after Keel's scan (Keel read " + Short(keelSha) + ", MNO read " + Short(hash) + ")");
+        bool claimed = MnoClaims().ContainsKey(hash);
+        // Keel holds claimed images itself on another build and never asks;
+        // this is the same rule, kept here in case it is asked anyway.
+        if (claimed && !pass.BuildMatches)
+            return MnoDecision.Make(MnoDecision.KeepOut, "MNO reviewed this image for Sea Power 0.9.3-261123 (ea653e49) only; this game build is "
+                + Short(pass.NativeSha256) + ". Held until MNO reviews it on this build");
+        if (IsMnoHold(hash))
+            return MnoDecision.Make(MnoDecision.KeepOut, StartupHolds[hash] + ". Data retained; this feature awaits a verified author port");
+        // Keel's scanner leaves these files out and never offers them, so this
+        // answer is only for a direct call. MNO does not check which
+        // AnchorChain.dll Keel binds: only the SETUP hash lock pins c92dd936.
+        if (KeelNeverStarts(file)) return MnoDecision.Make(MnoDecision.Unchanged, "Keel uses this file itself and never starts it as a plugin");
+        if (OwnFile(pass, source, hash)) return MnoDecision.Make(MnoDecision.Unchanged, "MNO Loader's own file");
+        if (IsNativePeLibrary(source)) return MnoDecision.Make(MnoDecision.Unchanged, "a native library, not a .NET image");
+
+        using var resolver = new DefaultAssemblyResolver();
+        foreach (var directory in ResolverDirectories(source, pass.NativePath)) resolver.AddSearchDirectory(directory);
+        ModuleDefinition read;
+        try {
+            read = ModuleDefinition.ReadModule(source, new ReaderParameters {
+                InMemory = true, ReadingMode = ReadingMode.Deferred, AssemblyResolver = resolver });
+        }
+        catch (Exception e) when (e is BadImageFormatException || e is IOException || e is InvalidOperationException || e is ArgumentException) {
+            return MnoDecision.Make(MnoDecision.KeepOut, "not a readable .NET image (" + e.GetType().Name + ")");
+        }
+        using var module = read;
+        string name = module.Assembly.Name.Name;
+        // The owner's ExtendedGuidance-off profile, as in the R16 loader.
+        if (name == "ExtendedGuidance")
+            return MnoDecision.Make(MnoDecision.Skip, "ExtendedGuidance is disabled by the SEST profile. Data files retained");
+        if (name == "SensorView.ExtendedGuidance")
+            return MnoDecision.Make(MnoDecision.Skip, "Sensor View's add-on for ExtendedGuidance, which the SEST profile disables. "
+                + "Sensor View and its other add-ons load. Data retained");
+        bool anchorChain = Types(module.Types).Any(t => HasAttribute(t, AcPluginAttribute));
+        bool bepInEx = Types(module.Types).Any(t => HasAttribute(t, BepInPluginAttribute));
+        // A companion of a pinned nested loader is started by that loader,
+        // which loads it from its own folder; it is checked with the loader.
+        string entry = CompanionEntry(source, name);
+        if (entry != null && (anchorChain || bepInEx))
+            return MnoDecision.Make(MnoDecision.KeepOut, "started by " + entry + ", which loads it from this folder itself; it is checked with " + entry);
+        string dependency = HeldDependency(module, source, pass.Native, new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+        if (dependency != null)
+            return MnoDecision.Make(MnoDecision.KeepOut, "depends on " + dependency + ". Data retained");
+        // A library (no plugin type) is left for the resolver, as in R16.
+        if (!anchorChain && !bepInEx) return LibraryDecision(pass, module);
+        var adapter = AdapterFor(hash);
+        if (KeelStartsBepInEntry(module)) {
+            // Keel would start a BepInEx entry of this DLL: start only the
+            // reviewed pins (the allow-list).
+            var pin = WorkshopBepInFor(hash);
+            if (pin == null)
+                return MnoDecision.Make(MnoDecision.KeepOut, "a BepInEx-only plugin that is not a reviewed pin (SHA-256 " + Short(hash)
+                    + "). MNO starts only the BepInEx-only Workshop plugins it has reviewed. Data retained");
+            string refusal = WorkshopBepInRefusal(module, source, pin);
+            if (refusal != null) return MnoDecision.Make(MnoDecision.KeepOut, refusal + ". Data retained");
+        }
+        var bad = InvalidNativeFields(module, pass.Native);
+        if (adapter != null) bad.RemoveAll(finding => adapter.AcceptedNativeFields.Contains(finding));
+        if (bad.Count != 0) return MnoDecision.Make(MnoDecision.KeepOut, "native field layout: " + String.Join("; ", bad.Take(4)));
+
+        bool adapt = IsAdaptedHash(hash);
+        string audit = null, cached = null;
+        if (adapt) {
+            if (!keelClaimed)
+                return MnoDecision.Make(MnoDecision.KeepOut, "this image needs MNO's adapter, but Keel did not grant MNO's claim on it "
+                    + "(another preparer may claim it too). Held");
+            if (!TryReuseCache(pass, hash, out cached, out audit)) {
+                try { audit = AdaptCapturedImage(module, pass.Native, hash); }
+                catch (Exception e) { return MnoDecision.Make(MnoDecision.KeepOut, "adapter refused: " + e.Message); }
+                RetargetToCompat(module);
+            }
+        }
+        // The image that would load, after any rewrite (a cached image passed
+        // this check when it was written).
+        if (cached == null) {
+            var missing = UnresolvedNativeMembers(module, pass.Native);
+            if (missing.Count != 0)
+                return MnoDecision.Make(MnoDecision.KeepOut, "names " + missing.Count + " game member(s) this build does not have: "
+                    + String.Join("; ", missing.Take(4)) + ". Awaiting an author port; data retained");
+        }
+        var companions = new List<CompanionImage>();
+        try {
+            if (NestedLoaderCompanions.TryGetValue(hash, out var listed)) {
+                string refusal = CheckCompanions(pass, source, listed, companions);
+                if (refusal != null) return MnoDecision.Make(MnoDecision.KeepOut, "companion " + refusal + ". Data retained");
+            }
+            // One assembly name loads once, from its first copy in the order
+            // Keel offers them, and never beside a copy already loaded.
+            string duplicate = null;
+            if (!pass.Gate.Admit(source, source, message => duplicate = message))
+                return MnoDecision.Make(MnoDecision.KeepOut, WithoutLogPrefix(duplicate));
+            string elsewhere = DuplicateGate.LoadedElsewhere(source, source, pass.LoadedNames);
+            if (elsewhere != null) return MnoDecision.Make(MnoDecision.KeepOut, WithoutLogPrefix(elsewhere));
+
+            MnoDecision decision;
+            if (adapt) {
+                string path = cached ?? WriteCache(pass, module, source, hash, audit, hash == Topography181Hash);
+                decision = new MnoDecision { Decision = MnoDecision.Use, Path = path, Audit = audit };
+            }
+            else decision = MnoDecision.Make(MnoDecision.Unchanged, null);
+            foreach (var companion in companions)
+                decision.LoadFirst.Add(companion.Cached ?? WriteCache(pass, companion.Module, companion.Source, companion.Hash, companion.Audit, false));
+            return decision;
+        }
+        finally {
+            foreach (var companion in companions) { companion.Module?.Dispose(); companion.Resolver?.Dispose(); }
+        }
+    }
+
+    private const string AcPluginAttribute = "AnchorChain.ACPlugin", BepInPluginAttribute = "BepInEx.BepInPlugin";
+
+    private static bool HasAttribute(TypeDefinition type, string name) => type.CustomAttributes.Any(a => a.AttributeType.FullName == name);
+
+    // True when Keel would start a BepInEx entry from this DLL. This follows
+    // the behaviour Keel documents and that its scan shows, written here for
+    // MNO (no Keel code):
+    // - a non-abstract class with [BepInPlugin] that derives from
+    //   BaseUnityPlugin is a BepInEx entry, even when it also carries
+    //   [ACPlugin];
+    // - any other non-abstract class with [ACPlugin] that implements
+    //   IAnchorChainMod is an Anchor Chain entry, and Keel starts it only
+    //   when it is public (exported), as the R16 loop did;
+    // - Keel drops a DLL's BepInEx entries only when the DLL has such an
+    //   exported Anchor Chain entry.
+    // So the allow-list must run unless an exported Anchor Chain entry
+    // exists. Where the two tests could differ, this one leans towards
+    // applying the allow-list: the base class walk follows other assemblies
+    // too, and an interface counts only when this module declares it.
+    private static bool KeelStartsBepInEntry(ModuleDefinition module)
+    {
+        var classes = Types(module.Types).Where(t => t.IsClass && !t.IsAbstract).ToList();
+        var bepInEx = classes.Where(t => HasAttribute(t, BepInPluginAttribute) && DerivesFrom(t, "BepInEx.BaseUnityPlugin")).ToList();
+        if (bepInEx.Count == 0) return false;
+        bool exportedAnchorChain = classes.Any(t => !bepInEx.Contains(t) && HasAttribute(t, AcPluginAttribute)
+            && DeclaresInterfaceHere(t, "AnchorChain.IAnchorChainMod") && IsExportedType(t));
+        return !exportedAnchorChain;
+    }
+
+    private static bool DerivesFrom(TypeDefinition type, string baseName)
+    {
+        TypeReference current = type.BaseType;
+        for (int depth = 0; current != null && depth < 32; depth++) {
+            if (current.FullName == baseName) return true;
+            TypeDefinition next;
+            try { next = current.Resolve(); }
+            catch (AssemblyResolutionException) { return false; }
+            current = next?.BaseType;
+        }
+        return false;
+    }
+
+    // The interface on the class or on a base class defined in the same
+    // module. A base from another assembly is not looked into.
+    private static bool DeclaresInterfaceHere(TypeDefinition type, string interfaceName)
+    {
+        for (var current = type; current != null; ) {
+            if (current.Interfaces.Any(i => i.InterfaceType.FullName == interfaceName)) return true;
+            var baseType = current.BaseType;
+            if (baseType == null) return false;
+            TypeDefinition next;
+            try { next = baseType.Resolve(); }
+            catch (AssemblyResolutionException) { return false; }
+            if (next == null || next.Module != type.Module) return false;
+            current = next;
+        }
+        return false;
+    }
+
+    // What reflection's GetExportedTypes lists: public, and nested only
+    // inside public types.
+    private static bool IsExportedType(TypeDefinition type) =>
+        type.DeclaringType == null ? type.IsPublic : type.IsNestedPublic && IsExportedType(type.DeclaringType);
+
+    private static string Short(string hash) => String.IsNullOrEmpty(hash) ? "(none)" : hash.Length > 8 ? hash.Substring(0, 8) : hash;
+
+    private static string WithoutLogPrefix(string message)
+    {
+        if (message == null) return "kept out by the duplicate gate";
+        foreach (string prefix in new[] { "SKIPPED duplicate before CLR load: ", "SKIPPED before CLR load: " })
+            if (message.StartsWith(prefix, StringComparison.Ordinal)) return message.Substring(prefix.Length).TrimEnd('.');
+        return message.TrimEnd('.');
+    }
+
+    // The same search folders the R16 loader gives Cecil.
+    private static IEnumerable<string> ResolverDirectories(string source, string nativePath)
+    {
+        foreach (var directory in new[] { Path.GetDirectoryName(source), Path.GetDirectoryName(nativePath),
+            Path.GetDirectoryName(typeof(HarmonyLib.Harmony).Assembly.Location),
+            Path.GetDirectoryName(typeof(BetaAssemblyPolicy).Assembly.Location) })
+            if (!String.IsNullOrEmpty(directory)) yield return directory;
+    }
+
+    // MNO Loader's own two files in its own folder, at the hashes this build made.
+    private static bool OwnFile(MnoPass pass, string source, string hash)
+    {
+        if (!String.Equals(Path.GetDirectoryName(source), pass.PreparerFolder, StringComparison.OrdinalIgnoreCase)) return false;
+        return hash == pass.PreparerSha256 || hash == pass.CompatSha256;
+    }
+
+    // Libraries stay Unchanged so the resolver keeps them; the checks still
+    // run and their findings become warnings. A dependant in the same folder
+    // is held through HeldDependency when it is offered.
+    private static MnoDecision LibraryDecision(MnoPass pass, ModuleDefinition module)
+    {
+        var decision = MnoDecision.Make(MnoDecision.Unchanged, null);
+        var bad = InvalidNativeFields(module, pass.Native);
+        if (bad.Count != 0) decision.Warn.Add("library native field layout: " + String.Join("; ", bad.Take(4)));
+        var missing = UnresolvedNativeMembers(module, pass.Native);
+        if (missing.Count != 0)
+            decision.Warn.Add("library names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4)));
+        return decision;
+    }
+
+    // The entry file that starts this companion, when it sits in the same folder.
+    private static string CompanionEntry(string source, string name)
+    {
+        string folder = Path.GetDirectoryName(source);
+        foreach (var pair in NestedLoaderCompanions) {
+            if (!pair.Value.Any(c => c.Name == name)) continue;
+            foreach (string candidate in Directory.GetFiles(folder, "*.dll").OrderBy(p => p, StringComparer.Ordinal)) {
+                try { if (Hash(candidate) == pair.Key) return Path.GetFileName(candidate); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+        return null;
+    }
+
+    private sealed class CompanionImage
+    {
+        internal ModuleDefinition Module;
+        internal DefaultAssemblyResolver Resolver;
+        internal string Source, Hash, Audit, Cached;
+    }
+
+    // As R16's PrepareCompanions, in memory: every companion is checked by
+    // hash and by the same rules as any image. Adapted ones are written to
+    // the cache only after the entry passes the duplicate gate. Null when all
+    // pass, else "<name> <reason>".
+    private static string CheckCompanions(MnoPass pass, string source, (string Name, string Hash)[] companions, List<CompanionImage> adapted)
+    {
+        string folder = Path.GetDirectoryName(source);
+        foreach (var (name, pin) in companions) {
+            string path = Path.Combine(folder, name + ".dll");
+            if (!File.Exists(path)) return name + " is missing";
+            string hash = Hash(path);
+            if (hash != pin) return name + " (" + Short(hash) + ") is not the reviewed image " + Short(pin);
+            if (StartupHolds.TryGetValue(hash, out var held)) return name + " is held (" + held + ")";
+            if (IsNativePeLibrary(path)) return name + " is not a managed image";
+            var resolver = new DefaultAssemblyResolver();
+            foreach (var directory in ResolverDirectories(path, pass.NativePath)) resolver.AddSearchDirectory(directory);
+            var module = ModuleDefinition.ReadModule(path, new ReaderParameters {
+                InMemory = true, ReadingMode = ReadingMode.Deferred, AssemblyResolver = resolver });
+            bool keep = false;
+            try {
+                if (module.Assembly.Name.Name != name) return name + " has assembly name " + module.Assembly.Name.Name;
+                var adapter = AdapterFor(hash);
+                var bad = InvalidNativeFields(module, pass.Native);
+                if (adapter != null) bad.RemoveAll(finding => adapter.AcceptedNativeFields.Contains(finding));
+                if (bad.Count != 0) return name + ": " + String.Join("; ", bad.Take(4));
+                string audit = null, cached = null;
+                if (IsAdaptedHash(hash) && !TryReuseCache(pass, hash, out cached, out audit)) {
+                    try { audit = AdaptCapturedImage(module, pass.Native, hash); }
+                    catch (Exception e) { return name + " adapter refused: " + e.Message; }
+                    RetargetToCompat(module);
+                }
+                if (cached == null) {
+                    var missing = UnresolvedNativeMembers(module, pass.Native);
+                    if (missing.Count != 0)
+                        return name + " names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4));
+                }
+                if (audit != null) {
+                    adapted.Add(new CompanionImage { Module = cached == null ? module : null, Resolver = cached == null ? resolver : null,
+                        Source = path, Hash = hash, Audit = audit, Cached = cached });
+                    keep = cached == null;
+                }
+            }
+            finally {
+                if (!keep) { module.Dispose(); resolver.Dispose(); }
+            }
+        }
+        return null;
+    }
+
+    // The linked adapters import OriginalLocation from this assembly's own
+    // BetaAssemblyPolicy (AssemblyAdapters.cs, the locations rule). Under
+    // Keel that call belongs to MNO Compat, so it is pointed at
+    // MNO.Compat.Paths.OriginalLocation, which has the same signature. The
+    // audit counts are untouched. Any other reference to MNO.Preparer is a
+    // build error and refuses the image.
+    private static void RetargetToCompat(ModuleDefinition module)
+    {
+        string self = typeof(BetaAssemblyPolicy).Assembly.GetName().Name;
+        MethodReference paths = null;
+        foreach (var type in Types(module.Types)) foreach (var method in type.Methods) {
+            if (!method.HasBody) continue;
+            foreach (var instruction in method.Body.Instructions) {
+                if (instruction.Operand is not MemberReference member || ScopeName(member) != self) continue;
+                if (member is MethodReference call && call.Name == nameof(OriginalLocation) && call.DeclaringType.FullName == typeof(BetaAssemblyPolicy).FullName)
+                    instruction.Operand = paths ??= module.ImportReference(typeof(global::MNO.Compat.Paths).GetMethod(nameof(global::MNO.Compat.Paths.OriginalLocation)));
+                else
+                    throw new InvalidOperationException("adapted image names MNO Loader's own " + member.FullName);
+            }
+        }
+        foreach (var reference in module.AssemblyReferences.Where(r => r.Name == self).ToList()) module.AssemblyReferences.Remove(reference);
+    }
+
+    private static string ScopeName(MemberReference member)
+    {
+        TypeReference type = member as TypeReference ?? member.DeclaringType;
+        while (type is TypeSpecification specification) type = specification.ElementType;
+        while (type?.DeclaringType != null) type = type.DeclaringType;
+        return (type?.Scope as AssemblyNameReference)?.Name;
+    }
+
+    // Keel accepts a prepared image only when its references are a subset of
+    // the original's, the game's Managed folder, BepInEx core and the
+    // preparer folder. The same check runs here, plus: the image must not
+    // name an Anchor Chain type the original did not name (the R16 fork kept
+    // its bridges in its own AnchorChain assembly; under Keel AnchorChain.dll
+    // is Anchor Chain's own, which has none of them).
+    private static void CheckReferences(MnoPass pass, ModuleDefinition original, ModuleDefinition written)
+    {
+        string self = typeof(BetaAssemblyPolicy).Assembly.GetName().Name;
+        var originalNames = new HashSet<string>(original.AssemblyReferences.Select(r => r.Name), StringComparer.OrdinalIgnoreCase);
+        foreach (var reference in written.AssemblyReferences) {
+            if (reference.Name == self) throw new InvalidDataException("adapted image references MNO Loader's preparer");
+            if (originalNames.Contains(reference.Name) || pass.AllowedReferences.Contains(reference.Name)) continue;
+            throw new InvalidDataException("adapted image adds a reference to " + reference.Name);
+        }
+        var originalAnchor = new HashSet<string>(original.GetTypeReferences().Where(t => ScopeName(t) == "AnchorChain").Select(t => t.FullName), StringComparer.Ordinal);
+        foreach (var type in written.GetTypeReferences().Where(t => ScopeName(t) == "AnchorChain"))
+            if (!originalAnchor.Contains(type.FullName)) throw new InvalidDataException("adapted image names Anchor Chain type " + type.FullName + " that the original does not");
+    }
+}
