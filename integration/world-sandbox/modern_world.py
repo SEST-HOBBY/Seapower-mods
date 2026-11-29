@@ -34,11 +34,15 @@ def modernise(expanded):
     if world["id"] != CAMPAIGN_ID:
         raise ValueError("The combined world must retain the current expanded-save identity")
     world["name"] = NAME
-    # North to 81N (the Arctic pack's edge in winter); south to 79S, past the
-    # Ross and Weddell ice-shelf fronts (about 78S), so the Antarctic coast,
-    # the shelves and the heavy pack are the limit, not a line of latitude
-    # (owner, 28 Nov 2026).
-    world["bounds"].update(latMin=-79.0, latMax=81.0)
+    # North to 89N, so the Arctic Ocean is open across the top of the map: the
+    # pack is the limit, not a line of latitude (owner, 29 Nov 2026). 89N and
+    # not 90N because Dynamic Campaign Mod's battle and fog boxes divide by
+    # the cosine of latitude (guarded at 0.05, which is 87.1N) and the game's
+    # battle projection has no axis at the pole itself. South to 79S, past
+    # the Ross and Weddell ice-shelf fronts (about 78S), so the Antarctic
+    # coast, the shelves and the heavy pack are the limit there too (owner,
+    # 28 Nov 2026).
+    world["bounds"].update(latMin=-79.0, latMax=89.0)
     # Dynamic Campaign Mod 1.0.4's start page shows the description beside
     # the side, flags and facts: it is kept to what fits there.
     world["description"] = (

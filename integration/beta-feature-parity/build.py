@@ -131,6 +131,7 @@ def main():
     compile('WorldBattleFlowTests.exe', [HERE / 'tests/WorldBattleFlowTests.cs'])
     compile('MissionAwardsTests.exe', [HERE / 'tests/MissionAwardsTests.cs'])
     compile('WorldStormsTests.exe', [HERE / 'tests/WorldStormsTests.cs'])
+    compile('WorldCommanderBookTests.exe', [HERE / 'tests/WorldCommanderBookTests.cs'])
     compile('LocalWeatherTests.exe', [HERE / 'tests/LocalWeatherTests.cs', HERE / 'runtime/LocalWeatherPolicy.cs', HERE / 'runtime/StormMapGeometry.cs'])
     compile('SeaIceTests.exe', [HERE / 'tests/SeaIceTests.cs', HERE / 'tests/SeaIceGolden.g.cs', HERE / 'runtime/SeaIceModel.cs',
                                 HERE / 'runtime/SeaIceRules.cs', HERE / 'runtime/SeaIceWake.cs', HERE / 'runtime/SeaIceData.g.cs', HERE / 'runtime/SeaIceArcticData.g.cs', HERE / 'runtime/SeaIceAntarcticData.g.cs',

@@ -9,7 +9,8 @@ WHAT IS NEW IN R16
   map, side colours and drawings work; old or uncertain contacts are no longer
   drawn faded; east-west ring and ruler figures shrink with latitude, as on the
   game's own campaign map.
-- GCO is the world campaign (Global Command Operations), open from 79S (the Antarctic coast) to 81N.
+- GCO is the world campaign (Global Command Operations), open from 79S (the Antarctic coast) to 89N
+  (the Arctic Ocean; it was 81N).
 - GCO's first page has a COMMAND: BLUE / RED choice; GCO has 18 fleets and 15 Career
   starts across both sides.
 - Ice: one edge (10 %) for drawing and slowing; separate floes below about 60 %;
@@ -53,6 +54,8 @@ G3 GCO's first page: under the flags, click RED. The page redraws with Red's fla
 G4 Career: the next page offers starts for both sides (US, UK, France, Japan, Australia, India,
    Russia, China, Iran). Pick one Red start; its first order and position make sense.
 G5 Only one GCO entry in the campaign list.
+G6 GCO's map draws north of 81N, to 89N. In a fresh world, order a submarine from the Barents Sea
+   to a point at about 85N: it routes and moves. A surface group ordered into the pack there crawls.
 R  Red Line ribbons: checks R5 and R6 cover the debrief awards; R1 to R4 need R16 and are run from
    docs/campaigns/red-line/test-card.md in the release checkout.
 
@@ -86,7 +89,7 @@ M4 The encyclopedia shows the new photos (for example K9 Thunder, 2S43 Malva, NS
 
 6. COLLECT
 Quit Sea Power. Run R16\Capture-Repair-Results.cmd from this toolkit. Send the ZIP it names in
-Downloads, with your notes against P1-P3, G1-G5, I1-I6, W1-W2 and M1-M4 (pass, fail or not tried).
+Downloads, with your notes against P1-P3, G1-G6, I1-I6, W1-W2 and M1-M4 (pass, fail or not tried).
 
 7. DEFAULT-BRANCH CAPTURE (once, when convenient)
 The default branch is Sea Power 0.9.3 Build 261116 public release, a different file from the betas.
