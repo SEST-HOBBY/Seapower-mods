@@ -16,7 +16,7 @@ Status: compiled and tested offline against the captured 0.9.3-261123 references
 The checks and adapters are the R16 ones. The build links these files unchanged from `integration/beta-anchorchain/source`:
 
 - the policy: `AssemblyPolicy.cs`, `AssemblyPolicy.Companions.cs`, `AssemblyPolicy.Duplicates.cs`, `StartupPolicy.cs`, `WorkshopBepInPolicy.cs`
-- the 11 adapter files `AssemblyAdapters*.cs` (12 ImageAdapters, plus the Identify 9f0ec630 and Coordinated Strike 093b8ad6 paths inside `AdaptCapturedImage`: 14 adapted hashes)
+- the 12 adapter files `AssemblyAdapters*.cs` (13 ImageAdapters, plus the Identify 9f0ec630 and Coordinated Strike 093b8ad6 paths inside `AdaptCapturedImage`: 15 adapted hashes)
 - the 5 bridge files `BetaCompatibilityCalls*.cs`, into MNO.Compat
 
 `Main.cs` (the loader loop) and `WorkshopBepInRunner.cs` are not used: Keel loads and starts the plugins. The R16 fork build, its tests and its receipts are untouched.
@@ -40,11 +40,11 @@ In the R16 fork the bridges lived in the fork's own `AnchorChain` assembly, so a
 | `Keel.Preparer` | `MNO.Loader.Preparer` |
 | `Keel.PreparerId` | `io.github.sest-hobby.mno-loader` |
 | `Keel.PreparerFailClosed` | `true` |
-| `Keel.Claim` (26 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
+| `Keel.Claim` (27 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
 
 The claims are generated at build time from the same tables the checks use (`src/Preparer/LoaderClaims.cs`, written out by `tools/ClaimGen.cs` into `generated/Claims.g.cs`). They are:
 
-- the 14 adapted hashes (one of them, 230f38f6 JiutianReferenceUnits, is also the adapted 965e6049 companion)
+- the 15 adapted hashes (one of them, 230f38f6 JiutianReferenceUnits, is also the adapted 965e6049 companion)
 - the 8 startup holds (the 3 R.A.T.S. Keel holds are dropped by design)
 - the 4 BepInEx-only pins (BetterTacMap bdc41864 is also an adapter)
 - the nested loader entry 965e6049 (UAVWorkshopEntry)
@@ -173,7 +173,7 @@ The script builds the Keel flavour twice (the two must be byte-identical) and th
 - has the fork flavour's types, fields, attributes and IL in every method body, plus the shim, which calls only `MNO.Compat.Paths.OriginalLocation`, at every site where R16 calls the fork
 - is one public Anchor Chain entry that Keel finds, with R16's `[ACPlugin]` and the one `[ACDependency]` on MNO Compat, which MNO Compat 1.0.0 meets
 
-The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 12 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
+The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
 
 ## Licence
 
@@ -185,7 +185,7 @@ MNO Loader is under the MIT licence, Copyright (c) 2026 SocRefleX27 / SEST-DEV; 
 
 ## Still open
 
-- Keel's side of the hook exists only as a proposed patch (keel-preparer-hook.patch, not merged upstream). An offline run of that patch's own scanner and preparer pass against this build and the captured Workshop set (on mono) agreed on every key and value: 26 claims read, 11 images accepted, none rejected, the adapted companion loaded first, `SourceOf` and `OriginalLocation` giving the Workshop paths. That run is not part of this repository, because it uses Keel's code.
+- Keel's side of the hook exists only as a proposed patch (keel-preparer-hook.patch, not merged upstream). An offline run of that patch's own scanner and preparer pass against the build before the MV-22 Deck Operations adapter and the captured Workshop set (on mono) agreed on every key and value: 26 claims read, 11 images accepted, none rejected, the adapted companion loaded first, `SourceOf` and `OriginalLocation` giving the Workshop paths. That run is not part of this repository, because it uses Keel's code. It has not been repeated for the current build (27 claims, 12 images adapted in the preparer tests).
 - The adapted images import `MNO.Compat.Paths.OriginalLocation` through runtime reflection, so their base-library reference is the running runtime's. Under the game's Mono this is mscorlib, as intended. Under .NET 8 it would be System.Private.CoreLib, and MNO's own reference check then keeps the image out, so the preparer must run on Mono.
 - Whether Mono hands UAVWorkshopEntry the preloaded adapted JiutianReferenceUnits instead of loading the Workshop copy has not been tested in the game.
 - SETUP (trust line, load order, hash lock, installing the Keel flavour of the SEST mods, and taking the R16 fork loader out: `BepInEx/plugins/SEST.BetaSafeBootstrap.dll` and the `BepInEx/config/SEST-BetaAnchorChain` payload with its `enable.flag`) is not part of this folder.

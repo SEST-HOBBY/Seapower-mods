@@ -10,8 +10,9 @@
 // OspreyRig.HoverFlight::Physics, now also passes the sub-step length and the
 // physics component to BetaCompatibilityCalls.OspreyHoverFuel, which burns the
 // way FixedWingFlightPhysics.FixedUpdateBody does at the author's floored
-// hover speed. Osprey Deck Ops (fcbe4762, same item) needs no rewrite; once
-// this adapter pins its library, HeldDependency no longer holds it.
+// hover speed. Osprey Deck Ops (fcbe4762, same item) has its own adapter,
+// AssemblyAdapters.OspreyDeckOps.cs; once this adapter pins its library,
+// HeldDependency no longer holds it.
 using System;
 using System.Linq;
 using Mono.Cecil;

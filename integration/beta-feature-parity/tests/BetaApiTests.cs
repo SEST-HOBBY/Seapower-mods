@@ -154,8 +154,8 @@ static partial class BetaApiTests
             // R14, R15: author images that still name game members the game no longer has are
             // held before CLR load by the generic native-member check, with
             // the member named. On 261123 Enhanced Decoy, Multi-Stage Missiles and
-            // Osprey Mechanics (with its deck code) load through their adapters
-            // (R6_EnhancedDecoy, R6_MultiStageChaff, R6_OspreyMechanics); the
+            // Osprey Mechanics and its deck code load through their adapters
+            // (R6_EnhancedDecoy, R6_MultiStageChaff, R6_OspreyMechanics, R6_OspreyDeckOps); the
             // selector's 0.8.7-only Loadout Manager payload is still held.
             foreach (var (relative, member) in new[] {
                 ("3606134711/LoadoutManager0_8_7.dll", "SeaPower.FileManager::FileExists(System.String)") }) {

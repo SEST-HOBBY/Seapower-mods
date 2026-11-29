@@ -34,7 +34,7 @@ DO    Run:
         $g = "${env:ProgramFiles(x86)}\Steam\steamapps\common\Sea Power"
         Select-String -LiteralPath "$g\BepInEx\Keel-report.txt" -Pattern 'Preparer MNO Loader', 'Preparers done' | ForEach-Object { $_.Line }
 SEE   "Note: Preparer MNO Loader (io.github.sest-hobby.mno-loader, SHA-256 ...): trusted, N ms;
-      26 claimed, P prepared, H held (claimed), U held (unclaimed), 0 rejected, M not present."
+      27 claimed, P prepared, H held (claimed), U held (unclaimed), 0 rejected, M not present."
       Rejected must be 0. No line says "did not run".
 WRITE The whole line.
 

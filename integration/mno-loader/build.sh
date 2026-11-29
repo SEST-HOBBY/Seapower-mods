@@ -102,7 +102,7 @@ printf 'namespace MNO.Loader { internal static class BuildPins { internal const 
 # loader loop, the BepInEx runner and the bridges stay out), plus MNO's own.
 linked=(AssemblyPolicy.cs AssemblyPolicy.Companions.cs AssemblyPolicy.Duplicates.cs StartupPolicy.cs WorkshopBepInPolicy.cs)
 mapfile -t preparer_src < <( { for f in "${linked[@]}"; do echo "$fork/$f"; done; ls "$fork"/AssemblyAdapters*.cs; ls "$here"/src/Preparer/*.cs; } | sorted)
-[ "$(ls "$fork"/AssemblyAdapters*.cs | wc -l)" -eq 11 ] || { echo "Expected the 11 R16 adapter files." >&2; exit 1; }
+[ "$(ls "$fork"/AssemblyAdapters*.cs | wc -l)" -eq 12 ] || { echo "Expected the 12 R16 adapter files." >&2; exit 1; }
 preparer_refs=("${refargs[@]}" "-r:$out/MNO.Compat.dll")
 
 # Stage 1: the same sources without claims, to read the claim table from.

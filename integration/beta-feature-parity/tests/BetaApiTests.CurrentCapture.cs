@@ -42,7 +42,8 @@ static partial class BetaApiTests
         // Tac Map 0.2.0 is now a pinned BepInEx plugin SEST starts; until its
         // 261123 adapter is registered the native-member check holds it.
         // Enhanced Decoy and Multi-Stage Missiles load through their chaff adapters,
-        // Osprey Mechanics through its hover-fuel adapter and its deck code as written.
+        // Osprey Mechanics through its hover-fuel adapter and its deck code through
+        // its loadout-lookup adapter.
         bool tacMapAdapted=typeof(BetaAssemblyPolicy).GetMethod("AdapterFor",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
             .Invoke(null,new object[] { "bdc418647e5a4d9dc98d532ea813d4a9158d9171e70ffb753e39bfca1152b142" })!=null;
         var expectedHeld=new[] {

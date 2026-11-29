@@ -8,7 +8,11 @@
     a version, and back down again), gives REDFOR's kept file back once it
     holds a .dll (with none kept, names it and leaves it marked), and turns
     a mod file it cannot read, or cannot keep, into one warning (its [ok]
-    line then does not speak for the mods it warns about);
+    line then does not speak for the mods it warns about), and raises the
+    upper bound of Coordinated Strike Tool's reviewed range only on the game
+    version and with the .dll of its review, taking the mark off again when
+    either changes, while a mod it does not list with the same range and
+    .dll is named and left;
     -RestoreModFiles puts every file back byte for byte, and one that stops
     part-way says changes were made; -KeepDir moves the kept files, a
     relative one read against the folder PowerShell is in (also when
@@ -115,6 +119,18 @@ function GameVersion([string]$line) { Put (J $game "changelog.txt") (Bytes "Chan
 GameVersion "21-Oct-2026: 0.8.7 Build 261021 Public Release"
 Put (J $pack "campaigns" "sest-southern-watch" "campaign.ini") (Bytes "x")
 foreach ($n in 'sest-setup.ps1', 'sest-ui-keys.ps1', 'sest-profile.ps1') { Put (J $pack $n) ([IO.File]::ReadAllBytes((J $src $n))) }
+# Coordinated Strike Tool's reviewed range is pinned to its .dll's SHA-256.
+# The stand-in PC has a stand-in .dll, so the pack's copy of SETUP here is
+# given that file's hash in place of the real one.
+$cstDll = Bytes 'MZ stand-in CoordinatedStrikeTool 1.3.1'
+$cstSha = '093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941'
+$sha = [Security.Cryptography.SHA256]::Create()
+$cstStandIn = ([BitConverter]::ToString($sha.ComputeHash($cstDll)) -replace '-', '').ToLowerInvariant()
+$sha.Dispose()
+$setupText = [IO.File]::ReadAllText((J $src 'sest-setup.ps1'))
+Check ([regex]::Matches($setupText, $cstSha).Count -eq 1 -and $setupText -match "'3806686336' = @\{ Game = '0\.9\.3'; Low = '0\.8\.2'; High = '0\.9\.0'; Below = '0\.9\.4'; Dll = 'CoordinatedStrikeTool\.dll'\r\n\s+Sha256 = '$cstSha' \}") "SETUP's one reviewed range is Coordinated Strike Tool 1.3.1's, on 0.9.3, pinned to its .dll's SHA-256"
+Check ($setupText -match "(?m)^function CompatRanges \{\r\n    return @\{ '3806686336' = [^\r\n]*\r\n[^\r\n]*\} \}\r\n\}") "and it lists no other mod"
+Put (J $pack 'sest-setup.ps1') (Bytes $setupText.Replace($cstSha, $cstStandIn))
 $clBefore = Bytes "[Input]`r`n# Default value: F6`r`nToggleWindow = F6`r`n`r`n# Default value: F8`r`nRunProbe = F8`r`n`r`n[Window]`r`nRect = [100, 100, 400, 300]`r`n"
 Put $cl $clBefore
 
@@ -146,6 +162,11 @@ Mod '9000305' 'Range In' (Bytes "[Compatibility]`nGreaterThanEqualToVersion=0.8.
 Mod '9000306' 'Empty Value' (Bytes "[Compatibility]`nApproximateVersion=   `n") $null $null $null
 Mod '9000307' 'No Section' (Bytes "[Language_en]`nName=No Section`n") $null $null $null
 Mod '3732654992' 'THE REDFOR MOD' (Bytes $redfor) "ApproximateVersion=0.8.8`r`n" "ApproximateVersion=0.8.0`r`n" '0.8.8'
+# Coordinated Strike Tool's _info.ini as its author ships it, and a mod the
+# pack lists but SETUP does not review, with the same range and the same .dll.
+$cstInfo = "[Language_en]`nName=Coordinated Strike Tool`nDescription=Time-on-target planner. Press F8 in a mission. Requires BepInEx and AnchorChain.`n`n[Compatibility]`nGreaterThanEqualToVersion=0.8.2`nLessThanVersion=0.9.0`n"
+Mod '3806686336' 'Coordinated Strike Tool' (Bytes $cstInfo) $null $null $null
+Mod '9000308' 'Range Twin' (Bytes "[Compatibility]`nGreaterThanEqualToVersion=0.8.2`nLessThanVersion=0.9.0`n") $null $null $null
 for ($k = 0; $k -lt 40; $k++) { Mod ('95000' + $k.ToString('00')) ('Filler ' + $k) (Bytes "[Language_en]`nName=Filler`n") $null $null $null }
 $lo = New-Object System.Collections.Generic.List[string]
 $lo.Add('   #  workshop id   mod'); $lo.Add(''); $lo.Add('   1. (this pack)   SEST_Integration')
@@ -155,6 +176,8 @@ for ($k = 0; $k -lt $mods.Count; $k++) {
     Put (J $content $m.Id '_info.ini') $m.Info
     Put (J $content $m.Id 'units' 'x.ini') (Bytes "[General]`n")
 }
+Put (J $content '3806686336' 'CoordinatedStrikeTool.dll') $cstDll
+Put (J $content '9000308' 'CoordinatedStrikeTool.dll') $cstDll
 Put (J $pack "LOAD-ORDER.txt") (Bytes (($lo -join "`r`n") + "`r`n"))
 Put $settings (Bytes "[General]`r`nX=1`r`n[LoadOrder]`r`nNumberOfModFiles=1`r`nMod1Directory=9000001,True`r`n`r`n[Other]`r`nY=2`r`n")
 
@@ -309,6 +332,85 @@ try {
     Put (J $content '3732654992' '_info.ini') $redforMod.Info
     Remove-Item -LiteralPath (J $content '3732654992' 'plugins') -Recurse -Force
     Setup @('-RestoreModFiles') | Out-Null
+
+    # 7d. Coordinated Strike Tool declares 0.8.2 <= game < 0.9.0. On 0.8.7
+    # and 0.9.0 every run above left it as shipped. On 0.9.3, the game
+    # version its review is for, with the reviewed .dll, its LessThanVersion
+    # is raised to 0.9.4 under one comment line, its lower bound untouched
+    # and the author's file kept. Range Twin, which SETUP does not review, is
+    # named and left with the same range and the same .dll.
+    $cstLf = "LessThanVersion=0.9.0`n"
+    $cstMarked = Bytes ($cstInfo.Replace($cstLf, $marker + " (its author's LessThanVersion was 0.9.0; reviewed on game version 0.9.3); SETUP -RestoreModFiles puts it back`nLessThanVersion=0.9.4`n"))
+    $cstAuthor = Bytes $cstInfo
+    $twinInfo = ($mods | Where-Object { $_.Id -eq '9000308' }).Info
+    $cstRange = 'GreaterThanEqualToVersion=0\.8\.2, LessThanVersion=0\.9\.0'
+    $notMarked = 'Not marked, declared in a way SETUP does not change \(listed as not compatible\): '
+    $cstDllPath = J $content '3806686336' 'CoordinatedStrikeTool.dll'
+    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    $r = Setup @()
+    $n93 = [int]([regex]::Match($r.Out, '\[done\] (\d+) mod\(s\) made for an older game version marked compatible with 0\.9\.3').Groups[1].Value)
+    Check ($r.Code -eq 0 -and $r.Out -match 'All done' -and $r.Out -match '\[done\] declared for a range of game versions that ends before 0\.9\.3 but reviewed on it, so marked compatible with 0\.9\.3: Coordinated Strike Tool\r?\n') "on 0.9.3: Coordinated Strike Tool's reviewed range is marked, and only it"
+    Check ((Hex (Live '3806686336')) -eq (Hex $cstMarked) -and (Hex (Kept '3806686336')) -eq (Hex $cstAuthor)) "on 0.9.3: its file is the author's with one comment line and LessThanVersion=0.9.4, the lower bound as written, the author's file kept"
+    Check ((Hex (Live '9000308')) -eq (Hex $twinInfo) -and $null -eq (Kept '9000308') -and $r.Out -match ($notMarked + "[^\r\n]*Range Twin \(" + $cstRange + "\)") -and $r.Out -notmatch ($notMarked + '[^\r\n]*Coordinated Strike Tool')) "on 0.9.3: a mod SETUP does not review, with the same range and .dll, is untouched and still named; Coordinated Strike Tool is not named"
+    # Run again: nothing changes, and it counts as already marked.
+    $snap = @{}; foreach ($m in $mods) { $snap[$m.Id] = Hex (Live $m.Id) }
+    $r = Setup @()
+    $same = $true; foreach ($m in $mods) { if ((Hex (Live $m.Id)) -ne $snap[$m.Id]) { $same = $false } }
+    Check ($r.Code -eq 0 -and $same -and $n93 -gt 0 -and $r.Out -match ('\[ok\]   ' + ($n93 + 1) + ' mod\(s\) already marked compatible with 0\.9\.3') -and $r.Out -notmatch 'declared for a range|put back|Left as marked' -and (Hex (Kept '3806686336')) -eq (Hex $cstAuthor)) "on 0.9.3, run again: no file changes, Coordinated Strike Tool counts as already marked ($($n93 + 1))"
+    # Its .dll is no longer the reviewed file (the mod updated, say): the
+    # author's file goes back and is named, and stays as shipped after that.
+    Put $cstDllPath (Bytes 'MZ another build')
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -match ('\[done\] reviewed mod\(s\) marked before, on a game version or with a \.dll their review does not cover now, put back as their authors shipped them: Coordinated Strike Tool \(' + $cstRange + ', its \.dll is not the one reviewed\)\r?\n') -and $r.Out -match ('\[ok\]   ' + $n93 + ' mod\(s\) already marked')) "another .dll than the reviewed one: the author's file is back and named, not counted as already marked"
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -match ($notMarked + "[^\r\n]*Coordinated Strike Tool \(" + $cstRange + ", its \.dll is not the one reviewed\)")) "and run again: left as its author shipped it, named with the reason"
+    Put (J $content '3806686336' 'plugins' 'Extra.dll') $cstDll
+    Put $cstDllPath $cstDll
+    $r = Setup @()
+    Check ((Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $r.Out -match 'Coordinated Strike Tool \([^)]*its \.dll is not the one reviewed\)') "a second .dll beside the reviewed one: not marked"
+    Remove-Item -LiteralPath (J $content '3806686336' 'plugins') -Recurse -Force
+    # A declaration that is not the reviewed one, on the reviewed id.
+    Put (J $content '3806686336' '_info.ini') (Bytes $cstInfo.Replace('LessThanVersion=0.9.0', 'LessThanVersion=0.9.1'))
+    $r = Setup @()
+    Check ($null -eq (Kept '3806686336') -and $r.Out -match 'Coordinated Strike Tool \(GreaterThanEqualToVersion=0\.8\.2, LessThanVersion=0\.9\.1, not the declaration reviewed\)') "another range than the reviewed one on that mod: not marked"
+    Put (J $content '3806686336' '_info.ini') $cstAuthor
+    $r = Setup @()
+    Check ((Hex (Live '3806686336')) -eq (Hex $cstMarked) -and (Hex (Kept '3806686336')) -eq (Hex $cstAuthor) -and $r.Out -match 'so marked compatible with 0\.9\.3: Coordinated Strike Tool') "with the reviewed .dll and declaration again it is marked again"
+    # -RestoreModFiles takes the mark off like any other.
+    $r = Setup @('-RestoreModFiles')
+    $wrong = AllAsShipped
+    Check ($r.Code -eq 0 -and -not $wrong -and @(Get-ChildItem -LiteralPath $keep -File).Count -eq 0 -and $r.Out -match ('\[done\] ' + ($n93 + 1) + ' mod file\(s\) put back')) "-RestoreModFiles on 0.9.3 puts every file back byte for byte, Coordinated Strike Tool's author's lines among them ($wrong)"
+    # The game moves on to 0.9.4, which the review does not cover: the mark
+    # (which 0.9.4 no longer accepts anyway) comes off, and stays off.
+    Setup @() | Out-Null
+    Check ((Hex (Live '3806686336')) -eq (Hex $cstMarked)) "marked on 0.9.3 once more"
+    GameVersion "01-Dec-2026: 0.9.4 Build 261201 Public Release"
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -match ('put back as their authors shipped them: Coordinated Strike Tool \(' + $cstRange + ', reviewed on game version 0\.9\.3 only\)')) "on 0.9.4: the author's file is back and named"
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -match ($notMarked + "[^\r\n]*Coordinated Strike Tool \(" + $cstRange + ", reviewed on game version 0\.9\.3 only\)")) "on 0.9.4, run again: not marked, named with the reason"
+    # Back from 0.9.3 to 0.8.7, where the author's own range admits the
+    # game: the author's file goes back there too.
+    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    Setup @() | Out-Null
+    GameVersion "21-Oct-2026: 0.8.7 Build 261021 Public Release"
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -notmatch ($notMarked + '[^\r\n]*Coordinated Strike Tool')) "back on 0.8.7: the author's file, which that game accepts, is back"
+    # Marked, and the author's kept file lost: on 0.9.3 the mark stands; on
+    # 0.9.4 it is named and left, with nothing to put back.
+    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    Setup @() | Out-Null
+    Remove-Item -LiteralPath (J $keep '3806686336._info.ini') -Force
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstMarked) -and $r.Out -notmatch 'Left as marked before') "marked and its kept file lost, on 0.9.3: the mark stands"
+    GameVersion "01-Dec-2026: 0.9.4 Build 261201 Public Release"
+    $r = Setup @()
+    Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstMarked) -and $r.Out -match "Left as marked before, reviewed mod\(s\) on a game version or with a \.dll their review does not cover now, with no author's file kept to put back: Coordinated Strike Tool\r?\n") "marked and its kept file lost, on 0.9.4: named and left as it is"
+    Put (J $content '3806686336' '_info.ini') $cstAuthor
+    GameVersion "21-Oct-2026: 0.8.7 Build 261021 Public Release"
+    Setup @('-RestoreModFiles') | Out-Null
+    $wrong = AllAsShipped
+    Check (-not $wrong -and @(Get-ChildItem -LiteralPath $keep -File -ErrorAction SilentlyContinue).Count -eq 0) "after all that every mod file is as shipped again ($wrong)"
 
     # 8. The key helper fails: one warning, the rest of SETUP still runs.
     Put (J $pack 'sest-ui-keys.ps1') (Bytes "param([string]`$GameDir)`r`nthrow 'simulated failure'`r`n")
