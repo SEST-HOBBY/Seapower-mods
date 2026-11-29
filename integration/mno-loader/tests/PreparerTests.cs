@@ -5,10 +5,11 @@
 // compares the answers with the R16 fork (integration/beta-anchorchain),
 // whose AnchorChain.dll it also loads by reflection.
 //
-//   mono PreparerTests.exe <MNO build folder> <fork AnchorChain.dll> <references folder> <scratch folder> [probe folder]
+//   mono PreparerTests.exe <MNO build folder> <fork AnchorChain.dll> <references folder> <scratch folder> [probe folder] [Keel mods folder]
 //
 // The probe folder holds one folder per probe DLL (run-tests.sh builds them
-// from tests/probes): entry shapes that no captured image has.
+// from tests/probes): entry shapes that no captured image has. The Keel mods
+// folder is the output of build-keel-mods.sh.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -352,6 +353,26 @@ static class PreparerTests
             }
         }
         else Check(false, "no probe folder given; the probe checks did not run");
+
+        // 9b. The Keel flavour of the SEST beta mods (build-keel-mods.sh), in
+        // the SEST pack's plugins folder: Anchor Chain plugins MNO leaves to
+        // Keel unchanged, with no warnings, after every check.
+        if (args.Length > 5) {
+            string keelMods = Path.GetFullPath(args[5]);
+            string plugins = Path.Combine(scratch, "mods", "3812461539", "plugins");
+            Directory.CreateDirectory(plugins);
+            var sest = new[] { "SEST.RuntimeFixes.dll", "SEST.ContactsFix.dll", "SEST.IdentifyDataPaths.dll" }.Select(n => {
+                string to = Path.Combine(plugins, n); File.Copy(Path.Combine(keelMods, n), to); return to; }).ToArray();
+            var sestGate = Activator.CreateInstance(type);
+            begin.Invoke(sestGate, new object[] { Pass(Path.Combine(scratch, "cache-keel-mods"), nativeSha, sest, loadedNames) });
+            foreach (string path in sest) {
+                var sestAnswer = Answer(prepare.Invoke(sestGate, new object[] { Input(path, Sha(path), claims, nativeSha) }));
+                Console.WriteLine("Keel flavour " + Path.GetFileName(path) + ": " + sestAnswer["Decision"]);
+                Check(sestAnswer["Decision"] as string == "Unchanged" && ((string[])sestAnswer["Warn"]).Length == 0 && !claims.ContainsKey(Sha(path)),
+                    "Keel flavour " + Path.GetFileName(path) + " is unclaimed and Unchanged, with no warnings: " + sestAnswer["Decision"] + " (" + sestAnswer["Reason"] + ")");
+            }
+        }
+        else Console.WriteLine("NOT RUN: no Keel flavour folder given; the SEST mod checks in 9b did not run");
 
         // 10. MNO.Compat's OriginalLocation, without and with Keel's SourceOf.
         var paths = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "MNO.Compat").GetType("MNO.Compat.Paths", true);

@@ -1,0 +1,143 @@
+MNO ON R.A.T.S. KEEL - PLAY TEST NOTES
+Fill in as you go and save (Ctrl+S). 3-Collect-Keel-Results.cmd takes this file.
+For each check: pass, fail or not tried, then what you saw.
+
+Date and time:
+Sea Power build shown at the main menu:
+Hash table printed by 1-Build-Keel.cmd (paste it here):
+
+Anything 2-Install-MNO-on-Keel.cmd printed in yellow:
+
+K1  Keel test build starts, R16 loader stays off
+    Result (pass / fail / not tried):
+    Version on the 'Starting R.A.T.S. Keel' line:
+    SEST lines shown:
+    What I saw:
+
+K2  Keel card and Mods menu
+    Result (pass / fail / not tried):
+    Card ready line:
+    Card summary line:
+    Report header version:
+    Mods menu entries on top:
+    What I saw:
+
+K3  MNO Loader trusted and ran
+    Result (pass / fail / not tried):
+    The 'Preparer MNO Loader' line:
+    What I saw:
+
+K4  Prepared images (Use, with audit)
+    Result (pass / fail / not tried):
+    Mods with 'prepared by MNO Loader':
+    Adapted mods not RUNNING:
+    What I saw:
+
+K5  Holds with the author's reason
+    Result (pass / fail / not tried):
+    Held mods and reasons:
+    Unclear reasons:
+    What I saw:
+
+K6  Allow-list, duplicates, Airborne Side Guns
+    Result (pass / fail / not tried):
+    Kept out, with reason:
+    Airborne Side Guns state:
+    What I saw:
+
+K7  SEST mods: Keel copies run, R16 copies stay out
+    Result (pass / fail / not tried):
+    SEST Runtime Fixes Beta:
+    SEST UI Follow-up Beta:
+    SEST Identify Data Paths:
+    MNO Compat:
+    SEST Menu Background:
+    Pack copies (3812461539):
+    What I saw:
+
+K8  Known R16 symptoms gone
+    Result (pass / fail / not tried):
+    Beta-feature watermark absent:
+    Air preparation map filled:
+    What I saw:
+
+K9  Dynamic Campaign Mod battle start
+    Result (pass / fail / not tried):
+    P1:
+    P2:
+    P3:
+    Campaign map and colours:
+    What I saw:
+
+K10  GCO world campaign
+    Result (pass / fail / not tried):
+    G1:
+    G3:
+    What I saw:
+
+K11  Topographic Map
+    Result (pass / fail / not tried):
+    What I saw:
+
+K12  Identify data paths
+    Result (pass / fail / not tried):
+    Identify keeps data:
+    SEST Identify Data Paths state:
+    What I saw:
+
+K13  Enhanced Decoy chaff
+    Result (pass / fail / not tried):
+    Realistic Countermeasures off:
+    Realistic Countermeasures on:
+    Log 'Enabled v0.5.4' and no 'rolled back':
+    What I saw:
+
+K14  J-36, Osprey, Z-21, Jiutian
+    Result (pass / fail / not tried):
+    J-36:
+    Osprey:
+    Z-21:
+    Jiutian:
+    What I saw:
+
+K15  Better Tac Map
+    Result (pass / fail / not tried):
+    What I saw:
+
+K16  Echidna and Ghost Shark started by Keel
+    Result (pass / fail / not tried):
+    Report rows:
+    Echidna mast power:
+    Ghost Shark tube launch:
+    What I saw:
+
+K17  Arctic ice
+    Result (pass / fail / not tried):
+    I1:
+    I2:
+    I4:
+    What I saw:
+
+K18  Mods menu reload
+    Result (pass / fail / not tried):
+    Mod switched:
+    Result:
+    What I saw:
+
+K19  Restart reuses the cache
+    Result (pass / fail / not tried):
+    Same files and times:
+    Number of files:
+    What I saw:
+
+K20  Untrust test, then trust again
+    Result (pass / fail / not tried):
+    Note wording while untrusted:
+    Any mod still started while untrusted:
+    K3 after trust came back:
+    What I saw:
+
+Anything else (crashes, error boxes, slow loading, odd behaviour):
+
+
+

@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Builds and runs the MNO Loader preparer tests, and the R16 fork's own
-# assembly-preload-policy, beta-api-regressions and loader-source-contracts
-# groups, which show the fork is unchanged.
+# Builds and runs the MNO Loader preparer tests, the Keel flavour tests of
+# the SEST beta mods, and the R16 fork's own assembly-preload-policy,
+# beta-api-regressions and loader-source-contracts groups, which show the
+# fork is unchanged.
 #
-#   integration/mno-loader/tests/run-tests.sh <MNO build folder> <scratch folder> [references folder]
+#   integration/mno-loader/tests/run-tests.sh <MNO build folder> <scratch folder> [references folder] [Keel source folder]
 #
-# The MNO build folder is the output of build.sh. Everything this script
-# makes goes into the scratch folder; nothing in the repository changes.
+# The MNO build folder is the output of build.sh. The Keel source folder is a
+# checkout of R.A.T.S. Keel (or KEEL_SOURCE); its lib/AnchorChain.keel.bin
+# (Anchor Chain 1.1.0) is read as data, for the 1.1.0 resolve checks, and is
+# never copied anywhere else. Everything this script makes goes into the
+# scratch folder; nothing in the repository changes.
 set -uo pipefail
 if [ $# -lt 2 ]; then echo "usage: $0 <MNO build folder> <scratch folder> [references folder]" >&2; exit 2; fi
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -14,6 +18,9 @@ root=$(cd "$here/../../.." && pwd)
 build=$(cd "$1" && pwd)
 mkdir -p "$2"; work=$(cd "$2" && pwd)
 refs=$(cd "${3:-${SEST_REFERENCES:?give the references folder as the third argument or in SEST_REFERENCES}}" && pwd)
+keelsrc=${4:-${KEEL_SOURCE:-}}
+ac110=""
+[ -n "$keelsrc" ] && [ -f "$keelsrc/lib/AnchorChain.keel.bin" ] && ac110="$keelsrc/lib/AnchorChain.keel.bin"
 managed="$refs/managed"; core="$refs/bepinex/core"; plugins="$refs/bepinex/plugins"; workshop="$refs/workshop/library-1"
 sdk=$(dotnet --list-sdks | awk '$1 ~ /^([89]|[1-9][0-9])\./ { v = $1; p = $2 } END { gsub(/[\[\]]/, "", p); if (v != "") print p "/" v }')
 csc() { dotnet "$sdk/Roslyn/bincore/csc.dll" "$@"; }
@@ -44,8 +51,27 @@ tests="$root/integration/beta-feature-parity/tests"
 csc "${switches[@]}" -target:exe "-out:$fork/AssemblyPolicyTests.exe" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "$tests/AssemblyPolicyTests.cs"
 mapfile -t betaapi < <(ls "$tests"/BetaApiTests*.cs | LC_ALL=C sort)
 csc "${switches[@]}" -target:exe "-out:$fork/BetaApiTests.exe" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${betaapi[@]}"
+# The three SEST beta mods, fork flavour, from their unchanged sources with
+# this compiler, as build-roslyn.ps1 builds them (the Keel flavour tests
+# compare the Keel flavour's IL with these, method by method).
+beta="$root/integration/beta-feature-parity"
+forkmods="$work/fork-mods"
+mkdir -p "$forkmods/generated"
+mapfile -t runtimesrc < <(ls "$beta"/runtime/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$forkmods/SEST.RuntimeFixes.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${runtimesrc[@]}"
+runtimesha=$(sha256sum "$forkmods/SEST.RuntimeFixes.dll" | cut -d' ' -f1)
+for ns in Sest.UiFixes Sest.IdentifyDataPaths; do
+    printf 'namespace %s { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' "$ns" "$runtimesha" > "$forkmods/generated/$ns.Pins.cs"
+done
+mapfile -t uisrc < <(ls "$beta"/ui/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$forkmods/SEST.ContactsFix.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${uisrc[@]}" "$forkmods/generated/Sest.UiFixes.Pins.cs"
+csc "${switches[@]}" -target:library "-out:$forkmods/SEST.IdentifyDataPaths.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "$beta"/identify/*.cs "$forkmods/generated/Sest.IdentifyDataPaths.Pins.cs"
+# The Keel flavour, twice, to show the build is reproducible.
+"$root/integration/mno-loader/build-keel-mods.sh" "$work/keel-mods" "$build" "$refs" > "$work/keel-mods.log" 2>&1
+"$root/integration/mno-loader/build-keel-mods.sh" "$work/keel-mods-again" "$build" "$refs" > "$work/keel-mods-again.log" 2>&1
 # The MNO tests reference only the base class library and Cecil.
 csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" "$here/PreparerTests.cs"
+csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
 # Workshop Anchor Chain 1.3.0 and are never installed anywhere.
@@ -64,10 +90,24 @@ t() {
     local log="$work/$name.log"
     "$@" > "$log" 2>&1; local code=$?
     if [ $code -eq 0 ]; then echo "PASS $name"; else echo "FAIL $name ($code), see $log"; status=1; fi
-    grep -E "^FAIL|checks passed|checks: |MNO Loader preparer checks|^pass [0-9]|Ran [0-9]+ tests|^OK|^FAILED" "$log" | head -${LINES_PER:-40} | sed 's/^/    /'
+    grep -E "^FAIL|^NOT RUN|^Keel flavour|checks passed|checks: |MNO Loader preparer checks|^pass [0-9]|Ran [0-9]+ tests|^OK|^FAILED" "$log" | head -${LINES_PER:-40} | sed 's/^/    /'
 }
+reproducible() {
+    local n
+    for n in SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll build-receipt.json; do
+        cmp "$work/keel-mods/$n" "$work/keel-mods-again/$n" || return 1
+    done
+    echo "Keel flavour checks passed: two builds are byte-identical"
+}
+t keel-mods-reproducible reproducible
 export MONO_PATH="$deps:$fork"
-t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain.dll" "$refs" "$work/scratch" "$probes"
+t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain.dll" "$refs" "$work/scratch" "$probes" "$work/keel-mods"
+# The Keel flavour tests read images with Cecil only; the fork's AnchorChain
+# stays off MONO_PATH so nothing can bind it by name. They also check again
+# the images the preparer pass above adapted.
+MONO_PATH="$deps" t keel-mods mono "$work/KeelModTests.exe" "$work/keel-mods" "$build" "$fork/AnchorChain.dll" "$refs" "$forkmods" \
+    "$root/integration/beta-feature-parity/candidates/R16-20261125" "$work/keel-scratch" \
+    "$work/scratch/BepInEx/cache/Keel-prepared/io.github.sest-hobby.mno-loader" ${ac110:+"$ac110"}
 t assembly-preload-policy mono "$fork/AssemblyPolicyTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"
 t beta-api-regressions mono "$fork/BetaApiTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"
 (cd "$root" && t loader-source-contracts python3 integration/beta-anchorchain/test_source_contract.py)
