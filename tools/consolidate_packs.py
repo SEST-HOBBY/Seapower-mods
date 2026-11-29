@@ -292,6 +292,16 @@ def credits_text(staged):
               "photographs from the SEST gallery. Each carries its photographer",
               "and licence on the picture; the full credits, with sources, are",
               "in Gallery/PHOTO_CREDITS.txt."]
+    # The photographs and charts the runtime puts on a generated battle's
+    # briefing (integration/world-sandbox/build_battle_briefings.py).
+    if "gco_briefing/GCO-BRIEFING-CREDITS.txt" in staged:
+        L += ["", "The photographs a Global Command Operations battle briefing",
+              "shows (gco_briefing/banners.bin) are real photographs from the",
+              "SEST gallery, cropped; each is shown with its creator and",
+              "licence, and all are listed with their sources in",
+              "gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them",
+              "(gco_briefing/charts.bin) are drawn by SEST from Natural Earth",
+              "map data (naturalearthdata.com, public domain)."]
     # Read off what is staged, like the rest of this file: a campaign that
     # ships ribbon art ships its SOURCES.txt beside it.
     ribbon_notes = sorted(rel for rel in staged if rel.startswith("campaigns/")

@@ -29,6 +29,14 @@ photographs from the SEST gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.
 
+The photographs a Global Command Operations battle briefing
+shows (gco_briefing/banners.bin) are real photographs from the
+SEST gallery, cropped; each is shown with its creator and
+licence, and all are listed with their sources in
+gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
+(gco_briefing/charts.bin) are drawn by SEST from Natural Earth
+map data (naturalearthdata.com, public domain).
+
 SEST's campaign ribbon strips are drawn by code: no AI imagery,
 nothing traced. Real-award strips represent the published
 designs; they are game awards, not real honours. Other award

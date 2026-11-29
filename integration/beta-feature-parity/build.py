@@ -132,6 +132,7 @@ def main():
     compile('MissionAwardsTests.exe', [HERE / 'tests/MissionAwardsTests.cs'])
     compile('WorldStormsTests.exe', [HERE / 'tests/WorldStormsTests.cs'])
     compile('WorldCommanderBookTests.exe', [HERE / 'tests/WorldCommanderBookTests.cs'])
+    compile('WorldBattleBriefingTests.exe', [HERE / 'tests/WorldBattleBriefingTests.cs'])
     compile('LocalWeatherTests.exe', [HERE / 'tests/LocalWeatherTests.cs', HERE / 'runtime/LocalWeatherPolicy.cs', HERE / 'runtime/StormMapGeometry.cs'])
     compile('SeaIceTests.exe', [HERE / 'tests/SeaIceTests.cs', HERE / 'tests/SeaIceGolden.g.cs', HERE / 'runtime/SeaIceModel.cs',
                                 HERE / 'runtime/SeaIceRules.cs', HERE / 'runtime/SeaIceWake.cs', HERE / 'runtime/SeaIceData.g.cs', HERE / 'runtime/SeaIceArcticData.g.cs', HERE / 'runtime/SeaIceAntarcticData.g.cs',
@@ -148,6 +149,8 @@ def main():
     source_files += list((HERE / 'tests').glob('*.cs')) + list((HERE / 'tests').glob('*.ps1'))
     source_files += [HERE / 'README.md', HERE / 'R11-PC-TESTS.txt', ROOT / 'tools/capture-beta-references.ps1']
     source_files += [ROOT / 'tools/make_sest_weather.py', ROOT / 'tools/tests/test_make_sest_weather.py', ROOT / 'tools/tests/sest_weather_cases.json']
+    source_files += [ROOT / 'integration/world-sandbox/build_battle_briefings.py', ROOT / 'tools/tests/test_battle_briefings.py',
+                     ROOT / 'integration/world-sandbox/SEST_World_Campaign/gco_briefing/manifest.json']
     source_files += [ROOT / 'tools/make_sea_ice_data.py', ROOT / 'tools/sea_ice_model.py', ROOT / 'tools/sea_ice_edges.json', ROOT / 'tools/tests/test_sea_ice_model.py']
     # The storm tests' fixture: verify.py's world-placed-storms runs against this sidecar,
     # local-battle-weather loads this campaign.json (DCM's CampaignDefinition.Load: Groups D, E

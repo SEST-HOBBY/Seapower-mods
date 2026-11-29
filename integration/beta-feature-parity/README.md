@@ -442,6 +442,136 @@ its two readers and the load path in the image; `WorldCommanderBookTests.cs`
 runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
 campaign (portrait pictures are not in the repository: manifest entries only).
 
+## Photo card and chart for GCO's generated battles (`runtime/WorldBattleBriefing.cs`)
+
+Owner, 29 Nov 2026: every battle GCO generates should open like the hand-built
+missions, with a real, credited photograph above the order and a drawn chart
+beside it. Nothing here has been run in the game; the facts are read from the
+two images.
+
+Dynamic Campaign Mod 1.0.4 writes each battle when it is fought.
+`MissionWriter.Write(BattlePlan plan, string title, string folder, ...)`
+(public static, one caller, `BattleSession.WriteMission`) creates
+`<folder>/battle_<id>.ini` and, when the plan has a `Briefing`,
+`<folder>/battle_<id>_briefing/BriefingText_en.xml`: one text-only `<Grid>`
+from `BriefingPaper.Body`. It names that file as `MissionBriefingLeftPane`
+under `[Language_en]` and writes no right pane. The game mounts the sibling
+`<mission>_briefing` folder as `missions/_briefing`
+(`FileManager.ResolveMissionFolders`, `MountMission`), loads every `*.png`,
+`*.jpg`, `*.bmp` in it under its file name without extension
+(`MissionBriefViewModel.LoadAssets`, hence `{Binding Assets[<stem>]}`), and
+shows `missions/_briefing/BriefingMap_en.xml` on the right when that file
+exists (`ResolvePanes`). So files added to that folder are enough: no ini key
+is written.
+
+`WorldBattleBriefing` is a postfix on `Write`, by reflection, for a campaign
+whose id starts with `sest.world_sandbox_2028.regional` and for no other:
+
+- **Photo.** The pack's `gco_briefing/manifest.json` maps unit types to
+  credited photographs (below). The card takes the photo of the first of the
+  player's own ships or submarines that has one, then aircraft, then the same
+  for allied units under the player's side; failing that, one from the pool of
+  the player's navy (photos mapped only to that nation's units); failing that,
+  none, and the card stays DCM's text. Never an enemy unit's photo. The
+  caption is the manifest's credit line: the photo's own label, its creator
+  and its licence, exactly as `build_pack.banner_xml` prints it.
+- **Left card.** `BriefingText_en.xml` becomes
+  `<StackPanel><Image Source="{Binding Assets[sest_banner_<id>]}" Width="900"
+  HorizontalAlignment="Left"/><TextBlock ... Text="<credit>"/>` followed by
+  DCM's file byte for byte and `</StackPanel>`: the form of the shipped
+  mission cards.
+- **Chart.** The base chart in which `Engagement.Point` lies furthest from an
+  edge is copied in as `sest_gco_<tile>.png` and shown enlarged one to three
+  times about the battle, clipped by a `Grid ClipToBounds="True"` (the game's
+  own wrapper uses the same). A `Canvas` over it carries the title block (the
+  order's subject; "SEST GCO | date time | position"), one mark and label per
+  own group (`BattleUnit.Position`, grouped by `GroupName`), DCM's own
+  estimate of the enemy as an area (`Engagement.Estimates` centre and radius,
+  else `TheirShownAt`; a true enemy position is never read for the chart), a
+  scale bar, a legend and a world locator (`sest_gco_locator.png`) with the
+  view boxed. Only `Viewbox`, `Grid`, `Canvas`, `Image`, `Border`,
+  `StackPanel`, `TextBlock` and `Ellipse` are used, all of which vanilla
+  briefing pages use.
+- **Fail closed.** Everything is built and checked in memory first (each
+  picture against the manifest's SHA-256, both pages with `XmlReader`); the
+  new files are written, then DCM's card last. On any fault whatever was
+  written is removed, DCM's card is put back, and the battle opens exactly as
+  DCM wrote it, with one line "battle briefing unavailable for this battle;
+  Dynamic Campaign Mod's own battle briefing retained: ...". The postfix
+  swallows every exception: one escaping would reach `CampaignUI.PlayBattle`'s
+  "mission not written" and cancel the battle. A Battle AI test battle
+  (`BattlePlan.TestBattle`) and a battle without a paper are left alone.
+- **Clean-up.** Only files inside `battle_<id>_briefing` are written, and
+  DCM's `CampaignSession.ClearBattles` deletes the whole `battles` folder when
+  a campaign is loaded or started. A battle written again under the same id
+  has last time's additions removed first.
+
+`Bind` refuses any image but 1.0.4 (b816459d) and checks, before patching:
+`Write`'s signature and parameter names; that `Write` still loads the
+literals `battle_{0}.ini`, `battle_{0}_briefing`, `BriefingText_en.xml` and
+`{StaticResource Font.Size.Header}`; that `Text` loads
+`MissionBriefingLeftPane=` and `[Language_en]`; that `BriefingPaper.Body`
+starts a `<Grid xmlns=`; every field read from `BattlePlan`, `Engagement`,
+`BattleUnit`, `EnemyEstimate`, `GeoPoint` and `Briefing`; and the five
+`BattleUnitKind` names.
+
+Switches under `[Runtime]` (both read once at start; independent of every
+other switch):
+
+- `WorldBattleBriefing=0` installs nothing; every battle is DCM's own. On
+  when the line is absent.
+- `WorldBattleBriefingChart=drawn` (default) | `symbols` | `off`. `symbols`
+  writes no chart page and adds the one line
+  `MissionBriefingGenerateMapFromSymbols=True` after DCM's left-pane line, so
+  the game draws its own symbol map (player units only). It is an opt-in for
+  the case that the drawn chart does not render on a PC: the game's symbol
+  reader was not traced against DCM's mission layout. `off` keeps the photo
+  card only.
+
+Log lines start "battle briefing: ": "switched off (WorldBattleBriefing=0)";
+"Dynamic Campaign Mod is not loaded; nothing installed, ..."; "installed on
+Dynamic Campaign Mod 1.0.4 MissionWriter.Write; ..."; "not installed:
+<reason>"; per battle "battle <id> at <position>: photo <id> (<why>), chart
+<tile> (<n> own groups, <n> reported enemy, x<zoom>); ..."; "the campaign is
+not Global Command Operations; ..." once.
+
+**The data** is built by `integration/world-sandbox/build_battle_briefings.py`
+(run by `build_dynamic_campaign.py`, so by `tools/build_all.py`) into the
+pack's top-level `gco_briefing/` folder (not `assets/`, whose pictures
+CREDITS.txt lists as the carried F-35A's):
+
+- `banners.bin`: 375 photographs at 900x320, JPEG quality 82 (20.4 MB), for
+  875 of the campaign's 1,675 unit types. Selection, crop and credit are
+  `build_pack`'s own (`gallery_catalogue`, `profile_pictures`,
+  `briefing_photo_ok`, `banner_png`, `photo_credit`): a photo with no
+  printable creator or no licence is not shipped. 16 navies have a pool of exact-class photos.
+- `charts.bin`: 361 base charts at 2192x1328 and a 720x360 world locator, as
+  64-colour PNG (17.5 MB), in `briefing_maps`' colours from Natural Earth
+  1:10m. 245 are drawn with straight meridians between 55S and 55N; 116 are
+  pole-centred (azimuthal equidistant, north up at the chart's middle) for
+  the higher latitudes, where straight meridians would stretch the picture.
+  Every position from 79S to 89N and 100W to 258E is at least 3 degrees of
+  arc (180 nm) inside its best chart.
+- `manifest.json`: unit type to photo, each photo's credit line, the pools,
+  each chart's projection numbers, and the offset, length and SHA-256 of
+  every picture. `GCO-BRIEFING-CREDITS.txt` lists every photo with creator,
+  licence and source.
+
+Two container files keep the upload at 4,897 files instead of 5,631.
+`WorldBattleBriefingTests.cs` calls DCM's real `MissionWriter.Write` for
+battle plans built from DCM's own types (switched off, another campaign, GCO,
+no photo, pool, seven faults, the ends of the campaign box, both chart
+options) and compares with DCM's own output byte for byte;
+`tools/tests/test_battle_briefings.py` holds the credit rule, the chart
+coverage and the projection on the built files.
+
+Only a PC run can show: that the launch briefing appears for a DCM battle at
+all; that the game takes the sibling-folder branch for DCM's battles folder
+(no `_info.ini` with `[Bundle]` above it); that the JPEG photo and the
+indexed-colour PNG chart load; that the wrapped card and the Canvas overlay
+render as intended (pane width, fonts, clipping); and that Restart from the
+debrief shows them again.
+
 ## Placed storms in the world campaign (`runtime/WorldStorms.cs`, `runtime/StormSidecar.cs`)
 
 A campaign folder that holds `sest-weather.json` beside its `campaign.json`
