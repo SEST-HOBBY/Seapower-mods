@@ -3,7 +3,7 @@
   "workshop_item_id": "3812461539",
   "revision": "R16-20261125-sea-power-093-261123-ea653e49",
   "archive": "SEST-Beta-Features.zip",
-  "archive_sha256": "e4fa2f041ad5d2e68d7d30a23aa9da6f69c8676b9e6a6e596e0f231c6cbb9478",
+  "archive_sha256": "ac4811644739d20d14a11a83ce85b146c42df105ba84a8e3eb2c590131b8e3ae",
   "target_game_sha256": "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a",
   "target_game_label": "0.9.3-261123 public beta",
   "files": {
@@ -19,9 +19,9 @@
     "Repair-Beta-Startup.cmd": "0034b2291882b07e96f52f3b0e507a6534b964971ca2db1956f61207d7b5b108",
     "Repair-SEST-Beta-Startup.ps1": "69e9b6885d4dcfac4113d7f3959f5a915f52a177f71886bfccbfb7d1298713e5",
     "Restore-Previous-SEST.cmd": "a223949189330bf6e989329facc4ee5eef9e87925162f69121ca705e448b3a31",
-    "SOURCE-CHANGES.patch": "a8e031b5668817b5ffa5dbd7542402646976d1f376396ee8456033bc0d3cbfdf",
+    "SOURCE-CHANGES.patch": "12384e8392a894cb398100e43d7090e11aa0d8294327af822332ed26c0c9a2b4",
     "Topography-MIT-LICENSE.txt": "94e98abb57271ff4963618f23a8b7da20cafc00d96b7cd0ba7c16093541f1559",
-    "VALIDATION.json": "6e962df0160cc8b18111816a5ac1fb4e703da070d96e2435041552d53378b20d",
+    "VALIDATION.json": "76e225cce0a0cb6ddc4309cd16870ed4c0ce69584ae13e64ebf1494f30383be9",
     "capture-beta-references.ps1": "eba59080d96cd1f87dfe947240d78ab1db1bae181a4692e3339d34350853fd0c",
     "payload/AnchorChain.dll": "a3ab5d6c5edb34e0958fc3730098e899cc35c223f9538ecc98713b32a6ed2507",
     "payload/SEST.BetaSafeBootstrap.dll": "770d9cebb6de33bc906c21b8676dd0404af6ae5c327bdc93f360132bff613476",
@@ -29,7 +29,7 @@
     "payload/SEST.IdentifyDataPaths.dll": "d278e1d36357ea1a74ba394aab7d820b268b26bf5ad0a972ffc308576efbff13",
     "payload/SEST.RuntimeFixes.dll": "2c97fc876e9345b7c7f7abd61ca903b127bb0c21b32d8e95b435c18d5e91793f",
     "payload/build-receipt.json": "64d065cccc86a6a86f38b0a53d188ea47b7a8838046562765a92dd51cb8ad008",
-    "repair-receipt.json": "ea91d5cd059498b34f160ddb9a7f31fd8d84770df77e1d693a51d33732d66141"
+    "repair-receipt.json": "b6769c2023b7f1ed885fbd6d1fe4227dbb8a7414f89eb3280524f1d6e368a272"
   },
   "features": [
     "World Operations",

@@ -1109,12 +1109,15 @@ def main():
     fields = build_airbases()
     repaired_land = build_land_repairs()
     returned += restore_vanilla_sensor_sections()
+    e7a_restored, e7a_sources = restore_stale_sensor_copy()
     radars = fix_broken_radar_keys()
 
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
     print(f"  + {len(added)} sensor definitions no mod supplied: {', '.join(added)}")
     print(f"  + {len(radars)} radar(s) with a Role or Type the game cannot read, corrected: {', '.join(radars)}")
+    print(f"  + sensors.ini: {len(e7a_restored)} section(s) taken back from the E-7A item's pre-0.9.0 copy "
+          f"({', '.join(f'{n} from {k}' for k, n in sorted(e7a_sources.items()))})")
     print(f"  + {len(named)} loadout display names: {', '.join(named)}")
     print(f"  + {len(carried)} vessel name section(s) carried: {', '.join(carried)}")
     print(f"  + loading text: {own} quotations in place of the game's tips"
@@ -1329,6 +1332,72 @@ def restore_vanilla_sensor_sections():
                         + "\n".join(blocks), encoding="utf-8")
     return out
 
+
+# The deprecated E-7A Wedgetail item (3499239964) ships a copy of the game's
+# whole systems/sensors.ini from before 0.9.0 beside its own radar. Sitting at
+# load position 103, its copy is the winning definition of about 220 of the
+# game's own sensor sections - [Eyes], [Optics], SPS-49, SPG-62, SQS-53 and
+# MGK-355 among them - at pre-0.9.0 values, without keys the game has added
+# since (FCSolutionGainRate, SignalProcessing, MaxConvergenceZones). It also
+# shadows the deliberate versions of mods listed below it (Red Storm Arsenal's
+# SPG-60, SPG-62 and MGK-355, the Royal Navy's and RADF's Type 293Q). The
+# owner chose on 30 Nov 2026 to undo that: for every game sensor section the
+# copy wins with different keys, this pack carries what would win if the copy
+# were not there - the next mod in the load order that defines the section
+# differently, else the game's own text. The game's text comes from the
+# installed 0.9.3 Build 261123 (data/game-reference/0.9.3-261123, exported on
+# the owner's PC 30 Nov 2026), not mods-source/_vanilla (0.9.0), because R16
+# targets that build. The item's own sections (its MESA radar and the rest no
+# game file defines) are left alone, and the item stays required.
+STALE_SENSOR_COPY = "3499239964"
+GAME_REFERENCE = ROOT / "data" / "game-reference" / "0.9.3-261123"
+
+
+def restore_stale_sensor_copy():
+    game_file = GAME_REFERENCE / "systems" / "sensors.ini"
+    game = {n: (h, b) for n, h, b in ini_sections(read_file(game_file).replace("\r", ""))}
+    if len(game) < 500:
+        sys.exit(f"{game_file}: only {len(game)} sections - not the game's sensors.ini")
+    held = set(STALE_VANILLA_SENSORS) | set(BROKEN_RADAR_KEYS) | set(MISSING_SENSORS)
+    restored, blocks, sources = [], [], {}
+    for name, cands in sorted(system_definitions("sensors.ini").items()):
+        if name in held or name not in game:
+            continue
+        loaded = [c for c in cands if c[0] < 10**5]          # in the load order, or vanilla
+        if not loaded or loaded[0][1] != STALE_SENSOR_COPY:
+            continue                                         # someone above it wins
+        stale = keyed(loaded[0][3])
+        if stale == keyed(game[name][1]):
+            continue                                         # the copy says what the game says
+        # A mod known to ship a whole stale copy of the game's systems files
+        # (STALE_VANILLA_COPIES, STALE_COMBAT_COPIES) is not a deliberate
+        # definition either: skip it and fall through to the game's text.
+        nxt = next((c for c in loaded[1:] if c[1] != "_vanilla" and keyed(c[3]) != stale
+                    and c[1] not in STALE_VANILLA_COPIES + STALE_COMBAT_COPIES), None)
+        if nxt:
+            src, header, body = nxt[1], nxt[2], nxt[3]
+            why = f"the next definition in the load order, from {src}"
+        else:
+            src, (header, body) = "game", game[name]
+            why = "the game's own definition (0.9.3 Build 261123)"
+        blocks.append(f"# [{name}]: {why}, restored over the pre-0.9.0 copy in {STALE_SENSOR_COPY}.\n"
+                      f"{header}\n{own_lines(body)}\n")
+        restored.append(name)
+        sources[src] = sources.get(src, 0) + 1
+    if len(restored) < 150:
+        sys.exit(f"only {len(restored)} sections restored over {STALE_SENSOR_COPY} - expected about 220; "
+                 "has the item changed? Re-decide STALE_SENSOR_COPY")
+    path = OUT / "systems" / "sensors.ini"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prior = path.read_text(encoding="utf-8") if path.exists() else ""
+    have = {n for n, _, _ in ini_sections(prior)}
+    clash = sorted(have & set(restored))
+    if clash:
+        sys.exit(f"sensors.ini would define these twice: {clash}")
+    path.write_text(prior + ("\n" if prior else "")
+                    + f"# Game sensor sections the deprecated E-7A item's pre-0.9.0 copy ({STALE_SENSOR_COPY}) "
+                      "would otherwise hold.\n\n" + "\n".join(blocks), encoding="utf-8")
+    return restored, sources
 
 # Sensor types that units mount but NO mod defines, so the sensor is inert.
 # systems/ merges section-by-section, so supplying the missing definition adds

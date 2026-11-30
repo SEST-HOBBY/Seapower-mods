@@ -485,6 +485,55 @@ class SystemsAfter090(unittest.TestCase):
         self.assertRegex(section(shipped, "MK15B"), r"(?m)^MissileInterceptChance=50\b")
 
 
+class StaleE7ASensors(unittest.TestCase):
+    """The deprecated E-7A Wedgetail item (3499239964) ships a pre-0.9.0 copy
+    of the game's whole sensors.ini and, at load position 103, held about 220
+    of the game's sensors at old values and shadowed Red Storm Arsenal's own
+    SPG-60/62 and MGK-355/400. The owner chose on 30 Nov 2026 to take them
+    back (STALE_SENSOR_COPY): the built file carries what would win without
+    the copy, the game's 0.9.3 Build 261123 text (data/game-reference) where
+    no other mod defines the section."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.build = builder()
+        cls.game = read(cls.build.GAME_REFERENCE / "systems" / "sensors.ini")
+        cls.e7a = read(ROOT / "mods-source/3499239964/systems/sensors.ini")
+        cls.rsa = read(ROOT / "mods-source/3413868677/systems/sensors.ini")
+        cls.built = read(FIXES / "systems" / "sensors.ini")
+
+    def test_reference_is_the_261123_game_file(self):
+        log = read(self.build.GAME_REFERENCE / "changelog.txt")
+        self.assertIn("0.9.3 Build 261123", log.split("\n\n")[0] + log[:400])
+        self.assertGreater(len(headers(self.game)), 570)
+
+    def test_game_sections_restored_at_the_game_text(self):
+        k = self.build.keyed
+        for name in ("Eyes", "Optics", "SPS-49", "SQS-53"):
+            with self.subTest(name=name):
+                self.assertNotEqual(k(section(self.e7a, name)), k(section(self.game, name)))
+                self.assertEqual(k(section(self.built, name)), k(section(self.game, name)))
+
+    def test_lower_mods_own_versions_win_again(self):
+        k = self.build.keyed
+        for name in ("SPG-60", "SPG-62", "MGK-355_Hull", "MGK-400"):
+            with self.subTest(name=name):
+                self.assertEqual(k(section(self.built, name)), k(section(self.rsa, name)))
+
+    def test_e7a_own_sections_untouched_and_no_duplicates(self):
+        own = [n for n in headers(self.e7a) if section(self.game, n) is None]
+        self.assertTrue(own)
+        names = headers(self.built)
+        self.assertEqual(len(names), len(set(names)))
+        mine = set(headers(self.built)) & set(own)
+        self.assertFalse(mine & {n for n in own if n not in self.build.MISSING_SENSORS})
+
+    def test_count_is_about_the_known_size(self):
+        n = self.built.count("pre-0.9.0 copy in 3499239964")
+        self.assertGreaterEqual(n, 200)
+        self.assertLessEqual(n, 245)
+
+
 class RussianRegistration(unittest.TestCase):
     """The Russian Federation, not the USSR: one #!extend Nation stub per unit
     on its winning variants or squadrons file (the owner's rule of 11 Nov

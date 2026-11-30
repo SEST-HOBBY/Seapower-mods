@@ -56,3 +56,6 @@ data/load-order.preview.txt linguist-generated=true
 # out of GitHub's language statistics.
 mods-source/** -text
 mods-source/** linguist-vendored=true
+
+# data/game-reference/ holds files exported from the installed game, byte for byte.
+data/game-reference/** -text

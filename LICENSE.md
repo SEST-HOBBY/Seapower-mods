@@ -32,16 +32,28 @@ collection.
 - The underlying upstream files remain the property of their authors and are subject to their terms.
   Neither licence above applies to them.
 - Original authors are credited in `CREDITS.txt`.
-- The Workshop items listed in `REQUIRED-MODS.txt` remain required. This pack does not redistribute
-  third-party 3D models, DLLs or standalone mods.
-- `mods-source/` is a reference mirror of exported Workshop mod files by many authors. It is excluded
-  from both licences above.
+- The Workshop items listed in `REQUIRED-MODS.txt` remain required. This pack redistributes no
+  third-party DLLs or standalone mods. The one third-party 3D model it carries is Greene's RAAF F-35A
+  (model and textures), kept because its Workshop item was removed; it remains Greene's and is
+  credited in `CREDITS.txt`. The Anchor Chain fork DLL is covered by section 1.
+- On Sea Power 0.9.3 Build 261123, SEST's loader checks some required mods' DLLs by SHA-256 and writes
+  adapted copies of them to a private cache on the player's own PC, and SEST's runtime hooks some of
+  them. Those copies are not distributed, the original Workshop files are not changed, and they remain
+  their authors' work under their terms.
+- `mods-source/` is a reference mirror of exported Workshop mod files by many authors, and
+  `data/game-reference/` holds files exported from the installed game for comparison. Both are
+  excluded from both licences above.
 
-## 4. Third-party imagery (SEST_Gallery)
+## 4. Third-party imagery (Gallery and briefings)
 
 Photographs from Wikimedia Commons, government archives and other sources remain under their own
-licences (for example Public Domain, CC BY or CC BY-SA). Per-image author, licence and source are
-recorded in `CREDITS.txt`.
+licences (for example Public Domain, CC0, CC BY, CC BY-SA or the Open Government Licence). This
+includes the photos in `SEST_Gallery` and the cropped and resized briefing photos in `gco_briefing/`
+(packed in `banners.bin`). Section 2 does not apply to them: each photo, and each crop of it, stays
+under its own licence, and a crop of a CC BY-SA photo is shared under that CC BY-SA licence. Author,
+licence, source and the changes made are recorded per image in `Gallery/PHOTO_CREDITS.txt` and
+`gco_briefing/GCO-BRIEFING-CREDITS.txt`. Coastlines on the briefing charts are from Natural Earth
+(public domain).
 
 ## 5. Non-affiliation
 

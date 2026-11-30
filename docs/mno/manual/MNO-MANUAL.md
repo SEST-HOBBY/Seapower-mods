@@ -47,7 +47,7 @@ Modern Naval Operations (MNO) is SEST's free, non-commercial integration mod pac
 ### What MNO is not
 
 - **MNO does not contain other authors' mods.** The ships, aircraft, models, weapons and supporting tools come from their original Workshop authors. They are *Required Items*. You get them all from one Steam collection: *Modern Naval Operations | Required Mods* (collection 3812390790).
-- **MNO does not ship Dynamic Campaign Mod.** Dynamic Campaign Mod is Bungalow's work and is a Required Item. On Build 261123, SEST adapts it in memory when the game loads it, because that build changed the map. Nothing of Dynamic Campaign Mod is copied into MNO.
+- **MNO does not ship Dynamic Campaign Mod.** Dynamic Campaign Mod is Bungalow's work and is a Required Item. On Build 261123, SEST's loader checks its DLL by SHA-256 and loads an adapted copy from a private cache on your PC, because that build changed the map. Your Workshop copy is not changed. Nothing of Dynamic Campaign Mod is copied into MNO.
 - **MNO is not affiliated with Triassic Games or MicroProse.** It contains no game files.
 - **The campaigns are fiction.** The story, each nation's conduct in it, the companies, officers, incidents and dates are made up. Real warships appear under their real names.
 
@@ -666,7 +666,7 @@ On Build 261123, SEST's loader starts other authors' code mods. It checks each o
 
 | Mod | What SEST does |
 |---|---|
-| Dynamic Campaign Mod 1.0.2 (Bungalow) | Bridged in memory for the Build 261123 map change |
+| Dynamic Campaign Mod 1.0.4 (Bungalow) | Adapted copy in a private cache on your PC, for the Build 261123 map change |
 | Anchor Chain | SEST's loader waits for the Workshop folders, then starts Anchor Chain itself |
 | R.A.T.S. Topographic Map 1.8.1 | Adapted |
 | R.A.T.S. Pop-Out Windows 1.4.1 | Pinned; SEST's pop-out bridges use it |
@@ -773,7 +773,7 @@ If the problem is with a particular unit or mod, please credit its original auth
 ### Credits
 
 - **Modern Naval Operations** is by SocRefleX27 / SEST-DEV.
-- **Dynamic Campaign Mod** is by **Bungalow** (Workshop 3813157776). GCO runs on it. It is a Required Item, and SEST adapts it in memory on Build 261123. Nothing of it is shipped in MNO.
+- **Dynamic Campaign Mod** is by **Bungalow** (Workshop 3813157776). GCO runs on it. It is a Required Item, and on Build 261123 SEST loads an adapted copy of it from a private cache on your PC. Nothing of it is shipped in MNO.
 - **Anchor Chain** and its preloader belong to their authors. SEST's modified Anchor Chain keeps its MIT notice.
 - **R.A.T.S.** mods (Topographic Map, Pop-Out Windows, Rigging, Sensor Views), **Sensor View**, **RAN / Echidna SRT-01** and **RAN Ghost Shark XL-AUV** are their authors' work. The Topographic Map adapter keeps the Topography MIT notice.
 - **Coordinated Strike Tool**, **Combat Cost Tracker**, **Contact Log**, **Group Manager**, **Better TacMap**, **Identify Expanded**, **RE-power** and every ship, aircraft and weapon mod in the collection belong to their authors.

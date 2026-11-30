@@ -173,8 +173,10 @@ DCM_CREDIT = [
     "", "SEST's own code is in plugins/ and in the beta-support/ feature",
     "archive. On Sea Power 0.9.3 Build 261123 the bundled features adapt",
     "Dynamic Campaign Mod by Bungalow (workshop 3813157776), a required",
-    "item, in memory when the game loads it, for that build's map change.",
-    "Nothing of Dynamic Campaign Mod is copied or shipped here:",
+    "item, for that build's map change: the loader checks its DLL by",
+    "SHA-256, writes an adapted copy to a private cache on the player's",
+    "own PC and loads that copy, and SEST's runtime hooks it while the",
+    "game runs. Nothing of Dynamic Campaign Mod is copied or shipped here:",
     "DynamicCampaignMod.dll stays its author's and comes from its own",
     "Workshop item."]
 
