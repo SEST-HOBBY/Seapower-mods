@@ -341,9 +341,12 @@ internal static class WorldOperations
             if (filedState == null) return;
             string filedSide = S(filedState, "PlayerSideId");
             // The current campaign's own definition when it is the live one,
-            // so these keys match the unread scan's exactly.
+            // and the playthrough's GroupSeed, so these keys match the unread
+            // scan's (Poll: id:side:GroupSeed) exactly. Without the seed a
+            // result read before the next unread scan was filed under a scope
+            // the ledger never counts, so it was lost to ribbons and tasks.
             object filedDefinition = ReferenceEquals(filedState, state) && definition != null ? definition : Get(filedState, "Definition");
-            var entry = new Filed { Outcome = __0, Scope = S(filedDefinition, "id") + ":" + filedSide, Side = filedSide };
+            var entry = new Filed { Outcome = __0, Scope = S(filedDefinition, "id") + ":" + filedSide + ":" + S(filedState, "GroupSeed"), Side = filedSide };
             lock (filedLock)
             {
                 if (filed.Count >= FiledLimit)
