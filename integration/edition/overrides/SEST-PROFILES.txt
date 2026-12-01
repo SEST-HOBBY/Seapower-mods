@@ -1,0 +1,46 @@
+MODERN NAVAL OPERATIONS - CURRENT BUILD AND COMPANION KIT MIGRATION
+
+CURRENT TARGET: SEA POWER 0.9.3 Build 261130 public beta
+Seapower-Scripts.dll SHA-256 starts d3efd98f. The Companion Kit verifies
+the full native, author-reference and five-DLL receipt hashes before any
+installed-file change. A different build or unknown bytes stop migration.
+
+SUPPORTED STARTING POINT
+This route starts from an existing enabled, journalled R16 installation.
+It does not provide first-time installation. Keep the existing legacy item
+and original Stage backups: the new migration preserves their bytes and
+restore lineage. Use the actual NEW item ID supplied in the same-version
+Companion Kit guide and its binding file; no ID is inferred from this folder.
+
+CURRENT WORKFLOW
+1. Close Sea Power. Follow the Companion Kit guide to verify the portable
+   item and assemble the exact local source content into a new staging tree.
+2. Run the guide's read-only migration Plan with the explicit new item ID
+   and installation roots. Resolve any reported mismatch before continuing.
+3. Run the same guide's Migrate operation. It switches only the old/new MNO
+   load-order entries, updates the receipt-matched shared fork/bootstrap,
+   and retains a reversible transaction and the original journal snapshot.
+4. Perform the guide's PC acceptance checks. Successful file verification
+   does not establish game startup, UI, campaign or performance acceptance.
+   Restore and interrupted-transaction Recover use the Companion Kit tools.
+
+CURRENT FEATURES
+R16 includes F11 World Operations, world service progress, campaign costs,
+Coordinated Strike styling/cost summaries, debrief mission ribbons and the
+receipt-matched in-memory bridge for Dynamic Campaign Mod on the reviewed build.
+Original game and author DLLs, saves and original restore backups remain
+retained. Feature descriptions are in the other files in this pack; exact
+enabled behavior depends on the matching references and in-game checks.
+
+The original-code support payload is in the separate Companion Kit. There
+is no embedded feature archive or old fixed-item installer in this item.
+The migration preserves existing Contact Log/Topographic Map key settings
+and author compatibility declarations; it does not repeat earlier setup
+transformations. Keep the guide's diagnostics if an installed state differs.
+
+HISTORICAL BUILD REFERENCES
+The earlier R14 profile targeted 0.9.2 Build 261113 (3f56861f...); R13
+targeted 0.8.7 Build 261107 (499675cd...); the older Runtime 1.5.0/UI profile
+targeted 0.8.7 Build 261021 (eab2297b...). Those are historical identities,
+not targets selected by this Companion Kit. Build 261116 beta/public release
+and any other changed build require their own reviewed support.

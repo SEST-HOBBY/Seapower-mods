@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build the MNO separate-distribution edition from the canonical pack.
+
+The edition is what Workshop item 3849057685 carries: GPT's 30 Nov 2026
+release-recovery variant of SEST_Integration (steam-prep/LOCAL-CONTENT.md in
+the Recovery Kit), now rebuilt from this checkout instead of a fixed tree.
+Its decisions come from GPT's own records in gpt-20261130/:
+
+  omit       every path content-audit.json omits (the retired Greene F-35A
+             component, the two AIM-424 overrides, 21 photos without recorded
+             source and their 24 profiles, the legacy SETUP/beta-support files);
+  override   every portable file GPT edited (instruction texts, Gallery data,
+             RAAF native mission substitutions) ships as overrides/<path>.
+             overrides/BASIS.json records the canonical bytes each one was
+             reconciled against; a canonical change stops the build until the
+             override is merged again;
+  plugins    SEST.ContactsFix, SEST.IdentifyDataPaths and SEST.RuntimeFixes
+             come from the current candidate (--candidate), not the pack;
+  recipes    files that are mostly an author's or the game's text are not
+             shipped; tools/mno_local_recipes.py derives their local-assembly
+             recipes against the current sources (GPT's recipe paths, renames,
+             and new canonical paths whose best donor covers most of the file).
+
+Writes --output/content/ (portable files), portable-distribution.json,
+local-content-plan.json, edition-audit.json. Never uploads or installs.
+"""
+import argparse
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import mno_local_recipes as recipes  # noqa: E402
+
+GPT = HERE / 'gpt-20261130'
+OVERRIDES = HERE / 'overrides'
+PLUGINS = ('SEST.ContactsFix.dll', 'SEST.IdentifyDataPaths.dll', 'SEST.RuntimeFixes.dll')
+# Canonical paths a capture renamed: GPT's recipe path -> current path.
+RENAMES = {'vessels/usn_cvn_gerald_r_ford_easr.ini': 'vessels/usn_cvn_ford_easr.ini'}
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def tree(root):
+    return {p.relative_to(root).as_posix(): p for p in root.rglob('*') if p.is_file()}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--canonical', type=Path, default=ROOT / 'integration/dist/SEST_Integration')
+    ap.add_argument('--candidate', type=Path, required=True, help='folder holding the candidate SEST.*.dll')
+    ap.add_argument('--game', type=Path, required=True, help='StreamingAssets/original export of the target build')
+    ap.add_argument('--receipt', type=Path, required=True, help="the candidate's build-receipt.json")
+    ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--preview', action='store_true',
+                    help='use canonical bytes where an override is missing; the result is marked as a preview')
+    a = ap.parse_args()
+    if a.output.exists():
+        sys.exit(f'{a.output} exists; choose a new folder')
+
+    audit = json.loads((GPT / 'content-audit.json').read_text(encoding='utf-8'))
+    old_plan = json.loads((GPT / 'local-content-plan.json').read_text(encoding='utf-8'))
+    basis = json.loads((OVERRIDES / 'BASIS.json').read_text(encoding='utf-8'))
+    canon = tree(a.canonical)
+    decided = {f['path']: f for f in audit['files']}
+    omit = {p for p, f in decided.items() if f['action'] == 'omit'}
+    edited = {p for p, f in decided.items() if f.get('changed') and not p.endswith('.dll')}
+    old_recipes = {RENAMES.get(r['path'], r['path']) for r in old_plan['recipes']}
+
+    problems, final, missing = [], {}, []
+    for p, f in sorted(canon.items()):
+        if p in omit:
+            continue
+        b = f.read_bytes()
+        if p in edited:
+            if basis.get(p) != sha(b):
+                problems.append(f'{p}: canonical changed since its override was reconciled; merge overrides/{p} again')
+                continue
+            ov = OVERRIDES / p
+            if not ov.is_file():
+                if not a.preview:
+                    problems.append(f'{p}: override missing')
+                    continue
+                missing.append(p)
+            else:
+                b = ov.read_bytes()
+        if p.startswith('plugins/') and Path(p).name in PLUGINS:
+            continue
+        final[p] = b
+    for name in PLUGINS:
+        final[f'plugins/{name}'] = (a.candidate / name).read_bytes()
+    for p in sorted(edited - set(canon)):            # GPT's additions (DISTRIBUTION-SCOPE.txt)
+        if (OVERRIDES / p).is_file():
+            final[p] = (OVERRIDES / p).read_bytes()
+    if problems:
+        print('\n'.join('PROBLEM ' + x for x in problems))
+        return 1
+
+    # Local recipes: GPT's set, plus any new canonical text file absent from
+    # GPT's audit whose best single donor covers at least half of it.
+    new_paths = sorted(p for p in final if p not in decided and p not in RENAMES.values()
+                       and p.endswith('.ini'))
+    a.output.mkdir(parents=True)
+    staged = a.output / 'staged-final'
+    for p, b in final.items():
+        d = staged / p
+        d.parent.mkdir(parents=True, exist_ok=True)
+        d.write_bytes(b)
+    plan_path = a.output / 'local-content-plan.json'
+    args = ['--plan', str(GPT / 'local-content-plan.json'), '--canonical', str(staged),
+            '--mods', str(ROOT / 'mods-source'), '--game', str(a.game), '--output', str(plan_path),
+            '--report', str(a.output / 'recipe-report.json')]
+    for o, n in RENAMES.items():
+        args += ['--rename', f'{o}={n}']
+    for p in new_paths:
+        args += ['--new', p]
+    sys.argv = ['mno_local_recipes.py'] + args
+    if recipes.main():
+        return 1
+    plan = json.loads(plan_path.read_text(encoding='utf-8'))
+    local = {r['path'] for r in plan['recipes']}
+    receipt = a.receipt.read_bytes()
+    files = [{'path': p, 'bytes': len(b), 'sha256': sha(b)} for p, b in sorted(final.items())]
+    portable = [x for x in files if x['path'] not in local]
+    content = a.output / 'content'
+    for x in portable:
+        d = content / x['path']
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(staged / x['path'], d)
+    shutil.rmtree(staged)
+    status = 'preview-missing-overrides' if missing else 'candidate-not-published'
+    manifest = {'format': 'mno-portable-distribution/1', 'status': status,
+                'files': portable, 'build_receipt_sha256': sha(receipt),
+                'required_workshop_ids': plan['required_workshop_ids']}
+    mbytes = (json.dumps(manifest, indent=1) + '\n').encode('utf-8')
+    (a.output / 'portable-distribution.json').write_bytes(mbytes)
+    plan['files'] = files
+    plan['portable_manifest_sha256'] = sha(mbytes)
+    plan['build_receipt_sha256'] = sha(receipt)
+    plan['canonical_manifest_sha256'] = sha((ROOT / 'docs/releases/20261107/upload-manifest.json').read_bytes())
+    plan_path.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    report = {'canonical': len(canon), 'omitted': len(omit & set(canon)), 'overrides': len(edited & set(final)),
+              'final': len(files), 'portable': len(portable), 'local_recipes': len(local),
+              'new_recipe_candidates': new_paths, 'status': status, 'missing_overrides': missing}
+    (a.output / 'edition-audit.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
+    print(json.dumps(report))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

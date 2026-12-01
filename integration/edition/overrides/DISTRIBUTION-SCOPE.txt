@@ -1,0 +1,12 @@
+MNO separate distribution / local assembly candidate
+
+This does not certify publication readiness or PC/gameplay acceptance.
+Exact-input local assembly avoids bundling the complete upstream configuration files. It does not grant permission to modify an upstream work or approve runtime hooks. Literal recipe additions and third-party terms remain reviewable; no author response or legal clearance is inferred from a successful build.
+
+The current subscribed Modern RAN RAAF F-35A replaces the retired Greene component. It is the native RAAF aircraft, model, animation and squadron set; no different airframe is substituted. Selected MNO mission loadouts use native names. AirToAirStealth and Intercept260Stealth become AirToAirLongRange (four internal date-selected AMRAAMs; the retired-only JATM option is absent). StrikeLongRangeStealth becomes native StrikeLongRange (GBU-12; this is not the retired standoff capability). Unchanged AirToAir uses the native provider's fit.
+
+Mission Squadron1 (retired No.77) becomes native Squadron2 (No.77); Squadron2 (retired No.3) becomes native Squadron1 (No.3) where used. Squadron3 remains No.75. Recruitment records already use valid native unit IDs and Squadron3, without a retired-only loadout declaration.
+
+The YF-23/Fury AIM-424 overrides are omitted; their upstream settings apply. 21 undocumented Gallery images and their 24 profile derivatives are omitted. Gallery entries use the existing no-image state, and game profiles fall back to other installed providers. Current campaign briefings already exclude those photos.
+
+Runtime adapter permissions are not settled by local content generation. Only the original MNO managed plugins are included, with no upstream DLLs. External AnchorChain/bootstrap support and the destination Workshop ID must come from the separately verified migration bundle.
