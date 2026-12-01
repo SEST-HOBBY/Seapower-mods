@@ -16,7 +16,7 @@ differ from a build.py build; the receipt records which compiler produced them.
 param(
     [Parameter(Mandatory)][string]$Capture,
     [Parameter(Mandatory)][string]$Output,
-    [string]$Revision = 'R16-20261125-sea-power-093-261123-ea653e49'
+    [string]$Revision = 'R16-20261130-rigging-observations-093-261123-ea653e49'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -29,7 +29,7 @@ $capture = (Resolve-Path $Capture).Path
 $pins = [ordered]@{
     'Seapower-Scripts.dll' = 'ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a'
     'Noesis.NoesisGUI.dll' = '9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d'
-    'AnchorChain.dll' = 'c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4'
+    'AnchorChain.dll' = '5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31'
     'AnchorChain.Preloader.dll' = '1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984'
     'IdentifyExpanded.dll' = '215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1'
     'SeaPowerPopOut.dll' = 'c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9'
@@ -156,6 +156,8 @@ Compile 'NativeBindingTests.exe' @((J $here 'tests' 'NativeBindingTests.cs'))
 Compile 'CatalogueRuntimeTests.exe' @((J $here 'tests' 'CatalogueRuntimeTests.cs'))
 Compile 'PathTests.exe' (@((J $here 'tests' 'PathTests.cs')) + $identifySources + @((Pins 'Sest.IdentifyDataPaths')))
 Compile 'LoaderTests.exe' @((J $here 'tests' 'LoaderTests.cs'))
+$riggingTests = J $here 'tests' 'RiggingObservationTests.cs'
+Compile 'RiggingObservationTests.exe' @($riggingTests, (J $here 'ui' 'RiggingObservationWindow.cs'))
 Compile 'RuntimeParityTests.exe' @((J $here 'tests' 'RuntimeParityTests.cs'))
 Compile 'HookTests.exe' @((J $here 'tests' 'HookTests.cs'))
 Compile 'AssemblyPolicyTests.exe' @((J $here 'tests' 'AssemblyPolicyTests.cs'))
@@ -182,6 +184,8 @@ $sourceFiles += @(Get-ChildItem -LiteralPath (J $here 'identify') -Filter '*.cs'
 $sourceFiles += @($anchorSources) + @((J $anchorDir 'SEST.BetaSafeBootstrap.cs'), (J $here 'build.py'), $PSCommandPath)
 $sourceFiles += @(Get-ChildItem -LiteralPath (J $here 'tests') -File | Where-Object { $_.Name -like '*.cs' -or $_.Name -like '*.ps1' } | ForEach-Object { $_.FullName })
 $sourceFiles += @((J $here 'R11-PC-TESTS.txt'), (J $here 'README.md'), (J $root 'tools' 'capture-beta-references.ps1'))
+$sourceFiles += @((J $root 'tools' 'tests' 'test_rigging_observations.py'))
+$sourceFiles += @((J $here 'third-party' 'SeaPowerTopo-LICENSE.txt'), (J $root 'mods-source' '3826122523' 'LICENSE.txt'), (J $anchorDir 'LICENSE.md'))
 $sourceFiles += @((J $root 'tools' 'make_sest_weather.py'), (J $root 'tools' 'tests' 'test_make_sest_weather.py'), (J $root 'tools' 'tests' 'sest_weather_cases.json'))
 $sourceFiles += @((J $root 'tools' 'make_sea_ice_data.py'), (J $root 'tools' 'sea_ice_model.py'), (J $root 'tools' 'sea_ice_edges.json'), (J $root 'tools' 'tests' 'test_sea_ice_model.py'))
 # The storm tests' fixture: verify.py's world-placed-storms runs against this sidecar,

@@ -32,6 +32,9 @@ pack writes only keys whose winning value is wrong:
   "Airbase", are two lists. Each part is given one spelling per file: the
   game's own where it has one, otherwise the spelling most units use. A few
   plain synonyms (ASW Plane / ASW Aircraft) are merged by SYNONYMS.
+  Two Nimrod Type corrections intentionally overlap newer vanilla names.
+  Their reviewed-key comments pin the author/provider, vanilla value and
+  correction, so a future change requires review rather than a broad waiver.
 
 A unit the encyclopedia shows with no English name anywhere stops the build
 until it is added to MISSING_NAMES.
@@ -40,6 +43,7 @@ A key another SEST pack already writes is left to that pack.
 
     python3 integration/name-fixes/build_patch.py
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -188,6 +192,43 @@ SYNONYMS = {
                              "Surface-to-air missile site": "SAM Site",
                              "Self-Propelled Artillery": "SPA"},
 }
+
+# 9ec2e28680391c83d9da74602b0b0ca981376037 added these category corrections
+# after the 28 Nov PC Unit Reference review, after vanilla gained the same
+# unit ids. The Royal Navy author's units still win (data/mod-catalog.json).
+# This changes only the spelling of ASW Plane, not the unit provider or its
+# Maritime Patrol category. Pin both upstream values and the correction;
+# check_vanilla_drift independently verifies the emitted key-level record.
+# (names file, section): (author, author Type, vanilla Type, corrected Type)
+REVIEWED_CATEGORY_KEYS = {
+    ("aircraft_names.ini", "[rn_nimrod_mr1]"):
+        ("3491248180", "ASW Plane,Maritime Patrol", "Maritime Patrol,MPA",
+         "ASW Aircraft,Maritime Patrol"),
+    ("aircraft_names.ini", "[rn_nimrod_mr2]"):
+        ("3491248180", "ASW Plane,Maritime Patrol", "Maritime Patrol,MPA",
+         "ASW Aircraft,Maritime Patrol"),
+}
+
+
+def reviewed_category_declarations(name, winners, vanilla, corrections):
+    """Key-scoped comments, and stale pins that must stop the build."""
+    comments, stale = {}, []
+    for (fn, section), (author, source, game, corrected) in REVIEWED_CATEGORY_KEYS.items():
+        if fn != name:
+            continue
+        key = (section, "Type")
+        observed = (winners.get(key), vanilla.get(key), corrections.get(key))
+        expected = ((source, author), game, (corrected, author))
+        if observed != expected:
+            stale.append(f"reviewed category {name} {section} Type: "
+                         f"expected {expected!r}, now {observed!r}")
+            continue
+        record = dict(section=section[1:-1], key="Type", source=author,
+                      source_value=source, vanilla_value=game, value=corrected,
+                      reason="28 Nov category normalization, commit "
+                      "9ec2e28680391c83d9da74602b0b0ca981376037; author unit retained")
+        comments[key] = "# reviewed-key: " + json.dumps(record, sort_keys=True)
+    return comments, stale
 
 
 def category_key(part):
@@ -404,13 +445,17 @@ def main():
         taken = sest_keys(name)
         sest_types = sest_type_values(name)
         vanilla = MODS / "_vanilla" / "original" / "language_en" / name
+        vanilla_rows = parse(vanilla) if vanilla.is_file() else []
+        vanilla_keys = {}
+        for s, k, v in vanilla_rows:
+            vanilla_keys.setdefault((s, k), v)
         spellings = category_spellings(
             name,
             [fixed(v) for (s, k), (v, tok) in winners.items() if k == "Type" and (s, k) not in taken]
             + list(sest_types.values())
             + [l[5:] for fn, body in MISSING_NAMES.values() if fn == name
                for l in body if l.startswith("Type=")],
-            [v for s, k, v in parse(vanilla) if k == "Type"] if vanilla.is_file() else [])
+            [v for s, k, v in vanilla_rows if k == "Type"])
         for where, v in sorted(sest_types.items()):
             if canonical_type(v, spellings) != v:
                 stale.append(f"{name} {where}: Type={v!r} splits a category; "
@@ -438,6 +483,10 @@ def main():
                     new = new.strip()
             if new != v:
                 out.setdefault(s, []).append((k, new, tok))
+        reviewed, changed_reviews = reviewed_category_declarations(
+            name, winners, vanilla_keys,
+            {(s, k): (new, tok) for s, values in out.items() for k, new, tok in values})
+        stale += changed_reviews
         for (fn, s, k), _ in EXPLICIT.items():
             if fn == name and (s, k) not in winners:
                 stale.append(f"{name} {s} {k}: no longer defined by any mod")
@@ -467,6 +516,8 @@ def main():
             for s in sorted(out):
                 lines += ["", s]
                 for k, new, tok in out[s]:
+                    if (s, k) in reviewed:
+                        lines.append(reviewed[s, k])
                     lines += [f"# was {tok}", f"{k}={new}"]
             if added:
                 lines += ["", f"# {len(added)} unit(s) with no English name anywhere in the collection"]

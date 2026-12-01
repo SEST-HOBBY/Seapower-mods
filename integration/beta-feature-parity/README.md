@@ -1,5 +1,33 @@
 # R16 — Sea Power 0.9.3 Build 261123 public beta (ea653e49)
 
+## 30 November 2026 development candidate
+
+The reviewed external Anchor Chain reference is now 1.3.2, SHA-256
+`5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31`.
+Metadata review preserves the bounded fork's public contract and its 1.1.0.0
+identity. The upstream loader and its Keel bridge are not started. The new
+`BetaApiTests.UpstreamAnchor.cs` regression checks the reference, public
+surface and loader admission policy.
+
+Detailed Rigging observations are opt-in and bounded. They distinguish managed
+receiver references, count complete Unity frames, snapshot Harmony owners and
+associate the largest wall intervals with the preceding observed method frame.
+They do not change Rigging scheduling or claim a performance fix. The marker
+and fixed-save comparison protocol are documented in
+`docs/mno/steam-prep-20261130/CONTROLLED-COMPARISON.md`.
+
+Topographic Map 1.8.1's exported notice is R.A.T.S. Source License 1.0. The
+retained historical MIT notice applies to the earlier releases it covered;
+current packages carry both notices with their scopes identified. This does
+not resolve the owner's recorded permission hold. Earlier dated sections below
+remain history and do not relicense current author releases.
+
+This candidate starts from pushed source `0aefbad21`. The reported unpublished
+commits `c8b7aea1e` and `b294909b7` remain unavailable and are not represented as
+merged. Keep their checkout intact, reconcile them onto this development branch,
+then rebuild before calling it the intended final MNO payload. Managed/fixture
+checks do not replace PC acceptance or author permission evidence.
+
 The 22:12 Brisbane PC playtest found both companion plugins still expected the runtime from before the GSCO rename. Rebuild them together with the runtime. The managed check and both package builders read the compiled `BuildPins.RuntimeSha256` field in each companion and compare it with the runtime bytes being shipped. These checks use the same `dnfile` dependency as the runtime API test.
 
 22 November 2026, 11:29 Brisbane — Workshop compatibility

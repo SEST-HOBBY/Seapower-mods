@@ -43,6 +43,13 @@ dependants:
                    text, the SEST quotations in place of the game's tips) is
                    REPLACED instead: vanilla's new keys are masked on
                    purpose, listed, not a finding.
+                   A '# reviewed-key: {JSON}' comment is narrower: its one
+                   key is REVIEWED only while the winning author/provider,
+                   vanilla value and generated value match its exact pins.
+                   A stale or malformed review remains a finding. Name Fixes
+                   uses this for two intentional Nimrod category spellings.
+                   These exact pins are rechecked even when the selected
+                   vanilla baseline already contains the reviewed key.
   3. PLACED        unit files whose id a mission fields (Type=<id>), a flight
                    deck readies (FlightDeck_ReadyUpTaskN=<id>,...) or a
                    campaign roster sells (TaskForceModeAllowedRosterUnits= in
@@ -544,9 +551,60 @@ class Report:
         self.mods = None
 
 
-def shared_keys(rel, pack_text, old_text, new_text):
-    """(clashes, changed, unchanged, mirrored) between a pack's merge file and
-    vanilla's old and new copies.
+def reviewed_keys(root, rel, pack_text, new_text, mods):
+    """Verify exact key-level reviews against live author, vanilla and pack data.
+
+    These are generated declarations, not whole-section waivers. The author
+    must still win the key in load order; matching a lower provider is not
+    enough. No declaration changes the classification of a neighbouring key.
+    """
+    declarations = re.findall(r"^#\s*reviewed-key:\s*(.*)$", pack_text, re.M)
+    if not declarations:
+        return {}, []
+    pack_ini, new_ini = parse_ini(pack_text), parse_ini(new_text)
+    winners = {}
+    p = Path(rel)
+    for mod in mods.shipping(rel):
+        folder = root / "mods-source" / mod / p.parent
+        source = next(f for f in folder.iterdir() if f.is_file()
+                      and f.name.casefold() == p.name.casefold())
+        for section, keys in parse_ini(source.read_text(encoding="utf-8-sig", errors="replace")).items():
+            for key, value in keys.items():
+                winners.setdefault((section, key), (mod, value))
+    reviewed, errors, seen = {}, [], set()
+    fields = {"section", "key", "source", "source_value", "vanilla_value", "value", "reason"}
+    for encoded in declarations:
+        try:
+            row = json.loads(encoded)
+        except (ValueError, TypeError):
+            errors.append("malformed reviewed-key JSON")
+            continue
+        if (not isinstance(row, dict) or set(row) != fields
+                or any(not isinstance(v, str) or not v for v in row.values())
+                or not row["source"].isdigit() or not rel.startswith("language_")):
+            errors.append("malformed reviewed-key fields (a language key and numeric author are required)")
+            continue
+        section, key = row["section"], row["key"]
+        identity = (section, key)
+        if identity in seen:
+            reviewed.pop(identity, None)
+            errors.append(f"duplicate reviewed-key [{section}] {key}")
+            continue
+        seen.add(identity)
+        observed = (winners.get(identity), new_ini.get(section, {}).get(key),
+                    pack_ini.get(section, {}).get(key))
+        expected = ((row["source"], row["source_value"]), row["vanilla_value"], row["value"])
+        if observed != expected:
+            errors.append(f"stale reviewed-key [{section}] {key}: expected author/provider, "
+                          f"vanilla, generated {expected!r}; found {observed!r}")
+            continue
+        reviewed[identity] = row
+    return reviewed, errors
+
+
+def shared_keys(rel, pack_text, old_text, new_text, reviewed=None):
+    """Clashes, changed/unchanged keys, mirrors, masks, replacements and exact
+    reviewed keys between a pack's merge file and vanilla's old/new copies.
 
     A key vanilla newly defines that the pack also defines is a CLASH - the
     builders refuse to shadow a vanilla key, so the next build stops on it.
@@ -566,9 +624,10 @@ def shared_keys(rel, pack_text, old_text, new_text):
     REPLACED: listed, not a finding. A section that only adds names stays a
     clash on every new key, because build_missing_sensors() and
     build_missing_loadout_names() stop on the NAME, so the next build does."""
+    reviewed = reviewed or {}
     pack_ini, old_ini, new_ini = parse_ini(pack_text), parse_ini(old_text), parse_ini(new_text)
     replaces = set(re.findall(r"^#\s*replaces:\s*\[([^\]]+)\]", pack_text, re.M))
-    clashes, changed, unchanged, mirrored, masked, replaced = [], [], 0, [], [], []
+    clashes, changed, unchanged, mirrored, masked, replaced, accepted = [], [], 0, [], [], [], []
     for section, keys in pack_ini.items():
         was = old_ini.get(section)
         if rel.startswith("systems/") and section and section in new_ini and was is None:
@@ -578,6 +637,9 @@ def shared_keys(rel, pack_text, old_text, new_text):
                    and set(new_ini[section]) <= set(keys))
         for key in keys:
             if section not in new_ini or key not in new_ini[section]:
+                continue
+            if (section, key) in reviewed:
+                accepted.append(reviewed[section, key])
                 continue
             if was is None or key not in was:
                 same = visible(keys[key]) == visible(new_ini[section][key])
@@ -593,7 +655,7 @@ def shared_keys(rel, pack_text, old_text, new_text):
                 changed.append((section, key, visible(was[key]), visible(new_ini[section][key])))
             else:
                 unchanged += 1
-    return clashes, changed, unchanged, mirrored, masked, replaced
+    return clashes, changed, unchanged, mirrored, masked, replaced, accepted
 
 
 def classify(root, drift):
@@ -610,13 +672,16 @@ def classify(root, drift):
         if owners and merges(rel):
             entries = []
             for name, pack, own_file in owners:
+                pack_text = own_file.read_text(encoding="utf-8-sig", errors="replace")
+                new_text = decode(drift.new.get(rel, b""))
+                reviewed, review_errors = reviewed_keys(root, rel, pack_text, new_text, mods)
+                report.findings += [f"{rel}: {name}: {error}" for error in review_errors]
                 if change == "removed":
-                    entries.append((name, [], [], 0, [], [], []))
+                    entries.append((name, [], [], 0, [], [], [], []))
                     continue
-                clashes, changed, unchanged, mirrored, masked, replaced = shared_keys(
-                    rel, own_file.read_text(encoding="utf-8-sig", errors="replace"),
-                    decode(drift.old.get(rel, b"")), decode(drift.new[rel]))
-                entries.append((name, clashes, changed, unchanged, mirrored, masked, replaced))
+                clashes, changed, unchanged, mirrored, masked, replaced, accepted = shared_keys(
+                    rel, pack_text, decode(drift.old.get(rel, b"")), new_text, reviewed)
+                entries.append((name, clashes, changed, unchanged, mirrored, masked, replaced, accepted))
                 for section, key in clashes:
                     what = f"[{section}]" if key is None else f"[{section}] {key}"
                     report.findings.append(f"{rel}: vanilla now defines {what}, which {name} also defines")
@@ -663,6 +728,25 @@ def classify(root, drift):
             seen = True
         if not seen:
             report.other.append((rel, change))
+    # A newer --since baseline must not hide author/provider or generated
+    # value drift merely because the reviewed vanilla file itself is unchanged.
+    changed_rels = {rel.casefold() for rel, _change in drift.changed()}
+    for rel, owners in shipped.items():
+        if rel in changed_rels or not merges(rel):
+            continue
+        entries = []
+        for name, _pack, own_file in owners:
+            pack_text = own_file.read_text(encoding="utf-8-sig", errors="replace")
+            if not re.search(r"^#\s*reviewed-key:", pack_text, re.M):
+                continue
+            vanilla = root / VANILLA / rel
+            new_text = vanilla.read_text(encoding="utf-8-sig", errors="replace") if vanilla.is_file() else ""
+            reviewed, review_errors = reviewed_keys(root, rel, pack_text, new_text, mods)
+            report.findings += [f"{rel}: {name}: {error}" for error in review_errors]
+            if reviewed:
+                entries.append((name, [], [], 0, [], [], [], list(reviewed.values())))
+        if entries:
+            report.merged.append((rel, "unchanged; reviewed keys revalidated", entries))
     return report
 
 
@@ -708,8 +792,8 @@ def render(root, since, since_rev, drift, report, old_version, new_version, defa
     for rel, change, entries in report.merged:
         print(f"   {rel}  {change}  (also shipped by {len(entries)} pack(s))")
         quiet = []
-        for name, clashes, changed, unchanged, mirrored, masked, replaced in entries:
-            if not (clashes or changed or unchanged or mirrored or masked or replaced):
+        for name, clashes, changed, unchanged, mirrored, masked, replaced, accepted in entries:
+            if not (clashes or changed or unchanged or mirrored or masked or replaced or accepted):
                 quiet.append(name)
                 continue
             print(f"      {name}:")
@@ -722,6 +806,10 @@ def render(root, since, since_rev, drift, report, old_version, new_version, defa
             for section, key in replaced:
                 print(f"         REPLACED [{section}] {key} is new in vanilla; the pack replaces "
                       f"[{section}] whole, so its own value stands")
+            for row in accepted:
+                print(f"         REVIEWED [{row['section']}] {row['key']}: author {row['source']} "
+                      f"{row['source_value']!r} -> {row['value']!r}; vanilla {row['vanilla_value']!r}; "
+                      f"{row['reason']}")
             if mirrored:
                 shown = ", ".join(f"[{s}]" if k is None else f"[{s}] {k}" for s, k in mirrored[:6])
                 more = f" and {len(mirrored) - 6} more" if len(mirrored) > 6 else ""
