@@ -44,6 +44,9 @@ static partial class BetaApiTests
         // Enhanced Decoy and Multi-Stage Missiles load through their chaff adapters,
         // Osprey Mechanics through its hover-fuel and climb-pitch adapter and its deck code through
         // its loadout-lookup adapter.
+        // 261130 (2 Dec): R.A.T.S. Sensor Views, newly subscribed, calls both
+        // createRadarEcho overloads, which 261130 gave another argument, so the
+        // native-member check holds it until its author updates.
         bool tacMapAdapted=typeof(BetaAssemblyPolicy).GetMethod("AdapterFor",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
             .Invoke(null,new object[] { "bdc418647e5a4d9dc98d532ea813d4a9158d9171e70ffb753e39bfca1152b142" })!=null;
         var expectedHeld=new[] {
@@ -52,6 +55,7 @@ static partial class BetaApiTests
             "3804868806/XQ58Shadow.dll",
             "3810611344/BellSystemsFixtureTilt.dll", "3810611344/MV75CrewEscape.dll", "3813033771/EC2CommsJamming.dll",
             "3819522350/AlpineExteriorCameras.dll", "3819522350/K5KrakenContactStrike.dll", "3820576916/AlpineExteriorCameras.dll",
+            "3833019654/SeaPowerSensorViews.dll",
             "3835527459/SeaPowerKeel.Patcher.dll", "3835527459/SeaPowerKeel.dll", "3835527459/copy-to-BepInEx-plugins/SeaPowerKeel.Stub.dll",
             "3838469336/SensorView.ExtendedGuidance.dll" }.Where(x=>!tacMapAdapted || x!="3768036424/BetterTacMap.dll").ToArray();
         foreach (string name in held) Console.WriteLine("HELD "+name);

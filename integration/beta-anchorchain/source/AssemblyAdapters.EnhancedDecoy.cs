@@ -1,5 +1,5 @@
 // Enhanced Decoy Mod 0.5.4 (EnhancedDecoyMod.dll, 7cd4f160, Workshop
-// 3784474738) on 0.9.3-261123 (ea653e49). The image was written for a chaff
+// 3784474738) on 0.9.3-261130 (d3efd98f). The image was written for a chaff
 // launcher with one attacher (WeaponSystemChaff._chaff) and one ammunition
 // field (_ammoInUse). 261123 keeps a list of rounds instead, each with its own
 // Ammo, Attacher and DecoyBand (Chaff, Flare, Both), and every launch and

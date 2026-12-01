@@ -1,5 +1,5 @@
 // Osprey Mechanics 1.1.46 (OspreyMechanics.dll, 7761f0a9, Workshop
-// 3806466625) on 0.9.3-261123 (ea653e49). Two changes. Its hover flight replaces
+// 3806466625) on 0.9.3-261130 (d3efd98f). Two changes. Its hover flight replaces
 // FixedWingFlightPhysics' step while the rotors are vertical and burns fuel
 // once per sub-step with Aircraft.UpdateFuelConsumption(distance), where
 // distance = Mathf.Max(speed, 48.872334) * step. 261123 has no

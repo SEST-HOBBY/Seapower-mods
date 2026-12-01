@@ -36,7 +36,7 @@ collection.
   third-party DLLs or standalone mods. The one third-party 3D model it carries is Greene's RAAF F-35A
   (model and textures), kept because its Workshop item was removed; it remains Greene's and is
   credited in `CREDITS.txt`. The Anchor Chain fork DLL is covered by section 1.
-- On Sea Power 0.9.3 Build 261123, SEST's loader checks some required mods' DLLs by SHA-256 and writes
+- On Sea Power 0.9.3 Build 261130, SEST's loader checks some required mods' DLLs by SHA-256 and writes
   adapted copies of them to a private cache on the player's own PC, and SEST's runtime hooks some of
   them. Those copies are not distributed, the original Workshop files are not changed, and they remain
   their authors' work under their terms.

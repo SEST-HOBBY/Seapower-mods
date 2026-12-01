@@ -171,7 +171,7 @@ def _lines(blob):
 
 DCM_CREDIT = [
     "", "SEST's own code is in plugins/ and in the beta-support/ feature",
-    "archive. On Sea Power 0.9.3 Build 261123 the bundled features adapt",
+    "archive. On Sea Power 0.9.3 Build 261130 the bundled features adapt",
     "Dynamic Campaign Mod by Bungalow (workshop 3813157776), a required",
     "item, for that build's map change: the loader checks its DLL by",
     "SHA-256, writes an adapted copy to a private cache on the player's",

@@ -169,7 +169,12 @@ class BandaFrontHandoverTests(unittest.TestCase):
             # 420 since the 17 Nov 2026 export (27 mods updated, the radar
             # mod and AEP's range layers among them): seven more land units
             # earn their place. Which update moved each was not broken down.
-            self.assertEqual(420, sum(len(lean.units(side, "LandUnit")) for side in trim.SIDES))
+            # 413 since the 2 Dec 2026 export: the PLA AEP moved its round stubs
+            # to ammunition_overwrite/, so pla_9m331 no longer wins with a stub
+            # whose two-target #!extend line hid the PLA Land Unit Pack's AAW
+            # values; the trimmer now reads the Tor as an AAW layer and seven
+            # pla_9k331 launchers no longer earn their place.
+            self.assertEqual(413, sum(len(lean.units(side, "LandUnit")) for side in trim.SIDES))
             for side in trim.SIDES:
                 original_forms = [(key, tail) for _, key, _, tail in original.formation_specs(side)]
                 lean_forms = [(key, tail) for _, key, _, tail in lean.formation_specs(side)]

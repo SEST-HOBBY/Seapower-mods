@@ -32,7 +32,7 @@ for name, expected_hash in receipt['source_files'].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected_hash, 'Source changed after verification: ' + name
 readme = 'MNO PRIVATE CODE / DIAGNOSTICS CANDIDATE — ' + receipt['candidate_revision'] + """
 
-Sea Power 0.9.3 Build 261123 public beta only (Seapower-Scripts.dll ea653e49).
+Sea Power 0.9.3 Build 261130 public beta only (Seapower-Scripts.dll d3efd98f).
 This package has managed/fixture validation; PC gameplay acceptance is pending.
 Publication is held. The new Rigging observer is a measurement probe; no
 performance improvement is claimed.

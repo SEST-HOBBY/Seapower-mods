@@ -1,6 +1,6 @@
 // Better Tac Map 0.2.0 (bdc41864, Workshop 3768036424; BepInPlugin
 // toemel.bettertacmap, BaseUnityPlugin BetterTacMap.BetterTacMapMod) on
-// 0.9.3-261123. SEST's loader starts it as a pinned BepInEx-only plugin; this
+// 0.9.3-261130. SEST's loader starts it as a pinned BepInEx-only plugin; this
 // file owns only its image rewrite. Three 261123 changes break it:
 //  - EffectiveMaxLaunchRange gained an optional run depth (float, default -1);
 //    its two call sites get the game's own default appended (launch-range).

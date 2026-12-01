@@ -19,7 +19,7 @@ namespace Sest.UiFixes
         const string ContactHash = "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e";
         const string RuntimeHash = BuildPins.RuntimeSha256;
         static readonly string[] NativeHashes = {
-            "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a",
+            "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928",
             "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d"
         };
         static bool installed;

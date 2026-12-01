@@ -155,7 +155,7 @@ public static partial class BetaAssemblyPolicy
             lock (pathLock) companionPreloads[Path.GetFullPath(source)] = preloads;
         }
         if (audit == null) return source;
-        string directory = Path.Combine(cacheRoot, "beta-api-r16-261123", hash);
+        string directory = Path.Combine(cacheRoot, "beta-api-r16-261130", hash);
         // Rigging checks the last directory name of its client assembly against
         // the Workshop ID in usersettings.ini. Preserve that name for Topo.
         if (hash == Topography181Hash)
@@ -192,8 +192,8 @@ public static partial class BetaAssemblyPolicy
         nativePath = Path.GetFullPath(nativePath);
         lock (pathLock) {
             if (nativeModules.TryGetValue(nativePath, out var cached)) return cached;
-            if (Hash(nativePath) != "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a")
-                throw new InvalidDataException("Assembly adapters require the inspected 0.9.3-261123 (ea653e49).");
+            if (Hash(nativePath) != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
+                throw new InvalidDataException("Assembly adapters require the inspected 0.9.3-261130 (d3efd98f).");
             var native = ModuleDefinition.ReadModule(nativePath, new ReaderParameters { InMemory = true });
             nativeModules[nativePath] = native;
             return native;

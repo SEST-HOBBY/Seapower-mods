@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.0.1 - 2026-12-01 - a button for everything, settings in the Options menu
+
+- New: the title bar menu has Glass mode on / off, Hide / show popped-out windows (also on main-screen windows, to bring hidden ones back) and Maximize / restore; the keys stay as a second way.
+- New: a Pop-Out Windows tab in the game's Options menu: always on top, snapping, drag out, unlimited size, refresh rate, size, glass mode opacity, first monitor, the keys, and the main-screen window switches.
+- Changed: in glass mode a window's title bar and open menus still take clicks, so glass mode can be ended with the mouse; everything else lets clicks through to the game as before.
+- Changed: Refresh rate and Monitor are stored as numbers the Options sliders can use; old values carry over.
+- Run in the game on 0.9.3 (build 261116): the tab, glass on and off from the menu, hide from a popped-out window and show from a main-screen window, maximize and restore from the menu.
+
+## 2.0.0 - 2026-12-01 - every popped-out window a desktop window of its own
+
+- New: a popped-out window is a window of its own on the desktop. Drag it anywhere: across two monitors, onto the game's monitor, half off a screen. Resize it at its edges.
+- New: works with one monitor too; popped-out windows then float over the game.
+- New: a dragged window snaps to every monitor's edges and to the other popped-out windows; drag on past a monitor edge and it crosses onto the next monitor. It never hangs out into empty space. Shift moves freely (still not into empty space).
+- New: resizing snaps too: a dragged edge snaps to monitor edges and to the other windows' edges, and never reaches into empty space.
+- Changed: the pop-out screen no longer takes over a whole monitor; the setting See-through is gone (always so now).
+- Changed: places are remembered per window on the desktop (new config line "Window places on the desktop"); old places on the pop-out monitor are not carried over.
+- New: typing into text fields of a popped-out window; Esc or a click elsewhere gives the keyboard back to the game.
+- New: maximize (double-click the title bar or the game's maximize button) fills the window's monitor; again to restore.
+- New: a window keeps its size to the eye on monitors with other Windows scaling (125 % beside 100 %).
+- New: drag a window by its title bar out of the game's window and it pops out there, still on the mouse.
+- New: Ctrl+Shift+P hides or shows every popped-out window; Ctrl+Shift+G glass mode (see-through, clicks go through to the game). Keys and glass opacity in the settings.
+- New: Layouts in the title bar menu: three slots, each a saved set of popped-out windows with places and sizes; Load brings exactly that set out.
+- Changed: the mod's own menus (title bar menu, look, layouts, settings) are solid instead of slightly see-through.
+- New: setting Refresh rate (default 15 per second): how often popped-out windows show new content; moving and resizing stay smooth.
+- Fixed: a menu of the mod on a window at a monitor's right edge reached onto the next monitor; it now folds to the left, under its button.
+- Fixed: a menu could open behind the popped-out window next to it; a click on a popped-out window now brings it to the front, as Windows does.
+- Workshop page: new text in the shape of Keel's page, widescreen main picture, new gallery (layouts switching as a moving picture, glass mode, over the game).
+- Run in the game on 0.9.3 (build 261116) on three monitors (100 % and 125 % scaling), up to four windows popped out at once, three layouts saved and loaded. Not seen: the game's own maximize button, sound while typing.
+
 ## 1.4.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

@@ -21,7 +21,7 @@
     runs sest-ui-keys.ps1 only when it and Contact Log's settings exist, a
     failure there is a warning, not a stop, and Contact Log downloaded with
     no settings yet is one note; step 1's sest-profile.ps1 names Sea Power
-    0.9.3 Build 261123 (the build the bundled R16 features are for), Build
+    0.9.3 Build 261130 (the build the bundled R16 features are for), Build
     261021, a beta or another game file by Seapower-Scripts.dll's SHA-256
     (and, for another file, the version the game's changelog gives and the
     one the pack's data declares), makes the discontinued PR #53
@@ -346,7 +346,7 @@ try {
     $cstRange = 'GreaterThanEqualToVersion=0\.8\.2, LessThanVersion=0\.9\.0'
     $notMarked = 'Not marked, declared in a way SETUP does not change \(listed as not compatible\): '
     $cstDllPath = J $content '3806686336' 'CoordinatedStrikeTool.dll'
-    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    GameVersion "23-Nov-2026: 0.9.3 Build 261130 Public Beta"
     $r = Setup @()
     $n93 = [int]([regex]::Match($r.Out, '\[done\] (\d+) mod\(s\) made for an older game version marked compatible with 0\.9\.3').Groups[1].Value)
     Check ($r.Code -eq 0 -and $r.Out -match 'All done' -and $r.Out -match '\[done\] declared for a range of game versions that ends before 0\.9\.3 but reviewed on it, so marked compatible with 0\.9\.3: Coordinated Strike Tool\r?\n') "on 0.9.3: Coordinated Strike Tool's reviewed range is marked, and only it"
@@ -391,14 +391,14 @@ try {
     Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -match ($notMarked + "[^\r\n]*Coordinated Strike Tool \(" + $cstRange + ", reviewed on game version 0\.9\.3 only\)")) "on 0.9.4, run again: not marked, named with the reason"
     # Back from 0.9.3 to 0.8.7, where the author's own range admits the
     # game: the author's file goes back there too.
-    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    GameVersion "23-Nov-2026: 0.9.3 Build 261130 Public Beta"
     Setup @() | Out-Null
     GameVersion "21-Oct-2026: 0.8.7 Build 261021 Public Release"
     $r = Setup @()
     Check ($r.Code -eq 0 -and (Hex (Live '3806686336')) -eq (Hex $cstAuthor) -and $null -eq (Kept '3806686336') -and $r.Out -notmatch ($notMarked + '[^\r\n]*Coordinated Strike Tool')) "back on 0.8.7: the author's file, which that game accepts, is back"
     # Marked, and the author's kept file lost: on 0.9.3 the mark stands; on
     # 0.9.4 it is named and left, with nothing to put back.
-    GameVersion "23-Nov-2026: 0.9.3 Build 261123 Public Beta"
+    GameVersion "23-Nov-2026: 0.9.3 Build 261130 Public Beta"
     Setup @() | Out-Null
     Remove-Item -LiteralPath (J $keep '3806686336._info.ini') -Force
     $r = Setup @()
@@ -528,7 +528,7 @@ try {
     $profileTool = J $src 'sest-profile.ps1'
     $toolText = [IO.File]::ReadAllText($profileTool)
     Check ($toolText.Contains("'eab2297ba92c6013958bdb2cf16d5794a4731330818ce353f89dc2241e16a3bd'") -and $toolText.Contains("'3005bc6d4221a921008778a18dec06515d98c63d3afb6a3a2835b985ab2e7d62'")) "sest-profile.ps1 knows the stable Build 261021 and beta Build 261026 Seapower-Scripts.dll hashes"
-    Check ($toolText.Contains("[string]`$ReleaseSha256 = 'ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a'")) "sest-profile.ps1 knows the Sea Power 0.9.3 Build 261123 Seapower-Scripts.dll hash"
+    Check ($toolText.Contains("[string]`$ReleaseSha256 = 'd3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928'")) "sest-profile.ps1 knows the Sea Power 0.9.3 Build 261130 Seapower-Scripts.dll hash"
     Check ($toolText -notmatch '(?m)^\s*exit\b') "sest-profile.ps1 never exits with a code of its own"
     function BuildCheck([string[]]$more) {
         $a = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $profileTool, '-GameDir', $game, '-PassThru') + $more
@@ -540,17 +540,17 @@ try {
     # 14a. The known builds, the tool on its own (a stand-in file's hash
     # passed for the one under test).
     $r = BuildCheck @('-ReleaseSha256', $h)
-    Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match '\[ok\]   game code: Sea Power 0\.9\.3 Build 261123 public beta, the build SEST''s bundled R16 features were reviewed for' -and $r.Out -notmatch '261116|R15' -and $r.Out -match 'SETUP''s last step installs or updates them on this build, unless you switched them off\.' -and $r.Out -match 'SEST Runtime Fixes 1\.5\.0 and SEST UI Follow-up, matched to Build 261021, stay off on it under their own SHA-256 checks' -and $r.Out -notmatch 'can start, each only') "0.9.3 public beta hash: Build 261123, the build the bundled R16 features are for; Runtime Fixes 1.5.0 and UI Follow-up off; no warning"
+    Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match '\[ok\]   game code: Sea Power 0\.9\.3 Build 261130 public beta, the build SEST''s bundled R16 features were reviewed for' -and $r.Out -notmatch '261116|R15' -and $r.Out -match 'SETUP''s last step installs or updates them on this build, unless you switched them off\.' -and $r.Out -match 'SEST Runtime Fixes 1\.5\.0 and SEST UI Follow-up, matched to Build 261021, stay off on it under their own SHA-256 checks' -and $r.Out -notmatch 'can start, each only') "0.9.3 public beta hash: Build 261130, the build the bundled R16 features are for; Runtime Fixes 1.5.0 and UI Follow-up off; no warning"
     $r = BuildCheck @('-StableSha256', $h)
     Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match '\[ok\]   game code: Sea Power 0\.8\.7 Build 261021, the build SEST Runtime Fixes 1\.5\.0 and SEST UI Follow-up are matched to' -and $r.Out -notmatch 'this pack targets' -and $r.Out -match 'SEST Runtime Fixes 1\.5\.0 and SEST UI Follow-up can start, each only if its own SHA-256 checks pass') "stable hash: Build 261021, the plugins may start under their own checks, no warning"
     $r = BuildCheck @('-CurrentBetaSha256', $h)
-    Check ($r.Count -eq '0' -and $r.Out -match '0\.8\.7-261107 \(499675cd\.\.\.\)' -and $r.Out -match '9 November 2026' -and $r.Out -match 'R13' -and $r.Out -match 'R16, for the Sea Power 0\.9\.3 Build 261123 public beta only: SETUP installs none of them on this build' -and $r.Out -match 'puts the\s+normal SEST plugins back' -and $r.Out -notmatch 'SETUP installs them on this build') '0.8.7-261107 beta: named as the build R13 was for; the bundled R16 features are not installed there; no warning'
+    Check ($r.Count -eq '0' -and $r.Out -match '0\.8\.7-261107 \(499675cd\.\.\.\)' -and $r.Out -match '9 November 2026' -and $r.Out -match 'R13' -and $r.Out -match 'R16, for the Sea Power 0\.9\.3 Build 261130 public beta only: SETUP installs none of them on this build' -and $r.Out -match 'puts the\s+normal SEST plugins back' -and $r.Out -notmatch 'SETUP installs them on this build') '0.8.7-261107 beta: named as the build R13 was for; the bundled R16 features are not installed there; no warning'
     $r = BuildCheck @('-PreviousBetaSha256', $h)
     Check ($r.Count -eq '0' -and $r.Out -match '7 November 2026' -and $r.Out -match 'R7') 'previous captured assembly: R7 profile retained'
     $r = BuildCheck @('-BetaSha256', $h)
     Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match '\[note\] game code: Sea Power 0\.8\.7 Build 261026, a beta build of October 2026\.' -and $r.Out -notmatch 'This pack targets' -and $r.Out -match 'stay off under their SHA-256 checks' -and $r.Out -match 'Anchor Chain preloader finds no chainloader, so no Anchor Chain mod loads' -and $r.Out -match 'test candidate only; nothing installs it') "beta hash: Build 261026, plugins off under their SHA checks, no chainloader, the fork a test candidate, a note not a warning"
     $r = BuildCheck @()
-    Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match ('\[note\] game code: Seapower-Scripts\.dll SHA-256 ' + $h.Substring(0, 16) + '\.\.\. is not a file SEST''s own code plugins are matched to\.') -and $r.Out -match 'stay off on it\. The pack''s campaigns and data files do not depend on it\.' -and $r.Out -match 'SEST''s bundled R16 features are for the Sea Power 0\.9\.3 Build 261123 public beta file \(ea653e49\.\.\.\) only; SETUP does not install them on this one\.' -and $r.Out -match 'The 0\.9\.3 Build 261116 public beta \(aae79728\.\.\., R15''s build\) and the 0\.9\.3 Build 261116 public release are different files from it\.' -and $r.Out -notmatch 'not recognised|data only|neither Build') "unknown hash: named by its first 16 digits as a file no SEST plugin is matched to, the bundled R16 features not for it, no warning"
+    Check ($r.Code -eq 0 -and $r.Count -eq '0' -and $r.Out -match ('\[note\] game code: Seapower-Scripts\.dll SHA-256 ' + $h.Substring(0, 16) + '\.\.\. is not a file SEST''s own code plugins are matched to\.') -and $r.Out -match 'stay off on it\. The pack''s campaigns and data files do not depend on it\.' -and $r.Out -match 'SEST''s bundled R16 features are for the Sea Power 0\.9\.3 Build 261130 public beta file \(d3efd98f\.\.\.\) only; SETUP does not install them on this one\.' -and $r.Out -match 'The 0\.9\.3 Build 261116 public beta \(aae79728\.\.\., R15''s build\) and the 0\.9\.3 Build 261116 public release are different files from it\.' -and $r.Out -notmatch 'not recognised|data only|neither Build') "unknown hash: named by its first 16 digits as a file no SEST plugin is matched to, the bundled R16 features not for it, no warning"
     # The game's own changelog names the version, and the pack's _info.ini
     # (beside the script in a built pack, not in the source folder) what its
     # data is built for.
@@ -604,13 +604,13 @@ try {
     $r = BuildCheck @()
     Check ($r.Count -eq '1' -and $r.Out -match 'SEST has no record of Anchor Chain loading on this game build' -and $r.Out -match 'campaigns and data files play without it' -and $r.Out -notmatch 'reinstall the preloader') "on a file no SEST plugin is matched to the last-launch warning says what is known and does not send the player to reinstall"
     $r = BuildCheck @('-CurrentBetaSha256', $h)
-    Check ($r.Count -eq '1' -and $r.Out -match 'now for the Sea Power 0\.9\.3 Build 261123 public beta only, do not start it here' -and $r.Out -notmatch 'installs the bundled') "on the 0.8.7-261107 beta the last-launch warning says the bundled features no longer start Anchor Chain there"
+    Check ($r.Count -eq '1' -and $r.Out -match 'now for the Sea Power 0\.9\.3 Build 261130 public beta only, do not start it here' -and $r.Out -notmatch 'installs the bundled') "on the 0.8.7-261107 beta the last-launch warning says the bundled features no longer start Anchor Chain there"
     # 14e. SEST's bundled loader (SEST.BetaSafeBootstrap.dll, its log lines
     # as integration\beta-anchorchain\SEST.BetaSafeBootstrap.cs writes them).
     # On 0.9.3 Anchor Chain's own preloader always finds no chainloader; the
     # bootstrap waits for the Workshop folders and starts Anchor Chain itself.
     $notFound = "[Error  :AnchorChain Preloader] Could not find AnchorChain chainloader`r`n"
-    $boot = "[Info   :   BepInEx] Loading [SEST Beta Safe Anchor Chain 0.7.0]`r`n[Info   :SEST Beta Safe Anchor Chain] Sea Power 0.9.3-261123 verified (ea653e49). Startup probe only until explicit enable.flag is present.`r`n"
+    $boot = "[Info   :   BepInEx] Loading [SEST Beta Safe Anchor Chain 0.7.0]`r`n[Info   :SEST Beta Safe Anchor Chain] Sea Power 0.9.3-261130 verified (d3efd98f). Startup probe only until explicit enable.flag is present.`r`n"
     $readyOff = "[Info   :SEST Beta Safe Anchor Chain] BETA SAFE BOOTSTRAP READY; enable=False roots=3 workshopRegistered=True`r`n"
     $readyOn = "[Info   :SEST Beta Safe Anchor Chain] BETA SAFE BOOTSTRAP READY; enable=True roots=3 workshopRegistered=True`r`n[Info   :SEST Beta Safe Anchor Chain] Starting bounded Anchor Chain 1.1.0 fork once.`r`n"
     $chained = "[Info   :AnchorChain] Loaded assembly SEST.RuntimeFixes, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null`r`n[Info   :AnchorChain] Loaded AnchorChain V1.1.0!`r`n"

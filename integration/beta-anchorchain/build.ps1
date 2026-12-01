@@ -12,7 +12,7 @@ $plugin = Join-Path $GameRoot "BepInEx\plugins\AnchorChain.Preloader.dll"
 $source = Join-Path $PSScriptRoot "source\Main.cs"
 $project = Join-Path $PSScriptRoot "source\AnchorChain.csproj"
 $particleModule = Join-Path $GameRoot "Sea Power_Data\Managed\UnityEngine.ParticleSystemModule.dll"
-$knownBeta = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a"
+$knownBeta = "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928"
 $knownPreloader = "1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984"
 $knownWorkshop = "5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31"
 
@@ -30,7 +30,7 @@ foreach ($p in @($native, $plugin, $upstream, $source, $project, $particleModule
     if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw "Required reference missing: $p" }
 }
 if ((Hash-File $native) -ne $knownBeta) {
-    throw "Uninspected game build. This fork is pinned to Sea Power 0.9.3-261123 (ea653e49) only."
+    throw "Uninspected game build. This fork is pinned to Sea Power 0.9.3-261130 (d3efd98f) only."
 }
 if ((Hash-File $plugin) -ne $knownPreloader) {
     throw "Anchor Chain preloader changed since captured reference. Review before building."

@@ -1,5 +1,5 @@
 // J-36 afterburner and nozzle systems (J36AfterburnerNozzle.dll, 0d4e89cc,
-// Workshop 3801549552) on 0.9.3-261123 (ea653e49). Two of its Harmony
+// Workshop 3801549552) on 0.9.3-261130 (d3efd98f). Two of its Harmony
 // classes on SeaPower.FixedWingFlightPhysics look up members by reflection
 // that this game does not have as fields:
 //  - _aircraftParameters is a property (get__aircraftParameters, which

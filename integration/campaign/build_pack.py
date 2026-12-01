@@ -2221,6 +2221,13 @@ def asset_owners(folder):
                 for i in range(2, len(parts)):
                     _ASSET_OWNERS["/".join(parts[:i])].add(token)
     key = folder.lower().rstrip("/")
+    # A category root (assets/models/aircraft) is shared ground too. MV-75
+    # Cheyenne II (1 Dec 2026) loads some parts from it with the real folder
+    # in Material= (bell_army_current/probe_metal.ini); those subfolders are
+    # credited where named, and the root alone would credit every mod that
+    # ships any aircraft model.
+    if re.fullmatch(r"assets/models/[^/]+", key):
+        return set()
     owners = _ASSET_OWNERS.get(key, set())
     return set() if ("_vanilla" in owners or key in stock_folders()) else owners
 
@@ -4446,6 +4453,16 @@ def all_copies(relpath):
     """
     key = relpath.lower()
     out = []
+    # Anchor Chain applies <kind>_overwrite/<same name> on top of whichever
+    # copy wins, so such a stub that #!extends this file reads first. The PLA
+    # AEP moved its PL-15 and other round stubs there on 1 Dec 2026.
+    kind, _, name = relpath.partition("/")
+    if name and not kind.endswith("_overwrite"):
+        for _token, base in providers():
+            f = base / f"{kind}_overwrite" / name
+            if f.is_file() and re.match(r"\s*#!extend\s+" + re.escape(relpath) + r"\s*$",
+                                        read(f).split("\n", 1)[0], re.I):
+                out.append(f)
     for _token, base in providers():
         f = base / relpath
         if f.is_file():

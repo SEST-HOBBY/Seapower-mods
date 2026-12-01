@@ -9,7 +9,7 @@ using Mono.Cecil.Cil;
 
 static partial class BetaApiTests
 {
-    // Dynamic Campaign Mod 1.0.4 (b816459d) on 0.9.3-261123: the private
+    // Dynamic Campaign Mod 1.0.4 (b816459d) on 0.9.3-261130: the private
     // image names none of the six members 261123 removed, every bridge sits
     // at its inspected site, and the image loads.
     static void R6_Campaign261123(R6Context context)

@@ -509,7 +509,7 @@ static class WorldStormsTests
 
         // The storms the layer collects from a real model, at the Group B pass.
         Check((bool)Call(ws, "BindMap", new[] { typeof(Assembly) }, game) && (bool)Get(ws, "mapBound") && !(bool)Get(ws, "mapStopped"),
-              "the map layer binds every member it uses in Sea Power 0.9.3 Build 261123 (Seapower-Scripts ea653e49) and Dynamic Campaign Mod 1.0.4");
+              "the map layer binds every member it uses in Sea Power 0.9.3 Build 261130 (Seapower-Scripts d3efd98f) and Dynamic Campaign Mod 1.0.4");
         foreach (var name in MapMembers) Check(Get(ws, name) != null, "map layer member bound: " + name);
         foreach (var f in ws.GetFields(All).Where(f => f.IsStatic && (typeof(MemberInfo).IsAssignableFrom(f.FieldType))))
             Check(f.GetValue(null) != null, "after BindMap every bound member is set: " + f.Name);

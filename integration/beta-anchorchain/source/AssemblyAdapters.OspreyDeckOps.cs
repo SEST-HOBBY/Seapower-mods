@@ -1,5 +1,5 @@
 // MV-22 Deck Operations 1.1.37 (OspreyDeckOps.dll, fcbe4762, Workshop
-// 3806466625) on 0.9.3-261123 (ea653e49). Mod.TriggerEntryPoint looks up five
+// 3806466625) on 0.9.3-261130 (d3efd98f). Mod.TriggerEntryPoint looks up five
 // patch targets and throws "An MV-22 deck operations patch target was not
 // found." when any is missing; its own catch then removes its patches and
 // logs "[MV-22 Deck Operations] Patches disabled". Four resolve on 261123.

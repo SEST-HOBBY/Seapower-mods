@@ -10,7 +10,7 @@ using SeaPower;
 
 static partial class BetaApiTests
 {
-    // MV-22 Deck Operations 1.1.37 (fcbe4762) on 0.9.3-261123: the one
+    // MV-22 Deck Operations 1.1.37 (fcbe4762) on 0.9.3-261130: the one
     // reflective lookup that 261123 no longer answers, Utils.GetLoadouts by
     // (IniHandler), asks for (IniHandler, bool) instead. The adapted entry
     // point then runs here against the real game assembly and asks Harmony

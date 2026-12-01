@@ -92,6 +92,15 @@ VAR = lambda n, name: [f"Variant{i}={name}" for i in range(1, n + 1)]
 NOTE = "SEST: this unit ships with no English name; named by SEST Name Fixes."
 # id: (file, [lines of its section])
 MISSING_NAMES = {
+    # PLAN Pack's update of 1 Dec 2026 ships "plan_type_054a_p1 - 副本" ("copy"),
+    # the author's working copy of the Type 054A Phase 1 with a different VLS
+    # fit. The game lists it as a unit of its own; without a name it shows
+    # "Missing Type / Missing Class". Named as what it is until the author
+    # removes it (main() then stops here).
+    "plan_type_054a_p1 - 副本": ("vessel_names.ini", [
+        "Type=FFG,Frigate", "Default=Type 054A Phase 1 (PLAN Pack working copy),Type 054A-1",
+        "DefaultDescription=The PLAN Pack author's working copy of the Type 054A Phase 1 "
+        "frigate, shipped in the 1 Dec 2026 update beside the finished unit. " + NOTE]),
     # mm_skyguard_sam, the Skyguard-Aspide launcher of the Italian Navy mod
     # (3505420313), was named here from 19 Oct 2026 until the mod's update of
     # 14 Nov 2026 removed the unit; main() now stops on a name whose unit no

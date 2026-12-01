@@ -1,5 +1,5 @@
 // Multi-Stage Missiles 1.7.18 (MultiStageMissiles.dll, 33a8841b, Workshop
-// 3784474738) on 0.9.3-261123 (ea653e49). Its chaff submunition builds a
+// 3784474738) on 0.9.3-261130 (d3efd98f). Its chaff submunition builds a
 // throwaway WeaponSystemChaff and hands it to ChaffCloud.launchChaffEffect.
 // 261123 changed two members that path names:
 //  - WeaponSystemChaff._ammoInUse is a read-only property (round 0's Ammo).

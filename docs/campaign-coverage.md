@@ -161,7 +161,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `philippines-luzon-line` | Philippines: The Luzon Line | `squadron` | airfield_us deck / usn_sh-2f | Range Week |
 | `pickup-truck-extension` | Pickup truck extension | `unit` | civ_car_pickup_1983_assault_civ | Rig Seventeen |
 | `pla-land-unit-pack` | PLA Land Unit Pack | `unit` | pla_df-21c_tel | The Open Door |
-| `pla-plan-plaaf-aep` | PLA & PLAN & PLAAF AEP | `store` | plaaf_jh7a / plaaf_yj-91 | Weapons Free |
+| `pla-plan-plaaf-aep` | PLA & PLAN & PLAAF AEP | `store` | plan_ss_type_039b / plan_yj-19 | Steel Highway |
 | `plaaf-aircraft-pack` | PLAAF Aircraft Pack | `unit` | pla_airbase_modern deck / plaaf_j-8b | The Open Door |
 | `plan-submarines` | PLAN Submarines | `unit` | plan_ss_type_039 | The Quiet Passenger |
 | `prithvi-tbm` | Prithvi TBM (大地弹道导弹) | `external` | Indian Prithvi II/III TELs kept for scenarios; no SEST mission places them, and the world campaign's India does not field them | - |

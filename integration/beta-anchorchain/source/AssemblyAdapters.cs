@@ -160,7 +160,7 @@ public static partial class BetaAssemblyPolicy
                 else if (strike && owner == "SeaPower.ObjectBase" && call.Name == "GetMaxEngagementRanges" && call.Parameters.Count == 6) {
                     AppendDefaults(module,native,method,instruction,call,"engagement-ranges"); Count("engagement-ranges");
                 }
-                // 0.9.3-261123 gives EffectiveMaxLaunchRange an optional run depth
+                // 0.9.3-261130 gives EffectiveMaxLaunchRange an optional run depth
                 // (float, default -1); the game's own callers pass -1.
                 else if (strike && owner == "SeaPower.AmmunitionParameters" && call.Name == "EffectiveMaxLaunchRange" &&
                     call.HasThis && ParameterTypes(call, "SeaPower.ObjectBase")) {

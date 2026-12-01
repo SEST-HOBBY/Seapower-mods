@@ -46,8 +46,8 @@ public static partial class BetaAssemblyPolicy
 
     private static void CurrentNativeSnapshot(ModuleDefinition native)
     {
-        if (Hash(native.FileName) != "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a")
-            throw new InvalidOperationException("R16 requires the inspected 0.9.3-261123 game image");
+        if (Hash(native.FileName) != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
+            throw new InvalidOperationException("R16 requires the inspected 0.9.3-261130 game image");
     }
 
     private static void CurrentSteeringNative(ModuleDefinition native)

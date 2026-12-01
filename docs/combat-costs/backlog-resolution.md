@@ -115,8 +115,8 @@
 | `pla_df-21c_tel` | land | 1000000 | 1000000 | rough model | rough model |
 | `pla_df-26b_tel` | land | 1000000 | 1000000 | rough model | rough model |
 | `pla_df-41_tel` | land | 1000000 | 1000000 | rough model | rough model |
-| `pla_gun_pod_qjk-99_left` | weapon | 200000 | 200000 | rough model | rough model |
-| `pla_gun_pod_qjk-99_right` | weapon | 200000 | 200000 | rough model | rough model |
+| `pla_gun_pod_qjk-99_left` | weapon | 144354 | 200000 | rough model | rough model |
+| `pla_gun_pod_qjk-99_right` | weapon | 144354 | 200000 | rough model | rough model |
 | `pla_h-200a_radar` | land | 25000000 | 25000000 | rough model | rough model |
 | `pla_paratrooper` | weapon | 0 | 0 | rough model | rough model |
 | `pla_pod_kg-800` | weapon | 5000 | 5000 | rough model | rough model |
@@ -147,27 +147,27 @@
 | `plaaf_mer_type-3-250_6` | weapon | 5000 | 5000 | rough model | rough model |
 | `plaaf_y-20a` | aircraft | 150000000 | 150000000 | rough model | rough model |
 | `plan_726_4_chaff` | weapon | 1500 | 1500 | rough model | rough model |
-| `plan_726_chaff` | weapon | 1500 | 1500 | rough model | rough model |
+| `plan_726_chaff` | weapon | 875 | 1500 | rough model | rough model |
 | `plan_aor_type901` | vessel | 600000000 | 600000000 | rough model | rough model |
 | `plan_aor_type903a` | vessel | 600000000 | 600000000 | rough model | rough model |
 | `plan_fqf-2500` | weapon | 20000 | 20000 | rough model | rough model |
 | `plan_j-50` | aircraft | 250000000 | 250000000 | rough model | rough model |
-| `plan_ksb-2_dc` | weapon | 15000 | 15000 | rough model | rough model |
-| `plan_mss-01` | weapon | 60000 | 60000 | rough model | rough model |
-| `plan_mss-02` | weapon | 60000 | 60000 | rough model | rough model |
-| `plan_rbu2000` | weapon | 20000 | 20000 | rough model | rough model |
-| `plan_rgb-81` | weapon | 20000 | 20000 | rough model | rough model |
+| `plan_ksb-2_dc` | weapon | 6794 | 15000 | rough model | rough model |
+| `plan_mss-01` | weapon | 41167 | 60000 | rough model | rough model |
+| `plan_mss-02` | weapon | 42524 | 60000 | rough model | rough model |
+| `plan_rbu2000` | weapon | 9058 | 20000 | rough model | rough model |
+| `plan_rgb-81` | weapon | 7817 | 20000 | rough model | rough model |
 | `plan_skf-16` | weapon | 820 | 1020 | existing usable value preserved | existing usable value preserved |
 | `plan_skf-18` | weapon | 1740 | 1990 | existing usable value preserved | existing usable value preserved |
 | `plan_skf-20` | weapon | 1740 | 1990 | existing usable value preserved | existing usable value preserved |
 | `plan_sq-4` | weapon | 760 | 1020 | existing usable value preserved | existing usable value preserved |
-| `plan_yu-12_air` | weapon | 3000000 | 3000000 | rough model | rough model |
-| `plan_yu-12_ship` | weapon | 3000000 | 3000000 | rough model | rough model |
-| `plan_yu-12a` | weapon | 1000000 | 1000000 | rough model | rough model |
+| `plan_yu-12_air` | weapon | 2165311 | 3000000 | rough model | rough model |
+| `plan_yu-12_ship` | weapon | 2165311 | 3000000 | rough model | rough model |
+| `plan_yu-12a` | weapon | 773923 | 1000000 | rough model | rough model |
 | `plan_yu-5` | weapon | 1500000 | 1500000 | rough model | rough model |
-| `plan_yu-7_air` | weapon | 1500000 | 1500000 | rough model | rough model |
-| `plan_yu-7_ship` | weapon | 1500000 | 1500000 | rough model | rough model |
-| `plan_yu-7c_ship` | weapon | 1500000 | 1500000 | rough model | rough model |
+| `plan_yu-7_air` | weapon | 735197 | 1500000 | rough model | rough model |
+| `plan_yu-7_ship` | weapon | 735197 | 1500000 | rough model | rough model |
+| `plan_yu-7c_ship` | weapon | 875374 | 1500000 | rough model | rough model |
 | `raaf_f-35_gun_pod` | weapon | 200000 | 200000 | rough model | rough model |
 | `raaf_mq-4c_triton` | aircraft | 150000000 | 150000000 | rough model | rough model |
 | `ran_aor_supply` | vessel | 600000000 | 600000000 | rough model | rough model |

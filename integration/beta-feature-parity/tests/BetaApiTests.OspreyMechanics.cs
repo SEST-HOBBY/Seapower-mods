@@ -13,7 +13,7 @@ using UnityEngine;
 
 static partial class BetaApiTests
 {
-    // Osprey Mechanics 1.1.46 (7761f0a9) on 0.9.3-261123: the hover flight's one
+    // Osprey Mechanics 1.1.46 (7761f0a9) on 0.9.3-261130: the hover flight's one
     // distance-based fuel burn becomes the native rate-based burn at the
     // author's floored hover speed, and the one reflective lookup that 261123
     // no longer answers, FixedWingFlightPhysics.GetMaxClimbPitch by (float,

@@ -1,5 +1,5 @@
 // Z-21 Gun and EOTS Synchronization (Z21GunMoveFire.dll, 6de88b8b, Workshop
-// 3774746803) on 0.9.3-261123 (ea653e49). Mod's static constructor looks up
+// 3774746803) on 0.9.3-261130 (d3efd98f). Mod's static constructor looks up
 // WeaponSystem._containerBaseObject by reflection. No 0.9 build has that
 // field: the container object is WeaponParameters._containerBaseObject, read
 // through WeaponSystem._vwp. The lookup returns null (HarmonyX warns), so

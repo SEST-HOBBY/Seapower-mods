@@ -16,7 +16,7 @@ public static partial class BetaAssemblyPolicy
     // this game. Saronic Corsair and K5 Kraken are the images R14 held.
     // 28 Nov: all eight author images were re-uploaded; re-keyed to the new
     // hashes after BetaApiTests ran each guard again. Every one still rejects
-    // 0.9.3-261123 with the same reason.
+    // 0.9.3-261130 with the same reason.
     private static readonly Dictionary<string, string> StartupHolds = new(StringComparer.Ordinal) {
         ["7283c1c1a7ffddece9d6ce7cdc4387cfaaf588f6b23b8709fb17cbe462aa0668"] = "Saronic Corsair strike USV: ObjectsManager.removeObject hook body changed",
         ["01b7d62baaf9e7760ebfe2cac1811229feb7949cc8f93573a432b70abe527cb1"] = "Alpine scoped runtime fixes: CheckFiringConstraints hook body changed",

@@ -1,5 +1,5 @@
 // Bridges for the Enhanced Decoy 0.5.4 image (AssemblyAdapters.EnhancedDecoy.cs)
-// on 0.9.3-261123. The image was written for one chaff attacher and one
+// on 0.9.3-261130. The image was written for one chaff attacher and one
 // ammunition per launcher; 261123 keeps a list of rounds, each with its own
 // ammunition, attacher and decoy band. Both bridges pick the same round: the
 // first one that covers the chaff band (Band Chaff or Both), else round 0.

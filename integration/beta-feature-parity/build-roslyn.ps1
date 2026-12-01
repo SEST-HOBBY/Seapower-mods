@@ -16,7 +16,7 @@ differ from a build.py build; the receipt records which compiler produced them.
 param(
     [Parameter(Mandatory)][string]$Capture,
     [Parameter(Mandatory)][string]$Output,
-    [string]$Revision = 'R16-20261130-rigging-observations-093-261123-ea653e49'
+    [string]$Revision = 'R16-20261125-reconciled-20261201-093-261130-d3efd98f'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -27,12 +27,12 @@ $capture = (Resolve-Path $Capture).Path
 # Ordered, so captured_references keeps this order and build-receipt.json
 # is byte-reproducible (a plain hashtable enumerates in a varying order).
 $pins = [ordered]@{
-    'Seapower-Scripts.dll' = 'ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a'
+    'Seapower-Scripts.dll' = 'd3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928'
     'Noesis.NoesisGUI.dll' = '9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d'
     'AnchorChain.dll' = '5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31'
     'AnchorChain.Preloader.dll' = '1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984'
     'IdentifyExpanded.dll' = '215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1'
-    'SeaPowerPopOut.dll' = 'c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9'
+    'SeaPowerPopOut.dll' = '650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb'
     'ContactLog.dll' = 'a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e'
     'SeaPowerSquadPanel.dll' = 'b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4'
     'CombatCosts.dll' = '8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc'
@@ -48,7 +48,7 @@ function Sha([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256
 function J { $p = [string]$args[0]; for ($i = 1; $i -lt $args.Count; $i++) { $p = [IO.Path]::Combine($p, [string]$args[$i]) }; $p }
 
 $receiptIn = Get-Content -LiteralPath (J $capture 'capture.json') -Raw | ConvertFrom-Json
-if ($receiptIn.native_sha256 -ne $pins['Seapower-Scripts.dll']) { throw 'This candidate targets Sea Power 0.9.3-261123 (ea653e49) only.' }
+if ($receiptIn.native_sha256 -ne $pins['Seapower-Scripts.dll']) { throw 'This candidate targets Sea Power 0.9.3-261130 (d3efd98f) only.' }
 foreach ($ref in $receiptIn.references) {
     if ((Sha (J $capture $ref.path)) -ne $ref.sha256) { throw ('Capture integrity failure: ' + $ref.path) }
 }

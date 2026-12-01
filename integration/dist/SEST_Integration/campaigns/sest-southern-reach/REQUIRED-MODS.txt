@@ -63,7 +63,7 @@ across every campaign in the pack.
   3843501029    a unit a mission places          RAN Ghost Shark XL-AUV
   3808882954    a unit a mission places          RC-135V/W Rivet Joint
   3605013271    a unit a mission places          RE-power: the resupply mod
-  3413868677    a model a unit draws             Red Storm Arsenal
+  3413868677    a weapon a loadout hangs         Red Storm Arsenal
   3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
   3597650470    a hull variant in use            Russian Navy 21
   3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)

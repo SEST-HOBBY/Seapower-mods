@@ -18,7 +18,7 @@ namespace Sest.RuntimeFixes;
 // branch's seaice.py climatology), cached per 0.05-degree tile.
 //
 // Patches (each binds by name and signature against Sea Power 0.9.3
-// ea653e49; any failure logs one line and leaves that part out):
+// d3efd98f; any failure logs one line and leaves that part out):
 // - Environment.getFloeIce(GeoPosition) postfix: the native value is the
 //   blue channel of a static, seasonless texture; it is replaced by the
 //   model's concentration on the game's own scale (98 % = the native map's

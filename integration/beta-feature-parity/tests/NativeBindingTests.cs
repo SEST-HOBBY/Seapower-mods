@@ -59,13 +59,13 @@ class Probe {
  }
  static int PopOutProvenance(string[] args,Assembly rt) {
   const string GroupHash="b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4";
-  const string PopOutHash="c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
+  const string PopOutHash="650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
   string cache=Path.Combine(Path.GetTempPath(),"SEST-PopOut-Provenance-"+Guid.NewGuid().ToString("N"));
   int fails=0;
   void Check(bool ok,string what){Console.WriteLine((ok?"PASS ":"FAIL ")+what);if(!ok)fails++;}
   try {
    string source=Path.Combine(args[2],"3818251045","SeaPowerSquadPanel.dll"), pop=Path.Combine(args[2],"3826396311","SeaPowerPopOut.dll");
-   Check(Sha(source)==GroupHash && Sha(pop)==PopOutHash,"captured Group Manager 0.2.22 and Pop-Out Windows 1.4.1 fixtures");
+   Check(Sha(source)==GroupHash && Sha(pop)==PopOutHash,"captured Group Manager 0.2.22 and Pop-Out Windows 2.0.1 fixtures");
    var log=new System.Collections.Generic.List<string>();
    string native=Path.Combine(args[0],"Seapower-Scripts.dll");
    string prepared=AnchorChain.BetaAssemblyPolicy.Prepare(source,native,cache,log.Add);
