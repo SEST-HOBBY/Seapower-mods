@@ -133,7 +133,7 @@ static class WorldOperationsTests
         Directory.CreateDirectory(dir);
         try
         {
-            string path = Path.Combine(dir, "service.txt"), scope = "sest.world_sandbox_2028.regional:blue";
+            string path = Path.Combine(dir, "service.txt"), scope = "sest.world_sandbox_2028.regional:blue:4242"; // id:side:GroupSeed, as Poll builds it
             object store = Open(path);
             Check(Progress(store, scope, "meridian") == 0, "Empty record has no fictional service progress");
             Call(store, "Merge", Events(scope, 0, 3, true, "europe"));
@@ -259,7 +259,7 @@ static class WorldOperationsTests
             var dcmEnd = admiraltyType.GetMethod("End", All);
             Func<int, DateTime, object> campaignAt = (firstId, now) => {
                 object live = Activator.CreateInstance(dcm.GetType("DynamicCampaignMod.Core.State.CampaignState", true), true);
-                Set(live, "PlayerSideId", "blue"); Set(live, "_nextId", firstId); Set(live, "Now", now);
+                Set(live, "PlayerSideId", "blue"); Set(live, "GroupSeed", 4242); Set(live, "_nextId", firstId); Set(live, "Now", now);
                 return live;
             };
             Func<object, object> admiraltyOf = live => { object a = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(admiraltyType); Set(a, "_state", live); return a; };

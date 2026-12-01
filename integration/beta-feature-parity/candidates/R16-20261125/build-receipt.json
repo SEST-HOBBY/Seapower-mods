@@ -29,9 +29,9 @@
   "files": {
     "AnchorChain.dll": "a3ab5d6c5edb34e0958fc3730098e899cc35c223f9538ecc98713b32a6ed2507",
     "SEST.BetaSafeBootstrap.dll": "770d9cebb6de33bc906c21b8676dd0404af6ae5c327bdc93f360132bff613476",
-    "SEST.RuntimeFixes.dll": "2c97fc876e9345b7c7f7abd61ca903b127bb0c21b32d8e95b435c18d5e91793f",
-    "SEST.ContactsFix.dll": "a695cb116dc97076522cbdb1649d83eafd68307841dfa641c8340c2aef8933e0",
-    "SEST.IdentifyDataPaths.dll": "d278e1d36357ea1a74ba394aab7d820b268b26bf5ad0a972ffc308576efbff13"
+    "SEST.RuntimeFixes.dll": "ae43df76c7abcb8db440ec74222daa9ce11c546068bbc8f0c7b0c5a29ceb663f",
+    "SEST.ContactsFix.dll": "59fea3f69694d4761a9ad9db0c249be2130e239e401e7a71748d88ec0ac607b7",
+    "SEST.IdentifyDataPaths.dll": "b5c375814d4a657d0d7a88da51cce3fa82d3c958d33a32f007b0ca7f9fc11a22"
   },
   "source_files": {
     "integration/beta-anchorchain/SEST.BetaSafeBootstrap.cs": "0cfeb93a98b9cc1cb74b614f73904d139dbe6c7fb1a2f46701937f062c77542a",
@@ -129,7 +129,7 @@
     "integration/beta-feature-parity/runtime/WorldCommanderBook.cs": "15ebf5088934b7c0721410060939eef48601714aeefc0a0a12e5c5890f2c1066",
     "integration/beta-feature-parity/runtime/WorldMapCostsButton.cs": "d4be717dafc6bc78a1daf5eb6003c35835e8a7b6651851d108e79cc60e8aacf1",
     "integration/beta-feature-parity/runtime/WorldOpeningBriefing.cs": "3420ff82565195c90f1cb811f7870544875ae41f9c019cfba661a18e02aab9b8",
-    "integration/beta-feature-parity/runtime/WorldOperations.cs": "384aa6415c02a00898d785261b391b2d9add50fddcf33d42cea34d5a734f412f",
+    "integration/beta-feature-parity/runtime/WorldOperations.cs": "79e5c556b0aba131f6f95daf4df29adb2228949489ab095297b65f79a5a5a9ea",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "1f3dc69a2a1afa40826e032d536100559f9c3937e4a62c4a40a8ffd92512b5b7",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "a997f0d60111df1e99b98d4cacb72da7172fdf04b1c1cd06fd58962662ac0be2",
     "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "75d37eafc8266d67cec5f38c70cb356e73f67e639e1894135986f0ef05f67233",
@@ -175,7 +175,7 @@
     "integration/beta-feature-parity/tests/WorldBattleBriefingTests.cs": "4f9945e3f276f1be4d1951eb93ed569f21bc60120b4975f67d4b99bb96c9b5d5",
     "integration/beta-feature-parity/tests/WorldBattleFlowTests.cs": "a97164278ef182203fae08e34bbe771bf08e8c94fbd4ae368bff8e8d526ebd3f",
     "integration/beta-feature-parity/tests/WorldCommanderBookTests.cs": "1f712f44bf751f22dfd47e4757dd0cacbe3b9000239233fbd0bb5dd82d58d0b2",
-    "integration/beta-feature-parity/tests/WorldOperationsTests.cs": "00fe967f45ecb078fff2a6b606568a4433a295a873b4be2b5ed44c82e8d2e93b",
+    "integration/beta-feature-parity/tests/WorldOperationsTests.cs": "246f27cde9135698b2d2117d4f0bfa3b48a98a3354c78fde045d7a2fd4196a59",
     "integration/beta-feature-parity/tests/WorldStormsTests.cs": "7afbb87d61884f2d534db14da1f2410211ca165a1f7a59ced3100b8d59506459",
     "integration/beta-feature-parity/ui/CameraCompass.cs": "697a19f30bbb3df1655d02fc2859b66af304401ecd1d12a317b9a750eaf21182",
     "integration/beta-feature-parity/ui/CleanupBatchGate.cs": "d4211e6642d35813c93b84a70f2e6f6db0f4d6f11b9f9d1ea8d7c65c81af13d4",
