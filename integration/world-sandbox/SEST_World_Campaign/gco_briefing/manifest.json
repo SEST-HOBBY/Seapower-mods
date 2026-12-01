@@ -3,8 +3,8 @@
  "campaign": "sest.world_sandbox_2028.regional",
  "note": "Read by SEST.RuntimeFixes (WorldBattleBriefing). Written by integration/world-sandbox/build_battle_briefings.py.",
  "inputs": {
-  "banners": "5063873e7ea27b28a2589480338826c85fd879a2d4d07f74835a682466b2af8d",
-  "charts": "35addf9ad6604523a49af33358e0d6c6158b942e4217f1589e89a5268ea51b5f"
+  "banners": "02079c8efb17f795c5dd20d0f8c1cdcfb40837dd1a705cd1765c3a7dd7b30724",
+  "charts": "b0204e2707c3c4a0f2292102d85d7b82dda0d83782fdad05b7c2006fbcf91e53"
  },
  "bannerFile": "banners.bin",
  "bannerPixel": [

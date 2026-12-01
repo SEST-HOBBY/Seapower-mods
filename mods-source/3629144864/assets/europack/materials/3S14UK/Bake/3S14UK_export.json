@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "3S14UK",
+  "shader": "Marmoset/Bumped Specular IBL",
+  "ao_in_diffuse": true,
+  "source": "Cube.022, Cube.023, Cube.024, Cube.025, Cube.027, Cube.028, Cube.029, Cube.030, Cube.031, Cube.032, Cube.033",
+  "size": [
+    1024,
+    1024
+  ],
+  "texture_root": "assets/europack/textures/",
+  "specular_alpha": "1 - roughness",
+  "normal": "tangent RGB, +Y, linear data",
+  "scope": "Opaque Principled materials; spec/gloss approximation"
+}
