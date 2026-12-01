@@ -555,7 +555,7 @@ Selection, timing, readiness, salvo commands and launch logic stay the author's.
 
 **How to use it.** In a mission, press **F8** to open the planner as usual.
 
-**Options.** `StrikePopOut=1` adds a *Pop out* / *Return* button to the panel's title bar, to move it to a second monitor (needs Pop-Out Windows). It is **off by default**, because on 15 November the owner's PC did not draw the panel on the second monitor. If the pop-out cannot draw or receive clicks there, SEST withdraws the button for that session.
+**Pop out.** With Pop-Out Windows 2.0.1, a *Pop out* / *Return* button at the right of the panel's title strip floats the planner in a desktop window of its own, which you can put on any monitor; Pop-Out's own title-bar menu can also return it. The plan and every control stay the author's: SEST draws the panel into that window and passes it your clicks, wheel and typing. **F8** still hides and shows it; it comes back out when shown again. In `sest_runtime.ini` under `[Runtime]`, `StrikePopOut=0` removes the button and `StrikePopOutFlip=1` turns the picture over if your graphics setup shows it upside down. If anything in the pop-out fails, SEST returns the panel to the main screen and withdraws the button for that session.
 
 ### 5.9 Ribbons and service awards
 

@@ -304,7 +304,7 @@ internal static class ContactWindowBridge
 				bool flag = value.Detached || PopOutBridge.CanOpenStandalone;
 				value.Button.Content = ((!value.Detached) ? "Pop out" : "Return to game");
 				value.Button.IsEnabled = flag && !window.Maximized;
-				value.Button.ToolTip = (window.Maximized ? "Restore the window from maximized size before changing screens" : ((!flag) ? "Pop-Out Windows needs an available second monitor" : ((!value.Detached) ? "Move Contacts and Classification Rules to the Pop-Out monitor" : "Return Contacts and Classification Rules to the main game screen")));
+				value.Button.ToolTip = (window.Maximized ? "Restore the window from maximized size before changing screens" : ((!flag) ? "Pop-Out Windows is not ready yet" : ((!value.Detached) ? "Move Contacts and Classification Rules to their own desktop window" : "Return Contacts and Classification Rules to the main game screen")));
 			}
 		}
 		catch (Exception error2)
@@ -400,7 +400,7 @@ internal static class ContactWindowBridge
 			PopOutBridge.TrackStandalone(entry.Window, detached);
 			entry.State.Detached = detached;
 			Save(entry);
-			Api.Log("Contacts and Classification Rules moved to " + ((!detached) ? "the main game screen" : "the Pop-Out monitor"));
+			Api.Log("Contacts and Classification Rules moved to " + ((!detached) ? "the main game screen" : "its own Pop-Out desktop window"));
 		}
 		catch
 		{

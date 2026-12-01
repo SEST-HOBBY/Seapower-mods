@@ -368,22 +368,21 @@ COMPATIBILITY AND REGRESSION CHECKS
   Group Manager and F11 windows on the main and secondary display; the F11
   title menu keeps "Pop out to monitor N" and the log has no
   "CumulativeCombatCostsViewModel ... is another mod's window" line.
-- F8 strike panel pop-out: OFF by default since 15 Nov (on the owner's PC Unity
-  drew no IMGUI on the Pop-Out monitor). Only with StrikePopOut=1 under
-  [Runtime] (needs a second monitor and Pop-Out 1.4.1 in R16): in a
-  mission press F8: the title bar has a "Pop out" button. Click it: within
-  2 s the panel moves to the Pop-Out monitor with the plan unchanged and the
-  button reads "Return". There, drag it, click a time field and type 1234
-  (each character once), press Esc and Enter (each releases the field), and
-  press F8 twice (hides and shows it). Click the main map with a field
-  focused: the field releases and game hotkeys work. Click Return: the panel
-  is back at its old main-screen spot. Pop out again, drag, click once, quit
-  from the menu, restart and press F8 in a mission: it opens popped at the
-  dragged spot. With F11 or Contacts popped and the strike panel docked,
-  click the popped window, then type in a strike field on the main screen:
-  typing works, and no copy of the panel is on the Pop-Out monitor. If the
-  button disappears with a "[SEST Runtime] strike pop-out" line instead, send
-  BepInEx\LogOutput.log and Player.log: Unity did not draw IMGUI there.
+- F8 strike panel pop-out (Pop-Out Windows 2.0.1, on by default): in a
+  mission press F8: the title strip has a "Pop out" button. Click it: the
+  panel leaves the game window and appears in a desktop window of its own
+  with the plan unchanged; its button reads "Return". If the picture is
+  upside down, set StrikePopOutFlip=1 under [Runtime] and restart. In the
+  pop-out: hover and click buttons, scroll a list, click a time field and
+  type 1234 (each character once), use Backspace, press Esc and Enter (each
+  releases the field). Move the window to another monitor by its header.
+  Click the main map: game hotkeys work and no copy of the panel is in the
+  game window. Press F8 twice (it hides and comes back out). Click Return:
+  the panel is back at its old main-screen spot. Pop out again, use Pop-Out's
+  title-bar menu to return it, then pop out again and close the window: it
+  docks both times. Pop out, quit from the menu, restart and press F8 in a
+  mission: it opens popped. If the panel returns with a "[SEST Runtime]
+  strike pop-out" line, send BepInEx\LogOutput.log and Player.log.
 - DCM's automatic anti-ship salvo-hold patch targets the current beta method;
   the author's anti-ship-only predicate and existing native blocks remain.
 - Recheck Identify sends, native F11 mission costs, debrief, campaign

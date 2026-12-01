@@ -12,23 +12,22 @@ namespace Sest.UiFixes
     internal static class ContactsSurfaceFix
     {
         const BindingFlags All = ContactsFix.All;
-        // Pop-Out Windows 1.4.1 (23 Nov 2026, Sea Power 0.9.3) only.
-        // PopOutScreen keeps root, host, hint, Instance, DisplayAvailable,
-        // HostOpening, Decorate, Move, Place, Remember, Open and UpdateScreen
-        // (same bodies apart from the SavedLayout/GameMouse renames). 1.3.0
-        // moved the tracked window list to ScreenCutOut.Windows (PopOutScreen
-        // .cutOut), FindButtonsPanel to SmartWindows.TitleBar and Flatten to
-        // ScreenResources. 1.1.3 and 1.2.3 had the old layout and are no
-        // longer accepted.
-        internal const string PopOut14Hash = "c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
-        internal static readonly string[] PopOutHashes = { PopOut14Hash };
+        // Pop-Out Windows 2.0.1 (1 Dec 2026, Sea Power 0.9.3 Build 261130) only.
+        // 2.0 renders the pop-out host off screen and floats every window in
+        // ScreenCutOut.Windows that still has a visual parent as a desktop
+        // window. PopOutScreen keeps root (the same RootXaml with its 'Items'
+        // ItemsControl), host, Instance, HostOpening, Decorate, Move, Place,
+        // Remember and Open; TitleBar.FindButtonsPanel, TitleMenu and
+        // ScreenResources.Flatten are unchanged. The monitor members
+        // (DisplayAvailable, screenDisplay, hint) are gone, so there is no
+        // empty-monitor hint left to hide. 1.4.1 and older are not accepted.
+        internal const string PopOut20Hash = "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
+        internal static readonly string[] PopOutHashes = { PopOut20Hash };
         internal static string RequirePopOut(Assembly pop) { return ContactsFix.RequireAny(pop, PopOutHashes); }
         static MethodInfo getRoot;
         static FieldInfo cutOut;
         static PropertyInfo windowsProperty;
-        static FieldInfo hint;
         static PropertyInfo ready;
-        static bool reportedHint;
 
         internal static void Install()
         {
@@ -42,13 +41,10 @@ namespace Sest.UiFixes
                 ready = ContactsFix.Find("Sest.RuntimeFixes.NativeCombatSurface").GetProperty("Ready", All);
                 cutOut = screen.GetField("cutOut", All);
                 windowsProperty = cutOut?.FieldType.GetProperty("Windows", All);
-                hint = screen.GetField("hint", All);
                 var move = ContactsFix.Find("Sest.RuntimeFixes.ContactWindowBridge").GetMethod("Move", All);
-                if (getRoot == null || move == null || ready == null || cutOut == null || windowsProperty == null || hint == null)
+                if (getRoot == null || move == null || ready == null || cutOut == null || windowsProperty == null)
                     throw new MissingMemberException("Inspected Contacts pop-out surface");
                 harmony.Patch(move, transpiler: new HarmonyMethod(typeof(ContactsSurfaceFix), nameof(MoveSurface)));
-                harmony.Patch(screen.GetMethod("UpdateScreen", All),
-                    postfix: new HarmonyMethod(typeof(ContactsSurfaceFix), nameof(AfterScreenUpdate)));
                 ContactsFix.Log("Contacts pop-out surface fix installed: use the scaled panel containing Items, retain original move/return rollback and placement.");
             }
             catch (Exception error)
@@ -87,26 +83,6 @@ namespace Sest.UiFixes
             }
             if (roots != 1 || parents != 2) throw new InvalidOperationException("Contacts move audit mismatch: roots=" + roots + ", parents=" + parents);
             return result;
-        }
-
-        public static void AfterScreenUpdate(object __instance)
-        {
-            try
-            {
-                if (!(bool)ready.GetValue(null, null)) return;
-                var label = hint.GetValue(__instance) as TextBlock;
-                var windows = windowsProperty.GetValue(cutOut.GetValue(__instance), null) as IList;
-                if (label == null || windows == null) return;
-                // Standalone Contacts is tracked for the transparent monitor but is
-                // not a WindowHost view model. It must also suppress the empty hint.
-                foreach (var item in windows)
-                    if (item is FrameworkElement element && element.Visibility == Visibility.Visible && ContactsFix.UiParent(element) != null)
-                    { label.Visibility = Visibility.Collapsed; break; }
-            }
-            catch (Exception error)
-            {
-                if (!reportedHint) { reportedHint = true; ContactsFix.Log("Pop-out hint refresh skipped: " + error.Message); }
-            }
         }
     }
 }

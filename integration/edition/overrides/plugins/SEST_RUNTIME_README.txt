@@ -12,7 +12,7 @@ F11: CUMULATIVE COMBAT COSTS
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.
 - Drag the native title bar to move the window; use its edges to resize. Placement is saved outside the game/mod files, separately for the mission and campaign.
 - F11 or the window's close control closes it. The old currency/economy/year selector buttons are removed.
-- With the receipt-matched Pop-Out Windows enabled and a second monitor, use the native title-bar pop-out control. Use the return control on that monitor to bring it back. The existing pop-out configuration and remembered windows are retained.
+- With the receipt-matched Pop-Out Windows 2.0.1 enabled, use the native title-bar pop-out control to float the window in a desktop window of its own, which can sit on any monitor. Use its return control to bring it back. The existing pop-out configuration and remembered windows are retained.
 
 Group Manager (receipt-matched reference)
 - Its compact toolbar gains a pop-out/return arrow beside the category controls and move handle. Hover over the panel to show the toolbar.
@@ -31,7 +31,13 @@ Contact Log (receipt-matched reference)
 - Open Contacts with its existing on-screen button. A Pop out / Return to game button beside the Contacts and Classification Rules tabs moves their existing window between screens.
 - Contact lists, filtering, classification editing, reference links and the original close controls remain the author's UI. The original DLL and configuration are not replaced.
 - Main-screen placement remains in Contact Log's WindowRect setting. Detached placement and remembered screen choice are stored separately under the user's SEST folder. Existing Pop-Out layouts are retained.
-- The bridge requires the exact Contact Log and Pop-Out Windows DLLs verified by the Companion Kit and an available second monitor. Unknown DLLs are left alone.
+- The bridge requires the exact Contact Log and Pop-Out Windows DLLs verified by the Companion Kit (Pop-Out Windows 2.0.1). Unknown DLLs are left alone.
+
+Coordinated Strike F8 panel (receipt-matched reference)
+- With Pop-Out Windows 2.0.1, a Pop out / Return button at the right of the F8 panel's title strip floats the author's own panel in a desktop window of its own, which can sit on any monitor. Pop-Out's own title-bar menu can also return it.
+- The plan, timing, selection, salvo and launch controls remain the author's. SEST draws the panel into that window and passes it the clicks, wheel and typing it receives; the game window shows nothing of the panel while it is out.
+- Hiding the panel with F8 or ending the mission takes the window away; the panel comes back out when shown again. Return or closing the window keeps it on the main screen. The choice is stored under the user's SEST folder; the author's main-screen position stays in its own settings.
+- sest_runtime.ini [Runtime]: StrikePopOut=0 removes the button; StrikePopOutFlip=1 turns the picture over if a graphics setup shows it upside down.
 
 Preparation and native sensor correction
 - Own-unit plotting records initialize while paused at mission start or while the game's flight-preparation queue is active. No simulation step, sensor scan, pause toggle or enemy detection is run.
