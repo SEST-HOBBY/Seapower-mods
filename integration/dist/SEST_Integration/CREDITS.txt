@@ -100,14 +100,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-552 of the unit files here are another author's file with
+551 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 552 below
+every file of its kind in the collection, and the 551 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -475,9 +475,9 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_ffg_oliver_hazard_perry_mlu.ini
       100%  vessels/usn_lcs_freedom_suw_early.ini
       100%  vessels/usn_lcs_freedom_suw_late.ini
-      100%  vessels/usn_lha_tarawa_y2k.ini
-      100%  vessels/usn_lhd_wasp.ini
-      100%  vessels/usn_lhd_wasp_early.ini
+       99%  vessels/usn_lha_tarawa_y2k.ini
+       99%  vessels/usn_lhd_wasp.ini
+       99%  vessels/usn_lhd_wasp_early.ini
       100%  vessels/usn_ssgn_virginia_blk5_vpm.ini
       100%  vessels/usn_ssn_los_angeles_flt2_90.ini
       100%  vessels/usn_ssn_los_angeles_flt3_2026.ini
@@ -700,7 +700,6 @@ listed whatever the percentage: they are still that author's.
 
   Russian Navy 21  (workshop 3597650470)
       100%  ammunition/rfn_3m14.ini
-      100%  ammunition/rfn_3m22.ini
       100%  ammunition/rfn_3m54.ini
       100%  vessels/rfn_cvt_20380_3-6.ini
       100%  vessels/rfn_cvt_20380_531.ini

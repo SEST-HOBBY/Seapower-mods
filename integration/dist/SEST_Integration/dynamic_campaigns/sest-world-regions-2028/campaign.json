@@ -9018,7 +9018,7 @@
     "usmc_av_8b": 78,
     "usmc_av_8b_plus": 78,
     "usmc_ch-46e": 23,
-    "usmc_ch-53e": 39,
+    "usmc_ch-53d": 39,
     "usmc_ch53_standalone": 39,
     "usmc_f-35b": 46,
     "usmc_f-35b_blk4": 46,
@@ -11990,7 +11990,7 @@
       "aircraft": true
     },
     {
-      "unit": "usmc_ch-53e",
+      "unit": "usmc_ch-53d",
       "side": "blue",
       "nation": "US",
       "tier": 0,

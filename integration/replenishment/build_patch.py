@@ -768,6 +768,13 @@ def validate():
             problems.append(f"{ammo_id}: {stripper} now declares SupplyCategory itself - "
                             "the defect is fixed upstream, drop this restoration")
 
+    from common.ras import UNIT_RENAMES
+    for gone, now in UNIT_RENAMES.items():
+        if list(MODS.glob(f"*/aircraft/{gone}.ini")) or (VANILLA / "aircraft" / f"{gone}.ini").exists():
+            problems.append(f"{gone} is shipped again - drop it from UNIT_RENAMES")
+        if not list(MODS.glob(f"*/aircraft/{now}.ini")):
+            problems.append(f"{now} (the rename of {gone}) is not shipped - re-check UNIT_RENAMES")
+
     for mod in MODERN_SOURCES:
         if not (MODS / mod / "vessels").is_dir():
             problems.append(f"modern source has no vessels/ dir: mods-source/{mod}")

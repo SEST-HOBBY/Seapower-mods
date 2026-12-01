@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "SS-N-33",
+  "shader": "Marmoset/Bumped Specular IBL",
+  "ao_in_diffuse": true,
+  "source": "Missile_CompositeShell.003, cap.001, Missile_CompositeShell.005, p_800.001, eu_missile_sa-n-20_jet_vane.001, Cube.002, Missile_CompositeShell.006, Fin_4_Surface.001, Fin_4_Surface.004, cap.003, finscap.001",
+  "size": [
+    1024,
+    1024
+  ],
+  "texture_root": "assets/europack/materials",
+  "specular_alpha": "1 - roughness",
+  "normal": "tangent RGB, +Y, linear data",
+  "scope": "Opaque Principled materials; spec/gloss approximation"
+}

@@ -5887,6 +5887,11 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "wp_ss-n-33": {
+        "WeaponCosts": "1822368",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "wp_ss_n_22b_air": {
         "WeaponCosts": "2000000",
         "CurrentYearCost": "2000000",
@@ -8244,7 +8249,7 @@
         "AircraftCosts": "22400000",
         "CurrentYearCost": "55000000"
       },
-      "usmc_ch-53e": {
+      "usmc_ch-53d": {
         "AircraftCosts": "85000000",
         "CurrentYearCost": "85000000"
       },
@@ -18054,7 +18059,7 @@
     },
     {
       "kind": "aircraft",
-      "target": "usmc_ch-53e",
+      "target": "usmc_ch-53d",
       "origin": "completion",
       "source": null,
       "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
@@ -95911,6 +95916,48 @@
     },
     {
       "kind": "weapon",
+      "target": "wp_ss-n-33",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1822368",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1822368",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2023,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "wp_ss_n_22b_air",
       "origin": "completion",
       "source": null,
@@ -98342,9 +98389,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2311,
-      "historical_known": 2311,
-      "current_known": 2311,
+      "eligible": 2312,
+      "historical_known": 2312,
+      "current_known": 2312,
       "sest_eligible": 148,
       "sest_historical_known": 148,
       "sest_current_known": 148,
@@ -166209,6 +166256,44 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_ss-n-33",
+        "owner": "3629144864",
+        "path": "mods-source/3629144864/ammunition/wp_ss-n-33.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1822368",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "1822368",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2023,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2023,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
         "id": "wp_ss-n-3b",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/wp_ss-n-3b.ini",
@@ -212231,9 +212316,9 @@
       },
       {
         "kind": "aircraft",
-        "id": "usmc_ch-53e",
+        "id": "usmc_ch-53d",
         "owner": "3737267013",
-        "path": "mods-source/3737267013/aircraft/usmc_ch-53e.ini",
+        "path": "mods-source/3737267013/aircraft/usmc_ch-53d.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "85000000",
@@ -237757,7 +237842,7 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2116,
+      "weapon": 2118,
       "vessel": 296,
       "aircraft": 374,
       "land": 1039
@@ -237767,7 +237852,7 @@
       "Ballistic": 25,
       "Decoy": 62,
       "Gun": 225,
-      "ASM": 394,
+      "ASM": 395,
       "AAM": 262,
       "Rocket": 30,
       "Pod": 221,

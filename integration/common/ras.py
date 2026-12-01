@@ -1017,16 +1017,29 @@ FREE_ROUND_ACCEPTED = {
 # this pack ships, the way STORE_FIXES repairs a broken round id, and proved
 # the same way by check_pack_fidelity.
 AIRGROUP_FIXES = {"usn_mh-60r_26": ("usn_mh-60r", "Squadron1")}
+# An aircraft another mod renamed outright: same definition, squadrons,
+# animation and model under a new id. US Naval Aviation v133 (30 Nov 2026)
+# renamed usmc_ch-53e to usmc_ch-53d (its unit file, squadron table,
+# animation file and model folder all moved; the ini differs only in those
+# paths), while Modern US Navy's Wasp and Tarawa decks still name the old id
+# in their air group, deck parking and hangar props. Every whole-token use in
+# the copies this pack ships is repointed; the replenishment build stops when
+# the old id comes back or the new one goes (validate()).
+UNIT_RENAMES = {"usmc_ch-53e": "usmc_ch-53d"}
 _AIRGROUP_LINE = re.compile(r"^([A-Za-z0-9_.()'-]+)=(Squadron\d+),(\d+)[ \t]*$", re.M)
 
 
 def apply_airgroup_fix(text, unit_id):
     """Repoint this hull's air-group lines that embark a dropped unit.
     Returns (text, {old id: new line}); only the [AirGroup] section is touched."""
+    applied = {}
+    for gone, now in UNIT_RENAMES.items():
+        text, n = re.subn(r"(?<![A-Za-z0-9_-])" + re.escape(gone) + r"(?![A-Za-z0-9_])", now, text)
+        if n:
+            applied[gone] = f"{now} ({n} line(s))"
     m = re.search(r"^\[AirGroup\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.M | re.S)
     if not m:
-        return text, {}
-    applied = {}
+        return text, applied
 
     def one(line):
         old, _squadron, count = line.group(1), line.group(2), line.group(3)
