@@ -10,6 +10,7 @@ own history.
 """
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -226,6 +227,139 @@ class VanillaDriftTests(unittest.TestCase):
         self.assertEqual(out.count("NEEDS A HUMAN:"), 1, "a changed value under a shared key is not a finding")
         self.assertIn("NEEDS A HUMAN: language_en/loadout_names.ini: vanilla now defines [LoadoutNames] SIGINT, "
                       "which SEST_Collection_Fixes also defines", out)
+
+    def reviewed_category_fixture(self):
+        """A newer stock id with the author's intentional category correction."""
+        rel = "language_en/aircraft_names.ini"
+        source = f"mods-source/3491248180/{rel}"
+        pack = f"integration/name-fixes/SEST_Name_Fixes/{rel}"
+        row = dict(section="rn_nimrod_mr1", key="Type", source="3491248180",
+                   source_value="ASW Plane,Maritime Patrol", vanilla_value="Maritime Patrol,MPA",
+                   value="ASW Aircraft,Maritime Patrol", reason="28 Nov category normalization, 9ec2e286")
+        self.write(source, "[rn_nimrod_mr1]\nType=ASW Plane,Maritime Patrol\nDefault=Author Nimrod\n")
+        self.write(f"{VANILLA}/{rel}", "[rn_nimrod_mr1]\nType=Maritime Patrol,MPA\n"
+                   "Default=Stock Nimrod\nDefaultDescription=Stock description\n")
+        self.write(pack, "# reviewed-key: " + json.dumps(row) + "\n"
+                   "[rn_nimrod_mr1]\nType=ASW Aircraft,Maritime Patrol\n")
+        self.write("data/load-order.tokens.txt", "3491248180\n")
+        return rel, source, pack, row
+
+    def test_exact_reviewed_category_is_reported_with_all_live_values(self):
+        self.reviewed_category_fixture()
+        code, out = self.run_tool("--since", self.baseline)
+        self.assertEqual(code, 0)
+        self.assertIn("REVIEWED [rn_nimrod_mr1] Type: author 3491248180 "
+                      "'ASW Plane,Maritime Patrol' -> 'ASW Aircraft,Maritime Patrol'; "
+                      "vanilla 'Maritime Patrol,MPA'; 28 Nov category normalization, 9ec2e286", out)
+        self.assertNotIn("NEEDS A HUMAN", out)
+        self.assertNotIn("REPLACED", self.section(out, 2))
+
+    def test_reviewed_category_never_waives_a_neighbouring_new_key(self):
+        _rel, _source, pack, _row = self.reviewed_category_fixture()
+        with (self.root / pack).open("a") as f:
+            f.write("Default=SEST name that has not been reviewed\n")
+        code, out = self.run_tool("--since", self.baseline)
+        self.assertEqual(code, 1)
+        self.assertIn("REVIEWED [rn_nimrod_mr1] Type", out)
+        self.assertIn("CLASH [rn_nimrod_mr1] Default is new in vanilla", out)
+
+    def test_a_reviewed_category_fails_on_each_value_drift(self):
+        for change in ("author", "vanilla", "generated", "vanilla-key-removed", "author-file-removed"):
+            with self.subTest(change=change):
+                rel, source, pack, _row = self.reviewed_category_fixture()
+                if change == "author":
+                    self.write(source, "[rn_nimrod_mr1]\nType=Author changed this category\n")
+                elif change == "vanilla":
+                    self.write(f"{VANILLA}/{rel}", "[rn_nimrod_mr1]\nType=Stock changed this category\n")
+                elif change == "generated":
+                    p = self.root / pack
+                    p.write_text(p.read_text().replace("\nType=ASW Aircraft,Maritime Patrol\n",
+                                                       "\nType=SEST changed this category\n"))
+                elif change == "vanilla-key-removed":
+                    self.write(f"{VANILLA}/{rel}", "[rn_nimrod_mr1]\nDefault=Stock Nimrod\n")
+                else:
+                    (self.root / source).unlink()
+                code, out = self.run_tool("--since", self.baseline)
+                self.assertEqual(code, 1)
+                self.assertIn("stale reviewed-key [rn_nimrod_mr1] Type", out)
+                self.assertNotIn("REVIEWED [rn_nimrod_mr1] Type", out)
+
+    def test_matching_lower_author_is_not_the_winning_reviewed_provider(self):
+        rel, _source, _pack, _row = self.reviewed_category_fixture()
+        self.write(f"mods-source/9999999999/{rel}", "[rn_nimrod_mr1]\nType=ASW Plane,Maritime Patrol\n")
+        self.write("data/load-order.tokens.txt", "9999999999\n3491248180\n")
+        code, out = self.run_tool("--since", self.baseline)
+        self.assertEqual(code, 1)
+        self.assertIn("stale reviewed-key [rn_nimrod_mr1] Type", out)
+        self.assertIn("found (('9999999999', 'ASW Plane,Maritime Patrol')", out)
+
+    def test_reviewed_key_drift_still_fails_after_the_key_is_in_the_baseline(self):
+        rel, _source, _pack, _row = self.reviewed_category_fixture()
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "reviewed stock names")
+        since = self.git("rev-parse", "HEAD").strip()
+        self.write(f"{VANILLA}/{rel}", "[rn_nimrod_mr1]\nType=Later stock category\n")
+        code, out = self.run_tool("--since", since)
+        self.assertEqual(code, 1)
+        self.assertIn("stale reviewed-key [rn_nimrod_mr1] Type", out)
+
+    def test_reviewed_tuple_is_revalidated_when_vanilla_is_unchanged(self):
+        rel, source, pack, _row = self.reviewed_category_fixture()
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "reviewed stock names")
+        since = self.git("rev-parse", "HEAD").strip()
+        code, out = self.run_tool("--since", since)
+        self.assertEqual(code, 0)
+        self.assertIn("unchanged; reviewed keys revalidated", out)
+        self.assertIn("REVIEWED [rn_nimrod_mr1] Type", out)
+        for change in ("author", "generated", "provider"):
+            with self.subTest(change=change):
+                self.reviewed_category_fixture()
+                if change == "author":
+                    self.write(source, "[rn_nimrod_mr1]\nType=Changed author category\n")
+                elif change == "generated":
+                    p = self.root / pack
+                    p.write_text(p.read_text().replace("\nType=ASW Aircraft,Maritime Patrol\n",
+                                                       "\nType=Changed generated category\n"))
+                else:
+                    self.write(f"mods-source/9999999999/{rel}",
+                               "[rn_nimrod_mr1]\nType=ASW Plane,Maritime Patrol\n")
+                    self.write("data/load-order.tokens.txt", "9999999999\n3491248180\n")
+                code, out = self.run_tool("--since", since)
+                self.assertEqual(code, 1)
+                self.assertIn("stale reviewed-key [rn_nimrod_mr1] Type", out)
+                self.assertNotIn("REVIEWED [rn_nimrod_mr1] Type", out)
+
+    def test_removing_the_reviewed_vanilla_file_fails(self):
+        rel, _source, _pack, _row = self.reviewed_category_fixture()
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "reviewed stock names")
+        since = self.git("rev-parse", "HEAD").strip()
+        (self.root / VANILLA / rel).unlink()
+        code, out = self.run_tool("--since", since)
+        self.assertEqual(code, 1)
+        self.assertIn("stale reviewed-key [rn_nimrod_mr1] Type", out)
+
+    def test_malformed_duplicate_and_missing_reviews_cannot_clear_a_clash(self):
+        for change in ("malformed", "missing-field", "duplicate", "absent"):
+            with self.subTest(change=change):
+                _rel, _source, pack, row = self.reviewed_category_fixture()
+                p = self.root / pack
+                body = "[rn_nimrod_mr1]\nType=ASW Aircraft,Maritime Patrol\n"
+                if change == "malformed":
+                    prefix = "# reviewed-key: not JSON\n"
+                elif change == "missing-field":
+                    del row["vanilla_value"]
+                    prefix = "# reviewed-key: " + json.dumps(row) + "\n"
+                elif change == "duplicate":
+                    prefix = ("# reviewed-key: " + json.dumps(row) + "\n") * 2
+                else:
+                    prefix = ""
+                p.write_text(prefix + body)
+                code, out = self.run_tool("--since", self.baseline)
+                self.assertEqual(code, 1)
+                self.assertIn("CLASH [rn_nimrod_mr1] Type", out)
+                self.assertNotIn("REVIEWED [rn_nimrod_mr1] Type", out)
 
     def test_a_systems_key_the_pack_carries_at_vanilla_s_value_is_a_mirror(self):
         # Collection Fixes restores the game's own weapons/sensors sections over

@@ -30,70 +30,140 @@ for name, expected_hash in receipt['files'].items():
     assert hashlib.sha256((candidate / name).read_bytes()).hexdigest() == expected_hash, name
 for name, expected_hash in receipt['source_files'].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected_hash, 'Source changed after verification: ' + name
-readme = '''SEST FEATURE TEST — SEA POWER 0.9.3 BUILD 261123 (ea653e49), 25 NOVEMBER 2026
+readme = 'MNO PRIVATE CODE / DIAGNOSTICS CANDIDATE — ' + receipt['candidate_revision'] + """
 
-For Sea Power 0.9.3 Build 261123 only (Seapower-Scripts.dll ea653e49). This
-is a compatibility test candidate with the complete Runtime feature
-implementation; it is not yet a gameplay-verified Steam release. Do not use
-the earlier stable restore ZIP.
+Sea Power 0.9.3 Build 261123 public beta only (Seapower-Scripts.dll ea653e49).
+This package has managed/fixture validation; PC gameplay acceptance is pending.
+Publication is held. The new Rigging observer is a measurement probe; no
+performance improvement is claimed.
 
-PC STEPS (close Sea Power before each command)
+This is source-incomplete development work. The unrecovered Claude continuation
+is not included. Keep the existing Claude/source checkout intact and extract
+this package into a fresh folder in Downloads, outside that checkout.
 
-1. Extract this ZIP into Downloads, then double-click 1-Stage-Beta.cmd.
-2. Start Sea Power to the MAIN MENU. Wait about 10 seconds, then quit the game.
-   This first launch only checks startup readiness; plugins remain inactive.
-3. Double-click 2-Enable-Beta.cmd. It requires the successful menu probe,
-   migrates local Identify data, removes its Local row and enables the loader.
-4. Start Sea Power again and test the features listed below. Quit when finished.
-5. Double-click 3-Capture-Test-Results.cmd and attach the resulting
-   SEST-Beta-References-*.zip from Downloads to the chat.
+"""
+if a.repair_base:
+    readme += """START HERE — REPAIR THE EXISTING ENABLED CANDIDATE
 
-If the first probe or Enable stops, run 3-Capture-Test-Results.cmd and send
-the ZIP/error. Do not skip the probe by creating flags manually.
+Use this path for the reviewed candidate already installed on the owner's PC.
+The existing restore journal must be readable and its phase must be enabled.
 
-WHAT TO CHECK
+1. Close Sea Power and let Steam finish its downloads. Extract this ZIP into
+   a fresh folder in Downloads.
+2. Double-click Repair-Beta-Startup.cmd. It verifies the installed five-DLL
+   candidate and current references, preserves the original restore journal
+   and backups, then installs this package's code. A successful repair ends
+   with "Reviewed beta code installed:" and this package's candidate revision.
+3. Start Sea Power normally. An already-enabled installation does not need a
+   new Stage/menu-probe/Enable sequence. Check startup and the specific feature
+   under review, then quit before collecting evidence.
+4. Run Capture-Repair-Results.cmd and retain its complete ZIP and any errors.
+   Use the separately supplied Rigging capture/protocol for a controlled run.
 
-- Mod Manager: Identify Expanded appears once, as Workshop; no Local entry.
-- F11: Cumulative Combat Costs opens; current, last-game and campaign totals,
-  quantities, loss values and history are present.
-- Finish a mission: debrief cost rows and mission completion time display.
-- Continue to a second mission: preparation map/units, preparation and start.
-- Contacts: shortcut/opening; Space and +/- control time; pop out and return.
-- Formation: original/enhanced controls, pop out/return and responsiveness.
-- Compass: hidden on the tactical map, retained on unit video.
+If Repair stops, retain its complete message and run Capture-Repair-Results.cmd
+with the game closed. Activation remains disabled on refusal. Do not run Stage
+over the existing candidate, edit the journal, copy individual DLLs, or create
+an enable flag to get past the check. A missing or incomplete journal needs
+review before changing the installation.
 
-RESTORE
+This is a code repair. Campaign/data-pack installation and any future new-item
+migration are separate work. Use this repair path for the diagnostic comparison.
 
-With the game closed, run Restore-Previous-SEST.cmd. Original SEST code is
-backed up before staging, and local Identify data is backed up before moving.
-New/migrated Identify data remains under %LOCALAPPDATA%\\SEST\\IdentifyExpanded.
+NONSTANDARD INSTALLATION — SAME REPAIR, EXPLICIT PATHS
+
+Open PowerShell in this extracted folder and use the already verified paths:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\Repair-SEST-Beta-Startup.ps1 -Action Repair -GameRoot "<verified game folder>" -WorkshopContentRoot "<verified steamapps\\workshop\\content\\1286220 folder>"
+
+For collection, use Repair-SEST-Beta-Startup.ps1 -Action Collect with the same
+paths. For restoration, use Install-SEST-Beta.ps1 -Action Restore or
+Restore-Previous-SEST.cmd, retaining those same root arguments.
+If the existing installation used a custom -AppDataRoot or -PlayerDataRoot,
+retain those values too so the same restore journal and player data are used.
+
+"""
+else:
+    readme += """INSTALLATION PATH
+
+This archive has no existing-candidate repair receipt. Use the fresh-install
+steps below only when no candidate is installed. An existing candidate needs
+the reviewed repair package and its original restore journal.
+
+"""
+readme += """FRESH INSTALLATION ONLY — NO EXISTING CANDIDATE
+
+These steps are secondary and do not apply to the already-enabled PC candidate.
+For a genuinely fresh installation with no existing candidate, close Sea Power
+before each command and use the same verified game/Workshop/player/app-data
+roots throughout:
+
+1. Run 1-Stage-Beta.cmd. This verifies references and creates the original
+   restore backups and journal while leaving plugins inactive.
+2. Start Sea Power to the MAIN MENU, wait about ten seconds, then quit.
+3. Run 2-Enable-Beta.cmd. It requires the matching successful menu probe,
+   migrates local Identify data and enables the loader.
+4. Start Sea Power for the agreed checks, quit, then run
+   3-Capture-Test-Results.cmd.
+
+The launchers use the standard Steam paths by default and accept explicit
+-GameRoot, -WorkshopContentRoot, -PlayerDataRoot and -AppDataRoot arguments.
+If Stage or Enable stops, retain the error and collect evidence; a manually
+created flag is not a successful menu probe.
+
+CHECK THIS CANDIDATE
+
+- Confirm the intended game build and candidate revision from the logs and
+  receipt. Preserve both BepInEx and Player logs, including startup failures.
+- Check F11, Contacts input, Formation pop-out/return and Identify settings/audio
+  before the focused scenario. Record pass, fail or not tried for each check.
+- Rigging detail is off by default. With it off, startup should report
+  "Rigging detail observations disabled". Use the controlled-comparison
+  protocol to enable it, restart and keep the workload fixed across ABBA runs.
+- Observer counts describe intercepted calls and weak managed references.
+  They do not prove duplicate plugins, original-body execution or a stutter
+  cause. Any overhead is part of the measurement and needs its own comparison.
+
+DISABLE OR RESTORE
+
+With the game closed, a repair package's Disable-Beta-Test.cmd switches the
+candidate off and records the opt-out respected by SETUP.
+
+Restore-Previous-SEST.cmd uses the ORIGINAL Stage journal and backups to restore
+the pre-stage SEST code. It is not a one-click rollback to the immediately
+preceding beta candidate. Original local Identify data is backed up before
+migration; new/migrated data remains under %LOCALAPPDATA%\\SEST\\IdentifyExpanded.
 Backups remain under %LOCALAPPDATA%\\SEST\\BetaCompatibility\\backups.
 Settings restore byte for byte if unchanged since Enable; later edits are kept.
+Retain custom installation-root arguments when restoring.
 
-This candidate updates code inside your existing SEST Workshop item 3812461539.
-It preserves campaign/data packs and saves, keeps the Workshop Identify DLL,
-and does not change the Steam branch, game DLLs or original AnchorChain files.
+SCOPE AND EVIDENCE
 
-The standard Steam game location is used directly. For another installation,
-open PowerShell here and run, replacing the example path:
+The five owned DLLs are listed in payload\\build-receipt.json. Repair changes
+their installed copies and the matching journal/hash/activation records; it
+preserves the original restore lineage. The code still uses the existing
+Workshop item 3812461539. The owner's planned new MNO item and its migration
+are not implemented by this package.
 
-powershell -NoProfile -ExecutionPolicy Bypass -File .\\Install-SEST-Beta.ps1 -Action Stage -GameRoot "D:\\SteamLibrary\\steamapps\\common\\Sea Power"
+Missing source: Claude continuation commits c8b7aea1e and b294909b7, and the
+external reviewed Keel preparer patch. Keep that local work intact for later
+reconciliation. This package does not establish a completed Keel migration.
 
-Use the same -GameRoot for Enable, Collect or Restore. For Workshop content in
-a separate Steam library, also supply -WorkshopContentRoot pointing directly
-to that library's steamapps\\workshop\\content\\1286220 folder.
-
-See BETA-FEATURE-PARITY.md for implementation, source provenance and build notes.
-VALIDATION.json records the managed and fixture checks. In-game rendering,
-second-monitor behavior and campaign progression remain to be verified on PC.
-'''
+VALIDATION.json records the checks actually run against these payload bytes.
+In-game rendering, second-monitor behavior, campaign progression and measured
+performance remain PC checks. BETA-FEATURE-PARITY.md contains implementation
+notes; it is not a completed PC acceptance record.
+"""
 commands = {
     '1-Stage-Beta.cmd': 'Stage', '2-Enable-Beta.cmd': 'Enable',
     '3-Capture-Test-Results.cmd': 'Collect', 'Restore-Previous-SEST.cmd': 'Restore',
 }
 repair_commands = {}
 if a.repair_base:
-    readme = (here / 'R11-PC-TESTS.txt').read_text(encoding='utf-8') + "\n\n" + readme
+    readme += """
+history\\R11-PC-TESTS.txt preserves the older test notes unchanged for reference.
+Its dated versions, adapter/skip lists and walkthroughs are historical. Use
+this README and the current payload receipt for the present private candidate.
+"""
     repair_commands = {'Repair-Beta-Startup.cmd':'Repair', 'Disable-Beta-Test.cmd':'Disable',
                        'Capture-Repair-Results.cmd':'Collect'}
 a.output.parent.mkdir(parents=True, exist_ok=True)
@@ -106,10 +176,22 @@ with zipfile.ZipFile(a.output, 'w', compression=zipfile.ZIP_DEFLATED, compressle
     z.write(root / 'tools/capture-beta-references.ps1', 'capture-beta-references.ps1')
     z.write(here / 'README.md', 'BETA-FEATURE-PARITY.md')
     z.write(here.parent / 'beta-anchorchain/LICENSE.md', 'AnchorChain-LICENSE.md')
-    z.write(here / 'third-party/SeaPowerTopo-LICENSE.txt', 'Topography-MIT-LICENSE.txt')
+    # The retained MIT notice belongs to earlier author releases. The current
+    # 1.8.1 export carries the author's newer source licence; do not label the
+    # current adapter target as MIT or treat either notice as permission.
+    z.write(here / 'third-party/SeaPowerTopo-LICENSE.txt', 'Topography-LEGACY-MIT-LICENSE.txt')
+    z.write(root / 'mods-source/3826122523/LICENSE.txt', 'Topography-CURRENT-LICENSE.txt')
+    z.writestr('Topography-NOTICE.txt',
+        'Topographic Map 1.8.1 is the current reviewed adapter target.\n'
+        'Topography-CURRENT-LICENSE.txt preserves its exported author notice.\n'
+        'Topography-LEGACY-MIT-LICENSE.txt applies only to the earlier releases\n'
+        'covered by that notice. It does not relicense current author releases.\n'
+        'No Topographic Map DLL is included in this package. The release owner\n'
+        'must reconcile the recorded author-permission hold before public posting.\n')
     if a.repair_base:
         base = json.loads(a.repair_base.read_text())
         z.write(here / 'Repair-SEST-Beta-Startup.ps1', 'Repair-SEST-Beta-Startup.ps1')
+        z.write(here / 'R11-PC-TESTS.txt', 'history/R11-PC-TESTS.txt')
         previous = [json.loads(path.read_text())['files'] for path in a.repair_previous]
         canonical = root / 'integration/dist/SEST_Integration/plugins'
         refresh = {name: hashlib.sha256((canonical / name).read_bytes()).hexdigest()
@@ -118,12 +200,12 @@ with zipfile.ZipFile(a.output, 'w', compression=zipfile.ZIP_DEFLATED, compressle
                     'workshop_refresh_files':refresh},indent=2))
     z.writestr('README-FIRST.txt', readme.replace('\n', '\r\n').encode('utf-8-sig'))
     for name, action in commands.items():
-        text = '@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-SEST-Beta.ps1" -Action ' + action
-        text += '\r\nif errorlevel 1 echo Script stopped. Copy the error above into the chat.\r\npause\r\n'
+        text = '@echo off\r\nsetlocal\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-SEST-Beta.ps1" -Action ' + action + ' %*'
+        text += '\r\nset "sestExitCode=%ERRORLEVEL%"\r\nif not "%sestExitCode%"=="0" echo Script stopped. Copy the error above into the chat.\r\npause\r\nexit /b %sestExitCode%\r\n'
         z.writestr(name, text)
     for name, action in repair_commands.items():
-        text = '@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Repair-SEST-Beta-Startup.ps1" -Action ' + action
-        text += '\r\nif errorlevel 1 echo Repair stopped. Copy the error above into chat.\r\npause\r\n'
+        text = '@echo off\r\nsetlocal\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Repair-SEST-Beta-Startup.ps1" -Action ' + action + ' %*'
+        text += '\r\nset "sestExitCode=%ERRORLEVEL%"\r\nif not "%sestExitCode%"=="0" echo Repair stopped. Copy the error above into chat.\r\npause\r\nexit /b %sestExitCode%\r\n'
         z.writestr(name, text)
     if a.source_patch:
         z.write(a.source_patch, 'SOURCE-CHANGES.patch')

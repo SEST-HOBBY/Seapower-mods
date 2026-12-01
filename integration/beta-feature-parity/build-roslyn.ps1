@@ -16,7 +16,7 @@ differ from a build.py build; the receipt records which compiler produced them.
 param(
     [Parameter(Mandatory)][string]$Capture,
     [Parameter(Mandatory)][string]$Output,
-    [string]$Revision = 'R16-20261125-sea-power-093-261123-ea653e49'
+    [string]$Revision = 'R16-20261130-rigging-observations-093-261123-ea653e49'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -156,6 +156,8 @@ Compile 'NativeBindingTests.exe' @((J $here 'tests' 'NativeBindingTests.cs'))
 Compile 'CatalogueRuntimeTests.exe' @((J $here 'tests' 'CatalogueRuntimeTests.cs'))
 Compile 'PathTests.exe' (@((J $here 'tests' 'PathTests.cs')) + $identifySources + @((Pins 'Sest.IdentifyDataPaths')))
 Compile 'LoaderTests.exe' @((J $here 'tests' 'LoaderTests.cs'))
+$riggingTests = J $here 'tests' 'RiggingObservationTests.cs'
+Compile 'RiggingObservationTests.exe' @($riggingTests, (J $here 'ui' 'RiggingObservationWindow.cs'))
 Compile 'RuntimeParityTests.exe' @((J $here 'tests' 'RuntimeParityTests.cs'))
 Compile 'HookTests.exe' @((J $here 'tests' 'HookTests.cs'))
 Compile 'AssemblyPolicyTests.exe' @((J $here 'tests' 'AssemblyPolicyTests.cs'))
@@ -182,6 +184,8 @@ $sourceFiles += @(Get-ChildItem -LiteralPath (J $here 'identify') -Filter '*.cs'
 $sourceFiles += @($anchorSources) + @((J $anchorDir 'SEST.BetaSafeBootstrap.cs'), (J $here 'build.py'), $PSCommandPath)
 $sourceFiles += @(Get-ChildItem -LiteralPath (J $here 'tests') -File | Where-Object { $_.Name -like '*.cs' -or $_.Name -like '*.ps1' } | ForEach-Object { $_.FullName })
 $sourceFiles += @((J $here 'R11-PC-TESTS.txt'), (J $here 'README.md'), (J $root 'tools' 'capture-beta-references.ps1'))
+$sourceFiles += @((J $root 'tools' 'tests' 'test_rigging_observations.py'))
+$sourceFiles += @((J $here 'third-party' 'SeaPowerTopo-LICENSE.txt'), (J $root 'mods-source' '3826122523' 'LICENSE.txt'), (J $anchorDir 'LICENSE.md'))
 $sourceFiles += @((J $root 'tools' 'make_sest_weather.py'), (J $root 'tools' 'tests' 'test_make_sest_weather.py'), (J $root 'tools' 'tests' 'sest_weather_cases.json'))
 $sourceFiles += @((J $root 'tools' 'make_sea_ice_data.py'), (J $root 'tools' 'sea_ice_model.py'), (J $root 'tools' 'sea_ice_edges.json'), (J $root 'tools' 'tests' 'test_sea_ice_model.py'))
 # The storm tests' fixture: verify.py's world-placed-storms runs against this sidecar,

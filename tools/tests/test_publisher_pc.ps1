@@ -44,7 +44,9 @@ try{
     foreach($name in @('README-FIRST.txt','STEAM-CHANGE-NOTE.txt')){Put (J $docs $name) $name;Put (J $toolkit $name) $name}
     $files=@(Get-ChildItem -LiteralPath $dist -Recurse -File | ForEach-Object {@{path=$_.FullName.Substring($dist.Length+1).Replace('\','/');bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()}})
     $releaseManifest=Get-Content -LiteralPath (J $repoSource 'docs' 'releases' '20261107' 'upload-manifest.json') -Raw | ConvertFrom-Json
-    Json (J $docs 'upload-manifest.json') @{workshop_item_id=$releaseManifest.workshop_item_id;status=$releaseManifest.status;release_revision=$releaseManifest.release_revision;beta_payload_included=$releaseManifest.beta_payload_included;files=$files}
+    # Synthetic success status is independent of a held private release.
+    # The real release manifest and the publisher's admission guard stay unchanged.
+    Json (J $docs 'upload-manifest.json') @{workshop_item_id=$releaseManifest.workshop_item_id;status='candidate-needs-gameplay';release_revision=$releaseManifest.release_revision;beta_payload_included=$releaseManifest.beta_payload_included;files=$files}
     & git -C $repo init --quiet
     & git -C $repo add .
     & git -C $repo -c user.name=SEST-DEV -c user.email=fixture@example.invalid commit --quiet -m 'Publisher fixture'
@@ -57,6 +59,11 @@ try{
     Json (J $toolkit 'PREPARED-PC.json') @{repository_root=$repo;release_commit=$head;game_root=$game}
     $manifestPath=J $docs 'upload-manifest.json'
     $manifest=Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    $manifest.status='private-diagnostic-candidate-source-incomplete'; Json $manifestPath $manifest
+    $privateWhy=''; try { & $scriptFile -WorkRoot $work | Out-Null } catch { $privateWhy=$_.Exception.Message }
+    Assert ($privateWhy -match 'not the reviewed SEST release manifest') 'A held private diagnostic manifest was not refused clearly'
+    Assert (!(Test-Path -LiteralPath (J $toolkit 'PUBLISHING-COPY.json')) -and @(Get-ChildItem -LiteralPath $stream -Directory | Where-Object Name -like 'SEST_UP_*').Count -eq 0) 'A held private manifest created a publishing receipt or game-visible copy'
+    $manifest.status='candidate-needs-gameplay'
     $manifest.release_revision='R12'; Json $manifestPath $manifest
     Assert (Fails {& $scriptFile -WorkRoot $work}) 'A stale R12 upload manifest was accepted for R15'
     $manifest.release_revision=$releaseManifest.release_revision; Json $manifestPath $manifest
