@@ -18,10 +18,10 @@ Command either coalition in Global Strategic Command Operations or lead a task g
 
 ```
 [h1]Modern Naval Operations[/h1]
-In October 2028, you take command of a coalition fleet. A forward base is running short of fuel. A convoy needs an escort. The Admiralty has another assignment for the ships you were about to send. [b]Global Strategic Command Operations (GSCO)[/b] is the persistent world campaign in Modern Naval Operations, formerly the SEST Integration Pack. Five authored Task Force campaigns offer a different way to play.
+In October 2028, you take command of a coalition fleet. A forward base is running short of fuel. A convoy needs an escort. The Admiralty has another assignment for the ships you were about to send. [b]Global Command Operations (GCO)[/b] is the persistent world campaign in Modern Naval Operations, formerly the SEST Integration Pack. Five authored Task Force campaigns offer a different way to play.
 
 [h2]Inside Global Strategic Command Operations[/h2]
-Choose either coalition in Campaigns and open the [b]Global Strategic Command Operations (GSCO)[/b] Dynamic Campaign entry. The world begins with 196 bases, 293 force groups and 54 patrol routes. Play engagements in Sea Power and return to the strategic map with the results. GSCO runs on Bungalow’s [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3813157776]Dynamic Campaign Mod[/url].
+Choose either coalition in Campaigns and open the [b]Global Command Operations (GCO)[/b] Dynamic Campaign entry. The world begins with 196 bases, 293 force groups and 54 patrol routes. Play engagements in Sea Power and return to the strategic map with the results. GCO runs on Bungalow’s [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3813157776]Dynamic Campaign Mod[/url].
 [list]
 [*][b]Command and recruitment.[/b] Read the opening brief and take Admiralty assignments. Battle results and completed assignments earn renown. Eight command stages open more of the shipyard’s 1,664 recruitment entries. Ship cards show service years, and you can find amphibious lift ships under Ships or Amphibious.
 [*][b]Supply.[/b] Fuel and ammunition come from finite stocks. Set a base’s supply priority, move supplies by convoy, fly ammunition forward or replenish a deployed group at sea. A purchase gives you a hull. Keeping it supplied is a separate commitment.
@@ -57,7 +57,7 @@ The campaigns are fictional. The ships, aircraft, models and supporting systems 
 [h1]Modern Naval Operations | Required Mods[/h1]
 This collection brings together [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812461539]Modern Naval Operations[/url] and the Workshop authors whose ships, aircraft, facilities and tools its campaigns use. Choose [b]Subscribe to all[/b] to get the main item and its 209 dependencies.
 
-[b]Global Strategic Command Operations (GSCO)[/b] is the persistent, two-coalition world campaign for Dynamic Campaign Mod. It combines command progression, recruitment, finite supplies, tactical engagements, seasonal sea ice and a service record for each world save. The main item also includes Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line and Makran Line.
+[b]Global Command Operations (GCO)[/b] is the persistent, two-coalition world campaign for Dynamic Campaign Mod. It combines command progression, recruitment, finite supplies, tactical engagements, seasonal sea ice and a service record for each world save. The main item also includes Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line and Makran Line.
 
 [h2]After subscribing[/h2]
 [olist]
@@ -68,16 +68,16 @@ This collection brings together [url=https://steamcommunity.com/sharedfiles/file
 Please credit the original creators when sharing screenshots or reporting an issue with a particular mod. The main item’s description and pinned discussion cover installation and saves.
 ```
 
-## Change log: R15 Modern Naval Operations and GSCO
+## Change log: R15 Modern Naval Operations and GCO
 
 ```
 [b]Modern Naval Operations | R15[/b]
 
-The SEST Integration Pack now appears as Modern Naval Operations. Its world campaign is [b]Global Strategic Command Operations (GSCO)[/b]. The renamed campaign uses the same world ID and folder as Global Maritime Operations 2028.
+The SEST Integration Pack now appears as Modern Naval Operations. Its world campaign is [b]Global Command Operations (GCO)[/b]. The renamed campaign uses the same world ID and folder as Global Maritime Operations 2028.
 
 [list]
-[*]The campaign menu, opening brief and F11 world information use the GSCO name. The five authored Task Force campaigns keep their own entries.
-[*]GSCO brings together eight command stages, fleet recruitment, Admiralty assignments, finite fuel and ammunition, campaign expenditure and per-save service ribbons.
+[*]The campaign menu, opening brief and F11 world information use the GCO name. The five authored Task Force campaigns keep their own entries.
+[*]GCO brings together eight command stages, fleet recruitment, Admiralty assignments, finite fuel and ammunition, campaign expenditure and per-save service ribbons.
 [*]R15 adds seasonal ice on the strategic map and in polar engagements, plus named-storm and local-weather support for campaigns with authored storms.
 [*]Refreshed the Workshop load order and compatibility for Dynamic Campaign Mod 1.0.1, Identify Expanded, Topographic Map, Pop-Out Windows, the AEP update and the Be-12.
 [*]Updated compatibility with Royal Australian Defence Forces v0.8.1, Italian Navy mod and Euromod - Main Pack. Cross-deck compatibility now reads the ship’s flight-deck list separately from its embarked air group.

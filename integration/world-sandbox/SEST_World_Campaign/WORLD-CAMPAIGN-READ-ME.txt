@@ -4,8 +4,7 @@ One new-game entry combines the original World Sandbox and the complete
 regional expansion: 196 bases, 293 forces, 54 patrols and 1,675 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
-2028 and uses Bungalow's Dynamic Campaign Mod. SEST develops the weather and
-integration systems under the name Global Strategic Command Operations (GSCO).
+2028 and uses Bungalow's Dynamic Campaign Mod.
 Use a new game for the full revised layout. Dynamic Campaign Mod 1.0.2
 can reopen a 1.0.x world save. Worlds from 0.25 and earlier need a new game.
 
