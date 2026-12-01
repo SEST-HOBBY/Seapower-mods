@@ -41,6 +41,7 @@ def main():
     parser.add_argument('--dotnet', required=True)
     parser.add_argument('--compiler', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--revision', default='R16-20261130-rigging-observations-093-261123-ea653e49')
     a = parser.parse_args()
     capture = a.capture.resolve()
     receipt = json.loads((capture / 'capture.json').read_text(encoding='utf-8-sig'))
@@ -71,7 +72,11 @@ def main():
             raise SystemExit('Uninspected reference: ' + name)
     original = workshop / '3812461539/plugins/SEST.RuntimeFixes.dll'
     if not original.exists() or sha(original) != '7ba6d6d9c58b6c3db31d731e951ed7ea3979925bdff054c9b92482dbe69c9986':
-        raise SystemExit('Runtime source provenance does not match the captured 1.5.0.')
+        # A post-install capture contains the candidate. Match the Roslyn
+        # PowerShell builder by checking the preserved original instead.
+        original = ROOT / 'integration/runtime-fixes/SEST.RuntimeFixes.dll'
+        if not original.exists() or sha(original) != '7ba6d6d9c58b6c3db31d731e951ed7ea3979925bdff054c9b92482dbe69c9986':
+            raise SystemExit('Preserved Runtime 1.5.0 provenance does not match.')
     out = a.output.resolve()
     for source in [capture, HERE]:
         if out == source:
@@ -122,6 +127,8 @@ def main():
     compile('CatalogueRuntimeTests.exe', [HERE / 'tests/CatalogueRuntimeTests.cs'])
     compile('PathTests.exe', [HERE / 'tests/PathTests.cs'] + list((HERE / 'identify').glob('*.cs')) + [pins('Sest.IdentifyDataPaths')])
     compile('LoaderTests.exe', [HERE / 'tests/LoaderTests.cs'])
+    rigging_tests = HERE / 'tests/RiggingObservationTests.cs'
+    compile('RiggingObservationTests.exe', [rigging_tests, HERE / 'ui/RiggingObservationWindow.cs'])
     compile('RuntimeParityTests.exe', [HERE / 'tests/RuntimeParityTests.cs'])
     compile('HookTests.exe', [HERE / 'tests/HookTests.cs'])
     compile('AssemblyPolicyTests.exe', [HERE / 'tests/AssemblyPolicyTests.cs'])
@@ -147,6 +154,9 @@ def main():
     source_files = runtime_sources + list((HERE / 'ui').glob('*.cs')) + list((HERE / 'identify').glob('*.cs'))
     source_files += anchor_sources + [HERE.parent / 'beta-anchorchain/SEST.BetaSafeBootstrap.cs', Path(__file__)]
     source_files += list((HERE / 'tests').glob('*.cs')) + list((HERE / 'tests').glob('*.ps1'))
+    source_files += [ROOT / 'tools/tests/test_rigging_observations.py']
+    source_files += [HERE / 'third-party/SeaPowerTopo-LICENSE.txt', ROOT / 'mods-source/3826122523/LICENSE.txt',
+                     HERE.parent / 'beta-anchorchain/LICENSE.md']
     source_files += [HERE / 'README.md', HERE / 'R11-PC-TESTS.txt', ROOT / 'tools/capture-beta-references.ps1']
     source_files += [ROOT / 'tools/make_sest_weather.py', ROOT / 'tools/tests/test_make_sest_weather.py', ROOT / 'tools/tests/sest_weather_cases.json']
     source_files += [ROOT / 'integration/world-sandbox/build_battle_briefings.py', ROOT / 'tools/tests/test_battle_briefings.py',
@@ -162,7 +172,7 @@ def main():
     source_files += [HERE / 'Install-SEST-Beta.ps1', HERE / 'Repair-SEST-Beta-Startup.ps1', HERE / 'tests/check_runtime_contract.py', HERE / 'runtime_pairing.py', HERE / 'verify.py', HERE / 'package.py']
     manifest = {
         'format': 1, 'status': 'compiled-candidate-needs-pc-gameplay-test',
-        'candidate_revision': 'R16-20261125-sea-power-093-261123-ea653e49',
+        'candidate_revision': a.revision,
         'target_game_sha256': PINS['Seapower-Scripts.dll'], 'target_noesis_sha256': PINS['Noesis.NoesisGUI.dll'],
         'runtime_source': 'reconstructed-from-captured-1.5.0; original-project-not-recovered',
         'original_runtime_sha256': sha(original), 'captured_references': PINS,

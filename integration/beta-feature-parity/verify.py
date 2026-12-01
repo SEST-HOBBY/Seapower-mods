@@ -17,9 +17,15 @@ p.add_argument('--powershell', required=True)
 p.add_argument('--previous-package', type=Path, action='append', default=[])
 p.add_argument('--previous-payload', type=Path, action='append', default=[])
 p.add_argument('--repair-package', type=Path)
+p.add_argument('--observed-repair-package', type=Path, help='Repair package for a fixture seeded with receipt-verified observed prior DLLs and current references')
+p.add_argument('--observed-previous-payload', type=Path, help='Directory containing the five observed prior owned DLLs')
+p.add_argument('--observed-previous-receipt', type=Path, help='Unmodified historical receipt matching the five observed prior DLLs')
 p.add_argument('--previous-capture', type=Path, action='append', default=[], help='Capture each previous candidate was reviewed and staged against: one for all, or one per --previous-package in order; defaults to --capture')
 p.add_argument('--workshop-references', type=Path, help='Newer captured Workshop DLL tree for compatibility checks')
 a = p.parse_args()
+observed_options = (a.observed_repair_package, a.observed_previous_payload, a.observed_previous_receipt)
+if any(observed_options) and not all(observed_options):
+    p.error('Give all three --observed-repair-package, --observed-previous-payload and --observed-previous-receipt options together.')
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 capture = a.capture.resolve()
@@ -46,7 +52,7 @@ def run(name, command):
     result = subprocess.run([str(x) for x in command], cwd=root, env=os.environ.copy(), capture_output=True, text=True)
     stdout = result.stdout
     stderr = result.stderr
-    stdout = re.sub(r'[/\\]tmp[/\\]SEST-(?:Beta-Installer-Test|Workshop-Features)-[^\s]+', '<FIXTURE>', stdout)
+    stdout = re.sub(r'[/\\]tmp[/\\]SEST-(?:Beta-Installer-Test|Workshop-Features|Observed-Repair-Test)-[^\s]+', '<FIXTURE>', stdout)
     results.append({'name': name, 'exit_code': result.returncode, 'stdout': stdout.strip(), 'stderr': stderr.strip()})
     if result.returncode:
         print(name, 'FAILED\n', stdout, stderr)
@@ -62,6 +68,7 @@ run('runtime-history-policy-parity', [a.mono, out / 'RuntimeParityTests.exe', fl
 run('price-factory-caching', [a.mono, out / 'CatalogueRuntimeTests.exe', flat, runtime, ui])
 run('identify-path-detours', [a.mono, out / 'PathTests.exe', workshop / '3790594162/IdentifyExpanded.dll'])
 run('bounded-loader-scheduler', [a.mono, out / 'LoaderTests.exe'])
+run('rigging-receiver-frame-observations', [a.mono, out / 'RiggingObservationTests.exe'])
 run('assembly-preload-policy-and-identify-geometry', [a.mono, out / 'AssemblyPolicyTests.exe', workshop, flat / 'Seapower-Scripts.dll'])
 run('campaign-scenario-beta-api-regressions', [a.mono, out / 'BetaApiTests.exe', workshop, flat / 'Seapower-Scripts.dll'])
 run('cost-rows-and-sest-catalog-fallback', [a.mono, out / 'CostRowsTests.exe', flat, runtime])
@@ -118,12 +125,17 @@ if a.repair_package:
         previous_capture = previous_captures[0] if len(previous_captures) == 1 else previous_captures[index - 1]
         run('existing-candidate-repair-rollback-' + str(index), [a.powershell, '-NoLogo', '-NoProfile', '-File', here / 'tests/Test-Installer.ps1',
             '-Capture', previous_capture, '-Candidate', payload.resolve(), '-RepairPackage', a.repair_package.resolve(), '-PreviousPackage', package.resolve(), '-RepairCapture', capture])
+if a.observed_repair_package:
+    run('observed-prior-payload-repair-rollback', [a.powershell, '-NoLogo', '-NoProfile', '-File', here / 'tests/Test-ObservedInstalledRepair.ps1',
+        '-Capture', capture, '-Candidate', out, '-RepairPackage', a.observed_repair_package.resolve(),
+        '-PreviousPayload', a.observed_previous_payload.resolve(), '-PreviousReceipt', a.observed_previous_receipt.resolve()])
 run('loader-source-contracts', [sys.executable, here.parent / 'beta-anchorchain/test_source_contract.py'])
 report = {
     'format': 1, 'status': 'managed-and-fixture-checks-passed-needs-pc-gameplay',
     'limitations': ['No Unity/game launch', 'No Noesis native rendering', 'No second-monitor test',
                     'PowerShell installer fixture used the available host; Windows PowerShell 5.1 execution still needs PC testing']
-                   + ([] if a.repair_package else ['No cross-build repair fixture ran: an installation enabled by an earlier candidate is repaired only on the PC']),
+                   + ([] if a.repair_package and a.previous_package else ['No historical-installer repair fixture ran'])
+                   + (['Observed-prior-payload repair fixture seeded verified old DLLs into a temporary journal created under current references; it did not recover the PC journal'] if a.observed_repair_package else ['No observed-prior-payload repair fixture ran']),
     'results': results,
     'tested_files': {name: hashlib.sha256((out / name).read_bytes()).hexdigest()
                      for name in json.loads((out / 'build-receipt.json').read_text())['files']},
