@@ -1,21 +1,32 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using NBorder = Noesis.Border;
+using NImage = Noesis.Image;
+using NResources = Noesis.ResourceDictionary;
+using NWindow = SeapowerUI.Window;
 
 namespace Sest.RuntimeFixes;
 
 // Coordinated Strike Tool 1.3.1 (093b8ad6) draws its F8 panel with IMGUI:
 // StrikePanel.OnGUI calls GUILayout.Window(0x5EA90, _window, DrawWindow, ...).
-// Pop-Out Windows 1.4.1 (c241a0d6) moves only Noesis SeapowerUI.Window view
-// models between WindowHosts and has no IMGUI path, so its own Move/Decorate
-// cannot carry this panel. SEST therefore uses Pop-Out only for its monitor
-// surface (PopOutScreen.Open activates the display, claims the mouse there and
-// shapes the see-through window through ScreenCutOut.Collect) and lets the author's own OnGUI run in that
-// display's IMGUI pass, chosen by Event.displayIndex. Plan, timing, selection,
-// salvo and launch logic stay authored. The author's main-screen position
-// stays in PlayerPrefs; SEST remembers a separate pop-out position.
+// Pop-Out Windows 2.0.1 (650f4c11) floats Noesis SeapowerUI.Window view models
+// in desktop windows of their own and has no IMGUI path. SEST therefore gives
+// the panel a Noesis window (StrikePanelViewModel) that Pop-Out floats like any
+// other, and shows the author's own IMGUI panel inside it:
+//  * drawing: while popped, the author's window is kept at (0,0) and its frame
+//    style is swapped for a see-through copy, so nothing shows in the game
+//    window; GUI.CallWindowDelegate for this panel's window then draws the real
+//    frame and the author's DrawWindow into a RenderTexture shown by an Image;
+//  * input: mouse, wheel and keys that reach that Image are queued and handed
+//    to the author's window function one per frame, in place of the Repaint
+//    pass, as the IMGUI events they stand for.
+// Plan, timing, selection, salvo and launch logic stay authored. The author's
+// main-screen position stays in PlayerPrefs; Pop-Out remembers where the
+// floating window sits.
 internal static class StrikePopOut
 {
 	internal const string HarmonyId = "io.github.sest-hobby.strike-popout";
@@ -25,39 +36,103 @@ internal static class StrikePopOut
 
 	internal const string LockedTitle = "COORDINATED STRIKE   ·   LOCKED   ·   ";
 
-	private const int ConfirmFrames = 120;
+	internal const int WindowId = 0x5EA90;
 
-	private const double ConfirmSeconds = 2.0;
+	private const int QueueLimit = 64;
 
-	private static FieldInfo windowField, shownField, visibleField, prefsField, stylesField, planField, keyField, smallField, titleStyleField, focusedField;
+	internal const string Xaml = "<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' xmlns:local='clr-namespace:SeapowerUI' xmlns:sest='clr-namespace:Sest.RuntimeFixes;assembly=SEST.RuntimeFixes'>\n<DataTemplate DataType='{x:Type sest:StrikePanelViewModel}'>\n<local:Window x:Name='SestStrikeWindow' Header='{Binding Title}' X='80' Y='80' AnchorRight='False' AnchorBottom='False' Draggable='True' CanResize='False' HorizontalAlignment='Left' VerticalAlignment='Top' HorizontalContentAlignment='Left' VerticalContentAlignment='Top' Background='#ED151D24'>\n<Border x:Name='SestStrikeSurface' Background='Transparent' Focusable='True' Width='420' Height='300' HorizontalAlignment='Left' VerticalAlignment='Top'>\n<Image x:Name='SestStrikeImage' Stretch='Fill' IsHitTestVisible='False' RenderTransformOrigin='0.5,0.5'/>\n</Border></local:Window></DataTemplate></ResourceDictionary>";
+
+	// One IMGUI event waiting for the author's window function.
+	internal struct Pending
+	{
+		internal EventType Type;
+
+		internal Vector2 Mouse;
+
+		internal int Button;
+
+		internal int Clicks;
+
+		internal Vector2 Delta;
+
+		internal KeyCode Key;
+
+		internal char Character;
+
+		internal EventModifiers Modifiers;
+	}
+
+	// What the CallWindowDelegate prefix changed, for the finalizer to undo.
+	private sealed class Frame
+	{
+		internal bool Rendered;
+
+		internal bool Injected;
+
+		internal RenderTexture Previous;
+
+		internal EventType Type;
+
+		internal Vector2 Mouse;
+
+		internal int Button;
+
+		internal int Clicks;
+
+		internal Vector2 Delta;
+
+		internal KeyCode Key;
+
+		internal char Character;
+
+		internal EventModifiers Modifiers;
+	}
+
+	private static FieldInfo windowField, visibleField, stylesField, planField, keyField, smallField, titleStyleField, focusedField;
 
 	private static MethodInfo px, inMission, suppressed, capture, locked, keyName, releaseFocus;
 
-	private static bool hooked, stopped, available, popped, pending, unsupported, autoTried, requested, shown, open, buttonEnabled, sawRepaint, sawClick, probed;
+	private static bool hooked, stopped, popped, autoTried, requested, shown, releaseWanted, ownRelease, buttonEnabled;
 
-	private static int display = -1, pendingFrame, pressFrame, clickFrame = -10, misses, openFrame;
+	private static int surfaceDownFrame = -10, held;
 
-	private static double next, pendingAt, openAt;
+	private static double next, nextFind;
 
-	private static Vector2 home;
+	private static Vector2 home, pointer = new Vector2(-10000f, -10000f);
 
-	private static Rect lastArea;
+	private static object panel;
 
-	private static object panel, titleStyles;
-
-	private static string path, titleText, lastSaved;
-
-	private static float titleWidth;
+	private static string path, lastSaved, frameTitle = Title;
 
 	private static StrikePopOutState state = new StrikePopOutState();
 
+	private static readonly StrikePanelViewModel model = new StrikePanelViewModel();
+
+	private static readonly Queue<Pending> queue = new Queue<Pending>();
+
+	private static NResources templates;
+
+	private static NWindow window;
+
+	private static NBorder surface;
+
+	private static NImage image;
+
+	private static RenderTexture texture;
+
+	private static GUIStyle realStyle, hiddenStyle;
+
+	// sest_runtime.ini [Runtime] StrikePopOutFlip=1 turns the picture upside
+	// down, for a graphics setup that hands Noesis the texture the other way up.
+	internal static bool Flip;
+
 	private static double Now => (double)System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
 
-	internal static bool OnPopMonitor => !stopped && popped && shown;
+	internal static bool Popped => !stopped && popped;
 
-	// Driven from CoordinatedStrikeRefinements.Poll (GameMain.Update postfix),
-	// so it needs neither the Combat Cost Tracker nor NativeCombatSurface.Ready.
-	// Nothing is hooked until Pop-Out Windows 1.4.1 itself has been bound.
+	// Driven from CoordinatedStrikeRefinements.Poll (GameMain.Update postfix).
+	// Nothing is hooked until the inspected Pop-Out Windows 2.0.1 image has
+	// been bound and the game's Noesis view is up.
 	internal static void Poll(Type panelType)
 	{
 		if (hooked || stopped || Now < next)
@@ -67,17 +142,29 @@ internal static class StrikePopOut
 		next = Now + 2.0;
 		try
 		{
-			if (!PopOutBridge.EnsureScreenBound())
+			if (!NativeCombatSurface.Ready)
+			{
+				return;
+			}
+			PopOutBridge.EnsureBound();
+			if (!PopOutBridge.Bound || !PopOutBridge.CanOpenStandalone)
 			{
 				return;
 			}
 			Bind(panelType.Assembly);
+			Noesis.GUI.RegisterType(typeof(StrikePanelViewModel));
+			templates = Noesis.GUI.ParseXaml(Xaml) as NResources;
+			if (templates == null)
+			{
+				throw new InvalidOperationException("strike pop-out window template could not be parsed");
+			}
 			Api.Postfix(Api.Method(panelType, "Update", typeof(void)), typeof(StrikePopOut), "AfterUpdate", HarmonyId);
 			Api.Hooks(Api.Method(panelType, "OnGUI", typeof(void)), typeof(StrikePopOut), "BeforeGUI", "AfterGUI", HarmonyId);
 			Api.Hooks(Api.Method(panelType, "DrawWindow", typeof(void), typeof(int)), typeof(StrikePopOut), "BeforeWindow", null, HarmonyId);
 			Api.Hooks(capture, typeof(StrikePopOut), "BeforeCapture", null, HarmonyId);
+			Api.Hooks(releaseFocus, typeof(StrikePopOut), "BeforeRelease", null, HarmonyId);
 			Api.Hooks(Api.Method(panelType, "SavePrefs", typeof(void)), typeof(StrikePopOut), "BeforeSave", "AfterSave", HarmonyId);
-			PopOutBridge.HookStrikeSurface();
+			Api.Hooks(WindowDelegate(), typeof(StrikePopOut), "BeforeWindowCall", null, HarmonyId, "AfterWindowCall");
 			path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST", "strike-popout-v1.txt");
 			try
 			{
@@ -86,17 +173,25 @@ internal static class StrikePopOut
 			catch (Exception error)
 			{
 				state = new StrikePopOutState { Writable = false };
-				Api.LogFailure("strike pop-out placement could not be read; defaults used", error);
+				Api.LogFailure("strike pop-out choice could not be read; docked by default", error);
 			}
 			lastSaved = state.Encode();
 			hooked = true;
-			Api.Log("Coordinated Strike pop-out ready: 'Pop out' in the F8 title bar moves the author's panel to the Pop-Out Windows monitor; plan and launch logic unchanged");
+			Api.Log("Coordinated Strike pop-out ready: 'Pop out' in the F8 title bar floats the author's panel in its own Pop-Out Windows desktop window; plan and launch logic unchanged" + (Flip ? "; picture flipped (StrikePopOutFlip=1)" : string.Empty));
 		}
 		catch (Exception error2)
 		{
 			stopped = true;
 			Api.LogFailure("strike pop-out unavailable; author window retained", error2);
 		}
+	}
+
+	// UnityEngine.GUI.CallWindowDelegate(WindowFunction, int id, int instanceID,
+	// GUISkin, int forceRect, float width, float height, GUIStyle): the managed
+	// entry native IMGUI calls for every window function, every event.
+	internal static MethodInfo WindowDelegate()
+	{
+		return Api.Method(typeof(GUI), "CallWindowDelegate", typeof(void), typeof(GUI.WindowFunction), typeof(int), typeof(int), typeof(GUISkin), typeof(int), typeof(float), typeof(float), typeof(GUIStyle));
 	}
 
 	internal static void Bind(Assembly assembly)
@@ -106,9 +201,8 @@ internal static class StrikePopOut
 		Type data = Api.Type(assembly, "CoordinatedStrikeTool.GameData");
 		Type plan = Api.Type(assembly, "CoordinatedStrikeTool.StrikePlan");
 		windowField = Field(panelType, "_window", typeof(Rect));
-		shownField = Field(panelType, "_shown", typeof(Rect));
+		Field(panelType, "_shown", typeof(Rect));
 		visibleField = Field(panelType, "_visible", typeof(bool));
-		prefsField = Field(panelType, "_prefsLoaded", typeof(bool));
 		stylesField = Field(panelType, "_s", styles);
 		planField = Field(panelType, "_plan", plan);
 		keyField = Field(panelType, "_toggleKey", typeof(KeyCode));
@@ -131,6 +225,7 @@ internal static class StrikePopOut
 		{
 			throw new MissingMethodException("inspected strike-panel pop-out members");
 		}
+		WindowDelegate();
 	}
 
 	private static FieldInfo Field(Type owner, string name, Type type)
@@ -143,39 +238,20 @@ internal static class StrikePopOut
 		return field;
 	}
 
-	// Which IMGUI passes run the author's OnGUI. Docked: unchanged, except that
-	// the panel is not drawn or clicked on Pop-Out's monitor while that monitor
-	// is open (keyboard and command events tagged with that monitor still run,
-	// as they do today, in case the OS focus sits on its window). Popped
-	// and shown: every pass on the Pop-Out monitor; elsewhere only keyboard and
-	// command events and the Layout pass Unity runs before each of them, so
-	// typing into the author's fields still works while drawing and clicks on
-	// the main screen are skipped. Popped but hidden (F8): the author's hidden
-	// path (alert banner, capture release) stays on the main screen.
-	internal static bool Route(bool popped, bool shown, bool open, int display, int index, EventType type, bool keyed)
+	// Which IMGUI passes of the game window run the author's OnGUI. Docked, or
+	// popped but hidden (F8): all of them, as authored. Popped and shown: only
+	// Layout and Repaint, which keep the author's window registered so that its
+	// window function runs (and is drawn into the pop-out texture); clicks and
+	// keys in the game window never reach the popped panel.
+	internal static bool Route(bool popped, bool shown, EventType type)
 	{
-		if (display <= 0)
-		{
-			return true;
-		}
-		if (!popped)
-		{
-			return !open || index != display || keyed;
-		}
-		if (!shown)
-		{
-			return index != display;
-		}
-		if (index == display)
-		{
-			return true;
-		}
-		return keyed && (type == EventType.Layout || type == EventType.KeyDown || type == EventType.KeyUp || type == EventType.ValidateCommand || type == EventType.ExecuteCommand);
+		return !popped || !shown || type == EventType.Layout || type == EventType.Repaint;
 	}
 
-	internal static bool BeforeGUI(object __instance)
+	internal static bool BeforeGUI(object __instance, ref object __state)
 	{
-		if (stopped || !available)
+		__state = null;
+		if (stopped || !popped || !ReferenceEquals(__instance, panel))
 		{
 			return true;
 		}
@@ -184,75 +260,79 @@ internal static class StrikePopOut
 		{
 			return true;
 		}
-		int index = current.displayIndex;
-		if (display > 0 && index == display)
+		if (!Route(popped, shown, current.type))
 		{
-			EventType raw = current.rawType;
-			if (raw == EventType.Repaint)
-			{
-				sawRepaint = true;
-			}
-			else if (raw == EventType.MouseDown)
-			{
-				sawClick = true;
-				clickFrame = Time.frameCount;
-			}
-			// The author releases a focused field when a button goes down
-			// outside _window, judged by this pass's Event.mousePosition (OnGUI
-			// IL_00a1-IL_00da). While popped that position belongs to the
-			// Pop-Out monitor, so a click on the main screen could leave typing
-			// captured. Apply the same release here, inside this display's pass,
-			// from the same pointer test as BeforeCapture.
-			if (popped && shown && (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)) && (bool)focusedField.GetValue(__instance) && PointerElsewhere(__instance))
-			{
-				try
-				{
-					releaseFocus.Invoke(__instance, null);
-				}
-				catch (Exception error)
-				{
-					Fail("strike pop-out field focus", error);
-					return true;
-				}
-			}
+			return false;
 		}
-		bool keyed = current.isKey || current.keyCode != KeyCode.None || current.character != '\0' || !string.IsNullOrEmpty(current.commandName);
-		return Route(popped, shown, open, display, index, current.type, keyed);
-	}
-
-	// The author clamps _window to Screen.width/height (OnGUI IL_0281-IL_0302);
-	// on the Pop-Out monitor the same margins are applied to that display.
-	internal static void AfterGUI(object __instance)
-	{
-		if (stopped || !popped || !shown)
+		if (!shown)
 		{
-			return;
-		}
-		Event current = Event.current;
-		if (current == null || current.displayIndex != display || display >= Display.displays.Length)
-		{
-			return;
+			return true;
 		}
 		try
 		{
 			object s = stylesField.GetValue(__instance);
 			if (s == null)
 			{
-				return;
+				return true;
 			}
-			Display monitor = Display.displays[display];
-			Rect window = (Rect)windowField.GetValue(__instance);
-			float edge = Px(s, 120f);
-			Rect fitted = new Rect(Mathf.Clamp(window.x, edge - window.width, monitor.renderingWidth - edge), Mathf.Clamp(window.y, 0f, monitor.renderingHeight - Px(s, 40f)), window.width, window.height);
-			if (fitted.x != window.x || fitted.y != window.y)
+			GUIStyle real = (GUIStyle)titleStyleField.GetValue(s);
+			if (real == null)
 			{
-				windowField.SetValue(__instance, fitted);
+				return true;
 			}
+			if (!ReferenceEquals(real, realStyle) && !ReferenceEquals(real, hiddenStyle))
+			{
+				realStyle = real;
+				hiddenStyle = Hidden(real);
+			}
+			titleStyleField.SetValue(s, hiddenStyle);
+			__state = s;
+			Rect at = (Rect)windowField.GetValue(__instance);
+			if (at.x != 0f || at.y != 0f)
+			{
+				at.position = Vector2.zero;
+				windowField.SetValue(__instance, at);
+			}
+			frameTitle = TitleText(__instance);
 		}
 		catch (Exception error)
 		{
-			Fail("strike pop-out placement", error);
+			Fail("strike pop-out drawing", error);
 		}
+		return true;
+	}
+
+	internal static void AfterGUI(object __instance, object __state)
+	{
+		if (__state != null && realStyle != null)
+		{
+			try
+			{
+				titleStyleField.SetValue(__state, realStyle);
+			}
+			catch (Exception error)
+			{
+				Fail("strike pop-out frame style", error);
+			}
+		}
+	}
+
+	private static string TitleText(object panel)
+	{
+		return ((bool)locked.Invoke(planField.GetValue(panel), null) ? LockedTitle : Title) + (string)keyName.Invoke(null, new object[1] { keyField.GetValue(panel) });
+	}
+
+	// The author's frame style with nothing drawn: same padding, border,
+	// margins and font, so GUILayout measures the window exactly as before.
+	internal static GUIStyle Hidden(GUIStyle real)
+	{
+		GUIStyle style = new GUIStyle(real);
+		foreach (GUIStyleState item in new[] { style.normal, style.hover, style.active, style.focused, style.onNormal, style.onHover, style.onActive, style.onFocused })
+		{
+			item.background = null;
+			item.textColor = Color.clear;
+		}
+		return style;
 	}
 
 	// Drawn first in the author's window function, in window-local coordinates
@@ -263,7 +343,7 @@ internal static class StrikePopOut
 	// measured content size (_contentSizes) is unchanged.
 	internal static void BeforeWindow(object __instance)
 	{
-		if (stopped || !available || unsupported)
+		if (stopped || !hooked)
 		{
 			return;
 		}
@@ -279,13 +359,14 @@ internal static class StrikePopOut
 			GUIStyle style = (GUIStyle)smallField.GetValue(s);
 			float width = style.CalcSize(label).x;
 			float pad = Px(s, 14f);
-			Rect window = (Rect)windowField.GetValue(__instance);
-			if (window.width - TitleWidth(__instance, s) < width + Px(s, 8f))
+			Rect at = (Rect)windowField.GetValue(__instance);
+			GUIStyle titleStyle = realStyle ?? (GUIStyle)titleStyleField.GetValue(s);
+			if (at.width - titleStyle.CalcSize(new GUIContent(TitleText(__instance))).x < width + Px(s, 8f))
 			{
 				return;
 			}
 			GUI.enabled = enabled && buttonEnabled;
-			if (GUI.Button(new Rect(window.width - pad - width, Px(s, 5f), width, Px(s, 24f)), label, style))
+			if (GUI.Button(new Rect(at.width - pad - width, Px(s, 5f), width, Px(s, 24f)), label, style))
 			{
 				requested = true;
 			}
@@ -300,21 +381,105 @@ internal static class StrikePopOut
 		}
 	}
 
-	private static float TitleWidth(object panel, object s)
-	{
-		string title = ((bool)locked.Invoke(planField.GetValue(panel), null) ? LockedTitle : Title) + (string)keyName.Invoke(null, new object[1] { keyField.GetValue(panel) });
-		if (title != titleText || !ReferenceEquals(s, titleStyles))
-		{
-			titleText = title;
-			titleStyles = s;
-			titleWidth = ((GUIStyle)titleStyleField.GetValue(s)).CalcSize(new GUIContent(title)).x;
-		}
-		return titleWidth;
-	}
-
 	private static float Px(object s, float size)
 	{
 		return (int)px.Invoke(s, new object[1] { size });
+	}
+
+	// Prefix on GUI.CallWindowDelegate. Only the author's F8 window while
+	// popped and shown, and only in the game window's Repaint pass: either one
+	// queued pop-out event is handed to the window function in place of that
+	// pass, or the frame and window function are drawn into the texture.
+	internal static void BeforeWindowCall(GUI.WindowFunction func, int id, ref object __state)
+	{
+		__state = null;
+		if (stopped || !popped || !shown || id != WindowId || func == null || panel == null || !ReferenceEquals(func.Target, panel) || texture == null)
+		{
+			return;
+		}
+		Event current = Event.current;
+		if (current == null || current.type != EventType.Repaint)
+		{
+			return;
+		}
+		try
+		{
+			Frame frame = new Frame
+			{
+				Type = current.type,
+				Mouse = current.mousePosition,
+				Button = current.button,
+				Clicks = current.clickCount,
+				Delta = current.delta,
+				Key = current.keyCode,
+				Character = current.character,
+				Modifiers = current.modifiers
+			};
+			__state = frame;
+			if (queue.Count > 0)
+			{
+				Pending item = queue.Dequeue();
+				current.type = item.Type;
+				current.mousePosition = item.Mouse;
+				current.button = item.Button;
+				current.clickCount = item.Clicks;
+				current.delta = item.Delta;
+				current.keyCode = item.Key;
+				current.character = item.Character;
+				current.modifiers = item.Modifiers;
+				frame.Injected = true;
+				return;
+			}
+			current.mousePosition = pointer;
+			frame.Previous = RenderTexture.active;
+			RenderTexture.active = texture;
+			GL.PushMatrix();
+			frame.Rendered = true;
+			GL.LoadPixelMatrix(0f, texture.width, texture.height, 0f);
+			GL.Clear(clearDepth: false, clearColor: true, new Color(0f, 0f, 0f, 0f));
+			if (realStyle != null)
+			{
+				realStyle.Draw(new Rect(0f, 0f, texture.width, texture.height), new GUIContent(frameTitle), isHover: false, isActive: false, on: true, hasKeyboardFocus: false);
+			}
+		}
+		catch (Exception error)
+		{
+			Fail("strike pop-out window pass", error);
+		}
+	}
+
+	// Finalizer, so the render target and the event are put back even when the
+	// author's window function throws.
+	internal static Exception AfterWindowCall(Exception __exception, object __state)
+	{
+		if (__state is Frame frame)
+		{
+			try
+			{
+				if (frame.Rendered)
+				{
+					GL.PopMatrix();
+					RenderTexture.active = frame.Previous;
+				}
+				Event current = Event.current;
+				if (current != null)
+				{
+					current.type = frame.Type;
+					current.mousePosition = frame.Mouse;
+					current.button = frame.Button;
+					current.clickCount = frame.Clicks;
+					current.delta = frame.Delta;
+					current.keyCode = frame.Key;
+					current.character = frame.Character;
+					current.modifiers = frame.Modifiers;
+				}
+			}
+			catch (Exception error)
+			{
+				Fail("strike pop-out window pass", error);
+			}
+		}
+		return __exception;
 	}
 
 	internal static void AfterUpdate(object __instance)
@@ -326,67 +491,73 @@ internal static class StrikePopOut
 		try
 		{
 			panel = __instance;
-			available = PopOutBridge.ScreenBound;
-			bool wasOpen = open;
-			open = available && PopOutBridge.ScreenOpen;
-			int screen = open ? PopOutBridge.ScreenDisplay : -1;
-			if (screen >= Display.displays.Length)
-			{
-				screen = -1;
-			}
 			bool mission = (bool)inMission.Invoke(null, null);
 			shown = mission && (bool)visibleField.GetValue(__instance) && !(bool)suppressed.Invoke(null, null);
 			if (!mission)
 			{
 				autoTried = false;
 			}
-			if ((popped || pending) && screen != display)
+			if (popped)
 			{
-				Dock(__instance, forget: false, "returned to the main screen: the Pop-Out monitor closed");
-			}
-			if (!popped && !pending)
-			{
-				display = screen;
-			}
-			if (open && !wasOpen)
-			{
-				openFrame = Time.frameCount;
-				openAt = Now;
+				if (!shown)
+				{
+					// F8 hide or the end of the mission: the floating window goes,
+					// the choice is kept and the panel pops out again when shown.
+					PopOutBridge.Remove(model);
+					PopOutBridge.RemoveFromMain(model);
+					autoTried = false;
+					Dock(__instance, forget: false, "back on the main screen while hidden");
+				}
+				else if (PopOutBridge.InMainHost(model))
+				{
+					// Pop-Out's own 'Return' entry moved the carrier window home.
+					PopOutBridge.RemoveFromMain(model);
+					Dock(__instance, forget: true, "returned to the main screen");
+				}
+				else if (!PopOutBridge.Contains(model))
+				{
+					Dock(__instance, forget: true, "returned to the main screen: its pop-out window was closed");
+				}
 			}
 			if (requested)
 			{
 				requested = false;
 				if (popped)
 				{
+					PopOutBridge.Remove(model);
 					Dock(__instance, forget: true, "returned to the main screen");
 				}
-				else if (!pending && !unsupported && available)
+				else if (shown)
 				{
-					BeginPop();
+					Pop(__instance);
 				}
 			}
-			if (pending)
-			{
-				if (sawRepaint && (bool)prefsField.GetValue(__instance))
-				{
-					Finish(__instance);
-				}
-				else if (Time.frameCount - pendingFrame > ConfirmFrames && Now - pendingAt > ConfirmSeconds)
-				{
-					Refuse(__instance, "Unity drew no IMGUI on Pop-Out monitor " + (display + 1));
-				}
-			}
-			if (popped && shown)
-			{
-				CheckClicks(__instance);
-			}
-			if (!popped && !pending && !unsupported && available && !autoTried && shown && state.Detached && PopOutBridge.CanOpenStandalone)
+			if (!popped && shown && state.Detached && !autoTried && PopOutBridge.CanOpenStandalone)
 			{
 				autoTried = true;
-				BeginPop();
+				Pop(__instance);
 			}
-			buttonEnabled = popped || (!pending && PopOutBridge.CanOpenStandalone);
-			Probe();
+			if (popped)
+			{
+				Follow(__instance);
+				if (releaseWanted)
+				{
+					releaseWanted = false;
+					if ((bool)focusedField.GetValue(__instance))
+					{
+						ownRelease = true;
+						try
+						{
+							releaseFocus.Invoke(__instance, null);
+						}
+						finally
+						{
+							ownRelease = false;
+						}
+					}
+				}
+			}
+			buttonEnabled = popped || PopOutBridge.CanOpenStandalone;
 		}
 		catch (Exception error)
 		{
@@ -394,55 +565,374 @@ internal static class StrikePopOut
 		}
 	}
 
-	private static void BeginPop()
+	private static void Pop(object panel)
 	{
-		if (!PopOutBridge.OpenStandalone())
+		Register(SeapowerUI.MainGameView.Instance);
+		if (!PopOutBridge.PopOut(model))
 		{
 			return;
 		}
-		int screen = PopOutBridge.ScreenDisplay;
-		if (screen <= 0 || screen >= Display.displays.Length)
+		Register(PopOutBridge.Root);
+		Rect at = (Rect)windowField.GetValue(panel);
+		home = at.position;
+		popped = true;
+		queue.Clear();
+		held = 0;
+		releaseWanted = false;
+		pointer = new Vector2(-10000f, -10000f);
+		window = null;
+		nextFind = 0.0;
+		if (!state.Detached)
 		{
-			return;
+			state.Detached = true;
+			Save();
 		}
-		display = screen;
-		open = true;
-		pending = true;
-		sawRepaint = false;
-		pendingFrame = Time.frameCount;
-		pendingAt = Now;
+		Api.Log("Coordinated Strike panel popped out into its own Pop-Out Windows desktop window; plan, timing and launch controls unchanged");
 	}
 
-	private static void Finish(object panel)
+	private static void Register(Noesis.FrameworkElement target)
 	{
-		pending = false;
-		Display monitor = Display.displays[display];
-		Rect window = (Rect)windowField.GetValue(panel);
-		object s = stylesField.GetValue(panel);
-		float right = (s != null) ? Px(s, 120f) : 120f, bottom = (s != null) ? Px(s, 40f) : 40f;
-		home = window.position;
-		window.position = new Vector2(Mathf.Clamp(state.X, 0f, Mathf.Max(0f, monitor.renderingWidth - right)), Mathf.Clamp(state.Y, 0f, Mathf.Max(0f, monitor.renderingHeight - bottom)));
-		windowField.SetValue(panel, window);
-		popped = true;
-		misses = 0;
-		pressFrame = 0;
-		Api.Log("Coordinated Strike panel moved to Pop-Out monitor " + (display + 1) + " (" + monitor.renderingWidth + "x" + monitor.renderingHeight + "); plan, timing and launch controls unchanged");
+		if (target != null && templates != null && !target.Resources.MergedDictionaries.Contains(templates))
+		{
+			target.Resources.MergedDictionaries.Add(templates);
+		}
+	}
+
+	// Finds the floating carrier window once Pop-Out has built it, wires the
+	// input surface, decorates it (title menu, placement, tracking) and keeps
+	// the texture the size of the author's window.
+	private static void Follow(object panel)
+	{
+		Noesis.FrameworkElement root = PopOutBridge.Root;
+		if (root == null)
+		{
+			return;
+		}
+		Register(root);
+		if (window == null || !window.IsDescendantOf(root))
+		{
+			if (Now < nextFind)
+			{
+				return;
+			}
+			nextFind = Now + 0.25;
+			NWindow found = NativeCombatSurface.Walk(root).OfType<NWindow>().FirstOrDefault((NWindow w) => ReferenceEquals(w.DataContext, model));
+			if (found == null)
+			{
+				return;
+			}
+			NBorder border = NativeCombatSurface.Walk(found).OfType<NBorder>().FirstOrDefault((NBorder b) => b.Name == "SestStrikeSurface");
+			NImage picture = NativeCombatSurface.Walk(found).OfType<NImage>().FirstOrDefault((NImage i) => i.Name == "SestStrikeImage");
+			if (border == null || picture == null)
+			{
+				throw new MissingMemberException("strike pop-out window surface");
+			}
+			window = found;
+			if (!ReferenceEquals(surface, border))
+			{
+				surface = border;
+				Wire(border);
+			}
+			image = picture;
+			image.RenderTransform = Flip ? new Noesis.ScaleTransform(1f, -1f) : null;
+			if (texture != null)
+			{
+				image.Source = new Noesis.TextureSource(texture);
+			}
+			PopOutBridge.Decorate(window);
+		}
+		Rect at = (Rect)windowField.GetValue(panel);
+		int width = Mathf.Clamp(Mathf.CeilToInt(at.width), 16, 4096), height = Mathf.Clamp(Mathf.CeilToInt(at.height), 16, 4096);
+		if (texture == null || texture.width != width || texture.height != height)
+		{
+			ReleaseTexture();
+			texture = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32)
+			{
+				name = "SEST Coordinated Strike pop-out",
+				useMipMap = false,
+				filterMode = FilterMode.Bilinear
+			};
+			texture.Create();
+			if (image != null)
+			{
+				image.Source = new Noesis.TextureSource(texture);
+			}
+		}
+		if (surface != null && (surface.Width != width || surface.Height != height))
+		{
+			surface.Width = width;
+			surface.Height = height;
+		}
+	}
+
+	private static void Wire(NBorder border)
+	{
+		border.MouseMove += delegate(object s, Noesis.MouseEventArgs e)
+		{
+			pointer = Map(e.GetPosition(border));
+			if (held != 0)
+			{
+				Enqueue(new Pending { Type = EventType.MouseDrag, Mouse = pointer, Button = Lowest(held), Modifiers = Modifiers(border) }, coalesce: true);
+			}
+		};
+		border.MouseLeave += delegate
+		{
+			if (held == 0)
+			{
+				pointer = new Vector2(-10000f, -10000f);
+			}
+		};
+		border.MouseDown += delegate(object s, Noesis.MouseButtonEventArgs e)
+		{
+			int button = Button(e.ChangedButton);
+			if (button < 0)
+			{
+				return;
+			}
+			surfaceDownFrame = Time.frameCount;
+			pointer = Map(e.GetPosition(border));
+			border.Focus();
+			border.CaptureMouse();
+			held |= 1 << button;
+			Enqueue(new Pending { Type = EventType.MouseDown, Mouse = pointer, Button = button, Clicks = Math.Max(1, e.ClickCount), Modifiers = Modifiers(border) }, coalesce: false);
+			e.Handled = true;
+		};
+		border.MouseUp += delegate(object s, Noesis.MouseButtonEventArgs e)
+		{
+			int button = Button(e.ChangedButton);
+			if (button < 0)
+			{
+				return;
+			}
+			pointer = Map(e.GetPosition(border));
+			held &= ~(1 << button);
+			if (held == 0)
+			{
+				border.ReleaseMouseCapture();
+			}
+			Enqueue(new Pending { Type = EventType.MouseUp, Mouse = pointer, Button = button, Clicks = 1, Modifiers = Modifiers(border) }, coalesce: false);
+			e.Handled = true;
+		};
+		border.MouseWheel += delegate(object s, Noesis.MouseWheelEventArgs e)
+		{
+			pointer = Map(e.GetPosition(border));
+			Enqueue(new Pending { Type = EventType.ScrollWheel, Mouse = pointer, Delta = new Vector2(0f, -e.Delta / 40f), Modifiers = Modifiers(border) }, coalesce: false);
+			e.Handled = true;
+		};
+		border.KeyDown += delegate(object s, Noesis.KeyEventArgs e)
+		{
+			KeyCode key = Key(e.Key.ToString());
+			if (key == KeyCode.None)
+			{
+				return;
+			}
+			Enqueue(new Pending { Type = EventType.KeyDown, Mouse = pointer, Key = key, Modifiers = Modifiers(border) }, coalesce: false);
+			if (key == KeyCode.Escape || key == KeyCode.Return)
+			{
+				// The author ends typing on Escape/Return through legacy
+				// Input.GetKeyDown, which the game window does not see while
+				// the pop-out window has the keyboard.
+				releaseWanted = true;
+			}
+			e.Handled = true;
+		};
+		border.TextInput += delegate(object s, Noesis.TextCompositionEventArgs e)
+		{
+			foreach (char c in e.Text ?? string.Empty)
+			{
+				if (c >= ' ' && c != '\u007f')
+				{
+					Enqueue(new Pending { Type = EventType.KeyDown, Mouse = pointer, Character = c, Modifiers = Modifiers(border) }, coalesce: false);
+				}
+			}
+			e.Handled = true;
+		};
+		border.LostKeyboardFocus += delegate
+		{
+			releaseWanted = true;
+		};
+	}
+
+	// Queues one pop-out event. A drag replaces a drag still waiting at the
+	// end of the queue, so a fast drag never falls behind; at most 64 wait.
+	internal static void Enqueue(Pending item, bool coalesce)
+	{
+		if (coalesce && queue.Count > 0)
+		{
+			Pending[] items = queue.ToArray();
+			if (items[items.Length - 1].Type == item.Type)
+			{
+				items[items.Length - 1] = item;
+				queue.Clear();
+				foreach (Pending kept in items)
+				{
+					queue.Enqueue(kept);
+				}
+				return;
+			}
+		}
+		if (queue.Count < QueueLimit)
+		{
+			queue.Enqueue(item);
+		}
+	}
+
+	internal static int QueueCount => queue.Count;
+
+	internal static Pending[] Queued => queue.ToArray();
+
+	internal static void ClearQueue()
+	{
+		queue.Clear();
+	}
+
+	// Noesis surface position to the author's window pixels (texture size).
+	private static Vector2 Map(Noesis.Point at)
+	{
+		if (surface == null || texture == null)
+		{
+			return new Vector2(at.X, at.Y);
+		}
+		return Scale(at.X, at.Y, surface.ActualWidth, surface.ActualHeight, texture.width, texture.height);
+	}
+
+	internal static Vector2 Scale(float x, float y, float shownWidth, float shownHeight, int width, int height)
+	{
+		if (shownWidth <= 0f || shownHeight <= 0f)
+		{
+			return new Vector2(x, y);
+		}
+		return new Vector2(x * width / shownWidth, y * height / shownHeight);
+	}
+
+	private static int Button(Noesis.MouseButton button)
+	{
+		switch (button)
+		{
+		case Noesis.MouseButton.Left:
+			return 0;
+		case Noesis.MouseButton.Right:
+			return 1;
+		case Noesis.MouseButton.Middle:
+			return 2;
+		default:
+			return -1;
+		}
+	}
+
+	private static int Lowest(int mask)
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			if ((mask & (1 << i)) != 0)
+			{
+				return i;
+			}
+		}
+		return 0;
+	}
+
+	private static EventModifiers Modifiers(Noesis.UIElement element)
+	{
+		Noesis.Keyboard keyboard = element.Keyboard;
+		if (keyboard == null)
+		{
+			return EventModifiers.None;
+		}
+		Noesis.ModifierKeys keys = keyboard.Modifiers;
+		EventModifiers result = EventModifiers.None;
+		if ((keys & Noesis.ModifierKeys.Shift) != 0)
+		{
+			result |= EventModifiers.Shift;
+		}
+		if ((keys & Noesis.ModifierKeys.Control) != 0)
+		{
+			result |= EventModifiers.Control;
+		}
+		if ((keys & Noesis.ModifierKeys.Alt) != 0)
+		{
+			result |= EventModifiers.Alt;
+		}
+		return result;
+	}
+
+	// Noesis key names to the IMGUI keys the author's fields and buttons use.
+	// Printable text arrives separately through TextInput.
+	internal static KeyCode Key(string name)
+	{
+		switch (name)
+		{
+		case "Back":
+			return KeyCode.Backspace;
+		case "Tab":
+			return KeyCode.Tab;
+		case "Return":
+		case "Enter":
+			return KeyCode.Return;
+		case "Escape":
+			return KeyCode.Escape;
+		case "Delete":
+			return KeyCode.Delete;
+		case "Home":
+			return KeyCode.Home;
+		case "End":
+			return KeyCode.End;
+		case "Left":
+			return KeyCode.LeftArrow;
+		case "Right":
+			return KeyCode.RightArrow;
+		case "Up":
+			return KeyCode.UpArrow;
+		case "Down":
+			return KeyCode.DownArrow;
+		case "PageUp":
+		case "Prior":
+			return KeyCode.PageUp;
+		case "PageDown":
+		case "Next":
+			return KeyCode.PageDown;
+		}
+		if (name != null && name.Length == 1 && name[0] >= 'A' && name[0] <= 'Z')
+		{
+			return KeyCode.A + (name[0] - 'A');
+		}
+		if (name != null && name.Length == 2 && name[0] == 'D' && name[1] >= '0' && name[1] <= '9')
+		{
+			return KeyCode.Alpha0 + (name[1] - '0');
+		}
+		return KeyCode.None;
 	}
 
 	private static void Dock(object panel, bool forget, string why)
 	{
 		bool was = popped;
-		pending = false;
 		if (popped)
 		{
-			Rect window = (Rect)windowField.GetValue(panel);
-			state.X = Mathf.Max(0f, window.x);
-			state.Y = Mathf.Max(0f, window.y);
-			window.position = home;
-			windowField.SetValue(panel, window);
+			Rect at = (Rect)windowField.GetValue(panel);
+			at.position = home;
+			windowField.SetValue(panel, at);
 			popped = false;
 			capture.Invoke(panel, new object[1] { false });
 		}
+		queue.Clear();
+		held = 0;
+		if (surface != null)
+		{
+			try
+			{
+				surface.ReleaseMouseCapture();
+			}
+			catch
+			{
+			}
+		}
+		if (image != null)
+		{
+			image.Source = null;
+		}
+		window = null;
+		image = null;
+		ReleaseTexture();
 		if (forget)
 		{
 			state.Detached = false;
@@ -454,97 +944,43 @@ internal static class StrikePopOut
 		}
 	}
 
-	private static void Refuse(object panel, string why)
+	private static void ReleaseTexture()
 	{
-		bool was = popped;
-		// The button goes; the docked routing (kept off Pop-Out's monitor) stays.
-		unsupported = true;
-		Dock(panel, forget: true, "returned to the main screen: " + why);
-		if (!was)
+		if (texture != null)
 		{
-			Api.Log("Coordinated Strike pop-out unavailable: " + why + "; the F8 panel stays on the main screen");
+			texture.Release();
+			UnityEngine.Object.Destroy(texture);
+			texture = null;
 		}
 	}
 
-	// A press over the popped panel (seen through legacy Input and
-	// Display.RelativeMouseAt, as Pop-Out's ClaimMouse does) must arrive as an
-	// IMGUI MouseDown on that display. The choice is remembered only once one
-	// has; two missed presses return the panel to the main screen.
-	private static void CheckClicks(object panel)
-	{
-		int frame = Time.frameCount;
-		if (pressFrame == 0)
-		{
-			if (Input.GetMouseButtonDown(0) && PointerOver(panel))
-			{
-				pressFrame = frame;
-			}
-			return;
-		}
-		if (frame - pressFrame < 3)
-		{
-			return;
-		}
-		if (clickFrame >= pressFrame - 1)
-		{
-			misses = 0;
-			if (!state.Detached)
-			{
-				state.Detached = true;
-				Save();
-			}
-		}
-		else if (++misses >= 2)
-		{
-			Refuse(panel, "Unity drew the panel on monitor " + (display + 1) + " but sent its clicks elsewhere");
-		}
-		pressFrame = 0;
-	}
-
-	private static bool PointerOver(object panel)
-	{
-		Vector3 pointer = Display.RelativeMouseAt(Input.mousePosition);
-		if (pointer == Vector3.zero || (int)pointer.z != display || display <= 0 || display >= Display.displays.Length)
-		{
-			return false;
-		}
-		Display monitor = Display.displays[display];
-		float ratio = (monitor.systemHeight > 0) ? ((float)monitor.renderingHeight / (float)monitor.systemHeight) : 1f;
-		return ((Rect)shownField.GetValue(panel)).Contains(new Vector2(pointer.x * ratio, (float)monitor.renderingHeight - pointer.y * ratio));
-	}
-
-	// True only when Unity reports where the pointer is and it is not over the
-	// popped panel; an unknown pointer (Vector3.zero) never releases focus.
-	private static bool PointerElsewhere(object panel)
-	{
-		Vector3 pointer = Display.RelativeMouseAt(Input.mousePosition);
-		return pointer != Vector3.zero && !PointerOver(panel);
-	}
-
-	// While popped the main screen must not be held as "mouse over UI" by a
-	// rectangle that is now on another monitor; the panel captures only when
-	// the pointer is over it on the Pop-Out monitor (needed in Pop-Out's
-	// shared mode, where ClaimMouse yields to the game's own view).
+	// While popped the game window must not be held as "mouse over UI" by the
+	// author's rectangle: the panel is no longer drawn there.
 	internal static void BeforeCapture(object __instance, ref bool __0)
 	{
-		if (stopped || !popped)
+		if (!stopped && popped)
 		{
-			return;
+			__0 = false;
 		}
-		try
-		{
-			__0 = shown && PointerOver(__instance);
-		}
-		catch (Exception error)
-		{
-			Fail("strike pop-out mouse capture", error);
-		}
+	}
+
+	// The author ends typing when a mouse button goes down outside _window,
+	// judged in the game window. While popped that rule still stands for clicks
+	// in the game, but not for the press in the pop-out window that has just
+	// focused a field.
+	internal static bool BeforeRelease()
+	{
+		return Releases(stopped || !popped || !shown, ownRelease, Time.frameCount - surfaceDownFrame);
+	}
+
+	internal static bool Releases(bool docked, bool own, int framesSincePopOutPress)
+	{
+		return docked || own || framesSincePopOutPress > 2;
 	}
 
 	// The author's SavePrefs writes _window.x/.y as its main-screen position.
-	// SavePrefs also runs from OnApplicationQuit (cst.il:10273), F8 hide and
-	// LeaveMission, so the Pop-Out position is recorded here too: quitting
-	// while popped keeps where the panel sat on the Pop-Out monitor.
+	// While popped, _window sits at (0,0) for the pop-out texture, so the
+	// main-screen position is put back for the save and restored after.
 	internal static void BeforeSave(object __instance, ref object __state)
 	{
 		__state = null;
@@ -552,54 +988,18 @@ internal static class StrikePopOut
 		{
 			return;
 		}
-		Rect window = (Rect)windowField.GetValue(__instance);
-		state.X = Mathf.Max(0f, window.x);
-		state.Y = Mathf.Max(0f, window.y);
-		Save();
-		__state = window;
-		window.position = home;
-		windowField.SetValue(__instance, window);
+		Rect at = (Rect)windowField.GetValue(__instance);
+		__state = at;
+		at.position = home;
+		windowField.SetValue(__instance, at);
 	}
 
 	internal static void AfterSave(object __instance, object __state)
 	{
-		if (__state is Rect window)
+		if (__state is Rect at)
 		{
-			windowField.SetValue(__instance, window);
+			windowField.SetValue(__instance, at);
 		}
-	}
-
-	// Pop-Out's see-through region is built from Noesis windows only
-	// (ScreenCutOut.Collect -> MonitorWindow.Shape); without this the IMGUI
-	// panel would be clipped away on a see-through monitor.
-	internal static void AddShape(List<Rect> keep)
-	{
-		if (!OnPopMonitor || panel == null)
-		{
-			return;
-		}
-		Rect shownArea = (Rect)shownField.GetValue(panel);
-		if (shownArea.width <= 0f || shownArea.height <= 0f)
-		{
-			return;
-		}
-		Rect area = new Rect(shownArea.x - 2f, shownArea.y - 2f, shownArea.width + 4f, shownArea.height + 4f);
-		keep.Add(area);
-		if (lastArea.width > 0f && lastArea != area)
-		{
-			keep.Add(lastArea);
-		}
-		lastArea = area;
-	}
-
-	private static void Probe()
-	{
-		if (probed || !open || display <= 0 || (!sawClick && (Time.frameCount - openFrame < 600 || Now - openAt < 10.0)))
-		{
-			return;
-		}
-		probed = true;
-		Api.Log("strike pop-out probe: Pop-Out monitor " + (display + 1) + " IMGUI repaint=" + sawRepaint + ", clicks=" + sawClick + "; game window " + Screen.width + "x" + Screen.height);
 	}
 
 	private static void Save()
@@ -622,6 +1022,8 @@ internal static class StrikePopOut
 		{
 			if (popped && panel != null)
 			{
+				PopOutBridge.Remove(model);
+				PopOutBridge.RemoveFromMain(model);
 				Dock(panel, forget: true, "returned to the main screen after an error");
 			}
 		}

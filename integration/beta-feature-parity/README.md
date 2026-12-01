@@ -1724,17 +1724,23 @@ service, and theatre progress requires a recorded engagement position.
 
 The current Coordinated Strike Tool keeps its own IMGUI controls and launch
 logic. SEST adds shared colours and planned/remaining weapon-cost estimates,
-and, with Pop-Out Windows 1.2.3, a "Pop out"/"Return" button in the F8
-panel's title bar. Pop-Out moves only Noesis windows, so SEST uses it for its
-monitor surface and draws the author's own IMGUI panel in that display's pass
-(Event.displayIndex); the plan, timing and launch logic stay the author's. On
-the first pop-out it checks itself on that monitor: if no draw pass or click
-arrives there, the button is withdrawn for the session with one log line and
-the panel never leaves the main screen; the Pop-Out monitor SEST opened then
-stays until the mission ends. SEST remembers a separate pop-out position.
-On 15 November the owner's PC drew no IMGUI on the Pop-Out monitor, so it is off by
-default; StrikePopOut=1 under [Runtime] turns it on for testing. A full native-window migration is
-a later UI task, not claimed in this build.
+and, with Pop-Out Windows 2.0.1, a "Pop out"/"Return" button in the F8
+panel's title strip. Pop-Out 2.0.1 floats only Noesis windows (each in a
+desktop window of its own) and has neither an IMGUI path nor the 1.4.1
+monitor surface, so SEST gives the panel a Noesis carrier window
+(StrikePanelViewModel) that Pop-Out floats through its own Move, and shows
+the author's panel in it: while popped the author's window is held at (0,0)
+with a see-through copy of its frame style, and the GUI.CallWindowDelegate
+pass for window 0x5EA90 draws the real frame and DrawWindow into a
+RenderTexture shown by an Image. Clicks, wheel and keys on that Image are
+queued and given to the window function one per frame in place of its
+Repaint pass. Game-window clicks and keys never reach the popped panel. F8
+hide or mission end removes the carrier and keeps the choice; Return (ours
+or Pop-Out's menu) and closing the carrier dock it and forget the choice.
+Any error docks the panel and withdraws the button for the session. On by
+default; StrikePopOut=0 under [Runtime] removes it and StrikePopOutFlip=1
+turns the picture over. Static and IL checks pass; drawing and input still
+need the owner's PC check.
 
 Topography 1.5.1 retains the author's removed-option fallbacks; only its
 remaining shallow-water threshold is changed. The older 1.5.0 recipe remains

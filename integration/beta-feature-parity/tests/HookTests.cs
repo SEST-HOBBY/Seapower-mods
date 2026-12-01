@@ -18,35 +18,8 @@ static class HookTests
         using (var stream = File.OpenRead(path)) using (var sha = System.Security.Cryptography.SHA256.Create())
             return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
     }
-    const string PopOut141 = "c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
-    // Pop-Out Windows 2.0 (1 Dec 2026) replaced the pop-out monitor screen with
-    // desktop windows of their own: PopOutScreen has no hint, screenDisplay,
-    // monitor or ScreenCutOut.Collect any more. SEST's strike surface, Contacts
-    // surface and Formation UI mode bind those 1.4.1 members, so on any other
-    // image each one must switch itself off and leave Pop-Out to its author.
-    static void PopOutDeclines(Assembly runtime, Assembly ui, Assembly pop)
-    {
-        string actual = Sha(pop.Location);
-        var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
-        Check(screen.GetField("hint", All) == null && screen.GetField("screenDisplay", All) == null,
-            "The captured Pop-Out (" + actual.Substring(0, 8) + ") has no 1.4.1 monitor screen");
-        var surface = ui.GetType("Sest.UiFixes.ContactsSurfaceFix", true);
-        var accepted = (string[])surface.GetField("PopOutHashes", All).GetValue(null);
-        Check(accepted.Length == 1 && accepted[0] == PopOut141, "UI still accepts only Pop-Out Windows 1.4.1");
-        bool refused = false;
-        try { surface.GetMethod("RequirePopOut", All).Invoke(null, new object[] { pop }); }
-        catch (TargetInvocationException e) when (e.InnerException is InvalidOperationException) { refused = true; }
-        Check(refused, "Contacts surface, Formation UI and compass gates refuse the captured Pop-Out, so each installs nothing");
-        var known = (string[][])ui.GetType("Sest.UiFixes.DiagnosticModules", true).GetField("Known", All).GetValue(null);
-        Check(known.Single(k => k[0] == "SeaPowerPopOut").Skip(1).SequenceEqual(accepted), "Timing observations name the same Pop-Out image");
-        var bridge = runtime.GetType("Sest.RuntimeFixes.PopOutBridge", true);
-        var rejected = bridge.GetField("popRejected", All);
-        rejected.SetValue(null, false);
-        Check(!(bool)bridge.GetMethod("BindScreen", All).Invoke(null, new object[] { pop }) && (bool)rejected.GetValue(null) &&
-            bridge.GetField("screenType", All).GetValue(null) == null, "Runtime strike surface stays unbound on the captured Pop-Out");
-        rejected.SetValue(null, false);
-    }
-    // R15's UI accepts only the captured Pop-Out Windows 1.4.1. Its pop-out
+    const string PopOut201 = "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
+    // R16's UI accepts only the captured Pop-Out Windows 2.0.1. Its pop-out
     // control is the "popout" entry of a shared title menu; the stock Formation
     // Manager must recognise that entry. 1.3.0's TitleMenu.Set also skips other
     // mods' windows (TitleMenu.Ours), so the runtime answers Ours for F11.
@@ -56,8 +29,8 @@ static class HookTests
         string actual = Sha(pop.Location);
         var surface = ui.GetType("Sest.UiFixes.ContactsSurfaceFix", true);
         var accepted = (string[])surface.GetField("PopOutHashes", All).GetValue(null);
-        Check(accepted.Length == 1 && accepted[0] == actual && actual == PopOut141,
-            "UI accepts exactly the captured Pop-Out Windows 1.4.1");
+        Check(accepted.Length == 1 && accepted[0] == actual && actual == PopOut201,
+            "UI accepts exactly the captured Pop-Out Windows 2.0.1");
         Check((string)surface.GetMethod("RequirePopOut", All).Invoke(null, new object[] { pop }) == actual, "Contacts surface, Formation UI and compass gates admit the captured Pop-Out image");
         bool rejected = false;
         try { ui.GetType("Sest.UiFixes.ContactsFix", true).GetMethod("RequireAny", All).Invoke(null, new object[] { pop, new[] { PopOut123 } }); }
@@ -69,12 +42,12 @@ static class HookTests
         var formation = ui.GetType("Sest.UiFixes.FormationUiMode", true);
         formation.GetMethod("BindTitleMenu", All).Invoke(null, new object[] { pop });
         Check(formation.GetField("titleEntries", All).GetValue(null) != null && formation.GetField("titleEntryId", All).GetValue(null) != null &&
-            formation.GetField("titleLookup", All).GetValue(null) != null, "Formation UI mode binds Pop-Out 1.4.1's title-menu entries");
+            formation.GetField("titleLookup", All).GetValue(null) != null, "Formation UI mode binds Pop-Out 2.0.1's title-menu entries");
         var add = Body(M(pop, "SeaPowerPopOut.PopOutScreen", "AddButton"));
         Check(add.Count(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "popout") == 1 &&
             add.Count(i => (i.operand as MethodInfo)?.DeclaringType.FullName == "SeaPowerPopOut.SmartWindows.TitleMenu" && ((MethodInfo)i.operand).Name == "Set") == 1 &&
             !add.Any(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "PopOutButton"),
-            "Pop-Out 1.4.1 adds its control as the 'popout' title-menu entry, not as a PopOutButton");
+            "Pop-Out 2.0.1 adds its control as the 'popout' title-menu entry, not as a PopOutButton");
         var set = Body(M(pop, "SeaPowerPopOut.SmartWindows.TitleMenu", "Set"));
         Check(set.Count(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "SmartWindowsMenuButton") == 2 &&
             set.Any(i => (i.operand as FieldInfo)?.Name == "Entries") && set.Any(i => i.opcode == OpCodes.Stfld && (i.operand as FieldInfo)?.Name == "Id"),
@@ -100,42 +73,63 @@ static class HookTests
         var prefixBody = Body(prefix);
         Check(prefixBody.Any(i => i.opcode == OpCodes.Isinst && Equals(i.operand, costs)) &&
             prefixBody.Any(i => (i.operand as MethodInfo)?.Name == "get_DataContext"),
-            "OursForCosts claims only windows whose DataContext is SEST's CumulativeCombatCostsViewModel");
+            "OursForCosts claims only windows whose DataContext is SEST's CumulativeCombatCostsViewModel or Strike carrier model");
         var args = new object[] { null, false };
         Check((bool)prefix.Invoke(null, args) && !(bool)args[1], "Any other window runs the original Ours and keeps its answer");
     }
-    // Coordinated Strike pop-out: Pop-Out 1.4.1 cannot host the IMGUI F8
-    // panel, so the runtime uses only its monitor surface and these members.
-    static void StrikeSurface(Assembly runtime, Assembly pop)
+    // The Coordinated Strike F8 panel is IMGUI. Pop-Out 2.0.1 has no IMGUI or
+    // monitor path, so SEST floats a Noesis carrier window through Pop-Out's
+    // own Move: it takes only a model already in its MainHost, moves it to the
+    // pop-out host and records the choice; Return moves it back to MainHost and
+    // closing removes it from the pop-out host.
+    static void StrikeWindow(Assembly runtime, Assembly pop)
     {
         var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
-        Check(!pop.GetReferencedAssemblies().Any(r => r.Name == "UnityEngine.IMGUIModule"), "Pop-Out Windows 1.4.1 has no IMGUI path to host the F8 panel");
-        Check(screen.GetField("screenDisplay", All)?.FieldType == typeof(int), "Pop-Out records the monitor it opened");
-        // 1.3.0 moved the see-through list (keep) to ScreenCutOut, whose Collect returns it.
         var cut = pop.GetType("SeaPowerPopOut.ScreenCutOut", true);
-        Check(cut.GetField("keep", All)?.FieldType.FullName.StartsWith("System.Collections.Generic.List`1[[UnityEngine.Rect,") == true &&
-            cut.GetMethod("Collect", All)?.ReturnType == cut.GetField("keep", All).FieldType && screen.GetField("cutOut", All)?.FieldType == cut,
-            "Pop-Out's see-through region is a List<UnityEngine.Rect> returned by PopOutScreen.cutOut's Collect");
-        Check(screen.GetField("hint", All)?.FieldType.FullName == "Noesis.TextBlock", "Pop-Out's empty-monitor hint is a TextBlock");
-        var late = Body(M(pop, "SeaPowerPopOut.PopOutScreen", "LateUpdate"));
-        int collect = late.FindIndex(i => (i.operand as MethodInfo)?.DeclaringType == cut && ((MethodInfo)i.operand).Name == "Collect"),
-            shape = late.FindIndex(i => (i.operand as MethodInfo)?.DeclaringType.FullName == "SeaPowerPopOut.MonitorWindow" && ((MethodInfo)i.operand).Name == "Shape");
-        Check(collect >= 0 && shape > collect && late.Skip(collect + 1).Take(shape - collect - 1).All(i =>
-                i.opcode == OpCodes.Ldarg_0 || (i.operand as FieldInfo)?.Name == "screenCamera" ||
-                (i.operand as MethodInfo)?.Name == "get_pixelWidth" || (i.operand as MethodInfo)?.Name == "get_pixelHeight"),
-            "The see-through region is Collect's result passed straight to MonitorWindow.Shape, so a Collect postfix can add the strike panel");
-        var update = Body(M(pop, "SeaPowerPopOut.PopOutScreen", "UpdateScreen"));
-        Check(update.Any(i => (i.operand as FieldInfo)?.Name == "hint") && update.Any(i => (i.operand as MethodInfo)?.Name == "set_Visibility"),
-            "UpdateScreen resets the hint each frame; a postfix hides it while the strike panel is there");
-        var claim = Body(M(pop, "SeaPowerPopOut.PopOutScreen", "ClaimMouse"));
-        // 1.3.0 moved the Display.RelativeMouseAt call into GameMouse.OnDisplay.
-        Check(claim.Any(i => (i.operand as MethodInfo)?.Name == "OnDisplay") && claim.Any(i => (i.operand as FieldInfo)?.Name == "screenDisplay") &&
-            Body(M(pop, "SeaPowerPopOut.GameMouse", "OnDisplay")).Any(i => (i.operand as MethodInfo)?.Name == "RelativeMouseAt"),
-            "Pop-Out claims the game mouse on its monitor through GameMouse.OnDisplay and Display.RelativeMouseAt");
-        Check(M(pop, "SeaPowerPopOut.PopOutScreen", "Open").ReturnType == typeof(bool), "Pop-Out's Open reports whether its monitor surface is up");
+        Check(!pop.GetReferencedAssemblies().Any(r => r.Name == "UnityEngine.IMGUIModule"), "Pop-Out Windows 2.0.1 has no IMGUI path, so SEST carries the F8 panel itself");
+        Check(screen.GetField("screenDisplay", All) == null && screen.GetField("hint", All) == null && cut.GetMethod("Collect", All) == null &&
+            pop.GetType("SeaPowerPopOut.MonitorWindow", false) == null, "Pop-Out Windows 2.0.1 has no monitor surface (screenDisplay, hint, Collect, MonitorWindow)");
+        var mainHost = screen.GetProperty("MainHost", BindingFlags.Instance | BindingFlags.NonPublic);
+        Check(mainHost != null && mainHost.PropertyType.FullName == "SeapowerUI.WindowHost" && mainHost.GetGetMethod(true) != null, "PopOutScreen.MainHost is the private WindowHost property SEST reads");
+        var move = Body(screen.GetMethod("Move", All));
+        int main = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "get_MainHost"), index = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "IndexOf"),
+            removeAt = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "RemoveAt"), addTo = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "AddTo"),
+            popped = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "SetPopped");
+        Check(main >= 0 && index > main && removeAt > index && addTo > removeAt && popped > addTo, "Move takes the model out of MainHost by index, adds it to the pop-out host and records the choice");
+        var closing = Body(screen.GetMethod("HostClosing", All));
+        Check(closing.Any(i => (i.operand as MethodInfo)?.Name == "HoldsFor") && closing.Any(i => (i.operand as MethodInfo)?.Name == "Remove"),
+            "Closing a popped window removes its model from the pop-out host, which SEST reads as closed");
         var bridge = runtime.GetType("Sest.RuntimeFixes.PopOutBridge", true);
-        foreach (string member in new[] { "EnsureScreenBound", "HookStrikeSurface", "AfterCollect", "AfterUpdateScreen", "OursForCosts" })
-            Check(bridge.GetMethods(All).Count(m => m.Name == member) == 1, "Runtime strike surface member, unique for Api.Hooks' by-name lookup: " + member);
+        Check(bridge.GetMethod("EnsureScreenBound", All) == null && bridge.GetField("strikeSurface", All) == null && bridge.GetField("collect", All) == null &&
+            bridge.GetMethod("AfterCollect", All) == null && bridge.GetMethod("AfterUpdateScreen", All) == null, "No monitor-surface member is left in the runtime bridge");
+        var popOut = Body(bridge.GetMethod("PopOut", All));
+        int add = popOut.FindIndex(i => (i.operand as MethodInfo)?.Name == "Add"), invoke = popOut.FindIndex(i => (i.operand as MethodInfo)?.Name == "Invoke");
+        Check(add >= 0 && invoke > add && popOut.Any(i => (i.operand as MethodInfo)?.Name == "OpenStandalone") && popOut.Any(i => (i.operand as MethodInfo)?.Name == "Remove"),
+            "SEST adds the carrier model to MainHost before Pop-Out's Move, and takes it back out if Move declined it");
+        var ours = Body(bridge.GetMethod("OursForCosts", All));
+        Check(ours.Any(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).Name == "StrikePanelViewModel") && ours.Any(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).Name == "CumulativeCombatCostsViewModel"),
+            "The carrier window and the F11 window keep Pop-Out's title-menu entry");
+    }
+    // The standalone Contacts window and the Group Manager float because 2.0.1
+    // passes ScreenCutOut.Current() (tracked windows that still have a visual
+    // parent) to FloatingBoard.Update each LateUpdate.
+    static void FloatingWindows(Assembly pop)
+    {
+        var late = Body(M(pop, "SeaPowerPopOut.PopOutScreen", "LateUpdate"));
+        int current = late.FindIndex(i => (i.operand as MethodInfo)?.DeclaringType.FullName == "SeaPowerPopOut.ScreenCutOut" && ((MethodInfo)i.operand).Name == "Current"),
+            update = late.FindIndex(i => (i.operand as MethodInfo)?.DeclaringType.FullName == "SeaPowerPopOut.FloatingBoard" && ((MethodInfo)i.operand).Name == "Update");
+        Check(current >= 0 && update > current, "LateUpdate floats ScreenCutOut.Current() through FloatingBoard.Update");
+        var cur = Body(M(pop, "SeaPowerPopOut.ScreenCutOut", "Current"));
+        Check(cur.Any(i => (i.operand as MethodInfo)?.Name == "RemoveAll") && cur.Any(i => (i.operand as MethodInfo)?.Name == "get_Windows"),
+            "ScreenCutOut.Current prunes the tracked Windows list (windows without a visual parent) and returns it");
+        var xaml = (string)pop.GetType("SeaPowerPopOut.PopOutScreen", true).GetField("RootXaml", All).GetRawConstantValue();
+        Check(xaml.Contains("x:Name='Items'") && xaml.Contains("x:Name='PopOutHost'") && xaml.Contains("ScalableUserControl"),
+            "The pop-out root keeps its 'Items' ItemsControl in a scaled panel, which the Contacts surface uses");
+        var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
+        Check(screen.GetMethod("Remember", All)?.IsStatic == true && screen.GetMethod("Remember", All).GetParameters().Single().ParameterType.FullName == "SeapowerUI.Window",
+            "PopOutScreen.Remember(Window) remains static, for the Contacts placement prefix");
+        Check(M(pop, "SeaPowerPopOut.PopOutScreen", "Open").ReturnType == typeof(bool) && screen.GetProperty("DisplayAvailable", All) == null,
+            "Open reports whether the off-screen host is built; there is no display gate any more");
     }
     static void Main(string[] args)
     {
@@ -163,21 +157,21 @@ static class HookTests
         Check(patched.Count(i => (i.operand as MethodInfo)?.Name == "Surface") == 1, "Actual Contacts move uses the scaled pop-out surface once");
         Check(patched.Count(i => (i.operand as MethodInfo)?.Name == "UiParent") == 2, "Actual Contacts move retains two corrected parent lookups");
         var pop = Assembly.LoadFrom(Path.Combine(workshop, "3826396311/SeaPowerPopOut.dll"));
-        if (Sha(pop.Location) != PopOut141) { PopOutDeclines(runtime, ui, pop); goto done; }
+        Check(Sha(pop.Location) == PopOut201, "Captured Pop-Out is Pop-Out Windows 2.0.1");
         var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
         Check(screen.GetField("root", All).FieldType.FullName == "SeapowerUI.ScalableUserControl", "Updated Pop-Out root remains ScalableUserControl");
-        foreach (string method in new[] { "HostOpening", "Decorate", "Move", "Place", "Open", "Remember", "UpdateScreen" })
+        foreach (string method in new[] { "HostOpening", "Decorate", "Move", "Place", "Open", "Remember", "UpdateScreen", "LateUpdate" })
             Check(screen.GetMethod(method, All) != null, "Updated Pop-Out method: " + method);
         Check(pop.GetType("SeaPowerPopOut.SmartWindows.TitleBar", true).GetMethod("FindButtonsPanel", All)?.IsStatic == true &&
             pop.GetType("SeaPowerPopOut.ScreenResources", true).GetMethod("Flatten", All)?.IsStatic == true, "1.3.0 moved FindButtonsPanel/Flatten");
         Check(pop.GetType("SeaPowerPopOut.ScreenCutOut", true).GetProperty("Windows", All)?.PropertyType.FullName.StartsWith("System.Collections.Generic.List`1[[SeapowerUI.Window,") == true,
             "1.3.0 tracks pop-out windows in ScreenCutOut.Windows");
-        foreach (string field in new[] { "host", "cutOut", "hint", "items" })
+        foreach (string field in new[] { "host", "cutOut", "root", "board" })
             Check(screen.GetField(field, All) != null, "Updated Pop-Out field: " + field);
-        Check(screen.GetProperty("Instance", All) != null && screen.GetProperty("DisplayAvailable", All) != null, "Updated Pop-Out singleton/display accessors");
+        Check(screen.GetProperty("Instance", All) != null, "Updated Pop-Out singleton accessor");
         PopOutTitleMenu(runtime, ui, pop);
-        StrikeSurface(runtime, pop);
-        done:
+        FloatingWindows(pop);
+        StrikeWindow(runtime, pop);
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }

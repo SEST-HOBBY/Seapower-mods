@@ -241,11 +241,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				return;
 			}
-			// Beta only, default OFF since 15 Nov: on the owner's PC Unity drew no IMGUI on
-			// the Pop-Out monitor (probe repaint=False), so the button could not work.
-			// StrikePopOut=1 in [Runtime] still turns it on for testing. Off, the
-			// Coordinated Strike panel stays on the main screen without the button.
-			CoordinatedStrikeRefinements.PopOutEnabled = Policy.TextOption(lines, "StrikePopOut", "0") == "1";
+			// Beta only. The 1.4.1 monitor route stayed off from 15 Nov (Unity drew no
+			// IMGUI on the Pop-Out monitor). With Pop-Out Windows 2.0.1 the F8 panel
+			// floats in a Noesis window of its own and is drawn through a texture, so
+			// the button is on by default; StrikePopOut=0 in [Runtime] removes it and
+			// StrikePopOutFlip=1 turns the picture over if a graphics setup shows it
+			// upside down.
+			CoordinatedStrikeRefinements.PopOutEnabled = Policy.TextOption(lines, "StrikePopOut", "1") == "1";
+			StrikePopOut.Flip = Policy.TextOption(lines, "StrikePopOutFlip", "0") == "1";
 			try
 			{
 				F11CombatCosts.Install(assembly, Path.Combine(Path.GetDirectoryName(path), "SEST", "combat-history-v1.txt"));

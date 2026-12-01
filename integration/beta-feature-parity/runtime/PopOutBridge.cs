@@ -24,10 +24,13 @@ internal static class PopOutBridge
 		internal bool Initialized;
 	}
 
-	// Pop-Out Windows 1.4.1 only. 1.1.3 and 1.2.3 kept the tracked window list
-	// and the see-through list on PopOutScreen; 1.3.0 moved both to
-	// ScreenCutOut, so the older images would need a second bind path.
-	private const string Pop141Hash = "c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
+	// Pop-Out Windows 2.0.1 only. 2.0 renders the pop-out host off screen and
+	// floats each tracked window in a desktop window of its own (FloatingBoard).
+	// PopOutScreen keeps Instance, root, host, HostOpening, Decorate, Move,
+	// Place, Remember, Open and ScreenCutOut.Windows with the same contracts;
+	// the monitor members (DisplayAvailable, screenDisplay, hint,
+	// ScreenCutOut.Collect) are gone, and Open always succeeds once built.
+	private const string Pop201Hash = "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
 
 	private const string FormationHash = "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4";
 
@@ -49,21 +52,11 @@ internal static class PopOutBridge
 
 	private static MethodInfo openStandalone;
 
-	private static PropertyInfo displayAvailable;
-
 	private static FieldInfo cutOut;
 
 	private static PropertyInfo cutOutWindows;
 
-	private static FieldInfo screenDisplay;
-
-	private static FieldInfo hintField;
-
-	private static MethodInfo collect;
-
-	private static bool strikeSurface;
-
-	private static double screenRetry;
+	private static PropertyInfo mainHost;
 
 	private static bool formationBound;
 
@@ -85,20 +78,7 @@ internal static class PopOutBridge
 
 	private static object Screen => (!(instance == null)) ? instance.GetValue(null, null) : null;
 
-	internal static bool CanOpenStandalone => Screen != null && displayAvailable != null && (bool)displayAvailable.GetValue(null, null);
-
-	internal static bool ScreenBound => strikeSurface && Screen != null;
-
-	internal static bool ScreenOpen => strikeSurface && Root != null;
-
-	internal static int ScreenDisplay
-	{
-		get
-		{
-			object screen = Screen;
-			return (screen != null && screenDisplay != null) ? ((int)screenDisplay.GetValue(screen)) : (-1);
-		}
-	}
+	internal static bool CanOpenStandalone => Screen != null;
 
 	internal static FrameworkElement Root
 	{
@@ -106,6 +86,16 @@ internal static class PopOutBridge
 		{
 			object screen = Screen;
 			return (screen != null) ? (root.GetValue(screen) as FrameworkElement) : null;
+		}
+	}
+
+	// Pop-Out's own view of the game's main window host (private MainHost).
+	internal static WindowHost MainHost
+	{
+		get
+		{
+			object screen = Screen;
+			return (screen != null && mainHost != null) ? (mainHost.GetValue(screen, null) as WindowHost) : null;
 		}
 	}
 
@@ -183,7 +173,7 @@ internal static class PopOutBridge
 		{
 			return true;
 		}
-		if (!HashMatches(assembly, Pop141Hash))
+		if (!HashMatches(assembly, Pop201Hash))
 		{
 			popRejected = true;
 			Api.Log("pop-out bridge inactive for an uninspected Pop-Out DLL");
@@ -200,11 +190,15 @@ internal static class PopOutBridge
 			move = Api.Method(screenType, "Move", typeof(void), typeof(object), typeof(bool), typeof(bool));
 			place = Api.Method(screenType, "Place", typeof(void), typeof(Window), typeof(string));
 			openStandalone = Api.Method(screenType, "Open", typeof(bool));
-			displayAvailable = screenType.GetProperty("DisplayAvailable", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static);
+			mainHost = screenType.GetProperty("MainHost", BindingFlags.Instance | BindingFlags.NonPublic);
+			if (mainHost == null || mainHost.PropertyType != typeof(WindowHost) || mainHost.GetGetMethod(nonPublic: true) == null)
+			{
+				throw new MissingMemberException("captured pop-out main window host");
+			}
 			// 1.3.0 keeps the tracked window list in ScreenCutOut.Windows.
 			cutOut = screenType.GetField("cutOut", BindingFlags.Instance | BindingFlags.NonPublic);
 			cutOutWindows = cutOut?.FieldType.GetProperty("Windows", BindingFlags.Instance | BindingFlags.Public);
-			if (displayAvailable == null || displayAvailable.PropertyType != typeof(bool) || cutOutWindows == null || cutOutWindows.PropertyType != typeof(List<Window>))
+			if (openStandalone == null || cutOutWindows == null || cutOutWindows.PropertyType != typeof(List<Window>))
 			{
 				throw new MissingMemberException("captured standalone pop-out host");
 			}
@@ -232,103 +226,20 @@ internal static class PopOutBridge
 		return true;
 	}
 
-	// The Coordinated Strike pop-out needs only Pop-Out's monitor surface, not
-	// the native cost surface, so it binds without NativeCombatSurface.Ready.
-	// Formation and Contacts keep EnsureBound and its existing gate. Only the
-	// inspected 1.4.1 image binds (BindScreen): screenDisplay and hint stay on
-	// PopOutScreen, and the see-through list is ScreenCutOut.Collect's result.
-	internal static bool EnsureScreenBound()
-	{
-		if (strikeSurface || popRejected || NoesisTeardown.InProgress)
-		{
-			return strikeSurface;
-		}
-		double num = (double)Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
-		if (num < screenRetry)
-		{
-			return false;
-		}
-		screenRetry = num + 2.0;
-		if (screenType == null)
-		{
-			foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-			{
-				if (!BindScreen(assembly))
-				{
-					return false;
-				}
-			}
-		}
-		if (screenType == null)
-		{
-			return false;
-		}
-		screenDisplay = ScreenField("screenDisplay", typeof(int));
-		hintField = ScreenField("hint", typeof(TextBlock));
-		collect = Api.Method(cutOut.FieldType, "Collect", typeof(List<UnityEngine.Rect>), typeof(bool));
-		strikeSurface = true;
-		return true;
-	}
+	// The bridge is bound once the inspected Pop-Out image has been seen.
+	internal static bool Bound => screenType != null;
 
-	private static FieldInfo ScreenField(string name, Type type)
-	{
-		FieldInfo field = screenType.GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-		if (field == null || field.FieldType != type)
-		{
-			throw new MissingFieldException(screenType.FullName, name);
-		}
-		return field;
-	}
-
-	internal static void HookStrikeSurface()
-	{
-		Api.Postfix(collect, typeof(PopOutBridge), "AfterCollect", StrikePopOut.HarmonyId);
-		Api.Postfix(Api.Method(screenType, "UpdateScreen", typeof(void), typeof(bool)), typeof(PopOutBridge), "AfterUpdateScreen", StrikePopOut.HarmonyId);
-	}
-
-	// ScreenCutOut.Collect returns the see-through list that LateUpdate hands
-	// straight to MonitorWindow.Shape.
-	internal static void AfterCollect(List<UnityEngine.Rect> __result)
-	{
-		try
-		{
-			if (__result != null)
-			{
-				StrikePopOut.AddShape(__result);
-			}
-		}
-		catch (Exception error)
-		{
-			StrikePopOut.Fail("strike pop-out see-through area", error);
-		}
-	}
-
-	// Prefix on TitleMenu.Ours(Window): SEST's F11 cost window counts as one of
-	// Pop-Out's own, so it keeps the 'popout' title-menu entry. Every other
-	// window runs the original.
+	// Prefix on TitleMenu.Ours(Window): SEST's F11 cost window and the window
+	// that carries the Coordinated Strike panel count as Pop-Out's own, so they
+	// keep the 'popout' title-menu entry. Every other window runs the original.
 	internal static bool OursForCosts(Window __0, ref bool __result)
 	{
-		if (__0 != null && __0.DataContext is CumulativeCombatCostsViewModel)
+		if (__0 != null && (__0.DataContext is CumulativeCombatCostsViewModel || __0.DataContext is StrikePanelViewModel))
 		{
 			__result = true;
 			return false;
 		}
 		return true;
-	}
-
-	internal static void AfterUpdateScreen(object __instance)
-	{
-		try
-		{
-			if (StrikePopOut.OnPopMonitor && hintField.GetValue(__instance) is TextBlock textBlock)
-			{
-				textBlock.Visibility = Visibility.Collapsed;
-			}
-		}
-		catch (Exception error)
-		{
-			StrikePopOut.Fail("strike pop-out monitor hint", error);
-		}
 	}
 
 	internal static bool OpenStandalone()
@@ -381,6 +292,45 @@ internal static class PopOutBridge
 		{
 			windowHost.Windows.Remove(model);
 		}
+	}
+
+	internal static bool InMainHost(object model)
+	{
+		WindowHost windowHost = MainHost;
+		return windowHost != null && windowHost.Windows.Contains(model);
+	}
+
+	internal static void RemoveFromMain(object model)
+	{
+		WindowHost windowHost = MainHost;
+		if (windowHost != null)
+		{
+			windowHost.Windows.Remove(model);
+		}
+	}
+
+	// Pop-Out's Move only takes a view model that is already in its MainHost.
+	// The model is added there and moved out in the same frame, so no copy is
+	// drawn in the game window. Pop-Out records the choice by type name.
+	internal static bool PopOut(object model)
+	{
+		object screen = Screen;
+		WindowHost main = MainHost;
+		if (screen == null || main == null || model == null || !OpenStandalone())
+		{
+			return false;
+		}
+		if (!main.Windows.Contains(model))
+		{
+			main.Windows.Add(model);
+		}
+		move.Invoke(screen, new object[3] { model, true, true });
+		if (Contains(model))
+		{
+			return true;
+		}
+		main.Windows.Remove(model);
+		return false;
 	}
 
 	internal static void Decorate(Window window)

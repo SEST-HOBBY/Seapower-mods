@@ -48,9 +48,10 @@ The current R16 plugins also share this folder:
                            with the 3D view - to the unit camera on another
                            monitor when that view is detached, or into the
                            3D picture-in-picture over the full-screen map.
-                           Popping Contacts or Group Manager out to a
-                           second screen needs receipt-matched Pop-Out Windows and a
-                           second monitor. It writes timing lines to
+                           Popping Contacts, Group Manager or the
+                           Coordinated Strike F8 panel out into a desktop
+                           window of its own needs receipt-matched Pop-Out
+                           Windows 2.0.1. It writes timing lines to
                            Player.log every 30 seconds. It works only
                            beside the exact runtime and external reference
                            files verified by the Companion Kit for Sea Power

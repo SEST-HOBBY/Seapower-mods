@@ -13,7 +13,7 @@ namespace Sest.UiFixes
             new[] { "SEST.RuntimeFixes", BuildPins.RuntimeSha256 },
             // The R.A.T.S. host update now lives in Rigging. Pop-Out keeps its own late update.
             new[] { "SeaPowerRigging", "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b" },
-            new[] { "SeaPowerPopOut", ContactsSurfaceFix.PopOut14Hash },
+            new[] { "SeaPowerPopOut", ContactsSurfaceFix.PopOut20Hash },
             new[] { "SeaPowerSquadPanel", "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4" },
             new[] { "SeaPowerTopo", "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c" },
             new[] { "UiWorkerProbe", "b87d7a1b2b97b2f717be8303ebf4c9fca29d730715bb6283ecbe4a2df594b7b7" },
