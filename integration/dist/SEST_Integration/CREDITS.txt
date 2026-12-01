@@ -17,7 +17,7 @@ RAAF F-35A Lighting II by Greene (workshop 3514484654):
       assets/textures/f-35/raaf_f-35a.png
 
 SEST's own code is in plugins/ and in the beta-support/ feature
-archive. On Sea Power 0.9.3 Build 261123 the bundled features adapt
+archive. On Sea Power 0.9.3 Build 261130 the bundled features adapt
 Dynamic Campaign Mod by Bungalow (workshop 3813157776), a required
 item, for that build's map change: the loader checks its DLL by
 SHA-256, writes an adapted copy to a private cache on the player's
@@ -100,14 +100,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-551 of the unit files here are another author's file with
+557 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 551 below
+every file of its kind in the collection, and the 557 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -412,6 +412,7 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/plan_48n6e1.ini
       100%  ammunition/plan_cj-10.ini
       100%  ammunition/plan_hhq-9b.ini
+      100%  ammunition/plan_hhq-9b_early.ini
       100%  ammunition/plan_hhq-9c.ini
       100%  ammunition/plan_yj-12a.ini
       100%  ammunition/plan_yj-17.ini
@@ -421,6 +422,10 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/plan_yj-19.ini
       100%  ammunition/plan_yj-20.ini
       100%  ammunition/plan_yj-62.ini
+      100%  vessels/plan_956e_2000.ini
+      100%  vessels/plan_956e_2019.ini
+      100%  vessels/plan_956em_2005.ini
+      100%  vessels/plan_956em_2026.ini
       100%  vessels/plan_type_051b_1997.ini
       100%  vessels/plan_type_051b_2017.ini
       100%  vessels/plan_type_051c.ini
@@ -439,6 +444,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/plan_type_053h3_p2.ini
       100%  vessels/plan_type_054_p1.ini
       100%  vessels/plan_type_054_p2.ini
+      100%  vessels/plan_type_054a_p1 - 副本.ini
       100%  vessels/plan_type_054a_p1.ini
       100%  vessels/plan_type_054a_p2.ini
       100%  vessels/plan_type_054a_p3.ini
@@ -454,8 +460,7 @@ listed whatever the percentage: they are still that author's.
 
   Modern US Navy  (workshop 3390330875)
       100%  vessels/usn_cg_bunker_hill_vls_2004.ini
-      100%  vessels/usn_cvn_gerald_r_ford.ini
-      100%  vessels/usn_cvn_gerald_r_ford_easr.ini
+      100%  vessels/usn_cvn_ford_easr.ini
       100%  vessels/usn_cvn_nimitz_2025.ini
       100%  vessels/usn_dd_spruance_mk71.ini
       100%  vessels/usn_ddg_arleigh_concept.ini
@@ -611,6 +616,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_cgn_alaska_vls.ini
       100%  vessels/usn_cgn_california_alt.ini
       100%  vessels/usn_cgn_virginia_vls_refit.ini
+      100%  vessels/usn_cvn_gerald_r_ford.ini
       100%  vessels/usn_cvn_nimitz_alt.ini
       100%  vessels/usn_cvn_united_states.ini
       100%  vessels/usn_cvn_united_states_early.ini

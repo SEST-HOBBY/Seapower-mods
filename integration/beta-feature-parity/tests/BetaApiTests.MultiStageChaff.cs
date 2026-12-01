@@ -9,7 +9,7 @@ using UnityEngine;
 
 static partial class BetaApiTests
 {
-    // Multi-Stage Missiles 1.7.18 (33a8841b) on 0.9.3-261123: the chaff
+    // Multi-Stage Missiles 1.7.18 (33a8841b) on 0.9.3-261130: the chaff
     // submunition drops its store to the retired _ammoInUse field, passes the
     // native cartridges default, and the author's payload validator asks for
     // the 261123 signature. The author's full startup validator chain runs.

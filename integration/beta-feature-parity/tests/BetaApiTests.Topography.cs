@@ -36,9 +36,12 @@ static partial class BetaApiTests
             Check(ordered[0].Shared && ordered.Count(i => i.Shared) == 1 &&
                 ordered.Skip(1).Select(i => i.Path).SequenceEqual(sequence.Where(f => f == source || f == pop)), "One Rigging copy loads first with either client or both");
         }
-        Check(File.ReadAllBytes(libA).SequenceEqual(File.ReadAllBytes(libB)) &&
+        // Pop-Out 2.0.1 bundles Rigging 1.0.1 rebuilt with a shorter informational
+        // version (bfb6e90c); its IL is that of the Workshop item's 478fcaa8.
+        var reviewed = typeof(AnchorChainLoader).GetMethod("IsReviewedRigging", TopoAll);
+        Check((bool)reviewed.Invoke(null, new object[]{libA}) && (bool)reviewed.Invoke(null, new object[]{libB}) &&
             BetaAssemblyPolicy.Prepare(libA, context.Native, context.Cache, messages.Add) == libA,
-            "The two Rigging files are identical and use the original author image");
+            "Both Rigging copies are the reviewed 1.0.1 image and use the original author image");
         var rigging = Assembly.LoadFrom(libA);
         Check(Path.GetFullPath(rigging.Location) == Path.GetFullPath(libA), "Shared image was loaded from the selected Workshop copy");
         using (var before = ModuleDefinition.ReadModule(source, new ReaderParameters { AssemblyResolver = context.Resolver }))

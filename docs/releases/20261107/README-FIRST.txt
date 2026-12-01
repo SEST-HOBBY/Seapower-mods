@@ -1,11 +1,11 @@
 MODERN NAVAL OPERATIONS - OWNER'S PC WALKTHROUGH
-R16 - 30 November 2026 - Workshop data from the 30 Nov 12:25 capture
-Game target: Sea Power 0.9.3 Build 261123 public beta. Dynamic Campaign Mod 1.0.4.
+R16 - 2 December 2026 - Workshop data from the 2 Dec 01:36 capture
+Game target: Sea Power 0.9.3 Build 261130 public beta. Dynamic Campaign Mod 1.0.4.
 Do not run Upload-PC.cmd. This is a PC test build, not a posting.
 
 WHAT IS NEW IN R16
-- Built for game Build 261123 (R15 switched its code off on this build).
-- Dynamic Campaign Mod 1.0.4 runs on 261123 through a SEST bridge: the campaign
+- Built for game Build 261130 (R15 switched its code off on 261123 and later).
+- Dynamic Campaign Mod 1.0.4 runs on 261130 through a SEST bridge: the campaign
   map, side colours and drawings work; old or uncertain contacts are no longer
   drawn faded; east-west ring and ruler figures shrink with latitude, as on the
   game's own campaign map.
@@ -27,7 +27,7 @@ WHAT IS NEW IN R16
 1. PREPARE YOUR PC
 a. Close Sea Power. Let Steam finish all downloads.
 b. Extract the R16 toolkit ZIP into a fresh folder in Downloads.
-c. Double-click Prepare-PC.cmd in that folder. Look for "VERIFIED: all 4882 canonical upload files match the release manifest."
+c. Double-click Prepare-PC.cmd in that folder. Look for "VERIFIED: all 4888 canonical upload files match the release manifest."
    If it asks for a menu probe: start Sea Power, wait ten seconds at the main menu, quit, run Prepare-PC.cmd again.
    If it stops on an author update or a DLL change, keep the message and send it; do not work around it.
 d. With the game closed, run "SETUP - double-click me.cmd" in the subscribed item:
@@ -39,7 +39,7 @@ e. Keep every Required Item subscribed, including R.A.T.S. Keel (3835527459), bo
 
 2. START CHECK
 Start Sea Power to the main menu, then quit. The BepInEx log should show
-"Sea Power 0.9.3-261123 verified (ea653e49)" and "ADAPTED DynamicCampaignMod ... side-colour=8, terrain-background=1".
+"Sea Power 0.9.3-261130 verified (d3efd98f)" and "ADAPTED DynamicCampaignMod ... side-colour=8, terrain-background=1".
 Step 6 collects the logs.
 
 3. CAMPAIGN AND BATTLE FLOW (any campaign battle)

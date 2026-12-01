@@ -32,8 +32,8 @@ def load_builder():
 
 
 B = load_builder()
-R16 = {'revision': 'R16-20261125-sea-power-093-261123-ea653e49',
-       'target_game_sha256': 'ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a'}
+R16 = {'revision': 'R16-20261125-sea-power-093-261130-d3efd98f',
+       'target_game_sha256': 'd3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928'}
 R13 = {'revision': 'R13-20261110-mission-awards-499675cd',
        'target_game_sha256': '499675cda59912054924ae42297bce7a82b12ca00957dabd684105a24aa353a9'}
 
@@ -48,7 +48,7 @@ class Builder(unittest.TestCase):
         self.assertEqual(B.TARGET_GAME_SHA256, R16['target_game_sha256'])
 
     def test_bundle_name_drops_the_game_hash(self):
-        self.assertEqual(B.bundle_name(R16), 'SEST-Workshop-R16-20261125-sea-power-093-261123.bundle')
+        self.assertEqual(B.bundle_name(R16), 'SEST-Workshop-R16-20261125-sea-power-093-261130.bundle')
         self.assertEqual(B.bundle_name(R13), 'SEST-Workshop-R13-20261110-mission-awards.bundle')
 
     def test_a_data_refresh_can_reuse_the_managed_package(self):
@@ -62,7 +62,7 @@ class Builder(unittest.TestCase):
 
     def test_other_packages_are_refused_by_name(self):
         cases = [(R13, 'R13-20261110-mission-awards-499675cd'),
-                 ({**R16, 'revision': 'R160-x-ea653e49'}, 'R160-x'),
+                 ({**R16, 'revision': 'R160-x-d3efd98f'}, 'R160-x'),
                  ({**R16, 'target_game_sha256': R13['target_game_sha256']}, '0.9.3 public beta'),
                  ({}, 'unnamed')]
         for support, said in cases:

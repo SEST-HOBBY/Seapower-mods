@@ -11,8 +11,8 @@ from pathlib import Path
 SPEC = importlib.util.spec_from_file_location('release_consistency', Path(__file__).resolve().parents[1] / 'check_release_consistency.py')
 C = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(C)
-REV = 'R16-20261125-sea-power-093-261123-ea653e49'
-GAME = 'ea653e49' + '0' * 56
+REV = 'R16-20261125-sea-power-093-261130-d3efd98f'
+GAME = 'd3efd98f' + '0' * 56
 DCM = 'b816459d' + '0' * 56
 CAPTURE = 'SEST-Workshop-Capture-20261129-144328.zip'  # synthetic seconds
 OLD_CAPTURE = 'SEST-Workshop-Capture-20261124-235336.zip'
@@ -80,7 +80,7 @@ class Fixture:
     def save_summary(self): self.record(self.release/'validation.json',self.summary)
     def guide(self, count=None):
         if count is None: count = self.upload['file_count']
-        self.write(self.release/'README-FIRST.txt', f'MNO\nR16 - 29 November 2026 - Workshop data from the 29 Nov 14:43 capture\nGame target: Sea Power 0.9.3 Build 261123 public beta. Dynamic Campaign Mod 1.0.4.\nWHAT IS NEW\nVERIFIED: all {count} canonical upload files match the release manifest.\n'.encode())
+        self.write(self.release/'README-FIRST.txt', f'MNO\nR16 - 29 November 2026 - Workshop data from the 29 Nov 14:43 capture\nGame target: Sea Power 0.9.3 Build 261130 public beta. Dynamic Campaign Mod 1.0.4.\nWHAT IS NEW\nVERIFIED: all {count} canonical upload files match the release manifest.\n'.encode())
 
     def state(self): return {p.relative_to(self.root).as_posix():C.file_digest(p) for p in self.root.rglob('*') if p.is_file()}
 

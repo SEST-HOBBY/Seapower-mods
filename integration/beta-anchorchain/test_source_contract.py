@@ -73,12 +73,12 @@ class BetaSourceContract(unittest.TestCase):
 
     def test_bootstrap_does_not_auto_activate(self):
         self.assertIn('"enable.flag"', self.boot)
-        self.assertIn('"enable-093-261123-ea653e49"', self.boot)
+        self.assertIn('"enable-093-261130-d3efd98f"', self.boot)
         self.assertIn("if (enabled)", self.boot)
         self.assertIn('Logger.LogInfo("BETA SAFE BOOTSTRAP READY; enable="', self.boot)
 
     def test_beta_hash_gate_and_safe_fork_only(self):
-        self.assertIn("ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a", self.boot)
+        self.assertIn("d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928", self.boot)
         self.assertIn('Path.Combine(_payloadDirectory, "AnchorChain.dll")', self.boot)
         self.assertIn('GetField("_startOnce"', self.boot)
         self.assertIn("Sha256(payload), expected", self.boot)
@@ -189,7 +189,7 @@ class BetaSourceContract(unittest.TestCase):
         self.assertEqual(len(callers), 2)
         self.assertTrue(all("cacheRoot" in c or c == "directory" for c in callers), callers)
         prepare_body = method_body(sources["AssemblyPolicy.cs"], "public static string Prepare(")
-        self.assertIn('string directory = Path.Combine(cacheRoot, "beta-api-r16-261123", hash);', prepare_body)
+        self.assertIn('string directory = Path.Combine(cacheRoot, "beta-api-r16-261130", hash);', prepare_body)
         # Keel's images are refused before any write is reached.
         for keel_gate in ("HoldRejectedStartup(hash, source, log)", "ForeignLoaderAssemblies.Contains(module.Assembly.Name.Name)"):
             self.assertLess(prepare_body.index(keel_gate), prepare_body.index("PrepareCompanions(source"))

@@ -67,13 +67,13 @@ internal static class LocalWeatherView
     private static bool bound, installed, stopped;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
-    // Sea Power 0.9.3 Build 261123 (Seapower-Scripts ea653e49).
+    // Sea Power 0.9.3 Build 261130 (Seapower-Scripts d3efd98f).
     private static Type envType, cloudsType, skyType, renderType, sceneType, objectType, geoType, windType;
     private static MethodInfo envExists, envInstance, cloudsExists, cloudsInstance, skyExists, skyInstance, renderExists, renderInstance, sceneExists, sceneInstance;
     private static MethodInfo setSeaState, setSeaStateField, getSeaState, getRaining, setRaining, getLightning, setLightning, getSnowing, setSnowing, getFog, setFog, getClouds;
     private static MethodInfo getWind, setWind, forceUpdate, loadingDone, attached, selected, renderUnity, unitGeo, unitName, toLongLat, gameUpdate, writeMission, tryAction;
     private static FieldInfo centerTile, geoLat, geoLon;
-    // Aircraft views and the cloud channel (Build 261123).
+    // Aircraft views and the cloud channel (Build 261130).
     private static MethodInfo isAir, heightM, cloudParams, changeClouds, setCloudsPlain;
     private static FieldInfo cloudEnd;
     // Trigger's Set Weather actions: (bool set, value) tuples, and each tuple's Item1.

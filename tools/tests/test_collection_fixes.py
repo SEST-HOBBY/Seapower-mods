@@ -491,7 +491,7 @@ class StaleE7ASensors(unittest.TestCase):
     of the game's sensors at old values and shadowed Red Storm Arsenal's own
     SPG-60/62 and MGK-355/400. The owner chose on 30 Nov 2026 to take them
     back (STALE_SENSOR_COPY): the built file carries what would win without
-    the copy, the game's 0.9.3 Build 261123 text (data/game-reference) where
+    the copy, the game's 0.9.3 Build 261130 text (data/game-reference) where
     no other mod defines the section."""
 
     @classmethod
@@ -502,9 +502,9 @@ class StaleE7ASensors(unittest.TestCase):
         cls.rsa = read(ROOT / "mods-source/3413868677/systems/sensors.ini")
         cls.built = read(FIXES / "systems" / "sensors.ini")
 
-    def test_reference_is_the_261123_game_file(self):
+    def test_reference_is_the_261130_game_file(self):
         log = read(self.build.GAME_REFERENCE / "changelog.txt")
-        self.assertIn("0.9.3 Build 261123", log.split("\n\n")[0] + log[:400])
+        self.assertIn("0.9.3 Build 261130", log.split("\n\n")[0] + log[:400])
         self.assertGreater(len(headers(self.game)), 570)
 
     def test_game_sections_restored_at_the_game_text(self):

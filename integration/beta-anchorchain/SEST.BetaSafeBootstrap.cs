@@ -18,7 +18,7 @@ namespace SEST.BetaAnchor
     public sealed class Bootstrap : BaseUnityPlugin
     {
         private const string TargetGameSha256 =
-            "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
+            "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928";
         private const string TargetPreloaderSha256 =
             "1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984";
         private const int MaxTicks = 120; // sixty seconds
@@ -48,7 +48,7 @@ namespace SEST.BetaAnchor
                     return;
                 }
                 _payloadDirectory = Path.Combine(gameRoot, "BepInEx", "config", "SEST-BetaAnchorChain");
-                Logger.LogInfo("Sea Power 0.9.3-261123 verified (ea653e49). Startup probe only until explicit enable.flag is present.");
+                Logger.LogInfo("Sea Power 0.9.3-261130 verified (d3efd98f). Startup probe only until explicit enable.flag is present.");
                 StartCoroutine(ProbeDirectories());
             }
             catch (Exception ex)
@@ -86,7 +86,7 @@ namespace SEST.BetaAnchor
                     {
                         string flag = Path.Combine(_payloadDirectory, "enable.flag");
                         enabled = File.Exists(flag)
-                            && String.Equals(File.ReadAllText(flag).Trim(), "enable-093-261123-ea653e49",
+                            && String.Equals(File.ReadAllText(flag).Trim(), "enable-093-261130-d3efd98f",
                                 StringComparison.Ordinal);
                     }
                     catch (Exception ex)

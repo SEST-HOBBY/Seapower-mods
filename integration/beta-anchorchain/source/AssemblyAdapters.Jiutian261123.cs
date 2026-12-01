@@ -1,7 +1,7 @@
 // Jiutian Reference Units 1.4.7 (230f38f6, Chinese UAV collection 3836566168),
 // a companion that UAVWorkshopEntry loads by itself. JiutianFH901Flight.Register
 // looks up AmmunitionParameters.EffectiveMaxLaunchRange by reflection with the
-// parameter list (ObjectBase). Build 261123 adds an optional run depth (float,
+// parameter list (ObjectBase). Build 261130 adds an optional run depth (float,
 // default -1), so that lookup finds nothing, Harmony.Patch(null) throws, and
 // Register, which has no try/catch, stops Awake before the FH-901 range,
 // mission, launch, altitude, camera, propeller and ASW-door modules register.

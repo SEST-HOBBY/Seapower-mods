@@ -1,6 +1,6 @@
 {
   "_comment": "The captures the current R16 build is made from. Update at every capture take-in, then run python3 tools/update_release_records.py. Older captures stay in the dated history blocks of validation.json.",
-  "workshop_capture": "SEST-Workshop-Capture-20261130-122550.zip",
-  "reference_capture": "SEST-Beta-References-20261130-122841-056241.zip",
+  "workshop_capture": "SEST-Workshop-Capture-20261202-013651.zip",
+  "reference_capture": "SEST-Beta-References-20261202-014146-5a05ad.zip",
   "capture_timezone": "Brisbane"
 }

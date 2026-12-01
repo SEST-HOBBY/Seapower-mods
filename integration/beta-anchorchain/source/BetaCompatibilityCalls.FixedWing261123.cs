@@ -1,6 +1,6 @@
 // Fixed-wing bridges for the J-36 systems (AssemblyAdapters.J36Systems.cs)
 // and Osprey Mechanics (AssemblyAdapters.OspreyMechanics.cs) images on
-// 0.9.3-261123. The private-field accessors live in their own nested class
+// 0.9.3-261130. The private-field accessors live in their own nested class
 // so that a failed lookup can fail only these bridges, never the type
 // initializer every other bridge shares.
 using HarmonyLib;

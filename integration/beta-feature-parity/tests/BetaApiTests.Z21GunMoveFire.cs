@@ -11,7 +11,7 @@ using UnityEngine;
 
 static partial class BetaApiTests
 {
-    // Z-21 Gun and EOTS Synchronization (6de88b8b) on 0.9.3-261123: the gun's
+    // Z-21 Gun and EOTS Synchronization (6de88b8b) on 0.9.3-261130: the gun's
     // container object is found through WeaponSystem._vwp again, so the EOTS
     // follows the gun while the helicopter aligns to fire.
     static void R6_Z21GunMoveFire(R6Context context)

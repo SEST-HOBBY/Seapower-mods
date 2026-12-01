@@ -2309,8 +2309,11 @@ class RosterAndSeahawk(unittest.TestCase):
         # the Ford, whose Red Storm hull read a Default fit and hung Red
         # Storm's RAM; Modern US Navy's Ford, which outranks it since,
         # declares no fit, and its RAM is U.S. Navy 2027's usn_rim-116c.
+        # From the 2 Dec 2026 capture Modern US Navy names its Ford
+        # usn_cvn_ford, so Red Storm's hull is the one read again: a Default
+        # fit hanging Red Storm's own RAM.
         for uid, fit, rid in (("usn_ddg_arleigh_burke_flight2a_2003", "Default", "usn_mk54_ship"),
-                              ("usn_cvn_gerald_r_ford", None, "usn_rim-116c")):
+                              ("usn_cvn_gerald_r_ford", "Default", "usn_rim_116c")):
             with self.subTest(hull=uid):
                 kind, path = bp.unit_file(uid)
                 self.assertEqual(bp.pick_loadout(uid, path, None)[0], fit)

@@ -20,7 +20,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				using SHA256 sHA = SHA256.Create();
 				text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
 			}
-			if (text != "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a")
+			if (text != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
 			{
 				Api.Log("inactive: uninspected native assembly " + text);
 				return;

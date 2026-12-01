@@ -18,6 +18,34 @@ static class HookTests
         using (var stream = File.OpenRead(path)) using (var sha = System.Security.Cryptography.SHA256.Create())
             return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
     }
+    const string PopOut141 = "c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
+    // Pop-Out Windows 2.0 (1 Dec 2026) replaced the pop-out monitor screen with
+    // desktop windows of their own: PopOutScreen has no hint, screenDisplay,
+    // monitor or ScreenCutOut.Collect any more. SEST's strike surface, Contacts
+    // surface and Formation UI mode bind those 1.4.1 members, so on any other
+    // image each one must switch itself off and leave Pop-Out to its author.
+    static void PopOutDeclines(Assembly runtime, Assembly ui, Assembly pop)
+    {
+        string actual = Sha(pop.Location);
+        var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
+        Check(screen.GetField("hint", All) == null && screen.GetField("screenDisplay", All) == null,
+            "The captured Pop-Out (" + actual.Substring(0, 8) + ") has no 1.4.1 monitor screen");
+        var surface = ui.GetType("Sest.UiFixes.ContactsSurfaceFix", true);
+        var accepted = (string[])surface.GetField("PopOutHashes", All).GetValue(null);
+        Check(accepted.Length == 1 && accepted[0] == PopOut141, "UI still accepts only Pop-Out Windows 1.4.1");
+        bool refused = false;
+        try { surface.GetMethod("RequirePopOut", All).Invoke(null, new object[] { pop }); }
+        catch (TargetInvocationException e) when (e.InnerException is InvalidOperationException) { refused = true; }
+        Check(refused, "Contacts surface, Formation UI and compass gates refuse the captured Pop-Out, so each installs nothing");
+        var known = (string[][])ui.GetType("Sest.UiFixes.DiagnosticModules", true).GetField("Known", All).GetValue(null);
+        Check(known.Single(k => k[0] == "SeaPowerPopOut").Skip(1).SequenceEqual(accepted), "Timing observations name the same Pop-Out image");
+        var bridge = runtime.GetType("Sest.RuntimeFixes.PopOutBridge", true);
+        var rejected = bridge.GetField("popRejected", All);
+        rejected.SetValue(null, false);
+        Check(!(bool)bridge.GetMethod("BindScreen", All).Invoke(null, new object[] { pop }) && (bool)rejected.GetValue(null) &&
+            bridge.GetField("screenType", All).GetValue(null) == null, "Runtime strike surface stays unbound on the captured Pop-Out");
+        rejected.SetValue(null, false);
+    }
     // R15's UI accepts only the captured Pop-Out Windows 1.4.1. Its pop-out
     // control is the "popout" entry of a shared title menu; the stock Formation
     // Manager must recognise that entry. 1.3.0's TitleMenu.Set also skips other
@@ -25,7 +53,6 @@ static class HookTests
     static void PopOutTitleMenu(Assembly runtime, Assembly ui, Assembly pop)
     {
         const string PopOut123 = "6f3668aaebe366f4fecc3de5af6a1479f1765d50f176b2bd68b3434191ce3ce5";
-        const string PopOut141 = "c241a0d647cba1d71414fc20ac7b9a34f662e01a4533097db0a8841b8e7875f9";
         string actual = Sha(pop.Location);
         var surface = ui.GetType("Sest.UiFixes.ContactsSurfaceFix", true);
         var accepted = (string[])surface.GetField("PopOutHashes", All).GetValue(null);
@@ -136,6 +163,7 @@ static class HookTests
         Check(patched.Count(i => (i.operand as MethodInfo)?.Name == "Surface") == 1, "Actual Contacts move uses the scaled pop-out surface once");
         Check(patched.Count(i => (i.operand as MethodInfo)?.Name == "UiParent") == 2, "Actual Contacts move retains two corrected parent lookups");
         var pop = Assembly.LoadFrom(Path.Combine(workshop, "3826396311/SeaPowerPopOut.dll"));
+        if (Sha(pop.Location) != PopOut141) { PopOutDeclines(runtime, ui, pop); goto done; }
         var screen = pop.GetType("SeaPowerPopOut.PopOutScreen", true);
         Check(screen.GetField("root", All).FieldType.FullName == "SeapowerUI.ScalableUserControl", "Updated Pop-Out root remains ScalableUserControl");
         foreach (string method in new[] { "HostOpening", "Decorate", "Move", "Place", "Open", "Remember", "UpdateScreen" })
@@ -149,6 +177,7 @@ static class HookTests
         Check(screen.GetProperty("Instance", All) != null && screen.GetProperty("DisplayAvailable", All) != null, "Updated Pop-Out singleton/display accessors");
         PopOutTitleMenu(runtime, ui, pop);
         StrikeSurface(runtime, pop);
+        done:
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }

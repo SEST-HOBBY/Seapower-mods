@@ -347,22 +347,22 @@
         "Category": "ASM"
       },
       "plan_yu-10": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "3265957",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "plan_yu-6": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2636490",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "plan_yu-6a": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2943147",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "plan_yu-9": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2752339",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
@@ -2350,12 +2350,12 @@
         "Category": "Fuel tank"
       },
       "pla_gun_pod_qjk-99_left": {
-        "WeaponCosts": "200000",
+        "WeaponCosts": "144354",
         "CurrentYearCost": "200000",
         "Category": "Pod"
       },
       "pla_gun_pod_qjk-99_right": {
-        "WeaponCosts": "200000",
+        "WeaponCosts": "144354",
         "CurrentYearCost": "200000",
         "Category": "Pod"
       },
@@ -2755,9 +2755,24 @@
         "Category": "Decoy"
       },
       "plan_726_chaff": {
-        "WeaponCosts": "1500",
+        "WeaponCosts": "875",
         "CurrentYearCost": "1500",
         "Category": "Decoy"
+      },
+      "plan_9m311k": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "plan_cal_100mm_hevt": {
+        "WeaponCosts": "2092",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "plan_cal_130mm_hevt": {
+        "WeaponCosts": "2991",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
       },
       "plan_et-38": {
         "WeaponCosts": "1500000",
@@ -2784,33 +2799,38 @@
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
+      "plan_hhq-9b_early": {
+        "WeaponCosts": "1687051",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
       "plan_hq-61b": {
         "WeaponCosts": "904904",
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
       "plan_ksb-2_dc": {
-        "WeaponCosts": "15000",
+        "WeaponCosts": "6794",
         "CurrentYearCost": "15000",
         "Category": "ASW"
       },
       "plan_ksb-2_dc2": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "772428",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "plan_ly-80n": {
-        "WeaponCosts": "2500000",
+        "WeaponCosts": "1687051",
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
       "plan_mss-01": {
-        "WeaponCosts": "60000",
+        "WeaponCosts": "41167",
         "CurrentYearCost": "60000",
         "Category": "Decoy"
       },
       "plan_mss-02": {
-        "WeaponCosts": "60000",
+        "WeaponCosts": "42524",
         "CurrentYearCost": "60000",
         "Category": "Decoy"
       },
@@ -2820,12 +2840,12 @@
         "Category": "AAM"
       },
       "plan_rbu2000": {
-        "WeaponCosts": "20000",
+        "WeaponCosts": "9058",
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
       "plan_rgb-81": {
-        "WeaponCosts": "20000",
+        "WeaponCosts": "7817",
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
@@ -2835,17 +2855,17 @@
         "Category": "Sonobuoy"
       },
       "plan_skf-12": {
-        "WeaponCosts": "1800",
+        "WeaponCosts": "815",
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
       },
       "plan_skf-14": {
-        "WeaponCosts": "1800",
+        "WeaponCosts": "927",
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
       },
       "plan_skf-15": {
-        "WeaponCosts": "5000",
+        "WeaponCosts": "2781",
         "CurrentYearCost": "5000",
         "Category": "Sonobuoy"
       },
@@ -2874,23 +2894,28 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "plan_yj-8a": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "plan_yu-1": {
         "WeaponCosts": "516268",
         "CurrentYearCost": "4000000",
         "Category": "Torpedo"
       },
       "plan_yu-12_air": {
-        "WeaponCosts": "3000000",
+        "WeaponCosts": "2165311",
         "CurrentYearCost": "3000000",
         "Category": "Torpedo"
       },
       "plan_yu-12_ship": {
-        "WeaponCosts": "3000000",
+        "WeaponCosts": "2165311",
         "CurrentYearCost": "3000000",
         "Category": "Torpedo"
       },
       "plan_yu-12a": {
-        "WeaponCosts": "1000000",
+        "WeaponCosts": "773923",
         "CurrentYearCost": "1000000",
         "Category": "ASW"
       },
@@ -2915,22 +2940,22 @@
         "Category": "Torpedo"
       },
       "plan_yu-7_air": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "735197",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "plan_yu-7_ship": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "735197",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "plan_yu-7c_air": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "875374",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "plan_yu-7c_ship": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "875374",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
@@ -6354,6 +6379,11 @@
         "CurrentYearCost": "221000000",
         "Category": "FFG"
       },
+      "plan_type_054a_p1 - \u526f\u672c": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "492000000",
+        "Category": "FFG"
+      },
       "plan_type_054b_p1": {
         "VesselCosts": "604000000",
         "CurrentYearCost": "664000000",
@@ -6893,6 +6923,26 @@
         "CurrentYearCost": "50000000",
         "Category": "PTG"
       },
+      "plan_956e_2000": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "plan_956e_2019": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "plan_956em_2005": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "plan_956em_2026": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
       "plan_aor_type901": {
         "VesselCosts": "600000000",
         "CurrentYearCost": "600000000",
@@ -7106,7 +7156,7 @@
         "CurrentYearCost": "3269000000",
         "Category": "DDG"
       },
-      "usn_cvn_gerald_r_ford_easr": {
+      "usn_cvn_ford_easr": {
         "VesselCosts": "11000000000",
         "CurrentYearCost": "11000000000",
         "Category": "CVN"
@@ -43797,6 +43847,174 @@
     },
     {
       "kind": "vessel",
+      "target": "plan_956e_2000",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "plan_956e_2019",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "plan_956em_2005",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "plan_956em_2026",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "plan_aor_type901",
       "origin": "completion",
       "source": null,
@@ -44117,6 +44335,18 @@
       "fields": {
         "VesselCosts": "110000000",
         "CurrentYearCost": "221000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "plan_type_054a_p1 - \u526f\u672c",
+      "source": "plan_type_054a_p1",
+      "origin": "normalized",
+      "basis": "Same catalog reference after path/punctuation normalization",
+      "fields": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "492000000",
         "Category": "FFG"
       }
     },
@@ -46723,7 +46953,7 @@
     },
     {
       "kind": "vessel",
-      "target": "usn_cvn_gerald_r_ford_easr",
+      "target": "usn_cvn_ford_easr",
       "origin": "completion",
       "source": null,
       "basis": "fitted large carrier replacement proxy, excluding air wing and ammunition",
@@ -62350,20 +62580,20 @@
       "source": null,
       "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
       "fields": {
-        "WeaponCosts": "200000",
+        "WeaponCosts": "144354",
         "CurrentYearCost": "200000",
         "Category": "Pod"
       },
       "completion": {
         "model": "gun_pod",
-        "historical": "200000",
+        "historical": "144354",
         "current": "200000",
         "category": "Pod",
         "source": null,
         "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2016,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "100000",
         "current_high": "400000",
@@ -62392,20 +62622,20 @@
       "source": null,
       "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
       "fields": {
-        "WeaponCosts": "200000",
+        "WeaponCosts": "144354",
         "CurrentYearCost": "200000",
         "Category": "Pod"
       },
       "completion": {
         "model": "gun_pod",
-        "historical": "200000",
+        "historical": "144354",
         "current": "200000",
         "category": "Pod",
         "source": null,
         "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2016,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "100000",
         "current_high": "400000",
@@ -66271,23 +66501,149 @@
       "source": null,
       "basis": "shipborne passive chaff/IR cartridge proxy",
       "fields": {
-        "WeaponCosts": "1500",
+        "WeaponCosts": "875",
         "CurrentYearCost": "1500",
         "Category": "Decoy"
       },
       "completion": {
         "model": "ship_chaff",
-        "historical": "1500",
+        "historical": "875",
         "current": "1500",
         "category": "Decoy",
         "source": null,
         "basis": "shipborne passive chaff/IR cartridge proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2005,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750",
         "current_high": "3000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "plan_9m311k",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "2500000",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "plan_cal_100mm_hevt",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "2092",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "2092",
+        "current": "3000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2014,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1500",
+        "current_high": "6000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "plan_cal_130mm_hevt",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "2991",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "2991",
+        "current": "4000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2018,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "2000",
+        "current_high": "8000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -66530,6 +66886,48 @@
     },
     {
       "kind": "weapon",
+      "target": "plan_hhq-9b_early",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1687051",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "1687051",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2012,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "plan_hq-61b",
       "origin": "completion",
       "source": null,
@@ -66589,20 +66987,20 @@
       "source": null,
       "basis": "aerial depth-charge replacement proxy",
       "fields": {
-        "WeaponCosts": "15000",
+        "WeaponCosts": "6794",
         "CurrentYearCost": "15000",
         "Category": "ASW"
       },
       "completion": {
         "model": "depth_charge",
-        "historical": "15000",
+        "historical": "6794",
         "current": "15000",
         "category": "ASW",
         "source": null,
         "basis": "aerial depth-charge replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1995,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "7500",
         "current_high": "30000",
@@ -66631,20 +67029,20 @@
       "source": null,
       "basis": "generic lightweight ASW torpedo replacement proxy",
       "fields": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "772428",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "1500000",
+        "historical": "772428",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "generic lightweight ASW torpedo replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2000,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750000",
         "current_high": "3000000",
@@ -66673,20 +67071,20 @@
       "source": null,
       "basis": "surface-to-air missile complete-round proxy",
       "fields": {
-        "WeaponCosts": "2500000",
+        "WeaponCosts": "1687051",
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
       "completion": {
         "model": "sam",
-        "historical": "2500000",
+        "historical": "1687051",
         "current": "2500000",
         "category": "SAM",
         "source": null,
         "basis": "surface-to-air missile complete-round proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2012,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1250000",
         "current_high": "5000000",
@@ -66715,20 +67113,20 @@
       "source": null,
       "basis": "self-propelled submarine simulator proxy",
       "fields": {
-        "WeaponCosts": "60000",
+        "WeaponCosts": "41167",
         "CurrentYearCost": "60000",
         "Category": "Decoy"
       },
       "completion": {
         "model": "mobile_decoy",
-        "historical": "60000",
+        "historical": "41167",
         "current": "60000",
         "category": "Decoy",
         "source": null,
         "basis": "self-propelled submarine simulator proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2013,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "30000",
         "current_high": "120000",
@@ -66757,20 +67155,20 @@
       "source": null,
       "basis": "self-propelled submarine simulator proxy",
       "fields": {
-        "WeaponCosts": "60000",
+        "WeaponCosts": "42524",
         "CurrentYearCost": "60000",
         "Category": "Decoy"
       },
       "completion": {
         "model": "mobile_decoy",
-        "historical": "60000",
+        "historical": "42524",
         "current": "60000",
         "category": "Decoy",
         "source": null,
         "basis": "self-propelled submarine simulator proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2015,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "30000",
         "current_high": "120000",
@@ -66853,20 +67251,20 @@
       "source": null,
       "basis": "ASW rocket/depth-charge complete-round proxy",
       "fields": {
-        "WeaponCosts": "20000",
+        "WeaponCosts": "9058",
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
       "completion": {
         "model": "asw_rocket",
-        "historical": "20000",
+        "historical": "9058",
         "current": "20000",
         "category": "ASW",
         "source": null,
         "basis": "ASW rocket/depth-charge complete-round proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1995,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "10000",
         "current_high": "40000",
@@ -66895,20 +67293,20 @@
       "source": null,
       "basis": "ASW rocket/depth-charge complete-round proxy",
       "fields": {
-        "WeaponCosts": "20000",
+        "WeaponCosts": "7817",
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
       "completion": {
         "model": "asw_rocket",
-        "historical": "20000",
+        "historical": "7817",
         "current": "20000",
         "category": "ASW",
         "source": null,
         "basis": "ASW rocket/depth-charge complete-round proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1990,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "10000",
         "current_high": "40000",
@@ -66979,20 +67377,20 @@
       "source": null,
       "basis": "passive sonobuoy allocation-derived family estimate",
       "fields": {
-        "WeaponCosts": "1800",
+        "WeaponCosts": "815",
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
       },
       "completion": {
         "model": "passive_buoy",
-        "historical": "1800",
+        "historical": "815",
         "current": "1800",
         "category": "Sonobuoy",
         "source": null,
         "basis": "passive sonobuoy allocation-derived family estimate",
         "source_id": "buoys",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1995,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "900",
         "current_high": "3600",
@@ -67021,20 +67419,20 @@
       "source": null,
       "basis": "passive sonobuoy allocation-derived family estimate",
       "fields": {
-        "WeaponCosts": "1800",
+        "WeaponCosts": "927",
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
       },
       "completion": {
         "model": "passive_buoy",
-        "historical": "1800",
+        "historical": "927",
         "current": "1800",
         "category": "Sonobuoy",
         "source": null,
         "basis": "passive sonobuoy allocation-derived family estimate",
         "source_id": "buoys",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2000,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "900",
         "current_high": "3600",
@@ -67063,20 +67461,20 @@
       "source": null,
       "basis": "active DICASS sonobuoy rough replacement model; not an observed variant price",
       "fields": {
-        "WeaponCosts": "5000",
+        "WeaponCosts": "2781",
         "CurrentYearCost": "5000",
         "Category": "Sonobuoy"
       },
       "completion": {
         "model": "active_buoy",
-        "historical": "5000",
+        "historical": "2781",
         "current": "5000",
         "category": "Sonobuoy",
         "source": null,
         "basis": "active DICASS sonobuoy rough replacement model; not an observed variant price",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2003,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "2500",
         "current_high": "10000",
@@ -67438,6 +67836,48 @@
     },
     {
       "kind": "weapon",
+      "target": "plan_yj-8a",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "695036",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1987,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "plan_yu-1",
       "origin": "completion",
       "source": null,
@@ -67485,20 +67925,20 @@
       "source": null,
       "basis": "Yu-10: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
       "fields": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "3265957",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "heavy_torpedo",
-        "historical": "4220000",
+        "historical": "3265957",
         "current": "4000000",
         "category": "Torpedo",
         "source": null,
         "basis": "Yu-10: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+        "historical_year": 2020,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
         "confidence": "CPI backcast of checked current price",
         "current_low": "2000000",
         "current_high": "8000000",
@@ -67531,20 +67971,20 @@
       "source": null,
       "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
       "fields": {
-        "WeaponCosts": "3000000",
+        "WeaponCosts": "2165311",
         "CurrentYearCost": "3000000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "modern_light_torpedo",
-        "historical": "3000000",
+        "historical": "2165311",
         "current": "3000000",
         "category": "Torpedo",
         "source": null,
         "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2016,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1500000",
         "current_high": "6000000",
@@ -67573,20 +68013,20 @@
       "source": null,
       "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
       "fields": {
-        "WeaponCosts": "3000000",
+        "WeaponCosts": "2165311",
         "CurrentYearCost": "3000000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "modern_light_torpedo",
-        "historical": "3000000",
+        "historical": "2165311",
         "current": "3000000",
         "category": "Torpedo",
         "source": null,
         "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2016,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1500000",
         "current_high": "6000000",
@@ -67615,20 +68055,20 @@
       "source": null,
       "basis": "small hard-kill anti-torpedo interceptor proxy",
       "fields": {
-        "WeaponCosts": "1000000",
+        "WeaponCosts": "773923",
         "CurrentYearCost": "1000000",
         "Category": "ASW"
       },
       "completion": {
         "model": "antitorpedo",
-        "historical": "1000000",
+        "historical": "773923",
         "current": "1000000",
         "category": "ASW",
         "source": null,
         "basis": "small hard-kill anti-torpedo interceptor proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2020,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "500000",
         "current_high": "2000000",
@@ -67825,20 +68265,20 @@
       "source": null,
       "basis": "Yu-6: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
       "fields": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2636490",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "4220000",
+        "historical": "2636490",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "Yu-6: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+        "historical_year": 2008,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
         "confidence": "CPI backcast of checked current price",
         "current_low": "750000",
         "current_high": "3000000",
@@ -67875,20 +68315,20 @@
       "source": null,
       "basis": "Yu-6A (Yu-6 variant): model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
       "fields": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2943147",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "4220000",
+        "historical": "2943147",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "Yu-6A (Yu-6 variant): model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+        "historical_year": 2014,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
         "confidence": "CPI backcast of checked current price",
         "current_low": "750000",
         "current_high": "3000000",
@@ -67921,20 +68361,20 @@
       "source": null,
       "basis": "generic lightweight ASW torpedo replacement proxy",
       "fields": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "735197",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "1500000",
+        "historical": "735197",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "generic lightweight ASW torpedo replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1998,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750000",
         "current_high": "3000000",
@@ -67963,20 +68403,20 @@
       "source": null,
       "basis": "generic lightweight ASW torpedo replacement proxy",
       "fields": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "735197",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "1500000",
+        "historical": "735197",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "generic lightweight ASW torpedo replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 1998,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750000",
         "current_high": "3000000",
@@ -68005,20 +68445,20 @@
       "source": null,
       "basis": "generic lightweight ASW torpedo replacement proxy",
       "fields": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "875374",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "1500000",
+        "historical": "875374",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "generic lightweight ASW torpedo replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2005,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750000",
         "current_high": "3000000",
@@ -68047,20 +68487,20 @@
       "source": null,
       "basis": "generic lightweight ASW torpedo replacement proxy",
       "fields": {
-        "WeaponCosts": "1500000",
+        "WeaponCosts": "875374",
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "1500000",
+        "historical": "875374",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "generic lightweight ASW torpedo replacement proxy",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_year": 2005,
+        "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "750000",
         "current_high": "3000000",
@@ -68089,20 +68529,20 @@
       "source": null,
       "basis": "Yu-9: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
       "fields": {
-        "WeaponCosts": "4220000",
+        "WeaponCosts": "2752339",
         "CurrentYearCost": "4220000",
         "Category": "Torpedo"
       },
       "completion": {
         "model": "light_torpedo",
-        "historical": "4220000",
+        "historical": "2752339",
         "current": "1500000",
         "category": "Torpedo",
         "source": null,
         "basis": "Yu-9: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
         "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+        "historical_year": 2010,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
         "confidence": "CPI backcast of checked current price",
         "current_low": "750000",
         "current_high": "3000000",
@@ -98389,21 +98829,21 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2312,
-      "historical_known": 2312,
-      "current_known": 2312,
-      "sest_eligible": 148,
-      "sest_historical_known": 148,
-      "sest_current_known": 148,
+      "eligible": 2317,
+      "historical_known": 2317,
+      "current_known": 2317,
+      "sest_eligible": 149,
+      "sest_historical_known": 149,
+      "sest_current_known": 149,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1027,
-      "historical_known": 1027,
-      "current_known": 1027,
-      "sest_eligible": 361,
-      "sest_historical_known": 361,
-      "sest_current_known": 361,
+      "eligible": 1032,
+      "historical_known": 1032,
+      "current_known": 1032,
+      "sest_eligible": 366,
+      "sest_historical_known": 366,
+      "sest_current_known": 366,
       "unknown": []
     },
     "aircraft": {
@@ -116923,7 +117363,7 @@
         "path": "mods-source/3775128499/ammunition/pla_gun_pod_qjk-99_left.ini",
         "category": "Pod",
         "type": "Container",
-        "historical": "200000",
+        "historical": "144354",
         "current": "200000",
         "field_methods": {
           "historical": "rough model",
@@ -116935,22 +117375,22 @@
         },
         "completion": {
           "model": "gun_pod",
-          "historical": "200000",
+          "historical": "144354",
           "current": "200000",
           "category": "Pod",
           "source": null,
           "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2016,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "100000",
           "current_high": "400000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2016,
         "current_low": "100000",
         "current_high": "400000"
       },
@@ -116961,7 +117401,7 @@
         "path": "mods-source/3775128499/ammunition/pla_gun_pod_qjk-99_right.ini",
         "category": "Pod",
         "type": "Container",
-        "historical": "200000",
+        "historical": "144354",
         "current": "200000",
         "field_methods": {
           "historical": "rough model",
@@ -116973,22 +117413,22 @@
         },
         "completion": {
           "model": "gun_pod",
-          "historical": "200000",
+          "historical": "144354",
           "current": "200000",
           "category": "Pod",
           "source": null,
           "basis": "gun-pod hardware proxy, excluding separately counted ammunition",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2016,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "100000",
           "current_high": "400000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2016,
         "current_low": "100000",
         "current_high": "400000"
       },
@@ -122079,7 +122519,7 @@
         "path": "mods-source/3775128499/ammunition/plan_726_chaff.ini",
         "category": "Decoy",
         "type": "Chaff",
-        "historical": "1500",
+        "historical": "875",
         "current": "1500",
         "field_methods": {
           "historical": "rough model",
@@ -122091,24 +122531,62 @@
         },
         "completion": {
           "model": "ship_chaff",
-          "historical": "1500",
+          "historical": "875",
           "current": "1500",
           "category": "Decoy",
           "source": null,
           "basis": "shipborne passive chaff/IR cartridge proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2005,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750",
           "current_high": "3000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2005,
         "current_low": "750",
         "current_high": "3000"
+      },
+      {
+        "kind": "weapon",
+        "id": "plan_9m311k",
+        "owner": "3775128499",
+        "path": "mods-source/3775128499/ammunition/plan_9m311k.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "2500000",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "2500000",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1250000",
+        "current_high": "5000000"
       },
       {
         "kind": "weapon",
@@ -122185,8 +122663,8 @@
       {
         "kind": "weapon",
         "id": "plan_cal_100mm",
-        "owner": "3775128499",
-        "path": "mods-source/3775128499/ammunition/plan_cal_100mm.ini",
+        "owner": "3413868677",
+        "path": "mods-source/3413868677/ammunition/plan_cal_100mm.ini",
         "category": "Gun",
         "type": "Projectile",
         "historical": "200",
@@ -122208,9 +122686,47 @@
       },
       {
         "kind": "weapon",
-        "id": "plan_cal_130mm",
+        "id": "plan_cal_100mm_hevt",
         "owner": "3775128499",
-        "path": "mods-source/3775128499/ammunition/plan_cal_130mm.ini",
+        "path": "mods-source/3775128499/ammunition/plan_cal_100mm_hevt.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "2092",
+        "current": "3000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "2092",
+          "current": "3000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2014,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1500",
+          "current_high": "6000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2014,
+        "current_low": "1500",
+        "current_high": "6000"
+      },
+      {
+        "kind": "weapon",
+        "id": "plan_cal_130mm",
+        "owner": "3413868677",
+        "path": "mods-source/3413868677/ammunition/plan_cal_130mm.ini",
         "category": "Gun",
         "type": "Projectile",
         "historical": "360",
@@ -122229,6 +122745,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "plan_cal_130mm_hevt",
+        "owner": "3775128499",
+        "path": "mods-source/3775128499/ammunition/plan_cal_130mm_hevt.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "2991",
+        "current": "4000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "2991",
+          "current": "4000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2018,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "2000",
+          "current_high": "8000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2018,
+        "current_low": "2000",
+        "current_high": "8000"
       },
       {
         "kind": "weapon",
@@ -122707,6 +123261,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "plan_hhq-9b_early",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/plan_hhq-9b_early.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "1687051",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "1687051",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2012,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2012,
+        "current_low": "1250000",
+        "current_high": "5000000"
       },
       {
         "kind": "weapon",
@@ -123233,7 +123825,7 @@
         "path": "mods-source/3775128499/ammunition/plan_ksb-2_dc.ini",
         "category": "ASW",
         "type": "AirDepthCharge",
-        "historical": "15000",
+        "historical": "6794",
         "current": "15000",
         "field_methods": {
           "historical": "rough model",
@@ -123245,22 +123837,22 @@
         },
         "completion": {
           "model": "depth_charge",
-          "historical": "15000",
+          "historical": "6794",
           "current": "15000",
           "category": "ASW",
           "source": null,
           "basis": "aerial depth-charge replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1995,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "7500",
           "current_high": "30000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1995,
         "current_low": "7500",
         "current_high": "30000"
       },
@@ -123271,7 +123863,7 @@
         "path": "mods-source/3775128499/ammunition/plan_ksb-2_dc2.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "1500000",
+        "historical": "772428",
         "current": "1500000",
         "field_methods": {
           "historical": "rough model",
@@ -123283,22 +123875,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "1500000",
+          "historical": "772428",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "generic lightweight ASW torpedo replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2000,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2000,
         "current_low": "750000",
         "current_high": "3000000"
       },
@@ -123333,7 +123925,7 @@
         "path": "mods-source/3812140001/ammunition/plan_ly-80n.ini",
         "category": "SAM",
         "type": "Missile",
-        "historical": "2500000",
+        "historical": "1687051",
         "current": "2500000",
         "field_methods": {
           "historical": "rough model",
@@ -123345,22 +123937,22 @@
         },
         "completion": {
           "model": "sam",
-          "historical": "2500000",
+          "historical": "1687051",
           "current": "2500000",
           "category": "SAM",
           "source": null,
           "basis": "surface-to-air missile complete-round proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2012,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "1250000",
           "current_high": "5000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2012,
         "current_low": "1250000",
         "current_high": "5000000"
       },
@@ -123371,7 +123963,7 @@
         "path": "mods-source/3775128499/ammunition/plan_mss-01.ini",
         "category": "Decoy",
         "type": "MOSS",
-        "historical": "60000",
+        "historical": "41167",
         "current": "60000",
         "field_methods": {
           "historical": "rough model",
@@ -123383,22 +123975,22 @@
         },
         "completion": {
           "model": "mobile_decoy",
-          "historical": "60000",
+          "historical": "41167",
           "current": "60000",
           "category": "Decoy",
           "source": null,
           "basis": "self-propelled submarine simulator proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2013,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "30000",
           "current_high": "120000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2013,
         "current_low": "30000",
         "current_high": "120000"
       },
@@ -123409,7 +124001,7 @@
         "path": "mods-source/3775128499/ammunition/plan_mss-02.ini",
         "category": "Decoy",
         "type": "MOSS",
-        "historical": "60000",
+        "historical": "42524",
         "current": "60000",
         "field_methods": {
           "historical": "rough model",
@@ -123421,22 +124013,22 @@
         },
         "completion": {
           "model": "mobile_decoy",
-          "historical": "60000",
+          "historical": "42524",
           "current": "60000",
           "category": "Decoy",
           "source": null,
           "basis": "self-propelled submarine simulator proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2015,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "30000",
           "current_high": "120000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2015,
         "current_low": "30000",
         "current_high": "120000"
       },
@@ -123629,7 +124221,7 @@
         "path": "mods-source/3775128499/ammunition/plan_rbu2000.ini",
         "category": "ASW",
         "type": "RBU",
-        "historical": "20000",
+        "historical": "9058",
         "current": "20000",
         "field_methods": {
           "historical": "rough model",
@@ -123641,22 +124233,22 @@
         },
         "completion": {
           "model": "asw_rocket",
-          "historical": "20000",
+          "historical": "9058",
           "current": "20000",
           "category": "ASW",
           "source": null,
           "basis": "ASW rocket/depth-charge complete-round proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1995,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "10000",
           "current_high": "40000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1995,
         "current_low": "10000",
         "current_high": "40000"
       },
@@ -123667,7 +124259,7 @@
         "path": "mods-source/3775128499/ammunition/plan_rgb-81.ini",
         "category": "ASW",
         "type": "RBU",
-        "historical": "20000",
+        "historical": "7817",
         "current": "20000",
         "field_methods": {
           "historical": "rough model",
@@ -123679,22 +124271,22 @@
         },
         "completion": {
           "model": "asw_rocket",
-          "historical": "20000",
+          "historical": "7817",
           "current": "20000",
           "category": "ASW",
           "source": null,
           "basis": "ASW rocket/depth-charge complete-round proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1990,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "10000",
           "current_high": "40000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1990,
         "current_low": "10000",
         "current_high": "40000"
       },
@@ -123743,7 +124335,7 @@
         "path": "mods-source/3775128499/ammunition/plan_skf-12.ini",
         "category": "Sonobuoy",
         "type": "Sonobuoy",
-        "historical": "1800",
+        "historical": "815",
         "current": "1800",
         "field_methods": {
           "historical": "rough model",
@@ -123755,22 +124347,22 @@
         },
         "completion": {
           "model": "passive_buoy",
-          "historical": "1800",
+          "historical": "815",
           "current": "1800",
           "category": "Sonobuoy",
           "source": null,
           "basis": "passive sonobuoy allocation-derived family estimate",
           "source_id": "buoys",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1995,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "900",
           "current_high": "3600",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1995,
         "current_low": "900",
         "current_high": "3600"
       },
@@ -123781,7 +124373,7 @@
         "path": "mods-source/3775128499/ammunition/plan_skf-14.ini",
         "category": "Sonobuoy",
         "type": "Sonobuoy",
-        "historical": "1800",
+        "historical": "927",
         "current": "1800",
         "field_methods": {
           "historical": "rough model",
@@ -123793,22 +124385,22 @@
         },
         "completion": {
           "model": "passive_buoy",
-          "historical": "1800",
+          "historical": "927",
           "current": "1800",
           "category": "Sonobuoy",
           "source": null,
           "basis": "passive sonobuoy allocation-derived family estimate",
           "source_id": "buoys",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2000,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "900",
           "current_high": "3600",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2000,
         "current_low": "900",
         "current_high": "3600"
       },
@@ -123819,7 +124411,7 @@
         "path": "mods-source/3775128499/ammunition/plan_skf-15.ini",
         "category": "Sonobuoy",
         "type": "Sonobuoy",
-        "historical": "5000",
+        "historical": "2781",
         "current": "5000",
         "field_methods": {
           "historical": "rough model",
@@ -123831,22 +124423,22 @@
         },
         "completion": {
           "model": "active_buoy",
-          "historical": "5000",
+          "historical": "2781",
           "current": "5000",
           "category": "Sonobuoy",
           "source": null,
           "basis": "active DICASS sonobuoy rough replacement model; not an observed variant price",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2003,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "2500",
           "current_high": "10000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2003,
         "current_low": "2500",
         "current_high": "10000"
       },
@@ -124522,6 +125114,44 @@
       },
       {
         "kind": "weapon",
+        "id": "plan_yj-8a",
+        "owner": "3775128499",
+        "path": "mods-source/3775128499/ammunition/plan_yj-8a.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "695036",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "695036",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1987,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1987,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
         "id": "plan_yj-9",
         "owner": "3775128499",
         "path": "mods-source/3775128499/ammunition/plan_yj-9.ini",
@@ -124949,7 +125579,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-10.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "4220000",
+        "historical": "3265957",
         "current": "4220000",
         "field_methods": {
           "historical": "CPI backcast of checked current price",
@@ -124961,22 +125591,22 @@
         },
         "completion": {
           "model": "heavy_torpedo",
-          "historical": "4220000",
+          "historical": "3265957",
           "current": "4000000",
           "category": "Torpedo",
           "source": null,
           "basis": "Yu-10: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+          "historical_year": 2020,
+          "historical_basis": "CPI backcast of SEST's checked current price to the service year",
           "confidence": "CPI backcast of checked current price",
           "current_low": "2000000",
           "current_high": "8000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "historical_reference_year": 2026,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
+        "historical_reference_year": 2020,
         "current_low": null,
         "current_high": null
       },
@@ -125011,7 +125641,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-12_air.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "3000000",
+        "historical": "2165311",
         "current": "3000000",
         "field_methods": {
           "historical": "rough model",
@@ -125023,22 +125653,22 @@
         },
         "completion": {
           "model": "modern_light_torpedo",
-          "historical": "3000000",
+          "historical": "2165311",
           "current": "3000000",
           "category": "Torpedo",
           "source": null,
           "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2016,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "1500000",
           "current_high": "6000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2016,
         "current_low": "1500000",
         "current_high": "6000000"
       },
@@ -125049,7 +125679,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-12_ship.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "3000000",
+        "historical": "2165311",
         "current": "3000000",
         "field_methods": {
           "historical": "rough model",
@@ -125061,22 +125691,22 @@
         },
         "completion": {
           "model": "modern_light_torpedo",
-          "historical": "3000000",
+          "historical": "2165311",
           "current": "3000000",
           "category": "Torpedo",
           "source": null,
           "basis": "modern MU90/Sting Ray/advanced lightweight ASW torpedo proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2016,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "1500000",
           "current_high": "6000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2016,
         "current_low": "1500000",
         "current_high": "6000000"
       },
@@ -125087,7 +125717,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-12a.ini",
         "category": "ASW",
         "type": "Torpedo",
-        "historical": "1000000",
+        "historical": "773923",
         "current": "1000000",
         "field_methods": {
           "historical": "rough model",
@@ -125099,22 +125729,22 @@
         },
         "completion": {
           "model": "antitorpedo",
-          "historical": "1000000",
+          "historical": "773923",
           "current": "1000000",
           "category": "ASW",
           "source": null,
           "basis": "small hard-kill anti-torpedo interceptor proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2020,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "500000",
           "current_high": "2000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2020,
         "current_low": "500000",
         "current_high": "2000000"
       },
@@ -125301,7 +125931,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-6.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "4220000",
+        "historical": "2636490",
         "current": "4220000",
         "field_methods": {
           "historical": "CPI backcast of checked current price",
@@ -125313,22 +125943,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "4220000",
+          "historical": "2636490",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "Yu-6: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+          "historical_year": 2008,
+          "historical_basis": "CPI backcast of SEST's checked current price to the service year",
           "confidence": "CPI backcast of checked current price",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "historical_reference_year": 2026,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
+        "historical_reference_year": 2008,
         "current_low": null,
         "current_high": null
       },
@@ -125339,7 +125969,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-6a.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "4220000",
+        "historical": "2943147",
         "current": "4220000",
         "field_methods": {
           "historical": "CPI backcast of checked current price",
@@ -125351,22 +125981,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "4220000",
+          "historical": "2943147",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "Yu-6A (Yu-6 variant): model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+          "historical_year": 2014,
+          "historical_basis": "CPI backcast of SEST's checked current price to the service year",
           "confidence": "CPI backcast of checked current price",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "historical_reference_year": 2026,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
+        "historical_reference_year": 2014,
         "current_low": null,
         "current_high": null
       },
@@ -125377,7 +126007,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-7_air.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "1500000",
+        "historical": "735197",
         "current": "1500000",
         "field_methods": {
           "historical": "rough model",
@@ -125389,22 +126019,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "1500000",
+          "historical": "735197",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "generic lightweight ASW torpedo replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1998,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1998,
         "current_low": "750000",
         "current_high": "3000000"
       },
@@ -125415,7 +126045,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-7_ship.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "1500000",
+        "historical": "735197",
         "current": "1500000",
         "field_methods": {
           "historical": "rough model",
@@ -125427,22 +126057,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "1500000",
+          "historical": "735197",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "generic lightweight ASW torpedo replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 1998,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1998,
         "current_low": "750000",
         "current_high": "3000000"
       },
@@ -125453,7 +126083,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-7c_air.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "1500000",
+        "historical": "875374",
         "current": "1500000",
         "field_methods": {
           "historical": "rough model",
@@ -125465,22 +126095,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "1500000",
+          "historical": "875374",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "generic lightweight ASW torpedo replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2005,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2005,
         "current_low": "750000",
         "current_high": "3000000"
       },
@@ -125491,7 +126121,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-7c_ship.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "1500000",
+        "historical": "875374",
         "current": "1500000",
         "field_methods": {
           "historical": "rough model",
@@ -125503,22 +126133,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "1500000",
+          "historical": "875374",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "generic lightweight ASW torpedo replacement proxy",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "historical_year": 2005,
+          "historical_basis": "configured service-year CPI model",
           "confidence": "rough model",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2005,
         "current_low": "750000",
         "current_high": "3000000"
       },
@@ -125553,7 +126183,7 @@
         "path": "mods-source/3775128499/ammunition/plan_yu-9.ini",
         "category": "Torpedo",
         "type": "Torpedo",
-        "historical": "4220000",
+        "historical": "2752339",
         "current": "4220000",
         "field_methods": {
           "historical": "CPI backcast of checked current price",
@@ -125565,22 +126195,22 @@
         },
         "completion": {
           "model": "light_torpedo",
-          "historical": "4220000",
+          "historical": "2752339",
           "current": "1500000",
           "category": "Torpedo",
           "source": null,
           "basis": "Yu-9: model estimate, modern heavyweight-torpedo class = USN Mk 48 Mod 7 FY2025 gross weapon system unit cost $4,217K (PB2025 P-40 LI 3117); current only, historical unknown; role comparison",
           "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
+          "historical_year": 2010,
+          "historical_basis": "CPI backcast of SEST's checked current price to the service year",
           "confidence": "CPI backcast of checked current price",
           "current_low": "750000",
           "current_high": "3000000",
           "disposition": "counted"
         },
         "disposition": "counted",
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "historical_reference_year": 2026,
+        "historical_basis": "CPI backcast of SEST's checked current price to the service year",
+        "historical_reference_year": 2010,
         "current_low": null,
         "current_high": null
       },
@@ -177560,6 +178190,158 @@
       },
       {
         "kind": "vessel",
+        "id": "plan_956e_2000",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/plan_956e_2000.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "plan_956e_2019",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/plan_956e_2019.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "plan_956em_2005",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/plan_956em_2005.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "plan_956em_2026",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/plan_956em_2026.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "plan_aor_type901",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/plan_aor_type901.ini",
@@ -179736,6 +180518,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "plan_type_054a_p1 - \u526f\u672c",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/plan_type_054a_p1 - \u526f\u672c.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "316000000",
+        "current": "492000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: plan_type_054a_p1",
+          "current": "reviewed catalog mapping: plan_type_054a_p1"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: plan_type_054a_p1; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -186286,6 +187092,44 @@
       },
       {
         "kind": "vessel",
+        "id": "usn_cvn_ford_easr",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/vessels/usn_cvn_ford_easr.ini",
+        "category": "CVN",
+        "type": "Vessel",
+        "historical": "11000000000",
+        "current": "11000000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "fitted large carrier replacement proxy, excluding air wing and ammunition",
+          "current": "fitted large carrier replacement proxy, excluding air wing and ammunition"
+        },
+        "completion": {
+          "model": "carrier",
+          "historical": "11000000000",
+          "current": "11000000000",
+          "category": "CVN",
+          "source": null,
+          "basis": "fitted large carrier replacement proxy, excluding air wing and ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "5500000000",
+          "current_high": "22000000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "5500000000",
+        "current_high": "22000000000"
+      },
+      {
+        "kind": "vessel",
         "id": "usn_cvn_ford_jsf",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/usn_cvn_ford_jsf.ini",
@@ -186355,44 +187199,6 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
-      },
-      {
-        "kind": "vessel",
-        "id": "usn_cvn_gerald_r_ford_easr",
-        "owner": "SEST_Replenishment",
-        "path": "integration/replenishment/SEST_Replenishment/vessels/usn_cvn_gerald_r_ford_easr.ini",
-        "category": "CVN",
-        "type": "Vessel",
-        "historical": "11000000000",
-        "current": "11000000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "fitted large carrier replacement proxy, excluding air wing and ammunition",
-          "current": "fitted large carrier replacement proxy, excluding air wing and ammunition"
-        },
-        "completion": {
-          "model": "carrier",
-          "historical": "11000000000",
-          "current": "11000000000",
-          "category": "CVN",
-          "source": null,
-          "basis": "fitted large carrier replacement proxy, excluding air wing and ammunition",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "5500000000",
-          "current_high": "22000000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "5500000000",
-        "current_high": "22000000000"
       },
       {
         "kind": "vessel",
@@ -237842,17 +238648,17 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2118,
-      "vessel": 296,
+      "weapon": 2128,
+      "vessel": 304,
       "aircraft": 374,
       "land": 1039
     },
-    "known_fields_preserved": 5547,
+    "known_fields_preserved": 5549,
     "category_counts": {
       "Ballistic": 25,
       "Decoy": 62,
-      "Gun": 225,
-      "ASM": 395,
+      "Gun": 227,
+      "ASM": 396,
       "AAM": 262,
       "Rocket": 30,
       "Pod": 221,
@@ -237864,7 +238670,7 @@
       "Bomb": 122,
       "ARM": 42,
       "ASW": 65,
-      "SAM": 310,
+      "SAM": 312,
       "Sonobuoy": 71,
       "ICBM": 5,
       "SS": 55,
@@ -237873,7 +238679,7 @@
       "CVL": 23,
       "DD": 26,
       "PTG": 16,
-      "FFG": 118,
+      "FFG": 119,
       "FS": 17,
       "LHD": 7,
       "LPA": 1,
@@ -237887,7 +238693,7 @@
       "PTM": 2,
       "SSK": 9,
       "RAFT": 8,
-      "Merchant": 53,
+      "Merchant": 57,
       "AGI": 6,
       "CL": 3,
       "DDG": 208,

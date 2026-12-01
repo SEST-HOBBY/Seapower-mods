@@ -6496,10 +6496,10 @@
     "usn_cv_kitty_hawk": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_enterprise": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_ford": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_cvn_ford_easr": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_ford_jsf": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_ford_legacy": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_gerald_r_ford": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
-    "usn_cvn_gerald_r_ford_easr": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_nimitz": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_nimitz_2000s": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_nimitz_2000s_adou": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
@@ -6641,6 +6641,10 @@
     "plan_type_053h3_p1": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_type_053h3_p2": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_type_056a": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang, home_pak_karachi, home_irn_bandar_abbas",
+    "plan_956e_2000": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
+    "plan_956e_2019": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
+    "plan_956em_2005": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
+    "plan_956em_2026": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_aor_type901": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_aor_type903a": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_cg_type045_early": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
@@ -8034,6 +8038,10 @@
     "phl_pb_tomas_batilo": 14,
     "phl_pt_jacinto": 39,
     "phl_pt_kagitingan": 14,
+    "plan_956e_2000": 214,
+    "plan_956e_2019": 214,
+    "plan_956em_2005": 214,
+    "plan_956em_2026": 214,
     "plan_ap_qiongsha": 88,
     "plan_cg_type045_early": 167,
     "plan_cg_type045_late": 167,
@@ -8288,10 +8296,10 @@
     "usn_cv_kitty_hawk": 1047,
     "usn_cvn_enterprise": 1139,
     "usn_cvn_ford": 1187,
+    "usn_cvn_ford_easr": 1187,
     "usn_cvn_ford_jsf": 1187,
     "usn_cvn_ford_legacy": 1187,
     "usn_cvn_gerald_r_ford": 1187,
-    "usn_cvn_gerald_r_ford_easr": 1187,
     "usn_cvn_nimitz_2000s": 1187,
     "usn_cvn_nimitz_2000s_adou": 1187,
     "usn_cvn_nimitz_alt": 1187,
@@ -10062,6 +10070,13 @@
       "days": 20
     },
     {
+      "unit": "usn_cvn_ford_easr",
+      "side": "blue",
+      "nation": "US",
+      "tier": 4,
+      "days": 20
+    },
+    {
       "unit": "usn_cvn_ford_jsf",
       "side": "blue",
       "nation": "US",
@@ -10077,13 +10092,6 @@
     },
     {
       "unit": "usn_cvn_gerald_r_ford",
-      "side": "blue",
-      "nation": "US",
-      "tier": 4,
-      "days": 20
-    },
-    {
-      "unit": "usn_cvn_gerald_r_ford_easr",
       "side": "blue",
       "nation": "US",
       "tier": 4,
@@ -16388,6 +16396,30 @@
       "side": "red",
       "nation": "China",
       "tier": 0
+    },
+    {
+      "unit": "plan_956e_2000",
+      "side": "red",
+      "nation": "China",
+      "tier": 1
+    },
+    {
+      "unit": "plan_956e_2019",
+      "side": "red",
+      "nation": "China",
+      "tier": 1
+    },
+    {
+      "unit": "plan_956em_2005",
+      "side": "red",
+      "nation": "China",
+      "tier": 1
+    },
+    {
+      "unit": "plan_956em_2026",
+      "side": "red",
+      "nation": "China",
+      "tier": 1
     },
     {
       "unit": "plan_aor_type901",

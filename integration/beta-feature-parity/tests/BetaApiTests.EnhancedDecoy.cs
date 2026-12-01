@@ -12,7 +12,7 @@ static partial class BetaApiTests
 {
     const BindingFlags ChaffAll = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
-    // Enhanced Decoy Mod 0.5.4 (7cd4f160) on 0.9.3-261123: each read of the
+    // Enhanced Decoy Mod 0.5.4 (7cd4f160) on 0.9.3-261130: each read of the
     // retired _ammoInUse field and _chaff attacher goes to the launcher's
     // chaff-band round, the hook list names the 261123 signatures and
     // targets, two transpilers with no matching 261123 code are off, and the

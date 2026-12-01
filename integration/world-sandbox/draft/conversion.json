@@ -8440,7 +8440,7 @@
     "aircraft": 5
    },
    "red China": {
-    "ships": 96,
+    "ships": 100,
     "aircraft": 113
    },
    "red Russia": {
@@ -9612,6 +9612,10 @@
   "phl_pb_tomas_batilo": "Displacement 148 t",
   "phl_pt_jacinto": "Displacement 645 t",
   "phl_pt_kagitingan": "Displacement 148 t",
+  "plan_956e_2000": "Displacement 7940 t",
+  "plan_956e_2019": "Displacement 7940 t",
+  "plan_956em_2005": "Displacement 7940 t",
+  "plan_956em_2026": "Displacement 7940 t",
   "plan_ap_qiongsha": "Displacement 2150 t",
   "plan_cg_type045_early": "Displacement 5500 t",
   "plan_cg_type045_late": "Displacement 5500 t",
@@ -9866,10 +9870,10 @@
   "usn_cv_kitty_hawk": "Displacement 83000 t",
   "usn_cvn_enterprise": "Displacement 94000 t",
   "usn_cvn_ford": "Displacement 100000 t",
+  "usn_cvn_ford_easr": "Displacement 100000 t",
   "usn_cvn_ford_jsf": "Displacement 100000 t",
   "usn_cvn_ford_legacy": "Displacement 100000 t",
   "usn_cvn_gerald_r_ford": "Displacement 100000 t",
-  "usn_cvn_gerald_r_ford_easr": "Displacement 100000 t",
   "usn_cvn_nimitz_2000s": "Displacement 100000 t",
   "usn_cvn_nimitz_2000s_adou": "Displacement 100000 t",
   "usn_cvn_nimitz_alt": "Displacement 100000 t",
@@ -10174,8 +10178,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1675,
-  "values": 1675,
+  "catalogue": 1679,
+  "values": 1679,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

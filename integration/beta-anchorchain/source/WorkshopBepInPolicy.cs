@@ -24,7 +24,7 @@ public static partial class BetaAssemblyPolicy
 {
     internal const string KeelStubGuid = "dev.sewerlabs.seapowerkeel.stub";
 
-    // Exact author images reviewed against 0.9.3-261123 (ea653e49). A new
+    // Exact author images reviewed against 0.9.3-261130 (d3efd98f). A new
     // upload changes the hash and is not started until it is reviewed and
     // pinned again; its unit data still loads.
     internal static readonly Dictionary<string, WorkshopBepInPlugin> WorkshopBepInPlugins = new(StringComparer.Ordinal) {

@@ -14,8 +14,8 @@ This campaign reaches 82 of the enabled mods and packs; 5 more are required by a
 | `variant` | supplies the hull variant a placed or sold unit uses | 10 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 5 |
 | `roster` | the requisition roster prices it, so the player can buy it | 11 |
-| `store` | supplies a round a placed or sold unit's loadout hangs | 16 |
-| `asset` | supplies a model folder a placed or sold unit's file draws from | 10 |
+| `store` | supplies a round a placed or sold unit's loadout hangs | 17 |
+| `asset` | supplies a model folder a placed or sold unit's file draws from | 9 |
 | `deck` | widens a placed or sold deck's AircraftSupported to an airframe the campaign flies from it | 1 |
 
 Sea and land positions are used as authored and checked against the coastline extract, not snapped to points from a loading mission; no anchor was moved.
@@ -80,7 +80,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `ran-ghost-shark-xl-auv` | RAN Ghost Shark XL-AUV | `unit` | ran_ghost_shark_torpedo2_esm | Beneath the South |
 | `rc-135-rivet-joint` | RC-135V/W Rivet Joint | `unit` | boeing_rc135 | Approaches |
 | `re-power-resupply` | RE-power: the resupply mod | `unit` | civ_ms_freighter_d | Southern Departure |
-| `red-storm-arsenal` | Red Storm Arsenal | `asset` | ran_ddg_hobart / ships/materials/shared | Cold Route |
+| `red-storm-arsenal` | Red Storm Arsenal | `store` | usn_cvn_gerald_r_ford / usn_rim_116c | requisition roster |
 | `road-mobile-icbms` | Road Mobile ICBMs (Topol-M, DF-41) | `asset` | ran_ddg_hobart / ships/materials/shared | Cold Route |
 | `russian-navy-21` | Russian Navy 21 | `variant` | rfn_cvt_20380_7-12 | Beneath the South |
 | `russian-submarines` | Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes) | `unit` | wp_ssn_akula | Silent Track |

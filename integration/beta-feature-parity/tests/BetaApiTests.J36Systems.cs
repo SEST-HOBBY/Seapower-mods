@@ -14,7 +14,7 @@ static partial class BetaApiTests
 {
     const BindingFlags InteropAll = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
-    // J-36 systems (0d4e89cc) on 0.9.3-261123: the high-speed drag and vector
+    // J-36 systems (0d4e89cc) on 0.9.3-261130: the high-speed drag and vector
     // flight patches find the aircraft parameters and drag power again, through
     // the native property and _perf.DragPower; nothing else changes.
     static void R6_J36Systems(R6Context context)

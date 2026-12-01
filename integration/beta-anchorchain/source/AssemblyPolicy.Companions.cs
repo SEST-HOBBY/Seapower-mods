@@ -78,7 +78,7 @@ public static partial class BetaAssemblyPolicy
                 return name + " names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4));
             string prepared = path;
             if (audit != null) {
-                prepared = WritePrivateImage(module, native, path, Path.Combine(cacheRoot, "beta-api-r16-261123", hash));
+                prepared = WritePrivateImage(module, native, path, Path.Combine(cacheRoot, "beta-api-r16-261130", hash));
                 adapted.Add("ADAPTED " + name + " in private cache: " + audit + "; companion of " + Path.GetFileName(source)
                     + ", preloaded before it; original Workshop DLL and asset paths preserved.");
                 lastAdapted = images.Count;

@@ -82,7 +82,7 @@ def build(upload, validation):
     u['world_bases'] = len(world['bases'])
     u['command_stages'] = len(world['ranks']['blue'])
     u['code_follow_up_capture'] = (
-        f"{when(reference)} (Sea Power 0.9.3 Build 261123 public beta). R16 is built and checked against that capture: "
+        f"{when(reference)} (Sea Power 0.9.3 Build 261130 public beta). R16 is built and checked against that capture: "
         f"Dynamic Campaign Mod {version} ({pin[:8]}) bridged onto the 261123 map, with adapters or pinned starts for the mods that 261123 changed.")
 
     v = dict(validation)

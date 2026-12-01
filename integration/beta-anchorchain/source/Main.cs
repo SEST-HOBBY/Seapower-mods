@@ -24,7 +24,11 @@ public class AnchorChainLoader : BaseUnityPlugin, Preloader.IPluginLoader
 		if (!String.Equals(Path.GetFileName(path), "SeaPowerRigging.dll", StringComparison.OrdinalIgnoreCase))
 			return false;
 		try {
-			return BetaAssemblyPolicy.Hash(path) == "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b";
+			// 1.0.1 (478fcaa8) and the copy Pop-Out Windows 2.0.1 bundles (bfb6e90c):
+			// the same IL, rebuilt with a shorter informational version.
+			string hash = BetaAssemblyPolicy.Hash(path);
+			return hash == "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b"
+				|| hash == "bfb6e90cc35904ec200f943ef8144895697f48348a0e312673986997a95231ef";
 		}
 		catch (IOException) { return false; }
 		catch (UnauthorizedAccessException) { return false; }

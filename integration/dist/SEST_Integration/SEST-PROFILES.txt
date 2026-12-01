@@ -7,8 +7,8 @@ built for the game version the pack's _info.ini declares. The build report
 in step 1 changes nothing; the bundled feature installation runs at the end
 of SETUP.
 
-BUNDLED FEATURES: SEA POWER 0.9.3 Build 261123 PUBLIC BETA
-(Seapower-Scripts.dll ea653e49...)
+BUNDLED FEATURES: SEA POWER 0.9.3 Build 261130 PUBLIC BETA
+(Seapower-Scripts.dll d3efd98f...)
 - The bundled features are R16 (SEST Runtime 1.8.0, UI 1.6.0), reviewed for
   this file only: F11 World Operations, world service progress, campaign
   costs, Coordinated Strike styling/cost summaries, the debrief mission

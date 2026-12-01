@@ -1345,12 +1345,12 @@ def restore_vanilla_sensor_sections():
 # copy wins with different keys, this pack carries what would win if the copy
 # were not there - the next mod in the load order that defines the section
 # differently, else the game's own text. The game's text comes from the
-# installed 0.9.3 Build 261123 (data/game-reference/0.9.3-261123, exported on
-# the owner's PC 30 Nov 2026), not mods-source/_vanilla (0.9.0), because R16
+# installed 0.9.3 Build 261130 (data/game-reference/0.9.3-261130, exported on
+# the owner's PC 2 Dec 2026), not mods-source/_vanilla (0.9.0), because R16
 # targets that build. The item's own sections (its MESA radar and the rest no
 # game file defines) are left alone, and the item stays required.
 STALE_SENSOR_COPY = "3499239964"
-GAME_REFERENCE = ROOT / "data" / "game-reference" / "0.9.3-261123"
+GAME_REFERENCE = ROOT / "data" / "game-reference" / "0.9.3-261130"
 
 
 def restore_stale_sensor_copy():
@@ -1379,7 +1379,7 @@ def restore_stale_sensor_copy():
             why = f"the next definition in the load order, from {src}"
         else:
             src, (header, body) = "game", game[name]
-            why = "the game's own definition (0.9.3 Build 261123)"
+            why = "the game's own definition (0.9.3 Build 261130)"
         blocks.append(f"# [{name}]: {why}, restored over the pre-0.9.0 copy in {STALE_SENSOR_COPY}.\n"
                       f"{header}\n{own_lines(body)}\n")
         restored.append(name)

@@ -1,5 +1,5 @@
 // Bridge for the Z-21 Gun and EOTS Synchronization image
-// (AssemblyAdapters.Z21GunMoveFire.cs) on 0.9.3-261123.
+// (AssemblyAdapters.Z21GunMoveFire.cs) on 0.9.3-261130.
 using SeaPower;
 
 namespace AnchorChain;
