@@ -1,5 +1,5 @@
 MODERN NAVAL OPERATIONS - OWNER'S PC WALKTHROUGH
-R16 - 29 November 2026 - Workshop data from the 29 Nov 14:43 capture
+R16 - 30 November 2026 - Workshop data from the 30 Nov 12:25 capture
 Game target: Sea Power 0.9.3 Build 261123 public beta. Dynamic Campaign Mod 1.0.4.
 Do not run Upload-PC.cmd. This is a PC test build, not a posting.
 
@@ -27,7 +27,7 @@ WHAT IS NEW IN R16
 1. PREPARE YOUR PC
 a. Close Sea Power. Let Steam finish all downloads.
 b. Extract the R16 toolkit ZIP into a fresh folder in Downloads.
-c. Double-click Prepare-PC.cmd in that folder. Look for "VERIFIED: all 4897 canonical upload files match the release manifest."
+c. Double-click Prepare-PC.cmd in that folder. Look for "VERIFIED: all 4882 canonical upload files match the release manifest."
    If it asks for a menu probe: start Sea Power, wait ten seconds at the main menu, quit, run Prepare-PC.cmd again.
    If it stops on an author update or a DLL change, keep the message and send it; do not work around it.
 d. With the game closed, run "SETUP - double-click me.cmd" in the subscribed item:

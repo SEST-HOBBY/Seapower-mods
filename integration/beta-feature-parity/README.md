@@ -217,7 +217,10 @@ members are the same as 1.2.0's; the one change is a private `KeelBridge` class
 that offers, on the main menu, to switch the installation to R.A.T.S. Keel.
 SEST's loader never loads the upstream image, so the offer does not appear
 through SEST; a player who accepts it elsewhere hands the mod list to Keel,
-which stops SEST's loader. Anchor Chain's preloader, Identify,
+which stops SEST's loader. On 30 November it shipped Anchor Chain 1.3.2
+(`5e5724b5…`), and the pin follows it again: the public members are the same
+as 1.3.0's and only the private `KeelBridge` offer changed (a check box removed,
+the opt-out moved once the offer is drawn). Anchor Chain's preloader, Identify,
 Contact Log, Squad Panel, Combat Costs, Harmony, BepInEx and Cecil are
 unchanged. SEST's Anchor Chain fork exports every public member of Anchor
 Chain 1.2.0, so plugins built against 1.2.0 bind to it. The enable flag is

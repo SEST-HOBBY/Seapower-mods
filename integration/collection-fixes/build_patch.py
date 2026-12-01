@@ -2454,58 +2454,15 @@ def extended_by_mods():
     return out
 
 
-# Euromod Main Pack's vessels_overwrite/ files that #!extend a hull no mod
-# ships any more. A same-named file here wins over Euromod's (the pack loads
-# first), so the patch stops naming the dead id; the replacement extends a hull
-# that exists and sets no keys, so it changes nothing.
-#   file -> (Euromod's target, the id it now points at, why)
-# usn_dd_spruance_eu_vls: Modern US Navy v597 (5 Oct 2026) renamed the hull to
-#   usn_dd_spruance_vls_lamps3, an #!alias of the game's usn_dd_spruance_vls,
-#   which already runs NTDS_TAS - the profile Euromod's patch set - so nothing
-#   is lost. Until the rebuild, SEST Replenishment still shipped the 596 hull
-#   under the old id: the game built it with no names (the encyclopedia's
-#   Missing Type / Missing Class) and the map UI threw a NullReferenceException
-#   in MapUnitViewModel.UpdateContactDisplay on it.
-# rnn_ss_dolfijn: Euromod-Dutch Navy (3444379330) ships names for the Dolfijn
-#   but no hull; it is not in any SEST roster.
-STALE_OVERWRITES = {
-    "usn_dd_spruance_eu_vls_CombatSystems_OVWR.ini":
-        ("vessels/usn_dd_spruance_eu_vls.ini", "vessels/usn_dd_spruance_vls_lamps-3.ini",
-         "Modern US Navy v597 renamed the hull to usn_dd_spruance_vls_lamps3 and v598 (6 Oct "
-         "2026) to usn_dd_spruance_vls_lamps-3, an alias of the game's VLS Spruance, which "
-         "already runs NTDS_TAS"),
-    "rnn_ss_dolfijn_CombatSystems_OVWR.ini":
-        ("vessels/rnn_ss_dolfijn.ini", "vessels/rnn_ddg_zeven.ini",
-         "Euromod-Dutch Navy ships no Dolfijn hull; this file now extends a Dutch hull "
-         "with no keys, so it changes nothing"),
-}
-# Euromod - Modern US Navy (3390330875), 9 Oct 2026 export: the author folded
-# the seven usn_cg_ticonderoga_vls_<year> hulls into one new hull,
-# usn_cg_bunker_hill_vls_2024 (nine named ships), and dropped the RAM
-# Spruance. Euromod Main Pack still ships a combat-system patch for each old
-# id, which check_alias_bases reports as eight unit files the game cannot
-# load. The five SULU SEA OFFENSIVE missions that fielded the 2025 fit were
-# moved to the new hull by integration/mission-seeds/retarget_units.py.
-for _year in ("1990", "1996", "2004", "2011", "2013", "2018", "2025"):
-    STALE_OVERWRITES[f"usn_cg_ticonderoga_vls_{_year}_CombatSystems_OVWR.ini"] = (
-        f"vessels/usn_cg_ticonderoga_vls_{_year}.ini", "vessels/usn_cg_bunker_hill_vls_2024.ini",
-        "Modern US Navy folded its Ticonderoga fits into usn_cg_bunker_hill_vls_2024 on "
-        "9 Oct 2026; this file now extends that hull with no keys, so it changes nothing")
-STALE_OVERWRITES["usn_dd_spruance_ram_CombatSystems_OVWR.ini"] = (
-    "vessels/usn_dd_spruance_ram.ini", "vessels/usn_dd_spruance_vls_lamps-3.ini",
-    "Modern US Navy dropped the RAM Spruance on 9 Oct 2026; this file now extends "
-    "the VLS Spruance with no keys, so it changes nothing")
-# Euromod - Modern US Navy, 19 Nov 2026 export: the year-dated Virginia boats
-# (Block I and II of 2015 and 2026, Block III of 2026) are gone and each
-# block is one hull. Euromod Main Pack still ships a combat-system patch for
-# each old id. The world campaign's Block III boats moved to
-# usn_ssn_virginia_block3 (integration/world-sandbox/submarines.py).
-for _block, _year in (("1", "2015"), ("1", "2026"), ("2", "2015"), ("2", "2026"), ("3", "2026")):
-    STALE_OVERWRITES[f"usn_ssn_virginia_block{_block}_{_year}_CombatSystems_OVWR.ini"] = (
-        f"vessels/usn_ssn_virginia_block{_block}_{_year}.ini", f"vessels/usn_ssn_virginia_block{_block}.ini",
-        f"Modern US Navy folded its dated Block {'I' * int(_block)} Virginia fits into "
-        f"usn_ssn_virginia_block{_block} on 19 Nov 2026; this file now extends that hull with no "
-        "keys, so it changes nothing")
+# vessels_overwrite/ files that #!extend a hull no mod ships any more. A
+# same-named file here wins over the author's (the pack loads first), so the
+# patch stops naming the dead id; the replacement extends a hull that exists
+# and sets no keys, so it changes nothing.
+#   file -> (the author's target, the id it now points at, why[, mod])
+# Euromod Main Pack's own entries (the renamed Spruances, the folded
+# Ticonderoga and dated Virginia fits, the Dolfijn) were dropped on 30 Nov
+# 2026: its 30 Nov update removed those 89 stale patches itself.
+STALE_OVERWRITES = {}
 # U.S. Navy 2027 Capabilities, 20 Nov 2026: the author retired its
 # usn_cvn_nimitz_2027s_adou (an alias of Euromod's usn_cvn_nimitz_2025, kept
 # only in its vessels/Backup folder, which the game does not read) but still

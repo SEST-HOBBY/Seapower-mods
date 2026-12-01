@@ -14,7 +14,7 @@ $project = Join-Path $PSScriptRoot "source\AnchorChain.csproj"
 $particleModule = Join-Path $GameRoot "Sea Power_Data\Managed\UnityEngine.ParticleSystemModule.dll"
 $knownBeta = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a"
 $knownPreloader = "1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984"
-$knownWorkshop = "c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4"
+$knownWorkshop = "5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31"
 
 function Hash-File([string]$path) {
     return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -36,7 +36,7 @@ if ((Hash-File $plugin) -ne $knownPreloader) {
     throw "Anchor Chain preloader changed since captured reference. Review before building."
 }
 if ((Hash-File $upstream) -ne $knownWorkshop) {
-    throw "Upstream Workshop AnchorChain.dll differs from the inspected Anchor Chain 1.3.0 (c92dd936, 28 Nov 2026). Review before building."
+    throw "Upstream Workshop AnchorChain.dll differs from the inspected Anchor Chain 1.3.2 (5e5724b5, 30 Nov 2026). Review before building."
 }
 
 $dotnet = Get-Command "dotnet" -ErrorAction SilentlyContinue
