@@ -255,13 +255,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				return;
 			}
 			// Beta only. The 1.4.1 monitor route stayed off from 15 Nov (Unity drew no
-			// IMGUI on the Pop-Out monitor). With Pop-Out Windows 2.0.1 the F8 panel
-			// floats in a Noesis window of its own and is drawn through a texture, so
-			// the button is on by default; StrikePopOut=0 in [Runtime] removes it and
-			// StrikePopOutFlip=1 turns the picture over if a graphics setup shows it
-			// upside down.
+			// IMGUI on the Pop-Out monitor). With Pop-Out Windows 2.0.1 and later the
+			// F8 panel floats in a Noesis window of its own and is drawn through a
+			// texture, so the button is on by default; StrikePopOut=0 in [Runtime]
+			// removes it and StrikePopOutFlip=1 turns the picture over if a graphics
+			// setup shows it upside down. ContactsPopOut=0 does the same for the
+			// Contacts window's 'Pop out' button and its saved pop-out choice.
 			CoordinatedStrikeRefinements.PopOutEnabled = Policy.TextOption(lines, "StrikePopOut", "1") == "1";
 			StrikePopOut.Flip = Policy.TextOption(lines, "StrikePopOutFlip", "0") == "1";
+			ContactWindowBridge.PopOutEnabled = Policy.TextOption(lines, "ContactsPopOut", "1") == "1";
 			try
 			{
 				F11CombatCosts.Install(assembly, Path.Combine(Path.GetDirectoryName(path), "SEST", "combat-history-v1.txt"));

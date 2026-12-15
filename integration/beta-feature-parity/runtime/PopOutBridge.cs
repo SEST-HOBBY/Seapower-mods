@@ -24,12 +24,17 @@ internal static class PopOutBridge
 		internal bool Initialized;
 	}
 
-	// Pop-Out Windows 2.0.1 only. 2.0 renders the pop-out host off screen and
+	// Pop-Out Windows 2.0.1 and 2.1.0, the reviewed images in
+	// data/author-images.json. 2.0 renders the pop-out host off screen and
 	// floats each tracked window in a desktop window of its own (FloatingBoard).
 	// PopOutScreen keeps Instance, root, host, HostOpening, Decorate, Move,
 	// Place, Remember, Open and ScreenCutOut.Windows with the same contracts;
 	// the monitor members (DisplayAvailable, screenDisplay, hint,
 	// ScreenCutOut.Collect) are gone, and Open always succeeds once built.
+	// A floating window's clicks reach the board's Noesis view from the
+	// desktop window's message handler, so a button there only records a
+	// screen switch, and the next Update runs it (Group Manager here, Contacts
+	// in ContactWindowBridge, the strike panel in StrikePopOut).
 
 
 	private static Type screenType;
@@ -65,6 +70,9 @@ internal static class PopOutBridge
 	private static bool formationErrorReported;
 
 	private static double retry;
+
+	// The Group Manager view model whose screen switch the button asked for.
+	private static object formationRequest;
 
 	[ThreadStatic]
 	private static MainGameViewModel scopedMain;
@@ -358,6 +366,26 @@ internal static class PopOutBridge
 	internal static void BeforeFormation(MainGameViewModel __0, ref object __state)
 	{
 		__state = Tuple.Create(scopedMain, scopedRoot);
+		object request = formationRequest;
+		if (request != null)
+		{
+			formationRequest = null;
+			try
+			{
+				if (!NoesisTeardown.InProgress)
+				{
+					Move(request);
+				}
+			}
+			catch (Exception error)
+			{
+				if (!formationErrorReported)
+				{
+					formationErrorReported = true;
+					Api.LogFailure("Group Manager screen switch failed; prior host retained", error);
+				}
+			}
+		}
 		if (!NoesisTeardown.InProgress && __0 != null && Contains(__0.FormationManager) && Root != null)
 		{
 			scopedMain = __0;
@@ -425,7 +453,7 @@ internal static class PopOutBridge
 				value2.Button = (Button)GUI.ParseXaml("<Button xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' Name='SestFormationPopOut' Width='24' Height='20' Margin='0,0,3,0' FontSize='14' Focusable='False'/>");
 				value2.Button.Click += delegate(object s, RoutedEventArgs e)
 				{
-					Move(window.DataContext);
+					formationRequest = window.DataContext;
 					e.Handled = true;
 				};
 				stackPanel.Children.Insert(0, value2.Button);
