@@ -68,7 +68,7 @@ class LiveOrderTests(unittest.TestCase):
     def test_sest_disabled_or_missing_loses_everything(self):
         self.assertEqual(len(problems([("SEST_Integration", False), ("100", True)])), 1)
         self.assertIn("SEST_Integration listed but disabled", problems([("SEST_Integration", False), ("100", True)])[0])
-        self.assertIn("neither SEST_Integration nor 3812461539 is listed", problems([("100", True), ("200", True)])[0])
+        self.assertIn("neither SEST_Integration nor 3812461539 nor 3849057685 is listed", problems([("100", True), ("200", True)])[0])
 
     def test_reordered_shared_entries_are_drift_not_breakage(self):
         live = [("SEST_Integration", True), ("300", True), ("100", True), ("200", True)]
