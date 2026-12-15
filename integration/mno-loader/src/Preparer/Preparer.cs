@@ -37,9 +37,8 @@ public sealed class Preparer
     public static string[] ClaimLines() => BetaAssemblyPolicy.MnoClaimLines();
 
     // "<hash> <what it is>" for each claim, for the generated file's comments.
-    // One per claim line, in the same order (each hash once per reviewed build).
-    public static string[] ClaimRoles() => BetaAssemblyPolicy.MnoClaims()
-        .SelectMany(c => BetaAssemblyPolicy.ReviewedGameBuildVersions.Select(v => c.Key + " " + c.Value + " [" + v + "]")).ToArray();
+    // One per claim line, in the same order.
+    public static string[] ClaimRoles() => BetaAssemblyPolicy.MnoClaims().Select(c => c.Key + " " + c.Value).ToArray();
 
     // Runs on Keel's main thread before any Prepare call of the pass. Throws
     // when the pass cannot be checked; Keel then runs the pass without MNO

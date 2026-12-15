@@ -69,8 +69,8 @@ public static partial class BetaAssemblyPolicy
         if (!String.IsNullOrEmpty(keelSha) && !String.Equals(keelSha, hash, StringComparison.OrdinalIgnoreCase))
             return MnoDecision.Make(MnoDecision.KeepOut, "the file changed after Keel's scan (Keel read " + Short(keelSha) + ", MNO read " + Short(hash) + ")");
         bool claimed = MnoClaims().ContainsKey(hash);
-        // Keel holds claimed images itself on another build and never asks;
-        // this is the same rule, kept here in case it is asked anyway.
+        // The claims say native=*, so Keel asks on every game build: MNO
+        // adapts and holds only on a build it reviewed (data/game-builds.json).
         if (claimed && !pass.BuildMatches)
             return MnoDecision.Make(MnoDecision.Unchanged, "MNO reviewed its adapter for this image on " + String.Join(", ", ReviewedGameBuildVersions)
                 + "; this game build is " + GameBuildName(pass.NativeSha256) + ", so it loads as published");

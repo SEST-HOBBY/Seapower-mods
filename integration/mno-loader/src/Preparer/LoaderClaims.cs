@@ -5,12 +5,14 @@
 // (generated/Claims.g.cs); the tests compare those lines with this table and
 // with the R16 fork's own tables.
 //
-// One claim per source hash and reviewed game build (data/game-builds.json,
-// AssemblyPolicy.GameBuilds.cs): "<source SHA-256>|native=<build>|fallback=original".
-// fallback=original: on a build MNO has not reviewed, or when Keel cannot use
-// MNO's copy, Keel loads the author's DLL as published, under its own checks
-// and crash guard. The author may have fixed it; if not, that one mod fails
-// and the rest play. (R16 held them; that made every game update a stop.)
+// One claim per source hash: "<source SHA-256>|native=*|fallback=original".
+// Keel keeps one claim per DLL and compat pack (its for-mod-authors.md: "one
+// Keel.Claim per DLL"), so the game build is not part of the claim: native=*
+// has Keel ask MNO on every build, and MNO adapts only on a build listed in
+// data/game-builds.json (Preparer BuildMatches). On any other build MNO
+// answers Unchanged and the author's DLL loads as published, under Keel's own
+// checks and crash guard. The author may have fixed it; if not, that one mod
+// fails and the rest play. (R16 held them; that made every game update a stop.)
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,5 +47,5 @@ public static partial class BetaAssemblyPolicy
     }
 
     internal static string[] MnoClaimLines() =>
-        MnoClaims().Keys.SelectMany(hash => ReviewedGameBuildHashes.Select(native => hash + "|native=" + native + "|fallback=original")).ToArray();
+        MnoClaims().Keys.Select(hash => hash + "|native=*|fallback=original").ToArray();
 }

@@ -1,6 +1,6 @@
-// MNO Loader preparer tests. This program plays R.A.T.S. Keel's part through
+// MNO Loader compat pack tests. This program plays R.A.T.S. Keel's part through
 // reflection only: it reads MNO.Preparer.dll's metadata as data, creates the
-// type named by Keel.Preparer, calls BeginPass and then Prepare for every DLL
+// type named by Keel.CompatPack, calls BeginPass and then Prepare for every DLL
 // in the captured Workshop set, and applies Keel's rules to each answer. It
 // compares the answers with the R16 fork (integration/beta-anchorchain),
 // whose AnchorChain.dll it also loads by reflection.
@@ -23,7 +23,8 @@ using Mono.Cecil;
 
 static class PreparerTests
 {
-    const string Build = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
+    // The captured Anchor Chain (Workshop 3380210757) the adapted images are checked against.
+    const string AnchorChainSha = "5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31", AnchorChainVersion = "1.3.2";
     const string AirborneSideGuns = "f07a5833";
     static int checks, failures;
 
@@ -75,7 +76,6 @@ static class PreparerTests
         };
         var workshopBefore = Directory.GetFiles(workshop, "*.dll", SearchOption.AllDirectories).ToDictionary(p => p, Sha);
         string nativeSha = Sha(native);
-        Check(nativeSha == Build, "the captured game is 0.9.3-261123 (ea653e49)");
 
         // 1. The declaration, read as data the way Keel's scanner reads it.
         string preparerPath = Path.Combine(modFolder, "MNO.Preparer.dll");
@@ -84,21 +84,25 @@ static class PreparerTests
             foreach (var attribute in image.Assembly.CustomAttributes.Where(a => a.AttributeType.FullName == "System.Reflection.AssemblyMetadataAttribute"))
                 metadata.Add(new KeyValuePair<string, string>((string)attribute.ConstructorArguments[0].Value, (string)attribute.ConstructorArguments[1].Value));
         string Single(string key) { var v = metadata.Where(m => m.Key == key).Select(m => m.Value).ToList(); Check(v.Count == 1, key + " appears once"); return v.FirstOrDefault(); }
-        string typeName = Single("Keel.Preparer");
-        Check(typeName == "MNO.Loader.Preparer", "Keel.Preparer names MNO.Loader.Preparer");
-        Check(Single("Keel.PreparerId") == "io.github.sest-hobby.mno-loader", "Keel.PreparerId is io.github.sest-hobby.mno-loader");
-        Check(Single("Keel.PreparerFailClosed") == "true", "Keel.PreparerFailClosed is true");
-        var shape = new Regex("^([0-9a-f]{64})\\|native=([0-9a-f]{64})\\|fallback=(hold|original)$");
+        string typeName = Single("Keel.CompatPack");
+        Check(typeName == "MNO.Loader.Preparer", "Keel.CompatPack names MNO.Loader.Preparer");
+        Check(Single("Keel.CompatPackId") == "io.github.sest-hobby.mno-loader", "Keel.CompatPackId is io.github.sest-hobby.mno-loader");
+        Check(!metadata.Any(m => m.Key == "Keel.CompatPackFailClosed"),
+            "MNO Loader is not FailClosed: if it cannot run, Keel starts every mod as published and each claim falls back to the original");
+        Check(!metadata.Any(m => m.Key.StartsWith("Keel.Preparer", StringComparison.Ordinal)), "no pre-0.9.0 Keel.Preparer key is left");
+        var shape = new Regex("^([0-9a-f]{64})\\|native=(\\*|[0-9a-f]{64})\\|fallback=(hold|original)$");
         var claims = new Dictionary<string, Claim>(StringComparer.Ordinal);
         var claimLines = metadata.Where(m => m.Key == "Keel.Claim").Select(m => m.Value).ToList();
         foreach (string line in claimLines) {
             var match = shape.Match(line);
-            Check(match.Success, "claim is well formed with a full native hash: " + line);
+            Check(match.Success, "claim is well formed: " + line);
             if (!match.Success) continue;
             Check(!claims.ContainsKey(match.Groups[1].Value), "one claim line per hash: " + match.Groups[1].Value);
             claims[match.Groups[1].Value] = new Claim { Native = match.Groups[2].Value, Fallback = match.Groups[3].Value };
         }
-        Check(claims.Values.All(c => c.Native == Build && c.Fallback == "hold"), "every claim is native=ea653e49 in full, fallback=hold");
+        // Keel keeps only the first claim per DLL, so one line per hash, for
+        // every build: MNO checks the game build itself (data/game-builds.json).
+        Check(claims.Values.All(c => c.Native == "*" && c.Fallback == "original"), "every claim is native=* with fallback=original");
 
         // 2. The preparer type, by reflection only.
         var assembly = Assembly.LoadFrom(preparerPath);
@@ -125,14 +129,19 @@ static class PreparerTests
         string Field(object o, string name) => (string)adapterType.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(o);
         var expectedAudit = new Dictionary<string, string>(StringComparer.Ordinal);
         var adapted = new HashSet<string>(StringComparer.Ordinal);
+        var byHashField = adapterType.GetField("AuditByHash", BindingFlags.NonPublic | BindingFlags.Instance);
         foreach (var adapter in adapters)
             foreach (string hash in (string[])adapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(adapter)) {
-                adapted.Add(hash); expectedAudit[hash] = Field(adapter, "ExpectedAudit");
+                var byHash = byHashField?.GetValue(adapter) as IDictionary<string, string>;
+                adapted.Add(hash); expectedAudit[hash] = byHash != null && byHash.TryGetValue(hash, out string own) ? own : Field(adapter, "ExpectedAudit");
             }
         Check(adapters.Count == 13, "the fork has 13 ImageAdapters (found " + adapters.Count + ")");
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
         adapted.Add(identifyHash); adapted.Add(strikeHash);
-        Check(adapted.Count == 15, "15 adapted hashes (13 ImageAdapters, Identify 9f0ec630, Strike 093b8ad6)");
+        // Four adapters cover two images each: Dynamic Campaign Mod 1.0.4 and
+        // 1.0.5, and the 15 Dec 2026 Missile Control, Test Range, Enhanced
+        // Decoy and Multi-Stage Chaff images beside their earlier ones.
+        Check(adapted.Count == 20, "20 adapted hashes (13 ImageAdapters on 18 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
         var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
         var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
         var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
@@ -162,14 +171,25 @@ static class PreparerTests
         var time = System.Diagnostics.Stopwatch.StartNew();
         var rows = KeelPass(preparer, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
         Console.WriteLine("pass 1: " + rows.Count + " DLLs in " + time.ElapsedMilliseconds + " ms; " + Count(rows));
+        Check((bool)type.GetProperty("BuildMatches").GetValue(preparer), "the captured game build " + nativeSha.Substring(0, 8) + " is one MNO reviewed (data/game-builds.json)");
         Check((int)type.GetProperty("CacheWrites").GetValue(preparer) > 0, "pass 1 wrote cache images");
 
-        // 5a. Every DLL starts, or not, as under the fork.
+        // 5a. Every DLL starts, or not, as under the fork, except where the
+        // fork's own gates held an author's DLL that MNO, under Keel, lets
+        // start with a note in Keel's report: an image naming game members
+        // this build lacks (the part using them fails alone, and authors guard
+        // it, as EC-2 Comms does), or a BepInEx plugin MNO has not reviewed
+        // (Keel's own checks and crash guard apply).
+        var leftToKeel = new List<string>();
         foreach (string dll in dlls) {
             var row = rows[dll];
             string mine = MnoClass(row, dll), theirs = forkRows[dll];
-            Check(mine == theirs, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
+            bool keelCall = theirs == "NotStarted" && mine == "Start" && row.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) ||
+                w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal));
+            if (keelCall) leftToKeel.Add(Rel(dll));
+            Check(mine == theirs || keelCall, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
         }
+        Console.WriteLine("held by the fork, started by Keel with MNO's note: " + String.Join(", ", leftToKeel));
         // 5b. Claimed hashes in the captured set.
         foreach (string dll in dlls) {
             string hash = shaOf[dll];
@@ -189,7 +209,7 @@ static class PreparerTests
         var members = policy.GetMethod("UnresolvedNativeMembers", any);
         using var game = ModuleDefinition.ReadModule(native);
         var anchorTypes = AllTypes(Path.Combine(workshop, "3380210757", "AnchorChain.dll"));
-        Check(Sha(Path.Combine(workshop, "3380210757", "AnchorChain.dll")) == "c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4", "the captured Anchor Chain is 1.3.0 c92dd936");
+        Check(Sha(Path.Combine(workshop, "3380210757", "AnchorChain.dll")) == AnchorChainSha, "the captured Anchor Chain is " + AnchorChainVersion + " " + AnchorChainSha.Substring(0, 8));
         var images = new List<(string Image, string Source, string Audit)>();
         foreach (var row in rows.Values.Where(r => r.Decision == "Use")) images.Add((row.Path, row.Dll, row.Audit));
         foreach (var row in rows.Values) foreach (string first in row.LoadFirst) {
@@ -223,7 +243,7 @@ static class PreparerTests
             var originalAnchor = new HashSet<string>(original.GetTypeReferences().Where(t => Scope(t) == "AnchorChain").Select(t => t.FullName));
             var anchor = module.GetTypeReferences().Where(t => Scope(t) == "AnchorChain").Select(t => t.FullName).ToList();
             Check(anchor.All(originalAnchor.Contains), name + " names no Anchor Chain type the original does not");
-            Check(anchor.All(anchorTypes.Contains), name + " names only Anchor Chain types that Anchor Chain 1.3.0 has (" + String.Join(", ", anchor.Where(t => !anchorTypes.Contains(t))) + ")");
+            Check(anchor.All(anchorTypes.Contains), name + " names only Anchor Chain types that Anchor Chain " + AnchorChainVersion + " has (" + String.Join(", ", anchor.Where(t => !anchorTypes.Contains(t))) + ")");
             int bridges = 0;
             using (var resolver = new DefaultAssemblyResolver()) {
                 resolver.AddSearchDirectory(modFolder); resolver.AddSearchDirectory(managed); resolver.AddSearchDirectory(core);
@@ -258,8 +278,10 @@ static class PreparerTests
         Check(contact.Decision == "Unchanged", "an Anchor Chain plugin is not affected by the BepInEx allow-list: " + contact);
         var mixed = rows.Values.Single(r => Path.GetFileName(r.Dll) == "J16Systems.dll");
         Check(mixed.Decision == "Unchanged", "an Anchor Chain plugin with a BepInEx backup entry is not affected by the allow-list: " + mixed);
+        // Two Sensor View copies on the 2 Dec capture; none from 15 Dec (unsubscribed).
         var sensor = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SensorView.dll").ToList();
-        Check(sensor.Count == 2 && sensor[0].Decision == "Unchanged" && sensor[1].Decision == "KeepOut" && sensor[1].Reason.Contains("byte-identical"),
+        if (sensor.Count == 0) Console.WriteLine("no SensorView.dll copies in this capture; the byte-identical copy check has nothing to check");
+        else Check(sensor.Count == 2 && sensor[0].Decision == "Unchanged" && sensor[1].Decision == "KeepOut" && sensor[1].Reason.Contains("byte-identical"),
             "the second Sensor View copy is kept out as byte-identical: " + String.Join(" | ", sensor));
         var rigging = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SeaPowerRigging.dll").ToList();
         Check(rigging.Count == 4 && rigging[0].Decision == "Unchanged" && rigging.Skip(1).All(r => r.Decision == "KeepOut"),
@@ -267,7 +289,8 @@ static class PreparerTests
         var guidance = rows.Values.Single(r => Path.GetFileName(r.Dll) == "ExtendedGuidance.dll");
         Check(guidance.Decision == "Skip", "ExtendedGuidance is Skip (SEST profile): " + guidance);
         var loadout = rows.Values.Single(r => Path.GetFileName(r.Dll) == "LoadoutManager0_8_7.dll");
-        Check(loadout.Decision == "KeepOut" && loadout.Reason.Contains("game member"), "an unclaimed DLL naming a missing game member is kept out: " + loadout);
+        Check(loadout.Decision == "Unchanged" && loadout.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) && w.Contains("game member")),
+            "an unclaimed DLL naming a missing game member starts under Keel, with MNO's note in Keel's report: " + loadout + " " + String.Join(" | ", loadout.Warn));
         var companions = rows.Values.Where(r => Path.GetDirectoryName(r.Dll).EndsWith("3836566168", StringComparison.Ordinal) && Path.GetFileName(r.Dll) != "UAVWorkshopEntry.dll").ToList();
         Check(companions.Count == 5 && companions.All(r => r.Decision == "KeepOut" && r.Reason.StartsWith("started by UAVWorkshopEntry.dll", StringComparison.Ordinal)),
             "the five UAV companions carry [BepInPlugin] and are kept out as entries (UAVWorkshopEntry starts them)");
@@ -292,18 +315,20 @@ static class PreparerTests
         Check((int)type.GetProperty("CacheWrites").GetValue(third) == 1, "a tampered cache image is the only one written again");
         Check(rows3[topo.Dll].Decision == "Use" && Sha(topo.Path) == stamps[topo.Path].Item2, "the rewritten Topographic Map image is byte-identical to the first");
 
-        // 8. A wrong NativeModuleSha256: Keel applies each claim's fallback and never calls Prepare for it.
+        // 8. A game build MNO did not review (a NativeModuleSha256 that is not
+        // the installed file's): the claims say native=*, so Keel still asks
+        // for every claimed DLL, and MNO adapts and holds nothing there.
         var wrong = Activator.CreateInstance(type);
         string other = new string('0', 64);
         var rowsWrong = KeelPass(wrong, begin, prepare, Path.Combine(scratch, "cache-other-build"), other, dlls, shaOf, loadedNames, claims);
         Check(rowsWrong.Values.All(r => r.Decision != "Use"), "no Use on another game build");
-        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha)).All(r => !r.Called && r.Decision == "KeepOut" && r.Reason == "claim fallback=hold"),
-            "every claimed DLL falls back per its claim (hold) without a Prepare call");
+        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha)).All(r => r.Called && r.Decision == "Unchanged" && r.Reason.Contains("loads as published")),
+            "on another game build every claimed DLL is asked and loads as published: no adaptation, no hold");
         Check(rowsWrong.Values.Where(r => !claims.ContainsKey(r.Sha)).All(r => r.Called && r.ToString() == rows[r.Dll].ToString()),
             "unclaimed DLLs are still checked against the installed game, with the same answers");
         Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == 0, "nothing is adapted or cached on another build");
         var direct = Answer(prepare.Invoke(wrong, new object[] { Input(topo.Dll, shaOf[topo.Dll], claims, nativeSha) }));
-        Check(direct["Decision"] as string == "KeepOut", "asked anyway on another build, the preparer keeps a claimed adapter out: " + direct["Reason"]);
+        Check(direct["Decision"] as string == "Unchanged", "asked on another build, a claimed adapter loads as published: " + direct["Reason"]);
 
         // 9. Seeded names, a re-uploaded pin, and contract errors.
         var seeded = Activator.CreateInstance(type);
@@ -316,8 +341,8 @@ static class PreparerTests
         File.Copy(Path.Combine(workshop, "3843495110", "EchidnaRadarPower.dll"), reupload);
         using (var stream = new FileStream(reupload, FileMode.Append)) stream.Write(new byte[16], 0, 16);
         var pinAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(reupload, Sha(reupload), claims, nativeSha) }));
-        Check(pinAnswer["Decision"] as string == "KeepOut" && ((string)pinAnswer["Reason"]).Contains("not a reviewed pin"),
-            "an unpinned BepInEx-only plugin (a re-upload of a pin at a new hash) is kept out: " + pinAnswer["Reason"]);
+        Check(pinAnswer["Decision"] as string == "Unchanged" && ((string[])pinAnswer["Warn"]).Any(w => w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal)),
+            "an unpinned BepInEx-only plugin (a re-upload of a pin at a new hash) runs under Keel's checks, with MNO's note: " + String.Join(" | ", (string[])pinAnswer["Warn"]));
         var echidna = rows.Values.Single(r => Path.GetFileName(r.Dll) == "EchidnaRadarPower.dll");
         Check(echidna.Decision == "Unchanged", "the reviewed pin itself is Unchanged: " + echidna);
         foreach (string own in new[] { "MNO.Preparer.dll", "MNO.Compat.dll" }) {
@@ -336,8 +361,9 @@ static class PreparerTests
         // implements IAnchorChainMod).
         if (args.Length > 4) {
             string probes = Path.GetFullPath(args[4]);
-            var expected = new Dictionary<string, string> {
-                ["ProbeInternalAc"] = "KeepOut", ["ProbeAcWithoutInterface"] = "KeepOut", ["ProbeOneClassBoth"] = "KeepOut", ["ProbeExportedAc"] = "Unchanged",
+            // The value: whether MNO notes an unreviewed BepInEx entry. All four start.
+            var expected = new Dictionary<string, bool> {
+                ["ProbeInternalAc"] = true, ["ProbeAcWithoutInterface"] = true, ["ProbeOneClassBoth"] = true, ["ProbeExportedAc"] = false,
             };
             var probeGate = Activator.CreateInstance(type);
             var probeDlls = expected.Keys.Select(n => Path.Combine(probes, n, n + ".dll")).ToArray();
@@ -347,9 +373,11 @@ static class PreparerTests
                 string path = Path.Combine(probes, pair.Key, pair.Key + ".dll");
                 if (!File.Exists(path)) continue;
                 var probeAnswer = Answer(prepare.Invoke(probeGate, new object[] { Input(path, Sha(path), claims, nativeSha) }));
-                string got = probeAnswer["Decision"] as string, why = probeAnswer["Reason"] as string;
-                Check(got == pair.Value && (got != "KeepOut" || why.Contains("not a reviewed pin")),
-                    "probe " + pair.Key + " is " + pair.Value + (pair.Value == "KeepOut" ? " as not a reviewed pin" : "") + ": " + got + " (" + why + ")");
+                string got = probeAnswer["Decision"] as string;
+                var notes = (string[])probeAnswer["Warn"] ?? new string[0];
+                bool noted = notes.Any(w => w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal));
+                Check(got == "Unchanged" && noted == pair.Value,
+                    "probe " + pair.Key + " starts" + (pair.Value ? ", noted as a BepInEx entry MNO has not reviewed" : " without a BepInEx note") + ": " + got + " " + String.Join(" | ", notes));
             }
         }
         else Check(false, "no probe folder given; the probe checks did not run");
@@ -399,7 +427,7 @@ static class PreparerTests
     }
 
     static Dictionary<string, object> Pass(string cacheRoot, string nativeSha, string[] dlls, string[] loaded) => new() {
-        ["GameManagedPath"] = managed, ["GameVersion"] = "0.9.3-261123", ["NativeModuleSha256"] = nativeSha, ["CacheRoot"] = cacheRoot,
+        ["GameManagedPath"] = managed, ["GameVersion"] = "0.9.3", ["NativeModuleSha256"] = nativeSha, ["CacheRoot"] = cacheRoot,
         ["Dlls"] = dlls, ["LoadedAssemblyNames"] = loaded, ["Reload"] = false, ["ContractVersion"] = 1,
     };
 
@@ -423,7 +451,7 @@ static class PreparerTests
         string folder = Path.GetDirectoryName(dll);
         for (string up = folder; up != null; up = Path.GetDirectoryName(up))
             if (Path.GetDirectoryName(up) == workshop) { folder = up; break; }
-        bool claimed = claims.TryGetValue(sha, out var claim) && claim.Native == nativeSha;
+        bool claimed = claims.TryGetValue(sha, out var claim) && (claim.Native == "*" || claim.Native == nativeSha);
         return new Dictionary<string, object> {
             ["OriginalPath"] = dll, ["Sha256OfOriginal"] = sha, ["FolderPath"] = folder, ["FolderLabel"] = Path.GetFileName(folder),
             ["AssemblyName"] = assemblyName, ["Claimed"] = claimed, ["IsLibrary"] = plugins.Count == 0, ["Plugins"] = plugins.ToArray(),
@@ -444,7 +472,7 @@ static class PreparerTests
             string sha = shaOf[dll];
             var row = new Row { Dll = dll, Sha = sha };
             rows[dll] = row;
-            if (claims.TryGetValue(sha, out var claim) && claim.Native != nativeSha) {
+            if (claims.TryGetValue(sha, out var claim) && claim.Native != "*" && claim.Native != nativeSha) {
                 row.Decision = claim.Fallback == "hold" ? "KeepOut" : "Unchanged";
                 row.Reason = "claim fallback=" + claim.Fallback;
                 continue;
