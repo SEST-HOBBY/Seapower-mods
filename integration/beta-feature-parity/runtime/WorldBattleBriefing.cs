@@ -14,7 +14,8 @@ using AnchorChain;
 
 namespace Sest.RuntimeFixes;
 
-// GCO only: a generated battle opens with the briefing screen of the
+// GCO and its Northern Flank only (GcoCampaigns): a generated battle opens
+// with the briefing screen of the
 // hand-built missions (owner, 29 Nov 2026): a real, credited photograph above
 // Dynamic Campaign Mod's own order on the left, and a drawn chart on the right.
 //
@@ -29,7 +30,7 @@ namespace Sest.RuntimeFixes;
 // exists (MissionBriefViewModel.ResolvePanes, LoadAssets).
 //
 // So this is a postfix on Write that only adds files to that folder and
-// rewrites the one text file, for a battle of this world and no other:
+// rewrites the one text file, for a battle of these campaigns and no other:
 //   * the banner: the photograph gco_briefing/manifest.json names for the
 //     first of the player's own ships, submarines or aircraft that has one,
 //     else one from the player's navy's pool, else none. Its caption is the
@@ -50,7 +51,6 @@ namespace Sest.RuntimeFixes;
 // symbol map instead of the drawn chart.
 internal static class WorldBattleBriefing
 {
-    internal const string CampaignIdPrefix = "sest.world_sandbox_2028.regional";
     private const string HarmonyId = "io.github.sest-hobby.world-battle-briefing";
     private const string WriterType = "DynamicCampaignMod.Game.Battle.MissionWriter";
     private const string Retained = "Dynamic Campaign Mod's own battle briefing retained";
@@ -239,7 +239,7 @@ internal static class WorldBattleBriefing
         if (plan == null || write == null) return null;
         var current = definition.GetValue(null, null);
         string id = current == null ? null : definitionId.GetValue(current) as string;
-        if (id == null || !id.StartsWith(CampaignIdPrefix, StringComparison.Ordinal))
+        if (!GcoCampaigns.Is(id))
         {
             if (otherSaid) return null;
             otherSaid = true;
@@ -261,7 +261,7 @@ internal static class WorldBattleBriefing
         if (!body.StartsWith("<Grid ", StringComparison.Ordinal) || !body.TrimEnd().EndsWith("</Grid>", StringComparison.Ordinal) || !WellFormed(body))
             throw new InvalidDataException(LeftFile + " is not the single <Grid> Dynamic Campaign Mod writes");
         var m = LoadManifest();
-        if (!m.Campaign.StartsWith(CampaignIdPrefix, StringComparison.Ordinal))
+        if (m.Campaign != GcoCampaigns.World)
             throw new InvalidDataException("gco_briefing/manifest.json is for another campaign");
 
         // Read once: the player's own units, DCM's estimates of the enemy.
