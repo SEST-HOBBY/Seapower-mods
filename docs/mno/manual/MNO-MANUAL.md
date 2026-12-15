@@ -142,10 +142,12 @@ Everything is backed up first under `%LOCALAPPDATA%\SEST\BetaCompatibility`. The
 MNO has two layers:
 
 - **Data:** campaigns, missions, unit fixes, photos. These do not depend on the exact game build. They are built on the game's 0.9.2 files, and the pack declares game version 0.9.3.
-- **Code:** SEST's own features. Each is matched to one exact game file. On any other build, SEST's code stays off.
+- **Code:** SEST's own features. MNO keeps a list of the game builds it has reviewed. On a reviewed build every feature runs. On any other build each feature still starts, checks what it needs and stands down with one log line if the game changed it; `RequireReviewedBuild=1` in `plugins\sest_runtime.ini` keeps all SEST code off instead.
 
 | Game build | What you get | Status |
 |---|---|---|
+| **0.9.3 Build 261204b** (Steam's public beta from 4 December 2026) | Everything, with the SEST plugins loaded by Keel 0.9.0 through the MNO Loader compat pack. Dynamic Campaign Mod 1.0.5. | Reviewed 15 December 2026. On the owner's PC: Keel start, Southern Reach and Southern Watch missions, a GCO career start, Contacts, Group Manager and Coordinated Strike pop-outs. |
+| 0.9.3 Build 261130 | Everything (R16 candidate). | Reviewed 2 December 2026. |
 | **0.9.3 Build 261123 public beta** | Everything: data, campaigns, and the R16 code features (SEST Runtime 1.8.0, UI 1.6.0). Dynamic Campaign Mod 1.0.2 runs through SEST's in-memory bridge. | Built and tested in automated checks, awaiting PC confirmation. |
 | 0.9.3 Build 261116 **public release** (Steam's default branch) | Campaigns and data, subject to game compatibility. No SEST code features. | **Not yet supported.** It is a different file from the beta. Support needs one reference capture from a PC on that branch first. |
 | 0.9.3 Build 261116 public beta (R15's build) | Campaigns and data. No SEST code features. | Not supported by R16. |
@@ -313,7 +315,7 @@ Unless a section says otherwise, the features in this chapter are SEST code. The
 ### Changing options
 
 Many features have switches in `plugins\sest_runtime.ini`, in the `[Runtime]` section, inside the MNO folder. `1` means on, `0` means off. Restart the game after a change.
-[owner to confirm: should players edit this file? Does a Steam update or SETUP overwrite their edits? The file shipped in the Workshop folder still has a header about Build 261021.]
+The file lists every option a player is likely to change, with its default. [owner to confirm: should players edit this file? Does a Steam update or SETUP overwrite their edits?]
 
 ### Feature status at a glance
 
@@ -327,7 +329,8 @@ Many features have switches in `plugins\sest_runtime.ini`, in the `[Runtime]` se
 | Ice shelves | **Off** | Not yet tested on a PC |
 | Icebergs | **Off** | Not yet tested on a PC |
 | Coordinated Strike colours and cost estimates | On | Built and tested in automated checks, awaiting PC confirmation |
-| Coordinated Strike pop-out button | **Off** | Off because it did not draw on the owner's second monitor (15 November) |
+| Coordinated Strike pop-out button | On | Rebuilt for Pop-Out Windows 2.x; checked on the owner's PC on Build 261204b (15 December). `StrikePopOut=0` removes it |
+| Contacts and Group Manager pop-out buttons | On | Checked on the owner's PC on Build 261204b (15-16 December). `ContactsPopOut=0` keeps Contacts on the main screen |
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
@@ -555,7 +558,7 @@ Selection, timing, readiness, salvo commands and launch logic stay the author's.
 
 **How to use it.** In a mission, press **F8** to open the planner as usual.
 
-**Pop out.** With Pop-Out Windows 2.0.1, a *Pop out* / *Return* button at the right of the panel's title strip floats the planner in a desktop window of its own, which you can put on any monitor; Pop-Out's own title-bar menu can also return it. The plan and every control stay the author's: SEST draws the panel into that window and passes it your clicks, wheel and typing. **F8** still hides and shows it; it comes back out when shown again. In `sest_runtime.ini` under `[Runtime]`, `StrikePopOut=0` removes the button and `StrikePopOutFlip=1` turns the picture over if your graphics setup shows it upside down. If anything in the pop-out fails, SEST returns the panel to the main screen and withdraws the button for that session.
+**Pop out.** With Pop-Out Windows (2.0.1 or 2.1.0), a *Pop out* / *Return* button at the right of the panel's title strip floats the planner in a desktop window of its own, which you can put on any monitor; Pop-Out's own title-bar menu can also return it. The plan and every control stay the author's: SEST draws the panel into that window and passes it your clicks, wheel and typing. **F8** still hides and shows it; it comes back out when shown again. In `sest_runtime.ini` under `[Runtime]`, `StrikePopOut=0` removes the button and `StrikePopOutFlip=1` turns the picture over if your graphics setup shows it upside down. If anything in the pop-out fails, SEST returns the panel to the main screen and withdraws the button for that session.
 
 ### 5.9 Ribbons and service awards
 
@@ -660,6 +663,10 @@ Sensor View switches the 3D view with `]` by default (set it in `BepInEx/config/
 
 ### 5.12 Working with other code mods
 
+**On Build 261204b with Keel 0.9.0** (the loader MNO is moving to), Keel starts the code mods and MNO's compat pack, the MNO Loader, adapts the reviewed images it claims; you trust the pack once in game. Keel's own report (`Keel-report.txt` in the game's BepInEx folder) names every mod it started, held or could not start. In the owner's 15 December run 78 mods ran, the MNO Loader claimed 32 images and changed 12, Drone Control's XQ-58 Shadow code refused the build by its own check, and 15 were not started (authors' holds and duplicate copies).
+
+The rest of this section describes the Build 261123 route.
+
 On Build 261123, SEST's loader starts other authors' code mods. It checks each one first. A mod that still needs game code 0.9.3 lacks, or whose own build check rejects 0.9.3, is held before it loads. It is named in `BepInEx\LogOutput.log`. Its data is kept.
 
 **Started or adapted by SEST on Build 261123** (built and tested in automated checks, awaiting PC confirmation):
@@ -711,6 +718,7 @@ These run without any action from you. Each has a switch in `plugins\sest_runtim
 | Task Force debrief | Lists again the ships lost in a mission you allocated the force for | `TaskForceDebrief` |
 | Towed sensor guard | Guards towed sonars that have an incomplete link | `TowedSensorGuard` |
 | Modifier registry repair | Makes sure every mod's `#!extend` files load, including MNO's cost catalogues and Cross-Deck files | `ModifierRegistry` |
+| Contacts window order | When a game window opens after Contacts, Contact Log and the game no longer swap the last place four times a second (it cost about 15 frames a second); clicking a window still brings it to the front | none: part of the Contacts bridge, which only binds the reviewed Contact Log 1.0.1 |
 
 MNO's data also carries many fixes where two mods clash: missile and bomb values, carrier and helicopter references, unit names, flags for 11 nations, airbase launch rates and English loading tips. `CREDITS.txt` lists every mod file MNO carries a changed copy of.
 
