@@ -155,7 +155,34 @@ static class HookTests
             "The Group Manager button only records its switch");
         Check(Calls(Body(bridge.GetMethod("BeforeFormation", All)), "Move"), "The Group Manager switch runs at the start of its next tick");
     }
-    // The standalone Contacts window and the Group Manager float because 2.0.1
+    // Contact Log 1.0.1 puts Contacts back at the end of the game's window
+    // panel whenever a window follows it. On 0.9.3-261204b a game window opened
+    // after Contacts follows it again, so the two swapped every 0.25 s. The
+    // runtime adds one test to that move and leaves the rest of UpdateStacking.
+    static void StackOrder(Assembly runtime, string workshop)
+    {
+        var log = Assembly.LoadFrom(Path.Combine(workshop, "3819427362/ContactLog.dll"));
+        var reviewed = (string[])runtime.GetType("Sest.RuntimeFixes.AuthorImages", true).GetField("ContactLog", All).GetValue(null);
+        Check(reviewed.Contains(Sha(log.Location)), "Captured Contact Log " + log.GetName().Version.ToString(3) + " is a reviewed image (data/author-images.json)");
+        var original = Body(M(log, "ContactLog.NativeWindow", "UpdateStacking"));
+        var contacts = runtime.GetType("Sest.RuntimeFixes.ContactWindowBridge", true);
+        var patched = ((IEnumerable<CodeInstruction>)contacts.GetMethod("HoldStackOrder", All).Invoke(null, new object[] { original })).ToList();
+        int hold = patched.FindIndex(i => (i.operand as MethodInfo)?.Name == "HoldStackMove");
+        int remove = patched.FindIndex(i => (i.operand as MethodInfo)?.Name == "RemoveChild");
+        Check(patched.Count == original.Count + 3 && patched.Count(i => (i.operand as MethodInfo)?.Name == "HoldStackMove") == 1,
+            "Contact Log's stacking gets exactly one window-order test (three instructions)");
+        Check(hold >= 2 && patched[hold - 1].opcode == OpCodes.Ldarg_0 && (patched[hold - 2].opcode == OpCodes.Bge || patched[hold - 2].opcode == OpCodes.Bge_S) &&
+            patched[hold + 1].opcode == OpCodes.Brtrue && Equals(patched[hold + 1].operand, patched[hold - 2].operand),
+            "The test joins 'index < count - 1' and skips to the same place, the window-order bookkeeping after the move");
+        Check(remove > hold && original.Count(i => (i.operand as MethodInfo)?.Name == "RemoveChild") == 1 &&
+            original.Any(i => (i.operand as MethodInfo)?.DeclaringType.FullName == "ContactLog.NativeWindow" && ((MethodInfo)i.operand).Name == "ApplyStacking"),
+            "The test sits before Contact Log's one move of Contacts; its Z-order stacking (ApplyStacking) still runs");
+        var guard = contacts.GetMethod("HoldStackMove", All);
+        Check(guard != null && guard.IsStatic && guard.ReturnType == typeof(bool) && guard.GetParameters().Single().ParameterType == typeof(object),
+            "HoldStackMove(object) takes Contact Log's window instance and answers whether to keep the order");
+        var allowed = contacts.GetField("StackMovesAllowed", All);
+        Check(allowed != null && allowed.IsLiteral && (int)allowed.GetRawConstantValue() >= 1, "Contact Log's own put-back still runs at least once before the order is held");
+    }
     // The standalone Contacts window and the Group Manager float because 2.0.1
     // passes ScreenCutOut.Current() (tracked windows that still have a visual
     // parent) to FloatingBoard.Update each LateUpdate.
@@ -220,6 +247,7 @@ static class HookTests
         FloatingWindows(pop);
         StrikeWindow(runtime, pop);
         ScreenSwitches(runtime, pop);
+        StackOrder(runtime, workshop);
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }

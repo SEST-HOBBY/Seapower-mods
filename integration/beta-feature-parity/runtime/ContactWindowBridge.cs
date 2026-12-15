@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
+using HarmonyLib;
 using Noesis;
 using SeaPower;
 using SeapowerUI;
@@ -51,7 +53,30 @@ internal static class ContactWindowBridge
 		internal bool LeavingDetached;
 
 		internal int LeftFrame;
+
+		// Contact Log moves asked for in a row to put Contacts back at the
+		// end of the game's window panel, and when the last was asked for.
+		internal int StackMoves;
+
+		internal float StackMoveAt;
+
+		internal bool StackHeld;
 	}
+
+	// Contact Log 1.0.1 keeps Contacts the last child of the game's window
+	// panel: when a window follows it, UpdateStacking takes Contacts out and
+	// adds it at the end again. On 0.9.3-261204b a game window opened after
+	// Contacts (Formation Manager, Standing Orders) then follows it again, so
+	// the two swap places every 0.25 s: templates re-applied, about 15 fps
+	// lost, two log lines each time. After two moves in a row the child order
+	// is left as it is until a tick no longer asks for a move. The rest of
+	// UpdateStacking still runs, so Contact Log's Z-order stacking (the window
+	// last opened or clicked on top) is unchanged.
+	private const int StackMovesAllowed = 2;
+
+	private const float StackMoveGap = 1f;
+
+	private static int stackHoldsReported;
 
 	// A window that leaves one Noesis view joins the other view only after the
 	// view it left has updated and drawn without it.
@@ -148,6 +173,15 @@ internal static class ContactWindowBridge
 			foreach (MethodInfo target in array)
 			{
 				Api.Hooks(target, typeof(ContactWindowBridge), "BeforeStacking", null, "io.github.sest-hobby.contacts-popout");
+			}
+			try
+			{
+				Api.Hooks(array[0], typeof(ContactWindowBridge), null, null, "io.github.sest-hobby.contacts-stacking", null, "HoldStackOrder");
+				Api.Log("Contacts window-order guard installed: Contact Log's move to the end pauses while another window keeps returning after it");
+			}
+			catch (Exception error)
+			{
+				Api.LogFailure("Contacts window-order guard inactive; Contact Log's stacking retained", error);
 			}
 			Api.Hooks(Api.Method(type, "Reset", typeof(void)), typeof(ContactWindowBridge), "BeforeReset", null, "io.github.sest-hobby.contacts-popout");
 			bound = true;
@@ -562,6 +596,78 @@ internal static class ContactWindowBridge
 		}
 		Entry value;
 		return !entries.TryGetValue(__instance, out value) || (!value.Detached && !value.Moving && !value.Leaving);
+	}
+
+	// Called from Contact Log's UpdateStacking (see HoldStackOrder) where it
+	// is about to put Contacts back at the end of its panel. True skips only
+	// that move.
+	internal static bool HoldStackMove(object instance)
+	{
+		try
+		{
+			if (NoesisTeardown.InProgress || !entries.TryGetValue(instance, out var value))
+			{
+				return false;
+			}
+			float unscaledTime = UnityEngine.Time.unscaledTime;
+			value.StackMoves = ((value.StackMoves > 0 && unscaledTime - value.StackMoveAt <= StackMoveGap) ? (value.StackMoves + 1) : 1);
+			value.StackMoveAt = unscaledTime;
+			bool flag = value.StackMoves > StackMovesAllowed;
+			if (flag && !value.StackHeld && stackHoldsReported < 3)
+			{
+				stackHoldsReported++;
+				Api.Log("Contacts window order: another window keeps returning after Contacts; Contact Log's move to the end paused while it does (Z-order stacking unchanged)");
+			}
+			value.StackHeld = flag;
+			return flag;
+		}
+		catch (Exception error)
+		{
+			Warn("Contacts window-order guard unavailable; Contact Log's stacking retained", error);
+			return false;
+		}
+	}
+
+	// Contact Log 1.0.1 UpdateStacking: 'if (index >= 0 && index < count - 1)
+	// { ...; RemoveChild(_panel, _window); Ui.Add(_panel, _window); ... }'.
+	// Adds '&& !HoldStackMove(this)' to that test; nothing else changes.
+	internal static IEnumerable<CodeInstruction> HoldStackOrder(IEnumerable<CodeInstruction> input)
+	{
+		List<CodeInstruction> list = input.ToList();
+		int num = -1;
+		for (int i = 3; i + 4 < list.Count; i++)
+		{
+			if (list[i].opcode == OpCodes.Ldloc_1 && list[i + 1].opcode == OpCodes.Ldloc_0 && list[i + 2].opcode == OpCodes.Ldc_I4_1 && list[i + 3].opcode == OpCodes.Sub && (list[i + 4].opcode == OpCodes.Bge || list[i + 4].opcode == OpCodes.Bge_S) && list[i - 3].opcode == OpCodes.Ldloc_1 && list[i - 2].opcode == OpCodes.Ldc_I4_0 && (list[i - 1].opcode == OpCodes.Blt || list[i - 1].opcode == OpCodes.Blt_S) && BranchTarget(list, list[i - 1].operand) >= 0 && BranchTarget(list, list[i - 1].operand) == BranchTarget(list, list[i + 4].operand))
+			{
+				if (num != -1)
+				{
+					throw new InvalidOperationException("Contact Log stacking test is ambiguous");
+				}
+				num = i + 4;
+			}
+		}
+		if (num < 0)
+		{
+			throw new InvalidOperationException("inspected Contact Log stacking test missing");
+		}
+		int num2 = list.FindIndex(num, (CodeInstruction c) => (c.operand as MethodInfo)?.Name == "RemoveChild");
+		if (num2 < 0 || list.Skip(num2 + 1).Any((CodeInstruction c) => (c.operand as MethodInfo)?.Name == "RemoveChild") || list[num + 1].labels.Count != 0)
+		{
+			throw new InvalidOperationException("inspected Contact Log move to the end missing");
+		}
+		list.InsertRange(num + 1, new CodeInstruction[3]
+		{
+			new CodeInstruction(OpCodes.Ldarg_0),
+			new CodeInstruction(OpCodes.Call, typeof(ContactWindowBridge).GetMethod("HoldStackMove", BindingFlags.Static | BindingFlags.NonPublic)),
+			new CodeInstruction(OpCodes.Brtrue, list[num].operand)
+		});
+		return list;
+	}
+
+	// Harmony gives each branch its own label; the target carries them all.
+	private static int BranchTarget(List<CodeInstruction> list, object label)
+	{
+		return (label is System.Reflection.Emit.Label target) ? list.FindIndex((CodeInstruction c) => c.labels.Contains(target)) : (-1);
 	}
 
 	internal static bool BeforeSaveGeometry(object __instance)
