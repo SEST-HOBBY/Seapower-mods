@@ -19,11 +19,14 @@ public static partial class BetaAssemblyPolicy
     internal const string Campaign261123Audit = "HasNightCapableSensors=1, attack-property=14, drawing-layer=1, flat-tiles=2, fuel-refresh=1, globe-fail-guard=1, group-brush=2, locations=4, scheduler-timing=1, side-colour=8, terrain-background=1";
 
     private static ImageAdapter Campaign261123Adapter() => new ImageAdapter {
-        Name = "Campaign261123", Hashes = new[] { CampaignHash },
+        Name = "Campaign261123", Hashes = CampaignHashes,
         RequireNative = Campaign261123RequireNative,
         RewriteMethod = Campaign261123Rewrite,
         RewriteCall = Campaign261123Call,
         ExpectedAudit = Campaign261123Audit,
+        // 1.0.5 reads Assembly.Location once more (the shared locations rule);
+        // every other rewrite has the same count at the same checked sites.
+        AuditByHash = new() { [Campaign105Hash] = Campaign261123Audit.Replace("locations=4", "locations=5") },
     };
 
     private static bool Campaign261123Rewrite(AdapterScope scope, TypeDefinition type, MethodDefinition method)

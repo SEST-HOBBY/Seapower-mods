@@ -20,7 +20,7 @@ internal sealed class MnoPass
 {
     internal string ManagedPath, NativePath, NativeSha256, NativeFileSha256, CacheRoot, PreparerSha256, CompatSha256, PreparerFolder;
     // True only when both Keel's NativeModuleSha256 and the file on disk are
-    // the reviewed 0.9.3-261123 build. Adapters and pins run only then.
+    // a reviewed build (data/game-builds.json). Adapters run only then.
     internal bool BuildMatches;
     internal ModuleDefinition Native;
     internal BetaAssemblyPolicy.DuplicateGate Gate;
@@ -43,8 +43,6 @@ internal sealed class MnoDecision
 
 public static partial class BetaAssemblyPolicy
 {
-    // The one game build MNO's adapters, holds and pins were reviewed on.
-    internal const string MnoNativeBuild = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
     // The startup holds MNO keeps under Keel: the author verdicts. The three
     // R.A.T.S. Keel holds were SEST decisions against a second loader; under
     // Keel they are dropped by design.
@@ -74,8 +72,8 @@ public static partial class BetaAssemblyPolicy
         // Keel holds claimed images itself on another build and never asks;
         // this is the same rule, kept here in case it is asked anyway.
         if (claimed && !pass.BuildMatches)
-            return MnoDecision.Make(MnoDecision.KeepOut, "MNO reviewed this image for Sea Power 0.9.3-261123 (ea653e49) only; this game build is "
-                + Short(pass.NativeSha256) + ". Held until MNO reviews it on this build");
+            return MnoDecision.Make(MnoDecision.Unchanged, "MNO reviewed its adapter for this image on " + String.Join(", ", ReviewedGameBuildVersions)
+                + "; this game build is " + GameBuildName(pass.NativeSha256) + ", so it loads as published");
         if (IsMnoHold(hash))
             return MnoDecision.Make(MnoDecision.KeepOut, StartupHolds[hash] + ". Data retained; this feature awaits a verified author port");
         // Keel's scanner leaves these files out and never offers them, so this
@@ -116,29 +114,39 @@ public static partial class BetaAssemblyPolicy
         // A library (no plugin type) is left for the resolver, as in R16.
         if (!anchorChain && !bepInEx) return LibraryDecision(pass, module);
         var adapter = AdapterFor(hash);
+        // Findings that do not stop this DLL: they go to Keel's report (Warn).
+        var notes = new List<string>();
         if (KeelStartsBepInEntry(module)) {
             // Keel would start a BepInEx entry of this DLL: start only the
             // reviewed pins (the allow-list).
+            // Keel starts BepInEx plugins itself, with its checks and crash
+            // guard. R16's own runner allowed only reviewed pins; under Keel
+            // an unreviewed one starts and the report says MNO has not seen it.
             var pin = WorkshopBepInFor(hash);
-            if (pin == null)
-                return MnoDecision.Make(MnoDecision.KeepOut, "a BepInEx-only plugin that is not a reviewed pin (SHA-256 " + Short(hash)
-                    + "). MNO starts only the BepInEx-only Workshop plugins it has reviewed. Data retained");
-            string refusal = WorkshopBepInRefusal(module, source, pin);
+            string refusal = pin == null ? null : WorkshopBepInRefusal(module, source, pin);
             if (refusal != null) return MnoDecision.Make(MnoDecision.KeepOut, refusal + ". Data retained");
+            if (pin == null) notes.Add("a BepInEx plugin MNO has not reviewed (SHA-256 " + Short(hash) + "); it runs under Keel's checks");
         }
         var bad = InvalidNativeFields(module, pass.Native);
         if (adapter != null) bad.RemoveAll(finding => adapter.AcceptedNativeFields.Contains(finding));
-        if (bad.Count != 0) return MnoDecision.Make(MnoDecision.KeepOut, "native field layout: " + String.Join("; ", bad.Take(4)));
-
         bool adapt = IsAdaptedHash(hash);
+        // An image MNO adapts must come out clean. Any other DLL is the
+        // author's and Keel's call: MNO says what it found and lets it start.
+        if (bad.Count != 0 && adapt && pass.BuildMatches)
+            return MnoDecision.Make(MnoDecision.KeepOut, "native field layout: " + String.Join("; ", bad.Take(4)));
+        if (bad.Count != 0) notes.Add("native field layout: " + String.Join("; ", bad.Take(4)));
+
+        adapt = adapt && pass.BuildMatches;
         string audit = null, cached = null;
         if (adapt) {
             if (!keelClaimed)
-                return MnoDecision.Make(MnoDecision.KeepOut, "this image needs MNO's adapter, but Keel did not grant MNO's claim on it "
-                    + "(another preparer may claim it too). Held");
+                return WithNotes(MnoDecision.Make(MnoDecision.Unchanged, "MNO adapts this image, but Keel did not grant MNO's claim on it "
+                    + "(another compat pack may claim it too); it loads as published"), notes);
             if (!TryReuseCache(pass, hash, out cached, out audit)) {
                 try { audit = AdaptCapturedImage(module, pass.Native, hash); }
-                catch (Exception e) { return MnoDecision.Make(MnoDecision.KeepOut, "adapter refused: " + e.Message); }
+                catch (Exception e) {
+                    return WithNotes(MnoDecision.Make(MnoDecision.Unchanged, "MNO's adapter did not apply (" + e.Message + "); it loads as published"), notes);
+                }
                 RetargetToCompat(module);
             }
         }
@@ -146,9 +154,13 @@ public static partial class BetaAssemblyPolicy
         // this check when it was written).
         if (cached == null) {
             var missing = UnresolvedNativeMembers(module, pass.Native);
+            if (missing.Count != 0 && adapt)
+                return MnoDecision.Make(MnoDecision.KeepOut, "MNO's adapted image still names " + missing.Count + " game member(s) this build does not have: "
+                    + String.Join("; ", missing.Take(4)) + ". Data retained");
+            // Keel warns about these too and starts the DLL; the part that
+            // uses them fails alone (Pop-Out 2.1.0 and IsPipSource, Dec 2026).
             if (missing.Count != 0)
-                return MnoDecision.Make(MnoDecision.KeepOut, "names " + missing.Count + " game member(s) this build does not have: "
-                    + String.Join("; ", missing.Take(4)) + ". Awaiting an author port; data retained");
+                notes.Add("names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4)));
         }
         var companions = new List<CompanionImage>();
         try {
@@ -170,6 +182,7 @@ public static partial class BetaAssemblyPolicy
                 decision = new MnoDecision { Decision = MnoDecision.Use, Path = path, Audit = audit };
             }
             else decision = MnoDecision.Make(MnoDecision.Unchanged, null);
+            WithNotes(decision, notes);
             foreach (var companion in companions)
                 decision.LoadFirst.Add(companion.Cached ?? WriteCache(pass, companion.Module, companion.Source, companion.Hash, companion.Audit, false));
             return decision;
@@ -177,6 +190,12 @@ public static partial class BetaAssemblyPolicy
         finally {
             foreach (var companion in companions) { companion.Module?.Dispose(); companion.Resolver?.Dispose(); }
         }
+    }
+
+    private static MnoDecision WithNotes(MnoDecision decision, List<string> notes)
+    {
+        foreach (string note in notes) decision.Warn.Add("MNO: " + note);
+        return decision;
     }
 
     private const string AcPluginAttribute = "AnchorChain.ACPlugin", BepInPluginAttribute = "BepInEx.BepInPlugin";

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds MNO Loader (MNO.Compat.dll and MNO.Preparer.dll) from the captured
-# Sea Power 0.9.3-261123 references. It never installs or changes a game,
+# Builds MNO Loader (MNO.Compat.dll and MNO.Preparer.dll) from captured Sea
+# Power references of a build data/game-builds.json lists. It never installs or changes a game,
 # BepInEx or Workshop file.
 #
 #   integration/mno-loader/build.sh <output folder> [references folder]
@@ -33,7 +33,6 @@ sha() { sha256sum "$1" | cut -d' ' -f1; }
 
 # Pinned as in build-roslyn.ps1.
 declare -A pins=(
-    ["managed/Seapower-Scripts.dll"]=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a
     ["managed/Noesis.NoesisGUI.dll"]=9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d
     ["managed/UnityEngine.CoreModule.dll"]=4a5d7300d9ffe075e0216570689a9f090e04bbf6ace60abc69ea9401c42a0c62
     ["managed/UnityEngine.InputLegacyModule.dll"]=d4432ae56ce09d38fe07a004ee43c0a7c2b2f0676b233e54eb316fd1ab4d1808
@@ -67,8 +66,12 @@ for rel in "${reflist[@]}"; do
     [ -n "$want" ] || { echo "Reference not listed in capture.json: $rel" >&2; exit 1; }
     [ "$(sha "$refs/$rel")" = "$want" ] || { echo "Capture integrity failure: $rel" >&2; exit 1; }
 done
-[ "$(grep -o '"native_sha256": *"[0-9a-f]*"' "$capture" | grep -o '[0-9a-f]\{64\}')" = "${pins[managed/Seapower-Scripts.dll]}" ] ||
-    { echo "This build targets Sea Power 0.9.3-261123 (ea653e49) only." >&2; exit 1; }
+# The game build: the capture's, which must be one data/game-builds.json
+# lists (the one place a reviewed build is added), and the file itself.
+target=$(grep -o '"native_sha256": *"[0-9a-f]*"' "$capture" | grep -o '[0-9a-f]\{64\}')
+grep -q "\"seapower_scripts_sha256\": *\"$target\"" "$root/data/game-builds.json" ||
+    { echo "The capture's game build ($target) is not in data/game-builds.json." >&2; exit 1; }
+[ "$(sha "$refs/managed/Seapower-Scripts.dll")" = "$target" ] || { echo "Capture integrity failure: managed/Seapower-Scripts.dll" >&2; exit 1; }
 
 command -v dotnet >/dev/null || { echo "dotnet (a .NET 8 or newer SDK) is required." >&2; exit 1; }
 command -v mono >/dev/null || { echo "mono is required to run the claim generator." >&2; exit 1; }
@@ -100,7 +103,7 @@ printf 'namespace MNO.Loader { internal static class BuildPins { internal const 
 
 # MNO.Preparer: the R16 policy and adapter files, linked unchanged (the
 # loader loop, the BepInEx runner and the bridges stay out), plus MNO's own.
-linked=(AssemblyPolicy.cs AssemblyPolicy.Companions.cs AssemblyPolicy.Duplicates.cs StartupPolicy.cs WorkshopBepInPolicy.cs)
+linked=(AssemblyPolicy.cs AssemblyPolicy.Companions.cs AssemblyPolicy.Duplicates.cs AssemblyPolicy.GameBuilds.cs StartupPolicy.cs WorkshopBepInPolicy.cs)
 mapfile -t preparer_src < <( { for f in "${linked[@]}"; do echo "$fork/$f"; done; ls "$fork"/AssemblyAdapters*.cs; ls "$here"/src/Preparer/*.cs; } | sorted)
 [ "$(ls "$fork"/AssemblyAdapters*.cs | wc -l)" -eq 12 ] || { echo "Expected the 12 R16 adapter files." >&2; exit 1; }
 preparer_refs=("${refargs[@]}" "-r:$out/MNO.Compat.dll")
@@ -135,7 +138,7 @@ cp "$root/integration/beta-anchorchain/LICENSE.md" "$out/LICENSE-beta-anchorchai
 # Receipt, byte-reproducible (no time stamp).
 {
     printf '{\n  "format": 1,\n  "status": "compiled-not-gameplay-verified",\n'
-    printf '  "target_game_sha256": "%s",\n' "${pins[managed/Seapower-Scripts.dll]}"
+    printf '  "target_game_sha256": "%s",\n' "$target"
     printf '  "compiler": "Roslyn %s (dotnet SDK %s; C# 12, deterministic, optimised, no standard library)",\n' "$compiler_version" "$(basename "$sdk")"
     printf '  "files": {\n    "MNO.Compat.dll": "%s",\n    "MNO.Preparer.dll": "%s",\n' "$compat_sha" "$(sha "$out/MNO.Preparer.dll")"
     printf '    "_info.ini": "%s",\n    "LICENSE.md": "%s",\n    "LICENSE-beta-anchorchain.md": "%s"\n  },\n' \
@@ -144,7 +147,7 @@ cp "$root/integration/beta-anchorchain/LICENSE.md" "$out/LICENSE-beta-anchorchai
     printf '  "references": {\n'
     i=0; for rel in "${reflist[@]}"; do i=$((i+1)); sep=","; [ $i -eq ${#reflist[@]} ] && sep=""; printf '    "%s": "%s"%s\n' "$rel" "$(sha "$refs/$rel")" "$sep"; done
     printf '  },\n  "source_files": {\n'
-    mapfile -t all < <(printf '%s\n' "${compat_src[@]}" "${preparer_src[@]}" "$here/tools/ClaimGen.cs" "$here/build.sh" "$here/_info.ini" "$here/LICENSE.md" "$root/integration/beta-anchorchain/LICENSE.md" | sorted | uniq)
+    mapfile -t all < <(printf '%s\n' "${compat_src[@]}" "${preparer_src[@]}" "$here/tools/ClaimGen.cs" "$here/build.sh" "$root/data/game-builds.json" "$here/_info.ini" "$here/LICENSE.md" "$root/integration/beta-anchorchain/LICENSE.md" | sorted | uniq)
     i=0; for f in "${all[@]}"; do i=$((i+1)); sep=","; [ $i -eq ${#all[@]} ] && sep=""; printf '    "%s": "%s"%s\n' "${f#$root/}" "$(sha "$f")" "$sep"; done
     printf '  }\n}\n'
 } > "$out/build-receipt.json"

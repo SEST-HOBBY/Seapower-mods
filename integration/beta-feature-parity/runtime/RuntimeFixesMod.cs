@@ -20,11 +20,6 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				using SHA256 sHA = SHA256.Create();
 				text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
 			}
-			if (text != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
-			{
-				Api.Log("inactive: uninspected native assembly " + text);
-				return;
-			}
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
@@ -33,6 +28,24 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				return;
 			}
 			string[] lines = File.ReadAllLines(Path.Combine(fullName, "plugins", "sest_runtime.ini"));
+			// The reviewed builds are data/game-builds.json (GameBuilds.cs). On
+			// any other build every feature still starts, each behind its own
+			// try/catch below and Keel's checks, so a game update no longer
+			// switches MNO off; RequireReviewedBuild=1 restores the old stop.
+			if (!GameBuilds.IsReviewed(text))
+			{
+				if (Policy.TextOption(lines, "RequireReviewedBuild", "0") == "1")
+				{
+					Api.Log("inactive: game build " + GameBuilds.Name(text) + " is not reviewed and RequireReviewedBuild=1");
+					return;
+				}
+				Api.Log("game build " + GameBuilds.Name(text) + " is not in MNO's reviewed list (" + string.Join(", ", GameBuilds.ReviewedVersions)
+					+ "); every feature starts behind its own guard. Report what fails.");
+			}
+			else
+			{
+				Api.Log("game build " + GameBuilds.Name(text) + " (reviewed)");
+			}
 			// Beta only: both default to on when the pack's options file predates them.
 			if (Policy.TextOption(lines, "ModifierRegistry", "1") == "1")
 			{

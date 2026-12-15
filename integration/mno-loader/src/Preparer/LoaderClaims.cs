@@ -5,10 +5,12 @@
 // (generated/Claims.g.cs); the tests compare those lines with this table and
 // with the R16 fork's own tables.
 //
-// Every claim is "<source SHA-256>|native=<ea653e49... in full>|fallback=hold".
-// Adapters use fallback=hold too: the R16 loader never loads an adapted
-// image unadapted (a changed audit or another game build refuses it), and
-// the unadapted image names members 0.9.3-261123 does not have.
+// One claim per source hash and reviewed game build (data/game-builds.json,
+// AssemblyPolicy.GameBuilds.cs): "<source SHA-256>|native=<build>|fallback=original".
+// fallback=original: on a build MNO has not reviewed, or when Keel cannot use
+// MNO's copy, Keel loads the author's DLL as published, under its own checks
+// and crash guard. The author may have fixed it; if not, that one mod fails
+// and the rest play. (R16 held them; that made every game update a stop.)
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,5 +45,5 @@ public static partial class BetaAssemblyPolicy
     }
 
     internal static string[] MnoClaimLines() =>
-        MnoClaims().Keys.Select(hash => hash + "|native=" + MnoNativeBuild + "|fallback=hold").ToArray();
+        MnoClaims().Keys.SelectMany(hash => ReviewedGameBuildHashes.Select(native => hash + "|native=" + native + "|fallback=original")).ToArray();
 }

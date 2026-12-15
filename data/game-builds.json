@@ -1,0 +1,22 @@
+{
+ "_comment": "The Sea Power builds MNO's code has been reviewed on, by the SHA-256 of Sea Power_Data/Managed/Seapower-Scripts.dll. This file is the only place a build is added. tools/sync_game_builds.py writes it into the C# that reads it (the compat pack's claims, the adapters' native check, the SEST plugins' build check); tools/tests/test_game_builds.py fails when they differ. A build that is not listed still runs MNO: each SEST feature starts behind its own guard and Keel's checks, and the compat pack's claims fall back to the published DLLs. 'reviewed' means the adapters' structural checks and the API diff were run against that build; 'played' means it was also played on the PC.",
+ "format": 1,
+ "builds": [
+  {
+   "version": "0.9.3-261130",
+   "seapower_scripts_sha256": "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928",
+   "steam_branch": "stable (Public Beta)",
+   "status": "played",
+   "reviewed": "2026-12-02",
+   "note": "R16 on the SEST Anchor Chain fork"
+  },
+  {
+   "version": "0.9.3-261204b",
+   "seapower_scripts_sha256": "d407c91ef1065cba8501130df77d9e0b526deb3741abeda9759b7943436fe14f",
+   "steam_branch": "stable (Public Beta), build 27151117",
+   "status": "reviewed",
+   "reviewed": "2026-12-15",
+   "note": "API diff against 261130: CameraManager.IsPipSource(Camera) removed; AstarPathfindingProject changed. First build MNO runs on Keel 0.9.0"
+  }
+ ]
+}
