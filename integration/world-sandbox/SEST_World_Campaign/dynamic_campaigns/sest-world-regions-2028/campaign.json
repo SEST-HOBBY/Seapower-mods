@@ -1806,7 +1806,7 @@
     },
     {
       "id": "home_chn_ream",
-      "name": "Ream Naval Base (Cambodia, PLA support)",
+      "name": "Ream Naval Base (Cambodia - PLA support)",
       "side": "red",
       "nation": "China",
       "kind": "NavalBase",
@@ -3619,7 +3619,7 @@
       ]
     },
     {
-      "name": "Italian defense force base, Djibouti (unnamed in R01) patrol",
+      "name": "Italian defense force base - Djibouti (unnamed in R01) patrol",
       "side": "blue",
       "base": "hoa_djibouti_it_base",
       "type": "Surface",
@@ -4007,7 +4007,7 @@
       ]
     },
     {
-      "name": "Japanese defense force base, Djibouti (unnamed in R01) P-3C",
+      "name": "Japanese defense force base - Djibouti (unnamed in R01) P-3C",
       "side": "blue",
       "base": "hoa_djibouti_jp_base",
       "type": "Air",
@@ -4232,7 +4232,7 @@
       ]
     },
     {
-      "name": "Naha (JMSDF air station, Okinawa) P-3C",
+      "name": "Naha (JMSDF air station - Okinawa) P-3C",
       "side": "blue",
       "base": "jpn_okinawa_naha",
       "type": "Air",
@@ -4975,7 +4975,7 @@
       ]
     },
     {
-      "name": "Ream Naval Base (Cambodia, PLA support) harbour",
+      "name": "Ream Naval Base (Cambodia - PLA support) harbour",
       "side": "red",
       "base": "home_chn_ream",
       "type": "Surface",
@@ -6572,7 +6572,7 @@
       ]
     },
     {
-      "force": "Italian defense force base, Djibouti (unnamed in R01) patrol",
+      "force": "Italian defense force base - Djibouti (unnamed in R01) patrol",
       "points": [
         [
           12.124,
