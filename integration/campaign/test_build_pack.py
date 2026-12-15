@@ -1674,6 +1674,16 @@ class StandoffAndClosure(unittest.TestCase):
             side="red", mod="SEST_RAN_Fleet", type="ran_ffh_anzac",
             station="spoiler", weapons="Hold"))), 1)
 
+    @staticmethod
+    def mod_read_for(uid):
+        """The catalogue id of the mod whose unit file the game reads for uid.
+        The roster check wants the mod a unit is there for; which one that is
+        moves with the authors (the 15 Dec 2026 capture: Modern US Navy began
+        shipping its own Ohio and outranks the submarine pack)."""
+        kind, _path = bp.unit_file(uid)
+        token = bp.owner(f"{kind}/{uid}.ini")
+        return next(m["id"] for m in bp.catalog()["mods"] if str(m["workshop_id"]) == token)
+
     def test_a_role_the_builder_does_not_name_is_not_passive(self):
         # Role=SSGN is in neither list, so is_combat() says no; a 1,000 NM
         # Tomahawk boat at Hold must still not start inside the standoff.
@@ -1681,7 +1691,7 @@ class StandoffAndClosure(unittest.TestCase):
         self.assertFalse(bp.is_passive("usn_ssgn_ohio"))
         self.assertTrue(bp.is_passive("ran_ms_super_p"))
         self.assertEqual(len(self.standoff(dict(
-            side="red", mod="us-submarines", type="usn_ssgn_ohio",
+            side="red", mod=self.mod_read_for("usn_ssgn_ohio"), type="usn_ssgn_ohio",
             station="spoiler", depth="periscope", weapons="Hold"))), 1)
 
     def test_the_decoy_alone_is_too_far_to_escort(self):
@@ -2383,18 +2393,51 @@ class RosterAndSeahawk(unittest.TestCase):
         self.assertEqual(credits["3736147136"], ("asset", f"{uid} / {folder}"))
 
     def test_the_strongest_reason_wins_whatever_the_rosters_order(self):
-        # The Hobart, sold first, loads a shared materials folder that Modern
-        # British Navy also ships; the Type 45, sold later, reads that mod's
-        # variants file. The row says the variant, as place() would.
+        # A unit sold first loads a shared model or materials folder from the
+        # mod whose variants file a ship sold later reads. The row says the
+        # variant, as place() would, in either order. Until the 15 Dec 2026
+        # capture the pair was the Hobart and Modern British Navy's Type 45;
+        # that mod no longer ships the folder, so the pair is found in the
+        # roster rather than named, and an author moving a folder can't
+        # retire the test.
         spec = next(s for s in bp.campaign_specs() if s["SLUG"] == "sest-southern-reach")
         bp.set_campaign(spec)
-        entries = [e for e in spec["ROSTER"] if e["unit"] in ("ran_ddg_hobart", "rn_ddg_type45_26")]
-        self.assertEqual([e["unit"] for e in entries], ["ran_ddg_hobart", "rn_ddg_type45_26"])
-        holder = bp.owner("vessels/rn_ddg_type45_26_variants.ini")
-        self.assertIn(holder, {t for t, _h, _d in bp.asset_credit(
-            "ran_ddg_hobart", bp.unit_file("ran_ddg_hobart")[1])})
-        credits = bp.roster_ini(entries)[1]
-        self.assertEqual(credits[holder], ("variant", f"rn_ddg_type45_26 {entries[1]['picks'][0]}"))
+        roster = spec["ROSTER"]
+
+        def variants_holder(e):
+            # The mod of a ship's variants file, where it is not also the mod
+            # that sells the ship: that one is credited `roster` and keeps it.
+            if bp.unit_type(e["unit"]) != "Vessel" or not e.get("picks"):
+                return None
+            kind, _path = bp.unit_file(e["unit"])
+            holder = bp.owner(f"{kind}/{e['unit']}_variants.ini")
+            return holder if holder != bp.owner(f"{kind}/{e['unit']}.ini") else None
+
+        def pair():
+            for i, first in enumerate(roster):
+                found = bp.unit_file(first["unit"])
+                if not found:
+                    continue
+                assets = {t for t, _h, _d in bp.asset_credit(first["unit"], found[1])}
+                for later in roster[i + 1:]:
+                    holder = variants_holder(later)
+                    if not holder or holder not in assets:
+                        continue
+                    # Only a pair where the first unit alone credits the mod
+                    # for less than a variant tests the order.
+                    alone = bp.roster_ini([first])[1].get(holder)
+                    if alone and alone[0] != "roster" \
+                            and bp.STRENGTH[alone[0]] > bp.STRENGTH["variant"]:
+                        return first, later, holder
+            return None
+
+        found = pair()
+        self.assertIsNotNone(found, "no ship in the roster loads a folder from a "
+                                    "later ship's variants mod")
+        first, later, holder = found
+        want = ("variant", f"{later['unit']} {later['picks'][0]}")
+        self.assertEqual(bp.roster_ini([first, later])[1][holder], want)
+        self.assertEqual(bp.roster_ini([later, first])[1][holder], want)
 
     def test_every_campaigns_roster_credits_its_units_model_folders(self):
         for spec in bp.campaign_specs():
@@ -5514,13 +5557,18 @@ class AlliedReserve(unittest.TestCase):
             counts[slug] = (len(sold) - len(own) - air, air)
         # Ships: the fleet's less Choules and the Supply-class AOR. Aircraft:
         # the 19 and 10 the twins sold (their "63 and 62 allied units on sale"
-        # less the 44 and 52 ships beyond the reserve they had), and since 10
+        # less the 44 and 52 ships beyond the reserve they had), since 10
         # Nov 2026 the RNZAF P-8A, which both campaigns' rows launch and
-        # recover.
+        # recover, and since the 15 Dec 2026 capture the B-52H: its author
+        # re-roled it Bomber (was HeavyBomber), the SEST B-52 ARRW file built
+        # on it followed, and the strike rows take a Bomber. A change here is
+        # a change in what the player can buy, so it is counted, not derived.
         ships = sum(1 for e in self.af.ALLIED if not self.md.is_aircraft(e)) - 2
-        self.assertEqual(counts, {"sest-southern-watch": (ships, 20),
-                                  "sest-southern-reach": (ships, 11),
+        self.assertEqual(counts, {"sest-southern-watch": (ships, 21),
+                                  "sest-southern-reach": (ships, 12),
                                   "sest-red-line": (2, 0)})
+        for slug in ("sest-southern-watch", "sest-southern-reach"):
+            self.assertIn("dts_b-52h", self.built_roster(slug), slug)
 
     def test_the_aircraft_judgement_is_usable_allieds(self):
         # Re-judged here on the built missions, read back into the placement
