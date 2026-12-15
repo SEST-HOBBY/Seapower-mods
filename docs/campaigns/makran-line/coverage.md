@@ -26,7 +26,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `modern-plan-systems` | Modern PLAN Systems | `store` | pns_type_054a_p / plan_cal_76mm | The Fuel Road |
 | `pakistani-pack` | Pakistani Pack | `unit` | pns_type_054a_p | The Fuel Road |
 | `pla-land-unit-pack` | PLA Land Unit Pack | `store` | pns_type_054a_p / pla_cal_apfsds_30mm | The Fuel Road |
-| `pla-plan-plaaf-aep` | PLA & PLAN & PLAAF AEP | `store` | pns_type_054a_p / plan_ly-80n | The Fuel Road |
+| `pla-plan-plaaf-aep` | PLA & PLAN & PLAAF AEP | `store` | pns_type_054a_p / plan_hq-16 | The Fuel Road |
 | `plaaf-aircraft-pack` | PLAAF Aircraft Pack | `store` | paf_jf-17_blk_ii / plaaf_rkl-700a | requisition roster |
 | `re-power-resupply` | RE-power: the resupply mod | `unit` | civ_ms_freighter_a | The Fuel Road |
 | `us-naval-aviation` | United States Naval Aviation | `store` | paf_jf-17_blk_ii / usn_mk-82 | requisition roster |

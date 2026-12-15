@@ -100,14 +100,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-557 of the unit files here are another author's file with
+568 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 557 below
+every file of its kind in the collection, and the 568 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -179,6 +179,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/ae_cvl_dedalo.ini
       100%  vessels/ae_cvl_dedalo_late.ini
       100%  vessels/ae_cvl_principe_asturias.ini
+      100%  vessels/ae_f31_pizarro.ini
       100%  vessels/ae_ffg_baleares_late.ini
       100%  vessels/ae_ffg_descubierta.ini
        98%  vessels/ae_ffg_descubierta_late.ini
@@ -274,11 +275,18 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/ita_lhd_trieste_saam32.ini
 
   Euromod - Modern Japanese Maritime Self Defence Force  (workshop 3695809489)
-      100%  ammunition/js_type23_asam.ini
+      100%  ammunition/jmsdf_type23_asam.ini
+      100%  vessels/jmsdf_aoe_mashu.ini
       100%  vessels/jmsdf_cg_asev.ini
+      100%  vessels/jmsdf_cvm_kaga.ini
+      100%  vessels/jmsdf_dd_akizuki.ini
       100%  vessels/jmsdf_dd_asahi.ini
       100%  vessels/jmsdf_ddg_atago.ini
+      100%  vessels/jmsdf_ddg_kongo.ini
+      100%  vessels/jmsdf_ddg_kongo_bmd.ini
       100%  vessels/jmsdf_ddg_maya.ini
+      100%  vessels/jmsdf_ddh_hyuuga.ini
+      100%  vessels/jmsdf_ddh_izumo.ini
       100%  vessels/jmsdf_ffg_mogami.ini
       100%  vessels/jmsdf_ffg_mogami_improved.ini
 
@@ -373,7 +381,7 @@ listed whatever the percentage: they are still that author's.
        97%  land_units/airbase_rnzaf_ohakea.ini from airfield_us_large.ini
 
   F-35C Lightning II Alt. Loadouts  (workshop 3607989779)
-       93%  aircraft/usn_f-35c.ini
+       92%  aircraft/usn_f-35c.ini
        98%  ammunition/usn_gbu-53.ini
 
   F/A-18 Murder Hornet with AIM-174B  (workshop 3430135740)
@@ -444,7 +452,6 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/plan_type_053h3_p2.ini
       100%  vessels/plan_type_054_p1.ini
       100%  vessels/plan_type_054_p2.ini
-      100%  vessels/plan_type_054a_p1 - 副本.ini
       100%  vessels/plan_type_054a_p1.ini
       100%  vessels/plan_type_054a_p2.ini
       100%  vessels/plan_type_054a_p3.ini
@@ -480,9 +487,9 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_ffg_oliver_hazard_perry_mlu.ini
       100%  vessels/usn_lcs_freedom_suw_early.ini
       100%  vessels/usn_lcs_freedom_suw_late.ini
-       99%  vessels/usn_lha_tarawa_y2k.ini
-       99%  vessels/usn_lhd_wasp.ini
-       99%  vessels/usn_lhd_wasp_early.ini
+      100%  vessels/usn_lha_tarawa_y2k.ini
+      100%  vessels/usn_lhd_wasp.ini
+      100%  vessels/usn_lhd_wasp_early.ini
       100%  vessels/usn_ssgn_virginia_blk5_vpm.ini
       100%  vessels/usn_ssn_los_angeles_flt2_90.ini
       100%  vessels/usn_ssn_los_angeles_flt3_2026.ini
@@ -494,6 +501,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_ssn_virginia_block5.ini
 
   Mogami-class Frigate  (workshop 3456859157)
+      100%  ammunition/js_type23_asam.ini
       100%  vessels/js_ffg_mogami.ini
       100%  vessels/js_ffg_mogami_improved.ini
 
@@ -568,7 +576,7 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_ugm_109e_tactical.ini
       100%  ammunition/wp_sa_n_20.ini
       100%  ammunition/wp_sa_n_20b.ini
-       93%  ammunition/wp_ss-n-14b.ini from wp_ss_n_14b.ini
+       96%  ammunition/wp_ss-n-14b.ini from wp_ss_n_14b.ini
       100%  ammunition/wp_ss_n_14c.ini
        99%  land_units/china_large_airbase.ini
        99%  land_units/usa_airbase.ini
@@ -721,11 +729,13 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/rfn_ffg_22350_5-8.ini
 
   Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)  (workshop 3468260539)
+      100%  ammunition/wp_3m14k_mw.ini
+      100%  ammunition/wp_3m22_mw.ini
       100%  vessels/wp_ssbn_redoctober.ini
       100%  vessels/wp_ssbn_typhoon.ini
       100%  vessels/wp_ssgn_oscar2.ini
-      100%  vessels/wp_ssgn_yasen.ini
-      100%  vessels/wp_ssgn_yasen_m.ini
+       99%  vessels/wp_ssgn_yasen.ini
+       99%  vessels/wp_ssgn_yasen_m.ini
 
   Thailand: The Siam Shield  (workshop 3711297532)
        98%  vessels/tha_aor_chula.ini
@@ -744,10 +754,6 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/tha_ptg_prabrarapak.ini
       100%  vessels/tha_ptg_ratcharit.ini
 
-  The Royal Navy  (workshop 3491248180)
-       92%  ammunition/knm_terne_shell.ini
-       91%  ammunition/rn_squid_shell.ini
-
   Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)  (workshop 3395022688)
        91%  ammunition/damage.ini
        99%  ammunition/wp_ss-n-12.ini
@@ -759,7 +765,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/plan_cvn_004.ini
 
   U.S. Navy 2027 Capabilities mod  (workshop 3606774881)
-       91%  aircraft/usn_ea-18g.ini
+       90%  aircraft/usn_ea-18g.ini
        97%  aircraft/usn_fa-18e.ini
        97%  aircraft/usn_fa-18f.ini
        99%  aircraft/usn_mh-60r.ini
@@ -776,19 +782,22 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_ddg_arleigh_flt1_064_2027.ini
       100%  vessels/usn_ddg_arleigh_flt2_072_2027.ini
       100%  vessels/usn_ddg_arleigh_flt2_075_2027.ini
-       94%  vessels/usn_ssn_virginia_seal_2027.ini
+       96%  vessels/usn_ssn_virginia_seal_2027.ini
 
   United States Naval Aviation  (workshop 3737267013)
-       96%  aircraft/usn_ea-18g_2020.ini
+       95%  aircraft/usn_ea-18g_2020.ini
        96%  aircraft/usn_f-35c_squadrons.ini
       100%  aircraft/usn_hh-60_squadrons.ini from usn_hh-60h_squadrons.ini
-       97%  aircraft/usn_mh-60r_squadrons.ini
+       96%  aircraft/usn_mh-60r_squadrons.ini
        98%  ammunition/usn_aim-9l.ini
        99%  ammunition/usn_gbu-12d.ini
        97%  ammunition/usn_gbu-39.ini
 
   Virginia-, Seawolf-, and Ohio-class Submarines  (workshop 3433957933)
-      100%  vessels/usn_ssgn_virginia_blk5_ext.ini
+       92%  ammunition/usn_rgm-109c.ini from usn_rgm-109e_mw.ini
+      100%  ammunition/usn_rgm-109e_mw.ini
+      100%  ammunition/usn_rgm-109mst_mw.ini
+       99%  vessels/usn_ssgn_virginia_blk5_ext.ini
       100%  vessels/usn_ssn_virginia.ini
       100%  vessels/usn_ssn_virginia_blk2.ini
       100%  vessels/usn_ssn_virginia_blk3.ini

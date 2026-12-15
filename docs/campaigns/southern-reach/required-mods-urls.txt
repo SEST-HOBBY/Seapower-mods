@@ -1,6 +1,6 @@
 Southern Reach - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-72 items, in canonical load order. NOT the Workshop item's
+74 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -25,6 +25,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864    # Euromod -
 https://steamcommunity.com/sharedfiles/filedetails/?id=3775128499    # Modern PLAN Systems
 https://steamcommunity.com/sharedfiles/filedetails/?id=3607989779    # F-35C Lightning II Alt. Loadouts
 https://steamcommunity.com/sharedfiles/filedetails/?id=3430135740    # F/A-18 Murder Hornet with AIM-174B
+https://steamcommunity.com/sharedfiles/filedetails/?id=3394781441    # B-52G with AGM-86 (realistic nuke)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3395022688    # Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3373960386    # Flight Deck Ops
 https://steamcommunity.com/sharedfiles/filedetails/?id=3820759806    # Euromod - Modern Royal Australian Navy Mod
@@ -57,6 +58,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3433957933    # Virginia-
 https://steamcommunity.com/sharedfiles/filedetails/?id=3602046770    # Boeing P-8 Poseidon
 https://steamcommunity.com/sharedfiles/filedetails/?id=3459682829    # A-10C
 https://steamcommunity.com/sharedfiles/filedetails/?id=3652097318    # B-1B Lancer
+https://steamcommunity.com/sharedfiles/filedetails/?id=3741944366    # B-52H Stratofortress
 https://steamcommunity.com/sharedfiles/filedetails/?id=3524112296    # Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3744475027    # KC-46A Pegasus - Strategic Tanker
 https://steamcommunity.com/sharedfiles/filedetails/?id=3746453639    # Civil Aircraft Mod (Airbus Family)
