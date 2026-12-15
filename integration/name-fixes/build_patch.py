@@ -50,6 +50,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODS = ROOT / "mods-source"
+sys.path.insert(0, str(ROOT / "integration"))
+from common import drift  # noqa: E402
+
+PACK = "SEST_Name_Fixes"
 OUT = Path(__file__).resolve().parent / "SEST_Name_Fixes"
 FILES = ("aircraft_names.ini", "vessel_names.ini", "land_units_names.ini")
 NAME_KEY = re.compile(r"^(Type|Default|Variant\d+|Squadron\d+|Callsigns)$")
@@ -228,6 +232,12 @@ def reviewed_category_declarations(name, winners, vanilla, corrections):
         key = (section, "Type")
         observed = (winners.get(key), vanilla.get(key), corrections.get(key))
         expected = ((source, author), game, (corrected, author))
+        if (winners.get(key) or (None, None))[1] != author and corrections.get(key) is None:
+            # The author dropped the unit's names (RN Expansion 1.1.1 retired
+            # its Nimrods, Dec 2026): the game's own Type stands, nothing to fix.
+            drift.skip(PACK, f"{name} {section} Type",
+                       f"{author} no longer names this unit; the game's {game!r} stands")
+            continue
         if observed != expected:
             stale.append(f"reviewed category {name} {section} Type: "
                          f"expected {expected!r}, now {observed!r}")
@@ -442,8 +452,12 @@ def main():
     # "Virginia" is a file a mod keeps in a backup folder) is a name for nothing.
     shipped = {f.stem.lower() for tok in order for kind in KIND_FILE
                if (MODS / tok / kind).is_dir() for f in (MODS / tok / kind).rglob("*.ini")}
-    stale += [f"MISSING_NAMES {uid}: no mod in the collection ships this unit any more"
-              for uid in MISSING_NAMES if uid.lower() not in shipped]
+    # Such a name is left out (common/drift.py), not a stop: the RN Expansion
+    # Mod's 1.1.1 clean-up (Dec 2026) retired seven of these at once.
+    for uid in sorted(MISSING_NAMES):
+        if uid.lower() not in shipped:
+            drift.skip(PACK, f"MISSING_NAMES {uid}", "no mod in the collection ships this unit any more")
+            del MISSING_NAMES[uid]
     for name in FILES:
         winners = {}
         for tok in order:
@@ -547,3 +561,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    drift.write(PACK)

@@ -176,7 +176,11 @@ GPS_BLOCK = ("[SensorSystem6] # Harpoon midcourse provider\n"
              "MountPosition=0,0,0\n"
              "ModuleType=Sensor\n"
              "\n")
-GPS_OWNER = "3606774881"   # U.S. Navy 2027, whose sensors.ini defines GPS_Receiver
+# The mods whose sensors.ini define GPS_Receiver and that the load order
+# carries. U.S. Navy 2027 defined it first; its December 2026 update
+# commented the section out, and US Naval Aviation's copy (the same
+# radio-command channel) keeps the link working. One of them is enough.
+GPS_PROVIDERS = {"3606774881": "U.S. Navy 2027", "3737267013": "US Naval Aviation"}
 # aircraft file -> (workshop id, links the wing pylons have upstream, links SEST writes)
 P8_GUIDANCE = {
     "usn_p8.ini": ("3602046770", [], ["SensorSystem6"]),
@@ -187,7 +191,8 @@ INFO_INI = """\
 Name=SEST Allied Fixes
 Description=Small allied corrections: the Boeing P-8's anti-ship fit pointed \
 at a Harpoon no mod defines (loaded empty) and its wing pylons linked no \
-guidance channel for them (they now link U.S. Navy 2027's GPS receiver), HMS \
+guidance channel for them (they now link the GPS receiver US Naval Aviation \
+and U.S. Navy 2027 define), HMS \
 Ocean could not operate the \
 Apache AH1 her sister hulls already support, the RNZAF and ROKN P-8 \
 squadrons named nations the game has no flag for, and the A-10C's infrared \
@@ -330,9 +335,9 @@ def check_gps_receiver(root=ROOT):
             sys.exit(f"{f.relative_to(root)}: [{GPS_SENSOR}] is no longer a radio-command "
                      "channel - re-check the P-8 Harpoon guidance link")
         owners.append(f.parts[-3])
-    if GPS_OWNER not in owners:
-        sys.exit(f"U.S. Navy 2027 no longer defines [{GPS_SENSOR}] - the P-8 Harpoon "
-                 "guidance link has no channel")
+    if not set(GPS_PROVIDERS) & set(owners):
+        sys.exit(f"neither {' nor '.join(GPS_PROVIDERS.values())} defines [{GPS_SENSOR}] "
+                 "any more - the P-8 Harpoon guidance link has no channel")
 
     harpoon = f"ammunition/{REPLACE}.ini"
     files = {}   # path in its folder, lower case -> every copy, mods then SEST packs

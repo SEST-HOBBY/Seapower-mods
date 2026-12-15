@@ -249,12 +249,6 @@ Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Canberra_at_HMAS_Kuttabul_December_2021.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-canberra_bomber - English Electric Canberra — RAAF
-Creator: Sheba_Also 43,000 photos
-Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-Source: https://commons.wikimedia.org/wiki/File:Canberra_Bomber_on_display_RAAF_Wagga_Wagga-1_(39358185481).jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 cb90 - Combat Boat 90
 Creator: A1C Josie Kemp
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Combat_Boat_90.jpg#Licensing
@@ -307,12 +301,6 @@ collins - Collins class submarine
 Creator: U.S. Navy photo by Mass Communication Specialist 1st Class Leonard Adams
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:HMAS_Collins_rises_to_the_surface_during_exercise_La_Perouse_in_2019.jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Collins_rises_to_the_surface_during_exercise_La_Perouse_in_2019.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
-county_ddg - County class destroyer
-Creator: U.S. Navy
-Licence: Public domain
-Source: https://commons.wikimedia.org/wiki/File:HMS_Antrim_D18_1976.jpeg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 daring_au - Daring class — HMAS Vampire
@@ -663,12 +651,6 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Tobruk_Departs_Fort_Hill_Wharf_January_2012_(6741824083).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-g24_ships_hms_amazon_f169_type_21_1986 - HMS Amazon (F169), Type 21 frigate, 1986
-Creator: Unknown US military person(s)
-Licence: Public domain
-Source: https://commons.wikimedia.org/wiki/File:HMS_Amazon_(F_169)_during_Exercise_RIMPAC_86.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas - Rothesay-class frigate HMS Rothesay (F107), 1987
 Creator: U.S. Navy
 Licence: Public domain
@@ -987,22 +969,10 @@ Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Sea_Harrier_FRS1_of_800_Naval_Air_Squadron_c1991.JPEG
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt1 - Harrier GR.3 of No. 1453 Flight RAF, Stanley, Falklands, 1984
-Creator: Petebutt
-Licence: Public domain
-Source: https://commons.wikimedia.org/wiki/File:Royal_Air_Force_(RAF)_Hawker_Siddeley_Harrier_GR3A_%27L%27_(Lima)_and_%27T%27_(Tango)_of_1453_Flight_RAF_on_the_flight-line_at_RAF_Stanley%2C_Falklands%2C_1984_21.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt2 - Nimrod R1 XW664 of No. 51 Squadron RAF, with a Sentry AEW1
 Creator: Photo: RAF IMAGE/MOD
 Licence: OGL v1.0 - http://NationalArchives.gov.uk/doc/open-government-licence/version/1/
 Source: https://commons.wikimedia.org/wiki/File:Formation_of_No_51_Squadron_Nimrod_R1_and_Sentry_AEW1_of_No_8-23_Squadron.10-04-2000_MOD_45137400.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
-g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt3 - Westland Wessex HU.5 XT761 (preserved, Royal Navy rescue scheme)
-Creator: Alan Wilson from Peterborough, Cambs, UK
-Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-Source: https://commons.wikimedia.org/wiki/File:Westland_Wessex_HU.5_%E2%80%98XT761%E2%80%99_(G-WSEX)_(51753577368).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt1 - Spanish Air Force EF-18 Hornets in formation, Aviano 2004 (class photo)
@@ -1909,12 +1879,6 @@ surion - ROK KUH-1 Surion
 Creator: Korea Aerospace Industries
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:KUH-1_Surion_in_Alaska_(12201684294).jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
-swiftsure - Swiftsure class submarine
-Creator: Royal Navy
-Licence: OGL v1.0 - http://NationalArchives.gov.uk/doc/open-government-licence/version/1/
-Source: https://commons.wikimedia.org/wiki/File:HMS_Superb_MOD_45138106.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 t28_ph - T-28 Trojan — Philippines

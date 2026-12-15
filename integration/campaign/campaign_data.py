@@ -3018,7 +3018,9 @@ MISSIONS.append(dict(
           name="USS Carl Vinson"),
         U("blue", "murder-hornet", "usn_cvn_nimitz_2000s", "carriers",
           name="USS Theodore Roosevelt"),
-        U("blue", "us-submarines", "usn_ssn_seawolf", "sub", name="USS Seawolf"),
+        # Modern US Navy added its own Seawolf in December 2026 and outranks
+        # ManeuverWarfare's in the load order, so the game reads that one.
+        U("blue", "modern-us-navy", "usn_ssn_seawolf", "sub", name="USS Seawolf"),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_scherger", "home",
           name="RAAF Base Scherger", nation="australia", weapons="Hold"),
         U("blue", "e-3g", "usaf_e-3g", "air", name="Sentry 40", weapons="Hold"),

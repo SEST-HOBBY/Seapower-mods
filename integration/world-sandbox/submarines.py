@@ -80,8 +80,12 @@ SUB_ADD = {
                         ("usn_ssgn_ohio_2027", 1, ["Michigan SSGN-727"]),
                         ("usn_ssn_seawolf_2027", 2, ["Seawolf SSN-21", "Connecticut SSN-22"]),
                         ("usn_ssn_seawolf_carter", 1, ["Jimmy Carter SSN-23"])],
-    "home_uk_faslane": [("rn_swiftsure_class_ssn", 5, ["HMS Astute", "HMS Ambush", "HMS Artful",
-                                                      "HMS Audacious", "HMS Anson"])],
+    # Euromod's December 2026 update added the Astute and Vanguard classes
+    # (and the RN Expansion Mod dropped the Swiftsure that stood in before).
+    "home_uk_faslane": [("rn_ssn_astute", 5, ["(S119) Astute", "(S120) Ambush", "(S121) Artful",
+                                              "(S122) Audacious", "(S123) Anson"]),
+                        ("rn_ssbn_vanguard", 4, ["(S28) Vanguard", "(S29) Victorious",
+                                                 "(S30) Vigilant", "(S31) Vengeance"])],
     # The register has five Collins at Stirling; HMAS Farncomb is in her
     # life-of-type extension at Osborne, so one more makes the six less one.
     "aus_stirling_hmas_stirling": [("ran_ssg_collins", 1, ["SSG 76 HMAS Dechaineux"])],
@@ -188,9 +192,8 @@ MAPPINGS = {
     ("US", "usn_ssgn_ohio_2027"): ("exact", "Ohio class SSGN", "US", "Michigan, the last in service"),
     ("US", "usn_ssn_seawolf_2027"): ("exact", "Seawolf class", "US", ""),
     ("US", "usn_ssn_seawolf_carter"): ("exact", "Seawolf class (Jimmy Carter)", "US", ""),
-    ("UK", "rn_swiftsure_class_ssn"): ("proxy", "Astute class", "UK",
-                                       "Swiftsure class, retired 1992-2010: the collection has no "
-                                       "Astute, and no SSBN at all"),
+    ("UK", "rn_ssn_astute"): ("exact", "Astute class", "UK", ""),
+    ("UK", "rn_ssbn_vanguard"): ("exact", "Vanguard class SSBN", "UK", ""),
     ("Japan", "jmsdf_ssn_unryu"): ("proxy", "Soryu and Taigei classes (conventional)", "Japan",
                                    "Red Storm Arsenal's fictional nuclear Unryu class; the "
                                    "collection has no modern JMSDF submarine. Unnamed: the boats "
@@ -258,7 +261,7 @@ UNUSABLE = [
 
 # Real classes the collection has no model of at all.
 MISSING = [
-    ("UK", "Vanguard and Dreadnought class SSBNs"),
+    ("UK", "Dreadnought class SSBN (in service from the 2030s)"),
     ("Japan", "Soryu and Taigei classes (Japan's boats are a fictional proxy)"),
     ("India", "Arihant class SSBN"),
     ("Indonesia", "Nagapasa class (the Chinese-supplied Type 039B boats of the author's scenario "

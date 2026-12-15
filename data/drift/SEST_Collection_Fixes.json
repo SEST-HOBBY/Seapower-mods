@@ -1,0 +1,26 @@
+{
+ "_comment": "Items this pack's builder left out because no installed mod ships them any more (integration/common/drift.py). Review, then either remove the entry from the builder's tables or re-export.",
+ "pack": "SEST_Collection_Fixes",
+ "skipped": [
+  {
+   "item": "[Type2031]",
+   "reason": "no mod redefines the sensor any more (was 3491248180); the game's own section loads, no restore needed"
+  },
+  {
+   "item": "ammunition/knm_terne_shell.ini",
+   "reason": "no mod ships the stale copy any more (was 3491248180); the game's own loads, no restore needed"
+  },
+  {
+   "item": "ammunition/rn_cal_113mm.ini",
+   "reason": "no mod ships the stale copy any more (was 3491248180); the game's own loads, no restore needed"
+  },
+  {
+   "item": "ammunition/rn_squid_shell.ini",
+   "reason": "no mod ships the stale copy any more (was 3491248180); the game's own loads, no restore needed"
+  },
+  {
+   "item": "ammunition/usn_agm-12b.ini",
+   "reason": "no mod ships the stale copy any more (was 3491248180); the game's own loads, no restore needed"
+  }
+ ]
+}

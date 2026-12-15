@@ -34,6 +34,8 @@ import contextlib
 import copy
 import hashlib
 import importlib.util
+import io
+import os
 import inspect
 import re
 import sys
@@ -556,7 +558,6 @@ class RussianRegistration(unittest.TestCase):
                             "Variant2": "Marshal Ustinov", "Variant3": "Chervona Ukrayina"},
         "wp_mrk_nanuchka3_rsa": {"Default": "Nanuchka III-class", "Variant17": "Smerch"},
         "wp_ptg_tarantul_r60": {"Default": "Projekt 12411", "Variant1": "R-60"},
-        "wp_bpk_udaloy2": {"Default": "Project 1155.1", "Variant1": "Admiral Chabanenko"},
         "wp_ssn_akula": {"Variant8": "K-328 Leopard", "Variant9": "K-154 Tigr",
                          "Variant11": "K-157 Vepr", "Variant12": "K-419 Kuzbass",
                          "Variant13": "K-335 Gepard", "Variant16": "K-295 Samara",
@@ -603,9 +604,9 @@ class RussianRegistration(unittest.TestCase):
         self.assertEqual(sorted(self.air),
                          sorted(uid + self.b.RU_AIR_STUB_SUFFIX for uid in self.b.RU_AIRCRAFT))
         self.assertEqual((len(self.b.RU_REREGISTER), len(self.b.RU_BY_SECTION), len(self.b.RU_AIRCRAFT)),
-                         (16, 12, 32))
-        self.assertEqual(len(self.stubs), 28)
-        self.assertEqual(len(self.air), 32)
+                         (16, 11, 33))
+        self.assertEqual(len(self.stubs), 27)
+        self.assertEqual(len(self.air), 33)
 
     def test_the_lists_are_apart_and_the_pashin_is_in_none(self):
         hulls = [self.b.RU_REREGISTER, self.b.RU_BY_SECTION, self.b.RU_LEFT_SOVIET]
@@ -819,6 +820,25 @@ class RussianRegistration(unittest.TestCase):
         self.assertIn("to the Russian Federation instead of the USSR", info)
         self.assertIn("Cold War aircraft stay Soviet", info)
 
+    def left_out(self, uid, kind="vessels"):
+        """build_russian_registrations() with one unit no mod ships, outside
+        strict mode: the items drift recorded, and no stub written."""
+        table = "RU_AIRCRAFT" if kind == "aircraft" else "RU_REREGISTER"
+        entry = "a test unit" if table == "RU_REREGISTER" else (self.b.ALL_SOVIET, "a test unit", None)
+        env = {k: v for k, v in os.environ.items() if k != "SEST_STRICT_DRIFT"}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(self.b, "OUT", Path(tmp)), \
+                mock.patch.dict(self.b.RU_REREGISTER, {}, clear=True), \
+                mock.patch.dict(self.b.RU_BY_SECTION, {}, clear=True), \
+                mock.patch.dict(self.b.RU_AIRCRAFT, {}, clear=True), \
+                mock.patch.dict(self.b.drift._skipped, {}, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            getattr(self.b, table)[uid] = entry
+            self.b.build_russian_registrations()
+            self.assertEqual(list(Path(tmp).rglob("*.ini")), [])
+            return [row["item"] for row in self.b.drift.skipped("SEST_Collection_Fixes")]
+
     def refused(self, uid, kind="vessels", table=None, entry=None, **patches):
         """build_russian_registrations() with one unit in one table, patched;
         the SystemExit's text."""
@@ -875,7 +895,11 @@ class RussianRegistration(unittest.TestCase):
         self.assertIn("no [Default]", self.refused(
             hull, read=lambda mod, rel: "[General]\n[Variant1]\nNation=Soviet\n"))
         self.assertIn("left Soviet", self.refused(hull, left=True))
-        self.assertIn("no mod ships", self.refused("sest_no_such_hull"))
+        # A unit no mod ships any more is left out (common/drift.py), and
+        # stops the build only in strict mode.
+        with mock.patch.dict(os.environ, {"SEST_STRICT_DRIFT": "1"}):
+            self.assertIn("no mod ships", self.refused("sest_no_such_hull"))
+        self.assertEqual(self.left_out("sest_no_such_hull"), ["sest_no_such_hull"])
         self.assertIn("writes vessels/", self.refused(
             hull, sest_writers=lambda rel: ["SEST_Some_Pack"]))
         # The REDFOR mod's 2017 Nanuchka III ships a variants file and no hull.
@@ -893,7 +917,9 @@ class RussianRegistration(unittest.TestCase):
             su57, "aircraft", extended_by_mods=lambda: {self.rel(su57, "aircraft"): ["3999999999"]}))
         self.assertIn("writes aircraft/wp_su-57_squadrons.ini itself", self.refused(
             su57, "aircraft", sest_writers=lambda rel: ["SEST_Some_Pack"]))
-        self.assertIn("no mod ships", self.refused("sest_no_such_jet", "aircraft"))
+        with mock.patch.dict(os.environ, {"SEST_STRICT_DRIFT": "1"}):
+            self.assertIn("no mod ships", self.refused("sest_no_such_jet", "aircraft"))
+        self.assertEqual(self.left_out("sest_no_such_jet", "aircraft"), ["sest_no_such_jet"])
         self.assertIn("no section Soviet", self.refused(
             su57, "aircraft", read=lambda mod, rel: "[General]\n[Default]\nNation=China\n[Squadron1]\n"))
 

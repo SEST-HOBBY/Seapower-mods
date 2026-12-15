@@ -44,6 +44,7 @@ from common.ras import LAND_ATTACK, LONG_RANGE_SAM, tag_ammunition  # noqa: E402
 from common import combat  # noqa: E402
 from common import quotes  # noqa: E402
 from common import airbase  # noqa: E402
+from common import drift  # noqa: E402
 from common import flags  # noqa: E402
 from common import aim424  # noqa: E402
 
@@ -1262,6 +1263,12 @@ def build_stale_vanilla_files():
     for rel, (shippers, marker, why) in STALE_VANILLA_FILES.items():
         found = sorted(p.parts[-3] for p in MODS.glob(f"*/{rel}")
                        if p.parts[-3] != "_vanilla")
+        if not found:
+            # Every stale copy is gone: the game's own file loads unaided.
+            drift.skip("SEST_Collection_Fixes", rel,
+                       f"no mod ships the stale copy any more (was {', '.join(shippers)}); "
+                       "the game's own loads, no restore needed")
+            continue
         if found != sorted(shippers):
             sys.exit(f"{rel}: now shipped by {found}, not {list(shippers)} - "
                      "re-decide which copy should load before restoring the game's")
@@ -1309,6 +1316,11 @@ def restore_vanilla_sensor_sections():
         pat = re.compile(rf"^\[{re.escape(name)}\][^\n]*\n(.*?)(?=^\[|\Z)", re.S | re.M)
         definers = sorted(f.parts[-3] for f in MODS.glob("*/systems/sensors.ini")
                           if f.parts[-3] != "_vanilla" and pat.search(read_file(f)))
+        if not definers:
+            drift.skip("SEST_Collection_Fixes", f"[{name}]",
+                       f"no mod redefines the sensor any more (was {', '.join(shippers)}); "
+                       "the game's own section loads, no restore needed")
+            continue
         if definers != sorted(shippers):
             sys.exit(f"[{name}]: now defined by {definers}, not {list(shippers)} - re-decide")
         m = pat.search(vanilla)
@@ -3813,12 +3825,8 @@ RU_BY_SECTION = {
         "ServiceDate 2005)",
         "Variant2 to Variant13 lie past the file's NumberOfVariants=1, so the game offers "
         "none of them; they are left as they are"),
-    "wp_bpk_udaloy2": (
-        ("Default", "Variant1"),
-        "Admiral Chabanenko, laid down at Yantar in 1989, launched in 1994 and commissioned "
-        "in 1999 (Wikipedia, Russian destroyer Admiral Chabanenko): launched in Russia "
-        "after 1991, as the Gepard was",
-        None),
+    # wp_bpk_udaloy2 (Admiral Chabanenko) was here until THE REDFOR MOD's
+    # December 2026 update removed the hull (data/drift, 15 Dec 2026).
     "wp_ssn_akula": (
         ("Variant8", "Variant9", "Variant11", "Variant12", "Variant13", "Variant16",
          "Variant17"),
@@ -3907,6 +3915,8 @@ RU_LEFT_SOVIET = {
 RU_AIRCRAFT = {
     "wp_su-57": (ALL_SOVIET, "the Su-57, first flown in 2010 and in Russian service from 2020",
                  None),
+    "wp_il-38N": (ALL_SOVIET, "the Il-38N, the Novella modernisation in Russian Navy service "
+                              "from 2014 (its own ServiceDate)", None),
     "wp_su-35s": (ALL_SOVIET, "the Su-35S, delivered from 2012 (its own ServiceDate)", None),
     "wp_su_35s": (ALL_SOVIET, "the Su-35S in Red Storm Arsenal's file (ServiceDate 2014)", None),
     "wp_su-30sm": (ALL_SOVIET, "the Su-30SM, ordered in 2011 and delivered from 2012", None),
@@ -3970,6 +3980,7 @@ RU_AIRCRAFT = {
 # squadron Soviet, with the reason; the game's own aircraft are left as the
 # game ships them (no stub touches a stock id).
 RU_AIRCRAFT_LEFT_SOVIET = {
+    "wp_tu-22m2b": "the Tu-22M2, a Cold War type (ServiceDate 1976)",
     "civ_il-76t": "the Il-76T freighter, a Cold War type (1970s)",
     "civ_il-76td": "the Il-76TD freighter, a Cold War type (1982)",
     "idn_tu-16ks1": "the Tu-16KS-1, a Cold War type",
@@ -4072,7 +4083,8 @@ def ru_registrations():
 
 def ru_stub(kind, uid, wanted, why, rest, extended, rostered):
     """(the stub's file name, its text, the sections it registers) for one
-    unit, or sys.exit with what stopped it."""
+    unit; None when no mod ships the unit at all (drift); or sys.exit with
+    what stopped it."""
     from common.ras import CLONES
     table, _folder, suffix = RU_KINDS[kind]
     rel = f"{kind}/{uid}_{table}.ini"
@@ -4093,6 +4105,8 @@ def ru_stub(kind, uid, wanted, why, rest, extended, rostered):
         sys.exit(f"{uid}: a stock campaign roster names it, and its missions generate "
                  f"Soviet units from that roster - drop it from {lists}")
     mod = top_provider(rel)
+    if mod == "_vanilla/original" and top_provider(f"{kind}/{uid}.ini") == "_vanilla/original":
+        return None      # gone from every mod: the caller records the drift
     if mod == "_vanilla/original":
         sys.exit(f"{uid}: no mod ships {rel} (re-export, or drop it from {lists})")
     if top_provider(f"{kind}/{uid}.ini") == "_vanilla/original":
@@ -4214,7 +4228,16 @@ def build_russian_registrations():
     extended, rostered = extended_by_mods(), stock_rostered()
     built = []
     for kind, uid, wanted, why, rest in ru_registrations():
-        name, text, chosen = ru_stub(kind, uid, wanted, why, rest, extended, rostered)
+        table = RU_KINDS[kind][0]
+        stub = ru_stub(kind, uid, wanted, why, rest, extended, rostered)
+        if stub is None:
+            # The unit is gone from every mod: a registration stub would
+            # extend nothing. Left out and reported, not a stop.
+            drift.skip("SEST_Collection_Fixes", uid,
+                       f"no mod ships {kind}/{uid}.ini or its {table} file any more "
+                       "(Russian registration)")
+            continue
+        name, text, chosen = stub
         (OUT / RU_KINDS[kind][1] / name).write_text(text, encoding="utf-8")
         built.append((kind, f"{uid} ({len(chosen)})"))
     return built
@@ -4283,3 +4306,4 @@ HitWaterSplashClass=TinyWaterSplashes
 
 if __name__ == "__main__":
     main()
+    drift.write("SEST_Collection_Fixes")
