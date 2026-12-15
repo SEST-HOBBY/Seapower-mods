@@ -299,8 +299,11 @@ GENERIC_TOKENS = {"ddg", "cg", "ffg", "take", "tao", "taoe", "flt", "esc", "csg"
 
 
 def clean_name(text):
-    """Validate: a name cannot contain ; # // [ or ]."""
+    """Validate: a name cannot contain ; # // [ or ]. Nor a comma: Sea Power reads a
+    city's Ports= and Airports= as comma-separated lists, so a base named with one
+    would leave its port or airfield in no city ("No city contains the port ...")."""
     text = re.sub(r"[;#\[\]]", " ", text).replace("//", "/")
+    text = re.sub(r"\s*,\s*", " - ", text.strip(" ,"))
     if text.count("'") % 2:
         text = text.replace("'", "")       # an unpaired quote left over from the register's prose
     return re.sub(r"\s+", " ", text).strip(" ,'\"")

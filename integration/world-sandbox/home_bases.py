@@ -222,7 +222,7 @@ HOME_BASES = [
         ("plan_type_056a", 1), ("plan_ptg_type037IIE", 2)], yard=False, depot=False),
     air("China", "home_chn_woody_island", "Woody Island (Paracels)", 16.835, 112.34, 100, [
         ("plaaf_j-11b", 6)], field="china_large_airbase"),
-    naval("China", "home_chn_ream", "Ream Naval Base (Cambodia, PLA support)", 10.507, 103.613, [
+    naval("China", "home_chn_ream", "Ream Naval Base (Cambodia - PLA support)", 10.507, 103.613, [
         ("plan_type_056a", 2)], yard=False, depot=False),
     air("China", "home_chn_longtian", "Longtian Air Base (Fujian)", 25.7, 119.45, 30, [
         ("plaaf_j-16", 12), ("plaaf_j-10c", 12)]),

@@ -2031,7 +2031,7 @@
    ],
    "outcome": "converted",
    "why": "patrol force",
-   "force": "Italian defense force base, Djibouti (unnamed in R01) patrol",
+   "force": "Italian defense force base - Djibouti (unnamed in R01) patrol",
    "unit": "ita_ffg_ppa",
    "resolved": "as registered"
   },
@@ -5626,7 +5626,7 @@
    "anchor_on_water": true,
    "anchor_moved_nm": null,
    "forces": [
-    "Ream Naval Base (Cambodia, PLA support) harbour"
+    "Ream Naval Base (Cambodia - PLA support) harbour"
    ],
    "shipyard": false,
    "depot": false,
@@ -6692,7 +6692,7 @@
    "patrol": "35 NM ring centred 40 NM off the base - SCENARIO CHOICE"
   },
   {
-   "force": "Italian defense force base, Djibouti (unnamed in R01) patrol",
+   "force": "Italian defense force base - Djibouti (unnamed in R01) patrol",
    "node": "hoa_djibouti_it_base",
    "rows": [
     "asset:hoa:it_ppa_1"
@@ -6982,7 +6982,7 @@
    "count": 1
   },
   {
-   "force": "Japanese defense force base, Djibouti (unnamed in R01) P-3C",
+   "force": "Japanese defense force base - Djibouti (unnamed in R01) P-3C",
    "node": "hoa_djibouti_jp_base",
    "aircraft": "usn_p-3c",
    "count": 2
@@ -7132,7 +7132,7 @@
    "count": 4
   },
   {
-   "force": "Naha (JMSDF air station, Okinawa) P-3C",
+   "force": "Naha (JMSDF air station - Okinawa) P-3C",
    "node": "jpn_okinawa_naha",
    "aircraft": "usn_p-3c",
    "count": 4

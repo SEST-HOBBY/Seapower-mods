@@ -121,6 +121,13 @@ def main():
             engine.append(f'base "{bid}" is outside the campaign bounds')
         if BAD_NAME.search(x.get("name", "")):
             engine.append(f'base "{bid}": the name can\'t have ; # // [ or ]')
+        if "," in x.get("name", ""):
+            # Sea Power reads a city's Ports= and Airports= as comma-separated
+            # lists, so "Port <name>" or "AB <name>" with a comma in it belongs
+            # to no city ("No city contains the port ..." when a campaign loads).
+            engine.append(f'base "{bid}": the name can\'t have a comma (the game splits a city\'s '
+                          'Ports= and Airports= lists at commas, so its port or airfield would '
+                          'belong to no city)')
         if not x.get("nation"):
             engine.append(f'base "{bid}" needs a "nation"')
         if x.get("colocated") and not (x.get("kind") == "AirBase" and x.get("port")):
