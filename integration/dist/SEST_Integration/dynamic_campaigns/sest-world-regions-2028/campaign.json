@@ -5844,7 +5844,7 @@
         -6.201
       ],
       "units": [
-        "rn_swiftsure_class_ssn named HMS Astute"
+        "rn_ssbn_vanguard named (S28) Vanguard"
       ]
     },
     {
@@ -5853,7 +5853,8 @@
       "base": "home_uk_faslane",
       "type": "Surface",
       "units": [
-        "rn_swiftsure_class_ssn x4 named HMS Ambush; HMS Artful; HMS Audacious; HMS Anson"
+        "rn_ssn_astute x5 named (S119) Astute; (S120) Ambush; (S121) Artful; (S122) Audacious; (S123) Anson",
+        "rn_ssbn_vanguard x3 named (S29) Victorious; (S30) Vigilant; (S31) Vengeance"
       ]
     },
     {
@@ -7207,6 +7208,7 @@
     },
     {
       "force": "HMNB Clyde (Faslane) submarines patrol",
+      "hold": true,
       "points": [
         [
           56.187,
@@ -7874,41 +7876,33 @@
     "rn_dd_battle": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_dd_z-class": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ff_leander_1963": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ff_leander_1963_noVDS": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch1": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch3": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_rothesay": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_oberon_class": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_opv_river_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling",
     "rn_ss_oberon": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ss_porpoise": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "type_21+ACSL_lynx": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_aor_tide": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_churchill_class_ssn": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_dd_type42_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_dd_type42_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_bristol": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_bristol_73": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ddg_county-class_batch_1_75": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ddg_county-class_batch_2_75": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ddg_county-class_batch_2_82": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_county_batch1": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_county_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_county_batch2_75": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_sheffield": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_sheffield_batch0": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_sheffield_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ddg_sheffield_batch3": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_22": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_26": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_amazon": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ff_boxer": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_broadsword": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23_early": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23_mlu": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ff_type42": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lsl_roundtable": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_astute": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_churchill": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -7917,12 +7911,8 @@
     "rn_ssn_trafalgar": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_valiant": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_warspite": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_swiftsure_class_ssn": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type22b12": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type22b2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_type23_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_valiant_class_ssn": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lpd_fearless": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_09": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -8087,6 +8077,7 @@
     "wp_msc_T43K": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
     "wp_pb_zhuk": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
     "wp_pb_zhuk_ME": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
+    "wp_pk_bykov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_pt_p4": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
     "wp_pt_p6": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
     "wp_pt_shershen": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
@@ -8101,6 +8092,7 @@
     "wp_ptg_tarantul_re": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk, home_vnm_cam_ranh, home_irn_bandar_abbas",
     "wp_skr_krivak1": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_skr_krivak2": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_skr_krivak4": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_skr_petya2": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ss_foxtrot": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ss_improved_kilo": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -8150,6 +8142,7 @@
     "wp_ssn_victor2": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssn_victor3": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssn_victor3_imp": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_takr_baku": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_takr_kiev": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov_90": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -8172,6 +8165,7 @@
     "wp_ssn_akula1_971i": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssn_akula2_971u": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssn_akula3_971m": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_vt_akademik_pashin": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_vt_kazbek": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "rfn_lha_11780": "home_rus_severomorsk, home_rus_vladivostok",
     "wp_rkr_admiral_nakhimov_refit": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -8292,7 +8286,7 @@
     "ch_ss_scorpene": 75,
     "ch_ss_thomson_mlu": 67,
     "dk_mh-60r": 39,
-    "dts_b-52h": 172,
+    "dts_b-52h": 78,
     "dts_saab_ge": 242,
     "eu_ef2000_fgr4_late": 46,
     "exp_rafale_c_l": 46,
@@ -8423,7 +8417,8 @@
     "rn_ff_type23": 154,
     "rn_merlin_hm2": 39,
     "rn_opv_river_batch2": 84,
-    "rn_swiftsure_class_ssn": 154,
+    "rn_ssbn_vanguard": 342,
+    "rn_ssn_astute": 204,
     "rnn_ddg_zeven": 178,
     "rnn_ddg_zeven_mlu": 178,
     "rnn_ffg_hol": 129,
@@ -8449,7 +8444,7 @@
     "usaf_b-2_spirit": 172,
     "usaf_mq-9a": 242,
     "usaf_stratotanker": 2,
-    "usmc_kc-130j": 2,
+    "usmc_kc-130j": 23,
     "usn_cg_bunker_hill_vls_2024": 243,
     "usn_cvn_nimitz": 1187,
     "usn_cvn_nimitz_2025": 1187,
@@ -8539,7 +8534,6 @@
     "bre_m2kc_rdi": 46,
     "bw_ec_665_had-e": 39,
     "ca_a330_mrtt": 242,
-    "canberra_bomber": 2,
     "ch_f-16": 46,
     "ch_f-16_mlu": 46,
     "ch_kc135": 2,
@@ -8625,7 +8619,6 @@
     "gre_m2kbg": 46,
     "gre_m2keg": 46,
     "gre_nh90_tth": 39,
-    "h34": 39,
     "haf_f-16c-bl50": 46,
     "iaf_f-4e_kurnass": 46,
     "iaf_m2kh": 46,
@@ -8663,6 +8656,7 @@
     "jmsdf_hss-2": 39,
     "jmsdf_kv_107II_4": 23,
     "jmsdf_kv_107IIA_3": 23,
+    "jmsdf_mch-101": 89,
     "jmsdf_ps-1": 89,
     "jmsdf_sh-60j": 39,
     "jmsdf_sh-60k": 39,
@@ -8670,7 +8664,6 @@
     "jp_f-2a": 46,
     "jp_f-2a_late": 46,
     "js_sh-60l": 39,
-    "Mirage_III": 46,
     "mm_ab212": 39,
     "mm_ab212_91": 39,
     "mm_ab47j": 39,
@@ -8822,7 +8815,6 @@
     "raaf_searchmaster_b": 2,
     "raaf_searchmaster_l": 2,
     "raaf_winjeel": 2,
-    "raf_canberra_bomber": 2,
     "raf_ef2000_fgr4": 46,
     "raf_gr1": 46,
     "raf_gr3": 46,
@@ -8859,35 +8851,28 @@
     "rn_buccaneer_s2b": 46,
     "rn_canberra": 78,
     "rn_frs1": 46,
-    "rn_harrier_gr3": 46,
     "rn_lynx": 39,
     "rn_lynx_has2": 39,
     "rn_lynx_has3": 39,
     "rn_merlin_hm1": 39,
-    "rn_nimrod": 2,
     "rn_nimrod_aew3": 2,
     "rn_nimrod_mr1": 2,
     "rn_nimrod_mr2": 2,
-    "rn_nimrod_r1": 2,
+    "rn_nimrod_r1": 28,
     "rn_sea_gannet": 46,
-    "rn_sea_gannet_aew": 46,
-    "rn_sea_gannet_aew_7": 46,
-    "rn_sea_gannet_ecm": 46,
+    "rn_sea_gannet_aew": 40,
+    "rn_sea_gannet_aew_7": 40,
+    "rn_sea_gannet_ecm": 118,
     "rn_sea_harrier": 46,
-    "rn_sea_harrier_early": 46,
-    "rn_sea_king": 39,
     "rn_sea_king_aew": 39,
     "rn_sea_king_has5": 39,
     "rn_sea_king_has6": 39,
     "rn_sea_king_hc4": 23,
     "rn_sea_lynx": 39,
-    "rn_sea_lynx_3": 39,
     "rn_sea_lynx_has3": 39,
     "rn_sea_lynx_mk8": 39,
     "rn_sea_vixen": 46,
-    "rn_wasp": 39,
     "rn_wasp_has1": 39,
-    "rn_wessex": 39,
     "rn_wessex_has1": 39,
     "rn_wessex_has3": 39,
     "rn_wessex_hu5": 23,
@@ -8913,7 +8898,6 @@
     "rok_uh60": 39,
     "rs_a330_mrtt": 242,
     "S-70B-2_Seahawk": 39,
-    "S2": 242,
     "sov_be12": 89,
     "sov_be12n": 89,
     "sov_mi26": 23,
@@ -9016,6 +9000,7 @@
     "usmc_ah-1t": 25,
     "usmc_ah-1w": 39,
     "usmc_ah-1w_late": 39,
+    "usmc_ah-1z": 39,
     "usmc_ah_1w": 39,
     "usmc_av-8a": 46,
     "usmc_av-8b+": 46,
@@ -9023,16 +9008,15 @@
     "usmc_av_8b_plus": 78,
     "usmc_ch-46e": 23,
     "usmc_ch-53d": 39,
+    "usmc_ch-53k": 23,
     "usmc_ch53_standalone": 39,
     "usmc_f-35b": 46,
     "usmc_f-35b_blk4": 46,
-    "usmc_kc-130t": 2,
+    "usmc_kc-130t": 23,
     "usmc_mv-22b": 39,
     "usmc_uh-1y": 39,
     "usmc_vh-3d": 23,
     "usn_a-3b": 78,
-    "usn_a-4c": 46,
-    "usn_a-4g": 46,
     "usn_a-6e": 78,
     "usn_a-6g": 78,
     "usn_a-7e": 78,
@@ -9125,6 +9109,7 @@
     "wp_a_50": 242,
     "wp_a_50u": 242,
     "wp_il-38": 89,
+    "wp_il-38N": 89,
     "wp_il-76mdg": 2,
     "wp_il_76md": 23,
     "wp_ka-25": 39,
@@ -9211,6 +9196,8 @@
     "ae_cvl_principe_asturias": 360,
     "ae_dd_churruca_fram_i": 124,
     "ae_dd_churruca_fram_ib": 124,
+    "ae_f31_pizarro": 91,
+    "ae_f41_pizarro_mod": 87,
     "ae_f51_descubierta": 56,
     "ae_f61_atrevida": 54,
     "ae_ffg_baleares": 137,
@@ -9221,9 +9208,11 @@
     "ae_ffg_santa_maria_late": 137,
     "ae_lpa_castilla": 348,
     "ae_lsd_galicia": 239,
+    "ae_lsm_lsm1": 35,
     "ae_lst_hernan_cortes": 223,
     "ae_msc_jucar": 28,
     "ae_mso_guadalete": 47,
+    "ae_pcg_barcelo": 14,
     "ae_ptg_lazaga": 22,
     "ae_ptm_lazaga": 22,
     "ae_sa_tiburon": 9,
@@ -9325,22 +9314,35 @@
     "ita_lhd_trieste": 617,
     "ita_lhd_trieste_saam16": 617,
     "ita_lhd_trieste_saam32": 617,
+    "jmsdf_aoe_mashu": 149,
     "jmsdf_cg_asev": 314,
     "jmsdf_cv_shokaku_late": 1047,
+    "jmsdf_cvm_kaga": 477,
     "jmsdf_cvn_yamato": 1187,
+    "jmsdf_dd_akizuki": 192,
     "jmsdf_dd_hatsuyuki": 112,
     "jmsdf_dd_minegumo": 104,
     "jmsdf_dd_takatsuki": 145,
     "jmsdf_dd_takatsuki_84": 145,
     "jmsdf_dd_yamagumo": 104,
+    "jmsdf_ddg_kongo": 241,
+    "jmsdf_ddg_kongo_bmd": 241,
     "jmsdf_ddg_tachikaze": 152,
     "jmsdf_ddg_tachikaze_84": 152,
     "jmsdf_ddh_fuso": 628,
     "jmsdf_ddh_haruna": 194,
+    "jmsdf_ddh_hyuuga": 386,
+    "jmsdf_ddh_izumo": 477,
     "jmsdf_ffg_mogami": 167,
     "jmsdf_ffg_mogami_improved": 181,
+    "jmsdf_lst_osumi": 314,
     "jmsdf_ss_asashio": 88,
+    "jmsdf_ss_oryu": 139,
+    "jmsdf_ss_oyashio": 123,
+    "jmsdf_ss_soryu": 139,
+    "jmsdf_ss_taigei": 141,
     "jmsdf_ss_uzushio": 125,
+    "jmsdf_ss_uzushio_late": 125,
     "jmsdf_ss_yushio": 108,
     "jmsdf_ssn_zuiho": 123,
     "js_ffg_mogami_improved": 181,
@@ -9522,46 +9524,38 @@
     "rfn_ddg_21956m": 233,
     "rfn_ffg_22350_5-8": 165,
     "rfn_lha_11780": 514,
-    "rn_churchill_class_ssn": 123,
-    "rn_cv_centaur": 516,
+    "rn_cv_centaur": 426,
     "rn_cv_centaur_catobar": 516,
     "rn_cv_centaur_catobar_73": 516,
     "rn_cv_centaur_commando": 516,
-    "rn_cv_invincible": 426,
-    "rn_cv_invincible_deckparks": 426,
     "rn_cv_invincible_refit": 426,
-    "rn_cv_invincible_refit_deckparks": 426,
+    "rn_cv_invincible_refit_late": 426,
     "rn_cvs_invincible": 426,
     "rn_dd_battle": 118,
     "rn_dd_c-class": 100,
-    "rn_dd_type42_batch2": 123,
-    "rn_dd_type42_refit": 123,
+    "rn_dd_type42_refit": 140,
     "rn_dd_z-class": 100,
     "rn_ddg_bristol": 198,
     "rn_ddg_bristol_73": 198,
-    "rn_ddg_county-class_batch_1_75": 181,
-    "rn_ddg_county-class_batch_2_75": 181,
-    "rn_ddg_county-class_batch_2_82": 181,
     "rn_ddg_county_batch1": 181,
     "rn_ddg_county_batch2": 181,
     "rn_ddg_county_batch2_75": 181,
     "rn_ddg_sheffield": 140,
     "rn_ddg_sheffield_batch0": 140,
     "rn_ddg_sheffield_batch2": 140,
+    "rn_ddg_sheffield_batch3": 160,
     "rn_ddg_type45": 224,
     "rn_ddg_type45_22": 224,
     "rn_ff_amazon": 137,
+    "rn_ff_boxer": 145,
     "rn_ff_broadsword": 137,
     "rn_ff_leander": 108,
-    "rn_ff_leander_1963": 98,
-    "rn_ff_leander_1963_noVDS": 98,
-    "rn_ff_leander_batch1": 98,
-    "rn_ff_leander_batch2": 98,
-    "rn_ff_leander_batch3": 105,
-    "rn_ff_rothesay": 88,
+    "rn_ff_leander_batch1": 108,
+    "rn_ff_leander_batch2": 108,
+    "rn_ff_leander_batch3": 108,
+    "rn_ff_rothesay": 98,
     "rn_ff_type23_early": 154,
     "rn_ff_type23_mlu": 154,
-    "rn_ff_type42": 123,
     "rn_lpd_fearless": 288,
     "rn_lph_ocean": 419,
     "rn_lph_ocean_09": 419,
@@ -9569,22 +9563,16 @@
     "rn_lph_ocean_asw_00": 419,
     "rn_lph_ocean_asw_13": 419,
     "rn_lsl_roundtable": 170,
-    "rn_oberon_class": 95,
     "rn_ss_oberon": 95,
     "rn_ss_porpoise": 96,
-    "rn_ssbn_vanguard": 342,
-    "rn_ssn_astute": 204,
     "rn_ssn_churchill": 145,
     "rn_ssn_churchill_late": 145,
     "rn_ssn_swiftsure": 152,
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
-    "rn_type22b12": 152,
-    "rn_type22b2": 152,
     "rn_type23": 137,
     "rn_type23_refit": 154,
-    "rn_valiant_class_ssn": 123,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
@@ -9612,7 +9600,6 @@
     "tha_pt_sattahip": 23,
     "tha_ptg_prabrarapak": 21,
     "tha_ptg_ratcharit": 22,
-    "type_21+ACSL_lynx": 70,
     "usn_ae_kilauea": 130,
     "usn_aem_james_madison": 399,
     "usn_aem_nathan_hale": 1491,
@@ -9875,6 +9862,7 @@
     "wp_pb_don": 158,
     "wp_pb_zhuk": 6,
     "wp_pb_zhuk_ME": 6,
+    "wp_pk_bykov": 78,
     "wp_pkr_moskva": 333,
     "wp_projekt61m": 141,
     "wp_provorny": 141,
@@ -9910,6 +9898,7 @@
     "wp_skr_admiral_grigorovich_rsa": 130,
     "wp_skr_krivak1": 115,
     "wp_skr_krivak2": 118,
+    "wp_skr_krivak4": 115,
     "wp_skr_petya2": 56,
     "wp_ss_foxtrot": 97,
     "wp_ss_kilo_877v": 112,
@@ -9940,9 +9929,11 @@
     "wp_ssn_victor2": 167,
     "wp_ssn_victor3": 175,
     "wp_ssn_victor3_imp": 175,
+    "wp_takr_baku": 220,
     "wp_takr_kiev": 209,
     "wp_tavkr_leningrad_98": 1021,
     "wp_tavkr_ulyanovsk": 977,
+    "wp_vt_akademik_pashin": 314,
     "wp_vt_boris_chilikin": 458,
     "wp_vt_kazbek": 347
   },
@@ -11550,10 +11541,10 @@
       "aircraft": true
     },
     {
-      "unit": "canberra_bomber",
+      "unit": "dts_b-52h",
       "side": "blue",
       "nation": "US",
-      "tier": 0,
+      "tier": 1,
       "aircraft": true
     },
     {
@@ -11607,13 +11598,6 @@
     },
     {
       "unit": "raaf_searchmaster_l",
-      "side": "blue",
-      "nation": "US",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "raf_canberra_bomber",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -11956,6 +11940,13 @@
       "aircraft": true
     },
     {
+      "unit": "usmc_ah-1z",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usmc_ah_1w",
       "side": "blue",
       "nation": "US",
@@ -11999,6 +11990,13 @@
     },
     {
       "unit": "usmc_ch-53d",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usmc_ch-53k",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -12656,13 +12654,6 @@
       "aircraft": true
     },
     {
-      "unit": "dts_b-52h",
-      "side": "blue",
-      "nation": "US",
-      "tier": 2,
-      "aircraft": true
-    },
-    {
       "unit": "nato_e-3a",
       "side": "blue",
       "nation": "US",
@@ -13112,13 +13103,6 @@
       "aircraft": true
     },
     {
-      "unit": "h34",
-      "side": "blue",
-      "nation": "Australia",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "raaf_ap-3c",
       "side": "blue",
       "nation": "Australia",
@@ -13364,21 +13348,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_a-4g",
-      "side": "blue",
-      "nation": "Australia",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "E7A_Wedgetail",
-      "side": "blue",
-      "nation": "Australia",
-      "tier": 3,
-      "aircraft": true
-    },
-    {
-      "unit": "S2",
       "side": "blue",
       "nation": "Australia",
       "tier": 3,
@@ -13450,10 +13420,22 @@
       "tier": 1
     },
     {
+      "unit": "jmsdf_aoe_mashu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
       "unit": "jmsdf_aoe_mashuu",
       "side": "blue",
       "nation": "Japan",
       "tier": 3
+    },
+    {
+      "unit": "jmsdf_dd_akizuki",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
     },
     {
       "unit": "jmsdf_dd_asahi",
@@ -13475,6 +13457,18 @@
     },
     {
       "unit": "jmsdf_ddg_atago",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 3
+    },
+    {
+      "unit": "jmsdf_ddg_kongo",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 3
+    },
+    {
+      "unit": "jmsdf_ddg_kongo_bmd",
       "side": "blue",
       "nation": "Japan",
       "tier": 3
@@ -13510,7 +13504,37 @@
       "tier": 2
     },
     {
+      "unit": "jmsdf_ss_oryu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
+      "unit": "jmsdf_ss_oyashio",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
+      "unit": "jmsdf_ss_soryu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
+      "unit": "jmsdf_ss_taigei",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
       "unit": "jmsdf_ss_uzushio",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 2
+    },
+    {
+      "unit": "jmsdf_ss_uzushio_late",
       "side": "blue",
       "nation": "Japan",
       "tier": 2
@@ -13558,13 +13582,37 @@
       "tier": 4
     },
     {
+      "unit": "jmsdf_ddh_hyuuga",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 4
+    },
+    {
       "unit": "jmsdf_ddh_ise",
       "side": "blue",
       "nation": "Japan",
       "tier": 4
     },
     {
+      "unit": "jmsdf_lst_osumi",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 4
+    },
+    {
+      "unit": "jmsdf_cvm_kaga",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 5
+    },
+    {
       "unit": "jmsdf_ddh_fuso",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 5
+    },
+    {
+      "unit": "jmsdf_ddh_izumo",
       "side": "blue",
       "nation": "Japan",
       "tier": 5
@@ -13672,6 +13720,13 @@
       "side": "blue",
       "nation": "Japan",
       "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "jmsdf_mch-101",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1,
       "aircraft": true
     },
     {
@@ -13956,13 +14011,6 @@
       "side": "blue",
       "nation": "France",
       "tier": 5
-    },
-    {
-      "unit": "Mirage_III",
-      "side": "blue",
-      "nation": "France",
-      "tier": 0,
-      "aircraft": true
     },
     {
       "unit": "fr_a330_mrtt",
@@ -14764,18 +14812,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_ff_leander_1963",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
-      "unit": "rn_ff_leander_1963_noVDS",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_ff_leander_batch1",
       "side": "blue",
       "nation": "UK",
@@ -14800,12 +14836,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_oberon_class",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_opv_river_batch2",
       "side": "blue",
       "nation": "UK",
@@ -14824,28 +14854,10 @@
       "tier": 1
     },
     {
-      "unit": "type_21+ACSL_lynx",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_aor_tide",
       "side": "blue",
       "nation": "UK",
       "tier": 3
-    },
-    {
-      "unit": "rn_churchill_class_ssn",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_dd_type42_batch2",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
     },
     {
       "unit": "rn_dd_type42_refit",
@@ -14861,24 +14873,6 @@
     },
     {
       "unit": "rn_ddg_bristol_73",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_ddg_county-class_batch_1_75",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_ddg_county-class_batch_2_75",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_ddg_county-class_batch_2_82",
       "side": "blue",
       "nation": "UK",
       "tier": 2
@@ -14920,6 +14914,12 @@
       "tier": 2
     },
     {
+      "unit": "rn_ddg_sheffield_batch3",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 2
+    },
+    {
       "unit": "rn_ddg_type45",
       "side": "blue",
       "nation": "UK",
@@ -14944,6 +14944,12 @@
       "tier": 2
     },
     {
+      "unit": "rn_ff_boxer",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 2
+    },
+    {
       "unit": "rn_ff_broadsword",
       "side": "blue",
       "nation": "UK",
@@ -14963,12 +14969,6 @@
     },
     {
       "unit": "rn_ff_type23_mlu",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_ff_type42",
       "side": "blue",
       "nation": "UK",
       "tier": 2
@@ -15022,24 +15022,6 @@
       "tier": 2
     },
     {
-      "unit": "rn_swiftsure_class_ssn",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_type22b12",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_type22b2",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
       "unit": "rn_type23",
       "side": "blue",
       "nation": "UK",
@@ -15052,19 +15034,7 @@
       "tier": 2
     },
     {
-      "unit": "rn_valiant_class_ssn",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_cv_invincible",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 4
-    },
-    {
-      "unit": "rn_cv_invincible_deckparks",
+      "unit": "rn_cv_centaur",
       "side": "blue",
       "nation": "UK",
       "tier": 4
@@ -15076,7 +15046,7 @@
       "tier": 4
     },
     {
-      "unit": "rn_cv_invincible_refit_deckparks",
+      "unit": "rn_cv_invincible_refit_late",
       "side": "blue",
       "nation": "UK",
       "tier": 4
@@ -15128,12 +15098,6 @@
       "side": "blue",
       "nation": "UK",
       "tier": 4
-    },
-    {
-      "unit": "rn_cv_centaur",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 5
     },
     {
       "unit": "rn_cv_centaur_catobar",
@@ -15259,13 +15223,6 @@
       "aircraft": true
     },
     {
-      "unit": "rn_harrier_gr3",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "rn_lynx",
       "side": "blue",
       "nation": "UK",
@@ -15295,13 +15252,6 @@
     },
     {
       "unit": "rn_merlin_hm2",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_nimrod",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -15360,25 +15310,11 @@
       "unit": "rn_sea_gannet_ecm",
       "side": "blue",
       "nation": "UK",
-      "tier": 0,
+      "tier": 1,
       "aircraft": true
     },
     {
       "unit": "rn_sea_harrier",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_sea_harrier_early",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_sea_king",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -15420,13 +15356,6 @@
       "aircraft": true
     },
     {
-      "unit": "rn_sea_lynx_3",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "rn_sea_lynx_has3",
       "side": "blue",
       "nation": "UK",
@@ -15448,21 +15377,7 @@
       "aircraft": true
     },
     {
-      "unit": "rn_wasp",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "rn_wasp_has1",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_wessex",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -15579,6 +15494,18 @@
       "tier": 1
     },
     {
+      "unit": "ae_f31_pizarro",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 1
+    },
+    {
+      "unit": "ae_f41_pizarro_mod",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 1
+    },
+    {
       "unit": "ae_f51_descubierta",
       "side": "blue",
       "nation": "Spain",
@@ -15603,6 +15530,12 @@
       "tier": 1
     },
     {
+      "unit": "ae_lsm_lsm1",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0
+    },
+    {
       "unit": "ae_msc_jucar",
       "side": "blue",
       "nation": "Spain",
@@ -15619,6 +15552,12 @@
       "side": "blue",
       "nation": "Spain",
       "tier": 1
+    },
+    {
+      "unit": "ae_pcg_barcelo",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0
     },
     {
       "unit": "ae_ptg_lazaga",
@@ -16370,13 +16309,6 @@
     },
     {
       "unit": "haf_f-16c-bl52plus",
-      "side": "blue",
-      "nation": "Greece",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "usn_a-4c",
       "side": "blue",
       "nation": "Greece",
       "tier": 0,
@@ -19115,6 +19047,12 @@
       "tier": 0
     },
     {
+      "unit": "wp_pk_bykov",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 1
+    },
+    {
       "unit": "wp_pt_p4",
       "side": "red",
       "nation": "Russia",
@@ -19194,6 +19132,12 @@
     },
     {
       "unit": "wp_skr_krivak2",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 1
+    },
+    {
+      "unit": "wp_skr_krivak4",
       "side": "red",
       "nation": "Russia",
       "tier": 1
@@ -19493,6 +19437,12 @@
       "tier": 2
     },
     {
+      "unit": "wp_takr_baku",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 3
+    },
+    {
       "unit": "wp_takr_kiev",
       "side": "red",
       "nation": "Russia",
@@ -19620,6 +19570,12 @@
     },
     {
       "unit": "wp_ssn_akula3_971m",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 4
+    },
+    {
+      "unit": "wp_vt_akademik_pashin",
       "side": "red",
       "nation": "Russia",
       "tier": 4
@@ -19801,6 +19757,13 @@
     },
     {
       "unit": "wp_il-38",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_il-38N",
       "side": "red",
       "nation": "Russia",
       "tier": 1,
