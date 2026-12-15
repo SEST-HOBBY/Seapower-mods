@@ -22,16 +22,19 @@ public static partial class BetaAssemblyPolicy
     internal const string CurrentMissileHash = "de8ba98e4694a922e8e370e3d11a4c29544ca4ddce7004a5e5a5ec8347adbef9";
     internal const string CurrentTestRangeHash = "f1639294f24ffb7c89723ea8a42a1ab6d35147bee503395f87dad3759a5a981c";
     internal const string CurrentOptimalHash = "61068dd0863501dacf1217250b3f4702f3778d6c6bcad38ab4be46eaa0c7375a";
+    // AC pack 15 Dec 2026 (Workshop 3784474738).
+    internal const string Missile1215Hash = "3b1183208a9b6276e44b09b571393595f5521b2b4d1aadaa21fd203baddd3a52";
+    internal const string TestRange1215Hash = "4bf019e53538f4a5a0fb0e24add81ce6ea9555c6201a3fdff5bc4a9876c277ab";
 
     private static ImageAdapter MissileControlCurrentAdapter() => new ImageAdapter {
-        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash },
+        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash, Missile1215Hash },
         RequireNative = CurrentSteeringNative,
         RewriteMethod = CurrentSteeringRewrite,
         ExpectedAudit = "locations=2, steering-g-load=1",
     };
 
     private static ImageAdapter TestRangeCurrentAdapter() => new ImageAdapter {
-        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash },
+        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash, TestRange1215Hash },
         RequireNative = CurrentSensorNative,
         RewriteMethod = CurrentSensorRewrite,
         ExpectedAudit = "locations=2, sensor-range-argument=1",
@@ -46,8 +49,10 @@ public static partial class BetaAssemblyPolicy
 
     private static void CurrentNativeSnapshot(ModuleDefinition native)
     {
-        if (Hash(native.FileName) != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
-            throw new InvalidOperationException("R16 requires the inspected 0.9.3-261130 game image");
+        // The builds in data/game-builds.json (AssemblyPolicy.GameBuilds.cs).
+        // Each adapter's own structural checks below still decide.
+        if (!IsReviewedGameBuild(Hash(native.FileName)))
+            throw new InvalidOperationException("MNO's adapters require a reviewed game build (data/game-builds.json)");
     }
 
     private static void CurrentSteeringNative(ModuleDefinition native)

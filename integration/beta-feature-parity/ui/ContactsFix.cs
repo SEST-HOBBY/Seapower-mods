@@ -18,8 +18,9 @@ namespace Sest.UiFixes
         internal const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
         const string ContactHash = "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e";
         const string RuntimeHash = BuildPins.RuntimeSha256;
+        // Noesis.NoesisGUI.dll as reviewed. The game's own Seapower-Scripts
+        // builds are data/game-builds.json (GameBuilds.cs).
         static readonly string[] NativeHashes = {
-            "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928",
             "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d"
         };
         static bool installed;
@@ -32,12 +33,15 @@ namespace Sest.UiFixes
         }
         internal static void Require(Assembly a, string expected) { RequireAny(a, expected); }
         // Returns which inspected image is loaded; any other hash throws.
+        internal static string Sha256(string path)
+        {
+            using (var stream = File.OpenRead(path))
+            using (var sha = SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        }
         internal static string RequireAny(Assembly a, params string[] expected)
         {
-            string actual;
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            using (var sha = SHA256.Create())
-                actual = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            string actual = Sha256(BetaAssemblyPolicy.OriginalLocation(a));
             if (Array.IndexOf(expected, actual) < 0) throw new InvalidOperationException("Uninspected assembly: " + a.GetName().Name);
             return actual;
         }
@@ -59,8 +63,10 @@ namespace Sest.UiFixes
                 { Log("inactive: owning pack is disabled"); return; }
                 var behaviour = Find("ContactLog.ContactLogBehaviour");
                 Require(behaviour.Assembly, ContactHash);
-                Require(typeof(SeaPower.ObjectBase).Assembly, NativeHashes[0]);
-                Require(typeof(Noesis.GUI).Assembly, NativeHashes[1]);
+                string game = Sha256(BetaAssemblyPolicy.OriginalLocation(typeof(SeaPower.ObjectBase).Assembly));
+                if (!GameBuilds.IsReviewed(game))
+                    Log("game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; the UI fixes start behind their own guards");
+                Require(typeof(Noesis.GUI).Assembly, NativeHashes[0]);
                 var shortcut = Find("BepInEx.Configuration.KeyboardShortcut");
                 mainKey = shortcut.GetProperty("MainKey", All);
                 if (mainKey == null) throw new MissingMemberException("KeyboardShortcut.MainKey");

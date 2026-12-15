@@ -15,7 +15,6 @@ namespace Sest.IdentifyDataPaths
     public sealed class Plugin : IAnchorChainMod
     {
         internal const string HarmonyId = "io.github.sest-hobby.identify-data-paths";
-        internal const string GameHash = "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928";
         internal const string IdentifyHash = "215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1";
         internal const string HarmonyHash = "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031";
         private static string dataPath;
@@ -39,12 +38,17 @@ namespace Sest.IdentifyDataPaths
                 Assembly[] matches = AppDomain.CurrentDomain.GetAssemblies()
                     .Where(a => a.GetName().Name == "IdentifyExpanded").ToArray();
                 string identifySource = matches.Length == 1 ? BetaAssemblyPolicy.OriginalLocation(matches[0]) : "";
-                if (Hash(native) != GameHash || matches.Length != 1 ||
+                // The game build is data/game-builds.json (GameBuilds.cs): an
+                // unreviewed one is logged, not a stop. The author image stays pinned.
+                string game = Hash(native);
+                if (!GameBuilds.IsReviewed(game))
+                    Debug.Log("[SEST Identify Paths] game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; starting behind its own guard.");
+                if (matches.Length != 1 ||
                     Hash(identifySource) != IdentifyHash ||
                     new DirectoryInfo(Path.GetDirectoryName(identifySource)).Name != "3790594162" ||
                     Hash(typeof(Harmony).Assembly.Location) != HarmonyHash)
                 {
-                    Debug.Log("[SEST Identify Paths] inactive: uninspected game/plugin, duplicate assembly or non-Workshop source.");
+                    Debug.Log("[SEST Identify Paths] inactive: uninspected Identify Expanded image, duplicate assembly or non-Workshop source.");
                     return;
                 }
                 string target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

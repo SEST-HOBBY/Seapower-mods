@@ -1,6 +1,6 @@
-// MNO Loader's preparer for R.A.T.S. Keel's pre-load hook.
+// MNO Loader: MNO's compat pack for Keel 0.9.0 and later.
 //
-// Keel finds this type through the assembly metadata Keel.Preparer and calls
+// Keel finds this type through the assembly metadata Keel.CompatPack and calls
 // it by reflection, with BCL types only: MNO has no compile-time reference to
 // SeaPowerKeel.dll. See README.md for the whole contract.
 //
@@ -37,18 +37,20 @@ public sealed class Preparer
     public static string[] ClaimLines() => BetaAssemblyPolicy.MnoClaimLines();
 
     // "<hash> <what it is>" for each claim, for the generated file's comments.
-    public static string[] ClaimRoles() => BetaAssemblyPolicy.MnoClaims().Select(c => c.Key + " " + c.Value).ToArray();
+    // One per claim line, in the same order (each hash once per reviewed build).
+    public static string[] ClaimRoles() => BetaAssemblyPolicy.MnoClaims()
+        .SelectMany(c => BetaAssemblyPolicy.ReviewedGameBuildVersions.Select(v => c.Key + " " + c.Value + " [" + v + "]")).ToArray();
 
     // Runs on Keel's main thread before any Prepare call of the pass. Throws
-    // when the pass cannot be checked; Keel then fails the pass closed,
-    // because MNO Loader declares Keel.PreparerFailClosed=true.
+    // when the pass cannot be checked; Keel then runs the pass without MNO
+    // (MNO Loader is not FailClosed): every claim falls back to the original.
     public void BeginPass(IReadOnlyDictionary<string, object> info)
     {
         if (info == null) throw new ArgumentNullException(nameof(info));
         lock (gate) {
             object version = Get(info, "ContractVersion");
             if (version != null && Convert.ToInt32(version, System.Globalization.CultureInfo.InvariantCulture) != ContractVersion)
-                throw new NotSupportedException("MNO Loader supports Keel preparer contract " + ContractVersion + ", not " + version);
+                throw new NotSupportedException("MNO Loader supports Keel compat pack contract " + ContractVersion + ", not " + version);
             string managed = Text(info, "GameManagedPath") ?? throw new ArgumentException("GameManagedPath is missing");
             string cacheRoot = Text(info, "CacheRoot") ?? throw new ArgumentException("CacheRoot is missing");
             string nativePath = Path.GetFullPath(Path.Combine(managed, "Seapower-Scripts.dll"));
@@ -72,7 +74,7 @@ public sealed class Preparer
                 ManagedPath = Path.GetFullPath(managed), NativePath = nativePath, NativeSha256 = keelSha, NativeFileSha256 = fileSha,
                 CacheRoot = Path.GetFullPath(cacheRoot), PreparerSha256 = BetaAssemblyPolicy.Hash(self), CompatSha256 = compatSha,
                 PreparerFolder = Path.GetDirectoryName(Path.GetFullPath(self)),
-                BuildMatches = keelSha == BetaAssemblyPolicy.MnoNativeBuild && fileSha == BetaAssemblyPolicy.MnoNativeBuild,
+                BuildMatches = keelSha == fileSha && BetaAssemblyPolicy.IsReviewedGameBuild(fileSha),
                 Native = NativeModule(nativePath, fileSha),
                 Gate = new BetaAssemblyPolicy.DuplicateGate(),
             };

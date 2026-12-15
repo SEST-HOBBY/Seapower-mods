@@ -50,9 +50,9 @@ core="$refs/bepinex/core"
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 
 # Pinned as in build-roslyn.ps1. AnchorChain.dll is the captured Workshop
-# Anchor Chain 1.3.0, which the R16 SETUP hash lock also pins.
+# Anchor Chain 1.3.2 (5e5724b5, pinned since 30 Nov 2026); the mods use only
+# its attributes and interface, which Keel's bundled Anchor Chain also has.
 declare -A pins=(
-    ["managed/Seapower-Scripts.dll"]=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a
     ["managed/Noesis.NoesisGUI.dll"]=9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d
     ["managed/UnityEngine.CoreModule.dll"]=4a5d7300d9ffe075e0216570689a9f090e04bbf6ace60abc69ea9401c42a0c62
     ["managed/UnityEngine.InputLegacyModule.dll"]=d4432ae56ce09d38fe07a004ee43c0a7c2b2f0676b233e54eb316fd1ab4d1808
@@ -61,7 +61,7 @@ declare -A pins=(
     ["bepinex/core/BepInEx.dll"]=c65b42034bc8ffb9f0b336e416dc3884e3f99fc5a5a89eb1f2ff7868412322cd
     ["bepinex/core/Mono.Cecil.dll"]=7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6
     ["bepinex/plugins/AnchorChain.Preloader.dll"]=1ee1570f1e7f457ffa63c24ee4085b2cdea8069ea8cebf146de5ef027eaa3984
-    ["workshop/library-1/3380210757/AnchorChain.dll"]=c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4
+    ["workshop/library-1/3380210757/AnchorChain.dll"]=5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31
 )
 for rel in "${!pins[@]}"; do
     [ -f "$refs/$rel" ] || { echo "Required reference missing: $rel" >&2; exit 1; }
@@ -88,8 +88,12 @@ for rel in "${reflist[@]}"; do
     [ -n "$want" ] || { echo "Reference not listed in capture.json: $rel" >&2; exit 1; }
     [ "$(sha "$refs/$rel")" = "$want" ] || { echo "Capture integrity failure: $rel" >&2; exit 1; }
 done
-[ "$(grep -o '"native_sha256": *"[0-9a-f]*"' "$capture" | grep -o '[0-9a-f]\{64\}')" = "${pins[managed/Seapower-Scripts.dll]}" ] ||
-    { echo "This build targets Sea Power 0.9.3-261123 (ea653e49) only." >&2; exit 1; }
+# The game build: the capture's, which must be one data/game-builds.json
+# lists (the one place a reviewed build is added), and the file itself.
+target=$(grep -o '"native_sha256": *"[0-9a-f]*"' "$capture" | grep -o '[0-9a-f]\{64\}')
+grep -q "\"seapower_scripts_sha256\": *\"$target\"" "$root/data/game-builds.json" ||
+    { echo "The capture's game build ($target) is not in data/game-builds.json." >&2; exit 1; }
+[ "$(sha "$refs/managed/Seapower-Scripts.dll")" = "$target" ] || { echo "Capture integrity failure: managed/Seapower-Scripts.dll" >&2; exit 1; }
 
 # MNO.Compat.dll must be the one its own build receipt names.
 compat="$mno/MNO.Compat.dll"
@@ -157,7 +161,7 @@ rm -rf "$stage"
 outputs=(SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll)
 {
     printf '{\n  "format": 1,\n  "flavour": "keel",\n  "status": "compiled-not-gameplay-verified",\n'
-    printf '  "target_game_sha256": "%s",\n' "${pins[managed/Seapower-Scripts.dll]}"
+    printf '  "target_game_sha256": "%s",\n' "$target"
     printf '  "compiler": "Roslyn %s (dotnet SDK %s; C# 12, deterministic, optimised, no standard library)",\n' "$compiler_version" "$(basename "$sdk")"
     printf '  "dependency_line": "%s",\n' "${dependency//\"/\\\"}"
     printf '  "files": {\n'

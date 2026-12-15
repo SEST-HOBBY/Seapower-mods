@@ -25,11 +25,13 @@ namespace AnchorChain;
 public static partial class BetaAssemblyPolicy
 {
     internal const string MultiStageChaffHash = "33a8841b0884bc7effaa59700f3c852e151d1d9bf0e7263b4f3a22a07c9b98f3";
+    // AC pack 15 Dec 2026: effect clean-up, smoke trail and motor light changed.
+    internal const string MultiStageChaff1215Hash = "8e6c849f0e2212daf0453b0b21d9326cc9ee7741cae77478055018e533f76894";
     internal const string MultiStageChaffAudit = "chaff-ammo-discard=1, chaff-cartridges=1, chaff-validate-signature=1, locations=2";
     private const string MultiStagePayloadApi = "MultiStageMissilesAnchorChain.SubmunitionPayloadApi";
 
     private static ImageAdapter MultiStageChaffAdapter() => new ImageAdapter {
-        Name = "MultiStageChaff", Hashes = new[] { MultiStageChaffHash },
+        Name = "MultiStageChaff", Hashes = new[] { MultiStageChaffHash, MultiStageChaff1215Hash },
         RequireNative = MultiStageChaffRequireNative,
         RewriteMethod = MultiStageChaffRewrite,
         RewriteCall = MultiStageChaffCall,

@@ -192,8 +192,8 @@ public static partial class BetaAssemblyPolicy
         nativePath = Path.GetFullPath(nativePath);
         lock (pathLock) {
             if (nativeModules.TryGetValue(nativePath, out var cached)) return cached;
-            if (Hash(nativePath) != "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928")
-                throw new InvalidDataException("Assembly adapters require the inspected 0.9.3-261130 (d3efd98f).");
+            if (!IsReviewedGameBuild(Hash(nativePath)))
+                throw new InvalidDataException("Assembly adapters require a reviewed game build (data/game-builds.json).");
             var native = ModuleDefinition.ReadModule(nativePath, new ReaderParameters { InMemory = true });
             nativeModules[nativePath] = native;
             return native;

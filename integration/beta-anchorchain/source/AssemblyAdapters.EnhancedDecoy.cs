@@ -89,6 +89,8 @@ namespace AnchorChain;
 public static partial class BetaAssemblyPolicy
 {
     internal const string EnhancedDecoyHash = "7cd4f160dae75147a84bcc671d791db3012278497decffe80431d262d9ad7548";
+    // AC pack 15 Dec 2026 (Workshop 3784474738): only NativeVisualRig.Update changed.
+    internal const string EnhancedDecoy1215Hash = "9cc054a86c0438ac8134d893eb8c4e6f6ff9a4c036821aadf8bcd54fab0044ef";
     internal const string EnhancedDecoyAudit = "chaff-attacher-field=1, chaff-attacher-read=2, chaff-band-ammo=33, cloud-launch-signature=1, " +
         "countermeasure-gate-target=1, effect-cartridges-signature=1, expiry-filter-off=1, flare-pass-through=3, launch-band-target=1, " +
         "locations=2, manual-band-signature=1, own-launch-band=5, own-ready-band=4, radar-ignore-filter-off=1, ready-band-target=1, " +
@@ -96,7 +98,7 @@ public static partial class BetaAssemblyPolicy
     private const string EnhancedDecoyHooks = "EnhancedDecoyMod.Hooks";
 
     private static ImageAdapter EnhancedDecoyAdapter() => new ImageAdapter {
-        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash },
+        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash, EnhancedDecoy1215Hash },
         RequireNative = EnhancedDecoyRequireNative,
         RewriteMethod = EnhancedDecoyRewrite,
         ExpectedAudit = EnhancedDecoyAudit,

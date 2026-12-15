@@ -35,6 +35,11 @@ public static partial class BetaAssemblyPolicy
         // Runs once after every method has been visited.
         internal Action<AdapterScope> Finish;
         internal string ExpectedAudit;
+        // An author update that only adds sites of a shared rule (one more
+        // Assembly.Location read) gets its own expected audit here.
+        internal Dictionary<string, string> AuditByHash;
+        internal string ExpectedAuditFor(string hash) =>
+            AuditByHash != null && AuditByHash.TryGetValue(hash, out string audit) ? audit : ExpectedAudit;
     }
 
     internal sealed class AdapterScope
@@ -66,11 +71,14 @@ public static partial class BetaAssemblyPolicy
     public static string[] AdapterNames() => Adapters.Select(a => a.Name).ToArray();
 
     internal const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
+    // Dynamic Campaign Mod 1.0.5 (15 Dec 2026 capture).
+    internal const string Campaign105Hash = "c6b7b7b112b7547baf9498688c41cdb102aa1008a3d0c2ee8421062ebd4ae30c";
+    internal static readonly string[] CampaignHashes = { CampaignHash, Campaign105Hash };
     internal const string StrikeHash = "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941";
 
     private static string AdaptCapturedImage(ModuleDefinition module, ModuleDefinition native, string hash)
     {
-        bool identify = hash == IdentifyHash, campaign = hash == CampaignHash, strike = hash == StrikeHash;
+        bool identify = hash == IdentifyHash, campaign = Array.IndexOf(CampaignHashes, hash) >= 0, strike = hash == StrikeHash;
         var adapter = AdapterFor(hash);
         if (!(identify || campaign || strike || adapter != null)) return null;
         adapter?.RequireNative?.Invoke(native);
@@ -209,7 +217,7 @@ public static partial class BetaAssemblyPolicy
         // Audits are against the captured images, not guesses about filename or
         // version. Unexpected counts reject the private image before CLR load.
         string audit = String.Join(", ", counts.Select(x => x.Key + "=" + x.Value));
-        string expected = adapter != null ? adapter.ExpectedAudit : identify ? "bearings=10, hail-guard=1, locations=2, sender-guard=3, ui=5" :
+        string expected = adapter != null ? adapter.ExpectedAuditFor(hash) : identify ? "bearings=10, hail-guard=1, locations=2, sender-guard=3, ui=5" :
             "engagement-ranges=1, launch-range=1, ui=4";
         if (audit != expected) throw new InvalidOperationException(module.Assembly.Name.Name + " beta rewrite audit changed: " + audit);
         return audit;
