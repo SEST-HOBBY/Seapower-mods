@@ -20,6 +20,10 @@ CREDITS:
 * L31 Galicia: 3d model/textures by jabeitor
 * S30 series submarines: Extensively modified by Jabeitor from the original models provided with permission from Badcat109,thanks friend!
 * S55 Chickasaw: modified and adapted by Jabeitor from Free License Model at https://www.cadnav.com/3d-models/model-10588.html
+* F51 Descubierta and F61 Atrevida series: 3D model and textures by Jabeitor
+* F31 Pizarro and F41 Pizarro.mod series: 3D model and textures by Jabeitor
+* Mk32 torpedo: 3D model and textures by Jabeitor
+* P11 Barceló: Original model and texture created by Jayfield for the Chilean Navy Cold War mod, shared and modified with his permission by Jabeitor. Thank you, Jayfield, for your invaluable contribution.
 
 - Code and extras:
 Euromod team: Thank you to all the members of the Euromod Team for answering our questions and providing constant support

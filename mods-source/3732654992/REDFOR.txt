@@ -40,6 +40,15 @@
     [*]Projekt 1124K Frigate (MPK-104)
     [*]Project-661 "Anchar"
     [*]Project-685 "Plavnik" 
+    [*]59H6E «Противник-ГЕ»
+    [*]55ж6-1 Небо-УЕ
+    [*]36D6 "Tin Shield"
+    [*]RK-55 tel
+    [*]Il-38N
+    [*]Project 22160 patrol ship
+    [*]Project 23130 replenishment oiler
+    [*]Vishnya-class intelligence ship
+    [*]Baku Cruiser
 [/list] 
 [h3]S-400[/h3]
 [img]https://i.imgur.com/ALjyWzq.jpeg[/img]
@@ -64,6 +73,9 @@
 [b]UPDATE 0.3 "APEX PREDATOR"[/b]
 [b]UPDATE 0.4 "SHTURMOVIK"[/b]
 [b]UPDATE 0.5 "PROTOTYPE UBOATS"[/b]
+[b]UPDATE 0.6 "PVO-Voyska Protivovozdushnoy Oborony"[/b]
+[b]UPDATE 0.7 "Auxiliary Fleet"[/b]
+[b]UPDATE 0.8 "Mars-Passat"[/b]
 
 [b]Big thanks to @ManeuverWarfare for allowing me to use some of his assets![/b]
 [b]Big thanks to @NuclearStonk for allowing me to use some of her assets![/b]

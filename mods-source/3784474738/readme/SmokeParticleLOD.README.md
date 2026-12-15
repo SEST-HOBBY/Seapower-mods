@@ -1,6 +1,14 @@
-# Smoke Particle LOD 0.4.2
+# Smoke Particle LOD 0.7.0
 
 Keep `SmokeParticleLOD.dll` and `SmokeParticleLOD.ini` together in the enabled mod folder. AnchorChain loads the DLL. In AC Pack Settings, the **Effect LOD** switch applies on the next game start. The running mod checks the INI for changes every two seconds.
+
+## Diffuse trails
+
+FastRibbons=True evaluates long trails in blocks of up to 32 history intervals when close to a camera. Perspective and orthographic cameras use their own projected scale. Only blocks near the configured threshold or still blending need individual particle checks. The mesh follows curvature and changes in opacity. Paused trails reuse settled geometry while the camera, simulation space, emitter and configuration remain unchanged. Set FastRibbons=False in Global to compare against full geometry.
+
+With `Ribbons=True` in Global, compatible MultiStageMissiles StageSmokeTrail emitters use a textured mesh for distant smoke. Set this key to False to return to the original trail generator and ordinary particle thinning. Changing it during a mission can remove distant history. Reload a mission for a clean comparison.
+
+The optional hook checks the driver fields and only takes new smoke_diffuse systems using the 8 by 16 atlas, a compatible simulation space and supported modules. Other effects remain on their normal path. Each section uses up to 16 original spacing intervals. In RibbonLOD, select Profile=Quality, Medium, Performance (default) or UltraPerformance. Resolution=Auto follows the camera. Enter a listed resolution to lock the pixel thresholds. The matching Ribbon section specifies the projected widths in pixels where particle blending starts and reaches full detail. Each camera interpolates between the configured 720p, 1080p, 1440p and 2160p heights. Smaller views use the 720p floor. Taller views scale the 2160p range proportionally. Looking along a trail increases intermediate detail only. Edit the two comma-separated widths for a height to tune the transition during play. VisiblePixels and HiddenPixels control the final ribbon fade, defaulting to 1.3 and 0.25 pixels. These profiles apply only to compatible diffuse trails. The history holds 1024 points per emitter. Hidden sections keep their history. The reduced mesh faces the view with the highest estimated pixel density for the trail or block. The detailed mesh follows the strongest visible view per section and uses a mirrored slice of the existing texture. Near samples use the existing particle system with deterministic sizes, rotations and ages. Ribbon width and opacity approximate the original curves. Animated noise and exact overlapping opacity can differ, especially during zoom and in reflections.
 
 ## Global settings
 
@@ -61,35 +69,24 @@ Thinning reduces alive simulation/rendering work, not initial emission cost. Ins
 Old `[SmokeParticleLOD]` configs still work and keep their former diffuse-only folder scope. Use the new schema for global coverage; do not combine old and new sections.
 
 
-## Local missile flame LOD
+## Model LOD
 
-The separate [FlameLOD] section preserves the approved smoke rules. [Flame] Enabled=False still disables particle thinning for flames; it does not disable this new freeze/proxy controller.
+The optional ModelLOD section controls visuals for launched missiles. All model and exhaust thresholds use actual camera pixels independently of the ribbon preset. Zoom changes the projected size. At a projected bounds diagonal of 64 pixels or less, a Euromod stage named with the _body suffix can use its existing full mesh. The resolver strips the suffix, reuses the loaded main mesh or looks up the named child in the loaded Euromod weapons resource. Meshes are cached on demand. No mesh analysis or model generation runs at mission start. Missing matches keep the original visual. Above 80 pixels the original body and separate fin renderers return.
 
-    [FlameLOD]
-    Enabled=True
-    FreezeBelowPixels=18
-    ResumeAbovePixels=26
-    ProxyBelowPixels=5
-    ProxyAbovePixels=8
-    CheckIntervalSeconds=0.2
-    WarmupSeconds=0.5
-    ProxySizeMultiplier=1
-    Match=*effects/weapons/emitters/*/exhaust_*.ini,*sam_*effect*,*aam_*effect*,*asm_*effect*,*rocket*effect*,*missile*effect*
+At 2 pixels or less the tracked body and identified fin renderers are hidden. Above 3 pixels they can return. HideBelowPixels < ShowAbovePixels < MergeBelowPixels < DetailAbovePixels. Render suppression is released on stage changes, loss of ownership and configuration disable. Launch meshes, flight logic and particle trails stay independent. The original model and colliders stay in place.
 
-Eligible effects are named missile/rocket flame leaf systems in Local simulation space, attached below a running particle-system driver. Smoke, hot gas, heat distortion, explosions, systems with sub-emitters, and World/Custom simulation space are excluded. Matching native game effects are supported when they meet these conditions; this is not blanket coverage of every base-game effect. Global Enabled and Exclude also apply.
+## Local exhaust
 
-Thresholds refer to the projected diagonal of the complete managed flame group's bounds, using all relevant active game and reflection cameras. They are conservative bounds, not the bright texture's exact outline. At <=18 pixels the original particle systems pause after warm-up. At <=5 pixels their renderers hide and one larger paused billboard represents the entire group, using an existing flame material. Original particles remain in memory for recovery. At >=8 pixels the original frozen flame returns; at >=26 pixels its simulation resumes. Lowering these thresholds preserves more animation/detail.
+FlameLOD includes eligible local exhaust_main, exhaust_nozzle_halo, exhaust_hotgas and exhaust_warm_smoke leaves under a running particle driver. World and custom-space systems, dense smoke and long trails stay separate. The ordinary Flame category controls thinning independently.
 
-ProxySizeMultiplier scales that single distant glow (0.25-2, default 1). Its brightness and shape approximate the original flame; no new texture or material asset is installed. Different missile materials can look different and require in-game visual review.
+After WarmupSeconds, the projected diagonal of the entire local group determines the transition. At 18 pixels the systems freeze and local hot gas and warm smoke hide if a core remains. At 5 pixels a billboard replaces eligible emitters. At 1 pixel the glow disappears. The return thresholds are 1.5, 8 and 26 pixels. The group is checked every 0.1 seconds. SharedGlow=True batches glows by shared material and layer and updates their positions each frame. Different materials can produce multiple batches. SharedGlow=False uses the individual glow renderer. ProxySizeMultiplier controls billboard size. Actual brightness, draw calls and frame time need in-game testing.
 
-Required ordering: 0.1 <= ProxyBelowPixels < ProxyAbovePixels < FreezeBelowPixels < ResumeAbovePixels <= 1000. CheckIntervalSeconds: 0.05-1. WarmupSeconds: 0.35-10. INI changes reload within two seconds.
-
-Only pauses owned by the mod are resumed. Engine stop/clear, inactive parents, game pause and finite emission duration are respected. Driver and smoke systems continue running. Freeze primarily reduces simulation work; the distant proxy also reduces the rendered flame particle count. No measured FPS gain is claimed.
+Use CullBelowPixels < ShowAbovePixels < ProxyBelowPixels < ProxyAbovePixels < FreezeBelowPixels < ResumeAbovePixels. Each subsystem can be switched off with its own Enabled key. Configuration changes reload within two seconds.
 
 ## Effects outside camera views
 
-[FlameLOD] PauseOffscreen=True pauses eligible local missile flames after warm-up when their full bounds are outside all matching active game/reflection cameras. A 10% screen-edge margin helps avoid flicker. The original particles remain attached to the missile. Returning to view restores normal distance LOD within CheckIntervalSeconds (0.2 by default), respecting game pause and engine shutdown. Unknown camera/bounds data keeps the effect running. Set PauseOffscreen=False to retain only distance LOD.
+[FlameLOD] PauseOffscreen=True pauses eligible local missile flames after warm-up when their full bounds are outside all matching active game/reflection cameras. A 10% screen-edge margin helps avoid flicker. The original particles remain attached to the missile. Returning to view restores normal distance LOD within CheckIntervalSeconds (0.1 in the shipped INI), respecting game pause and engine shutdown. Unknown camera/bounds data keeps the effect running. Set PauseOffscreen=False to retain only distance LOD.
 
 [Global] OffscreenSmokeIntervalSeconds=1 reduces the frequency of this mod's per-particle smoke inspection outside camera views (range 0.05-5 seconds). Smoke emission, simulation and aging are not paused or cleared by this feature; existing native culling settings are retained. Visible parts of long trails count even if the emitter is outside the screen. Returning to view restores the configured normal inspection interval (0.2-0.25 seconds here). Set this value to 0.05 to disable the extra delay.
 
-Rendering still uses Unity's camera culling. This feature does not change effect materials, emission rates, lighting or game AI. No combat FPS improvement has yet been measured for 0.4.
+Rendering still uses Unity's camera culling. This feature does not change effect materials, emission rates, lighting or game AI. No in-game FPS gain has been measured for 0.7.0.

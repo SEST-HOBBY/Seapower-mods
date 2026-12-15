@@ -1,3 +1,0 @@
-<Grid>
-    <Image Source="{Binding Assets[Mission_Briefing_Paraquet]}" Stretch="Uniform"/>
-</Grid>
