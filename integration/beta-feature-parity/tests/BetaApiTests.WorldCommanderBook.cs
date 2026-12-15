@@ -5,10 +5,69 @@ using Mono.Cecil.Cil;
 
 static partial class BetaApiTests
 {
-    // WorldCommanderBook.cs writes one field of the inspected Dynamic Campaign
-    // Mod 1.0.4 and relies on where that image reads it. Read from the image
-    // with Cecil only.
+    // WorldCommanderBook.cs writes one field of Dynamic Campaign Mod 1.0.4 and
+    // relies on where that image reads it; from 1.0.5 DCM writes the field
+    // itself and WorldCommanderBook stands down. Read from the image with
+    // Cecil only.
     static void WorldCommanderBookPins(ModuleDefinition dcm)
+    {
+        var files = dcm.GetType("DynamicCampaignMod.Game.Session.GameFiles");
+        var own = files?.Methods.SingleOrDefault(m => m.Name == "UseModFolderFallback" && m.Parameters.Count == 0 && m.HasBody);
+        if (own != null)
+            CommanderBookPins105(dcm, files, own);
+        else
+            CommanderBookPins104(dcm);
+    }
+
+    // Dynamic Campaign Mod 1.0.5 (c6b7b7b1) sets CommanderBook.Fallback to
+    // its own folder in GameFiles.UseModFolderFallback, leaves a value another
+    // mod set, and reads the field where 1.0.4's ForCampaign did (now ModBook).
+    static void CommanderBookPins105(ModuleDefinition dcm, TypeDefinition files, MethodDefinition own)
+    {
+        const string Book = "DynamicCampaignMod.Core.Data.CommanderBook", Awards = "DynamicCampaignMod.Core.Data.AwardBook";
+        const string Definition = "DynamicCampaignMod.Core.Data.CampaignDefinition";
+        var book = dcm.GetType(Book);
+        var awards = dcm.GetType(Awards);
+        var definition = dcm.GetType(Definition);
+        Check(book != null && awards != null && definition != null, "Commander book (1.0.5): CommanderBook, AwardBook and CampaignDefinition exist");
+        var fallback = book.Fields.SingleOrDefault(f => f.Name == "Fallback");
+        Check(fallback != null && fallback.IsPublic && fallback.IsStatic && !fallback.IsInitOnly && !fallback.IsLiteral && fallback.FieldType.FullName == "System.String",
+              "Commander book (1.0.5): CommanderBook.Fallback is a public static string that may be written");
+        Check(book.Fields.Any(f => f.Name == "Builtin" && f.IsPublic && f.IsStatic && f.FieldType.FullName == Book), "Commander book (1.0.5): CommanderBook.Builtin is the public static built-in book");
+        var bodies = Types(dcm.Types).SelectMany(t => t.Methods).Where(m => m.HasBody).ToList();
+        var writers = bodies.Where(m => m.Body.Instructions.Any(i => (i.OpCode == OpCodes.Stsfld || i.OpCode == OpCodes.Ldsflda) && i.Operand is FieldReference f && f.Resolve() == fallback)).ToList();
+        Check(writers.Count == 1 && writers[0] == own, "Commander book (1.0.5): only GameFiles.UseModFolderFallback assigns CommanderBook.Fallback");
+        var il = own.Body.Instructions;
+        Check(il[0].OpCode == OpCodes.Ldsfld && il[0].Operand is FieldReference first && first.Resolve() == fallback && (il[1].OpCode.Code == Code.Brfalse_S || il[1].OpCode.Code == Code.Brfalse) && il[2].OpCode == OpCodes.Ret,
+              "Commander book (1.0.5): UseModFolderFallback leaves a Fallback another mod has set");
+        Check(il.Count(i => i.OpCode == OpCodes.Stsfld && i.Operand is FieldReference f && f.Resolve() == fallback) == 1 && il.Any(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference c && c.Name == "ModFolder" && c.DeclaringType.FullName == files.FullName),
+              "Commander book (1.0.5): UseModFolderFallback stores GameFiles.ModFolder(), DCM's own folder");
+        var callers = bodies.Where(m => m.Body.Instructions.Any(i => i.Operand is MethodReference c && c.Resolve() == own)).ToList();
+        Check(callers.Count > 0, "Commander book (1.0.5): DCM calls UseModFolderFallback itself (" + string.Join(", ", callers.Select(m => m.DeclaringType.Name + "." + m.Name)) + ")");
+        foreach (var (type, folder, file) in new[] { (book, "commanders", "navies.json"), (awards, "career", "awards.json") })
+        {
+            var lookup = type.Methods.SingleOrDefault(m => m.Name == "ModBook");
+            Check(lookup != null && lookup.IsStatic && lookup.ReturnType.FullName == type.FullName && lookup.Parameters.Count == 1 &&
+                  lookup.Parameters[0].ParameterType.FullName == "System.String", "Commander book (1.0.5): " + type.Name + ".ModBook(string) is static and returns the book");
+            var body = lookup.Body.Instructions;
+            var words = body.Where(i => i.OpCode == OpCodes.Ldstr).Select(i => (string)i.Operand).Where(w => w.Length > 0).ToList();
+            Check(words.SequenceEqual(new[] { folder, file }) &&
+                  body.Any(i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Resolve() == fallback) &&
+                  body.Last(i => i.OpCode == OpCodes.Ldsfld).Operand is FieldReference last && last.Name == "Builtin" && last.DeclaringType.FullName == type.FullName,
+                  "Commander book (1.0.5): " + type.Name + ".ModBook tries <mod>/" + folder + "/" + file + ", then the fallback, then Builtin");
+            var named = type.Methods.SingleOrDefault(m => m.Name == "ForCampaign");
+            Check(named != null && named.IsStatic && named.Body.Instructions.Any(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference c && c.Resolve() == lookup),
+                  "Commander book (1.0.5): " + type.Name + ".ForCampaign asks ModBook, then applies the campaign's wording");
+        }
+        foreach (var field in new[] { "commanders", "awards" })
+        {
+            var set = bodies.Where(m => m.Body.Instructions.Any(i => i.OpCode == OpCodes.Stfld && i.Operand is FieldReference f && f.Name == field && f.DeclaringType.FullName == Definition))
+                .Select(m => m.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
+            Check(set.SequenceEqual(new[] { ".ctor", "FromText" }), "Commander book (1.0.5): CampaignDefinition." + field + " is written by the constructor and FromText only");
+        }
+    }
+
+    static void CommanderBookPins104(ModuleDefinition dcm)
     {
         const string Book = "DynamicCampaignMod.Core.Data.CommanderBook", Awards = "DynamicCampaignMod.Core.Data.AwardBook";
         const string Definition = "DynamicCampaignMod.Core.Data.CampaignDefinition";

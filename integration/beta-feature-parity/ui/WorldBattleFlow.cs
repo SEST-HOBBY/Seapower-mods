@@ -42,7 +42,6 @@ namespace Sest.UiFixes
 
     internal static class WorldBattleFlow
     {
-        const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
         static readonly WorldBattleOpeningGate opening = new WorldBattleOpeningGate();
         static PropertyInfo active, buttonText;
         static Type messageBox;
@@ -76,7 +75,7 @@ namespace Sest.UiFixes
         {
             using (var sha = SHA256.Create())
             using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(campaign)))
-                if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != CampaignHash)
+                if (!DcmImages.IsReviewed(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant()))
                     return false;
             Type battle = campaign.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);
             active = battle.GetProperty("Active", ContactsFix.All);

@@ -24,7 +24,6 @@ namespace Sest.RuntimeFixes;
 // state is written; another campaign's page is never touched.
 internal static class WorldSideChoice
 {
-    private const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     private const string CampaignId = "sest.world_sandbox_2028.regional";
     private const string HarmonyId = "io.github.sest-hobby.world-side-choice";
     private const string Retained = "Dynamic Campaign Mod's own start page retained";
@@ -90,8 +89,8 @@ internal static class WorldSideChoice
     {
         using (var sha = SHA256.Create())
         using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != CampaignHash)
-                throw new InvalidOperationException("the GCO side choice requires the inspected Dynamic Campaign Mod 1.0.4 image (b816459d)");
+            if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "the GCO side choice") is string refused)
+                throw new InvalidOperationException(refused);
         var definition = a.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         var side = a.GetType("DynamicCampaignMod.Core.Data.SideDefinition", true);
         show = a.GetType("DynamicCampaignMod.UI.Start.StartScreen", true).GetMethod("Show", Api.All, null, new[] { definition }, null);

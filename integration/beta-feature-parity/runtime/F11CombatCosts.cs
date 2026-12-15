@@ -8,7 +8,6 @@ namespace Sest.RuntimeFixes;
 
 internal static class F11CombatCosts
 {
-	private const string TrackerHash = "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc";
 
 	private static bool attached;
 
@@ -131,12 +130,12 @@ internal static class F11CombatCosts
 			try
 			{
 				string text;
-				using (FileStream inputStream = File.OpenRead(assembly.Location))
+				using (FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly)))
 				{
 					using SHA256 sHA = SHA256.Create();
 					text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
 				}
-				if (text != "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc")
+				if (Array.IndexOf(AuthorImages.CombatCosts, text) < 0)
 				{
 					stopped = true;
 					Api.Log("F11 campaign totals inactive: uninspected Combat Cost Tracker " + text);

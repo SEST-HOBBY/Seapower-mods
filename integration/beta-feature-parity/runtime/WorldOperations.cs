@@ -16,7 +16,6 @@ namespace Sest.RuntimeFixes;
 // present in this assembly's signatures; disabling DCM keeps normal F11 costs.
 internal static class WorldOperations
 {
-    private const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     private static readonly Dictionary<string, FieldInfo> fields = new Dictionary<string, FieldInfo>();
     private static Type session, battle;
     private static MethodInfo campaignTick;
@@ -133,10 +132,12 @@ internal static class WorldOperations
         nextBind = Now + 2;
         var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.Game.Session.CampaignSession", false) != null);
         if (a == null) return;
+        string campaignSha;
         using (var sha = SHA256.Create())
         using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != CampaignHash)
-                throw new InvalidOperationException("World Operations requires the inspected Dynamic Campaign Mod image");
+            campaignSha = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        if (DcmImages.Refusal(campaignSha, "World Operations") is string refused)
+            throw new InvalidOperationException(refused);
         session = a.GetType("DynamicCampaignMod.Game.Session.CampaignSession", true);
         battle = a.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);
         if (session.GetProperty("Active", Api.All)?.PropertyType != typeof(bool) || battle.GetProperty("Active", Api.All)?.PropertyType != typeof(bool))
@@ -158,7 +159,7 @@ internal static class WorldOperations
             admiraltyQueue = null;
             Api.LogFailure("Admiralty filing observation unavailable; unread papers are still recorded", ex);
         }
-        Api.Log("World Operations attached to Dynamic Campaign Mod 1.0.4");
+        Api.Log("World Operations attached to Dynamic Campaign Mod " + DcmImages.Name(campaignSha));
     }
 
     internal static bool ReadContext()

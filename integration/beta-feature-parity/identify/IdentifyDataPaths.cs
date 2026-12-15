@@ -15,7 +15,6 @@ namespace Sest.IdentifyDataPaths
     public sealed class Plugin : IAnchorChainMod
     {
         internal const string HarmonyId = "io.github.sest-hobby.identify-data-paths";
-        internal const string IdentifyHash = "215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1";
         internal const string HarmonyHash = "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031";
         private static string dataPath;
         private static string streamingPath;
@@ -44,7 +43,7 @@ namespace Sest.IdentifyDataPaths
                 if (!GameBuilds.IsReviewed(game))
                     Debug.Log("[SEST Identify Paths] game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; starting behind its own guard.");
                 if (matches.Length != 1 ||
-                    Hash(identifySource) != IdentifyHash ||
+                    Array.IndexOf(AuthorImages.IdentifyExpanded, Hash(identifySource)) < 0 ||
                     new DirectoryInfo(Path.GetDirectoryName(identifySource)).Name != "3790594162" ||
                     Hash(typeof(Harmony).Assembly.Location) != HarmonyHash)
                 {

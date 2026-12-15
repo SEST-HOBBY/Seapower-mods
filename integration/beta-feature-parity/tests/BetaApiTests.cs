@@ -77,7 +77,7 @@ static partial class BetaApiTests
             // Dynamic Campaign Mod 1.0.4 (28 Nov 2026 capture, b816459d; as 1.0.2, 18a2416e). Its author
             // ported it to the 0.9 API, so the adapted image differs from his
             // in four kinds of site only; everything else is as he wrote it.
-            var campaignRewritten=new List<int>();
+            var campaignRewritten=new List<int>(); int campaignKept=0, campaignBridges=0;
             using (var campaignAuthor=ModuleDefinition.ReadModule(Path.Combine(workshop,relatives["DynamicCampaignMod"]),new ReaderParameters { AssemblyResolver=resolver }))
             using (var campaignImage=ModuleDefinition.ReadModule(paths["DynamicCampaignMod"],new ReaderParameters { AssemblyResolver=resolver })) {
                 var sites=Types(campaignImage.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody)
@@ -109,11 +109,16 @@ static partial class BetaApiTests
                     "The one campaign fuel refresh, in BattleSession.ApplyCampaignFuel, drops its zero distance and calls the native parameterless refresh");
                 // locations: the mod's copy check, startup log and broken-object report see the Workshop path.
                 var locationCalls=sites.Where(s=>Calls(s.Site,typeof(BetaAssemblyPolicy).FullName,"OriginalLocation")).ToList();
-                Check(locationCalls.Select(At).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(new[] { "DynamicCampaignMod.DeferredPatcher::Location",
+                // 1.0.5 (c6b7b7b1) adds a fifth read, GameFiles.ModFolder, where it finds its own data.
+                var expectedLocations=new List<string> { "DynamicCampaignMod.DeferredPatcher::Location",
                         "DynamicCampaignMod.Game.Session.BrokenObjectsWatch::FileOf", "DynamicCampaignMod.Game.Session.BrokenObjectsWatch::Folder",
-                        "DynamicCampaignMod.Plugin::PublicLocation" }) &&
+                        "DynamicCampaignMod.Plugin::PublicLocation" };
+                if (Types(campaignAuthor.Types).Any(t=>t.FullName=="DynamicCampaignMod.Game.Session.GameFiles" && t.Methods.Any(m=>m.Name=="ModFolder")))
+                    expectedLocations.Add("DynamicCampaignMod.Game.Session.GameFiles::ModFolder");
+                expectedLocations.Sort(StringComparer.Ordinal);
+                Check(locationCalls.Select(At).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(expectedLocations) &&
                     !sites.Any(s=>Calls(s.Site,"System.Reflection.Assembly","get_Location")),
-                    "The four Assembly.Location reads (Plugin.PublicLocation, DeferredPatcher.Location, BrokenObjectsWatch.FileOf/Folder) return the original Workshop path");
+                    "Every Assembly.Location read (Plugin.PublicLocation, DeferredPatcher.Location, BrokenObjectsWatch.FileOf/Folder, and GameFiles.ModFolder from 1.0.5) returns the original Workshop path");
                 // On 261123 the campaign calls only the map bridges of
                 // AssemblyAdapters.Campaign261123.cs (checked in R6_Campaign261123).
                 var mapBridges=new[] { "CampaignSideLook","CampaignGroupBrush","NewCampaignDrawingLayer","CampaignFlatTileLayer","CampaignGlobeToDispose" };
@@ -137,10 +142,12 @@ static partial class BetaApiTests
                 var mapMethods=new[] { "CampaignUI::OpenScene","ViewerPlot::.ctor","PaperPictures::KindIcon","DrawingTools::Restore","GlobeMap::Make",
                     "GlobeMap::Fail","<>c::<Install>b__79_5","IconPalette::Side","MapMirror::Fade","MapMirror::Create" };
                 var expectedChanged=rewritten.Concat(changed.Where(m=>mapMethods.Contains(m.DeclaringType.Name+"::"+m.Name))).Distinct().ToList();
-                Check(compared>40000 && changed.Count==26 && expectedChanged.Count==26 &&
+                // 16 kept rewrites on 1.0.4; 1.0.5's GameFiles.ModFolder is a 17th (its fifth location read).
+                int keptRewrites=16+(expectedLocations.Count-4);
+                Check(compared>40000 && rewritten.Count==keptRewrites && changed.Count==keptRewrites+mapMethods.Length && expectedChanged.Count==changed.Count &&
                     changed.OrderBy(m=>m.FullName,StringComparer.Ordinal).SequenceEqual(expectedChanged.OrderBy(m=>m.FullName,StringComparer.Ordinal)),
-                    "Of "+compared+" campaign method bodies, only the 16 holding a kept rewrite and the 10 holding a 261123 map bridge differ from the author's (actual: "+String.Join(", ",changed.Select(m=>m.DeclaringType.Name+"::"+m.Name))+")");
-                campaignRewritten.AddRange(changed.Select(m=>m.MetadataToken.ToInt32()));
+                    "Of "+compared+" campaign method bodies, only the "+keptRewrites+" holding a kept rewrite and the "+mapMethods.Length+" holding a 261123 map bridge differ from the author's (actual: "+String.Join(", ",changed.Select(m=>m.DeclaringType.Name+"::"+m.Name))+")");
+                campaignRewritten.AddRange(changed.Select(m=>m.MetadataToken.ToInt32())); campaignKept=keptRewrites; campaignBridges=mapMethods.Length;
                 // The menu's file lookups are the author's own layer-aware calls.
                 var menu=campaignImage.GetType("DynamicCampaignMod.Game.Patches.CampaignMenuPatch").Methods.Single(m=>m.Name=="Postfix");
                 var lookups=menu.Body.Instructions.Where(i=>Calls(i,"SeaPower.FileManager","GetDirectories") || Calls(i,"SeaPower.FileManager","GetFiles"))
@@ -190,7 +197,8 @@ static partial class BetaApiTests
                         "Current night-sensor query has the inspected optional nation=null inference contract");
                     // Every rewritten body resolves against the game in the CLR,
                     // and the runtime compiles it.
-                    Check(campaignRewritten.Count==26, "Rewritten campaign bodies (16 kept rules, 10 holding 261123 map bridges) recorded for the CLR checks");
+                    Check(campaignKept>=16 && campaignBridges==10 && campaignRewritten.Count==campaignKept+campaignBridges,
+                        "Rewritten campaign bodies ("+campaignKept+" kept rules, "+campaignBridges+" holding 261123 map bridges) recorded for the CLR checks");
                     foreach (int token in campaignRewritten) {
                         var method=loaded.ManifestModule.ResolveMethod(token);
                         var body=PatchProcessor.GetOriginalInstructions(method);

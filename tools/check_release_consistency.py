@@ -327,9 +327,11 @@ def audit(root=ROOT, full_dist=False, toolkit=None, expected_capture=None, expec
             version, pin = dcm.groups()
             a.facts['dcm_runtime_documented_version'] = version
             a.facts['dcm_runtime_documented_hash'] = pin
-            storm = (root / PARITY / 'runtime/WorldStorms.cs').read_text(encoding='utf-8-sig')
-            actual = re.search(r'\bCampaignHash\s*=\s*"([0-9a-f]{64})"', storm)
-            a.drift('DCM_PIN', 'WorldStorms.CampaignHash', actual.group(1) if actual else None, pin)
+            # The plugins are generated from data/dcm-images.json (tools/sync_game_builds.py),
+            # so the documented image must be one of the reviewed images listed there.
+            images = root / 'data/dcm-images.json'
+            listed = sorted(row.get('sha256') for row in read_json(images).get('images', [])) if images.is_file() else []
+            a.drift('DCM_PIN', 'data/dcm-images.json reviewed images', pin if pin in listed else listed, pin)
             for field, description in [('README-FIRST', guide.split('WHAT IS NEW',1)[0]), ('upload.code_follow_up_capture', upload.get('code_follow_up_capture',''))]:
                 found = re.search(r'Dynamic Campaign Mod\s+(' + VERSION + r')', description)
                 a.drift('DCM_VERSION', field, found.group(1) if found else None, version)

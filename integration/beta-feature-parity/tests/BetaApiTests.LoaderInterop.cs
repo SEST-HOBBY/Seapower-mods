@@ -51,12 +51,27 @@ static partial class BetaApiTests
         Check(host.Count == 1 && host.ContainsKey("dev.sewerlabs.seapowerkeel.stub"),
             "The only host-satisfied dependency is R.A.T.S. Keel's starter marker");
         var bepinBase = typeof(BepInEx.BaseUnityPlugin);
+        // The pinned images still in this capture: the refusal fixtures below.
+        var pinnedNow = new List<(string Source, string Hash, string Folder, string File)>();
         foreach (var (relative, hash, guid, typeName) in new[] {
             ("3843495110/EchidnaRadarPower.dll", RadarPowerHash, "ran.echidna.radarpower", "Ran.Echidna.EchidnaRadarPower"),
             ("3843501029/EchidnaTubeLaunch.dll", TubeLaunchHash, "ran.echidna.tubelaunch", "Ran.Echidna.EchidnaTubeLaunch"),
             ("3843501029/GhostSharkEditor.dll", EditorHash, "ran.ghostshark.editor", "GhostShark.Editor.GhostSharkEditor") }) {
             string source = Path.Combine(context.Workshop, relative);
-            Check(ShaOf(source) == hash, "Captured image is the pinned one: " + relative);
+            string captured = ShaOf(source);
+            if (captured != hash) {
+                // The author has updated this image since its pin (Echidna radar
+                // power, 15 Dec 2026 capture). Pins name reviewed bytes only, so
+                // the update is not started by SEST's own runner; under R.A.T.S.
+                // Keel, Keel starts BepInEx plugins itself.
+                Check(PolicyCall("WorkshopBepInFor", captured) == null, "An updated image is not pinned: " + relative + " (" + captured.Substring(0, 8) + ")");
+                var updated = PrepareLogged(context, source, out string updatedPrepared);
+                Check(updatedPrepared == null && updated.Count == 0,
+                    "An updated, unpinned BepInEx-only image is left to its loader with no line, as any unpinned library: " + relative + " -> " + String.Join(" | ", updated));
+                Console.WriteLine("NOTE: " + relative + " changed since its pin (" + hash.Substring(0, 8) + " -> " + captured.Substring(0, 8) + "); its pinned-image checks are skipped");
+                continue;
+            }
+            pinnedNow.Add((source, hash, relative.Split('/')[0], Path.GetFileName(source)));
             byte[] before = File.ReadAllBytes(source);
             var messages = PrepareLogged(context, source, out string prepared);
             Check(prepared == source && messages.Count == 0,
@@ -97,9 +112,12 @@ static partial class BetaApiTests
         Check((string)LoaderRunner.GetField("HostName", LoaderAll).GetValue(null) == "SEST Workshop BepInEx plugins",
             "Runner host object has its own SEST name");
 
-        // Refusals on the pinned images' own metadata, one reason each.
-        string radar = Path.Combine(context.Workshop, "3843495110/EchidnaRadarPower.dll");
-        string tube = Path.Combine(context.Workshop, "3843501029/EchidnaTubeLaunch.dll");
+        // Refusals on a pinned image's own metadata, one reason each, on the
+        // first pinned image this capture still has (radar power until its
+        // 15 Dec 2026 update, then tube launch).
+        Check(pinnedNow.Count > 0, "At least one pinned BepInEx-only image is still in the capture");
+        var (pinned, pinnedHash, pinnedFolder, pinnedFile) = pinnedNow[0];
+        string tube = pinnedNow.Where(p => p.Hash == TubeLaunchHash).Select(p => p.Source).FirstOrDefault();
         string Refusal(string source, string hash, Action<ModuleDefinition> change)
         {
             using var module = ModuleDefinition.ReadModule(source, new ReaderParameters { InMemory = true, AssemblyResolver = context.Resolver });
@@ -108,35 +126,36 @@ static partial class BetaApiTests
         }
         TypeDefinition Plugin(ModuleDefinition m) => Types(m.Types).Single(t => t.CustomAttributes.Any(a => a.AttributeType.FullName == "BepInEx.BepInPlugin"));
         CustomAttribute Attribute(ModuleDefinition m, string name) => Plugin(m).CustomAttributes.First(a => a.AttributeType.FullName == name);
-        Check(Refusal(radar, RadarPowerHash, m => { }) == null && Refusal(tube, TubeLaunchHash, m => { }) == null, "Unchanged pinned metadata is admitted");
-        var cases = new (string Why, string Source, string Hash, Action<ModuleDefinition> Change, string Expected)[] {
-            ("metadata differs", radar, RadarPowerHash, m => { var a = Attribute(m, "BepInEx.BepInPlugin"); a.ConstructorArguments[2] = new CustomAttributeArgument(a.ConstructorArguments[2].Type, "0.3.0"); }, "differs from the pin"),
-            ("extra dependency", radar, RadarPowerHash, m => { var a = Attribute(m, "BepInEx.BepInDependency"); var copy = new CustomAttribute(a.Constructor);
+        Check(pinnedNow.All(p => Refusal(p.Source, p.Hash, m => { }) == null), "Unchanged pinned metadata is admitted");
+        var cases = new List<(string Why, string Source, string Hash, Action<ModuleDefinition> Change, string Expected)> {
+            ("metadata differs", pinned, pinnedHash, m => { var a = Attribute(m, "BepInEx.BepInPlugin"); a.ConstructorArguments[2] = new CustomAttributeArgument(a.ConstructorArguments[2].Type, "0.3.0"); }, "differs from the pin"),
+            ("extra dependency", pinned, pinnedHash, m => { var a = Attribute(m, "BepInEx.BepInDependency"); var copy = new CustomAttribute(a.Constructor);
                 copy.ConstructorArguments.Add(new CustomAttributeArgument(a.ConstructorArguments[0].Type, "other.unreviewed.plugin")); copy.ConstructorArguments.Add(a.ConstructorArguments[1]);
                 Plugin(m).CustomAttributes.Add(copy); }, "unpinned dependency other.unreviewed.plugin"),
-            ("minimum above provider", tube, TubeLaunchHash, m => { var a = Plugin(m).CustomAttributes.Single(x => x.AttributeType.FullName == "BepInEx.BepInDependency" && x.ConstructorArguments[1].Value is string);
-                a.ConstructorArguments[1] = new CustomAttributeArgument(a.ConstructorArguments[1].Type, "0.3.0"); }, "0.2.9 is below its minimum 0.3.0"),
-            ("BepInProcess", radar, RadarPowerHash, m => { var bepin = m.AssemblyReferences.Single(r => r.Name == "BepInEx");
+            ("BepInProcess", pinned, pinnedHash, m => { var bepin = m.AssemblyReferences.Single(r => r.Name == "BepInEx");
                 var ctor = new MethodReference(".ctor", m.TypeSystem.Void, new TypeReference("BepInEx", "BepInProcess", m, bepin)) { HasThis = true };
                 ctor.Parameters.Add(new ParameterDefinition(m.TypeSystem.String)); Plugin(m).CustomAttributes.Add(new CustomAttribute(ctor)); }, "BepInEx.BepInProcess is not supported"),
-            ("BepInIncompatibility", radar, RadarPowerHash, m => { var bepin = m.AssemblyReferences.Single(r => r.Name == "BepInEx");
+            ("BepInIncompatibility", pinned, pinnedHash, m => { var bepin = m.AssemblyReferences.Single(r => r.Name == "BepInEx");
                 var ctor = new MethodReference(".ctor", m.TypeSystem.Void, new TypeReference("BepInEx", "BepInIncompatibility", m, bepin)) { HasThis = true };
                 ctor.Parameters.Add(new ParameterDefinition(m.TypeSystem.String)); Plugin(m).CustomAttributes.Add(new CustomAttribute(ctor)); }, "BepInEx.BepInIncompatibility is not supported"),
-            ("references Keel", radar, RadarPowerHash, m => m.AssemblyReferences.Add(new AssemblyNameReference("SeaPowerKeel", new Version(1, 0))), "references another loader's API (SeaPowerKeel)"),
-            ("references Anchor Chain", radar, RadarPowerHash, m => m.AssemblyReferences.Add(new AssemblyNameReference("AnchorChain", new Version(1, 2))), "references another loader's API (AnchorChain)"),
-            ("second plugin type", radar, RadarPowerHash, m => { var extra = new TypeDefinition("Extra", "Second", Mono.Cecil.TypeAttributes.Public, Plugin(m).BaseType);
+            ("references Keel", pinned, pinnedHash, m => m.AssemblyReferences.Add(new AssemblyNameReference("SeaPowerKeel", new Version(1, 0))), "references another loader's API (SeaPowerKeel)"),
+            ("references Anchor Chain", pinned, pinnedHash, m => m.AssemblyReferences.Add(new AssemblyNameReference("AnchorChain", new Version(1, 2))), "references another loader's API (AnchorChain)"),
+            ("second plugin type", pinned, pinnedHash, m => { var extra = new TypeDefinition("Extra", "Second", Mono.Cecil.TypeAttributes.Public, Plugin(m).BaseType);
                 extra.CustomAttributes.Add(new CustomAttribute(Attribute(m, "BepInEx.BepInPlugin").Constructor)); m.Types.Add(extra); }, "2 BepInPlugin types"),
-            ("Keel's own image", radar, RadarPowerHash, m => m.Assembly.Name.Name = "SeaPowerKeel.Stub", "another mod loader's own image"),
+            ("Keel's own image", pinned, pinnedHash, m => m.Assembly.Name.Name = "SeaPowerKeel.Stub", "another mod loader's own image"),
         };
+        if (tube != null)
+            cases.Add(("minimum above provider", tube, TubeLaunchHash, m => { var a = Plugin(m).CustomAttributes.Single(x => x.AttributeType.FullName == "BepInEx.BepInDependency" && x.ConstructorArguments[1].Value is string);
+                a.ConstructorArguments[1] = new CustomAttributeArgument(a.ConstructorArguments[1].Type, "0.3.0"); }, "0.2.9 is below its minimum 0.3.0"));
         foreach (var c in cases) {
             string refusal = Refusal(c.Source, c.Hash, c.Change);
             Check(refusal != null && refusal.Contains(c.Expected), "Pinned image refused when " + c.Why + " (" + refusal + ")");
         }
         // Wrong file name or folder: the exact pinned bytes elsewhere get one line.
-        foreach (var (folder, file, expected) in new[] { ("elsewhere", "EchidnaRadarPower.dll", "not inside Workshop folder 3843495110"),
-            ("3843495110", "RadarPower.dll", "pinned as EchidnaRadarPower.dll") }) {
+        foreach (var (folder, file, expected) in new[] { ("elsewhere", pinnedFile, "not inside Workshop folder " + pinnedFolder),
+            (pinnedFolder, "Renamed" + pinnedFile, "pinned as " + pinnedFile) }) {
             string copy = Path.Combine(context.Cache, "bepin-" + folder, folder, file);
-            Directory.CreateDirectory(Path.GetDirectoryName(copy)); File.Copy(radar, copy, true);
+            Directory.CreateDirectory(Path.GetDirectoryName(copy)); File.Copy(pinned, copy, true);
             var messages = PrepareLogged(context, copy, out string prepared);
             Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: " + file + "; ") && messages[0].Contains(expected),
                 "Pinned bytes outside their pinned place are held with one line: " + expected);
@@ -199,39 +218,58 @@ static partial class BetaApiTests
         var admit = gateType.GetMethod("Admit", LoaderAll); var release = gateType.GetMethod("Release", LoaderAll);
         var messages = new List<string>();
         bool Admit(string path) => (bool)admit.Invoke(gate, new object[] { path, path, (Action<string>)messages.Add });
-        string first = Path.Combine(context.Workshop, "3822119548/SensorView.dll"), second = Path.Combine(context.Workshop, "3838468198/SensorView.dll");
-        Check(ShaOf(first) == ShaOf(second), "Both captured Sensor View items ship the same SensorView.dll");
-        Check(Admit(first) && messages.Count == 0, "The first SensorView in Mod Manager order is admitted");
-        Check(!Admit(second) && messages.Count == 1 && messages[0].StartsWith("SKIPPED duplicate before CLR load: 3838468198\\SensorView.dll is byte-identical to 3822119548\\SensorView.dll (dc3976dc)"),
+        // Two Workshop items that ship the same assembly. Up to the 2 Dec 2026
+        // capture: Sensor View's SensorView.dll in two items. From 15 Dec the
+        // Sensor View items are gone and R.A.T.S. Rigging is the shared copy
+        // (three byte-identical copies and one other image of the same name).
+        var pairs = new[] {
+            (First: "3822119548", Second: "3838468198", Other: (string)null, Name: "SensorView", Short: "dc3976dc"),
+            (First: "3843688859", Second: "3833019654", Other: "3826396311", Name: "SeaPowerRigging", Short: "478fcaa8"),
+        };
+        var pair = pairs.First(x => File.Exists(Path.Combine(context.Workshop, x.First, x.Name + ".dll")) && File.Exists(Path.Combine(context.Workshop, x.Second, x.Name + ".dll")));
+        string dll = pair.Name + ".dll";
+        string first = Path.Combine(context.Workshop, pair.First, dll), second = Path.Combine(context.Workshop, pair.Second, dll);
+        Check(ShaOf(first) == ShaOf(second) && ShaOf(first).StartsWith(pair.Short), "Two captured items ship the same " + dll + " (" + pair.Short + ")");
+        Check(Admit(first) && messages.Count == 0, "The first " + pair.Name + " in Mod Manager order is admitted");
+        Check(!Admit(second) && messages.Count == 1 && messages[0].StartsWith("SKIPPED duplicate before CLR load: " + pair.Second + "\\" + dll + " is byte-identical to " + pair.First + "\\" + dll + " (" + pair.Short + ")"),
             "The byte-identical later copy is skipped with one line: " + String.Join(" | ", messages));
-        string variant = Path.Combine(context.Cache, "dup-variant", "3899999999", "SensorView.dll");
+        string variant = Path.Combine(context.Cache, "dup-variant", "3899999999", dll);
         Directory.CreateDirectory(Path.GetDirectoryName(variant));
         using (var module = ModuleDefinition.ReadModule(first, new ReaderParameters { InMemory = true, AssemblyResolver = context.Resolver })) { module.Mvid = Guid.NewGuid(); module.Write(variant); }
         messages.Clear();
-        Check(!Admit(variant) && messages.Count == 1 && messages[0].Contains("is a second SensorView; 3822119548\\SensorView.dll (dc3976dc) loads, earlier in Mod Manager order"),
+        Check(!Admit(variant) && messages.Count == 1 && messages[0].Contains("is a second " + pair.Name + "; " + pair.First + "\\" + dll + " (" + pair.Short + ") loads, earlier in Mod Manager order"),
             "A different image with the same assembly name is skipped with one line naming the copy that loads");
+        if (pair.Other != null) {
+            messages.Clear();
+            Check(!Admit(Path.Combine(context.Workshop, pair.Other, dll)) && messages.Count == 1 && messages[0].Contains("is a second " + pair.Name + "; " + pair.First + "\\" + dll),
+                "The captured other " + pair.Name + " image never reaches the CLR beside the first");
+        }
         release.Invoke(gate, new object[] { first }); messages.Clear();
         Check(Admit(second) && messages.Count == 0, "When the first copy fails to load, the gate releases its name and a later good copy may load");
         string garbage = Path.Combine(context.Cache, "dup-variant", "garbage.dll"); File.WriteAllText(garbage, "not an assembly"); messages.Clear();
         Check(!Admit(garbage) && messages.Count == 1 && messages[0].Contains("assembly name unreadable"), "An unreadable name fails closed with one line");
-        string rigging = Path.Combine(context.Workshop, "3833019654/SeaPowerRigging.dll"); messages.Clear();
-        Check(Admit(rigging) && messages.Count == 0, "The shared reviewed Rigging copy passes the gate once");
-        Check(!Admit(Path.Combine(context.Workshop, "3826122523/SeaPowerRigging.dll")) && messages.Count == 1,
-            "A second Rigging copy never reaches the CLR beside the first");
+        if (pair.Name != "SeaPowerRigging") {
+            string rigging = Path.Combine(context.Workshop, "3833019654/SeaPowerRigging.dll"); messages.Clear();
+            Check(Admit(rigging) && messages.Count == 0, "The shared reviewed Rigging copy passes the gate once");
+            Check(!Admit(Path.Combine(context.Workshop, "3826122523/SeaPowerRigging.dll")) && messages.Count == 1,
+                "A second Rigging copy never reaches the CLR beside the first");
+        }
         // A same-named assembly BepInEx or another loader loaded first (a copy in BepInEx/plugins) is the one copy.
         var elsewhere = gateType.GetMethod("LoadedElsewhere", LoaderAll);
         string tacMap = Path.Combine(context.Workshop, "3768036424/BetterTacMap.dll");
         string line = (string)elsewhere.Invoke(null, new object[] { tacMap, tacMap, new[] { "mscorlib", "BetterTacMap" } });
         Check(line != null && line.StartsWith("SKIPPED duplicate before CLR load: 3768036424\\BetterTacMap.dll; an assembly named BetterTacMap is already loaded"),
             "A Workshop copy whose assembly name is already loaded in the process is not loaded beside it: " + line);
-        Check(elsewhere.Invoke(null, new object[] { tacMap, tacMap, new[] { "mscorlib", "SensorView" } }) == null &&
+        Check(elsewhere.Invoke(null, new object[] { tacMap, tacMap, new[] { "mscorlib", pair.Name } }) == null &&
             elsewhere.Invoke(null, new object[] { garbage, garbage, new[] { "BetterTacMap" } }) == null,
             "A free name, or an unreadable one (already refused by Admit), gives no line");
         // "First in Mod Manager order" is a list order, not HashSet enumeration.
         Check(typeof(AnchorChainLoader).GetField("_allDirectories", LoaderAll).FieldType == typeof(List<DirectoryInfo>),
             "The loader keeps ticked folders in a list, in Mod Manager order");
-        // Sensor View's add-ons still load beside the one SensorView.
+        // Sensor View's add-ons still load beside the one SensorView (captures
+        // that still hold the Sensor View items).
         foreach (string relative in new[] { "3838471268/SensorView.Satellite.dll", "3838472767/SensorView.ColourBlindPalette.dll", "3822119548/SensorView.dll" }) {
+            if (!File.Exists(Path.Combine(context.Workshop, relative))) continue;
             var lines = PrepareLogged(context, Path.Combine(context.Workshop, relative), out string prepared);
             Check(prepared == Path.Combine(context.Workshop, relative) && lines.Count == 0, "Sensor View image admitted unchanged: " + relative);
         }
@@ -239,12 +277,19 @@ static partial class BetaApiTests
 
     static void R6_KeelHolds(R6Context context)
     {
+        var reviewed = (Dictionary<string, string>)PolicyField("StartupHolds");
         foreach (string relative in new[] { "3835527459/SeaPowerKeel.dll", "3835527459/SeaPowerKeel.Patcher.dll", "3835527459/copy-to-BepInEx-plugins/SeaPowerKeel.Stub.dll" }) {
             string source = Path.Combine(context.Workshop, relative); byte[] before = File.ReadAllBytes(source);
             var messages = PrepareLogged(context, source, out string prepared);
-            Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: " + Path.GetFileName(source) + "; R.A.T.S. Keel ") &&
-                messages[0].Contains("not admitted under SEST") && messages[0].Contains("held by design") && !messages[0].Contains("author port"),
-                "Keel image held by hash with one by-design line: " + relative);
+            if (reviewed.ContainsKey(ShaOf(source)))
+                Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: " + Path.GetFileName(source) + "; R.A.T.S. Keel ") &&
+                    messages[0].Contains("not admitted under SEST") && messages[0].Contains("held by design") && !messages[0].Contains("author port"),
+                    "Keel image held by hash with one by-design line: " + relative);
+            else
+                // Keel 0.9.0 and later images (the 15 Dec 2026 capture): held by
+                // assembly name, as any other Keel image.
+                Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: " + Path.GetFileName(source) + " (" + ShaOf(source).Substring(0, 8) + "); R.A.T.S. Keel's own loader image, which SEST does not start"),
+                    "Keel image at a newer hash held by name with one line: " + relative + " " + string.Join(" | ", messages));
             Check(before.SequenceEqual(File.ReadAllBytes(source)), "Keel file left untouched: " + relative);
             Check(!AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == Path.GetFileNameWithoutExtension(source)), "Keel image never enters the CLR: " + relative);
         }
@@ -259,11 +304,14 @@ static partial class BetaApiTests
         var lines = PrepareLogged(context, changed, out string admitted);
         Check(admitted == null && lines.Count == 1 && lines[0].Contains("R.A.T.S. Keel's own loader image, which SEST does not start"),
             "A Keel image at any other hash is held by name with one line");
-        // Sensor View's ExtendedGuidance add-on shares the EG profile switch.
+        // Sensor View's ExtendedGuidance add-on shares the EG profile switch
+        // (captures that still hold it; it was unsubscribed by 15 Dec 2026).
         string addOn = Path.Combine(context.Workshop, "3838469336/SensorView.ExtendedGuidance.dll");
-        lines = PrepareLogged(context, addOn, out admitted);
-        Check(admitted == null && lines.Count == 1 && lines[0].StartsWith("SKIPPED before CLR load: SensorView.ExtendedGuidance.dll; ") && lines[0].Contains("SEST profile"),
-            "Sensor View's ExtendedGuidance add-on is held with ExtendedGuidance, with one line");
+        if (File.Exists(addOn)) {
+            lines = PrepareLogged(context, addOn, out admitted);
+            Check(admitted == null && lines.Count == 1 && lines[0].StartsWith("SKIPPED before CLR load: SensorView.ExtendedGuidance.dll; ") && lines[0].Contains("SEST profile"),
+                "Sensor View's ExtendedGuidance add-on is held with ExtendedGuidance, with one line");
+        }
     }
 
     static void R6_UavCompanions(R6Context context)

@@ -14,7 +14,6 @@ namespace Sest.UiFixes
     {
         const BindingFlags All = ContactsFix.All;
         const string MenuHash = "9dfd561db256aaa2455ff0039783b46cfbaf113b641c97f0815121d3a4502515";
-        const string Cv16Hash = "c592e4c118643e04a2a62314066dacfd1662fbd4ba8a64dfdcd4583082cd2940";
         static FieldInfo initialized, closing, helicopterFlight, contactWindow;
         static ConditionalWeakTable<object, UiRefreshGate> contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
         static object game;
@@ -98,7 +97,7 @@ namespace Sest.UiFixes
             try
             {
                 var clearance = ContactsFix.Find("meltemi.CV16.plugin.ForwardRunwayClearancePatch");
-                ContactsFix.Require(clearance.Assembly, Cv16Hash);
+                ContactsFix.RequireAny(clearance.Assembly, AuthorImages.CV16);
                 helicopterFlight = typeof(SeaPower.Helicopter).GetField("_isInFlight", All);
                 if (helicopterFlight == null || helicopterFlight.FieldType != typeof(bool))
                     throw new MissingFieldException("Inspected Helicopter._isInFlight");

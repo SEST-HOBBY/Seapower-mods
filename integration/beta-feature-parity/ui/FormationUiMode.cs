@@ -18,7 +18,6 @@ namespace Sest.UiFixes
     internal static class FormationUiMode
     {
         const BindingFlags All = ContactsFix.All;
-        const string FormationHash = "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4";
         static readonly FormationModeState mode = new FormationModeState();
         static ConditionalWeakTable<object, Entry> entries = new ConditionalWeakTable<object, Entry>();
         static PropertyInfo ready;
@@ -95,7 +94,7 @@ namespace Sest.UiFixes
             try
             {
                 var controller = ContactsFix.Find("SeaPowerSquadPanel.SquadManagerController");
-                ContactsFix.Require(controller.Assembly, FormationHash);
+                ContactsFix.RequireAny(controller.Assembly, AuthorImages.SeaPowerSquadPanel);
                 var plugin = ContactsFix.Find("SeaPowerSquadPanel.Plugin");
                 var bar = ContactsFix.Find("SeaPowerSquadPanel.SquadBarController");
                 var tools = ContactsFix.Find("SeaPowerSquadPanel.SquadBarTools");

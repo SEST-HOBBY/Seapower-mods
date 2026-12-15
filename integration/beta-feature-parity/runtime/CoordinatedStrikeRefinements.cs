@@ -16,7 +16,6 @@ namespace Sest.RuntimeFixes;
 // Selection, timing, readiness, salvo commands and launch logic stay authored.
 internal static class CoordinatedStrikeRefinements
 {
-    private const string Hash = "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941";
     private sealed class Applied { }
     private sealed class Summary { internal double Next; internal string Text = "", Basis = ""; }
     private static readonly ConditionalWeakTable<object, Applied> themed = new ConditionalWeakTable<object, Applied>();
@@ -42,7 +41,7 @@ internal static class CoordinatedStrikeRefinements
         {
             using (var sha = SHA256.Create())
             using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != Hash)
+                if (Array.IndexOf(AuthorImages.CoordinatedStrikeTool, BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant()) < 0)
                     throw new InvalidOperationException("uninspected Coordinated Strike Tool image");
             Bind(a);
             Api.Postfix(Api.Method(styles, "For", styles, styles, typeof(float)), typeof(CoordinatedStrikeRefinements), "AfterStyles", "io.github.sest-hobby.strike-presentation");

@@ -47,17 +47,21 @@ static partial class BetaApiTests
         // 261130 (2 Dec): R.A.T.S. Sensor Views, newly subscribed, calls both
         // createRadarEcho overloads, which 261130 gave another argument, so the
         // native-member check holds it until its author updates.
+        // 261204b (15 Dec capture): XQ-58 Shadow's update resolves again; the
+        // Sensor View ExtendedGuidance add-on (3838469336) is unsubscribed;
+        // Pop-Out Windows 2.1.0 calls CameraManager.IsPipSource(Camera), which
+        // 261204b does not have, so the fork's native-member check holds it
+        // (Keel starts it, and SEST binds only its reviewed images).
         bool tacMapAdapted=typeof(BetaAssemblyPolicy).GetMethod("AdapterFor",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
             .Invoke(null,new object[] { "bdc418647e5a4d9dc98d532ea813d4a9158d9171e70ffb753e39bfca1152b142" })!=null;
         var expectedHeld=new[] {
             "3606134711/LoadoutManager0_8_7.dll", "3766210676/SaronicCorsairStrikeUSV.dll", "3768036424/BetterTacMap.dll", "3784474738/ExtendedGuidance.dll",
             "3796349767/AlpineSeaPower.dll", "3804868806/AlpineSeaPower.dll",
-            "3804868806/XQ58Shadow.dll",
             "3810611344/BellSystemsFixtureTilt.dll", "3810611344/MV75CrewEscape.dll", "3813033771/EC2CommsJamming.dll",
             "3819522350/AlpineExteriorCameras.dll", "3819522350/K5KrakenContactStrike.dll", "3820576916/AlpineExteriorCameras.dll",
-            "3833019654/SeaPowerSensorViews.dll",
-            "3835527459/SeaPowerKeel.Patcher.dll", "3835527459/SeaPowerKeel.dll", "3835527459/copy-to-BepInEx-plugins/SeaPowerKeel.Stub.dll",
-            "3838469336/SensorView.ExtendedGuidance.dll" }.Where(x=>!tacMapAdapted || x!="3768036424/BetterTacMap.dll").ToArray();
+            "3826396311/SeaPowerPopOut.dll", "3833019654/SeaPowerSensorViews.dll",
+            "3835527459/SeaPowerKeel.Patcher.dll", "3835527459/SeaPowerKeel.dll", "3835527459/copy-to-BepInEx-plugins/SeaPowerKeel.Stub.dll" }
+            .Where(x=>!tacMapAdapted || x!="3768036424/BetterTacMap.dll").ToArray();
         foreach (string name in held) Console.WriteLine("HELD "+name);
         Check(held.OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(expectedHeld),
             "The 0.9.3 capture's held set is exactly the reviewed "+expectedHeld.Length+" images (actual: "+String.Join(", ",held)+")");

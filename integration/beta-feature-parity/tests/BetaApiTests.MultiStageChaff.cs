@@ -9,14 +9,15 @@ using UnityEngine;
 
 static partial class BetaApiTests
 {
-    // Multi-Stage Missiles 1.7.18 (33a8841b) on 0.9.3-261130: the chaff
+    // Multi-Stage Missiles 1.7.18 (33a8841b; the 15 Dec 2026 AC pack image
+    // 8e6c849f changes effect clean-up, smoke trail and motor light only) on 0.9.3-261130 and later: the chaff
     // submunition drops its store to the retired _ammoInUse field, passes the
     // native cartridges default, and the author's payload validator asks for
     // the 261123 signature. The author's full startup validator chain runs.
     static void R6_MultiStageChaff(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3784474738", "MultiStageMissiles.dll");
-        string prepared = ChaffPrepared(context, source, "33a8841b0884bc7effaa59700f3c852e151d1d9bf0e7263b4f3a22a07c9b98f3",
+        string prepared = ChaffPrepared(context, source, new[] { "MultiStageChaffHash", "MultiStageChaff1215Hash" },
             "MultiStageMissiles", "MultiStageChaffAudit");
         if (prepared == null) return;
         var launch = typeof(ChaffCloud).GetMethod("launchChaffEffect", ChaffAll);

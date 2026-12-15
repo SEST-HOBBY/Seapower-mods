@@ -21,8 +21,8 @@ namespace Sest.UiFixes
         // ScreenResources.Flatten are unchanged. The monitor members
         // (DisplayAvailable, screenDisplay, hint) are gone, so there is no
         // empty-monitor hint left to hide. 1.4.1 and older are not accepted.
-        internal const string PopOut20Hash = "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
-        internal static readonly string[] PopOutHashes = { PopOut20Hash };
+        // The reviewed Pop-Out images: data/author-images.json.
+        internal static readonly string[] PopOutHashes = AuthorImages.SeaPowerPopOut;
         internal static string RequirePopOut(Assembly pop) { return ContactsFix.RequireAny(pop, PopOutHashes); }
         static MethodInfo getRoot;
         static FieldInfo cutOut;

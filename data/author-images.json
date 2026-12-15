@@ -1,0 +1,108 @@
+{
+ "_comment": "The images of other authors' mods whose internals SEST's own plugins bind (SEST Runtime Fixes, SEST UI Follow-up, SEST Identify Data Paths), by the SHA-256 of each DLL as its author published it. Each SEST feature also checks every member it binds (type and signature) before it patches anything; this list adds the semantic review: the author code a feature relies on was read for the listed image and the managed tests (integration/beta-feature-parity/tests: HookTests, NativeBindingTests and the feature's own test) passed against it. An author update that is not listed leaves that SEST feature off, with one log line, and the author's mod exactly as published, until the new image is reviewed and added here. tools/sync_game_builds.py writes this list into the plugins (AuthorImages.cs); tools/tests/test_game_builds.py fails when a plugin pins an image of its own. Dynamic Campaign Mod has its own list, data/dcm-images.json. 'played' means it was also played on the PC; 'reviewed' means the review above only.",
+ "format": 1,
+ "mods": [
+  {
+   "assembly": "SeaPowerPopOut",
+   "name": "R.A.T.S. Pop-Out Windows",
+   "workshop": "3826396311",
+   "used_by": "UI Follow-up: Contacts pop-out surface, Formation UI mode, camera compass, timing observations; Runtime: pop-out bridge (Strike F8 and F11 windows)",
+   "images": [
+    {"version": "2.0.1", "sha256": "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb", "status": "reviewed", "reviewed": "2026-12-02", "note": "Pop-out monitor removed; Contacts, Group Manager and Strike F8 rebuilt for it"},
+    {"version": "2.1.0", "sha256": "2cbf932b42cd3771fae5ab9444c107d8f8f47eb173657b31fd68618edb71848d", "status": "reviewed", "reviewed": "2026-12-15", "note": "run-review-tests.sh on 0.9.3-261204b: HookTests (47) and NativeBindingTests pass; no Pop-Out method SEST binds was removed (43 added, 41 changed)"}
+   ]
+  },
+  {
+   "assembly": "SeaPowerSquadPanel",
+   "name": "Sea Power Group Manager",
+   "workshop": "3818251045",
+   "used_by": "UI Follow-up: Formation UI mode, timing observations; Runtime: pop-out bridge (formation window)",
+   "images": [
+    {"version": "0.2.23", "sha256": "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+   ]
+  },
+  {
+   "assembly": "ContactLog",
+   "name": "Contact Log",
+   "workshop": "3819427362",
+   "used_by": "UI Follow-up: Contacts fixes, timing observations; Runtime: Contacts window bridge",
+   "images": [
+    {"version": "1.0.1", "sha256": "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"}
+   ]
+  },
+  {
+   "assembly": "CombatCosts",
+   "name": "Combat Cost Tracker",
+   "workshop": "3807187341",
+   "used_by": "Runtime: F11 combat costs; UI Follow-up: cost catalogue cache, timing observations",
+   "images": [
+    {"version": "0.8.0", "sha256": "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"}
+   ]
+  },
+  {
+   "assembly": "CoordinatedStrikeTool",
+   "name": "Coordinated Strike Tool",
+   "workshop": "3806686336",
+   "used_by": "Runtime: Coordinated Strike refinements",
+   "images": [
+    {"version": "1.3.1", "sha256": "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+   ]
+  },
+  {
+   "assembly": "CV16",
+   "name": "USS Lexington (CV-16)",
+   "workshop": "3774859959",
+   "used_by": "UI Follow-up: CV16 forward-runway clearance reads a helicopter's own flight flag",
+   "images": [
+    {"version": "27 Oct 2026 capture", "sha256": "c592e4c118643e04a2a62314066dacfd1662fbd4ba8a64dfdcd4583082cd2940", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"},
+    {"version": "2 Dec 2026 capture", "sha256": "9dd78a5ed7f70452964e220f2b9fbd2d3c031c3350a90507d0eee0374b0a3f0b", "status": "reviewed", "reviewed": "2026-12-15", "note": "ForwardRunwayClearancePatch.IsClear still reads SeaPower.Aircraft._isInFlight through one FieldInfo.GetValue for every pending launcher, helicopters included"}
+   ]
+  },
+  {
+   "assembly": "EnhancedUIMod",
+   "name": "Euromod - Anchorchain Expansion Pack (Enhanced UI)",
+   "workshop": "3784474738",
+   "used_by": "UI Follow-up: timing observations only",
+   "images": [
+    {"version": "27 Oct 2026 capture", "sha256": "37b9301de2f6d19cd5bd7e16f5042aca6eb80979313b3c84a3a26be106ec6f95", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"},
+    {"version": "0.2.4", "sha256": "377864a6acc1313569eaf949aecf2d28590fa0e04e49ab73d7b1b3446ab6b08a", "status": "reviewed", "reviewed": "2026-12-15", "note": "Timing observations hook its MonoBehaviours' parameterless Update, LateUpdate, FixedUpdate and OnGUI only; nothing else is bound"}
+   ]
+  },
+  {
+   "assembly": "IdentifyExpanded",
+   "name": "Identify Expanded",
+   "workshop": "3790594162",
+   "used_by": "Identify Data Paths: settings and audio paths; UI Follow-up: timing observations",
+   "images": [
+    {"version": "3.420.6967", "sha256": "215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1", "status": "played", "reviewed": "2026-11-01", "note": "R12 review"}
+   ]
+  },
+  {
+   "assembly": "SeaPowerRigging",
+   "name": "R.A.T.S. Rigging",
+   "workshop": "3843688859",
+   "used_by": "UI Follow-up: timing observations only",
+   "images": [
+    {"version": "1.0.1", "sha256": "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+   ]
+  },
+  {
+   "assembly": "SeaPowerTopo",
+   "name": "R.A.T.S. Topographic Map",
+   "workshop": "3826122523",
+   "used_by": "UI Follow-up: timing observations only",
+   "images": [
+    {"version": "1.8.1", "sha256": "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+   ]
+  },
+  {
+   "assembly": "UiWorkerProbe",
+   "name": "Euromod - Anchorchain Expansion Pack (UI worker probe)",
+   "workshop": "3784474738",
+   "used_by": "UI Follow-up: timing observations only (no longer published from 15 Dec 2026)",
+   "images": [
+    {"version": "27 Oct 2026 capture", "sha256": "b87d7a1b2b97b2f717be8303ebf4c9fca29d730715bb6283ecbe4a2df594b7b7", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"}
+   ]
+  }
+ ]
+}
