@@ -58,32 +58,67 @@ static class WorldOperationsTests
     {
         var popOut = rt.GetType("Sest.RuntimeFixes.StrikePopOut", true);
         Call(popOut, "Bind", strike);
-        Check(true, "Strike pop-out binds the inspected panel position, visibility, styles, title, capture, focus and save members and GUI.CallWindowDelegate");
+        Check(true, "Strike pop-out binds the inspected panel position, visibility, styles, title, capture, focus and save members");
         var routeMethod = popOut.GetMethod("Route", All);
         var eventType = routeMethod.GetParameters()[2].ParameterType;
         Func<bool, bool, int, bool> route = (popped, shown, type) => (bool)routeMethod.Invoke(null, new object[] { popped, shown, Enum.ToObject(eventType, type) });
-        const int MouseDown = 0, MouseUp = 1, KeyDown = 4, ScrollWheel = 6, Repaint = 7, Layout = 8, ExecuteCommand = 14;
+        const int MouseDown = 0, MouseUp = 1, KeyDown = 4, KeyUp = 5, ScrollWheel = 6, Repaint = 7, Layout = 8, ExecuteCommand = 14;
         Check(new[] { MouseDown, MouseUp, KeyDown, ScrollWheel, Repaint, Layout, ExecuteCommand }.All(t => route(false, true, t) && route(false, false, t)), "Docked: every author IMGUI pass runs unchanged");
         Check(route(true, true, Layout) && route(true, true, Repaint), "Popped: Layout and Repaint keep the author's window registered so it is drawn into the pop-out");
         Check(!route(true, true, MouseDown) && !route(true, true, MouseUp) && !route(true, true, KeyDown) && !route(true, true, ScrollWheel) && !route(true, true, ExecuteCommand),
               "Popped: clicks, wheel and keys in the game window never reach the popped panel");
         Check(route(true, false, MouseDown) && route(true, false, Repaint), "Hidden by F8 while popped: the author's hidden path (alert banner, capture release) runs as authored");
-        foreach (string hook in new[] { "AfterUpdate", "BeforeGUI", "AfterGUI", "BeforeWindow", "BeforeCapture", "BeforeRelease", "BeforeSave", "AfterSave", "BeforeWindowCall", "AfterWindowCall" })
+        // 15 Dec 2026 PC test: typing into 'First launch at' in the floating
+        // window did nothing. Pop-Out Windows 2.1.0 hands the keyboard back to
+        // the game window after a click that focuses no Noesis text box, so the
+        // game window's key presses are queued for a focused strike field.
+        var passKeyMethod = popOut.GetMethod("PassKey", All);
+        Type keyCode = passKeyMethod.GetParameters()[4].ParameterType;
+        Func<bool, bool, bool, int, string, char, bool> passKey = (popped, shown, typing, type, k, c) =>
+            (bool)passKeyMethod.Invoke(null, new object[] { popped, shown, typing, Enum.ToObject(eventType, type), Enum.Parse(keyCode, k), c });
+        Check(passKey(true, true, true, KeyDown, "None", '1') && passKey(true, true, true, KeyDown, "Backspace", '\0') && passKey(true, true, true, KeyDown, "Return", '\0'),
+              "Popped with a strike field focused: typed characters and editing keys from the game window go to the panel");
+        Check(!passKey(true, true, false, KeyDown, "None", '1') && !passKey(false, true, true, KeyDown, "None", '1') && !passKey(true, false, true, KeyDown, "None", '1') &&
+              !passKey(true, true, true, KeyUp, "Alpha1", '\0') && !passKey(true, true, true, MouseDown, "None", '\0') && !passKey(true, true, true, KeyDown, "None", '\0'),
+              "No focused strike field, docked, hidden, key releases, clicks and empty key events: game-window keys stay out of the popped panel");
+        foreach (string hook in new[] { "AfterUpdate", "BeforeGUI", "AfterGUI", "BeforeWindow", "AfterWindow", "BeforeCapture", "BeforeRelease", "BeforeSave", "AfterSave" })
             Check(popOut.GetMethods(All).Count(m => m.Name == hook) == 1, "Api.Hooks finds strike pop-out callback by name alone: " + hook);
         var captureHook = popOut.GetMethod("BeforeCapture", All).GetParameters();
         Check(captureHook.Length == 2 && captureHook[1].Name == "__0" && captureHook[1].ParameterType == typeof(bool).MakeByRefType(), "The capture prefix rewrites SetMouseCapture's only argument by index");
-        var windowCall = (MethodInfo)Call(popOut, "WindowDelegate");
-        var callParams = windowCall.GetParameters();
-        var before = popOut.GetMethod("BeforeWindowCall", All).GetParameters();
-        Check(before.Length == 3 && before[0].Name == callParams[0].Name && before[0].ParameterType == callParams[0].ParameterType && before[1].Name == callParams[1].Name && before[1].ParameterType == typeof(int) &&
-              before[2].Name == "__state" && before[2].ParameterType.IsByRef, "The window-pass prefix binds CallWindowDelegate's func and id by name and keeps its own state");
-        var after = popOut.GetMethod("AfterWindowCall", All);
+        var before = popOut.GetMethod("BeforeWindow", All).GetParameters();
+        Check(before.Length == 2 && before[0].Name == "__instance" && before[1].Name == "__state" && before[1].ParameterType.IsByRef,
+              "The window-pass prefix sits on the author's DrawWindow, matches the panel by its own instance and keeps its own state");
+        var after = popOut.GetMethod("AfterWindow", All);
         Check(after.ReturnType == typeof(Exception) && after.GetParameters().Select(x => x.Name).SequenceEqual(new[] { "__exception", "__state" }),
               "The window-pass finalizer always runs, restores the render target and event, and rethrows the author's own exception");
-        var callBody = ModuleDefinition.ReadModule(windowCall.Module.Assembly.Location).GetType("UnityEngine.GUI").Methods.Single(m => m.Name == "CallWindowDelegate").Body.Instructions;
-        Check(callBody.Any(i => (i.Operand as MethodReference)?.FullName == "System.Void UnityEngine.GUI/WindowFunction::Invoke(System.Int32)") &&
-              callBody.Any(i => (i.Operand as MethodReference)?.Name == "BeginWindow"), "CallWindowDelegate runs the window function itself, so the prefix wraps the author's DrawWindow");
-        Check((int)popOut.GetField("WindowId", All).GetValue(null) == 0x5EA90, "The window pass is matched by the author's window id");
+        // GUILayout.Window hands native IMGUI a delegate of Unity's own
+        // LayoutedWindow, not the panel: a match on GUI.CallWindowDelegate's
+        // delegate target never sees the panel (the 15 Dec 2026 PC test showed
+        // an empty floating window). The redirect therefore lives in DrawWindow.
+        var imgui = ModuleDefinition.ReadModule(typeof(UnityEngine.GUI).Assembly.Location);
+        var doWindow = imgui.GetType("UnityEngine.GUILayout").Methods.Single(m => m.Name == "DoWindow").Body.Instructions;
+        Check(doWindow.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Newobj && ((MethodReference)i.Operand).DeclaringType.Name == "LayoutedWindow") &&
+              doWindow.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldftn && ((MethodReference)i.Operand).DeclaringType.Name == "LayoutedWindow"),
+              "Unity's GUILayout.Window wraps the window function in GUILayout.LayoutedWindow, so the panel is matched inside its own DrawWindow");
+        var own = ModuleDefinition.ReadModule(rt.Location).GetType("Sest.RuntimeFixes.StrikePopOut");
+        Check(!own.Methods.Where(m => m.HasBody).SelectMany(m => m.Body.Instructions).Any(i => (i.Operand as MethodReference)?.Name == "CallWindowDelegate" ||
+              (i.OpCode.Code == Mono.Cecil.Cil.Code.Ldstr && (string)i.Operand == "CallWindowDelegate")),
+              "No Unity engine method is patched for the strike pop-out (only the author's DrawWindow)");
+        // IMGUI reads a mouse event as Ignore while the game's own pointer is
+        // outside the window clip (15 Dec 2026 PC trace: "event reads Ignore").
+        // The injected pass shifts GUI.matrix so the clip accepts the press,
+        // and the finalizer puts the matrix back.
+        Func<string, bool> setsMatrix = n => own.Methods.Single(m => m.Name == n).Body.Instructions.Any(i => (i.Operand as MethodReference)?.FullName == "System.Void UnityEngine.GUI::set_matrix(UnityEngine.Matrix4x4)");
+        Func<string, bool> readsMatrix = n => own.Methods.Single(m => m.Name == n).Body.Instructions.Any(i => (i.Operand as MethodReference)?.FullName == "UnityEngine.Matrix4x4 UnityEngine.GUI::get_matrix()");
+        Check(setsMatrix("BeginPass") && readsMatrix("BeginPass") && setsMatrix("AfterWindow"),
+              "An injected pass maps the game pointer onto the pop-out press through GUI.matrix and the finalizer restores the saved matrix");
+        var noPicture = popOut.GetMethod("NoPicture", All);
+        Func<bool, bool, int, double, double, bool> none = (p, sh, n, since, now) => (bool)noPicture.Invoke(null, new object[] { p, sh, n, since, now });
+        double grace = (double)popOut.GetField("PictureGrace", All).GetValue(null);
+        Check(grace >= 2.0 && grace <= 10.0 && none(true, true, 0, 0.0, grace + 0.1) && !none(true, true, 0, 0.0, grace - 0.1) && !none(true, true, 1, 0.0, 99.0) &&
+              !none(true, false, 0, 0.0, 99.0) && !none(false, true, 0, 0.0, 99.0),
+              "A shown pop-out that receives no picture within " + grace + " s goes back to the main screen; one picture, hidden or docked never triggers it");
+        Check((int)popOut.GetField("WindowId", All).GetValue(null) == 0x5EA90, "The author's F8 window id is recorded as WindowId (checked against OnGUI's IL below)");
 
         var keyMethod = popOut.GetMethod("Key", All);
         Func<string, object> key = n => keyMethod.Invoke(null, new object[] { n });
@@ -92,6 +127,21 @@ static class WorldOperationsTests
               "Pop-out keys map to the IMGUI keys the author's fields use; text arrives separately, other keys stay with the pop-out window");
         object scaled = popOut.GetMethod("Scale", All).Invoke(null, new object[] { 50f, 30f, 200f, 100f, 400, 300 });
         Check((float)Field(scaled, "x") == 100f && (float)Field(scaled, "y") == 90f, "A pop-out position maps to the author's window pixels, whatever scale Pop-Out shows it at");
+        // 15 Dec 2026 PC test: a texture made again under a live Noesis
+        // TextureSource on every tab switch left the floating window blank on
+        // the 3rd and 5th resize. One buffer now only grows, and a replaced
+        // one is destroyed a few frames later.
+        var capacityMethod = popOut.GetMethod("Capacity", All);
+        Func<int, int, int> capacity = (needed, current) => (int)capacityMethod.Invoke(null, new object[] { needed, current });
+        Check(capacity(912, 0) == 1024 && capacity(658, 1024) == 1024 && capacity(1100, 1024) == 1280 && capacity(1024, 1280) == 1280 && capacity(5000, 0) == 4096 && capacity(0, 0) == 1024,
+              "The pop-out picture buffer only grows, in 256-pixel steps from 1024 to at most 4096, so a tab switch keeps the texture Noesis is showing");
+        Check((int)popOut.GetField("RetireFrames", All).GetValue(null) >= 2, "A replaced picture buffer is destroyed only after Noesis has drawn frames without it");
+        var insideMethod = popOut.GetMethod("Inside", All);
+        Type vector2 = insideMethod.GetParameters()[0].ParameterType;
+        object keyAt = insideMethod.Invoke(null, new object[] { Activator.CreateInstance(vector2, 300f, 200f), Enum.ToObject(eventType, KeyDown) });
+        object clickAt = insideMethod.Invoke(null, new object[] { Activator.CreateInstance(vector2, 300f, 200f), Enum.ToObject(eventType, MouseDown) });
+        Check((float)Field(keyAt, "x") == 1f && (float)Field(keyAt, "y") == 1f && (float)Field(clickAt, "x") == 300f && (float)Field(clickAt, "y") == 200f,
+              "A queued key reaches the panel at a point inside its window, a click at the pop-out point it was pressed at");
         var pendingType = popOut.GetNestedType("Pending", All);
         Func<int, float, object> pending = (type, x) =>
         {
@@ -118,6 +168,31 @@ static class WorldOperationsTests
         Func<bool, bool, int, bool> release = (docked, own, frames) => (bool)releases.Invoke(null, new object[] { docked, own, frames });
         Check(release(true, false, 0) && release(false, true, 0) && release(false, false, 3) && !release(false, false, 0) && !release(false, false, 2),
               "Popped: the author's click-outside release still ends typing for game clicks, but not for the pop-out press that just focused a field");
+        var endsMethod = popOut.GetMethod("EndsTyping", All);
+        Func<string, bool> ends = k => (bool)endsMethod.Invoke(null, new object[] { Enum.Parse(keyCode, k) });
+        Check(ends("Return") && ends("KeypadEnter") && ends("Escape") && ends("Tab") && !ends("Alpha1") && !ends("Backspace") && !ends("None"),
+              "Return, Enter, Escape and Tab end typing in a popped strike field, as the author's own OnGUI keys do");
+        var gameClickMethod = popOut.GetMethod("GameClick", All);
+        Func<bool, bool, int, bool> gameClick = (shown, pressed, frames) => (bool)gameClickMethod.Invoke(null, new object[] { shown, pressed, frames });
+        Check(gameClick(true, true, 3) && !gameClick(true, true, 2) && !gameClick(true, false, 9) && !gameClick(false, true, 9),
+              "A game-window press while popped ends typing, also in the corner where the author's own test sees the panel at (0,0); the pop-out press itself does not");
+        Func<string, string, bool> writes = (m, f) => own.Methods.Single(x => x.Name == m).Body.Instructions.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Stsfld && ((FieldReference)i.Operand).Name == f);
+        Func<string, string, bool> callsOwn = (m, callee) => own.Methods.Single(x => x.Name == m).Body.Instructions.Any(i => (i.Operand as MethodReference)?.Name == callee && ((MethodReference)i.Operand).DeclaringType.Name == "StrikePopOut");
+        Check(callsOwn("BeforeWindow", "ReleaseNow") && !own.Methods.Single(x => x.Name == "AfterUpdate").Body.Instructions.Any(i => (i.Operand as FieldReference)?.Name == "releaseFocus") &&
+              own.Methods.Single(x => x.Name == "ReleaseNow").Body.Instructions.Any(i => (i.Operand as FieldReference)?.Name == "releaseFocus"),
+              "SEST ends typing through the author's ReleaseFieldFocus inside the author's window pass, not from Update");
+        Check(writes("BeginPass", "injecting") && writes("AfterWindow", "injecting") &&
+              own.Methods.Single(x => x.Name == "BeforeRelease").Body.Instructions.Any(i => (i.Operand as FieldReference)?.Name == "injecting"),
+              "The author's own release inside a pass SEST hands to the panel (a click on empty panel space) runs; the two-frame rule is only for game-window clicks");
+        var refreshesMethod = popOut.GetMethod("Refreshes", All);
+        Func<double, double, double, bool> refreshes = (now, input, refreshed) => (bool)refreshesMethod.Invoke(null, new object[] { now, input, refreshed });
+        double live = (double)popOut.GetField("LiveSeconds", All).GetValue(null), beat = (double)popOut.GetField("HeartbeatSeconds", All).GetValue(null);
+        Check(refreshes(10.0, 10.0 - live / 2, 9.99) && refreshes(10.0, 10.0 - live, 9.99) && !refreshes(10.0, 10.0 - live - 0.1, 10.0 - beat / 2) &&
+              refreshes(10.0, 0.0, 10.0 - beat) && live >= beat && beat > 0 && beat <= 1.0,
+              "The floating window is told of every new picture while the panel has had input within " + live + " s, otherwise every " + beat + " s");
+        Check(own.Methods.Single(x => x.Name == "AfterWindow").Body.Instructions.Any(i => (i.Operand as MethodReference)?.FullName == "System.Void Noesis.TextureSource::Invalidate()") &&
+              writes("Show", "source") && writes("Dock", "source") && writes("BeginPass", "lastInput"),
+              "After a rendered pass the picture's TextureSource is invalidated (as NoesisMediaPlayer does per video frame); the source is the one shown and is dropped on docking");
         string xaml = (string)popOut.GetField("Xaml", All).GetValue(null);
         Check(xaml.Contains("DataType='{x:Type sest:StrikePanelViewModel}'") && xaml.Contains("x:Name='SestStrikeSurface'") && xaml.Contains("x:Name='SestStrikeImage'") && xaml.Contains("Focusable='True'") &&
               rt.GetType("Sest.RuntimeFixes.StrikePanelViewModel", true).IsPublic, "The carrier window template names its input surface and picture for the public view model");
@@ -142,7 +217,7 @@ static class WorldOperationsTests
         Func<string, Mono.Collections.Generic.Collection<Mono.Cecil.Cil.Instruction>> body = n => panel.Methods.Single(m => m.Name == n).Body.Instructions;
         var gui = body("OnGUI");
         Check(gui.Count(i => (i.Operand as MethodReference)?.FullName.StartsWith("UnityEngine.Rect UnityEngine.GUILayout::Window(") == true) == 1 &&
-              gui.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldc_I4 && (int)i.Operand == 0x5EA90) &&
+              gui.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldc_I4 && (int)i.Operand == (int)popOut.GetField("WindowId", All).GetValue(null)) &&
               gui.Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldftn && ((MethodReference)i.Operand).Name == "DrawWindow"),
               "The F8 panel is one IMGUI GUILayout.Window (id 0x5EA90) drawn by DrawWindow");
         var titles = gui.Where(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldstr).Select(i => (string)i.Operand).ToList();
@@ -161,6 +236,13 @@ static class WorldOperationsTests
         var capture = panel.Methods.Single(m => m.Name == "SetMouseCapture");
         Check(capture.Parameters.Count == 1 && capture.Parameters[0].ParameterType.FullName == "System.Boolean", "SetMouseCapture takes one bool, the argument SEST replaces while popped");
         Check(body("OnApplicationQuit").Any(i => (i.Operand as MethodReference)?.Name == "SavePrefs"), "Quitting runs SavePrefs, where SEST puts the main-screen position back while popped");
+        var keyReads = gui.Where(i => (i.Operand as MethodReference)?.FullName == "System.Boolean UnityEngine.Input::GetKeyDown(UnityEngine.KeyCode)")
+            .Select(i => i.Previous).Select(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Ldc_I4_S ? (int)(sbyte)i.Operand : i.OpCode.Code == Mono.Cecil.Cil.Code.Ldc_I4 ? (int)i.Operand : -1).OrderBy(x => x).ToList();
+        Check(keyReads.SequenceEqual(new[] { 9, 13, 27, 271 }), "The author's OnGUI ends typing on exactly Tab, Return, Escape and KeypadEnter (" + string.Join(",", keyReads) + "), the keys SEST's EndsTyping mirrors");
+        Check(body("DrawWindow").Any(i => i.OpCode.Code == Mono.Cecil.Cil.Code.Stfld && ((FieldReference)i.Operand).Name == "_fieldFocused") &&
+              body("DrawWindow").Any(i => (i.Operand as MethodReference)?.Name == "GetNameOfFocusedControl") &&
+              body("SyncTyping").Any(i => (i.Operand as MethodReference)?.Name == "SetTypingActive") && body("OnGUI").Any(i => (i.Operand as MethodReference)?.Name == "SyncTyping"),
+              "The author marks a focused time field in DrawWindow and tells the game that typing is active, so game keys stay held while SEST passes them to the popped panel");
         Check(gui.Any(i => (i.Operand as MethodReference)?.Name == "GetMouseButtonDown") && gui.Any(i => (i.Operand as MethodReference)?.FullName == "System.Boolean UnityEngine.Rect::Contains(UnityEngine.Vector2)") &&
               gui.Any(i => (i.Operand as MethodReference)?.Name == "ReleaseFieldFocus") && gui.Any(i => (i.Operand as FieldReference)?.Name == "_fieldFocused"),
               "OnGUI releases a focused field on an outside click; SEST keeps that rule for game clicks while popped");
