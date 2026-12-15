@@ -110,6 +110,52 @@ static class HookTests
         Check(ours.Any(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).Name == "StrikePanelViewModel") && ours.Any(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).Name == "CumulativeCombatCostsViewModel"),
             "The carrier window and the F11 window keep Pop-Out's title-menu entry");
     }
+    // Lambdas the compiler made for a method (its closures and cached delegates).
+    static IEnumerable<MethodInfo> Lambdas(Type owner, string method)
+    {
+        return owner.GetNestedTypes(All).SelectMany(t => t.GetMethods(All)).Where(m => m.Name.StartsWith("<" + method + ">b__"));
+    }
+    static bool Calls(List<CodeInstruction> body, string name) { return body.Any(i => (i.operand as MethodBase)?.Name == name); }
+    // A floating window's clicks reach the Pop-Out board's Noesis view from the
+    // desktop window's message handler. On 0.9.3-261204b with 2.1.0, moving the
+    // Contacts window from that board to the game view inside such a click
+    // crashed the game in Noesis View.Update. So a pop-out button only records
+    // the switch; the next Update runs it, and Contacts (one window moved
+    // between two views) leaves one view and joins the other frames later.
+    static void ScreenSwitches(Assembly runtime, Assembly pop)
+    {
+        var leftUp = Body(M(pop, "SeaPowerPopOut.FloatingWindow", "LeftUp"));
+        Check(leftUp.Any(i => (i.operand as MethodInfo)?.DeclaringType.Name == "NoesisView" && ((MethodInfo)i.operand).Name == "MouseButtonUp"),
+            "Pop-Out passes a floating window's left-button release to the board's NoesisView from its message handler");
+        var contacts = runtime.GetType("Sest.RuntimeFixes.ContactWindowBridge", true);
+        var clicks = Lambdas(contacts, "AfterTick").ToList();
+        Check(clicks.Count >= 1 && clicks.All(m => { var b = Body(m); return !Calls(b, "Move") && !Calls(b, "Leave") && !Calls(b, "Add") && !Calls(b, "Remove"); }),
+            "The Contacts button only records the switch: no move and no change to any view inside the click");
+        var settle = contacts.GetField("SettleFrames", All);
+        Check(settle != null && settle.IsLiteral && (int)settle.GetRawConstantValue() >= 1, "A Contacts switch waits at least one frame between leaving a view and joining the other");
+        var leave = Body(contacts.GetMethod("Leave", All));
+        int release = leave.FindIndex(i => (i.operand as MethodInfo)?.Name == "ReleaseInput"), removed = leave.FindIndex(i => (i.operand as MethodInfo)?.Name == "Remove");
+        Check(release >= 0 && removed > release && !Calls(leave, "Add") && leave.Count(i => (i.operand as MethodInfo)?.Name == "Remove") == 1,
+            "Leave gives back input held in the window, then only takes it out of its view");
+        var input = Body(contacts.GetMethod("ReleaseInput", All));
+        Check(Calls(input, "ReleaseMouseCapture") && Calls(input, "ClearFocus") && Calls(input, "MouseMove"),
+            "Leaving releases mouse capture and keyboard focus, and moves the board's pointer off the window");
+        var move = Body(contacts.GetMethod("Move", All));
+        int added = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "Add"), firstRemove = move.FindIndex(i => (i.operand as MethodInfo)?.Name == "Remove");
+        Check(added >= 0 && move.Count(i => (i.operand as MethodInfo)?.Name == "Add") == 1 && (firstRemove < 0 || firstRemove > added),
+            "Move only adds the window to its destination; its one removal is the rollback after a failed add");
+        var step = Body(contacts.GetMethod("Step", All));
+        Check(Calls(step, "Move") && Calls(step, "Leave") && Calls(step, "get_frameCount"), "Step runs a recorded switch and its second step by frame count");
+        var ensure = contacts.GetMethod("BeforeEnsureWindow", All);
+        Check(ensure != null && ensure.ReturnType == typeof(bool) && ensure.GetParameters().Any(p => p.Name == "__result" && p.ParameterType.IsByRef),
+            "Contact Log does not build a second window while its window is between views");
+        var bridge = runtime.GetType("Sest.RuntimeFixes.PopOutBridge", true);
+        var formationClicks = Lambdas(bridge, "AfterFormation").ToList();
+        Check(formationClicks.Count >= 1 && formationClicks.All(m => !Calls(Body(m), "Move") && !Calls(Body(m), "Invoke")),
+            "The Group Manager button only records its switch");
+        Check(Calls(Body(bridge.GetMethod("BeforeFormation", All)), "Move"), "The Group Manager switch runs at the start of its next tick");
+    }
+    // The standalone Contacts window and the Group Manager float because 2.0.1
     // The standalone Contacts window and the Group Manager float because 2.0.1
     // passes ScreenCutOut.Current() (tracked windows that still have a visual
     // parent) to FloatingBoard.Update each LateUpdate.
@@ -173,6 +219,7 @@ static class HookTests
         PopOutTitleMenu(runtime, ui, pop);
         FloatingWindows(pop);
         StrikeWindow(runtime, pop);
+        ScreenSwitches(runtime, pop);
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }

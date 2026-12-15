@@ -39,7 +39,28 @@ internal static class ContactWindowBridge
 		internal string Path;
 
 		internal string LastSaved;
+
+		// A switch asked for by the button: 0 none, 1 pop out, 2 return. The
+		// click only records it; the next tick runs it (see Leave).
+		internal int Request;
+
+		// First step of a switch done: the window is in no Noesis view and
+		// joins its destination SettleFrames frames after LeftFrame.
+		internal bool Leaving;
+
+		internal bool LeavingDetached;
+
+		internal int LeftFrame;
 	}
+
+	// A window that leaves one Noesis view joins the other view only after the
+	// view it left has updated and drawn without it.
+	private const int SettleFrames = 2;
+
+	// [Runtime] ContactsPopOut=0 keeps Contacts on the main game screen: no
+	// 'Pop out' button and no saved pop-out choice applied. The main-view host
+	// lookup stays, so Contact Log never builds its window on the Pop-Out host.
+	internal static bool PopOutEnabled = true;
 
 
 	private static bool bound;
@@ -113,7 +134,7 @@ internal static class ContactWindowBridge
 			mainRootField = RequireField(typeof(MainGameViewModel), "<RootControl>k__BackingField", typeof(FrameworkElement));
 			saveGeometry = Api.Method(type, "SaveGeometry", typeof(void));
 			findGamePanel = Api.Method(type, "FindGamePanel", typeof(object));
-			Api.Hooks(Api.Method(type, "EnsureWindow", typeof(bool), typeof(float)), typeof(ContactWindowBridge), "BeforeMainLookup", null, "io.github.sest-hobby.contacts-popout", "FinishMainLookup");
+			Api.Hooks(Api.Method(type, "EnsureWindow", typeof(bool), typeof(float)), typeof(ContactWindowBridge), "BeforeEnsureWindow", null, "io.github.sest-hobby.contacts-popout", "FinishMainLookup");
 			Api.Hooks(Api.Method(Api.Type(assembly, "ContactLog.NoesisBar"), "Step", typeof(void), typeof(float)), typeof(ContactWindowBridge), "BeforeMainLookup", null, "io.github.sest-hobby.contacts-popout", "FinishMainLookup");
 			Api.Hooks(Api.Method(Api.Type(assembly, "ContactLog.NoesisApi"), "Roots", typeof(List<object>)), typeof(ContactWindowBridge), "RootsForHost", null, "io.github.sest-hobby.contacts-popout");
 			Api.Postfix(Api.Method(type, "Tick", typeof(void), typeof(bool)), typeof(ContactWindowBridge), "AfterTick", "io.github.sest-hobby.contacts-popout");
@@ -148,6 +169,20 @@ internal static class ContactWindowBridge
 	internal static void BeforeMainLookup(ref int __state)
 	{
 		__state = ContactHostScope.Begin();
+	}
+
+	// EnsureWindow builds a new window when its window has no parent. Between
+	// the two steps of a screen switch the window has none on purpose, so the
+	// tick skips its window work for those frames instead.
+	internal static bool BeforeEnsureWindow(object __instance, ref bool __result, ref int __state)
+	{
+		__state = ContactHostScope.Begin();
+		if (entries.TryGetValue(__instance, out var value) && value.Leaving)
+		{
+			__result = false;
+			return false;
+		}
+		return true;
 	}
 
 	internal static Exception FinishMainLookup(Exception __exception, int __state)
@@ -261,7 +296,7 @@ internal static class ContactWindowBridge
 			}
 			DependencyObject dependencyObject = tabField.GetValue(__instance) as DependencyObject;
 			StackPanel stackPanel = ((!(dependencyObject == null)) ? (VisualTreeHelper.GetParent(dependencyObject) as StackPanel) : null);
-			if (stackPanel != null && (value.Button == null || !value.Button.IsDescendantOf(window)))
+			if (PopOutEnabled && stackPanel != null && (value.Button == null || !value.Button.IsDescendantOf(window)))
 			{
 				value.Button = new Button
 				{
@@ -273,15 +308,13 @@ internal static class ContactWindowBridge
 					Focusable = false
 				};
 				Entry captured = value;
+				// The click runs inside Noesis input handling of the view the
+				// window is in; it only records the switch for the next tick.
 				value.Button.Click += delegate(object sender, RoutedEventArgs args)
 				{
-					try
+					if (!captured.Leaving)
 					{
-						Move(captured, !captured.Detached);
-					}
-					catch (Exception error3)
-					{
-						Warn("Contacts screen switch failed; prior host retained", error3);
+						captured.Request = (!captured.Detached) ? 1 : 2;
 					}
 					args.Handled = true;
 				};
@@ -289,21 +322,19 @@ internal static class ContactWindowBridge
 			}
 			if (__0 && !value.InitialChoiceApplied)
 			{
-				if (VisualTreeHelper.GetParent(window) != value.Home)
+				bool popOut = PopOutEnabled && value.State.Detached && PopOutBridge.CanOpenStandalone;
+				if (popOut || VisualTreeHelper.GetParent(window) != value.Home)
 				{
-					Move(value, detached: false);
-				}
-				if (value.State.Detached && PopOutBridge.CanOpenStandalone)
-				{
-					Move(value, detached: true);
+					Leave(value, popOut);
 				}
 				value.InitialChoiceApplied = true;
 			}
+			Step(value);
 			if (value.Button != null)
 			{
 				bool flag = value.Detached || PopOutBridge.CanOpenStandalone;
 				value.Button.Content = ((!value.Detached) ? "Pop out" : "Return to game");
-				value.Button.IsEnabled = flag && !window.Maximized;
+				value.Button.IsEnabled = flag && !window.Maximized && !value.Leaving && value.Request == 0;
 				value.Button.ToolTip = (window.Maximized ? "Restore the window from maximized size before changing screens" : ((!flag) ? "Pop-Out Windows is not ready yet" : ((!value.Detached) ? "Move Contacts and Classification Rules to their own desktop window" : "Return Contacts and Classification Rules to the main game screen")));
 			}
 		}
@@ -348,9 +379,117 @@ internal static class ContactWindowBridge
 		}
 	}
 
+	// Runs the switch the button recorded, and the second step of a switch
+	// already under way. Called from every Contact Log tick (Unity Update),
+	// never from inside Noesis input handling.
+	private static void Step(Entry entry)
+	{
+		if (entry.Leaving)
+		{
+			if (UnityEngine.Time.frameCount - entry.LeftFrame >= SettleFrames)
+			{
+				// One attempt: a window that could not join a view is left to
+				// Contact Log, which builds a new one in the game panel.
+				try
+				{
+					Move(entry, entry.LeavingDetached);
+				}
+				finally
+				{
+					entry.Leaving = false;
+				}
+			}
+		}
+		else if (entry.Request != 0)
+		{
+			bool detached = entry.Request == 1;
+			entry.Request = 0;
+			if (detached != entry.Detached)
+			{
+				Leave(entry, detached);
+			}
+		}
+	}
+
+	// A switch between the main game screen and the Pop-Out board moves the
+	// same window between two Noesis views. Noesis must not meet the window in
+	// its new view before the view it left has updated without it: on game
+	// 0.9.3-261204b with Pop-Out Windows 2.1.0, 'Return to game' doing both in
+	// one click crashed the game in View.Update (access violation in
+	// Noesis.dll). So every switch has two steps. Leave, the first, gives back
+	// the keyboard focus, mouse capture and mouse-over the window holds in its
+	// view, records its geometry and takes it out of that view; Move, the
+	// second, SettleFrames frames later, adds it to its destination.
+	private static void Leave(Entry entry, bool detached)
+	{
+		if (entry.Moving || entry.Leaving || entry.Window.Maximized || NoesisTeardown.InProgress || (detached && !PopOutBridge.CanOpenStandalone))
+		{
+			return;
+		}
+		Window window = entry.Window;
+		Panel from = (window.Parent as Panel) ?? (VisualTreeHelper.GetParent(window) as Panel);
+		if (from == null)
+		{
+			return;
+		}
+		CostWindowState placement = Snapshot(window);
+		if (!entry.Detached && object.ReferenceEquals(from, entry.Home))
+		{
+			saveGeometry.Invoke(entry.Owner, null);
+			entry.Main = placement;
+		}
+		else
+		{
+			entry.State.Placement = placement;
+		}
+		ReleaseInput(window, entry.Detached);
+		from.Children.Remove(window);
+		PopOutBridge.TrackStandalone(window, track: false);
+		entry.Leaving = true;
+		entry.LeavingDetached = detached;
+		entry.LeftFrame = UnityEngine.Time.frameCount;
+	}
+
+	// Keyboard focus and mouse capture inside the window go back to the view it
+	// is leaving. On the Pop-Out board, which hears the mouse only while it is
+	// over a floating window, the pointer is also moved off the window first,
+	// so the board keeps no mouse-over state for it.
+	private static void ReleaseInput(Window window, bool board)
+	{
+		if (window.IsMouseCaptureWithin)
+		{
+			Noesis.Mouse mouse = window.Mouse;
+			UIElement captured = (mouse != null) ? mouse.Captured : null;
+			if (captured != null)
+			{
+				captured.ReleaseMouseCapture();
+			}
+		}
+		if (window.IsKeyboardFocusWithin)
+		{
+			Noesis.Keyboard keyboard = window.Keyboard;
+			if (keyboard != null)
+			{
+				keyboard.ClearFocus();
+			}
+		}
+		if (board && window.IsMouseOver)
+		{
+			View view = window.View;
+			if (view != null)
+			{
+				view.MouseMove(-10000, -10000);
+			}
+		}
+	}
+
+	// The second step: the window, out of every view since Leave, joins its
+	// destination. When it cannot (no Pop-Out host any more, or no game
+	// screen), it goes home, or stays out and Contact Log builds a new window
+	// in the game panel itself, as it does whenever its window loses its host.
 	private static void Move(Entry entry, bool detached)
 	{
-		if (entry.Moving || entry.Window.Maximized || NoesisTeardown.InProgress)
+		if (!entry.Leaving || entry.Moving || NoesisTeardown.InProgress)
 		{
 			return;
 		}
@@ -360,39 +499,29 @@ internal static class ContactWindowBridge
 		{
 			if (!PopOutBridge.OpenStandalone())
 			{
-				return;
+				detached = false;
 			}
-			frameworkElement = PopOutBridge.Root;
-			panel = frameworkElement as Panel;
-		}
-		if (panel == null || frameworkElement == null)
-		{
-			return;
+			else
+			{
+				frameworkElement = PopOutBridge.Root;
+				panel = frameworkElement as Panel;
+			}
 		}
 		Panel panel2 = VisualTreeHelper.GetParent(entry.Window) as Panel;
-		if (panel2 == null || (object.ReferenceEquals(panel2, panel) && entry.Detached == detached))
+		if (panel == null || frameworkElement == null || panel2 != null)
 		{
+			entry.Leaving = false;
 			return;
-		}
-		bool detached2 = entry.Detached;
-		CostWindowState costWindowState = Snapshot(entry.Window);
-		if (!detached2 && object.ReferenceEquals(panel2, entry.Home))
-		{
-			saveGeometry.Invoke(entry.Owner, null);
-			entry.Main = costWindowState;
-		}
-		else
-		{
-			entry.State.Placement = costWindowState;
 		}
 		object value = panelField.GetValue(entry.Owner);
 		bool flag = (bool)inPanelField.GetValue(entry.Owner);
+		bool detached2 = entry.Detached;
 		bool detached3 = entry.State.Detached;
 		entry.Moving = true;
 		try
 		{
-			panel2.Children.Remove(entry.Window);
 			panel.Children.Add(entry.Window);
+			entry.Leaving = false;
 			entry.Detached = detached;
 			panelField.SetValue(entry.Owner, entry.Home);
 			inPanelField.SetValue(entry.Owner, entry.HomeIsGamePanel);
@@ -404,21 +533,19 @@ internal static class ContactWindowBridge
 		}
 		catch
 		{
+			// Added this frame, so taken out again before its new view updates;
+			// Contact Log rebuilds the window in the game panel at its next tick.
 			Panel panel3 = VisualTreeHelper.GetParent(entry.Window) as Panel;
 			if (panel3 != null)
 			{
 				panel3.Children.Remove(entry.Window);
 			}
-			panel2.Children.Add(entry.Window);
+			PopOutBridge.TrackStandalone(entry.Window, track: false);
+			entry.Leaving = false;
 			entry.Detached = detached2;
 			panelField.SetValue(entry.Owner, value);
 			inPanelField.SetValue(entry.Owner, flag);
 			entry.State.Detached = detached3;
-			entry.Window.X = costWindowState.X;
-			entry.Window.Y = costWindowState.Y;
-			entry.Window.Width = costWindowState.Width;
-			entry.Window.Height = costWindowState.Height;
-			PopOutBridge.TrackStandalone(entry.Window, detached2);
 			throw;
 		}
 		finally
@@ -434,7 +561,7 @@ internal static class ContactWindowBridge
 			return false;
 		}
 		Entry value;
-		return !entries.TryGetValue(__instance, out value) || (!value.Detached && !value.Moving);
+		return !entries.TryGetValue(__instance, out value) || (!value.Detached && !value.Moving && !value.Leaving);
 	}
 
 	internal static bool BeforeSaveGeometry(object __instance)
@@ -443,11 +570,11 @@ internal static class ContactWindowBridge
 		{
 			return false;
 		}
-		if (!entries.TryGetValue(__instance, out var value) || (!value.Detached && !value.Moving))
+		if (!entries.TryGetValue(__instance, out var value) || (!value.Detached && !value.Moving && !value.Leaving))
 		{
 			return true;
 		}
-		if (value.Detached && !value.Moving)
+		if (value.Detached && !value.Moving && !value.Leaving)
 		{
 			value.State.Placement = Snapshot(value.Window);
 			Save(value);
@@ -471,7 +598,7 @@ internal static class ContactWindowBridge
 		{
 			if (!NoesisTeardown.InProgress)
 			{
-				if (value.Detached)
+				if (value.Detached && !value.Leaving)
 				{
 					value.State.Placement = Snapshot(value.Window);
 					Save(value);
