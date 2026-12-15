@@ -111,7 +111,7 @@ static class WorldStormsTests
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         // SEST_STORMS_LOG=1 prints the runtime's log lines, as the PC log would show them.
         if (Environment.GetEnvironmentVariable("SEST_STORMS_LOG") == "1") Console.Write(log.ToString());
-        Console.WriteLine("World storms: " + checks + " checks passed against Dynamic Campaign Mod 1.0.4 (b816459d); no Unity, no PC gameplay claim.");
+        Console.WriteLine("World storms: " + checks + " checks passed against Dynamic Campaign Mod " + dcm.GetName().Version.ToString(3) + "; no Unity, no PC gameplay claim.");
     }
 
     static Assembly game;
@@ -250,7 +250,7 @@ static class WorldStormsTests
         // The map layer's members (WorldStormsMap.cs) are bound by BindMap, section 9.
         foreach (var f in ws.GetFields(All).Where(f => f.IsStatic && (typeof(MemberInfo).IsAssignableFrom(f.FieldType)) && !MapMembers.Contains(f.Name)))
             Check(f.GetValue(null) != null, "bound member is set: " + f.Name);
-        Check(Lines("world storms bind: ") >= 60 && Lines(" MISSING") == 0 && Lines("all members of Dynamic Campaign Mod 1.0.4 (b816459d) bound") == 1,
+        Check(Lines("world storms bind: ") >= 60 && Lines(" MISSING") == 0 && Lines("all members of the reviewed Dynamic Campaign Mod bound") == 1,
               "diagnostics log one bind line per member (" + Lines("world storms bind: ") + "), none missing");
         Check(Lines("world storms installed") == 1 && Lines("diagnostics on") == 1, "one install line");
         var bind = ws.GetMethod("Bind", All);

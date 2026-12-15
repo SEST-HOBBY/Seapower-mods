@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# The review step for an author update. Runs every managed test that binds
+# another author's mod against one capture: Dynamic Campaign Mod (the GCO
+# features of SEST Runtime Fixes and UI Follow-up), R.A.T.S. Pop-Out Windows
+# and Group Manager (pop-out bridge, Contacts surface, Formation UI, compass,
+# Strike F8 window), Contact Log, Combat Cost Tracker and Identify Expanded.
+# When it passes for a new image, its SHA-256 goes into data/dcm-images.json
+# or data/author-images.json (tools/sync_game_builds.py writes both into the
+# plugins), and the features run on it.
+#
+#   integration/beta-feature-parity/tests/run-review-tests.sh <scratch folder> <references folder> [DynamicCampaignMod.dll]
+#
+# The references folder is an extracted capture's references/ folder. The DCM
+# image defaults to the capture's own (workshop/library-1/3813157776). The
+# plugins are built from the repository's sources into the scratch folder, as
+# integration/mno-loader/tests/run-tests.sh builds the fork flavour; nothing
+# in the repository, the game or the Workshop changes. DCM's own data comes
+# from mods-source/3813157776, as in verify.py.
+set -uo pipefail
+if [ $# -lt 2 ]; then echo "usage: $0 <scratch folder> <references folder> [DynamicCampaignMod.dll]" >&2; exit 2; fi
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+beta=$(cd "$here/.." && pwd)
+root=$(cd "$beta/../.." && pwd)
+mkdir -p "$1"; work=$(cd "$1" && pwd)
+refs=$(cd "$2" && pwd)
+managed="$refs/managed"; core="$refs/bepinex/core"; plugins="$refs/bepinex/plugins"; workshop="$refs/workshop/library-1"
+dcm=$(readlink -f "${3:-$workshop/3813157776/DynamicCampaignMod.dll}")
+case "$work/" in "$root/"*|"$refs/"*) echo "Choose a scratch folder outside the repository and the capture." >&2; exit 2;; esac
+sdk=$(dotnet --list-sdks | awk '$1 ~ /^([89]|[1-9][0-9])\./ { v = $1; p = $2 } END { gsub(/[\[\]]/, "", p); if (v != "") print p "/" v }')
+csc() { dotnet "$sdk/Roslyn/bincore/csc.dll" "$@"; }
+set -e
+
+# FLAT: every managed and BepInEx DLL in one folder (the tests' native path).
+# DEPS: the same without the base class library, for MONO_PATH.
+flat="$work/flat"; deps="$work/deps"; fork="$work/fork"; out="$work/out"
+mkdir -p "$flat" "$deps" "$fork/generated" "$out/generated"
+for f in "$managed"/*.dll "$core"/*.dll "$plugins/AnchorChain.Preloader.dll"; do
+    ln -sf "$f" "$flat/"
+    case "$(basename "$f")" in mscorlib.dll|netstandard.dll|System.dll|System.*.dll|Mono.Security.dll|Microsoft.Win32.Registry.dll) ;; *) ln -sf "$f" "$deps/";; esac
+done
+refargs=()
+for n in mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UnityEngine \
+    UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule; do refargs+=("-r:$managed/$n.dll"); done
+refargs+=("-r:$core/0Harmony.dll" "-r:$core/BepInEx.dll" "-r:$core/Mono.Cecil.dll" "-r:$plugins/AnchorChain.Preloader.dll")
+switches=(-nostdlib -noconfig -deterministic -optimize+ -langversion:12 -platform:anycpu -nologo -warn:0)
+
+printf 'global using System;\nglobal using System.IO;\nglobal using System.Linq;\nglobal using System.Collections.Generic;\n' > "$fork/generated/GlobalUsings.cs"
+printf '[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]\n[assembly:System.Reflection.AssemblyFileVersion("1.1.0.0")]\n' > "$fork/generated/AnchorVersion.cs"
+mapfile -t forksrc < <(ls "$root"/integration/beta-anchorchain/source/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$fork/AnchorChain.dll" "${refargs[@]}" "${forksrc[@]}" "$fork/generated/GlobalUsings.cs" "$fork/generated/AnchorVersion.cs"
+refargs+=("-r:$fork/AnchorChain.dll")
+mapfile -t runtimesrc < <(ls "$beta"/runtime/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$out/SEST.RuntimeFixes.dll" "${refargs[@]}" "${runtimesrc[@]}"
+printf 'namespace Sest.UiFixes { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' \
+    "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Sest.UiFixes.Pins.cs"
+mapfile -t uisrc < <(ls "$beta"/ui/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$out/SEST.ContactsFix.dll" "${refargs[@]}" "${uisrc[@]}" "$out/generated/Sest.UiFixes.Pins.cs"
+t() { csc "${switches[@]}" -target:exe "-out:$out/$1.exe" "${refargs[@]}" "${@:2}"; }
+printf 'namespace Sest.IdentifyDataPaths { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' \
+    "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
+t WorldStormsTests "$here/WorldStormsTests.cs"
+t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
+t WorldBattleBriefingTests "$here/WorldBattleBriefingTests.cs"
+t WorldOperationsTests "$here/WorldOperationsTests.cs"
+t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
+t LocalWeatherTests "$here/LocalWeatherTests.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
+t HookTests "$here/HookTests.cs"
+t NativeBindingTests "$here/NativeBindingTests.cs"
+t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
+t CostRowsTests "$here/CostRowsTests.cs"
+t MissionAwardsTests "$here/MissionAwardsTests.cs"
+mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
+t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
+t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
+    "$beta/runtime/SeaIceWake.cs" "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs"
+set +e
+
+# A workshop folder whose DCM is the image under review (the other DLLs as captured).
+ws="$work/workshop"; rm -rf "$ws"; mkdir -p "$ws"
+for d in "$workshop"/*/; do ln -s "$d" "$ws/$(basename "$d")"; done
+rm "$ws/3813157776"; mkdir -p "$ws/3813157776"
+for f in "$workshop"/3813157776/*; do ln -s "$f" "$ws/3813157776/"; done
+ln -sf "$dcm" "$ws/3813157776/DynamicCampaignMod.dll"
+
+export MONO_PATH="$deps:$fork"
+hormuz="$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather"
+gco="$root/integration/world-sandbox/SEST_World_Campaign"
+failed=0; passed=0
+run() {
+    local name=$1; shift
+    # Mono warns that Unity's class libraries are not its own; that text is not a result.
+    if (cd "$root" && "$@") > "$work/$name.log" 2>&1; then passed=$((passed + 1))
+        echo "PASS $name: $(grep -v -e 'mono runtime and class libraries' -e 'out of sync library' -e 'update one from git' -e 'the other too' -e 'Do not report this' -e 'broken mono install' -e 'If you see other errors' -e 'fix your mono install' -e '^[[:space:]]*$' "$work/$name.log" | tail -1)"
+    else failed=$((failed + 1)); echo "FAIL $name (log $work/$name.log):"; tail -15 "$work/$name.log" | sed 's/^/    /'; fi
+}
+echo "DCM image under review: $(sha256sum "$dcm" | cut -d' ' -f1) ($dcm)"
+run world-placed-storms mono "$out/WorldStormsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$hormuz/sest-weather.json"
+run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
+    "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
+run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
+run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$hormuz" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run campaign-map-sea-ice mono "$out/CampaignIceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
+run world-service-and-strike-bindings mono "$out/WorldOperationsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
+run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws/3813157776/DynamicCampaignMod.dll"
+run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
+# Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
+# Combat Cost Tracker, Identify Expanded.
+echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"
+run native-bindings mono "$out/NativeBindingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
+run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll" "$ws"
+run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
+run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"
+echo "$passed passed, $failed failed"
+[ $failed -eq 0 ]

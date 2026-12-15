@@ -89,7 +89,7 @@ static class LocalWeatherTests
         finally { Console.SetOut(console); }
         if (Environment.GetEnvironmentVariable("SEST_STORMS_LOG") == "1") Console.Write(log.ToString());
         Console.WriteLine("Local weather: " + checks + " checks passed (hysteresis, save/restore, IL geo constants, " +
-                          "Sea Power 0.9.3 and Dynamic Campaign Mod 1.0.4 bindings, DARYA sampled at Groups D and E, own-weather gate, every-battle gate, " +
+                          "Sea Power 0.9.3 and Dynamic Campaign Mod " + dcm.GetName().Version.ToString(3) + " bindings, DARYA sampled at Groups D and E, own-weather gate, every-battle gate, " +
                           "aircraft holds, cloud steps, a storm arriving and passing over battle time); no Unity, no PC gameplay claim.");
     }
 

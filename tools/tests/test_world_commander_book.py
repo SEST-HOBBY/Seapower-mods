@@ -1,9 +1,10 @@
 """Every fleet navy the pack's dynamic campaigns name is in Dynamic Campaign Mod's commander book.
 
 integration/beta-feature-parity/runtime/WorldCommanderBook.cs sets Dynamic
-Campaign Mod 1.0.4's CommanderBook.Fallback to DCM's own folder, so a campaign
-whose mod ships no commanders/navies.json (Global Command Operations) reads
-DCM's navies, traits, portraits and awards. With a real book
+Campaign Mod 1.0.4's CommanderBook.Fallback to DCM's own folder (from 1.0.5
+DCM sets it itself and the hook stands down), so a campaign whose mod ships
+no commanders/navies.json (Global Command Operations) reads DCM's navies,
+traits, portraits and awards. With a real book
 CampaignDefinition.Load checks each fleet's "navy" and every "sectorNavies"
 value against it and throws "... names the navy ..., which
 commanders/navies.json doesn't list." for an id the book lacks; under the
@@ -108,7 +109,17 @@ class CommanderBookNavies(unittest.TestCase):
 
     def test_switch_and_hash_lock(self):
         hook = HOOK.read_text(encoding="utf-8")
-        self.assertIn('"b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25"', hook)
+        # The lock is the reviewed list (data/dcm-images.json, generated into
+        # DcmImages.cs); the book these navies are checked against is 1.0.4's.
+        self.assertIn('DcmImages.Refusal(sha, "the commander book")', hook)
+        listed = {row["sha256"]: row["version"] for row in json.loads((ROOT / "data/dcm-images.json").read_text(encoding="utf-8"))["images"]}
+        self.assertEqual(listed.get("b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25"), "1.0.4")
+        generated = (ROOT / "integration/beta-feature-parity/runtime/DcmImages.cs").read_text(encoding="utf-8")
+        for sha in listed:
+            self.assertIn('"' + sha + '"', generated)
+        # From 1.0.5 DCM sets the field itself; the hook then stands down.
+        self.assertIn("UseModFolderFallback", hook)
+        self.assertIn("nothing set here", hook)
         self.assertNotIn("3813157776", hook, "DCM's folder comes from the loaded image, never a fixed path")
         calls = re.findall(r'WorldCommanderBook\.Start\(assembly, Policy\.TextOption\(lines, "WorldCommanderBook", "1"\) == "1"\);', MOD.read_text(encoding="utf-8"))
         self.assertEqual(len(calls), 1)

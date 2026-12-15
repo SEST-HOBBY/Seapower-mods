@@ -172,8 +172,11 @@ static partial class BetaApiTests
                 Check(prepared == source && messages.Count == 0, "Author guard accepts 0.9.3, so SEST admits the image unchanged: " + relative);
             } else {
                 rejected++;
-                Check(prepared == null && messages.Count == 1 && messages[0].Contains("before CLR load") && messages[0].Contains("Data retained"),
-                    "Author guard rejects 0.9.3 (" + verdict + "), so SEST holds the image before registration: " + relative);
+                // Held by its hash (an inspected verdict) or, for a newer image
+                // such as EC-2 Comms of 15 Dec 2026, by the missing game members
+                // it names ("... data retained").
+                Check(prepared == null && messages.Count == 1 && messages[0].Contains("before CLR load") && messages[0].IndexOf("data retained", StringComparison.OrdinalIgnoreCase) >= 0,
+                    "Author guard rejects 0.9.3 (" + verdict + "), so SEST holds the image before registration: " + relative + " " + string.Join(" | ", messages));
             }
         }
         Check(rejected == 6 && accepted == 10, "Captured Alpine-family set: 6 author guards reject 0.9.3 and 10 accept it (actual " + rejected + "/" + accepted + ")");
@@ -231,8 +234,15 @@ static partial class BetaApiTests
             if (accepts) Check(prepared == source && messages.Count == 0, "Author game-hash guard accepts 0.9.3, so SEST admits the image unchanged: " + relative);
             else {
                 rejected.Add(relative);
-                Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: ") && messages[0].Contains("Data retained"),
-                    "Author game-hash guard rejects 0.9.3, so SEST holds the image before registration: " + relative);
+                if (((Dictionary<string, string>)PolicyField("StartupHolds")).ContainsKey(ShaOf(source)))
+                    Check(prepared == null && messages.Count == 1 && messages[0].StartsWith("SKIPPED before CLR load: ") && messages[0].Contains("Data retained"),
+                        "Author game-hash guard rejects 0.9.3, so SEST holds the reviewed image before registration: " + relative);
+                else
+                    // A newer author image SEST has not reviewed (XQ-58 Shadow of
+                    // 15 Dec 2026): admitted unchanged; the author's own guard
+                    // stops it at start, as its author intends.
+                    Check(prepared == source && messages.Count == 0,
+                        "Author game-hash guard rejects 0.9.3 in an image SEST has not reviewed, which loads unchanged and stops itself: " + relative + " " + string.Join(" | ", messages));
             }
         }
         Check(rejected.SequenceEqual(new[] { "3804868806/XQ58Shadow.dll", "3810611344/MV75CrewEscape.dll",

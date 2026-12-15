@@ -41,7 +41,6 @@ internal static class ContactWindowBridge
 		internal string LastSaved;
 	}
 
-	private const string ContactHash = "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e";
 
 	private static bool bound;
 
@@ -95,10 +94,11 @@ internal static class ContactWindowBridge
 			{
 				continue;
 			}
-			using (FileStream inputStream = File.OpenRead(assembly.Location))
+			// The Workshop file as published (data/author-images.json).
+			using (FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly)))
 			{
 				using SHA256 sHA = SHA256.Create();
-				if (BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant() != "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e")
+				if (Array.IndexOf(AuthorImages.ContactLog, BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant()) < 0)
 				{
 					rejected = true;
 					Api.Log("Contacts bridge inactive for an uninspected Contact Log DLL");

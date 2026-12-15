@@ -11,14 +11,19 @@ namespace Sest.RuntimeFixes;
 // Dynamic Campaign Mod's own navies, traits, portraits and awards for a
 // campaign that another mod ships (owner, 29 Nov 2026: GCO's Career page
 // said "This navy has no portraits yet" and showed no strengths or flaws).
-// DCM 1.0.4 reads <mod>/commanders/navies.json three folders above the
+// DCM reads <mod>/commanders/navies.json three folders above the
 // campaign.json; when the campaign's own mod has none it tries the public
 // static string CommanderBook.Fallback, and with that empty it uses
 // CommanderBook.Builtin: one generic navy, no traits, no portraits.
-// AwardBook.ForCampaign reads <mod>/career/awards.json through the same
-// field. DCM itself never assigns Fallback. This sets it, once, to DCM's own
-// folder (the folder of the loaded DCM image), so those campaigns read DCM's
-// files where they are; nothing of DCM's is copied, shipped or patched.
+// AwardBook reads <mod>/career/awards.json through the same field.
+//
+// DCM 1.0.4 never assigns Fallback. On that image this sets it, once, to
+// DCM's own folder (the folder of the loaded DCM image), so those campaigns
+// read DCM's files where they are; nothing of DCM's is copied, shipped or
+// patched. DCM 1.0.5 sets the field itself (GameFiles.UseModFolderFallback,
+// called when the menu is up and again before the campaign menu loads any
+// campaign), so on an image that stores the field itself this stands down
+// and says so: the author's own code does the job.
 //
 // The field is global: every dynamic campaign without its own commanders
 // folder gets DCM's book, which is what DCM's field means. With a real book
@@ -26,17 +31,18 @@ namespace Sest.RuntimeFixes;
 // refuses a campaign that names an unknown one, so
 // tools/tests/test_world_commander_book.py pins the pack's own campaigns.
 //
-// CampaignDefinition.Load asks ForCampaign each time the campaign menu lists
+// CampaignDefinition.Load asks the book each time the campaign menu lists
 // a campaign and again when one is started (CampaignMenuPatch.Start loads the
 // definition afresh), and a save is attached to that fresh definition, so no
 // definition built earlier with Builtin is kept. Nothing is set when the
-// image is not the inspected one, when the field is not as captured, when
-// another mod has already set it, or when DCM's book is missing or unreadable.
+// image is not a reviewed one (data/dcm-images.json), when the field is not
+// as captured, when another mod has already set it, or when DCM's book is
+// missing or unreadable.
 internal static class WorldCommanderBook
 {
-    private const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     private const string HarmonyId = "io.github.sest-hobby.world-commander-book";
     private const string BookType = "DynamicCampaignMod.Core.Data.CommanderBook";
+    private const string FilesType = "DynamicCampaignMod.Game.Session.GameFiles";
     private const string Retained = "campaigns without their own commanders folder keep Dynamic Campaign Mod's built-in book";
     private static bool waiting, stopped;
     private static double nextBind;
@@ -102,20 +108,25 @@ internal static class WorldCommanderBook
     // it. Returns the one line that says what was done.
     internal static string Apply(Assembly a)
     {
-        string image = BetaAssemblyPolicy.OriginalLocation(a);
-        using (var sha = SHA256.Create())
+        string image = BetaAssemblyPolicy.OriginalLocation(a), sha;
+        using (var hash = SHA256.Create())
         using (var stream = File.OpenRead(image))
-            if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != CampaignHash)
-                return "not set: the loaded Dynamic Campaign Mod is not the inspected 1.0.4 image (b816459d); " + Retained;
+            sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        if (DcmImages.Refusal(sha, "the commander book") is string refused)
+            return "not set: " + refused + "; " + Retained;
         var book = a.GetType(BookType, false);
         var awards = a.GetType("DynamicCampaignMod.Core.Data.AwardBook", false);
         var fallback = book?.GetField("Fallback", BindingFlags.Public | BindingFlags.Static);
         var builtin = book?.GetField("Builtin", BindingFlags.Public | BindingFlags.Static);
-        var commanders = book?.GetMethod("ForCampaign", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
-        var medals = awards?.GetMethod("ForCampaign", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
-        if (fallback == null || fallback.FieldType != typeof(string) || fallback.IsInitOnly || fallback.IsLiteral ||
-            builtin?.FieldType != book || commanders?.ReturnType != book || medals == null || medals.ReturnType != awards)
-            return "not set: CommanderBook.Fallback, Builtin and the two ForCampaign lookups are not as captured; " + Retained;
+        if (fallback == null || fallback.FieldType != typeof(string) || fallback.IsInitOnly || fallback.IsLiteral || builtin?.FieldType != book)
+            return "not set: CommanderBook.Fallback and Builtin are not as captured; " + Retained;
+        var own = a.GetType(FilesType, false)?.GetMethod("UseModFolderFallback", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null, Type.EmptyTypes, null);
+        if (own != null && Stores(own, fallback))
+            return "left to Dynamic Campaign Mod " + DcmImages.Name(sha) + ", which sets CommanderBook.Fallback to its own folder itself (GameFiles.UseModFolderFallback); nothing set here";
+        var commanders = Lookup(book);
+        var medals = Lookup(awards);
+        if (commanders?.ReturnType != book || medals?.ReturnType != awards)
+            return "not set: the CommanderBook and AwardBook lookups by campaign file are not as captured; " + Retained;
         string root = Path.GetDirectoryName(Path.GetFullPath(image));
         string now = fallback.GetValue(null) as string;
         if (!string.IsNullOrEmpty(now))
@@ -139,6 +150,29 @@ internal static class WorldCommanderBook
             return "not set: Dynamic Campaign Mod could not read its own book in " + root + " (" + ex.GetType().Name + ": " + ex.Message + "); " + Retained;
         }
         return "CommanderBook.Fallback set to " + root + "; campaigns without their own commanders folder (Global Command Operations) use Dynamic Campaign Mod's navies, traits, portraits and awards";
+    }
+
+    // The book of one campaign file, before any wording is applied: 1.0.4's
+    // ForCampaign(string), from 1.0.5 ModBook(string).
+    private static MethodInfo Lookup(Type type) =>
+        type?.GetMethod("ForCampaign", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null) ??
+        type?.GetMethod("ModBook", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(string) }, null);
+
+    // True when the method's body stores the field (stsfld, 0x80 and a field token).
+    internal static bool Stores(MethodInfo method, FieldInfo field)
+    {
+        byte[] il = method.GetMethodBody()?.GetILAsByteArray() ?? new byte[0];
+        for (int i = 0; i + 4 < il.Length; i++)
+        {
+            if (il[i] != 0x80) continue;
+            try
+            {
+                var f = method.Module.ResolveField(BitConverter.ToInt32(il, i + 1));
+                if (f != null && f.MetadataToken == field.MetadataToken && f.Module == field.Module) return true;
+            }
+            catch { }
+        }
+        return false;
     }
 
     private static bool SameFolder(string a, string b)

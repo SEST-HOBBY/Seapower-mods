@@ -44,7 +44,7 @@ class Fixture:
         self.save_summary()
         self.guide()
         self.write(root / C.PARITY / 'README.md', f'Dynamic Campaign Mod now reports 1.0.4 (1.0.4+abcdef), with SHA-256 `{DCM}`.\n'.encode())
-        self.write(root / C.PARITY / 'runtime/WorldStorms.cs', f'private const string CampaignHash = "{DCM}";\n'.encode())
+        self.record(root / 'data/dcm-images.json', {'format': 1, 'images': [{'version': '1.0.4', 'sha256': DCM}, {'version': '1.0.5', 'sha256': 'c6b7b7b1' + '0' * 56}]})
 
     @staticmethod
     def write(path, data):
@@ -127,6 +127,12 @@ class ReleaseConsistency(unittest.TestCase):
         self.assertTrue({'CAPTURE_CLAIMS','CAPTURE_DATE','DCM_VERSION'} <= self.codes())
         self.assertIn('CAPTURE_NAME',self.codes(expected_capture=CAPTURE))
         self.assertEqual(self.result().exit_code(),0)
+
+    def test_documented_dcm_must_be_a_reviewed_image(self):
+        self.f.write(self.f.root / C.PARITY / 'README.md', ('Dynamic Campaign Mod now reports 1.0.4 (1.0.4+abcdef), with SHA-256 `' + 'd' * 64 + '`.\n').encode())
+        self.assertIn('DCM_PIN', self.codes())
+        (self.f.root / 'data/dcm-images.json').unlink()
+        self.assertIn('DCM_PIN', self.codes())
 
     def test_old_history_is_not_a_current_error(self):
         self.f.summary['r15_historical']={'runtime':'old','catalogue':1668,'status':'old'}; self.f.save_summary()

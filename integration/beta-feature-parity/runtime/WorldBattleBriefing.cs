@@ -50,7 +50,6 @@ namespace Sest.RuntimeFixes;
 // symbol map instead of the drawn chart.
 internal static class WorldBattleBriefing
 {
-    private const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     internal const string CampaignIdPrefix = "sest.world_sandbox_2028.regional";
     private const string HarmonyId = "io.github.sest-hobby.world-battle-briefing";
     private const string WriterType = "DynamicCampaignMod.Game.Battle.MissionWriter";
@@ -138,7 +137,7 @@ internal static class WorldBattleBriefing
         {
             Api.Postfix(write, typeof(WorldBattleBriefing), nameof(AfterWrite), HarmonyId);
             installed = true;
-            Api.Log("battle briefing: installed on Dynamic Campaign Mod 1.0.4 MissionWriter.Write; Global Command Operations battles get a credited photo card and a chart (" + chartMode + "), other campaigns are untouched");
+            Api.Log("battle briefing: installed on Dynamic Campaign Mod MissionWriter.Write; Global Command Operations battles get a credited photo card and a chart (" + chartMode + "), other campaigns are untouched");
         }
         return true;
     }
@@ -156,8 +155,8 @@ internal static class WorldBattleBriefing
     {
         using (var sha = SHA256.Create())
         using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (Hex(sha.ComputeHash(stream)) != CampaignHash)
-                return "the loaded Dynamic Campaign Mod is not the inspected 1.0.4 image (b816459d)";
+            if (DcmImages.Refusal(Hex(sha.ComputeHash(stream)), "the battle briefing") is string refused)
+                return refused;
         Type T(string name) => a.GetType(name, false);
         Type plan = T("DynamicCampaignMod.Core.State.BattlePlan"), eng = T("DynamicCampaignMod.Core.State.Engagement"), unit = T("DynamicCampaignMod.Core.State.BattleUnit"),
              brief = T("DynamicCampaignMod.Core.Sim.Briefing"), geo = T("DynamicCampaignMod.Core.Geo.GeoPoint"), est = T("DynamicCampaignMod.Core.State.EnemyEstimate"),
@@ -167,7 +166,11 @@ internal static class WorldBattleBriefing
             return "the battle plan, briefing and mission writer types are not as captured";
         var w = writer.GetMethods(Api.All).Where(m => m.Name == "Write").ToArray();
         var p = w.Length == 1 ? w[0].GetParameters() : null;
-        if (p == null || !w[0].IsStatic || w[0].ReturnType != typeof(string) || p.Length != 6 || p[0].ParameterType != plan || p[0].Name != "plan" ||
+        // 1.0.5 added a trailing "string language" (the game's language; DCM
+        // still writes BriefingText_en.xml and copies [Language_en] for
+        // another language). The postfix reads the first three and the result.
+        if (p == null || !w[0].IsStatic || w[0].ReturnType != typeof(string) || p[0].ParameterType != plan || p[0].Name != "plan" ||
+            !(p.Length == 6 || p.Length == 7 && p[6].ParameterType == typeof(string) && p[6].Name == "language") ||
             p[1].ParameterType != typeof(string) || p[1].Name != "title" || p[2].ParameterType != typeof(string) || p[2].Name != "folder")
             return "MissionWriter.Write(BattlePlan plan, string title, string folder, ...) is not as captured";
         var text = writer.GetMethods(Api.All).Where(m => m.Name == "Text" && m.ReturnType == typeof(string)).ToArray();
@@ -256,7 +259,7 @@ internal static class WorldBattleBriefing
         byte[] original = File.ReadAllBytes(left);
         string body = Utf8.GetString(original);
         if (!body.StartsWith("<Grid ", StringComparison.Ordinal) || !body.TrimEnd().EndsWith("</Grid>", StringComparison.Ordinal) || !WellFormed(body))
-            throw new InvalidDataException(LeftFile + " is not the single <Grid> Dynamic Campaign Mod 1.0.4 writes");
+            throw new InvalidDataException(LeftFile + " is not the single <Grid> Dynamic Campaign Mod writes");
         var m = LoadManifest();
         if (!m.Campaign.StartsWith(CampaignIdPrefix, StringComparison.Ordinal))
             throw new InvalidDataException("gco_briefing/manifest.json is for another campaign");

@@ -30,9 +30,7 @@ internal static class PopOutBridge
 	// Place, Remember, Open and ScreenCutOut.Windows with the same contracts;
 	// the monitor members (DisplayAvailable, screenDisplay, hint,
 	// ScreenCutOut.Collect) are gone, and Open always succeeds once built.
-	private const string Pop201Hash = "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
 
-	private const string FormationHash = "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4";
 
 	private static Type screenType;
 
@@ -111,11 +109,12 @@ internal static class PopOutBridge
 	// Hash the Workshop file the loader recorded for the image (an unadapted
 	// image is its own location), exactly as ContactsFix.Require and
 	// WorldOperations do.
-	private static bool HashMatches(Assembly assembly, string expected)
+	// The reviewed images are data/author-images.json (AuthorImages.cs).
+	private static bool HashMatches(Assembly assembly, string[] reviewed)
 	{
 		using FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly));
 		using SHA256 sHA = SHA256.Create();
-		return BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant() == expected;
+		return Array.IndexOf(reviewed, BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant()) >= 0;
 	}
 
 	internal static void EnsureBound()
@@ -139,7 +138,7 @@ internal static class PopOutBridge
 			}
 			if (!formationBound && !formationRejected && assembly.GetType("SeaPowerSquadPanel.SquadManagerController", throwOnError: false) != null)
 			{
-				if (!HashMatches(assembly, "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4"))
+				if (!HashMatches(assembly, AuthorImages.SeaPowerSquadPanel))
 				{
 					formationRejected = true;
 					Api.Log("formation pop-out bridge inactive for an uninspected Group Manager DLL");
@@ -151,7 +150,7 @@ internal static class PopOutBridge
 				Type type2 = Api.Type(assembly, "SeaPowerSquadPanel.SquadBarController");
 				Api.Hooks(Api.Method(type2, "UseState", typeof(void), Api.Type(assembly, "SeaPowerSquadPanel.SquadWindowState")), typeof(PopOutBridge), "StateForFormation", null, "io.github.sest-hobby.formation-popout");
 				formationBound = true;
-				Api.Log("Group Manager 0.2.22 pop-out bridge installed: original controls, scoped host lookup, separate placement");
+				Api.Log("Group Manager pop-out bridge installed for its reviewed image: original controls, scoped host lookup, separate placement");
 			}
 		}
 		try
@@ -173,7 +172,7 @@ internal static class PopOutBridge
 		{
 			return true;
 		}
-		if (!HashMatches(assembly, Pop201Hash))
+		if (!HashMatches(assembly, AuthorImages.SeaPowerPopOut))
 		{
 			popRejected = true;
 			Api.Log("pop-out bridge inactive for an uninspected Pop-Out DLL");

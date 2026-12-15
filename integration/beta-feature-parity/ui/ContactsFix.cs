@@ -16,7 +16,6 @@ namespace Sest.UiFixes
     public sealed class ContactsFix : IAnchorChainMod
     {
         internal const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
-        const string ContactHash = "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e";
         const string RuntimeHash = BuildPins.RuntimeSha256;
         // Noesis.NoesisGUI.dll as reviewed. The game's own Seapower-Scripts
         // builds are data/game-builds.json (GameBuilds.cs).
@@ -62,7 +61,7 @@ namespace Sest.UiFixes
                 if (!(bool)enabled.Invoke(null, new object[] { File.ReadAllLines(settings), new DirectoryInfo(pack).Name }))
                 { Log("inactive: owning pack is disabled"); return; }
                 var behaviour = Find("ContactLog.ContactLogBehaviour");
-                Require(behaviour.Assembly, ContactHash);
+                RequireAny(behaviour.Assembly, AuthorImages.ContactLog);
                 string game = Sha256(BetaAssemblyPolicy.OriginalLocation(typeof(SeaPower.ObjectBase).Assembly));
                 if (!GameBuilds.IsReviewed(game))
                     Log("game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; the UI fixes start behind their own guards");

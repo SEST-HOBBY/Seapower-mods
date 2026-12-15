@@ -58,33 +58,36 @@ class Probe {
    return BitConverter.ToString(sha.ComputeHash(s)).Replace("-","").ToLowerInvariant();
  }
  static int PopOutProvenance(string[] args,Assembly rt) {
-  const string GroupHash="b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4";
-  const string PopOutHash="650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb";
+  // The reviewed images come from the runtime's own list (data/author-images.json).
+  var images=rt.GetType("Sest.RuntimeFixes.AuthorImages",true);
+  var groups=(string[])images.GetField("SeaPowerSquadPanel",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
+  var pops=(string[])images.GetField("SeaPowerPopOut",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
   string cache=Path.Combine(Path.GetTempPath(),"SEST-PopOut-Provenance-"+Guid.NewGuid().ToString("N"));
   int fails=0;
   void Check(bool ok,string what){Console.WriteLine((ok?"PASS ":"FAIL ")+what);if(!ok)fails++;}
   try {
    string source=Path.Combine(args[2],"3818251045","SeaPowerSquadPanel.dll"), pop=Path.Combine(args[2],"3826396311","SeaPowerPopOut.dll");
-   Check(Sha(source)==GroupHash && Sha(pop)==PopOutHash,"captured Group Manager 0.2.22 and Pop-Out Windows 2.0.1 fixtures");
+   string GroupHash=Sha(source), PopOutHash=Sha(pop);
+   Check(Array.IndexOf(groups,GroupHash)>=0 && Array.IndexOf(pops,PopOutHash)>=0,"captured Group Manager and Pop-Out Windows images are reviewed ones");
    var log=new System.Collections.Generic.List<string>();
    string native=Path.Combine(args[0],"Seapower-Scripts.dll");
    string prepared=AnchorChain.BetaAssemblyPolicy.Prepare(source,native,cache,log.Add);
    Check(prepared!=null && Path.GetFullPath(prepared)==Path.GetFullPath(source) && !log.Exists(l=>l.Contains("SeaPowerSquadPanel")),
-    "Group Manager 0.2.22 loads from its Workshop file: no rewrite, no hold");
+    "Group Manager loads from its Workshop file: no rewrite, no hold");
    var group=Assembly.LoadFile(Path.GetFullPath(source));
    var hash=rt.GetType("Sest.RuntimeFixes.PopOutBridge",true).GetMethod("HashMatches",BindingFlags.Static|BindingFlags.NonPublic);
-   Check((bool)hash.Invoke(null,new object[]{group,GroupHash}),"formation pop-out bridge accepts the inspected Group Manager DLL");
-   Check(!(bool)hash.Invoke(null,new object[]{group,new string('0',64)}),"formation pop-out bridge still rejects any other hash");
+   Check((bool)hash.Invoke(null,new object[]{group,groups}),"formation pop-out bridge accepts the reviewed Group Manager DLL");
+   Check(!(bool)hash.Invoke(null,new object[]{group,new[]{new string('0',64)}}),"formation pop-out bridge still rejects any other hash");
    string campaign=Path.Combine(args[2],"3813157776","DynamicCampaignMod.dll");
    string adapted=AnchorChain.BetaAssemblyPolicy.Prepare(campaign,native,cache,log.Add);
    Check(adapted!=null && adapted!=campaign && Sha(adapted)!=Sha(campaign) && log.Exists(l=>l.Contains("ADAPTED DynamicCampaignMod")),
     "an adapted author image runs from the private cache with bytes of its own");
    var cached=Assembly.LoadFile(adapted);
    Check(AnchorChain.BetaAssemblyPolicy.OriginalLocation(cached)==Path.GetFullPath(campaign),"loader records the adapted image's Workshop provenance");
-   Check((bool)hash.Invoke(null,new object[]{cached,Sha(campaign)}) && !(bool)hash.Invoke(null,new object[]{cached,Sha(adapted)}),
+   Check((bool)hash.Invoke(null,new object[]{cached,new[]{Sha(campaign)}}) && !(bool)hash.Invoke(null,new object[]{cached,new[]{Sha(adapted)}}),
     "an adapted image is hashed at its Workshop file, not at the cached copy");
    var popAssembly=Assembly.LoadFrom(pop);
-   Check((bool)hash.Invoke(null,new object[]{popAssembly,PopOutHash}) && !(bool)hash.Invoke(null,new object[]{popAssembly,GroupHash}),
+   Check((bool)hash.Invoke(null,new object[]{popAssembly,pops}) && !(bool)hash.Invoke(null,new object[]{popAssembly,groups}),
     "unadapted Pop-Out image is hashed at its own location");
   } catch(Exception e) { while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL pop-out provenance "+e.GetType().Name+": "+e.Message);fails++; }
   finally { try { if(Directory.Exists(cache))Directory.Delete(cache,true); } catch {} }

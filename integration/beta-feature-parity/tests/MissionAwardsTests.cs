@@ -15,7 +15,6 @@ using Mono.Cecil.Cil;
 static partial class MissionAwardsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    const string DcmHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
 
@@ -85,7 +84,9 @@ static partial class MissionAwardsTests
     {
         using (var game = AssemblyDefinition.ReadAssembly(Path.Combine(refs, "Seapower-Scripts.dll")))
             NativeContracts(game.MainModule);
-        Check(Sha(dcmPath) == DcmHash, "captured Dynamic Campaign Mod 1.0.4 image (b816459d)");
+        // The DCM images the runtime accepts (data/dcm-images.json, DcmImages.cs).
+        var reviewed = (string[])rt.GetType("Sest.RuntimeFixes.DcmImages", true).GetField("ReviewedHashes", All).GetValue(null);
+        Check(Array.IndexOf(reviewed, Sha(dcmPath)) >= 0, "captured Dynamic Campaign Mod image is a reviewed one (data/dcm-images.json)");
         using (var dcm = AssemblyDefinition.ReadAssembly(dcmPath))
             CampaignContracts(dcm.MainModule);
     }
@@ -865,8 +866,9 @@ static partial class MissionAwardsTests
         Check((string)Invoke(policy, "TextOption", new[] { "[Runtime]", "MissionAwards=0" }, "MissionAwards", "1") == "0" &&
             (string)Invoke(policy, "TextOption", new[] { "[Runtime]", "TowedSensorGuard=1" }, "MissionAwards", "1") == "1", "MissionAwards=0 reads as off; a file without it leaves the awards on");
         using (var candidate = AssemblyDefinition.ReadAssembly(rt.Location))
+            // The native image check is the reviewed-builds list (data/game-builds.json, GameBuilds.cs).
             InOrder(candidate.MainModule.GetType("Sest.RuntimeFixes.RuntimeFixesMod").Methods.Single(m => m.Name == "TriggerEntryPoint"), "RuntimeFixesMod installs mission awards only after the native image check and only when MissionAwards is not 0",
-                i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928", i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "MissionAwards",
+                Calls("Sest.RuntimeFixes.GameBuilds", "IsReviewed"), i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "MissionAwards",
                 Calls("Sest.RuntimeFixes.Policy", "TextOption"), Calls("Sest.RuntimeFixes.MissionAwards", "Install"));
         try { Directory.Delete(streamingAssets, true); } catch (DirectoryNotFoundException) { }
     }
@@ -906,6 +908,7 @@ static partial class MissionAwardsTests
         string refs = Path.GetFullPath(args[0]), runtime = Path.GetFullPath(args[1]), workshop = Path.GetFullPath(args[2]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
         string dcm = Path.Combine(workshop, "3813157776", "DynamicCampaignMod.dll");
+        rt = Assembly.LoadFrom(runtime);
         Contracts(refs, dcm);
         int contracts = checks;
         Behaviour(refs, runtime);

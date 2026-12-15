@@ -10,8 +10,8 @@ using System.Text;
 using System.Xml;
 
 // The photo card and chart of a Global Command Operations battle
-// (runtime/WorldBattleBriefing.cs) against the captured Dynamic Campaign Mod
-// 1.0.4 (b816459d), under Mono without Unity. Every case calls DCM's own
+// (runtime/WorldBattleBriefing.cs) against a reviewed Dynamic Campaign Mod
+// image (1.0.4 b816459d, 1.0.5 c6b7b7b1), under Mono without Unity. Every case calls DCM's own
 // MissionWriter.Write for a battle plan built from DCM's own types, into a
 // temporary folder, with the pack's real gco_briefing folder; DCM's output
 // before the hook is installed is the baseline every other case is compared
@@ -28,6 +28,7 @@ static class WorldBattleBriefingTests
     static StringWriter log;
     static Assembly dcm;
     static Type hook;
+    static string version = "?";
     static void Check(bool ok, string why)
     {
         checks++;
@@ -140,7 +141,9 @@ static class WorldBattleBriefingTests
         if (!keep && Directory.Exists(folder)) Directory.Delete(folder, true);
         var write = T("DynamicCampaignMod.Game.Battle.MissionWriter").GetMethods(All).Single(m => m.Name == "Write");
         string ini;
-        try { ini = (string)write.Invoke(null, new object[] { plan, "Engagement off Timor", folder, null, null, null }); }
+        // 1.0.5 added the game's language as a seventh argument; "en" is an English game.
+        object[] args = write.GetParameters().Length == 7 ? new object[] { plan, "Engagement off Timor", folder, null, null, null, "en" } : new object[] { plan, "Engagement off Timor", folder, null, null, null };
+        try { ini = (string)write.Invoke(null, args); }
         catch (TargetInvocationException e) { throw e.InnerException; }
         Check(ini == Path.Combine(folder, "battle_" + Get(Get(plan, "Engagement"), "Id") + ".ini"), "Write returns the battle's mission file");
         return Snapshot(folder);
@@ -168,7 +171,7 @@ static class WorldBattleBriefingTests
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         // SEST_BATTLE_BRIEFING_LOG=1 prints the runtime's log lines; SEST_BATTLE_BRIEFING_KEEP=<folder> keeps one styled battle there.
         if (Environment.GetEnvironmentVariable("SEST_BATTLE_BRIEFING_LOG") == "1") Console.Write(log.ToString());
-        Console.WriteLine("World battle briefing: " + checks + " checks passed against Dynamic Campaign Mod 1.0.4 (b816459d) MissionWriter.Write; no Unity, nothing rendered, no PC gameplay claim.");
+        Console.WriteLine("World battle briefing: " + checks + " checks passed against Dynamic Campaign Mod " + version + " MissionWriter.Write; no Unity, nothing rendered, no PC gameplay claim.");
     }
 
     static void Run(Assembly rt, Assembly game, string image, string gco, string pack, string other, string dir)
@@ -182,6 +185,7 @@ static class WorldBattleBriefingTests
         Call(hook, "Start", start, game, false, pack, "drawn");
         Check(Lines("battle briefing: switched off (WorldBattleBriefing=0)") == 1 && !(bool)Get(hook, "waiting") && !(bool)Get(hook, "installed"), "WorldBattleBriefing=0 logs one line, installs nothing and does not wait for Dynamic Campaign Mod");
         dcm = Assembly.LoadFrom(image);
+        version = dcm.GetName().Version.ToString(3);
         var definition = T("DynamicCampaignMod.Core.Data.CampaignDefinition");
         var session = T("DynamicCampaignMod.Game.Session.CampaignSession");
         object world = Call(definition, "Load", new[] { typeof(string) }, gco), elsewhere = Call(definition, "Load", new[] { typeof(string) }, other);
@@ -201,9 +205,9 @@ static class WorldBattleBriefingTests
               "DCM names its card as the left pane and writes no right pane, assets directory or symbol-map key");
 
         // 2. Switched on: bound to the inspected image only, one line.
-        Check(((string)Call(hook, "Bind", new[] { typeof(Assembly) }, rt)).StartsWith("the loaded Dynamic Campaign Mod is not the inspected 1.0.4 image (b816459d)", StringComparison.Ordinal), "Another image than the inspected 1.0.4 one is refused");
+        Check(((string)Call(hook, "Bind", new[] { typeof(Assembly) }, rt)).StartsWith("the battle briefing requires a reviewed Dynamic Campaign Mod image", StringComparison.Ordinal), "An image that is not on the reviewed list is refused");
         Call(hook, "Start", start, game, true, pack, "drawn");
-        Check((bool)Get(hook, "installed") && Lines("battle briefing: installed on Dynamic Campaign Mod 1.0.4 MissionWriter.Write") == 1 && Lines("battle briefing unavailable") == 0, "Switched on with DCM loaded, the postfix is installed with one line");
+        Check((bool)Get(hook, "installed") && Lines("battle briefing: installed on Dynamic Campaign Mod MissionWriter.Write") == 1 && Lines("battle briefing unavailable") == 0, "Switched on with DCM loaded, the postfix is installed with one line");
 
         // 3. Another campaign: untouched, said once.
         Set(session, "_definition", elsewhere);

@@ -30,7 +30,7 @@ namespace Sest.UiFixes
                 if (target == null || !target.IsStatic || target.ReturnType != priceType || target.GetMethodBody().ExceptionHandlingClauses.Count != 0)
                     throw new MissingMethodException("Inspected price-catalogue factory");
                 var overlay = ContactsFix.Find("WeaponCostsMod.Overlay");
-                ContactsFix.Require(overlay.Assembly, "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc");
+                ContactsFix.RequireAny(overlay.Assembly, AuthorImages.CombatCosts);
                 var reload = overlay.GetMethod("LoadConfig", ContactsFix.All, null, new[] { typeof(bool) }, null);
                 if (reload == null || reload.ReturnType != typeof(void)) throw new MissingMethodException("Inspected tracker config reload");
                 hooks.Patch(target, transpiler: new HarmonyMethod(typeof(CostCatalogueCache), nameof(Reuse)));

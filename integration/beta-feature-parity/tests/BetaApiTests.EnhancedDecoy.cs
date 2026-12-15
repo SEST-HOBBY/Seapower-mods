@@ -12,7 +12,8 @@ static partial class BetaApiTests
 {
     const BindingFlags ChaffAll = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
-    // Enhanced Decoy Mod 0.5.4 (7cd4f160) on 0.9.3-261130: each read of the
+    // Enhanced Decoy Mod 0.5.4 (7cd4f160; the 15 Dec 2026 AC pack image
+    // 9cc054a8 changes only NativeVisualRig.Update) on 0.9.3-261130 and later: each read of the
     // retired _ammoInUse field and _chaff attacher goes to the launcher's
     // chaff-band round, the hook list names the 261123 signatures and
     // targets, two transpilers with no matching 261123 code are off, and the
@@ -20,7 +21,7 @@ static partial class BetaApiTests
     static void R6_EnhancedDecoy(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3784474738", "EnhancedDecoyMod.dll");
-        string prepared = ChaffPrepared(context, source, "7cd4f160dae75147a84bcc671d791db3012278497decffe80431d262d9ad7548",
+        string prepared = ChaffPrepared(context, source, new[] { "EnhancedDecoyHash", "EnhancedDecoy1215Hash" },
             "EnhancedDecoyMod", "EnhancedDecoyAudit");
         if (prepared == null) return;
         var getter = typeof(WeaponSystemChaff).GetProperty("_ammoInUse", ChaffAll);
@@ -411,12 +412,15 @@ static partial class BetaApiTests
             prefix: new HarmonyMethod(typeof(BetaApiTests).GetMethod(nameof(ChaffStaticNumber), ChaffAll)));
     }
 
-    // Prepare an exact author image and check its private image and audit.
-    static string ChaffPrepared(R6Context context, string source, string expected, string name, string auditField)
+    // Prepare an exact author image (one of the adapter's inspected images,
+    // named by their BetaAssemblyPolicy constants) and check its private image
+    // and audit.
+    static string ChaffPrepared(R6Context context, string source, string[] hashFields, string name, string auditField)
     {
         byte[] original = File.ReadAllBytes(source);
         string hash; using (var sha = System.Security.Cryptography.SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(original)).Replace("-", "").ToLowerInvariant();
-        Check(hash == expected, name + " fixture is the inspected author image");
+        var inspected = hashFields.Select(f => (string)typeof(BetaAssemblyPolicy).GetField(f, ChaffAll).GetValue(null)).ToArray();
+        Check(inspected.Contains(hash), name + " fixture is an inspected author image (" + hash.Substring(0, 8) + ")");
         var messages = new List<string>();
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, messages.Add);
         string audit = (string)typeof(BetaAssemblyPolicy).GetField(auditField, ChaffAll).GetValue(null);

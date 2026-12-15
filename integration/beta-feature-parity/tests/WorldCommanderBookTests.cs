@@ -6,13 +6,19 @@ using System.Linq;
 using System.Reflection;
 
 // Dynamic Campaign Mod's own commander book for a campaign from another mod
-// (runtime/WorldCommanderBook.cs) against the captured Dynamic Campaign Mod
-// 1.0.4 (b816459d), under Mono without Unity. The capture holds the image
-// only, so the image is staged in a temporary folder beside the mod's own
-// commanders, portraits manifest and awards from mods-source (portrait
-// pictures are not in the repository; the manifest's entries are checked).
-// Every branch runs DCM's own CommanderBook.ForCampaign, AwardBook.ForCampaign
-// and CampaignDefinition.Load on the shipped GCO campaign.json.
+// (runtime/WorldCommanderBook.cs) against a captured Dynamic Campaign Mod
+// image, under Mono without Unity. The capture holds the image only, so the
+// image is staged in a temporary folder beside the mod's own commanders,
+// portraits manifest and awards from mods-source (portrait pictures are not
+// in the repository; the manifest's entries are checked). Every branch runs
+// DCM's own CommanderBook and AwardBook lookups and CampaignDefinition.Load
+// on the shipped GCO campaign.json.
+//
+// On 1.0.4 (b816459d) the runtime sets CommanderBook.Fallback. From 1.0.5
+// (c6b7b7b1) DCM sets it itself (GameFiles.UseModFolderFallback) and the
+// runtime stands down; the test then gives the field the value DCM gives it
+// (its own folder, which ModFolder finds by commanders/navies.json beside
+// the image) and checks GCO reads the same book through DCM's own code.
 //   mono WorldCommanderBookTests.exe <flat refs> SEST.RuntimeFixes.dll DynamicCampaignMod.dll <mods-source/3813157776> <GCO campaign.json> <test campaigns' dynamic_campaigns>
 static class WorldCommanderBookTests
 {
@@ -49,6 +55,29 @@ static class WorldCommanderBookTests
         catch (TargetInvocationException e) { throw e.InnerException; }
     }
     static int Lines(string text) => log.ToString().Split('\n').Count(l => l.Contains(text));
+    static string version = "?", mode = "?";
+    // Every string literal a method loads (ldstr, 0x72 and a 0x70 token).
+    static HashSet<string> Literals(MethodInfo method)
+    {
+        var found = new HashSet<string>(StringComparer.Ordinal);
+        byte[] il = method.GetMethodBody()?.GetILAsByteArray() ?? new byte[0];
+        for (int i = 0; i + 4 < il.Length; i++)
+        {
+            if (il[i] != 0x72 || il[i + 4] != 0x70) continue;
+            try { found.Add(method.Module.ResolveString(BitConverter.ToInt32(il, i + 1))); } catch { }
+        }
+        return found;
+    }
+    // The book of one campaign file: 1.0.4's ForCampaign(string), from 1.0.5
+    // ForCampaign(string, CampaignWording) with no wording.
+    static object BookOf(Type t, string file)
+    {
+        var one = t.GetMethod("ForCampaign", All, null, new[] { typeof(string) }, null);
+        if (one != null) return Call(t, "ForCampaign", new[] { typeof(string) }, file);
+        var two = t.GetMethods(All).Single(m => m.Name == "ForCampaign" && m.GetParameters().Length == 2 && m.GetParameters()[0].ParameterType == typeof(string));
+        try { return two.Invoke(null, new object[] { file, null }); }
+        catch (TargetInvocationException e) { throw e.InnerException; }
+    }
     static int Count(object book, string list) => ((ICollection)Get(book, list)).Count;
     static void Copy(string from, string to)
     {
@@ -76,7 +105,7 @@ static class WorldCommanderBookTests
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         // SEST_COMMANDER_BOOK_LOG=1 prints the runtime's log lines and the navy each career nation gets.
         if (Environment.GetEnvironmentVariable("SEST_COMMANDER_BOOK_LOG") == "1") Console.Write(log.ToString());
-        Console.WriteLine("World commander book: " + checks + " checks passed against Dynamic Campaign Mod 1.0.4 (b816459d); no Unity, no portrait pictures, no PC gameplay claim.");
+        Console.WriteLine("World commander book: " + checks + " checks passed against Dynamic Campaign Mod " + version + " (" + mode + "); no Unity, no portrait pictures, no PC gameplay claim.");
     }
 
     static void Run(Assembly rt, Assembly game, string image, string data, string gco, string dir, string[] others)
@@ -102,8 +131,28 @@ static class WorldCommanderBookTests
         var awards = dcm.GetType("DynamicCampaignMod.Core.Data.AwardBook", true);
         var definition = dcm.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         object builtin = Get(book, "Builtin"), builtinAwards = Get(awards, "Builtin");
-        Check(!(bool)Get(hook, "waiting") && (string)Get(book, "Fallback") == root, "Loading Dynamic Campaign Mod sets CommanderBook.Fallback to the image's own folder");
-        Check(Lines("commander book: CommanderBook.Fallback set to " + root) == 1, "Setting the field logs one line that names the folder");
+        version = dcm.GetName().Version.ToString(3);
+        var own = dcm.GetType("DynamicCampaignMod.Game.Session.GameFiles", false)?.GetMethod("UseModFolderFallback", All, null, Type.EmptyTypes, null);
+        bool native = own != null;
+        mode = native ? "Dynamic Campaign Mod sets the fallback itself; the runtime stands down" : "the runtime sets the fallback";
+        Check(!(bool)Get(hook, "waiting"), "Loading Dynamic Campaign Mod ends the wait");
+        if (!native)
+        {
+            Check((string)Get(book, "Fallback") == root, "Loading Dynamic Campaign Mod sets CommanderBook.Fallback to the image's own folder");
+            Check(Lines("commander book: CommanderBook.Fallback set to " + root) == 1, "Setting the field logs one line that names the folder");
+        }
+        else
+        {
+            var field = book.GetField("Fallback", All);
+            Check((bool)Call(hook, "Stores", new[] { typeof(MethodInfo), typeof(FieldInfo) }, own, field), "GameFiles.UseModFolderFallback stores CommanderBook.Fallback itself");
+            var folder = dcm.GetType("DynamicCampaignMod.Game.Session.GameFiles", true).GetMethod("ModFolder", All, null, Type.EmptyTypes, null);
+            Check(folder?.ReturnType == typeof(string) && Literals(folder).Contains("commanders/navies.json"), "GameFiles.ModFolder finds the mod's folder by its commanders/navies.json");
+            Check(Get(book, "Fallback") == null, "Loading Dynamic Campaign Mod " + version + " leaves CommanderBook.Fallback to Dynamic Campaign Mod");
+            Check(Lines("commander book: left to Dynamic Campaign Mod " + version) == 1 && Lines("nothing set here") == 1, "Standing down logs one line that names the image");
+            // What DCM's own UseModFolderFallback stores once the menu is up:
+            // ModFolder(), the mod folder holding this image and commanders/navies.json.
+            Set(book, "Fallback", root);
+        }
         int before = SeaPower.GameMain.Updates;
         new SeaPower.GameMain().Update();
         Check(SeaPower.GameMain.Updates == before + 1 && Lines("commander book: ") == 3, "The GameMain.Update fallback runs and does nothing once the field is set");
@@ -111,7 +160,7 @@ static class WorldCommanderBookTests
         // GCO is outside DCM's folder and its mod has no commanders folder.
         string gcoRoot = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(gco)));
         Check(!File.Exists(Path.Combine(gcoRoot, "commanders", "navies.json")) && !gco.StartsWith(root, StringComparison.Ordinal), "The GCO campaign ships no commanders folder and lies outside Dynamic Campaign Mod's folder");
-        object real = Call(book, "ForCampaign", new[] { typeof(string) }, gco);
+        object real = BookOf(book, gco);
         Check(!ReferenceEquals(real, builtin) && Count(builtin, "navies") == 1 && Count(builtin, "traits") == 0 && Count(builtin, "portraits") == 0,
               "ForCampaign no longer answers GCO with the built-in book (one navy, no traits, no portraits)");
         Check(Count(real, "navies") == 29 && Count(real, "traits") == 44 && Count(real, "portraits") == 86, "GCO gets Dynamic Campaign Mod's 29 navies, 44 traits and 86 portrait manifest entries");
@@ -121,7 +170,7 @@ static class WorldCommanderBookTests
         var pictured = new HashSet<string>(((IEnumerable)Get(real, "portraits")).Cast<object>().Select(p => (string)Get(p, "navy")));
         foreach (string navy in new[] { "usn", "rn", "jmsdf", "ran", "soviet", "plan", "marine_nationale" })
             Check(Call(real, "Navy", new[] { typeof(string) }, navy) != null && pictured.Contains(navy), "The book has the navy " + navy + " and portrait manifest entries for it");
-        object realAwards = Call(awards, "ForCampaign", new[] { typeof(string) }, gco);
+        object realAwards = BookOf(awards, gco);
         Check(!ReferenceEquals(realAwards, builtinAwards) && Call(realAwards, "Navy", new[] { typeof(string) }, "usn") != null, "AwardBook.ForCampaign answers GCO with Dynamic Campaign Mod's own awards");
 
         // DCM's own Load of the shipped campaign with the real book: every
@@ -167,7 +216,7 @@ static class WorldCommanderBookTests
         Set(book, "Fallback", null);
         Call(hook, "Start", new[] { typeof(Assembly), typeof(bool) }, game, false);
         Check(Get(book, "Fallback") == null && Lines("commander book: switched off") == 2, "WorldCommanderBook=0 leaves CommanderBook.Fallback empty with Dynamic Campaign Mod loaded");
-        Check(ReferenceEquals(Call(book, "ForCampaign", new[] { typeof(string) }, gco), builtin) && ReferenceEquals(Call(awards, "ForCampaign", new[] { typeof(string) }, gco), builtinAwards),
+        Check(ReferenceEquals(BookOf(book, gco), builtin) && ReferenceEquals(BookOf(awards, gco), builtinAwards),
               "Switched off, ForCampaign answers GCO with the built-in books as before");
         Check(ReferenceEquals(Get(Call(definition, "Load", new[] { typeof(string) }, gco), "commanders"), builtin), "Switched off, CampaignDefinition.Load reads GCO with the built-in book as before");
 
@@ -175,35 +224,51 @@ static class WorldCommanderBookTests
         string foreign = Path.Combine(dir, "another-mod");
         Set(book, "Fallback", foreign);
         string said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check((string)Get(book, "Fallback") == foreign && said.StartsWith("not set: CommanderBook.Fallback is already " + foreign + ", set by another mod"), "A CommanderBook.Fallback set by another mod is left as it is");
+        Check((string)Get(book, "Fallback") == foreign && said.StartsWith(native ? "left to Dynamic Campaign Mod " + version : "not set: CommanderBook.Fallback is already " + foreign + ", set by another mod"),
+              "A CommanderBook.Fallback set by another mod is left as it is");
 
-        // DCM's book missing beside the image.
+        if (!native)
+        {
+            // DCM's book missing beside the image.
+            Set(book, "Fallback", null);
+            File.Move(navies, navies + ".away");
+            said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
+            Check(Get(book, "Fallback") == null && said.StartsWith("not set: " + navies + " is missing"), "Without commanders/navies.json beside the image nothing is set");
+            File.Move(navies + ".away", navies);
+
+            // DCM's book unreadable: the write is taken back. DCM keeps each
+            // folder's book once read, so its cache is emptied for this one case.
+            ((IDictionary)Get(book, "Loaded")).Clear();
+            string good = File.ReadAllText(navies);
+            File.WriteAllText(navies, "{ \"navies\": [ { \"id\": ");
+            said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
+            Check(Get(book, "Fallback") == null && said.StartsWith("not set: Dynamic Campaign Mod could not read its own book in " + root), "An unreadable book is not left as the fallback");
+            Check(ReferenceEquals(BookOf(book, gco), builtin), "After an unreadable book GCO still loads with the built-in book");
+            File.WriteAllText(navies, good);
+        }
+        else
+        {
+            // Standing down never writes, also with the field empty.
+            Set(book, "Fallback", null);
+            said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
+            Check(Get(book, "Fallback") == null && said.Contains("nothing set here"), "On an image that sets the field itself nothing is written, also with the field empty");
+        }
+
+        // Not a reviewed image: nothing is looked up or written.
         Set(book, "Fallback", null);
-        File.Move(navies, navies + ".away");
-        said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check(Get(book, "Fallback") == null && said.StartsWith("not set: " + navies + " is missing"), "Without commanders/navies.json beside the image nothing is set");
-        File.Move(navies + ".away", navies);
-
-        // DCM's book unreadable: the write is taken back. DCM keeps each
-        // folder's book once read, so its cache is emptied for this one case.
-        ((IDictionary)Get(book, "Loaded")).Clear();
-        string good = File.ReadAllText(navies);
-        File.WriteAllText(navies, "{ \"navies\": [ { \"id\": ");
-        said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check(Get(book, "Fallback") == null && said.StartsWith("not set: Dynamic Campaign Mod could not read its own book in " + root), "An unreadable book is not left as the fallback");
-        Check(ReferenceEquals(Call(book, "ForCampaign", new[] { typeof(string) }, gco), builtin), "After an unreadable book GCO still loads with the built-in book");
-        File.WriteAllText(navies, good);
-
-        // Not the inspected image: nothing is looked up or written.
         said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, rt);
-        Check(Get(book, "Fallback") == null && said.StartsWith("not set: the loaded Dynamic Campaign Mod is not the inspected 1.0.4 image (b816459d)"), "Another image than the inspected 1.0.4 one is refused");
+        Check(Get(book, "Fallback") == null && said.StartsWith("not set: the commander book requires a reviewed Dynamic Campaign Mod image"), "An image that is not on the reviewed list is refused");
 
-        // Set again, and a second run leaves its own value alone.
-        said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check((string)Get(book, "Fallback") == root && said.StartsWith("CommanderBook.Fallback set to " + root), "With the book back the field is set");
-        said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check((string)Get(book, "Fallback") == root && said.StartsWith("already set to Dynamic Campaign Mod's own folder"), "A second run finds its own value and leaves it");
-        Check(Count(Call(book, "ForCampaign", new[] { typeof(string) }, gco), "navies") == 29, "GCO reads the real book again");
+        if (!native)
+        {
+            // Set again, and a second run leaves its own value alone.
+            said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
+            Check((string)Get(book, "Fallback") == root && said.StartsWith("CommanderBook.Fallback set to " + root), "With the book back the field is set");
+            said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
+            Check((string)Get(book, "Fallback") == root && said.StartsWith("already set to Dynamic Campaign Mod's own folder"), "A second run finds its own value and leaves it");
+        }
+        else Set(book, "Fallback", root);
+        Check(Count(BookOf(book, gco), "navies") == 29, "GCO reads the real book again");
         // The pack's other dynamic campaigns still load once the real book is the fallback.
         foreach (string other in others)
         {

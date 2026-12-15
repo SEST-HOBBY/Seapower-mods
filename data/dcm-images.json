@@ -1,0 +1,20 @@
+{
+ "_comment": "The Dynamic Campaign Mod (Workshop 3813157776) images whose internals the SEST GCO features (side choice, commander book, battle briefing, world storms, campaign ice, World Operations, battle flow) were reviewed against, by the SHA-256 of DynamicCampaignMod.dll as published. Each feature binds DCM's private members by reflection and checks every one (type and signature) before it runs; this list adds the semantic review: the DCM methods whose behaviour a feature relies on were compared, and integration/beta-feature-parity/tests/run-review-tests.sh passed against the image. A DCM update that is not listed leaves DCM exactly as its author ships it: the features stay off, with one log line each, until the new image is reviewed and added here. tools/sync_game_builds.py writes this list into the plugins; tools/tests/test_game_builds.py fails when they differ.",
+ "format": 1,
+ "images": [
+  {
+   "version": "1.0.4",
+   "sha256": "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25",
+   "status": "played",
+   "reviewed": "2026-11-28",
+   "note": "Reviewed for R16; GCO played on 0.9.3-261130"
+  },
+  {
+   "version": "1.0.5",
+   "sha256": "c6b7b7b112b7547baf9498688c41cdb102aa1008a3d0c2ee8421062ebd4ae30c",
+   "status": "reviewed",
+   "reviewed": "2026-12-15",
+   "note": "run-review-tests.sh on 0.9.3-261204b; method diff against 1.0.4 checked for the members the features bind"
+  }
+ ]
+}
