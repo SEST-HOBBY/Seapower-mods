@@ -1,5 +1,65 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
+v3.80 - 20261213
+	NEW UNITS: 	- P11 Barceló class fast attack and patrol boats
+			- LSM-1 landing ship, (Spanish variant of the vanilla class)
+
+v3.79 - 20261210
+	- F30 Pizarro and F40 Pizarro-Mod class: improved textures
+	- F51 Descubierta and F60 Atrevida classes: lowered tilt factor and rudder force values
+	- F51 Descubierta, F60 Atrevida and F30 Pizarro classes: depth charges rails (6xDC) now are visually functional
+	- F40 Pizarro-Mod class: depth charges rails (12xDC) now are visually functional
+	- F51 Descubierta, F60 Atrevida, F30 Pizarro and F40 Pizarro-Mod classes: fixed AA weapons firing arcs
+	- F51 Descubierta, F60 Atrevida, F30 Pizarro, F40 Pizarro-Mod and F30 Descubierta classes: removed wrong bridge colliders
+	- Mirage IIIE: improved textures
+
+v3.78 - 20261209
+	- F30 Pizarro & F40 Pizarro-Mod: lowered tilt factor and rudder force values
+	- Custom sensor for Optical fire control systems, applied on F50,F60,F30 and F40 classes.
+	- Mooring Mine (Beta phase): 	- corrected name in UI
+					- new behaviour, now 3d model shows the real ammo count on deck and deploys individually
+					- improved fuse and detonation issues, now inflicts real damage			
+
+v3.77 - 20261208
+	- Corrected Mk32 torpedo orientation,now facing backwards as real ones
+	- Added 40mm Bofors fire predictors for Pizarro-mod and Atrevida classes
+	- Pizarro-mod: minor 3d model changes
+	- Corrected smoke effects for DC launchers
+	NEW 3D MODEL FOR WEAPONS: Mk9 mod 4 hydrodynamic depth charge, applied on Pizarro and Descubierta/Atrevida classes
+	NEW WEAPON: Mooring mine (beta), now available on F30 Pizarro class
+ 				 	
+v3.76 - 20261207
+	NEW UNITS: F31 Pizarro Gunboat and F41 ASW Frigate Pizarro-Modernized class
+	NEW WEAPONS: SECN 120mm/50 NG48 Gun, Mk.32 mod2 ASW torpedo
+	NEW SENSORS: MLA-1b Air search radar, Mk52 GFCS
+	- Added new background images
+	- Added profiles and plans for F51 and F61 series
+
+v3.75 - 20261207
+
+	- Ammunition: A maximum altitude of 5,000 feet is set for parachute-retarded bombs.
+	- Ammunition: Adjusted the burst duration for the game's 0.50-caliber machine guns to match the length of their associated sound effects.
+	- Ammunition: Adjusted the burst duration for the game's 20mm Oerlikon guns to match the length of their associated sound effects.
+	- Ammunition: New 3D model for the twin 20mm Bofors Mk24, as well as the corresponding definition for the twin 20mm Oerlikon.
+	- Missions: Fixed the static helicopters that appear in the ASW Ex-1973 (Spanish coast) mission included in the mod.
+	- Vessels: Added an ESM sensor to the AssociatedSearchSensors option for weapons that require it.
+	- Vessels: Added the Automatic=True option to all weapons of the CIWS type.
+	- Vessels: Damage models for all vessels have been reviewed.
+	- Vessels: Fixed the value EngageOnlyInsideArc=False where necessary.
+	- Vessels: Minor corrections to the 3D models of the F51 Descubierta and F60 Atrevida.
+	- AV-8A/S: Removed the custom StallSpeed ​​value, as it is no longer needed.
+	- F1CE: Updated the MaxSpeedAtSeaLevel value to 794, matching the F1C included in the base game.
+	- F1EE: Updated the MaxSpeedAtSeaLevel value to 794, matching the F1E included in the base game.
+	- F-104G: Afterburner effect updated to match the one introduced in the game in version 0.9.x.
+	- Mirage IIIEE: Updated the MaxSpeedAtSeaLevel value to 750, matching the Mirage III included in the base game
+	- BP11: Crew added to the forward Bofors L/60 Mk IX gun.
+	- BP11: Two types of crews, civilian or military, depending on the selected loadout.
+	- F60: Correction of the name in the encyclopedia for the new F60 Atrevida-class ASW corvettes.
+	- M20: The 0.50 caliber machine gun at the bow was replaced by a 20mm twin gun.
+	- M40: Crew added to the 40mm bow gun.
+	- M40: New loadout Late with with a twin 20mm machine gun in the bow.
+	- M40: The two 0.50-caliber machine guns are now functional.
+
 v3.74 - 20261120
 
 	- All SystemGroup lines have been removed, as the developers have deleted them from all the INI files in the original game.

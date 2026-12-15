@@ -1,3 +1,8 @@
+9/12/26
+
+- Added compatibility with default Super Etendard.
+- Changed FlightDeck_AccountableAmmunitionCategory_1=Harpoon --> AM39
+
 15/11/26
 
 - Updated compatibility to game version 0.9.0 (for real this time)

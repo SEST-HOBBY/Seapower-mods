@@ -1,3 +1,29 @@
+v1.65 - 20261208
+
+	- AV-8B+: Convert the .ini file into alias format.
+	- SH-60B: Fixed the deactivation of the MAD sensor based on the selected loadout.
+	- SH-60B block 1: Convert the .ini file into alias format.
+	- F105: Convert the .ini file into alias format.
+
+v1.64 - 20261207
+
+	- Ammunition: JSM-SL: Missile values ​​have been updated to prevent it from crashing while performing evasive maneuvers, due to the new game engine in the 0.9 beta version.
+	- Vessels: Added an ESM sensor to the AssociatedSearchSensors option for weapons that require it.
+	- Vessels: Added the Automatic=True option to all weapons of the CIWS type.
+	- Vessels: Damage models for all vessels have been reviewed.
+	- Vessels: Minor corrections to the 3D models of the F101 and F105.
+	- C.15: Afterburner effect updated to match the one introduced in the game in version 0.9.x.
+	- C.15: Updated the MaxSpeedAtSeaLevel value to 750, matching the F/A-18A Hornet included in the base game.
+	- C.16: Afterburner effect updated to match the one introduced in the game in version 0.9.x.
+	- F100: Added 2 0.50-caliber machine guns.
+	- F100: Optimization of VLS animations to ensure that no more animations are loaded than those appropriate for the actual model.
+	- F100: Torpedoes pre-loaded in the 324mm tubes.
+	- F100: Updated animation of the opening and closing of the torpedo tube doors.
+	- F110: Optimization of VLS and NSM animations to ensure that no more animations are loaded than those appropriate for the actual model.
+	- F110: Torpedoes pre-loaded in the 324mm tubes.
+	- F110: Updated animation of the opening and closing of the torpedo tube doors.
+	- Meteoro: Optimization of NSM animations to ensure that no more animations are loaded than those appropriate for the actual model.
+
 v1.63 - 20261120
 
 	- All SystemGroup lines have been removed, as the developers have deleted them from all the INI files in the original game.

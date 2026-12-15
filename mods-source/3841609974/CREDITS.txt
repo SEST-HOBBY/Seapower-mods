@@ -1,9 +1,14 @@
-Beriev Be-12 Chayka (NATO: Mail) for Sea Power, version 1.2 (21 Nov 2026)
+Beriev Be-12 Chayka (NATO: Mail) for Sea Power, version 1.3 (13 Dec 2026)
 Mod ID: sov_be12 (units sov_be12 and sov_be12n)
 
 Model, textures and configuration: Thomas, built with Claude (Anthropic).
 The aircraft model is original work, built by script from published three-view drawings and reference pictures.
-No third-party mesh or texture is included. The paint, side numbers 20 to 32, red stars and weathering are drawn for this mod. The Vietnamese scheme (side number 1226) is drawn after a published colour profile of a Vietnamese Be-12.
+No third-party mesh or texture is included. The paint, red stars, weathering and side-number digits are drawn for this mod. The Vietnamese scheme (side number 1226)
+is drawn after a published colour profile of a Vietnamese Be-12.
+
+Side numbers: documented numbers of the real units, in digits drawn for this mod after photos of real Be-12s. Numbers from the 49th OPLAE history (Mir Aviatsii 2007/1), the airhistory.net Beriev
+production list, photo captions and accident records. 24 (a Be-12 photographed in 1990, unit unknown) fills short lists.
+The Vietnamese numbers are not documented.
 
 Uses base-game content by reference (not included in this mod):
 - sensors: Mushroom, SPO-3, SPO-10, WP_MAD

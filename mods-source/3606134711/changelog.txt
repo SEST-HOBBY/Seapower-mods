@@ -1,10 +1,26 @@
 Change log
 ----------
+[u8.25]
+-Added Loadouts for Su-24A and Su-24M
+-Added Loadouts for Ko-45 and Ko-45E EW
+-Added Kh-58 (AS-17 Krypton) missile in antiship and anti-radiation versions. ARM variant uses L-111, L-112, L-113 and L-130 seekers
+-Added MBD3-U6-68 6 position bomb rack
+-Added Twin MBD3-USK bomb/rocket rack
+-Added S-13 rocket with B-13L rocket launcher
+-Added S-25-O and S-25-L rockets
+-Updated base game to represent S-25-OFM
+-Updated MBD2-U2-67 icon
+-Updated F-4J loadout config, removed Zuni from stations 8R and 2L
+-Updated F-14 loadout config, carrier takeoff weight 31130 -> 31200
+-Updated MiG-27 loadouts, adding new S-25 variants and Kh-58
+-Updated MiG-23A loadouts, adding R-27 and Kh-58
+-Updated code references for 0.9.3 Public Beta
+-Fixed UI showing incorrect weight for podded weapons where the container ini file does not specify NumberOfAttachments
+
 [u8.24]
 -Added Compatibility for 0.8.7
 -Added Compatibility for 0.9.X Public Beta
 -Added 10 second grace period after mission load, in which Custom Loadouts will be instant (temporary addition, in lieu of proper campaign integration)
--Fixed Custom Loadouts not appearing on 0.9.X
 -Fixed Unknown Linked Aircraft loadout in Falklands campaign UK02
 
 [u8.23]
