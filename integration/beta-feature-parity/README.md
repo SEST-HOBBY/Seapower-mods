@@ -439,7 +439,8 @@ off; it is on when the line is absent, so the shipped file is unchanged.
 Dynamic Campaign Mod 1.0.4 has no side choice: `StartScreenViewModel`'s
 constructor takes `CampaignDefinition.PlayerSide(null)` (the first playable
 side) and writes its id to `StartOptions.PlayerSideId`, which Theatre Commander
-starts with. For Global Command Operations only, a prefix on
+starts with. For Global Command Operations and its Northern Flank only (the
+ids in `runtime/GcoCampaigns.cs`), a prefix on
 `StartScreen.Show` marks the page as being built, and a prefix on
 `PlayerSide` answers that one null request with the side chosen on the page,
 through the method's own argument, so DCM still looks the side up and checks
@@ -572,9 +573,13 @@ inside plus Norway in Vestfjorden, Germany in the Fehmarn Belt and Russia in
 Gdansk Bay), seven sea lanes and six airways of its own, and a CVN-78 carrier
 strike group in the Norwegian Sea. Bases whose supply depot lies outside take
 the nearest depot of their side inside; every nation has a naval yard inside,
-so a purchase is never delivered to an air base. Its id is not GCO's, so the
-GCO-only runtime features (battle photo cards, side choice, opening briefing)
-leave it alone and its battles have DCM's text briefings.
+so a purchase is never delivered to an air base. `runtime/GcoCampaigns.cs`
+lists its id beside GCO's, so SEST's GCO presentation applies to it as to GCO:
+the side choice, the opening brief (under its own name), the shipyard rows and
+the battle photo cards and charts (from the pack's `gco_briefing`, whose charts
+cover the whole GCO box). The original World Sandbox draft
+(`sest.world_sandbox_2028`) stays outside that list;
+`tools/tests/test_gco_campaigns.py` holds the list to the pack's campaigns.
 `tools/tests/test_northern_flank.py` holds it to the builder byte for byte,
 to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid;
 `WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
@@ -697,7 +702,7 @@ CREDITS.txt lists as the carried F-35A's):
 Two container files keep the upload at 4,897 files instead of 5,631.
 `WorldBattleBriefingTests.cs` calls DCM's real `MissionWriter.Write` for
 battle plans built from DCM's own types (switched off, another campaign, GCO,
-no photo, pool, seven faults, the ends of the campaign box, both chart
+its Northern Flank, the original draft, no photo, pool, seven faults, the ends of the campaign box, both chart
 options) and compares with DCM's own output byte for byte;
 `tools/tests/test_battle_briefings.py` holds the credit rule, the chart
 coverage and the projection on the built files.
