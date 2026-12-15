@@ -14,6 +14,9 @@ gap, the Norwegian and Barents Seas, the North Sea and the Baltic:
 {nf_bases} bases, {nf_forces} forces, {nf_patrols} patrols and {nf_starts} Career starts. It is rebuilt
 from GCO with every GCO build, so it keeps GCO's sides, shipyard, prices,
 ranks and rules. A US carrier strike group starts in the Norwegian Sea.
+Russian officers use Dynamic Campaign Mod's Soviet navy in both campaigns
+(WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini turns this
+off).
 
 REGIONAL EXPANSION SAVES
 The campaign ID sest.world_sandbox_2028.regional and its folder are retained.
