@@ -39,7 +39,7 @@ OVERRIDE_DIRS = {"aircraft", "vessels", "submarines", "land_units",
 # PC that runs the published pack as a subscriber, the live list carries SEST's
 # own Workshop item instead (lib/common.ps1 $SestOwnWorkshopIds).
 DIST_TOKEN = "SEST_Integration"
-SEST_OWN = {"3812461539"}
+SEST_OWN = {"3849057685", "3812461539"}  # MNO item, retired SEST Integration Pack item
 
 
 def mod_name(token):
@@ -181,7 +181,7 @@ def live_check(tokens, live, overlap_rules):
     if not sest_on:
         return lines, ["no enabled SEST entry in the live order"
                        + (f" ({', '.join(sest)} listed but disabled)" if sest else
-                          f" (neither {DIST_TOKEN} nor {', '.join(sorted(SEST_OWN))} is listed)")
+                          f" (neither {DIST_TOKEN} nor {' nor '.join(sorted(SEST_OWN))} is listed)")
                        + " - every SEST override is lost"]
     spos = min(pos[t] for t in sest_on)
     lines.append(f"SEST in the live order: {', '.join(sest_on)} at #{spos+1}"

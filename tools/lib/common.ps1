@@ -14,7 +14,9 @@
 # both copies (two packs fighting over the same files). Since the morning of
 # 14 Oct 2026 the gaming PC runs this copy, under
 # steamapps\workshop\content\1286220\3812461539, next to the other mods.
-$SestOwnWorkshopIds = @('3812461539')
+# Modern Naval Operations, 3849057685, is the permanent item since 1 Dec 2026
+# and comes first; 3812461539 is the retired SEST Integration Pack item.
+$SestOwnWorkshopIds = @('3849057685', '3812461539')
 # The local folder's Mod Manager token: position 1 of data\load-order.tokens.txt.
 $SestDistToken = 'SEST_Integration'
 # Sea Power's Steam app id; the Workshop content folder is workshop\content\<id>.
