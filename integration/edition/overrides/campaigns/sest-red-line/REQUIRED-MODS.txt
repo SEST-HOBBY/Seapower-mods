@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (57): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (56): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3499239964    a unit a mission places          [DEPRECATED] E-7A Wedgetail
   3459682829    a model a unit draws             A-10C
@@ -19,7 +19,6 @@ across every campaign in the pack.
   3746453639    a unit a mission places          Civil Aircraft Mod (Airbus Family)
   3630495619    a model a unit draws             Euromod - Cold War Spanish Navy
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
-  3599752717    a model a unit draws             Euromod - Modern British Navy
   3695809489    a unit a mission places          Euromod - Modern Japanese Maritime Self Defence Force
   3820759806    a hull variant in use            Euromod - Modern Royal Australian Navy Mod
   3731208477    a model a unit draws             Euromod - Modern Spanish Navy
@@ -93,7 +92,7 @@ same-version Companion Kit guide; the current route migrates an existing enabled
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (178): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (179): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -134,6 +133,7 @@ shared file wins for the mods above.
   3493115616    EMAD
   3555361900    Etendard Family Jets
   3587877691    Eurofighter Typhoon
+  3599752717    Euromod - Modern British Navy
   3444379330    Euromod - Modern Dutch navy
   3575847216    Euromod - Modern German Navy
   3488139470    Euromod - Modern Italian Navy
