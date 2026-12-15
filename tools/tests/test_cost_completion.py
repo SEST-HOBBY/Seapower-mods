@@ -229,7 +229,10 @@ class CompleteCatalog(unittest.TestCase):
         catalog=self.base['merged']['aircraft']
         self.assertIn('rn_harrier_gr3/rn_wessex',catalog)
         self.assertFalse([key for key in catalog if re.search(r'harrier|av[-_]?8a',key.rsplit('/',1)[-1])])
-        for uid in ('raf_gr3','rn_harrier_gr3','rn_sea_harrier','rn_sea_harrier_early','ran_sea_harrier84','spa_av-8a','usmc_av-8a'):
+        # rn_harrier_gr3 left with the RN Expansion Mod's 1.1.1 clean-up (Dec 2026).
+        for uid in ('raf_gr3','rn_sea_harrier','rn_sea_harrier_early','ran_sea_harrier84','spa_av-8a','usmc_av-8a'):
+            if ('aircraft',uid) not in self.rows and not list(ROOT.glob(f'mods-source/*/aircraft/{uid}.ini')):
+                continue      # a unit no mod ships any more has no row
             row=self.rows['aircraft',uid]
             with self.subTest(item=uid):
                 self.assertEqual((row['completion']['model'],row['field_methods']['current']),('fighter','rough model'))

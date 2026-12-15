@@ -1,0 +1,46 @@
+{
+ "_comment": "Items this pack's builder left out because no installed mod ships them any more (integration/common/drift.py). Review, then either remove the entry from the builder's tables or re-export.",
+ "pack": "SEST_Name_Fixes",
+ "skipped": [
+  {
+   "item": "MISSING_NAMES Mirage_III",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES S2",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES canberra_bomber",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES h34",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES plan_type_054a_p1 - 副本",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES rn_nimrod",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES rn_oberon_class",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "MISSING_NAMES usn_a-4c",
+   "reason": "no mod in the collection ships this unit any more"
+  },
+  {
+   "item": "aircraft_names.ini [rn_nimrod_mr1] Type",
+   "reason": "3491248180 no longer names this unit; the game's 'Maritime Patrol,MPA' stands"
+  },
+  {
+   "item": "aircraft_names.ini [rn_nimrod_mr2] Type",
+   "reason": "3491248180 no longer names this unit; the game's 'Maritime Patrol,MPA' stands"
+  }
+ ]
+}

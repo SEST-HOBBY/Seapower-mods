@@ -279,10 +279,16 @@ class GpsReceiverGuards(unittest.TestCase):
                    self.GPS_COPY.replace("Type=Targeting", "Type=Search", 1))
         self.stops("SEST_X")
 
-    def test_us_navy_2027_dropping_it_stops(self):
+    def test_us_navy_2027_dropping_it_passes_while_us_naval_aviation_defines_it(self):
+        # U.S. Navy 2027's December 2026 update commented [GPS_Receiver] out;
+        # US Naval Aviation's copy still gives the P-8's pylons their channel.
         self.write("mods-source/3606774881/systems/sensors.ini", "[NextSensor]\nKind=Radar\n")
         self.write("mods-source/3737267013/systems/sensors.ini", self.GPS_COPY)
-        self.stops("U.S. Navy 2027 no longer defines")
+        self.passes()
+
+    def test_both_providers_dropping_it_stops(self):
+        self.write("mods-source/3606774881/systems/sensors.ini", "[NextSensor]\nKind=Radar\n")
+        self.stops("neither U.S. Navy 2027 nor US Naval Aviation defines")
 
     # The Harpoon ------------------------------------------------------------
 

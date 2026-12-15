@@ -32,6 +32,7 @@ OUT = Path(__file__).resolve().parent / "SEST_Growler_NGJ_MALICE"
 sys.path.insert(0, str(ROOT / "integration"))
 from common.aim424 import AIM424_ID, write_aim424  # noqa: E402
 from common.redback import add_fit as add_redback  # noqa: E402
+from common import sensors  # noqa: E402
 
 
 # TANK MESH HISTORY - the coupling theory below was superseded, keep both.
@@ -259,30 +260,28 @@ def inject_loadouts(text: str, sections: str, source_name: str) -> str:
 
 
 def upgrade_legacy_growler(text: str) -> str:
-    """Replace the two ALQ-99 systems/meshes with the modern NGJ set."""
-    text = replace_once(
-        text,
-        "NumberOfSensorSystems=7",
-        "NumberOfSensorSystems=6",
-        "legacy Growler sensor count",
-    )
+    """Replace the two ALQ-99 systems/meshes with the modern NGJ set.
 
-    sensor = """[SensorSystem5] #AN/ALQ-249 Next Generation Jammer
-Type=ECM
-SystemName=AN/ALQ-249
-Mount=ALQ-249
-ModuleType=Sensor
-
-"""
-    text, count = re.subn(
-        r"(?ms)^\[SensorSystem5\][^\n]*\n.*?(?=^\[SensorSystem7\])",
-        sensor,
-        text,
-        count=1,
+    The sensor list is rebuilt by structure (common/sensors.py), not by fixed
+    numbers: U.S. Navy 2027 renumbers it between updates (Dec 2026: GPS gone,
+    an AAM datalink added as [SensorSystem8] with NumberOfSensorSystems=7, so
+    the game never loads the datalink).  Both ALQ-99 pods become one ALQ-249
+    in the first pod's place, everything else keeps its order, the list is
+    numbered 1..n and every weapon reference follows its sensor.
+    """
+    blocks, declared = sensors.read(text, "legacy Growler")
+    for problem in sensors.gaps(blocks, declared):
+        print(f"    legacy Growler upstream: {problem} - renumbered")
+    pods = [b for b in blocks if (b.value("SystemName") or "").startswith("AN/ALQ-99")]
+    if len(pods) != 2:
+        sys.exit(f"legacy Growler: expected two ALQ-99 pods, found {len(pods)}")
+    ngj = sensors.Sensor(
+        old=pods[0].old,
+        comment=" #AN/ALQ-249 Next Generation Jammer",
+        body="Type=ECM\nSystemName=AN/ALQ-249\nMount=ALQ-249\nModuleType=Sensor\n\n",
     )
-    if count != 1:
-        sys.exit("legacy Growler: could not replace ALQ-99 sensor blocks")
-    text = replace_once(text, "[SensorSystem7] #GPS", "[SensorSystem6] #GPS", "legacy Growler GPS index")
+    kept = [ngj if b is pods[0] else b for b in blocks if b is not pods[1]]
+    text = sensors.write(text, kept, "legacy Growler", merge={pods[1].old: pods[0].old})
 
     text = replace_once(
         text,

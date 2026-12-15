@@ -211,6 +211,17 @@ def main():
     pos_keys = set(re.findall(r"^([\w\-]+)Positions=", text, re.M))
     used = set(re.findall(r"\|([\w\-]+)$", "\n".join(carried_sections), re.M))
     unknown = sorted(u for u in used if u not in pos_keys)
+    # A carried loadout may name a position key USNA defines on its own wing
+    # hardpoint (Dec 2026: LAU-118, GBU-12Inner, GBU-12Outer). Both files
+    # dress the game's F-35C model, so USNA's offset carries over as it is,
+    # into this file's [WeaponSystem2] beside the AIM-260 keys.
+    usna_ws2 = re.search(r"^\[WeaponSystem2\][^\n]*\n(.*?)(?=^\[)", usna_text, re.M | re.S)
+    borrowed = []
+    for key in list(unknown):
+        m3 = usna_ws2 and re.search(rf"^{re.escape(key)}Positions=[^\n]*$", usna_ws2.group(1), re.M)
+        if m3:
+            borrowed.append(m3.group(0).strip())
+            unknown.remove(key)
     if unknown:
         sys.exit(f"carried loadouts need position keys this airframe lacks: {unknown}")
 
@@ -222,8 +233,9 @@ def main():
     #     pylons (units: ~7cm per 0.001; +y = up, +z = forward). Split per
     #     pylon pair: inner (WS2 stations 3/4) slightly forward of the outer
     #     (5/6), which keeps the proven aft position. Tune here.
+    extra = "".join(line + "\\n" for line in borrowed)
     text, k = re.subn(r"(\[WeaponSystem2\][^\[]*?NumberOfStations=\d+\n)",
-                      r"\1AAM260IPositions=0,0.0025,0.0035\nAAM260OPositions=0,0.0025,0.002\n",
+                      r"\1AAM260IPositions=0,0.0025,0.0035\nAAM260OPositions=0,0.0025,0.002\n" + extra,
                       text, count=1, flags=re.S)
     if k != 1:
         sys.exit("could not inject AAM260 position keys into [WeaponSystem2]")
