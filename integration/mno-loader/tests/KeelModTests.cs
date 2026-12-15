@@ -26,7 +26,8 @@ using Mono.Cecil.Cil;
 static class KeelModTests
 {
     const string Build = "ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a";
-    const string Workshop130 = "c92dd936146933dc9bd31f86a2eb263b3686ac9dc9d3d5e4cb597dcf6b3940e4";
+    // The Workshop Anchor Chain of the capture the Keel flavour is built against (1.3.2, 30 Nov 2026).
+    const string Workshop132 = "5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31";
     const string Keel110 = "e272811050698640a8936834363da91769dbc83e017637e3629c21bca6bea764";
     const string CompatGuid = "io.github.sest-hobby.mno-compat";
     static readonly string[] Mods = { "SEST.RuntimeFixes", "SEST.ContactsFix", "SEST.IdentifyDataPaths" };
@@ -129,11 +130,14 @@ static class KeelModTests
         string ac110 = args.Length > 8 ? Path.GetFullPath(args[8]) : null;
         string managed = Path.Combine(refs, "managed"), core = Path.Combine(refs, "bepinex", "core");
         string workshop = Path.Combine(refs, "workshop", "library-1");
-        string ac130 = Path.Combine(workshop, "3380210757", "AnchorChain.dll");
+        string ac132 = Path.Combine(workshop, "3380210757", "AnchorChain.dll");
         if (Directory.Exists(scratch)) Directory.Delete(scratch, true);
 
         // Each Anchor Chain a Keel game can bind, alone in a folder as AnchorChain.dll.
-        Check(Sha(ac130) == Workshop130, "the captured Workshop Anchor Chain is 1.3.0 (c92dd936)");
+        Check(Sha(ac132) == Workshop132, "the captured Workshop Anchor Chain is 1.3.2 (5e5724b5)");
+        Version acVersion;
+        using (var acImage = ModuleDefinition.ReadModule(ac132)) acVersion = acImage.Assembly.Name.Version;
+        Check(acVersion == new Version(1, 3, 2, 0), "the captured Workshop Anchor Chain's assembly version is 1.3.2.0 (" + acVersion + ")");
         var anchors = new List<(string Label, string Folder)>();
         string Place(string label, string source) {
             string folder = Path.Combine(scratch, "anchor-" + label);
@@ -141,7 +145,7 @@ static class KeelModTests
             File.Copy(source, Path.Combine(folder, "AnchorChain.dll"));
             return folder;
         }
-        anchors.Add(("Workshop 1.3.0", Place("1.3.0", ac130)));
+        anchors.Add(("Workshop 1.3.2", Place("1.3.2", ac132)));
         if (ac110 != null && File.Exists(ac110)) {
             Check(Sha(ac110) == Keel110, "Keel's bundled Anchor Chain is 1.1.0 (e2728110)");
             anchors.Add(("Keel bundled 1.1.0", Place("1.1.0", ac110)));
@@ -181,19 +185,21 @@ static class KeelModTests
             using var fork = Read(forkPath, managed, core, Path.GetDirectoryName(forkDll));
             using var shipped = ModuleDefinition.ReadModule(r16Path);
 
-            // 1. Name and version as R16.
-            Check(m.Assembly.Name.Name == mod && m.Assembly.Name.Version == shipped.Assembly.Name.Version, mod + " keeps R16's assembly name and version " + shipped.Assembly.Name.Version);
+            // 1. Name and version as the fork flavour of the same sources.
+            Check(m.Assembly.Name.Name == mod && m.Assembly.Name.Version == fork.Assembly.Name.Version,
+                mod + " keeps the fork flavour's assembly name and version " + fork.Assembly.Name.Version);
 
-            // 2. References: R16's, plus MNO.Compat, with Anchor Chain 1.3.0 for the fork's 1.1.0.
+            // 2. References: the fork flavour's, plus MNO.Compat, with the Workshop
+            // Anchor Chain for the fork's 1.1.0.
             var refNames = m.AssemblyReferences.Select(r => r.Name).ToList();
-            var shippedNames = shipped.AssemblyReferences.Select(r => r.Name).ToList();
-            Check(new HashSet<string>(refNames).SetEquals(shippedNames.Append("MNO.Compat")), mod + " references R16's assemblies plus MNO.Compat: " + String.Join(", ", refNames));
+            var forkNames = fork.AssemblyReferences.Select(r => r.Name).ToList();
+            Check(new HashSet<string>(refNames).SetEquals(forkNames.Append("MNO.Compat")), mod + " references the fork flavour's assemblies plus MNO.Compat: " + String.Join(", ", refNames));
             Check(refNames.All(n => gameNames.Contains(n) || n == "AnchorChain" || n == "MNO.Compat"), mod + " references only the game, BepInEx core, AnchorChain and MNO.Compat");
             Check(!refNames.Contains("AnchorChain.Preloader") && !refNames.Contains("MNO.Preparer") && !refNames.Contains("SeaPowerKeel"),
                 mod + " references neither AnchorChain.Preloader, MNO.Preparer nor Keel");
             var acRef = m.AssemblyReferences.Where(r => r.Name == "AnchorChain").ToList();
-            Check(acRef.Count == 1 && acRef[0].Version == new Version(1, 3, 0, 0) && acRef[0].PublicKeyToken.Length == 0,
-                mod + " references AnchorChain 1.3.0.0 once, without a public key: " + String.Join(", ", acRef.Select(r => r.FullName)));
+            Check(acRef.Count == 1 && acRef[0].Version == acVersion && acRef[0].PublicKeyToken.Length == 0,
+                mod + " references AnchorChain " + acVersion + " (the captured Workshop one) once, without a public key: " + String.Join(", ", acRef.Select(r => r.FullName)));
 
             // 3. No fork-only type, by reference, by member, or by name in a string.
             var typeRefs = m.GetTypeReferences().ToList();
@@ -238,7 +244,7 @@ static class KeelModTests
                 mod + " (R16) calls [AnchorChain]BetaAssemblyPolicy, which the test detects");
             using (var control = Read(r16Path, managed, core, mno, anchors[0].Folder))
                 Check(control.GetMemberReferences().Any(r => { try { return r.Resolve() == null; } catch (Exception) { return true; } }),
-                    mod + " (R16) does not resolve against Workshop Anchor Chain 1.3.0, so the resolve check can fail");
+                    mod + " (R16) does not resolve against " + anchors[0].Label + ", so the resolve check can fail");
 
             // 6. The shim: internal, one method, and it hands the call to MNO.Compat.
             var shim = m.Types.SingleOrDefault(t => t.FullName == "AnchorChain.BetaAssemblyPolicy");
@@ -250,17 +256,19 @@ static class KeelModTests
                 mod + " shim calls [MNO.Compat]MNO.Compat.Paths::OriginalLocation and nothing else");
             int shimCalls = m.GetTypes().Where(t => t != shim).SelectMany(t => t.Methods).Where(x => x.HasBody).SelectMany(x => x.Body.Instructions)
                 .Count(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && r.Name == "OriginalLocation");
-            int r16Calls = shipped.GetTypes().SelectMany(t => t.Methods).Where(x => x.HasBody).SelectMany(x => x.Body.Instructions)
-                .Count(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && r.Name == "OriginalLocation");
-            Check(shimCalls == r16Calls && shimCalls > 0, mod + " calls the shim at every site where R16 called the fork (" + shimCalls + " / " + r16Calls + ")");
+            int forkCalls = fork.GetTypes().SelectMany(t => t.Methods).Where(x => x.HasBody).SelectMany(x => x.Body.Instructions)
+                .Count(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && r.Name == "OriginalLocation" && Scope(r) == "AnchorChain");
+            Check(shimCalls == forkCalls && shimCalls > 0, mod + " calls the shim at every site where the fork flavour calls the fork (" + shimCalls + " / " + forkCalls + ")");
 
             // 7. The same code as the fork flavour, method by method, built from the
             // unchanged sources by the same compiler; only the shim is new.
             var keelTypes = m.GetTypes().Where(t => t != shim).ToDictionary(t => t.FullName);
             var forkTypes = fork.GetTypes().ToDictionary(t => t.FullName);
             Check(new HashSet<string>(keelTypes.Keys).SetEquals(forkTypes.Keys), mod + " defines the fork flavour's types plus the shim (" + keelTypes.Count + " / " + forkTypes.Count + ")");
+            // R16 (25 Nov 2026) is the control image only: the sources have since
+            // moved on two game builds, so its type list is reported, not required.
             var r16Types = new HashSet<string>(shipped.GetTypes().Select(t => t.FullName));
-            Check(r16Types.SetEquals(forkTypes.Keys), mod + " fork flavour from this compiler has R16's types (" + forkTypes.Count + " / " + r16Types.Count + ")");
+            Console.WriteLine(mod + ": fork flavour " + forkTypes.Count + " types, R16 " + r16Types.Count + " (" + forkTypes.Keys.Count(t => !r16Types.Contains(t)) + " new, " + r16Types.Count(t => !forkTypes.ContainsKey(t)) + " gone)");
             int compared = 0; var differ = new List<string>();
             foreach (var pair in forkTypes) {
                 if (!keelTypes.TryGetValue(pair.Key, out var mine)) continue;
@@ -296,13 +304,13 @@ static class KeelModTests
             var ac = AcEntries(m);
             Check(ac.Count == 1 && Exported(ac[0]), mod + " has one public Anchor Chain entry (Keel starts it)");
             Check(BepEntries(m).Count == 0 && !m.GetTypes().Any(t => Attr(t, "BepInEx.BepInPlugin") != null), mod + " has no BepInEx entry");
-            var r16Entry = AcEntries(shipped).Single();
+            var forkEntry = AcEntries(fork).Single();
             if (ac.Count == 1) {
-                Check(ac[0].FullName == r16Entry.FullName && Args(Attr(ac[0], "AnchorChain.ACPlugin")) == Args(Attr(r16Entry, "AnchorChain.ACPlugin")),
-                    mod + " keeps R16's [ACPlugin] (" + Args(Attr(ac[0], "AnchorChain.ACPlugin")) + ")");
+                Check(ac[0].FullName == forkEntry.FullName && Args(Attr(ac[0], "AnchorChain.ACPlugin")) == Args(Attr(forkEntry, "AnchorChain.ACPlugin")),
+                    mod + " keeps the fork flavour's [ACPlugin] (" + Args(Attr(ac[0], "AnchorChain.ACPlugin")) + ")");
                 var deps = ac[0].CustomAttributes.Where(c => c.AttributeType.FullName == "AnchorChain.ACDependency").ToList();
                 Check(deps.Count == 1 && Args(deps[0]) == CompatGuid + "|1.0.0|null", mod + " declares [ACDependency(\"" + CompatGuid + "\", \"1.0.0\", null)]: " + String.Join(" ", deps.Select(Args)));
-                Check(r16Entry.CustomAttributes.All(c => c.AttributeType.FullName != "AnchorChain.ACDependency"), mod + " (R16) declares no ACDependency, so the line is the Keel flavour's only addition");
+                Check(forkEntry.CustomAttributes.All(c => c.AttributeType.FullName != "AnchorChain.ACDependency"), mod + " (fork flavour) declares no ACDependency, so the line is the Keel flavour's only addition");
                 // Keel's Dependency.Accepts: Min <= version (Max null), with Keel's ParseVersion of "1.0.0".
                 Check(compatVersion != null && new Version(compatVersion) >= new Version(1, 0, 0), mod + " dependency is met by MNO Compat " + compatVersion);
                 Check(Attr(ac[0], "AnchorChain.ACIncompatibility") == null && Attr(ac[0], "AnchorChain.ACConfig") == null, mod + " declares no ACIncompatibility or ACConfig");
