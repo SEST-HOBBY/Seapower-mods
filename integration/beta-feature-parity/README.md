@@ -519,6 +519,44 @@ its two readers and the load path in the image; `WorldCommanderBookTests.cs`
 runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
 campaign (portrait pictures are not in the repository: manifest entries only).
 
+## Russian commanders from DCM's Soviet navy (`runtime/WorldRussianNavy.cs`)
+
+Owner, 29 Nov 2026: on by default. Dynamic Campaign Mod's commander book
+(`commanders/navies.json`, 29 navies in 1.0.4 and 1.0.5) has a navy for
+"Soviet" and none for "Russia". `CommanderBook.NavyOfNation("Russia")` is
+therefore null, and DCM gives a Russian Career officer the first navy of
+their side's nations: in GCO and its Northern Flank that is China's, so they
+got the PLA Navy's names, ranks and portraits.
+
+`WorldRussianNavy` puts one Harmony prefix on `CommanderBook.NavyOfNation`:
+when the nation asked for is "Russia", no navy in that book lists Russia and
+one lists Soviet, it asks for "Soviet". Nothing else changes. No file or book
+is edited; a book that gains a Russian navy is used as it is; a Career
+officer whose save holds a navy keeps it (`PlayerCommander.NavyOf` reads the
+saved navy before the nation); Iran and India still take their side's first
+navy, as DCM decides. The nine methods that call `NavyOfNation` (Career setup,
+start screen, player, allied and enemy commanders, awards, the newspaper) get
+the Soviet navy for Russia. Methods that read a navy's nations themselves
+are left as DCM wrote them, so the Admiralty's org chart and the intel
+dossier show the Soviet navy's first nation for these officers, as they
+already do for GCO's Russian fleets (whose `navy` is `soviet`).
+
+It binds as DCM's assembly loads, or at once when DCM is already loaded, with
+`GameMain.Update` every 2 s as the fallback, and only on a reviewed DCM image
+(`data/dcm-images.json`: 1.0.4 b816459d, 1.0.5 c6b7b7b1) whose `NavyOfNation`,
+`CommanderBook.navies` and `NavyDefinition.nations` are as captured.
+`WorldRussianNavy=0` under `[Runtime]` leaves DCM's choice in place. One line
+per launch, each starting "Russian navy: ": "switched off
+(WorldRussianNavy=0)"; "Dynamic Campaign Mod is not loaded; nothing hooked";
+"CommanderBook.NavyOfNation hooked on Dynamic Campaign Mod <version>"; "not
+hooked: ..." with the reason; then one line the first time a Russian lookup
+is answered with the Soviet navy. `BetaApiTests.WorldRussianNavy.cs` pins the
+method, its test, its nine callers and the readers of a navy's nations;
+`WorldRussianNavyTests.cs` runs DCM's own `NavyOfNation`, `Load` and
+`PlayerCommander.NavyOf` on the shipped GCO and Northern Flank campaigns
+(43 checks on both 1.0.4 and 1.0.5). It hooks Bungalow's DCM: permission
+draft 42 asks for it, and it comes out if the author says no.
+
 ## GCO: Northern Flank 2028 (`integration/world-sandbox/build_northern_flank.py`)
 
 A second Dynamic Campaign Mod campaign in the pack, cut from GCO's generated
@@ -538,7 +576,8 @@ so a purchase is never delivered to an air base. Its id is not GCO's, so the
 GCO-only runtime features (battle photo cards, side choice, opening briefing)
 leave it alone and its battles have DCM's text briefings.
 `tools/tests/test_northern_flank.py` holds it to the builder byte for byte,
-to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid.
+to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid;
+`WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
 
 ## Photo card and chart for GCO's generated battles (`runtime/WorldBattleBriefing.cs`)
 
