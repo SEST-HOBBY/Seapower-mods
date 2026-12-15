@@ -1,5 +1,51 @@
 # R16 — Sea Power 0.9.3 Build 261123 public beta (ea653e49)
 
+## 15-16 December 2026: Build 261204b, Keel 0.9.0 and Pop-Out Windows 2.1.0
+
+Sea Power's 4 December beta (0.9.3-261204b, Seapower-Scripts `d407c91e`) and
+the authors' updates since 2 December are taken in from the 15 December
+capture. What MNO has reviewed is now data, not code: `data/game-builds.json`
+(game builds), `data/dcm-images.json` (Dynamic Campaign Mod images) and
+`data/author-images.json` (the other authors' DLLs SEST binds).
+`tools/sync_game_builds.py` writes them into `GameBuilds.cs`, `DcmImages.cs`
+and `AuthorImages.cs`; adding a reviewed image is one entry there plus the
+tests. A game build not in the list no longer switches MNO off: every
+feature starts behind its own checks and logs what it could not do
+(`RequireReviewedBuild=1` in `plugins/sest_runtime.ini` restores the old stop).
+
+- Keel 0.9.0 loads the SEST plugins through the MNO Loader compat pack
+  (`integration/mno-loader`), one claim per adapted image; the player trusts
+  the pack in game.
+- Dynamic Campaign Mod 1.0.5 sets `CommanderBook.Fallback` itself, so
+  `WorldCommanderBook` stands down when DCM has done it.
+- Coordinated Strike F8 pop-out: Pop-Out Windows 2.1.0 copies a floating
+  window to the desktop only when Noesis says it needs rendering, and the
+  author's panel is drawn into a RenderTexture outside Noesis, so SEST calls
+  `TextureSource.Invalidate()` after input and twice a second. Typing and keys
+  reach the floating panel. Checked on the owner's PC.
+- Contacts pop-out: Pop out and Return to game now move the window in two
+  steps, a frame apart and outside Noesis input. Moving it inside the click
+  crashed the game in Noesis `View.Update` with Pop-Out 2.1.0 on 261204b,
+  because 2.1.0 gives a floating window its clicks from the window procedure.
+  `ContactsPopOut=0` keeps Contacts on the main screen. Checked on the
+  owner's PC (popped out and returned twice; Group Manager popped out and
+  returned through Pop-Out's own menu).
+- Contacts window order: with a game window opened after Contacts, Contact
+  Log 1.0.1's `UpdateStacking` put its window back at the end of the game's
+  window panel and the game put its own window back after it, four times a
+  second (fps 65 to 50, the close button re-wired each time). A transpiler on
+  `UpdateStacking` pauses only that move while it keeps being undone (more
+  than two requests, each within a second of the last); Z-order stacking and
+  click-to-front are unchanged. On the PC the swap stopped and fps went back
+  to 65. HookTests checks the transpiler against the real Contact Log 1.0.1.
+- Global Command Operations: Sea Power reads a city's `Ports=` and
+  `Airports=` as comma-separated lists, so a base named with a comma had its
+  port in no city ("No city contains the port Port Ream Naval Base (Cambodia,
+  PLA support)"). Ream and three bases of the legacy world campaign are
+  renamed with " - ", the builder writes " - " for a comma and
+  `check_dynamic_campaign.py` refuses one
+  (`tools/tests/test_world_base_names.py`).
+
 ## 30 November 2026 development candidate
 
 The reviewed external Anchor Chain reference is now 1.3.2, SHA-256
@@ -1724,8 +1770,8 @@ service, and theatre progress requires a recorded engagement position.
 
 The current Coordinated Strike Tool keeps its own IMGUI controls and launch
 logic. SEST adds shared colours and planned/remaining weapon-cost estimates,
-and, with Pop-Out Windows 2.0.1, a "Pop out"/"Return" button in the F8
-panel's title strip. Pop-Out 2.0.1 floats only Noesis windows (each in a
+and, with Pop-Out Windows (2.0.1, and 2.1.0 since 15 December), a "Pop out"/"Return" button in the F8
+panel's title strip. Pop-Out 2.x floats only Noesis windows (each in a
 desktop window of its own) and has neither an IMGUI path nor the 1.4.1
 monitor surface, so SEST gives the panel a Noesis carrier window
 (StrikePanelViewModel) that Pop-Out floats through its own Move, and shows
@@ -1739,8 +1785,8 @@ hide or mission end removes the carrier and keeps the choice; Return (ours
 or Pop-Out's menu) and closing the carrier dock it and forget the choice.
 Any error docks the panel and withdraws the button for the session. On by
 default; StrikePopOut=0 under [Runtime] removes it and StrikePopOutFlip=1
-turns the picture over. Static and IL checks pass; drawing and input still
-need the owner's PC check.
+turns the picture over. Checked on the owner's PC on 15 December 2026 with
+Pop-Out Windows 2.1.0 on Build 261204b (see the dated section at the top).
 
 Topography 1.5.1 retains the author's removed-option fallbacks; only its
 remaining shallow-water threshold is changed. The older 1.5.0 recipe remains
