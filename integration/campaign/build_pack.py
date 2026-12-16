@@ -8096,37 +8096,34 @@ def flagship(uid):
             and bool(re.search(r"^\[FlightDeck\]", read(f), re.M)))
 
 
-# Navy emblems the base game does not ship, drawn from the gallery's flag set
-# (integration/gallery/source/visuals/flags, credited in its
-# VISUAL_CREDITS.txt). A commander_settings.ini path under
-# ui/campaign/navy_emblems/sest_* must have an entry here.
+# Navy emblems the base game does not ship. A commander_settings.ini path
+# under ui/campaign/navy_emblems/sest_* must have an entry here: the master it
+# is scaled from, relative to the repository. Most are the navy's own badge,
+# emblem, seal, arms, jack or ensign from Wikimedia Commons, kept as masters in
+# integration/campaign/assets/navy_emblems (SOURCES.txt there records each
+# file, its creator, licence and how the master was made; 16 Dec 2026, after
+# the owner asked for real naval symbols in the picker). The Royal New Zealand
+# Navy and the PLA Navy keep their naval ensigns from the gallery's flag set
+# (integration/gallery/source/visuals/flags, credited in VISUAL_CREDITS.txt).
+# The UK commander uses the game's own rn_emblem.png (stock since 0.9.0).
 # Each campaign's art/ribbons/SOURCES.txt credits every one its commander
 # file names (service_awards.emblem_credits).
-SEST_EMBLEMS = {"sest_plan_emblem.png": "china_naval.png",
-                "sest_pn_emblem.png": "philippines.png",
-                # The White Ensign, for a Royal Navy commander in the two
-                # Australian-led campaigns (service_awards.NATION_SETTINGS).
-                "sest_rn_emblem.png": "uk_naval.png",
-                # The other allied commanders (10 Nov 2026): a naval ensign
-                # where the set has one, else the national flag. Which is
-                # the navy's real ensign, and which is not, is said in each
-                # campaign's art/ribbons/SOURCES.txt (NATION_SETTINGS
-                # 'about').
-                "sest_rnzn_emblem.png": "new_zealand_naval.png",
-                "sest_mn_emblem.png": "france.png",
-                "sest_rcn_emblem.png": "canada.png",
-                "sest_rokn_emblem.png": "south_korea.png",
-                "sest_armada_emblem.png": "spain.png",
-                "sest_mm_emblem.png": "italy_naval.png",
-                "sest_dm_emblem.png": "germany.png",
-                "sest_km_emblem.png": "netherlands.png",
-                "sest_rnon_emblem.png": "norway.png",
-                "sest_rdn_emblem.png": "denmark.png",
-                "sest_rtn_emblem.png": "thailand.png",
-                # Makran Line's Pakistan Navy commander (11 Nov 2026): the
-                # national flag of Pakistan. The Navy's own ensign is not in
-                # the gallery's flag set.
-                "sest_pakn_emblem.png": "pakistan.png"}
+EMBLEM_MASTERS = "integration/campaign/assets/navy_emblems/"
+GALLERY_FLAGS = "integration/gallery/source/visuals/flags/png/"
+SEST_EMBLEMS = {"sest_plan_emblem.png": GALLERY_FLAGS + "china_naval.png",
+                "sest_rnzn_emblem.png": GALLERY_FLAGS + "new_zealand_naval.png",
+                "sest_pn_emblem.png": EMBLEM_MASTERS + "pn_seal.png",
+                "sest_mn_emblem.png": EMBLEM_MASTERS + "mn_ensign.png",
+                "sest_rcn_emblem.png": EMBLEM_MASTERS + "rcn_badge.png",
+                "sest_rokn_emblem.png": EMBLEM_MASTERS + "rokn_flag.png",
+                "sest_armada_emblem.png": EMBLEM_MASTERS + "armada_emblem.png",
+                "sest_mm_emblem.png": EMBLEM_MASTERS + "mm_arms.png",
+                "sest_dm_emblem.png": EMBLEM_MASTERS + "dm_ensign.png",
+                "sest_km_emblem.png": EMBLEM_MASTERS + "km_emblem.png",
+                "sest_rnon_emblem.png": EMBLEM_MASTERS + "rnon_arms.png",
+                "sest_rdn_emblem.png": EMBLEM_MASTERS + "rdn_emblem.png",
+                "sest_rtn_emblem.png": EMBLEM_MASTERS + "rtn_emblem.png",
+                "sest_pakn_emblem.png": EMBLEM_MASTERS + "pakn_jack.png"}
 
 
 def write_emblems(commander):
@@ -8135,12 +8132,13 @@ def write_emblems(commander):
         name = path.rsplit("/", 1)[1]
         if name not in SEST_EMBLEMS:
             raise SystemExit(f"commander settings name {path}, which SEST_EMBLEMS cannot draw")
-        src = ROOT / "integration" / "gallery" / "source" / "visuals" / "flags" / "png" / SEST_EMBLEMS[name]
-        with Image.open(src) as im:
+        with Image.open(ROOT / SEST_EMBLEMS[name]) as im:
             im = im.convert("RGBA")
             im.thumbnail((256, 256), Image.LANCZOS)
             canvas = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
-            canvas.paste(im, ((256 - im.width) // 2, (256 - im.height) // 2), im)
+            # Composited, not pasted through its own alpha, which squared
+            # the alpha of soft edges and darkened their colour.
+            canvas.alpha_composite(im, ((256 - im.width) // 2, (256 - im.height) // 2))
         out = OUT / path
         out.parent.mkdir(parents=True, exist_ok=True)
         canvas.save(out, "PNG", optimize=True)

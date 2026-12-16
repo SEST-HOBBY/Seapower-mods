@@ -229,13 +229,16 @@ THAILAND_RANKS = _ladder(
 # default names, pools, navies, emblems and rank ladders; Australia's row
 # serves Sulu Line, whose own text defines only the Philippines). The others
 # use a stock [Names_X] pool where the game ships one, or a SEST pool
-# (NAME_POOLS below), and an emblem build_pack.write_emblems draws from the
-# SEST gallery's public-domain flag set (build_pack.SEST_EMBLEMS): `commons`
-# names the file it came from and `about` says what it shows, for SOURCES.txt.
-# A naval ensign where the set has one; otherwise the national flag, which is
-# the ensign itself for France, Canada, South Korea, the Netherlands and Spain
-# (flown with the arms), and is said not to be for Germany, Norway, Denmark
-# and Thailand. Default names are the research's: built from the nation's
+# (NAME_POOLS below). The UK uses the game's own rn_emblem.png (stock since
+# 0.9.0); the others an emblem build_pack.write_emblems scales from a
+# Wikimedia Commons master (build_pack.SEST_EMBLEMS): `commons` names the file
+# it came from and `about` says what it shows, for SOURCES.txt, which takes
+# the creator and licence from the master's own record (commons_record). The
+# navy's own badge, emblem or arms where Commons has a freely licensed one;
+# otherwise its naval ensign or jack (16 Dec 2026: France, whose Marine
+# nationale logos are not free; Germany; New Zealand, whose RNZN marks on
+# Commons are wordmarks; South Korea, whose emblem is dark lettering the
+# picker cannot show). Default names are the research's: built from the nation's
 # pool and searched against serving officers, or the game's own (Germany's
 # Moritz Ehlers is the stock file's unused default).
 _EMBLEMS = 'ui/campaign/navy_emblems/'
@@ -243,8 +246,7 @@ NATION_SETTINGS = {
     'US': dict(name='Alex Morgan', pool='Names_USA', navy='United States Navy',
                emblem=_EMBLEMS + 'usn_emblem.png', ranks=None),
     'UK': dict(name='Julian Northcott', pool='Names_UK', navy='Royal Navy',
-               emblem=_EMBLEMS + 'sest_rn_emblem.png', ranks=UK_RANKS,
-               commons='File:Naval ensign of the United Kingdom.svg', about='the White Ensign'),
+               emblem=_EMBLEMS + 'rn_emblem.png', ranks=UK_RANKS),
     'Japan': dict(name='Hiroshi Watanabe', pool='Names_Japan', navy='Japan Maritime Self-Defense Force',
                   emblem=_EMBLEMS + 'jmsdf_emblem.png', ranks=None),
     'Australia': dict(name='Grant Morrison', pool='Names_Australia', navy='Royal Australian Navy',
@@ -254,67 +256,83 @@ NATION_SETTINGS = {
                        commons='File:Naval Ensign of New Zealand.svg', about='the New Zealand naval ensign'),
     'France': dict(name='Arnaud Vasseur', pool='Names_France', navy='Marine nationale',
                    emblem=_EMBLEMS + 'sest_mn_emblem.png', ranks=FRANCE_RANKS,
-                   commons='File:Flag of France.svg',
-                   about='the French national flag, which the Marine nationale flies as its ensign'),
+                   commons='File:Ensign of France.svg',
+                   about='the French naval ensign, the tricolour in its naval proportions (the '
+                         'Marine nationale\'s own logos are not freely licensed)'),
     'Canada': dict(name='Denis Arsenault', pool='Names_Canada', navy='Royal Canadian Navy',
                    emblem=_EMBLEMS + 'sest_rcn_emblem.png', ranks=CANADA_RANKS,
-                   commons='File:Flag of Canada.svg',
-                   about='the Canadian national flag, which the Royal Canadian Navy flies as its ensign'),
+                   commons='File:Badge of the Royal Canadian Navy.svg',
+                   about='the badge of the Royal Canadian Navy'),
     # Given name first, as the pool generates it and as stock writes
     # 'Hiroshi Watanabe' (10 Nov 2026; it was 'Han Seongjin').
     'South_Korea': dict(name='Seongjin Han', pool='Names_South_Korea', navy='Republic of Korea Navy',
                         emblem=_EMBLEMS + 'sest_rokn_emblem.png', ranks=SOUTH_KOREA_RANKS,
-                        commons='File:Flag of South Korea.svg',
-                        about='the South Korean national flag, which the Republic of Korea Navy flies '
-                              'as its ensign'),
+                        commons='File:Flag of the Republic of Korea Navy.svg',
+                        about='the flag of the Republic of Korea Navy, its anchors and taegeuk in a '
+                              'white canton (the Navy\'s emblem is dark lettering the picker cannot '
+                              'show)'),
     'Spain': dict(name='Gonzalo Iglesias Prieto', pool='Names_Spain', navy='Armada Española',
                   emblem=_EMBLEMS + 'sest_armada_emblem.png', ranks=SPAIN_RANKS,
-                  commons='File:Flag of Spain.svg',
-                  about='the Spanish national flag with the arms, which the Armada flies as its ensign'),
+                  commons='File:Emblem of the Spanish Navy 2.svg',
+                  about='the emblem of the Armada (Orden Ministerial 12/1999)'),
     'Italy': dict(name='Corrado Mariani', pool='Names_Italy', navy='Marina Militare',
                   emblem=_EMBLEMS + 'sest_mm_emblem.png', ranks=ITALY_RANKS,
-                  commons='File:Naval ensign of Italy.svg', about='the Italian naval ensign'),
+                  commons='File:CoA Marina Militare Italiana.svg',
+                  about='the arms of the Marina Militare, from the Italian naval ensign'),
     'Germany': dict(name='Moritz Ehlers', pool='Names_Germany', navy='Deutsche Marine',
                     emblem=_EMBLEMS + 'sest_dm_emblem.png', ranks=GERMANY_RANKS,
-                    commons='File:Flag of Germany.svg',
-                    about='the German national flag. The Deutsche Marine\'s ensign is the federal '
-                          'service flag, with the federal arms, swallow-tailed; the gallery set has no '
-                          'file for it'),
+                    commons='File:Naval Ensign of Germany.svg',
+                    about='the German naval ensign, the swallow-tailed federal service flag with '
+                          'the federal arms'),
     'Netherlands': dict(name='Joost Brouwer', pool='Names_Netherlands', navy='Koninklijke Marine',
                         emblem=_EMBLEMS + 'sest_km_emblem.png', ranks=NETHERLANDS_RANKS,
-                        commons='File:Flag of the Netherlands.svg',
-                        about='the Dutch national flag, which the Koninklijke Marine flies as its ensign'),
+                        commons='File:Embleem Koninklijke Marine.svg',
+                        about='the emblem of the Koninklijke Marine, a crowned anchor'),
     'Norway': dict(name='Eivind Brekke', pool='Names_Norway', navy='Sjøforsvaret',
                    emblem=_EMBLEMS + 'sest_rnon_emblem.png', ranks=NORWAY_RANKS,
-                   commons='File:Flag of Norway.svg',
-                   about='the Norwegian national flag. The naval ensign is its swallow-tailed form '
-                         'with a tongue; the gallery set has no file for it'),
+                   commons='File:Coat of arms of the Royal Norwegian Navy.svg',
+                   about='the arms of the Royal Norwegian Navy'),
     'Denmark': dict(name='Mads Holm Kristensen', pool='Names_Denmark', navy='Søværnet',
                     emblem=_EMBLEMS + 'sest_rdn_emblem.png', ranks=DENMARK_RANKS,
-                    commons='File:Flag of Denmark.svg',
-                    about='the Danish national flag. The naval ensign, the Orlogsflag, is its '
-                          'swallow-tailed form in a deeper red; the gallery set has no file for it'),
+                    commons='File:Emblem of the Royal Danish Navy.svg',
+                    about='the emblem of the Royal Danish Navy, a crowned anchor'),
     'Thailand': dict(name='Suphachai Kaeokham', pool='Names_Thailand', navy='Royal Thai Navy',
                      emblem=_EMBLEMS + 'sest_rtn_emblem.png', ranks=THAILAND_RANKS,
-                     commons='File:Flag of Thailand.svg',
-                     about='the Thai national flag. The Royal Thai Navy\'s ensign adds a white '
-                           'elephant on a red disc at its centre; the gallery set has no file for it'),
+                     commons='File:Emblem of the Royal Thai Navy.svg',
+                     about='the emblem of the Royal Thai Navy'),
 }
 
 # Emblems a campaign's own COMMANDER text names rather than a row above
 # (Sulu Line's Philippine Navy, Red Line's PLA Navy, Makran Line's Pakistan
-# Navy), credited the same way
-# in SOURCES.txt: build_pack.SEST_EMBLEMS draws them from the gallery set.
+# Navy), credited the same way in SOURCES.txt.
 CAMPAIGN_EMBLEMS = {
-    'sest_pn_emblem.png': dict(commons='File:Flag of the Philippines.svg',
-                               about='the Philippine national flag, which the Philippine Navy flies as '
-                                     'its ensign'),
+    'sest_pn_emblem.png': dict(commons='File:Seal of the Philippine Navy.svg',
+                               about='the seal of the Philippine Navy'),
     'sest_plan_emblem.png': dict(commons='File:Naval Ensign of China.svg',
                                  about='the Chinese naval ensign'),
-    'sest_pakn_emblem.png': dict(commons='File:Flag of Pakistan.svg',
-                                 about="the national flag of Pakistan. The Pakistan Navy's own "
-                                       "ensign is not in the gallery set"),
+    'sest_pakn_emblem.png': dict(commons='File:Naval Jack of Pakistan.svg',
+                                 about='the Pakistan Navy jack, the Navy\'s crest in white on navy blue '
+                                       '(the crest alone is dark blue, which the picker cannot show)'),
 }
+
+# Where each emblem master's own record is: the masters' SOURCES.txt, then
+# the gallery's VISUAL_CREDITS.txt for the naval ensigns from its flag set.
+# A record is a blank-line separated block: the file, its Commons title, then
+# 'Key: value' lines (Creator, Source, Licence, Restrictions, ...).
+EMBLEM_RECORDS = (HERE / 'assets/navy_emblems/SOURCES.txt',
+                  ROOT / 'integration/gallery/source/VISUAL_CREDITS.txt')
+
+
+def commons_record(title):
+    """The 'Key: value' fields of the record whose Commons title is `title`,
+    from EMBLEM_RECORDS. A title no record has stops the build."""
+    for path in EMBLEM_RECORDS:
+        for block in path.read_text(encoding='utf-8').split('\n\n'):
+            lines = block.strip().split('\n')
+            if len(lines) > 2 and lines[1] == title:
+                return {key: value.strip() for key, value in
+                        (line.split(': ', 1) for line in lines[2:] if ': ' in line)}
+    raise ValueError(f'no emblem record has {title}: add it to {EMBLEM_RECORDS[0].name}')
 
 
 def emblem_credits(slug, commander=''):
@@ -1275,13 +1293,23 @@ def sources_text(slug, commander=''):
                   '12 January 2025.']
     emblems = emblem_credits(slug, commander)
     if emblems:
-        lines += ['', f'Commander emblem{"s" if len(emblems) != 1 else ""} in {_EMBLEMS}, scaled by '
-                  'build_pack.py from the SEST', 'gallery flag set (Wikimedia Commons, public domain; '
-                  'credited in Gallery/VISUAL_CREDITS.txt):']
+        lines += ['', f'Commander emblem{"s" if len(emblems) != 1 else ""} in {_EMBLEMS}, each scaled to '
+                  '256 px by build_pack.py', "from the Wikimedia Commons file named, under that file's "
+                  'own licence. No AI imagery;', 'nothing redrawn or recoloured. Insignia are shown as '
+                  "the navy's mark in the commander", 'picker only, with no suggestion of endorsement.']
         for name, navy, about, commons in emblems:
+            record = commons_record(commons)
             lines += textwrap.wrap(f'{name} - {navy}: {about}.',
                                    width=88, initial_indent='  ', subsequent_indent='    ')
             lines.append(f'    Source: {commons}')
+            for key in ('Creator', 'Licence', 'Restrictions'):
+                value = ' '.join(record.get(key, '').split())
+                if key == 'Licence' and value.startswith('CC BY-SA'):
+                    value += ' (this scaled copy is shared under the same licence)'
+                if value:
+                    lines += textwrap.wrap(f'{key}: {value}', width=88, initial_indent='    ',
+                                           subsequent_indent='      ', break_long_words=False,
+                                           break_on_hyphens=False)
     real = [(rid, row) for rid, row in rows.items() if row['reference'] != 'Fictional' and row.get('source')]
     if real:
         lines += ['', 'Award facts (criteria, ribbon design, precedence):']
