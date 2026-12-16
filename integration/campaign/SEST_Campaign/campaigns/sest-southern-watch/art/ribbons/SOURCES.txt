@@ -66,40 +66,73 @@ Installed Sea Power pictures referenced by path, not copied into this pack:
   campaigns/pacific-strike-task-force/art/ribbons/navy_achievement_medal_ribbon.png - Navy and Marine Corps Achievement Medal (no longer granted)
   campaigns/pacific-strike-task-force/art/ribbons/navy_unit_commendation_ribbon.png - Navy Unit Commendation (no longer granted)
 
-Commander emblems in ui/campaign/navy_emblems/, scaled by build_pack.py from the SEST
-gallery flag set (Wikimedia Commons, public domain; credited in Gallery/VISUAL_CREDITS.txt):
-  sest_rn_emblem.png - Royal Navy: the White Ensign.
-    Source: File:Naval ensign of the United Kingdom.svg
+Commander emblems in ui/campaign/navy_emblems/, each scaled to 256 px by build_pack.py
+from the Wikimedia Commons file named, under that file's own licence. No AI imagery;
+nothing redrawn or recoloured. Insignia are shown as the navy's mark in the commander
+picker only, with no suggestion of endorsement.
   sest_rnzn_emblem.png - Royal New Zealand Navy: the New Zealand naval ensign.
     Source: File:Naval Ensign of New Zealand.svg
-  sest_mn_emblem.png - Marine nationale: the French national flag, which the Marine
-    nationale flies as its ensign.
-    Source: File:Flag of France.svg
-  sest_rcn_emblem.png - Royal Canadian Navy: the Canadian national flag, which the Royal
-    Canadian Navy flies as its ensign.
-    Source: File:Flag of Canada.svg
-  sest_rokn_emblem.png - Republic of Korea Navy: the South Korean national flag, which
-    the Republic of Korea Navy flies as its ensign.
-    Source: File:Flag of South Korea.svg
-  sest_armada_emblem.png - Armada Española: the Spanish national flag with the arms,
-    which the Armada flies as its ensign.
-    Source: File:Flag of Spain.svg
-  sest_mm_emblem.png - Marina Militare: the Italian naval ensign.
-    Source: File:Naval ensign of Italy.svg
-  sest_dm_emblem.png - Deutsche Marine: the German national flag. The Deutsche Marine's
-    ensign is the federal service flag, with the federal arms, swallow-tailed; the
-    gallery set has no file for it.
-    Source: File:Flag of Germany.svg
-  sest_km_emblem.png - Koninklijke Marine: the Dutch national flag, which the
-    Koninklijke Marine flies as its ensign.
-    Source: File:Flag of the Netherlands.svg
-  sest_rnon_emblem.png - Sjøforsvaret: the Norwegian national flag. The naval ensign is
-    its swallow-tailed form with a tongue; the gallery set has no file for it.
-    Source: File:Flag of Norway.svg
-  sest_rdn_emblem.png - Søværnet: the Danish national flag. The naval ensign, the
-    Orlogsflag, is its swallow-tailed form in a deeper red; the gallery set has no file
-    for it.
-    Source: File:Flag of Denmark.svg
+    Creator: Denelson83 and Others
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Naval_Ensign_of_New_Zealand.svg#Licensing
+  sest_mn_emblem.png - Marine nationale: the French naval ensign, the tricolour in its
+    naval proportions (the Marine nationale's own logos are not freely licensed).
+    Source: File:Ensign of France.svg
+    Creator: Original: unknown. Vector: David Newton (colours from the SHOM flag file)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Ensign_of_France.svg#Licensing
+    Restrictions: insignia
+  sest_rcn_emblem.png - Royal Canadian Navy: the badge of the Royal Canadian Navy.
+    Source: File:Badge of the Royal Canadian Navy.svg
+    Creator: Rcsd22 (own work, 29 January 2025; the badge with the Royal Crown adopted
+      in 2025)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Badge_of_the_Royal_Canadian_Navy.svg#Licensing
+    Restrictions: trademarked, insignia
+  sest_rokn_emblem.png - Republic of Korea Navy: the flag of the Republic of Korea Navy,
+    its anchors and taegeuk in a white canton (the Navy's emblem is dark lettering the
+    picker cannot show).
+    Source: File:Flag of the Republic of Korea Navy.svg
+    Creator: Republic of Korea Navy (1956); vectorised by Lee6597
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Korea_Navy.svg#Licensing
+    Restrictions: insignia
+  sest_armada_emblem.png - Armada Española: the emblem of the Armada (Orden Ministerial
+    12/1999).
+    Source: File:Emblem of the Spanish Navy 2.svg
+    Creator: Echando una mano (14 July 2024), after Orden Ministerial 12/1999 (Emblema
+      de la Armada)
+    Licence: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  sest_mm_emblem.png - Marina Militare: the arms of the Marina Militare, from the
+    Italian naval ensign.
+    Source: File:CoA Marina Militare Italiana.svg
+    Creator: F l a n k e r (from File:Naval Ensign of Italy.svg, 28 June 2007)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:CoA_Marina_Militare_Italiana.svg#Licensing
+    Restrictions: insignia
+  sest_dm_emblem.png - Deutsche Marine: the German naval ensign, the swallow-tailed
+    federal service flag with the federal arms.
+    Source: File:Naval Ensign of Germany.svg
+    Creator: Deutsche Bundesregierung
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Naval_Ensign_of_Germany.svg#Licensing
+  sest_km_emblem.png - Koninklijke Marine: the emblem of the Koninklijke Marine, a
+    crowned anchor.
+    Source: File:Embleem Koninklijke Marine.svg
+    Creator: Ministerie van Defensie (https://www.defensie.nl/onderwerpen/emblemen)
+    Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (this scaled
+      copy is shared under the same licence)
+  sest_rnon_emblem.png - Sjøforsvaret: the arms of the Royal Norwegian Navy.
+    Source: File:Coat of arms of the Royal Norwegian Navy.svg
+    Creator: Norwegian Armed Forces (Forsvarets visuelle profil, forsvaret.no heraldikk)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Royal_Norwegian_Navy.svg#Licensing
+    Restrictions: insignia
+  sest_rdn_emblem.png - Søværnet: the emblem of the Royal Danish Navy, a crowned anchor.
+    Source: File:Emblem of the Royal Danish Navy.svg
+    Creator: Fry1989 (14 December 2014)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Danish_Navy.svg#Licensing
 
 Award facts (criteria, ribbon design, precedence):
   Commendation for Distinguished Service: https://www.defence.gov.au/adf-members-families/honours-awards/australian-awards/commendation-distinguished-service
