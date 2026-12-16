@@ -183,6 +183,44 @@ static class HookTests
         var allowed = contacts.GetField("StackMovesAllowed", All);
         Check(allowed != null && allowed.IsLiteral && (int)allowed.GetRawConstantValue() >= 1, "Contact Log's own put-back still runs at least once before the order is held");
     }
+    // Contact Log 1.0.1 moves its Contacts button left of Standing Orders by its
+    // own width. From 0.9.3-261216 nothing is free there, so the runtime gives
+    // the button a slot of its own (ContactBarSlot) through two of its methods.
+    static void BarSlot(Assembly runtime, string workshop)
+    {
+        var log = Assembly.LoadFrom(Path.Combine(workshop, "3819427362/ContactLog.dll"));
+        var bar = log.GetType("ContactLog.NoesisBar", true);
+        var shift = bar.GetMethod("ApplyShift", All, null, new[] { typeof(object), typeof(float) }, null);
+        var add = bar.GetMethod("Add", All, null, new[] { typeof(object), typeof(object), typeof(object), typeof(double) }, null);
+        var tpl = bar.GetField("_tpl", All);
+        Check(shift != null && add != null && tpl != null && tpl.FieldType == typeof(object),
+            "Contact Log's bar keeps ApplyShift(object, float), Add(template, parent, children, width) and its _tpl template field");
+        var body = Body(add);
+        int shifted = body.FindIndex(i => (i.operand as MethodInfo)?.Name == "ApplyShift");
+        int joined = body.FindLastIndex(i => (i.operand as MethodInfo)?.Name == "Invoke");
+        Check(shifted >= 0 && joined > shifted, "Add shifts the new button before it joins the panel, so the runtime places it after Add");
+        Check(Calls(Body(bar.GetMethod("Step", All)), "ApplyShift"), "Each later step applies the shift again, where the runtime keeps the button in its slot");
+        var slot = runtime.GetType("Sest.RuntimeFixes.ContactBarSlot", true);
+        var before = slot.GetMethod("BeforeApplyShift", All);
+        Check(before != null && before.ReturnType == typeof(bool) && before.GetParameters().Select(p => p.Name).SequenceEqual(new[] { "__instance", "__0" }),
+            "BeforeApplyShift(__instance, __0) answers whether Contact Log's own shift runs");
+        var after = slot.GetMethod("AfterAdd", All);
+        Check(after != null && after.GetParameters().Select(p => p.Name).SequenceEqual(new[] { "__0", "__1" }), "AfterAdd(__0, __1) takes Add's template and parent");
+        var keeps = slot.GetMethod("KeepsShift", All);
+        Check((bool)keeps.Invoke(null, new object[] { true }) && !(bool)keeps.Invoke(null, new object[] { false }),
+            "Contact Log's shift stays where a star column left of Standing Orders leaves room (column 7 up to 261204b), and only there");
+        var bump = slot.GetMethod("Bump", All);
+        Func<int, int, int, int, string> b = (column, span, at, by) =>
+        {
+            var args = new object[] { column, span, at, by, 0, 0 };
+            bump.Invoke(null, args);
+            return args[4] + "/" + args[5];
+        };
+        Check(b(0, 1, 0, 1) == "1/1" && b(3, 1, 2, 1) == "4/1" && b(1, 1, 2, 1) == "1/1" && b(1, 3, 2, 1) == "1/4",
+            "Inserting a column moves the children at or right of it and widens a span that crosses it");
+        Check(b(3, 1, 2, -1) == "2/1" && b(1, 3, 2, -1) == "1/2" && b(1, 1, 2, -1) == "1/1" && b(0, 0, 0, 1) == "1/1",
+            "Taking the column out again undoes that; a span is never below one");
+    }
     // The standalone Contacts window and the Group Manager float because 2.0.1
     // passes ScreenCutOut.Current() (tracked windows that still have a visual
     // parent) to FloatingBoard.Update each LateUpdate.
@@ -248,6 +286,7 @@ static class HookTests
         StrikeWindow(runtime, pop);
         ScreenSwitches(runtime, pop);
         StackOrder(runtime, workshop);
+        BarSlot(runtime, workshop);
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }
