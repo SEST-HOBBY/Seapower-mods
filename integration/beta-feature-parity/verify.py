@@ -75,6 +75,7 @@ run('cost-rows-and-sest-catalog-fallback', [a.mono, out / 'CostRowsTests.exe', f
 run('world-service-and-strike-bindings', [a.mono, out / 'WorldOperationsTests.exe', flat, runtime, workshop])
 run('world-battle-preparation-and-exit', [a.mono, out / 'WorldBattleFlowTests.exe', flat, ui, workshop / '3813157776/DynamicCampaignMod.dll'])
 run('runtime-mission-awards', [a.mono, out / 'MissionAwardsTests.exe', flat, runtime, workshop])
+run('campaign-intel-situation', [a.mono, out / 'CampaignIntelTests.exe', flat, runtime])
 run('world-placed-storms', [a.mono, out / 'WorldStormsTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/sest-weather.json'])
 # DCM's own data comes from mods-source (the capture holds the image only);
