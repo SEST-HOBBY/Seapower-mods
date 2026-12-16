@@ -8276,7 +8276,14 @@ def enemy_roster_ini(missions, placements, intel=None):
                     elif variant and placed_times[(uid, variant)] == 1:
                         section = "SurfacePersistent"
                     else:
-                        section, variant = "SurfaceReusable", None
+                        # The variants the missions place, not "Default": the
+                        # Situation window lists a roster candidate only when
+                        # its variant is not Default (DynamicUnitGeneration.
+                        # ReadTheaterSituation), so a Default row is never
+                        # shown - Southern Watch's Peykaaps were missing from
+                        # the list in the 16 Dec 2026 PC smoke test. A file
+                        # with no variants is still Default, and still unlisted.
+                        section = "SurfaceReusable"
                     picks[(label, section)][uid].add(variant or "Default")
                 elif utype == "Submarine":
                     picks[(label, "SubmarinesPersistent")][uid].add(
