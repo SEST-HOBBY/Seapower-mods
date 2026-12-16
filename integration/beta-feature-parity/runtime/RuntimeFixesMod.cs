@@ -155,6 +155,31 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldSideChoice.Start(assembly);
 			}
+			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
+			// Career start chart of Global Command Operations as Dynamic
+			// Campaign Mod draws it, base names printed over each other where
+			// bases lie close (WorldStartChart.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldStartChart", "1") == "1")
+			{
+				WorldStartChart.Start(assembly);
+			}
+			// Beta only, default on: WorldRestation=0 in [Runtime] leaves out
+			// "Fly Out", the restationing of a Global Command Operations Career
+			// to another start zone after the campaign has begun
+			// (WorldRestation.cs). WorldRestationDays (default 3, 0 = no wait)
+			// is the campaign time between two moves; WorldRestationOrders=0
+			// (default 1) leaves out the zone's opening order. Binds DCM on its
+			// own; on any fault DCM's own Career posts stay, with one log line.
+			if (Policy.TextOption(lines, "WorldRestation", "1") == "1")
+			{
+				string days = Policy.TextOption(lines, "WorldRestationDays", "3");
+				if (!double.TryParse(days, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double waitDays) || waitDays < 0 || waitDays > 365)
+				{
+					Api.Log("GCO restationing: [Runtime] WorldRestationDays=" + days + " is not a number of days from 0 to 365; 3 used");
+					waitDays = 3;
+				}
+				WorldRestation.Start(assembly, waitDays, Policy.TextOption(lines, "WorldRestationOrders", "1") == "1");
+			}
 			// Beta only, default on: WorldCommanderBook=0 in [Runtime] leaves
 			// Dynamic Campaign Mod's CommanderBook.Fallback empty, so a campaign
 			// from another mod (Global Command Operations) keeps DCM's built-in
