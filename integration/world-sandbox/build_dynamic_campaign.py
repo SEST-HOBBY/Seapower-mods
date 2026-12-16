@@ -1522,6 +1522,15 @@ def main():
     if briefings.returncode:
         sys.exit(briefings.stdout + briefings.stderr + "\nBattle briefing build failed")
     print(briefings.stdout.rstrip())
+    # GCO's look for Dynamic Campaign Mod's commanders (gco_commanders/): DCM
+    # portraits left out, SEST's own added, traits and navies reworded, each
+    # checked against DCM's book as taken in; the SEST runtime applies it.
+    commanders = subprocess.run([sys.executable, str(Path(__file__).resolve().parent /
+                                                        "build_gco_commanders.py")],
+                                capture_output=True, text=True)
+    if commanders.returncode:
+        sys.exit(commanders.stdout + commanders.stderr + "\nGCO commanders build failed")
+    print(commanders.stdout.rstrip())
     # The read-me's four counts are those of the one world the player starts,
     # the combined campaign build_regions.py has just written. Typed in, the
     # buy entries said 1,586 through two rebuilds that moved them (1,593 on the

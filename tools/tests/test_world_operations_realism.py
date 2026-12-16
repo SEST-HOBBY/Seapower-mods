@@ -32,7 +32,11 @@ class WorldOperationsRealism(unittest.TestCase):
         from global_land_mask import globe
         self.assertEqual(len(self.spec['sites']),40)
         self.assertEqual(sum(b['id'].startswith('ops_') for b in self.world['bases']),40)
-        self.assertEqual(len(self.world['forces']),293)
+        # 293 forces before the 2028 order-of-battle layer, which adds its
+        # own (fleet_detail.NEW_FORCES); the operations layer adds none.
+        import sys; sys.path.insert(0,str(HERE)); import fleet_detail
+        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES))
+        detail={s['name'] for s in fleet_detail.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]
             self.assertTrue(source['depot']);self.assertEqual(source['side'],b['side'])
@@ -40,7 +44,9 @@ class WorldOperationsRealism(unittest.TestCase):
             self.assertFalse(b.get('depot'));self.assertFalse(b.get('shipyard'));self.assertNotIn('production',b)
             self.assertTrue(globe.is_land(b['lat'],((b['lon']+180)%360)-180),b['id'])
             self.assertGreaterEqual(b['lon'],-100);self.assertLessEqual(b['lon'],258)
-            self.assertFalse(any(f['base']==b['id'] for f in self.world['forces']))
+            # Squadrons based at an operations field come only from the
+            # order-of-battle layer, never from the operations layer itself.
+            self.assertFalse(any(f['base']==b['id'] and f['name'] not in detail for f in self.world['forces']))
 
     def test_campaign_menu_and_world_operations_use_the_same_gco_title(self):
         settings = HERE / 'SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/sest_operations.json'

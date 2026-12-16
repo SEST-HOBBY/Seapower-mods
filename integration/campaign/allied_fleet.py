@@ -220,6 +220,17 @@ ALLIED = [
        'Japan - Atago-class'),
     _e('jmsdf_dd_asahi', ['Variant1', 'Variant2'], 360,
        'Japan - Asahi-class'),
+    # JMSDF Modern Navy v.53 (16 Dec 2026): the Kongo class in its BMD refit,
+    # the Akizuki class and the Izumo class as converted carriers, sold as a
+    # hull like the other decks (no row launches from a bought deck). The
+    # mod dates the conversions 2028 (Izumo) and 2029 (Kaga); both decks
+    # are converted by the campaigns' winter of 2028-29.
+    _e('jmsdf_cvm_kaga', ['Variant1', 'Variant2'], 480,
+       'Japan - Izumo-class (CVM Refit)'),
+    _e('jmsdf_ddg_kongo_bmd', ['Variant1', 'Variant2', 'Variant3', 'Variant4'], 440,
+       'Japan - Kongo-class (BMD)'),
+    _e('jmsdf_dd_akizuki', ['Variant1', 'Variant2', 'Variant3', 'Variant4'], 340,
+       'Japan - Akizuki-class'),
     _e('js_ffg_mogami', ['Variant1', 'Variant2', 'Variant3', 'Variant4', 'Variant5', 'Variant6', 'Variant7', 'Variant8', 'Variant9', 'Variant10'], 300,
        'Japan - Mogami-class'),
     _e('jmsdf_aoe_mashuu', ['Variant1', 'Variant2'], 160,

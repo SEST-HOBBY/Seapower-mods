@@ -1,6 +1,6 @@
 Southern Reach - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-74 items, in canonical load order. NOT the Workshop item's
+75 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -17,7 +17,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3380210757    # Anchor Ch
 https://steamcommunity.com/sharedfiles/filedetails/?id=3784474738    # Euromod - Anchorchain Expansion Pack - required by Euromod - Modern Royal Australian Navy Mod, Modern US Navy
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789188689    # PLA & PLAN & PLAAF AEP
 https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711    # Custom Loadout Editor
-https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Boeing MQ-28A & MQ-28N Ghost Bat, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV
 https://steamcommunity.com/sharedfiles/filedetails/?id=3733719765    # PLA Land Unit Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3760871384    # Dingtools Weapon Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3606774881    # U.S. Navy 2027 Capabilities mod
@@ -57,6 +57,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3737267013    # United St
 https://steamcommunity.com/sharedfiles/filedetails/?id=3433957933    # Virginia-, Seawolf-, and Ohio-class Submarines - required by U.S. Navy 2027 Capabilities mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3602046770    # Boeing P-8 Poseidon
 https://steamcommunity.com/sharedfiles/filedetails/?id=3459682829    # A-10C
+https://steamcommunity.com/sharedfiles/filedetails/?id=3855033344    # Boeing MQ-28A & MQ-28N Ghost Bat
 https://steamcommunity.com/sharedfiles/filedetails/?id=3652097318    # B-1B Lancer
 https://steamcommunity.com/sharedfiles/filedetails/?id=3741944366    # B-52H Stratofortress
 https://steamcommunity.com/sharedfiles/filedetails/?id=3524112296    # Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
