@@ -3891,8 +3891,10 @@ def victory_alternatives(mission, cond, expr, n, members, placed, trigger, done,
 # own area terms already ship (RL06) - enabling one Disabled=True Generic
 # trigger, as Caron at Grenada 1983's Trigger4 enables its Trigger10 (lines
 # 534 and 588-595), that moves her to Neutral, re-routes her and sets her
-# telegraph (Caron 591-593; Blockbuster's Trigger11, lines 940-942: Units,
-# UnitWaypoints, UnitTelegraph). The challenged ship is tested in a small
+# telegraph (Caron 591-593; 01 Wolves of the South Atlantic's Trigger7,
+# lines 494-497: Units, UnitDisbandFormation, UnitTelegraph, UnitWaypoints;
+# Blockbuster's Trigger11 carried the same set until 261216 dropped its
+# telegraph). The challenged ship is tested in a small
 # circle on her own track
 # and the warship in a circle of `radius` round the same point, so the
 # challenge comes at about `radius` from her whichever side the warship
@@ -4099,7 +4101,7 @@ def turn_back_triggers(mission, placed, members, tb, trigger, terminal, progress
         # condition, so its keys come from a Mission Editor save. Her engines
         # out, she is stopped where she lies: Action_Units and
         # Action_UnitTelegraph=0. No stock trigger writes exactly that pair:
-        # 05A Operation Blockbuster - Blue's Trigger11 (lines 940-942) sets
+        # 01 Wolves of the South Atlantic's Trigger7 (lines 494-497) sets
         # Units, UnitWaypoints and UnitTelegraph=5 together, and no stock
         # line sets telegraph 0. Her race stays armed, so a coaster whose
         # damage control restores her engines and who reaches the lane still
@@ -6376,8 +6378,20 @@ def render(mission, placed, members):
     d, t = mission["date"], mission["time"]
     L += ["[Environment]", f"Date={d[0]},{d[1]},{d[2]}", f"Time={t[0]},{t[1]}",
           "ConvertTimeToLocal=True", f"SeaState={mission['sea']}",
-          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}",
-          f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
+          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}"]
+    # Precipitation at the start: the stock Weather= key after WindDirection
+    # (Rain, Fog, or "Thunderstorm,Rain,Fog": 9 stock missions, e.g. PLAN 02
+    # Battle of the South China Sea, Weather=Rain). The game ignores it under
+    # a clear sky, so a mission that asks for rain and Clear is refused. All
+    # 84 missions were dry until the 16 Dec climate review.
+    if mission.get("precip"):
+        bad = set(mission["precip"]) - {"Rain", "Thunderstorm", "Fog"}
+        if bad or mission["clouds"] == "Clear":
+            sys.exit(f"{mission['key']}: precip={mission['precip']!r} - Rain, "
+                     "Thunderstorm or Fog, under a sky that is not Clear")
+        L.append("Weather=" + ",".join(w for w in ("Thunderstorm", "Rain", "Fog")
+                                       if w in mission["precip"]))
+    L += [f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
           "LoadBackgroundData=False", ""]
 
     # CampaignMission: the Mission Editor's "Campaign Mission" box, new in
