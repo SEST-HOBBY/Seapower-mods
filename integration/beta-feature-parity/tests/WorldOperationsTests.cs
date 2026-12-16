@@ -715,6 +715,15 @@ static class WorldOperationsTests
             object foreignDefinition = Activator.CreateInstance(revised.GetType(), true); Set(foreignDefinition, "id", "other.campaign");
             sessionType.GetField("_definition", All).SetValue(null, foreignDefinition);
             Check(renderPaper(paper) == "AUTHOR PAPER", "Other campaigns' opening papers remain unchanged");
+            Set(foreignDefinition, "id", "sest.world_sandbox_2028.northern_flank");
+            string flank = renderPaper(paper);
+            var flankTexts = new XmlDocument(); flankTexts.LoadXml(flank);
+            var flankLines = flankTexts.SelectNodes("//*[local-name()='TextBlock']").Cast<XmlElement>().Select(x => x.GetAttribute("Text")).ToList();
+            Check(flankLines.Take(3).SequenceEqual(texts.Take(3).Select(t => t == "Global Command Operations (GCO)" ? "GCO: Northern Flank 2028" : t)) && flankLines.Skip(3).SequenceEqual(texts.Skip(3)) &&
+                  texts[1] == "Global Command Operations (GCO)",
+                "GCO: Northern Flank 2028's opening paper gets the same brief and DCM's report in full, under its own name");
+            Set(foreignDefinition, "id", "sest.world_sandbox_2028");
+            Check(renderPaper(paper) == "AUTHOR PAPER", "The original World Sandbox draft's opening paper remains unchanged");
             sessionType.GetField("_definition", All).SetValue(null, null);
             Check(renderPaper(paper) == "AUTHOR PAPER", "No campaign loaded leaves the paper unchanged");
             using (var actual = AssemblyDefinition.ReadAssembly(dcmPath))

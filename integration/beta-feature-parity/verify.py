@@ -84,6 +84,13 @@ run('world-commander-book', [a.mono, out / 'WorldCommanderBookTests.exe', flat, 
     root / 'mods-source/3813157776',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns'])
+# Russian officers get DCM's Soviet navy: GCO, Northern Flank and Northern Sea Route careers read
+# through DCM's own CommanderBook and Load.
+run('world-russian-navy', [a.mono, out / 'WorldRussianNavyTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
+    root / 'mods-source/3813157776',
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json',
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json'])
 # GCO's look for DCM's commanders: DCM's own Load of the shipped GCO campaign
 # with the pack's built gco_commanders manifest; the other campaign keeps DCM's book.
 run('world-commanders', [a.mono, out / 'WorldCommandersTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',

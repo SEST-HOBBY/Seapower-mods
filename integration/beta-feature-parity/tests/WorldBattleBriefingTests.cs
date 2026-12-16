@@ -266,6 +266,14 @@ static class WorldBattleBriefingTests
         // 5. The same battle again: the same bytes (nothing left over, nothing random).
         Check(Same(styled, Write(Plan(battle))), "Writing the battle again gives the same six files");
         Check(Same(styled, Write(Plan(battle), true)), "Writing it over the previous pass (a battle replayed under the same id) gives the same six files");
+        // GCO: Northern Flank 2028 is cut from GCO and shares its pack and photographs; the
+        // original World Sandbox draft (legacy_campaigns, same id stem) is not one of them.
+        string gcoId = (string)Get(world, "id");
+        Set(world, "id", "sest.world_sandbox_2028.northern_flank");
+        Check(Same(styled, Write(Plan(battle))), "A battle of GCO: Northern Flank 2028 gets the same six files as the same battle in GCO");
+        Set(world, "id", "sest.world_sandbox_2028");
+        Check(Same(baseline, Write(Plan(battle))), "A battle of the original World Sandbox draft is byte-identical to DCM's own output");
+        Set(world, "id", gcoId);
 
         // 6. No credited photo for the units: the navy's pool; no pool: text only, chart still.
         var pooled = Write(Plan(new Battle { Ship = "sest_no_such_ship", Aircraft = "sest_no_such_aircraft" }));

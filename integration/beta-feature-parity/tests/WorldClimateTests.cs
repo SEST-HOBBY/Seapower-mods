@@ -126,7 +126,12 @@ static class WorldClimateTests
         log = new StringWriter();
         Console.SetOut(log);
         string dir = Path.Combine(Path.GetTempPath(), "SEST-WorldClimate-" + Guid.NewGuid().ToString("N"));
-        try { Run(rt, dcm, Path.GetFullPath(args[3]), Path.GetFullPath(args[4]), dir); }
+        try
+        {
+            Run(rt, dcm, Path.GetFullPath(args[3]), Path.GetFullPath(args[4]), dir);
+            // Arguments after the cases file: GCO's regional cuts, each with a sidecar of its own.
+            foreach (string cut in args.Skip(5)) Regional(Path.GetFullPath(cut));
+        }
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         // SEST_CLIMATE_LOG=1 prints the runtime's log lines, as the PC log would show them.
         if (Environment.GetEnvironmentVariable("SEST_CLIMATE_LOG") == "1") Console.Write(log.ToString());
@@ -321,6 +326,39 @@ static class WorldClimateTests
         Check(NameAt(otherField, 58, Continuous(otherModel, -175)).StartsWith("Bering Sea", StringComparison.Ordinal) &&
               NameAt(otherField, 15, Continuous(otherModel, 65)).StartsWith("Arabian Sea", StringComparison.Ordinal), "the Bering and Arabian Seas in a frame of -200..160");
         Check(((Array)Get(other, "Regions")).Cast<object>().Any(r => (double)Get(r, "LonMin") < -180), "regions copied west across that frame's edge");
+    }
+
+    // A regional cut of GCO (Northern Flank, Northern Sea Route) through DCM's own
+    // loader: its sidecar's id and name, one theatre per id (not GCO's), the
+    // model on it, and the climate regions the cut's waters fall in.
+    static readonly Dictionary<string, (double lat, double lon, int month, string name)[]> regionalPlaces =
+        new Dictionary<string, (double, double, int, string)[]> {
+            ["sest.world_sandbox_2028.northern_flank"] = new[] { (75.0, 70.0, 10, "Kara Sea"), (52.0, -5.0, 1, "Celtic Sea") },
+            ["sest.world_sandbox_2028.northern_sea_route"] = new[] { (75.0, 70.0, 10, "Kara Sea"), (76.0, 125.0, 10, "Laptev and East Siberian Seas"),
+                (71.0, 185.0, 11, "Chukchi and Beaufort Seas"), (62.0, 185.0, 11, "Bering Sea") } };
+    static void Regional(string campaign)
+    {
+        var file = (Dictionary<string, object>)Call(json, "ParseJson", new[] { typeof(string) },
+            File.ReadAllText(Path.Combine(Path.GetDirectoryName(campaign), "sest-climate.json")));
+        string id = (string)file["id"], name = (string)file["name"];
+        var load = defType.GetMethod("Load", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+        object cut = load.Invoke(null, new object[] { campaign });
+        string cutId = (string)Get(cut, "id");
+        object theatre = Of(cut);
+        Check((string)Get(theatre, "Id") == id && (string)Get(theatre, "Name") == name && id != "sest-world",
+            cutId + " gets its own world theatre (" + Get(theatre, "Id") + ", " + Get(theatre, "Name") + ")");
+        Check(ReferenceEquals(Of(load.Invoke(null, new object[] { campaign })), theatre), cutId + ": a second load shares the theatre");
+        Check(Lines("gives the campaign the \"" + name + "\" theatre") == 1, cutId + ": one line for its file:\n" + log);
+        var model = Call(modelType, "For", new[] { defType, typeof(int) }, cut, 2028);
+        Check(ReferenceEquals(Get(model, "Theatre"), theatre), cutId + ": WeatherModel.For gives a model on its theatre");
+        Check(regionalPlaces.TryGetValue(cutId, out var places), cutId + " has places to check");
+        foreach (var n in places)
+        {
+            string got = NameAt(Field(theatre, Utc(2028, n.month, 15)), n.lat, Continuous(model, n.lon));
+            Check(got.StartsWith(n.name, StringComparison.Ordinal), cutId + ": " + n.lat + "," + n.lon + " in month " + n.month + " is " + n.name + " (got " + got + ")");
+        }
+        Call(model, "Build", new[] { typeof(DateTime) }, Utc(2028, 10, 20));
+        report += "; " + cutId + " on " + id;
     }
 
     // JSON for the edge cases (Dictionary, List, double, string, bool, null).

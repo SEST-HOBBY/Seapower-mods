@@ -16,13 +16,10 @@ namespace Sest.RuntimeFixes;
 // One bootstrap postfix serves every feature waiting here.
 internal static class DcmAttach
 {
-    // Global Command Operations and the campaigns built on it (Northern
-    // Flank: sest.world_sandbox_2028.northern_flank). The legacy
-    // sest.world_sandbox_2028 (no suffix) is not one of them.
-    internal const string GcoId = "sest.world_sandbox_2028.regional";
-    internal const string GcoFamily = "sest.world_sandbox_2028.";
-
-    internal static bool IsGco(string id) => id != null && id.StartsWith(GcoFamily, StringComparison.Ordinal);
+    // Global Command Operations and the campaigns cut from it (Northern Flank,
+    // Northern Sea Route): the one list in GcoCampaigns.cs. The legacy World
+    // Sandbox draft is not one of them.
+    internal static bool IsGco(string id) => GcoCampaigns.Is(id);
 
     private sealed class Waiter
     {

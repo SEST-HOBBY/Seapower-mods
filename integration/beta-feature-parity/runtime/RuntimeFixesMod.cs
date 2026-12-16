@@ -210,6 +210,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// names DCM's own folder. Independent of every other switch; binds
 			// DCM on its own, never throws and logs one line either way.
 			WorldCommanderBook.Start(assembly, Policy.TextOption(lines, "WorldCommanderBook", "1") == "1");
+			// Beta only, default on (owner, 29 Nov 2026): WorldRussianNavy=0 in
+			// [Runtime] leaves Russian commanders with the navy Dynamic Campaign
+			// Mod picks when its book has none for Russia (the side's first, the
+			// PLA Navy in GCO). On, they use DCM's own Soviet navy
+			// (WorldRussianNavy.cs). Independent of every other switch; binds DCM
+			// on its own, never throws and logs one line either way.
+			WorldRussianNavy.Start(assembly, Policy.TextOption(lines, "WorldRussianNavy", "1") == "1");
 			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
 			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
 			// DCM gives it. On, the book DCM attaches to a campaign of this pack
