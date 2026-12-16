@@ -183,6 +183,18 @@ internal static class ContactWindowBridge
 			{
 				Api.LogFailure("Contacts window-order guard inactive; Contact Log's stacking retained", error);
 			}
+			if (ContactBarSlot.Enabled)
+			{
+				try
+				{
+					ContactBarSlot.Bind(assembly);
+					Api.Log("Contacts bar button placement installed: where no free space is left of Standing Orders, Contacts gets its own slot beside it");
+				}
+				catch (Exception error)
+				{
+					Api.LogFailure("Contacts bar button placement inactive; Contact Log's own placement retained", error);
+				}
+			}
 			Api.Hooks(Api.Method(type, "Reset", typeof(void)), typeof(ContactWindowBridge), "BeforeReset", null, "io.github.sest-hobby.contacts-popout");
 			bound = true;
 			Api.Log("Contact Log 1.0.1 bridge installed: main-view host lookup, shared Contacts/Rules pop-out and return, separate placement");
