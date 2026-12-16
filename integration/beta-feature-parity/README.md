@@ -45,6 +45,17 @@ feature starts behind its own checks and logs what it could not do
   renamed with " - ", the builder writes " - " for a comma and
   `check_dynamic_campaign.py` refuses one
   (`tools/tests/test_world_base_names.py`).
+- Global Command Operations Career (16 December, owner's request): 59 starts
+  in every theatre, 7 of them at air bases (`command_structure.py`).
+  `WorldStartChart` keeps the base names on DCM's start chart from printing
+  over each other (DCM frames all of a navy's starts on one chart and labels
+  the 8 nearest bases with no overlap check). `WorldRestation` adds *Fly Out*
+  beside Economy: a task force or air base commander takes over a group or
+  field already in another start zone through DCM's own
+  `Promotions.Relieve(..., demote: false)`, with the relief post replaced for
+  that one call; the ships left behind keep their commander.
+  `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
+  move on a Career state built with DCM's own `CommandTree.Sync`.
 
 ## 30 November 2026 development candidate
 
