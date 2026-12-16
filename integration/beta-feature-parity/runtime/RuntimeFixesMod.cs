@@ -187,6 +187,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// names DCM's own folder. Independent of every other switch; binds
 			// DCM on its own, never throws and logs one line either way.
 			WorldCommanderBook.Start(assembly, Policy.TextOption(lines, "WorldCommanderBook", "1") == "1");
+			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
+			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
+			// DCM gives it. On, the book DCM attaches to a campaign of this pack
+			// leaves out the DCM portraits gco_commanders/manifest.json lists
+			// (while each is still the reviewed picture), adds SEST's own, and
+			// gives the traits and navies it names new words; DCM's own campaigns
+			// and files are untouched (WorldCommanders.cs). Binds DCM on its own,
+			// never throws and logs one line either way.
+			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
 			// briefing. On, a Global Command Operations battle opens with a
