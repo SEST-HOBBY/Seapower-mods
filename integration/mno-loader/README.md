@@ -132,6 +132,20 @@ The first folder under `CacheRoot` is always the claimed source hash, so Keel ca
 - `LoadFirst` lists only the adapted companions. R16 also preloaded the unadapted companions that came before the last adapted one; now UAVWorkshopEntry loads those itself, by name, as it always did for the ones after.
 - Pins start in Keel's plan order, not after the Anchor Chain plugins.
 
+## MNO's own review under Keel
+
+Images first seen after R16 are reviewed for Keel only, in `src/Preparer/KeelReview.cs`, so the R16 fork's tables and tests stay as they were. That file holds `KeelReviewedBepInPlugins` (reviewed BepInEx images, the same shape and metadata check as the fork's pins; the preparer looks in the fork's pins first, then here) and MNO's Keel-only adapters, which `Adapters` finds as it finds the fork's. Both feed the claims.
+
+16 Dec 2026, on 0.9.3-261204b, from the 15 Dec PC capture (the hashes Keel reported that night):
+
+| Image | Decision |
+|---|---|
+| MQ-28A/N Ghost Bat 2.0.3 (3855033344, 8e521cb7) | Adapted (`launch-chaff-band=1, locations=1`). Its Guardian break turn calls `ObjectBase.LaunchChaff(bool)`, which 0.9.3 does not have (it has `LaunchChaff(bool, DecoyBand = Both)`), so the intercept method cannot compile and its `Aircraft.OnFixedUpdate` postfix throws into the game's unguarded unit loop. The call gets the game's default band, as the game's own chaff key does. |
+| ADM-160-N MALD-N decoy 2.4.5 (3855256787, 73198a9f) | Reviewed, runs as published. Its `SensorUtils.CheckVisualIdentification` lookup is null-checked; on 0.9.3 its `CheckClassificationOrIdentification` prefix handles the visual reveal. |
+| Echidna Data Eggs 0.2.26 and ECM mast power 0.2.26 (3843495110, 144c9b58, f23da8a0) | Reviewed, run as published. The opt-in free-purchase experiment is gated to another game build and stays off. |
+
+A later upload of any of them has a new hash and loads as published, with MNO's "not reviewed" note, until it is reviewed again. `tests/KeelReviewTests.cs` checks all four against the authors' images when the references folder has `workshop/keel-review/<Workshop id>/<file>` (taken from a PC capture; the repository never holds author DLLs).
+
 ## Build
 
 ```
@@ -173,7 +187,7 @@ The script builds the Keel flavour twice (the two must be byte-identical) and th
 - has the fork flavour's types, fields, attributes and IL in every method body, plus the shim, which calls only `MNO.Compat.Paths.OriginalLocation`, at every site where R16 calls the fork
 - is one public Anchor Chain entry that Keel finds, with R16's `[ACPlugin]` and the one `[ACDependency]` on MNO Compat, which MNO Compat 1.0.0 meets
 
-The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
+The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. `tests/KeelReviewTests.cs` checks MNO's Keel-only review (above) when the author images are in the references folder, and is reported as not run otherwise. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
 
 ## Licence
 

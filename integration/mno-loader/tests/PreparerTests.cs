@@ -152,8 +152,24 @@ static class PreparerTests
         var companionHashes = new List<string>();
         foreach (DictionaryEntry e in nested) foreach (object c in (Array)e.Value) companionHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
         var expectedClaims = new HashSet<string>(adapted.Concat(mnoHolds).Concat(pins).Concat(entries).Concat(companionHashes.Where(adapted.Contains)), StringComparer.Ordinal);
-        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions ("
-            + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
+        // MNO's own Keel-only review (src/Preparer/KeelReview.cs): images first
+        // seen under Keel, which the fork's tables never list.
+        var mnoPolicy = type.Assembly.GetType("AnchorChain.BetaAssemblyPolicy", true);
+        var keelOnlyNames = (string[])mnoPolicy.GetMethod("KeelOnlyAdapterNames", any).Invoke(null, null);
+        var mnoAdapters = ((IEnumerable)mnoPolicy.GetProperty("Adapters", any).GetValue(null)).Cast<object>().ToList();
+        var mnoAdapterType = mnoAdapters[0].GetType();
+        var mnoAdapterNames = mnoAdapters.Select(a => (string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
+        var forkAdapterNames = adapters.Select(a => Field(a, "Name")).ToList();
+        Check(mnoAdapterNames.OrderBy(n => n, StringComparer.Ordinal).SequenceEqual(forkAdapterNames.Concat(keelOnlyNames).OrderBy(n => n, StringComparer.Ordinal)),
+            "MNO's adapters are the fork's 13 plus its Keel-only " + String.Join(", ", keelOnlyNames));
+        var keelOnlyAdapted = mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)))
+            .SelectMany(a => (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
+        var keelPins = ((IDictionary)mnoPolicy.GetField("KeelReviewedBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
+        Check(keelOnlyAdapted.Count == 1 && keelPins.Count == 4 && keelOnlyAdapted.All(keelPins.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains),
+            "the Keel-only review: 1 adapted image (MQ-28 Ghost Bat 2.0.3), 4 reviewed BepInEx images, none in the fork's tables");
+        expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, and "
+            + keelPins.Count + " Keel-reviewed images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 
         // 4. The captured set in a stable order (folder, then path) and the fork's answers for it.
