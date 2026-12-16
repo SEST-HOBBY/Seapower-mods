@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2365 | 2365 | 2365 |
+| weapon | 2371 | 2371 | 2371 |
 | vessel | 1042 | 1042 | 1042 |
-| aircraft | 807 | 807 | 807 |
+| aircraft | 809 | 809 | 809 |
 | land | 534 | 534 | 534 |
 
-Preserved 5479 pre-existing usable price fields. Filled 4017 missing fields. No acquisition-point field was used as USD.
+Preserved 5479 pre-existing usable price fields. Filled 4033 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -558,6 +558,12 @@ Preserved 5479 pre-existing usable price fields. Filled 4017 missing fields. No 
 | `mm_otomat_mk2e` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_sclar_he` | Rocket | 5000 | 5000 | historical: rough model (unguided artillery-rocket complete-round proxy); current: rough model (unguided artillery-rocket complete-round proxy) | counted |
 | `mm_si270_tipo_i` | Torpedo | 10467 | 250000 | historical: rough model (unguided wartime torpedo replacement proxy); current: rough model (unguided wartime torpedo replacement proxy) | counted |
+| `mq28_aim-120c7` | AAM | 835000 | 1380000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote) | counted |
+| `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
+| `mq28_gbu-12d` | Bomb | 3800 | 22000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote) | counted |
+| `mq28_gbu-32` | ASM | 28000 | 45000 | historical: catalog comparator estimate (design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote) | counted |
+| `mq28_gbu-53` | ASM | 1750598 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
+| `mq28_gbu-54` | ASM | 1469617 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `mr_gripen_meteor` | AAM | 1121770 | 1500000 | historical: rough model (modern radar AAM complete-round proxy); current: rough model (modern radar AAM complete-round proxy) | counted |
 | `mu_cal_30mm_mk266` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `nato_03cal` | Gun | 0.1 | 0.9 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3813,6 +3819,7 @@ Preserved 5479 pre-existing usable price fields. Filled 4017 missing fields. No 
 | `raaf_fa-18a` | Aircraft | 16100000 | 54200000 | historical: catalog comparator estimate (design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote) | counted |
 | `raaf_fa-18a_2011` | Aircraft | 16100000 | 54200000 | historical: existing usable value preserved (reviewed catalog mapping: usn_fa-18a); current: existing usable value preserved (reviewed catalog mapping: usn_fa-18a) | counted |
 | `raaf_fa-18f` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (reviewed catalog mapping: usn_fa-18f); current: existing usable value preserved (reviewed catalog mapping: usn_fa-18f) | counted |
+| `raaf_mq-28a` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |
 | `raaf_mq-4c_triton` | Aircraft | 150000000 | 150000000 | historical: rough model (large HALE ISR UAV air vehicle replacement proxy); current: rough model (large HALE ISR UAV air vehicle replacement proxy) | counted |
 | `raaf_n22` | Aircraft | 2500000 | 2500000 | historical: rough model (small civil/utility aircraft replacement proxy); current: rough model (small civil/utility aircraft replacement proxy) | counted |
 | `raaf_p8` | Aircraft | 148000000 | 170000000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_p8; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_p8; donor reference-year series retained; not a class-specific quote) | counted |
@@ -4109,6 +4116,7 @@ Preserved 5479 pre-existing usable price fields. Filled 4017 missing fields. No 
 | `usn_mh-60r` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_mh-60r_p2` | Aircraft | 33800000 | 56200000 | historical: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote) | counted |
 | `usn_mh-60s` | Aircraft | 33800000 | 56200000 | historical: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote) | counted |
+| `usn_mq-28n` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |
 | `usn_Mugin5705` | Aircraft | 10000 | 15000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_orlan10705` | Aircraft | 80000 | 120000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_p-2h` | Aircraft | 2500000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

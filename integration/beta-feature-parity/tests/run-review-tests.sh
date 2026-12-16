@@ -71,6 +71,7 @@ t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
+t WorldRestationTests "$here/WorldRestationTests.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -113,6 +114,8 @@ run campaign-map-sea-ice mono "$out/CampaignIceTests.exe" "$flat" "$out/SEST.Run
 run world-service-and-strike-bindings mono "$out/WorldOperationsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
+run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"

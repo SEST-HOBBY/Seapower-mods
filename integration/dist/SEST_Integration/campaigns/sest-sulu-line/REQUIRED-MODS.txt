@@ -67,7 +67,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (203): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (204): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -93,6 +93,7 @@ shared file wins for the mods above.
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
   3768036424    Better TacMap
+  3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3602046770    Boeing P-8 Poseidon
   3628203171    Bréguet Br.1050 Alizé
   3600788156    Buildings and Targets for Missions
