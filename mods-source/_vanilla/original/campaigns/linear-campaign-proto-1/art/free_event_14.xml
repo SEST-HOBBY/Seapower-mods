@@ -56,9 +56,9 @@
                     <ColumnDefinition Width="3*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Vertical">
-                    <TextBlock Text="ATTU ISLAND GARRISONED BY U.S. MILITARY FORCES" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,15"/>
+                    <TextBlock Text="SHEMYA ISLAND GARRISONED BY U.S. MILITARY FORCES" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,15"/>
                     <TextBlock TextWrapping="Wrap" TextAlignment="Justify">
-ANCHORAGE, ALASKA — U.S. forces have established a permanent garrison on Attu Island in the Aleutians, reinforcing American sovereignty following the ceasefire. The move follows reported combat operations in the area last month, where an unspecified American task force reportedly engaged a Soviet invasion force.
+ANCHORAGE, ALASKA — U.S. forces have established a permanent garrison on Shemya Island in the Aleutians, reinforcing American sovereignty following the ceasefire. The move follows reported combat operations in the area last month, where an unspecified American task force reportedly engaged a Soviet invasion force.
 <LineBreak/>
 The outpost is reported to include Navy, Air Force, and Coast Guard elements, ensuring control over vital North Pacific sea lanes. (continued on pg. 3)
 					</TextBlock>

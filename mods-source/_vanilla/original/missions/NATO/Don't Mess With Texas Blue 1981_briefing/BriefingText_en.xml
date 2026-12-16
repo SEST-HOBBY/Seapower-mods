@@ -1,0 +1,35 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+<Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+		
+	<TextBlock Grid.Row="1" Grid.ColumnSpan="4" HorizontalAlignment="Left" FontSize="{StaticResource Font.Size.Header}" Foreground="Black">IMMEDIATE<LineBreak />O 160900Z OCT 81</TextBlock>
+    
+
+    <TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM" Foreground="Black" />
+    <TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMSIXTHFLT" Foreground="Black" TextWrapping="Wrap" />
+    <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO" Foreground="Black" />
+    <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTU 60.1.1 TEXAS SAG" Foreground="Black" TextWrapping="Wrap" />
+	<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO" Foreground="Black" />
+    <TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Foreground="Black" TextWrapping="Wrap">CTF 60<LineBreak />COMSUBGRU EIGHT</TextBlock>
+    <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="SUBJ" Foreground="Black" />
+    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="EXECUTE ORDER--WITHDRAWAL FROM EXERCISE AREA" Foreground="Black" TextWrapping="Wrap" />
+	    
+    <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap" Foreground="Black">SECRET<LineBreak /><LineBreak />1. (S) SITUATION: IN VIEW OF HOSTILE SYRIAN AIR AND NAVAL ACTIVITY IN THE EXERCISE AREA, COMSIXTHFLT DIRECTS DISCONTINUATION OF EXERCISE.<LineBreak /><LineBreak />2. (S) MISSION: TEXAS SAG (TU 60.1.1) WILL WITHDRAW TO THE DESIGNATED AREA NORTHEAST OF CYPRUS UPON RECEIPT OF THIS ORDER.<LineBreak /><LineBreak />3. (S) EXECUTION: PROCEED NORTH, THEN NORTHWEST TOWARDS THE WITHDRAWAL AREA. MAINTAIN MUTUAL ANTIAIR AND ANTISUBMARINE SUPPORT. ENGAGE HOSTILE FORCES IN ACCORDANCE WITH THE RULES OF ENGAGEMENT BELOW. DO NOT DELAY WITHDRAWAL TO PURSUE RETIRING ENEMY UNITS.<LineBreak /><LineBreak />4. (S) WARNING: SYRIAN FAST ATTACK CRAFT MAY SORTIE FROM THE COAST. SYRIAN AIR FORCE UNITS MAY SORTIE IN SUPPORT OF NAVAL FORCES. HOSTILE SUBMARINES MAY BE OPERATING ALONG YOUR INTENDED TRACK.<LineBreak /><LineBreak />5. (S) FRIENDLY FORCES: USS GREENLING IS OPERATING IN THE VICINITY UNDER COMSUBGRU EIGHT CONTROL. REPORTS OF SUBMERGED CONTACTS AFFECTING YOUR MOVEMENT WILL BE RELAYED BY COMSIXTHFLT AS AVAILABLE.<LineBreak /><LineBreak />6. (S) ROE: FOLLOWING THE RECENT STRIKE ON US FORCES, SYRIAN FORCES ARE DECLARED HOSTILE AND MAY BE TAKEN UNDER FIRE ONCE POSITIVELY IDENTIFIED. HEAVY NEUTRAL SHIPPING AND CIVIL AIR TRAFFIC REMAIN IN THE AREA. CIVILIAN CASUALTIES MUST BE AVOIDED. STRIKES AGAINST SHORE INSTALLATIONS ARE NOT AUTHORISED AT THIS TIME.<LineBreak /><LineBreak />7. (S) ON REACHING THE WITHDRAWAL AREA, AWAIT FURTHER ORDERS. GOOD LUCK AND GOOD HUNTING. COMSIXTHFLT SENDS.<LineBreak /><LineBreak />SECRET<LineBreak />DECL OADR BT</TextBlock>
+
+</Grid>

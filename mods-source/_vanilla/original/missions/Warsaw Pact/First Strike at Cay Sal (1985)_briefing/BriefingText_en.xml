@@ -1,0 +1,82 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto" Margin="10">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" HorizontalAlignment="Left" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A">
+            OPERATIONAL ORDER
+            <LineBreak/>
+            31 August 1985
+        </TextBlock>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="FROM"/>
+        <TextBlock Grid.Row="3" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap" Text="MGR HIGH COMMAND, HAVANA"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="TO"/>
+        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap" Text="COMMANDER, NORTHERN STRIKE DETACHMENT"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="INFO"/>
+        <TextBlock Grid.Row="5" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap">
+            FAR AIR DEFENSE COMMAND<LineBreak/>
+            SOVIET NAVAL MISSION, HAVANA
+        </TextBlock>
+
+        <TextBlock Grid.Row="7" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="SUBJ"/>
+        <TextBlock Grid.Row="7" Grid.Column="2" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" TextWrapping="Wrap" 
+                   Text="EXECUTION DIRECTIVE - STRIKE ON AMERICANS AT CAY SAL"/>
+
+        <TextBlock Grid.Row="9" Grid.ColumnSpan="3" FontSize="14" Foreground="#1A1A1A" TextWrapping="Wrap">
+            1. SITUATION
+            <LineBreak/>
+            Comrade Commander, hostilities have begun between the Warsaw Pact and NATO. American warships are patrolling north of Cuba while merchant shipping continues through the Florida Straits. Most of our available aircraft are committed to operations against the American base at Guantanamo Bay.
+            <LineBreak/>
+            <LineBreak/>
+            2. MISSION
+            <LineBreak/>
+            Destroy both American surface groups, comprising four warships, and sink at least four NATO merchant ships. Submarine S727 must survive the operation.
+            <LineBreak/>
+            <LineBreak/>
+            3. EXECUTION
+            <LineBreak/>
+            Coordinate attacks by the missile boats, torpedo boats and S727. Use aircraft from San Antonio de los Baños for fighter cover and strikes against shipping. Confirm the identity of merchant contacts before opening fire. Neutral shipping is not to be attacked.
+            <LineBreak/>
+            <LineBreak/>
+            4. ENEMY FORCES
+            <LineBreak/>
+            Two American surface groups are operating north of Cuba. F-4 fighters and a P-3 maritime patrol aircraft are already airborne. Further aircraft are expected from southern Florida. Be prepared for air attack against the boats and anti-submarine operations against S727.
+            <LineBreak/>
+            <LineBreak/>
+            5. FRIENDLY FORCES
+            <LineBreak/>
+            Your surface force consists of four Osa-II and two Osa-I missile boats, with two Turya-class torpedo boats. S727, a Foxtrot-class submarine, is on patrol in the straits.
+            <LineBreak/>
+            <LineBreak/>
+            San Antonio de los Baños Air Base has MiG-17 strike aircraft and MiG-21 and MiG-23 fighters. Coastal air defense coverage is limited. Additional submarines and coastal anti-ship missile batteries are not available for this operation.
+            <LineBreak/>
+            <LineBreak/>
+            6. REMARKS
+            <LineBreak/>
+            Conduct the attack before the Americans can reinforce their patrols. Conserve missiles and torpedoes for identified targets.
+            <LineBreak/>
+            <LineBreak/>
+            MGR HIGH COMMAND, HAVANA
+        </TextBlock>
+    </Grid>
+</ScrollViewer>

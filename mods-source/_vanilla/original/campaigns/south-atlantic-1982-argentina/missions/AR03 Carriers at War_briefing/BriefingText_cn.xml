@@ -1,0 +1,61 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,22"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <TextBlock Text="机密" Foreground="#A24F4E" FontSize="20" TextAlignment="Center"/>
+      </Border>
+      <TextBlock FontSize="20" LineHeight="26" Margin="0,0,0,20">行动消息<LineBreak/>1982年5月2日</TextBlock>
+      <Grid Margin="0,0,0,20">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="发件：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="海军作战司令" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" Text="收件：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="海面舰队司令" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="2" Text="主题：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="打击" Margin="0,0,0,6"/>
+      </Grid>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,20"/>
+      <TextBlock Margin="0,0,0,16">1.态势：英国航母战斗群正在靠近马尔维纳斯群岛，意图对我方阵地发动进一步空袭。其具体位置尚未确认。</TextBlock>
+      <TextBlock Margin="0,0,0,16">2.任务：以五月二十五日号为核心的第79.1特遣大队将打击英国航母部队，目标是至少击沉一艘航母。</TextBlock>
+      <TextBlock Margin="0,0,0,16">3.执行：使用S-2反潜机和B-707搜索敌方航母。在发动打击前需确认航母的位置。空军的幻影战斗机可执行战斗空中巡逻任务。</TextBlock>
+      <TextBlock Margin="0,0,0,16">将A-4Q攻击机集中用于一次打击，协调它们穿过护航舰艇的防御网并对航母发动攻击。在击沉第一艘英国船只后，你将有30分钟完成对航母的攻击。确认击沉航母即可争取25分钟回收时间。行动结束后，回收所有飞机并向西撤退，不得因准备第二次打击而停留。收到撤离命令后应立即完成回收并以最大速度撤退，不得延误。</TextBlock>
+      <TextBlock Margin="0,0,0,16">4.威胁：预计会有海鹞巡逻队，以及携带导弹的驱逐舰和护卫舰。我们相信敌方主力的西侧还有雷达哨戒舰。敌方飞机可能会搜索我方航母并跟随返航的打击编队。</TextBlock>
+      <TextBlock Margin="0,0,0,16">5.备注：击沉一艘英国航母即可完成此次任务的打击目标，但如果另一艘航母未被击沉，战役还会继续进行。在此次行动中击沉两艘航母，即可迫使英国放弃攻势并寻求通过谈判结束敌对状态，我方将立即取得战役的胜利。</TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="机密" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

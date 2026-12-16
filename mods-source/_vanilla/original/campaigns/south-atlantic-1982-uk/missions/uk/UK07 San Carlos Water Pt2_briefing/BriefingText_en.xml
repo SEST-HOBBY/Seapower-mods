@@ -66,7 +66,7 @@ Time Zone Used Throughout the Order: ZULU.
 <Run Text="1. SITUATION:" TextDecorations="Underline"/> Landing operations continue at San Carlos Water. Daily Argentine air attacks have taken a toll on the defenders. The carrier group is offshore after rendezvousing with ATLANTIC CONVEYOR, carrying replacement Harriers and helicopters.
       </TextBlock>
       <TextBlock Margin="0,0,0,20">
-<Run Text="2. MISSION:" TextDecorations="Underline"/> Defend the anchorage and carrier force against all air attacks.
+<Run Text="2. MISSION:" TextDecorations="Underline"/> Defend the anchorage and carrier force against air attacks for 70 minutes.
       </TextBlock>
       <TextBlock Margin="0,0,0,20">
 <Run Text="3. EXECUTION:" TextDecorations="Underline"/> At Task Force Commander's discretion, deploy escorts in Falkland Sound and San Carlos Water. Carrier forces may close the islands for higher sortie rates. Protect the anchorage and offshore group with airborne CAP and ship gun and missile fire. Maintain an escort screen around the carriers and ATLANTIC CONVEYOR. Intel believes the Argentines may attack both areas simultaneously.

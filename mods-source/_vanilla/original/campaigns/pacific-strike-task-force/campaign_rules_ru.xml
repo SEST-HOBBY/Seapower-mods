@@ -60,7 +60,7 @@
         </ScrollViewer>
       </TabItem>
 
-      <TabItem Header="Каталог юнитов">
+      <TabItem Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Header="Каталог юнитов">
         <Grid Margin="16,14,16,18">
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -151,7 +151,7 @@
             <TextBlock FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5">
               <Run Text="- Используйте менеджер оперативной группы для ремонта повреждений, информации о текущем вооружении, изменения варианта вооружения, информации об уровне подготовке экипажа и управления заданиями самолетов."/>
             </TextBlock>
-            <TextBlock Text="- Во вкладке 'Каталог юнитов' перечислены доступные классы юниты и цены на них." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <TextBlock Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Text="- Во вкладке 'Каталог юнитов' перечислены доступные классы юниты и цены на них." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
             <Border Height="1" Background="{StaticResource Brush.Glyph.Normal}" Opacity="0.45" Margin="0,0,0,14"/>
 
             <TextBlock Text="Доступность Планировщика группы" FontSize="17" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,6"/>

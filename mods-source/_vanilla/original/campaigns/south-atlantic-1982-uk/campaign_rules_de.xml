@@ -1,0 +1,174 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- Localised campaign document. The rules loader selects campaign_rules_<language>.xml
+       and falls back to this English file, as with the Pacific Strike rules documents. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TabControl Grid.Row="0">
+      <TabItem Header="Überblick">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Falklandkrieg 1982 - Großbritannien" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Ihr Kommando" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Führen Sie die britische Task Force von Südgeorgien bis zu den abschließenden Operationen vor Stanley. Ihre Schiffe, U-Boote und Luftfahrzeuge bilden einen dauerhaften Verband, der über alle miteinander verbundenen Missionen hinweg bestehen bleibt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im Spielmodus „Historische Verstärkungen“ treffen in jeder Kampagnenphase historisch korrekte Verstärkungen ein. Im Modus „Punktebasiert“ können Sie Ihre eigenen Streitkräfte mit dem Task-Force-Builder zusammenstellen. Beachten Sie, dass im Task-Force-Builder grundsätzlich nur die historisch im Einsatzgebiet verfügbaren Einheiten zur Auswahl stehen. Möchten Sie die Kampagne mit beliebigen Einheiten des Spiels bestreiten, starten Sie sie neu und wählen Sie den Modus „Uneingeschränkt“." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Flottenflaggschiff" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Ihr Gesamtverband verfügt über ein einziges Flottenflaggschiff. Im Modus „Historische Verstärkungen“ ist dies die HMS Hermes. Ihre Zuweisung wird mit ihrem Eintreffen in der Kampagne festgelegt und kann nicht geändert werden. Die HMS Invincible dient als unterstützender Flugzeugträger. Ihr Verlust allein beendet die Kampagne nicht." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im punktebasierten Modus, einschließlich „Uneingeschränkt“, können Sie mit „Flaggschiff zuweisen“ das Kommando auf ein beliebiges Schiff Ihres Bestands übertragen. Sobald Ihre ersten Schiffe eintreffen, wird automatisch ein Flaggschiff bestimmt. Die Verlegung von Schiffen zwischen Verbänden oder in die Reserve ändert diese Zuweisung nicht." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Sobald das Flottenflaggschiff an einem Einsatz teilnimmt, muss es überleben. Sein Verlust beendet die Kampagne, auch wenn es von einer gescheiterten Mission zurückkehrt. Missionen vor dem Eintreffen der Hermes und Einsätze von Teilverbänden ohne das Flottenflaggschiff können regulär durchgeführt werden. Führungsschiffe einzelner Formationen unterliegen dieser Überlebensbedingung nicht." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Vor jeder Operation" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Lesen Sie die Missionsbesprechung, prüfen Sie die benötigten Streitkräfte und weisen Sie geeignete Task Forces den Aufstellungsbereichen zu. Kontrollieren Sie vor dem Missionsstart die Zuweisung der Luftfahrzeuge und die verbliebenen Waffenvorräte." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Lesen Sie vor der nächsten Operation die Hinweise zur Versorgung. Reparaturen und Wiederbewaffnung sind nur in bestimmten Kampagnenphasen möglich." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Planen Sie die gesamte Kampagne" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verluste, Beschädigungen, Munitionsverbrauch und überlebende Besatzungen wirken sich auf spätere Operationen aus. Schonen Sie seltene Luftfahrzeuge und Spezialschiffe." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Optionale Missionen stehen nur für begrenzte Zeit zur Verfügung. Wenn Sie die Hauptkampagne fortsetzen, können unvollendete Nebenmissionen geschlossen und übersprungen werden. Speichern Sie regelmäßig, insbesondere vor dem Fortsetzen der Kampagne. Beachten Sie: Das Wiederholen von Missionen, um ein besseres Ergebnis zu erzielen, ist in dieser Kampagne nicht erlaubt!" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Streitkräfte">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Verstärkungen und Task Forces" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Historische Verstärkungen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im Verlauf der Kampagne treffen Schiffe, U-Boote und Luftfahrzeuge in Verstärkungsgruppen ein. Diese können als bereits zusammengestellte Kampfgruppen oder als einzelne Einheiten in der Reserve eintreffen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="In diesem Modus werden keine Kampagnenpunkte zum Kauf von Einheiten verwendet. Ersatzkräfte stehen gemäß dem festgelegten Verstärkungsplan der Kampagne zur Verfügung." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Punktebasiert" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nutzen Sie den Task-Force-Builder, um Einheiten aus der für die gewählte Mission verfügbaren Auswahl zu kaufen. Käufe kosten Kampagnenpunkte und müssen die Flottenobergrenze sowie die Missionsanforderungen einhalten." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Für abgeschlossene Missionen können Sie zusätzliche Punkte erhalten und die Flottenobergrenze erhöhen. Der Schwierigkeitsgrad beeinflusst die Startressourcen, Belohnungen, Reparaturkosten und die Frage, ob gekaufte Schiffe bereits mit Luftfahrzeugen ausgestattet sind." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Prüfen Sie, welche Luftfahrzeuge bei jedem Kauf enthalten sind. Hubschrauber kosten Punkte, werden jedoch nicht auf die Flottenobergrenze angerechnet. In dieser Kampagne gibt es keinen nationalen Kaufrabatt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Task Forces und Reserve" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Gliedern Sie Ihre Streitkräfte in einzelne Kampfgruppen und verlegen Sie Einheiten bei Bedarf zwischen den Gruppen und der Reserve. Die Reserve dient der Bereithaltung von Einheiten und ist keine zusätzlich eingesetzte Kampfgruppe." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Jede Mission legt eigene Obergrenzen für Schiffe, U-Boote und Task Forces fest. Aufstellungsbereiche können bestimmte Schiffstypen ausschließen oder einen Flugzeugträger beziehungsweise eine andere festgelegte Einheit erfordern." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Luftoperationen">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Luftfahrzeug- und U-Boot-Einsätze" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Stationierte Luftfahrzeuge" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Weisen Sie Luftfahrzeuge geeigneten Schiffen zu und überprüfen Sie vor der Aufstellung die Hangarkapazität. Verfügbarkeit und Verluste der Luftfahrzeuge werden in die folgenden Kampagnenmissionen übernommen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nutzen Sie die von der jeweiligen Mission angebotenen Optionen für bereits zu Missionsbeginn in der Luft befindliche Flüge. Jeder Flug muss die Einschränkungen hinsichtlich Luftfahrzeugtyp und Einsatzrolle erfüllen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Landgestützte Luftfahrzeuge" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Flugplätze verfügen nur über eine begrenzte Anzahl von Luftfahrzeugen. RAF Wideawake unterstützt geeignete Langstreckeneinsätze, darunter auch den für die Black-Buck-Missionen vorgesehenen Vulcan-Flug." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Ein landgestütztes Luftfahrzeug kann ein auf einem Schiff stationiertes Luftfahrzeug nur ersetzen, wenn es einem geeigneten Schiff zugewiesen werden kann. Prüfen Sie die für die Mission verfügbaren Flüge und Flugplätze." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Optionale U-Boot-Operationen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="U-Boot-Missionen haben eigene Anforderungen an die Aufstellung. Ihr Abschluss beeinflusst spätere Operationen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Logistik">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Die Task Force einsatzbereit halten" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Reparaturen und Wiederbewaffnung" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Reparatur- und Wiederbewaffnungsmöglichkeiten stehen der britischen Task Force nur zur Verfügung, wenn sie sich von den Inseln in das Versorgungsgebiet zurückzieht. Die Missionshinweise geben an, ob anschließend Reparaturen und Wiederbewaffnung möglich sind." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Leichte und mittlere Schäden können behoben werden, sofern entsprechende Einrichtungen zur Verfügung stehen. Schwere Schäden lassen sich mit den Reparaturmitteln des Verbandes auf See nicht beheben." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im punktebasierten Modus kosten Reparaturen Kampagnenpunkte. Im Modus „Historische Verstärkungen“ sind zulässige Reparaturen kostenlos. Im punktebasierten Modus beeinflusst der Schwierigkeitsgrad die Reparaturkosten." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Wiederbewaffnung erfolgt in den vorgesehenen Kampagnenphasen automatisch und kostenlos. Gehen Sie zwischen diesen Versorgungsterminen sparsam mit Ihrer Munition um und prüfen Sie die Vorräte jedes Schiffes vor dem Einsatz." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verluste und Ersatz" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Für im Gefecht verlorene Schiffe werden keine Punkte erstattet. Im punktebasierten Modus erhalten Sie bei der Entlassung einer Einheit oder der Außerdienststellung eines schwer beschädigten Schiffes abhängig vom Schwierigkeitsgrad nur einen Teil des Wertes zurück." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verstärkungen und neu verfügbare Kaufmöglichkeiten ersetzen bereits verlorene Luftfahrzeuge nicht automatisch. Prüfen Sie sowohl die verbliebene Bordluftgruppe als auch die Anforderungen der nächsten Mission." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Rettung und Erfahrung" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Retten Sie Überlebende mit geeigneten Schiffen oder Hubschraubern, sofern die Lage es zulässt. Im punktebasierten Modus erhalten Sie am Missionsende für jeweils zehn gerettete Überlebende einen Kampagnenpunkt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Besatzungen steigern ihre Erfahrung, indem sie Missionen überleben. Der weitere Einsatz erfahrener Einheiten stärkt Ihren Verband für kommende Operationen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Dienstakte">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Kommandeur und Kampagnenauszeichnungen" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Kommando der Royal Navy" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Kampagne beginnt mit einem Konteradmiral der Royal Navy. Standardmäßig übernimmt Sandy Woodward das Kommando. In der Dienstakte werden der Kampagnenfortschritt, Gefechtsergebnisse, Verluste und Rettungsaktionen festgehalten." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="South Atlantic Medal mit Rosette" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nach Abschluss der Operation Paraquet wird die South Atlantic Medal mit Rosette in Ihrer Dienstakte freigeschaltet. Sie würdigt frühzeitig den anrechenbaren Einsatz während der Kampagne und wird rückwirkend als Auszeichnung des Jahres 1982 erfasst." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Rosette kennzeichnet einen entsprechend qualifizierten operativen Einsatz. Die Medaille wird nur einmal verliehen und ist keine Tapferkeitsauszeichnung." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Order of the Bath" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nach Abschluss der Mission „Der letzte Vorstoß“ wird die Ernennung zum Knight Commander of the Order of the Bath (KCB) freigeschaltet. Der Eintrag zur Auszeichnung ist auf den 11. Oktober 1982 datiert und orientiert sich an den Ehrungen nach Kriegsende." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Diese Kampagnenauszeichnung entspricht der historischen Ehrung von Konteradmiral Woodward. Bei einem selbst erstellten Kommandeur steht sie für eine vergleichbare Leistung bei der Führung der Kampagne." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Ihre Auszeichnungen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Wählen Sie eine Ordensspange in der Dienstakte aus, um den zugehörigen Verleihungseintrag anzuzeigen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Einheitenkatalog">
+        <Grid Margin="16,14,16,18">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <TextBlock Text="Einheitenpreise" FontSize="24" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+          <TextBlock Grid.Row="2" Text="Referenzpreise für die Einheiten der Kampagne. Welche Einheiten tatsächlich gekauft werden können, hängt von der gewählten Mission und den Kaufeinstellungen ab. Wählen Sie einen Klassennamen aus, um den entsprechenden Einheiteneintrag zu öffnen." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+
+          <Grid Grid.Row="4" Margin="0,0,16,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="210"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="150"/>
+              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="110"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="Nation" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Nation" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="1" Content="Klassenname" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="ClassName" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="2" Content="Kategorie" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Category" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="3" Content="Typ" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Type" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="4" Content="Preis" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Price" Height="28" Padding="8,0" HorizontalContentAlignment="Right"/>
+          </Grid>
+
+          <Border Grid.Row="5" Height="1" Background="#59606B" Margin="0,0,16,0"/>
+
+          <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding RosterPriceRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#253140" BorderThickness="0,0,0,1" Margin="0,0,16,0">
+                  <Grid MinHeight="34" Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="210"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="150"/>
+                      <ColumnDefinition Width="220"/>
+                      <ColumnDefinition Width="110"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                      <Image Source="{Binding NationFlag}" Width="30" Height="20" Stretch="Uniform" Margin="0,0,8,0"/>
+                      <TextBlock Text="{Binding NationName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Command="{Binding OpenReferenceCommand}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="8,0"
+                            HorizontalContentAlignment="Left">
+                      <TextBlock Text="{Binding ClassName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+                    </Button>
+                    <TextBlock Grid.Column="2" Text="{Binding CategoryName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="3" Text="{Binding TypeName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="4" Text="{Binding PriceText}" FontSize="15" Foreground="#D8DDE8" TextAlignment="Right" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                  </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Schließen'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

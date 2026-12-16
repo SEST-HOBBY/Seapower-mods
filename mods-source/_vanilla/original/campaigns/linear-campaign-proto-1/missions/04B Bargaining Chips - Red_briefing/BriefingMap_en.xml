@@ -53,7 +53,7 @@
 		<TextBlock Foreground="Black" Text="Attu" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="775" Canvas.Top="290"/>
 		
 		<!-- Mission Area Ellipse -->
-        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Canvas.Left="575" Canvas.Top="325" >
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Canvas.Left="745" Canvas.Top="355" >
 			<Ellipse Width="100" Height="100" Opacity="0.25" Fill="{StaticResource NTDS.FriendColour}"/>
 			<!-- Mission Area Text -->
 			<TextBlock Foreground="{StaticResource NTDS.FriendColour}" Text="Invasion Force Launch Point" HorizontalAlignment="Center"/>
@@ -82,10 +82,10 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- Attu AFB -->
-		<StackPanel Orientation="Vertical" Canvas.Left="815" Canvas.Top="280">
+		<!-- Shemya AB -->
+		<StackPanel Orientation="Vertical" Canvas.Left="965" Canvas.Top="295">
 			<TextBlock Foreground="Red" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="Attu AFB"/>
+                <Run Text="Shemya AB"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.HostileColour}" Data="{StaticResource NTDS.Enemy.Airbase}"/>
@@ -93,7 +93,7 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- P-3C 'Mad Fox' -->
+		<!-- P-3C 'Golden Eagle' -->
 		<StackPanel Orientation="Vertical" Canvas.Left="750" Canvas.Top="350">
 			<TextBlock Foreground="Red" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <Run Text="P-3C"/>
@@ -129,7 +129,7 @@
 		<!-- Tu-95RT -->
 		<StackPanel Orientation="Vertical" Canvas.Left="100" Canvas.Top="200">
 			<TextBlock Foreground="{StaticResource NTDS.FriendColour}" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="Tu-95RT 392nd ODRAP"/>
+                <Run Text="Tu-95RT 304th ODRAP"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Air}"/>

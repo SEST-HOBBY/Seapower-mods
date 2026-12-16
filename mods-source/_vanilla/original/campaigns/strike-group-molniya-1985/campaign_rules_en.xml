@@ -1,0 +1,37 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- One-page rules use the shared campaign document typography and English fallback. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="16,14,16,18">
+        <TextBlock Text="Strike Group Molniya 1985" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="War has broken out! High Command has placed Strike Group Molniya in an ideal position to begin unrestricted commerce raiding against NATO and Allied forces. This campaign follows the strike group across a series of operations in the South Atlantic and Indian Oceans." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Command and survival" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="Your force flagship must survive each mission. In Standard mode, this is the Kara class cruiser Petropavlovsk. In Points Based mode, you select and assign your own flagship. This ship must survive each mission!" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="We have been tasked to raid U.S. and NATO-flagged shipping only. Attacks on neutral merchant shipping will not be tolerated. Sinking more than two neutral ships in a mission will end in defeat." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Forces" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="Standard: "/><Run Text="Command Molniya's original force, with reinforcements delivered as the campaign advances. This mode does not use campaign points to purchase units."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="Points Based: "/><Run Text="Use Task Force Builder to set up your starting task force before Mission 1. This is your only opportunity to equip your force with surface ships, so there is no reason to leave any points behind!"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="Deployment and aircraft: "/><Run Text="Each mission includes a blue bounded deployment zone. Assign ships and submarines to the appropriate zones. Assign aircraft to compatible ships and use the Air Ops window to set up flights before deployment."/></TextBlock>
+        <TextBlock Text="Losses, damage and ammunition expenditure carry forward across the campaign. Repair, rearm and aircraft resupply are unavailable until the support rendezvous after two operations. Support depends on which supply ships survive that action." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Support group" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="Command has covertly routed a group of supply ships to the theater prior to hostilities breaking out. There are three ships detailed to us:" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="1. M/V Chelyabinsk: "/><Run Text="Chelyabinsk carries ammunition for all weapons aboard the task force."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="2. MV Aleksey Tolstoy: "/><Run Text="Tolstoy is loaded with crated replacement aircraft and spares. His survival will replenish our airgroups."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="3. Submarine tender Batur: "/><Run Text="Batur's large workshops, divers, and tender facilities have been repurposed to repair our ships at sea."/></TextBlock>
+        <TextBlock Text="We will meet with these ships after two operations have been completed." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Assemble your forces and accomplish your objectives. Good luck, Comrade Commander!" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Close'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

@@ -31,7 +31,7 @@
 	-->
     <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
       1. (S) SITUATION:
-      <LineBreak/>Our forces are en route Attu Island attempting to seize the island to gain a strategic advantage in the ongoing peace talks between the Warsaw Pact and NATO. We assess that NATO knows our forces left Kamchatka, but inclement weather has prevented our location being detected for several days. However, as we approach Attu, expect to be quickly located and attacked by air and surface forces. Prepare your forces and proceed to the Invasion Force Launch Point. 
+      <LineBreak/>Our forces are en route Shemya Island attempting to seize the island to gain a strategic advantage in the ongoing peace talks between the Warsaw Pact and NATO. We assess that NATO knows our forces left Kamchatka, but inclement weather has prevented our location being detected for several days. However, as we approach Shemya, expect to be quickly located and attacked by air and surface forces. Prepare your forces and proceed to the Invasion Force Launch Point.
       <LineBreak/><LineBreak/>
       2. (S) MISSION:
 <LineBreak/>2.1 Deliver your escorts to the launch point.
@@ -67,6 +67,6 @@
       6. (S) INTEL ASSESSMENT:
 <LineBreak/>6.1 Assess with medium confidence that NATO will surge surface forces from TF 75.3 north.
 <LineBreak/>6.2 Assess with high confidence that NATO aircraft will support the defense.
-<LineBreak/>6.3 Assess with high confidence that NATO SAG Alpha is underway from Attu.
+<LineBreak/>6.3 Assess with high confidence that NATO SAG Alpha is underway from Shemya.
     </TextBlock>
 </Grid>

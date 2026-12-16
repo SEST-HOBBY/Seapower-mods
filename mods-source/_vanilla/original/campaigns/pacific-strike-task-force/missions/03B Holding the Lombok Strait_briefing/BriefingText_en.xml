@@ -28,7 +28,7 @@
 		<TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM"/>
 		<TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTF 77"/>
 		<TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO"/>
-		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceName} SANDAKAN MALAYSIA"/>
+		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceNameCaps} SANDAKAN MALAYSIA"/>
 		<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
 		<TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
 		CINCPACFLT PEARL HARBOR HI<LineBreak/>
@@ -49,7 +49,7 @@
 		3. (S) Royal Malaysian Air Force reports a heavy USSR SAG proceeding east through the Java Sea. USSR SAG composed of 1 x KRESTA CG, 1 x KANIN DDG, and 1 x KRIVAK II FFG.
 		<LineBreak/>
 		<LineBreak/>
-		4. (S) Detach one surface unit from {TaskForceName} at Sandakan and proceed to Bali at best speed. HSL-35 will detail 1 x SH-2F to you for ASW patrol, and RAAF P-3C out of Broome Airbase will check in for maritime strike and reconnaissance.
+		4. (S) Detach one surface unit from {TaskForceNameCaps} at Sandakan and proceed to Bali at best speed. HSL-35 will detail 1 x SH-2F to you for ASW patrol, and RAAF P-3C out of Broome Airbase will check in for maritime strike and reconnaissance.
 		<LineBreak/>
 		<LineBreak/>
 		5. (S) Destroy the USSR raiding force and allow Allied units to escape. Good luck. CTF 77 sends.

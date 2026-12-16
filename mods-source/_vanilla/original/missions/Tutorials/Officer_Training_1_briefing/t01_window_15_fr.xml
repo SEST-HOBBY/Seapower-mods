@@ -30,7 +30,7 @@
 
         <StackPanel Orientation="Horizontal" Margin="0" HorizontalAlignment="Center">
 			<Button Width="100" Height="50" Margin="0,0,15,0" FontSize="16" VerticalAlignment="Bottom" Content="Précédent" Command="{Binding OpenFileCommand}" CommandParameter="missions/Tutorials/Officer_Training_1_briefing/t01_window_14_fr.xml"/>
-			<Button Width="100" Height="50" Margin="0" FontSize="16" VerticalAlignment="Suivant" Content="Next">
+			<Button Width="100" Height="50" Margin="0" FontSize="16" VerticalAlignment="Bottom" Content="Suivant">
 				<i:Interaction.Triggers>
 					<i:EventTrigger EventName="Click">
 						<i:InvokeCommandAction Command="{Binding ExecuteTriggerCommand}" CommandParameter="QST Harpoon"/>

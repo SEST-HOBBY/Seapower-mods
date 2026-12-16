@@ -3,6 +3,257 @@ Change log
 
 ===============================================================================
 
+04-Dec-2026: 0.9.3 Build 261204 Public Beta
+-------------------------------------------
+[FIX] Missiles: missile salvos flying in a group could "dance" around their leader, especially after the lead missile was destroyed, the group now keeps its line and heading
+[FIX] AI: ships could not fire at surface targets beyond their own sensor range (e.g. Osa missile boats firing over the horizon) when they had no datalink, the reaction time model now only applies to air contacts
+[FIX] Missiles: missiles could turn back toward a target they had already missed
+[FIX] Aircraft: AEW aircraft could start circling before reaching their station and swing back and forth in their orbit
+[FIX] Graphics: the picture-in-picture view was copied by both 3D cameras, and even while it was closed
+[FIX] Flight Deck: aircraft taxiing on a carrier did not get their taxi speed back once the carrier was back on course
+[FIX] Task Force Mode: reward units were not given to the player if the first player formation was a submarine formation
+[FIX] Campaign: Strike Group Molniya: corrected the task force name in historical mode
+[FIX] Campaign: Strike Group Molniya: 04 Chagos Gambit: the submarine deployment zone was moved 20 nm farther away from the Sturgeon
+[FIX] Campaign: Strike Group Molniya: 05 Shadow of the Enterprise: the Cochin airbase is now Soviet
+[FIX] Mission Editor: Air Ops could not select flights that were pre-readied at airbases
+[FIX] Mission Editor: various small alignment issues and inconsistencies in the UI
+[FIX] Sensors: Scoop Pair and Plinth Net: target/weapon channels corrected to 4/4, fixing a fire control bug
+[FIX] Weapons: AM-39 Exocet had no accountable ammunition category name
+[FIX] Weapons: TEST-71M, SET-65, SET-40: unified seeker characteristics
+[FIX] Units: F-4D: corrected description
+[FIX] Units: F-14A: corrected the VF-114 callsign
+
+[UPD] Weapons: reworked launcher reload times: launchers loading from the magazine on demand no longer wait a full reload cycle before their first load, arm launchers keep their rounds on the rails for at least 30 s and refill fired rails while idle, fire rates no longer drift at high time compression
+[UPD] AI: ships keep turning to unmask their launchers toward the most urgent threat while engaging
+[UPD] Unit Reference: fire rates of arm launchers are now calculated from their actual load cycle, launchers without a fire rate no longer show one
+[UPD] Flight Deck: halting or allowing air operations plays a "Wave off!" voiceover, the flight deck buttons are greyed out and the flight deck button is shaded red while air operations are halted
+[UPD] Sonar: submarines now return a stronger active sonar echo bow-on, as part of their side area echoes at every aspect (AreaTargetStrengthAllAspectShare in environment.ini)
+[UPD] Mission Editor: overhauled UI for ease of use, the scenario date/time controls show local and Zulu time with the UTC offset, updated Biologics toolbar icon
+[UPD] Scenario: "Warsaw Pact/First Strike at Cay Sal (1985)": US units updated to match what was present in the area
+[UPD] Units: Slava: new "Late" loadout (1988) with SA-N-6B, SS-N-12B and Top Plate radar
+[UPD] Units: most Soviet SAM-armed ships can now cue their SAMs from ESM data (passive mode of the engagement radars)
+[UPD] Units: P-42 now carries the Korshun ASW suite with RGB-15/25/55/75 sonobuoys
+[UPD] Units: Vulcan B.2: added AGM-45 twin racks (4x Shrike in total)
+[UPD] Sensors: raised sonobuoy deployment altitudes across the board
+[UPD] Sensors: Top Dome: max range reduced (200 -> 93 km), guidance mode changed from radio command to illumination
+[UPD] Sensors: Pop Group: gain increased (44 -> 50 dB)
+[UPD] Localization: added missing Russian UI translations, Russian texts for the new units, weapons and sonobuoys
+
+[NEW] Units: E-3C with APY-2 radar
+[NEW] Weapons: SA-N-6B (48N6) and SS-N-12B (P-1000 Vulkan)
+[NEW] Weapons: RGB-15, RGB-25, RGB-55 and RGB-75 sonobuoys (Korshun ASW suite)
+[NEW] Tutorials: Advanced Tutorial "04 - Myth of Mutual Support - Formation Management" by ryu1940
+[NEW] Mission Editor: buttons to open the mission file and folder and to copy their paths, controls for snow and fog density
+[NEW] Modding: EarlyLoad for arm launchers: the reload timer for the next load starts as soon as the previous load is on the rails
+
+===============================================================================
+
+30-Nov-2026: 0.9.3 Build 261130 Public Beta
+-------------------------------------------
+[FIX] Aircraft: lofted missile shots could make aircraft climb endlessly
+[FIX] Aircraft: VTOL landings could go on forever
+[FIX] Aircraft: loitering could make aircraft stall
+[FIX] Aircraft: aircraft attacking surface units with missiles or rockets popped up at the wrong distance
+[FIX] Aircraft: aircraft struggled to drop sonobuoys at close spacing, they now fly a run-in that lines them up with the row of drop points
+[FIX] Aircraft: jets kept attacking an ordered target with the gun after their bombs or missiles were gone, formation attack orders now only go to aircraft that still have a weapon for the target
+[FIX] CIWS: hit rates could grow too high in some situations
+[FIX] CIWS: mounts did not work properly at high time compression or against diving missiles
+[FIX] Sonar: surface ship sonars can hear other surface ships again, passive sonar contacts are now classified by the AI at the same pace as on the plot
+[FIX] Sensors: friendly spy units with shared sensors could be reclassified as neutral
+[FIX] Formations: the maximum formation speed was limited even when there was only one unit in the formation
+[FIX] Task Force Mode: aircraft with several types of air-to-air weapons had too high point values, and radar warning receivers were counted as ESM
+[FIX] Task Force Mode: the air ops and starting airborne flight tabs were not filled for auto-assigned aircraft and showed the wrong aircraft count
+[FIX] Task Force Mode: air wings were overwritten in single-ship missions like Pacific Strike 03B Holding the Lombok Strait
+[FIX] Task Force Mode: purchased air groups could be restored from the ship's original complement, and attaching squadrons to ships could pick the wrong aircraft
+[FIX] Task Force Mode: units could not be repaired in the reinforcement mode when timed repairs were not available
+[FIX] Campaign: aircraft losses were not recorded properly if the mission briefing was opened during the mission
+[FIX] Campaign: nation names consisting of two words were not localized in the enemy theater situation
+[FIX] Campaign: Strike Group Molniya: corrected the difficulty settings for the points-based mode
+[FIX] Campaign: Strike Group Molniya: the task force name is now used on the strategy map, in the campaign description, in the mission intros and in the Russian texts
+[FIX] Mission Editor: Air Ops waypoints were written in the pre-3D globe coordinate system
+[FIX] Mission Editor: crash when saving after play-testing a mission, a failed play-test launch now keeps the edited mission instead of saving into the temporary one
+[FIX] Mission Editor: errors when loading missions with a missing or malformed date/time, missing mission files or units that fail to load
+[FIX] UI: tactical map colors were missing on the briefing, Instant Action and campaign maps until a mission had been loaded
+[FIX] Rare errors with missing weapon mount nodes, when initializing CIWS mounts, when a wingman left its missile group, when selecting the track of a destroyed own torpedo, when units were removed while the rolling replay was recording, and in the supplies section of the unit status window
+[FIX] UI: the unit panel stopped following the selection after a unit's view model failed to load
+[FIX] Modding: a gun SpawnPosition override in a unit ini moved the effect positions instead of the spawn positions, and guns without a SpawnPosition in weapons.ini caused an error
+[FIX] Units: Ka-27: restored the sonobuoys in the bomb bay
+[FIX] Units: Lynx HAS.2: corrected climb rate, empty mass and fuel
+[FIX] Units: Kashin Mod variants: service dates now start at the end of the modernization
+[FIX] Units: Spruance ASROC and ABL variants: the descriptions now state that they are not fitted with a towed-array sonar
+[FIX] Sensors: SSQ-47 is now named "Range-Only"
+[FIX] Units: Oliver Hazard Perry (long hull): fixed the ECM setup
+[FIX] Units: MiG-23A, P-42, Ko-45: service date set to 1982 (same as the Vilnius)
+[FIX] Units: RoRo B: the SA-N-4, Strela and ZSU mounts now have hit areas
+
+[UPD] Task Force Mode: campaigns can now deliver reinforcements in both the points-based and the historical reinforcements mode
+[UPD] Campaign: the map in linear campaigns now has a Map menu to change the card style and toggle deployment zones, ports, airbases, task forces and operations
+[UPD] Campaign: Pacific Strike: rearming now happens after each mission, so the campaign screen shows the correct ammunition status between missions
+[UPD] Campaign: Pacific Strike: HMS Coventry was replaced with HMS Glasgow and HMS Exeter, Late loadouts were removed from the starting waves and more units were added to the waves
+[UPD] Campaign: Pacific Strike: 01 Raid on Okinawa and 02 Action in the Taiwan Strait: the E-3A is now on the friendly side, 02 adds a P-3C and an air recovery point for the F-15s
+[UPD] Campaign: Pacific Strike: loadouts can be changed in the Reinforcement Waves mode, completing 03B unlocks loadouts for all units arriving later, and the campaign rules now explain the points-based and the Reinforcement Waves mode separately
+[UPD] Campaign: Strike Group Molniya: 03 Lifeline at the Edge of the World: the Russian briefing warns more clearly about submarines
+[UPD] Campaign: Strike Group Molniya: Russian texts for the awards, updated German award images, localization fixes in 04 Chagos Gambit and 05 Shadow of the Enterprise
+[UPD] Campaign: UK/Falklands: 04A The Deseado Trap: reworked the whole mission flow for a better player experience
+[UPD] Campaign: UK/Falklands: 06 San Carlos Water Part 1: clearer mission accomplished message
+[UPD] Campaign: AR/Malvinas: AR04 Attack on the Screen: the British ships now withdraw east at flank speed once the first escort is sunk
+[UPD] Campaign: AR/Malvinas: simplified the rearm explanation in the campaign rules
+[UPD] Campaign: map previews now show friendly aircraft
+[UPD] Map: automatic label placement is now on by default
+[UPD] Map: sonobuoys are grouped like missile and torpedo salvos
+[UPD] Radio messages: time compression is only stopped when a radio sequence starts and can be increased again during playback
+[UPD] Weapons: GWS.30 Sea Dart launcher: faster reload (30 -> 8 s), salvo delay (3 -> 2 s) and return delay (5 -> 1 s)
+[UPD] Weapons: AGM-65B: impact size increased (Small -> SemiSmall)
+[UPD] Weapons: SA-N-6: new model and textures, minimum altitude reduced (82 -> 35 ft)
+[UPD] Weapons: SM-2 and SA-N-6: reduced terminal distance
+[UPD] Weapons: TASM: IOC/FOC dates moved one year earlier (1982/1984)
+[UPD] Sensors: Top Dome fire control radar: target/weapon channels doubled (now 6/12)
+[UPD] Units: Orel: hull sonar changed from Orion to Polinom
+[UPD] Units: MiG-23A: the Tbilisi air wing uses a different sea camouflage livery
+[UPD] Scenarios: all stock scenarios now show their author and whether they are historical or fictional
+[UPD] Unit Reference: national loadouts are shown for aircraft and helicopters that have them
+[UPD] Modding: jam effectiveness (ECM) and jam resistance (radars) are now given in dB (JamEffectivenessDB, JamResistanceDB), the old keys are converted on load, the encyclopedia shows both values
+[UPD] Localization: updated Chinese and Korean translations, Chinese translation for the AR/Malvinas campaign events
+
+[NEW] Campaign: Pacific Strike: Reinforcement Waves mode, ships and aircraft arrive at fixed stages of the campaign, varying with the difficulty level
+[NEW] Scenario: "Warsaw Pact/First Strike at Cay Sal (1985)"
+[NEW] Scenarios: scenarios can show an author name, a Steam Workshop link and whether they are historical or fictional, all three can be set in the Mission Editor
+[NEW] Flight deck: air operations can be halted and allowed again
+[NEW] Doctrine: new aircraft setting for dropping tanks in combat (Always, Never, When empty)
+[NEW] Aircraft: rockets can be fired in salvos of 2 to 32 rounds in a single pass
+[NEW] Modding Tools: radar/jammer calibration tool, the sonar test tool now also handles manual acoustic mitigation effects
+[NEW] Modding: ActiveReturnCurve in [SensorData] sets the active sonar return over the ping frequency
+
+===============================================================================
+
+23-Nov-2026: 0.9.3 Build 261123 Public Beta
+-------------------------------------------
+[FIX] Aircraft: orbiting aircraft did not slow down to loiter speed
+[FIX] Aircraft: loitering aircraft did not move in to visually identify air contacts
+[FIX] Aircraft: aircraft could struggle to line up for landing with the new flight model, they now keep full maneuverability during the landing approach
+[FIX] Task Force Mode: points could be overspent, the "buy empty" option was too cheap and selling air stores could turn a profit
+[FIX] Task Force Mode: ships could appear twice in the mission deployment and in the flight deck preparation
+[FIX] Campaign: the month in the debrief date was not localized
+[FIX] Campaign: nation names in the task force builder filters were not localized
+[FIX] Campaign: campaign names and descriptions without a translation now fall back to English
+[FIX] Campaign: Falklands War 1982 (Britain): 08 Final Approach: the landing ship survival trigger checked the wrong side
+[FIX] Scenario: "NATO/Don't Mess With Texas - Blue (1981)": USS Texas now uses its 1981 fit
+[FIX] Damage: a system could be damaged several times by the same explosion
+[FIX] Save/Load: loaded ground units could end up below the ground
+[FIX] Save/Load: saving could fail when submarines had missile targets, and loading could fail for flight decks with taxiing aircraft
+[FIX] Terrain: mountains were up to 32 m lower at the High and Very High quality levels
+[FIX] Terrain: tiles without rivers or lakes could pick up the rivers and lakes of the previously loaded tile
+[FIX] Terrain: out of memory crashes while building the terrain
+[FIX] Tutorials: video tutorials were not playing properly
+[FIX] UI: the French tutorial window and the Spanish "Dong Hoi" briefing could not be displayed
+[FIX] Mission Editor: loading an unfinished mission and pressing Play or Save caused an unhandled error, load failures are now reported
+[FIX] Mission Editor: errors when removing objectives or groups and when calculating ETAs
+[FIX] Flight deck: error when readying aircraft without a loadout
+[FIX] Formations: errors when adding units to or moving stations of a disbanded formation, or recalling a formation without a leader
+[FIX] Crashes with invalid save names, deleted save folders, briefly locked ini files, a missing config.ini or controls.ini, and when deleting generated mission folders under Wine/CrossOver
+[FIX] Many rare errors when units were destroyed, while a map was loading or while quitting the game
+[FIX] Crash reports: native crash reports were sent even with mods enabled or without analytics consent
+[FIX] Voiceovers: corrected the Argentine Spanish "engage track" and "engaging track" lines
+[FIX] Units: County class (all): 4.5" gun magazine count (doubled)
+[FIX] Units: Lynx HAS.2: maximum range (125 -> 335 nm)
+[FIX] Units: EKA-3B: now uses the AN/ALT-27 barrage jammer (S and VHF band)
+[FIX] Units: Super Etendard: now uses the Agave radar instead of the Cyrano IV-M
+[FIX] Units: Victor: misaligned elevator
+
+[UPD] Aircraft: improved modeling and handling of the new flight model, especially turn rates
+[UPD] Aircraft: improved performance of the new flight model and air combat against targets at different altitudes
+[UPD] Campaign: unified, more compact campaign setup with scrolling and a fixed Play button, options that don't apply are hidden and repair presets show their values right away
+[UPD] Campaign: Additional Air-Launched Exocets is now a checkbox, the expanded stock is capped at 30 missiles
+[UPD] Campaign: airbases handle modded aircraft better, which could keep missions from launching
+[UPD] Scenario: "Warsaw Pact/Valuable Target (1985)": the Kresta I was replaced with a Kynda to restore the old scenario gameplay, and the Ka-25Ts is no longer duplicated on the Isakov
+[UPD] Sonar: surface ships can again only be heard by submarine sonars and torpedoes
+[UPD] Land units: hits on already destroyed parts still wear down the unit, so land units are more consistent to kill
+[UPD] Maps: the mission editor, briefings, campaign maps and the Instant Action map now use the same map as the missions
+[UPD] Mission Editor: sides can have a separate night map color, side colors can also be given as R,G,B
+[UPD] Missions: setting AllowResume=True in the [Mission] section of config.ini allows to continue an ended mission with Escape
+[UPD] Memory: considerably less memory use in missions (terrain data and water masks), which reduces out of memory crashes
+[UPD] Tutorials: cleaned up the organization of the Tutorials section
+[UPD] Units: Harrier GR.1: added the Falklands-correct tail antenna, adjusted all liveries accordingly
+[UPD] Units: Leander Batch 2, County Batch 2, Centaur: GWS-24 replaced with GWS-21/22
+[UPD] Units: Trafalgar class: added a Late loadout
+[UPD] Units: Orel: added Late and NoAShM loadouts
+[UPD] Units: Ko-45: added a TV aiming system and laser designator, new long range anti-ship loadout with the KAB-500L
+[UPD] Localization: Chinese and German translations for the Falklands War 1982 (Britain) campaign, updated Russian translations
+
+[NEW] Campaign: Strike Group Molniya 1985 (USSR) can now be played in Task Force Mode, all missions were updated with new units and mechanics, and there are new events and campaign results
+[NEW] Mission Editor: random unit editor, allows setting up and weighting random units by % chance for each unit, variant or squadron - works for all unit types
+[NEW] Mission Editor: onboard fuel state and cargo fuel state for air units
+[NEW] Tutorials: new Advanced Tutorial series by ryu1940: "Salvo Warfare", "Contact Triage" and "Advanced ASW Tactics"
+[NEW] Weapons: Spearfish heavyweight torpedo
+[NEW] Units: variants for the South African Minister class missile boats (Saar 4) and the Pakistani Gearing FRAM destroyers
+[NEW] Modding: torpedoes can lose speed and range with depth (DepthSpeedLoss, DepthEfficiencyLoss), shown in the torpedo controls and the encyclopedia
+
+===============================================================================
+
+16-Nov-2026: 0.9.3 Build 261116 Public Beta
+-------------------------------------------
+[New] Aircraft are capable of toss bombing, selected via right clicking on the bomb before dropping. This is less accurate, but will provide longer range. Only some aircraft are capable of this.
+
+Other changes as below for the Public Release
+
+===============================================================================
+
+16-Nov-2026: 0.9.3 Build 261116 Public Release
+----------------------------------------------
+[FIX] Campaign: a single destroyed unit in a formation could keep the whole formation from spawning
+[FIX] Campaign: messages can now be scrolled, which prevents a soft-lock from hidden buttons at higher UI zoom levels
+[FIX] Campaign: the Service Record export cut off the bottom row of units
+[FIX] Campaign: Falklands War 1982 (Britain) and Guerra de Malvinas 1982 (Argentina): renamed merchant ships used the wrong variants and could show MISSING TEXT
+[FIX] Campaign: Falklands War 1982 (Britain): corrected the points allocated for the Difficult and Moderate settings
+[FIX] Task Force Mode: point accounting could get out of sync, all point changes are now booked in a single account
+[FIX] Guns: proximity-fuzed bursts against missiles and aircraft were not effective enough, each burst now rolls its own fragment kill chance
+[FIX] Guns: the lead calculation against very fast targets (e.g. Mach 2+ sea-skimmers) could jump around so the mounts never settled on the target
+[FIX] Missiles: against maneuvering aircraft, missiles could fall into a tail chase or stop steering at the end, terminal guidance now uses proportional navigation
+[FIX] Scenarios: leaving a scenario from the debrief could be treated like leaving a campaign mission
+[FIX] UI: Escape could stay blocked in the next mission after leaving a mission while a message was open
+[FIX] Mission Editor: stores of identical launchers were not combined correctly for loadouts that add their own launchers (e.g. Spruance ABL AntiShip)
+[FIX] UI: "null" was shown in the "Engage with system" buttons in the bottom bar for laser designators and offensive ECM
+[FIX] Units: corrected displacements, speeds, dimensions, powerplant types and shaft horsepower for most British and Argentine vessels
+[FIX] Units: Veinticinco de Mayo: fire effect position
+[FIX] Units: Bristol class (1979): chaff effects
+[FIX] Units: Drummond: wrong main gun
+[FIX] Units: F-4E, F-4J: corrected SEAD/CAS loadouts
+[FIX] Units: Sea King HAS.5: added the missing Sea Searcher radar
+[FIX] Units: SH-3/S-61 family (SH-3H, S-61D, HSS-2, Sea King HAS.5): reduced top speed to 112-120 kt
+[FIX] Units: Wessex family: reduced top speed to 115 kt
+[FIX] Units: S-2E Tracker: roles
+[FIX] Units: Harrier GR.1: removed the incorrect dorsal blade antenna
+[FIX] Weapons: OTO Melara Mod 56 howitzer: fire rate
+[FIX] Weapons: Hedgehog mortar description
+[FIX] Sea Power wasn't working with GeForce Now anymore, this one should fix it
+
+[UPD] Campaign: Falklands War 1982 (Britain): HMS Hermes remains the fixed flagship, but losing her no longer ends the whole campaign in defeat
+[UPD] Campaign: Falklands War 1982 (Britain): the flagship in the points-based mode can now properly satisfy the ending conditions
+[UPD] Campaign: Falklands War 1982 (Britain): 03 Carriers at War: clearer objectives, the player can decide to hunt the Veinticinco de Mayo or withdraw and preserve the force
+[UPD] Campaign: Falklands War 1982 (Britain): 04A The Deseado Trap: reworked based on player feedback and difficulty - the submarine starts with more space, cleaner sonobuoy placement by the ASW net, fewer sonobuoy drops, and aircraft without looping routes now return to base
+[UPD] Campaign: Falklands War 1982 (Britain): HMS Spartan added to the initial reinforcements before 04A
+[UPD] Campaign: Falklands War 1982 (Britain): 06 San Carlos Water Part 1 and 07 San Carlos Water Part 2 are now plain timer missions, enemy aircraft no longer have to clear the area, which could keep the missions from ending
+[UPD] Campaign: Guerra de Malvinas 1982 (Argentina): reworked the points-based economy for more flexibility, more ships are available at the beginning
+[UPD] Campaign: Guerra de Malvinas 1982 (Argentina): only sinking the carriers counts towards the mission outcome, damaging them no longer does
+[UPD] Campaign: Guerra de Malvinas 1982 (Argentina): the campaign messages now make clear that sinking both Hermes and Invincible ends the campaign right away
+[UPD] Campaign: Falklands War 1982 (Britain) and Guerra de Malvinas 1982 (Argentina): submarine missions now start at ahead one third
+[UPD] Scenario: "Warsaw Pact/Valuable Target (1985)": the Krivak was detached from the Isakov Strike Group with a new starting position, heading and waypoint
+[UPD] Guns: additional tuning of hit rates against aircraft and gun fire control performance
+[UPD] Weapons: units now report when they hold or cancel an engagement and why (no launcher available, all launchers empty, target no longer detected)
+[UPD] Weapons: AS.12: increased blast radius
+[UPD] Weapons: TLAM: minimum range reduced to 20 nm
+[UPD] Weapons: Tomahawk: cruise speed reduced to 470 kt (Mach 0.7)
+[UPD] Weapons: TASM: adjusted flight profile, ECCM and terminal altitude, IOC/FOC dates set back to 1983/1985
+[UPD] Sensors: Sea Spray: horizontal angles expanded (±90 -> ±120 degrees)
+[UPD] Terrain: the Falklands now use their own (work in progress) biome with new terrain textures, settlements and vegetation instead of the Central European set
+[UPD] Localization: German translation for the campaign scenarios, updated Chinese and Russian translations
+
+[NEW] Scenario: "NATO/Don't Mess With Texas - Blue (1981)"
+[NEW] Units: ARA Santiago del Estero (S-22) as a hull for the Santa Fe class
+[NEW] Weapons: Iowa class: 16"/50 AP and ICM rounds in addition to the HC rounds
+
+===============================================================================
+
 13-Nov-2026: 0.9.2 Build 261113 Public Release
 ----------------------------------------------
 [FIX] Campaign: objectives and scoring were sometimes not saved or loaded properly, which led to strange results

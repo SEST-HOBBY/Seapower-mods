@@ -113,7 +113,7 @@
 <LineBreak/>
 <Run FontSize="24">Moriyuki Hisida (Japan)</Run>
 <LineBreak/>
-<Run FontSize="24">Seba Vasconcellos (Argentina)</Run>
+<Run FontSize="24">Seba Vasco (Argentina)</Run>
 <LineBreak/>
 <LineBreak/>
 <Run FontSize="36" Text="{Binding Path=LanguageResourceHandler.LanguageDictionary[creditstesting], Converter={StaticResource UppercaseConverter}}"/>

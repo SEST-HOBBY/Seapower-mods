@@ -39,11 +39,11 @@
 		<!-- Player unit summary -->
 		<Border Canvas.Right="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
 			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="CARRIER AIR WING 11 (ATTU AFB):" TextDecorations="Underline"/><LineBreak/><LineBreak/>
-                <Run Text="2 x P-3C VP-5 'Mad Foxes'"/><LineBreak/>
-                <Run Text="6 x F-14A VF-84 'Jolly Rogers'"/><LineBreak/>
-                <Run Text="4 x A-6E VA-34 'Blue Blasters'"/><LineBreak/>
-                <Run Text="2 x A-7E VA-146 'Blue Diamonds'"/>
+                <Run Text="SHEMYA AIR DETACHMENT:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
+                <Run Text="2 x P-3C VP-9 'Golden Eagles'"/><LineBreak/>
+                <Run Text="6 x F-14A VF-114 'Aardvarks'"/><LineBreak/>
+                <Run Text="4 x A-6E VA-95 'Green Lizards'"/><LineBreak/>
+                <Run Text="2 x A-7E VA-22 'Fighting Redcocks'"/>
            </TextBlock>
 		</Border>
 
@@ -71,10 +71,10 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- Attu AFB -->
-		<StackPanel Orientation="Vertical" Canvas.Left="815" Canvas.Top="280">
+		<!-- Shemya AB -->
+		<StackPanel Orientation="Vertical" Canvas.Left="965" Canvas.Top="295">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="Attu AFB"/>
+                <Run Text="Shemya AB"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Airbase}"/>
@@ -82,10 +82,10 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- P-3C 'Mad Fox' -->
+		<!-- P-3C 'Golden Eagle' -->
 		<StackPanel Orientation="Vertical" Canvas.Left="750" Canvas.Top="350">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="P-3C 'Mad Fox'"/>
+                <Run Text="P-3C 'Golden Eagle'"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Air}"/>

@@ -1,0 +1,93 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,26"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <Border.OpacityMask>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1">
+            <GradientStop Color="#E0000000" Offset="0"/>
+            <GradientStop Color="#B0000000" Offset="0.32"/>
+            <GradientStop Color="#F0000000" Offset="0.35"/>
+            <GradientStop Color="#B0000000" Offset="0.71"/>
+            <GradientStop Color="#E0000000" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.OpacityMask>
+        <StackPanel>
+          <TextBlock Text="机密" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+          <TextBlock Text="仅限A类英国人员查看" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+        </StackPanel>
+      </Border>
+      <TextBlock TextDecorations="Underline" FontSize="20" LineHeight="26" Margin="0,0,0,18">
+行动命令2/82
+    <LineBreak/>
+    长尾小鹦鹉行动
+      </TextBlock>
+      <TextBlock Margin="0,0,0,22">
+副本编号5/25
+    <LineBreak/>
+    诺斯伍德舰队总司令
+    <LineBreak/>
+    1982年4月12日1800Z时
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,22"/>
+      <TextBlock Margin="0,0,0,20">
+参考：1982年4月7日2230Z时舰队总司令文件编号AAA/ACA/IGF（非全体收件方持有或需要）
+    <LineBreak/>
+   全命令使用的时区：协调世界时。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="1.态势：" TextDecorations="Underline"/>阿根廷军队已占领南乔治亚岛的古利德维肯。据评估，其守军规模约为54名海军陆战队员，配备轻武器、迫击炮和反坦克武器。通过水面增援，或使用P-2/C-130进行侦察仅存在理论可能性。在向此岛屿运送增援后，敌方圣菲号潜艇和喜事湾号运输船目前正停留在附近海域。预计此区域将出现恶劣天气、低云、积冰和冰山。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="2.任务：" TextDecorations="Underline"/>尽快收复南乔治亚岛。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="3.执行：" TextDecorations="Underline"/> 从东北方靠近坎伯兰湾。对此区域进行侦察，找到阿根廷地面阵地、圣菲号潜艇和喜事湾号运输船的位置。通过直升机将第22特种空勤团成员从你的船只投送至岸上。使用舰炮与阿根廷岸上阵地和近海运输船交战。在尽可能降低人员和装备损失的情况下消灭阿根廷人员。行动启动代号为“蒲公英”。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="4.勤务支援：" TextDecorations="Underline"/>行动开始前，特遣大队已从皇家辅助舰队的奥斯汀堡号完成了物资、粮食和弹药的补给。夺回岛屿后仅提供燃料和必要物资。目前暂无舰上弹药补给计划。请节省剩余军械。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="5.指挥和信号：" TextDecorations="Underline"/> 舰队总司令保留行动指挥权。特遣大队指挥官指挥登陆部队。电磁辐射策略由特遣大队指挥官自行决定。此次行动代号为“长尾小鹦鹉”。此代号为限制级，即机密级限定。收到本消息后立即使用信号确认。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run>舰队总司令</Run>
+    <LineBreak/>
+    J·D·E·菲尔德豪斯上将
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="机密/仅限A类英国人员查看" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

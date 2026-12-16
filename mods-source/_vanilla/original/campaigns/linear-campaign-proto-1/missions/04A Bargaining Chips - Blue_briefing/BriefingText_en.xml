@@ -31,16 +31,16 @@
 	-->
     <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
       1. (S) SITUATION:
-      <LineBreak/>USSR forces are en route Attu Island attempting to seize the island as negotiating leverage in the ongoing peace talks between the Warsaw Pact and NATO. While forces were observed getting underway from Kamchatka, including Task Force Vostok, inclement weather has driven off all ISR flights, and enemy forces have been unlocated for several days. Elements of Task Force 75.3 have been rushed north to aid in the defense and assets from Carrier Air Wing 11 have surged deployed to Casco airfield on Attu. Gather your forces, locate the invasion force and destroy them.
+      <LineBreak/>USSR forces are en route Shemya Island attempting to seize the island as negotiating leverage in the ongoing peace talks between the Warsaw Pact and NATO. While forces were observed getting underway from Kamchatka, including Task Force Vostok, inclement weather has driven off all ISR flights, and enemy forces have been unlocated for several days. Elements of Task Force 75.3 have been rushed north to aid in the defense and assets from Carrier Air Wing 11 have surged deployed to Shemya Air Base. Gather your forces, locate the invasion force and destroy them.
       <LineBreak/><LineBreak/>
       2. (S) MISSION:
-<LineBreak/>2.1 Destroy all amphibious forces en route Attu Island.
+<LineBreak/>2.1 Destroy all amphibious forces en route Shemya Island.
 <LineBreak/>2.2 Destroy all remaining forces as able.
 <LineBreak/><LineBreak/>
       3. (S) EXECUTION:
 <LineBreak/>3.1 EMCON policy at your discretion. Recommend full EMCON until P-3 checks in to establish surface picture.
 <LineBreak/>3.2 TF 75.3 is en route from the south.
-<LineBreak/>3.3 CVW-11 forces are on station at Attu.
+<LineBreak/>3.3 CVW-11 forces are on station at Shemya.
       <LineBreak/><LineBreak/>
       4. (S) ENEMY OOB:
 <LineBreak/>4.1 Task Force Vostok
@@ -60,11 +60,11 @@
 <LineBreak/>5.1.2 USS Worden CG-18
 <LineBreak/>5.1.3 USS Callaghan DDG-994
 <LineBreak/>5.1.4 USS Copeland FFG-25
-<LineBreak/>5.2 CVW-11 Detachment
-<LineBreak/>5.2.1 2x P-3, 1 off deck en route search area
-<LineBreak/>5.2.2 6x F-14A
-<LineBreak/>5.2.3 4x A-6E
-<LineBreak/>5.2.4 2x A-7E
+<LineBreak/>5.2 CVW-11 Detachment and VP-9 Support
+<LineBreak/>5.2.1 2x P-3C VP-9, 1 off deck en route search area
+<LineBreak/>5.2.2 6x F-14A VF-114
+<LineBreak/>5.2.3 4x A-6E VA-95
+<LineBreak/>5.2.4 2x A-7E VA-22
 <LineBreak/><LineBreak/>
       6. (S) INTEL ASSESSMENT:
 <LineBreak/>6.1 Assess with medium confidence that USSR attack submarines will be escorting the invasion force.
