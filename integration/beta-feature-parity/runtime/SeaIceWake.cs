@@ -213,9 +213,17 @@ internal sealed class IceCarve
     internal List<long> TakeDirty(int max)
     {
         var list = new List<long>();
-        foreach (var k in dirty) { if (list.Count >= max) break; list.Add(k); }
-        foreach (var k in list) dirty.Remove(k);
+        TakeDirty(max, list);
         return list;
+    }
+
+    // The same into the caller's list (cleared first): the sheet asks every frame, without garbage.
+    internal void TakeDirty(int max, List<long> into)
+    {
+        into.Clear();
+        if (dirty.Count == 0) return;
+        foreach (var k in dirty) { if (into.Count >= max) break; into.Add(k); }
+        foreach (var k in into) dirty.Remove(k);
     }
 
     // The last published snapshot (never rebuilt here): what the speed rule and the mesher threads read.

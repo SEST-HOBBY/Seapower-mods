@@ -1132,7 +1132,22 @@ internal sealed class IceChunkMesh
     internal bool[] Solid = new bool[0]; // Grid x Grid, row by row from the south-west: all four corners ice
     internal int IceCells, OpenCells;
     internal double MeanFraction;
-    internal int TriangleCount => Triangles.Length / 3;
+    // Vertex and index counts. Built into a scratch (IceMesher.Build with an IceMeshScratch), the
+    // geometry stays in the scratch's lists and the three arrays above are left empty.
+    internal int VertexCount, IndexCount;
+    internal int TriangleCount => IndexCount / 3;
+}
+
+// The mesher's working storage, reused from one chunk to the next on the same thread, so a chunk
+// build leaves no garbage behind but its result (SeaIceSheet's light pass: the stutter near ice
+// was the garbage collector catching up with megabytes of growing lists, copies and per-cell
+// arrays per chunk). Verts and Norms hold xyz triples, Tris the indices, as IceChunkMesh's arrays.
+internal sealed class IceMeshScratch
+{
+    internal readonly List<float> Verts = new List<float>(16384), Norms = new List<float>(16384);
+    internal readonly List<int> Tris = new List<int>(16384);
+    internal double[] Field = new double[0];
+    internal void Reset() { Verts.Clear(); Norms.Clear(); Tris.Clear(); }
 }
 
 internal struct IceChunkSpec
@@ -1177,15 +1192,24 @@ internal static class IceMesher
 
     // percentAt(eastKm, northKm): concentration percent. Sampled on a 5 x 5 lattice per chunk and
     // interpolated, so a chunk costs 25 model evaluations however fine its grid.
-    internal static IceChunkMesh Build(IceChunkSpec s, Func<double, double, double> percentAt)
+    internal static IceChunkMesh Build(IceChunkSpec s, Func<double, double, double> percentAt) => Build(s, percentAt, null);
+
+    // With a scratch: the geometry is left in scratch.Verts / Norms / Tris (the mesh's arrays stay
+    // empty; VertexCount and IndexCount say how much), valid until the scratch's next build. Without:
+    // a fresh scratch, copied into the mesh's arrays. The two give the same geometry (SeaIceTests).
+    internal static IceChunkMesh Build(IceChunkSpec s, Func<double, double, double> percentAt, IceMeshScratch scratch)
     {
+        bool copy = scratch == null;
+        if (copy) scratch = new IceMeshScratch();
+        scratch.Reset();
         double e0 = s.CentreEastKm - s.SizeKm / 2, n0 = s.CentreNorthKm - s.SizeKm / 2;
         var lattice = Lattice(e0, n0, s.SizeKm, percentAt);
         bool floes = s.Detail && SeaIceFloes.On && FloeRegime(lattice, s.EdgePercent);
         int n = Math.Max(2, floes && s.FloeCells > s.Cells ? s.FloeCells : s.Cells);
         double h = s.SizeKm / n;
         var push = floes && s.Carve != null && SeaIceFloes.PushM > 0 ? new SeaIceFloes.Push(s.Carve, SeaIceFloes.PushM, s.Seed, (e, nn) => SeaIceField.DrawnFraction(percentAt(e, nn), s.EdgePercent)) : null;
-        var f = new double[(n + 1) * (n + 1)];
+        if (scratch.Field.Length < (n + 1) * (n + 1)) scratch.Field = new double[(n + 1) * (n + 1)];
+        var f = scratch.Field;
         double sum = 0;
         int carved = 0;
         for (int j = 0; j <= n; j++)
@@ -1203,12 +1227,13 @@ internal static class IceMesher
                 f[j * (n + 1) + i] = v0;
             }
         var solid = new bool[n * n];
-        var mesh = new IceChunkMesh { MeanFraction = sum / f.Length, CarvedCells = carved, Grid = n, Solid = solid, PushedFloes = push != null ? push.Count : 0, Floes = floes };
-        var verts = new List<float>(4096);
-        var norms = new List<float>(4096);
-        var tris = new List<int>(4096);
+        var mesh = new IceChunkMesh { MeanFraction = sum / ((n + 1) * (n + 1)), CarvedCells = carved, Grid = n, Solid = solid, PushedFloes = push != null ? push.Count : 0, Floes = floes };
+        var verts = scratch.Verts;
+        var norms = scratch.Norms;
+        var tris = scratch.Tris;
         var poly = new double[8 * 3];
         var cross = new bool[8];
+        double[] cx = new double[4], cy = new double[4], cf = new double[4];
         for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
             {
@@ -1217,7 +1242,9 @@ internal static class IceMesher
                 mesh.IceCells++;
                 if (f0 > 0 && f1 > 0 && f2 > 0 && f3 > 0) solid[j * n + i] = true;
                 // walk the cell's corners counter-clockwise seen from above (east right, north up)
-                double[] cx = { i, i + 1, i + 1, i }, cy = { j, j, j + 1, j + 1 }, cf = { f0, f1, f2, f3 };
+                cx[0] = i; cx[1] = i + 1; cx[2] = i + 1; cx[3] = i;
+                cy[0] = j; cy[1] = j; cy[2] = j + 1; cy[3] = j + 1;
+                cf[0] = f0; cf[1] = f1; cf[2] = f2; cf[3] = f3;
                 int count = 0;
                 for (int k = 0; k < 4; k++)
                 {
@@ -1280,9 +1307,14 @@ internal static class IceMesher
                     if (contour) mesh.ContourWalls++; else mesh.BorderWalls++;
                 }
             }
-        mesh.Vertices = verts.ToArray();
-        mesh.Normals = norms.ToArray();
-        mesh.Triangles = tris.ToArray();
+        mesh.VertexCount = verts.Count / 3;
+        mesh.IndexCount = tris.Count;
+        if (copy)
+        {
+            mesh.Vertices = verts.ToArray();
+            mesh.Normals = norms.ToArray();
+            mesh.Triangles = tris.ToArray();
+        }
         return mesh;
     }
 
@@ -1444,4 +1476,26 @@ internal static class IceSheetRule
     // camera jump refills in well under a second instead of 6 chunks per half second.
     internal static double Budget(int missing) => missing > 8 ? RefillBudgetMs : UploadBudgetMs;
     internal static bool MayUpload(int uploadedThisFrame, double elapsedMs, double budgetMs) => uploadedThisFrame == 0 || elapsedMs < budgetMs;
+
+    // Wave riding (SeaIceSheet.Heave). Every Ceto sample is a QueryWaves call, the dearest thing the
+    // sheet does each frame. The full pass (SeaIceLightPass=0, the 15 Dec behaviour) samples every
+    // drawn chunk at five points every eighth frame: about 100 calls a frame. The light pass (the
+    // default) keeps that for the 1 km chunks round the camera, where the heave is seen, and gives
+    // the 4 km and 16 km chunks (4 to 96 km away, where a swell averages out over the chunk) and the
+    // superseded ones one centre sample, every 16th and 64th frame: about 45 calls a frame. A chunk
+    // is placed (all its samples) whenever it is uploaded or the origin moves, whatever the cadence.
+    internal const int FullSamples = 5, FullPeriod = 8;
+    internal static int HeaveSamples(int level, bool stale, bool light) => !light ? FullSamples : stale || level > 0 ? 1 : FullSamples;
+    internal static int HeavePeriod(int level, bool stale, bool light) => !light ? FullPeriod : stale || level == 1 ? 16 : level >= 2 ? 64 : FullPeriod;
+    // slot: the chunk's own stable number, so the chunks of one level are spread over the frames of a period.
+    internal static bool HeaveDue(int frame, int slot, int period) => period <= 1 || ((frame + slot) % period + period) % period == 0;
+
+    // Pooled geometry buffers grow to the next power of two (at least 4096 elements), so a pool of a
+    // few buffers settles at the largest chunks' sizes and is never reallocated again.
+    internal static int BufferCapacity(int need)
+    {
+        int c = 4096;
+        while (c < need && c < (1 << 29)) c <<= 1;
+        return Math.Max(c, need);
+    }
 }
