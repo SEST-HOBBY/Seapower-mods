@@ -35,6 +35,7 @@ import copy
 import hashlib
 import importlib.util
 import io
+import json
 import os
 import inspect
 import re
@@ -493,8 +494,11 @@ class StaleE7ASensors(unittest.TestCase):
     of the game's sensors at old values and shadowed Red Storm Arsenal's own
     SPG-60/62 and MGK-355/400. The owner chose on 30 Nov 2026 to take them
     back (STALE_SENSOR_COPY): the built file carries what would win without
-    the copy, the game's 0.9.3 Build 261130 text (data/game-reference) where
-    no other mod defines the section."""
+    the copy, the game's own text where no other mod defines the section. That
+    text is the newest build's in data/game-builds.json (data/game-reference),
+    so the game's later fixes stay: a pack built from Build 261130's text put
+    the old Top Dome, Plinth Net, Scoop Pair, Pop Group and RGB sonobuoy
+    values back over Build 261204's corrections."""
 
     @classmethod
     def setUpClass(cls):
@@ -504,10 +508,33 @@ class StaleE7ASensors(unittest.TestCase):
         cls.rsa = read(ROOT / "mods-source/3413868677/systems/sensors.ini")
         cls.built = read(FIXES / "systems" / "sensors.ini")
 
-    def test_reference_is_the_261130_game_file(self):
-        log = read(self.build.GAME_REFERENCE / "changelog.txt")
-        self.assertIn("0.9.3 Build 261130", log.split("\n\n")[0] + log[:400])
+    def test_reference_is_the_newest_game_build(self):
+        builds = json.loads(read(ROOT / "data" / "game-builds.json"))["builds"]
+        version = builds[-1]["version"]
+        self.assertEqual(self.build.GAME_REFERENCE, ROOT / "data" / "game-reference" / version)
+        # The changelog's first entry is that build ("0.9.3 Build 261204 Public
+        # Beta" for version 0.9.3-261204b: the game's log leaves off the letter).
+        number, build = version.split("-", 1)
+        first = re.search(r"(?m)^\d\d-\w{3}-\d{4}: (.+)$", read(self.build.GAME_REFERENCE / "changelog.txt"))
+        self.assertIn(f"{number} Build {build.rstrip('abcdefghijklmnopqrstuvwxyz')} ", first.group(1) + " ")
         self.assertGreater(len(headers(self.game)), 570)
+
+    def test_every_restored_game_section_is_the_reference_text(self):
+        k = self.build.keyed
+        names = re.findall(r"(?m)^# \[([^\]]+)\]: the game's own definition \(([^)]+)\)", self.built)
+        self.assertGreater(len(names), 150)
+        for name, label in names:
+            with self.subTest(name=name):
+                self.assertEqual(label, self.build.GAME_LABEL)
+                self.assertEqual(k(section(self.built, name)), k(section(self.game, name)))
+
+    def test_game_fixes_the_copy_would_undo_are_restored(self):
+        # Build 261204 corrected these; the copy still holds the older values.
+        k = self.build.keyed
+        for name in ("Top_Dome", "Plinth_Net", "Scoop_Pair", "Pop_Group", "RGB-2_Sonar"):
+            with self.subTest(name=name):
+                self.assertNotEqual(k(section(self.e7a, name)), k(section(self.game, name)))
+                self.assertEqual(k(section(self.built, name)), k(section(self.game, name)))
 
     def test_game_sections_restored_at_the_game_text(self):
         k = self.build.keyed
