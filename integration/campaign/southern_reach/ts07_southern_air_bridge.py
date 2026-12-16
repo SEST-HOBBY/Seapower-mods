@@ -38,7 +38,10 @@ MISSION = dict(
             "RELIEF 21 - an A330, a civil charter carrying the New Zealand relief detachment's "
             "advance party - is inbound to Sydney on the air bridge with WEDGETAIL 06 beside "
             "her and SENTRY 23, a Triton, above them both. Two Sydney-Auckland services are on "
-            "the same route and a cruise ship and a coastal bulker are under it.\\n\\nLIAONING is"
+            "the same route and a cruise ship and a coastal bulker are under it. Two MQ-28A "
+            "Ghost Bats out of Williamtown, GHOST BAT 31 and 32, sit on the Wedgetail's wing: "
+            "uncrewed, carrying AMRAAMs in their bays, and flown to put themselves between her "
+            "and anything fired at her.\\n\\nLIAONING is"
             " two hundred and fifty miles south-east. A J-15 pair with a J-15D behind them is "
             "routed onto the charter's track and the flight is assessed as an armed "
             "interception threat. Your force is on the track with the destroyer's missiles as "
@@ -51,7 +54,8 @@ MISSION = dict(
             " is to be between the carrier's flight and both of them."
         )),
     forces=(
-        "Your task group with its Poseidon and Williamtown fighters if assigned; Wedgetail 06; "
+        "Your task group with its Poseidon and Williamtown fighters if assigned; Wedgetail 06 "
+        "with Ghost Bat 31 and 32, two MQ-28A loyal wingmen, on her wing; "
         "Sentry 23, a Triton; Texaco 61, a USAF KC-46A tanker, east of Sydney; the charter "
         "Relief 21. Neutral: two Sydney-Auckland airliners, a "
         "cruise ship, a coastal bulker. Opposing: Liaoning to the south-east, a J-15 pair and a"
@@ -84,6 +88,9 @@ MISSION = dict(
         # the airliners on the real route, the ships under it.
         "relief": S(-36.60, 153.30, "Relief 21", heading=320, alt=35000),
         "aew": S(-36.35, 152.95, "Wedgetail 06", heading=320, alt=32000),
+        # The Ghost Bats a mile off the Wedgetail's wing, a thousand feet
+        # below her, on her heading.
+        "wingmen": S(-36.33, 152.97, "Ghost Bat pair", heading=320, alt=31000),
         "high": S(-36.40, 153.20, "Sentry 23", heading=320, alt=50000),
         "escort": S(-36.00, 152.50, "Escort group", heading=320),
         "mpa": S(-36.20, 152.20, "Maritime patrol", heading=320, alt=12000),
@@ -114,6 +121,15 @@ MISSION = dict(
           route=[(-34.60, 152.10, 35000), (-33.85, 151.55, 20000)], telegraph=3),
         U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 06",
           alt=32000, weapons="Hold"),
+        # MQ-28A Ghost Bat (3855033344): the RAAF's loyal wingman, close
+        # escort for the Wedgetail out of Williamtown. Weapons Tight: they
+        # fire only at an identified hostile, never into the airliners'
+        # box. Its Guardian AI turns an airframe into the path of a missile
+        # aimed at the crewed aircraft it flies with.
+        U("blue", "mq-28-ghost-bat", "raaf_mq-28a", "wingmen", name="Ghost Bat 31",
+          squadron="Squadron1", alt=31000, loadout="AirToAir", weapons="Tight"),
+        U("blue", "mq-28-ghost-bat", "raaf_mq-28a", "wingmen", name="Ghost Bat 32",
+          squadron="Squadron1", alt=31000, loadout="AirToAir", weapons="Tight"),
         U("blue", "SEST_ADF_Persistent_ISR", "raaf_mq-4c_triton", "high",
           name="Sentry 23", weapons="Hold"),
         # A USAF KC-46A on the Enhanced Air Cooperation rotation, looping a
@@ -154,7 +170,7 @@ MISSION = dict(
     window=dict(buy=True, repair=True, rearm=True, airbase_prep=True,
                 allow=["ran_ffh_anzac", "ran_ddg_hobart", "ran_opv_arafura",
                        "ran_mh-60r", "usn_p8", "raaf_mq-4c_triton", "E7A_Wedgetail",
-                       "raaf_f-35a", "usn_fa-18f_blk3", "usn_ea-18g"],
+                       "raaf_f-35a", "raaf_mq-28a", "usn_fa-18f_blk3", "usn_ea-18g"],
                 flights=[RECON, CAP],
                 situation=(
                     "Sydney, before the air bridge. Force allocation, repairs and ammunition "

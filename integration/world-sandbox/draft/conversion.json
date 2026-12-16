@@ -8330,11 +8330,11 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 260,
-    "aircraft": 179
+    "aircraft": 180
    },
    "blue Australia": {
     "ships": 48,
-    "aircraft": 48
+    "aircraft": 49
    },
    "blue Japan": {
     "ships": 40,
@@ -9037,6 +9037,7 @@
   "raaf_fa-18a": "Role Fighter",
   "raaf_fa-18a_2011": "Role Fighter",
   "raaf_fa-18f": "Role Fighter",
+  "raaf_mq-28a": "Role AirSuperiority",
   "raaf_n22": "Role Airliner",
   "raaf_p8": "Role MPA",
   "raaf_queenair": "Role Airliner",
@@ -9305,6 +9306,7 @@
   "usn_ka-3b": "Role EW",
   "usn_mh-60r_p2": "Role ASW",
   "usn_mh-60s": "Role ASuW",
+  "usn_mq-28n": "Role AirSuperiority",
   "usn_Mugin5705": "Role Recon",
   "usn_orlan10705": "Role Recon",
   "usn_p-2h": "Role MPA",
@@ -10185,8 +10187,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1677,
-  "values": 1677,
+  "catalogue": 1679,
+  "values": 1679,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

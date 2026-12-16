@@ -172,13 +172,15 @@ MNO has two layers:
 | Item | Number |
 |---|---|
 | Bases | 196 |
-| Force groups | 293 |
-| Patrol routes | 54 |
-| Recruitment (shipyard) entries | 1,677 |
+| Force groups | 338 |
+| Patrol routes | 59 |
+| Recruitment (shipyard) entries | 1,679 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
 | Theatres | 6: European Waters; Middle East and Indian Ocean; African and Cape Routes; Americas and Southern Ocean; Allied Southern Flank; Pacific and East Asia |
+
+**The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. Red gains slightly more than Blue, narrowing Blue's head start.
 
 **The two sides.**
 
@@ -307,6 +309,9 @@ All five use the game's own **Task Force Mode**, like the stock Pacific Strike c
 | Southern Watch 07, Long Way Home | B-21 Raider; S-500 battery | A returning US bomber on your tanker; a Russian battery at the enclave field, out of reach of the corridor |
 | Sulu Line 07, Balabac Strait | JAS-39 Gripen pair (Philippine Air Force) | Air cover against the JH-7A raid |
 | Makran Line 01, The Fuel Road | Indian Navy Visakhapatnam-class destroyer | A neutral observer; not a target |
+| Tasman Shield 07, Southern Air Bridge (16 Dec 2026) | MQ-28A Ghost Bat pair (No. 28 Squadron livery) | Loyal wingmen on the Wedgetail's CAP; the MQ-28A is on sale in every Southern Reach window with a CAP row |
+
+**On sale since 16 Dec 2026.** The allied fleet in Southern Watch and Southern Reach adds the JMSDF's Izumo-class carriers (as hulls, like the other decks), Kongo-class (BMD) and Akizuki-class destroyers. Red Line's roster adds the Type 054B frigate.
 
 **Status.** Campaign data does not depend on the exact game build. Makran Line had not yet been run in game when the feature list was written. The rest have earlier PC play-tests on older game builds. Since Build 261123 all five are built and tested in automated checks, and on 15 December 2026 Southern Reach's start and first battle were played on the owner's PC (Build 261204b). The other four await PC confirmation on that build.
 
