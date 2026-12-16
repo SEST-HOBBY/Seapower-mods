@@ -156,7 +156,7 @@ listed whatever the percentage: they are still that author's.
        97%  aircraft/usn_p8_squadrons.ini
 
   Bréguet Br.1050 Alizé  (workshop 3628203171)
-       94%  ammunition/usn_ssq-47.ini
+       93%  ammunition/usn_ssq-47.ini
 
   BUK-M3  (workshop 3564792549)
        99%  land_units/wp_buk-m3.ini
@@ -535,8 +535,8 @@ listed whatever the percentage: they are still that author's.
        99%  ammunition/usaf_jsm_land.ini
 
   RE-power: the resupply mod  (workshop 3605013271)
-       95%  vessels/civ_ms_sealift_pacific.ini
-       96%  vessels/ir_aor_delvar.ini
+       93%  vessels/civ_ms_sealift_pacific.ini
+       95%  vessels/ir_aor_delvar.ini
        94%  vessels/jmsdf_aoe_mashuu.ini from usn_aoe_sacramento.ini
        93%  vessels/plan_aor_type901.ini from usn_aoe_sacramento.ini
        94%  vessels/plan_aor_type903a.ini from wp_vt_boris_chilikin.ini
@@ -794,7 +794,7 @@ listed whatever the percentage: they are still that author's.
        97%  ammunition/usn_gbu-39.ini
 
   Virginia-, Seawolf-, and Ohio-class Submarines  (workshop 3433957933)
-       92%  ammunition/usn_rgm-109c.ini from usn_rgm-109e_mw.ini
+       93%  ammunition/usn_rgm-109c.ini from usn_rgm-109e_mw.ini
       100%  ammunition/usn_rgm-109e_mw.ini
       100%  ammunition/usn_rgm-109mst_mw.ini
        99%  vessels/usn_ssgn_virginia_blk5_ext.ini

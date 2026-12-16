@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2353 | 2353 | 2353 |
+| weapon | 2363 | 2363 | 2363 |
 | vessel | 1042 | 1042 | 1042 |
-| aircraft | 806 | 806 | 806 |
+| aircraft | 807 | 807 | 807 |
 | land | 534 | 534 | 534 |
 
-Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No acquisition-point field was used as USD.
+Preserved 5479 pre-existing usable price fields. Filled 4013 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1053,6 +1053,7 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `rn_seawolf` | SAM | 75000 | 345000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seawolf_GWS25` | SAM | 75000 | 345000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_skyflash` | AAM | 120000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rn_spearfish` | Torpedo | 1662679 | 4000000 | historical: rough model (modern heavyweight guided torpedo replacement proxy); current: rough model (modern heavyweight guided torpedo replacement proxy) | counted |
 | `rn_spearfish_mod1` | Torpedo | 1761962 | 4000000 | historical: rough model (modern heavyweight guided torpedo replacement proxy); current: rough model (modern heavyweight guided torpedo replacement proxy) | counted |
 | `rn_squid_shell` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
 | `rn_ssq-904` | Sonobuoy | 496 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
@@ -1595,6 +1596,8 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `usn_cal_35mm` | Gun | 11 | 93 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_cal_3in50` | Gun | 190 | 2100 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_cal_406mm` | Gun | 1500 | 17000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_cal_406mm_ap` | Gun | 20000 | 20000 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
+| `usn_cal_406mm_icm` | Gun | 20000 | 20000 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `usn_cal_40mm` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_cal_40mm_2` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_cal_57mm` | Gun | 220 | 2300 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2179,9 +2182,14 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `wp_rgb-1` | Sonobuoy | 180 | 1020 | historical: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-1 passive omni buoy priced from US SSQ-53: $353.47 backcast to 1980 = 179 -> 180; current FY2021 $823.03 -> 1,020 (likely high for an omni buoy).); current: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-1 passive omni buoy priced from US SSQ-53: $353.47 backcast to 1980 = 179 -> 180; current FY2021 $823.03 -> 1,020 (likely high for an omni buoy).) | counted |
 | `wp_rgb-10` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
 | `wp_rgb-12` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
+| `wp_rgb-15_sonobuoy` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
+| `wp_rgb-2` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
 | `wp_rgb-25` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
+| `wp_rgb-25_sonobuoy` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
 | `wp_rgb-3` | Sonobuoy | 500 | 1990 | historical: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-3 active buoy priced from US DICASS: $983.06 backcast to 1980 = 497 -> 500; current FY2022 $1,741.54 -> 1,990.); current: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-3 active buoy priced from US DICASS: $983.06 backcast to 1980 = 497 -> 500; current FY2022 $1,741.54 -> 1,990.) | counted |
+| `wp_rgb-55_sonobuoy` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
 | `wp_rgb-60` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
+| `wp_rgb-75_sonobuoy` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
 | `wp_rgb-nm1` | Sonobuoy | 210 | 1020 | historical: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-NM-1 passive omni buoy priced from US SSQ-53: $353.47 backcast to 1982 = 209 -> 210; current FY2021 $823.03 -> 1,020.); current: existing usable value preserved (SEST checked research: Model estimate: Soviet RGB-NM-1 passive omni buoy priced from US SSQ-53: $353.47 backcast to 1982 = 209 -> 210; current FY2021 $823.03 -> 1,020.) | counted |
 | `wp_rgb_16` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
 | `wp_rgb_16m` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
@@ -2247,6 +2255,7 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `wp_sa-n-4c` | SAM | 868795 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `wp_sa-n-5` | SAM | 14000 | 52000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_sa-n-6` | SAM | 345000 | 1110000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_sa-n-6b` | SAM | 1039175 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `wp_sa-n-7` | SAM | 190000 | 775000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_sa-n-9` | SAM | 150000 | 455000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_sa_20a` | SAM | 345000 | 1110000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2278,6 +2287,7 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `wp_ss-27` | ASM | 955443 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_ss-n-12` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-12_350kt` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
+| `wp_ss-n-12b` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-14a` | ASW | 250000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-14b` | ASW | 250000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-16` | ASW | 900000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3977,6 +3987,7 @@ Preserved 5477 pre-existing usable price fields. Filled 3993 missing fields. No 
 | `usaf_c-130` | Aircraft | 30000000 | 70000000 | historical: existing usable value preserved (reviewed catalog mapping: usmc_kc-130t); current: existing usable value preserved (reviewed catalog mapping: usmc_kc-130t) | counted |
 | `usaf_c-141b` | Aircraft | 8000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_e-3a` | Aircraft | 270000000 | 300000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usaf_e-3c` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
 | `usaf_e-3g` | Aircraft | 270000000 | 300000000 | historical: existing usable value preserved (reviewed catalog mapping: usaf_e-3a); current: existing usable value preserved (reviewed catalog mapping: usaf_e-3a) | counted |
 | `usaf_f-117` | Aircraft | 42600000 | 90000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_f-15a` | Aircraft | 29900000 | 65000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

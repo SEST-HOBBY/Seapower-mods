@@ -69,7 +69,7 @@
         </ScrollViewer>
       </TabItem>
 
-      <TabItem Header="Unit Catalog">
+      <TabItem Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Header="Unit Catalog">
         <Grid Margin="16,14,16,18">
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -163,7 +163,7 @@
             <TextBlock FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5">
               <Run Text="- Use the task force bar to repair damage, inspect weapons, change loadouts, view proficiency, and manage aircraft assignments."/>
             </TextBlock>
-            <TextBlock Text="- The Unit Catalog tab lists available unit classes and point costs." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <TextBlock Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Text="- The Unit Catalog tab lists available unit classes and point costs." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
             <Border Height="1" Background="{StaticResource Brush.Glyph.Normal}" Opacity="0.45" Margin="0,0,0,14"/>
 
             <TextBlock Text="Task Force Builder Availability" FontSize="17" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,6"/>

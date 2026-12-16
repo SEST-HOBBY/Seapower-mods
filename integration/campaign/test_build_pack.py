@@ -153,11 +153,18 @@ class StockFormOf090(unittest.TestCase):
     def test_the_header_says_what_pacific_strike_says(self):
         stock = (self.STOCK / "campaign.ini").read_text(encoding="utf-8-sig")
         self.assertRegex(stock, r"(?m)^DisplayFormat=MapView\r?\nCampaignMapUI=Standard\r?$")
-        # 0.9.2 (13 Nov 2026) put the three acquisition-rule keys between the two.
+        # 0.9.2 (13 Nov 2026) put the three acquisition-rule keys between the
+        # two; 0.9.3 Build 261204 (4 Dec 2026) added a second rule, waves, and
+        # the FormationsFile its force presets come from. These campaigns offer
+        # points alone, so they leave both out and keep the stock order.
+        stock_rules = re.search(r"(?ms)^Enabled=True\n(.*?)^EnableMultipleTaskForces=False\n",
+                                stock.replace("\r", "")).group(1)
+        self.assertEqual(stock_rules, "UnitAcquisitionRules=points|waves\n"
+                                      "DefaultUnitAcquisitionRule=points\n"
+                                      "FormationsFile=campaign_formations.ini\n"
+                                      "CampaignLocalizationFile=campaign_localizations.ini\n")
         rules = ("UnitAcquisitionRules=points\nDefaultUnitAcquisitionRule=points\n"
                  "CampaignLocalizationFile=campaign_localizations.ini\n")
-        self.assertIn("\nEnabled=True\n" + rules + "EnableMultipleTaskForces=False\n",
-                      stock.replace("\r", ""))
         for camp in self.campaigns:
             text = (camp / "campaign.ini").read_text(encoding="utf-8")
             with self.subTest(campaign=camp.name):
@@ -169,13 +176,18 @@ class StockFormOf090(unittest.TestCase):
 
     def test_the_acquisition_rule_is_named_by_the_file_the_header_names(self):
         # The file is Pacific Strike's own, in this pack's line endings: the one
-        # rule the header offers, with the name and the description the game shows.
-        stock = (self.STOCK / "campaign_localizations.ini").read_bytes()
-        self.assertEqual(stock.count(b"\n"), 3)
+        # rule the header offers, with the name and the description the game
+        # shows. Since Build 261204 the stock file also names its force presets
+        # and the waves rule, which these campaigns do not offer.
+        stock = (self.STOCK / "campaign_localizations.ini").read_text(encoding="utf-8-sig")
+        lines = stock.replace("\r\n", "\n").split("\n")
+        points = [line for line in lines if line.startswith("CampaignMode_points_")]
+        self.assertEqual(lines[0], "[Language_en]")
+        self.assertEqual(len(points), 2)
         for camp in self.campaigns:
             with self.subTest(campaign=camp.name):
                 mine = (camp / "campaign_localizations.ini").read_bytes()
-                self.assertEqual(mine, stock.replace(b"\r\n", b"\n"))
+                self.assertEqual(mine, "\n".join([lines[0]] + points + [""]).encode("utf-8"))
                 header = (camp / "campaign.ini").read_text(encoding="utf-8")
                 offered = re.search(r"(?m)^UnitAcquisitionRules=(.*)$", header).group(1).split("|")
                 for rule in offered:
@@ -3584,7 +3596,7 @@ class PlayTest18Oct(unittest.TestCase):
         # its disabled Time= trigger with both actions, enable then
         # reactivate (lines 510-526 of the stock file).
         chagos = (bp.ROOT / "mods-source" / "_vanilla" / "original" / "campaigns"
-                  / "strike-group-molniya-campaign" / "missions" / "04 Chagos Gambit.ini"
+                  / "strike-group-molniya-1985" / "missions" / "04 Chagos Gambit.ini"
                   ).read_text(encoding="utf-8", errors="replace")
         rain = re.search(r"^\[Trigger3\]\n(.*?)(?=^\[)", chagos, re.M | re.S).group(1)
         self.assertIn("Condition_Condition1_Type=Time", rain)
