@@ -18,28 +18,28 @@ Only the date is specified because no exact signal time is claimed. -->
    <Grid Margin="74,48,46,35">
     <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="*"/><RowDefinition Height="65"/></Grid.RowDefinitions>
     <StackPanel HorizontalAlignment="Left">
-     <TextBlock x:Name="Office" Text="ARMY GENERAL STAFF" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
-     <TextBlock x:Name="Branch" Text="OPERATIONS BRANCH" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Office" Text="陆军总参谋部" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Branch" Text="作战处" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="2">
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="174"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="DATE" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="EVENTS" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="21 MAY 1982" FontSize="19" Margin="12,22,5,0"/></Border>
+      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="日期" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="事件" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="1982年5月21日" FontSize="19" Margin="12,22,5,0"/></Border>
       <StackPanel x:Name="MessageBody" Grid.Row="1" Grid.Column="1" Margin="22,22,22,16">
-       <TextBlock x:Name="MessageTitle" Text="San Carlos — enemy beachhead established" Margin="0,0,0,22"/>
-       <TextBlock x:Name="Paragraph1" Text="Enemy troops have established a beachhead at San Carlos. Our local detachment offered resistance but could not prevent the landing. Troops and supplies continue to come ashore." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph2" Text="Despite the effort of our ships and aircraft, the enemy retains sufficient freedom of action at sea to reinforce and supply the beachhead." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph3" Text="This permits him to build up his forces for an advance against our positions, supported by naval gunfire. No early change in this situation is anticipated." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph4" Text="The operation to defeat the invasion at sea has failed. The island garrison must now face the British advance without assurance of reinforcement or resupply." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph5" Text="Our forces will continue to resist. We can no longer promise them relief." Margin="0,0,0,17"/>
+       <TextBlock x:Name="MessageTitle" Text="圣卡洛斯——敌方已建立滩头阵地" Margin="0,0,0,22"/>
+       <TextBlock x:Name="Paragraph1" Text="敌方部队在圣卡洛斯建立滩头阵地。我方当地分遣队虽已进行抵抗，但未能阻止其登陆。敌方部队和补给仍在持续登上海岸。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph2" Text="尽管我方船只和飞机已奋力行动，敌方在海上仍保有足够的行动自由，可向滩头阵地继续运送增援和补给。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph3" Text="故敌方可以在海军舰炮火力的支援下集结部队，向我方阵地推进。预计短期内态势不会发生变化。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph4" Text="在海上击退登陆的行动已经失败。岛上的守军如今必须在缺乏增援或补给的情况下面对英军的推进。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph5" Text="我军将继续抵抗，但我们已无法保证为其解围。" Margin="0,0,0,17"/>
       </StackPanel>
      </Grid>
     </Border>
     <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-     <TextBlock x:Name="PageNumber" Text="Page 1 – 1" FontSize="18" TextAlignment="Center"/>
-     <TextBlock x:Name="Classification" Text="SECRET" FontSize="19" TextAlignment="Center"/>
+     <TextBlock x:Name="PageNumber" Text="页码1/1" FontSize="18" TextAlignment="Center"/>
+     <TextBlock x:Name="Classification" Text="机密" FontSize="19" TextAlignment="Center"/>
     </StackPanel>
    </Grid>
    <Border IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#187E704F" Offset="0"/><GradientStop Color="#007E704F" Offset="0.08"/><GradientStop Color="#007E704F" Offset="0.93"/><GradientStop Color="#147E704F" Offset="1"/></LinearGradientBrush></Border.Background></Border>

@@ -36,8 +36,8 @@
       <RowDefinition Height="64" />
     </Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="NEGOTIATED SETTLEMENT" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
-      <TextBlock Text="SOUTH ATLANTIC, MAY 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
+      <TextBlock Text="谈判解决" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Text="1982年5月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0">
       <TextBlock Text="2 / 3" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -58,13 +58,13 @@
              License: https://creativecommons.org/licenses/by-sa/3.0/
         -->
         <Image Source="{Binding Assets[ar_end_stanley_waterfront]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center" />
-        <TextBlock Text="The waterfront at Stanley." FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
-        <TextBlock x:Name="SlideTitle" Text="An Uncertain Peace" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
+        <TextBlock Text="阿根廷港滨水区" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <TextBlock x:Name="SlideTitle" Text="未定的和平" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Your command has helped prevent a decisive British victory, but the Malvinas have not been secured under Argentine control. The outcome now rests with diplomats. Argentina leaves the battlefield with its claim intact and the future of the islands still undecided." />
+          <Run Text="你的指挥使英国无法取得决定性胜利，但也未能使阿根廷完全控制马尔维纳斯群岛。现在，局势的走向取决于外交官们。阿根廷撤离了战场，但其主权主张仍未动摇，群岛的未来仍然未定。" />
           <LineBreak />
           <LineBreak />
-          <Run Text="The courage and sacrifice of your sailors and airmen have brought Britain and Argentina to the negotiating table. Whether that opportunity becomes a lasting settlement remains to be seen. As the fighting ends, the surviving crews prepare to return home. Those who did not return will be remembered. Sean eternos sus laureles." />
+          <Run Text="你部下水手和飞行员们的勇气和牺牲促使英国与阿根廷坐到了谈判桌前。这个机会能否转化为长久的解决方案还有待观察。随着战斗结束，幸存的官兵们准备踏上归途。沙场捐躯之人将被铭记，愿他们的荣耀永存。" />
         </TextBlock>
       </StackPanel>
       <Button Grid.Column="0" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&lt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/END_N_0_cn.xml" />

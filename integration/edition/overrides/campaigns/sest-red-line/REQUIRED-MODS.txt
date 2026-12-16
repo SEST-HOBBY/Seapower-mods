@@ -73,9 +73,8 @@ across every campaign in the pack.
   3470643173    required by another mod          Type 12 SSM-ER Anti-Ship Missile System
                                                    asked for by: Pakistani Pack
 
-2. SEST INTEGRATION PACKS (9): this project's own integration components, supplied by the new MNO item and its
-Companion Kit local assembly. Use the actual new Workshop item ID linked in the
-same-version Companion Kit guide; the current route migrates an existing enabled R16 profile.
+2. SEST INTEGRATION PACKS (9): this project's own integration components. All of them are inside Modern
+Naval Operations (Workshop item 3849057685); there is nothing more to subscribe to.
 
   (local)       a unit a mission places          SEST ADF Persistent ISR
   (local)       a unit a mission places          SEST Allied Fixes
@@ -87,12 +86,11 @@ same-version Companion Kit guide; the current route migrates an existing enabled
   (local)       a unit a mission places          SEST RAN Fleet
   (local)       a unit a mission places          SEST Replenishment At Sea
 
-3. INSTALL-WIDE LIBRARIES AND UI (0): ship no file a mission names. Keep the declared dependencies available: Companion Kit local assembly checks the
-219 dependency directories and the exact source files its plan uses. (The map, salvo and rescue tools are
+3. INSTALL-WIDE LIBRARIES AND UI (0): ship no file a mission names. Keep them enabled: 1.0 was tested with them, and some are what Keel and MNO Loader run. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (180): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (176): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -115,6 +113,7 @@ shared file wins for the mods above.
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
   3768036424    Better TacMap
+  3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3628203171    Bréguet Br.1050 Alizé
   3600788156    Buildings and Targets for Missions
   3564792549    BUK-M3
@@ -224,11 +223,6 @@ shared file wins for the mods above.
   3826122523    Sea Power Topographic Map
   3628247436    Sea Venom - Aquilon
   3551676319    SEJJIL (Iran Ballistic Missiles)
-  3822119548    Sensor View
-  3838468198    Sensor View (second item)
-  3838472767    Sensor View - Colour-blind palette
-  3838471268    Sensor View - Euromod support
-  3838469336    Sensor View - ExtendedGuidance support
   (local)       SEST A-10C+
   (local)       SEST B-52 ARRW
   (local)       SEST Combat Cost Compatibility

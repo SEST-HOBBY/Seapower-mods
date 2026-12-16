@@ -89,6 +89,11 @@ def main():
     new = build(json.loads(ORIGINAL.read_text(encoding="utf-8")), cfg)
     from modern_world import modernise, operations_manifest
     new = modernise(new)
+    # 2028 order-of-battle detail: the new mod units in the existing fleets.
+    import fleet_detail
+    sys.path.insert(0, str(ROOT / "integration" / "campaign"))
+    import build_pack as bp
+    new = fleet_detail.apply(new, resolves=lambda uid: bp.unit_file(uid)[1] is not None)
     # Shipyard service years for the SEST runtime (WorldShipyard.cs). DCM's
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years

@@ -28,9 +28,15 @@ static partial class BetaApiTests
         Check(prepared != null && prepared != source && File.Exists(prepared), "Dynamic Campaign Mod " + version + " is admitted through its 261123 adapter");
         Check(original.SequenceEqual(File.ReadAllBytes(source)), "Original campaign DLL retained byte for byte");
         var adapted = messages.Where(m => m.Contains("ADAPTED DynamicCampaignMod")).ToList();
-        string audit = InspectedCampaignAudit(source);
+        string audit = InspectedCampaignAudit(source, context.Native);
         string common = (string)typeof(BetaAssemblyPolicy).GetField("Campaign261123Audit", Hidden).GetValue(null);
-        Check(audit == (version == "1.0.5" ? common.Replace("locations=4", "locations=5") : common), "The " + version + " image has its own inspected audit: " + audit);
+        string own = version == "1.0.5" ? common.Replace("locations=4", "locations=5") : common;
+        bool arity;
+        using (var game = ModuleDefinition.ReadModule(context.Native))
+            arity = (bool)typeof(BetaAssemblyPolicy).GetMethod("LaunchTaskTakesPreparation", Hidden).Invoke(null, new object[] { game });
+        // 261216 re-signs FlightDeck.createLaunchTask; the one call site gains the game's default there only.
+        if (arity) own = own.Replace("group-brush=2, locations=", "group-brush=2, launch-task-arity=1, locations=");
+        Check(audit == own, "The " + version + " image has its own inspected audit on this game build" + (arity ? " (createLaunchTask with missionPreparation)" : "") + ": " + audit);
         Check(adapted.Count == 1 && adapted[0].Contains(audit), "Campaign audit is the inspected 261123 audit: " + string.Join(" | ", messages));
         if (prepared == null || prepared == source) return;
         string[] gone = { "SeaPower.CampaignMain::GetVisualPostureAndColour", "SeapowerUI.ViewModels.GroupOfUnits::set_UnitColorBrush",
@@ -59,17 +65,28 @@ static partial class BetaApiTests
         Check(Site("NewCampaignDrawingLayer") == 1, "Drawing layer bridged at its one site");
         Check(Site("CampaignFlatTileLayer") == 2, "Flat-tile lookup bridged at its 2 sites");
         Check(Site("CampaignGlobeToDispose") == 1, "Globe failure guard at its one site");
+        using (var after = ModuleDefinition.ReadModule(prepared, new ReaderParameters { AssemblyResolver = context.Resolver })) {
+            var launches = Types(after.Types).SelectMany(t => t.Methods).Where(m => m.HasBody).SelectMany(m => m.Body.Instructions
+                .Where(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "SeaPower.FlightDeck" && r.Name == "createLaunchTask")
+                .Select(i => (Method: m.DeclaringType.FullName + "::" + m.Name, Arity: ((MethodReference)i.Operand).Parameters.Count))).ToList();
+            Check(launches.Count == 1 && launches[0].Method == "DynamicCampaignMod.Game.Battle.BattleSession::LaunchFromDeck" &&
+                launches[0].Arity == (arity ? 8 : 7), "The battle AI's deck launch calls the createLaunchTask this game build has (" +
+                String.Join(", ", launches.Select(l => l.Method + "/" + l.Arity)) + ")");
+        }
         var assembly = Assembly.LoadFile(prepared);
         Check(assembly.GetTypes().Length > 100, "Adapted Dynamic Campaign Mod completes CLR type discovery on 261123");
         Check(BetaAssemblyPolicy.OriginalLocation(assembly) == source, "Campaign original asset provenance retained");
     }
 
-    // The audit the campaign adapter expects for this DCM image (its own
-    // per-image entry, or the common 261123 audit).
-    static string InspectedCampaignAudit(string source)
+    // The audit the campaign adapter expects for this DCM image on this game
+    // build (its own per-image entry, or the common 261123 audit, plus any
+    // rule only that build needs).
+    static string InspectedCampaignAudit(string source, string nativePath)
     {
         string hash; using (var sha = System.Security.Cryptography.SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(source))).Replace("-", "").ToLowerInvariant();
         object adapter = typeof(BetaAssemblyPolicy).GetMethod("AdapterFor", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { hash });
-        return adapter == null ? null : (string)adapter.GetType().GetMethod("ExpectedAuditFor", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(adapter, new object[] { hash });
+        if (adapter == null) return null;
+        using var native = ModuleDefinition.ReadModule(nativePath);
+        return (string)adapter.GetType().GetMethod("ExpectedAuditOn", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(adapter, new object[] { hash, native });
     }
 }

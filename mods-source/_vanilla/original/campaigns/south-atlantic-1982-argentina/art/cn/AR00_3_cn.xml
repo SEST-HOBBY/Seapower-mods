@@ -11,8 +11,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="OPERACIÓN ROSARIO" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="April 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="罗萨里奥行动" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="5 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -24,12 +24,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/AR00_4_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_rn_destroyers]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Royal Navy warships at sea, April 1982." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="The Task Force Sails" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年4月，出海的皇家海军军舰。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="特遣舰队启航" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Britain responded to the loss of the islands by demanding an Argentine withdrawal and preparing a naval expedition. On 5 April, the carriers HMS Hermes and HMS Invincible sailed south with their escorts. An amphibious force and its supporting ships would follow. London intended to restore British control, by force if negotiations failed."/>
+          <Run Text="面对群岛的沦陷，英国的回应是要求阿根廷撤军，并且着手筹备一次海军远征。4月5日，赫耳墨斯号和无敌号航母及其护航舰艇向南航行。一支两栖部队及其支援船只随后出发。伦敦方面意图恢复英国的控制权，若谈判破裂则进行强攻。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="The Junta’s expectation of a quick diplomatic settlement was giving way to preparations for war. As the task force moved south, Argentina’s fleet and naval aviation prepared to defend the islands and prevent a British landing."/>
+          <Run Text="军政府本期待通过外交途径迅速达成协议，但这种考量逐渐让位于战争准备。随着特遣舰队向南航行，阿根廷舰队和海军航空兵开始筹备防御群岛并阻止英国登陆。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

@@ -11,8 +11,8 @@
 <TextBlock Text="{Binding DisplayName}" Foreground="#202528" FontFamily="Arial" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" LineHeight="27"/>
 <TextBlock Text="{Binding TypeLine}" Foreground="#303633" FontFamily="Arial" FontSize="14" TextWrapping="Wrap" Margin="0,5,0,0"/>
 <Grid Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<StackPanel><TextBlock Text="EXPERIENCE" Foreground="#303633" FontFamily="Arial" FontSize="10"/><TextBlock Text="{Binding ProficiencyDisplay}" Foreground="#202528" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/></StackPanel>
-<StackPanel Grid.Column="1"><TextBlock Text="BATTLE HONOURS" Foreground="#303633" FontFamily="Arial" FontSize="10"/><TextBlock Text="{Binding MissionsSurvivedDisplay}" Foreground="#202528" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/></StackPanel>
+<StackPanel><TextBlock Text="经验" Foreground="#303633" FontFamily="Arial" FontSize="10"/><TextBlock Text="{Binding ProficiencyDisplay}" Foreground="#202528" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/></StackPanel>
+<StackPanel Grid.Column="1"><TextBlock Text="战斗荣誉" Foreground="#303633" FontFamily="Arial" FontSize="10"/><TextBlock Text="{Binding MissionsSurvivedDisplay}" Foreground="#202528" FontFamily="Arial" FontSize="16" Margin="0,5,0,0"/></StackPanel>
 </Grid></StackPanel>
 <Image Grid.Column="1" Stretch="Uniform" MaxHeight="128" MaxWidth="328">
 <Image.Style><Style TargetType="{x:Type Image}"><Setter Property="Source"><Setter.Value><MultiBinding Converter="{StaticResource IniToProfileConverter}"><Binding Path="UnitType"/><Binding Path="VariantIndex"/></MultiBinding></Setter.Value></Setter></Style></Image.Style>
@@ -26,7 +26,7 @@
 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Image Width="16" Height="11" Source="{Binding NationFlag}" Stretch="Uniform" VerticalAlignment="Top" Margin="0,3,6,0"/><TextBlock Grid.Column="1" Text="{Binding DisplayNameWithQuantity}" Foreground="#202528" FontFamily="Arial" FontSize="14" FontWeight="Bold" TextWrapping="Wrap" LineHeight="16"/></Grid>
 <TextBlock Text="{Binding TypeLine}" Foreground="#303633" FontFamily="Arial" FontSize="11" Margin="22,2,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
 <Border Background="#B5A58A" Padding="7,2" Margin="22,5,0,0" HorizontalAlignment="Left" MinWidth="70"><TextBlock Text="{Binding ProficiencyDisplay}" Foreground="#202528" FontFamily="Arial" FontSize="10" FontWeight="Bold" TextAlignment="Center"/></Border>
-<TextBlock Foreground="#303633" FontFamily="Arial" FontSize="10" Margin="22,4,0,0"><Run Text="BATTLE HONOURS  "/><Run Text="{Binding MissionsSurvivedDisplay}" FontWeight="Bold"/></TextBlock>
+<TextBlock Foreground="#303633" FontFamily="Arial" FontSize="10" Margin="22,4,0,0"><Run Text="战斗荣誉  "/><Run Text="{Binding MissionsSurvivedDisplay}" FontWeight="Bold"/></TextBlock>
 </StackPanel>
 <Image Grid.Column="1" Width="116" Height="72" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Center"><Image.Source><MultiBinding Converter="{StaticResource IniToProfileConverter}"><Binding Path="UnitType"/><Binding Path="VariantIndex"/></MultiBinding></Image.Source></Image>
 </Grid></Border>
@@ -39,27 +39,27 @@
 <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8"><GradientStop Color="#171B24" Offset="0"/><GradientStop Color="#292C37" Offset="0.45"/><GradientStop Color="#30333E" Offset="1"/></LinearGradientBrush></Border.Background>
 <Grid ClipToBounds="True"><Border Width="14" HorizontalAlignment="Left" Background="#10151D"/><Border BorderBrush="#414450" BorderThickness="0,0,1,1" Margin="15,5,5,5"/>
 <StackPanel Margin="100,118,72,0" VerticalAlignment="Top">
-<TextBlock Text="JAMES’" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="79" TextAlignment="Right" FontWeight="Light"/>
-<TextBlock Text="FIGHTING" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="53" TextAlignment="Right" Margin="0,-9,0,0"/>
-<TextBlock Text="SHIPS" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="53" TextAlignment="Right" Margin="0,-10,0,0"/>
+<TextBlock Text="简氏" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="79" TextAlignment="Right" FontWeight="Light"/>
+<TextBlock Text="战舰" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="53" TextAlignment="Right" Margin="0,-9,0,0"/>
+<TextBlock Text="年鉴" FontFamily="/Assets/Resources/ui/fonts/#Roboto" Foreground="#EFEFE8" FontSize="53" TextAlignment="Right" Margin="0,-10,0,0"/>
 <TextBlock Text="1982–83" Foreground="#EFEFE8" FontSize="77" FontFamily="Times New Roman" TextAlignment="Right"/>
 </StackPanel>
-<TextBlock Text="South Atlantic edition" Foreground="#EFEFE8" FontSize="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,527,72,0"/>
-<TextBlock Text="A record of the ships and squadrons in service" Foreground="#EFEFE8" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,641,72,0"/>
+<TextBlock Text="南大西洋" Foreground="#EFEFE8" FontSize="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,527,72,0"/>
+<TextBlock Text="服役船只和中队记录" Foreground="#EFEFE8" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,641,72,0"/>
 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,817,72,0">
-<TextBlock Text="Royal Navy" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
-<TextBlock Text="Royal Fleet Auxiliary" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
-<TextBlock Text="Fleet Air Arm" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
+<TextBlock Text="皇家海军" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
+<TextBlock Text="皇家辅助舰队" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
+<TextBlock Text="舰队航空队" Foreground="#EFEFE8" FontSize="24" TextAlignment="Right"/>
 </StackPanel></Grid></Border><Border Width="754" Height="1004" Background="#D0C7B4">
 <Border.Style><Style TargetType="{x:Type Border}"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding IsUnitPage}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
 <Grid>
-<Grid Margin="38,25,38,0" Height="42" VerticalAlignment="Top"><StackPanel VerticalAlignment="Center"><TextBlock Text="JAMES’ FIGHTING SHIPS" FontFamily="Arial" FontSize="17" FontWeight="Bold" Foreground="#202528"/><TextBlock Text="UNITED KINGDOM · SOUTH ATLANTIC · 1982–83" FontFamily="Arial" FontSize="11" Foreground="#303633" Margin="0,5,0,0"/></StackPanel></Grid>
+<Grid Margin="38,25,38,0" Height="42" VerticalAlignment="Top"><StackPanel VerticalAlignment="Center"><TextBlock Text="简氏战舰年鉴" FontFamily="Arial" FontSize="17" FontWeight="Bold" Foreground="#202528"/><TextBlock Text="英国 · 南大西洋 · 1982–83" FontFamily="Arial" FontSize="11" Foreground="#303633" Margin="0,5,0,0"/></StackPanel></Grid>
 <Grid DataContext="{Binding CurrentPage}" Margin="38,102,38,70">
 <Grid.RowDefinitions><RowDefinition Height="92"/><RowDefinition Height="712"/></Grid.RowDefinitions>
-<StackPanel><TextBlock Text="Ships &amp; squadrons" Foreground="#202528" FontFamily="Arial" FontSize="38" FontWeight="Bold"/><Rectangle Height="2" Fill="#202528" Margin="0,18,0,0"/></StackPanel>
+<StackPanel><TextBlock Text="船只和中队" Foreground="#202528" FontFamily="Arial" FontSize="38" FontWeight="Bold"/><Rectangle Height="2" Fill="#202528" Margin="0,18,0,0"/></StackPanel>
 <ItemsControl Grid.Row="1" ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource ServiceRow}"/>
 </Grid>
-<Grid Margin="38,0,38,25" Height="24" VerticalAlignment="Bottom"><TextBlock Text="JAMES’ FIGHTING SHIPS" Foreground="#303633" FontFamily="Arial" FontSize="10" VerticalAlignment="Center"/><TextBlock Text="{Binding PageLabel}" Foreground="#202528" FontFamily="Arial" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+<Grid Margin="38,0,38,25" Height="24" VerticalAlignment="Bottom"><TextBlock Text="简氏战舰年鉴" Foreground="#303633" FontFamily="Arial" FontSize="10" VerticalAlignment="Center"/><TextBlock Text="{Binding PageLabel}" Foreground="#202528" FontFamily="Arial" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
 </Grid></Border></Grid>
 <Grid Grid.Column="1" Width="778" DataContext="{Binding DataContext, ElementName=CampaignBookRoot}">
 <Grid.Style><Style TargetType="{x:Type Grid}"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Document.ServiceBook.IsFullRecord}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Grid.Style>
@@ -67,16 +67,16 @@
 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Center" CanContentScroll="False">
 <Border x:Name="ServiceBookExportRoot" Width="754" Height="{Binding Document.ServiceBook.FullRecordHeight}" Background="#D0C7B4">
 <StackPanel Margin="38,25,38,25">
-<Grid Height="42" Margin="0,0,0,35"><StackPanel VerticalAlignment="Center"><TextBlock Text="JAMES’ FIGHTING SHIPS" FontFamily="Arial" FontSize="17" FontWeight="Bold" Foreground="#202528"/><TextBlock Text="UNITED KINGDOM · SOUTH ATLANTIC · 1982–83" FontFamily="Arial" FontSize="11" Foreground="#303633" Margin="0,5,0,0"/></StackPanel></Grid>
-<StackPanel Height="92"><TextBlock Text="Ships &amp; squadrons" Foreground="#202528" FontFamily="Arial" FontSize="38" FontWeight="Bold"/><Rectangle Height="2" Fill="#202528" Margin="0,18,0,0"/></StackPanel>
+<Grid Height="42" Margin="0,0,0,35"><StackPanel VerticalAlignment="Center"><TextBlock Text="简氏战舰年鉴" FontFamily="Arial" FontSize="17" FontWeight="Bold" Foreground="#202528"/><TextBlock Text="英国 · 南大西洋 · 1982–83" FontFamily="Arial" FontSize="11" Foreground="#303633" Margin="0,5,0,0"/></StackPanel></Grid>
+<StackPanel Height="92"><TextBlock Text="船只和中队" Foreground="#202528" FontFamily="Arial" FontSize="38" FontWeight="Bold"/><Rectangle Height="2" Fill="#202528" Margin="0,18,0,0"/></StackPanel>
 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<StackPanel><TextBlock Text="SHIPS &amp; SUBMARINES" Foreground="#202528" FontFamily="Arial" FontSize="13" FontWeight="Bold" Height="28"/>
+<StackPanel><TextBlock Text="船只和潜艇" Foreground="#202528" FontFamily="Arial" FontSize="13" FontWeight="Bold" Height="28"/>
 <ItemsControl ItemsSource="{Binding Document.ServiceBook.SurfaceRows}" ItemTemplate="{StaticResource CompactServiceRow}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></StackPanel>
 <Rectangle Grid.Column="1" Width="1" Fill="#9A9B93" HorizontalAlignment="Center"/>
-<StackPanel Grid.Column="2"><TextBlock Text="AIRCRAFT SQUADRONS" Foreground="#202528" FontFamily="Arial" FontSize="13" FontWeight="Bold" Height="28"/>
+<StackPanel Grid.Column="2"><TextBlock Text="飞行中队" Foreground="#202528" FontFamily="Arial" FontSize="13" FontWeight="Bold" Height="28"/>
 <ItemsControl ItemsSource="{Binding Document.ServiceBook.SquadronRows}" ItemTemplate="{StaticResource CompactServiceRow}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></StackPanel>
 </Grid>
-<TextBlock Text="COMPLETE SERVICE RECORD" Foreground="#303633" FontFamily="Arial" FontSize="10" Height="24" Margin="0,25,0,0"/>
+<TextBlock Text="完整服役记录" Foreground="#303633" FontFamily="Arial" FontSize="10" Height="24" Margin="0,25,0,0"/>
 </StackPanel>
 </Border>
 </ScrollViewer>

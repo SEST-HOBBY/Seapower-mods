@@ -154,7 +154,7 @@ MISSION = dict(
     declares=["SR12NetworkNamed"],
     window=dict(buy=True, repair=True, rearm=True,
                 allow=["ran_ffh_anzac", "ran_ddg_hobart", "ran_mh-60r", "usn_p8",
-                       "raaf_mq-4c_triton", "E7A_Wedgetail", "raaf_f-35a"],
+                       "raaf_mq-4c_triton", "E7A_Wedgetail", "raaf_f-35a", "raaf_mq-28a"],
                 flights=[HELO, RECON, CAP],
                 situation=(
                     "Hobart, after the last voyage. Force allocation, repairs and ammunition "

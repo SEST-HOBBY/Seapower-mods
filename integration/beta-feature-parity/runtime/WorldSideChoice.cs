@@ -120,7 +120,7 @@ internal static class WorldSideChoice
         installed = true;
         Api.Hooks(show, typeof(WorldSideChoice), nameof(BeforeShow), nameof(AfterShow), HarmonyId, nameof(FinishShow));
         Api.Hooks(playerSide, typeof(WorldSideChoice), nameof(BeforePlayerSide), null, HarmonyId);
-        Api.Log("GCO side choice installed: Blue or Red on the start pages of " + GcoCampaigns.WorldTitle + " and " + GcoCampaigns.NorthernFlankTitle + "; other campaigns' start pages unchanged");
+        Api.Log("GCO side choice installed: Blue or Red on the start pages of " + GcoCampaigns.WorldTitle + ", " + GcoCampaigns.NorthernFlankTitle + " and " + GcoCampaigns.NorthernSeaRouteTitle + "; other campaigns' start pages unchanged");
     }
 
     private static void Stop(Exception ex)

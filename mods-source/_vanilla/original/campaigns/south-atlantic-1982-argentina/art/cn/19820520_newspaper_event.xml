@@ -8,24 +8,24 @@ reporting the carrier "hit" and the Task Force pulling back. -->
     <Border.Effect><DropShadowEffect/></Border.Effect>
     <StackPanel>
       <Grid Margin="0,0,0,4">
-        <TextBlock Text="Buenos Aires, jueves 20 de mayo de 1982" FontFamily="Arial" FontSize="13" HorizontalAlignment="Left"/>
-        <TextBlock Text="Año XXXVII · N° 13.130" FontFamily="Arial" FontSize="13" HorizontalAlignment="Center"/>
-        <TextBlock Text="Precio: $ 7.000" FontFamily="Arial" FontSize="13" HorizontalAlignment="Right"/>
+        <TextBlock Text="1982年5月20日，星期四，布宜诺斯艾利斯" FontFamily="Arial" FontSize="13" HorizontalAlignment="Left"/>
+        <TextBlock Text="第37年 · 第13130号" FontFamily="Arial" FontSize="13" HorizontalAlignment="Center"/>
+        <TextBlock Text="价格：7000比索" FontFamily="Arial" FontSize="13" HorizontalAlignment="Right"/>
       </Grid>
       <Rectangle Height="1" Fill="#161512"/>
-      <TextBlock Text="Diario de la Plata" FontSize="88" FontWeight="Bold" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,-4,0,-6"/>
-      <TextBlock Text="UN DIARIO INDEPENDIENTE DE LA MAÑANA" FontFamily="Arial" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+      <TextBlock Text="拉普拉塔日报" FontSize="88" FontWeight="Bold" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,-4,0,-6"/>
+      <TextBlock Text="一份独立的晨报" FontFamily="Arial" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
       <Rectangle Height="4" Fill="#161512" Margin="0,0,0,2"/>
       <Rectangle Height="1" Fill="#161512" Margin="0,0,0,14"/>
 
       <Border Background="#161512" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,6">
-        <TextBlock Text="GOLPE A LA FLOTA BRITÁNICA" FontFamily="Arial" FontWeight="Bold" FontSize="18" Foreground="#ECE5D0"/>
+        <TextBlock Text="对英国舰队的打击" FontFamily="Arial" FontWeight="Bold" FontSize="18" Foreground="#ECE5D0"/>
       </Border>
-      <TextBlock Text="BRITISH CARRIER HIT: THE TASK FORCE PULLS BACK" FontFamily="Arial Narrow Bold" FontSize="64" TextWrapping="Wrap" LineHeight="62" Margin="0,0,0,8"/>
-      <TextBlock Text="Exocet and bombs strike the enemy flagship group. The carrier last seen burning and steaming east." FontStyle="Italic" FontSize="25" TextWrapping="Wrap" Margin="0,0,0,16"/>
+      <TextBlock Text="英国航母受到攻击：特遣舰队撤退" FontFamily="Arial Narrow Bold" FontSize="64" TextWrapping="Wrap" LineHeight="62" Margin="0,0,0,8"/>
+      <TextBlock Text="飞鱼导弹和炸弹命中敌方旗舰战斗群。此航母最后被目击时正燃起大火，向东航行。" FontStyle="Italic" FontSize="25" TextWrapping="Wrap" Margin="0,0,0,16"/>
 
       <Image Source="{Binding Assets[sa1982_photo_rn_destroyers]}" Stretch="Uniform" MaxHeight="360" HorizontalAlignment="Center"/>
-      <TextBlock Text="Warships of the British Task Force. Archive photograph." FontFamily="Arial" FontSize="13" FontStyle="Italic" Margin="0,6,0,16"/>
+      <TextBlock Text="英国特遣舰队的军舰。档案照片。" FontFamily="Arial" FontSize="13" FontStyle="Italic" Margin="0,6,0,16"/>
       <Rectangle Height="1" Fill="#161512" Margin="0,0,0,14"/>
 
       <Grid>
@@ -33,25 +33,25 @@ reporting the carrier "hit" and the Task Force pulling back. -->
         <StackPanel Grid.Column="0">
           <Border BorderBrush="#161512" BorderThickness="2" Padding="14,10" Margin="0,0,0,14">
             <StackPanel>
-              <TextBlock Text="COMUNICADO N° 71" FontFamily="Arial" FontWeight="Bold" FontSize="17" Margin="0,0,0,6"/>
-              <TextBlock TextWrapping="Wrap" LineHeight="24" FontSize="18"><Run Text="El Estado Mayor Conjunto comunica que" FontStyle="Italic"/> on 19 May aircraft of the Armada and the Fuerza Aérea attacked the British carrier group east of the Malvinas. An aircraft carrier was hit by missiles and bombs and left the area with serious damage. Other ships of the group were also hit.</TextBlock>
-              <TextBlock Text="Hasta el presente, las fuerzas argentinas mantienen la iniciativa." TextWrapping="Wrap" FontStyle="Italic" FontSize="18" Margin="0,8,0,0"/>
+              <TextBlock Text="第71号公告" FontFamily="Arial" FontWeight="Bold" FontSize="17" Margin="0,0,0,6"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="24" FontSize="18"><Run Text="联合参谋部报告" FontStyle="Italic"/>5月19日，阿根廷海军航空兵和空军的战机在马尔维纳斯群岛以东海域攻击英国航母战斗群。一艘航母遭导弹和炸弹命中，带着严重的损伤撤离。战斗群中的其他舰艇也遭到打击。</TextBlock>
+              <TextBlock Text="目前为止，阿根廷军队仍掌握着主动权。" TextWrapping="Wrap" FontStyle="Italic" FontSize="18" Margin="0,8,0,0"/>
             </StackPanel>
           </Border>
-          <TextBlock TextWrapping="Wrap" LineHeight="26">Military sources in Buenos Aires said last night that without its full air group the British fleet can no longer hold its position close to the islands. Reconnaissance flights report the enemy formation opening its distance to the east.</TextBlock>
+          <TextBlock TextWrapping="Wrap" LineHeight="26">布宜诺斯艾利斯的军方消息来源昨夜表示，航空兵力缺编后，英国舰队已无力坚守群岛附近的阵位。侦察飞行报告称敌方编队正在向东拉开距离。</TextBlock>
         </StackPanel>
         <Rectangle Grid.Column="1" Width="1" Fill="#161512" HorizontalAlignment="Center"/>
         <StackPanel Grid.Column="2">
-          <TextBlock Text="New York: the mediation fails" FontFamily="Arial" FontWeight="Bold" FontSize="20" Margin="0,0,0,6"/>
-          <TextBlock TextWrapping="Wrap" LineHeight="26" Margin="0,0,0,12"><Run Text="NUEVA YORK (ANN). —" FontWeight="Bold"/> The Secretary-General of the United Nations informed the Security Council last night that his efforts to bring the two sides to an agreement have not succeeded. The Council will meet again tomorrow.</TextBlock>
-          <TextBlock TextWrapping="Wrap" LineHeight="26">Western diplomats expect London to answer the failure of the talks with a landing on the islands within days. "They have to do it now, or not at all," said one.</TextBlock>
+          <TextBlock Text="纽约：调停失败" FontFamily="Arial" FontWeight="Bold" FontSize="20" Margin="0,0,0,6"/>
+          <TextBlock TextWrapping="Wrap" LineHeight="26" Margin="0,0,0,12"><Run Text="纽约（国家新闻社）——" FontWeight="Bold"/>联合国秘书长昨夜通报安全理事会，他为促成双方达成协议所做的努力未能成功。安全理事会将于明日再次召开。</TextBlock>
+          <TextBlock TextWrapping="Wrap" LineHeight="26">西方外交官预计英国数日内将在群岛登陆，以此作为对谈判破裂的回应。“他们现在必须采取行动，否则将失去机会，”其中一人说道。</TextBlock>
         </StackPanel>
       </Grid>
 
       <Rectangle Height="1" Fill="#161512" Margin="0,18,0,6"/>
       <Grid>
-        <TextBlock Text="El tiempo: Buenos Aires, frío y despejado. Mínima 4°, máxima 13°." FontFamily="Arial" FontSize="12" HorizontalAlignment="Left"/>
-        <TextBlock Text="Deportes 20 · Espectáculos 24 · Clasificados 28" FontFamily="Arial" FontSize="12" HorizontalAlignment="Right"/>
+        <TextBlock Text="天气：布宜诺斯艾利斯，寒冷且晴朗。最低温4度，最高温13度。" FontFamily="Arial" FontSize="12" HorizontalAlignment="Left"/>
+        <TextBlock Text="体育 20 · 娱乐 24 · 分类广告 28" FontFamily="Arial" FontSize="12" HorizontalAlignment="Right"/>
       </Grid>
     </StackPanel>
   </Border>

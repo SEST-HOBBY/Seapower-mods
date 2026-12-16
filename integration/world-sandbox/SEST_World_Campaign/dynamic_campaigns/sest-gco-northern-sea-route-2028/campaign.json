@@ -1748,6 +1748,7 @@
     "raaf_fa-18a": 46,
     "raaf_fa-18a_2011": 46,
     "raaf_fa-18f": 46,
+    "raaf_mq-28a": 40,
     "raaf_n22": 2,
     "raaf_p8": 89,
     "raaf_queenair": 2,
@@ -2016,6 +2017,7 @@
     "usn_ka-3b": 118,
     "usn_mh-60r_p2": 39,
     "usn_mh-60s": 39,
+    "usn_mq-28n": 40,
     "usn_Mugin5705": 28,
     "usn_orlan10705": 28,
     "usn_p-2h": 89,
@@ -5419,6 +5421,13 @@
       "aircraft": true
     },
     {
+      "unit": "usn_mq-28n",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usn_p-2h",
       "side": "blue",
       "nation": "US",
@@ -6128,6 +6137,13 @@
     },
     {
       "unit": "raaf_fa-18f",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_mq-28a",
       "side": "blue",
       "nation": "Australia",
       "tier": 0,

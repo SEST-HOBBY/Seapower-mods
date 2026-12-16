@@ -1,0 +1,82 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto" Margin="10">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" HorizontalAlignment="Left" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A">
+            行动命令
+            <LineBreak/>
+            1985年8月31日
+        </TextBlock>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="发件："/>
+        <TextBlock Grid.Row="3" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap" Text="哈瓦那古巴革命海军最高指挥部"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="收件："/>
+        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap" Text="北部打击分遣队指挥官"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="抄送："/>
+        <TextBlock Grid.Row="5" Grid.Column="2" FontSize="15" Foreground="#1A1A1A" TextWrapping="Wrap">
+            古巴革命武装力量空军和防空军司令部<LineBreak/>
+            苏联海军驻哈瓦那代表团
+        </TextBlock>
+
+        <TextBlock Grid.Row="7" Grid.Column="0" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" Text="主题："/>
+        <TextBlock Grid.Row="7" Grid.Column="2" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A" TextWrapping="Wrap" 
+                   Text="执行指令——打击盐礁的美军"/>
+
+        <TextBlock Grid.Row="9" Grid.ColumnSpan="3" FontSize="14" Foreground="#1A1A1A" TextWrapping="Wrap">
+            1.态势
+            <LineBreak/>
+            指挥官同志，华约和北约之间的战事已经爆发。美国军舰正在古巴北方海域巡逻，而商船则继续经佛罗里达海峡航行。我方大部分可用飞机已被投入针对美国关塔那摩湾基地的行动中。
+            <LineBreak/>
+            <LineBreak/>
+            2.任务
+            <LineBreak/>
+            摧毁美国的两个水面战斗群（包含四艘军舰）并击沉至少四艘北约商船。确保S727号潜艇在行动中不被摧毁。
+            <LineBreak/>
+            <LineBreak/>
+            3.执行
+            <LineBreak/>
+            协调导弹艇、鱼雷艇和S727号潜艇发动攻击。使用圣安东尼奥·德洛斯巴尼奥斯航空基地的飞机提供战斗机掩护和对海打击。开火前需识别商船接触，不得攻击中立船只。
+            <LineBreak/>
+            <LineBreak/>
+            4.敌方部队
+            <LineBreak/>
+            美国的两个水面战斗群正在古巴北方海域行动。F-4战斗机和一架P-3海上巡逻机已升空。预计更多飞机将从佛罗里达南部飞来。做好准备，应对针对舰艇的空袭和针对S727号潜艇的反潜行动。
+            <LineBreak/>
+            <LineBreak/>
+            5.友方部队
+            <LineBreak/>
+            你的水面部队包含4艘205U型和2艘205型导弹艇，以及2艘206M型鱼雷艇。641型潜艇S727号正在海峡内巡逻。
+            <LineBreak/>
+            <LineBreak/>
+            圣安东尼奥·德洛斯巴尼奥斯航空基地停放有米格-17攻击机，以及米格-21和米格-23战斗机。沿海地区的防空火力覆盖有限。此次行动无更多可用的潜艇和岸基反舰导弹阵地可用。
+            <LineBreak/>
+            <LineBreak/>
+            6.备注
+            <LineBreak/>
+            在美国增援其巡逻队前发动攻击。为已确认的目标预留导弹和鱼雷。
+            <LineBreak/>
+            <LineBreak/>
+            哈瓦那古巴革命海军最高指挥部
+        </TextBlock>
+    </Grid>
+</ScrollViewer>

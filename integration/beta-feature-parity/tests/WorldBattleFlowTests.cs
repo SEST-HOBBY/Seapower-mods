@@ -109,8 +109,8 @@ static class WorldBattleFlowTests
         var text = ui.GetType("Sest.UiFixes.UiText", true);
         const string warning = "Unresolved combat will be assessed by the campaign.";
         string clarified = (string)Call(text, "WorldExitQuestion", warning, false);
-        Check(clarified.EndsWith(warning, StringComparison.Ordinal), "The complete original campaign consequence warning is preserved");
-        Check((string)Call(text, "WorldExitQuestion", warning, true) == clarified, "Both native debrief BackEnabled states keep the clarification and complete original warning");
+        Check(clarified == warning, "DCM's one-line leave question reaches the game's one-line Confirm Exit box unchanged");
+        Check((string)Call(text, "WorldExitQuestion", warning, true) == warning, "Both native debrief BackEnabled states keep DCM's question as it is");
         Check(Call(text, "WorldExitQuestion", null, false) == null, "No missing confirmation is fabricated");
         Console.WriteLine("World battle opening, replay, native exit-command preservation and binding checks passed: " + checks);
     }

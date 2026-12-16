@@ -14,10 +14,10 @@
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <!-- This page owns its displayed copy. -->
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="2 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="2/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -26,13 +26,13 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-uk/art/cn/sa1982_uk_opening_2_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_galtieri]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Galtieri in the Casa Rosada, prior to the conflict." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="The Road to War" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="冲突之前，在玫瑰宫的加尔铁里。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="通往战争之路" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
 		<TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-		<Run Text="By early 1982, Argentina's military junta, led by Lieutenant General Leopoldo Galtieri, faced recession, inflation, political opposition and growing public unrest. The longstanding claim to the Malvinas offered the regime a national cause around which it hoped to rally support. Its leaders judged that Britain lacked both the will and the means to answer quickly with force."/>
+		<Run Text="1982年初，陆军中将莱奥波尔多·加尔铁里领导的阿根廷军政府面临着经济衰退、通货膨胀、政治反对力量和日渐增长的公众不满情绪。对马尔维纳斯群岛的长期主权诉求为此政权提供了一个全国性议题，他们希望以此凝聚支持。阿根廷领导人判断英国既无意愿，也无手段以武力果断回应。"/>
 		<LineBreak/>
 		<LineBreak/>
-		<Run Text="Diplomatic talks had produced no agreement. In March, Argentine scrap-metal workers raised their flag at the abandoned whaling station at Leith on South Georgia, beginning the confrontation. Buenos Aires formulated a plan for a rapid seizure of the islands: Operation Rosario."/>
+		<Run Text="外交谈判未能达成任何协议。3月，阿根廷废金属工人在南乔治亚岛利斯的一处废弃捕鲸站升起了国旗，两国对峙由此开始。布宜诺斯艾利斯制定了一项快速夺岛的计划——罗萨里奥行动。"/>
 		</TextBlock>
       </StackPanel>
     </Grid>

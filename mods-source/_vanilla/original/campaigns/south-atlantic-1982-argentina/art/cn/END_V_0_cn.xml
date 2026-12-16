@@ -36,8 +36,8 @@
       <RowDefinition Height="64" />
     </Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="VICTORY" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
-      <TextBlock Text="SOUTH ATLANTIC, 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
+      <TextBlock Text="胜利" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Text="1982年，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0">
       <TextBlock Text="1 / 3" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -58,13 +58,13 @@
              Downloaded original Commons file, 1482 x 1151. No additional edits.
         -->
         <Image Source="{Binding Assets[ar_end_exeter_homeward]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center" />
-        <TextBlock Text="A British warship returning towards Ascension, June 1982." FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
-        <TextBlock x:Name="SlideTitle" Text="The British Task Force Withdraws" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
+        <TextBlock Text="1982年6月，英国军舰返回阿森松岛。" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <TextBlock x:Name="SlideTitle" Text="英国特遣舰队撤离" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="The British attempt to retake the Malvinas has failed. Losses inflicted by your ships and aircraft have deprived the expedition of the strength needed to continue. London accepts a ceasefire and orders its remaining forces to withdraw." />
+          <Run Text="英国夺回马尔维纳斯群岛的尝试已经失败。你的船只和飞机造成的损失已使这支远征军无力再战。伦敦方面已接受停火并命令剩余部队撤离。" />
           <LineBreak />
           <LineBreak />
-          <Run Text="The task force that sailed south to restore British control now turns for home. Argentine troops hold their positions across the islands, and the immediate threat of invasion has passed. Your campaign at sea has decided the outcome." />
+          <Run Text="此前带着恢复英国对群岛控制权任务南下的特遣舰队正启程返航。阿根廷军队仍控制着群岛上的各处阵地，但迫在眉睫的登陆威胁已经解除。你的海上战役决定了最终的结果。" />
         </TextBlock>
       </StackPanel>
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/END_V_1_cn.xml" />

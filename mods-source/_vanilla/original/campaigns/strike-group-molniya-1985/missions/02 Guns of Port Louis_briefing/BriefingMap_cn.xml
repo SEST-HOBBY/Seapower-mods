@@ -25,7 +25,7 @@
                 <Image Stretch="Uniform" Source="{Binding Assets[02_convoy]}" Width="250"/>
 				<TextBlock Foreground="Black" TextAlignment="Left" VerticalAlignment="Center" Margin="5" FontFamily="Courier New" FontWeight="Bold">
 					<Run Text="路易港内的北约船只"/><LineBreak/>
-					<Run Text="国家安全委员会1985年7月1日"/>
+					<Run Text="苏联国家安全委员会1985年7月1日"/>
 				</TextBlock>
             </StackPanel>	
         </Border>
@@ -48,21 +48,9 @@
         </Border>
 		<!-- Player unit summary - not possible given persistent nature of campaign! -->
 		<!--
-		<Border Canvas.Left="10" Canvas.Bottom="95" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
-			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="STRIKE GROUP MOLNIYA:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
-                <Run Text="Petropavlovsk BPK-591"/><LineBreak/>
-                <Run Text="Ognevoy BPK-296"/>
-           </TextBlock>
-		</Border>
 		
-		<Border Canvas.Left="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
-			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="MOLNIYA AVIATION DETACHMENT:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
-                <Run Text="Varyag RKR-120"/><LineBreak/>
-                <Run Text="MV Znamya Oktyabrya"/>
-           </TextBlock>
-		</Border>-->
+		
+		-->
 
 		<!-- Map Labels -->
 		<TextBlock Foreground="SteelBlue" Text="印度洋" HorizontalAlignment="Center" FontStyle="Italic" FontSize="16" FontWeight="Bold" Canvas.Left="550" Canvas.Top="75"/>
@@ -72,24 +60,14 @@
 		<!-- Strike Group Molniya -->
 		<StackPanel Orientation="Vertical" Canvas.Left="300" Canvas.Top="350">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="闪电打击群"/>
+                <Run Text="{TaskForceNameCaps}打击群"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
                 <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
             </Canvas>
-        </StackPanel>
+        </StackPanel>		
 		
-		<!-- Molniya Aviation Force -->
-		<StackPanel Orientation="Vertical" Canvas.Left="350" Canvas.Top="200">
-			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="闪电打击群航空部队"/>
-            </TextBlock>
-			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
-                <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
-                <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
-            </Canvas>
-        </StackPanel>
 		
 		<!-- NATO Merchant Convoy -->
 		<StackPanel Orientation="Vertical" Canvas.Left="700" Canvas.Top="320">
@@ -127,7 +105,7 @@
 		<!-- Hawk -->
 		<StackPanel Orientation="Vertical" Canvas.Left="850" Canvas.Top="250">
 			<TextBlock Foreground="{StaticResource NTDS.HostileColour}" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="鹰式阵地"/>
+                <Run Text="罗兰和天空卫士阵地"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.HostileColour}" Data="{StaticResource NTDS.Enemy.SAM}"/>
@@ -153,12 +131,7 @@
                 <RotateTransform Angle="90"/>
             </Path.RenderTransform>
         </Path>
-		
-		<Path Canvas.Left="535" Canvas.Top="190" Data="M 0 -7 L 10 10 L 4 10 L 4 60 L -4 60 L -4 10 L -10 10 Z" Fill="{StaticResource NTDS.FriendColour}">
-            <Path.RenderTransform>
-                <RotateTransform Angle="75"/>
-            </Path.RenderTransform>
-        </Path>
+
 
 	</Canvas>
 </Viewbox>

@@ -258,9 +258,10 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3709961172    other campaigns                  The Second Northern War
   3672072359    other campaigns                  Ultimate Missile Workshop
 
-4. NOT USED BY THIS CAMPAIGN (14): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (15): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
+  3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
   3812454152    Euromod-HD Hyundai Export Ships Mod

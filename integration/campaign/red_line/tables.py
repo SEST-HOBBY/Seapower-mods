@@ -87,6 +87,11 @@ ROSTER = [
     dict(unit="plan_type_054a_p5", picks=["Variant1", "Variant2", "Variant3", "Variant4"],
          points=280,
          note="the everyday escort; supports the Z-9 family on its deck"),
+    # Modern PLAN Systems' Type 054B (16 Dec 2026): Luohe (545) and Qinzhou
+    # (555), both in service since 2025. HQ-16C, YJ-83A and Yu-8 only, so it
+    # keeps the restraint the 052D is left out for.
+    dict(unit="plan_type_054b_p1", picks=["Variant1", "Variant2"], points=330,
+         note="the 054A's successor; a larger hull with the same weapons family"),
     dict(unit="plan_ddg_luda_typ_051dt", picks=["Variant1", "Variant2"], points=160,
          note="an older destroyer the northern screen still has"),
     dict(unit="plan_em_sovremenny", picks=["Variant1", "Variant2"], points=320,
@@ -138,11 +143,11 @@ CAP = "CAP|Combat Air Patrol|Fighter|2|AirToAir/AirToAirIntercept"
 # restated. These are the story's lists: since 21 Oct 2026 every window
 # offers the whole roster (RESERVE_FLEET above), and they are what a build
 # without RESERVE_FLEET would sell.
-NORTH_HULLS = ["plan_type_054a_p5", "plan_ddg_luda_typ_051dt", "plan_em_sovremenny",
-               "plan_z-9c"]
+NORTH_HULLS = ["plan_type_054a_p5", "plan_type_054b_p1", "plan_ddg_luda_typ_051dt",
+               "plan_em_sovremenny", "plan_z-9c"]
 NORTH_AIR = ["plan_y-9fq"]
 CARRIER_AIR = ["plan_j-15", "plan_j-15d", "plaaf_kj-500"]
-SOUTH_HULLS = ["plan_type_054a_p5", "plan_type_056a", "plan_z-9c"]
+SOUTH_HULLS = ["plan_type_054a_p5", "plan_type_054b_p1", "plan_type_056a", "plan_z-9c"]
 
 # The commander. CommanderNations and the name pool are the game's own
 # (language_en/ui.ini [Names_China]). The default name is invented, put

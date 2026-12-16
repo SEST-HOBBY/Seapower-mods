@@ -25,7 +25,7 @@
                 <Image Stretch="Uniform" Source="{Binding Assets[04_Diego_Garcia]}" Width="250"/>
 				<TextBlock Foreground="Black" TextAlignment="Left" VerticalAlignment="Center" Margin="5" FontFamily="Courier New" FontWeight="Bold">
 					<Run Text="迪戈加西亚岛美军基地"/><LineBreak/>
-					<Run Text="国家安全委员会"/>
+					<Run Text="苏联国家安全委员会"/>
 				</TextBlock>
             </StackPanel>	
         </Border>
@@ -60,7 +60,7 @@
 		<!-- Strike Group Molniya -->
 		<StackPanel Orientation="Vertical" Canvas.Left="400" Canvas.Top="525">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="闪电打击群"/>
+                <Run Text="{TaskForceNameCaps}打击群"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
@@ -68,25 +68,21 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- K-184 -->
 		<StackPanel Orientation="Vertical" Canvas.Left="525" Canvas.Top="150">
-			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="K-184"/>
-            </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Submarine}"/>
                 <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
             </Canvas>
         </StackPanel>
 		
-		<!-- Ampermetr -->
+		<!-- Ampermetr: allied side colour RGB 128,64,192, matching mission 03. -->
 		<StackPanel Orientation="Vertical" Canvas.Left="400" Canvas.Top="350">
-			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
+			<TextBlock Foreground="#8040C0" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <Run Text="电流表"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
-                <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
-                <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
+                <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="#8040C0" Data="{StaticResource NTDS.Allied.Surface}"/>
+                <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="#8040C0"/>
             </Canvas>
         </StackPanel>
 		
@@ -104,7 +100,7 @@
 		<!-- Logistics Shuttle Force -->
 		<StackPanel Orientation="Vertical" Canvas.Left="625" Canvas.Top="275">
 			<TextBlock Foreground="{StaticResource NTDS.HostileColour}" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="Logistics Shuttle Force"/>
+                <Run Text="后勤接驳部队"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.HostileColour}" Data="{StaticResource NTDS.Enemy.Surface}"/>

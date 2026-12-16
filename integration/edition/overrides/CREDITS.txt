@@ -1,4 +1,4 @@
-DISTRIBUTION VARIANT: see DISTRIBUTION-SCOPE.txt and content-audit.json. The historical contributor list below records provenance, not permission. The retired Greene models/files mentioned below are NOT in this variant.
+MODERN NAVAL OPERATIONS 1.0: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -18,17 +18,16 @@ RAAF F-35A Lighting II by Greene (workshop 3514484654):
       assets/models/vehicle/aircraft/f-35/textures/f-35a_tex.png
       assets/textures/f-35/raaf_f-35a.png
 
-SEST's own code is in plugins/ and in the beta-support/ feature
-archive. On Sea Power 0.9.3 Build 261130 the bundled features adapt
+SEST's own code is in plugins/. The separate MNO Loader item adapts
 Dynamic Campaign Mod by Bungalow (workshop 3813157776), a required
-item, for that build's map change: the loader checks its DLL by
-SHA-256, writes an adapted copy to a private cache on the player's
-own PC and loads that copy, and SEST's runtime hooks it while the
-game runs. Nothing of Dynamic Campaign Mod is copied or shipped here:
-DynamicCampaignMod.dll stays its author's and comes from its own
-Workshop item.
+item, to Sea Power 0.9.3 Build 261216 (its carrier deck launches):
+under Keel it checks the DLL by SHA-256, writes an adapted copy to
+Keel's cache on the player's own PC and Keel loads that copy, and
+SEST's runtime hooks it while the game runs. Nothing of Dynamic
+Campaign Mod is copied or shipped here: DynamicCampaignMod.dll stays
+its author's and comes from its own Workshop item.
 
-The 872 encyclopedia pictures in ui/profiles/ are real
+The 848 encyclopedia pictures in ui/profiles/ are real
 photographs from the SEST gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.
@@ -539,16 +538,16 @@ listed whatever the percentage: they are still that author's.
   RE-power: the resupply mod  (workshop 3605013271)
        93%  vessels/civ_ms_sealift_pacific.ini
        95%  vessels/ir_aor_delvar.ini
-       94%  vessels/jmsdf_aoe_mashuu.ini from usn_aoe_sacramento.ini
+       93%  vessels/jmsdf_aoe_mashuu.ini from usn_aoe_sacramento.ini
        93%  vessels/plan_aor_type901.ini from usn_aoe_sacramento.ini
        94%  vessels/plan_aor_type903a.ini from wp_vt_boris_chilikin.ini
-       94%  vessels/rn_aor_tide.ini from usn_aoe_sacramento.ini
+       93%  vessels/rn_aor_tide.ini from usn_aoe_sacramento.ini
        95%  vessels/usn_ae_kilauea.ini
        95%  vessels/usn_ao_t2.ini
        94%  vessels/usn_aoe_sacramento.ini
        94%  vessels/usn_take_lewis_clark.ini from usn_ae_kilauea.ini
        96%  vessels/usn_takr_algol.ini
-       94%  vessels/usn_taoe_supply.ini from usn_aoe_sacramento.ini
+       93%  vessels/usn_taoe_supply.ini from usn_aoe_sacramento.ini
        97%  vessels/wp_pb_don.ini
        95%  vessels/wp_vt_boris_chilikin.ini
        94%  vessels/wp_vt_kazbek.ini

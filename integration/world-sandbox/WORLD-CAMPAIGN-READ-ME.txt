@@ -5,8 +5,8 @@ regional expansion: {bases} bases, {forces} forces, {patrols} patrols and {catal
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
-Use a new game for the full revised layout. Dynamic Campaign Mod 1.0.2
-can reopen a 1.0.x world save. Worlds from 0.25 and earlier need a new game.
+Use a new game for the full revised layout. 1.0 was tested on new games
+with Dynamic Campaign Mod 1.0.5. Worlds from 0.25 and earlier need a new game.
 
 GCO: NORTHERN FLANK 2028
 A second [Dynamic] entry is GCO cut down to the North Atlantic, the GIUK
@@ -52,7 +52,7 @@ restore the default single-entry layout when the mod receives an update.
 
 UI AND COSTS
 Native campaign credits remain separate from estimated USD combat prices.
-On Sea Power 0.9.3 Build 261130 public beta, use F11 World Operations
+Under Keel on Sea Power 0.9.3 Build 261216, use F11 World Operations
 for Overview, Forces, Combat Costs and Service. Combat Costs uses recorded
 manual engagements in the loaded save. Service keeps ribbon progress per
 playthrough: every save of one campaign start shares it, and a new start

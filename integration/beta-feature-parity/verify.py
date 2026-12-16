@@ -75,6 +75,7 @@ run('cost-rows-and-sest-catalog-fallback', [a.mono, out / 'CostRowsTests.exe', f
 run('world-service-and-strike-bindings', [a.mono, out / 'WorldOperationsTests.exe', flat, runtime, workshop])
 run('world-battle-preparation-and-exit', [a.mono, out / 'WorldBattleFlowTests.exe', flat, ui, workshop / '3813157776/DynamicCampaignMod.dll'])
 run('runtime-mission-awards', [a.mono, out / 'MissionAwardsTests.exe', flat, runtime, workshop])
+run('campaign-intel-situation', [a.mono, out / 'CampaignIntelTests.exe', flat, runtime])
 run('world-placed-storms', [a.mono, out / 'WorldStormsTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/sest-weather.json'])
 # DCM's own data comes from mods-source (the capture holds the image only);
@@ -90,6 +91,14 @@ run('world-russian-navy', [a.mono, out / 'WorldRussianNavyTests.exe', flat, runt
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json'])
+# GCO's look for DCM's commanders: DCM's own Load of the shipped GCO campaign
+# with the pack's built gco_commanders manifest; the other campaign keeps DCM's book.
+run('world-commanders', [a.mono, out / 'WorldCommandersTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
+    root / 'mods-source/3813157776',
+    root / 'integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json',
+    root / 'integration/world-sandbox/SEST_World_Campaign/gco_commanders/manifest.json',
+    root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/campaign.json'])
+run('gco-commanders-builder', [sys.executable, '-m', 'unittest', 'discover', '-s', root / 'tools/tests', '-p', 'test_gco_commanders.py'])
 # DCM's own MissionWriter.Write for GCO battles, with the pack's built
 # gco_briefing folder; the other campaign is one the hook must leave alone.
 run('world-battle-briefing', [a.mono, out / 'WorldBattleBriefingTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',

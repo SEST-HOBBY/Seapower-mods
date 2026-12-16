@@ -37,46 +37,36 @@
 	<Image Grid.Row="1" Width="250" Grid.ColumnSpan="4" Grid.RowSpan="6" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Assets[ts_banner]}"/>
     <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
       1.（机密）战术态势：
-	  <LineBreak/>
-      <LineBreak/>
-	  为了突破封锁，进入大西洋，你需要越过直布罗陀基地。
-	  <LineBreak/>
-	  <LineBreak/>
-	  预计会有敌方海空部队进行猛烈抵抗。
-	  <LineBreak/>
-	  <LineBreak/>
-	  不惜一切代价保护航母。
-	  <LineBreak/>
-	  <LineBreak/>
-	  识别目标——我们不能接受平民伤亡。
       <LineBreak/>
       <LineBreak/>
-	  <LineBreak/>
+      为了突破封锁，进入大西洋，你需要越过直布罗陀基地。预计会有敌方海空部队进行猛烈抵抗。不惜一切代价保护航母。识别目标——我们不能接受平民伤亡。
+      <LineBreak/>
+      <LineBreak/>
       2.（机密）主要目标：
       <LineBreak/>
       <LineBreak/>
       在指定区域与友军潜艇会合。
       <LineBreak/>
-	  <LineBreak/>
+	 
       维尔纽斯号不能沉没。
       <LineBreak/>
       <LineBreak/>
-	  <LineBreak/>
+	  
       3.（机密）次要目标：
       <LineBreak/>
       <LineBreak/>
       尽可能破坏直布罗陀基地。
       <LineBreak/>
       <LineBreak/>
-	  <LineBreak/>
+	  
       4.（机密）尽可能长时间地避免被敌方空中巡逻队发现。
       <LineBreak/>
       <LineBreak/>
-	  <LineBreak/>
-      5.（机密）黄色警告——仅在受到攻击时开火。
+	 
+      5.（机密）仅在受到攻击时开火。
       <LineBreak/>
       <LineBreak/>
-	  <LineBreak/>
-      6.（机密）电磁辐射控制——保持无线电静默，除非另有指示。
+	  
+      6.（机密）辐射管制——保持无线电静默，除非另有指示。
     </TextBlock>
 </Grid>
