@@ -13,7 +13,7 @@ Land prices are for SEST's own debrief accounting; Combat Cost Tracker itself do
 Ammunition, aircraft, ground losses and remaining inventories have separate accounting boundaries.
 See docs/combat-costs/README.md for runtime support and PC acceptance; a data audit is not a gameplay test.
 
-weapon: 2363 references, 2363 historical and 2363 current prices
+weapon: 2365 references, 2365 historical and 2365 current prices
 vessel: 1042 references, 1042 historical and 1042 current prices
 aircraft: 807 references, 807 historical and 807 current prices
 land: 534 references, 534 historical and 534 current prices
