@@ -27,13 +27,14 @@ class RegionalExpansionTest(unittest.TestCase):
         cls.variant = json.loads((PACK / VARIANT).read_text(encoding="utf-8"))
         cls.cfg = json.loads(SPEC.read_text(encoding="utf-8"))
 
-    def test_original_is_archived_and_gco_and_its_northern_flank_are_the_menu_entries(self):
+    def test_original_is_archived_and_gco_and_its_regional_cuts_are_the_menu_entries(self):
         shipped = json.loads((DIST / VARIANT).read_text(encoding="utf-8"))
         self.assertEqual(self.variant, shipped)
         self.assertEqual(json.loads((DIST / ORIGINAL).read_text(encoding="utf-8")), self.original)
-        # GCO, and GCO: Northern Flank 2028 cut from it (build_northern_flank.py).
+        # GCO, and GCO: Northern Flank 2028 and Northern Sea Route 2028 cut from it.
         self.assertEqual(sorted(p.parent.name for p in PACK.glob("*/campaign.json")),
-                         ["sest-gco-northern-flank-2028", "sest-world-regions-2028"])
+                         ["sest-gco-northern-flank-2028", "sest-gco-northern-sea-route-2028",
+                          "sest-world-regions-2028"])
         self.assertEqual(self.variant["name"], "Global Command Operations (GCO)")
         self.assertNotEqual(self.original["id"], self.variant["id"])
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")

@@ -83,12 +83,13 @@ run('world-commander-book', [a.mono, out / 'WorldCommanderBookTests.exe', flat, 
     root / 'mods-source/3813157776',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
     root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns'])
-# Russian officers get DCM's Soviet navy: GCO and Northern Flank careers read
+# Russian officers get DCM's Soviet navy: GCO, Northern Flank and Northern Sea Route careers read
 # through DCM's own CommanderBook and Load.
 run('world-russian-navy', [a.mono, out / 'WorldRussianNavyTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',
     root / 'mods-source/3813157776',
     root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json',
-    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json'])
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json',
+    root / 'integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json'])
 # DCM's own MissionWriter.Write for GCO battles, with the pack's built
 # gco_briefing folder; the other campaign is one the hook must leave alone.
 run('world-battle-briefing', [a.mono, out / 'WorldBattleBriefingTests.exe', flat, runtime, workshop / '3813157776/DynamicCampaignMod.dll',

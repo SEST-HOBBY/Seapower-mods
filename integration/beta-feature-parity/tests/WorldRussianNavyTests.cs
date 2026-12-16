@@ -74,18 +74,18 @@ static class WorldRussianNavyTests
         Assembly.LoadFrom(Path.Combine(refs, "0Harmony.dll"));
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = typeof(SeaPower.GameMain).Assembly;
-        string image = Path.GetFullPath(args[2]), data = Path.GetFullPath(args[3]), gco = Path.GetFullPath(args[4]), flank = Path.GetFullPath(args[5]);
+        string image = Path.GetFullPath(args[2]), data = Path.GetFullPath(args[3]), gco = Path.GetFullPath(args[4]), flank = Path.GetFullPath(args[5]), route = Path.GetFullPath(args[6]);
         console = Console.Out;
         log = new StringWriter();
         Console.SetOut(log);
         string dir = Path.Combine(Path.GetFullPath(Path.GetTempPath()), "SEST-WorldRussianNavy-" + Guid.NewGuid().ToString("N"));
-        try { Run(rt, game, image, data, gco, flank, dir); }
+        try { Run(rt, game, image, data, gco, flank, route, dir); }
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         if (Environment.GetEnvironmentVariable("SEST_RUSSIAN_NAVY_LOG") == "1") Console.Write(log.ToString());
         Console.WriteLine("World Russian navy: " + checks + " checks passed against Dynamic Campaign Mod " + version + "; no Unity, no PC gameplay claim.");
     }
 
-    static void Run(Assembly rt, Assembly game, string image, string data, string gco, string flank, string dir)
+    static void Run(Assembly rt, Assembly game, string image, string data, string gco, string flank, string route, string dir)
     {
         var hook = rt.GetType("Sest.RuntimeFixes.WorldRussianNavy", true);
         string root = Path.Combine(dir, "content", "3813157776");
@@ -150,6 +150,17 @@ static class WorldRussianNavyTests
         Check(starts.Count == 7, "Northern Flank offers seven Career starts");
         foreach (var pair in new Dictionary<string, string> { { "Russia", "soviet" }, { "Norway", "rnon" }, { "Germany", "bundesmarine" }, { "UK", "rn" }, { "US", "usn" } })
             Check(career(nfDef, pair.Key) == pair.Value, "Northern Flank: PlayerCommander.NavyOf gives " + pair.Key + " the navy " + pair.Value);
+
+        // Northern Sea Route: the same, with its four fleets and ten starts.
+        object nsrDef = Call(definition, "Load", new[] { typeof(string) }, route);
+        Check((string)Get(nsrDef, "id") == "sest.world_sandbox_2028.northern_sea_route", "CampaignDefinition.Load reads GCO: Northern Sea Route 2028");
+        Check(ReferenceEquals(Get(nsrDef, "commanders"), real), "Northern Sea Route reads the same real book");
+        var nsrFleets = ((IEnumerable)Get(nsrDef, "fleets")).Cast<object>().ToList();
+        Check(nsrFleets.Select(f => (string)Get(f, "navy")).SequenceEqual(new[] { "rnon", "usn", "soviet", "soviet" }), "Northern Sea Route's four fleets load with their navies");
+        var nsrStarts = ((IEnumerable)Get(Get(nsrDef, "careerStarts"), "starts")).Cast<object>().ToList();
+        Check(nsrStarts.Count == 10, "Northern Sea Route offers ten Career starts");
+        foreach (var pair in new Dictionary<string, string> { { "Russia", "soviet" }, { "Norway", "rnon" }, { "UK", "rn" }, { "US", "usn" } })
+            Check(career(nsrDef, pair.Key) == pair.Value, "Northern Sea Route: PlayerCommander.NavyOf gives " + pair.Key + " the navy " + pair.Value);
 
         // A Career officer whose save holds a navy keeps it.
         object state = Activator.CreateInstance(dcm.GetType("DynamicCampaignMod.Core.State.CampaignState", true), true);

@@ -189,7 +189,7 @@ MNO has two layers:
 
 1. Open **Campaigns**.
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
-3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO and its Northern Flank only (`WorldSideChoice=0` under `[Runtime]` removes it).
+3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO and its regional campaigns only (`WorldSideChoice=0` under `[Runtime]` removes it).
 4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 15 starts across both sides (for example a US task force in the Luzon Strait, a Russian submarine off North Channel, a Chinese group near Scarborough Shoal); the navy you pick sets your side.
    - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Russian or Iranian navy, so it gives such an officer the first navy of their coalition: an Indian officer gets US Navy names and ranks, an Iranian one the PLA Navy's. A Russian officer gets the Soviet Navy's instead, as GCO's Russian fleets do, and serves under its flag in the organisation chart (`WorldRussianNavy=0` under `[Runtime]` gives new Russian officers the PLA Navy's again; a Career already started keeps its navy).
 5. Read the opening brief. SEST shows a short brief first, then every Dynamic Campaign Mod section in full.
@@ -271,7 +271,30 @@ A second **[Dynamic]** entry, *GCO: Northern Flank 2028*, is GCO cut down to the
 
 **Status:** built and checked here (Dynamic Campaign Mod 1.0.4 and 1.0.5 load it with their own campaign loader); not yet played on a PC.
 
-### 4.3 The five Task Force campaigns
+### 4.3 GCO: Northern Sea Route 2028
+
+A third **[Dynamic]** entry, *GCO: Northern Sea Route 2028*, is GCO along the Russian Arctic: the Barents and White Seas, the Kara, Laptev, East Siberian and Chukchi Seas and the Bering Strait (62° to 85° N, 15° E to 145° W). Like Northern Flank it is built from GCO every time GCO is built and keeps GCO's sides, shipyard, prices, ranks, command stages and rules. GCO has almost nothing in the Arctic east of the Kola, so this campaign adds fourteen bases on real sites.
+
+| Item | Number |
+|---|---|
+| Bases | 21 (GCO's 7 on the Kola and at Evenes, plus 14 Arctic bases) |
+| Force groups | 33 (GCO's 16 inside the area, plus 17 for the Arctic bases and the groups at sea) |
+| Patrol routes | 7 |
+| Sea regions | 5: Barents, Pechora and White Seas; Kara Sea; Laptev Sea; East Siberian Sea; Chukchi Sea and Bering Strait |
+| Fleets | 4: Royal Norwegian Navy and US 3rd Fleet (Blue); Russia's Northern and Pacific Fleets (Red) |
+| Career starts | 10: GCO's two in the Barents Sea, plus eight of its own, four for each side |
+
+- **The race against the freeze.** The campaign starts on 1 October 2028 with the whole route clear of ice. MNO's sea ice (see 5.4) closes the Vilkitsky Strait and the Laptev Sea around 20 October, the East Siberian Sea and Pevek by 1 November and the Kara Sea in November. The Kara Gate, the Barents Sea and the Bering Strait stay open into December. No ship in the game has an ice class yet, so a surface group in heavy pack (60 % and more) barely moves; submarines pass under the ice.
+- **Bases.** For Russia: Severodvinsk (Sevmash), Rogachevo on Novaya Zemlya, Nagurskoye on Franz Josef Land, Sabetta (Yamal LNG), Dikson, Tiksi, Temp on Kotelny Island, Pevek, Anadyr and Provideniya Bay. For the coalition: Ramsund Naval Station in northern Norway, the Port of Nome, Nome Airport and Eielson Air Force Base. Runway headings are the charts'.
+- **Supply runs along the route.** Severodvinsk, Sabetta, Dikson, Tiksi and Temp draw their supply by convoy from Severomorsk; Pevek and Anadyr from Provideniya Bay, the Pacific Fleet's forward depot; Rogachevo and Nagurskoye by airlift from Olenya. What the convoys have not delivered before the freeze has to come by air. Ramsund supplies Evenes; Nome and Eielson are the coalition's depots in Alaska.
+- **Forces.** MiG-31BMs at Rogachevo, Nagurskoye, Temp and Anadyr, Tu-95MS bombers at Anadyr, Il-38N patrol aircraft at Tiksi, new submarines on trials at Severodvinsk, a Northern Fleet group in the Kara Sea and a Pacific Fleet detachment at Provideniya. For the coalition: Standing NATO Maritime Group 1 off the North Cape, an Astute-class submarine in the Barents Sea, a destroyer group with an oiler south of the Bering Strait, a Seawolf-class submarine in the Chukchi Sea, P-8As at Nome, and F-22s and tankers at Eielson.
+- **Career starts.** Norway: watch the Varanger approaches. UK (submarine): watch the Kara Gate. US: hold the Bering Strait; (submarine) watch the Long Strait. Russia: hold the Kara Gate, hold the Vilkitsky Strait before it freezes, close the Bering Strait; (submarine) find the NATO group off the North Cape.
+- **Traffic.** Twelve shipping lanes along the route, from the Norwegian coast and the White Sea to Nome, and one airline route (Murmansk to Arkhangelsk).
+- **SEST's GCO extras work here too,** as in Northern Flank.
+
+**Status:** built and checked here (Dynamic Campaign Mod's own campaign loader reads it); not yet played on a PC. Every base, force and alignment is a scenario choice.
+
+### 4.4 The five Task Force campaigns
 
 All five use the game's own **Task Force Mode**, like the stock Pacific Strike campaign. You buy your force from a priced roster. The story releases more of it as you go. Losses, damage, ammunition and crew experience carry forward.
 
@@ -554,7 +577,7 @@ Most auxiliaries serve two ships at once. The Akademik Pashin serves one.
 - Some rounds still cannot be reloaded: sealed deck tubes on Cold War hulls, some Italian and French hulls, and SS-N-19 Granit by design.
 - Aircraft rearm from their deck or airbase as normal. This feature does not touch them.
 
-**In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.3.
+**In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.4.
 
 **Status.** Transfers from HMAS Supply and Stalwart, and Sulu Line's no-rearm rule, were listed as not yet confirmed in game.
 
