@@ -229,14 +229,20 @@ static partial class MissionAwardsTests
         Method(Type(game, Ini), "readValue", "System.String(System.String,System.String,System.String,System.Boolean)");
         Method(debrief, "SerializeRibbonAwardRows", "System.String(System.Collections.Generic.IEnumerable`1<" + Row + ">)");
 
-        // The INI reader cuts a value at ';', '//' or '#', and rejoins the
-        // parts of a value split on '='. The runtime key therefore never uses
-        // ';' (the design's draft separator) and may contain '='.
+        // The INI reader cuts a value at '//' or '#' (and, before Build
+        // 261216, at ';' too), and rejoins the parts of a value split on '='.
+        // The runtime key therefore never uses ';' (the design's draft
+        // separator, which older builds cut) and may contain '='.
         var ini = Type(game, Ini);
         var cctor = ini.Methods.Single(m => m.Name == ".cctor");
-        InOrder(cctor, "IniHandler comment separators ';', '//', '#'",
-            i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == ";", i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "//",
-            i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "#", i => i.OpCode.Code == Code.Stsfld && ((FieldReference)i.Operand).Name == "commentsSeparators");
+        var cctorBody = cctor.Body.Instructions;
+        int separatorsAt = cctorBody.ToList().FindIndex(i => i.OpCode.Code == Code.Stsfld && ((FieldReference)i.Operand).Name == "commentsSeparators");
+        Check(separatorsAt > 0, "IniHandler..cctor sets commentsSeparators");
+        int arrayAt = separatorsAt;
+        while (arrayAt > 0 && cctorBody[arrayAt].OpCode.Code != Code.Newarr) arrayAt--;
+        var separators = cctorBody.Skip(arrayAt).Take(separatorsAt - arrayAt).Where(i => i.OpCode.Code == Code.Ldstr).Select(i => (string)i.Operand).ToList();
+        Check(separators.SequenceEqual(new[] { ";", "//", "#" }) || separators.SequenceEqual(new[] { "//", "#" }),
+            "IniHandler comment separators are ';', '//', '#' or, from Build 261216, '//', '#' (found " + string.Join(" ", separators) + ")");
         var readFile = ini.Methods.Single(m => m.Name == "ReadFileToIni");
         InOrder(readFile, "ReadFileToIni drops everything after a comment separator, then rejoins '=' parts",
             i => i.OpCode.Code == Code.Ldsfld && ((FieldReference)i.Operand).Name == "commentsSeparators", Calls("System.String", "Split"), Op(Code.Ldelem_Ref),
