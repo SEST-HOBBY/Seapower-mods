@@ -102755,9 +102755,9 @@
       "eligible": 2363,
       "historical_known": 2363,
       "current_known": 2363,
-      "sest_eligible": 156,
-      "sest_historical_known": 156,
-      "sest_current_known": 156,
+      "sest_eligible": 152,
+      "sest_historical_known": 152,
+      "sest_current_known": 152,
       "unknown": []
     },
     "vessel": {
@@ -117348,8 +117348,8 @@
       {
         "kind": "weapon",
         "id": "knm_terne_shell",
-        "owner": "SEST_Collection_Fixes",
-        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/knm_terne_shell.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/knm_terne_shell.ini",
         "category": "ASW",
         "type": "RBU",
         "historical": "20000",
@@ -132676,8 +132676,8 @@
       {
         "kind": "weapon",
         "id": "rn_cal_113mm",
-        "owner": "SEST_Collection_Fixes",
-        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/rn_cal_113mm.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/rn_cal_113mm.ini",
         "category": "Gun",
         "type": "Projectile",
         "historical": "320",
@@ -134422,8 +134422,8 @@
       {
         "kind": "weapon",
         "id": "rn_squid_shell",
-        "owner": "SEST_Collection_Fixes",
-        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/rn_squid_shell.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/rn_squid_shell.ini",
         "category": "ASW",
         "type": "RBU",
         "historical": "20000",
@@ -147120,8 +147120,8 @@
       {
         "kind": "weapon",
         "id": "usn_agm-12b",
-        "owner": "SEST_Collection_Fixes",
-        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/usn_agm-12b.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/usn_agm-12b.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "2500",
