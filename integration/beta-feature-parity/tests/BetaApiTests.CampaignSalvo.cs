@@ -30,7 +30,7 @@ static partial class BetaApiTests
         var log = new List<string>();
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, log.Add);
         var adaptedLines = log.Where(l => l.StartsWith("ADAPTED DynamicCampaignMod", StringComparison.Ordinal)).ToList();
-        string CampaignAudit = InspectedCampaignAudit(source);
+        string CampaignAudit = InspectedCampaignAudit(source, context.Native);
         Check(adaptedLines.Count == 1 && adaptedLines[0].Contains(": " + CampaignAudit + ";") && !adaptedLines[0].Contains("salvo"),
             "DCM audit is exactly the four kept rewrites plus the 261123 map bridges, with no salvo-hold rename (" + String.Join(" | ", adaptedLines) + ")");
         using var before = ModuleDefinition.ReadModule(source);

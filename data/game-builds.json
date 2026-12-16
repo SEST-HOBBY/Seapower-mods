@@ -17,6 +17,14 @@
    "status": "reviewed",
    "reviewed": "2026-12-15",
    "note": "API diff against 261130: CameraManager.IsPipSource(Camera) removed; AstarPathfindingProject changed. First build MNO runs on Keel 0.9.0"
+  },
+  {
+   "version": "0.9.3-261216",
+   "seapower_scripts_sha256": "adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74",
+   "steam_branch": "stable (Public Beta)",
+   "status": "reviewed",
+   "reviewed": "2026-12-16",
+   "note": "API diff against 261204b: aircraft missile evasion merged into AircraftStates.AdvancedMissileEvasion (EvadeMissile, MissileEvasion, Globals.useAdvancedEvasion gone); 24 flight-deck and other members re-signed, among them FlightDeck.createLaunchTask (+ bool missionPreparation = false), getObjectToLaunch (+ ObjectBase parkedModel = null) and the Launch/Recovery/Return task constructors; AstarPathfindingProject changed. DCM 1.0.5's one createLaunchTask call gains the default (launch-task-arity)"
   }
  ]
 }

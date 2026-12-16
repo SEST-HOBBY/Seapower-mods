@@ -11,11 +11,13 @@ internal static class GameBuilds
     internal static readonly string[] ReviewedHashes = {
         "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928", // 0.9.3-261130 (played 2026-12-02)
         "d407c91ef1065cba8501130df77d9e0b526deb3741abeda9759b7943436fe14f", // 0.9.3-261204b (reviewed 2026-12-15)
+        "adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74", // 0.9.3-261216 (reviewed 2026-12-16)
     };
 
     internal static readonly string[] ReviewedVersions = {
         "0.9.3-261130",
         "0.9.3-261204b",
+        "0.9.3-261216",
     };
 
     internal static bool IsReviewed(string sha256) =>
