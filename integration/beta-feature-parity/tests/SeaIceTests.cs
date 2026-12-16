@@ -70,6 +70,7 @@ static class SeaIceTests
             Polar();
             Mesher();
             Sheet();
+            LightPass();
             Look();
             Slab();
             Channels();
@@ -740,6 +741,92 @@ static class SeaIceTests
                     Check(ys + free <= sea[0] + 1e-9, "ice top never above a nearby ship's waterline");
                 }
         Check(IceSheetRule.ChunkY(0, 0, IceSheetRule.Lift(5.0, double.NaN, draft), free, draft, double.NaN) - draft == -1.0, "sea state 6 without Ceto: underside at -1 m (was +0.5 m)");
+    }
+
+    // SeaIceLightPass (16 Dec 2026): the mesher's scratch gives the same geometry as fresh arrays and
+    // leaves nothing behind from one chunk to the next; the wave-riding cadence and the buffer sizes.
+    static void LightPass()
+    {
+        uint seed = SeaIceField.SeedOf(20281015);
+        var near = new IceChunkSpec { CentreEastKm = 0.5, CentreNorthKm = 0.5, SizeKm = 1, Cells = 32, Underside = true, FreeboardM = 0.5, DraftM = 2, RidgeM = 1.2, EdgePercent = 10, Seed = seed, Detail = true, FloeCells = 64 };
+        var far = new IceChunkSpec { CentreEastKm = 8, CentreNorthKm = 24, SizeKm = 16, Cells = 32, Underside = true, FlatNormals = true, FreeboardM = 0.5, DraftM = 3.5, RidgeM = 0.6, EdgePercent = 10, Seed = seed };
+        var carve = new IceCarve(45);
+        for (int k = 0; k <= 160; k++) carve.Record(3, 0.1 + k * 0.005, 0.5 + k * 0.001, k, 30);
+        var cut = near; cut.Cells = 64; cut.Carve = carve.Snapshot();
+        var cases = new (string name, IceChunkSpec spec, Func<double, double, double> pct)[]
+        {
+            ("95 % pack, near", near, (e, n) => 95),
+            ("40 % drift ice, near (floes)", near, (e, n) => 40),
+            ("ice edge across a near chunk", near, (e, n) => e < 0.5 ? 5 : 90),
+            ("60 % far chunk", far, (e, n) => 60),
+            ("40 % with a channel (64 cells)", cut, (e, n) => 40),
+            ("open water", near, (e, n) => 5),
+        };
+        var scratch = new IceMeshScratch();
+        // twice round, so every case follows a larger and a smaller build in the same scratch
+        for (int round = 0; round < 2; round++)
+            foreach (var c in cases)
+            {
+                var fresh = IceMesher.Build(c.spec, c.pct);
+                var pooled = IceMesher.Build(c.spec, c.pct, scratch);
+                Check(pooled.Vertices.Length == 0 && pooled.Triangles.Length == 0 && pooled.VertexCount == fresh.Vertices.Length / 3 && pooled.IndexCount == fresh.Triangles.Length && fresh.VertexCount == pooled.VertexCount && fresh.IndexCount == pooled.IndexCount,
+                    c.name + ": a scratch build leaves its geometry in the scratch (" + pooled.VertexCount + " vertices, " + pooled.TriangleCount + " triangles)");
+                Check(scratch.Verts.Count == fresh.Vertices.Length && scratch.Norms.Count == fresh.Normals.Length && scratch.Tris.Count == fresh.Triangles.Length
+                    && scratch.Verts.SequenceEqual(fresh.Vertices) && scratch.Norms.SequenceEqual(fresh.Normals) && scratch.Tris.SequenceEqual(fresh.Triangles),
+                    c.name + ": the scratch holds exactly the fresh build's vertices, normals and indices (round " + (round + 1) + ")");
+                Check(pooled.IceCells == fresh.IceCells && pooled.OpenCells == fresh.OpenCells && pooled.Grid == fresh.Grid && pooled.Floes == fresh.Floes && pooled.CarvedCells == fresh.CarvedCells
+                    && pooled.ContourWalls == fresh.ContourWalls && pooled.BorderWalls == fresh.BorderWalls && Math.Abs(pooled.MeanFraction - fresh.MeanFraction) < 1e-12 && pooled.Solid.SequenceEqual(fresh.Solid),
+                    c.name + ": the same cells, walls, mean share and solid mask");
+            }
+        Check(cases.Any(c => IceMesher.Build(c.spec, c.pct).Floes) && cases.Any(c => IceMesher.Build(c.spec, c.pct).CarvedCells > 0), "the cases cover a floe chunk and a carved chunk");
+
+        // wave riding: the full pass is the 15 Dec behaviour; the light pass samples far and superseded chunks once, less often
+        for (int level = 0; level < 3; level++)
+            foreach (bool st in new[] { false, true })
+                Check(IceSheetRule.HeaveSamples(level, st, false) == 5 && IceSheetRule.HeavePeriod(level, st, false) == 8, "full pass: five samples every eighth frame (level " + level + (st ? ", superseded" : "") + ")");
+        Check(IceSheetRule.HeaveSamples(0, false, true) == 5 && IceSheetRule.HeavePeriod(0, false, true) == 8, "light pass: the 1 km chunks round the camera unchanged");
+        Check(IceSheetRule.HeaveSamples(1, false, true) == 1 && IceSheetRule.HeavePeriod(1, false, true) == 16 && IceSheetRule.HeaveSamples(2, false, true) == 1 && IceSheetRule.HeavePeriod(2, false, true) == 64
+            && IceSheetRule.HeaveSamples(0, true, true) == 1 && IceSheetRule.HeavePeriod(0, true, true) == 16, "light pass: 4 km chunks one sample every 16th frame, 16 km every 64th, superseded ones every 16th");
+        foreach (int period in new[] { 1, 8, 16, 64, 90 })
+            for (int slot = 0; slot < 200; slot += 7)
+            {
+                int due = 0;
+                for (int f = 1000; f < 1000 + period; f++) if (IceSheetRule.HeaveDue(f, slot, period)) due++;
+                Check(due == 1, "period " + period + ": slot " + slot + " is due exactly once a period (" + due + ")");
+            }
+        bool wrapped = true;
+        for (int f = int.MaxValue - 200; f < int.MaxValue - 10; f++) wrapped &= !IceSheetRule.HeaveDue(f, 0x3FFFFFFF, 64) || IceSheetRule.HeaveDue(f, 0x3FFFFFFF, 64); // no exception near the top of int
+        Check(wrapped && IceSheetRule.HeaveDue(-5, 13, 8) == IceSheetRule.HeaveDue(3, 13, 8), "negative frame sums use a positive modulo");
+        double[] sizes = { 1, 4, 16 }; // SeaIceSheet's Sizes, Spans and Outer
+        var keys = IceMesher.Layout(0.4, 0.3, sizes, new[] { 2, 2 }, 6);
+        double full = 0, light = 0;
+        foreach (var k in keys)
+        {
+            full += (double)IceSheetRule.HeaveSamples(k.Level, false, false) / IceSheetRule.HeavePeriod(k.Level, false, false);
+            light += (double)IceSheetRule.HeaveSamples(k.Level, false, true) / IceSheetRule.HeavePeriod(k.Level, false, true);
+        }
+        Check(full > 95 && full < 100 && light < 45 && light > 35, "Ceto samples a frame over the 156-chunk layout: full pass " + F(full) + ", light pass " + F(light));
+        Console.WriteLine("  light pass: Ceto samples a frame " + F(full) + " -> " + F(light) + " (plus the 2 s all-chunk re-placing, 780 samples in one frame, now spread over 90 frames)");
+
+        // pooled buffers: powers of two from 4096, never smaller than asked
+        int last = 0;
+        foreach (int need in new[] { 0, 1, 4096, 4097, 9000, 30000, 65000, 70000, 250000 })
+        {
+            int cap = IceSheetRule.BufferCapacity(need);
+            Check(cap >= need && cap >= 4096 && (cap & (cap - 1)) == 0 && cap >= last && cap < Math.Max(8192, 2 * need), "buffer capacity " + cap + " for " + need);
+            last = cap;
+        }
+
+        // the dirty-chunk hand-over into a reused list takes what the list form takes
+        var a = new IceCarve(45); var b = new IceCarve(45);
+        foreach (var x in new[] { a, b }) { for (int k = 0; k <= 60; k++) x.Record(7, -0.6 + k * 0.055, -0.6 + k * 0.04, k, 30); x.Snapshot(); }
+        var into = new List<long> { 99 };
+        a.TakeDirty(3, into);
+        var listed = b.TakeDirty(3);
+        Check(into.SequenceEqual(listed) && into.Count == 3 && a.DirtyCount == b.DirtyCount, "TakeDirty into a reused list: the same chunks, bounded, the list cleared first");
+        a.TakeDirty(100, into); b.TakeDirty(100);
+        a.TakeDirty(100, into);
+        Check(into.Count == 0 && a.DirtyCount == 0, "nothing dirty: the reused list comes back empty");
     }
 
     // ---- 8: ship effects ------------------------------------------------------------------------

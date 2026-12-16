@@ -100,10 +100,11 @@ MaxFuel=7390.0                       // in kg
 
 PerEngineMaxThrust=39700             //Newtons - RR AE 3007H turbofan
 PerEngineMaxAfterburnerThrust=39700  //Newtons
+BypassRatio=5.0                      // AE 3007H (Rolls-Royce datasheet); unset, the game solves one from the range
 EngineCount=1
 EngineWarmUp=15
 
-Ceiling=56500                        // ceiling in feet
+Ceiling=56000                        // ceiling in feet (service ceiling, Wikipedia MQ-4C specifications)
 CruiseAltitude=53000                 //in feet
 AltitudeEfficiency=0.5,0.85,0.5
 
@@ -113,14 +114,14 @@ StallSpeed=95.0                      //in knots
 MachLimit=0.6                        //for 37000ft
 
 #SpeedAndRange   MachNumbers or knots, Specified units or multiplier (except Cruise range)
-RangeUnits=Miles
+RangeUnits=Nmi                       // the game reads anything but Km as nmi: 'Miles' made 9,430 statute miles 9,430 nmi
 
 SpeedAndRange_Landing=115,0.4
 SpeedAndRange_Loiter=250,0.6
-SpeedAndRange_Cruise=310,9430        // 8,200 nmi ferry range / 24+ hours on station
-SpeedAndRange_Max=357,0.8
+SpeedAndRange_Cruise=310,8200        // 8,200 nmi range / 24+ hours on station
+SpeedAndRange_Max=320,0.8            // US Navy fact file: 320 kt (357 was the mph figure)
 
-Altitudes=200,1000,5000,15000,30000,45000,56000  // in feet
+Altitudes=200,1000,5000,15000,30000,45000  // in feet; the game adds CruiseAltitude and Ceiling, and a step above cruise moves the Cruise preset
 """
 
 TRITON_SENSORS_WEAPONS = """[---------- Sensor Systems ----------]
