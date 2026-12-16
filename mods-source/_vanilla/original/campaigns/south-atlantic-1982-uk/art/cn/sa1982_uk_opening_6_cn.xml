@@ -13,10 +13,10 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="7 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="7/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -25,12 +25,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-uk/art/cn/sa1982_uk_opening_7_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[raf-wideawake-1982]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="RAF Wideawake, Ascension Island, during the 1982 campaign." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="The Ascension Lifeline" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年战役期间的阿森松岛英国皇家空军基地。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="阿森松岛生命线" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Ascension Island became the expedition's indispensable mounting base. Wideawake's 10,000-foot runway, built during the Second World War and later used for American space-tracking work, gave Britain the only practical airbase between the United Kingdom and the South Atlantic. RAF Hercules and VC-10 transports began an air bridge within days of the invasion; Nimrod patrol aircraft soon followed."/>
+          <Run Text="阿森松岛成为了此次远征不可或缺的集结基地。岛上的空军基地建于二战期间，拥有一条10000英尺长的跑道，后续被美国用于航天追踪任务，它也是唯一一座连接着英国本土与南大西洋的可用基地。在入侵发生后的数日内，C-130和VC-10运输机就搭建了一座空中桥梁；HS.801巡逻机随后而至。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Ascension is still about 3,400 nautical miles from the Falklands. Here troops, ammunition, rations, spares and aviation fuel were sorted, loaded and sent onward; ships used its anchorage before entering the operational area. South of Ascension there was no friendly port to depend on, so the task force would live by underway replenishment and the reliability of its supply chain."/>
+          <Run Text="阿森松岛距离福克兰群岛仍有约3400海里。部队、弹药、粮食、备件和航空燃料在此处经过分拣、装载后发往前方；船只在进入行动区域前也会利用此处的锚地停泊。阿森松岛以南已再无任何可以依靠的友方港口，因此特遣舰队必须完全依靠海上补给以及供应链的可靠性维持运转。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

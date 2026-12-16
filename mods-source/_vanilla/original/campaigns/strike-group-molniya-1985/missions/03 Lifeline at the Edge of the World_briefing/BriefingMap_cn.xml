@@ -41,7 +41,7 @@
 		<!-- Strike Group Molniya -->
 		<StackPanel Orientation="Vertical" Canvas.Left="150" Canvas.Top="100">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="闪电打击群"/>
+                <Run Text="{TaskForceNameCaps}打击群"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
@@ -51,7 +51,7 @@
 		
 		<!-- Supply Force -->
 		<StackPanel Orientation="Vertical" Canvas.Left="250" Canvas.Top="375">
-			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
+			<TextBlock Foreground="#8040C0" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <Run Text="补给部队"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
@@ -60,14 +60,14 @@
             </Canvas>
         </StackPanel>
 		
-		<!-- Ampermetr -->
+		<!-- Ampermetr: match the allied side colour (128,64,192). -->
 		<StackPanel Orientation="Vertical" Canvas.Left="300" Canvas.Top="200">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <Run Text="电流表"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
-                <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>
-                <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
+                <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="#8040C0" Data="{StaticResource NTDS.Allied.Surface}"/>
+                <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="#8040C0"/>
             </Canvas>
         </StackPanel>
 		

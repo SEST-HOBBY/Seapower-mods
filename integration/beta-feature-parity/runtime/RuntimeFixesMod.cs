@@ -148,12 +148,60 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 					Api.LogFailure("runtime mission awards not installed", error11);
 				}
 			}
+			// Default on: CampaignIntel=0 in [Runtime] leaves the Task Force Mode
+			// Situation screen as each campaign's roster file writes it. Reviewed
+			// game builds only: it rebuilds the screen's rows with the game's own
+			// record constructor, so on any other build it stays off and the
+			// roster's Hide tags keep the unknown ships and boats unknown.
+			if (Policy.TextOption(lines, "CampaignIntel", "1") == "1")
+			{
+				if (!GameBuilds.IsReviewed(text))
+				{
+					Api.Log("campaign intel off: game build " + GameBuilds.Name(text) + " is not reviewed; the Situation screen keeps the roster's Hide tags");
+				}
+				else
+				{
+					try
+					{
+						CampaignIntel.Install(assembly);
+					}
+					catch (Exception errorIntel)
+					{
+						Api.LogFailure("campaign intel not installed", errorIntel);
+					}
+				}
+			}
 			// Beta only, default on: WorldSideChoice=0 in [Runtime] leaves
 			// Global Command Operations' start page as Dynamic Campaign Mod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldSideChoice", "1") == "1")
 			{
 				WorldSideChoice.Start(assembly);
+			}
+			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
+			// Career start chart of Global Command Operations as Dynamic
+			// Campaign Mod draws it, base names printed over each other where
+			// bases lie close (WorldStartChart.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldStartChart", "1") == "1")
+			{
+				WorldStartChart.Start(assembly);
+			}
+			// Beta only, default on: WorldRestation=0 in [Runtime] leaves out
+			// "Fly Out", the restationing of a Global Command Operations Career
+			// to another start zone after the campaign has begun
+			// (WorldRestation.cs). WorldRestationDays (default 3, 0 = no wait)
+			// is the campaign time between two moves; WorldRestationOrders=0
+			// (default 1) leaves out the zone's opening order. Binds DCM on its
+			// own; on any fault DCM's own Career posts stay, with one log line.
+			if (Policy.TextOption(lines, "WorldRestation", "1") == "1")
+			{
+				string days = Policy.TextOption(lines, "WorldRestationDays", "3");
+				if (!double.TryParse(days, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double waitDays) || waitDays < 0 || waitDays > 365)
+				{
+					Api.Log("GCO restationing: [Runtime] WorldRestationDays=" + days + " is not a number of days from 0 to 365; 3 used");
+					waitDays = 3;
+				}
+				WorldRestation.Start(assembly, waitDays, Policy.TextOption(lines, "WorldRestationOrders", "1") == "1");
 			}
 			// Beta only, default on: WorldCommanderBook=0 in [Runtime] leaves
 			// Dynamic Campaign Mod's CommanderBook.Fallback empty, so a campaign
@@ -169,6 +217,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (WorldRussianNavy.cs). Independent of every other switch; binds DCM
 			// on its own, never throws and logs one line either way.
 			WorldRussianNavy.Start(assembly, Policy.TextOption(lines, "WorldRussianNavy", "1") == "1");
+			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
+			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
+			// DCM gives it. On, the book DCM attaches to a campaign of this pack
+			// leaves out the DCM portraits gco_commanders/manifest.json lists
+			// (while each is still the reviewed picture), adds SEST's own, and
+			// gives the traits and navies it names new words; DCM's own campaigns
+			// and files are untouched (WorldCommanders.cs). Binds DCM on its own,
+			// never throws and logs one line either way.
+			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
 			// briefing. On, a Global Command Operations battle opens with a

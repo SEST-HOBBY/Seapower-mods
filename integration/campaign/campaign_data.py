@@ -6140,6 +6140,9 @@ for _m in MISSIONS:
 
 from playtest_revision import apply_watch
 apply_watch(MISSIONS, U, S)
+# In-mission events and the Situation screen's intelligence picture (16 Dec 2026).
+from watch_events import apply_events, INTEL
+apply_events(MISSIONS, U, S)
 from additional_dispatches import missions as additional_dispatches
 MISSIONS.extend(additional_dispatches(U, S))
 for _used in ("russian-ground-artillery", "nato-ground-artillery"):

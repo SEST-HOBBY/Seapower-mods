@@ -1,6 +1,7 @@
 """Regional variant regression tests. Requires built pack and its dependencies."""
 import importlib.util
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -8,6 +9,25 @@ ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns"
 DIST = ROOT / "integration/dist/SEST_Integration/dynamic_campaigns"
 SPEC = ROOT / "integration/world-sandbox/regions-2028.json"
+
+# The 2028 order-of-battle layer (fleet_detail.py) runs after this one: it
+# appends units to existing forces (ADD_TO) and adds forces and patrols of
+# its own (NEW_FORCES). Its own promises are in test_fleet_detail.py; here
+# it is counted, so this file still holds the regional layer to its own.
+sys.path.insert(0, str(SPEC.parent))
+import fleet_detail  # noqa: E402
+
+DETAIL_FORCES = len(fleet_detail.NEW_FORCES)
+DETAIL_PATROLS = sum(bool(s.get("patrol")) for s in fleet_detail.NEW_FORCES)
+DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
+
+
+def without_detail(force):
+    """The force as the regional layer left it, before ADD_TO's tail."""
+    tail = fleet_detail.ADD_TO.get(force["name"], [])
+    if tail and force["units"][-len(tail):] == tail:
+        return dict(force, units=force["units"][:-len(tail)])
+    return force
 ORIGINAL = "../legacy_campaigns/sest-world-sandbox/campaign.json"
 VARIANT = "sest-world-regions-2028/campaign.json"
 
@@ -40,28 +60,29 @@ class RegionalExpansionTest(unittest.TestCase):
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")
         self.assertEqual(self.variant["id"], "sest.world_sandbox_2028.regional")
         self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 55)
-        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26)
-        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5)
+        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26 + DETAIL_FORCES)
+        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS)
         self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]))
-        for field in ("forces", "patrols"):
-            self.assertEqual(self.variant[field][:len(self.original[field])], self.original[field],
-                             "Combined campaign must retain every original " + field + " entry")
+        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(self.original["forces"])]],
+                         self.original["forces"], "Combined campaign must retain every original forces entry")
+        self.assertEqual(self.variant["patrols"][:len(self.original["patrols"])], self.original["patrols"],
+                         "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})
         self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]],
                          [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]])
         self.assertEqual(self.variant["values"], self.original["values"])
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
-        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123)
+        bases = {b["id"]: b for b in self.variant["bases"]}
+        red_detail = sum(bases[s["base"]]["side"] == "red" for s in fleet_detail.NEW_FORCES)
+        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123 + red_detail)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
         # The JSON is generated, never hand-patched: the same builder and
         # serialisation on the same inputs give the same bytes.
         builder = load_builder()
-        import sys
-        sys.path.insert(0, str(SPEC.parent))
         from modern_world import modernise
-        text = builder.render(modernise(builder.build(self.original, self.cfg)))
+        text = builder.render(fleet_detail.apply(modernise(builder.build(self.original, self.cfg))))
         self.assertEqual(text, (PACK / VARIANT).read_text(encoding="utf-8"))
 
     def test_regional_supply_ships_replenish_without_changing_the_original(self):
@@ -73,7 +94,7 @@ class RegionalExpansionTest(unittest.TestCase):
             self.assertEqual(self.variant["replenishment"][unit], load)
             self.assertNotIn(unit, self.original["replenishment"])
         cargo = [f for f in self.variant["forces"] if f.get("cargo")]
-        self.assertEqual(len(cargo), sum(bool(f.get("cargo")) for f in self.original["forces"]) + 4)
+        self.assertEqual(len(cargo), sum(bool(f.get("cargo")) for f in self.original["forces"]) + 4 + DETAIL_CARGO)
         for f in cargo:
             self.assertEqual(f["type"], "Surface")
             self.assertTrue(any(u.split()[0] in self.variant["replenishment"] for u in f["units"]), f["name"])

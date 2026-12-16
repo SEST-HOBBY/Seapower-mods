@@ -78,6 +78,8 @@ from common import nation_stubs  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import service_awards
+import mission_events
+import campaign_intel
 OUT = HERE / "SEST_Campaign"
 SLUG = "sest-southern-watch"
 # The campaign's own name, and the only place it is spelled. It drives the
@@ -899,6 +901,8 @@ def write_open_twin(out, spec, twin, all_rows=()):
                               spec["DISPATCHES"]), encoding="utf-8")
     shutil.copy2(camp / "commander_settings.ini", folder / "commander_settings.ini")
     shutil.copy2(camp / "enemy_theater_roster.ini", folder / "enemy_theater_roster.ini")
+    if (camp / "sest_intel.ini").exists():
+        shutil.copy2(camp / "sest_intel.ini", folder / "sest_intel.ini")
     return folder
 
 
@@ -925,7 +929,7 @@ def campaign_specs():
         INFO_DESC=sw.INFO_DESC, DISPATCH_DESC=sw.DISPATCH_DESC,
         TASKFORCE=sw.TASKFORCE, DIFFICULTIES=sw.DIFFICULTIES,
         ROSTER=sw.ROSTER, RESERVE_FLEET=sw.RESERVE_FLEET, COMMANDER=sw.COMMANDER,
-        EVENTS=sw.EVENTS, MISSIONS=sw.MISSIONS, EXCUSES=sw.EXCUSES)
+        EVENTS=sw.EVENTS, MISSIONS=sw.MISSIONS, EXCUSES=sw.EXCUSES, INTEL=sw.INTEL)
     specs = [watch, sr.CAMPAIGN]
     import allied_fleet                              # noqa: E402
     # Red Line is optional: a tree without its package builds the two
@@ -2503,6 +2507,9 @@ def standalone_extra(campaign_text, browser_text):
 
 def place(mission, snapper):
     """Give every authored unit a section id, a position and its credits."""
+    # In-mission events first: a held= naming no event, or a held group a
+    # victory counts, stops the build before anything is placed.
+    mission_events.check(mission, OPENING_QUIET_MIN)
     centre = mission["centre"]
     # Where this mission's aircraft can come down. `UnlimitedFuel` is the
     # game's own answer to having nowhere: "Use this option when an airbase is
@@ -3003,6 +3010,8 @@ def place(mission, snapper):
     mission["_unlisted"] = unlisted
     mission["_disabled"] = disabled
     mission["_enter"] = dict(entering)
+    # held="<event>": switched off until its event (mission_events.py).
+    mission_events.place(mission, placed, members)
     return placed, members, credits, worst
 
 
@@ -3882,8 +3891,10 @@ def victory_alternatives(mission, cond, expr, n, members, placed, trigger, done,
 # own area terms already ship (RL06) - enabling one Disabled=True Generic
 # trigger, as Caron at Grenada 1983's Trigger4 enables its Trigger10 (lines
 # 534 and 588-595), that moves her to Neutral, re-routes her and sets her
-# telegraph (Caron 591-593; Blockbuster's Trigger11, lines 940-942: Units,
-# UnitWaypoints, UnitTelegraph). The challenged ship is tested in a small
+# telegraph (Caron 591-593; 01 Wolves of the South Atlantic's Trigger7,
+# lines 494-497: Units, UnitDisbandFormation, UnitTelegraph, UnitWaypoints;
+# Blockbuster's Trigger11 carried the same set until 261216 dropped its
+# telegraph). The challenged ship is tested in a small
 # circle on her own track
 # and the warship in a circle of `radius` round the same point, so the
 # challenge comes at about `radius` from her whichever side the warship
@@ -4090,7 +4101,7 @@ def turn_back_triggers(mission, placed, members, tb, trigger, terminal, progress
         # condition, so its keys come from a Mission Editor save. Her engines
         # out, she is stopped where she lies: Action_Units and
         # Action_UnitTelegraph=0. No stock trigger writes exactly that pair:
-        # 05A Operation Blockbuster - Blue's Trigger11 (lines 940-942) sets
+        # 01 Wolves of the South Atlantic's Trigger7 (lines 494-497) sets
         # Units, UnitWaypoints and UnitTelegraph=5 together, and no stock
         # line sets telegraph 0. Her race stays armed, so a coaster whose
         # damage control restores her engines and who reaches the lane still
@@ -4876,7 +4887,9 @@ def check_opening(mission, placed):
     The player's own units are not measured: the player sets their weapons
     before the clock starts.
     """
-    joins = mission.get("_enter", {})
+    # A group an event releases (held=) joins no earlier than the event can
+    # fire, and is measured as a raid from there, like enter=.
+    joins = {**mission.get("_enter", {}), **mission.get("_held_joins", {})}
 
     def rows(prefix):
         out = []
@@ -5335,6 +5348,7 @@ def message_texts(mission):
             out.append((f"flags[{flag['name']}].intel", flag["intel"]))
     for i, cutoff in enumerate(mission.get("reinforcement_cutoffs", []), 1):
         out.append((f"reinforcement_cutoffs[{i}].intel", cutoff["intel"]))
+    out += mission_events.texts(mission)
     for find in mission.get("discoveries", []):
         out.append((f"discoveries[{find['objective']}].intel", find["intel"]))
     for lift in mission.get("lift", []):
@@ -6330,6 +6344,7 @@ def render(mission, placed, members):
         L.append(f"StageHeldMessage=<color=yellow>{title}</color>|{ini_text(text)}")
     for reveal in mission.get("reveal_if", []):
         L.append(f"{reveal['variable']}Intel={ini_text(reveal['intel'])}")
+    L += mission_events.language(mission, ini_text)
     for i, deny in enumerate(mission.get("denied", []), 1):
         L.append(f"Denied{i}Message=<color=red>Operation failed.</color>|"
                  + ini_text(deny["message"]))
@@ -6363,8 +6378,20 @@ def render(mission, placed, members):
     d, t = mission["date"], mission["time"]
     L += ["[Environment]", f"Date={d[0]},{d[1]},{d[2]}", f"Time={t[0]},{t[1]}",
           "ConvertTimeToLocal=True", f"SeaState={mission['sea']}",
-          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}",
-          f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
+          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}"]
+    # Precipitation at the start: the stock Weather= key after WindDirection
+    # (Rain, Fog, or "Thunderstorm,Rain,Fog": 9 stock missions, e.g. PLAN 02
+    # Battle of the South China Sea, Weather=Rain). The game ignores it under
+    # a clear sky, so a mission that asks for rain and Clear is refused. All
+    # 84 missions were dry until the 16 Dec climate review.
+    if mission.get("precip"):
+        bad = set(mission["precip"]) - {"Rain", "Thunderstorm", "Fog"}
+        if bad or mission["clouds"] == "Clear":
+            sys.exit(f"{mission['key']}: precip={mission['precip']!r} - Rain, "
+                     "Thunderstorm or Fog, under a sky that is not Clear")
+        L.append("Weather=" + ",".join(w for w in ("Thunderstorm", "Rain", "Fog")
+                                       if w in mission["precip"]))
+    L += [f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
           "LoadBackgroundData=False", ""]
 
     # CampaignMission: the Mission Editor's "Campaign Mission" box, new in
@@ -6423,7 +6450,8 @@ def render(mission, placed, members):
         forms["Taskforce1"] = groups
     # A formation is one group in the game: half of it switched off would
     # leave the other half flying a formation with no one in it.
-    joins = mission.get("_enter", {})
+    joins = {**mission.get("_enter", {}),
+             **{t: f"event {n}" for t, n in mission.get("_held", {}).items()}}
     for side, groups in forms.items():
         for label, group in groups:
             minutes = {joins.get(tag) for tag in group}
@@ -7255,6 +7283,17 @@ def render(mission, placed, members):
             "Action_DespawnUnits=True",
             f"Action_Units={','.join(units)}"])
 
+    # In-mission events (mission_events.py): reinforcements, tripwires,
+    # chance groups, side changes, withdrawals and weather fronts, each one
+    # stock trigger. Written before the slot check below, which covers them.
+    mission_events.render(mission, members, centre, trigger, refs, area_condition,
+                          destroyed_condition, trigger_marks)
+    # The campaign's intelligence picture (campaign_intel.py): the player's
+    # sensors classifying an entry the Situation screen does not know yet.
+    if mission.get("_intel") and mission["group"] != "dispatch":
+        campaign_intel.seen_triggers(mission, mission["_intel"], roster_entry, placed,
+                                     trigger, classified_condition)
+
     # A unit sitting in an air-tasking slot is a placeholder the player fills
     # from the aircraft they own, so binding a trigger to it is binding an
     # objective to something that may not be there. Across all 20 slot-tagged
@@ -8055,8 +8094,9 @@ ROSTER_SECTION = {"Vessel": "AllowedVessels", "Submarine": "AllowedSubmarines",
 # Each unit files under the nation its own variant or squadron registers it to
 # (pick_nation), the mission's enemy nation only when it registers none, so
 # Red Line's coalition sorts into RAN, USN, JMSDF and RNZN rather than one
-# label. Nothing is hidden: what intelligence knows is in theatre is what the
-# player sees.
+# label. A campaign with an INTEL table (campaign_intel.py) starts some
+# entries hidden or at class only and lets the war clear them; without one,
+# nothing is hidden.
 ROSTER_NATION = {"china": "PLAN", "russia": "Russia", "ussr": "Russia", "soviet": "Russia", "iran": "Iran",
                  "meridian": "Meridian Maritime Group",
                  "australia": "RAN", "newzealand": "RNZN", "new zealand": "RNZN",
@@ -8155,8 +8195,29 @@ def write_name_pools(out):
     path.write_text(service_awards.name_pools_text(), encoding="utf-8")
 
 
-def enemy_roster_ini(missions, placements):
-    """enemy_theater_roster.ini: every Taskforce2 unit the campaign places."""
+def roster_entry(m, tag, keys):
+    """(label, uid, unit type) of the Situation roster entry a placed
+    Taskforce2 unit files under, or None for one the roster leaves out:
+    orbat=False, a unit file that resolves to nothing (enemy_roster_ini()
+    stops on that), and unarmed traffic. Shared by the roster and the intel
+    picture (campaign_intel.py), so the two cannot file a unit differently."""
+    if tag in m.get("_unlisted", ()):
+        return None
+    uid = keys["Type"]
+    utype = unit_type(uid)
+    if utype is None or (utype == "Vessel" and not armed(uid)):
+        return None
+    pick = keys.get("VariantReference") or keys.get("SquadronReference") or "Default"
+    nation = keys.get("Nation") or pick_nation(uid, pick) or m.get("red_nation") or ""
+    nation = flags.flag_for(nation, uid) or nation
+    label = ROSTER_NATION.get(nation.lower(), nation.replace(" ", "") or "Enemy")
+    return label, uid, utype
+
+
+def enemy_roster_ini(missions, placements, intel=None):
+    """enemy_theater_roster.ini: every Taskforce2 unit the campaign places.
+    `intel` is campaign_intel.picture()'s table: a ship or boat it starts
+    hidden carries the roster's Hide tag."""
     picks = collections.defaultdict(lambda: collections.defaultdict(set))
     flights = collections.defaultdict(dict)   # (nation, section) -> uid -> squadron -> flight
     order, problems = [], []
@@ -8192,16 +8253,13 @@ def enemy_roster_ini(missions, placements):
                 if tag in m.get("_unlisted", ()):
                     continue
                 uid = keys["Type"]
-                utype = unit_type(uid)
-                if utype is None:
+                if unit_type(uid) is None:
                     problems.append(f"{m['key']}: {uid} resolves to no unit file")
                     continue
-                if utype == "Vessel" and not armed(uid):
+                entry = roster_entry(m, tag, keys)
+                if entry is None:
                     continue                      # traffic, not order of battle
-                pick = keys.get("VariantReference") or keys.get("SquadronReference") or "Default"
-                nation = keys.get("Nation") or pick_nation(uid, pick) or m.get("red_nation") or ""
-                nation = flags.flag_for(nation, uid) or nation
-                label = ROSTER_NATION.get(nation.lower(), nation.replace(" ", "") or "Enemy")
+                label, uid, utype = entry
                 if label not in order:
                     order.append(label)
                 if utype == "Vessel":
@@ -8243,7 +8301,13 @@ def enemy_roster_ini(missions, placements):
          "; Situation button shows and tracks. Generated by integration/campaign/build_pack.py",
          "; from the units the missions place: every section, variant and flight size here",
          "; is one a mission uses. The campaign generates no units from this file - its",
-         "; missions are authored - so it carries no formations and hides nothing.", ""]
+         "; missions are authored - so it carries no formations"
+         + ("." if intel else " and hides nothing.")]
+    if intel:
+        L += ["; Hide: a ship or boat intelligence has not placed in theatre on the first day",
+              "; (sest_intel.ini, campaign_intel.py). SEST Runtime lifts it as the picture",
+              "; clears; without the runtime it stays unknown."]
+    L.append("")
     for label in order:
         L.append(f"; {label}")
         if label == "PLAN":
@@ -8266,9 +8330,25 @@ def enemy_roster_ini(missions, placements):
                 continue
             L.append(f"[{section}_{label}]")
             for uid in sorted(rows):
-                L.append(uid + "=" + ",".join(sorted(rows[uid], key=variant_key)))
+                L.append(uid + "=" + ",".join(sorted(rows[uid], key=variant_key))
+                         + ("|Hide" if intel and campaign_intel.hides(intel, label, uid) else ""))
             L.append("")
     return "\n".join(L)
+
+
+def roster_entries(missions, placements):
+    """{(label, uid): unit type} for every entry enemy_roster_ini() lists."""
+    out = {}
+    for m in missions:
+        if m["group"] == "dispatch":
+            continue
+        for family, rows in placements[m["key"]].items():
+            if family.startswith("Taskforce2"):
+                for tag, keys, *_ in rows:
+                    entry = roster_entry(m, tag, keys)
+                    if entry:
+                        out[entry[:2]] = entry[2]
+    return out
 
 
 def roster_deck_credit(roster):
@@ -9996,7 +10076,7 @@ def load_order_text():
 # AnchorChain.dll in a mod folder would be loaded beside the real one.
 MENU_BACKGROUND = ROOT / "integration" / "menu-background"
 MENU_INI = """; SEST Menu Background - the film behind Sea Power's main menu.
-; Anchor Chain starts SEST.MenuBackground.dll from this folder; it finds the
+; Keel starts SEST.MenuBackground.dll from this folder; it finds the
 ; menu's background film (ClipName below) and plays the file named below instead.
 ; Enabled=0 turns it off and the game's own menu film plays.
 [Menu]
@@ -10262,7 +10342,11 @@ def main():
         check_flights(flight_rows, ROSTER, authored=authored,
                       reserve=[e["unit"] for e in spec.get("RESERVE_AIR", [])])
         built, worst, placements, reached = [], 0.0, {}, []
+        intel = (campaign_intel.check_spec(spec["INTEL"], TITLE) if spec.get("INTEL")
+                 else None)
         for mission in missions:
+            if intel:
+                mission["_intel"] = intel
             # The Scenario-menu copy's task group (STANDALONE_ESCORTS) is
             # placed on a copy taken before anything is placed or rendered:
             # render() rewrites a mission's rows in place.
@@ -10385,7 +10469,18 @@ def main():
         # nothing.
         campaign_text = campaign_ini([m for _n, _t, m in built], spec["EVENTS"],
                                      placements) + "\n"
-        enemy_text = enemy_roster_ini([m for _n, _t, m in built], placements) + "\n"
+        intel_table = intel_text = None
+        if intel:
+            written = {v for _n, _t, m in built for v in m.get("declares", [])}
+            intel_table = campaign_intel.picture(
+                intel, roster_entries([m for _n, _t, m in built], placements), written, TITLE)
+            intel_text = campaign_intel.intel_ini(TITLE, intel_table)
+            print(f"{TITLE}: intelligence picture - "
+                  + ", ".join(f"{sum(1 for v in intel_table.values() if v[0] == lv)} {lv}"
+                              for lv in campaign_intel.LEVELS[:2])
+                  + " at the start")
+        enemy_text = enemy_roster_ini([m for _n, _t, m in built], placements,
+                                      intel_table) + "\n"
         rows, missing = coverage(credits, spec.get("EXCUSES", {}))
         print(f"\n{TITLE}: reaches {len(rows)} mods and packs; "
               f"{len(missing)} enabled and not reached by this campaign")
@@ -10416,7 +10511,7 @@ def main():
                               play_rows=play_rows, play_missing=play_missing,
                               credits=credits, rows=rows, missing=missing,
                               worst=worst, roster_text=roster_text,
-                              enemy_text=enemy_text,
+                              enemy_text=enemy_text, intel_text=intel_text,
                               campaign_text=campaign_text, missions=missions,
                               coast=list(COAST_CHECKED),
                               pooled=sum((m.get("geography") or GEOGRAPHY) != "coast"
@@ -10636,6 +10731,8 @@ def main():
         (camp / "player_task_force_roster.ini").write_text(c["roster_text"],
                                                            encoding="utf-8")
         (camp / "enemy_theater_roster.ini").write_text(c["enemy_text"], encoding="utf-8")
+        if c.get("intel_text"):
+            (camp / "sest_intel.ini").write_text(c["intel_text"], encoding="utf-8")
         # The commander file the game reads: the campaign's own commander,
         # the nations service_awards offers beside it and the award
         # definitions. Its emblems are drawn from what it names.

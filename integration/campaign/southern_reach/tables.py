@@ -116,6 +116,15 @@ ROSTER = [
          note="No. 11 and 12 Squadrons fly the same file; Squadron3 is the RAAF "
               "livery. Squadron6 is the RNZAF one and is never sold"),
     dict(unit="E7A_Wedgetail", picks=["Squadron1"], points=80),
+    # MQ-28A Ghost Bat (3855033344), a required mod since 16 Dec 2026 (the
+    # owner's decision for MNO 1.0). The RAAF's collaborative combat
+    # aircraft, a loyal wingman flown from the fighter bases; its Guardian
+    # AI puts the airframe between a missile and its crewed leader. Priced
+    # under the F-35A it escorts: uncrewed and expendable, with an internal
+    # bay of four AMRAAM-class rounds at most.
+    dict(unit="raaf_mq-28a", picks=["Squadron1", "Squadron2"], points=30,
+         note="No. 28 and No. 3 Squadron liveries; Squadron3 (USAF CCA "
+              "evaluation detachment) is never sold"),
     dict(unit="raaf_mq-4c_triton", picks=["Squadron1"], points=40,
          note="unarmed in this implementation, so priced under the P-8 and "
               "the F-35A"),

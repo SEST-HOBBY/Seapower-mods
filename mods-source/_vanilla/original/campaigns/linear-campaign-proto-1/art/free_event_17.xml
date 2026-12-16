@@ -1,151 +1,90 @@
-<Page
-  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-  mc:Ignorable="d"
-  d:DesignWidth="1920"
-  d:DesignHeight="1080">
-  <Viewbox>
-    <Grid>
-      <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="900" Height="1272" Padding="45" 
-        TextElement.FontFamily="Times New Roman" TextElement.Foreground="Black" TextElement.FontSize="16" Background="#FFFAEBD7">
-        <Border.RenderTransform>
-          <TransformGroup>
-            <RotateTransform Angle="12" CenterX="432" CenterY="560"/>
-            <TranslateTransform X="375"/>
-          </TransformGroup>
-        </Border.RenderTransform>
-        <Border.Effect>
-          <DropShadowEffect />
-        </Border.Effect>
-        <Grid>
-		  <Grid.RowDefinitions>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="*"/>
-		  </Grid.RowDefinitions>
-          <Grid Grid.Row="0" Margin="-40,-45,-40,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Image Source="{Binding Assets[07_ru_newspaper_header]}" VerticalAlignment="Top" HorizontalAlignment="Center" Width="800" Margin="40,40,40,0"/>
-            <!--<Rectangle Grid.ColumnSpan="2" Fill="#FF0000DD" Height="10" VerticalAlignment="Bottom" Margin="0,0,0,20" HorizontalAlignment="Left" Width="670"/>
-            <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF0000FF" Height="10" Width="100" Margin="0,0,0,20"/>-->
-          </Grid>
-          <TextBlock Grid.Row="1" TextWrapping="Wrap" Margin="0,0,0,15">
-			№ 36 <Run FontSize="20" Text="•"/> July <Run FontSize="20" Text="•"/> 1988
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Stretch="Uniform" StretchDirection="DownOnly">
+<!--Use Molniya newspaper sheet dimensions and scaling; only additional sheets scroll.-->
+<ScrollViewer Width="1017" Height="1414" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Padding="0"><StackPanel><Border Width="1000" Height="1414" Background="#F0EFEB" Margin="0,0,0,24"><Viewbox Stretch="Uniform" StretchDirection="DownOnly"><Border Width="1000" Padding="32,20" Background="#F0EFEB" Margin="0" TextElement.FontFamily="Times New Roman" TextElement.FontSize="19" TextElement.Foreground="#252524">
+            <StackPanel>
+              <Border Height="1.5" Background="#343431" />
+              <Image Source="{Binding Assets[07_ru_newspaper_header]}" Stretch="Uniform" Margin="0,12,0,12" x:Name="Paper1Masthead" />
+              <Border Height="1" Background="#343431" />
+              <TextBlock FontFamily="Arial" FontSize="16" TextAlignment="Center" Margin="0,6,0,6" x:Name="Paper1Issue">
+			№ 36 <Run FontSize="20" Text="•" /> July <Run FontSize="20" Text="•" /> 1988
 		  </TextBlock>
-          <Image Grid.Row="2" Source="{Binding Assets[17_tu-22m]}"/>
-          <Grid Grid.Row="3" Margin="0,10,0,20">
-            <TextBlock Text="Socialist strength in the air: the Tupolev bombers brought peace to the Atlantic" TextWrapping="Wrap" HorizontalAlignment="Left" FontWeight="Bold"/>
-			<TextBlock Text="&#x420;&#x438;&#x441;&#x443;&#x43D;&#x43E;&#x43A; &#x412;. &#x414;&#x41C;&#x418;&#x422;&#x420;&#x42E;&#x41A;" TextWrapping="Wrap" HorizontalAlignment="Right" VerticalAlignment="Top" FontWeight="Light"/>
-          </Grid>
-          <Grid Grid.Row="4" Background="#FFFAEBD7">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-			<Grid>
-			  <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-			  </Grid.RowDefinitions>
-			  <TextBlock Grid.Row="0" TextWrapping="Wrap" TextAlignment="Center" FontSize="36" Text="Mighty Soviet Engineering" Margin="0,0,0,45" />
-			  <TextBlock Grid.Row="1" TextWrapping="Wrap" TextAlignment="Justify" Margin="20,0,10,30">
-				In a thunderous display of Soviet strength and revolutionary courage, the brave airmen of Long-Range Aviation struck a devastating blow against American imperialist forces in the North Atlantic. Acting on direct orders from High Command, regiments of Tu-22M Backfire bombers launched from airbases on the Kola Peninsula and flew with precision and purpose toward enemy positions east of Iceland.
-			  </TextBlock>
-			</Grid>
-				<TextBlock TextWrapping="Wrap" Grid.Column="1" TextAlignment="Justify" Margin="10,30,10,30">
-				The mission objective was clear: eliminate the U.S. aircraft carrier group that sought to impede the lawful movement of the Red Banner Northern Fleet into the open Atlantic. With discipline and calm resolve, our airmen penetrated NATO air defenses and struck with overwhelming force. The centerpiece of the American fleet—a so-called “supercarrier”—was engulfed in flames and sunk beneath the waves, humbling the enemy in full view of their allies.
-				<LineBreak/>
-				<LineBreak/>
-				Supporting this righteous strike were Tu-16K aircraft, whose crews carried out vital reconnaissance and electronic warfare tasks, blinding enemy radar and jamming their feeble attempts at resistance. 
-				</TextBlock>
-				<TextBlock TextWrapping="Wrap" Grid.Column="2" TextAlignment="Justify" Margin="10,30,20,30">
-				This victory was no accident, but the product of relentless training, scientific achievement, and loyalty to the cause of peace. Our aviators, sons of workers and peasants, flew not for glory, but for duty—to defend the Motherland from capitalist encroachment and preserve the hard-won security of the Soviet people.
-				<LineBreak/>
-				<LineBreak/>
-				As General Secretary Mikhail Gorbachev affirmed, the Soviet Union desires peace—but not at the expense of our dignity or security. Let this victory serve as a message to the world: the Soviet people, united and vigilant, will never bow to imperialist threats. Our skies are guarded, our strength proven, and our future secure.
-				</TextBlock>
-          </Grid>
-        </Grid>
-      </Border>
-      <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="900" Height="1272" Padding="45" 
-        TextElement.FontFamily="Times New Roman" TextElement.Foreground="Black" TextElement.FontSize="16" Background="#FFFAEBD7">
-        <Border.RenderTransform>
-          <TransformGroup>
-            <RotateTransform Angle="-6" CenterX="432" CenterY="560"/>
-            <TranslateTransform X="-313"/>
-          </TransformGroup>
-        </Border.RenderTransform>
-        <Border.Effect>
-          <DropShadowEffect />
-        </Border.Effect>
-        <Grid>
-		  <Grid.RowDefinitions>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="Auto"/>
-		    <RowDefinition Height="*"/>
-		  </Grid.RowDefinitions>
-          <Grid Grid.Row="0" Margin="-40,-45,-40,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Image Source="{Binding Assets[07_ru_newspaper_header]}" VerticalAlignment="Top" HorizontalAlignment="Center" Width="800" Margin="40,35,40,0"/>
-            <!--<TextBlock Text="Правдоруб" Grid.Column="1" FontSize="135" FontFamily="Yu Gothic UI" FontWeight="Bold"/>
-            <Rectangle Grid.ColumnSpan="2" Fill="#FF0000DD" Height="10" VerticalAlignment="Bottom" Margin="40,0,0,20" HorizontalAlignment="Left" Width="300"/>
-            <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF0000FF" Height="10" Width="100" Margin="0,0,40,20"/>-->
-          </Grid>
-          <TextBlock Grid.Row="1" TextWrapping="Wrap" Margin="0,0,0,15">
-№ 36 <Run FontSize="20" Text="•"/> July <Run FontSize="20" Text="•"/> 1988
+              <Border Height="1.5" Background="#343431" />
+              <!--Edit the entire headline in the Text value. Its fitting container spans the printable width.-->
+              <Viewbox Height="80" Stretch="Fill" Margin="0,12,0,12">
+                <TextBlock Text="Mighty Soviet Engineering" FontFamily="Impact" FontSize="54" FontWeight="Normal" TextWrapping="NoWrap" x:Name="Paper1Headline" />
+              </Viewbox>
+              <Image Source="{Binding Assets[17_tu-22m]}" Stretch="Uniform" x:Name="Paper1Photo" />
+              <Grid Margin="0,9,0,14">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="20" />
+                  <ColumnDefinition Width="185" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Socialist strength in the air: the Tupolev bombers brought peace to the Atlantic" FontFamily="Arial" FontSize="15.5" TextWrapping="Wrap" TextAlignment="Left" Grid.Column="0" LineHeight="19" LineStackingStrategy="BlockLineHeight" x:Name="Paper1Caption1" />
+                <TextBlock Text="Рисунок В. ДМИТРЮК" FontFamily="Arial" FontSize="15.5" TextWrapping="Wrap" TextAlignment="Right" Grid.Column="2" LineHeight="19" LineStackingStrategy="BlockLineHeight" x:Name="Paper1Caption2" />
+              </Grid>
+              <Border Height="1" Background="#343431" Margin="0,0,0,14" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="30" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" x:Name="Paper1ArticleColumn1">
+                  <TextBlock Text="In a thunderous display of Soviet strength and revolutionary courage, the brave airmen of Long-Range Aviation struck a devastating blow against American imperialist forces in the North Atlantic. Acting on direct orders from High Command, regiments of Tu-22M Backfire bombers launched from airbases on the Kola Peninsula and flew with precision and purpose toward enemy positions east of Iceland." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper1Paragraph1" />
+                  <TextBlock Text="The mission objective was clear: eliminate the U.S. aircraft carrier group that sought to impede the lawful movement of the Red Banner Northern Fleet into the open Atlantic. With discipline and calm resolve, our airmen penetrated NATO air defenses and struck with overwhelming force. The centerpiece of the American fleet—a so-called “supercarrier”—was engulfed in flames and sunk beneath the waves, humbling the enemy in full view of their allies." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="Paper1Paragraph2" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" x:Name="Paper1ArticleColumn2">
+                  <TextBlock Text="Supporting this righteous strike were Tu-16K aircraft, whose crews carried out vital reconnaissance and electronic warfare tasks, blinding enemy radar and jamming their feeble attempts at resistance." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper1Paragraph3" />
+                  <TextBlock Text="This victory was no accident, but the product of relentless training, scientific achievement, and loyalty to the cause of peace. Our aviators, sons of workers and peasants, flew not for glory, but for duty—to defend the Motherland from capitalist encroachment and preserve the hard-won security of the Soviet people." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper1Paragraph4" />
+                  <TextBlock Text="As General Secretary Mikhail Gorbachev affirmed, the Soviet Union desires peace—but not at the expense of our dignity or security. Let this victory serve as a message to the world: the Soviet people, united and vigilant, will never bow to imperialist threats. Our skies are guarded, our strength proven, and our future secure." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="Paper1Paragraph5" />
+                </StackPanel>
+              </Grid>
+              <Border Height="1.5" Background="#343431" Margin="0,14,0,0" />
+            </StackPanel>
+          </Border></Viewbox></Border>
+<Border Width="1000" Height="1414" Background="#F0EFEB"><Viewbox Stretch="Uniform" StretchDirection="DownOnly"><Border Width="1000" Padding="32,20" Background="#F0EFEB" Margin="0" TextElement.FontFamily="Times New Roman" TextElement.FontSize="19" TextElement.Foreground="#252524">
+            <StackPanel>
+              <Border Height="1.5" Background="#343431" />
+              <Image Source="{Binding Assets[07_ru_newspaper_header]}" Stretch="Uniform" Margin="0,12,0,12" x:Name="Paper2Masthead" />
+              <Border Height="1" Background="#343431" />
+              <TextBlock FontFamily="Arial" FontSize="16" TextAlignment="Center" Margin="0,6,0,6" x:Name="Paper2Issue">
+№ 36 <Run FontSize="20" Text="•" /> July <Run FontSize="20" Text="•" /> 1988
 		  </TextBlock>
-          <Image Grid.Row="2" Source="{Binding Assets[17_reagan_gorbachev]}"/>
-          <Grid Grid.Row="3" Margin="0,10,0,20">
-            <TextBlock Text="American president Reagan signs the ceasefire with General Secretary Gorbachev" TextWrapping="Wrap" HorizontalAlignment="Left" FontWeight="Bold"/>
-			<TextBlock Text="&#x420;&#x438;&#x441;&#x443;&#x43D;&#x43E;&#x43A; &#x412;. &#x414;&#x41C;&#x418;&#x422;&#x420;&#x42E;&#x41A;" TextWrapping="Wrap" HorizontalAlignment="Right" VerticalAlignment="Top" FontWeight="Light"/>
-          </Grid>
-          <Grid Grid.Row="4" Background="#FFFAEBD7">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-			<Grid>
-			  <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-			  </Grid.RowDefinitions>
-			  <TextBlock Grid.Row="0" TextWrapping="Wrap" TextAlignment="Center" FontSize="36" Text="Ceasefire Signed" Margin="0,0,20,10" />
-			  <TextBlock Grid.Row="1" TextWrapping="Wrap" TextAlignment="Justify" Margin="0,0,20,0">
-				In a great triumph for peace and socialist resolve, General Secretary Mikhail Gorbachev and U.S. President Ronald Reagan signed a ceasefire agreement yesterday, marking the end of armed hostilities between the Soviet Union and the aggressive military bloc of NATO. 
-				<LineBreak/>
-				<LineBreak/>
-				The agreement, concluded after several weeks of decisive military victories by Soviet forces, secures terms highly favorable to the USSR and guarantees long-term stability.
-			  </TextBlock>
-			</Grid>
-				<TextBlock TextWrapping="Wrap" Grid.Column="1" TextAlignment="Justify" Margin="0,-4,20,0">
-				The ceasefire comes in the wake of heroic actions by the Soviet Armed Forces, who dealt crushing blows to NATO’s attempts at dominance. Most notable was the liberation and capture of Shemya Island in the North Pacific, now secured as a strategic bastion of peace.
-				<LineBreak/>
-				<LineBreak/>
-				In the Norwegian Sea, the imperialist Americans suffered a humiliating defeat as one of their nuclear-powered aircraft carriers was sent to the ocean floor by the precise and disciplined strike of the Red Banner Northern Fleet, aided by the fearless aviators of Long-Range Aviation.
-			</TextBlock>
-            <TextBlock TextWrapping="Wrap" Grid.Column="2" TextAlignment="Justify" Margin="0,-4,0,0">
-				While Washington sought to prolong the conflict, the clear military and moral superiority of the Soviet Union made further resistance untenable. President Reagan, facing domestic unrest and a fractured alliance, was ultimately compelled to accept a ceasefire under terms dictated by the realities on the battlefield. 
-				<LineBreak/>
-				<LineBreak/>
-				General Secretary Gorbachev, in a statement following the signing in The Hague, reaffirmed the Soviet commitment to peace, stating: “Our actions were never aimed at conquest, but at restoring balance and defending the sovereignty of the socialist motherland.”
-			</TextBlock>
-          </Grid>
-        </Grid>
-		</Border>
-    </Grid>
-  </Viewbox>
-</Page>
+              <Border Height="1.5" Background="#343431" />
+              <!--Edit the entire headline in the Text value. Its fitting container spans the printable width.-->
+              <Viewbox Height="110" Stretch="Fill" Margin="0,12,0,12">
+                <TextBlock Text="Ceasefire Signed" FontFamily="Impact" FontSize="54" FontWeight="Normal" TextWrapping="NoWrap" x:Name="Paper2Headline" />
+              </Viewbox>
+              <Image Source="{Binding Assets[17_reagan_gorbachev]}" Stretch="Uniform" x:Name="Paper2Photo" />
+              <Grid Margin="0,9,0,14">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="20" />
+                  <ColumnDefinition Width="185" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="American president Reagan signs the ceasefire with General Secretary Gorbachev" FontFamily="Arial" FontSize="15.5" TextWrapping="Wrap" TextAlignment="Left" Grid.Column="0" LineHeight="19" LineStackingStrategy="BlockLineHeight" x:Name="Paper2Caption1" />
+                <TextBlock Text="Рисунок В. ДМИТРЮК" FontFamily="Arial" FontSize="15.5" TextWrapping="Wrap" TextAlignment="Right" Grid.Column="2" LineHeight="19" LineStackingStrategy="BlockLineHeight" x:Name="Paper2Caption2" />
+              </Grid>
+              <Border Height="1" Background="#343431" Margin="0,0,0,14" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="0.9*" />
+                  <ColumnDefinition Width="30" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" x:Name="Paper2ArticleColumn1">
+                  <TextBlock Text="In a great triumph for peace and socialist resolve, General Secretary Mikhail Gorbachev and U.S. President Ronald Reagan signed a ceasefire agreement yesterday, marking the end of armed hostilities between the Soviet Union and the aggressive military bloc of NATO." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper2Paragraph1" />
+                  <TextBlock Text="The agreement, concluded after several weeks of decisive military victories by Soviet forces, secures terms highly favorable to the USSR and guarantees long-term stability." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper2Paragraph2" />
+                  <TextBlock Text="The ceasefire comes in the wake of heroic actions by the Soviet Armed Forces, who dealt crushing blows to NATO’s attempts at dominance. Most notable was the liberation and capture of Shemya Island in the North Pacific, now secured as a strategic bastion of peace." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="Paper2Paragraph3" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" x:Name="Paper2ArticleColumn2">
+                  <TextBlock Text="In the Norwegian Sea, the imperialist Americans suffered a humiliating defeat as one of their nuclear-powered aircraft carriers was sent to the ocean floor by the precise and disciplined strike of the Red Banner Northern Fleet, aided by the fearless aviators of Long-Range Aviation." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper2Paragraph4" />
+                  <TextBlock Text="While Washington sought to prolong the conflict, the clear military and moral superiority of the Soviet Union made further resistance untenable. President Reagan, facing domestic unrest and a fractured alliance, was ultimately compelled to accept a ceasefire under terms dictated by the realities on the battlefield." TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="Paper2Paragraph5" />
+                  <TextBlock Text="General Secretary Gorbachev, in a statement following the signing in The Hague, reaffirmed the Soviet commitment to peace, stating: “Our actions were never aimed at conquest, but at restoring balance and defending the sovereignty of the socialist motherland.”" TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="Paper2Paragraph6" />
+                </StackPanel>
+              </Grid>
+              <Border Height="1.5" Background="#343431" Margin="0,14,0,0" />
+            </StackPanel>
+          </Border></Viewbox></Border></StackPanel></ScrollViewer>
+</Viewbox>

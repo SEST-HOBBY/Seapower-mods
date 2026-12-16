@@ -69,14 +69,14 @@
               <Grid Margin="10,9,27,9">
                 <!-- Change this one Text value to edit the paper name. -->
                 <Viewbox Stretch="Fill" Margin="0,0,0,3">
-                  <TextBlock x:Name="PaperName" Style="{StaticResource BigHeadline}" Text="Moon" Foreground="#E7E1CB" Margin="-7,-20,0,-22">
+                  <TextBlock x:Name="PaperName" Style="{StaticResource BigHeadline}" Text="月亮报" Foreground="#E7E1CB" Margin="-7,-15,0,-22">
                     <TextBlock.RenderTransform>
                       <SkewTransform AngleX="-12" CenterY="100" />
                     </TextBlock.RenderTransform>
                   </TextBlock>
                 </Viewbox>
-                <Viewbox Width="252" Height="27" Stretch="Fill" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0">
-                  <TextBlock Style="{StaticResource BoldHeading}" Text="GRAND NATIONAL" Foreground="#E7E1CB" FontStyle="Italic" />
+                <Viewbox Width="252" Height="15" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-5,-8,-5,2">
+                  <TextBlock Style="{StaticResource BoldHeading}" Text="大赛马版" Foreground="#E7E1CB" FontStyle="Italic" />
                 </Viewbox>
               </Grid>
             </Border>
@@ -86,10 +86,10 @@
                 <ColumnDefinition Width="57" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <TextBlock FontFamily="Times New Roman" FontSize="10" FontWeight="Bold" VerticalAlignment="Center" Text="Saturday, April 3, 1982" />
-              <TextBlock Grid.Column="1" FontFamily="Impact" FontSize="15" VerticalAlignment="Center" Text="14p" />
+              <TextBlock FontFamily="Times New Roman" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Text="1982年4月3日，星期六" />
+              <TextBlock Grid.Column="1" FontFamily="Impact" FontSize="15" VerticalAlignment="Center" Text="14便士" />
               <Viewbox Grid.Column="2" Stretch="Fill" Height="13" VerticalAlignment="Center">
-                <TextBlock Style="{StaticResource BoldHeading}" Text="FOUR-PAGE NATIONAL PULL-OUT INSIDE" />
+                <TextBlock Style="{StaticResource BoldHeading}" Text="内附四版国家障碍赛马新闻插页" />
               </Viewbox>
             </Grid>
           </Grid>
@@ -103,17 +103,17 @@
                 </Grid.RowDefinitions>
                 <Border BorderBrush="#B6B39F" BorderThickness="0,0,0,2" Margin="0,0,0,7" Padding="0,0,0,6">
                   <Viewbox Stretch="Fill">
-                    <TextBlock Style="{StaticResource BoldHeading}" Text="Special" />
+                    <TextBlock Style="{StaticResource BoldHeading}" Text="危机" />
                   </Viewbox>
                 </Border>
-                <Border Grid.Row="1" BorderBrush="#B6B39F" BorderThickness="0,0,0,2" Margin="0,0,15,7" Padding="0,3,0,6">
+                <Border Grid.Row="1" BorderBrush="#B6B39F" BorderThickness="0,0,0,2" Margin="0,0,0,7" Padding="0,0,0,6">
                   <Viewbox Stretch="Fill">
-                    <TextBlock Style="{StaticResource BoldHeading}" Text="crisis" />
+                    <TextBlock Style="{StaticResource BoldHeading}" Text="专题" />
                   </Viewbox>
                 </Border>
-                <Border Grid.Row="2" BorderBrush="#B6B39F" BorderThickness="0,0,0,2" Margin="0,0,25,0" Padding="0,3,0,6">
+                <Border Grid.Row="2" BorderBrush="#B6B39F" BorderThickness="0,0,0,2" Margin="0,0,0,0" Padding="0,0,0,6">
                   <Viewbox Stretch="Fill">
-                    <TextBlock Style="{StaticResource BoldHeading}" Text="issue" />
+                    <TextBlock Style="{StaticResource BoldHeading}" Text="报道" />
                   </Viewbox>
                 </Border>
               </Grid>
@@ -127,8 +127,8 @@
             <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
           <Image Source="{Binding Assets[moon_thatcher_halftone]}" Stretch="Fill" Opacity="0.94" />
-          <TextBlock Grid.Row="1" FontFamily="Times New Roman" FontSize="10.5" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0">
-            THE PREMIER: Margaret Thatcher.<LineBreak />Library photograph, February 1981.
+          <TextBlock Grid.Row="1" FontFamily="Times New Roman" FontSize="13" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0">
+            首相：玛格丽特·撒切尔。<LineBreak />图书馆照片，1981年2月。
           </TextBlock>
         </Grid>
         <!-- Two headline rows. Change these heights to move space between the lines. -->
@@ -152,12 +152,12 @@
               <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,15">
                 <Border Background="#3C3D35" Padding="4,5" Margin="0,0,0,5">
                   <Viewbox Height="32" Stretch="Fill">
-                    <TextBlock FontFamily="Impact" FontSize="100" Margin="0,-20,0,-10" Foreground="#DED9C3" Text="FALKLANDS" />
+                    <TextBlock FontFamily="Impact" FontSize="100" Margin="0,-20,0,-10" Foreground="#DED9C3" Text="福克兰" />
                   </Viewbox>
                 </Border>
                 <Border Background="#3C3D35" Padding="6,5" Margin="12,0,12,10">
                   <Viewbox Height="51" Stretch="Fill">
-                    <TextBlock FontFamily="Impact" FontSize="100" Margin="0,-20,0,-10" Foreground="#DED9C3" Text="CRISIS" />
+                    <TextBlock FontFamily="Impact" FontSize="100" Margin="0,-20,0,-10" Foreground="#DED9C3" Text="群岛危机" />
                   </Viewbox>
                 </Border>
                 <Border BorderBrush="#3C3D35" BorderThickness="0,0,0,2" Margin="18,0" />
@@ -165,11 +165,11 @@
             </Grid>
             <!-- MAP BADGE END. -->
             <Viewbox Grid.Column="1" Stretch="Fill">
-              <TextBlock x:Name="HeadlineLine1" Style="{StaticResource BigHeadline}" Text="IT'S" Margin="-8,-19,-4,-22" />
+              <TextBlock x:Name="HeadlineLine1" Style="{StaticResource BigHeadline}" Text="战争" Margin="-8,-19,-4,-22" />
             </Viewbox>
           </Grid>
           <Viewbox Grid.Row="2" Stretch="Fill">
-            <TextBlock x:Name="HeadlineLine2" Style="{StaticResource BigHeadline}" Text="WAR!" Margin="0,-21,-6,-23" />
+            <TextBlock x:Name="HeadlineLine2" Style="{StaticResource BigHeadline}" Text="即将来临！" Margin="0,-21,-6,-23" />
           </Viewbox>
         </Grid>
         <!-- News below the headline. Give the articles more width here if needed. -->
@@ -192,19 +192,19 @@
             <Ellipse Width="23" Height="23" Fill="#3C3D35" VerticalAlignment="Center" Margin="0,0,0,14" />
             <Border Grid.Column="1" BorderBrush="#3C3D35" BorderThickness="0,0,0,11" Margin="0,0,0,4" Padding="0,6,0,14">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource BoldHeading}" Text="40 warships ready" />
+                <TextBlock Style="{StaticResource BoldHeading}" Text="40艘军舰整装待发" />
               </Viewbox>
             </Border>
             <Ellipse Grid.Row="1" Width="23" Height="23" Fill="#3C3D35" VerticalAlignment="Center" Margin="0,0,0,14" />
             <Border Grid.Row="1" Grid.Column="1" BorderBrush="#3C3D35" BorderThickness="0,0,0,11" Margin="0,0,0,4" Padding="0,6,0,14">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource BoldHeading}" Text="Paras are called up" />
+                <TextBlock Style="{StaticResource BoldHeading}" Text="伞兵部队正被征召" />
               </Viewbox>
             </Border>
             <Ellipse Grid.Row="2" Width="23" Height="23" Fill="#3C3D35" VerticalAlignment="Center" Margin="0,0,0,14" />
             <Border Grid.Row="2" Grid.Column="1" BorderBrush="#3C3D35" BorderThickness="0,0,0,11" Margin="0,0,0,4" Padding="0,6,0,14">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource BoldHeading}" Text="Randy Andy to go" />
+                <TextBlock Style="{StaticResource BoldHeading}" Text="风流安迪即将参战" />
               </Viewbox>
             </Border>
           </Grid>
@@ -213,7 +213,7 @@
               <RowDefinition Height="19" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <TextBlock FontFamily="Times New Roman" FontSize="10.5" FontWeight="Bold" TextAlignment="Center" Text="By OUR DEFENCE STAFF" />
+            <TextBlock FontFamily="Times New Roman" FontSize="13" FontWeight="Bold" TextAlignment="Center" Text="本报国防报道组" />
             <Grid Grid.Row="1">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition />
@@ -221,27 +221,27 @@
                 <ColumnDefinition />
               </Grid.ColumnDefinitions>
               <StackPanel x:Name="ArticleLeft">
-                <TextBlock Style="{StaticResource ArticleText}" FontSize="16" FontWeight="Bold" LineHeight="16.3" Margin="0,0,0,4">BRITAIN was last night preparing to send a naval task force south after Argentine forces landed on the Falkland Islands.</TextBlock>
-                <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    In dockyards across the country, sailors worked through the night to ready ships for the long voyage south.<LineBreak />    Stores, fuel and ammunition were brought alongside as crews waited for their sailing orders.</TextBlock>
-                <TextBlock Style="{StaticResource ArticleText}" FontFamily="Arial" FontSize="11.5" TextAlignment="Center" TextDecorations="Underline" Margin="0,5,0,3">ON STANDBY</TextBlock>
-                <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    Ministers held urgent talks while service families waited for news. Britain faced a weekend of grave decisions.<LineBreak />    Dockyard workers stayed at their posts as lorries arrived in a steady stream. There was no word on when the fleet would sail.</TextBlock>
+                <TextBlock Style="{StaticResource ArticleText}" FontSize="16" FontWeight="Bold" LineHeight="16.3" Margin="0,0,0,4">在阿根廷军队登陆福克兰群岛后，英国于昨夜计划派遣一支特遣舰队南下。</TextBlock>
+                <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    全国各地的造船厂内，水手们彻夜忙碌，为船只南下长途航行做准备。<LineBreak />    船员们还在等待航行命令时，补给品、燃料和弹药就已被运至一旁。</TextBlock>
+                <TextBlock Style="{StaticResource ArticleText}" FontFamily="Arial" FontSize="11.5" TextAlignment="Center" TextDecorations="Underline" Margin="0,5,0,3">随时待命</TextBlock>
+                <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    大臣们进行了紧急会谈，而军人家庭则在等待消息。英国面临着一个需要做出重大决定的周末。<LineBreak />    码头工人们在岗位上待命，卡车源源不断地驶来。舰队何时启航还未有定论。</TextBlock>
               </StackPanel>
               <Border Grid.Column="1" BorderBrush="#3C3D35" BorderThickness="1,0,0,0" Margin="11,0,12,10" />
               <StackPanel Grid.Column="2">
                 <StackPanel x:Name="ArticleRight">
-                  <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    Aircraft carriers and their escorts could form the heart of a task force able to operate thousands of miles from home.<LineBreak />    Preparations gathered pace as diplomats pressed for an answer to the island crisis. At bases around the country, leave plans were being put aside.<LineBreak />    The days ahead would test the fleet and its men.</TextBlock>
-                  <TextBlock Style="{StaticResource ArticleText}" FontFamily="Arial" FontSize="11.5" TextAlignment="Center" TextDecorations="Underline" Margin="0,5,0,3">HELICOPTERS</TextBlock>
-                  <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    Naval air crews checked their aircraft as stores arrived by road and rail. Every hour was being used to prepare.<LineBreak />    Prince Andrew, a serving Royal Navy helicopter pilot, could sail with his squadron.<LineBreak />    At the dockyard gates, families waited as another working day became a sleepless night.</TextBlock>
+                  <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    以航空母舰及其护航舰艇为核心的特遣舰队可在距离本土数千英里的海域作战。<LineBreak />    随着外交官们加紧寻求解决群岛危机的方案，各项准备也在加快推进。在全国的基地内，原定的休假计划都被取消。<LineBreak />    接下来的几天将是对舰队和全体官兵的考验。</TextBlock>
+                  <TextBlock Style="{StaticResource ArticleText}" FontFamily="Arial" FontSize="11.5" TextAlignment="Center" TextDecorations="Underline" Margin="0,5,0,3">直升机</TextBlock>
+                  <TextBlock Style="{StaticResource ArticleText}" xml:space="preserve">    随着物资通过公路和铁路送达，海军航空兵也检查了他们的飞机。每时每刻都已被投入准备工作。<LineBreak />    安德鲁王子是英国皇家海军的现役直升机飞行员，他可能会随所属中队一同出海。<LineBreak />    家属们在船厂门口等待，又一个工作日以不眠之夜收尾。</TextBlock>
                 </StackPanel>
-                <TextBlock FontFamily="Times New Roman" FontSize="10.4" FontStyle="Italic" FontWeight="Bold" TextAlignment="Center" Margin="0,4,0,0" Text="Continued on Page Two" />
+                <TextBlock FontFamily="Times New Roman" FontSize="10.4" FontStyle="Italic" FontWeight="Bold" TextAlignment="Center" Margin="0,4,0,0" Text="接第2页" />
               </StackPanel>
             </Grid>
           </Grid>
         </Grid>
         <!-- Bottom banner. -->
         <Border Grid.Row="3" Grid.ColumnSpan="2" Background="#3C3D35" Margin="50,8,50,0" Padding="11,6,18,6">
-          <Viewbox Stretch="Fill">
-            <TextBlock Style="{StaticResource BoldHeading}" FontStyle="Italic" Foreground="#DDD7BF" Text="FULL STORY: PAGES 2, 3, 4, 5 &amp; 6" />
+          <Viewbox>
+            <TextBlock Style="{StaticResource BoldHeading}" FontStyle="Italic" Foreground="#DDD7BF" Text="完整报道：第2至6页" />
           </Viewbox>
         </Border>
       </Grid>

@@ -67,7 +67,8 @@ class GcoCampaignList(unittest.TestCase):
                 with self.subTest(source=path.name):
                     self.assertNotIn("sest.world_sandbox_2028", path.read_text(encoding="utf-8"))
         uses = {p.name for p in RUNTIME.glob("*.cs") if "GcoCampaigns." in p.read_text(encoding="utf-8")}
-        self.assertEqual(uses, {"WorldBattleBriefing.cs", "WorldOpeningBriefing.cs", "WorldSideChoice.cs"})
+        # DcmAttach.IsGco serves the Career start chart and Fly Out.
+        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldOpeningBriefing.cs", "WorldSideChoice.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
         self.assertIn("WorldOpeningBriefing.IsWorldCampaign()", (RUNTIME / "WorldShipyard.cs").read_text(encoding="utf-8"))
 

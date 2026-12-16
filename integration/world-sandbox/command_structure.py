@@ -40,7 +40,16 @@ for blue, plan for red).
 
 Career starts are scenario choices too: each puts the player's first ships
 at a named place with a first order of DCM's own kinds (hold, intercept,
-defend), shaped as Dynamic Campaign Mod's own campaigns write them.
+defend, coverLane), shaped as Dynamic Campaign Mod's own campaigns write them.
+An air base start (DCM 1.0.5, kind "air") gives the player a field of the
+side's instead of ships: it names the field and no place, and its first order
+covers the nearest of the side's lanes. Every navy gets starts in each theatre
+it fights in (owner, 16 Dec 2026: "more options"), and the same zones are the
+ones the SEST runtime's restationing offers once the campaign has begun
+(integration/beta-feature-parity/runtime/WorldRestation.cs). DCM's Career
+setup frames all of a navy's starts on one chart, so a navy with starts on
+both sides of the world is drawn small: the runtime keeps that chart's base
+labels apart (WorldStartChart.cs).
 """
 REGIONS_FILE = "sea_regions_world.json"
 LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -79.0, 89.0, -100.0, 258.0
@@ -157,6 +166,13 @@ def _defend(title, briefing, base, radius, hours, days):
             "radiusNm": radius, "hours": hours, "days": days}
 
 
+def _cover(title, briefing, radius, hours, days):
+    """An air base start's first order: cover the side's nearest lane within
+    radius of the field (DCM falls back to the nearest lane anywhere)."""
+    return {"kind": "coverLane", "title": title, "briefing": briefing,
+            "radiusNm": radius, "hours": hours, "days": days}
+
+
 # (id, name, nations, kind, difficulty, lat, lon, first order)
 CAREER_STARTS = [
     ("gco_us_luzon_strait", "Luzon Strait, west of Batanes", ["US"], "tf", "medium", 19.5, 119.0,
@@ -177,34 +193,181 @@ CAREER_STARTS = [
            "station within 25 nm of the strait's narrows and keep a ship there for 12 hours in all within 2 "
            "days. Expect fast attack craft, a submarine and land-based missiles: stay out in the deep channel.",
            26.4, 56.6, 25, 12, 2)),
+    ("gco_us_hatteras", "Western Atlantic, off Cape Hatteras", ["US"], "tf", "easy", 35.4, -74.2,
+     _defend("Guard the Norfolk approaches",
+             "Northern Fleet submarines armed with Kalibr and Tsirkon missiles are believed to be working off the "
+             "East Coast, within range of Naval Station Norfolk and the yards on Hampton Roads. Keep a ship within "
+             "60 nm of Norfolk for 12 hours in all within 2 days and see that the base is not attacked. Expect "
+             "submarines, not surface ships.", "usa_norfolk_naval_station_norfolk", 60, 12, 2)),
+    ("gco_us_east_med", "Eastern Mediterranean, south of Cyprus", ["US"], "tf", "medium", 33.6, 33.2,
+     _hold("Watch the Tartus approaches",
+           "Russia's Mediterranean squadron works out of its forward port at Tartus, with fighters and patrol "
+           "aircraft at Hmeimim close by. Take station within 40 nm of the marked point off the Syrian coast and "
+           "keep a ship there for 18 hours in all within 3 days. Expect aircraft from Hmeimim and a submarine "
+           "out of Tartus.", 34.6, 35.2, 40, 18, 3)),
+    ("gco_us_guam", "Philippine Sea, west of Guam", ["US"], "tf", "easy", 13.8, 143.6,
+     _defend("Guard Apra Harbor",
+             "Guam is the hub of every American move west of Hawaii: submarines and tankers at Apra Harbor, "
+             "bombers at Andersen. Keep a ship within 60 nm of Apra Harbor for 12 hours in all within 2 days and "
+             "see that the base is not attacked. Expect long-range H-6 strikes and a submarine sent ahead of them.",
+             "wpac_guam_naval_base_apra_harbor", 60, 12, 2)),
+    ("gco_us_hainan", "South China Sea, south of Hainan", ["US"], "sub", "hard", 17.2, 109.8,
+     _hold("Watch the Yulin approaches",
+           "Yulin and Longpo, at the southern tip of Hainan, are home to the PLA Navy's ballistic missile "
+           "submarines and the Southern Theatre's carrier. Take the boat within 30 nm of the marked point off "
+           "Sanya and keep it there for 18 hours in all within 3 days. Expect patrol aircraft from Lingshui, "
+           "corvettes hunting close inshore and a nuclear attack boat on the approaches.", 17.8, 109.6, 30, 18, 3)),
+    ("gco_us_kamchatka", "North Pacific, off Kamchatka", ["US"], "sub", "hard", 51.8, 160.5,
+     _hold("Watch Avacha Bay",
+           "The Pacific Fleet's ballistic missile submarines and its Yasen-class boats sail from Vilyuchinsk "
+           "through Avacha Bay into the open Pacific. Take the boat within 30 nm of the bay's mouth and keep it "
+           "there for 18 hours in all within 3 days. Expect Il-38N patrol aircraft from Yelizovo and Russian "
+           "submarines leaving or coming home.", 52.6, 159.0, 30, 18, 3)),
     ("gco_uk_giuk", "Iceland-Faroes Gap", ["UK"], "tf", "medium", 63.0, -10.5,
      _hold("Close the Iceland-Faroes gap",
            "Northern Fleet submarines and surface groups bound for the Atlantic must cross the gap between "
            "Iceland and the Faroes. Take station within 40 nm of the marked point and keep a ship there for 24 "
            "hours in all within 3 days. Expect submarines first, and long-range bombers from the Kola.",
            63.6, -8.5, 40, 24, 3)),
+    ("gco_uk_norwegian_sea", "Norwegian Sea, north of the Lofotens", ["UK"], "sub", "hard", 70.8, 16.5,
+     _hold("Shadow the Northern Fleet's way out",
+           "Every Northern Fleet submarine bound for the Atlantic passes between the North Cape and Bear Island. "
+           "Take the boat within 40 nm of the marked point and keep it there for 24 hours in all within 3 days. "
+           "Expect Il-38N and Tu-142 patrol aircraft from the Kola, and Russian attack submarines on the same "
+           "errand.", 72.5, 20.0, 40, 24, 3)),
+    ("gco_uk_falklands", "South Atlantic, off the Falklands", ["UK"], "tf", "easy", -52.5, -57.0,
+     _defend("Guard Mare Harbour",
+             "The Falklands garrison depends on Mare Harbour and the airfield at Mount Pleasant, at the far end of "
+             "a very long supply line. Keep a ship within 60 nm of Mare Harbour for 12 hours in all within 2 days "
+             "and see that it is not attacked. A quiet post: expect at most a submarine sent south from the Black "
+             "Sea Fleet's Atlantic patrols.", "satl_falklands_mare_harbour", 60, 12, 2)),
     ("gco_fr_crete", "Libyan Sea, south of Crete", ["France"], "tf", "easy", 34.3, 24.8,
      _defend("Guard Souda Bay",
              "Souda Bay is the coalition's forward anchorage in the eastern Mediterranean, and the Black Sea "
              "Fleet's ships and submarines can reach it through the Aegean. Keep a ship within 60 nm of the "
              "bay for 12 hours in all within 2 days and see that it is not attacked.",
              "med_souda_bay_nsa", 60, 12, 2)),
+    ("gco_fr_aegean", "North Aegean, off Lemnos", ["France"], "sub", "hard", 39.0, 25.0,
+     _hold("Watch the Dardanelles",
+           "The Black Sea Fleet's ships can reach the Mediterranean only through the Bosporus and the "
+           "Dardanelles. Take the boat within 30 nm of the Dardanelles' mouth and keep it there for 18 hours in "
+           "all within 3 days. Expect Black Sea Fleet frigates and submarines coming out.", 39.7, 25.9, 30, 18, 3)),
+    ("gco_fr_djibouti", "Gulf of Aden, off Djibouti", ["France"], "tf", "medium", 11.9, 44.0,
+     _defend("Guard Djibouti",
+             "France's base at Djibouti watches the Bab el-Mandeb, with the PLA Navy's own support base a few miles "
+             "along the coast. Keep a ship within 60 nm of the Heron naval facility for 12 hours in all within 2 "
+             "days and see that it is not attacked. Expect PLA Navy escorts from the support base.",
+             "hoa_djibouti_fr_ba188_heron", 60, 12, 2)),
     ("gco_jp_tsushima", "Korea Strait, off Tsushima", ["Japan"], "tf", "easy", 34.6, 129.7,
      _hold("Hold the Tsushima Strait",
            "The Pacific Fleet's way south from Vladivostok, and North Korea's from Sinpo, runs through the "
            "Korea Strait either side of Tsushima. Take station within 30 nm of the eastern channel and keep a "
            "ship there for 12 hours in all within 2 days.", 34.2, 129.6, 30, 12, 2)),
+    ("gco_jp_senkaku", "East China Sea, off the Senkakus", ["Japan"], "tf", "hard", 25.9, 124.3,
+     _hold("Hold the Senkakus",
+           "The PLA Navy's Eastern Theatre presses on the Senkaku Islands, and the first shots of a wider war may "
+           "be fired here. Take station within 30 nm of the islands and keep a ship there for 24 hours in all "
+           "within 2 days. Expect destroyer groups out of Ningbo and fighters from Longtian.",
+           25.75, 123.65, 30, 24, 2)),
+    ("gco_jp_soya", "Soya Strait, off Wakkanai", ["Japan"], "sub", "medium", 45.3, 141.6,
+     _hold("Watch the Soya Strait",
+           "The Pacific Fleet's submarines bound for their bastion in the Sea of Okhotsk can go round by the "
+           "Kurils or take the short way through the Soya Strait, between Hokkaido and Sakhalin. Take the boat "
+           "within 25 nm of the strait and keep it there for 18 hours in all within 3 days. Expect Russian "
+           "submarines and the Pacific Fleet's patrol aircraft.", 45.75, 142.0, 25, 18, 3)),
     ("gco_au_lombok", "Bali Sea, north of Lombok", ["Australia"], "tf", "medium", -7.6, 116.0,
      _hold("Watch the Lombok Strait",
            "The deep-water route between the Indian Ocean and the Java Sea runs through the Lombok Strait, and "
            "submarines out of the South China Sea use it to reach Australia's western approaches. Take station "
            "within 30 nm of the strait and keep a ship there for 12 hours in all within 3 days.",
            -8.6, 115.8, 30, 12, 3)),
+    ("gco_au_sunda", "Indian Ocean, south of the Sunda Strait", ["Australia"], "sub", "hard", -7.0, 104.8,
+     _hold("Watch the Sunda Strait",
+           "PLA Navy groups bound for the Indian Ocean can avoid the Malacca Strait by the Sunda Strait, between "
+           "Java and Sumatra and past Indonesia's own bases. Take the boat within 25 nm of the strait and keep it "
+           "there for 18 hours in all within 3 days. Expect Indonesian patrol craft and PLA Navy escorts.",
+           -6.1, 105.7, 25, 18, 3)),
     ("gco_in_arabian", "Arabian Sea, south of Karachi", ["India"], "tf", "medium", 22.0, 66.0,
      _hold("Watch the approaches to Karachi",
            "Pakistan's fleet and its Chinese-built submarines sail from Karachi. Take station within 40 nm of "
            "the marked point south of the port and keep a ship there for 18 hours in all within 3 days. Expect "
            "JF-17s from Masroor and a submarine on patrol off the harbour.", 24.2, 66.5, 40, 18, 3)),
+    ("gco_in_makran", "Arabian Sea, off the Makran coast", ["India"], "sub", "hard", 22.8, 62.0,
+     _hold("Watch the Makran coast",
+           "Pakistan's and Iran's ships pass along the Makran coast between Karachi and Chabahar. Take the boat "
+           "within 30 nm of the marked point off Gwatar Bay and keep it there for 18 hours in all within 3 days. "
+           "Expect Iranian patrol craft from Chabahar and Konarak, and Pakistani aircraft from Masroor.",
+           24.9, 61.5, 30, 18, 3)),
+    ("gco_in_nicobars", "Andaman Sea, off the Nicobars", ["India"], "tf", "medium", 8.5, 94.2,
+     _hold("Hold the Six Degree Channel",
+           "Every PLA Navy group bound for the Indian Ocean from the Malacca Strait passes through the Six Degree "
+           "Channel, between Great Nicobar and Sumatra. Take station within 40 nm of the marked point and keep a "
+           "ship there for 24 hours in all within 3 days. Expect PLA Navy destroyers and a submarine; patrol "
+           "aircraft from INS Utkrosh at Port Blair can support you.", 6.0, 94.4, 40, 24, 3)),
+    ("gco_it_taranto", "Gulf of Taranto", ["Italy"], "tf", "easy", 39.7, 17.4,
+     _defend("Guard Taranto",
+             "Taranto is the Marina Militare's main base, and Russian submarines from Tartus and Tobruk can reach "
+             "the Ionian Sea in days. Keep a ship within 60 nm of Taranto for 12 hours in all within 2 days and see "
+             "that the base is not attacked.", "home_ita_taranto", 60, 12, 2)),
+    ("gco_it_sicily", "Strait of Sicily, south of Pantelleria", ["Italy"], "tf", "medium", 36.3, 12.4,
+     _hold("Hold the Sicilian Narrows",
+           "The Russian expeditionary air groups in Libya and the ships using Tobruk can close the narrows between "
+           "Sicily and Tunisia to our convoys. Take station within 40 nm of the marked point near Lampedusa and "
+           "keep a ship there for 18 hours in all within 3 days. Expect strike aircraft from Al-Jufra and "
+           "Al-Khadim, and a submarine.", 35.8, 12.9, 40, 18, 3)),
+    ("gco_es_gibraltar", "Alboran Sea, east of Gibraltar", ["Spain"], "tf", "medium", 36.0, -4.5,
+     _hold("Hold the Strait of Gibraltar",
+           "Russian submarines moving between the Atlantic and their Mediterranean squadron must pass the Strait "
+           "of Gibraltar. Take station within 25 nm of the strait and keep a ship there for 18 hours in all within "
+           "2 days. Expect submarines first: a ship with a good sonar and a helicopter earns her keep here.",
+           35.95, -5.5, 25, 18, 2)),
+    ("gco_de_baltic", "Baltic Sea, east of Bornholm", ["Germany"], "tf", "medium", 55.2, 16.0,
+     _hold("Watch the Baltiysk approaches",
+           "The Baltic Fleet sails from Baltiysk under the cover of Kaliningrad's fighters and coastal missiles. "
+           "Take station within 40 nm of the marked point in the Gulf of Gdansk and keep a ship there for 18 hours "
+           "in all within 2 days. Expect fighters from Chkalovsk and missile corvettes out of Baltiysk.",
+           55.3, 18.6, 40, 18, 2)),
+    ("gco_de_finland", "Gulf of Finland, off Tallinn", ["Germany"], "sub", "hard", 59.6, 24.5,
+     _hold("Watch the Gulf of Finland",
+           "Russia's ships at Kronstadt and the yards at St Petersburg reach the Baltic only through the Gulf of "
+           "Finland, narrow and shallow. Take the boat within 30 nm of the marked point and keep it there for 18 "
+           "hours in all within 3 days. Expect patrol ships from Kronstadt in crowded, shallow water.",
+           59.95, 26.8, 30, 18, 3)),
+    ("gco_nl_evenes", "Norwegian Sea, off Andoya", ["Netherlands"], "tf", "medium", 69.3, 15.2,
+     _defend("Guard Evenes",
+             "Evenes is NATO's air station in northern Norway: its P-8s and fighters watch the Northern Fleet's "
+             "way into the Norwegian Sea. Keep a ship within 60 nm of Evenes for 12 hours in all within 2 days and "
+             "see that it is not attacked. Expect Russian submarines and long-range bombers from the Kola.",
+             "hn_evenes_air_station", 60, 12, 2)),
+    ("gco_no_finnmark", "Finnmark coast, off Hammerfest", ["Norway"], "tf", "hard", 70.9, 23.0,
+     _hold("Watch the North Cape",
+           "Norway's coast is the western flank of the Northern Fleet's bastion. Take station within 30 nm of the "
+           "marked point off the North Cape and keep a ship there for 18 hours in all within 2 days, close under "
+           "the coast where small ships can hide among the islands. Expect Northern Fleet surface groups, "
+           "submarines and strike aircraft from the Kola.", 71.3, 25.6, 30, 18, 2)),
+    ("gco_kr_yellow_sea", "Yellow Sea, off Baengnyeong", ["South_Korea"], "tf", "hard", 37.2, 124.4,
+     _hold("Hold the Northern Limit Line",
+           "Baengnyeong Island lies just south of the Northern Limit Line, within sight of North Korea's coast "
+           "and in the path of the PLA Navy's Northern Theatre fleet. Take station within 30 nm of the marked "
+           "point and keep a ship there for 24 hours in all within 2 days. Expect fast attack craft and "
+           "submarines from Nampo and destroyer groups out of Qingdao.", 37.7, 124.4, 30, 24, 2)),
+    ("gco_kr_east_sea", "East Sea, off Ulleungdo", ["South_Korea"], "tf", "medium", 37.3, 130.6,
+     _hold("Watch Sinpo",
+           "North Korea's missile submarines sail from Sinpo on its east coast. Take station within 40 nm of the "
+           "marked point off the North Korean coast and keep a ship there for 18 hours in all within 3 days. "
+           "Expect submarines, and aircraft from Orang.", 39.6, 129.0, 40, 18, 3)),
+    ("gco_ph_ayungin", "West Philippine Sea, off Palawan", ["Philippines"], "tf", "hard", 9.6, 117.0,
+     _hold("Hold Second Thomas Shoal",
+           "The marines aboard BRP Sierra Madre on Second Thomas Shoal live on supply runs that Chinese ships "
+           "from Mischief Reef try to block. Take station within 30 nm of the shoal and keep a ship there for 24 "
+           "hours in all within 3 days. Expect PLA Navy ships from Mischief Reef and fighters from Fiery Cross.",
+           9.7, 115.9, 30, 24, 3)),
+    ("gco_th_ream", "Gulf of Thailand, off Sattahip", ["Thailand"], "tf", "medium", 12.0, 101.2,
+     _hold("Watch Ream",
+           "Ream, in Cambodia, is a PLA Navy support base on the Gulf of Thailand, a day's steaming from "
+           "Sattahip. Take station within 40 nm of the marked point off the Cambodian coast and keep a ship there "
+           "for 18 hours in all within 3 days. Expect PLA Navy corvettes and frigates using Ream.",
+           10.3, 102.9, 40, 18, 3)),
 
     ("gco_ru_bear_gap", "Barents Sea, west of the Kola", ["Russia"], "tf", "medium", 71.5, 27.0,
      _hold("Cover the Bear Gap",
@@ -222,6 +385,28 @@ CAREER_STARTS = [
              "The Pacific Fleet's main base must not be caught in harbour. Keep a ship within 60 nm of "
              "Vladivostok for 12 hours in all within 2 days and see that it is not attacked.",
              "home_rus_vladivostok", 60, 12, 2)),
+    ("gco_ru_gotland", "Baltic Sea, east of Gotland", ["Russia"], "tf", "medium", 56.0, 19.5,
+     _hold("Hold the Gotland gap",
+           "Gotland sits in the middle of the Baltic, and whoever holds the water round it can close the sea to "
+           "the other's shipping. Take station within 40 nm of the marked point east of the island and keep a "
+           "ship there for 18 hours in all within 2 days. Expect Swedish and German ships, and NATO fighters from "
+           "Poland and Denmark.", 57.0, 19.6, 40, 18, 2)),
+    ("gco_ru_tartus", "Eastern Mediterranean, off Tartus", ["Russia"], "tf", "medium", 34.8, 35.2,
+     _defend("Guard Tartus",
+             "Tartus is the Mediterranean squadron's only port east of Tobruk. Keep a ship within 60 nm of it for "
+             "12 hours in all within 2 days and see that it is not attacked. Expect the US 6th Fleet out of Souda "
+             "Bay and fighters from RAF Akrotiri.", "reg_rus_tartus", 60, 12, 2)),
+    ("gco_ru_bosporus", "Black Sea, off the Bosporus", ["Russia"], "sub", "hard", 42.4, 30.5,
+     _hold("Watch the Bosporus",
+           "Every NATO ship bound into the Black Sea, and every Turkish ship leaving Golcuk for it, passes through "
+           "the Bosporus. Take the boat within 30 nm of the strait's northern mouth and keep it there for 18 "
+           "hours in all within 3 days. Expect Turkish ships and patrol aircraft.", 41.4, 29.3, 30, 18, 3)),
+    ("gco_ru_norfolk", "Western Atlantic, off Norfolk", ["Russia"], "sub", "hard", 35.0, -71.0,
+     _hold("Watch Hampton Roads",
+           "The US 2nd Fleet's carriers and destroyers sail from Norfolk through the mouth of Chesapeake Bay. "
+           "Take the boat within 40 nm of the marked point off the bay and keep it there for 18 hours in all "
+           "within 3 days. Expect P-8As from Jacksonville, destroyers out of Norfolk and American attack "
+           "submarines.", 36.9, -75.4, 40, 18, 3)),
     ("gco_cn_scarborough", "South China Sea, east of the Paracels", ["China"], "tf", "medium", 16.5, 114.5,
      _hold("Hold Scarborough Shoal",
            "Scarborough Shoal guards the eastern approach to the South China Sea from Subic Bay and the "
@@ -237,11 +422,96 @@ CAREER_STARTS = [
            "The Miyako Strait between Okinawa and Miyako-jima is the fleet's way into the Pacific, and the "
            "JMSDF watches it. Take the boat within 30 nm of the strait and keep it there for 18 hours in all "
            "within 3 days.", 24.9, 125.6, 30, 18, 3)),
+    ("gco_cn_qingdao", "Yellow Sea, off Qingdao", ["China"], "tf", "easy", 35.6, 121.2,
+     _defend("Guard Qingdao",
+             "Qingdao is the Northern Theatre Navy's headquarters and the home of its carrier group. Keep a ship "
+             "within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. Expect South "
+             "Korean and American submarines, and aircraft from Osan and Kunsan.", "home_chn_qingdao", 60, 12, 2)),
+    ("gco_cn_bashi", "Bashi Channel, south of Taiwan", ["China"], "sub", "hard", 20.5, 119.8,
+     _hold("Close the Bashi Channel",
+           "The Bashi Channel, between Taiwan and the Batanes, is the coalition's short way from the South China "
+           "Sea into the Philippine Sea. Take the boat within 30 nm of the channel and keep it there for 18 hours "
+           "in all within 3 days. Expect P-8As and destroyers, and Taiwanese patrols.", 21.3, 121.0, 30, 18, 3)),
+    ("gco_cn_guam", "Philippine Sea, west of Guam", ["China"], "sub", "hard", 14.5, 140.5,
+     _hold("Watch Apra Harbor",
+           "Guam is where the Americans gather for any move west: submarines and tankers at Apra Harbor, bombers "
+           "at Andersen. Take the boat within 40 nm of the marked point off Apra Harbor and keep it there for 18 "
+           "hours in all within 3 days. Expect P-8As and American attack submarines.", 13.5, 144.3, 40, 18, 3)),
+    ("gco_cn_djibouti", "Gulf of Aden, off Djibouti", ["China"], "tf", "medium", 11.9, 44.6,
+     _defend("Guard the Djibouti support base",
+             "The PLA Navy's support base at Djibouti keeps its escort groups in the Indian Ocean going, with "
+             "French, American, Italian and Japanese bases a few miles away. Keep a ship within 60 nm of the base "
+             "for 12 hours in all within 2 days and see that it is not attacked. Expect French and American ships, "
+             "and aircraft from Camp Lemonnier.", "hoa_djibouti_pla_support_base", 60, 12, 2)),
     ("gco_ir_hormuz", "Strait of Hormuz, off Bandar Abbas", ["Iran"], "tf", "medium", 26.9, 56.3,
      _hold("Hold the Strait of Hormuz",
            "The coalition's ships in the Gulf leave and supply it through the Strait of Hormuz. Take station "
            "within 20 nm of the narrows and keep a ship there for 18 hours in all within 2 days. Expect the US "
            "5th Fleet out of Bahrain.", 26.5, 56.4, 20, 18, 2)),
+    ("gco_ir_bushehr", "Persian Gulf, off Bushehr", ["Iran"], "tf", "easy", 28.6, 50.3,
+     _defend("Guard Bushehr",
+             "Bushehr is the navy's base in the northern Gulf, opposite the US 5th Fleet's headquarters in Bahrain. "
+             "Keep a ship within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. "
+             "Expect American destroyers, and aircraft from Bahrain and Al Udeid.", "home_irn_bushehr_naval",
+             60, 12, 2)),
+    ("gco_pk_karachi", "Arabian Sea, off Karachi", ["Pakistan"], "tf", "easy", 24.4, 66.6,
+     _defend("Guard Karachi",
+             "Karachi is the navy's only main base, and India's Western Fleet is a day's steaming away at Mumbai. "
+             "Keep a ship within 60 nm of Karachi for 12 hours in all within 2 days and see that it is not "
+             "attacked. Expect Indian destroyers and aircraft.", "home_pak_karachi", 60, 12, 2)),
+    ("gco_pk_mumbai", "Arabian Sea, off Mumbai", ["Pakistan"], "sub", "hard", 17.8, 70.8,
+     _hold("Watch Mumbai",
+           "India's Western Fleet sails from Mumbai. Take the boat within 30 nm of the marked point off the "
+           "harbour and keep it there for 18 hours in all within 3 days. Expect Indian destroyers, helicopters "
+           "and patrol aircraft.", 18.8, 72.4, 30, 18, 3)),
+    ("gco_id_surabaya", "Java Sea, off Surabaya", ["Indonesia"], "tf", "easy", -6.5, 112.8,
+     _defend("Guard Surabaya",
+             "Surabaya is the home of Indonesia's eastern fleet and its submarines. Keep a ship within 60 nm of it "
+             "for 12 hours in all within 2 days and see that it is not attacked. Expect Australian submarines "
+             "through the Lombok Strait and aircraft from Darwin.", "home_idn_surabaya", 60, 12, 2)),
+]
+
+
+# Air base starts (DCM 1.0.5): (id, name, nations, difficulty, field, first order).
+# The field is an air base of the nations' side; the start takes its place.
+AIR_STARTS = [
+    ("gco_us_sigonella", "Naval Air Station Sigonella", ["US"], "medium", "med_sigonella_nas_sigonella",
+     _cover("Cover the central Mediterranean lane",
+            "Sigonella's patrol aircraft watch the lanes that supply the 6th Fleet across the central "
+            "Mediterranean, within reach of the Russian expeditionary air groups in Libya. Keep aircraft over our "
+            "nearest lane for 12 hours in all within 2 days. Expect Russian submarines from Tartus and Tobruk, and "
+            "fighters from Al-Jufra.", 400, 12, 2)),
+    ("gco_us_kadena", "Kadena Air Base", ["US"], "hard", "ops_usa_kadena",
+     _cover("Cover the Okinawa lane",
+            "Kadena sits inside the PLA's missile umbrella, and the lane that supplies Okinawa from Japan runs "
+            "past the Miyako Strait. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect "
+            "fighters from Longtian and Zhangzhou, H-6 bombers and raids on the field.", 400, 12, 2)),
+    ("gco_jp_naha", "JMSDF Naha Air Base", ["Japan"], "medium", "jpn_okinawa_naha",
+     _cover("Cover the Nansei lane",
+            "Naha is the JMSDF's patrol base for the Nansei islands, and the lane south from Kyushu to Okinawa is "
+            "the one the PLA Navy would cut first. Keep aircraft over our nearest lane for 12 hours in all within "
+            "2 days. Expect fighters from the mainland and surface groups coming through the Miyako Strait.",
+            400, 12, 2)),
+    ("gco_au_darwin", "RAAF Base Darwin", ["Australia"], "medium", "ops_aus_darwin",
+     _cover("Cover the Timor Sea lane",
+            "Darwin is Australia's northern door, and the lane that supplies it crosses the Timor and Arafura Seas "
+            "within reach of Indonesia's bases. Keep aircraft over our nearest lane for 12 hours in all within 2 "
+            "days. Expect submarines out of Surabaya and aircraft from Sultan Hasanuddin.", 400, 12, 2)),
+    ("gco_ru_severomorsk", "Severomorsk-3", ["Russia"], "medium", "home_rus_severomorsk3",
+     _cover("Cover the Kola lane",
+            "The Northern Fleet's own lane along the Kola coast feeds Severomorsk and the submarine bases, and NATO "
+            "submarines will go for it. Keep aircraft over our nearest lane for 12 hours in all within 2 days. "
+            "Expect submarines, and fighters from Norway if you stray west.", 400, 12, 2)),
+    ("gco_cn_woody_island", "Woody Island (Paracels)", ["China"], "medium", "home_chn_woody_island",
+     _cover("Cover the Paracels lane",
+            "Woody Island's airfield covers the lane from Hainan to the Spratly reefs. Keep aircraft over our "
+            "nearest lane for 12 hours in all within 2 days. Expect American carrier aircraft and P-8As.",
+            400, 12, 2)),
+    ("gco_ir_bandar_abbas", "Bandar Abbas Air Base", ["Iran"], "hard", "ops_irn_bandar_abbas_air",
+     _cover("Cover the Hormuz lane",
+            "Bandar Abbas covers the navy's own lane along the Strait of Hormuz to Jask and Chabahar. Keep aircraft "
+            "over our nearest lane for 12 hours in all within 2 days. Expect American fighters from the carriers "
+            "in the Arabian Sea and from Al Dhafra.", 300, 12, 2)),
 ]
 
 
@@ -273,10 +543,13 @@ def fleets():
 
 
 def career_starts():
-    return {"budget": CAREER_BUDGET, "subsMost": CAREER_SUBS_MOST,
-            "starts": [{"id": sid, "name": name, "nations": list(nations), "kind": kind, "difficulty": diff,
-                        "lat": lat, "lon": lon, "firstOrder": dict(order)}
-                       for sid, name, nations, kind, diff, lat, lon, order in CAREER_STARTS]}
+    starts = [{"id": sid, "name": name, "nations": list(nations), "kind": kind, "difficulty": diff,
+               "lat": lat, "lon": lon, "firstOrder": dict(order)}
+              for sid, name, nations, kind, diff, lat, lon, order in CAREER_STARTS]
+    starts += [{"id": sid, "name": name, "nations": list(nations), "kind": "air", "difficulty": diff,
+                "base": field, "firstOrder": dict(order)}
+               for sid, name, nations, diff, field, order in AIR_STARTS]
+    return {"budget": CAREER_BUDGET, "subsMost": CAREER_SUBS_MOST, "starts": starts}
 
 
 def apply(world):
@@ -358,10 +631,26 @@ def check(world, is_water=None, step=1.0, regions=None, bounds=None, inland=None
         seen.add(s["id"])
         if not set(s["nations"]) <= playable:
             bad.append(f"career start {s['id']}: {s['nations']} not all nations of a playable side")
-        if s["kind"] not in ("tf", "sub") or s["difficulty"] not in ("easy", "medium", "hard"):
-            bad.append(f"career start {s['id']}: kind tf or sub, difficulty easy, medium or hard")
+        if s["kind"] not in ("tf", "sub", "air") or s["difficulty"] not in ("easy", "medium", "hard"):
+            bad.append(f"career start {s['id']}: kind tf, sub or air, difficulty easy, medium or hard")
         o = s["firstOrder"]
-        points = [(s["lat"], s["lon"])] + ([(o["lat"], o["lon"])] if "lat" in o else [])
+        side = next((sd["id"] for sd in world["sides"] if s["nations"][0] in sd["nations"]), None)
+        if s["kind"] == "air":
+            # DCM 1.0.5 CampaignDefinition.ValidateCareerStarts: an air start names
+            # an airfield of its side and takes its place: no lat/lon.
+            x = bases.get(s.get("base"))
+            if x is None or x["kind"] != "AirBase" or x["side"] != side:
+                bad.append(f"career start {s['id']}: an air start's base must be an air base of {side}")
+            if "lat" in s or "lon" in s:
+                bad.append(f"career start {s['id']}: an air start takes its base's place, no lat/lon")
+            if o["kind"] != "coverLane":
+                bad.append(f"career start {s['id']}: an air start's first order covers a lane")
+            points = []
+        else:
+            if "base" in s:
+                bad.append(f"career start {s['id']}: a start at sea names no base")
+            points = [(s["lat"], s["lon"])]
+        points += [(o["lat"], o["lon"])] if "lat" in o else []
         for lat, lon in points:
             if not (b["latMin"] <= lat <= b["latMax"] and b["lonMin"] <= lon <= b["lonMax"]):
                 bad.append(f"career start {s['id']}: {lat}, {lon} outside the bounds")
@@ -369,10 +658,10 @@ def check(world, is_water=None, step=1.0, regions=None, bounds=None, inland=None
                 bad.append(f"career start {s['id']}: {lat}, {lon} is land")
         if o["kind"] == "defend":
             x = bases.get(o["base"])
-            side = next(sd["id"] for sd in world["sides"] if s["nations"][0] in sd["nations"])
             if x is None or x["side"] != side:
                 bad.append(f"career start {s['id']}: defend base {o['base']} is not its side's")
-        if o["kind"] not in ("hold", "intercept", "defend") or not o["title"] or not o["briefing"] or o["days"] <= 0:
+        if o["kind"] not in ("hold", "intercept", "defend", "coverLane") or not o["title"] or not o["briefing"] \
+                or o["days"] <= 0:
             bad.append(f"career start {s['id']}: first order needs a known kind, a title, a briefing and days")
     if is_water:
         lat = lat_min + step / 2

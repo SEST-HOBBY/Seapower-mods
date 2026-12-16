@@ -13,10 +13,10 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="3 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="3/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -25,12 +25,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-uk/art/cn/sa1982_uk_opening_3_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_stanley_surrender]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Surrender at Stanley, 2 April 1982." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="Operation Rosario" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年4月2日，英军在斯坦利投降。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="罗萨里奥行动" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Before dawn on 2 April, Argentine naval commandos and marines came ashore near Stanley. They secured Moody Brook, the airfield and the approaches to the settlement while a larger landing force came ashore from the transport ARA Cabo San Antonio. The operation was designed to establish control quickly while avoiding a prolonged fight in the capital."/>
+          <Run Text="4月2日黎明前，阿根廷海军突击队和海军陆战队在斯坦利附近登陆。他们控制了穆迪溪、机场和通往此居点的各通道。同时，一支规模更大的登陆部队也从圣安东尼奥角号运输船上登陆。行动目标为快速确立控制权，并避免在首府陷入持久战。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Governor Rex Hunt ordered Naval Party 8901, the small Royal Marines garrison, to resist only while doing so remained militarily useful. After fighting around Government House, Hunt accepted Argentine terms that afternoon, surrendering. A military governor was installed in Stanley, and the islands entered Argentine occupation."/>
+          <Run Text="总督雷克斯·亨特下令第8901海军分遣队（一支小规模皇家海军陆战队守军）仅在有军事意义的前提下抵抗。在总督府周边发生战斗后，亨特于当天下午接受了阿根廷提出的条件，最终投降。阿根廷在斯坦利设立了军事总督，群岛从此被阿根廷占领。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

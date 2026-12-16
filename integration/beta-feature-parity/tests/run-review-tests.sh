@@ -62,6 +62,7 @@ t WorldStormsTests "$here/WorldStormsTests.cs"
 t WorldClimateTests "$here/WorldClimateTests.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
 t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
+t WorldCommandersTests "$here/WorldCommandersTests.cs"
 t WorldBattleBriefingTests "$here/WorldBattleBriefingTests.cs"
 t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
@@ -71,6 +72,8 @@ t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
+t WorldRestationTests "$here/WorldRestationTests.cs"
+t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -107,6 +110,8 @@ run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json" \
     "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
 run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -116,6 +121,9 @@ run campaign-map-sea-ice mono "$out/CampaignIceTests.exe" "$flat" "$out/SEST.Run
 run world-service-and-strike-bindings mono "$out/WorldOperationsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
+run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"

@@ -24,6 +24,7 @@
 		<!-- Map Labels -->
 		<TextBlock Foreground="SteelBlue" Text="波斯湾" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="800" Canvas.Top="350"/>
 		<TextBlock Foreground="Black" Text="伊拉克" HorizontalAlignment="Center" FontSize="18" FontWeight="Bold" Canvas.Left="100" Canvas.Top="300"/>
+		<TextBlock Foreground="Black" Text="科威特" HorizontalAlignment="Center" FontSize="18" FontWeight="Bold" Canvas.Left="100" Canvas.Top="350"/>
 		<TextBlock Foreground="Black" Text="乌姆盖萨尔" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="275" Canvas.Top="150"/>
 		<TextBlock Foreground="Black" Text="法奥" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="550" Canvas.Top="100"/>
 
@@ -151,7 +152,7 @@
 		<!-- Mina al-Bakr Oil Terminal -->
 		<StackPanel Orientation="Vertical" Canvas.Left="575" Canvas.Top="350">
 			<TextBlock Foreground="{StaticResource NTDS.HostileColour}" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="米纳巴克尔油港"/>
+                <Run Text="巴克尔油港"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.HostileColour}" Data="{StaticResource NTDS.Enemy.Installation}"/>

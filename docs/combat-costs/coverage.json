@@ -2239,6 +2239,36 @@
         "CurrentYearCost": "250000",
         "Category": "Torpedo"
       },
+      "mq28_aim-120c7": {
+        "WeaponCosts": "835000",
+        "CurrentYearCost": "1380000",
+        "Category": "AAM"
+      },
+      "mq28_aim-9x": {
+        "WeaponCosts": "291791",
+        "CurrentYearCost": "500000",
+        "Category": "AAM"
+      },
+      "mq28_gbu-12d": {
+        "WeaponCosts": "3800",
+        "CurrentYearCost": "22000",
+        "Category": "Bomb"
+      },
+      "mq28_gbu-32": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "mq28_gbu-53": {
+        "WeaponCosts": "1750598",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "mq28_gbu-54": {
+        "WeaponCosts": "1469617",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "mr_gripen_meteor": {
         "WeaponCosts": "1121770",
         "CurrentYearCost": "1500000",
@@ -8439,6 +8469,10 @@
         "AircraftCosts": "16100000",
         "CurrentYearCost": "54200000"
       },
+      "raaf_mq-28a": {
+        "AircraftCosts": "15000000",
+        "CurrentYearCost": "15000000"
+      },
       "raaf_mq-4c_triton": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "150000000"
@@ -8782,6 +8816,10 @@
       "usn_mh-60s": {
         "AircraftCosts": "33800000",
         "CurrentYearCost": "56200000"
+      },
+      "usn_mq-28n": {
+        "AircraftCosts": "15000000",
+        "CurrentYearCost": "15000000"
       },
       "usn_sh-60b_late": {
         "AircraftCosts": "5000000",
@@ -15594,6 +15632,47 @@
     },
     {
       "kind": "aircraft",
+      "target": "raaf_mq-28a",
+      "origin": "completion",
+      "source": null,
+      "basis": "combat collaborative aircraft rough air-vehicle model",
+      "fields": {
+        "AircraftCosts": "15000000",
+        "CurrentYearCost": "15000000"
+      },
+      "completion": {
+        "model": "loyal_wingman",
+        "historical": "15000000",
+        "current": "15000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "combat collaborative aircraft rough air-vehicle model",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "7500000",
+        "current_high": "30000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "raaf_mq-4c_triton",
       "origin": "completion",
       "source": null,
@@ -19382,6 +19461,47 @@
         {
           "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "usn_mq-28n",
+      "origin": "completion",
+      "source": null,
+      "basis": "combat collaborative aircraft rough air-vehicle model",
+      "fields": {
+        "AircraftCosts": "15000000",
+        "CurrentYearCost": "15000000"
+      },
+      "completion": {
+        "model": "loyal_wingman",
+        "historical": "15000000",
+        "current": "15000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "combat collaborative aircraft rough air-vehicle model",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "7500000",
+        "current_high": "30000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -63442,6 +63562,258 @@
     },
     {
       "kind": "weapon",
+      "target": "mq28_aim-120c7",
+      "origin": "completion",
+      "source": "usn_aim-120c7",
+      "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "835000",
+        "CurrentYearCost": "1380000",
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "aam",
+        "historical": "835000",
+        "current": "1380000",
+        "category": "AAM",
+        "source": "usn_aim-120c7",
+        "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "690000",
+        "current_high": "2760000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mq28_aim-9x",
+      "origin": "completion",
+      "source": null,
+      "basis": "short-range IR AAM complete-round proxy",
+      "fields": {
+        "WeaponCosts": "291791",
+        "CurrentYearCost": "500000",
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "ir_aam",
+        "historical": "291791",
+        "current": "500000",
+        "category": "AAM",
+        "source": null,
+        "basis": "short-range IR AAM complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2005,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "250000",
+        "current_high": "1000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mq28_gbu-12d",
+      "origin": "completion",
+      "source": "usn_gbu-12d",
+      "basis": "design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "3800",
+        "CurrentYearCost": "22000",
+        "Category": "Bomb"
+      },
+      "completion": {
+        "model": "guided_bomb",
+        "historical": "3800",
+        "current": "22000",
+        "category": "Bomb",
+        "source": "usn_gbu-12d",
+        "basis": "design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "11000",
+        "current_high": "44000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mq28_gbu-32",
+      "origin": "completion",
+      "source": "b-2_gbu_32",
+      "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "28000",
+        "current": "45000",
+        "category": "ASM",
+        "source": "b-2_gbu_32",
+        "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "22500",
+        "current_high": "90000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mq28_gbu-53",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1750598",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1750598",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2022,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mq28_gbu-54",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1469617",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1469617",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2017,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mr_gripen_meteor",
       "origin": "completion",
       "source": null,
@@ -102846,9 +103218,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2365,
-      "historical_known": 2365,
-      "current_known": 2365,
+      "eligible": 2371,
+      "historical_known": 2371,
+      "current_known": 2371,
       "sest_eligible": 152,
       "sest_historical_known": 152,
       "sest_current_known": 152,
@@ -102864,9 +103236,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 807,
-      "historical_known": 807,
-      "current_known": 807,
+      "eligible": 809,
+      "historical_known": 809,
+      "current_known": 809,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -119504,6 +119876,234 @@
         "historical_reference_year": 1939,
         "current_low": "125000",
         "current_high": "500000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_aim-120c7",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_aim-120c7.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "835000",
+        "current": "1380000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "aam",
+          "historical": "835000",
+          "current": "1380000",
+          "category": "AAM",
+          "source": "usn_aim-120c7",
+          "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "690000",
+          "current_high": "2760000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "690000",
+        "current_high": "2760000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_aim-9x",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_aim-9x.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "291791",
+        "current": "500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "short-range IR AAM complete-round proxy",
+          "current": "short-range IR AAM complete-round proxy"
+        },
+        "completion": {
+          "model": "ir_aam",
+          "historical": "291791",
+          "current": "500000",
+          "category": "AAM",
+          "source": null,
+          "basis": "short-range IR AAM complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2005,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "250000",
+          "current_high": "1000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2005,
+        "current_low": "250000",
+        "current_high": "1000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_gbu-12d",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_gbu-12d.ini",
+        "category": "Bomb",
+        "type": "Bomb",
+        "historical": "3800",
+        "current": "22000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "guided_bomb",
+          "historical": "3800",
+          "current": "22000",
+          "category": "Bomb",
+          "source": "usn_gbu-12d",
+          "basis": "design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "11000",
+          "current_high": "44000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "11000",
+        "current_high": "44000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_gbu-32",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_gbu-32.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "28000",
+        "current": "45000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "28000",
+          "current": "45000",
+          "category": "ASM",
+          "source": "b-2_gbu_32",
+          "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "22500",
+          "current_high": "90000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "22500",
+        "current_high": "90000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_gbu-53",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_gbu-53.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1750598",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "1750598",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2022,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2022,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "mq28_gbu-54",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/ammunition/mq28_gbu-54.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1469617",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "1469617",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2017,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2017,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -213235,6 +213835,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "raaf_mq-28a",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/aircraft/raaf_mq-28a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "15000000",
+        "current": "15000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "combat collaborative aircraft rough air-vehicle model",
+          "current": "combat collaborative aircraft rough air-vehicle model"
+        },
+        "completion": {
+          "model": "loyal_wingman",
+          "historical": "15000000",
+          "current": "15000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "combat collaborative aircraft rough air-vehicle model",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "7500000",
+          "current_high": "30000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "7500000",
+        "current_high": "30000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "raaf_mq-4c_triton",
         "owner": "SEST_ADF_Persistent_ISR",
         "path": "integration/adf-persistent-isr/SEST_ADF_Persistent_ISR/aircraft/raaf_mq-4c_triton.ini",
@@ -221540,6 +222178,44 @@
         "historical_reference_year": null,
         "current_low": "28100000",
         "current_high": "112400000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "usn_mq-28n",
+        "owner": "3855033344",
+        "path": "mods-source/3855033344/aircraft/usn_mq-28n.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "15000000",
+        "current": "15000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "combat collaborative aircraft rough air-vehicle model",
+          "current": "combat collaborative aircraft rough air-vehicle model"
+        },
+        "completion": {
+          "model": "loyal_wingman",
+          "historical": "15000000",
+          "current": "15000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "combat collaborative aircraft rough air-vehicle model",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "7500000",
+          "current_high": "30000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "7500000",
+        "current_high": "30000000"
       },
       {
         "kind": "aircraft",
@@ -245093,9 +245769,9 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2234,
+      "weapon": 2246,
       "vessel": 360,
-      "aircraft": 382,
+      "aircraft": 386,
       "land": 1041
     },
     "known_fields_preserved": 5479,
@@ -245103,8 +245779,8 @@
       "Ballistic": 27,
       "Decoy": 65,
       "Gun": 229,
-      "ASM": 411,
-      "AAM": 267,
+      "ASM": 414,
+      "AAM": 269,
       "Rocket": 32,
       "Pod": 230,
       "ATGM": 41,
@@ -245112,7 +245788,7 @@
       "Torpedo": 232,
       "Land Attack": 81,
       "Fuel tank": 101,
-      "Bomb": 121,
+      "Bomb": 122,
       "ARM": 42,
       "ASW": 65,
       "SAM": 310,
@@ -245188,7 +245864,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 805,
+      "Aircraft": 807,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

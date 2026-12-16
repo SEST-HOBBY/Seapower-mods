@@ -24,10 +24,10 @@
         <Canvas.RenderTransform><RotateTransform Angle="-2"/></Canvas.RenderTransform>
         <Path Stroke="#74776D" StrokeThickness="1.5" StrokeDashArray="3,1,1,2"
               Data="M 0,0 L 219,0 221,54 0,56 Z"/>
-        <TextBlock Canvas.Left="12" Canvas.Top="13" Text="IMMEDIATE" FontSize="32" Foreground="#73776D"/>
+        <TextBlock Canvas.Left="12" Canvas.Top="13" Text="立即" FontSize="32" Foreground="#73776D"/>
         <Path Stroke="#E2E6DC" StrokeThickness="2.5" Opacity="0.9"
               Data="M 7,25 L 208,21 M 15,39 L 211,35 M 52,8 L 56,48 M 150,6 L 155,48"/>
-        <TextBlock Canvas.Left="-16" Canvas.Top="65" Text="ADVANCE COPY" FontSize="27" Foreground="#77796F" Opacity="0.8"/>
+        <TextBlock Canvas.Left="-16" Canvas.Top="65" Text="先阅副本" FontSize="27" Foreground="#77796F" Opacity="0.8"/>
         <Path Stroke="#E2E6DC" StrokeThickness="2" Data="M -15,83 L 240,78 M -9,89 L 215,92"/>
       </Canvas>
 
@@ -50,25 +50,25 @@
             </Style>
           </TextBlock.Style>
           ZNY CCCCC<LineBreak/>
-          Z 251735Z APR 82<LineBreak/>
-          FM HMS ANTRIM<LineBreak/>
-          TO RBDEC/CINCFLEET<LineBreak/>
-          INFO RBDWC/MODUK NAVY<LineBreak/>
-          RBDWDFA/FCO LONDON<LineBreak/>
-          RBDWDFA/HMA BUENOS AIRES<LineBreak/>
-          BT<LineBreak/>
-          C O N F I D E N T I A L<LineBreak/>
+          1982年4月25日1735Z时<LineBreak/>
+          发件：安特里姆号驱逐舰<LineBreak/>
+          收件：RBDEC/舰队总司令<LineBreak/>
+          抄送：RBDWC/英国国防部海军<LineBreak/>
+          RBDWDFA/伦敦外交和联邦事务部<LineBreak/>
+          RBDWDFA/布宜诺斯艾利斯英国驻阿根廷大使<LineBreak/>
+          正文分隔<LineBreak/>
+          秘密<LineBreak/>
 		  <LineBreak/>
 		  <LineBreak/>
-		  SOUTH GEORGIA 251100Z<LineBreak/>
+		  25日1100Z时，南乔治亚岛<LineBreak/>
 		  <LineBreak/>
-		  1. BE PLEASED TO INFORM HER MAJESTY THAT THE WHITE ENSIGN FLIES ALONGSIDE THE UNION JACK IN SOUTH GEORGIA.
-		  <LineBreak/>
-		  <LineBreak/>
-		  2. GOD SAVE THE QUEEN.
+		  1.请转告女王陛下：海军军旗正与国旗在南乔治亚岛一同飘扬。
 		  <LineBreak/>
 		  <LineBreak/>
-		  BT
+		  2.天佑女王。
+		  <LineBreak/>
+		  <LineBreak/>
+		  正文分隔
         </TextBlock>
         <!-- Fictional defeat report, selected from the UK01 campaign-variable snapshot. -->
         <TextBlock Width="722" TextWrapping="Wrap" LineHeight="28" LineStackingStrategy="BlockLineHeight">
@@ -86,15 +86,15 @@
               </Style.Triggers>
             </Style>
           </TextBlock.Style>
-          CONFIDENTIAL<LineBreak/><LineBreak/>
-          SOUTH GEORGIA<LineBreak/>
-          25 APRIL 1982<LineBreak/><LineBreak/>
-          SITUATION REPORT<LineBreak/><LineBreak/>
-          1. THE FORCE SENT TO RECAPTURE SOUTH GEORGIA HAS FAILED TO SECURE THE ISLAND. ARGENTINE FORCES REMAIN IN CONTROL.
+          秘密<LineBreak/><LineBreak/>
+          南乔治亚岛<LineBreak/>
+          1982年4月25日<LineBreak/><LineBreak/>
+          态势报告<LineBreak/><LineBreak/>
+          1.派往夺回南乔治亚岛的部队未能将其控制。阿根廷军队仍掌握着控制权。
           <LineBreak/><LineBreak/>
-          2. ARGENTINA IS BELIEVED TO BE REINFORCING ITS GARRISON. THE STRENGTH AND TIMING OF ANY REINFORCEMENTS REMAIN UNCONFIRMED.
+          2.据信，阿根廷正在增援守军。援军的兵力和抵达时间尚无法确认。
           <LineBreak/><LineBreak/>
-          3. THE MAIN TASK FORCE WILL CONTINUE OPERATIONS TOWARDS THE FALKLANDS/MALVINAS. FURTHER ACTION AT SOUTH GEORGIA REMAINS UNDER REVIEW.
+          3.特遣舰队主力将继续向福克兰群岛/马尔维纳斯群岛方向行动。针对南乔治亚岛的后续行动尚在评估中。
         </TextBlock>
       </Canvas>
       <TextBlock Canvas.Left="91" Canvas.Top="1121" Text="NNNN"/>

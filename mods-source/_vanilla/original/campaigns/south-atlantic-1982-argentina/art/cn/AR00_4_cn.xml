@@ -11,8 +11,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="6 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -24,14 +24,16 @@
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <!-- Shared carrier photo: PH2 J. Vinson, USN, UNITAS XX (1979), NARA 6351906. See ar_photo_sources.txt. -->
         <Image Source="{Binding Assets[ar_photo_25_de_mayo]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="ARA Veinticinco de Mayo during Exercise UNITAS, 1979." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="Your Command" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1979年，团结军演中的五月二十五日号航母。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="你的指挥" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Britain’s task force is heading south, and a negotiated settlement remains uncertain. You now command the Argentine fleet and naval aviation in the defence of the Malvinas."/>
+          <Run Text="英国特遣舰队正在向南航行，而通过谈判解决的前景仍不明朗。你现在指挥阿根廷舰队和海军航空兵，负责防御马尔维纳斯群岛。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Your objective: prevent the British from retaking the islands and maintain Argentine sovereignty over the Malvinas."/>
+          <Run Text="你的目标：阻止英国夺回群岛并维护阿根廷对马尔维纳斯群岛的主权。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="This is the Guerra de Malvinas, 1982. Good luck, Commander!"/>
+		  <Run Text="摧毁两艘英国的赫耳墨斯号和无敌号航母将迫使其放弃进攻并寻求谈判以结束敌对状态。无论在何时击沉这两艘航母，都能完成你的目标并立即取得战役的胜利。"/>
+          <LineBreak/><LineBreak/>
+          <Run Text="如果无法击沉两艘航母，在英国两栖运输部队靠近群岛时击沉足够的船只也能取得胜利。祝你好运，指挥官！"/>
         </TextBlock>
       </StackPanel>
     </Grid>

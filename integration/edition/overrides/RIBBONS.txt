@@ -1,11 +1,10 @@
-SEST R12 - RIBBONS AND NATIONAL AWARDS
-13 November 2026 | SEST-DEV
+MODERN NAVAL OPERATIONS 1.0 - RIBBONS AND NATIONAL AWARDS
+17 December 2026 | SEST-DEV
 
 WORLD OPERATIONS - F11 > SERVICE (BETA)
-World Operations needs the receipt-matched R16 code for Sea Power
-0.9.3 Build 261130 public beta. The current Companion Kit migrates an
-existing enabled, journalled R16 profile to the new item. Build 261116
-beta/public release and other builds are outside that migration target. 25 fictional world
+World Operations is part of SEST Runtime, which Keel starts from this
+item's plugins folder; 1.0 was tested on Sea Power 0.9.3 Build 261216
+(see SEST-PROFILES.txt). 25 fictional world
 awards recognise manual battle service, distinct
 campaign battle days, theatre experience and successful Admiralty duties.
 Original awards and v1 service records are preserved. New task records use
@@ -185,20 +184,18 @@ The Navy and Marine Corps Achievement Medal (O-4 and below) and the US Navy
 Unit and Meritorious Unit Commendations are no longer granted; a record
 earned with an earlier test build still shows.
 
-RED LINE RUNTIME RIBBONS - BETA RUNTIME R15 AND R16 ONLY
+RED LINE RUNTIME RIBBONS - SEST RUNTIME ONLY
 Two more fictional Red Line ribbons, for any commander, are defined in the
 campaign and keyed for SEST's beta runtime R15 (Runtime 1.8.0), which grants
 them at the debrief, as R13 (Runtime 1.6.5) did on the 0.8.7-261107 beta
 and R14 (Runtime 1.7.0) on 0.9.2 Build 261113.
 The game itself ignores the key: R12 (Runtime 1.6.4) and the standard build
-never grant them, and neither does R16 with MissionAwards=0 under [Runtime]
+never grant them, and neither does SEST Runtime with MissionAwards=0 under [Runtime]
 in plugins/sest_runtime.ini. Like every ribbon here, each also needs the
 mission's required result, and, as with the game's own ribbons since 0.9.2, a
 ribbon the commander already holds is not granted again. This update's
-features are R16 (Runtime 1.8.0): on Sea Power 0.9.3 Build 261130 public beta,
-with the existing enabled profile migrated through the Companion Kit guide,
-R16 grants both ribbons when their terms are met. This migration route does
-not select a runtime profile for other game builds. The game's own
+features are SEST Runtime 1.8.0 under Keel: on Sea Power 0.9.3 Build 261216
+it grants both ribbons when their terms are met. The game's own
 [RibbonAward_] rules, new in 0.9.2, cannot replace them: they test campaign
 variables that mission triggers set, and no trigger sees survivors rescued
 or a mission with no launch.
@@ -278,15 +275,14 @@ and a Cold War Su-27 the USSR; the Kuznetsov's 2016 fit shows Russian
 Federation and her 1991 fit the USSR. Pacific Strike's Action in the Taiwan
 Strait still generates its Soviet force. The Southern Watch test card's RU
 rows have the detail.
-On the Sea Power 0.9.3 Build 261130 public beta with this update's R16 (Runtime 1.8.0)
-installed through the existing-R16 Companion Kit migration:
+On Sea Power 0.9.3 Build 261216 with this item's SEST Runtime 1.8.0 under Keel:
 complete RL05 without launching anything and RLC1 with its pilot recovered,
 and read each runtime ribbon's lines in Player.log (checks R1 to R4). The
 developer ribbon menu still offers neither ribbon, and with MissionAwards=0
-or on any build without R16 neither is granted (the Red Line test card's
+or without SEST Runtime neither is granted (the Red Line test card's
 checks R5 and R6); that is expected. Each
 debrief logs two lines per runtime ribbon: judge by the first, the verdict.
 The second says "already awarded" after an award, or otherwise repeats the
 first. It is expected: Red Line's campaign.ini names itself as its [File]
 Base, and the game yields that file once as the open campaign and again as
-its base, so R16 reads the key twice.
+its base, so SEST Runtime reads the key twice.

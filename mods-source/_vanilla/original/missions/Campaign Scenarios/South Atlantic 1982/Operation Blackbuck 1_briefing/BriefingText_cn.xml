@@ -1,0 +1,56 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <!-- Match the existing South Atlantic paper briefings. The briefing shell owns scrolling. -->
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,22"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <TextBlock Text="机密" Foreground="#A24F4E" FontSize="20" TextAlignment="Center"/>
+      </Border>
+      <TextBlock TextDecorations="Underline" FontSize="20" LineHeight="26" Margin="0,0,0,18">黑色公鹿1行动</TextBlock>
+      <TextBlock Margin="0,0,0,22">发件：空军司令<LineBreak/>收件：阿森松岛黑色公鹿行动部队<LineBreak/>日期：1982年4月30日<LineBreak/>所有时间为协调世界时</TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,20"/>
+      <TextBlock Margin="0,0,0,20">1.按照第18大队总部1982年4月30日0853Z时的信号（AAA/19F/KAA）执行黑色公鹿行动。</TextBlock>
+      <TextBlock Margin="0,0,0,20">2.弹着时间为1982年5月1日0700Z时，重复，1982年5月1日0700Z时。</TextBlock>
+      <TextBlock Margin="0,0,0,20">3.若弹着时间不晚于1982年5月1日0900Z时，则起飞延迟可被接受。</TextBlock>
+      <TextBlock Margin="0,0,0,20">4.机组人员收到指示：若不幸被迫改道巴西，则必须抛弃一切武器和保密资料。届时应以执行海上侦察任务为说辞。</TextBlock>
+      <TextBlock Margin="0,0,0,20">5.第55中队的加油机规划见附件（参考资料A）。</TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,20"/>
+      <TextBlock Margin="0,0,0,16" TextDecorations="Underline">参考资料A——加油机规划</TextBlock>
+      <!-- Keep the attachment binding so the mission asset dictionary supplies the original tanker plan. -->
+      <Image Source="{Binding Assets[Attachment_A_Tanker_Plan]}" Stretch="Uniform" HorizontalAlignment="Stretch" Margin="0,0,0,20"/>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="机密" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>
