@@ -1,17 +1,14 @@
-WeaponLauncherEffects: launcher particle spaces
+Particle movement
 
-Main.SimulationSpace and each velocity/force/limit module's Space are respected
-as authored by the effect. World smoke stays in the world after emission;
-Local particles follow their emitter. The source still follows its configured
-launcher/container anchor. Mixed module spaces remain supported.
+World particles stay behind as the emitter moves. Local particles move with it.
 
-Example effect sections:
+Steps
+
+1. Open the effect INI. Choose World or Local in [Main].
+2. Check Space separately in velocity, force and limit sections. Mixed spaces are valid.
+3. Set the start time and duration in the effect. Restart and inspect it on a moving model.
+
 [Main]
 SimulationSpace=World
 [VelocityOverLifetime]
 Space=World
-
-Keep emission onset and duration in the effect INI. This revision adds no
-automatic missile-clearance delay and no wind override. Existing mapping
-positions and rotations remain authoritative. Restart Sea Power after updating
-the DLL; it cannot replace a loaded DLL through effect reload.

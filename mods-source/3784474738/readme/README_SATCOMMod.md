@@ -1,8 +1,12 @@
-# SATCOM Missile Guidance
+# SATCOM in Sea Power
 
-## Configure an ammunition INI
+SATCOM adds a link status to supported game entries. The stored position can become outdated as a scenario progresses.
 
-Add or change these keys in the existing sections:
+## Steps
+
+1. Enable **SATCOM** and restart Sea Power.
+2. Check the in-game status panel for `Link to SATCOM` on a configured entry.
+3. For custom content, review the separate `[General]` and `[Guidance]` sections below. Restart and use a fresh instance after editing.
 
 ```ini
 [General]
@@ -12,11 +16,4 @@ Retargetable=True
 MidCourseCorrection=4
 ```
 
-- `MidCourseCorrection=4` enables SATCOM guidance.
-- `Retargetable=True` allows target changes during flight. Set it to `False` if you do not want retargeting.
-
-The missile flies towards its stored interception point without continuous launcher guidance or a tracking radar. Its normal terminal seeker takes over when active. A moving target's position is not continuously refreshed during mid-course flight.
-
-For retargetable missiles, use the normal in-game retargeting controls to select a new target or map position. The missile status panel shows `Link to SATCOM`.
-
-Restart the game and launch a new missile after editing. To remove SATCOM, restore the ammunition's previous `MidCourseCorrection` value.
+`Retargetable` is optional. Restore the original `MidCourseCorrection` value to undo the change.

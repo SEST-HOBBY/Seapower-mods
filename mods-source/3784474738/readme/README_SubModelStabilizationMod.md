@@ -1,10 +1,12 @@
-# Stabilized Ship SubModels
+# Stabilize a ship submodel
 
-Keep a radar platform, sensor mount or flight-deck element steady while the ship moves.
+Keep a platform level as the ship moves. Existing animations continue.
 
-## Configure a vessel INI
+## Steps
 
-Add the settings to the section of the SubModel you want to stabilize. That section must also be listed under `[Submodels]`.
+1. Enable **Submodel stabilization**. Open the vessel INI.
+2. Register the part under `[Submodels]`. Use a free number and update `NumberOfSubModels` if present.
+3. Replace the example object and system names with your own. Restart and check a fresh mission.
 
 ```ini
 [Submodels]
@@ -16,8 +18,6 @@ IsStabilized=SystemActive
 Stabilization=Pitch,Roll
 StabilizedSystem=SensorSystem3
 ```
-
-Replace `radar_base` and `SensorSystem3` with the actual model and system on your ship. Keep existing SubModel entries and use an unused number. If the file uses `NumberOfSubModels`, update its count too.
 
 ## Choose when and how to stabilize
 
@@ -35,7 +35,4 @@ For a flight-deck SubModel, use:
 IsStabilized=FlightOps
 Stabilization=Pitch,Roll
 ```
-
-FlightOps applies only during an actual launch or landing, not whenever aircraft are aboard. Use the exact spelling `Stabilization`.
-
-Restart the game and check the ship in a fresh mission. See [example_stabilization.ini](example_stabilization.ini) for a complete fragment.
+See [example_stabilization.ini](example_stabilization.ini).

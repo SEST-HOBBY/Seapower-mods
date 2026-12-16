@@ -1,8 +1,13 @@
-Gun firing sound with Launcher Effects
+Gun sounds
 
-Install WeaponLauncherEffects 1.0.34 and CustomAudioLoader 2.9.6 together, then fully restart Sea Power.
+A mapped WAV replaces the original shot sound. Launcher effects still provides the flash, smoke and animations.
 
-Existing sound settings stay in systems/WeaponAudioClip_Mapping.ini:
+Steps
+
+1. Enable Custom Audio Loader and Launcher effects.
+2. Edit the matching section in systems/WeaponAudioClip_Mapping.ini. Use your own WAV path.
+3. Restart Sea Power and check for a single sound per shot.
+
 [MK45]
 WeaponAudioClip=audio/weapons/Gun-MK45.wav
 WeaponAudioPosition=0,0,0
@@ -11,8 +16,4 @@ WeaponAudioDistance=1,10
 WeaponAudioVolume=1.2
 WeaponAudioAudibility=Above
 
-Launcher Effects keeps the muzzle flash, smoke, shell case and animations.
-A valid mapped sound replaces the original once per shot. Without an available override, the original firing sound remains available. Explicit empty/None/Off sound values retain intentional silence. Existing audio-mod priority and audibility settings still apply.
-
-Do not delete WeaponEffect_Mapping sections to restore sound. No new mapping keys are required.
-
+A missing override keeps the original sound. An explicit empty value, None or Off requests silence. Keep the visual effect mapping intact.

@@ -1,7 +1,9 @@
 Mk57 twin vent effects
-The normal and Quad vent fire is sampled on both mesh strips in ContainerBase
-space. The flame root also owns the ascending World-space smoke. Normal adds
-a warm cap. Quad has the lower neutral plume. Birth offsets are zero and the
-two ports share one emission budget and one shadowless point light.
-The separate, delayed firing-cell effect contains filled radial deck smoke.
-See README/VLS_Effects_README.txt for the two trigger assignments.
+
+One fire root covers both vent strips. Smoke rises independently in World space.
+
+Steps
+
+1. Choose FireEmitter_mk57.ini or FireEmitter_mk57_quad.ini.
+2. Keep the matching smoke and mesh references together. Particle counts cover both strips.
+3. Check systems/WeaponEffect_Mapping.ini and restart. See README/VLS_Effects_README.txt for the deck cloud.
