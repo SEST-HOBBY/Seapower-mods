@@ -30,6 +30,7 @@ rounds wait for a folder check on the PC (MISSILE_MODELS_DEFERRED).
 Usage (repo root):  python3 integration/collection-fixes/build_patch.py
 """
 import functools
+import json
 import re
 import sys
 import textwrap
@@ -1356,13 +1357,35 @@ def restore_vanilla_sensor_sections():
 # owner chose on 30 Nov 2026 to undo that: for every game sensor section the
 # copy wins with different keys, this pack carries what would win if the copy
 # were not there - the next mod in the load order that defines the section
-# differently, else the game's own text. The game's text comes from the
-# installed 0.9.3 Build 261130 (data/game-reference/0.9.3-261130, exported on
-# the owner's PC 2 Dec 2026), not mods-source/_vanilla (0.9.0), because R16
-# targets that build. The item's own sections (its MESA radar and the rest no
-# game file defines) are left alone, and the item stays required.
+# differently, else the game's own text. The item's own sections (its MESA
+# radar and the rest no game file defines) are left alone, and the item stays
+# required.
+#
+# The game's text is that of the newest build in data/game-builds.json (the
+# list runs oldest first), exported from the owner's PC into
+# data/game-reference/<version>/ (systems/*.ini and changelog.txt), not
+# mods-source/_vanilla (0.9.0). It follows the game: on Build 261204 the game
+# corrected Top Dome, Plinth Net, Scoop Pair, Pop Group and the RGB sonobuoys,
+# and this pack, built from the 261130 text, put the old values back over
+# those fixes (found 16 Dec 2026). A newest build with no export stops the
+# build rather than restoring an older build's text.
 STALE_SENSOR_COPY = "3499239964"
-GAME_REFERENCE = ROOT / "data" / "game-reference" / "0.9.3-261130"
+
+
+def game_reference():
+    """The newest listed game build and its exported systems folder."""
+    builds = json.loads((ROOT / "data" / "game-builds.json").read_text(encoding="utf-8"))["builds"]
+    version = builds[-1]["version"]
+    path = ROOT / "data" / "game-reference" / version
+    if not (path / "systems" / "sensors.ini").is_file() or not (path / "changelog.txt").is_file():
+        sys.exit(f"{path}: no export of the game's systems folder for {version}, the newest build in "
+                 "data/game-builds.json. Copy Sea Power_Data/StreamingAssets/original/systems/*.ini and "
+                 "Sea Power_Data/StreamingAssets/changelog.txt from that build's install into it.")
+    number, build = version.split("-", 1)
+    return path, f"{number} Build {build}"
+
+
+GAME_REFERENCE, GAME_LABEL = game_reference()
 
 
 def restore_stale_sensor_copy():
@@ -1391,7 +1414,7 @@ def restore_stale_sensor_copy():
             why = f"the next definition in the load order, from {src}"
         else:
             src, (header, body) = "game", game[name]
-            why = "the game's own definition (0.9.3 Build 261130)"
+            why = f"the game's own definition ({GAME_LABEL})"
         blocks.append(f"# [{name}]: {why}, restored over the pre-0.9.0 copy in {STALE_SENSOR_COPY}.\n"
                       f"{header}\n{own_lines(body)}\n")
         restored.append(name)
