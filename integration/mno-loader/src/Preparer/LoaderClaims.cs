@@ -39,6 +39,7 @@ public static partial class BetaAssemblyPolicy
         Add(StrikeHash, "adapter Coordinated Strike (AdaptCapturedImage)");
         foreach (var hold in StartupHolds.Where(h => IsMnoHold(h.Key))) Add(hold.Key, "hold: " + hold.Value);
         foreach (var pin in WorkshopBepInPlugins) Add(pin.Key, "BepInEx pin " + pin.Value.Name + " " + pin.Value.Version);
+        foreach (var pin in KeelReviewedBepInPlugins) Add(pin.Key, "BepInEx pin (Keel review) " + pin.Value.Name + " " + pin.Value.Version);
         foreach (var entry in NestedLoaderCompanions) {
             Add(entry.Key, "nested loader entry");
             foreach (var companion in entry.Value.Where(c => IsAdaptedHash(c.Hash))) Add(companion.Hash, "adapted companion " + companion.Name);

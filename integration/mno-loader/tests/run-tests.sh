@@ -72,6 +72,7 @@ csc "${switches[@]}" -target:library "-out:$forkmods/SEST.IdentifyDataPaths.dll"
 # The MNO tests reference only the base class library and Cecil.
 csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" "$here/PreparerTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
+csc "${switches[@]}" -target:exe "-out:$work/KeelReviewTests.exe" "${refargs[@]}" "$here/KeelReviewTests.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
 # Workshop Anchor Chain 1.3.0 and are never installed anywhere.
@@ -108,6 +109,13 @@ t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain
 MONO_PATH="$deps" t keel-mods mono "$work/KeelModTests.exe" "$work/keel-mods" "$build" "$fork/AnchorChain.dll" "$refs" "$forkmods" \
     "$root/integration/beta-feature-parity/candidates/R16-20261125" "$work/keel-scratch" \
     "$work/scratch/BepInEx/cache/Keel-prepared/io.github.sest-hobby.mno-loader" ${ac110:+"$ac110"}
+# MNO's Keel-only review needs the authors' own images, which only a PC
+# capture holds (references/workshop/keel-review/<Workshop id>/<file>).
+if [ -d "$refs/workshop/keel-review" ]; then
+    MONO_PATH="$deps" t keel-review mono "$work/KeelReviewTests.exe" "$build" "$refs" "$work/review-scratch"
+else
+    echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"
+fi
 t assembly-preload-policy mono "$fork/AssemblyPolicyTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"
 t beta-api-regressions mono "$fork/BetaApiTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"
 (cd "$root" && t loader-source-contracts python3 integration/beta-anchorchain/test_source_contract.py)

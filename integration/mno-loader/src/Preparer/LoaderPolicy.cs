@@ -122,7 +122,7 @@ public static partial class BetaAssemblyPolicy
             // Keel starts BepInEx plugins itself, with its checks and crash
             // guard. R16's own runner allowed only reviewed pins; under Keel
             // an unreviewed one starts and the report says MNO has not seen it.
-            var pin = WorkshopBepInFor(hash);
+            var pin = MnoBepInFor(hash);
             string refusal = pin == null ? null : WorkshopBepInRefusal(module, source, pin);
             if (refusal != null) return MnoDecision.Make(MnoDecision.KeepOut, refusal + ". Data retained");
             if (pin == null) notes.Add("a BepInEx plugin MNO has not reviewed (SHA-256 " + Short(hash) + "); it runs under Keel's checks");
