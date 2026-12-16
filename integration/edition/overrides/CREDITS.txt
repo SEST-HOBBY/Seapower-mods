@@ -58,10 +58,11 @@ Australian Operational Service Medal - Indo-Pacific ribbon
 Commons, copied unchanged.
 
 The commander emblems in ui/campaign/navy_emblems/ named
-sest_*.png are naval ensigns and national flags from the SEST
-gallery flag set (Wikimedia Commons, public domain), credited in
-Gallery/VISUAL_CREDITS.txt; each campaign's SOURCES.txt says
-which flag each one shows:
+sest_*.png are navy badges, emblems, arms, jacks and naval
+ensigns from Wikimedia Commons (public domain, CC0 1.0 or
+CC BY-SA 4.0), scaled; nothing redrawn or recoloured. Each
+campaign's SOURCES.txt names each one's Commons file, creator
+and licence:
       sest_armada_emblem.png
       sest_dm_emblem.png
       sest_km_emblem.png
@@ -72,7 +73,6 @@ which flag each one shows:
       sest_pn_emblem.png
       sest_rcn_emblem.png
       sest_rdn_emblem.png
-      sest_rn_emblem.png
       sest_rnon_emblem.png
       sest_rnzn_emblem.png
       sest_rokn_emblem.png

@@ -25,7 +25,27 @@ STOCK_MEDIA = ROOT / "data/install-snapshot/streaming-media.txt"
 UI = ROOT / "mods-source/_vanilla/original/language_en/ui.ini"
 NATION_KEYS = ROOT / "mods-source/_vanilla/original/language_en/nations.ini"
 STOCK_EMBLEMS = {"ui/campaign/navy_emblems/ran_emblem.png", "ui/campaign/navy_emblems/usn_emblem.png",
-                 "ui/campaign/navy_emblems/jmsdf_emblem.png"}
+                 "ui/campaign/navy_emblems/jmsdf_emblem.png", "ui/campaign/navy_emblems/rn_emblem.png"}
+STOCK_COMMANDERS = ROOT / "mods-source/_vanilla/original/campaigns"
+MASTER_SOURCES = ROOT / "integration/campaign/assets/navy_emblems/SOURCES.txt"
+VISUAL_CREDITS = ROOT / "integration/gallery/source/VISUAL_CREDITS.txt"
+FREE_LICENCES = ("Public domain", "CC0 1.0", "CC BY-SA 4.0")
+
+
+def master_title(bp, name):
+    """The Commons title in the record of the master build_pack.SEST_EMBLEMS
+    scales `name` from: the masters' SOURCES.txt, or the gallery's
+    VISUAL_CREDITS.txt for its flag set."""
+    master = bp.SEST_EMBLEMS[name]
+    if master.startswith(bp.GALLERY_FLAGS):
+        stem = master[len(bp.GALLERY_FLAGS):].rsplit(".", 1)[0]
+        pattern = r"^visuals/flags/source/" + re.escape(stem) + r"\.(?:svg|png)\n(File:[^\n]+)\n"
+        text = VISUAL_CREDITS.read_text(encoding="utf-8")
+    else:
+        pattern = r"^" + re.escape(master.rsplit("/", 1)[1]) + r"\n(File:[^\n]+)\n"
+        text = MASTER_SOURCES.read_text(encoding="utf-8")
+    found = re.search(pattern, text, re.M)
+    return found and found[1]
 # Every award id the ribbon expansion (4d342e31) shipped, by campaign. An id
 # a save may hold must keep its definition.
 SHIPPED = {
@@ -415,7 +435,6 @@ class CampaignServiceAwards(unittest.TestCase):
     def test_sest_emblems_are_registered_and_credited(self):
         sys.path.insert(0, str(ROOT / "integration/campaign"))
         import build_pack as bp
-        credits = (ROOT / "integration/gallery/source/VISUAL_CREDITS.txt").read_text(encoding="utf-8")
         rows = [(nation, row["emblem"].rsplit("/", 1)[1], row)
                 for nation, row in awards.NATION_SETTINGS.items()]
         # The campaigns' own emblems (Sulu Line's Philippine Navy, Red Line's
@@ -427,13 +446,14 @@ class CampaignServiceAwards(unittest.TestCase):
                 continue
             with self.subTest(nation=nation):
                 self.assertIn(name, bp.SEST_EMBLEMS)
-                flag = bp.SEST_EMBLEMS[name]
-                self.assertTrue((ROOT / "integration/gallery/source/visuals/flags/png" / flag).is_file())
-                entry = re.search(r"^visuals/flags/source/" + re.escape(flag.rsplit(".", 1)[0])
-                                  + r"\.(?:svg|png)\n(File:[^\n]+)\n(?:.*\n){2}Licence: Public domain",
-                                  credits, re.M)
-                self.assertTrue(entry, flag)
-                self.assertEqual(entry[1], row["commons"])
+                self.assertTrue((ROOT / bp.SEST_EMBLEMS[name]).is_file(), bp.SEST_EMBLEMS[name])
+                # The master's own record names the Commons file the row
+                # credits, with a free licence and its Commons page.
+                self.assertEqual(master_title(bp, name), row["commons"], name)
+                record = awards.commons_record(row["commons"])
+                self.assertTrue(record["Licence"].startswith(FREE_LICENCES), record)
+                self.assertEqual(record["Source"].split()[0], "https://commons.wikimedia.org/wiki/"
+                                 + row["commons"].replace(" ", "_"))
         for slug in ("sest-southern-watch", "sest-southern-reach", "sest-sulu-line"):
             text = awards.sources_text(slug)
             for nation in awards.NATIONS[slug]:
@@ -441,10 +461,26 @@ class CampaignServiceAwards(unittest.TestCase):
                 if row.get("commons"):
                     self.assertIn(row["emblem"].rsplit("/", 1)[1], text)
                     self.assertIn("Source: " + row["commons"], text)
-        # Where the file is a national flag and the navy's ensign is not, the
-        # SOURCES text says so.
-        for nation in ("Germany", "Norway", "Denmark", "Thailand"):
-            self.assertIn("gallery set has no file for it", awards.NATION_SETTINGS[nation]["about"])
+                    self.assertIn("Licence: " + awards.commons_record(row["commons"])["Licence"].split()[0],
+                                  text)
+        # Every master is used, recorded once and drawn with transparency.
+        masters = {path.rsplit("/", 1)[1] for path in bp.SEST_EMBLEMS.values()
+                   if path.startswith(bp.EMBLEM_MASTERS)}
+        folder = ROOT / bp.EMBLEM_MASTERS
+        self.assertEqual({f.name for f in folder.glob("*.png")}, masters)
+        records = re.findall(r"^(\w+\.png)\nFile:", MASTER_SOURCES.read_text(encoding="utf-8"), re.M)
+        self.assertEqual(sorted(records), sorted(masters))
+        from PIL import Image
+        for name in masters:
+            with Image.open(folder / name) as im:
+                self.assertEqual(im.mode, "RGBA", name)
+                self.assertGreaterEqual(max(im.size), 256, name)
+        # The stock emblems a row names are ones the game's own campaigns use.
+        stock = {m for f in STOCK_COMMANDERS.glob("*/commander_settings.ini")
+                 for m in re.findall(r"^NavyEmblem\w+=(\S+)$", f.read_text(encoding="utf-8-sig"), re.M)}
+        self.assertLessEqual(STOCK_EMBLEMS, stock)
+        with self.assertRaisesRegex(ValueError, "no emblem record"):
+            awards.commons_record("File:Nowhere.svg")
 
     def test_sest_name_pools_add_to_the_stock_pools_and_replace_none(self):
         stock = set(re.findall(r"^\[(Names_\w+)\]", UI.read_text(encoding="utf-8-sig"), re.M))
@@ -582,9 +618,9 @@ class BuiltCampaigns(unittest.TestCase):
                 if f != PACK / awards.NAME_POOL_FILE:
                     self.assertNotRegex(f.read_text(encoding="utf-8", errors="replace"), r"(?m)^\[Names_",
                                         f)
-        staged = {"ui/campaign/navy_emblems/sest_rn_emblem.png": b"", awards.NAME_POOL_FILE: b""}
+        staged = {"ui/campaign/navy_emblems/sest_rcn_emblem.png": b"", awards.NAME_POOL_FILE: b""}
         credits = consolidate.credits_text(staged)
-        self.assertIn("sest_rn_emblem.png", credits)
+        self.assertIn("sest_rcn_emblem.png", credits)
         self.assertIn(awards.NAME_POOL_FILE, credits)
 
     def test_each_citation_names_its_mission_and_date(self):
@@ -678,7 +714,6 @@ class BuiltCampaigns(unittest.TestCase):
         # and Red Line's sest_plan_emblem.png (china_naval.png) were missing.
         sys.path.insert(0, str(ROOT / "integration/campaign"))
         import build_pack as bp
-        credits = (ROOT / "integration/gallery/source/VISUAL_CREDITS.txt").read_text(encoding="utf-8")
         for slug in awards.CAMPAIGNS:
             commander = self.campaigns[slug]["commander"]
             sources = (self.campaigns[slug]["folder"] / "art/ribbons/SOURCES.txt").read_text(encoding="utf-8")
@@ -689,9 +724,7 @@ class BuiltCampaigns(unittest.TestCase):
             with self.subTest(campaign=slug):
                 self.assertEqual(sources, awards.sources_text(slug, commander))
                 for nation, name in named:
-                    flag = bp.SEST_EMBLEMS[name].rsplit(".", 1)[0]
-                    commons = re.search(r"^visuals/flags/source/" + re.escape(flag) + r"\.(?:svg|png)\n(File:[^\n]+)\n",
-                                        credits, re.M)[1]
+                    commons = master_title(bp, name)
                     entry = re.search(r"^  " + re.escape(name) + r" - ([^:]+):(?:.*\n)*?    Source: (File:[^\n]+)$",
                                       sources, re.M)
                     self.assertTrue(entry, name)

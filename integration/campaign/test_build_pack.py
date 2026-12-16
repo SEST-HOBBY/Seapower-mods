@@ -2880,7 +2880,7 @@ class MakranLineTaskGroup(unittest.TestCase):
         self.assertIn(last, lists["LastNames"].split(","))
         self.assertEqual(settings["CommanderNamePoolPakistan"], "Names_Pakistan")
         emblem = settings["NavyEmblemPakistan"].rsplit("/", 1)[1]
-        self.assertEqual(bp.SEST_EMBLEMS[emblem], "pakistan.png")
+        self.assertEqual(bp.SEST_EMBLEMS[emblem], bp.EMBLEM_MASTERS + "pakn_jack.png")
         self.assertEqual(bp.SERVICE["Pakistan"], "Pakistan Navy")
         # The prose never uses the default name.
         for m in self.m.values():

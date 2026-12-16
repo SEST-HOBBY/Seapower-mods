@@ -232,9 +232,13 @@ layout their statutes and circulars give, with proportions measured from
 Commons drawings, as no official widths were found; the Cross of Honour
 carries its gold miniature cross. The Spanish Campaign Medal and the
 Bundeswehr Deployment Medal are drawn without the device naming the
-operation, which is fictional. The Royal Navy emblem is the White Ensign from the SEST
-gallery flag set (public domain). Each campaign's art/ribbons/SOURCES.txt
-lists its pictures and sources. No AI imagery is used.
+operation, which is fictional. The commander emblems are each navy's own mark
+from Wikimedia Commons: the Royal Navy uses the game's own badge; Canada,
+Denmark, Italy, the Netherlands, Norway, Spain, the Philippines and Thailand
+their navy's badge, emblem, seal or arms; France, Germany, New Zealand and
+China their naval ensign; South Korea and Pakistan their navy's flag or jack.
+Each campaign's art/ribbons/SOURCES.txt lists its pictures, sources and
+licences. No AI imagery is used.
 
 PC CHECKS
 On the Sea Power 0.9.3 public beta with SEST's features installed, load an existing world
@@ -245,7 +249,7 @@ Start a new Southern Watch campaign: the Service Record offers the fourteen
 nations. Compare one Anzac and one Burke price as an Australian and as a US
 commander. Check that the British commander's ranks from Lieutenant up
 show the game's Royal Navy insignia (new in Sea Power 0.9.0; Midshipman and
-Sub-Lieutenant have none) and the White Ensign emblem. Pick New Zealand,
+Sub-Lieutenant have none) and the game's Royal Navy badge. Pick New Zealand,
 South Korea and Thailand (Sulu Line): each
 shows a name from its SEST pool, not a blank, with the given name first as
 in the defaults (Seongjin Han), and its emblem. As a New Zealand commander

@@ -9,10 +9,15 @@ proportions closely enough to be recognised; they are representations.
   sest_silent_passage.png - Silent Passage Ribbon: fictional SEST design
   sest_personnel_recovery.png - Personnel Recovery Ribbon: fictional SEST design
 
-Commander emblem in ui/campaign/navy_emblems/, scaled by build_pack.py from the SEST
-gallery flag set (Wikimedia Commons, public domain; credited in Gallery/VISUAL_CREDITS.txt):
+Commander emblem in ui/campaign/navy_emblems/, each scaled to 256 px by build_pack.py
+from the Wikimedia Commons file named, under that file's own licence. No AI imagery;
+nothing redrawn or recoloured. Insignia are shown as the navy's mark in the commander
+picker only, with no suggestion of endorsement.
   sest_plan_emblem.png - People's Liberation Army Navy: the Chinese naval ensign.
     Source: File:Naval Ensign of China.svg
+    Creator: Created by PhiLiP / using CorelDRAW X3
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Naval_Ensign_of_China.svg#Licensing
 
 Every real-award citation says it is a game award for a fictional operation,
 not a real honour.
