@@ -3141,6 +3141,24 @@ class CatalogRequires(unittest.TestCase):
         self.assertEqual({row[5]: askers for row, askers in promoted.items()},
                          {"3413868677": ["Pakistani Pack"]})
 
+    def test_a_description_promoted_mod_is_followed_and_a_price_list_is_not_a_need(self):
+        # MALD-N's description names the Anchorchain Expansion Pack, whose
+        # catalog entry needs Anchor Chain: the pack must still say so. The
+        # same description's "Combat Cost Tracker prices included" is not a
+        # need (17 Dec 2026).
+        if not (bp.MODS / "3855256787" / "_info.ini").is_file():
+            self.skipTest("MALD-N not exported")
+        need = [("adm-160n-mald-n", "ADM-160-N MALD-N", "unit", "x", "m", "3855256787")]
+        rest = [("euromod-anchorchain-expansion", "Euromod - Anchorchain Expansion Pack",
+                 "library", "", "-", "3784474738"),
+                ("anchor-chain", "Anchor Chain", "library", "", "-", "3380210757"),
+                ("combat-cost-tracker", "Combat Cost Tracker", "library", "", "-", "3807187341")]
+        promoted, _elsewhere = bp.prerequisites(need, rest)
+        askers = {row[5]: sorted(set(a)) for row, a in promoted.items()}
+        self.assertIn("ADM-160-N MALD-N", askers["3784474738"])
+        self.assertIn("Euromod - Anchorchain Expansion Pack", askers["3380210757"])
+        self.assertNotIn("3807187341", askers)
+
 
 class IniHeaderComments(unittest.TestCase):
     """A section header with a comment after it is still a header, and a

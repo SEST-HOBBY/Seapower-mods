@@ -820,7 +820,7 @@ def main():
                     note(bp.owner(f"aircraft/{uid}_squadrons.ini"), "squadron", uid)
 
             fit = keys.get("LoadoutVariant")
-            offered = bp.loadouts(path)
+            offered = bp.offered_loadouts(path)
             if fit and offered and fit not in offered:
                 problems.append(
                     f"{rel}: [{tag}] {uid} LoadoutVariant={fit} is not offered by "

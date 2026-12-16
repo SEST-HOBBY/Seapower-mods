@@ -172,7 +172,7 @@ MNO has two layers:
 | Item | Number |
 |---|---|
 | Bases | 196 |
-| Force groups | 338 |
+| Force groups | 343 |
 | Patrol routes | 59 |
 | Recruitment (shipyard) entries | 1,679 |
 | Command stages | 8 |
@@ -180,7 +180,7 @@ MNO has two layers:
 | Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
 | Theatres | 6: European Waters; Middle East and Indian Ocean; African and Cape Routes; Americas and Southern Ocean; Allied Southern Flank; Pacific and East Asia |
 
-**The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. Red gains slightly more than Blue, narrowing Blue's head start.
+**The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. In England, the 48th Fighter Wing's two F-15E squadrons fly from Lakenheath and tankers from Mildenhall; Russia answers with MiG-31BMs at Monchegorsk, Tu-22M bombers at Shaykovka and a third Admiral Gorshkov-class frigate at Severomorsk. Red gains slightly more than Blue, narrowing Blue's head start. US Navy Super Hornets can fly a MALD-N decoy fit (ADM-160-N MALD-N, a required mod since 1.0): two decoys that, once launched, show enemy radar and ESM the aircraft you choose.
 
 **The two sides.**
 
@@ -262,13 +262,14 @@ A second **[Dynamic]** entry, *GCO: Northern Flank 2028*, is GCO cut down to the
 | Item | Number |
 |---|---|
 | Bases | 34 |
-| Force groups | 47 (GCO's 46 inside the area, plus a US carrier strike group) |
+| Force groups | 52 (GCO's 51 inside the area, plus a US carrier strike group) |
 | Patrol routes | 5 |
 | Sea regions | 5: Greenland Sea and GIUK Gap; North Atlantic Approaches; Norwegian, Barents and White Seas; North Sea and Norwegian Coast; Baltic Sea and Gulf of Bothnia |
 | Fleets | 5: Royal Navy, Royal Norwegian Navy and German Navy (Blue); Russia's Northern and Baltic Fleets (Red) |
 | Career starts | 7: GCO's four northern starts, plus a Norwegian group in Vestfjorden, a German group in the Fehmarn Belt and a Russian group in Gdansk Bay |
 
 - **The carrier.** The USS *Gerald R. Ford* (CVN-78), two Arleigh Burke destroyers and a Lewis and Clark supply ship start in the Norwegian Sea, supplied from Portsmouth.
+- **Air.** From GCO: the 48th Fighter Wing's two F-15E squadrons at Lakenheath and KC-46A tankers at Mildenhall; Russia answers with MiG-31BMs at Monchegorsk, Tu-22M bombers at Shaykovka and a third Admiral Gorshkov-class frigate at Severomorsk.
 - **Supply and shipyards.** Three bases whose depot lies outside the area are supplied from the nearest depot of their side inside it (Engels-2 from Baltiysk; Lakenheath and Mildenhall from Portsmouth). Each nation builds at its own yards inside the area; a nation with none builds at Portsmouth (Blue) or Severomorsk (Red).
 - **Traffic.** Seven shipping lanes (the Dover Strait, the Danish straits, the Baltic, the Gulf of Finland, the Norwegian coast, the North Channel and the GIUK gap) and six airline routes with matching airline colours.
 - **Officers.** Norwegian and German officers get Dynamic Campaign Mod's Royal Norwegian Navy and Bundesmarine; a Russian officer gets the Soviet Navy's (see 4.1).
@@ -283,7 +284,7 @@ A third **[Dynamic]** entry, *GCO: Northern Sea Route 2028*, is GCO along the Ru
 | Item | Number |
 |---|---|
 | Bases | 21 (GCO's 7 on the Kola and at Evenes, plus 14 Arctic bases) |
-| Force groups | 33 (GCO's 16 inside the area, plus 17 for the Arctic bases and the groups at sea) |
+| Force groups | 34 (GCO's 17 inside the area, plus 17 for the Arctic bases and the groups at sea) |
 | Patrol routes | 7 |
 | Sea regions | 5: Barents, Pechora and White Seas; Kara Sea; Laptev Sea; East Siberian Sea; Chukchi Sea and Bering Strait |
 | Fleets | 4: Royal Norwegian Navy and US 3rd Fleet (Blue); Russia's Northern and Pacific Fleets (Red) |
@@ -292,7 +293,7 @@ A third **[Dynamic]** entry, *GCO: Northern Sea Route 2028*, is GCO along the Ru
 - **The race against the freeze.** The campaign starts on 1 October 2028 with the whole route clear of ice. MNO's sea ice (see 5.4) closes the Vilkitsky Strait and the Laptev Sea around 20 October, the East Siberian Sea and Pevek by 1 November and the Kara Sea in November. The Kara Gate, the Barents Sea and the Bering Strait stay open into December. No ship in the game has an ice class yet, so a surface group in heavy pack (60 % and more) barely moves; submarines pass under the ice.
 - **Bases.** For Russia: Severodvinsk (Sevmash), Rogachevo on Novaya Zemlya, Nagurskoye on Franz Josef Land, Sabetta (Yamal LNG), Dikson, Tiksi, Temp on Kotelny Island, Pevek, Anadyr and Provideniya Bay. For the coalition: Ramsund Naval Station in northern Norway, the Port of Nome, Nome Airport and Eielson Air Force Base. Runway headings are the charts'.
 - **Supply runs along the route.** Severodvinsk, Sabetta, Dikson, Tiksi and Temp draw their supply by convoy from Severomorsk; Pevek and Anadyr from Provideniya Bay, the Pacific Fleet's forward depot; Rogachevo and Nagurskoye by airlift from Olenya. What the convoys have not delivered before the freeze has to come by air. Ramsund supplies Evenes; Nome and Eielson are the coalition's depots in Alaska.
-- **Forces.** MiG-31BMs at Rogachevo, Nagurskoye, Temp and Anadyr, Tu-95MS bombers at Anadyr, Il-38N patrol aircraft at Tiksi, new submarines on trials at Severodvinsk, a Northern Fleet group in the Kara Sea and a Pacific Fleet detachment at Provideniya. For the coalition: Standing NATO Maritime Group 1 off the North Cape, an Astute-class submarine in the Barents Sea, a destroyer group with an oiler south of the Bering Strait, a Seawolf-class submarine in the Chukchi Sea, P-8As at Nome, and F-22s and tankers at Eielson.
+- **Forces.** MiG-31BMs at Monchegorsk (from GCO), Rogachevo, Nagurskoye, Temp and Anadyr, Tu-95MS bombers at Anadyr, Il-38N patrol aircraft at Tiksi, new submarines on trials at Severodvinsk, a Northern Fleet group in the Kara Sea and a Pacific Fleet detachment at Provideniya. For the coalition: Standing NATO Maritime Group 1 off the North Cape, an Astute-class submarine in the Barents Sea, a destroyer group with an oiler south of the Bering Strait, a Seawolf-class submarine in the Chukchi Sea, P-8As at Nome, and F-22s and tankers at Eielson.
 - **Career starts.** Norway: watch the Varanger approaches. UK (submarine): watch the Kara Gate. US: hold the Bering Strait; (submarine) watch the Long Strait. Russia: hold the Kara Gate, hold the Vilkitsky Strait before it freezes, close the Bering Strait; (submarine) find the NATO group off the North Cape.
 - **Traffic.** Twelve shipping lanes along the route, from the Norwegian coast and the White Sea to Nome, and one airline route (Murmansk to Arkhangelsk).
 - **SEST's GCO extras work here too,** as in Northern Flank.

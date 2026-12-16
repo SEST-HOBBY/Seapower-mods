@@ -578,7 +578,8 @@
         "wp_rkr_admiral_nakhimov_refit",
         "rfn_ffg_22350_1-4 x2",
         "wp_bpk_udaloy_98 x2",
-        "rfn_aor_pashin"
+        "rfn_aor_pashin",
+        "rfn_ffg_22350_1-4"
       ]
     },
     {
@@ -647,6 +648,15 @@
         "wp_ssgn_oscar2 x2 named K-119 Voronezh; K-266 Orel",
         "wp_ssn_akula x2",
         "wp_ssn_sierra2"
+      ]
+    },
+    {
+      "name": "Monchegorsk MiG-31BM",
+      "side": "red",
+      "base": "ops_rus_monchegorsk",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x12"
       ]
     },
     {

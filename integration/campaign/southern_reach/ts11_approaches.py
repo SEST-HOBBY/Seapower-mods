@@ -35,7 +35,8 @@ MISSION = dict(
         "WEDGETAIL 05, and every aircraft it can task: the Seahawk, the "
         "Poseidon, East Sale's F-35As two hundred miles away, "
         "Williamtown's four hundred, and the Super Hornets and Growlers "
-        "tasked to strike. TEXACO 71, a USAF KC-46A on the Enhanced Air "
+        "tasked to strike; one Super Hornet carries two MALD-N decoys, which "
+        "the destroyer's radars will take for fighters. TEXACO 71, a USAF KC-46A on the Enhanced Air "
         "Cooperation rotation, holds a tanker track off the New South "
         "Wales south coast, outside the reach of the Type 052D's surface-to-air missiles. "
         "RIVET 21, a USAF RC-135V/W Rivet Joint on the same rotation, holds a track off "
@@ -57,7 +58,7 @@ MISSION = dict(
         "clock says."),
     forces=(
         "Your whole task group with its Seahawk, Poseidon, fighters and strike aircraft if "
-        "assigned; Wedgetail 05; Texaco 71, a USAF KC-46A tanker, off the New South Wales "
+        "assigned, one Super Hornet with two MALD-N decoys; Wedgetail 05; Texaco 71, a USAF KC-46A tanker, off the New South Wales "
         "south coast; Rivet 21, a USAF RC-135 Rivet Joint, off Sydney. Three transports. Neutral: a bulker, a trawler, an airliner. "
         "Opposing: Liaoning, a Type 052D with a Z-20 embarked, a Type 054A, three J-15 with "
         "anti-ship missiles, a "
@@ -138,6 +139,11 @@ MISSION = dict(
           slot="CAP"),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "attack",
           squadron="Squadron8", slot="Attack"),
+        # Two ADM-160-N MALD-N decoys (a required mod since 1.0) on the stations
+        # the MH_SEAD2 fit hangs the ADM-160B: once launched, each shows the
+        # Type 052D's radars and ESM a fighter that is not there.
+        U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "attack",
+          squadron="Squadron8", slot="Attack", loadout="MNO_FA18F3_MALDN"),
         # Conventional fit: 2029 flies no AIM-260.
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_ea-18g", "attack",
           squadron="Squadron6", slot="Attack", loadout="SEST_SEAD120D"),

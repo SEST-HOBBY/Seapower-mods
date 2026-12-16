@@ -129,6 +129,13 @@ P8_TWZ = ("The War Zone: the P-8A's internal bay (Mk 54) and wing stations (Harp
           "HAAWC)",
           "https://www.twz.com/32071/navy-to-greatly-expand-p-8-poseidons-mission-with-new-missiles-mines-bombs-and-decoys")
 
+MALDN_NAVY = ("Raytheon, 23 Dec 2019: US Navy awards the MALD-N contract (the Navy's "
+              "networked Miniature Air-Launched Decoy for the F/A-18E/F)",
+              "https://raytheon.mediaroom.com/2019-12-23-US-Navy-awards-Raytheon-112-million-Miniature-Air-Launched-Decoy-contract")
+MALDN_GS = ("GlobalSecurity, MALD-N: Navy LRIP from 2020, initial operational capability "
+            "on the F/A-18 planned for 2022",
+            "https://www.globalsecurity.org/military/systems/aircraft/systems/mald-n.htm")
+
 MODERN_AAM = {"dts_aim-120c_w": "dts_aim-120d-3_w", "dts_aim-120c": "dts_aim-120d-3",
               "dts_aim-9m": "dts_aim-9x", "usn_aim-9l": "dts_aim-9x",
               "usn_aim-7m": "dts_aim-120d-3"}
@@ -183,4 +190,29 @@ LOADOUTS = [
              "(where the AntiShip fit hangs them) and five Mk 54 in the bay, with "
              "sonobuoys. The ASW fit hides the wing pylons; this one needs them.",
          sources=[P8_NAVY, P8_TWZ]),
+    # ---- US Navy Super Hornets (U.S. Navy 2027 airframe, SEST forks) - ADM-160N
+    # ---- MALD-N (3855256787, a required item since 17 Dec 2026). The mod's own
+    # ---- two fits name US Naval Aviation's stations, which this airframe does not
+    # ---- have, so they stay hidden; these put the MALD-N where this airframe's
+    # ---- MH_SEAD2 already hangs the ADM-160B. Its plugin turns each into a decoy.
+    dict(aircraft="usn_fa-18e", key="MNO_FA18E_MALDN", name="Decoy MALD-N×2 / 120D-3",
+         base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
+         why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, with two AIM-120D-3 and two tanks.",
+         sources=[MALDN_NAVY, MALDN_GS]),
+    dict(aircraft="usn_fa-18e_blk3", key="MNO_FA18E3_MALDN", name="Decoy MALD-N×2 / 120D-3",
+         base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
+         why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, with two AIM-120D-3 and two tanks.",
+         sources=[MALDN_NAVY, MALDN_GS]),
+    dict(aircraft="usn_fa-18f", key="MNO_FA18F_MALDN", name="Decoy MALD-N×2 / 120D-3",
+         base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
+         why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, with two AIM-120D-3 and two tanks.",
+         sources=[MALDN_NAVY, MALDN_GS]),
+    dict(aircraft="usn_fa-18f_blk3", key="MNO_FA18F3_MALDN", name="Decoy MALD-N×2 / 120D-3",
+         base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
+         why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, with two AIM-120D-3 and two tanks.",
+         sources=[MALDN_NAVY, MALDN_GS]),
+    dict(aircraft="usn_fa-18f_blk3c", key="MNO_FA18F3C_MALDN", name="SEAD MALD-N×2 / AGM-88G×4",
+         base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
+         why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, ahead of four AGM-88G AARGM-ER, with AIM-9X, AIM-120D-3 and a tank.",
+         sources=[MALDN_NAVY, MALDN_GS]),
 ]

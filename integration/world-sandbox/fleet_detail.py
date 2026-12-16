@@ -34,9 +34,13 @@ Balance: Blue starts stronger (more nations; 84,089 credits of forces to
 Red's 53,945 before this layer). Red gains more here than Blue does, so the
 gap narrows; tools/tests/test_fleet_detail.py holds that.
 
-Kept out of the Northern Flank box (50-81N, 35W-60E): that regional
-campaign is cut from GCO with an order of battle of its own, so this layer
-neither bases nor positions anything inside it.
+The Northern Flank box (50-81N, 35W-60E): that regional campaign is cut
+from GCO's generated campaign every time GCO is built, so whatever this
+layer puts inside the box is in both campaigns. Only the entries marked
+for it go there: FLANK_TARGETS among ADD_TO, and NEW_FORCES entries with
+flank=True (the US squadrons in England and the Russian answer, added for
+1.0 on the owner's request of 17 Dec 2026, "1.1 addons in 1.0 please").
+Every other entry is kept out, and apply() refuses one that strays in.
 
 Licences: every unit comes from a mod in the load order. Echidna and Ghost
 Shark's author is not in the permissions tracker yet (nothing of theirs is
@@ -87,7 +91,13 @@ ADD_TO = {
     "Jinhae Naval Base harbour": ["ko_ffg-811 x2"],
     "Subic Bay Naval Base harbour": [
         "pn_ffg-150 named FF-150 BRP Jose Rizal", "ko_pcc-756_pn named PS-39 BRP Conrado Yap"],
+    # Inside the Northern Flank box (FLANK_TARGETS): the Northern Fleet's third
+    # Project 22350 frigate beside Admiral Gorshkov and Admiral Kasatonov.
+    "Severomorsk (Northern Fleet) harbour": ["rfn_ffg_22350_1-4"],
 }
+
+# ADD_TO targets inside the Northern Flank box, on purpose (see the docstring).
+FLANK_TARGETS = {"Severomorsk (Northern Fleet) harbour"}
 
 # Each new force: name, base, type, units, optional at [lat, lon] and patrol
 # points. Air forces sit at air bases; surface forces at naval bases or ports.
@@ -122,8 +132,11 @@ NEW_FORCES = [
          units=["usaf_f-15ex_SEII x12"]),
     dict(name="Kadena Air Base E-3G Sentry", base="ops_usa_kadena", type="Air",
          units=["usaf_e-3g x2"]),
-    dict(name="Kadena Air Base KC-135", base="ops_usa_kadena", type="Air",
-         units=["usaf_stratotanker x4"]),
+    # The collection's KC-135 (usaf_stratotanker) is the 1957 KC-135A the USAF
+    # retired in the 1990s, so the KC-46A stands in for the KC-135R, as in
+    # Tasman Shield 11.
+    dict(name="Kadena Air Base KC-46A Pegasus", base="ops_usa_kadena", type="Air",
+         units=["usaf_kc-46a_boom x4"]),
     dict(name="Misawa Air Base F-16CM", base="ops_usa_misawa", type="Air",
          units=["usaf_f-16cm-bl52d x12"]),
     dict(name="Hickam Airfield F-22A Raptor", base="ops_usa_hickam", type="Air",
@@ -225,7 +238,7 @@ NEW_FORCES = [
          units=["plaaf_h-6n x6"]),
     dict(name="Cangxian Air Base KJ-500", base="ops_chn_cangxian", type="Air",
          units=["plaaf_kj-500 x2"]),
-    # --- Red: Russia (outside the Northern Flank box) ----------------------------------
+    # --- Red: Russia (outside the Northern Flank box) -----------------------------------
     dict(name="Pacific Fleet surface action group", base="home_rus_vladivostok", type="Surface",
          at=[41.6, 133.8],
          units=["wp_bpk_udaloy_98 named Admiral Panteleyev (548)",
@@ -239,6 +252,24 @@ NEW_FORCES = [
          units=["wp_tu-142m x2"]),
     dict(name="Yelizovo (Kamchatka) Il-38N", base="home_rus_yelizovo", type="Air",
          units=["wp_il-38N x3"]),
+    # --- Inside the Northern Flank box (flank=True): in GCO and in Northern Flank -------
+    # USAF in England: the 48th Fighter Wing's two F-15E squadrons at Lakenheath
+    # (the collection has no USAF F-35A, so its 493rd and 495th are not drawn)
+    # and the 100th Air Refueling Wing's tankers at Mildenhall (KC-46A for its
+    # KC-135Rs, as at Kadena).
+    dict(name="RAF Lakenheath F-15E (492nd FS)", base="ops_usa_lakenheath", type="Air",
+         units=["usaf_f-15e_SE x12"], flank=True),
+    dict(name="RAF Lakenheath F-15E (494th FS)", base="ops_usa_lakenheath", type="Air",
+         units=["usaf_f-15e_SE x12"], flank=True),
+    dict(name="RAF Mildenhall tankers (351st ARS)", base="ops_usa_mildenhall", type="Air",
+         units=["usaf_kc-46a_boom x4"], flank=True),
+    # Russia's answer: the Northern Fleet's MiG-31BM interceptors at Monchegorsk
+    # and the Tu-22M3 regiment at Shaykovka (Tu-22M drawn by the collection's
+    # wp_tu-22m2, as at Kamenny Ruchey).
+    dict(name="Monchegorsk MiG-31BM", base="ops_rus_monchegorsk", type="Air",
+         units=["wp_mig-31bm x12"], flank=True),
+    dict(name="Shaykovka Tu-22M Backfire", base="ops_rus_shaykovka", type="Air",
+         units=["wp_tu-22m2 x6"], flank=True),
 ]
 
 
@@ -278,8 +309,10 @@ def apply(world, resolves=None):
         if f is None:
             raise ValueError(f"fleet detail: no force named {name!r}")
         b = bases[f["base"]]
-        if _in_box(b["lat"], b["lon"]) or ("at" in f and _in_box(*f["at"])):
-            raise ValueError(f"fleet detail: {name!r} is inside the Northern Flank box")
+        inside = _in_box(b["lat"], b["lon"]) or ("at" in f and _in_box(*f["at"]))
+        if inside != (name in FLANK_TARGETS):
+            raise ValueError(f"fleet detail: {name!r} is {'inside' if inside else 'outside'} "
+                             "the Northern Flank box against its FLANK_TARGETS mark")
         check_units(f["side"], specs, name)
         f["units"] = f["units"] + list(specs)
 
@@ -290,8 +323,10 @@ def apply(world, resolves=None):
         b = bases.get(spec["base"])
         if b is None:
             raise ValueError(f"fleet detail: {name!r} names unknown base {spec['base']!r}")
-        if _in_box(b["lat"], b["lon"]) or ("at" in spec and _in_box(*spec["at"])):
-            raise ValueError(f"fleet detail: {name!r} is inside the Northern Flank box")
+        inside = _in_box(b["lat"], b["lon"]) or ("at" in spec and _in_box(*spec["at"]))
+        if inside != bool(spec.get("flank")):
+            raise ValueError(f"fleet detail: {name!r} is {'inside' if inside else 'outside'} "
+                             "the Northern Flank box against its flank mark")
         check_units(b["side"], spec["units"], name)
         f = {"name": name, "side": b["side"], "base": b["id"], "type": spec["type"]}
         if "at" in spec:

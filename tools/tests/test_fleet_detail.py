@@ -3,7 +3,7 @@
 The layer adds the new mod units to the world's existing fleets. These tests
 read the shipped campaign (integration/dist) and hold it to the layer's
 promises: every addition is there, nothing it touches was taken away, it
-stays out of the Northern Flank box, Red gains at least as much as Blue,
+goes inside the Northern Flank box only where marked, Red gains at least as much as Blue,
 and MQ-28 Ghost Bat (a required mod since 16 Dec 2026) is in the load order
 that its squadrons need.
 """
@@ -81,12 +81,56 @@ class FleetDetail(unittest.TestCase):
             with self.subTest(hull=n):
                 self.assertEqual(everywhere.count(n), 1, "named twice in the world")
 
-    def test_outside_northern_flank(self):
+    def test_only_marked_entries_are_inside_northern_flank(self):
+        # Northern Flank is cut from GCO's campaign inside the box, so what this
+        # layer puts there is in both campaigns: only on purpose (flank=True,
+        # FLANK_TARGETS), and there is something on purpose for each side.
+        inside = {"blue": 0, "red": 0}
         for spec in fleet_detail.NEW_FORCES:
             b = self.bases[spec["base"]]
-            self.assertFalse(fleet_detail._in_box(b["lat"], b["lon"]), spec["name"])
+            where = [fleet_detail._in_box(b["lat"], b["lon"])]
             if "at" in spec:
-                self.assertFalse(fleet_detail._in_box(*spec["at"]), spec["name"])
+                where.append(fleet_detail._in_box(*spec["at"]))
+            with self.subTest(force=spec["name"]):
+                self.assertEqual(any(where), bool(spec.get("flank")))
+            if spec.get("flank"):
+                inside[b["side"]] += 1
+        for name in fleet_detail.ADD_TO:
+            f = self.forces[name]
+            b = self.bases[f["base"]]
+            with self.subTest(force=name):
+                self.assertEqual(fleet_detail._in_box(b["lat"], b["lon"]),
+                                 name in fleet_detail.FLANK_TARGETS)
+        self.assertTrue(inside["blue"] and inside["red"], inside)
+
+    def test_inside_northern_flank_red_answers_blue(self):
+        # The box's own balance: what the layer adds there gives Red at least
+        # what it gives Blue (Northern Flank adds its own US carrier group).
+        flank = {s["name"] for s in fleet_detail.NEW_FORCES if s.get("flank")}
+        gained = strength(self.world, flank)
+        for name in fleet_detail.FLANK_TARGETS:
+            for spec in fleet_detail.ADD_TO[name]:
+                m = SPEC.match(spec)
+                gained[self.forces[name]["side"]] += self.world["values"][m[1]] * int(m[2] or 1)
+        self.assertGreaterEqual(gained["red"], gained["blue"], gained)
+        self.assertGreater(gained["blue"], 0)
+
+    def test_mald_n_is_required_and_flown(self):
+        tokens = (ROOT / "data/load-order.tokens.txt").read_text(encoding="utf-8").split()
+        self.assertIn("3855256787", tokens)
+        self.assertLess(tokens.index("3606774881"), tokens.index("3855256787"),
+                        "U.S. Navy 2027's Super Hornet loadout list must outrank MALD-N's")
+        catalog = json.loads((ROOT / "data/mod-catalog.json").read_text(encoding="utf-8"))
+        self.assertIn("3855256787", {m.get("workshop_id") for m in catalog["mods"]})
+        stubs = ROOT / "integration/modern-aircraft/SEST_Modern_Aircraft/aircraft_overwrite"
+        for unit in ("usn_fa-18e", "usn_fa-18e_blk3", "usn_fa-18f", "usn_fa-18f_blk3",
+                     "usn_fa-18f_blk3c"):
+            text = (stubs / f"{unit}_SEST_review.ini").read_text(encoding="utf-8")
+            with self.subTest(unit=unit):
+                lists = re.search(r"^AvailableLoadouts=(.*)$", text, re.M)[1].split(",")
+                maldn = [k for k in lists if k.endswith("_MALDN")]
+                self.assertEqual(len(maldn), 1)
+                self.assertIn("=usn_adm-160n", text)
 
     def test_red_gains_at_least_as_much(self):
         new = {f["name"] for f in fleet_detail.NEW_FORCES}

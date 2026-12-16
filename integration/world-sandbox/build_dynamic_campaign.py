@@ -1179,7 +1179,9 @@ def nation_units(nations):
 # shipyard by service years (service_years.py). Left out: what is not a
 # fighting unit - civil and fishing hulls, merchant and intelligence roles,
 # target drones, satellites, balloons, decoys, rafts and mines - and ids with a
-# space, which a campaign cannot name.
+# space, which a campaign cannot name. The ADM-160-N MALD-N's decoy aircraft
+# (usn_adm-160n_uav) says Role=Fighter,EW so that enemy identification takes
+# it for one; it is a store its plugin turns into an aircraft, never a squadron.
 ARSENAL_DIRS = ("vessels", "submarines", "aircraft")
 ARSENAL_TYPES = {"Vessel", "Submarine", "Aircraft", "Helicopter", "VTOL"}
 # Unit files spell some nations several ways (usn_p_8a's squadrons say "uk" and
@@ -1188,7 +1190,7 @@ NATION_KEY = {n.lower(): n for n in BLUE + RED} | {"soviet": "Russia", "ru": "Ru
                                                     "ksa": "Saudi", "grecee": "Greece",
                                                     "taiwan": "RoC"}
 NOT_ARSENAL_ROLES = {"Merchant", "Spy", "SeaMine", "Deco"}
-NOT_ARSENAL_ID = re.compile(r"^civ_|satellite|balloon|septar|target|decoy|raft|sea_mine|sampan|"
+NOT_ARSENAL_ID = re.compile(r"^civ_|satellite|balloon|septar|target|decoy|adm-160|raft|sea_mine|sampan|"
                             r"_ms_|_fv_|fishing|trawler|\s")
 SIDE_ORDER = {n: i for i, n in enumerate(BLUE + RED)}
 
