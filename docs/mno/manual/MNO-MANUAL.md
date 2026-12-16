@@ -1,10 +1,10 @@
 # Modern Naval Operations: player manual
 
-**For release R16, 25 November 2026. Sea Power 0.9.3 Build 261123 public beta.**
+**For release R16. First written 25 November 2026 for Sea Power 0.9.3 Build 261123; updated 16 December 2026 for Build 261204b public beta with R.A.T.S. Keel 0.9.0.**
 
 Modern Naval Operations (MNO) is SEST's free, non-commercial integration mod pack for *Sea Power: Naval Combat in the Missile Age*. This manual tells you what MNO adds and how to use each part of it.
 
-> **Read this first: what has been tested.** R16 is the first build for Sea Power 0.9.3 Build 261123 public beta. It has been built and tested in automated checks. It has **not yet been played on the owner's PC.** In this manual, "built and tested in automated checks, awaiting PC confirmation" means exactly that. Where an earlier build was seen working on the owner's PC, the manual says so and names the build.
+> **Read this first: what has been tested.** R16 was first built for Sea Power 0.9.3 Build 261123 and has followed Steam's public beta to Build 261204b. Everything has been built and tested in automated checks. On 15 and 16 December 2026 the owner's PC ran it on Build 261204b with Keel 0.9.0: a clean start of 78 mods, a Southern Watch mission with the Coordinated Strike, Contacts and Group Manager pop-outs, a Southern Reach task force battle, and a Global Command Operations career up to the campaign globe. In this manual, "built and tested in automated checks, awaiting PC confirmation" means exactly that. Where a build was seen working on the owner's PC, the manual says so and names the build.
 
 ---
 
@@ -37,7 +37,7 @@ Modern Naval Operations (MNO) is SEST's free, non-commercial integration mod pac
 
 ### What MNO is
 
-- **One Workshop item**, called *Modern Naval Operations*. It used to be called the *SEST Integration Pack - Modernised Campaigns*. If you subscribed to that, your subscription now points to MNO. The Workshop item ID is [new MNO item ID, added when the listing is posted]. The old item 3812461539 will be retired later.
+- **One Workshop item**, called *Modern Naval Operations*. It used to be called the *SEST Integration Pack - Modernised Campaigns*. If you subscribed to that, your subscription now points to MNO. The Workshop item ID is 3849057685. The old item 3812461539 will be retired later.
 - **A world campaign.** *Global Command Operations (GCO)* is a persistent world campaign. It runs on Bungalow's Dynamic Campaign Mod.
 - **Five authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line and Makran Line.
 - **Fixes that make about 200 Workshop mods work together.** MNO sits at the top of the Mod Manager. Its files replace the parts of other mods that clash.
@@ -47,7 +47,7 @@ Modern Naval Operations (MNO) is SEST's free, non-commercial integration mod pac
 ### What MNO is not
 
 - **MNO does not contain other authors' mods.** The ships, aircraft, models, weapons and supporting tools come from their original Workshop authors. They are *Required Items*. You get them all from one Steam collection: *Modern Naval Operations | Required Mods* (collection 3812390790).
-- **MNO does not ship Dynamic Campaign Mod.** Dynamic Campaign Mod is Bungalow's work and is a Required Item. On Build 261123, SEST's loader checks its DLL by SHA-256 and loads an adapted copy from a private cache on your PC, because that build changed the map. Your Workshop copy is not changed. Nothing of Dynamic Campaign Mod is copied into MNO.
+- **MNO does not ship Dynamic Campaign Mod.** Dynamic Campaign Mod is Bungalow's work and is a Required Item. On Build 261204b, Keel loads it and MNO's compat pack, the *MNO Loader*, adapts it to the build's map and unit changes, but only when its DLL is one MNO has reviewed (checked by SHA-256); any other copy runs exactly as Bungalow published it. On Build 261123, SEST's loader loaded an adapted copy from a private cache on your PC instead. Your Workshop copy is never changed. Nothing of Dynamic Campaign Mod is copied into MNO.
 - **MNO is not affiliated with Triassic Games or MicroProse.** It contains no game files.
 - **The campaigns are fiction.** The story, each nation's conduct in it, the companies, officers, incidents and dates are made up. Real warships appear under their real names.
 
@@ -56,6 +56,8 @@ Modern Naval Operations (MNO) is SEST's free, non-commercial integration mod pac
 ## 2. Installing and updating
 
 MNO is for **Windows only** for now.
+
+> **On Build 261204b with Keel 0.9.0** (the route MNO is moving to, and the one the owner's PC runs): Keel loads every code mod. MNO's compat pack, the *MNO Loader*, sits first in the Mod Manager with *Modern Naval Operations* second, and the first time it loads Keel asks you in game to **Trust** it. SETUP's beta-feature step and the three *SEST beta features* launchers (2.4 and 2.5) belong to the Build 261123 route and are not used. [owner to confirm: the Workshop install steps for the Keel route, settled when the MNO item moves onto Keel.] The rest of this chapter describes the Build 261123 route.
 
 ### 2.1 First installation
 
@@ -129,7 +131,7 @@ Everything is backed up first under `%LOCALAPPDATA%\SEST\BetaCompatibility`. The
 - You do not need to do this by hand. SETUP writes exactly this order.
 - `REQUIRED-MODS.txt` lists each Required Item and why it is needed.
 
-**Keep every Required Item subscribed.** That includes R.A.T.S. Keel (3835527459), both Sensor View items (3822119548 and 3838468198) and Sensor View - ExtendedGuidance support (3838469336). SETUP checks `LOAD-ORDER.txt` and stops if any of them is missing. SEST's loader still starts the game's code mods itself; subscribing to Keel does not change that.
+**Keep every Required Item subscribed.** That includes R.A.T.S. Keel (3835527459), both Sensor View items (3822119548 and 3838468198) and Sensor View - ExtendedGuidance support (3838469336). SETUP checks `LOAD-ORDER.txt` and stops if any of them is missing. On Build 261123, SEST's loader still starts the game's code mods itself; on Build 261204b, Keel does.
 
 ### 2.7 Game builds and "profiles"
 
@@ -148,12 +150,12 @@ MNO has two layers:
 |---|---|---|
 | **0.9.3 Build 261204b** (Steam's public beta from 4 December 2026) | Everything, with the SEST plugins loaded by Keel 0.9.0 through the MNO Loader compat pack. Dynamic Campaign Mod 1.0.5. | Reviewed 15 December 2026. On the owner's PC: Keel start, Southern Reach and Southern Watch missions, a GCO career start, Contacts, Group Manager and Coordinated Strike pop-outs. |
 | 0.9.3 Build 261130 | Everything (R16 candidate). | Reviewed 2 December 2026. |
-| **0.9.3 Build 261123 public beta** | Everything: data, campaigns, and the R16 code features (SEST Runtime 1.8.0, UI 1.6.0). Dynamic Campaign Mod 1.0.2 runs through SEST's in-memory bridge. | Built and tested in automated checks, awaiting PC confirmation. |
+| 0.9.3 Build 261123 public beta | Data and campaigns. SEST's code features start behind their own checks, as on any build MNO has not reviewed. | Superseded: Steam's public beta moved on to Build 261130 and then 261204b. R16 was first built for it (SEST Runtime 1.8.0, UI 1.6.0, Dynamic Campaign Mod 1.0.2 through SEST's in-memory bridge). |
 | 0.9.3 Build 261116 **public release** (Steam's default branch) | Campaigns and data, subject to game compatibility. No SEST code features. | **Not yet supported.** It is a different file from the beta. Support needs one reference capture from a PC on that branch first. |
 | 0.9.3 Build 261116 public beta (R15's build) | Campaigns and data. No SEST code features. | Not supported by R16. |
 | 0.9.2 Build 261113 and older builds | Campaigns and data. If SEST's beta files are installed, SETUP puts the normal plugins back. | No R16 code. |
 
-**How to get Build 261123:** in Steam, open Sea Power > Properties > Betas and choose the public beta. [owner to confirm: the exact name of the beta branch in Steam's Betas list.]
+**How to get Build 261204b:** in Steam, open Sea Power > Properties > Betas and choose the public beta. On the owner's PC its branch is named *stable* and served build 27151117 on 15 December 2026.
 
 [owner to confirm: on the default release branch, does Dynamic Campaign Mod 1.0.2, and so GCO, start without SEST's bridge? The repo says only that SEST's bridge is for the Build 261123 map change.]
 
@@ -172,7 +174,7 @@ MNO has two layers:
 | Bases | 196 |
 | Force groups | 293 |
 | Patrol routes | 54 |
-| Recruitment (shipyard) entries | 1,668 |
+| Recruitment (shipyard) entries | 1,676 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 15 |
@@ -238,13 +240,13 @@ MNO has two layers:
 
 **Geography note.** 37 airfield positions or headings were reviewed against public airport data. Geographic checks cannot certify the game's own coastlines. Small reclaimed-island airfields are explicit exceptions.
 
-**Known limits on Build 261123** (from the R16 notes):
+**Known limits since Build 261123** (from the R16 notes):
 
 - Old or uncertain contacts are no longer drawn faded on the campaign map.
 - The scene-editor timer is lost.
 - Map drawings use the game's own map frame, so east-west ring and ruler figures shrink with latitude, as on the game's own campaign map.
 
-**Status:** built and tested in automated checks, awaiting PC confirmation on Build 261123. On the earlier R15 build (0.9.3 Build 261116 public beta, 22 November), the owner's PC started the world as Blue, drew the global weather layer with storms and sea ice, opened a polar battle and returned to the campaign with an autosave.
+**Status:** built and tested in automated checks. On 15 December 2026 the owner's PC (Build 261204b, Keel 0.9.0, Dynamic Campaign Mod 1.0.5) started a GCO career and reached the campaign globe: the opening brief, the warning order, sea ice on the globe, the Admiralty, the Service Record and F11 combat costs. Its first battle has not yet been played on that build. On the earlier R15 build (0.9.3 Build 261116 public beta, 22 November), the owner's PC started the world as Blue, drew the global weather layer with storms and sea ice, opened a polar battle and returned to the campaign with an autosave.
 
 [owner to confirm: on R15 the game warned that 44 named ships used their class's default hull under the campaign name (for example Warramunga and Toowoomba). Is this fixed in R16?]
 
@@ -304,13 +306,13 @@ All five use the game's own **Task Force Mode**, like the stock Pacific Strike c
 | Sulu Line 07, Balabac Strait | JAS-39 Gripen pair (Philippine Air Force) | Air cover against the JH-7A raid |
 | Makran Line 01, The Fuel Road | Indian Navy Visakhapatnam-class destroyer | A neutral observer; not a target |
 
-**Status.** Campaign data does not depend on the exact game build. Makran Line had not yet been run in game when the feature list was written. The rest have earlier PC play-tests on older game builds. On Build 261123, all five are built and tested in automated checks, awaiting PC confirmation.
+**Status.** Campaign data does not depend on the exact game build. Makran Line had not yet been run in game when the feature list was written. The rest have earlier PC play-tests on older game builds. Since Build 261123 all five are built and tested in automated checks, and on 15 December 2026 Southern Reach's start and first battle were played on the owner's PC (Build 261204b). The other four await PC confirmation on that build.
 
 ---
 
 ## 5. Features
 
-Unless a section says otherwise, the features in this chapter are SEST code. They run **only on Sea Power 0.9.3 Build 261123 public beta**, after SETUP has installed the beta features. On every other build they are off.
+Unless a section says otherwise, the features in this chapter are SEST code. They run in full on the game builds MNO has reviewed (section 3; Build 261204b now), where Keel loads them through the MNO Loader. On any other build each feature still starts, checks what it needs and stands down with one log line if the game changed it; `RequireReviewedBuild=1` in `plugins\sest_runtime.ini` keeps all of them off.
 
 ### Changing options
 
@@ -319,13 +321,13 @@ The file lists every option a player is likely to change, with its default. [own
 
 ### Feature status at a glance
 
-| Feature | Default | Status on Build 261123 |
+| Feature | Default | Status |
 |---|---|---|
-| Paused battle preparation | On | Built and tested in automated checks, awaiting PC confirmation |
-| F11 World Operations (Overview, Forces, Combat Costs, Service) | On | Built and tested in automated checks, awaiting PC confirmation |
+| Paused battle preparation | On | Seen on the owner's PC on Build 261204b (15 December) |
+| F11 World Operations (Overview, Forces, Combat Costs, Service) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
 | Placed storms and the battle Weather layer | On | Built and tested in automated checks, awaiting PC confirmation |
 | Local battle weather in every Dynamic Campaign Mod battle | On | Built and tested in automated checks, awaiting PC confirmation |
-| Sea ice on the campaign map and in battles | On | Built and tested in automated checks, awaiting PC confirmation (R15 drew it on the PC, on another build) |
+| Sea ice on the campaign map and in battles | On | Drawn on the GCO globe on the owner's PC on Build 261204b (15 December); in battles awaiting PC confirmation (R15 drew it in a polar battle, on another build) |
 | Ice shelves | **Off** | Not yet tested on a PC |
 | Icebergs | **Off** | Not yet tested on a PC |
 | Coordinated Strike colours and cost estimates | On | Built and tested in automated checks, awaiting PC confirmation |
@@ -562,7 +564,7 @@ Selection, timing, readiness, salvo commands and launch logic stay the author's.
 
 ### 5.9 Ribbons and service awards
 
-#### World service awards (GCO, Build 261123 only)
+#### World service awards (GCO; SEST code, reviewed builds)
 
 **What it does.** 25 fictional world awards recognise:
 
@@ -606,7 +608,7 @@ Each nation has its navy's name, ranks and an emblem. The same-nation discount f
 
 `RIBBONS.txt` in the MNO folder lists every award and the mission that earns it.
 
-#### Debrief runtime ribbons (Red Line, Build 261123 only)
+#### Debrief runtime ribbons (Red Line; SEST code, reviewed builds)
 
 Two extra fictional Red Line ribbons are granted at the debrief by SEST's code:
 
@@ -643,7 +645,7 @@ Only real photographs are used. No AI imagery.
 
 | Key | What it does | Comes from |
 |---|---|---|
-| **F11** | World Operations on the GCO map; cost windows in a mission | SEST (Build 261123) |
+| **F11** | World Operations on the GCO map; cost windows in a mission | SEST (reviewed builds) |
 | **F8** | Coordinated Strike planner | Coordinated Strike Tool (a Required Item) |
 | **F6** | Topographic Map | Sea Power Topographic Map (a Required Item) |
 | **Ctrl+F9** | Quick Load, where SEST's UI companion is active and your Quick Load key was plain F9 | SEST moves the game's own key |
@@ -736,7 +738,9 @@ MNO's data also carries many fixes where two mods clash: missile and bomb values
 | SETUP asks for a menu probe | Start Sea Power, wait about ten seconds at the main menu, quit, run SETUP again |
 | The Mod Manager offers to move dependencies above MNO | Say no. If it happened, run SETUP again |
 | Mods show as "not compatible" at start-up | Run SETUP again with the game closed. The warning does not switch them off |
-| No F11 window, no sea ice, no local weather | Check your build (section 3). These need Build 261123 and the beta features on. Run SETUP and read its first step |
+| Keel asks whether to trust *MNO Loader* | Click **Trust**. Keel asks again only when the MNO Loader's file changes. *Play without* starts the game without MNO's adaptations of other authors' mods |
+| The game crashed (Build 261204b with Keel) | When the game has closed, Keel opens a "Sea Power crashed" window. Click **Save logs** (a bundle goes to your Desktop) and send it with your report. Untick "Keep ... switched off for now" unless you want that mod off at the next start |
+| No F11 window, no sea ice, no local weather | Check your build (section 3). On Build 261204b, check that Keel started the MNO Loader and you trusted it (`Keel-report.txt` lists it as running). On Build 261123 these need the beta features on: run SETUP and read its first step |
 | Other authors' code mods stopped working on Build 261123 | Check you have not turned the beta features off. On this build, code mods load only through SEST's loader |
 | A mission freezes | Run SETUP again. It turns off a known mod's debug logging that can freeze missions |
 | The log says "Could not find AnchorChain chainloader" | On 0.9.3 this line alone is not a fault. SEST's loader starts Anchor Chain itself. SETUP's first step reports `[ok]` if the last launch ran to the end |
@@ -744,6 +748,8 @@ MNO's data also carries many fixes where two mods clash: missile and bomb values
 | A discontinued `SEST.BetaAnchorBootstrap.dll` is in `BepInEx\plugins` | With the game closed, remove it. The supported file is `SEST.BetaSafeBootstrap.dll` |
 
 ### Checking that the features loaded
+
+After a first launch to the main menu on Build 261204b with Keel, `BepInEx\Keel-log.txt` (in the game folder) should show `[SEST Runtime] game build 0.9.3-261204b (reviewed)`, and `BepInEx\Keel-report.txt` should list *Dynamic Campaign Mod 1.0.5* as running and "changed by MNO Loader".
 
 After a first launch to the main menu on Build 261123, `BepInEx\LogOutput.log` (in the game folder) should show:
 
@@ -754,7 +760,8 @@ After a first launch to the main menu on Build 261123, `BepInEx\LogOutput.log` (
 
 | File | Where |
 |---|---|
-| `LogOutput.log` | `BepInEx\LogOutput.log` in the Sea Power game folder |
+| `Keel-report.txt`, `Keel-log.txt` (Build 261204b with Keel) | `BepInEx\` in the Sea Power game folder; `Keel-log.1.txt` is the run before |
+| `LogOutput.log` (Build 261123) | `BepInEx\LogOutput.log` in the Sea Power game folder |
 | `Player.log` | `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\Player.log` |
 | Game settings (the Mod Manager order) | `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini` |
 | SETUP's backups and the beta-feature backups | `%LOCALAPPDATA%\SEST\` |
@@ -770,7 +777,7 @@ Include:
 3. the **last SETUP message**, and the exact wording of any `[!!]` line;
 4. **what you saw on screen**;
 5. for a map or pop-out fault, **which layer or window was open**;
-6. `LogOutput.log` and `Player.log` from the session where it happened.
+6. `Player.log`, and `Keel-report.txt` with `Keel-log.txt` on Keel (`LogOutput.log` on Build 261123), from the session where it happened.
 
 If the problem is with a particular unit or mod, please credit its original author when you report it.
 
@@ -781,8 +788,9 @@ If the problem is with a particular unit or mod, please credit its original auth
 ### Credits
 
 - **Modern Naval Operations** is by SocRefleX27 / SEST-DEV.
-- **Dynamic Campaign Mod** is by **Bungalow** (Workshop 3813157776). GCO runs on it. It is a Required Item, and on Build 261123 SEST loads an adapted copy of it from a private cache on your PC. Nothing of it is shipped in MNO.
+- **Dynamic Campaign Mod** is by **Bungalow** (Workshop 3813157776). GCO runs on it. It is a Required Item. On Build 261204b the MNO Loader adapts a reviewed copy of it as Keel loads it; on Build 261123 SEST loaded an adapted copy from a private cache on your PC. Nothing of it is shipped in MNO.
 - **Anchor Chain** and its preloader belong to their authors. SEST's modified Anchor Chain keeps its MIT notice.
+- **R.A.T.S. Keel** (Workshop 3835527459) loads every code mod on Build 261204b, MNO's included, and MNO's compat pack works through Keel's own compat-pack interface. MNO never ships Keel's files.
 - **R.A.T.S.** mods (Topographic Map, Pop-Out Windows, Rigging, Sensor Views), **Sensor View**, **RAN / Echidna SRT-01** and **RAN Ghost Shark XL-AUV** are their authors' work. The Topographic Map adapter keeps the Topography MIT notice.
 - **Coordinated Strike Tool**, **Combat Cost Tracker**, **Contact Log**, **Group Manager**, **Better TacMap**, **Identify Expanded**, **RE-power** and every ship, aircraft and weapon mod in the collection belong to their authors.
 - The **RAAF F-35A** model and textures are by Greene. The mod was removed from the Workshop, so MNO carries them. [owner to confirm: permission requests for this and other close-adapted material were being drafted; the public post waits for the answers.]
