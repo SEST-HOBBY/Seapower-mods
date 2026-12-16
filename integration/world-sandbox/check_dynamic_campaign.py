@@ -379,6 +379,8 @@ def main():
     nation_of = {k: b.get("nation") for k, b in bases.items()}
     hulls = game_hull_names()
     for bid, adds in SUB_ADD.items():
+        if bid not in bases:
+            continue        # a campaign cut from GCO (build_northern_flank.py) leaves the base out
         for uid, _qty, names in adds:
             m = MAPPINGS.get((nation_of.get(bid), uid))
             if m is None:
@@ -392,6 +394,8 @@ def main():
                 info.append(f"submarines.py: {uid} at {bid} is a {m[0]} stand-in; its names sail "
                             "as the class's default hull (Dynamic Campaign Mod logs each)")
     for h in SUB_BASES:
+        if h["id"] not in bases:
+            continue
         for uid, _qty, *_ in h["units"]:
             if (h["nation"], uid) not in MAPPINGS:
                 sest.append(f"submarines.py: {h['id']} {uid} ({h['nation']}) has no MAPPINGS entry")

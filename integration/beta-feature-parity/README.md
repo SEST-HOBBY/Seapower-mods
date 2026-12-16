@@ -519,6 +519,27 @@ its two readers and the load path in the image; `WorldCommanderBookTests.cs`
 runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
 campaign (portrait pictures are not in the repository: manifest entries only).
 
+## GCO: Northern Flank 2028 (`integration/world-sandbox/build_northern_flank.py`)
+
+A second Dynamic Campaign Mod campaign in the pack, cut from GCO's generated
+`campaign.json` each time `build_regions.py` builds GCO, never edited by
+hand: id `sest.world_sandbox_2028.northern_flank`, folder
+`dynamic_campaigns/sest-gco-northern-flank-2028`, regions file
+`dynamic_campaigns/sea_regions_northern_flank.json`. Bounds 50-81N, 35W-60E
+at the scale of DCM's own Atlantic campaigns. GCO's 34 bases, 46 forces and 5
+patrols inside the bounds, and its whole buy list and prices (owner, 29 Nov
+2026), with five sea regions, five fleets (Royal Navy, Royal Norwegian Navy,
+German Navy; Northern and Baltic Fleets), seven Career starts (GCO's four
+inside plus Norway in Vestfjorden, Germany in the Fehmarn Belt and Russia in
+Gdansk Bay), seven sea lanes and six airways of its own, and a CVN-78 carrier
+strike group in the Norwegian Sea. Bases whose supply depot lies outside take
+the nearest depot of their side inside; every nation has a naval yard inside,
+so a purchase is never delivered to an air base. Its id is not GCO's, so the
+GCO-only runtime features (battle photo cards, side choice, opening briefing)
+leave it alone and its battles have DCM's text briefings.
+`tools/tests/test_northern_flank.py` holds it to the builder byte for byte,
+to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid.
+
 ## Photo card and chart for GCO's generated battles (`runtime/WorldBattleBriefing.cs`)
 
 Owner, 29 Nov 2026: every battle GCO generates should open like the hand-built

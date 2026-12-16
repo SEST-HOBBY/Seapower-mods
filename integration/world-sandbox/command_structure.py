@@ -250,14 +250,14 @@ def _poly(rect):
     return [[n, w], [n, e], [s, e], [s, w]]
 
 
-def regions_file():
+def regions_file(regions=None, name="World", comment=None):
     return {
-        "_comment": ("Global Command Operations' sea regions for Dynamic Campaign Mod 1.0.4, the same for both "
-                     "sides; built by integration/world-sandbox/command_structure.py. Rectangles in the "
-                     "campaign's continuous longitude (-100 to 258)."),
-        "name": "World",
-        "regions": [{"id": rid, "name": name, "areas": [_poly(r) for r in rects]}
-                    for rid, (name, rects) in REGIONS.items()],
+        "_comment": comment or ("Global Command Operations' sea regions for Dynamic Campaign Mod 1.0.4, the same "
+                                "for both sides; built by integration/world-sandbox/command_structure.py. "
+                                "Rectangles in the campaign's continuous longitude (-100 to 258)."),
+        "name": name,
+        "regions": [{"id": rid, "name": rname, "areas": [_poly(r) for r in rects]}
+                    for rid, (rname, rects) in (REGIONS if regions is None else regions).items()],
     }
 
 
@@ -294,30 +294,37 @@ def _inside(rect, lat, lon):
     return s <= lat < n and w <= lon < e
 
 
-def region_of(lat, lon):
-    return [rid for rid, (_n, rects) in REGIONS.items() if any(_inside(r, lat, lon) for r in rects)]
+def region_of(lat, lon, regions=None):
+    regions = REGIONS if regions is None else regions
+    return [rid for rid, (_n, rects) in regions.items() if any(_inside(r, lat, lon) for r in rects)]
 
 
-def check(world, is_water=None, step=1.0):
+def check(world, is_water=None, step=1.0, regions=None, bounds=None, inland=None,
+          label="GCO command structure"):
     """DCM 1.0.4's own rules for these fields, plus SEST's coverage proof.
-    Raises ValueError with every problem found."""
+    Raises ValueError with every problem found. GCO's regions, bounds and
+    inland seas by default; a campaign cut from GCO (build_northern_flank.py)
+    passes its own."""
+    regions = REGIONS if regions is None else regions
+    lat_min, lat_max, lon_min, lon_max = (LAT_MIN, LAT_MAX, LON_MIN, LON_MAX) if bounds is None else bounds
+    inland = INLAND if inland is None else inland
     bad = []
     bases = {b["id"]: b for b in world["bases"]}
     sides = {s["id"]: s for s in world["sides"]}
     playable = {n for s in world["sides"] if not s.get("aiOnly") and not s.get("comingSoon") for n in s["nations"]}
-    for rid, (_name, rects) in REGIONS.items():
+    for rid, (_name, rects) in regions.items():
         for s, n, w, e in rects:
-            if not (LAT_MIN <= s < n <= LAT_MAX and LON_MIN <= w < e <= LON_MAX):
+            if not (lat_min <= s < n <= lat_max and lon_min <= w < e <= lon_max):
                 bad.append(f"region {rid}: rectangle {(s, n, w, e)} outside the campaign bounds")
     # No two rectangles overlap.
-    flat = [(rid, r) for rid, (_n, rects) in REGIONS.items() for r in rects]
+    flat = [(rid, r) for rid, (_n, rects) in regions.items() for r in rects]
     for i, (a, ra) in enumerate(flat):
         for b, rb in flat[i + 1:]:
             if ra[0] < rb[1] and rb[0] < ra[1] and ra[2] < rb[3] and rb[2] < ra[3]:
                 bad.append(f"regions {a} and {b} overlap")
     b = world["bounds"]
-    if (b["latMin"], b["latMax"], b["lonMin"], b["lonMax"]) != (LAT_MIN, LAT_MAX, LON_MIN, LON_MAX):
-        bad.append(f"campaign bounds {b} are not the regions' {LAT_MIN, LAT_MAX, LON_MIN, LON_MAX}")
+    if (b["latMin"], b["latMax"], b["lonMin"], b["lonMax"]) != (lat_min, lat_max, lon_min, lon_max):
+        bad.append(f"campaign bounds {b} are not the regions' {lat_min, lat_max, lon_min, lon_max}")
     ids = set()
     for f in world["fleets"]:
         if f["id"] in ids:
@@ -334,11 +341,11 @@ def check(world, is_water=None, step=1.0):
         if f["side"] not in sides:
             bad.append(f"fleet {f['id']}: unknown side {f['side']}")
         for r in f["regions"]:
-            if r not in REGIONS:
+            if r not in regions:
                 bad.append(f"fleet {f['id']}: unknown sea region {r}")
     for side in sides:
         held = [r for f in world["fleets"] if f["side"] == side for r in f["regions"]]
-        for rid in REGIONS:
+        for rid in regions:
             if held.count(rid) != 1:
                 bad.append(f"sea region {rid} is in {held.count(rid)} fleets of {side}; DCM needs exactly one")
     cs = world["careerStarts"]
@@ -368,15 +375,15 @@ def check(world, is_water=None, step=1.0):
         if o["kind"] not in ("hold", "intercept", "defend") or not o["title"] or not o["briefing"] or o["days"] <= 0:
             bad.append(f"career start {s['id']}: first order needs a known kind, a title, a briefing and days")
     if is_water:
-        lat = LAT_MIN + step / 2
-        while lat < LAT_MAX:
-            lon = LON_MIN + step / 2
-            while lon < LON_MAX:
-                if is_water(lat, lon) and len(region_of(lat, lon)) != 1:
+        lat = lat_min + step / 2
+        while lat < lat_max:
+            lon = lon_min + step / 2
+            while lon < lon_max:
+                if is_water(lat, lon) and len(region_of(lat, lon, regions)) != 1:
                     wrapped = ((lon + 180) % 360) - 180
-                    if not any(s <= lat <= n and w <= wrapped <= e for _nm, s, n, w, e in INLAND):
-                        bad.append(f"water at {lat}, {lon} is in {len(region_of(lat, lon))} regions")
+                    if not any(s <= lat <= n and w <= wrapped <= e for _nm, s, n, w, e in inland):
+                        bad.append(f"water at {lat}, {lon} is in {len(region_of(lat, lon, regions))} regions")
                 lon += step
             lat += step
     if bad:
-        raise ValueError("GCO command structure:\n  " + "\n  ".join(bad))
+        raise ValueError(label + ":\n  " + "\n  ".join(bad))

@@ -1,0 +1,180 @@
+{
+  "_comment": "GCO: Northern Flank 2028's sea regions for Dynamic Campaign Mod, the same for both sides; built by integration/world-sandbox/build_northern_flank.py. Rectangles inside 50-81N, 35W-60E.",
+  "name": "Northern Flank",
+  "regions": [
+    {
+      "id": "greenland_giuk",
+      "name": "Greenland Sea and GIUK Gap",
+      "areas": [
+        [
+          [
+            81,
+            -35
+          ],
+          [
+            81,
+            -6
+          ],
+          [
+            60,
+            -6
+          ],
+          [
+            60,
+            -35
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "northeast_atlantic",
+      "name": "North Atlantic Approaches",
+      "areas": [
+        [
+          [
+            60,
+            -35
+          ],
+          [
+            60,
+            -6
+          ],
+          [
+            50,
+            -6
+          ],
+          [
+            50,
+            -35
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "norwegian_barents",
+      "name": "Norwegian, Barents and White Seas",
+      "areas": [
+        [
+          [
+            81,
+            -6
+          ],
+          [
+            81,
+            60
+          ],
+          [
+            66,
+            60
+          ],
+          [
+            66,
+            -6
+          ]
+        ],
+        [
+          [
+            66,
+            32
+          ],
+          [
+            66,
+            45
+          ],
+          [
+            63,
+            45
+          ],
+          [
+            63,
+            32
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "north_sea",
+      "name": "North Sea and Norwegian Coast",
+      "areas": [
+        [
+          [
+            66,
+            -6
+          ],
+          [
+            66,
+            10.5
+          ],
+          [
+            50,
+            10.5
+          ],
+          [
+            50,
+            -6
+          ]
+        ],
+        [
+          [
+            66,
+            10.5
+          ],
+          [
+            66,
+            15
+          ],
+          [
+            61,
+            15
+          ],
+          [
+            61,
+            10.5
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "baltic",
+      "name": "Baltic Sea and Gulf of Bothnia",
+      "areas": [
+        [
+          [
+            61,
+            10.5
+          ],
+          [
+            61,
+            32
+          ],
+          [
+            50,
+            32
+          ],
+          [
+            50,
+            10.5
+          ]
+        ],
+        [
+          [
+            66,
+            15
+          ],
+          [
+            66,
+            32
+          ],
+          [
+            61,
+            32
+          ],
+          [
+            61,
+            15
+          ]
+        ]
+      ]
+    }
+  ]
+}

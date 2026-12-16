@@ -113,6 +113,13 @@ def main():
         raise ValueError(result.stdout + result.stderr)
     print(f"modernised worldwide campaign: {len(new['bases'])} bases; {len(new['forces'])} forces; "
           f"{len(new['patrols'])} patrols; {len(new['catalogue'])} buy entries")
+    # GCO: Northern Flank 2028 is cut from the campaign just written, so it
+    # follows every change to GCO (build_northern_flank.py).
+    import build_northern_flank
+    nf = build_northern_flank.write(new, PACK)
+    print(f"{build_northern_flank.NAME}: {len(nf['bases'])} bases; {len(nf['forces'])} forces; "
+          f"{len(nf['patrols'])} patrols; {len(nf['catalogue'])} buy entries; "
+          f"{len(nf['careerStarts']['starts'])} Career starts")
 
 
 if __name__ == "__main__":

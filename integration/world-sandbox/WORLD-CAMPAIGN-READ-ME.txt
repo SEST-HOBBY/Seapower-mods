@@ -8,6 +8,13 @@ Open Campaigns and choose the [Dynamic] entry. The world begins in October
 Use a new game for the full revised layout. Dynamic Campaign Mod 1.0.2
 can reopen a 1.0.x world save. Worlds from 0.25 and earlier need a new game.
 
+GCO: NORTHERN FLANK 2028
+A second [Dynamic] entry is GCO cut down to the North Atlantic, the GIUK
+gap, the Norwegian and Barents Seas, the North Sea and the Baltic:
+{nf_bases} bases, {nf_forces} forces, {nf_patrols} patrols and {nf_starts} Career starts. It is rebuilt
+from GCO with every GCO build, so it keeps GCO's sides, shipyard, prices,
+ranks and rules. A US carrier strike group starts in the Norwegian Sea.
+
 REGIONAL EXPANSION SAVES
 The campaign ID sest.world_sandbox_2028.regional and its folder are retained.
 Your existing regional campaign uses that identity. No conversion is run.
