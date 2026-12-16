@@ -11,30 +11,30 @@
    <Grid Margin="74,48,46,35">
     <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="*"/><RowDefinition Height="65"/></Grid.RowDefinitions>
     <StackPanel HorizontalAlignment="Left">
-     <TextBlock x:Name="Office" Text="ARMY GENERAL STAFF" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
-     <TextBlock x:Name="Branch" Text="OPERATIONS BRANCH" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Office" Text="陆军总参谋部" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Branch" Text="作战处" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="2">
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="174"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="DATE / TIME" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="EVENTS" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="151130May82" FontSize="19" Margin="12,22,5,0"/></Border>
+      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="日期/时间" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="事件" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="1982年5月15日1130时" FontSize="19" Margin="12,22,5,0"/></Border>
       <StackPanel x:Name="MessageBody" Grid.Row="1" Grid.Column="1" Margin="22,22,22,16">
-       <TextBlock x:Name="MessageTitle" Text="Message No. 090 from the Military Governor, MALVINAS:" Margin="0,0,0,22"/>
-       <TextBlock x:Name="Paragraph1" Text="At 0420 hours the attack began, apparently carried out by commando groups which may have been landed by air. The attackers used machine guns, rocket launchers, recoilless guns and apparently mortars." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph2" Text="There may have been naval gunfire at the outset, but this has not been confirmed. The attack ended at 0530 and the attackers are believed to have withdrawn." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph3" Text="Subsequent inspection found machine-gun belts and rocket-launcher tubes." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph4" Text="Damage reported: 5 PUCARÁ aircraft, 3 T-34 MENTOR aircraft and 1 SKYVAN out of service. One T-34 MENTOR may remain operational, subject to confirmation." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph5" Text="No further detailed information is available." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph6" Text="The utmost discretion is requested to prevent the results becoming known to the enemy and their consequent exploitation for psychological purposes." Margin="0,0,0,17"/>
-<TextBlock x:Name="Paragraph7" Text="This report is to be handled by the fewest possible personnel." Margin="0,0,0,17"/>
+       <TextBlock x:Name="MessageTitle" Text="来自马尔维纳斯群岛军事总督的第090号消息：" Margin="0,0,0,22"/>
+       <TextBlock x:Name="Paragraph1" Text="攻击于0420时开始，显然是由突击队执行，他们很可能是通过空运抵达。攻击者使用了机枪、火箭发射器、无后坐力炮，显然还有迫击炮。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph2" Text="战斗开始时可能曾有舰炮射击，但此消息尚未得到证实。攻击于0530时结束，据信攻击者已撤离。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph3" Text="随后的检查中发现了机枪弹链和火箭发射筒。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph4" Text="已报告损失：5架IA-58攻击机、3架T-34教练机和1架天空货车运输机已无法使用。另有1架T-34教练机或许仍能使用，但尚待确认。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph5" Text="暂无更多详细信息。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph6" Text="务必保持高度审慎，以防敌方得知战果，进而被利用于心理战目的。" Margin="0,0,0,17"/>
+<TextBlock x:Name="Paragraph7" Text="这份报告应由尽可能少的人员处理。" Margin="0,0,0,17"/>
       </StackPanel>
      </Grid>
     </Border>
     <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-     <TextBlock x:Name="PageNumber" Text="Page 1 – 1" FontSize="18" TextAlignment="Center"/>
-     <TextBlock x:Name="Classification" Text="SECRET" FontSize="19" TextAlignment="Center"/>
+     <TextBlock x:Name="PageNumber" Text="页码1/1" FontSize="18" TextAlignment="Center"/>
+     <TextBlock x:Name="Classification" Text="机密" FontSize="19" TextAlignment="Center"/>
     </StackPanel>
    </Grid>
    <Border IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#187E704F" Offset="0"/><GradientStop Color="#007E704F" Offset="0.08"/><GradientStop Color="#007E704F" Offset="0.93"/><GradientStop Color="#147E704F" Offset="1"/></LinearGradientBrush></Border.Background></Border>

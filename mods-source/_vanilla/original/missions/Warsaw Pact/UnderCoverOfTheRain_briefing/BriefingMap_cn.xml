@@ -24,7 +24,7 @@
             </Canvas>
         </Grid>
 		<!-- Group 1 Name -->
-        <TextBlock Canvas.Left="60" Canvas.Top="340" Text="打击群" Foreground="Blue"/>
+        <TextBlock Canvas.Left="60" Canvas.Top="340" Text="敏锐号打击群" Foreground="Blue"/>
 		<!-- Group 2 icon -->
         <Grid Canvas.Left="300" Canvas.Top="295">
             <Grid.ColumnDefinitions>

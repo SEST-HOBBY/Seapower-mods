@@ -29,7 +29,7 @@
     <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="收件："/>
     <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="灰猎犬特遣大队指挥官"/>
     <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="主题："/>
-    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="封锁行动"/>
+    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="警戒行动"/>
 	    <!--
 	<Image Grid.Row="1" Width="250" Grid.ColumnSpan="4" Grid.RowSpan="6" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Assets[ts_banner]}"/>
 	-->
@@ -48,7 +48,7 @@
 		<LineBreak/>4.2	从图像上消失的1艘671RTM型核潜艇
 		<LineBreak/>4.3	从图像上消失的1艘670M型巡航导弹核潜艇
 		<LineBreak/><LineBreak/>
-		5.（机密）友方作战序列：英国皇家空军斯托诺韦基地的P-3将提供支援，第一架飞机最迟于1430Z时到达。海军设施工程系统司令部驻凯夫拉维克单位将通过紧急消息向你发送任何疑似敌方潜艇的基准点位置。HS-9中队的1架SH-3H已被分配给你，提供额外的反潜支援。
+		5.（机密）友方作战序列：英国皇家空军斯托诺韦基地的P-3将提供支援，第一架飞机最迟于1430Z时到达。海军设施站（凯夫拉维克）将通过紧急消息向你发送任何疑似敌方潜艇的基准点位置。HS-9中队的1架SH-3H已被分配给你，提供额外的反潜支援。
 		<LineBreak/><LineBreak/>
 		6.（机密）备注：情报部门高度确信苏联潜艇将攻击此区域内的美军。虽然尚未宣战，但美军已进入战时状态。报告击沉地点并等待进一步命令。祝你好运，猎杀愉快。
 		<LineBreak/>

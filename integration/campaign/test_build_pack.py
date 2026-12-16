@@ -1003,8 +1003,8 @@ class TurnBack(unittest.TestCase):
     """turn_back (step 4 of the builder-grammar design): the coaster heaves to
     when the escort closes her on her own track, built from Caron at
     Grenada 1983's checkout trigger (a Disabled Generic trigger enabled by
-    another, transfer to Neutral, new waypoints) and Blockbuster's
-    UnitTelegraph."""
+    another, transfer to Neutral, new waypoints) and the telegraph of
+    Strike Group Molniya's 01 Wolves of the South Atlantic (Trigger7)."""
 
     DENIED = dict(units=["spoiler"], at=(-4.80, 128.90), radius=3, objective="Spoiler",
                   message="She is through.")
@@ -1149,12 +1149,16 @@ class TurnBack(unittest.TestCase):
             self.assertIn(line + "\n", checkout)
         self.assertRegex(checkout, r"Action_UnitWaypoints=-?[\d.]+,\d+,-?[\d.]+\n")
         self.assertRegex(caron, r"Action_EnableTriggers=Trigger8,Trigger10\n")
-        blockbuster = (bp.ROOT / "mods-source" / "_vanilla" / "original" / "campaigns"
-                       / "linear-campaign-proto-1" / "missions"
-                       / "05A Operation Blockbuster - Blue.ini").read_text(
+        # Units, telegraph and waypoints in one trigger: 05A Operation
+        # Blockbuster - Blue's Trigger11 until 261216 dropped its telegraph;
+        # 01 Wolves of the South Atlantic's Trigger7 keeps the set (261204b on).
+        wolves = (bp.ROOT / "mods-source" / "_vanilla" / "original" / "campaigns"
+                  / "strike-group-molniya-1985" / "missions"
+                  / "01 Wolves of the South Atlantic.ini").read_text(
             encoding="utf-8", errors="replace")
-        self.assertIn("Action_UnitWaypoints=1593.158,0,439.3281\nAction_UnitTelegraph=5\n",
-                      blockbuster)
+        scatter = re.search(r"^\[Trigger7\]\n(.*?)(?=^\[)", wolves, re.M | re.S).group(1)
+        self.assertRegex(scatter, r"Action_Units=Taskforce2Vessel\d+\nAction_UnitDisbandFormation=True\n"
+                                  r"Action_UnitTelegraph=5\nAction_UnitWaypoints=")
 
     def test_the_escorts_box_keeps_off_the_challenges(self):
         m = self.mission()

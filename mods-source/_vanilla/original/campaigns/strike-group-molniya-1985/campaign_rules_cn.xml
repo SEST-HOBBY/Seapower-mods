@@ -1,0 +1,37 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- One-page rules use the shared campaign document typography and English fallback. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="16,14,16,18">
+        <TextBlock Text="闪电打击群1985" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="战争已经爆发！最高指挥部已将闪电打击群部署至理想位置，可以开始对北约和盟军开展无限制破交战。在此战役中，打击群将在南大西洋和印度洋开展一系列行动。" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="指挥和生存" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="你必须保证旗舰在所有任务中不被摧毁。在标准模式下，旗舰为1134B型巡洋舰彼得罗巴甫洛夫斯克号。在基于点数模式下，你可以选择并指派自己的旗舰。旗舰绝不能在任何任务中被摧毁！" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="我们的任务仅允许攻击悬挂美国和北约旗帜的船只，对中立商船的攻击则是无法容忍的。在一次任务中击沉超过2艘中立船只将导致任务失败。" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="部队" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="标准："/><Run Text="指挥闪电打击群的初始部队，增援会随着战役的推进而抵达。在此模式下无需使用战役点数购买单位。"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="基于点数："/><Run Text="在开始任务1前使用特遣舰队组建器创建你的特遣舰队。这是你唯一一次为部队编入水面舰艇的机会，因此完全无需节省点数！"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="部署和飞机："/><Run Text="每次任务都有一个蓝色边框的部署区域。将船只和潜艇分配至合适的区域。将飞机分配至兼容的船只并使用空中行动窗口在部署前设置飞行任务。"/></TextBlock>
+        <TextBlock Text="损失、损伤和弹药消耗状态将在战役中继承。维修、补充武器和飞机补给只有在完成两场行动后，与支援船只会合时可用。具体获得的支援取决于那次行动中未被摧毁的补给船只。" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="支援编队" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="在敌对行动发生前，指挥部已秘密派遣一个补给编队前往战区。有三艘船只被分配给我们：" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="1.车里雅宾斯克号货船："/><Run Text="车里雅宾斯克号载有特遣舰队所有武器的弹药。"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="2.阿列克谢·托尔斯泰号货船："/><Run Text="阿列克谢·托尔斯泰号的货箱中装有替换飞机和备件。若能保证其安全，我们就能补充飞行队。"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="3.巴图尔号潜艇补给舰："/><Run Text="巴图尔号的大型车间、潜水员和补给设施已经过改装，可以让我们在海上维修船只。"/></TextBlock>
+        <TextBlock Text="我们将在完成两场行动后与上述船只会合。" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="组建你的部队并完成目标。祝你好运，指挥官同志！" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Close'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

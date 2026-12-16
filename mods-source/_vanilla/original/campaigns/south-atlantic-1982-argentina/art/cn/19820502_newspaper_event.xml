@@ -7,38 +7,38 @@
   <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E9E2CE" Offset="0"/><GradientStop Color="#F1ECD9" Offset="0.45"/><GradientStop Color="#E9E2CE" Offset="1"/></LinearGradientBrush></Border.Background>
   <StackPanel>
    <Grid Height="24">
-    <TextBlock x:Name="EditionDate" Text="Buenos Aires, Sunday 2 May 1982" FontFamily="Arial" FontSize="13" HorizontalAlignment="Left"/>
-    <TextBlock x:Name="EditionNumber" Text="Year XXXVII · No. 13,112" FontFamily="Arial" FontSize="13" HorizontalAlignment="Center"/>
-    <TextBlock x:Name="EditionPrice" Text="Price: $7,000" FontFamily="Arial" FontSize="13" HorizontalAlignment="Right"/>
+    <TextBlock x:Name="EditionDate" Text="1982年5月2日，星期日，布宜诺斯艾利斯" FontFamily="Arial" FontSize="18" HorizontalAlignment="Left"/>
+    <TextBlock x:Name="EditionNumber" Text="第37年 · 第13112号" FontFamily="Arial" FontSize="18" HorizontalAlignment="Center"/>
+    <TextBlock x:Name="EditionPrice" Text="价格：7000比索" FontFamily="Arial" FontSize="18" HorizontalAlignment="Right"/>
    </Grid>
    <Border Height="1" Background="#211F1B"/>
-   <Viewbox Height="105" Stretch="Fill" HorizontalAlignment="Stretch"><TextBlock x:Name="Masthead" Text="Diario de la Plata" FontFamily="Times New Roman" FontSize="100" FontWeight="Bold" FontStyle="Italic"/></Viewbox>
-   <TextBlock x:Name="MastheadTagline" Text="AN INDEPENDENT MORNING NEWSPAPER" HorizontalAlignment="Center" FontFamily="Arial" FontSize="12" Margin="0,0,0,9"/>
+   <Viewbox Height="105" HorizontalAlignment="Stretch"><TextBlock x:Name="Masthead" Text="拉普拉塔日报" FontFamily="Times New Roman" FontSize="100" FontWeight="Bold" FontStyle="Italic"/></Viewbox>
+   <TextBlock x:Name="MastheadTagline" Text="一份独立的晨报" HorizontalAlignment="Center" FontFamily="Arial" FontSize="18" Margin="0,0,0,9"/>
    <Border Height="4" Background="#211F1B"/><Border Height="1" Background="#211F1B" Margin="0,3,0,12"/>
-   <TextBlock x:Name="Kicker" Text="MALVINAS · FIRST DAY OF COMBAT" FontFamily="Arial" FontWeight="Bold" FontSize="18" Margin="0,0,0,8"/>
+   <TextBlock x:Name="Kicker" Text="马尔维纳斯群岛 · 战斗第一天" FontFamily="Arial" FontWeight="Bold" FontSize="18" Margin="0,0,0,0"/>
    
-   <StackPanel Margin="0,6,0,0"><Viewbox Height="112" Stretch="Fill" HorizontalAlignment="Stretch"><TextBlock x:Name="HeadlineLine1" Text="BRITISH ATTACK ON" FontFamily="Impact" FontSize="80"  Margin="0,-12,0,-14"/></Viewbox><Viewbox Height="112" Stretch="Fill" HorizontalAlignment="Stretch"><TextBlock x:Name="HeadlineLine2" Text="PUERTO ARGENTINO REPELLED" FontFamily="Impact" FontSize="80"  Margin="0,-12,0,-14"/></Viewbox></StackPanel>
-   <TextBlock x:Name="MainDeck" Text="Royal Navy ships shell the islands and withdraw under fire. Enemy aircraft shot down over the airfield and at Darwin." FontSize="24" FontWeight="Bold" TextWrapping="Wrap" LineHeight="27" Margin="0,12,0,14"/>
+   <StackPanel Margin="0,6,0,0"><Viewbox Height="112" HorizontalAlignment="Stretch"><TextBlock x:Name="HeadlineLine1" Text="英军对阿根廷港" FontFamily="Impact" FontSize="80"  Margin="0,-5,0,-5"/></Viewbox><Viewbox Height="112" HorizontalAlignment="Stretch"><TextBlock x:Name="HeadlineLine2" Text="的攻势被击退" FontFamily="Impact" FontSize="80"  Margin="0,-5,0,-5"/></Viewbox></StackPanel>
+   <TextBlock x:Name="MainDeck" Text="英国海军舰艇炮击群岛，随后在我方还击下撤离。敌机在机场上空和达尔文被击落。" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" LineHeight="27" Margin="0,12,0,14"/>
    <Border Height="2" Background="#211F1B" Margin="0,0,0,14"/>
    <Grid Height="420">
     <Grid.ColumnDefinitions><ColumnDefinition Width="610"/><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Image x:Name="MainPhotograph" Grid.Column="0" Source="{Binding Assets[sa1982_photo_argentine_garrison]}" Stretch="UniformToFill"/>
     <StackPanel Grid.Column="2">
-     <TextBlock x:Name="SideKicker" Text="THE OFFICIAL ACCOUNT" FontFamily="Arial" FontWeight="Bold" FontSize="14" Margin="0,0,0,6"/>
-     <Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine1" Text="THE GARRISON" FontFamily="Impact" FontSize="50" /></Viewbox><Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine2" Text="HOLDS ITS" FontFamily="Impact" FontSize="50" /></Viewbox><Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine3" Text="POSITIONS" FontFamily="Impact" FontSize="50" /></Viewbox>
-     <TextBlock x:Name="SideBody" Text="The Joint General Staff reports that British air and naval attacks on the islands have been repelled. Enemy ships were hit and withdrew. Argentine forces remain in their positions." FontSize="20" LineHeight="24" TextWrapping="Wrap" Margin="0,13,0,10"/>
-     <TextBlock x:Name="SideEnd" Text="Our forces suffered damage and casualties. The families concerned are being informed." FontSize="18" FontStyle="Italic" TextWrapping="Wrap"/>
+     <TextBlock x:Name="SideKicker" Text="官方发布" FontFamily="Arial" FontWeight="Bold" FontSize="18" Margin="0,0,0,6"/>
+     <Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine1" Text="守军" FontFamily="Impact" FontSize="50" /></Viewbox><Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine2" Text="坚守" FontFamily="Impact" FontSize="50" /></Viewbox><Viewbox Height="43" Stretch="Uniform" HorizontalAlignment="Stretch"><TextBlock x:Name="SideHeadlineLine3" Text="阵地" FontFamily="Impact" FontSize="50" /></Viewbox>
+     <TextBlock x:Name="SideBody" Text="联合总参谋部报告称英国针对群岛的海空攻势已被击退。敌方舰艇遭到打击并撤离。阿根廷军队仍在阵地上坚守。" FontSize="20" LineHeight="24" TextWrapping="Wrap" Margin="0,13,0,10"/>
+     <TextBlock x:Name="SideEnd" Text="我军遭受了损失与伤亡，部队正在通知相关家属。" FontSize="18" FontStyle="Italic" TextWrapping="Wrap"/>
     </StackPanel>
    </Grid>
-   <TextBlock x:Name="PhotoCaption" Text="Argentine soldiers reading newspapers in the islands. Photograph: Télam. Archive image." FontFamily="Arial" FontSize="13" TextWrapping="Wrap" Margin="0,7,0,15"/>
+   <TextBlock x:Name="PhotoCaption" Text="阿根廷士兵在群岛上阅读报纸。摄影：阿根廷国家通讯社。档案图片。" FontFamily="Arial" FontSize="18" TextWrapping="Wrap" Margin="0,7,0,15"/>
    <Border Height="2" Background="#211F1B" Margin="0,0,0,15"/>
    <Grid x:Name="Articles">
     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <StackPanel Grid.Column="0"><TextBlock x:Name="ArticleHeading0" Text="Bombers over the airfield" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody0" Text="PUERTO ARGENTINO. — The war came to the islands at 4.40 yesterday morning, when a British bomber crossed the airfield in darkness. The runway, the garrison reports, remains in service. At first light, Sea Harriers from the British carriers struck the airfield and the Darwin isthmus. The defenders reported aircraft brought down by anti-aircraft fire." FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel><StackPanel Grid.Column="2"><TextBlock x:Name="ArticleHeading1" Text="Warships off the coast" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody1" Text="In the afternoon, British warships closed the coast and opened fire on positions around the town. Pilots of the Argentine Air Force and ships of the Navy went out to meet them. By nightfall, according to the reports reaching the capital, the enemy had broken off the action and was steaming east." FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel><StackPanel Grid.Column="4"><TextBlock x:Name="ArticleHeading2" Text="Vigil in Buenos Aires" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody2" Text="In Buenos Aires, the news was followed hour by hour on the radio. Through the evening a crowd gathered in the Plaza de Mayo with flags and transistor sets, singing the anthem each time a new communiqué was read. Official reports continued to reach the capital as the first day of fighting drew to a close." FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel>
+    <StackPanel Grid.Column="0"><TextBlock x:Name="ArticleHeading0" Text="机场上空的轰炸机" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody0" Text="阿根廷港——昨日清晨4时40分，战争在群岛爆发。当时，一架英国轰炸机在夜色中飞越了机场。守军报告称跑道目前仍然可用。黎明时分，来自英国航母的海鹞战斗机对机场及达尔文地峡发动了打击。防御部队报告显示已有敌机被防空火力击落。" FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel><StackPanel Grid.Column="2"><TextBlock x:Name="ArticleHeading1" Text="近海的军舰" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody1" Text="下午，英国军舰靠近海岸，向城镇附近的阵地开火。阿根廷空军飞行员和海军舰艇出动应战。夜幕降临时，传回首都的报告显示敌方已停止交战且正在向东航行。" FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel><StackPanel Grid.Column="4"><TextBlock x:Name="ArticleHeading2" Text="布宜诺斯艾利斯的守夜" FontWeight="Bold" FontSize="24" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock x:Name="ArticleBody2" Text="在布宜诺斯艾利斯，民众通过广播密切关注新闻。入夜后，大批民众聚集在五月广场，他们带着旗帜和半导体收音机，每当有公告宣读时就高唱国歌。随着第一天的战斗接近尾声，官方报告不断传回首都。" FontSize="19" LineHeight="24" TextWrapping="Wrap" TextAlignment="Justify"/></StackPanel>
     <Border Grid.Column="1" Width="1" Background="#211F1B"/><Border Grid.Column="3" Width="1" Background="#211F1B"/>
    </Grid>
    <Border Height="1" Background="#211F1B" Margin="0,18,0,8"/>
-   <Grid><TextBlock x:Name="Footer" Text="SOUTH ATLANTIC · REPORTS FROM THE ISLANDS AND THE CAPITAL" FontFamily="Arial" FontSize="11"/><TextBlock x:Name="EditionFooter" Text="SUNDAY EDITION" FontFamily="Arial" FontSize="11" HorizontalAlignment="Right"/></Grid>
+   <Grid><TextBlock x:Name="Footer" Text="南大西洋 · 来自群岛和首都的报道" FontFamily="Arial" FontSize="18"/><TextBlock x:Name="EditionFooter" Text="星期日版" FontFamily="Arial" FontSize="18" HorizontalAlignment="Right"/></Grid>
   </StackPanel>
  </Border>
   

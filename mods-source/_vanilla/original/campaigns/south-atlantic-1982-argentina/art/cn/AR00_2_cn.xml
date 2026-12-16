@@ -11,8 +11,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="OPERACIÓN ROSARIO" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="April 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="罗萨里奥行动" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="4 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -24,12 +24,12 @@
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <!-- The transport photograph introduces the garrison’s dependence on mainland supplies. -->
         <Image Source="{Binding Assets[sa1982_photo_c130_stanley]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="An Argentine C-130 Hercules over the islands, 1982." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="Puerto Argentino" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年，一架阿根廷C-130运输机飞越群岛。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="阿根廷港" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="With Argentine control established, Stanley was renamed Puerto Argentino and General Mario Menéndez took charge as military governor. Troops, weapons and supplies arrived from the mainland as the garrison prepared to defend the islands. Positions were dug around the capital and its airfield, while other detachments secured outlying settlements."/>
+          <Run Text="随着阿根廷在群岛上建立控制权，斯坦利被改名为阿根廷港，马里奥·梅嫩德斯出任军事总督。部队、武器和补给从阿根廷本土抵达，同时守军开始筹备群岛防务。他们在首府和机场附近构筑了阵地，其他分遣队则控制了外围定居点。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Keeping the garrison supplied would depend on ships running the British blockade and transport aircraft maintaining an air bridge from the mainland. Food, ammunition, fuel and reinforcements all had to cross the sea. These supply routes would be the islands’ lifeline throughout the campaign."/>
+          <Run Text="守军的补给依赖运输船突破英国封锁和运输机维持连接本土的空中走廊。粮食、弹药、燃料和增援都必须跨海而来。在整个战役期间，这些补给线就是岛屿的生命线。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

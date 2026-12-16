@@ -27,8 +27,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="1 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -39,12 +39,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/AR00_0_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_falklands]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Hills, bays and grasslands of the Islas Malvinas." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="The Malvinas / Falkland Islands" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="福克兰群岛/马尔维纳斯群岛的山丘、海湾和草地。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="福克兰群岛/马尔维纳斯群岛" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="The Malvinas, known to Britain as the Falkland Islands, lie some 550 kilometres east of Patagonia. The two main islands, Soledad and Gran Malvina, are separated by the Estrecho de San Carlos. Stanley is the principal settlement, while small sheep farms are scattered across a cold, windswept landscape of grassland and rocky hills."/>
+          <Run Text="马尔维纳斯群岛（英国方面称福克兰群岛）位于巴塔哥尼亚以东约550公里处。两座主岛——索莱达岛和大马尔维纳岛由圣卡洛斯海峡隔开。阿根廷港是当地的主要定居点，寒冷多风的草地和岩石山丘上散布着一些小型绵羊牧场。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Argentina regarded the islands as national territory inherited from Spain and taken by Britain in 1833. Their recovery became a cause shared across generations and political divisions. Years of negotiations had brought no agreement on sovereignty. By 1982, the military government believed that taking control of the islands would force Britain to settle the dispute and rally the country behind it."/>
+          <Run Text="阿根廷将群岛视为从西班牙继承的国家领土，认为它们在1833年被英国夺取。收复群岛成为了跨越世代和政治分歧的共同目标。多年的谈判未能就主权问题达成任何协议。1982年，军政府认为夺取群岛的控制权既能迫使英国解决争端，又能使国内民众团结在其周围。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

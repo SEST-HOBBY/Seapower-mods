@@ -13,10 +13,10 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="4 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="4/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -25,12 +25,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-uk/art/cn/sa1982_uk_opening_4_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_south_georgia_alouette]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Argentine Alouette helicopter lifts off during the Grytviken assault." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="South Georgia Occupied" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="突袭古利德维肯期间起飞的阿根廷云雀直升机。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="南乔治亚岛失守" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="South Georgia lies more than 800 nautical miles east of the Falklands: a remote, glaciated, mountainous island with only a few small settlements. At Grytviken, the former whaling station held a British Antarctic Survey party and a detachment of only 22 Royal Marines. They were isolated from reinforcement and faced an approaching Argentine naval force."/>
+          <Run Text="南乔治亚岛位于福克兰群岛以东800海里以外，这是一座偏远、多山且被冰川覆盖的岛屿，仅有几处小型定居点。古利德维肯的原捕鲸站内驻扎着一支英国南极调查队和一支仅有22名皇家海军陆战队员组成的分遣队。他们与外界隔绝，无法获得增援，还面临着正在靠近的阿根廷海军部队。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="On 3 April, Argentine ships landed troops at Grytviken. The Marines fought from prepared positions, damaging the corvette ARA Guerrico and shooting down a Puma helicopter before Lieutenant Keith Mills surrendered his force in the face of overwhelming odds. South Georgia was occupied, complicating the British position even further."/>
+          <Run Text="4月3日，阿根廷部队乘船在古利德维肯登陆。海军陆战队员在预先准备的阵地上抵抗，击伤了阿根廷的格里科号护卫舰，还击落了一架美洲豹直升机。最终，基思·米尔斯中尉无力抵抗压倒性的敌军，选择投降。南乔治亚岛被占领，英国面临着更加复杂的处境。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

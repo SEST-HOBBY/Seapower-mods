@@ -1,0 +1,192 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- Lokalisiertes Kampagnendokument. Der Regeldatei-Loader lädt campaign_rules_<language>.xml
+       und greift ersatzweise auf die englische Datei zurück. Layout und Katalog-Bindings entsprechen der britischen Kampagne.
+       Für Argentinien gelten zeitabhängige Hafenaufenthalte und keine kampagnenweite Flaggschiffvorgabe. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TabControl Grid.Row="0">
+      <TabItem Header="Übersicht">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Südatlantik 1982 – Argentinien" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Ihr Auftrag" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Übernehmen Sie das Kommando über die argentinische Flotte und die Luftstreitkräfte – von der Operation bei Südgeorgien bis zur Schlacht um San Carlos. Ihre Schiffe, U-Boote und Flugzeuge bilden einen missionsübergreifenden Einsatzverband." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im Modus „Historische Verstärkungen“ erhalten Sie zu festgelegten Zeitpunkten Verstärkung. Im Modus „Punktebasiert“ stellen Sie Ihre eigenen Streitkräfte aus den im Einsatzgebiet verfügbaren Einheiten zusammen. Wählen Sie beim Einrichten der Kampagne die Option „Uneingeschränkt“, wenn Sie auch auf Einheiten außerhalb des regulären Kampagnenangebots zugreifen möchten." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Führung und Verluste" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="In dieser Kampagne muss kein bestimmtes Flottenflaggschiff erhalten bleiben. Der Verlust eines Flugzeugträgers oder eines Führungsschiffes führt nicht automatisch zum Ende der Kampagne. In einzelnen Missionen kann es jedoch erforderlich sein, ein bestimmtes Schiff vor der Versenkung zu bewahren oder in einen Rückzugsbereich zu bringen. Beachten Sie diese Missionsziele, bevor Sie Ihre Einheiten einsetzen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Vor jeder Operation" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Lesen Sie die Missionsbesprechung, prüfen Sie, welche Kräfte benötigt werden, und weisen Sie den Aufstellungsbereichen geeignete Task Forces zu. Prüfen Sie vor Missionsbeginn die Zuweisung der Flugzeuge, die verfügbaren Flüge und die verbleibenden Munitionsbestände." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Prüfen Sie, welche Schiffe sich zur Instandsetzung oder Munitionsversorgung im Hafen befinden und wann sie zurückkehren. Diese Schiffe stehen für Missionen vor ihrem Rückkehrtermin nicht zur Verfügung." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Vorausschauende Planung" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verluste, Schäden, Munitionsverbrauch und überlebende Besatzungen wirken sich auf spätere Operationen aus. Schonen Sie Ihre knappen Flugzeugbestände und Ihre Spezialschiffe. Auch die Verluste des Gegners beeinflussen, mit welchen Kräften er Ihnen später entgegentritt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Optionale Missionen stehen nur für begrenzte Zeit zur Verfügung. Wenn Sie die Hauptkampagne fortsetzen, können noch nicht abgeschlossene Nebenmissionen entfallen. Speichern Sie regelmäßig, insbesondere bevor Sie die Kampagne fortsetzen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Ausgang der Kampagne" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Mit der Versenkung beider britischer Flugzeugträger gewinnen Sie die Kampagne sofort. Sollten die Briten eine Landung bei San Carlos versuchen, können Sie auch gewinnen, indem Sie so viele Schiffe des Landungsverbandes versenken, dass die Landung scheitert. Andernfalls kann die letzte Operation zu einer Verhandlungslösung oder einer Niederlage führen. Entnehmen Sie die erforderlichen Missionsziele der jeweiligen Missionsbesprechung." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Streitkräfte">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Verstärkungen und Task Forces" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Historische Verstärkungen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im Verlauf der Kampagne erhalten Sie Verstärkung in Form von Schiffen, U-Booten und Flugzeugen. Diese werden Ihnen entweder als bereits zusammengestellte Task Groups oder als einzelne Einheiten in der Reserve zugewiesen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="In diesem Modus werden keine Einheiten mit Kampagnenpunkten erworben. Wann Ihnen Ersatz und Verstärkung zur Verfügung stehen, richtet sich nach dem Verstärkungsplan der Kampagne." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Punktebasiert" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Erwerben Sie im Task-Force-Editor Einheiten aus dem Angebot der ausgewählten Mission. Dafür benötigen Sie Kampagnenpunkte. Beachten Sie die zulässige Flottenstärke und die Anforderungen der Mission." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Der Abschluss von Missionen kann Ihnen zusätzliche Kampagnenpunkte einbringen und die zulässige Flottenstärke erhöhen. Der Schwierigkeitsgrad beeinflusst die anfänglichen Ressourcen, die Belohnungen, den Ausbildungsstand der Besatzungen und die Frage, ob erworbene Schiffe bereits über Bordluftfahrzeuge verfügen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Prüfen Sie beim Erwerb eines Schiffes, welche Luftfahrzeuge im Preis enthalten sind. Hubschrauber kosten Kampagnenpunkte, werden jedoch nicht auf die zulässige Flottenstärke angerechnet. In dieser Kampagne gibt es keinen länderspezifischen Preisnachlass." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Task Forces und Reserve" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Gliedern Sie Ihre Streitkräfte in einzelne Task Groups und verschieben Sie Einheiten bei Bedarf zwischen den Verbänden und der Reserve. Die Reserve dient der Bereitstellung von Einheiten und ist kein zusätzlicher Einsatzverband." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Für jede Mission gelten eigene Obergrenzen für Schiffe, U-Boote und Task Forces. Ziehen Sie die Schiffe auf der Kampagnenkarte in die jeweiligen Aufstellungsbereiche, um sie einzusetzen. Je nach Aufstellungsbereich können bestimmte Schiffstypen ausgeschlossen oder Flugzeugträger beziehungsweise Einheiten mit einer bestimmten Funktion vorgeschrieben sein." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Luftoperationen">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Luft- und U-Boot-Operationen" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="An Bord stationierte Luftfahrzeuge" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Weisen Sie die Luftfahrzeuge geeigneten Schiffen zu und prüfen Sie vor dem Einsatz deren Hangarkapazität. Die verfügbaren Luftfahrzeuge und erlittenen Verluste werden in die folgenden Missionen übernommen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nutzen Sie die in der ausgewählten Mission verfügbaren Optionen für Flüge, die bereits zu Missionsbeginn in der Luft sind. Jeder Flug muss die Vorgaben hinsichtlich Flugzeugtyp, Ausrüstung und Einsatzrolle erfüllen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Landgestützte Luftfahrzeuge" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Flugplätze auf dem Festland und den Inseln verfügen nur über eine begrenzte Anzahl an Luftfahrzeugen. In beiden Kampagnenmodi werden Ihnen im weiteren Verlauf zusätzliche Luftfahrzeuge zugewiesen. Jeder Verlust im Einsatz verringert die Zahl der für spätere Operationen verfügbaren Luftfahrzeuge." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Wählen Sie für die verfügbaren Flüge einer Mission geeignete landgestützte Luftfahrzeuge aus. Achten Sie auf den Ausgangsflugplatz, die Anzahl der Luftfahrzeuge und deren Ausrüstung. Prüfen Sie bei Flugplätzen, die in der Mission selbst vorhanden sind, vor dem Start die Einsatzbereitschaft der Luftfahrzeuge und die verbleibenden Munitionsbestände." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Bestände landgestützter Luftfahrzeuge und der Bordluftfahrzeuge werden getrennt geführt. Eine Verlegung von Luftfahrzeugen zwischen den Flugplätzen der Kampagne ist nicht möglich. Berücksichtigen Sie bei Ihrer Planung, an welchem Flugplatz die jeweilige Verstärkung eintrifft." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Exocet-Bestände" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Zu Beginn der Kampagne können Sie zwischen dem historischen Bestand von fünf luftgestützten AM39 Exocet und einem erhöhten Bestand von 100 Flugkörpern in Río Grande wählen. In beiden Fällen ist der Vorrat begrenzt. Die Einstellung lässt sich nach Kampagnenbeginn nicht mehr ändern. Prüfen Sie vor der Planung von Angriffen mit Super Étendard den verbleibenden Bestand am Flugplatz." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verstärkung für Stanley" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Im weiteren Verlauf der Kampagne erhalten Sie die Gelegenheit, Stanley zu verstärken und die Start- und Landebahn auszubauen. Wenn Sie die benötigten Versorgungsgüter erfolgreich anliefern, kann eine kleine Anzahl von Kampfflugzeugen direkt von Stanley aus operieren. Der lange und gefährliche Anflug vom Festland entfällt damit." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Optionale U-Boot-Operationen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Für U-Boot-Missionen gelten eigene Anforderungen an die einzusetzenden Einheiten. Ihr Ausgang kann spätere Operationen beeinflussen. Prüfen Sie, ob diese Missionen noch verfügbar sind, bevor Sie die Hauptkampagne fortsetzen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Logistik">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Einsatzbereitschaft der Task Force" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Instandsetzung und Munitionsversorgung" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Schiffe werden in Puerto Belgrano instand gesetzt und versorgt, U-Boote in Mar del Plata. Einheiten, die zur Instandsetzung oder Munitionsversorgung in den Hafen geschickt werden, stehen bis zu ihrem angegebenen Rückkehrtermin nicht zur Verfügung." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Leichte, mittlere und schwere Schäden können repariert werden. Auf dem mittleren Schwierigkeitsgrad dauert die Instandsetzung je nach Schadensgrad 5, 10 oder 30 Kampagnentage. Auf „Einfach“ halbiert sich die Dauer, auf „Schwierig“ erhöht sie sich um 50 Prozent. In beiden Fällen wird auf volle Tage aufgerundet." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Die Instandsetzung kostet in beiden Kampagnenmodi keine Kampagnenpunkte. Die Schiffe kehren vollständig repariert und mit aufgefüllten Munitionsbeständen zurück. Bei schweren Schäden kann ein Schiff für einen Großteil der verbleibenden Kampagne ausfallen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Bei einer gesonderten Fahrt zur Munitionsversorgung werden die Hin- und Rückfahrt mit 20 Knoten sowie 24 Stunden für die Munitionsübernahme berechnet. Prüfen Sie die gesamte Abwesenheitsdauer und den Rückkehrtermin, bevor Sie ein Schiff in den Hafen schicken. Zu bestimmten Zeitpunkten der Kampagne werden die Munitionsbestände automatisch und kostenlos aufgefüllt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verluste und Ersatz" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Für im Gefecht verlorene Schiffe erhalten Sie keine Kampagnenpunkte zurück. Im Modus „Punktebasiert“ wird Ihnen bei der Abgabe einer Einheit oder der Außerdienststellung einer schwer beschädigten Einheit nur ein Teil ihres Wertes gutgeschrieben. Die Höhe der Erstattung richtet sich nach dem gewählten Schwierigkeitsgrad." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Verstärkungen und neu zum Erwerb verfügbare Einheiten ersetzen bereits verlorene Luftfahrzeuge nicht automatisch. Berücksichtigen Sie bei Ihrer Planung sowohl die verbliebenen Bordluftfahrzeuge als auch die Anforderungen der nächsten Mission." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Rettung und Erfahrung" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Nehmen Sie Überlebende mit geeigneten Schiffen oder Hubschraubern auf, sofern die Lage dies zulässt. Im Modus „Punktebasiert“ erhalten Sie am Ende der Mission für jeweils zehn gerettete Überlebende einen Kampagnenpunkt." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Besatzungen gewinnen mit jeder überstandenen Mission an Erfahrung. Der Erhalt erfahrener Einheiten stärkt Ihre Streitkräfte für spätere Operationen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Dienstakte">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Kommandant und Kampagnenauszeichnungen" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Kommando über die argentinische Marine" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Sie beginnen die Kampagne als Kommandant der argentinischen Seestreitkräfte. Als Name ist Juan José Lombardo voreingestellt. In Ihrer Dienstakte werden der Kampagnenverlauf, die Gefechtsergebnisse, die Verluste und die Rettungen erfasst." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Ihre Auszeichnungen" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="Wählen Sie in Ihrer Dienstakte ein Ordensband aus, um die zugehörige Verleihungsurkunde einzusehen. Die Verleihungstexte sind an die Kampagne angepasst und richten sich nach Ihren Einsatzergebnissen." FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Einheitenkatalog">
+        <Grid Margin="16,14,16,18">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <TextBlock Text="Preise der Einheiten" FontSize="24" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+          <TextBlock Grid.Row="2" Text="Preisübersicht der in der Kampagne vorgesehenen Einheiten. Welche Einheiten Sie tatsächlich erwerben können, hängt von der ausgewählten Mission und dem Kampagnenmodus ab. Wählen Sie den Namen einer Klasse aus, um den zugehörigen Eintrag im Nachschlagewerk zu öffnen." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+
+          <Grid Grid.Row="4" Margin="0,0,16,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="210"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="150"/>
+              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="110"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="Nation" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Nation" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="1" Content="Klasse" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="ClassName" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="2" Content="Kategorie" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Category" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="3" Content="Typ" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Type" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="4" Content="Preis" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Price" Height="28" Padding="8,0" HorizontalContentAlignment="Right"/>
+          </Grid>
+
+          <Border Grid.Row="5" Height="1" Background="#59606B" Margin="0,0,16,0"/>
+
+          <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding RosterPriceRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#253140" BorderThickness="0,0,0,1" Margin="0,0,16,0">
+                  <Grid MinHeight="34" Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="210"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="150"/>
+                      <ColumnDefinition Width="220"/>
+                      <ColumnDefinition Width="110"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                      <Image Source="{Binding NationFlag}" Width="30" Height="20" Stretch="Uniform" Margin="0,0,8,0"/>
+                      <TextBlock Text="{Binding NationName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Command="{Binding OpenReferenceCommand}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="8,0"
+                            HorizontalContentAlignment="Left">
+                      <TextBlock Text="{Binding ClassName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+                    </Button>
+                    <TextBlock Grid.Column="2" Text="{Binding CategoryName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="3" Text="{Binding TypeName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="4" Text="{Binding PriceText}" FontSize="15" Foreground="#D8DDE8" TextAlignment="Right" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                  </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <!-- Allgemeine taktische Hinweise nach Kampagnenregeln und Einheitenkatalog einordnen. -->
+      <TabItem Header="Hinweise">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="Hinweise" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="Diese Kampagne unterscheidet sich grundlegend von anderen. Kleine Verbände, gleiche Waffensysteme auf beiden Seiten und knappe Ressourcen sorgen dafür, dass jeder Einsatz wohlüberlegt sein muss." FontSize="15" Margin="0,0,0,16" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Unterschiede zwischen den Flotten: "/><Run Text="Die britische Marine verfügt über besondere Stärken in der U-Jagd. Die argentinische Flotte ist vielseitig, doch viele ihrer Schiffe stammen noch aus dem Zweiten Weltkrieg und verfügen nur über eine schwache Flugabwehr."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Begrenzte Reichweite: "/><Run Text="Keine der beiden Seiten verfügt über Superträger oder die Möglichkeit, große Salven weitreichender Flugkörper abzufeuern. Die wenigen auf den Flugzeugträgern stationierten Luftfahrzeuge können nicht überall gleichzeitig eingesetzt werden."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Gleiche Waffensysteme: "/><Run Text="Beide Flotten verfügen über Exocet-Flugkörper. Sowohl die britischen Zerstörer des Typs 42 als auch die argentinischen Zerstörer der Hércules-Klasse sind zudem mit Sea Dart ausgerüstet."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Knappe Munitionsbestände: "/><Run Text="Mit dem historischen Munitionsbestand stehen Ihren Super Étendard lediglich fünf Exocet zur Verfügung. Identifizieren Sie lohnende Ziele, bevor Sie diese Flugkörper einsetzen."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Wenige Möglichkeiten für Angriffe aus der Distanz: "/><Run Text="Bei den meisten Angriffen müssen Skyhawk und Dagger im Tiefflug an ihre Ziele heranfliegen und ungelenkte Bomben aus geringer Entfernung abwerfen. Planen Sie den An- und Abflug sorgfältig."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Sea Harrier + AIM-9L: "/><Run Text="Eine tödliche Kombination für Ihre Angriffsflugzeuge. Meiden Sie feindliche Luftkampfpatrouillen und schonen Sie Ihre Angriffsflugzeuge für die Bekämpfung feindlicher Schiffe."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Sea Wolf: "/><Run Text="Die Fregatten der Broadsword-Klasse verfügen über eine wirksame Flugabwehr mit geringer Reichweite. Berücksichtigen Sie deren Wirkungsbereich bei der Planung Ihrer Bombenangriffe und meiden Sie ihn nach Möglichkeit."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Begrenzte U-Boot-Kräfte: "/><Run Text="Die britischen Atom-U-Boote sind hinsichtlich Geschwindigkeit und Ausdauer überlegen. Nutzen Sie die geräuscharme Fahrt der San Luis für Hinterhalte und setzen Sie die betagte Santa Fe mit besonderer Vorsicht ein."/></TextBlock>
+            <TextBlock FontSize="15" Margin="0,0,0,12" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"><Run FontWeight="Bold" Text="Jeder Einsatz zählt: "/><Run Text="Die langen Anflugwege vom Festland schränken die Zahl der verfügbaren Flugzeuge ein. Koordinieren Sie Ihre Angriffe, achten Sie auf den Treibstoffverbrauch und schonen Sie Ihre Kräfte für spätere Operationen."/></TextBlock>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Schließen'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

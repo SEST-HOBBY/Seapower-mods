@@ -21,7 +21,7 @@
         <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
 	<TextBlock Grid.Row="0" Grid.ColumnSpan="4" HorizontalAlignment="Center" FontSize="24">
-		引导任务系列
+		引导场景系列
 	</TextBlock>
 	<TextBlock Grid.Row="1" Grid.ColumnSpan="4" HorizontalAlignment="Center" FontSize="36" FontWeight="Bold">
 		纳尔维克反击
@@ -62,14 +62,14 @@
 		• 允许摧毁所有敌方（红色）单位。
 		<LineBreak/>
 		<LineBreak/>
-		辐射控制：
+		辐射管制：
 		<LineBreak/>
 		• 无限制。所有雷达保持开机，确保发现所有敌方接触。
 		<LineBreak/>
 		<LineBreak/>
 		目标：
 		<LineBreak/>
-		• 你至少有一艘船只不被击沉。
+		• 确保至少一艘船只不被摧毁。
 		<LineBreak/>
 		• 摧毁遭遇的所有敌方船只。
 		<LineBreak/>
