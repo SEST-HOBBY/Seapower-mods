@@ -37,7 +37,7 @@
 
 		<!-- Map Labels -->
 		<TextBlock Foreground="SteelBlue" Text="南海" HorizontalAlignment="Center" FontStyle="Italic" FontSize="16" FontWeight="Bold" Canvas.Left="400" Canvas.Top="100"/>
-		<TextBlock Foreground="Black" Text="永乐环礁" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="500" Canvas.Top="350"/>
+		<TextBlock Foreground="Black" Text="永乐群岛" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="500" Canvas.Top="350"/>
 		
 		<!-- 1st Surface Force -->
 		<StackPanel Orientation="Vertical" Canvas.Left="850" Canvas.Top="350">

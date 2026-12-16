@@ -21,26 +21,26 @@
       <Ellipse Width="22" Height="24" Fill="#35362F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,119,0,0"/>
       <Ellipse Width="22" Height="24" Fill="#35362F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,481,0,0"/>
       <Ellipse Width="22" Height="24" Fill="#35362F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,842,0,0"/>
-      <TextBlock x:Name="TopClassification" Text="S E C R E T" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"/>
+      <TextBlock x:Name="TopClassification" Text="机密" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"/>
       <!-- Editable rubber-stamp impressions. No archival serials or signatures are copied. -->
-      <TextBlock x:Name="SecretStamp" Text="SECRET" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="48" Opacity="0.82" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,63,64,0">
+      <TextBlock x:Name="SecretStamp" Text="机密" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="48" Opacity="0.82" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,63,64,0">
         <TextBlock.RenderTransform><RotateTransform Angle="7"/></TextBlock.RenderTransform>
       </TextBlock>
-      <TextBlock x:Name="PrecedenceStamp" Text="PRIORITY" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="49" Opacity="0.85" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,178,67,0">
+      <TextBlock x:Name="PrecedenceStamp" Text="优先" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="49" Opacity="0.85" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,178,67,0">
         <TextBlock.RenderTransform><RotateTransform Angle="-2"/></TextBlock.RenderTransform>
       </TextBlock>
       <StackPanel Margin="74,138,65,0" VerticalAlignment="Top">
-        <TextBlock x:Name="Precedence" Text="PRIORITY  06 MAY 82" Margin="0,0,0,30"/>
+        <TextBlock x:Name="Precedence" Text="优先  1982年5月6日" Margin="0,0,0,30"/>
         <Grid Margin="0,0,0,29">
           <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <StackPanel><TextBlock Text="FM"/><TextBlock Text="TO"/></StackPanel>
-          <StackPanel Grid.Column="1"><TextBlock x:Name="Originator" Text="FOSM"/><TextBlock x:Name="Addressee" Text="SUBMARINE COMMANDER"/></StackPanel>
+          <StackPanel><TextBlock Text="发件："/><TextBlock Text="收件："/></StackPanel>
+          <StackPanel Grid.Column="1"><TextBlock x:Name="Originator" Text="潜艇部队司令"/><TextBlock x:Name="Addressee" Text="潜艇艇长"/></StackPanel>
         </Grid>
-        <TextBlock x:Name="HandlingStamp" Text="UK EYES B" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="49" Opacity="0.86" HorizontalAlignment="Center" Margin="100,0,0,28">
+        <TextBlock x:Name="HandlingStamp" Text="仅限B类英国人员查看" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="49" Opacity="0.86" HorizontalAlignment="Center" Margin="100,0,0,28">
           <TextBlock.RenderTransform><RotateTransform Angle="-3"/></TextBlock.RenderTransform>
         </TextBlock>
-        <TextBlock x:Name="HandlingLine" Text="S E C R E T  UK EYES BRAVO"/>
-        <TextBlock x:Name="Subject" Text="OPERATION CORPORATE - CONTINUATION OF PATROL" Margin="0,0,0,9"/>
+        <TextBlock x:Name="HandlingLine" Text="机密/仅限B类英国人员查看"/>
+        <TextBlock x:Name="Subject" Text="共同行动——继续巡逻" Margin="0,0,0,9"/>
         <StackPanel x:Name="SignalBody">
           <StackPanel.Resources>
             <Style TargetType="{x:Type TextBlock}">
@@ -50,17 +50,17 @@
               <Setter Property="Margin" Value="0,0,0,9"/>
             </Style>
           </StackPanel.Resources>
-          <TextBlock x:Name="Paragraph1" Text="1. YOUR REPORT RECEIVED. REMAIN IN DEEP WATER TO SEAWARD OF THE PATAGONIAN COAST PENDING FURTHER ORDERS."/>
-          <TextBlock x:Name="Paragraph2" Text="2. ENEMY ANTI-SUBMARINE SEARCHES MAY CONTINUE AFTER LOSS OF CONTACT. AVOID DISCLOSING YOUR POSITION. READ BROADCAST AS THE TACTICAL SITUATION PERMITS."/>
-          <TextBlock x:Name="Paragraph3" Text="3. AT NEXT REPORTING OPPORTUNITY STATE TORPEDO OUTFIT REMAINING AND ANY DAMAGE OR DEFECT LIMITING YOUR ABILITY TO CONTINUE PATROL."/>
-          <TextBlock x:Name="Paragraph4" Text="4. FURTHER TASKING WILL FOLLOW SEPARATELY. NO OPPORTUNITY FOR REPLENISHMENT IS ENVISAGED BEFORE YOUR NEXT OPERATION."/>
+          <TextBlock x:Name="Paragraph1" Text="1.已收到你的报告。停留在巴塔哥尼亚海岸外的深水区，等待进一步命令。"/>
+          <TextBlock x:Name="Paragraph2" Text="2.敌方可能在失去接触后继续进行反潜搜索。切勿暴露自身位置。在战术态势允许时阅读广播信息。"/>
+          <TextBlock x:Name="Paragraph3" Text="3.下次报告时需说明剩余鱼雷储备情况，并且报告任何可能影响继续巡逻的损伤或故障。"/>
+          <TextBlock x:Name="Paragraph4" Text="4.后续任务将另行传达。预计在下次行动前无法进行补给。"/>
         </StackPanel>
-        <TextBlock x:Name="EndOfSignal" Text="BT" Margin="0,8,0,0"/>
+        <TextBlock x:Name="EndOfSignal" Text="正文分隔" Margin="0,8,0,0"/>
       </StackPanel>
-      <TextBlock x:Name="BottomHandlingStamp" Text="UK EYES B" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="47" Opacity="0.86" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,78,104">
+      <TextBlock x:Name="BottomHandlingStamp" Text="仅限B类英国人员查看" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="47" Opacity="0.86" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,78,104">
         <TextBlock.RenderTransform><RotateTransform Angle="-4"/></TextBlock.RenderTransform>
       </TextBlock>
-      <TextBlock x:Name="BottomClassification" Text="S E C R E T" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24"/>
+      <TextBlock x:Name="BottomClassification" Text="机密" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24"/>
     </Grid>
   </Border>
 </Viewbox>

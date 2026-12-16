@@ -13,10 +13,10 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="6 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="6/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -25,12 +25,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-uk/art/cn/sa1982_uk_opening_6_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_hermes_broadsword]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="HMS Broadsword alongside HMS Hermes, 1982, steaming towards the Falklands." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="The Task Force Sails" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="开往福克兰群岛的阔剑号和赫耳墨斯号。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="特遣舰队启航" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="On 5 April, the leading elements of the Royal Navy task force sailed from the United Kingdom under Operation Corporate. The carriers HMS Hermes and HMS Invincible, their Sea Harriers, escorting destroyers and frigates, submarines, Royal Fleet Auxiliaries and merchant shipping would converge as they headed south. The force was assembled at remarkable speed, drawing from British units stationed across the Atlantic and Mediterranean."/>
+          <Run Text="4月5日，作为共同行动的一部分，英国皇家海军特遣舰队的先头部队从英国启航。赫耳墨斯号和无敌号航母、舰上的海鹞战斗机、护航的驱逐舰和护卫舰、潜艇、皇家辅助舰队和商船将在南下的途中会合。这支部队的兵力抽调自英国在整个大西洋和地中海的各单位，并且以惊人的速度完成了集结。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Rear Admiral Sandy Woodward would command the carrier battle group as the task force assembled on its passage south. The voyage offered time to prepare, but the force had sailed in haste and much remained to be done. Ships drawn from widely separated stations had to come together, ready to conduct and sustain operations far from home."/>
+          <Run Text="在特遣舰队集结南下的同时，海军少将桑迪·伍德沃德将负责指挥航母战斗群。漫长的航行为准备工作预留了时间，但由于部队出发仓促，仍有大量事务需要处理。从各分散地点抽调来的船只必须合而为一，并且做好在远离本土的环境下执行和维持作战行动的准备。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

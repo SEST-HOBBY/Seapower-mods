@@ -1,0 +1,35 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+<Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+		
+	<TextBlock Grid.Row="1" Grid.ColumnSpan="4" HorizontalAlignment="Left" FontSize="{StaticResource Font.Size.Header}" Foreground="Black">立即<LineBreak />1981年10月16日0900Z时</TextBlock>
+    
+
+    <TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="发件：" Foreground="Black" />
+    <TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="第六舰队司令" Foreground="Black" TextWrapping="Wrap" />
+    <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="收件：" Foreground="Black" />
+    <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="德克萨斯号水面行动群/第60.1.1特遣分队指挥官" Foreground="Black" TextWrapping="Wrap" />
+	<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="抄送：" Foreground="Black" />
+    <TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Foreground="Black" TextWrapping="Wrap">第60特遣舰队指挥官<LineBreak />第8潜艇大队指挥官</TextBlock>
+    <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="主题：" Foreground="Black" />
+    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="执行命令——从演习区域撤离" Foreground="Black" TextWrapping="Wrap" />
+	    
+    <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap" Foreground="Black">机密<LineBreak /><LineBreak />1.（机密）态势：鉴于叙利亚在演习区域内开展敌对海空活动，第六舰队司令要求停止演习。<LineBreak /><LineBreak />2.（机密）任务：德克萨斯号水面行动群（第60.1.1特遣分队）在收到此命令后立即撤往塞浦路斯东北方的指定区域。<LineBreak /><LineBreak />3.（机密）执行：向北航行，再向西北航行，前往撤离区域。各单位互相保持防空和反潜支援。根据下方的交战规则与敌方部队交战。不得因追击撤退中的敌方单位而延误撤离。<LineBreak /><LineBreak />4.（机密）提示：叙利亚快速攻击艇可能从海岸出击。叙利亚空军单位也可能出击，为海军提供支援。敌方潜艇可能在你的预设航线上活动。<LineBreak /><LineBreak />5.（机密）友方部队：第8潜艇大队指挥官部下的六线鱼号正在附近海域行动。如果存在影响你调动的水下接触，第六舰队司令将在报告可用时转发。<LineBreak /><LineBreak />6.（机密）交战规则：鉴于近期对美军的袭击，叙利亚军队已被认定为敌军；一旦明确识别，即可对其开火。此区域内仍有大量中立船只和民用飞机航行。务必避免造成平民伤亡。目前尚未授权你打击岸上设施。<LineBreak /><LineBreak />7.（机密）抵达撤离区域后等待进一步命令。祝你好运，猎杀愉快。第六舰队司令发。<LineBreak /><LineBreak />机密<LineBreak />解密：由原始发布机构决定</TextBlock>
+
+</Grid>

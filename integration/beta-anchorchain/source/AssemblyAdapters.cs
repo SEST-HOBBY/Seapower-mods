@@ -40,6 +40,26 @@ public static partial class BetaAssemblyPolicy
         internal Dictionary<string, string> AuditByHash;
         internal string ExpectedAuditFor(string hash) =>
             AuditByHash != null && AuditByHash.TryGetValue(hash, out string audit) ? audit : ExpectedAudit;
+        // A rule that only a later game build needs (a member it re-signed)
+        // runs only on that build; this adds its count to the audit for the
+        // native the image is prepared against. Null: the audit is the same
+        // on every reviewed build.
+        internal Func<ModuleDefinition, string, string> AuditForNative;
+        internal string ExpectedAuditOn(string hash, ModuleDefinition native) =>
+            AuditForNative == null ? ExpectedAuditFor(hash) : AuditForNative(native, ExpectedAuditFor(hash));
+    }
+
+    // Adds one rule's count to an audit string, kept in the audit's ordinal key order.
+    internal static string WithAuditRule(string audit, string rule, int count)
+    {
+        var counts = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var part in audit.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries)) {
+            int at = part.IndexOf('=');
+            counts[part.Substring(0, at)] = part.Substring(at + 1);
+        }
+        if (counts.ContainsKey(rule)) throw new InvalidOperationException("Audit already counts " + rule);
+        counts[rule] = count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return String.Join(", ", counts.Select(x => x.Key + "=" + x.Value));
     }
 
     internal sealed class AdapterScope
@@ -217,7 +237,7 @@ public static partial class BetaAssemblyPolicy
         // Audits are against the captured images, not guesses about filename or
         // version. Unexpected counts reject the private image before CLR load.
         string audit = String.Join(", ", counts.Select(x => x.Key + "=" + x.Value));
-        string expected = adapter != null ? adapter.ExpectedAuditFor(hash) : identify ? "bearings=10, hail-guard=1, locations=2, sender-guard=3, ui=5" :
+        string expected = adapter != null ? adapter.ExpectedAuditOn(hash, native) : identify ? "bearings=10, hail-guard=1, locations=2, sender-guard=3, ui=5" :
             "engagement-ranges=1, launch-range=1, ui=4";
         if (audit != expected) throw new InvalidOperationException(module.Assembly.Name.Name + " beta rewrite audit changed: " + audit);
         return audit;

@@ -7,6 +7,15 @@
 // The inline campaign rules in AssemblyAdapters.cs (attack-property,
 // fuel-refresh, HasNightCapableSensors, locations) still run because
 // campaign == true; this adapter adds the map rules and owns the audit.
+// 0.9.3-261216 (adc9a567) gives FlightDeck.createLaunchTask an eighth,
+// optional parameter (bool missionPreparation = false). The mod's one direct
+// call, in BattleSession.LaunchFromDeck (the battle AI's deck launches), names
+// the seven-parameter method, so on 261216 that method could not be compiled
+// and every AI deck launch failed. On a build with the new signature (and
+// without the old one) the call passes the game's own default; earlier builds
+// keep the call as written, and the audit counts the rule only where it runs.
+// The mod's Harmony prefix on createLaunchTask binds by name and by
+// ____baseObject/__0/__result, which fit both signatures.
 using System;
 using System.Linq;
 using Mono.Cecil;
@@ -27,7 +36,22 @@ public static partial class BetaAssemblyPolicy
         // 1.0.5 reads Assembly.Location once more (the shared locations rule);
         // every other rewrite has the same count at the same checked sites.
         AuditByHash = new() { [Campaign105Hash] = Campaign261123Audit.Replace("locations=4", "locations=5") },
+        AuditForNative = (native, audit) => LaunchTaskTakesPreparation(native) ? WithAuditRule(audit, "launch-task-arity", 1) : audit,
     };
+
+    // True on a game whose FlightDeck.createLaunchTask has the eighth,
+    // optional missionPreparation parameter (0.9.3-261216) and no longer the
+    // seven-parameter form the captured images call.
+    internal static bool LaunchTaskTakesPreparation(ModuleDefinition native)
+    {
+        var launches = native.GetType("SeaPower.FlightDeck")?.Methods.Where(m => m.Name == "createLaunchTask" && m.HasThis).ToList();
+        if (launches == null || launches.Count != 1) return false;
+        var p = launches[0].Parameters;
+        return p.Count == 8 && ParameterTypes(launches[0], "SeaPower.VehicleTypeOnBoard", "SeaPower.Loadout", "SeaPower.Squadron", "System.String",
+                "SeaPower.LaunchTaskParameters", "System.Boolean", "System.Single", "System.Boolean") &&
+            p[7].Name == "missionPreparation" && p[7].IsOptional && p[7].HasConstant && Equals(p[7].Constant, false) &&
+            launches[0].ReturnType.FullName == "SeaPower.PendingLaunchTask";
+    }
 
     private static bool Campaign261123Rewrite(AdapterScope scope, TypeDefinition type, MethodDefinition method)
     {
@@ -103,6 +127,15 @@ public static partial class BetaAssemblyPolicy
             // 261123 adds [opt] MapProcessedHeight = null; the game's own campaign globe passes null.
             AppendDefaults(scope.Module, scope.Native, method, instruction, call, "terrain-background");
             scope.Count("terrain-background"); return true;
+        }
+        if (owner == "SeaPower.FlightDeck" && call.Name == "createLaunchTask" && call.HasThis && LaunchTaskTakesPreparation(scope.Native)) {
+            if (instruction.OpCode != OpCodes.Callvirt || at != "DynamicCampaignMod.Game.Battle.BattleSession::LaunchFromDeck" ||
+                call.ReturnType.FullName != "SeaPower.PendingLaunchTask" ||
+                !ParameterTypes(call, "SeaPower.VehicleTypeOnBoard", "SeaPower.Loadout", "SeaPower.Squadron", "System.String",
+                    "SeaPower.LaunchTaskParameters", "System.Boolean", "System.Single"))
+                throw new InvalidOperationException("Uninspected DCM launch task call in " + at);
+            AppendDefaults(scope.Module, scope.Native, method, instruction, call, "launch-task-arity");
+            scope.Count("launch-task-arity"); return true;
         }
         if (at == "DynamicCampaignMod.UI.Map.GlobeMap::Fail" && owner == "SeapowerUI.MapViewModel" && call.Name == "get_Instance" &&
             call.HasThis && call.Parameters.Count == 0) {

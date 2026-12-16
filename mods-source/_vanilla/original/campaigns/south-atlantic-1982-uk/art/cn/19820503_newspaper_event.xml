@@ -36,10 +36,10 @@
           <Border Background="#CC3F37" Margin="0,0,13,0">
             <Grid>
               <Viewbox Stretch="Fill" Height="17" Width="84" Margin="0,6,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="THE" Foreground="#FFF6DF" FontStyle="Normal" x:Name="TextTHE" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="" Foreground="#FFF6DF" FontStyle="Normal" x:Name="TextTHE" />
               </Viewbox>
               <Viewbox Stretch="Fill" Margin="16,26,35,6">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-35,0,-28" Text="Moon" Foreground="#FFF6DF" x:Name="PaperName" FontStyle="Normal">
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-40,0,-10" Text="月亮报" Foreground="#FFF6DF" x:Name="PaperName" FontStyle="Normal">
                   <TextBlock.RenderTransform>
                     <SkewTransform AngleX="-12" CenterY="75" />
                   </TextBlock.RenderTransform>
@@ -55,12 +55,12 @@
                 <RowDefinition Height="*" />
               </Grid.RowDefinitions>
               <Viewbox Stretch="Fill" Grid.Row="0">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="QE2 IS SET TO" Foreground="#E5DFCC" FontStyle="Normal" x:Name="TextQE2ISSETTO" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="伊丽莎白女王二号" Foreground="#E5DFCC" FontStyle="Normal" x:Name="TextQE2ISSETTO" />
               </Viewbox>
               <Viewbox Stretch="Fill" Grid.Row="1">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="SAIL FOR WAR" Foreground="#E5DFCC" FontStyle="Normal" x:Name="TextSAILFORWAR" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="即将奔赴战场" Foreground="#E5DFCC" FontStyle="Normal" x:Name="TextSAILFORWAR" />
               </Viewbox>
-              <TextBlock Style="{StaticResource ArticleText}" FontSize="13" Grid.Row="2" Foreground="#E5DFCC">A great liner prepares for a new role as the fleet builds up in the South Atlantic. Fresh stores reach the ships. Full report inside.</TextBlock>
+              <TextBlock Style="{StaticResource ArticleText}" FontSize="14" Grid.Row="2" Foreground="#E5DFCC">随着舰队在南大西洋集结，这艘大型客轮正准备承担新的任务。新的物资已送抵各舰。完整报道见内部。</TextBlock>
             </Grid>
           </Border>
           <Grid Grid.Column="2">
@@ -69,13 +69,13 @@
               <RowDefinition Height="30" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Viewbox Stretch="Fill" Grid.Row="0">
-              <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="We told" x:Name="TextWetold" FontStyle="Normal" />
+            <Viewbox Grid.Row="0">
+              <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="本报" x:Name="TextWetold" FontStyle="Normal" />
             </Viewbox>
-            <Viewbox Stretch="Fill" Grid.Row="1">
-              <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="you first" x:Name="Textyoufirst" FontStyle="Normal" />
+            <Viewbox Grid.Row="1">
+              <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="首发" x:Name="Textyoufirst" FontStyle="Normal" />
             </Viewbox>
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="12" Grid.Row="2">More news from the fleet, with reports from London and the South Atlantic. The latest pictures and reports inside.</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="14" Grid.Row="2">来自舰队的更多新闻，包括来自伦敦和南大西洋的报道。最新图片和报道见内部。</TextBlock>
           </Grid>
         </Grid>
         <Grid Grid.Row="1" Margin="0,5,0,0">
@@ -84,12 +84,12 @@
             <ColumnDefinition Width="60" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <TextBlock Style="{StaticResource ArticleText}" FontSize="11" VerticalAlignment="Center">Tuesday, May 4, 1982</TextBlock>
-          <TextBlock Style="{StaticResource ArticleText}" FontSize="13" FontWeight="Bold" Grid.Column="1" TextAlignment="Center">14p</TextBlock>
-          <TextBlock Style="{StaticResource ArticleText}" FontSize="11" FontWeight="Bold" Grid.Column="2" TextAlignment="Right">FIRST FOR THE FLEET</TextBlock>
+          <TextBlock Style="{StaticResource ArticleText}" FontSize="17" VerticalAlignment="Center">1982年5月4日，星期二</TextBlock>
+          <TextBlock Style="{StaticResource ArticleText}" FontSize="17" FontWeight="Bold" Grid.Column="1" TextAlignment="Center">14便士</TextBlock>
+          <TextBlock Style="{StaticResource ArticleText}" FontSize="17" FontWeight="Bold" Grid.Column="2" TextAlignment="Right">头版舰队新闻</TextBlock>
         </Grid>
         <Viewbox Stretch="Fill" Grid.Row="2" Margin="0,11,0,13">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-20" Text="GOTCHA" x:Name="HeadlineLine1" FontStyle="Normal" />
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-15,0,0" Text="  拿下！" x:Name="HeadlineLine1" FontStyle="Normal" />
         </Viewbox>
         <Grid Grid.Row="3">
           <Grid.ColumnDefinitions>
@@ -114,8 +114,8 @@
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-6,10,0" Text="SUNK" FontStyle="Normal" x:Name="TextSUNK" FontSize="32" VerticalAlignment="Top" />
-                <TextBlock Style="{StaticResource ArticleText}" FontSize="12" Grid.Column="1" Margin="0,0,0,0">First reports from the fleet told of a strike against an Argentine gunboat.</TextBlock>
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-6,10,0" Text="击沉" FontStyle="Normal" x:Name="TextSUNK" FontSize="32" VerticalAlignment="Top" />
+                <TextBlock Style="{StaticResource ArticleText}" FontSize="16" Grid.Column="1" Margin="0,0,0,0">来自舰队的首批报告记录了一次针对阿根廷炮艇的打击。</TextBlock>
               </Grid>
             </Grid>
             <Grid Grid.Row="1" Margin="0,0,0,8">
@@ -131,8 +131,8 @@
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-6,10,0" Text="CRIPPLED" FontStyle="Normal" x:Name="TextCRIPPLED" FontSize="32" VerticalAlignment="Top" />
-                <TextBlock Style="{StaticResource ArticleText}" FontSize="12" Grid.Column="1" Margin="0,0,0,0">The cruiser General Belgrano, at the centre of the latest reports from the South Atlantic.</TextBlock>
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-6,10,0" Text="重创" FontStyle="Normal" x:Name="TextCRIPPLED" FontSize="32" VerticalAlignment="Top" />
+                <TextBlock Style="{StaticResource ArticleText}" FontSize="16" Grid.Column="1" Margin="0,0,0,0">贝尔格拉诺将军号巡洋舰是南大西洋最新报道的焦点。</TextBlock>
               </Grid>
             </Grid>
           </Grid>
@@ -146,22 +146,22 @@
             </Grid.RowDefinitions>
             <Border Grid.Row="0" BorderBrush="#292A25" BorderThickness="0,0,0,3" Padding="0,0,0,5">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="Our lads sink" x:Name="TextOurladssink" FontStyle="Normal" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="小伙子们" x:Name="TextOurladssink" FontStyle="Normal" />
               </Viewbox>
             </Border>
             <Border Grid.Row="1" BorderBrush="#292A25" BorderThickness="0,0,0,3" Padding="0,0,0,5">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="gunboat and" x:Name="Textgunboatand" FontStyle="Normal" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="击沉炮艇" x:Name="Textgunboatand" FontStyle="Normal" />
               </Viewbox>
             </Border>
             <Border Grid.Row="2" BorderBrush="#292A25" BorderThickness="0,0,0,3" Padding="0,0,0,5">
               <Viewbox Stretch="Fill">
-                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="hole cruiser" x:Name="Textholecruiser" FontStyle="Normal" />
+                <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="并击中巡洋舰" x:Name="Textholecruiser" FontStyle="Normal" />
               </Viewbox>
             </Border>
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="11" FontWeight="Bold" Grid.Row="3" TextAlignment="Center" Margin="0,7,0,3">By OUR DEFENCE STAFF</TextBlock>
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="16" FontWeight="Bold" Grid.Row="4" TextAlignment="Left" x:Name="LeadArticle">THE NAVY struck in the South Atlantic last night as reports of attacks on Argentine warships reached London.<LineBreak />
-              <LineBreak />The first reports spoke of a gunboat lost and a cruiser badly damaged. Families waited for further news while ministers met to assess the next move.</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="14" FontWeight="Bold" Grid.Row="3" TextAlignment="Center" Margin="0,7,0,3">本报国防报道组</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="16" FontWeight="Bold" Grid.Row="4" TextAlignment="Left" x:Name="LeadArticle">昨夜，英国海军在南大西洋发动打击，阿根廷军舰遭到攻击的消息也传到了伦敦。<LineBreak />
+              <LineBreak />最初的报告显示一艘炮艇损毁，一艘巡洋舰严重受损。家属们等待着进一步的消息，而大臣们齐聚一堂，评估下一步行动。</TextBlock>
           </Grid>
         </Grid>
         <Grid Grid.Row="4" Margin="0,8,0,8" x:Name="BottomNews">
@@ -170,8 +170,8 @@
             <RowDefinition Height="56" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
-          <Viewbox Stretch="Fill">
-            <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" FontStyle="Normal" Margin="0,-20,0,-10" Text="UNION BOYCOTTS WAR" x:Name="BottomHeadline" />
+          <Viewbox>
+            <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" FontStyle="Normal" Margin="0,-20,0,-10" Text="工会抵制战争" x:Name="BottomHeadline" />
           </Viewbox>
           <Grid Grid.Row="1" Margin="0,8,0,0">
             <Grid.ColumnDefinitions>
@@ -183,14 +183,14 @@
             </Grid.ColumnDefinitions>
             <Border Grid.Column="3" BorderBrush="#928C7C" BorderThickness="1,0,0,0" Opacity="0.65" Width="1" HorizontalAlignment="Center" />
             <Border Grid.Column="1" BorderBrush="#928C7C" BorderThickness="1,0,0,0" Opacity="0.65" Width="1" HorizontalAlignment="Center" />
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Grid.Column="0" Margin="0" x:Name="BottomArticle1">Dockside workers debated fresh action yesterday as the growing crisis brought urgent calls for ships and supplies. A stream of lorries carried equipment to the waterfront while crews worked through the night. Union officials faced appeals to keep the ships moving as the Government called for a united effort. Preparations continued at the ports as more stores arrived, destined for vessels already waiting to sail.</TextBlock>
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Grid.Column="2" Margin="0" x:Name="BottomArticle2">Ministers appealed for the preparations to continue. Families crowded the gates as sailors returned from leave and the ships took on stores for the long voyage south. The mood was anxious but determined. Along the waterfront, work went on under floodlights as men checked equipment and loaded the last supplies. More vessels were expected to join the operation, with crews standing by for orders throughout the night.</TextBlock>
-            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Margin="0" Grid.Column="4" x:Name="BottomArticle3">Fresh reports brought a day of anxious waiting. The fleet remained at sea as diplomats pressed for an answer. In London, there was no sign of a quick end to the crisis. Further details were expected as messages reached the capital. Families gathered around radios and television sets for the latest bulletin. For those with relatives aboard the ships, the wait for definite news seemed endless. Ministers said more information would be released as soon as it could be confirmed.</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Grid.Column="0" Margin="0" x:Name="BottomArticle1">昨天，码头工人们讨论了最新的行动，不断升级的危机导致对船只和补给的需求也日益迫切。源源不断的卡车将装备运往码头，船员们彻夜工作。政府呼吁各方团结一致，工会官员也面临着确保船只顺利启航的需求。港口内，准备工作仍在继续，更多物资接连抵达，随即被装上正待启航的船只。</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Grid.Column="2" Margin="0" x:Name="BottomArticle2">政府官员呼吁继续推进准备工作。水兵们结束休假，码头大门前满是送行的家属。船只正在装载物资，准备踏上南下的漫长征途。气氛既焦灼又坚定。码头的工人们在泛光灯下工作，检查装备并装载最后一批补给。预计还会有更多船只加入行动，船员们整夜等待着命令。</TextBlock>
+            <TextBlock Style="{StaticResource ArticleText}" FontSize="15" Margin="0" Grid.Column="4" x:Name="BottomArticle3">新的报道带来了一天的焦急等待。舰队仍在海上，而外交官们正加紧寻求解决方案。在伦敦，这场危机还没有迅速平息的迹象。随着更多信息传回首都，公众也期待着进一步了解事态。家属们围在收音机和电视旁，等待着最新的公告。对于那些亲人随船出海的人来说，等待确切消息的过程无比漫长。政府官员表示，一旦有更多消息得到确认，便会立即对外公布。</TextBlock>
           </Grid>
         </Grid>
         <Border Grid.Row="5" Background="#292A25" Padding="7,6">
-          <Viewbox Stretch="Fill">
-            <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="£50,000 BINGO! Today’s lucky numbers are on Page 10" Foreground="#E5DFCC" FontWeight="Normal" x:Name="Text50000BINGOTodaysluckynumbersareonPa" FontStyle="Normal" />
+          <Viewbox>
+            <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="5万英镑大奖！今日幸运号码见第10页" Foreground="#E5DFCC" FontWeight="Normal" x:Name="Text50000BINGOTodaysluckynumbersareonPa" FontStyle="Normal" />
           </Viewbox>
         </Border>
       </Grid>

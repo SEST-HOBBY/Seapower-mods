@@ -52,6 +52,16 @@ static partial class BetaApiTests
         // Pop-Out Windows 2.1.0 calls CameraManager.IsPipSource(Camera), which
         // 261204b does not have, so the fork's native-member check holds it
         // (Keel starts it, and SEST binds only its reviewed images).
+        // 261216 (16 Dec): FlightDeck.createLaunchTask gains an eighth, optional
+        // parameter. Custom Loadout Editor's LaunchAircraft calls the seven-
+        // parameter form in all three of its images, so the native-member check
+        // holds LoadoutManager.dll and LoadoutManagerBeta.dll too (0_8_7 was
+        // held already). Under Keel, MNO Loader leaves them to Keel with its
+        // note; the author's update is the fix.
+        bool launchArity;
+        using (var game=ModuleDefinition.ReadModule(native))
+            launchArity=(bool)typeof(BetaAssemblyPolicy).GetMethod("LaunchTaskTakesPreparation",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
+                .Invoke(null,new object[] { game });
         bool tacMapAdapted=typeof(BetaAssemblyPolicy).GetMethod("AdapterFor",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
             .Invoke(null,new object[] { "bdc418647e5a4d9dc98d532ea813d4a9158d9171e70ffb753e39bfca1152b142" })!=null;
         var expectedHeld=new[] {
@@ -61,7 +71,9 @@ static partial class BetaApiTests
             "3819522350/AlpineExteriorCameras.dll", "3819522350/K5KrakenContactStrike.dll", "3820576916/AlpineExteriorCameras.dll",
             "3826396311/SeaPowerPopOut.dll", "3833019654/SeaPowerSensorViews.dll",
             "3835527459/SeaPowerKeel.Patcher.dll", "3835527459/SeaPowerKeel.dll", "3835527459/copy-to-BepInEx-plugins/SeaPowerKeel.Stub.dll" }
-            .Where(x=>!tacMapAdapted || x!="3768036424/BetterTacMap.dll").ToArray();
+            .Where(x=>!tacMapAdapted || x!="3768036424/BetterTacMap.dll")
+            .Concat(launchArity ? new[] { "3606134711/LoadoutManager.dll", "3606134711/LoadoutManagerBeta.dll" } : new string[0])
+            .OrderBy(x=>x,StringComparer.Ordinal).ToArray();
         foreach (string name in held) Console.WriteLine("HELD "+name);
         Check(held.OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(expectedHeld),
             "The 0.9.3 capture's held set is exactly the reviewed "+expectedHeld.Length+" images (actual: "+String.Join(", ",held)+")");

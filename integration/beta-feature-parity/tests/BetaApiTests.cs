@@ -77,7 +77,7 @@ static partial class BetaApiTests
             // Dynamic Campaign Mod 1.0.4 (28 Nov 2026 capture, b816459d; as 1.0.2, 18a2416e). Its author
             // ported it to the 0.9 API, so the adapted image differs from his
             // in four kinds of site only; everything else is as he wrote it.
-            var campaignRewritten=new List<int>(); int campaignKept=0, campaignBridges=0;
+            var campaignRewritten=new List<int>(); int campaignKept=0, campaignBridges=0, campaignBuild=0;
             using (var campaignAuthor=ModuleDefinition.ReadModule(Path.Combine(workshop,relatives["DynamicCampaignMod"]),new ReaderParameters { AssemblyResolver=resolver }))
             using (var campaignImage=ModuleDefinition.ReadModule(paths["DynamicCampaignMod"],new ReaderParameters { AssemblyResolver=resolver })) {
                 var sites=Types(campaignImage.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody)
@@ -141,13 +141,18 @@ static partial class BetaApiTests
                 // 261123: the ten methods holding the map bridges (R6_Campaign261123) differ too.
                 var mapMethods=new[] { "CampaignUI::OpenScene","ViewerPlot::.ctor","PaperPictures::KindIcon","DrawingTools::Restore","GlobeMap::Make",
                     "GlobeMap::Fail","<>c::<Install>b__79_5","IconPalette::Side","MapMirror::Fade","MapMirror::Create" };
-                var expectedChanged=rewritten.Concat(changed.Where(m=>mapMethods.Contains(m.DeclaringType.Name+"::"+m.Name))).Distinct().ToList();
+                // 261216 re-signs FlightDeck.createLaunchTask; on that build the battle AI's deck launch passes the game's default too.
+                bool launchArity=(bool)typeof(BetaAssemblyPolicy).GetMethod("LaunchTaskTakesPreparation",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)
+                    .Invoke(null,new object[] { resolver.Resolve(AssemblyNameReference.Parse("Seapower-Scripts")).MainModule });
+                var buildMethods=launchArity ? new[] { "BattleSession::LaunchFromDeck" } : new string[0];
+                var expectedChanged=rewritten.Concat(changed.Where(m=>mapMethods.Contains(m.DeclaringType.Name+"::"+m.Name) ||
+                    buildMethods.Contains(m.DeclaringType.Name+"::"+m.Name))).Distinct().ToList();
                 // 16 kept rewrites on 1.0.4; 1.0.5's GameFiles.ModFolder is a 17th (its fifth location read).
                 int keptRewrites=16+(expectedLocations.Count-4);
-                Check(compared>40000 && rewritten.Count==keptRewrites && changed.Count==keptRewrites+mapMethods.Length && expectedChanged.Count==changed.Count &&
+                Check(compared>40000 && rewritten.Count==keptRewrites && changed.Count==keptRewrites+mapMethods.Length+buildMethods.Length && expectedChanged.Count==changed.Count &&
                     changed.OrderBy(m=>m.FullName,StringComparer.Ordinal).SequenceEqual(expectedChanged.OrderBy(m=>m.FullName,StringComparer.Ordinal)),
-                    "Of "+compared+" campaign method bodies, only the "+keptRewrites+" holding a kept rewrite and the "+mapMethods.Length+" holding a 261123 map bridge differ from the author's (actual: "+String.Join(", ",changed.Select(m=>m.DeclaringType.Name+"::"+m.Name))+")");
-                campaignRewritten.AddRange(changed.Select(m=>m.MetadataToken.ToInt32())); campaignKept=keptRewrites; campaignBridges=mapMethods.Length;
+                    "Of "+compared+" campaign method bodies, only the "+keptRewrites+" holding a kept rewrite and the "+mapMethods.Length+" holding a 261123 map bridge"+(launchArity?" and the 261216 deck launch":"")+" differ from the author's (actual: "+String.Join(", ",changed.Select(m=>m.DeclaringType.Name+"::"+m.Name))+")");
+                campaignRewritten.AddRange(changed.Select(m=>m.MetadataToken.ToInt32())); campaignKept=keptRewrites; campaignBridges=mapMethods.Length; campaignBuild=buildMethods.Length;
                 // The menu's file lookups are the author's own layer-aware calls.
                 var menu=campaignImage.GetType("DynamicCampaignMod.Game.Patches.CampaignMenuPatch").Methods.Single(m=>m.Name=="Postfix");
                 var lookups=menu.Body.Instructions.Where(i=>Calls(i,"SeaPower.FileManager","GetDirectories") || Calls(i,"SeaPower.FileManager","GetFiles"))
@@ -197,7 +202,7 @@ static partial class BetaApiTests
                         "Current night-sensor query has the inspected optional nation=null inference contract");
                     // Every rewritten body resolves against the game in the CLR,
                     // and the runtime compiles it.
-                    Check(campaignKept>=16 && campaignBridges==10 && campaignRewritten.Count==campaignKept+campaignBridges,
+                    Check(campaignKept>=16 && campaignBridges==10 && campaignRewritten.Count==campaignKept+campaignBridges+campaignBuild,
                         "Rewritten campaign bodies ("+campaignKept+" kept rules, "+campaignBridges+" holding 261123 map bridges) recorded for the CLR checks");
                     foreach (int token in campaignRewritten) {
                         var method=loaded.ManifestModule.ResolveMethod(token);

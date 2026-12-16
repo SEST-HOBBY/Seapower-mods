@@ -36,8 +36,8 @@
       <RowDefinition Height="64"/>
     </Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="CAMPAIGN COMPLETE" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="战役完结" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0">
       <TextBlock Text="3 / 3" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -58,14 +58,14 @@
              License: https://creativecommons.org/licenses/by-sa/3.0/
         -->
         <Image Source="{Binding Assets[ar_end_darwin_cemetery]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Remembering those who did not return." FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="You have been defeated!" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="0,16,0,16"/>
-        <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8" Text="British forces have retaken the islands despite our efforts, and your mission to secure the Malvinas has failed. Take what you have learned into your next attempt: restart the campaign to try again!"/>
-      <TextBlock Text="Good luck, Commander!" FontSize="16" Foreground="#D0D4D8" Margin="0,22,0,0"/>
+        <TextBlock Text="铭记沙场捐躯之人。" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="你失败了！" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="0,16,0,16"/>
+        <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8" Text="尽管我们竭尽全力，英军还是夺回了群岛。你控制马尔维纳斯群岛的任务也已失败。带着你的经验再次尝试：重新开始战役，再来一次！"/>
+      <TextBlock Text="祝你好运，指挥官！" FontSize="16" Foreground="#D0D4D8" Margin="0,22,0,0"/>
         <!-- Close the campaign message before the brief developer thank-you. -->
         <Rectangle Height="1" Fill="#3E454B" Margin="0,24,0,20"/>
-        <TextBlock x:Name="DeveloperThanks" Text="Thanks for playing GUERRA DE MALVINAS 1982!" FontSize="16" Foreground="#D0D4D8" TextWrapping="Wrap"/>
-        <TextBlock x:Name="DeveloperSignature" Text="- The Triassic Games team" FontSize="16" Foreground="#D0D4D8" Margin="0,12,0,0"/>
+        <TextBlock x:Name="DeveloperThanks" Text="感谢游玩《马尔维纳斯群岛战争1982》战役！" FontSize="16" Foreground="#D0D4D8" TextWrapping="Wrap"/>
+        <TextBlock x:Name="DeveloperSignature" Text="——Triassic Games团队" FontSize="16" Foreground="#D0D4D8" Margin="0,12,0,0"/>
         </StackPanel>
       <Button Grid.Column="0" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&lt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/END_D_1_cn.xml"/>
       <!-- Complete the existing outcome event here, preserving its final-results unlock. -->

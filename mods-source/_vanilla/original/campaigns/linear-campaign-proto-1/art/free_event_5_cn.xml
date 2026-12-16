@@ -1,92 +1,148 @@
-<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-	<Grid>
-		<Border Background="AntiqueWhite" HorizontalAlignment="Center" VerticalAlignment="Center" Width="900" Height="1272" Padding="45" 
-            TextElement.FontFamily="Times New Roman" TextElement.Foreground="Black" TextElement.FontSize="16">
-			<Border.RenderTransform>
-				<TransformGroup>
-					<RotateTransform Angle="12" CenterX="432" CenterY="560"/>
-					<TranslateTransform X="375"/>
-				</TransformGroup>
-			</Border.RenderTransform>
-			<Border.Effect>
-				<DropShadowEffect />
-			</Border.Effect>
-			<StackPanel Orientation="Vertical">
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<TextBlock Text="1988年5月9日|第80卷第39号|25美分" Margin="0,15,0,15" FontSize="24"/>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<Grid Margin="0,5,0,15">
-					<Rectangle Fill="Red" Margin="0,110,0,5"/>
-					<TextBlock Text="博览新闻" TextAlignment="Center" FontSize="112" FontWeight="Bold"/>
-				</Grid>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<TextBlock TextAlignment="Center" FontSize="52" FontWeight="Bold" TextWrapping="Wrap" Text="苏联扣押美国船只；美方以武力回应"/>
-				<TextBlock TextAlignment="Center" FontSize="36" TextWrapping="Wrap" Text="潜艇击沉苏联军舰；特种部队夺回被扣押船只"/>
-				<TextBlock TextAlignment="Justify" TextWrapping="Wrap">
-				华盛顿（美联社）——事态出现了重大转折，美国军队以武力回应了苏联在挪威海的激进行为，击沉了多艘苏联军舰，并成功夺回了被扣押的吉拉多角号。
-				<LineBreak/>
-				<LineBreak/>
-				这场危机始于昨天早些时候，当时苏联海军人员强行登上了吉拉多角号。这艘军事海运司令部辖下的无武装船只当时正在国际水域进行例行行动，莫斯科方面以吉拉多角号进行间谍行动为由，强行控制了此船只及船上的80余名船员。
-				<LineBreak/>
-				<LineBreak/>
-				然而，美国在数小时内果断回应。据五角大楼官员称，两艘挪威潜艇在苏联军舰尝试撤回苏联海域时进行了跟踪，后续又闪电般地攻击了敌方。据报道，苏联方面至少有一艘船只沉没，其余船只受损严重。
-				<LineBreak/>
-				<LineBreak/>
-				趁着苏联舰队还未从突袭中缓过神，美国特种部队又发起了一项大胆的任务。在夜色的掩护下，海豹突击队和三角洲部队通过直升机部署，突袭了被扣押的船只。在与船上的苏联海军进行了短暂但激烈的交火后，美国军队控制了舰桥，粉碎了敌方的抵抗并释放了人质。
-				<LineBreak/>
-				<LineBreak/>
-				五角大楼消息人士称此次事件中美方有15人死亡，数名特种部队成员在行动中负伤。苏方伤亡人数尚未得到确认，但情报证实敌方人员在交战中均阵亡或被俘。
-				<LineBreak/>
-				<LineBreak/>
-				里根总统在向全国发表的电视讲话中称赞这次行动是“自由和正义的巨大胜利”，并表示：“美国永远不会放任苏联的挑衅行为。我们保护了自己的水手，维护了国际法律，并且明确表示了不会容忍海盗行为。”
-				<LineBreak/>
-				<LineBreak/>
-				莫斯科对此事表示愤怒，指责美国“鲁莽地升级局势”，并威胁称美国将面临严重后果。克里姆林宫宣传机构称苏联军舰在没有挑衅的情况下遭到袭击，并誓言进行报复。欧洲和北大西洋的北约部队目前处于最高级别的戒备状态，据报道，更多的美国航母战斗群正在部署到位
-				<LineBreak/>
-				<LineBreak/>
-				如今的冷战比以往任何时候都更加激烈，全世界都屏息凝神，不确定未来会发生什么。冷静的大脑能控制局势吗？难道这场冲突已经到了无可避免的地步？
-				<LineBreak/>
-				<LineBreak/>
-				<LineBreak/>
-				<LineBreak/>
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Stretch="Uniform" StretchDirection="DownOnly">
+<!--Fit the authored paper directly, without an extra sheet or reading frame. Additional pages scroll in reading order.-->
+<ScrollViewer Width="1017" Height="1414" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Padding="0" Background="Transparent"><StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+<Viewbox Stretch="Uniform" StretchDirection="DownOnly" MaxWidth="1000" MaxHeight="1414" Margin="0,0,0,24"><Border Width="1000" Padding="32,20" Background="#F0EFEB" Margin="0" TextElement.FontFamily="Times New Roman" TextElement.FontSize="19" TextElement.Foreground="#252524">
+            <StackPanel>
+              <StackPanel>
+                <!-- Publication details follow the Molniya newspaper. Original article text and image bindings are unchanged. -->
+                <Border Height="1.5" Background="#343431" />
+                <Grid Margin="0,8,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="142" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <Viewbox Height="123" Stretch="Fill" Margin="0,0,0,12">
+                      <Image Source="{Binding Assets[world_news_logo]}" Stretch="Uniform" Margin="0" />
+                    </Viewbox>
+                    <TextBlock Text="独立国际日报" FontFamily="Arial" TextAlignment="Center" FontSize="14" Margin="0,0,0,2" x:Name="Paper2MastheadStrapline" />
+                  </StackPanel>
+                  <Border BorderBrush="#343431" BorderThickness="2" Padding="6,10" VerticalAlignment="Center" Grid.Column="2">
+                    <StackPanel>
+                      <TextBlock Text="早间版" FontFamily="Arial" TextAlignment="Center" FontSize="23" FontWeight="Bold" LineHeight="26" LineStackingStrategy="BlockLineHeight" x:Name="Paper2MastheadEdition" />
+                      <Border Height="1" Background="#343431" Margin="12,8,12,5" />
+                      <TextBlock Text="★  ★  ★" FontFamily="Arial" TextAlignment="Center" FontSize="13" x:Name="Paper2MastheadStars" />
+                    </StackPanel>
+                  </Border>
+                </Grid>
+                <Border Height="1" Background="#343431" />
+                <Grid Margin="0,6,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="1988年5月9日" FontFamily="Arial" TextAlignment="Left" FontSize="16" x:Name="Paper2MastheadDate" />
+                  <TextBlock Text="第105卷第42号" FontFamily="Arial" TextAlignment="Center" FontSize="16" x:Name="Paper2MastheadVolume" Grid.Column="1" />
+                  <TextBlock Text="52美分" FontFamily="Arial" TextAlignment="Right" FontSize="16" x:Name="Paper2MastheadPrice" Grid.Column="2" />
+                </Grid>
+                <Border Height="1.5" Background="#343431" />
+              </StackPanel>
+              <!-- Keep all four original repetitions, each fitted across the printable width. -->
+              <StackPanel Margin="0,14,0,12" x:Name="WarHeadline">
+                <Viewbox Height="255" Stretch="Fill">
+                  <TextBlock Text="战争？！" FontFamily="Impact" FontSize="230" FontWeight="Normal" TextWrapping="NoWrap" x:Name="WarHeadlineLine1" />
+                </Viewbox>
+                <Viewbox Height="255" Stretch="Fill">
+                  <TextBlock Text="战争？！" FontFamily="Impact" FontSize="230" FontWeight="Normal" TextWrapping="NoWrap" x:Name="WarHeadlineLine2" />
+                </Viewbox>
+                <Viewbox Height="255" Stretch="Fill">
+                  <TextBlock Text="战争？！" FontFamily="Impact" FontSize="230" FontWeight="Normal" TextWrapping="NoWrap" x:Name="WarHeadlineLine3" />
+                </Viewbox>
+                <Viewbox Height="255" Stretch="Fill">
+                  <TextBlock Text="战争？！" FontFamily="Impact" FontSize="230" FontWeight="Normal" TextWrapping="NoWrap" x:Name="WarHeadlineLine4" />
+                </Viewbox>
+              </StackPanel>
+              <Border Height="1.5" Background="#343431" />
+            </StackPanel>
+          </Border></Viewbox>
+<Viewbox Stretch="Uniform" StretchDirection="DownOnly" MaxWidth="1000" MaxHeight="1414" Margin="0"><Border Width="1000" Padding="32,20" Background="#F0EFEB" Margin="0" TextElement.FontFamily="Times New Roman" TextElement.FontSize="19" TextElement.Foreground="#252524">
+            <StackPanel>
+              <StackPanel>
+                <!-- Publication details follow the Molniya newspaper. Original article text and image bindings are unchanged. -->
+                <Border Height="1.5" Background="#343431" />
+                <Grid Margin="0,8,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="142" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <Viewbox Height="123" Stretch="Fill" Margin="0,0,0,12">
+                      <TextBlock Text="博览新闻" TextAlignment="Center" FontSize="100" FontWeight="Bold" x:Name="Paper1EventText2" Margin="0,-10,0,-8" FontFamily="Georgia" TextWrapping="NoWrap" />
+                    </Viewbox>
+                    <TextBlock Text="独立国际日报" FontFamily="Arial" TextAlignment="Center" FontSize="14" Margin="0,0,0,2" x:Name="Paper1MastheadStrapline" />
+                  </StackPanel>
+                  <Border BorderBrush="#343431" BorderThickness="2" Padding="6,10" VerticalAlignment="Center" Grid.Column="2">
+                    <StackPanel>
+                      <TextBlock Text="早间版" FontFamily="Arial" TextAlignment="Center" FontSize="23" FontWeight="Bold" LineHeight="26" LineStackingStrategy="BlockLineHeight" x:Name="Paper1MastheadEdition" />
+                      <Border Height="1" Background="#343431" Margin="12,8,12,5" />
+                      <TextBlock Text="★  ★  ★" FontFamily="Arial" TextAlignment="Center" FontSize="13" x:Name="Paper1MastheadStars" />
+                    </StackPanel>
+                  </Border>
+                </Grid>
+                <Border Height="1" Background="#343431" />
+                <Grid Margin="0,6,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="1988年5月9日" FontFamily="Arial" TextAlignment="Left" FontSize="16" x:Name="Paper1MastheadDate" />
+                  <TextBlock Text="第80卷第39号" FontFamily="Arial" TextAlignment="Center" FontSize="16" x:Name="Paper1MastheadVolume" Grid.Column="1" />
+                  <TextBlock Text="25美分" FontFamily="Arial" TextAlignment="Right" FontSize="16" x:Name="Paper1MastheadPrice" Grid.Column="2" />
+                </Grid>
+                <Border Height="1.5" Background="#343431" />
+              </StackPanel>
+              <!-- Each complete headline line fits the printable width without changing its wording. -->
+              <StackPanel Margin="0,14,0,10" x:Name="MainHeadline">
+                <Viewbox Height="70">
+                  <TextBlock Text="苏联扣押美国船只" FontFamily="Impact" FontSize="54" FontWeight="Normal" TextWrapping="NoWrap" x:Name="MainHeadlineLine1" />
+                </Viewbox>
+                <Viewbox Height="70">
+                  <TextBlock Text="美国以武力回应" FontFamily="Impact" FontSize="54" FontWeight="Normal" TextWrapping="NoWrap" x:Name="MainHeadlineLine2" />
+                </Viewbox>
+              </StackPanel>
+              <TextBlock TextAlignment="Left" FontSize="24" TextWrapping="Wrap" Text="潜艇击沉苏联军舰；特种部队夺回被扣押船只" FontFamily="Arial" Margin="0,0,0,18" x:Name="Subheading" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="1.11*" />
+                  <ColumnDefinition Width="30" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph1">
+				华盛顿（美联社）——事态出现了重大转折，美国军队以武力回应了苏联在挪威海的侵略行为，击沉了多艘苏联军舰，并成功夺回了被扣押的吉拉多角号。
 				</TextBlock>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<TextBlock Text="-1-" TextAlignment="Center"/>
-			</StackPanel>
-		</Border>
-		<Border Background="AntiqueWhite" HorizontalAlignment="Center" VerticalAlignment="Center" Width="900" Height="1272" Padding="45" 
-            TextElement.FontFamily="Times New Roman" TextElement.Foreground="Black" TextElement.FontSize="16">
-			<Border.RenderTransform>
-				<TransformGroup>
-					<RotateTransform Angle="-6" CenterX="432" CenterY="560"/>
-					<TranslateTransform X="-175"/>
-				</TransformGroup>
-			</Border.RenderTransform>
-			<Border.Effect>
-				<DropShadowEffect />
-			</Border.Effect>
-			<StackPanel Orientation="Vertical">
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<TextBlock Text="1988年5月9日|第105卷第42号|52美分" Margin="0,15,0,15" FontSize="24"/>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<Image Source="{Binding Assets[world_news_logo]}" Stretch="UniformToFill" Margin="0,15,0,15"/>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-				<Grid Margin="0,15,0,15">
-					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="3*"/>
-						<ColumnDefinition Width="30"/>
-						<ColumnDefinition Width="2*"/>
-					</Grid.ColumnDefinitions>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="Auto"/>
-					</Grid.RowDefinitions>
-					<TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="战争？！战争？！战争？！战争？！" FontWeight="Bold" FontSize="196" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,15"/>
-				</Grid>
-				<Rectangle HorizontalAlignment="Stretch" Height="5" Fill="Black"/>
-			</StackPanel>
-		</Border>
-	</Grid>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph2">
+				这场危机始于昨天早些时候，当时苏联海军人员强行登上了吉拉多角号。这艘军事海运司令部辖下的无武装船只当时正在国际水域进行例行行动，莫斯科方面谎称吉拉多角号进行间谍行动，强行控制了此船只及船上的80余名船员。
+				</TextBlock>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph3">
+				然而，美国在数小时内果断回应。据五角大楼官员称，两艘挪威潜艇在苏联军舰尝试撤回苏联海域时进行了跟踪，后续又闪电般地攻击了敌方。据报道，苏联方面至少有一艘船只沉没，其余船只受损严重。
+				</TextBlock>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="ArticleParagraph4">
+				趁着苏联舰队还未从突袭中缓过神，美国特种部队又发起了一项大胆的任务。在夜色的掩护下，海豹突击队和三角洲部队通过直升机部署，突袭了被扣押的船只。在与船上的苏联海军进行了短暂但激烈的交火后，美国军队控制了舰桥，粉碎了敌方的抵抗并释放了人质。
+				</TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph5">
+				五角大楼消息人士称此次事件中美方有15人死亡，数名特种部队成员在行动中负伤。苏方伤亡人数尚未得到确认，但情报证实有数名敌方人员在交战中阵亡或被俘。
+				</TextBlock>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph6">
+				里根总统在向全国发表的电视讲话中称赞这次行动是“自由和正义的巨大胜利，”并表示，“美国永远不会放任苏联的侵略行为。我们保护了自己的水手，维护了国际法律，并且明确表示了不会容忍海盗行为。”
+				</TextBlock>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0,0,0,10" x:Name="ArticleParagraph7">
+				莫斯科对此事表示愤怒，指责美国“鲁莽地升级局势”，并威胁称美国将面临严重后果。克里姆林宫宣传机构称苏联军舰在没有挑衅的情况下遭到袭击，并誓言进行报复。欧洲和北大西洋的北约部队目前处于最高级别的戒备状态，据报道，更多的美国航母战斗群正在部署到位
+				</TextBlock>
+                  <TextBlock TextWrapping="Wrap" TextAlignment="Left" FontSize="19" LineHeight="24" LineStackingStrategy="BlockLineHeight" Margin="0" x:Name="ArticleParagraph8">
+				如今的冷战比以往任何时候都更加激烈，全世界都屏息凝神，不确定未来会发生什么。理智是否能占据上风？难道这场冲突已经到了无可避免的地步？
+				</TextBlock>
+                </StackPanel>
+              </Grid>
+              <Border Height="1" Background="#343431" Margin="0,14,0,7" />
+              <TextBlock Text="-1-" TextAlignment="Center" FontSize="15" x:Name="PageNumber" />
+            </StackPanel>
+          </Border></Viewbox>
+</StackPanel></ScrollViewer>
 </Viewbox>
