@@ -137,6 +137,7 @@ def main():
     compile('WorldOperationsTests.exe', [HERE / 'tests/WorldOperationsTests.cs'])
     compile('WorldBattleFlowTests.exe', [HERE / 'tests/WorldBattleFlowTests.cs'])
     compile('MissionAwardsTests.exe', [HERE / 'tests/MissionAwardsTests.cs'])
+    compile('CampaignIntelTests.exe', [HERE / 'tests/CampaignIntelTests.cs', HERE / 'runtime/CampaignIntelPicture.cs'])
     compile('WorldStormsTests.exe', [HERE / 'tests/WorldStormsTests.cs'])
     compile('WorldCommanderBookTests.exe', [HERE / 'tests/WorldCommanderBookTests.cs'])
     compile('WorldCommandersTests.exe', [HERE / 'tests/WorldCommandersTests.cs'])

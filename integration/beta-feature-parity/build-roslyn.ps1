@@ -168,6 +168,7 @@ if (Test-Path -LiteralPath (J $here 'tests' 'CostRowsTests.cs')) { Compile 'Cost
 Compile 'WorldOperationsTests.exe' @((J $here 'tests' 'WorldOperationsTests.cs'))
 Compile 'WorldBattleFlowTests.exe' @((J $here 'tests' 'WorldBattleFlowTests.cs'))
 Compile 'MissionAwardsTests.exe' @((J $here 'tests' 'MissionAwardsTests.cs'))
+Compile 'CampaignIntelTests.exe' @((J $here 'tests' 'CampaignIntelTests.cs'), (J $here 'runtime' 'CampaignIntelPicture.cs'))
 Compile 'WorldStormsTests.exe' @((J $here 'tests' 'WorldStormsTests.cs'))
 Compile 'WorldCommanderBookTests.exe' @((J $here 'tests' 'WorldCommanderBookTests.cs'))
 Compile 'WorldBattleBriefingTests.exe' @((J $here 'tests' 'WorldBattleBriefingTests.cs'))

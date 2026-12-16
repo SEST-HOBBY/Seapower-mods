@@ -94,16 +94,23 @@ def title_size(lines, room, measure, size=132, floor=96):
 def card(ini, out_png, num, title, date, place, standfirst, label="SOUTHERN WATCH"):
     S = sections(ini)
     afloat, goal = [], None
+    # Help an in-mission event releases (mission_events.py) may never come:
+    # the card shows what the player starts with.
+    held = {t for k in S.values() if k.get("Name", "").startswith("Event ")
+            and k.get("Action_SetEnabledStatus") == "True"
+            for t in k.get("Action_Units", "").split(",")}
     for tag, keys in S.items():
         if not tag.startswith("Taskforce1") or "RelativePositionInNM" not in keys: continue
         if "LandUnit" in tag: continue                      # bases sit off-area
+        if tag in held: continue
         b = keys["RelativePositionInNM"].split(",")
         try: x, z = float(b[0]), float(b[2])
         except ValueError: continue
         afloat.append((x, z, "air" if ("Aircraft" in tag or "Helicopter" in tag) else
                              "sub" if "Submarine" in tag else "ship"))
     for tag, keys in S.items():
-        if tag.startswith("Trigger") and keys.get("Condition_Condition1_Type") == "UnitsInTheArea":
+        if (tag.startswith("Trigger") and keys.get("Condition_Condition1_Type") == "UnitsInTheArea"
+                and not keys.get("Name", "").startswith("Event ")):   # an event's tripwire
             p = keys.get("Condition_Condition1_PositionNM", "").split(",")
             if len(p) == 3:
                 goal = (float(p[0]), float(p[2]),
