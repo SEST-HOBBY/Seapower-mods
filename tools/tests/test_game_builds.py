@@ -3,7 +3,8 @@ data/dcm-images.json the one list of reviewed Dynamic Campaign Mod images and
 data/author-images.json the one list of other authors' images SEST binds;
 the C# that reads them must be the generated copy (tools/sync_game_builds.py),
 and no C# source on the Keel path may pin a game build or a DCM image of its
-own again."""
+own again. The game exports the builders read (mods-source/_vanilla and
+data/game-reference) must be the newest listed build."""
 import re
 import subprocess
 import sys
@@ -18,6 +19,33 @@ class GameBuilds(unittest.TestCase):
         run = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_game_builds.py"), "--check"],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_builds_are_listed_oldest_first(self):
+        # Builders take the last entry as the newest build.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import sync_game_builds as sync
+        numbers = [re.match(r"\d+\.\d+\.\d+-(\d{6})", b["version"]).group(1) for b in sync.load()]
+        self.assertEqual(numbers, sorted(numbers))
+
+    def test_game_exports_are_the_newest_listed_build(self):
+        # Every builder forks the game's own text from mods-source/_vanilla, and
+        # the sensor fix-ups read data/game-reference/<version>. On 15 Dec the
+        # baseline was still 0.9.2 Build 261113 while 261204b was listed, so 12
+        # shipped files carried old game text over the game's 4 Dec fixes. Take
+        # both exports in with the capture that lists a new build.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import sync_game_builds as sync
+        version = sync.load()[-1]["version"]
+        number, build = version.split("-", 1)
+        # The game's log leaves off the letter: "0.9.3 Build 261204 Public Beta".
+        want = f"{number} Build {build.rstrip('abcdefghijklmnopqrstuvwxyz')} "
+        for log in [ROOT / "mods-source" / "_vanilla" / "changelog.txt",
+                    ROOT / "data" / "game-reference" / version / "changelog.txt"]:
+            with self.subTest(log=log.relative_to(ROOT).as_posix()):
+                self.assertTrue(log.is_file(), f"no game export for {version}")
+                first = re.search(r"(?m)^\d\d-\w{3}-\d{4}: (.+)$", log.read_text(encoding="utf-8", errors="replace"))
+                self.assertIsNotNone(first, "no dated entry in the changelog")
+                self.assertIn(want, first.group(1) + " ", f"the export is not {version}")
 
     def test_no_hand_written_game_pin_on_the_keel_path(self):
         sys.path.insert(0, str(ROOT / "tools"))
