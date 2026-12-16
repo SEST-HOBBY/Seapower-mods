@@ -4259,7 +4259,8 @@
         "wp_rkr_admiral_nakhimov_refit",
         "rfn_ffg_22350_1-4 x2",
         "wp_bpk_udaloy_98 x2",
-        "rfn_aor_pashin"
+        "rfn_aor_pashin",
+        "rfn_ffg_22350_1-4"
       ]
     },
     {
@@ -6447,12 +6448,12 @@
       ]
     },
     {
-      "name": "Kadena Air Base KC-135",
+      "name": "Kadena Air Base KC-46A Pegasus",
       "side": "blue",
       "base": "ops_usa_kadena",
       "type": "Air",
       "units": [
-        "usaf_stratotanker x4"
+        "usaf_kc-46a_boom x4"
       ]
     },
     {
@@ -6844,6 +6845,51 @@
       "type": "Air",
       "units": [
         "wp_il-38N x3"
+      ]
+    },
+    {
+      "name": "RAF Lakenheath F-15E (492nd FS)",
+      "side": "blue",
+      "base": "ops_usa_lakenheath",
+      "type": "Air",
+      "units": [
+        "usaf_f-15e_SE x12"
+      ]
+    },
+    {
+      "name": "RAF Lakenheath F-15E (494th FS)",
+      "side": "blue",
+      "base": "ops_usa_lakenheath",
+      "type": "Air",
+      "units": [
+        "usaf_f-15e_SE x12"
+      ]
+    },
+    {
+      "name": "RAF Mildenhall tankers (351st ARS)",
+      "side": "blue",
+      "base": "ops_usa_mildenhall",
+      "type": "Air",
+      "units": [
+        "usaf_kc-46a_boom x4"
+      ]
+    },
+    {
+      "name": "Monchegorsk MiG-31BM",
+      "side": "red",
+      "base": "ops_rus_monchegorsk",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x12"
+      ]
+    },
+    {
+      "name": "Shaykovka Tu-22M Backfire",
+      "side": "red",
+      "base": "ops_rus_shaykovka",
+      "type": "Air",
+      "units": [
+        "wp_tu-22m2 x6"
       ]
     }
   ],

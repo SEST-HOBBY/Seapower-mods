@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2371 | 2371 | 2371 |
+| weapon | 2372 | 2372 | 2372 |
 | vessel | 1042 | 1042 | 1042 |
-| aircraft | 809 | 809 | 809 |
+| aircraft | 810 | 810 | 810 |
 | land | 534 | 534 | 534 |
 
-Preserved 5479 pre-existing usable price fields. Filled 4033 missing fields. No acquisition-point field was used as USD.
+Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1454,6 +1454,7 @@ Preserved 5479 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `usn_adc_mk4_jammer_rsa` | Decoy | 8000 | 8000 | historical: rough model (expendable acoustic countermeasure proxy); current: rough model (expendable acoustic countermeasure proxy) | counted |
 | `usn_adc_mk5_ngcm_noisemaker` | Decoy | 8000 | 8000 | historical: rough model (expendable acoustic countermeasure proxy); current: rough model (expendable acoustic countermeasure proxy) | counted |
 | `usn_adm-160b` | Decoy | 250000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_adm-160n` | Decoy | 450000 | 500000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `usn_adu299` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `usn_adu299_lau-7` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `usn_agm-114k_LQS` | ATGM | 24000 | 56000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4056,6 +4057,7 @@ Preserved 5479 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `usn_a-6g` | Aircraft | 3800000 | 41700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_a-7e` | Aircraft | 2500000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_a_6f` | Aircraft | 3800000 | 41700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_adm-160n_uav` | Aircraft | 0 | 0 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `usn_ah-64na` | Aircraft | 12000000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ch-46` | Aircraft | 1600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ch-46d` | Aircraft | 1600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

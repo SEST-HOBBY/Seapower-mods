@@ -1836,6 +1836,43 @@ def loadout_dates(path, depth=0):
     return loadout_dates(base, depth + 1) if base else {}
 
 
+@functools.lru_cache(maxsize=None)
+def sest_extend_stubs(path):
+    """SEST #!extend stubs on one unit file, highest priority first.
+
+    SEST Modern Aircraft adds fits to airframes it does not fork, in
+    `aircraft_overwrite/<uid>_SEST_review.ini` stubs that `#!extend` the unit
+    file; the game reads such a stub before the file and the first value of a
+    key wins, so the stub's AvailableLoadouts is the list the game offers
+    (integration/common/effective_ini.py). Only SEST packs are read here.
+    """
+    path = Path(path)
+    rel = f"{path.parent.name}/{path.name}"
+    head = re.compile(r"\s*#!extend\s+" + re.escape(rel) + r"\s*$", re.I)
+    out = []
+    for token, base in providers():
+        if not token.startswith("SEST_"):
+            continue
+        folder = base / f"{path.parent.name}_overwrite"
+        if folder.is_dir():
+            for f in sorted(folder.glob("*.ini")):
+                if head.match(read(f).split("\n", 1)[0]):
+                    out.append(f)
+    return tuple(out)
+
+
+def offered_loadouts(path):
+    """The file's own fits, then those a SEST #!extend stub adds (see above).
+
+    A mission may declare a stub's fit (Tasman Shield 11's MALD-N Super
+    Hornet); the automatic pick still reads the file's own list only, so no
+    mission that names no fit changes."""
+    own = loadouts(path)
+    for stub in sest_extend_stubs(path):
+        own = own + [x for x in loadouts(stub) if x not in own]
+    return own
+
+
 def pick_loadout(uid, path, want, year=None):
     """The loadout to write, and why. Never invents a name the file lacks.
 
@@ -1850,6 +1887,8 @@ def pick_loadout(uid, path, want, year=None):
         return None, "file offers none"
     if want:
         if want not in offered:
+            if want in offered_loadouts(path):
+                return want, "declared (a SEST #!extend stub's fit)"
             raise SystemExit(f"{uid}: loadout {want!r} is not offered by the "
                              f"winning file (offers: {', '.join(offered)})")
         return want, "declared"
@@ -1876,6 +1915,13 @@ def stores(uid, kind, path, loadout):
     text = read(path)
     out, section = set(), ""
     known = set(loadouts(path))
+    if loadout and loadout not in known:
+        # A fit a SEST #!extend stub adds: its pylon map is in the stub.
+        for stub in sest_extend_stubs(path):
+            if loadout in loadouts(stub):
+                text = read(stub) + "\n" + text
+                known |= set(loadouts(stub))
+                break
     for line in text.splitlines():
         s = line.strip()
         header = ini_header(s)
@@ -9850,6 +9896,11 @@ def prerequisites(need, rest, missing=()):
     # models in the encyclopedia without it. Anchor Chain's preloader, which
     # was the manual part of the old install, SETUP installs.
     OUTSIDE = {}
+    # A description that names another mod it does not need. MALD-N's says
+    # "Combat Cost Tracker prices included": it ships prices for that tool,
+    # and its REQUIRES sentence names only a plugin loader, US Naval Aviation
+    # and the Anchorchain Expansion Pack (17 Dec 2026).
+    NAMED_NOT_REQUIRED = {"3855256787": {"combatcosttracker"}}
     promoted, elsewhere = {}, {}
     for row in need:
         info = MODS / row[5] / "_info.ini"
@@ -9862,6 +9913,8 @@ def prerequisites(need, rest, missing=()):
             continue
         flat = _squash(desc)
         for key, other in index.items():
+            if key in NAMED_NOT_REQUIRED.get(row[5], ()):
+                continue
             if len(key) > 6 and key in flat and other[5] != row[5]:
                 if other in rest:
                     promoted.setdefault(other, []).append(row[1])
@@ -9873,14 +9926,19 @@ def prerequisites(need, rest, missing=()):
                      for _what, mid, token, title in missing
                      if token not in by_token and token.isdigit()})
     have = {r[5] for r in need}
-    queue = list(need)
+    # A row the descriptions above promoted is followed too: MALD-N's names
+    # the Anchorchain Expansion Pack, and that pack's own need of Anchor
+    # Chain must still be read (17 Dec 2026).
+    queue = list(need) + list(promoted)
+    seen = set(queue)
     while queue:
         row = queue.pop(0)
         for token in catalog_requires(row[0]):
             other = by_token.get(token)
             if other is None or token in have:
                 continue
-            if other not in promoted:
+            if other not in seen:
+                seen.add(other)
                 queue.append(other)
             promoted.setdefault(other, []).append(row[1])
     return promoted, elsewhere

@@ -103218,9 +103218,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2371,
-      "historical_known": 2371,
-      "current_known": 2371,
+      "eligible": 2372,
+      "historical_known": 2372,
+      "current_known": 2372,
       "sest_eligible": 152,
       "sest_historical_known": 152,
       "sest_current_known": 152,
@@ -103236,9 +103236,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 809,
-      "historical_known": 809,
-      "current_known": 809,
+      "eligible": 810,
+      "historical_known": 810,
+      "current_known": 810,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -147635,6 +147635,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_adm-160n",
+        "owner": "3855256787",
+        "path": "mods-source/3855256787/ammunition/usn_adm-160n.ini",
+        "category": "Decoy",
+        "type": "Missile",
+        "historical": "450000",
+        "current": "500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -220545,6 +220569,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "usn_adm-160n_uav",
+        "owner": "3855256787",
+        "path": "mods-source/3855256787/aircraft/usn_adm-160n_uav.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "0",
+        "current": "0",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "usn_ah-64na",
         "owner": "SEST_Allied_Fixes",
         "path": "integration/allied-fixes/SEST_Allied_Fixes/aircraft/usn_ah-64na.ini",
@@ -245774,10 +245822,10 @@
       "aircraft": 386,
       "land": 1041
     },
-    "known_fields_preserved": 5479,
+    "known_fields_preserved": 5483,
     "category_counts": {
       "Ballistic": 27,
-      "Decoy": 65,
+      "Decoy": 66,
       "Gun": 229,
       "ASM": 414,
       "AAM": 269,
@@ -245864,7 +245912,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 807,
+      "Aircraft": 808,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,
