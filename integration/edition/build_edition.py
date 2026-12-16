@@ -41,6 +41,11 @@ OVERRIDES = HERE / 'overrides'
 PLUGINS = ('SEST.ContactsFix.dll', 'SEST.IdentifyDataPaths.dll', 'SEST.RuntimeFixes.dll')
 # Canonical paths a capture renamed: GPT's recipe path -> current path.
 RENAMES = {'vessels/usn_cvn_gerald_r_ford_easr.ini': 'vessels/usn_cvn_ford_easr.ini'}
+# GPT's recipe paths MNO no longer ships. Collection Fixes restored the game's
+# own copies of these rounds over stale ones in the Royal Navy mod (3491248180);
+# that mod stopped shipping them, so the game's files load and MNO's go.
+DROPS = ('ammunition/knm_terne_shell.ini', 'ammunition/rn_cal_113mm.ini',
+         'ammunition/rn_squid_shell.ini', 'ammunition/usn_agm-12b.ini')
 
 
 def sha(b):
@@ -118,6 +123,8 @@ def main():
             '--report', str(a.output / 'recipe-report.json')]
     for o, n in RENAMES.items():
         args += ['--rename', f'{o}={n}']
+    for p in DROPS:
+        args += ['--drop', p]
     for p in new_paths:
         args += ['--new', p]
     sys.argv = ['mno_local_recipes.py'] + args
