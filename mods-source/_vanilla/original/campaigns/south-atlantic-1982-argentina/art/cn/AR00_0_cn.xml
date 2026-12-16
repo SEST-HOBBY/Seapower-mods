@@ -11,8 +11,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="OPERACIÓN ROSARIO" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="2 April 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="罗萨里奥行动" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月2日" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="2 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -24,12 +24,12 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/AR00_1_cn.xml"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_galtieri]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Buenos Aires, March 1982" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="The Decision" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年3月，布宜诺斯艾利斯" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="决策" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="By early 1982, Lieutenant General Leopoldo Galtieri’s military government faced a deepening economic crisis and growing opposition at home. Admiral Jorge Anaya urged the recovery of the Malvinas by force. The Junta judged that Britain would be unwilling to fight a distant war and that a swift occupation could bring the sovereignty dispute to a settlement on Argentine terms."/>
+          <Run Text="1982年初，陆军中将莱奥波尔多·加尔铁里领导的军政府在国内面临着日益加深的经济危机和不断升高的反对浪潮。海军上将豪尔赫·阿纳亚力主通过武力收复马尔维纳斯群岛。军政府判断英国不愿进行一场遥远的战争，而迅速占领群岛或许能使这场主权争端以对阿根廷有利的方式收场。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="The confrontation over South Georgia in March accelerated preparations. Operation Rosario would land Argentine forces, secure the islands and overcome the small British garrison while avoiding British casualties. The intention was to present London with an accomplished fact, then negotiate. The operation depended on surprise, restraint and the belief that Britain would not respond with a major military expedition."/>
+          <Run Text="3月，南乔治亚岛上的对峙加速了准备工作。罗萨里奥行动的目标是让阿根廷军队登陆并控制群岛，在击败岛上少量英国守军的同时尽量避免造成英方人员伤亡。其意图是造成既定事实并迫使伦敦方面接受。此行动能否成功，关键因素在于出其不意、保持克制，还有一个判断：英国不会调集远征大军以武力回应。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

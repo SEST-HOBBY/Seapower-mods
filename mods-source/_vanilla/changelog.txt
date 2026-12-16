@@ -3,6 +3,54 @@ Change log
 
 ===============================================================================
 
+16-Dec-2026: 0.9.3 Build 261216 Public Beta
+-------------------------------------------
+[FIX] Aircraft: unguided bombs were released too late on short passes and against moving targets, and a bomb run broken off midway could drop all remaining bombs at once
+[FIX] Helicopters: helicopters ordered to visually identify a contact did not fly there when they had no waypoints
+[FIX] Weapon arcs: the edges of the 3D coverage disc could clip into the waves
+[FIX] UI: Backspace closed the doctrine panel while editing auto-engagements, the text boxes there are now clearly visible
+[FIX] UI: Japanese texts were shown with Chinese glyph forms, and Korean texts as empty boxes on Windows installations without the Gulim font
+[FIX] Localization: 110 texts were cut off mid-sentence at a ';', among them the save game version warning (English, German, French, Spanish, Russian, Vietnamese, Japanese and the UK/Falklands campaign)
+[FIX] Task Force Mode: deployment zones could not be used when a campaign still used the old "Blue" side name instead of "Taskforce1"
+[FIX] Campaign: transferring aircraft between airbases on the campaign map could add free aircraft
+[FIX] Campaign: ships with whole-number coordinates in hand-edited mission files were placed on top of each other by the mission generation
+[FIX] Campaign: AR/Malvinas: cruisers could not be deployed in the AR06 deployment zone
+[FIX] Campaign: UK/Falklands: 07 San Carlos Water Part 2: the Super Etendards attacked the wrong targets
+[FIX] Mission Editor: crash when the mission date could not be represented while reading intel times
+[FIX] Mission Editor: the UI jumped back to the top when moving the cursor around
+[FIX] Rare errors with CIWS tracers when the gun object was missing and with sensor tracks of already destroyed units
+[FIX] Units: F/A-18A: corrected the centerline drop tank positions and the AIM-7 and HARM adapter positions on the right wing
+[FIX] Units: A-7E: corrected the date of the HARM loadout
+[FIX] Units: Drummond: corrected the sonar audio
+
+[UPD] Flight Deck: halting air operations no longer greys out the flight deck controls, aircraft can still be selected and prepared and tasks can still be given while deck operations are paused
+[UPD] Aircraft: aircraft without a compatible hangar now check whether they can at least hot refuel on a ship before ditching
+[UPD] Aircraft: the "Advanced aircraft missile evasion" option was removed, aircraft always use the advanced missile evasion
+[UPD] Helicopters: the descent rate is limited depending on speed (15 ft/s up to 30 kn, 30 ft/s at 100 kn), less speed loss near the ceiling
+[UPD] Helicopters: AI dipping helicopters keep their dipping sonar active for the whole dip instead of switching between active and passive
+[UPD] Helicopters: changed the default altitude settings for dipping helicopters, the default dipping altitude is now 40 ft
+[UPD] Sensors: MAD is now a sensor that is deployed from the EMCON panel, MAD search must be flown at 150 ft and the MAD bird flies 50 ft below and 100 ft behind the helicopter
+[UPD] Mission Editor: reworked the Custom Air Group and Flight Deck panels to resolve long-standing issues with assignments, aircraft for Custom Air Groups can be searched with the standard unit picker
+[UPD] Mission Editor: restored the top buttons to add groups quickly, the Load, Save and Save As buttons are back on the Scenario tab in addition to the top bar
+[UPD] Options: "Display Rudder Angle" moved to Gameplay/Display
+[UPD] Campaign: AR/Malvinas: aircraft can be transferred between the mainland airbases and ARA 25 de Mayo, the Falklands airbases remain limited to Pucaras and C-130
+[UPD] Campaign: Calculus of Conflict: missions updated for the new mechanics, removed the Victor from 04A that always spotted the player, repositioned the Slava in 05A, added air recovery points and new Air Ops settings to 05A/05B, 04A/04B now start from Shemya AFB instead of Attu, reworked campaign events and message formats
+[UPD] Units: Iowa: Phalanx changed from Block 1 to the basic Mk 15
+[UPD] Units: F-4J, F-14A, A-7E, S-3A and RA-5C now have in-flight refueling probes, Tu-95RT got tail serials
+[UPD] Units: new squadrons for Tu-16K (574th MRAP, 924th GuMRAP), Tu-16P (987th MRAP), Mi-14PL (830th OPLVP) and F/A-18A (VFA-25 and VFA-113, Constellation 1985 WestPac), reorganized the Tu-95RT squadrons
+[UPD] Graphics: reworked underwater explosions, the ammunition ship explosion and the most common ship kill effect, smaller flak smoke, more animated smoke and more debris for rocket and shell hits on the ground
+[UPD] Localization: Chinese translation of Strike Group Molniya, updated Chinese translations of the UI, units, missions and the other campaigns, updated Korean translation, German translation of the AR/Malvinas campaign, updated Russian UI texts
+[UPD] Modding: a ';' inside an ini value no longer starts a comment, only at the start of a line ('//' and '#' still start a comment anywhere)
+
+[NEW] Helicopters: helicopters and VTOL aircraft can land, hot refuel, refuel in flight (HIFR) and drop off survivors on compatible ships without a hangar, with HIFR and helipad setups for all relevant ships and new helipads on Kashin, Kashin Mod and Kanin - note this feature is still WIP with HIFR and helipad points not setup on every unit!
+[NEW] Aircraft: Flight Orders button on the bottom bar with the orders that fit the situation: RTB, Rebase, Land, Hot Refuel, HIFR, Take Off and Wave Off, Wave Off sends landing aircraft back into the holding pattern
+[NEW] Flight Deck: aircraft can be parked on deck instead of only landing, Iowa and Austin are the trial ships (this feature is still WIP with most units not yet setup, and Austin still requiring tuning of deck park locations)
+[NEW] Flight Deck: Wave Off button on the bottom bar of ships for faster access
+[NEW] Task Force Mode: helicopters can be carried by ships without a hangar
+[NEW] UI: alarm clock next to the time compression controls: notifications at a Zulu time or after a set time, with a message and optional pause and sound, flight deck maintenance completion notifications, and an option for a reminder when air operations have been halted for more than 20 minutes
+
+===============================================================================
+
 04-Dec-2026: 0.9.3 Build 261204 Public Beta
 -------------------------------------------
 [FIX] Missiles: missile salvos flying in a group could "dance" around their leader, especially after the lead missile was destroyed, the group now keeps its line and heading

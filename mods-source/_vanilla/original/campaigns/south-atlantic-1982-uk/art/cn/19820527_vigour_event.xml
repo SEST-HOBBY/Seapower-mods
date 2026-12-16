@@ -36,21 +36,21 @@
         <StackPanel Grid.Row="1" Margin="22,0,35,0" Opacity="0.84">
           <TextBlock x:Name="RoutingFlags" Text="HH" FontSize="15" Margin="57,0,0,0"/>
           <TextBlock x:Name="Routing" LineHeight="19" LineStackingStrategy="BlockLineHeight"
-                     Text="O 271100Z MAY 82&#10;FM CTF 317&#10;TO CTG 317.8&#10;CTG 317.0&#10;CTG 317.1&#10;CTU 317.1.1&#10;BT&#10;S E C R E T EXCLUSIVE UK EYES BRAVO&#10;SIC AAA/ACA/I9N&#10;OPERATION SUTTON. EXCLUSIVE FOR CDRS."/>
+                     Text="立即 1982年5月27日1100Z时&#10;发件：第317特遣舰队指挥官&#10;收件：第317.8特遣大队指挥官&#10;第317.0特遣大队指挥官&#10;第317.1特遣大队指挥官&#10;第317.1.1特遣分队指挥官&#10;正文分隔&#10;机密 仅限B类英国人员查看&#10;主题指示代码：AAA/ACA/I9N&#10;萨顿行动 仅限指挥官查看"/>
           <TextBlock x:Name="Paragraph1" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="1. AFTER THE EVENTS OF THE LAST FEW DAYS, NOT LEAST THE REDUCED&#10;BUT CONTINUING CAPABILITY OF THE ARG AIR FORCE, MY THOUGHTS ARE AS&#10;FOLLOWS."/>
+                     Text="1.鉴于过去几天发生的一系列事件，尤其是阿根廷空军&#10;虽已遭受折损，但仍具备一定战斗力，我的思考如下："/>
           <TextBlock x:Name="Paragraph2A" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="2. A. CONSOLIDATION ASHORE IS PROCEEDING SATISFACTORILY."/>
+                     Text="2.A.巩固岸上阵地的工作进展顺利。"/>
           <TextBlock x:Name="Paragraph2B" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="B. THE AIR THREAT TO LAND FORCES IS CAPABLE OF INFLICTING SOME&#10;ATTRITION, BUT CANNOT BE DECISIVE."/>
+                     Text="B.空中威胁可对我方地面部队造成一定损耗，但无法对&#10;战局起到决定性作用。"/>
           <TextBlock x:Name="Paragraph2C" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="C. AIR THREAT AGAINST SHIPS PARTICULARLY CVS COULD, IN THE WORST&#10;CASE, BRING THE WHOLE OPERATION TO A HALT."/>
+                     Text="C.在最坏情况下，针对船只，尤其是支援航母的空中威&#10;胁可能会导致整个行动陷入停滞。"/>
           <TextBlock x:Name="Paragraph2D" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="D. SM THREAT IS CURRENTLY SMALL."/>
-          <TextBlock x:Name="Paragraph2E" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"><Run Text="E. SURFACE THREAT IS POTENTIALLY CONSIDERABLE BUT WE HAVE A FAIR"/><LineBreak/><Run Text="CHOICE OF "/><Run Text="EFFECTIVE" FontFamily="Segoe Print" Foreground="#254D88" FontSize="17"/><LineBreak/><Run Text="COUNTERS PROVIDING WE GET REASONABLE"/><LineBreak/><Run Text="WARNING."/></TextBlock>
+                     Text="D.目前潜艇造成威胁的可能性不大。"/>
+          <TextBlock x:Name="Paragraph2E" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"><Run Text="E.水面威胁可能相当严重，但只要能获得合理的预警，&#10;我们就有多种"/><Run Text="有效的" FontFamily="Segoe Print" Foreground="#254D88" FontSize="17"/><Run Text="应对手段可供选择。"/></TextBlock>
           <TextBlock x:Name="Paragraph3" LineHeight="19" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
-                     Text="3. I DEDUCE FROM THIS THAT THE WAR MUST BE WON ASHORE, BUT COULD BE&#10;LOST AT SEA. WE MUST THEREFORE PRESS ON TO STANLEY WITH THE GREATEST&#10;VIGOUR, DASH AND DRIVE. FORCES AT SEA MUST IN CONTRAST OPERATE&#10;WITH CAUTION TO ENSURE THE SURVIVAL OF THE FLEET IN BEING WHILE AT THE&#10;SAME TIME KEEPING A FLOW OF SUPPLIES MOVING ASHORE."/>
-          <TextBlock Text="BT"/>
+                     Text="3.我由此推断：我们只能靠陆战赢得这场战争，但也可&#10;能因海战输掉它。因此，我们必须以最强的斗志、动力&#10;和冲劲继续向斯坦利推进。海上部队则必须谨慎行事，&#10;既要确保舰队本身的安全，又要使通向海岸的补给通道&#10;保持畅通。"/>
+          <TextBlock Text="正文分隔"/>
         </StackPanel>
         <TextBlock Grid.Row="2" Text="NNNN'3" Opacity="0.75" VerticalAlignment="Bottom" Margin="22,0,0,40"/>
       <!-- Remove or comment out the whole Grid below to hide the registry stamp. -->
@@ -80,13 +80,13 @@
               <RowDefinition Height="34"/>
               <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <TextBlock x:Name="StampHQRM" Text="HQRM" FontWeight="Bold" FontSize="30" HorizontalAlignment="Center"/>
-            <TextBlock x:Name="StampTitle" Grid.Row="1" Text="TOP SECRET REGISTRY" FontWeight="Bold" FontSize="21" HorizontalAlignment="Center"/>
-            <TextBlock Grid.Row="2" Text="MOD FORM 102 No. ....................." FontSize="18"/>
-            <TextBlock Grid.Row="3" Text="SERIAL NUMBER.........................." FontSize="18"/>
+            <TextBlock x:Name="StampHQRM" Text="皇家海军陆战队总部" FontWeight="Bold" FontSize="30" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="StampTitle" Grid.Row="1" Text="绝密文件登记处" FontWeight="Bold" FontSize="21" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="2" Text="国防部102号表格编号....................." FontSize="18"/>
+            <TextBlock Grid.Row="3" Text="序列号.........................." FontSize="18"/>
             <TextBlock x:Name="StampSerial" Grid.Row="3" Text="16" FontFamily="Segoe Print" Foreground="#35342F" FontSize="22" Margin="186,-8,0,0"/>
-            <TextBlock Grid.Row="4" Text="DATE..........................................." FontSize="18"/>
-            <TextBlock x:Name="StampDate" Grid.Row="4" Text="27 may 82" FontFamily="Segoe Print" Foreground="#35342F" FontSize="20" Margin="66,-8,0,0"/>
+            <TextBlock Grid.Row="4" Text="日期..........................................." FontSize="18"/>
+            <TextBlock x:Name="StampDate" Grid.Row="4" Text="1982年5月27日" FontFamily="Segoe Print" Foreground="#35342F" FontSize="20" Margin="66,-8,0,0"/>
           </Grid>
         </Border>
       </Grid>

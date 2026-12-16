@@ -25,9 +25,9 @@
           <RowDefinition Height="24" />
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource ArticleText}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Right" Foreground="#E52827">April 19, 1982 / $1.50</TextBlock>
+        <TextBlock Style="{StaticResource ArticleText}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Right" Foreground="#E52827">1982年4月19日 / 1.50美元</TextBlock>
         <Viewbox Stretch="Fill" Grid.Row="1">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Georgia" Margin="0,-18,0,-18" Text="The Weekly" Foreground="#E52827" FontWeight="Bold" x:Name="PaperName">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Georgia" Margin="0,0,0,0" Text="周刊" Foreground="#E52827" FontWeight="Bold" x:Name="PaperName">
             <TextBlock.Effect>
               <DropShadowEffect Color="#FFF6DF" BlurRadius="3" ShadowDepth="0" Opacity="1" />
             </TextBlock.Effect>
@@ -45,23 +45,23 @@
           <RowDefinition Height="38" />
         </Grid.RowDefinitions>
         <Viewbox Stretch="Fill" Grid.Row="0" Width="188" HorizontalAlignment="Left" Margin="0,0,0,12">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="The" Foreground="#F5F040" x:Name="HeadlineLine1" />
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="帝" Foreground="#F5F040" x:Name="HeadlineLine1" />
         </Viewbox>
-        <Viewbox Stretch="Fill" Grid.Row="1" Width="327" HorizontalAlignment="Left" Margin="0,0,0,12">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="Empire" Foreground="#F5F040" x:Name="HeadlineLine2" />
+        <Viewbox Stretch="Fill" Grid.Row="1" Width="188" HorizontalAlignment="Left" Margin="0,0,0,12">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="国" Foreground="#F5F040" x:Name="HeadlineLine2" />
         </Viewbox>
-        <Viewbox Stretch="Fill" Grid.Row="2" Width="302" HorizontalAlignment="Left" Margin="0,0,0,12">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="Strikes" Foreground="#F5F040" x:Name="HeadlineLine3" />
+        <Viewbox Stretch="Fill" Grid.Row="2" Width="188" HorizontalAlignment="Left" Margin="0,0,0,12">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="反" Foreground="#F5F040" x:Name="HeadlineLine3" />
         </Viewbox>
-        <Viewbox Stretch="Fill" Grid.Row="3" Width="235" HorizontalAlignment="Left" Margin="0,0,0,12">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="Back" Foreground="#F5F040" x:Name="HeadlineLine4" />
+        <Viewbox Stretch="Fill" Grid.Row="3" Width="188" HorizontalAlignment="Left" Margin="0,0,0,12">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="击" Foreground="#F5F040" x:Name="HeadlineLine4" />
         </Viewbox>
         <Border Grid.Row="4" Height="3" Background="#F5F040" Margin="0,10,48,10" />
-        <Viewbox Stretch="Fill" Grid.Row="5" Width="267" HorizontalAlignment="Left">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-13" Text="The Falklands" Foreground="#F5F040" x:Name="TextTheFalklands" />
+        <Viewbox Grid.Row="5" Width="240" HorizontalAlignment="Left">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,0" Text="福克兰" Foreground="#F5F040" x:Name="TextTheFalklands" />
         </Viewbox>
-        <Viewbox Stretch="Fill" Grid.Row="6" Width="116" HorizontalAlignment="Left">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,-10" Text="Crisis" Foreground="#F5F040" x:Name="TextCrisis" />
+        <Viewbox Grid.Row="6" Width="160" HorizontalAlignment="Left">
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Impact" Margin="0,-20,0,0" Text="群岛危机" Foreground="#F5F040" x:Name="TextCrisis" />
         </Viewbox>
       </Grid>
       <Grid Width="170" Height="56" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,0,48">
@@ -70,10 +70,10 @@
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Viewbox Stretch="Fill" Grid.Row="0">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="HMS Hermes" Foreground="#F5F040" x:Name="TextHMSHermes" />
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="赫耳墨斯号" Foreground="#F5F040" x:Name="TextHMSHermes" />
         </Viewbox>
         <Viewbox Stretch="Fill" Grid.Row="1">
-          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="Steams South" Foreground="#F5F040" x:Name="TextSteamsSouth" />
+          <TextBlock Style="{StaticResource LargeHeading}" FontFamily="Arial Black" Margin="0,-20,0,-22" Text="向南航行" Foreground="#F5F040" x:Name="TextSteamsSouth" />
         </Viewbox>
       </Grid>
     </Grid>

@@ -2,10 +2,10 @@
  <!-- The existing completion window supplies its close control. This is a separate final-loss notice. -->
  <Border Width="850" Background="#EFEDDF" BorderBrush="#736E59" BorderThickness="2" Padding="44,34,44,42" TextElement.Foreground="#28271F">
   <StackPanel>
-   <TextBlock x:Name="RaidDate" Text="15 MAY 1982" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="19" Margin="0,0,0,20"/>
-   <TextBlock x:Name="RaidTitle" Text="PEBBLE ISLAND RAID" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="30" TextWrapping="Wrap"/>
+   <TextBlock x:Name="RaidDate" Text="1982年5月15日" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="19" Margin="0,0,0,20"/>
+   <TextBlock x:Name="RaidTitle" Text="突袭波旁岛" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="30" TextWrapping="Wrap"/>
    <Border Height="2" Background="#736E59" Margin="0,20,0,24"/>
-   <TextBlock x:Name="RaidMessage" Text="British Special Forces have raided Pebble Island (Isla Borbón), destroying six Pucará aircraft on the ground." FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="25" LineHeight="36" TextWrapping="Wrap"/>
+   <TextBlock x:Name="RaidMessage" Text="英国特种部队突袭了波旁岛（佩布尔岛），摧毁了地面上的6架IA-58攻击机。" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="25" LineHeight="36" TextWrapping="Wrap"/>
   </StackPanel>
  </Border>
 </Viewbox>

@@ -59,7 +59,7 @@
             <TextBlock Text="陆基飞机" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="本土和群岛的航空基地可容纳的飞机数量均有限。在两种单位获取模式下，玩家都能随着战役的推进得到新分配的飞机。在执行任务时损失飞机会导致后续行动中兵力减少。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="为任务中可用的飞行队选择符合条件的岸基飞机。检查来源基地、飞机数量和配置。对于战术任务中出现的航空基地，需在起飞前查看飞机的准备情况和剩余弹药量。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
-            <TextBlock Text="岸基飞机和舰载机拥有独立的库存。在各战役航空基地间调动飞机的功能已被禁用。在使用增援的飞机前需检查其抵达的位置。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="岸基飞机和舰载机拥有独立的库存。目的地跑道适宜时，飞机可在阿根廷本土的可用航空基地间转场。往返阿根廷港、鹅草地、波旁岛的转场已被禁用。在使用增援的飞机前需检查其抵达的位置。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="飞鱼导弹补给" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="在设置战役时，你可以选择5枚导弹（历史库存）或30枚导弹作为里奥格兰德的库存。两个选项均只能提供有限的弹药，且在战役开始后无法更改。在分配超级军旗执行打击任务前需检查此航空基地剩余的导弹库存。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="增援阿根廷港" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
@@ -77,7 +77,7 @@
             <TextBlock Text="水面舰艇在贝尔格拉诺港维护，潜艇则使用马德普拉塔。将单位派往维修或补充武器意味着它将暂离行动，直至预定的返回日期。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="轻度、中度和重度损伤均可修复。在中等难度下，维修分别需要花费5、10、30个战役日。简单难度会将耗时减半（向上取整），而困难难度则会将耗时乘以1.5（同向上取整）。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="在两种获取模式下，使用时间维修均不消耗战役点数。船只将在维修完毕并补充武器后返回。重度维修可能导致船只在战役剩余的大部分时间内无法作战。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
-            <TextBlock Text="一次单独的补充武器任务包含以20节速度航行的往返航程和时长24小时的装载周期。在派出船只前请确认总计离开时间和返回日期。当前的战役中，在进入“海峡之夜”、“突袭舰队辅助船”和“外层哨戒阵位”时，部署的船只会自动补充武器。此操作不会补充整个舰队的库存，也不会补充岸基飞鱼导弹的库存。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="一次单独的补充武器任务包含以20节速度航行的往返航程和时长24小时的装载周期。在派出船只前请确认总计离开时间和返回日期。武器可在指定的阶段免费自动补充。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="损失和替换" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="在战斗中损失的船只不会提供任何点数返还。在基于点数模式下，遣散单位或退役重度损伤的单位可根据所选难度返还其部分价值。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
             <TextBlock Text="增援和新的可用购买选项不会恢复已损失的飞机。请检查剩余的飞行队和下一项任务的要求。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>

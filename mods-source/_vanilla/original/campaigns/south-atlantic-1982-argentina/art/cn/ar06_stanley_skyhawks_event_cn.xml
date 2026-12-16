@@ -11,27 +11,27 @@
    <Grid Margin="74,48,46,35">
     <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="*"/><RowDefinition Height="65"/></Grid.RowDefinitions>
     <StackPanel HorizontalAlignment="Left">
-     <TextBlock x:Name="Office" Text="ARMY GENERAL STAFF" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
-     <TextBlock x:Name="Branch" Text="OPERATIONS BRANCH" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Office" Text="陆军总参谋部" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
+     <TextBlock x:Name="Branch" Text="作战处" FontFamily="Times New Roman" FontSize="21" TextAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="2">
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="174"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="DATE / TIME" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="EVENTS" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="160800ZMay82" FontSize="18" Margin="12,22,5,0"/></Border>
+      <Border BorderBrush="#302F28" BorderThickness="0,0,1.5,1.5"><TextBlock x:Name="DateHeader" Text="日期/时间" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Column="1" BorderBrush="#302F28" BorderThickness="0,0,0,1.5"><TextBlock x:Name="EventsHeader" Text="事件" FontFamily="Times New Roman" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Grid.Row="1" BorderBrush="#302F28" BorderThickness="0,0,1.5,0"><TextBlock x:Name="DateTime" Text="1982年5月16日0800Z时" FontSize="18" Margin="12,22,5,0"/></Border>
       <StackPanel x:Name="MessageBody" Grid.Row="1" Grid.Column="1" Margin="22,22,22,16">
-       <TextBlock x:Name="MessageTitle" Text="Report from the Commander, BAM MALVINAS:" Margin="0,0,0,22"/>
-       <TextBlock x:Name="Subject" Text="STANLEY AIRFIELD — SKYHAWKS OPERATIONAL" Margin="0,0,0,22"/>
-       <TextBlock x:Name="Paragraph1" Text="Runway materials, aircraft spares and aviation fuel delivered by the convoy have been received at BAM MALVINAS." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph2" Text="Runway work is complete. The airfield is now operable for A-4P Skyhawk operations." Margin="0,0,0,17"/>
-       <TextBlock x:Name="Paragraph3" Text="Eight A-4P aircraft have arrived from the mainland and are available for tasking from this base." Margin="0,0,0,17"/>
+       <TextBlock x:Name="MessageTitle" Text="来自马尔维纳斯军用航空基地指挥官的报告：" Margin="0,0,0,22"/>
+       <TextBlock x:Name="Subject" Text="阿根廷港机场——天鹰就位" Margin="0,0,0,22"/>
+       <TextBlock x:Name="Paragraph1" Text="护航队已将跑道材料、飞机备件和航空燃料运抵马尔维纳斯军用航空基地。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph2" Text="跑道施工已完成。机场现已具备A-4P攻击机起降的条件。" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Paragraph3" Text="8架A-4P攻击机已从本土抵达，可从此基地接受任务调遣。" Margin="0,0,0,17"/>
       </StackPanel>
      </Grid>
     </Border>
     <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-     <TextBlock x:Name="PageNumber" Text="Page 1 – 1" FontSize="18" TextAlignment="Center"/>
-     <TextBlock x:Name="Classification" Text="SECRET" FontSize="19" TextAlignment="Center"/>
+     <TextBlock x:Name="PageNumber" Text="页码1/1" FontSize="18" TextAlignment="Center"/>
+     <TextBlock x:Name="Classification" Text="机密" FontSize="19" TextAlignment="Center"/>
     </StackPanel>
    </Grid>
    <Border IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#187E704F" Offset="0"/><GradientStop Color="#007E704F" Offset="0.08"/><GradientStop Color="#007E704F" Offset="0.93"/><GradientStop Color="#147E704F" Offset="1"/></LinearGradientBrush></Border.Background></Border>

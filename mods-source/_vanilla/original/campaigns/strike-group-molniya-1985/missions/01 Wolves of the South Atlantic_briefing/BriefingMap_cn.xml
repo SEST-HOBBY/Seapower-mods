@@ -39,15 +39,7 @@
             </Grid>
         </Border>
 		<!-- Player unit summary -->
-		<Border Canvas.Left="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
-			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="闪电打击群：" TextDecorations="Underline"/><LineBreak/><LineBreak/>
-                <Run Text="彼得罗巴甫洛夫斯克（BPK-591）"/><LineBreak/>
-                <Run Text="瓦良格（RKR-120）"/><LineBreak/>
-                <Run Text="火热（BPK-296）"/><LineBreak/>
-                <Run Text="十月旗帜（改装商船）"/>
-           </TextBlock>
-		</Border>
+
 
 		<!-- Map Labels -->
 		<TextBlock Foreground="SteelBlue" Text="南大西洋" HorizontalAlignment="Center" FontStyle="Italic" FontSize="16" FontWeight="Bold" Canvas.Left="525" Canvas.Top="75"/>
@@ -57,7 +49,7 @@
 		<!-- Strike Group Molniya -->
 		<StackPanel Orientation="Vertical" Canvas.Left="300" Canvas.Top="350">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="闪电打击群"/>
+                <Run Text="{TaskForceNameCaps}打击群"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>

@@ -1,0 +1,62 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,22"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <TextBlock Text="机密" Foreground="#A24F4E" FontSize="20" TextAlignment="Center"/>
+      </Border>
+      <TextBlock FontSize="20" LineHeight="26" Margin="0,0,0,20">行动消息<LineBreak/>1982年5月2日</TextBlock>
+      <Grid Margin="0,0,0,20">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="发件：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="海军作战司令" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" Text="收件：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="海面舰队司令" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="2" Text="主题：" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="战争中的航母——打击英国航母" Margin="0,0,0,6"/>
+      </Grid>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,20"/>
+      <TextBlock Margin="0,0,0,16">1.态势：报告显示一个英国航母战斗群（据信包含无敌号航母）出现在了马尔维纳斯群岛东北方，其当前位置和兵力布置尚不明确。第79.1特遣大队正在从西北方靠近；同时，陆基攻击机正在从南方靠近。</TextBlock>
+      <TextBlock Margin="0,0,0,16">2.任务：以五月二十五日号为核心的第79.1特遣大队需击沉无敌号。在整个行动过程中和英国航母沉没后的30分钟内，还需确保五月二十五日号不被摧毁。在回收攻击编队时需维持护航舰艇阵型和战斗机掩护。</TextBlock>
+      <TextBlock Margin="0,0,0,16">3.执行：使用S-2反潜机找到敌方并确定航母的位置。集中我方航母的A-4Q攻击机，将其用作主力打击。与机翼小队（两架超级军旗攻击机，挂载飞鱼导弹）和佐达风小队（两架A-4P攻击机，每架挂载两枚Mk83炸弹和一个机腹副油箱）协同靠近，重点攻击航母，切勿分散火力打击护航舰艇。</TextBlock>
+      <TextBlock Margin="0,0,0,16">维持五月二十五日号周围的战斗机掩护和护航舰艇阵型。圣路易斯号位于编队前方，负责拦截英国战斗群。确保友方反潜搜索避开圣路易斯号的行动区域。任务完成后，回收五月二十五日号的舰载机，将机翼小队调回里奥格兰德，将佐达风小队调回里奥加耶戈斯。</TextBlock>
+      <TextBlock Margin="0,0,0,16">一架C-130加油机位于南纬52度，西经59至60度之间，高度30000英尺。利用此加油机为完成攻击的陆基攻击机补充燃料。攻击机需在燃料告急前爬升至返航航线并进行会合。优先为燃料量最少的飞机加油。任务完成后，此加油机需降落在里奥加耶戈斯。</TextBlock>
+      <TextBlock Margin="0,0,0,16">4.威胁：预计将遭遇海鹞战斗机巡逻、携带导弹的驱逐舰和护卫舰，以及反潜直升机。英国搜索飞机可能会发现我方航母或跟踪返航的打击编队。严禁航母在缺乏掩护的情况下靠近敌方护航部队。</TextBlock>
+      <TextBlock Margin="0,0,0,16">5.备注：英国航母正在为对抗我方驻马尔维纳斯群岛部队的行动提供空中掩护和打击支援。集中可用兵力发动攻击，同时保留必要的防御部队，并且确保在攻击结束后回收我方航空队。任务完成后，指挥航母在护航舰艇的保护下向西撤退。</TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="机密" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

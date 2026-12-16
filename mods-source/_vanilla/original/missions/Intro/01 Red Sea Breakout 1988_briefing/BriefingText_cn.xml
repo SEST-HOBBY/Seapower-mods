@@ -24,7 +24,7 @@
 		引导场景系列
 	</TextBlock>
 	<TextBlock Grid.Row="1" Grid.ColumnSpan="4" HorizontalAlignment="Center" FontSize="36" FontWeight="Bold">
-		红海突破
+		红海突破（1988）
 	</TextBlock>
     <TextBlock Grid.Row="2" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
 		欢迎来到《海权》，指挥官！
@@ -33,7 +33,7 @@
 		在此任务中，你将指挥约克城号（CG-48）强行通过连接红海和亚丁湾的曼德海峡。也门军队正在尝试阻止我们通过。
 		<LineBreak/>
 		<LineBreak/>
-		约克城号是配备了SPY-1A先进雷达和现代化武器的宙斯盾巡洋舰。来自企业号航母的E-2C鹰眼预警机正在提供的空中和水面监视支援。
+		约克城号是配备了SPY-1A先进雷达和现代化武器的宙斯盾巡洋舰。来自企业号航母的E-2C鹰眼预警机正在提供空中和水面监视支援。
 		<LineBreak/>
 		<LineBreak/>
 		敌军：
@@ -56,14 +56,14 @@
 		• 允许摧毁所有敌方（红色）单位。
 		<LineBreak/>
 		<LineBreak/>
-		辐射控制：
+		辐射管制：
 		<LineBreak/>
 		• 无限制。所有雷达在通过期间保持开机。
 		<LineBreak/>
 		<LineBreak/>
 		目标：
 		<LineBreak/>
-		• 约克城号不能被击沉。
+		• 确保约克城号不被摧毁。
 		<LineBreak/>
 		• 抵达地图上标记的圈内，或消灭海峡内的所有敌军。
 		<LineBreak/>

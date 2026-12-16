@@ -36,8 +36,8 @@
       <RowDefinition Height="64" />
     </Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="DEFEAT" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
-      <TextBlock Text="SOUTH ATLANTIC, JUNE 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
+      <TextBlock Text="失败" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Text="1982年6月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0">
       <TextBlock Text="2 / 3" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -58,13 +58,13 @@
              License: https://creativecommons.org/licenses/by-sa/4.0/
         -->
         <Image Source="{Binding Assets[ar_end_norland_repatriation]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center" />
-        <TextBlock Text="A transport carries Argentine personnel home." FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
-        <TextBlock x:Name="SlideTitle" Text="The Journey Home" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
+        <TextBlock Text="运输船将阿根廷人员运送回国。" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <TextBlock x:Name="SlideTitle" Text="归途" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="The objective entrusted to your command has not been achieved. Argentina’s remaining ships and aircraft cease offensive operations as attention turns to the wounded, the missing, and the return of prisoners and surviving personnel." />
+          <Run Text="你未能完成托付给你的目标。阿根廷剩余的船只和飞机已停止进攻行动，目前的工作重点转向救治伤员、寻找失踪人员，以及战俘和幸存者的遣返事宜。" />
           <LineBreak />
           <LineBreak />
-          <Run Text="The defeat does not diminish the courage of those who served under your command. Sailors and airmen fought in demanding conditions and suffered grievous losses. As the fighting ends, the surviving crews prepare to return home. Those who did not return will be remembered. Sean eternos sus laureles." />
+          <Run Text="这场失败并未磨灭你部下官兵的勇气。水手和飞行员们在艰难的条件下作战，也遭受了惨重的损失。随着战斗结束，幸存的官兵们准备踏上归途。沙场捐躯之人将被铭记，愿他们的荣耀永存。" />
         </TextBlock>
       </StackPanel>
       <Button Grid.Column="0" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&lt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/END_D_0_cn.xml" />

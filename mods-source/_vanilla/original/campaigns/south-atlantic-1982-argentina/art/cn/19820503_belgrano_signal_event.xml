@@ -11,26 +11,26 @@
     <Grid.RowDefinitions><RowDefinition Height="104"/><RowDefinition Height="*"/><RowDefinition Height="62"/></Grid.RowDefinitions>
     <Border x:Name="ClassificationStamp" HorizontalAlignment="Center" VerticalAlignment="Top">
 
-     <TextBlock x:Name="Classification" Text="SECRET" Foreground="#24241E" FontSize="22"/>
+     <TextBlock x:Name="Classification" Text="机密" Foreground="#24241E" FontSize="22"/>
     </Border>
     <StackPanel Grid.Row="1" x:Name="SignalBody">
-     <TextBlock x:Name="SignalNumber" Text='MESSAGE "INFORMATION" No. 052' FontSize="23" Margin="0,0,0,8"/>
-     <TextBlock x:Name="DateTime" Text="DTG 030140Z MAY 82" Margin="0,0,0,32"/>
+     <TextBlock x:Name="SignalNumber" Text='第052号行动消息' FontSize="23" Margin="0,0,0,8"/>
+     <TextBlock x:Name="DateTime" Text="日期时间组：1982年5月3日0140Z时" Margin="0,0,0,32"/>
      <Grid Margin="0,0,0,22"><Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><TextBlock Grid.Row="0" Text="FM"/><TextBlock x:Name="Address0" Text="COMMANDER TASK GROUP 79.3" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10"/><TextBlock Grid.Row="1" Text="TO"/><TextBlock x:Name="Address1" Text="COMMANDER NAVAL OPERATIONS" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/><TextBlock Grid.Row="2" Text="INFO"/><TextBlock x:Name="Address2" Text="COMMANDER SEA FLEET" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10"/>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><TextBlock Grid.Row="0" Text="发件："/><TextBlock x:Name="Address0" Text="第79.3特遣大队指挥官" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10"/><TextBlock Grid.Row="1" Text="收件："/><TextBlock x:Name="Address1" Text="海军作战司令" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/><TextBlock Grid.Row="2" Text="抄送："/><TextBlock x:Name="Address2" Text="海面舰队司令" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10"/>
      </Grid>
      <Border Height="1" Background="#24241E" Opacity="0.45" Margin="0,0,0,24"/>
-     <TextBlock x:Name="Subject" Text="ARA GENERAL BELGRANO — ARRIVAL AT USHUAIA" Margin="0,0,0,24"/>
-     <TextBlock x:Name="TextLabel" Text="TEXT:" Margin="0,0,0,14"/>
-     <TextBlock x:Name="Paragraph1" Text="1. ARA GENERAL BELGRANO AND THE OTHER UNITS OF GRUPO DE TAREAS 79.3 HAVE ARRIVED AT USHUAIA AFTER ENGAGING A BRITISH SUBMARINE IN APPROXIMATE POSITION 54°42′S, 62°50′W." Margin="0,0,0,26"/>
-     <TextBlock x:Name="Paragraph2" Text="2. THE BELGRANO GROUP IS REFUELLING AND AWAITING OPERATIONAL ORDERS." Margin="0,0,0,32"/>
-     <TextBlock x:Name="EndMessage" Text="END OF MESSAGE" FontSize="17"/>
+     <TextBlock x:Name="Subject" Text="贝尔格拉诺将军号——抵达乌斯怀亚" Margin="0,0,0,24"/>
+     <TextBlock x:Name="TextLabel" Text="正文：" Margin="0,0,0,14"/>
+     <TextBlock x:Name="Paragraph1" Text="1.贝尔格拉诺将军号和第79.3特遣大队的其他单位已抵达乌斯怀亚，此前曾与一艘英国潜艇交战，大致位置为南纬54度42分，西经62度50分。" Margin="0,0,0,26"/>
+     <TextBlock x:Name="Paragraph2" Text="2.贝尔格拉诺号战斗群正在补充燃料并等待行动命令。" Margin="0,0,0,32"/>
+     <TextBlock x:Name="EndMessage" Text="消息结束" FontSize="17"/>
     </StackPanel>
     <Grid Grid.Row="2"><Grid.RowDefinitions><RowDefinition Height="1"/><RowDefinition Height="*"/></Grid.RowDefinitions>
      <Border Background="#24241E" Opacity="0.35"/>
-     <TextBlock x:Name="FooterDate" Text="3 MAY 1982" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Left"/>
-     <TextBlock x:Name="FooterClassification" Text="SECRET" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Center"/>
-     <TextBlock x:Name="CopyNumber" Text="COPY 1" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Right"/>
+     <TextBlock x:Name="FooterDate" Text="1982年5月3日" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Left"/>
+     <TextBlock x:Name="FooterClassification" Text="机密" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+     <TextBlock x:Name="CopyNumber" Text="副本1" Grid.Row="1" FontSize="16" Margin="0,16,0,0" HorizontalAlignment="Right"/>
     </Grid>
    </Grid>
   </Grid>
