@@ -79,7 +79,7 @@ print('fixture command passed')
         for name in ('NativeBindingTests', 'HookTests', 'RuntimeParityTests',
                      'CatalogueRuntimeTests', 'PathTests', 'LoaderTests', 'AssemblyPolicyTests',
                      'BetaApiTests', 'CostRowsTests', 'WorldOperationsTests', 'WorldBattleFlowTests',
-                     'MissionAwardsTests', 'WorldStormsTests', 'LocalWeatherTests', 'SeaIceTests',
+                     'MissionAwardsTests', 'CampaignIntelTests', 'WorldStormsTests', 'LocalWeatherTests', 'SeaIceTests',
                      'IceFeaturesTests', 'CampaignIceTests'):
             self.write(self.out / (name + '.exe'))
         self.write(self.flat / 'Seapower-Scripts.dll')
