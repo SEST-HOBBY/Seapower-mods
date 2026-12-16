@@ -172,13 +172,15 @@ MNO has two layers:
 | Item | Number |
 |---|---|
 | Bases | 196 |
-| Force groups | 293 |
-| Patrol routes | 54 |
-| Recruitment (shipyard) entries | 1,677 |
+| Force groups | 338 |
+| Patrol routes | 59 |
+| Recruitment (shipyard) entries | 1,679 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
-| Career starts | 15 |
+| Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
 | Theatres | 6: European Waters; Middle East and Indian Ocean; African and Cape Routes; Americas and Southern Ocean; Allied Southern Flank; Pacific and East Asia |
+
+**The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. Red gains slightly more than Blue, narrowing Blue's head start.
 
 **The two sides.**
 
@@ -190,8 +192,9 @@ MNO has two layers:
 1. Open **Campaigns**.
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
 3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO only (`WorldSideChoice=0` under `[Runtime]` removes it).
-4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 15 starts across both sides (for example a US task force in the Luzon Strait, a Russian submarine off North Channel, a Chinese group near Scarborough Shoal); the navy you pick sets your side.
-   - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Russian or Iranian navy: an Indian officer gets US Navy names and ranks, a Russian or Iranian one the PLA Navy's.
+4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 59 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
+   - The chart beside the starts shows the bases nearest the chosen start. Where two bases lie so close that their names would print over each other, SEST keeps the nearer base's name and leaves the other as a square without a name (`WorldStartChart=0` under `[Runtime]` shows Dynamic Campaign Mod's chart unchanged).
+   - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Spanish, Thai, Russian, Iranian or Pakistani navy: an Indian, Spanish or Thai officer gets US Navy names and ranks, a Russian, Iranian or Pakistani one the PLA Navy's.
    - For GCO, MNO leaves out 18 of Dynamic Campaign Mod's portraits that don't show a 2028 senior officer (ball caps, flight suits, working dress, the 1970s Canadian green), so the US Navy shows 14 faces instead of 19; no navy loses its last one. Strengths and flaws get 2028 names (Long-range striker, Risk-averse, Air battle manager and more) with the same effects, enemy dossiers say they/their, and GCO's Russian fleets are the Russian Navy. All of this is in memory, for GCO only; `WorldCommanders=0` under `[Runtime]` shows Dynamic Campaign Mod's book as shipped.
 5. Read the opening brief. SEST shows a short brief first, then every Dynamic Campaign Mod section in full.
 6. Each battle the campaign generates opens on the briefing screen of the hand-built missions: a real photograph of one of your own ships or aircraft, with its creator and licence, above Dynamic Campaign Mod's order, and a chart of the area on the right with your groups, the reported enemy, a scale bar and a locator. Where MNO has no credited photograph for any unit in the battle, the card shows one from your navy, or the order alone. `WorldBattleBriefing=0` under `[Runtime]` turns this off; `WorldBattleBriefingChart=symbols` swaps the drawn chart for the game's own symbol map, and `=off` leaves the photo card only. If anything goes wrong the battle opens with Dynamic Campaign Mod's own briefing.
@@ -235,6 +238,7 @@ MNO has two layers:
 - **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Costs, unlocks and limits are Dynamic Campaign Mod's own.
 - **Supply.** Fuel and ammunition are physical stocks. Depots produce them. Convoys move them. Airlift carries ammunition. Replenishment ships support forces at sea. Raise an exposed base's supply priority and escort its deliveries. A purchase gives you a hull; keeping it supplied is a separate job.
 - **Extra airfields.** 40 additional airfields start at quarter stock. They add no income, production depots or extra aircraft.
+- **Fly Out (Career).** A Career officer who commands a task force or an air base can move to another start zone after the campaign has begun. Press **Fly Out** beside *Economy* on the campaign map and choose a zone: your own navy's zones come first, then the allied navies' zones. You take command of a group of ours already in that zone (the nearest within 600 nm that fits: a surface group for a task force zone, a submarine group for a submarine zone) or of the air base itself. Your present ships stay where they are with their own commander, and nothing sails or is bought. Your rank and promotion points stay with you. Dynamic Campaign Mod files its own "New orders" paper and a *Reassigned* line in the Service Record, and HQ offers the zone's opening order. You can fly out once every 3 campaign days, not while a promotion waits and not in fast forward. From task group command up, your post changes only by promotion. Under `[Runtime]`: `WorldRestation=0` removes the button, `WorldRestationDays` sets the wait (0 = none) and `WorldRestationOrders=0` leaves out the opening order.
 - **Battles.** Play engagements in Sea Power and return to the map with the results. See 5.1 for the paused start and the end-of-battle flow.
 - **F11 World Operations.** See 5.2.
 - **Sea ice and weather** on the campaign map. See 5.3 and 5.4.
@@ -306,6 +310,9 @@ All five use the game's own **Task Force Mode**, like the stock Pacific Strike c
 | Southern Watch 07, Long Way Home | B-21 Raider; S-500 battery | A returning US bomber on your tanker; a Russian battery at the enclave field, out of reach of the corridor |
 | Sulu Line 07, Balabac Strait | JAS-39 Gripen pair (Philippine Air Force) | Air cover against the JH-7A raid |
 | Makran Line 01, The Fuel Road | Indian Navy Visakhapatnam-class destroyer | A neutral observer; not a target |
+| Tasman Shield 07, Southern Air Bridge (16 Dec 2026) | MQ-28A Ghost Bat pair (No. 28 Squadron livery) | Loyal wingmen on the Wedgetail's CAP; the MQ-28A is on sale in every Southern Reach window with a CAP row |
+
+**On sale since 16 Dec 2026.** The allied fleet in Southern Watch and Southern Reach adds the JMSDF's Izumo-class carriers (as hulls, like the other decks), Kongo-class (BMD) and Akizuki-class destroyers. Red Line's roster adds the Type 054B frigate.
 
 **Status.** Campaign data does not depend on the exact game build. Makran Line had not yet been run in game when the feature list was written. The rest have earlier PC play-tests on older game builds. Since Build 261123 all five are built and tested in automated checks, and on 15 December 2026 Southern Reach's start and first battle were played on the owner's PC (Build 261204b). The other four await PC confirmation on that build.
 
@@ -335,6 +342,8 @@ The file lists every option a player is likely to change, with its default. [own
 | Coordinated Strike pop-out button | On | Rebuilt for Pop-Out Windows 2.x; checked on the owner's PC on Build 261204b (15 December). `StrikePopOut=0` removes it |
 | Contacts and Group Manager pop-out buttons | On | Checked on the owner's PC on Build 261204b (15-16 December). `ContactsPopOut=0` keeps Contacts on the main screen |
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
+| GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
+| GCO start chart base names | On | Built and tested in automated checks (all 59 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
 ### 5.1 Battle preparation and the end of a battle
