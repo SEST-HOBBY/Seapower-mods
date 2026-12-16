@@ -320,17 +320,19 @@ def credits_text(staged):
         L += ["", "Australian Operational Service Medal - Indo-Pacific ribbon",
               "(sest_aosm_indo_pacific.png) by Nford24, CC0 1.0, from Wikimedia",
               "Commons, copied unchanged."]
-    # The commander emblems SEST draws (build_pack.SEST_EMBLEMS): naval
-    # ensigns and national flags from the gallery flag set. Each campaign's
-    # art/ribbons/SOURCES.txt says which flag each one is.
+    # The commander emblems SEST draws (build_pack.SEST_EMBLEMS): navy
+    # badges, emblems, arms, jacks and ensigns from Wikimedia Commons. Each
+    # campaign's art/ribbons/SOURCES.txt names each one's file, creator and
+    # licence.
     emblems = sorted(rel.rsplit("/", 1)[1] for rel in staged
                      if rel.startswith("ui/campaign/navy_emblems/sest_"))
     if emblems:
         L += ["", "The commander emblems in ui/campaign/navy_emblems/ named",
-              "sest_*.png are naval ensigns and national flags from the SEST",
-              "gallery flag set (Wikimedia Commons, public domain), credited in",
-              "Gallery/VISUAL_CREDITS.txt; each campaign's SOURCES.txt says",
-              "which flag each one shows:"]
+              "sest_*.png are navy badges, emblems, arms, jacks and naval",
+              "ensigns from Wikimedia Commons (public domain, CC0 1.0 or",
+              "CC BY-SA 4.0), scaled; nothing redrawn or recoloured. Each",
+              "campaign's SOURCES.txt names each one's Commons file, creator",
+              "and licence:"]
         L += [f"      {name}" for name in emblems]
     if "language_en/sest_name_pools.ini" in staged:
         L += ["", "language_en/sest_name_pools.ini adds commander name pools for",

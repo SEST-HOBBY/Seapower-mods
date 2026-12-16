@@ -7,11 +7,17 @@ proportions closely enough to be recognised; they are representations.
   sest_arabian_sea_security.png - Arabian Sea Security Ribbon: fictional SEST design
   sest_trailing_operations.png - Trailing Operations Ribbon: fictional SEST design
 
-Commander emblem in ui/campaign/navy_emblems/, scaled by build_pack.py from the SEST
-gallery flag set (Wikimedia Commons, public domain; credited in Gallery/VISUAL_CREDITS.txt):
-  sest_pakn_emblem.png - Pakistan Navy: the national flag of Pakistan. The Pakistan
-    Navy's own ensign is not in the gallery set.
-    Source: File:Flag of Pakistan.svg
+Commander emblem in ui/campaign/navy_emblems/, each scaled to 256 px by build_pack.py
+from the Wikimedia Commons file named, under that file's own licence. No AI imagery;
+nothing redrawn or recoloured. Insignia are shown as the navy's mark in the commander
+picker only, with no suggestion of endorsement.
+  sest_pakn_emblem.png - Pakistan Navy: the Pakistan Navy jack, the Navy's crest in
+    white on navy blue (the crest alone is dark blue, which the picker cannot show).
+    Source: File:Naval Jack of Pakistan.svg
+    Creator: not named in the Commons record (Pakistan Navy jack)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Naval_Jack_of_Pakistan.svg#Licensing
+    Restrictions: insignia
 
 Every real-award citation says it is a game award for a fictional operation,
 not a real honour.

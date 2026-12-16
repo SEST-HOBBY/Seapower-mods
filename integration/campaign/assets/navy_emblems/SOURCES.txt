@@ -1,0 +1,129 @@
+SEST NAVY EMBLEMS - SOURCES AND MODIFICATIONS
+Masters for the commander emblems that build_pack.py scales into
+ui/campaign/navy_emblems/sest_*_emblem.png (build_pack.SEST_EMBLEMS). Each is a
+navy's own badge, emblem, seal, arms, jack or ensign from Wikimedia Commons and
+keeps its own licence. No AI imagery; nothing redrawn, recoloured or traced.
+
+How each master was made (16 Dec 2026): Wikimedia's own PNG render of the
+source file at the width given below was captured twice, once on black and once
+on white, and its transparency recovered exactly from the pair
+(alpha = 1 - (white - black) / 255, colour = black / alpha); the transparent
+margin was then trimmed. The pixels are Wikimedia's render; nothing else was
+changed. build_pack.py only scales a master into a 256 x 256 transparent square.
+
+Insignia: Commons marks most of these as insignia. Their use can be restricted
+by law independently of copyright; SEST shows them only as the navy's mark in
+the game's commander picker and does not suggest endorsement by any navy or
+government.
+
+rcn_badge.png
+File:Badge of the Royal Canadian Navy.svg
+Creator: Rcsd22 (own work, 29 January 2025; the badge with the Royal Crown adopted in 2025)
+Source: https://commons.wikimedia.org/wiki/File:Badge_of_the_Royal_Canadian_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Badge_of_the_Royal_Canadian_Navy.svg#Licensing
+Restrictions: trademarked, insignia
+Original: SVG 579 x 802, SHA-1 17ffc1a50b72de7b96780eedb8b926642fb23b90
+Changes: Wikimedia's 330 px-wide render, transparency recovered, margin trimmed (330 x 458).
+
+rdn_emblem.png
+File:Emblem of the Royal Danish Navy.svg
+Creator: Fry1989 (14 December 2014)
+Source: https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Danish_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Danish_Navy.svg#Licensing
+Original: SVG 159 x 300, SHA-1 50216ed33a677c79c9ceb505a8c40b33695ea81b
+Changes: Wikimedia's 250 px-wide render, transparency recovered, margin trimmed (250 x 473).
+
+mn_ensign.png
+File:Ensign of France.svg
+Creator: Original: unknown. Vector: David Newton (colours from the SHOM flag file)
+Source: https://commons.wikimedia.org/wiki/File:Ensign_of_France.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Ensign_of_France.svg#Licensing
+Restrictions: insignia
+Original: SVG 900 x 600, SHA-1 a8d72a9dcd1f3d8e031f571df79dcd9f96a9d478
+Changes: Wikimedia's 500 px-wide render, transparency recovered, margin trimmed (500 x 334).
+Note: the Marine nationale's own logos on Commons are not freely licensed, so the
+French naval ensign (the tricolour in its 30:33:37 naval proportions) stands in.
+
+dm_ensign.png
+File:Naval Ensign of Germany.svg
+Creator: Deutsche Bundesregierung
+Source: https://commons.wikimedia.org/wiki/File:Naval_Ensign_of_Germany.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Naval_Ensign_of_Germany.svg#Licensing
+Original: SVG 1000 x 600, SHA-1 78531972836d95c08c4c63303a504687c60ea344
+Changes: Wikimedia's 500 px-wide render, transparency recovered, margin trimmed (500 x 300).
+
+mm_arms.png
+File:CoA Marina Militare Italiana.svg
+Creator: F l a n k e r (from File:Naval Ensign of Italy.svg, 28 June 2007)
+Source: https://commons.wikimedia.org/wiki/File:CoA_Marina_Militare_Italiana.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:CoA_Marina_Militare_Italiana.svg#Licensing
+Restrictions: insignia
+Original: SVG 580 x 900, SHA-1 90e21a925dad36dc8a60e8dc79f61bdb8d90ad6d
+Changes: Wikimedia's 330 px-wide render, transparency recovered, margin trimmed (326 x 512).
+
+km_emblem.png
+File:Embleem Koninklijke Marine.svg
+Creator: Ministerie van Defensie (https://www.defensie.nl/onderwerpen/emblemen)
+Source: https://commons.wikimedia.org/wiki/File:Embleem_Koninklijke_Marine.svg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Original: SVG 290 x 610, SHA-1 fd2bd4a114402014df30222199790b6077405dfc
+Changes: Wikimedia's 250 px-wide render, transparency recovered (250 x 527). This file
+and the scaled sest_km_emblem.png made from it are shared under CC BY-SA 4.0.
+
+rnon_arms.png
+File:Coat of arms of the Royal Norwegian Navy.svg
+Creator: Norwegian Armed Forces (Forsvarets visuelle profil, forsvaret.no heraldikk)
+Source: https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Royal_Norwegian_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Royal_Norwegian_Navy.svg#Licensing
+Restrictions: insignia
+Original: SVG 599 x 781, SHA-1 ea6789bc54d383139be2699b46b50b685f4ee91b
+Changes: Wikimedia's 330 px-wide render, transparency recovered, margin trimmed (330 x 431).
+
+rokn_flag.png
+File:Flag of the Republic of Korea Navy.svg
+Creator: Republic of Korea Navy (1956); vectorised by Lee6597
+Source: https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Korea_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Korea_Navy.svg#Licensing
+Restrictions: insignia
+Original: SVG 512 x 341, SHA-1 9dc2cfee24f39b9524e14861cbe33511db19d89e
+Changes: Wikimedia's 500 px-wide render, transparency recovered, margin trimmed (500 x 334).
+Note: the Navy's emblem (File:Emblem of the Republic of Korea Navy.svg) is dark blue
+with Hangul lettering and cannot be read on the game's dark picker card.
+
+armada_emblem.png
+File:Emblem of the Spanish Navy 2.svg
+Creator: Echando una mano (14 July 2024), after Orden Ministerial 12/1999 (Emblema de la Armada)
+Source: https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Navy_2.svg
+Licence: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+Original: SVG 521 x 978, SHA-1 a355bf09810c92fb43384f8198e26cf5e851b2e9
+Changes: Wikimedia's 250 px-wide render, transparency recovered, margin trimmed (250 x 469).
+
+pn_seal.png
+File:Seal of the Philippine Navy.svg
+Creator: Armed Forces of the Philippines (based on navy.mil.ph)
+Source: https://commons.wikimedia.org/wiki/File:Seal_of_the_Philippine_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Seal_of_the_Philippine_Navy.svg#Licensing
+Restrictions: insignia
+Original: SVG 557 x 557, SHA-1 3baf8285e661dc93629fdcaad16c27ff23a1ead2
+Changes: Wikimedia's 500 px-wide render, transparency recovered, margin trimmed (498 x 499).
+
+rtn_emblem.png
+File:Emblem of the Royal Thai Navy.svg
+Creator: Sodacan (31 January 2009, from File:Royal Thai Navy Flag.svg)
+Source: https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Thai_Navy.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Thai_Navy.svg#Licensing
+Restrictions: insignia
+Original: SVG 238 x 490, SHA-1 9b29adcda7980c4628d3296f948830b0cf659a5c
+Changes: Wikimedia's 250 px-wide render, transparency recovered (250 x 515).
+
+pakn_jack.png
+File:Naval Jack of Pakistan.svg
+Creator: not named in the Commons record (Pakistan Navy jack)
+Source: https://commons.wikimedia.org/wiki/File:Naval_Jack_of_Pakistan.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Naval_Jack_of_Pakistan.svg#Licensing
+Restrictions: insignia
+Original: SVG 600 x 400, SHA-1 32b38f4b5d108a362b18322c72cc3cb88e0ff98b
+Changes: Wikimedia's 500 px-wide render, transparency recovered (500 x 334).
+Note: the jack carries the Pakistan Navy crest in white on navy blue; the crest file
+alone (File:Pakistan Navy emblem.svg) is dark blue and cannot be read on the game's
+dark picker card.
