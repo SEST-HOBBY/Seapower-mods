@@ -140,6 +140,7 @@ def main():
     compile('CampaignIntelTests.exe', [HERE / 'tests/CampaignIntelTests.cs', HERE / 'runtime/CampaignIntelPicture.cs'])
     compile('WorldStormsTests.exe', [HERE / 'tests/WorldStormsTests.cs'])
     compile('WorldCommanderBookTests.exe', [HERE / 'tests/WorldCommanderBookTests.cs'])
+    compile('WorldRussianNavyTests.exe', [HERE / 'tests/WorldRussianNavyTests.cs'])
     compile('WorldCommandersTests.exe', [HERE / 'tests/WorldCommandersTests.cs'])
     compile('WorldBattleBriefingTests.exe', [HERE / 'tests/WorldBattleBriefingTests.cs'])
     compile('LocalWeatherTests.exe', [HERE / 'tests/LocalWeatherTests.cs', HERE / 'runtime/LocalWeatherPolicy.cs', HERE / 'runtime/StormMapGeometry.cs'])

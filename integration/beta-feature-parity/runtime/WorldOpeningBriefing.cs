@@ -10,7 +10,8 @@ namespace Sest.RuntimeFixes;
 
 // Presentation only. DCM builds, tells and saves its own SITREP 001 unchanged
 // (Story.TellOpening persists Briefing.Text() into CampaignState.Feed). When
-// that paper is rendered for this world, SEST's concise brief is shown first
+// that paper is rendered for GCO or its Northern Flank (GcoCampaigns), SEST's
+// concise brief is shown first under the campaign's name
 // and every DCM section follows in full, reflowed; nothing is written back.
 // Dynamic Campaign Mod 1.0.0 and 1.0.1 show every paper on the game's paper picture:
 // PaperViewModel.OnPaper replaces the Background of a root Border with it. The
@@ -19,8 +20,7 @@ namespace Sest.RuntimeFixes;
 // ink for all text.
 internal static class WorldOpeningBriefing
 {
-    internal const string CampaignTitle = "Global Command Operations (GCO)";
-    private const string CampaignId = "sest.world_sandbox_2028.regional";
+    internal const string CampaignTitle = GcoCampaigns.WorldTitle;
     // Story.BuildOpening's subject; ReadSitrep appends " (RE-ISSUED)".
     internal const string OpeningSubject = "SITREP 001 - GENERAL SITUATION";
     internal static readonly string[][] Brief = {
@@ -76,14 +76,14 @@ internal static class WorldOpeningBriefing
     {
         if (paper == null || !(subject.GetValue(paper) is string title) || !title.StartsWith(OpeningSubject, StringComparison.Ordinal)) return false;
         var current = definition.GetValue(null, null);
-        return current != null && definitionId.GetValue(current) as string == CampaignId;
+        return current != null && GcoCampaigns.Is(definitionId.GetValue(current) as string);
     }
 
-    // The loaded DCM campaign is this world (WorldShipyard's guard).
+    // The loaded DCM campaign is GCO or its Northern Flank (WorldShipyard's guard).
     internal static bool IsWorldCampaign()
     {
         var current = definition?.GetValue(null, null);
-        return current != null && definitionId?.GetValue(current) as string == CampaignId;
+        return current != null && GcoCampaigns.Is(definitionId?.GetValue(current) as string);
     }
 
     // Postfix on BriefingPaper.Paper: only the returned markup changes. The
@@ -96,7 +96,7 @@ internal static class WorldOpeningBriefing
             if (!IsWorldOpening(__0)) return;
             var rows = ((IEnumerable)sections.GetValue(__0) ?? new object[0]).Cast<object>().Where(r => r != null)
                 .Select(r => Tuple.Create(item1.GetValue(r) as string ?? "", ((IEnumerable<string>)item2.GetValue(r) ?? new string[0]).ToArray())).ToList();
-            __result = Format(dtg.GetValue(__0) as string, subject.GetValue(__0) as string, from.GetValue(__0) as string, rows, closing.GetValue(__0) as string);
+            __result = Format(dtg.GetValue(__0) as string, subject.GetValue(__0) as string, from.GetValue(__0) as string, rows, closing.GetValue(__0) as string, LoadedTitle());
         }
         catch (Exception ex)
         {
@@ -105,7 +105,14 @@ internal static class WorldOpeningBriefing
         }
     }
 
-    internal static string Format(string time, string title, string sender, IEnumerable<Tuple<string, string[]>> report, string signature)
+    // The loaded campaign's menu name, for the brief's second line.
+    private static string LoadedTitle()
+    {
+        var current = definition?.GetValue(null, null);
+        return GcoCampaigns.Title(current == null ? null : definitionId?.GetValue(current) as string);
+    }
+
+    internal static string Format(string time, string title, string sender, IEnumerable<Tuple<string, string[]>> report, string signature, string campaign = CampaignTitle)
     {
         string E(string value) => SecurityElement.Escape(value ?? "") ?? "";
         var x = new StringBuilder("<Border xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' Background='" + PaperColour + "' Padding='" + PaperPadding + "'><StackPanel>");
@@ -113,7 +120,7 @@ internal static class WorldOpeningBriefing
             x.Append("<TextBlock Text='").Append(E(text)).Append("' FontSize='").Append(size).Append("' FontWeight='").Append(weight)
              .Append("' Foreground='").Append(colour).Append("' TextWrapping='Wrap' Margin='").Append(margin).Append("'/>");
         Line("INITIAL OPERATIONS BRIEF", 18, "DemiBold", Ink, "0,0,0,4");
-        Line(CampaignTitle, 13, "Normal", InkSoft, "0,0,0,4");
+        Line(campaign, 13, "Normal", InkSoft, "0,0,0,4");
         Line(time, 11, "Normal", InkSoft, "0,0,0,8");
         foreach (var section in Brief)
         {

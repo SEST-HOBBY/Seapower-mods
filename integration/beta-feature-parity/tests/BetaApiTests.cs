@@ -163,6 +163,7 @@ static partial class BetaApiTests
                 WorldShipyardPins(campaignImage);
                 WorldSideChoicePins(campaignImage);
                 WorldCommanderBookPins(campaignImage);
+                WorldRussianNavyPins(campaignImage);
             }
             // R14, R15: author images that still name game members the game no longer has are
             // held before CLR load by the generic native-member check, with

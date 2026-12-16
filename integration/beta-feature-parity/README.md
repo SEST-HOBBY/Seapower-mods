@@ -450,7 +450,8 @@ off; it is on when the line is absent, so the shipped file is unchanged.
 Dynamic Campaign Mod 1.0.4 has no side choice: `StartScreenViewModel`'s
 constructor takes `CampaignDefinition.PlayerSide(null)` (the first playable
 side) and writes its id to `StartOptions.PlayerSideId`, which Theatre Commander
-starts with. For Global Command Operations only, a prefix on
+starts with. For Global Command Operations and its regional cuts only (the
+ids in `runtime/GcoCampaigns.cs`), a prefix on
 `StartScreen.Show` marks the page as being built, and a prefix on
 `PlayerSide` answers that one null request with the side chosen on the page,
 through the method's own argument, so DCM still looks the side up and checks
@@ -529,6 +530,98 @@ Campaign Mod could not read its own book"; and "commander book unavailable;
 its two readers and the load path in the image; `WorldCommanderBookTests.cs`
 runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
 campaign (portrait pictures are not in the repository: manifest entries only).
+
+## Russian commanders from DCM's Soviet navy (`runtime/WorldRussianNavy.cs`)
+
+Owner, 29 Nov 2026: on by default. Dynamic Campaign Mod's commander book
+(`commanders/navies.json`, 29 navies in 1.0.4 and 1.0.5) has a navy for
+"Soviet" and none for "Russia". `CommanderBook.NavyOfNation("Russia")` is
+therefore null, and DCM gives a Russian Career officer the first navy of
+their side's nations: in GCO and its regional cuts that is China's, so they
+got the PLA Navy's names, ranks and portraits.
+
+`WorldRussianNavy` puts one Harmony prefix on `CommanderBook.NavyOfNation`:
+when the nation asked for is "Russia", no navy in that book lists Russia and
+one lists Soviet, it asks for "Soviet". Nothing else changes. No file or book
+is edited; a book that gains a Russian navy is used as it is; a Career
+officer whose save holds a navy keeps it (`PlayerCommander.NavyOf` reads the
+saved navy before the nation); Iran and India still take their side's first
+navy, as DCM decides. The nine methods that call `NavyOfNation` (Career setup,
+start screen, player, allied and enemy commanders, awards, the newspaper) get
+the Soviet navy for Russia. Methods that read a navy's nations themselves
+are left as DCM wrote them, so the Admiralty's org chart and the intel
+dossier show the Soviet navy's first nation for these officers, as they
+already do for GCO's Russian fleets (whose `navy` is `soviet`).
+
+It binds as DCM's assembly loads, or at once when DCM is already loaded, with
+`GameMain.Update` every 2 s as the fallback, and only on a reviewed DCM image
+(`data/dcm-images.json`: 1.0.4 b816459d, 1.0.5 c6b7b7b1) whose `NavyOfNation`,
+`CommanderBook.navies` and `NavyDefinition.nations` are as captured.
+`WorldRussianNavy=0` under `[Runtime]` leaves DCM's choice in place. One line
+per launch, each starting "Russian navy: ": "switched off
+(WorldRussianNavy=0)"; "Dynamic Campaign Mod is not loaded; nothing hooked";
+"CommanderBook.NavyOfNation hooked on Dynamic Campaign Mod <version>"; "not
+hooked: ..." with the reason; then one line the first time a Russian lookup
+is answered with the Soviet navy. `BetaApiTests.WorldRussianNavy.cs` pins the
+method, its test, its nine callers and the readers of a navy's nations;
+`WorldRussianNavyTests.cs` runs DCM's own `NavyOfNation`, `Load` and
+`PlayerCommander.NavyOf` on the shipped GCO, Northern Flank and Northern Sea
+Route campaigns. It hooks Bungalow's DCM: permission
+draft 42 asks for it, and it comes out if the author says no.
+
+## GCO: Northern Flank 2028 (`integration/world-sandbox/build_northern_flank.py`)
+
+A second Dynamic Campaign Mod campaign in the pack, cut from GCO's generated
+`campaign.json` each time `build_regions.py` builds GCO, never edited by
+hand: id `sest.world_sandbox_2028.northern_flank`, folder
+`dynamic_campaigns/sest-gco-northern-flank-2028`, regions file
+`dynamic_campaigns/sea_regions_northern_flank.json`. Bounds 50-81N, 35W-60E
+at the scale of DCM's own Atlantic campaigns. GCO's 34 bases, 46 forces and 5
+patrols inside the bounds, and its whole buy list and prices (owner, 29 Nov
+2026), with five sea regions, five fleets (Royal Navy, Royal Norwegian Navy,
+German Navy; Northern and Baltic Fleets), seven Career starts (GCO's four
+inside plus Norway in Vestfjorden, Germany in the Fehmarn Belt and Russia in
+Gdansk Bay), seven sea lanes and six airways of its own, and a CVN-78 carrier
+strike group in the Norwegian Sea. Bases whose supply depot lies outside take
+the nearest depot of their side inside; every nation has a naval yard inside,
+so a purchase is never delivered to an air base. `runtime/GcoCampaigns.cs`
+lists its id beside GCO's, so SEST's GCO presentation applies to it as to GCO:
+the side choice, the opening brief (under its own name), the shipyard rows and
+the battle photo cards and charts (from the pack's `gco_briefing`, whose charts
+cover the whole GCO box). The original World Sandbox draft
+(`sest.world_sandbox_2028`) stays outside that list;
+`tools/tests/test_gco_campaigns.py` holds the list to the pack's campaigns.
+`tools/tests/test_northern_flank.py` holds it to the builder byte for byte,
+to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid;
+`WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
+
+## GCO: Northern Sea Route 2028 (`integration/world-sandbox/build_northern_sea_route.py`)
+
+A third campaign cut from GCO the same way: id
+`sest.world_sandbox_2028.northern_sea_route`, folder
+`dynamic_campaigns/sest-gco-northern-sea-route-2028`, regions file
+`dynamic_campaigns/sea_regions_northern_sea_route.json`. Bounds 62-85N,
+15-215E in the campaign's continuous longitude (the Barents Sea to the
+Bering Strait), the globe view centred on the Laptev Sea. GCO has only the
+Kola bases and Evenes there, so the builder adds fourteen bases on real
+sites (Severodvinsk, Rogachevo, Nagurskoye, Sabetta, Dikson, Tiksi, Temp,
+Pevek, Anadyr and Provideniya for Russia; Ramsund, the Port of Nome, Nome
+Airport and Eielson for the coalition; runway headings from the charts),
+seventeen forces and five patrols for them, five sea regions that tile the
+bounds, four fleets (Royal Norwegian Navy, US 3rd Fleet; Northern and
+Pacific Fleets), ten Career starts (GCO's two inside plus eight), twelve sea
+lanes found by an A* search on the land mask and proved wet at 1 nm, and
+one airway. Supply runs along the route: convoys from Severomorsk to the
+Arctic bases west of the New Siberian Islands, from Provideniya Bay (a
+forward depot) to Pevek and Anadyr, airlifts from Olenya to the island air
+bases. The campaign is a race against the freeze: on GCO's 1 October start
+the route is clear, and the sea ice model closes the Vilkitsky Strait and
+the Laptev Sea around 20 October and the East Siberian Sea by 1 November,
+while `CampaignIce` caps a class-none surface group in heavy pack at a
+crawl. `tools/tests/test_northern_sea_route.py` holds the campaign to the
+builder, to GCO, to DCM's rules on a 0.5-degree grid, the lanes and patrols
+to the land mask, and the dates in its texts to `tools/sea_ice_model.py`;
+`WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
 
 ## GCO's look for DCM's commanders (`runtime/WorldCommanders.cs`)
 
@@ -712,7 +805,7 @@ CREDITS.txt lists as the carried F-35A's):
 Two container files keep the upload at 4,897 files instead of 5,631.
 `WorldBattleBriefingTests.cs` calls DCM's real `MissionWriter.Write` for
 battle plans built from DCM's own types (switched off, another campaign, GCO,
-no photo, pool, seven faults, the ends of the campaign box, both chart
+its Northern Flank, the original draft, no photo, pool, seven faults, the ends of the campaign box, both chart
 options) and compares with DCM's own output byte for byte;
 `tools/tests/test_battle_briefings.py` holds the credit rule, the chart
 coverage and the projection on the built files.
@@ -777,7 +870,12 @@ and the date line included), monsoon, Drake and Arctic normals, DCM's sampled
 July monsoon against the Pacific theatre's flat default, four seasons of
 storms in each basin born inside the frame, campaigns without the file or with
 a broken one, another frame, and the cost of a snapshot (about the same as
-DCM's Pacific theatre) and a 2-degree map grid (about 1.5 times).
+DCM's Pacific theatre) and a 2-degree map grid (about 1.5 times). Then GCO's
+regional cuts, Northern Flank and Northern Sea Route: each carries the same
+regions under a theatre id and name of its own (`sest-world-northern-flank`,
+`sest-world-northern-sea-route`), so it gets its own theatre rather than
+sharing GCO's, and its waters fall in the Kara, Laptev and East Siberian,
+Chukchi and Bering regions (Celtic Sea for Northern Flank's south edge).
 
 Data kind: climatological monthly normals, set by hand from public marine
 climatology (NGA Pilot Charts, the US Navy Marine Climatic Atlas, IBTrACS,

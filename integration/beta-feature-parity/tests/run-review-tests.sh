@@ -61,6 +61,7 @@ printf 'namespace Sest.IdentifyDataPaths { internal static class BuildPins { int
 t WorldStormsTests "$here/WorldStormsTests.cs"
 t WorldClimateTests "$here/WorldClimateTests.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
+t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
 t WorldCommandersTests "$here/WorldCommandersTests.cs"
 t WorldBattleBriefingTests "$here/WorldBattleBriefingTests.cs"
 t WorldOperationsTests "$here/WorldOperationsTests.cs"
@@ -100,10 +101,15 @@ run() {
 echo "DCM image under review: $(sha256sum "$dcm" | cut -d' ' -f1) ($dcm)"
 run world-placed-storms mono "$out/WorldStormsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$hormuz/sest-weather.json"
 run world-climate mono "$out/WorldClimateTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
-    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/tools/tests/sest_climate_cases.json"
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/tools/tests/sest_climate_cases.json" \
+    "$gco/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json" "$gco/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
 run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
+run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
+    "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json" \
+    "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

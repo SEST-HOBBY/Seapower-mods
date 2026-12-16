@@ -288,8 +288,11 @@ class Shipping(Built):
         hook, mod = HOOK.read_text(encoding="utf-8"), MOD.read_text(encoding="utf-8")
         self.assertIn('Path.Combine(packRoot, "gco_briefing", "manifest.json")', hook)
         self.assertIn(f'if (D(root, "format") != {bb.FORMAT})', hook)
-        self.assertIn('CampaignIdPrefix = "sest.world_sandbox_2028.regional"', hook)
-        self.assertTrue(self.m["campaign"].startswith("sest.world_sandbox_2028.regional"))
+        # The campaigns it styles are GcoCampaigns.cs's (test_gco_campaigns.py); the manifest is GCO's own.
+        self.assertIn("if (!GcoCampaigns.Is(id))", hook)
+        self.assertIn("if (m.Campaign != GcoCampaigns.World)", hook)
+        self.assertEqual(self.m["campaign"], "sest.world_sandbox_2028.regional")
+        self.assertIn('World = "sest.world_sandbox_2028.regional"', (HOOK.parent / "GcoCampaigns.cs").read_text(encoding="utf-8"))
         self.assertIn('WorldBattleBriefing.Start(assembly, Policy.TextOption(lines, "WorldBattleBriefing", "1") == "1", fullName', mod)
         for key in ("bannerFile", "bannerPixel", "banners", "units", "nationPools", "charts", "locator", "tiles", "degreesHigh", "canvas", "pixel"):
             self.assertIn(f'"{key}"', hook)

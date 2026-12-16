@@ -10,8 +10,9 @@ using Noesis;
 
 namespace Sest.RuntimeFixes;
 
-// GCO only: a Blue/Red choice on Dynamic Campaign Mod's start page (owner,
-// 28 Nov 2026: "cant seem to change sides"). DCM 1.0.4 shows no side choice:
+// GCO and its Northern Flank only (GcoCampaigns): a Blue/Red choice on Dynamic
+// Campaign Mod's start page (owner, 28 Nov 2026: "cant seem to change sides").
+// DCM 1.0.4 shows no side choice:
 // StartScreenViewModel's constructor takes CampaignDefinition.PlayerSide(null),
 // the first playable side, and writes its id to StartOptions.PlayerSideId,
 // which is what Theatre Commander starts with. While the start page of this
@@ -24,7 +25,6 @@ namespace Sest.RuntimeFixes;
 // state is written; another campaign's page is never touched.
 internal static class WorldSideChoice
 {
-    private const string CampaignId = "sest.world_sandbox_2028.regional";
     private const string HarmonyId = "io.github.sest-hobby.world-side-choice";
     private const string Retained = "Dynamic Campaign Mod's own start page retained";
     internal static readonly string[] SideIds = { "blue", "red" };
@@ -120,7 +120,7 @@ internal static class WorldSideChoice
         installed = true;
         Api.Hooks(show, typeof(WorldSideChoice), nameof(BeforeShow), nameof(AfterShow), HarmonyId, nameof(FinishShow));
         Api.Hooks(playerSide, typeof(WorldSideChoice), nameof(BeforePlayerSide), null, HarmonyId);
-        Api.Log("GCO side choice installed: Blue or Red on Global Command Operations' start page; other campaigns' start pages unchanged");
+        Api.Log("GCO side choice installed: Blue or Red on the start pages of " + GcoCampaigns.WorldTitle + ", " + GcoCampaigns.NorthernFlankTitle + " and " + GcoCampaigns.NorthernSeaRouteTitle + "; other campaigns' start pages unchanged");
     }
 
     private static void Stop(Exception ex)
@@ -131,7 +131,7 @@ internal static class WorldSideChoice
     }
 
     internal static bool IsWorld(object definition) =>
-        definition != null && definitionId != null && definitionId.GetValue(definition) as string == CampaignId;
+        definition != null && definitionId != null && GcoCampaigns.Is(definitionId.GetValue(definition) as string);
 
     // Prefix on StartScreen.Show. DCM keeps the current window (the campaign
     // menu) for the page's Back; a rebuild puts it back first, so it is the
