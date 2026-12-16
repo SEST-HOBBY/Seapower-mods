@@ -38,6 +38,18 @@ feature starts behind its own checks and logs what it could not do
   than two requests, each within a second of the last); Z-order stacking and
   click-to-front are unchanged. On the PC the swap stopped and fps went back
   to 65. HookTests checks the transpiler against the real Contact Log 1.0.1.
+- Contacts bar button (16 Dec, game 0.9.3-261216): Contact Log 1.0.1 puts
+  its Contacts button in Standing Orders' own grid cell and moves it left by
+  its width ("layout is untouched"). Up to 261204b a star column left of
+  Standing Orders (column 7) took it; on 261216 Contact Log logs Standing
+  Orders in row 0 column 0, and the owner saw Contacts and Standing Orders on
+  top of each other. `ContactBarSlot` leaves the old layout alone and
+  otherwise gives the button a real slot: a new Auto column just left of
+  Standing Orders in a Grid (children right of it move one column), or the
+  slot before it in a StackPanel, WrapPanel or DockPanel; no shift. It logs
+  the panel it found once ("Contacts bar button: ..."). `ContactsBarSlot=0`
+  in `[Runtime]` keeps Contact Log's placement. HookTests checks Contact Log's
+  methods and the column arithmetic; the layout itself needs the game.
 - Global Command Operations: Sea Power reads a city's `Ports=` and
   `Airports=` as comma-separated lists, so a base named with a comma had its
   port in no city ("No city contains the port Port Ream Naval Base (Cambodia,

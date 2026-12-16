@@ -337,6 +337,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			CoordinatedStrikeRefinements.PopOutEnabled = Policy.TextOption(lines, "StrikePopOut", "1") == "1";
 			StrikePopOut.Flip = Policy.TextOption(lines, "StrikePopOutFlip", "0") == "1";
 			ContactWindowBridge.PopOutEnabled = Policy.TextOption(lines, "ContactsPopOut", "1") == "1";
+			// From 0.9.3-261216 Contact Log's Contacts button covers its neighbour
+			// on the unit panel; ContactsBarSlot=0 keeps Contact Log's placement.
+			ContactBarSlot.Enabled = Policy.TextOption(lines, "ContactsBarSlot", "1") == "1";
 			try
 			{
 				F11CombatCosts.Install(assembly, Path.Combine(Path.GetDirectoryName(path), "SEST", "combat-history-v1.txt"));
