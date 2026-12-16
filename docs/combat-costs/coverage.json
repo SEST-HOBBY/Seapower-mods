@@ -116442,8 +116442,8 @@
       {
         "kind": "weapon",
         "id": "js_type07_asroc",
-        "owner": "3456859157",
-        "path": "mods-source/3456859157/ammunition/js_type07_asroc.ini",
+        "owner": "3695809489",
+        "path": "mods-source/3695809489/ammunition/js_type07_asroc.ini",
         "category": "Torpedo",
         "type": "ASROC",
         "historical": "1012231",
@@ -116480,8 +116480,8 @@
       {
         "kind": "weapon",
         "id": "js_type12_asroc",
-        "owner": "3456859157",
-        "path": "mods-source/3456859157/ammunition/js_type12_asroc.ini",
+        "owner": "3695809489",
+        "path": "mods-source/3695809489/ammunition/js_type12_asroc.ini",
         "category": "Torpedo",
         "type": "Torpedo",
         "historical": "1012231",
@@ -116518,8 +116518,8 @@
       {
         "kind": "weapon",
         "id": "js_type12_ship",
-        "owner": "3456859157",
-        "path": "mods-source/3456859157/ammunition/js_type12_ship.ini",
+        "owner": "3695809489",
+        "path": "mods-source/3695809489/ammunition/js_type12_ship.ini",
         "category": "Torpedo",
         "type": "Torpedo",
         "historical": "1012231",
@@ -116556,8 +116556,8 @@
       {
         "kind": "weapon",
         "id": "js_type17_ssm2",
-        "owner": "3456859157",
-        "path": "mods-source/3456859157/ammunition/js_type17_ssm2.ini",
+        "owner": "3695809489",
+        "path": "mods-source/3695809489/ammunition/js_type17_ssm2.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "2000000",

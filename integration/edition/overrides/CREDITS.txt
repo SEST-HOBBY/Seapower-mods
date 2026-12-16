@@ -278,6 +278,7 @@ listed whatever the percentage: they are still that author's.
 
   Euromod - Modern Japanese Maritime Self Defence Force  (workshop 3695809489)
       100%  ammunition/jmsdf_type23_asam.ini
+      100%  ammunition/js_type23_asam.ini
       100%  vessels/jmsdf_aoe_mashu.ini
       100%  vessels/jmsdf_cg_asev.ini
       100%  vessels/jmsdf_cvm_kaga.ini
@@ -503,7 +504,6 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_ssn_virginia_block5.ini
 
   Mogami-class Frigate  (workshop 3456859157)
-      100%  ammunition/js_type23_asam.ini
       100%  vessels/js_ffg_mogami.ini
       100%  vessels/js_ffg_mogami_improved.ini
 
