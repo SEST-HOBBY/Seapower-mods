@@ -24,7 +24,7 @@
    "steam_branch": "stable (Public Beta)",
    "status": "reviewed",
    "reviewed": "2026-12-16",
-   "note": "API diff against 261204b: aircraft missile evasion merged into AircraftStates.AdvancedMissileEvasion (EvadeMissile, MissileEvasion, Globals.useAdvancedEvasion gone); 24 flight-deck and other members re-signed, among them FlightDeck.createLaunchTask (+ bool missionPreparation = false), getObjectToLaunch (+ ObjectBase parkedModel = null) and the Launch/Recovery/Return task constructors; AstarPathfindingProject changed. DCM 1.0.5's one createLaunchTask call gains the default (launch-task-arity)"
+   "note": "API diff against 261204b: aircraft missile evasion merged into AircraftStates.AdvancedMissileEvasion (EvadeMissile, MissileEvasion, Globals.useAdvancedEvasion gone); 24 flight-deck and other members re-signed, among them FlightDeck.createLaunchTask (+ bool missionPreparation = false), getObjectToLaunch (+ ObjectBase parkedModel = null) and the Launch/Recovery/Return task constructors; AstarPathfindingProject changed. DCM 1.0.5's one createLaunchTask call gains the default (launch-task-arity). IniHandler: ';' inside a value no longer starts a comment (only at the start of a line; '//' and '#' still cut anywhere), so prose after a ';' now shows and an author's inline '; note' after a number stays in the value"
   }
  ]
 }
