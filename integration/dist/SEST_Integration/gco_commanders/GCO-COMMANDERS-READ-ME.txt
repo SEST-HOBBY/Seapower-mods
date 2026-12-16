@@ -1,0 +1,18 @@
+Global Command Operations: commanders
+
+The commanders, traits and portraits of Global Command Operations are
+Dynamic Campaign Mod's (Bungalow, Steam Workshop 3813157776). Nothing of
+DCM's is copied here or changed on disk. This folder tells the SEST
+runtime what to change in memory, for this pack's campaigns only:
+
+  * 18 of DCM's portraits are left out, because a 2028 flag officer
+    would not be painted in them (working dress, flight kit, an older
+    uniform); 1 more stand(s) in until a navy has a better one, since no
+    navy loses its last portrait.
+  * 27 traits and 1 navy name(s) have new words for a 2028 war. What
+    each trait does is DCM's and is unchanged.
+
+Switch it off with WorldCommanders=0 under [Runtime] in
+plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
+
+SEST has not added portraits of its own yet.

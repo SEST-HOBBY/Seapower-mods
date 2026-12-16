@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Global Command Operations' look for Dynamic Campaign Mod's commanders.
+
+GCO has no commander book of its own: Dynamic Campaign Mod (Bungalow,
+Workshop 3813157776) gives it DCM's navies, traits and portraits, and those
+files are shipped and kept by their author. What GCO changes is in
+gco_commanders/commanders.json beside this script (its _about says why):
+
+  * DCM portraits to hide for GCO (each by file name and the SHA-256 of the
+    picture as reviewed), with a fallback so no navy loses its last picture;
+  * SEST's own portraits (mno_*.png beside it, 384 x 480 like DCM's), for a
+    navy, rank and years;
+  * new names and texts for DCM's traits and new names for its navies, the
+    same three fields DCM's own campaign "wording" changes.
+
+This checks every entry against DCM's book as taken in (mods-source/
+3813157776, the image data/dcm-images.json reviews) and writes
+
+  SEST_World_Campaign/gco_commanders/manifest.json          what the runtime applies
+  SEST_World_Campaign/gco_commanders/mno_*.png              SEST's own portraits
+  SEST_World_Campaign/gco_commanders/GCO-COMMANDERS-READ-ME.txt  credits and what this is
+
+The SEST runtime (integration/beta-feature-parity/runtime/WorldCommanders.cs)
+applies the manifest in memory to the book of a campaign in this pack only.
+Output is deterministic; a check that fails stops the build.
+
+    python3 integration/world-sandbox/build_gco_commanders.py
+"""
+import hashlib
+import json
+import re
+import shutil
+import sys
+import textwrap
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+SOURCE = HERE / "gco_commanders"
+DCM = ROOT / "mods-source" / "3813157776"
+OUT = HERE / "SEST_World_Campaign" / "gco_commanders"
+RANKS = {"captain", "flag1", "rear_admiral", "vice_admiral"}
+SIZE = (384, 480)
+OWN = re.compile(r"^mno_[a-z0-9_]+\.png$")
+
+
+def fail(message):
+    sys.exit("build_gco_commanders: " + message)
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def png_size(data):
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def check(spec):
+    """Every problem with the spec against DCM's book, as lines; none: shippable."""
+    problems = []
+    dcm_portraits = load(DCM / "portraits" / "manifest.json")["portraits"]
+    navies = {n["id"]: n for n in load(DCM / "commanders" / "navies.json")["navies"]}
+    traits = {t["id"]: t for t in load(DCM / "commanders" / "traits.json")["traits"]}
+    by_file = {p["file"]: p for p in dcm_portraits}
+    if spec.get("format") != 1:
+        problems.append("format is not 1")
+    hidden = spec.get("dcmPortraits", {}).get("hide", [])
+    seen = set()
+    for h in hidden:
+        f = h.get("file", "")
+        if f in seen:
+            problems.append(f"{f} is hidden twice")
+        seen.add(f)
+        if f not in by_file:
+            problems.append(f"{f} is not in DCM's portraits/manifest.json")
+        if not re.fullmatch(r"[0-9a-f]{64}", h.get("sha256", "")):
+            problems.append(f"{f}: sha256 is not 64 lower-case hex digits")
+        if not h.get("why", "").strip():
+            problems.append(f"{f}: no reason given")
+    # A navy keeps at least one picture: its own additions, its pictures not
+    # hidden, else those marked fallback.
+    own = spec.get("portraits", [])
+    for navy in sorted({p.get("navy") for p in dcm_portraits if p.get("navy")}):
+        mine = [p for p in dcm_portraits if p.get("navy") == navy]
+        kept = [p for p in mine if p["file"] not in seen]
+        added = [p for p in own if p.get("navy") in (None, navy)]
+        fallback = [h for h in hidden if h.get("fallback") and by_file.get(h.get("file"), {}).get("navy") == navy]
+        if not kept and not added and not fallback:
+            problems.append(f"navy {navy} would have no portrait left; mark one hidden entry fallback")
+    names = set()
+    for p in own:
+        f = p.get("file", "")
+        if not OWN.match(f):
+            problems.append(f"own portrait {f!r}: name it mno_<navy>_<nn>.png (lower case)")
+        if f in names:
+            problems.append(f"own portrait {f} listed twice")
+        names.add(f)
+        if p.get("navy") not in navies:
+            problems.append(f"{f}: navy {p.get('navy')!r} is not a DCM navy id")
+        if p.get("rank") is not None and p["rank"] not in RANKS:
+            problems.append(f"{f}: rank {p['rank']!r} is not one of {sorted(RANKS)}")
+        for k in ("from", "to"):
+            if p.get(k) is not None and not isinstance(p[k], int):
+                problems.append(f"{f}: {k} is not a whole year")
+        for k in ("credit", "licence", "source"):
+            if not str(p.get(k, "")).strip():
+                problems.append(f"{f}: no {k} (who made it, its licence and where it is from)")
+        if p.get("kind") != "photograph":
+            problems.append(f"{f}: kind is not photograph (owner, 16 Dec 2026: real licensed photos only)")
+        picture = SOURCE / f
+        if not picture.is_file():
+            problems.append(f"{f} is not beside commanders.json")
+        elif png_size(picture.read_bytes()) != SIZE:
+            problems.append(f"{f} is not a {SIZE[0]} x {SIZE[1]} PNG")
+    for navy, words in spec.get("navies", {}).items():
+        if navy not in navies:
+            problems.append(f"navies: {navy} is not a DCM navy id")
+        if set(words) - {"name"} or not str(words.get("name", "")).strip():
+            problems.append(f"navies: {navy} gives only a name, not empty")
+    for trait, words in spec.get("traits", {}).items():
+        if trait not in traits:
+            problems.append(f"traits: {trait} is not a DCM trait (only its words can change)")
+        extra = set(words) - {"name", "text", "enemyText"}
+        if extra or not words:
+            problems.append(f"traits: {trait} gives {sorted(extra) or 'nothing'}; only name, text, enemyText")
+        for k, v in words.items():
+            if not str(v).strip():
+                problems.append(f"traits: {trait}.{k} is empty")
+    return problems
+
+
+def manifest_text(spec):
+    out = {k: spec[k] for k in ("_about", "format", "reviewed", "dcmImage", "dcmPortraits", "portraits", "navies", "traits")}
+    return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
+
+
+def readme_text(spec):
+    hidden = spec["dcmPortraits"]["hide"]
+    fallback = sum(1 for h in hidden if h.get("fallback"))
+    own = spec["portraits"]
+    wrap = textwrap.TextWrapper(width=72, initial_indent="  * ", subsequent_indent="    ")
+    lines = [
+        "Global Command Operations: commanders",
+        "",
+        *textwrap.wrap("The commanders, traits and portraits of Global Command Operations are "
+                       "Dynamic Campaign Mod's (Bungalow, Steam Workshop 3813157776). Nothing of "
+                       "DCM's is copied here or changed on disk. This folder tells the SEST "
+                       "runtime what to change in memory, for this pack's campaigns only:", 72),
+        "",
+        *wrap.wrap(f"{len(hidden) - fallback} of DCM's portraits are left out, because a 2028 flag "
+                   "officer would not be painted in them (working dress, flight kit, an older "
+                   "uniform)" + (f"; {fallback} more stand(s) in until a navy has a better one, "
+                                 "since no navy loses its last portrait." if fallback else ".")),
+        *wrap.wrap(f"{len(spec['traits'])} traits and {len(spec['navies'])} navy name(s) have new "
+                   "words for a 2028 war. What each trait does is DCM's and is unchanged."),
+        "",
+        *textwrap.wrap("Switch it off with WorldCommanders=0 under [Runtime] in "
+                       "plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.", 72),
+    ]
+    if own:
+        lines += ["", "SEST's own portraits in this folder:", ""]
+        for p in own:
+            lines += textwrap.wrap(f"{p['file']}: {p['kind']}; {p['credit']}; {p['licence']}", 72,
+                                   initial_indent="  ", subsequent_indent="      ")
+        if any(p["kind"] == "photograph" for p in own):
+            lines += [""] + textwrap.wrap(
+                "The photographs show real officers, used only as likenesses. A commander's "
+                "name, rank, career, strengths and flaws in the game are made up by the "
+                "campaign and say nothing about the person pictured.", 72)
+    else:
+        lines += ["", "SEST has not added portraits of its own yet."]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    spec = load(SOURCE / "commanders.json")
+    problems = check(spec)
+    if problems:
+        fail("\n  " + "\n  ".join(problems))
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    (OUT / "manifest.json").write_text(manifest_text(spec), encoding="utf-8", newline="\n")
+    (OUT / "GCO-COMMANDERS-READ-ME.txt").write_text(readme_text(spec), encoding="utf-8", newline="\n")
+    for p in spec["portraits"]:
+        shutil.copyfile(SOURCE / p["file"], OUT / p["file"])
+    digest = hashlib.sha256((OUT / "manifest.json").read_bytes()).hexdigest()[:8]
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(spec['dcmPortraits']['hide'])} DCM portraits hidden, "
+          f"{len(spec['portraits'])} own, {len(spec['traits'])} traits and {len(spec['navies'])} navy reworded (manifest {digest})")
+
+
+if __name__ == "__main__":
+    main()

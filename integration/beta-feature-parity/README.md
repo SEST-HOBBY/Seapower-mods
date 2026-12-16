@@ -519,6 +519,70 @@ its two readers and the load path in the image; `WorldCommanderBookTests.cs`
 runs every branch on DCM's own `ForCampaign` and `Load` with the shipped GCO
 campaign (portrait pictures are not in the repository: manifest entries only).
 
+## GCO's look for DCM's commanders (`runtime/WorldCommanders.cs`)
+
+Owner, 16 Dec 2026: "Portrait 17" (ball cap, working jacket) and "Portrait 13"
+(flight suit) don't look like commanders; fewer US faces, even it out; the
+strengths and flaws should read like modern engagements. The Career page
+numbers a navy's pictures in DCM's manifest order, so those are `usn_17.png`
+and `usn_13.png`. GCO keeps DCM's book (above); this changes, in memory and
+for a campaign in this pack only, the book DCM attaches to the campaign's
+definition. Nothing of DCM's is copied or changed on disk.
+
+The data is `integration/world-sandbox/gco_commanders/commanders.json`
+(its `_about` says what each part means); `build_gco_commanders.py` checks it
+against DCM's book in `mods-source/3813157776` and ships it as
+`gco_commanders/manifest.json`:
+
+- `dcmPortraits.hide`: 19 DCM pictures a 2028 flag officer or post captain
+  would not be painted in (working dress, flight kit, the 1968-85 Canadian
+  green), each with its reason and the SHA-256 of the picture as reviewed on
+  the PC on 16 Dec (DCM 1.0.5). A picture is left out only while the file on
+  disk still has that hash, so one the author changes is shown again until it
+  is looked at. A navy never loses its last picture: when every picture of a
+  navy is listed, those marked `fallback` stay (else all of its own); the
+  Royal Canadian Navy keeps `rcn_02` that way. US 19 -> 14, JMSDF 4 -> 2,
+  PLAN 6 -> 4, RN 5 -> 3, Soviet/Russian 14 -> 11, RAN 3 -> 2.
+- `portraits`: SEST's own pictures (`mno_*.png`, 384 x 480 like DCM's, real
+  licensed photographs only, owner 16 Dec), added for a navy, rank and years;
+  none yet. The builder refuses one without credit, licence and source.
+- `traits` and `navies`: new name, text and enemy text, the three fields DCM's
+  own campaign `wording` changes (CampaignWording.Apply). What a trait does is
+  DCM's code: every text still states the trait's effect. 27 traits are
+  renamed or reworded for a 2028 war (Missile adherent -> Long-range striker,
+  Craven -> Risk-averse, Fighter director -> Air battle manager, ...), and the
+  enemy dossier lines say they/their. The navy `soviet`, which GCO's Russian
+  fleets use, is named the Russian Navy.
+
+Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
+whose wording names a trait its book lacks, so a DCM update that renamed one
+would stop GCO from loading; here an unknown id is reported and skipped, and
+on an image not in `data/dcm-images.json` GCO keeps DCM's book as shipped.
+Portraits have no wording at all.
+
+How: a postfix on `CampaignDefinition.FromText` (the campaign menu's listing,
+the start and every save attach to a definition made there) gives a
+definition whose `FilePath` is inside this pack a new `CommanderBook`: DCM's
+navies and traits, shallow copies of those reworded, the portrait list less
+the hidden pictures plus SEST's, and DCM's `PortraitsPath`. DCM's cached book
+and its own campaigns are never changed. DCM finds a picture as
+`<PortraitsPath>/<file>` for others (`CommanderBook.PortraitFile`) and
+`<PortraitsPath>/<file name>` for the player's own choice
+(`PlayerCommander.PortraitPath`), so two postfixes answer `mno_*.png` names
+with this pack's `gco_commanders` folder; they are installed only when the
+manifest lists a SEST picture. DCM 1.0.4 has neither `FromText` nor
+`PortraitFile`; there the feature is not installed and says so.
+
+`WorldCommanders=0` under `[Runtime]` turns it off (on when the line is
+absent). Log lines start "commanders: ": "switched off (WorldCommanders=0)";
+"<folder> is missing"; "Dynamic Campaign Mod is not loaded; nothing
+installed, ..."; "installed on Dynamic Campaign Mod
+CampaignDefinition.FromText; ..."; "not installed: ..."; then once per
+campaign "<campaign folder>: N of DCM's 86 portraits left out; ...".
+`WorldCommandersTests.cs` runs it on DCM's own `Load`, `Portrait`,
+`PortraitFile` and `PortraitPath` with the shipped GCO campaign and manifest
+(stand-in pictures); `tools/tests/test_gco_commanders.py` checks the data.
+
 ## Photo card and chart for GCO's generated battles (`runtime/WorldBattleBriefing.cs`)
 
 Owner, 29 Nov 2026: every battle GCO generates should open like the hand-built
