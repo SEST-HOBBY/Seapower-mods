@@ -22458,6 +22458,109 @@
         }
       },
       {
+        "id": "gco_us_hatteras",
+        "name": "Western Atlantic, off Cape Hatteras",
+        "nations": [
+          "US"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 35.4,
+        "lon": -74.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "usa_norfolk_naval_station_norfolk",
+          "title": "Guard the Norfolk approaches",
+          "briefing": "Northern Fleet submarines armed with Kalibr and Tsirkon missiles are believed to be working off the East Coast, within range of Naval Station Norfolk and the yards on Hampton Roads. Keep a ship within 60 nm of Norfolk for 12 hours in all within 2 days and see that the base is not attacked. Expect submarines, not surface ships.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_us_east_med",
+        "name": "Eastern Mediterranean, south of Cyprus",
+        "nations": [
+          "US"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 33.6,
+        "lon": 33.2,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Tartus approaches",
+          "briefing": "Russia's Mediterranean squadron works out of its forward port at Tartus, with fighters and patrol aircraft at Hmeimim close by. Take station within 40 nm of the marked point off the Syrian coast and keep a ship there for 18 hours in all within 3 days. Expect aircraft from Hmeimim and a submarine out of Tartus.",
+          "lat": 34.6,
+          "lon": 35.2,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_us_guam",
+        "name": "Philippine Sea, west of Guam",
+        "nations": [
+          "US"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 13.8,
+        "lon": 143.6,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "wpac_guam_naval_base_apra_harbor",
+          "title": "Guard Apra Harbor",
+          "briefing": "Guam is the hub of every American move west of Hawaii: submarines and tankers at Apra Harbor, bombers at Andersen. Keep a ship within 60 nm of Apra Harbor for 12 hours in all within 2 days and see that the base is not attacked. Expect long-range H-6 strikes and a submarine sent ahead of them.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_us_hainan",
+        "name": "South China Sea, south of Hainan",
+        "nations": [
+          "US"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 17.2,
+        "lon": 109.8,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Yulin approaches",
+          "briefing": "Yulin and Longpo, at the southern tip of Hainan, are home to the PLA Navy's ballistic missile submarines and the Southern Theatre's carrier. Take the boat within 30 nm of the marked point off Sanya and keep it there for 18 hours in all within 3 days. Expect patrol aircraft from Lingshui, corvettes hunting close inshore and a nuclear attack boat on the approaches.",
+          "lat": 17.8,
+          "lon": 109.6,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_us_kamchatka",
+        "name": "North Pacific, off Kamchatka",
+        "nations": [
+          "US"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 51.8,
+        "lon": 160.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Avacha Bay",
+          "briefing": "The Pacific Fleet's ballistic missile submarines and its Yasen-class boats sail from Vilyuchinsk through Avacha Bay into the open Pacific. Take the boat within 30 nm of the bay's mouth and keep it there for 18 hours in all within 3 days. Expect Il-38N patrol aircraft from Yelizovo and Russian submarines leaving or coming home.",
+          "lat": 52.6,
+          "lon": 159.0,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
         "id": "gco_uk_giuk",
         "name": "Iceland-Faroes Gap",
         "nations": [
@@ -22479,6 +22582,47 @@
         }
       },
       {
+        "id": "gco_uk_norwegian_sea",
+        "name": "Norwegian Sea, north of the Lofotens",
+        "nations": [
+          "UK"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 70.8,
+        "lon": 16.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Shadow the Northern Fleet's way out",
+          "briefing": "Every Northern Fleet submarine bound for the Atlantic passes between the North Cape and Bear Island. Take the boat within 40 nm of the marked point and keep it there for 24 hours in all within 3 days. Expect Il-38N and Tu-142 patrol aircraft from the Kola, and Russian attack submarines on the same errand.",
+          "lat": 72.5,
+          "lon": 20.0,
+          "radiusNm": 40,
+          "hours": 24,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_uk_falklands",
+        "name": "South Atlantic, off the Falklands",
+        "nations": [
+          "UK"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": -52.5,
+        "lon": -57.0,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "satl_falklands_mare_harbour",
+          "title": "Guard Mare Harbour",
+          "briefing": "The Falklands garrison depends on Mare Harbour and the airfield at Mount Pleasant, at the far end of a very long supply line. Keep a ship within 60 nm of Mare Harbour for 12 hours in all within 2 days and see that it is not attacked. A quiet post: expect at most a submarine sent south from the Black Sea Fleet's Atlantic patrols.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
         "id": "gco_fr_crete",
         "name": "Libyan Sea, south of Crete",
         "nations": [
@@ -22493,6 +22637,47 @@
           "base": "med_souda_bay_nsa",
           "title": "Guard Souda Bay",
           "briefing": "Souda Bay is the coalition's forward anchorage in the eastern Mediterranean, and the Black Sea Fleet's ships and submarines can reach it through the Aegean. Keep a ship within 60 nm of the bay for 12 hours in all within 2 days and see that it is not attacked.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_fr_aegean",
+        "name": "North Aegean, off Lemnos",
+        "nations": [
+          "France"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 39.0,
+        "lon": 25.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Dardanelles",
+          "briefing": "The Black Sea Fleet's ships can reach the Mediterranean only through the Bosporus and the Dardanelles. Take the boat within 30 nm of the Dardanelles' mouth and keep it there for 18 hours in all within 3 days. Expect Black Sea Fleet frigates and submarines coming out.",
+          "lat": 39.7,
+          "lon": 25.9,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_fr_djibouti",
+        "name": "Gulf of Aden, off Djibouti",
+        "nations": [
+          "France"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 11.9,
+        "lon": 44.0,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "hoa_djibouti_fr_ba188_heron",
+          "title": "Guard Djibouti",
+          "briefing": "France's base at Djibouti watches the Bab el-Mandeb, with the PLA Navy's own support base a few miles along the coast. Keep a ship within 60 nm of the Heron naval facility for 12 hours in all within 2 days and see that it is not attacked. Expect PLA Navy escorts from the support base.",
           "radiusNm": 60,
           "hours": 12,
           "days": 2
@@ -22520,6 +22705,48 @@
         }
       },
       {
+        "id": "gco_jp_senkaku",
+        "name": "East China Sea, off the Senkakus",
+        "nations": [
+          "Japan"
+        ],
+        "kind": "tf",
+        "difficulty": "hard",
+        "lat": 25.9,
+        "lon": 124.3,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Senkakus",
+          "briefing": "The PLA Navy's Eastern Theatre presses on the Senkaku Islands, and the first shots of a wider war may be fired here. Take station within 30 nm of the islands and keep a ship there for 24 hours in all within 2 days. Expect destroyer groups out of Ningbo and fighters from Longtian.",
+          "lat": 25.75,
+          "lon": 123.65,
+          "radiusNm": 30,
+          "hours": 24,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_jp_soya",
+        "name": "Soya Strait, off Wakkanai",
+        "nations": [
+          "Japan"
+        ],
+        "kind": "sub",
+        "difficulty": "medium",
+        "lat": 45.3,
+        "lon": 141.6,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Soya Strait",
+          "briefing": "The Pacific Fleet's submarines bound for their bastion in the Sea of Okhotsk can go round by the Kurils or take the short way through the Soya Strait, between Hokkaido and Sakhalin. Take the boat within 25 nm of the strait and keep it there for 18 hours in all within 3 days. Expect Russian submarines and the Pacific Fleet's patrol aircraft.",
+          "lat": 45.75,
+          "lon": 142.0,
+          "radiusNm": 25,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
         "id": "gco_au_lombok",
         "name": "Bali Sea, north of Lombok",
         "nations": [
@@ -22541,6 +22768,27 @@
         }
       },
       {
+        "id": "gco_au_sunda",
+        "name": "Indian Ocean, south of the Sunda Strait",
+        "nations": [
+          "Australia"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": -7.0,
+        "lon": 104.8,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Sunda Strait",
+          "briefing": "PLA Navy groups bound for the Indian Ocean can avoid the Malacca Strait by the Sunda Strait, between Java and Sumatra and past Indonesia's own bases. Take the boat within 25 nm of the strait and keep it there for 18 hours in all within 3 days. Expect Indonesian patrol craft and PLA Navy escorts.",
+          "lat": -6.1,
+          "lon": 105.7,
+          "radiusNm": 25,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
         "id": "gco_in_arabian",
         "name": "Arabian Sea, south of Karachi",
         "nations": [
@@ -22556,6 +22804,277 @@
           "briefing": "Pakistan's fleet and its Chinese-built submarines sail from Karachi. Take station within 40 nm of the marked point south of the port and keep a ship there for 18 hours in all within 3 days. Expect JF-17s from Masroor and a submarine on patrol off the harbour.",
           "lat": 24.2,
           "lon": 66.5,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_in_makran",
+        "name": "Arabian Sea, off the Makran coast",
+        "nations": [
+          "India"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 22.8,
+        "lon": 62.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Makran coast",
+          "briefing": "Pakistan's and Iran's ships pass along the Makran coast between Karachi and Chabahar. Take the boat within 30 nm of the marked point off Gwatar Bay and keep it there for 18 hours in all within 3 days. Expect Iranian patrol craft from Chabahar and Konarak, and Pakistani aircraft from Masroor.",
+          "lat": 24.9,
+          "lon": 61.5,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_in_nicobars",
+        "name": "Andaman Sea, off the Nicobars",
+        "nations": [
+          "India"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 8.5,
+        "lon": 94.2,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Six Degree Channel",
+          "briefing": "Every PLA Navy group bound for the Indian Ocean from the Malacca Strait passes through the Six Degree Channel, between Great Nicobar and Sumatra. Take station within 40 nm of the marked point and keep a ship there for 24 hours in all within 3 days. Expect PLA Navy destroyers and a submarine; patrol aircraft from INS Utkrosh at Port Blair can support you.",
+          "lat": 6.0,
+          "lon": 94.4,
+          "radiusNm": 40,
+          "hours": 24,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_it_taranto",
+        "name": "Gulf of Taranto",
+        "nations": [
+          "Italy"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 39.7,
+        "lon": 17.4,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_ita_taranto",
+          "title": "Guard Taranto",
+          "briefing": "Taranto is the Marina Militare's main base, and Russian submarines from Tartus and Tobruk can reach the Ionian Sea in days. Keep a ship within 60 nm of Taranto for 12 hours in all within 2 days and see that the base is not attacked.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_it_sicily",
+        "name": "Strait of Sicily, south of Pantelleria",
+        "nations": [
+          "Italy"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 36.3,
+        "lon": 12.4,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Sicilian Narrows",
+          "briefing": "The Russian expeditionary air groups in Libya and the ships using Tobruk can close the narrows between Sicily and Tunisia to our convoys. Take station within 40 nm of the marked point near Lampedusa and keep a ship there for 18 hours in all within 3 days. Expect strike aircraft from Al-Jufra and Al-Khadim, and a submarine.",
+          "lat": 35.8,
+          "lon": 12.9,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_es_gibraltar",
+        "name": "Alboran Sea, east of Gibraltar",
+        "nations": [
+          "Spain"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 36.0,
+        "lon": -4.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Strait of Gibraltar",
+          "briefing": "Russian submarines moving between the Atlantic and their Mediterranean squadron must pass the Strait of Gibraltar. Take station within 25 nm of the strait and keep a ship there for 18 hours in all within 2 days. Expect submarines first: a ship with a good sonar and a helicopter earns her keep here.",
+          "lat": 35.95,
+          "lon": -5.5,
+          "radiusNm": 25,
+          "hours": 18,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_de_baltic",
+        "name": "Baltic Sea, east of Bornholm",
+        "nations": [
+          "Germany"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 55.2,
+        "lon": 16.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Baltiysk approaches",
+          "briefing": "The Baltic Fleet sails from Baltiysk under the cover of Kaliningrad's fighters and coastal missiles. Take station within 40 nm of the marked point in the Gulf of Gdansk and keep a ship there for 18 hours in all within 2 days. Expect fighters from Chkalovsk and missile corvettes out of Baltiysk.",
+          "lat": 55.3,
+          "lon": 18.6,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_de_finland",
+        "name": "Gulf of Finland, off Tallinn",
+        "nations": [
+          "Germany"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 59.6,
+        "lon": 24.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Gulf of Finland",
+          "briefing": "Russia's ships at Kronstadt and the yards at St Petersburg reach the Baltic only through the Gulf of Finland, narrow and shallow. Take the boat within 30 nm of the marked point and keep it there for 18 hours in all within 3 days. Expect patrol ships from Kronstadt in crowded, shallow water.",
+          "lat": 59.95,
+          "lon": 26.8,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_nl_evenes",
+        "name": "Norwegian Sea, off Andoya",
+        "nations": [
+          "Netherlands"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 69.3,
+        "lon": 15.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "hn_evenes_air_station",
+          "title": "Guard Evenes",
+          "briefing": "Evenes is NATO's air station in northern Norway: its P-8s and fighters watch the Northern Fleet's way into the Norwegian Sea. Keep a ship within 60 nm of Evenes for 12 hours in all within 2 days and see that it is not attacked. Expect Russian submarines and long-range bombers from the Kola.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_no_finnmark",
+        "name": "Finnmark coast, off Hammerfest",
+        "nations": [
+          "Norway"
+        ],
+        "kind": "tf",
+        "difficulty": "hard",
+        "lat": 70.9,
+        "lon": 23.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the North Cape",
+          "briefing": "Norway's coast is the western flank of the Northern Fleet's bastion. Take station within 30 nm of the marked point off the North Cape and keep a ship there for 18 hours in all within 2 days, close under the coast where small ships can hide among the islands. Expect Northern Fleet surface groups, submarines and strike aircraft from the Kola.",
+          "lat": 71.3,
+          "lon": 25.6,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_kr_yellow_sea",
+        "name": "Yellow Sea, off Baengnyeong",
+        "nations": [
+          "South_Korea"
+        ],
+        "kind": "tf",
+        "difficulty": "hard",
+        "lat": 37.2,
+        "lon": 124.4,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Northern Limit Line",
+          "briefing": "Baengnyeong Island lies just south of the Northern Limit Line, within sight of North Korea's coast and in the path of the PLA Navy's Northern Theatre fleet. Take station within 30 nm of the marked point and keep a ship there for 24 hours in all within 2 days. Expect fast attack craft and submarines from Nampo and destroyer groups out of Qingdao.",
+          "lat": 37.7,
+          "lon": 124.4,
+          "radiusNm": 30,
+          "hours": 24,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_kr_east_sea",
+        "name": "East Sea, off Ulleungdo",
+        "nations": [
+          "South_Korea"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 37.3,
+        "lon": 130.6,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Sinpo",
+          "briefing": "North Korea's missile submarines sail from Sinpo on its east coast. Take station within 40 nm of the marked point off the North Korean coast and keep a ship there for 18 hours in all within 3 days. Expect submarines, and aircraft from Orang.",
+          "lat": 39.6,
+          "lon": 129.0,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_ph_ayungin",
+        "name": "West Philippine Sea, off Palawan",
+        "nations": [
+          "Philippines"
+        ],
+        "kind": "tf",
+        "difficulty": "hard",
+        "lat": 9.6,
+        "lon": 117.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold Second Thomas Shoal",
+          "briefing": "The marines aboard BRP Sierra Madre on Second Thomas Shoal live on supply runs that Chinese ships from Mischief Reef try to block. Take station within 30 nm of the shoal and keep a ship there for 24 hours in all within 3 days. Expect PLA Navy ships from Mischief Reef and fighters from Fiery Cross.",
+          "lat": 9.7,
+          "lon": 115.9,
+          "radiusNm": 30,
+          "hours": 24,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_th_ream",
+        "name": "Gulf of Thailand, off Sattahip",
+        "nations": [
+          "Thailand"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 12.0,
+        "lon": 101.2,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Ream",
+          "briefing": "Ream, in Cambodia, is a PLA Navy support base on the Gulf of Thailand, a day's steaming from Sattahip. Take station within 40 nm of the marked point off the Cambodian coast and keep a ship there for 18 hours in all within 3 days. Expect PLA Navy corvettes and frigates using Ream.",
+          "lat": 10.3,
+          "lon": 102.9,
           "radiusNm": 40,
           "hours": 18,
           "days": 3
@@ -22624,6 +23143,89 @@
         }
       },
       {
+        "id": "gco_ru_gotland",
+        "name": "Baltic Sea, east of Gotland",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 56.0,
+        "lon": 19.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Gotland gap",
+          "briefing": "Gotland sits in the middle of the Baltic, and whoever holds the water round it can close the sea to the other's shipping. Take station within 40 nm of the marked point east of the island and keep a ship there for 18 hours in all within 2 days. Expect Swedish and German ships, and NATO fighters from Poland and Denmark.",
+          "lat": 57.0,
+          "lon": 19.6,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ru_tartus",
+        "name": "Eastern Mediterranean, off Tartus",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 34.8,
+        "lon": 35.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "reg_rus_tartus",
+          "title": "Guard Tartus",
+          "briefing": "Tartus is the Mediterranean squadron's only port east of Tobruk. Keep a ship within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. Expect the US 6th Fleet out of Souda Bay and fighters from RAF Akrotiri.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ru_bosporus",
+        "name": "Black Sea, off the Bosporus",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 42.4,
+        "lon": 30.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch the Bosporus",
+          "briefing": "Every NATO ship bound into the Black Sea, and every Turkish ship leaving Golcuk for it, passes through the Bosporus. Take the boat within 30 nm of the strait's northern mouth and keep it there for 18 hours in all within 3 days. Expect Turkish ships and patrol aircraft.",
+          "lat": 41.4,
+          "lon": 29.3,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_ru_norfolk",
+        "name": "Western Atlantic, off Norfolk",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 35.0,
+        "lon": -71.0,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Hampton Roads",
+          "briefing": "The US 2nd Fleet's carriers and destroyers sail from Norfolk through the mouth of Chesapeake Bay. Take the boat within 40 nm of the marked point off the bay and keep it there for 18 hours in all within 3 days. Expect P-8As from Jacksonville, destroyers out of Norfolk and American attack submarines.",
+          "lat": 36.9,
+          "lon": -75.4,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
         "id": "gco_cn_scarborough",
         "name": "South China Sea, east of the Paracels",
         "nations": [
@@ -22687,6 +23289,88 @@
         }
       },
       {
+        "id": "gco_cn_qingdao",
+        "name": "Yellow Sea, off Qingdao",
+        "nations": [
+          "China"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 35.6,
+        "lon": 121.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_chn_qingdao",
+          "title": "Guard Qingdao",
+          "briefing": "Qingdao is the Northern Theatre Navy's headquarters and the home of its carrier group. Keep a ship within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. Expect South Korean and American submarines, and aircraft from Osan and Kunsan.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_cn_bashi",
+        "name": "Bashi Channel, south of Taiwan",
+        "nations": [
+          "China"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 20.5,
+        "lon": 119.8,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Close the Bashi Channel",
+          "briefing": "The Bashi Channel, between Taiwan and the Batanes, is the coalition's short way from the South China Sea into the Philippine Sea. Take the boat within 30 nm of the channel and keep it there for 18 hours in all within 3 days. Expect P-8As and destroyers, and Taiwanese patrols.",
+          "lat": 21.3,
+          "lon": 121.0,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_cn_guam",
+        "name": "Philippine Sea, west of Guam",
+        "nations": [
+          "China"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 14.5,
+        "lon": 140.5,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Apra Harbor",
+          "briefing": "Guam is where the Americans gather for any move west: submarines and tankers at Apra Harbor, bombers at Andersen. Take the boat within 40 nm of the marked point off Apra Harbor and keep it there for 18 hours in all within 3 days. Expect P-8As and American attack submarines.",
+          "lat": 13.5,
+          "lon": 144.3,
+          "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_cn_djibouti",
+        "name": "Gulf of Aden, off Djibouti",
+        "nations": [
+          "China"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 11.9,
+        "lon": 44.6,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "hoa_djibouti_pla_support_base",
+          "title": "Guard the Djibouti support base",
+          "briefing": "The PLA Navy's support base at Djibouti keeps its escort groups in the Indian Ocean going, with French, American, Italian and Japanese bases a few miles away. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect French and American ships, and aircraft from Camp Lemonnier.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
         "id": "gco_ir_hormuz",
         "name": "Strait of Hormuz, off Bandar Abbas",
         "nations": [
@@ -22704,6 +23388,213 @@
           "lon": 56.4,
           "radiusNm": 20,
           "hours": 18,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ir_bushehr",
+        "name": "Persian Gulf, off Bushehr",
+        "nations": [
+          "Iran"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 28.6,
+        "lon": 50.3,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_irn_bushehr_naval",
+          "title": "Guard Bushehr",
+          "briefing": "Bushehr is the navy's base in the northern Gulf, opposite the US 5th Fleet's headquarters in Bahrain. Keep a ship within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. Expect American destroyers, and aircraft from Bahrain and Al Udeid.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_pk_karachi",
+        "name": "Arabian Sea, off Karachi",
+        "nations": [
+          "Pakistan"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 24.4,
+        "lon": 66.6,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_pak_karachi",
+          "title": "Guard Karachi",
+          "briefing": "Karachi is the navy's only main base, and India's Western Fleet is a day's steaming away at Mumbai. Keep a ship within 60 nm of Karachi for 12 hours in all within 2 days and see that it is not attacked. Expect Indian destroyers and aircraft.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_pk_mumbai",
+        "name": "Arabian Sea, off Mumbai",
+        "nations": [
+          "Pakistan"
+        ],
+        "kind": "sub",
+        "difficulty": "hard",
+        "lat": 17.8,
+        "lon": 70.8,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Watch Mumbai",
+          "briefing": "India's Western Fleet sails from Mumbai. Take the boat within 30 nm of the marked point off the harbour and keep it there for 18 hours in all within 3 days. Expect Indian destroyers, helicopters and patrol aircraft.",
+          "lat": 18.8,
+          "lon": 72.4,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_id_surabaya",
+        "name": "Java Sea, off Surabaya",
+        "nations": [
+          "Indonesia"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": -6.5,
+        "lon": 112.8,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_idn_surabaya",
+          "title": "Guard Surabaya",
+          "briefing": "Surabaya is the home of Indonesia's eastern fleet and its submarines. Keep a ship within 60 nm of it for 12 hours in all within 2 days and see that it is not attacked. Expect Australian submarines through the Lombok Strait and aircraft from Darwin.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_us_sigonella",
+        "name": "Naval Air Station Sigonella",
+        "nations": [
+          "US"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "med_sigonella_nas_sigonella",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the central Mediterranean lane",
+          "briefing": "Sigonella's patrol aircraft watch the lanes that supply the 6th Fleet across the central Mediterranean, within reach of the Russian expeditionary air groups in Libya. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect Russian submarines from Tartus and Tobruk, and fighters from Al-Jufra.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_us_kadena",
+        "name": "Kadena Air Base",
+        "nations": [
+          "US"
+        ],
+        "kind": "air",
+        "difficulty": "hard",
+        "base": "ops_usa_kadena",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Okinawa lane",
+          "briefing": "Kadena sits inside the PLA's missile umbrella, and the lane that supplies Okinawa from Japan runs past the Miyako Strait. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect fighters from Longtian and Zhangzhou, H-6 bombers and raids on the field.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_jp_naha",
+        "name": "JMSDF Naha Air Base",
+        "nations": [
+          "Japan"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "jpn_okinawa_naha",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Nansei lane",
+          "briefing": "Naha is the JMSDF's patrol base for the Nansei islands, and the lane south from Kyushu to Okinawa is the one the PLA Navy would cut first. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect fighters from the mainland and surface groups coming through the Miyako Strait.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_au_darwin",
+        "name": "RAAF Base Darwin",
+        "nations": [
+          "Australia"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "ops_aus_darwin",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Timor Sea lane",
+          "briefing": "Darwin is Australia's northern door, and the lane that supplies it crosses the Timor and Arafura Seas within reach of Indonesia's bases. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect submarines out of Surabaya and aircraft from Sultan Hasanuddin.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ru_severomorsk",
+        "name": "Severomorsk-3",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "home_rus_severomorsk3",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Kola lane",
+          "briefing": "The Northern Fleet's own lane along the Kola coast feeds Severomorsk and the submarine bases, and NATO submarines will go for it. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect submarines, and fighters from Norway if you stray west.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_cn_woody_island",
+        "name": "Woody Island (Paracels)",
+        "nations": [
+          "China"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "home_chn_woody_island",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Paracels lane",
+          "briefing": "Woody Island's airfield covers the lane from Hainan to the Spratly reefs. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect American carrier aircraft and P-8As.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ir_bandar_abbas",
+        "name": "Bandar Abbas Air Base",
+        "nations": [
+          "Iran"
+        ],
+        "kind": "air",
+        "difficulty": "hard",
+        "base": "ops_irn_bandar_abbas_air",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the Hormuz lane",
+          "briefing": "Bandar Abbas covers the navy's own lane along the Strait of Hormuz to Jask and Chabahar. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect American fighters from the carriers in the Arabian Sea and from Al Dhafra.",
+          "radiusNm": 300,
+          "hours": 12,
           "days": 2
         }
       }
