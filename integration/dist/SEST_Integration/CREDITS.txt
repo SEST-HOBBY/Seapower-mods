@@ -537,16 +537,16 @@ listed whatever the percentage: they are still that author's.
   RE-power: the resupply mod  (workshop 3605013271)
        93%  vessels/civ_ms_sealift_pacific.ini
        95%  vessels/ir_aor_delvar.ini
-       94%  vessels/jmsdf_aoe_mashuu.ini from usn_aoe_sacramento.ini
+       93%  vessels/jmsdf_aoe_mashuu.ini from usn_aoe_sacramento.ini
        93%  vessels/plan_aor_type901.ini from usn_aoe_sacramento.ini
        94%  vessels/plan_aor_type903a.ini from wp_vt_boris_chilikin.ini
-       94%  vessels/rn_aor_tide.ini from usn_aoe_sacramento.ini
+       93%  vessels/rn_aor_tide.ini from usn_aoe_sacramento.ini
        95%  vessels/usn_ae_kilauea.ini
        95%  vessels/usn_ao_t2.ini
        94%  vessels/usn_aoe_sacramento.ini
        94%  vessels/usn_take_lewis_clark.ini from usn_ae_kilauea.ini
        96%  vessels/usn_takr_algol.ini
-       94%  vessels/usn_taoe_supply.ini from usn_aoe_sacramento.ini
+       93%  vessels/usn_taoe_supply.ini from usn_aoe_sacramento.ini
        97%  vessels/wp_pb_don.ini
        95%  vessels/wp_vt_boris_chilikin.ini
        94%  vessels/wp_vt_kazbek.ini
