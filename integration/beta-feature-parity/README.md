@@ -742,6 +742,69 @@ indexed-colour PNG chart load; that the wrapped card and the Canvas overlay
 render as intended (pane width, fonts, clipping); and that Restart from the
 debrief shows them again.
 
+## World weather theatre (`runtime/WorldClimate.cs`, `runtime/ClimateSidecar.cs`)
+
+DCM (1.0.4 and 1.0.5 have identical weather code) has two `WeatherTheatre`s,
+`pacific` (15 regions, basins `wpac` and `south`) and `atlantic` (16 regions,
+basin `atlantic`), chosen by `WeatherTheatre.Of(CampaignDefinition)` from
+campaign.json's `weather` or the bounds' centre longitude. GCO (-100..258,
+centre 79E) gets `pacific`, so outside 75E-135W only the theatre's flat
+`Fallback` applied (ClimateField adds it at weight 0.02 where no region
+reaches) and no Indian Ocean or East Pacific cyclones formed. campaign.json
+cannot name another theatre (`CampaignDefinition` validation rejects any
+`weather` but the two ids), so the choice is a sidecar.
+
+A campaign folder that holds `sest-climate.json` (written beside GCO's
+campaign.json by `integration/world-sandbox/world_climate.py`, which also
+documents every field and source) gets, from one postfix on
+`WeatherTheatre.Of`, a `WeatherTheatre` built once per file, file time and
+frame: DCM's Pacific and Atlantic regions by reference (copies 360 degrees
+apart, new `ClimateRegion`s sharing DCM's month arrays, where a region
+reaches the frame only across its edge), the file's 45 regions (Arabian Sea
+and Bay of Bengal monsoons, Persian Gulf shamal, Red Sea, Arctic seas, Bering
+Sea, Southern Ocean and Drake Passage, eastern Pacific, Caribbean, Gulf of
+Mexico, Labrador Sea, Hudson Bay, and four seams between DCM's own regions),
+DCM's three basins plus `nio`, `swio` and `epac` (new `TropicalBasin`s, boxes
+moved into the frame and clipped, never copied), DCM's and the file's land
+boxes, the file's steering (ridge latitude and westerly strength by month)
+and fallback. Frame: `GeoBounds.Continuous` maps longitudes to within 180
+degrees of the bounds' centre; copies reach 30 degrees past it, because
+`DaySystems` seeds lows over bounds +-15 degrees. DCM's model cache keys on
+the theatre Id (`sest-world`), so the world theatre gets its own model and
+seed; everything downstream (lows, gales, cyclone seasons, battle
+[Environment], deck and route rules, weather layer, storm list) is DCM's code.
+WorldStorms (postfix on `For`) and LocalWeatherView work on top unchanged.
+
+`WorldClimate=0` under `[Runtime]` turns it off (on when absent);
+`WorldClimateDiagnostics=1` logs every bound member. Hash-locked to
+`DcmImages`; any member mismatch, any fault building a theatre stops the
+feature with one line (later `Of` calls return DCM's theatre); a rejected
+file is logged once ("world climate: ... not used (reason)") and its campaign
+keeps DCM's theatre. Log line per campaign file: "world climate: <file> gives
+the campaign the "World weather" theatre (sest-world): 31 Dynamic Campaign Mod
+and 45 SEST climate regions (21 copies across the frame's edge), 6 cyclone
+basins (wpac, south, atlantic, nio, swio, epac), 48 land boxes; frame
+-101..259".
+
+Verify group `world-climate` (`tests/WorldClimateTests.cs`): the shipped file
+and the 47 edge cases of `tools/tests/sest_climate_cases.json` (the builder's
+`check()` must agree, `tools/tests/test_world_climate.py`), every binding,
+DCM's own theatres unchanged by fingerprint, GCO through `CampaignDefinition.Load`
+and `WeatherModel.For`, the dominant region at 23 places (copies across 101W
+and the date line included), monsoon, Drake and Arctic normals, DCM's sampled
+July monsoon against the Pacific theatre's flat default, four seasons of
+storms in each basin born inside the frame, campaigns without the file or with
+a broken one, another frame, and the cost of a snapshot (about the same as
+DCM's Pacific theatre) and a 2-degree map grid (about 1.5 times).
+
+Data kind: climatological monthly normals, set by hand from public marine
+climatology (NGA Pilot Charts, the US Navy Marine Climatic Atlas, IBTrACS,
+RSMC climatologies), in the scale of DCM's own regions; not computed from a
+dataset. 1.1: derive the same fields with a reproducible tool from reanalysis
+the owner downloads, historical cyclone seasons (IBTrACS replay) and an
+optional offline cached forecast import (labelled by kind, never fetched by
+the game).
+
 ## Placed storms in the world campaign (`runtime/WorldStorms.cs`, `runtime/StormSidecar.cs`)
 
 A campaign folder that holds `sest-weather.json` beside its `campaign.json`
