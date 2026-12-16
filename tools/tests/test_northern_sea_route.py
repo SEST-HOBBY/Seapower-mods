@@ -222,6 +222,19 @@ class NorthernSeaRoute(unittest.TestCase):
         for phrase in ("middle of October", "20 October", "Vilkitsky Strait"):
             self.assertIn(phrase, text)
 
+    def test_the_world_weather_sidecar_is_gcos_under_its_own_id(self):
+        import world_climate
+        rel = nsr.FOLDER + "/" + world_climate.FILE_NAME
+        shipped = (PACK / rel).read_text(encoding="utf-8")
+        self.assertEqual(shipped, world_climate.render(nsr.climate()))
+        self.assertEqual((DIST / rel).read_bytes(), (PACK / rel).read_bytes())
+        doc, world = json.loads(shipped), world_climate.document()
+        self.assertEqual(doc["id"], "sest-world-northern-sea-route")
+        self.assertNotEqual(doc["id"], world["id"])
+        self.assertEqual({k: v for k, v in doc.items() if k not in ("id", "name")},
+                         {k: v for k, v in world.items() if k not in ("id", "name")})
+        self.assertEqual(world_climate.check(doc), [])
+
     def test_the_campaign_checker_passes(self):
         result = subprocess.run([sys.executable, str(HERE / "check_dynamic_campaign.py"), str(PACK / CAMPAIGN)],
                                 capture_output=True, text=True)

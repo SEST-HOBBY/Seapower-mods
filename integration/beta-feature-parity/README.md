@@ -795,7 +795,12 @@ and the date line included), monsoon, Drake and Arctic normals, DCM's sampled
 July monsoon against the Pacific theatre's flat default, four seasons of
 storms in each basin born inside the frame, campaigns without the file or with
 a broken one, another frame, and the cost of a snapshot (about the same as
-DCM's Pacific theatre) and a 2-degree map grid (about 1.5 times).
+DCM's Pacific theatre) and a 2-degree map grid (about 1.5 times). Then GCO's
+regional cuts, Northern Flank and Northern Sea Route: each carries the same
+regions under a theatre id and name of its own (`sest-world-northern-flank`,
+`sest-world-northern-sea-route`), so it gets its own theatre rather than
+sharing GCO's, and its waters fall in the Kara, Laptev and East Siberian,
+Chukchi and Bering regions (Celtic Sea for Northern Flank's south edge).
 
 Data kind: climatological monthly normals, set by hand from public marine
 climatology (NGA Pilot Charts, the US Navy Marine Climatic Atlas, IBTrACS,

@@ -60,6 +60,9 @@ GCO_ID = "sest.world_sandbox_2028.regional"      # the campaign every regional c
 CAMPAIGN_ID = "sest.world_sandbox_2028.northern_sea_route"
 FOLDER = "sest-gco-northern-sea-route-2028"
 NAME = "GCO: Northern Sea Route 2028"
+# GCO's world weather beside the campaign (world_climate.py, read by runtime/WorldClimate.cs),
+# under an id of its own so its weather model is its own.
+CLIMATE_ID = "sest-world-northern-sea-route"
 REGIONS_FILE = "sea_regions_northern_sea_route.json"
 VALIDATOR = HERE / "check_dynamic_campaign.py"
 BOUNDS = (62.0, 85.0, 15.0, 215.0)          # south, north, west, east (continuous longitude)
@@ -446,13 +449,27 @@ def build(gco):
 render = nf.render
 
 
+def climate():
+    """GCO's world-weather sidecar (world_climate.document()) under this campaign's id and name."""
+    import world_climate
+    doc = world_climate.document()
+    doc.update(id=CLIMATE_ID, name="World weather: Northern Sea Route")
+    errors = world_climate.check(doc)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return doc
+
+
 def write(gco, pack):
-    """Write campaign.json and the regions file into the pack's dynamic_campaigns
-    folder, then run the campaign checker on the result."""
+    """Write campaign.json, its world-weather sidecar and the regions file into the
+    pack's dynamic_campaigns folder, then run the campaign checker on the result."""
     ns = build(gco)
     output = pack / FOLDER / "campaign.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(render(ns), encoding="utf-8")
+    import world_climate
+    (output.parent / world_climate.FILE_NAME).write_text(world_climate.render(climate()), encoding="utf-8",
+                                                         newline="\n")
     # Dynamic Campaign Mod reads "seaRegions" from beside the campaign folders.
     (pack / REGIONS_FILE).write_text(render(regions_file()), encoding="utf-8")
     result = subprocess.run([sys.executable, str(VALIDATOR), str(output)], capture_output=True, text=True)
