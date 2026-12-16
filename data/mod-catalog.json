@@ -255,6 +255,29 @@
       "compatibility_source": "integration/world-sandbox/compatibility"
     },
     {
+      "folder": "SEST_Modern_Aircraft",
+      "source": "integration/modern-aircraft",
+      "builder": "build_pack.py",
+      "title": "SEST Modern Aircraft",
+      "build_after": [
+        "SEST_A10C_Plus",
+        "SEST_ADF_Persistent_ISR",
+        "SEST_Allied_Fixes",
+        "SEST_B52_ARRW",
+        "SEST_Collection_Fixes",
+        "SEST_Cross_Deck",
+        "SEST_F-15EX_Revamp",
+        "SEST_F-35C_JATM",
+        "SEST_F16CM_JATM",
+        "SEST_Growler_NGJ_MALICE",
+        "SEST_RAAF_F-35A_JATM",
+        "SEST_RAAF_Wedgetail",
+        "SEST_Rafale_F5",
+        "SEST_Raptor_Squadrons",
+        "SEST_World_Campaign"
+      ]
+    },
+    {
       "folder": "SEST_Combat_Costs",
       "source": "integration/combat-costs",
       "builder": "build_pack.py",
