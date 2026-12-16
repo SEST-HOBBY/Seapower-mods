@@ -1,0 +1,66 @@
+<Grid
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="10"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="10"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="10"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="10"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+	<TextBlock Grid.Row="1" Grid.ColumnSpan="4" HorizontalAlignment="Left" FontSize="{StaticResource Font.Size.Header}">
+		FLASH
+		<LineBreak/>
+		Z 261055Z JUN 85
+		</TextBlock>
+		<TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="VON"/>
+		<TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CINCPACFLT PEARL HARBOR HI"/>
+		<TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="AN"/>
+		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
+		ALLE EINHEITEN PACFLT WESTPAC<LineBreak/>
+		CO USS HAWAII CGN-43
+		</TextBlock>
+		<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
+		<TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
+		COMSEVENTHFLT PEARL HARBOR HI<LineBreak/>
+		CTF 77 YOKOSUKA JA<LineBreak/>
+		COMUSJAPAN YOKOTA AB<LineBreak/>
+		NAVFAC OKINAWA
+		</TextBlock>
+		<TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="BETR"/>
+		<TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="KRIEGSWARNUNG – RÜCKZUG AUS DEM OSTCHINESISCHEN MEER"/>
+		<TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
+		GEHEIM
+		<LineBreak/>
+		<LineBreak/>
+		1. (S) DIE KAMPFHANDLUNGEN GEGEN STREITKRÄFTE DES WARSCHAUER PAKTES IN EUROPA UND IM PAZIFIK HABEN BEGONNEN. UNSERE STREITKRÄFTE BEFINDEN SICH AB SOFORT IM KRIEGSEINSATZ.
+		<LineBreak/>
+		<LineBreak/>
+		2. (S) VERLASSEN SIE UNVERZÜGLICH UND MIT HÖCHSTFAHRT DAS OSTCHINESISCHE MEER.
+		<LineBreak/>
+		<LineBreak/>
+		3. (S) FEINDLAGE: DER FEIND KENNT MIT HOHER WAHRSCHEINLICHKEIT DIE UNGEFÄHRE POSITION IHRES VERBANDES. RECHNEN SIE MIT CHINESISCHEN SEESTREITKRÄFTEN WESTLICH DER SENKAKU-INSELN, SCHWEREN SOWJETISCHEN KRIEGSSCHIFFEN, DIE SICH VON NORDEN DEN SENKAKU-INSELN NÄHERN, SOWIE WEITREICHENDEN SOWJETISCHEN SEEFERNAUFKLÄRERN UND KAMPFFLUGZEUGEN VOM CHINESISCHEN FESTLAND AUS. ENTLANG DER RÜCKZUGSROUTE IST NÖRDLICH VON MIYAKO-JIMA MIT FEINDLICHEN U-BOOTEN ZU RECHNEN.
+		<LineBreak/>
+		<LineBreak/>
+		4. (S) EIGENE KRÄFTE: VS-29 WIRD EINE S-3A VON KADENA ZUR UNTERSTÜTZUNG BEI DER AUFKLÄRUNG UND BEKÄMPFUNG FEINDLICHER ZIELE ZU IHNEN ENTSENDEN. NAVFAC OKINAWA WIRD VERFÜGBARE AKUSTISCHE KONTAKTMELDUNGEN ÜBERMITTELN. WEITERE UNTERSTÜTZUNG DURCH VERBÜNDETE STREITKRÄFTE STEHT NICHT ZUR VERFÜGUNG.
+		<LineBreak/>
+		<LineBreak/>
+		5. (S) HINWEISE: IM EINSATZGEBIET BEFINDEN SICH WEITERHIN ZIVILE SCHIFFE UND FISCHEREIFAHRZEUGE. IDENTIFIZIEREN SIE IHRE ZIELE VOR DER BEKÄMPFUNG. NACH DER PASSAGE DER RYŪKYŪ-INSELKETTE LAUFEN SIE OSTWÄRTS DURCH DIE PHILIPPINENSEE UND VERLASSEN DAS GEFAHRENGEBIET. WARTEN SIE ANSCHLIESSEND AUF WEITERE BEFEHLE. VIEL GLÜCK, HAWAII.
+		<LineBreak/>
+		<LineBreak/>
+		GEHEIM
+		<LineBreak/>
+		DECL OADR BT
+	</TextBlock>
+</Grid>

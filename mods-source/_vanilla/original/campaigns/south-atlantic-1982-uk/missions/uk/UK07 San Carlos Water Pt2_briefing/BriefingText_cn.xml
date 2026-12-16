@@ -1,0 +1,89 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,26"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <Border.OpacityMask>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1">
+            <GradientStop Color="#E0000000" Offset="0"/>
+            <GradientStop Color="#B0000000" Offset="0.32"/>
+            <GradientStop Color="#F0000000" Offset="0.35"/>
+            <GradientStop Color="#B0000000" Offset="0.71"/>
+            <GradientStop Color="#E0000000" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.OpacityMask>
+        <StackPanel>
+          <TextBlock Text="机密" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+          <TextBlock Text="限定" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+        </StackPanel>
+      </Border>
+      <TextBlock TextDecorations="Underline" FontSize="20" LineHeight="26" Margin="0,0,0,18">
+共同行动
+      </TextBlock>
+      <TextBlock Margin="0,0,0,22">
+发件：诺斯伍德舰队总司令
+    <LineBreak/>
+    收件：特遣大队指挥官
+    <LineBreak/>
+    1982年5月25日
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,22"/>
+      <TextBlock Margin="0,0,0,20">
+全命令使用的时区：协调世界时。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="1.态势：" TextDecorations="Underline"/>圣卡洛斯湾的登陆行动仍在继续。阿根廷的连日空袭对登陆部队造成了损失。航母部队已在海上与大西洋运送者号滚装船会合，后者载有用于替换的直升机和鹞式战斗机。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="2.任务：" TextDecorations="Underline"/>防御锚地和航母部队，抵抗空袭70分钟。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="3.执行：" TextDecorations="Underline"/>特遣舰队指挥官可根据判断在福克兰海峡和圣卡洛斯湾部署护航舰艇。航母部队可靠近群岛以提高舰载机出动频率。使用战斗空中巡逻、舰炮和导弹保护锚地和海上的战斗群，抵抗空袭。在航母和大西洋运送者号周围维持防线。情报显示阿根廷可能同时对两个区域发动攻击。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="4.威胁：" TextDecorations="Underline"/>预计会有匕首和A-4编队从低空靠近，攻击锚地和福克兰海峡内的护航舰艇。挂载飞鱼导弹的超级军旗攻击机将威胁海上的战斗群。维持对空监视，准备好应对来自不同方向的攻击。预计敌方水面舰艇和潜艇不会构成威胁。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="5.勤务支援：" TextDecorations="Underline"/>圣卡洛斯湾的部队和补给卸载作业仍在继续。大西洋运送者号载有部队的替换飞机。预计补给时间不早于5月26日。请尽可能节省弹药。
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run>舰队总司令</Run>
+    <LineBreak/>
+    J·D·E·菲尔德豪斯上将
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="机密/限定" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

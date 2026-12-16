@@ -43,7 +43,7 @@
 		<!-- Player unit summary -->
 		<!--<Border Canvas.Right="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
 			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="{TaskForceName}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
+                <Run Text="{TaskForceNameCaps}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
                 {TaskForceVesselSummaryRuns}
            </TextBlock>
 		</Border>-->
@@ -59,7 +59,7 @@
 		<!-- Map Labels -->
 		<TextBlock Foreground="Black" Text="Okinawa" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="975" Canvas.Top="375"/>
 		
-		<!-- {TaskForceName} group icon and text -->
+		<!-- {TaskForceNameCaps} group icon and text -->
 		<StackPanel Orientation="Vertical" Canvas.Left="750" Canvas.Top="415">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <Run Text="Allied Task Force"/>
@@ -131,7 +131,7 @@
                 <Ellipse Canvas.Left="10" Canvas.Top="10" Width="3" Height="3" StrokeThickness="1.325" Stroke="{StaticResource NTDS.FriendColour}"/>
             </Canvas>
             <TextBlock Grid.Column="1" Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="{TaskForceName}"/>
+                <Run Text="{TaskForceNameCaps}"/>
             </TextBlock>
         </Grid>-->
 		<!-- Arrows -->

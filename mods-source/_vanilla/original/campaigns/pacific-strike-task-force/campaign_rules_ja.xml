@@ -60,7 +60,7 @@
         </ScrollViewer>
       </TabItem>
 
-      <TabItem Header="ユニットカタログ">
+      <TabItem Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Header="ユニットカタログ">
         <Grid Margin="16,14,16,18">
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -152,7 +152,7 @@
             <TextBlock FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5">
               <Run Text="・タスクフォースバーを使用して、損害の修理、兵器の確認、兵装の変更、熟練度の表示、および航空機の割り当て管理を行え。"/>
             </TextBlock>
-            <TextBlock Text="・「ユニットカタログ」タブには、利用可能なユニットのクラスとポイントコストがリストされている。" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <TextBlock Visibility="{Binding IsUnitCatalogVisible, Converter={StaticResource CollapsedConverter}}" Text="・「ユニットカタログ」タブには、利用可能なユニットのクラスとポイントコストがリストされている。" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
             <Border Height="1" Background="{StaticResource Brush.Glyph.Normal}" Opacity="0.45" Margin="0,0,0,14"/>
 
             <TextBlock Text="タスクフォースビルダーの利用制限" FontSize="17" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,6"/>

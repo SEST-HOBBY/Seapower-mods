@@ -1,0 +1,174 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- Localised campaign document. The rules loader selects campaign_rules_<language>.xml
+       and falls back to this English file, as with the Pacific Strike rules documents. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TabControl Grid.Row="0">
+      <TabItem Header="概况">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="福克兰群岛战争1982——英国" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="你的指挥" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="指挥英国特遣舰队，从南乔治亚岛出发，推进至斯坦利的最后行动。由船只、潜艇和飞机组成的部队将在相互关联的任务中持续作战。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="历史增援模式会在战役的各阶段根据史实按批次提供增援，而基于点数模式则允许你使用特遣舰队组建器创建自己的部队。注意：特遣舰队组建器中可用的单位通常仅限于历史上曾在此战区服役过的单位。如果你希望在战役中使用游戏内的任意单位，则需重新开始游戏并选择无限制模式。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="部队旗舰" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="你的部队拥有一艘总旗舰。在历史增援模式下，此旗舰为赫耳墨斯号，并且在加入战役时即被锁定。无敌号则作为支援航母，即使被击沉，也不会导致战役结束。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在基于点数模式（包括无限制模式）下，你可以对部下的任意水面舰艇使用“指定旗舰”选项来转移指挥权。你的第一批水面舰艇加入时，系统会自动指定一艘旗舰。在不同编队之间或编队与后备之间调动船只不会改变指定的旗舰。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="每次部署旗舰时，你必须确保其不被击沉。一旦旗舰损毁，战役将立即结束，即使是从失败的任务中返航时沉没也不例外。赫耳墨斯号抵达前和旗舰未部署时，分遣队仍可正常执行任务。编队队长则不会受到上述限制。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="每次行动前" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="阅读任务简报，勾选所需的部队，将合适的特遣舰队分配至部署区域。在开始任务前需检查飞机的分配和剩余武器情况。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在投入下一次行动前阅读补给通知。只有在指定的阶段才能进行维修和补充武器。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="规划整场战役" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="损失、损伤、弹药消耗和幸存的机组/船员都会影响后续行动。请保护好稀缺的飞机和专用船只。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="可选任务的完成窗口期有限，推进战役主线会导致未完成的支线任务被关闭和跳过。请定期保存游戏，特别是在推进主线之前。注意：在此战役中，你无法通过重玩任务来获得更好的结果！" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="部队">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="增援和特遣舰队" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="历史增援" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="随着战役的推进，船只、潜艇和飞机将按批次前来增援。它们既可以是整编后的特遣大队，也可以作为独立单位进入后备。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在此模式下，你无需使用战役点数购买单位。增援部队的抵达时间取决于战役的增援时间表。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="基于点数" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="使用特遣舰队组建器为选中的任务购买可用的单位。购买会消耗战役点数，并且会受到部队上限和任务要求的限制。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="完成任务可获得额外点数并提高部队上限。难度设置会影响初始资源、奖励、维修花费，以及购买的船只是否包含其舰载机。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="每次购买时请查看包含的飞机。直升机会消耗点数，但不会占用舰队上限。此战役中不提供本国购买折扣。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="特遣舰队和后备" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="将你的部队编成若干独立的特遣大队，并根据需要在各特遣大队和后备之间调动单位。后备仅作为储备池，而非另一个已部署的特遣大队。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="每项任务都会针对船只、潜艇和特遣舰队设定各自的限制。部署区域可能会限制船只类型，也可能要求编入航母或其他特定功能的单位。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="空中行动">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="飞机和潜艇行动" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="舰载机" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在部署前，请将飞机分配至兼容的船只并检查机库容量。飞机的可用性和损失将随战役部队延续。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="使用选中任务提供的初始已升空飞机选项准备符合条件的飞机。所有飞行编队都必须满足飞机类型和功能的限制要求。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="陆基飞机" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="航空基地可容纳的飞机数量有限。阿森松岛航空基地可为符合条件的远程行动提供支持，包括开展黑色公鹿行动的火神轰炸机。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="岸基飞机无法取代舰载机，除非它也能被部署至兼容的船只。请查看任务中可用的飞机和基地。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="可选潜艇行动" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="潜艇任务有各自的部署要求。完成这些任务会影响后续的行动。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="后勤">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="保持特遣舰队的战斗力" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="维修和补充武器" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="英国特遣舰队只有在远离群岛并前往补给区域时，才能使用维修和弹药补给设施。任务说明会提示完成此任务后是否可以维修和补充武器。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="部队的海上维修设施可以维修轻度和中度损伤，但无法维修重度损伤。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在基于点数模式下，维修会消耗战役点数，但难度会影响维修花费。在历史增援模式下，符合条件的维修无需消耗点数。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="武器可在指定的阶段免费自动补充。在两次补给机会之间需节省弹药，出击前请检查各船只的状态。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="损失和替换" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在战斗中损失的船只不会提供任何点数返还。在基于点数模式下，遣散单位或退役重度损伤的单位可根据所选难度返还其部分价值。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="增援和新的可用购买选项不会恢复已损失的飞机。请检查剩余的飞行队和下一项任务的要求。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="营救和经验" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在条件允许时，请使用合适的船只或直升机营救幸存者。在基于点数模式下，每营救10名幸存者，即可在任务结束时获得1战役点数。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="乘员在任务中幸存即可提升熟练度。保护经验丰富的单位可增强部队实力，从而帮助后续行动。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="服役记录">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,14,16,18">
+            <TextBlock Text="指挥官和战役奖励" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBlock Text="英国皇家海军指挥" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="战役开始时，指挥官军衔为英国皇家海军少将，默认指挥官为桑迪·伍德沃德。服役记录会追踪战役进度、战斗结果、损失数和幸存者营救数。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="带玫瑰花饰的南大西洋奖章" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="完成长尾小鹦鹉行动即可在服役记录中解锁带玫瑰花饰的南大西洋奖章。此奖章是对满足条件的战役服役经历的早期认可，被追溯记录为1982年的奖项。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="玫瑰花饰代表满足条件的前线作战服役经历。此奖章仅授予一次且并非英勇行为奖章。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="巴斯勋章" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="完成最后推进行动即可解锁骑士指挥官级巴斯勋章。此勋章的授予日期为1982年10月11日，是战后颁发的荣誉。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="此战役奖项沿用历史上伍德沃德少将获得的荣誉。对于自定义指挥官而言，这代表其在战役指挥领域取得了同等水平的成就。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="查看你的奖项" FontSize="18" FontWeight="Bold" Margin="0,12,0,7" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+            <TextBlock Text="在服役记录中选择勋表以查看其授奖记录。" FontSize="15" Margin="0,0,0,9" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="单位目录">
+        <Grid Margin="16,14,16,18">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="6"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <TextBlock Text="单位价格" FontSize="24" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+          <TextBlock Grid.Row="2" Text="战役阵容的参考价格。实际可购买情况取决于选中的任务和单位获取设置。选中单位型号以查看其单位参考信息。" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+
+          <Grid Grid.Row="4" Margin="0,0,16,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="210"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="150"/>
+              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="110"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="国家/组织" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Nation" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="1" Content="型号" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="ClassName" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="2" Content="类别" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Category" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="3" Content="类型" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Type" Height="28" Padding="8,0" HorizontalContentAlignment="Left"/>
+            <Button Grid.Column="4" Content="价格" Command="{Binding SortRosterPriceRowsCommand}" CommandParameter="Price" Height="28" Padding="8,0" HorizontalContentAlignment="Right"/>
+          </Grid>
+
+          <Border Grid.Row="5" Height="1" Background="#59606B" Margin="0,0,16,0"/>
+
+          <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding RosterPriceRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#253140" BorderThickness="0,0,0,1" Margin="0,0,16,0">
+                  <Grid MinHeight="34" Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="210"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="150"/>
+                      <ColumnDefinition Width="220"/>
+                      <ColumnDefinition Width="110"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                      <Image Source="{Binding NationFlag}" Width="30" Height="20" Stretch="Uniform" Margin="0,0,8,0"/>
+                      <TextBlock Text="{Binding NationName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Command="{Binding OpenReferenceCommand}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="8,0"
+                            HorizontalContentAlignment="Left">
+                      <TextBlock Text="{Binding ClassName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap"/>
+                    </Button>
+                    <TextBlock Grid.Column="2" Text="{Binding CategoryName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="3" Text="{Binding TypeName}" FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Grid.Column="4" Text="{Binding PriceText}" FontSize="15" Foreground="#D8DDE8" TextAlignment="Right" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0"/>
+                  </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Close'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

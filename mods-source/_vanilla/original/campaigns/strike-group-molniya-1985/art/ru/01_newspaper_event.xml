@@ -1,0 +1,212 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Stretch="Uniform" StretchDirection="DownOnly">
+	<Border Width="1000" Height="1414" Background="#F0EFEB" TextElement.Foreground="#252524">
+		<Grid>
+			<Image Source="{Binding Assets[bkg_newsprint]}" Stretch="Fill" Opacity=".56" />
+			<Grid Margin="35,18,35,18">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="110" />
+					<RowDefinition Height="25" />
+					<RowDefinition Height="220" />
+					<RowDefinition Height="493" />
+					<RowDefinition Height="12" />
+					<RowDefinition Height="461" />
+					<RowDefinition Height="25" />
+				</Grid.RowDefinitions>
+				<Grid Grid.Row="0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="135" />
+						<ColumnDefinition Width="635" />
+						<ColumnDefinition Width="160" />
+					</Grid.ColumnDefinitions>
+					<StackPanel VerticalAlignment="Bottom" Margin="0,0,0,17">
+						<TextBlock x:Name="Weekday" Text="" FontFamily="Arial" FontSize="17" FontWeight="Bold" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="19.04" LineStackingStrategy="BlockLineHeight" />
+						<TextBlock x:Name="IssueDate" Text="Июнь 1, 1985" FontFamily="Arial" FontSize="13" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="14.56" LineStackingStrategy="BlockLineHeight" />
+					</StackPanel>
+					<Border x:Name="Slot_Masthead" Width="635" Height="110" Grid.Row="0" Grid.Column="1" VerticalAlignment="Top">
+						<StackPanel>
+							<TextBlock x:Name="PaperName" Text="Exposition News" FontFamily="Times New Roman" FontSize="70" FontWeight="Bold" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="78.4" LineStackingStrategy="BlockLineHeight" />
+							<TextBlock x:Name="Strapline" Text="" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+						</StackPanel>
+					</Border>
+					<Grid x:Name="EditionBadge" Grid.Column="2" Margin="8,7,0,13">
+						<Border BorderBrush="#292927" BorderThickness="2.5" Padding="5,10">
+							<StackPanel>
+								<TextBlock x:Name="Edition" Text="Утренний выпуск" FontFamily="Arial" FontSize="23" FontWeight="Bold" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="25.76" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+					</Grid>
+				</Grid>
+				<Grid Grid.Row="1">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="4" />
+						<RowDefinition Height="18" />
+						<RowDefinition Height="3" />
+					</Grid.RowDefinitions>
+					<Border Background="#252524" Height=".7" VerticalAlignment="Top" />
+					<Grid Grid.Row="1">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="245" />
+							<ColumnDefinition Width="230" />
+							<ColumnDefinition Width="455" />
+						</Grid.ColumnDefinitions>
+						<TextBlock x:Name="Volume" Text="| Vol. 76, No. 22 |" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+						<Grid Grid.Column="1">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="100" />
+								<ColumnDefinition Width="130" />
+							</Grid.ColumnDefinitions>
+							<TextBlock x:Name="Price" Text="25 Цента" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+							<Border Grid.Column="1">
+								<TextBlock x:Name="EditionMarks" Text="★ ★ ★" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+							</Border>
+						</Grid>
+						<Border Grid.Column="2">
+							<TextBlock x:Name="Publisher" Text="" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+					</Grid>
+					<Border Grid.Row="2" Background="#252524" Height=".7" VerticalAlignment="Bottom" />
+				</Grid>
+				<Grid Grid.Row="2">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="118" />
+						<RowDefinition Height="51" />
+						<RowDefinition Height="51" />
+					</Grid.RowDefinitions>
+					<Viewbox Grid.Row="0" Width="930" Height="115" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline0" Text="ЕВРОПА НА ГРАНИ: ПЕРЕГОВОРЫ " FontFamily="Impact" FontSize="100" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="112" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+					<Viewbox Grid.Row="1" Width="930" Height="48" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline1" Text="МЕЖДУ ЗАПАДОМ И ВОСТОКОМ " FontFamily="Impact" FontSize="55" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="61.6" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+					<Viewbox Grid.Row="2" Width="930" Height="48" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline2" Text="ПРОДОЛЖАЮТСЯ, НО ПРОГРЕСС НЕЗНАЧИТЕЛЬНЫЙ" FontFamily="Impact" FontSize="55" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="61.6" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+				</Grid>
+				<Grid Grid.Row="3">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="455" />
+						<ColumnDefinition Width="20" />
+						<ColumnDefinition Width="455" />
+					</Grid.ColumnDefinitions>
+					<StackPanel>
+						<Image Source="{Binding Assets[01_nato_tanks]}" Width="455" Height="305" Stretch="Uniform" Opacity=".97"></Image>
+						<TextBlock x:Name="CreditOne" Text="(AP Wire Photo)" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Caption0" Width="218.5" Height="156" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Caption0" Text="На прошлой неделе американские танки выдвинулись на полигоны в Западной Германии во время учений НАТО. Представители министерства обороны подчеркнули, что учения носили оборонительный характер, несмотря на продолжающийся рост уровня боеготовности " FontFamily="Arial" FontSize="13.75" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="15.4" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Caption1" Width="218.5" Height="156" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Caption1" Text="вооруженных сил. На фоне растущей обеспокоенности по поводу ухудшения отношений между Востоком и Западом, область проведения учений была расширена на всю Центральную Европу. Аналогичные военно-морские учения запланированы на конец июня." FontFamily="Arial" FontSize="13.75" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="15.4" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+					<StackPanel Grid.Column="2">
+						<Border x:Name="Slot_Deck" Width="455" Height="86" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="Deck" Text="Представители НАТО отрицают, что недавние учения это подготовка к войне" FontFamily="Arial" FontSize="25.5" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="28.56" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+						<Border x:Name="Slot_Desk" Width="455" Height="8" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<Border Height="0.7" Background="#343431" Margin="0,1,230,3" />
+							</StackPanel>
+						</Border>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Lead0" Width="218.5" Height="399" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Lead0" FontFamily="Times New Roman" FontSize="16.5" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="18.48" LineStackingStrategy="BlockLineHeight" Text="БРЮССЕЛЬ: По словам официальных лиц в Брюсселе и ряде европейских столиц, усилия по стабилизации отношений между странами НАТО и Варшавского договора в последние дни практически не принесли ощутимых результатов.&#xA; Дипломатические контакты продолжаются, но европейские чиновники признают, что доверие между Востоком и Западом значительно ослабло с весны этого года. Высокопоставленные дипломаты, знакомые с ходом переговоров, охарактеризовали недавние обмены мнениями как в " />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Lead1" Width="218.5" Height="399" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Lead1" Text="основном процедурные, при этом обе стороны подтвердили свои устоявшиеся позиции, избегая при этом обязательств, которые могли бы ослабить напряженность.&#xA; Министерства обороны ряда стран НАТО подтвердили повышение интенсивности военных учений, включая военно-морские маневры в Норвежском море и наземные учения в Западной Германии. Аналитики предупреждают, что темпы активности увеличивают риск обострения ситуации, особенно если за этими учениями будут наблюдать советские войска." FontFamily="Times New Roman" FontSize="16.5" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="18.48" LineStackingStrategy="BlockLineHeight" />
+									<Border Height="0.7" Background="#343431" Margin="40,6,0,4" />
+									<TextBlock x:Name="LeadContinued" Text="(продолжение на стр 2)" FontFamily="Arial" FontSize="10.5" FontWeight="Bold" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.76" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+				</Grid>
+				<Border Grid.Row="4" Height=".7" Background="#333331" Margin="0,5,0,0" VerticalAlignment="Top" />
+				<Grid Grid.Row="5">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="455" />
+						<ColumnDefinition Width="20" />
+						<ColumnDefinition Width="455" />
+					</Grid.ColumnDefinitions>
+					<StackPanel>
+						<Border x:Name="Slot_ShippingHeadline" Width="455" Height="105.44000000000001" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="ShippingHeadline" Text="ЕВРОПЕЙСКОЕ СУДОХОДСТВО СТОЛКНУЛОСЬ С РАСТУЩЕЙ НЕОПРЕДЕЛЕННОСТЬЮ" FontFamily="Arial" FontSize="29" FontWeight="Bold" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="32.48" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+						<Border x:Name="Slot_ShippingDesk" Width="455" Height="8" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<Border Height="0.7" Background="#343431" Margin="0,0,230,3" />
+							</StackPanel>
+						</Border>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Shipping0" Width="218.5" Height="347.56" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Shipping0" Text="РОТТЕРДАМ: Судоходные и страховые компании по всей Европе пересматривают свои риски в связи с обострением напряженности между Востоком и Западом в последние недели. В результате, в этом месяце резко выросли страховые ставки на трансатлантические грузы.&#xA; Представители сектора морского страхования отмечают усиление контроля за дальними торговыми маршрутами, особенно теми, которые " FontFamily="Times New Roman" FontSize="17" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="19.04" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Shipping1" Width="218.5" Height="347.56" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Shipping1" Text="обеспечивают поставки энергоносителей и сырья. Ряд компаний начали выпускать предупреждения в связи с усилением неопределенности в сфере безопасности на море.&#xA; Хотя никаких формальных ограничений на коммерческое судоходство не введено, страховщики предупреждают, что существующие морские пути могут стать менее предсказуемыми, если политическая обстановка продолжит ухудшаться." FontFamily="Times New Roman" FontSize="17" FontWeight="Normal" FontStyle="Normal" TextAlignment="Justify" TextWrapping="Wrap" LineHeight="19.04" LineStackingStrategy="BlockLineHeight" />
+									<Border Height="0.7" Background="#343431" Margin="40,6,0,4" />
+									<TextBlock x:Name="ShippingContinued" Text="(продолжение на стр. 3)" FontFamily="Arial" FontSize="11.5" FontWeight="Bold" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="12.88" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+					<StackPanel Grid.Column="2">
+						<Image Source="{Binding Assets[01_container_ship_photo]}" Width="455" Height="290" Stretch="Uniform" Opacity=".97"></Image>
+						<TextBlock x:Name="CreditTwo" Text="(Royal Navy photo)" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						<Border x:Name="Slot_ShipCaption" Width="455" Height="91" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="ShipCaption" Text="В начале этого месяца контейнеровоз «Ботани Бэй», направляющийся в Нью-Йорк, вышел из порта Роттердама. Подобные суда играют важнейшую роль в трансатлантической торговле, перевозя промышленные товары и сырье между Европой и Северной Америкой." FontFamily="Arial" FontSize="15" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="16.8" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+					</StackPanel>
+				</Grid>
+				<StackPanel Grid.Row="6">
+					<Border Height="0.7" Background="#343431" Margin="0,0,0,3" />
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="400" />
+							<ColumnDefinition Width="130" />
+							<ColumnDefinition Width="400" />
+						</Grid.ColumnDefinitions>
+						<TextBlock x:Name="FooterPaper" Text="Exposition News" FontFamily="Times New Roman" FontSize="9" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="10.08" LineStackingStrategy="BlockLineHeight" />
+						<Border Grid.Column="1">
+							<TextBlock x:Name="PageNumber" Text="-1-" FontFamily="Arial" FontSize="12" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="13.44" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+						<Border Grid.Column="2">
+							<TextBlock x:Name="FooterDate" Text="Июнь 1, 1985" FontFamily="Arial" FontSize="9" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="10.08" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+					</Grid>
+				</StackPanel>
+			</Grid>
+		</Grid>
+	</Border>
+</Viewbox>

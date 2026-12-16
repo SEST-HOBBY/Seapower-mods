@@ -66,7 +66,7 @@ Time Zone Used Throughout the Order: ZULU.
 <Run Text="1. SITUATION:" TextDecorations="Underline"/> Troops have come ashore as part of Operation SUTTON early this morning. FEARLESS, INTREPID, NORLAND, EUROPIC FERRY, CANBERRA, and the LSLs are anchored at San Carlos Water unloading troops and supplies. Argentine air attacks from the mainland are expected.
       </TextBlock>
       <TextBlock Margin="0,0,0,20">
-<Run Text="2. MISSION:" TextDecorations="Underline"/> Defend the anchorage against all air attacks.
+<Run Text="2. MISSION:" TextDecorations="Underline"/> Defend the anchorage against air attacks for 80 minutes.
       </TextBlock>
       <TextBlock Margin="0,0,0,20">
 <Run Text="3. EXECUTION:" TextDecorations="Underline"/> At Task Force Commander's discretion, deploy escorts in Falkland Sound and San Carlos Water. Carrier forces may close the islands for higher sortie rates. Protect the anchorage from air attack with airborne CAP and ship gun and missile fire. Detach one gunfire ship into Grantham Sound for fire missions against Goose Green. Intel suspects Argentine forces will mount one large coordinated raid today from the mainland.

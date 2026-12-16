@@ -34,7 +34,7 @@
 		<!-- Player unit summary -->
 		<Border Canvas.Right="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
 			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="{TaskForceName}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
+                <Run Text="{TaskForceNameCaps}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
                 {TaskForceVesselSummaryRuns}
            </TextBlock>
 		</Border>
@@ -43,10 +43,10 @@
 		<TextBlock Foreground="SteelBlue" Text="South China Sea" HorizontalAlignment="Center" FontStyle="Italic" FontSize="16" FontWeight="Bold" Canvas.Left="500" Canvas.Top="325"/>
 		<TextBlock Foreground="Black" Text="LUZON" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Canvas.Left="975" Canvas.Top="300"/>
 		
-		<!-- {TaskForceName} -->
+		<!-- {TaskForceNameCaps} -->
 		<StackPanel Orientation="Vertical" Canvas.Left="700" Canvas.Top="500">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="{TaskForceName}"/>
+                <Run Text="{TaskForceNameCaps}"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>

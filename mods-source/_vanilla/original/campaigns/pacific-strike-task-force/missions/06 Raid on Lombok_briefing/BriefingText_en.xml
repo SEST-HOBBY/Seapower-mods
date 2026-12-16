@@ -28,7 +28,7 @@
         <TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM"/>
         <TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTF 77"/>
         <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO"/>
-        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="{TaskForceFlagshipName} {TaskForceName} DARWIN NT AU"/>
+        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="{TaskForceFlagshipName} {TaskForceNameCaps} DARWIN NT AU"/>
         <TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
     <TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
         CINCPACFLT PEARL HARBOR HI<LineBreak/>
@@ -46,7 +46,7 @@
         2. (S) MISSION: TF 77 will force Lombok Strait, destroy enemy forces opposing passage, and isolate Bali for follow-on amphibious operations. Upon completion, Marines from 17 MAU will retake the airfield and restore Bali to Indonesian control.
         <LineBreak/>
         <LineBreak/>
-        3. (S) EXECUTION: {TaskForceName} will conduct a surface sweep through Lombok Strait to draw out and destroy hostile naval units. Enemy shore sites, airfield defenses, and coastal positions are to be reduced to permit follow-on Marine operations against Bali.
+        3. (S) EXECUTION: {TaskForceNameCaps} will conduct a surface sweep through Lombok Strait to draw out and destroy hostile naval units. Enemy shore sites, airfield defenses, and coastal positions are to be reduced to permit follow-on Marine operations against Bali.
         <LineBreak/>
         <LineBreak/>
         4. (S) THREAT: Two enemy destroyers and assorted coastal forces were identified on the last satellite pass. Limited enemy air assets may be operating from Bali airfield, including Yak-38 jump jets, and shore guns and AAA have been sighted in the vicinity of the airport. No USSR submarines have been detected in the area.

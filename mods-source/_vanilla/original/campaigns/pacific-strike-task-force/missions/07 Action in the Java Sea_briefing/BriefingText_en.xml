@@ -28,7 +28,7 @@
         <TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM"/>
         <TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTF 77"/>
         <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO"/>
-        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="{TaskForceFlagshipName} {TaskForceName}"/>
+        <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="{TaskForceFlagshipName} {TaskForceNameCaps}"/>
         <TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
     <TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
         CINCPACFLT PEARL HARBOR HI<LineBreak/>
@@ -47,7 +47,7 @@
         2. (S) MISSION: Allied forces in the area will move into the Java Sea to locate and destroy the Soviet surface task force.
         <LineBreak/>
         <LineBreak/>
-        3. (S) EXECUTION: {TaskForceName} will proceed northwest from Bali, refuel at Surabaya, and then enter the Java Sea. Working in concert with Allied air assets, {TaskForceName} will locate and destroy the Soviet surface force. If Soviet submarines are encountered they must be destroyed as well.
+        3. (S) EXECUTION: {TaskForceNameCaps} will proceed northwest from Bali, refuel at Surabaya, and then enter the Java Sea. Working in concert with Allied air assets, {TaskForceNameCaps} will locate and destroy the Soviet surface force. If Soviet submarines are encountered they must be destroyed as well.
         <LineBreak/>
         <LineBreak/>
         4. (S) THREAT: Soviet cruiser group consists of cruisers ADMIRAL SENYAVIN (SVERDLOV), ADMIRAL OKTYABRSKY (KRESTA II), and LUDA and KASHIN class DDs. Intelligence assesses with high confidence this group is supported by 1 x FOXTROT class SSK operating in Java Sea. USSR bombers out of Cam Ranh will likely operate in support of this force.
@@ -56,7 +56,7 @@
         5. (S) ALLIED FORCES: Indonesia is allowing Allied air to stage out of Surabaya for this operation. Air assets previously at Broome have relocated north and will be available for tasking. U.S. submarines are active in the Java Sea, but are not under your tactical command.
         <LineBreak/>
         <LineBreak/>
-        6. (S) REMARKS: This operation has been ordered by the President himself to relieve pressure on Indonesia and bring them back into the war on our side. Success is paramount. CINCPAC has full confidence that the officers, sailors, and pilots of {TaskForceName} can get the job done. Good luck and good hunting. CTF 77 sends.
+        6. (S) REMARKS: This operation has been ordered by the President himself to relieve pressure on Indonesia and bring them back into the war on our side. Success is paramount. CINCPAC has full confidence that the officers, sailors, and pilots of {TaskForceNameCaps} can get the job done. Good luck and good hunting. CTF 77 sends.
         <LineBreak/>
         <LineBreak/>
         SECRET

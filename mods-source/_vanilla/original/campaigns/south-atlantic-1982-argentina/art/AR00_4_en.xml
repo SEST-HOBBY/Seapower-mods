@@ -31,7 +31,9 @@
           <LineBreak/><LineBreak/>
           <Run Text="Your objective: prevent the British from retaking the islands and maintain Argentine sovereignty over the Malvinas."/>
           <LineBreak/><LineBreak/>
-          <Run Text="This is the Guerra de Malvinas, 1982. Good luck, Commander!"/>
+          <Run Text="The destruction of both British aircraft carriers, Hermes and Invincible, will force Britain to abandon its offensive and negotiate an end to hostilities. Sinking both carriers at any point will accomplish your objective and immediately end the campaign in victory."/>
+          <LineBreak/><LineBreak/>
+          <Run Text="If this is not possible, sinking enough of the British amphibious lift once they approach the islands can also accomplish victory. Good luck, Commander!"/>
         </TextBlock>
       </StackPanel>
     </Grid>

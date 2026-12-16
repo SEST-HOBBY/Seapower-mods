@@ -27,7 +27,7 @@
 		<TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM"/>
 		<TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTF 77 YOKOSUKA JA"/>
 		<TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO"/>
-		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceName} NAHA, OKINAWA, JA"/>
+		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceNameCaps} NAHA, OKINAWA, JA"/>
 		<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
 		<TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
 		CINCPACFLT PEARL HARBOR HI<LineBreak/>
@@ -42,7 +42,7 @@
 		1. (S) SITUATION: U.S. and Allied forces are heavily engaged across the Western Pacific. Chinese forces are using this opportunity to mount an offensive operation against Taiwan, starting with attacks on Nationalist-held islands in the Taiwan Strait. Liaison reporting indicates imminent amphibious operations against Dongyin Island in the north, and Kinmen in the south.
 		<LineBreak/>
 		<LineBreak/>
-		2. (S) MISSION: {TaskForceName} will sortie for an anti-surface strike against the PLA invasion force heading towards Dongyin Island and destroy it.
+		2. (S) MISSION: {TaskForceNameCaps} will sortie for an anti-surface strike against the PLA invasion force heading towards Dongyin Island and destroy it.
 		<LineBreak/>
 		<LineBreak/>
 		3. (S) EXECUTION: Proceed west from Miyako-jima at best speed. Coordinate with Allied assets in theater to destroy the enemy amphibious units en route Dongyin Island along with their surface escorts. Destruction of PLAN YUKAN class LST carrying assault unit is first priority, then escorting destroyers.

@@ -28,7 +28,7 @@
 		<TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="FM"/>
 		<TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="CTF 77"/>
 		<TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="TO"/>
-		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceName} DARWIN NT AU"/>
+		<TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="COMMANDER {TaskForceNameCaps} DARWIN NT AU"/>
 		<TextBlock Grid.Row="5" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="INFO"/>
 		<TextBlock Grid.Row="5" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}">
 		CINCPACFLT PEARL HARBOR HI<LineBreak/>
@@ -42,7 +42,7 @@
 		1. (S) SITUATION: Allied forces have reconsolidated at Darwin. Indonesian forces have been heavily degraded by enemy action, and USSR expeditionary forces have captured the airfield at Bali. Yesterday, Australian coastwatchers reported the KIROV surface group transited Lombok Strait southbound, with follow on imaging showing KIROV moving east towards Australia.
 		<LineBreak/>
 		<LineBreak/>
-		2. (S) MISSION: Commander {TaskForceName} will take charge of all available Allied units at Darwin to locate and destroy the KIROV group.
+		2. (S) MISSION: Commander {TaskForceNameCaps} will take charge of all available Allied units at Darwin to locate and destroy the KIROV group.
 		<LineBreak/>
 		<LineBreak/>
 		3. (S) EXECUTION: Proceed west from Darwin with surface forces dispersed and at EMCON to prevent identification. Locate KIROV, then conduct coordinated strike with ship and air units under your control. Utilize CAP flights to prevent enemy air recon units from locating your forces.

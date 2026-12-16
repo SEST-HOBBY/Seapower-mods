@@ -31,7 +31,7 @@
 	-->
     <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
       1. SITUATION:
-      <LineBreak/>The capture of Attu Island in the Pacific has solidified our successes against NATO and the Americans. Now we must conduct a final strike to demonstrate our unwavering resolve. Command has ordered us to sweep the American forces at the GIUK Gap aside and proceed into the Atlantic. Intel has identified an American carrier battle group in the area. Destroying this battle group, or at least driving it off, will force NATO to the negotiating table.
+      <LineBreak/>The capture of Shemya Island in the Pacific has solidified our successes against NATO and the Americans. Now we must conduct a final strike to demonstrate our unwavering resolve. Command has ordered us to sweep the American forces at the GIUK Gap aside and proceed into the Atlantic. Intel has identified an American carrier battle group in the area. Destroying this battle group, or at least driving it off, will force NATO to the negotiating table.
       <LineBreak/><LineBreak/>
       2. MISSION:
 		<LineBreak/>2.1 Locate and destroy the American carrier.
@@ -55,9 +55,9 @@
 		<LineBreak/>5.1.4 Vice-Admiral Kulakov BPK-401
 		<LineBreak/>5.1.5 TAVKR Kiev
 		<LineBreak/>5.2 Naval Aviation
-		<LineBreak/>5.2.1 12 x Tu-22M2 924th GuMRAP
-		<LineBreak/>5.2.1 12 x Tu-16K 987th MRAP
-		<LineBreak/>5.2.1 12 x MiG-25PD 445th IAP
+		<LineBreak/>5.2.1 20 x Tu-22M2 924th GuMRAP
+		<LineBreak/>5.2.2 10 x Tu-16K 987th MRAP
+		<LineBreak/>5.2.3 2 x Tu-16P electronic warfare aircraft
 		<LineBreak/>5.3 K-209 (Pr.670M / Charlie-II)
 		<LineBreak/><LineBreak/>
       6. (S) INTEL ASSESSMENT:

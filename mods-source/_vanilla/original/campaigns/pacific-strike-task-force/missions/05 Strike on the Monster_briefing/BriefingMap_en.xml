@@ -28,7 +28,7 @@
 		<!-- Player unit summary -->
 		<Border Canvas.Left="10" Canvas.Bottom="10" BorderThickness="3" BorderBrush="{StaticResource NTDS.FriendColour}" Background="#90a3b6" Width="250">
 			<TextBlock Foreground="Blue" TextAlignment="Left" VerticalAlignment="Center" Margin="5">
-                <Run Text="{TaskForceName}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
+                <Run Text="{TaskForceNameCaps}:" TextDecorations="Underline"/><LineBreak/><LineBreak/>
                 {TaskForceVesselSummaryRuns}
            </TextBlock>
 		</Border>
@@ -38,10 +38,10 @@
 		<TextBlock Foreground="Black" Text="AUSTRALIA" HorizontalAlignment="Center" FontSize="20" FontWeight="Bold" Canvas.Left="950" Canvas.Top="610"/>
 		<TextBlock Foreground="Black" Text="INDONESIA" HorizontalAlignment="Center" FontSize="20" FontWeight="Bold" Canvas.Left="350" Canvas.Top="100"/>
 		
-		<!-- {TaskForceName} group icon and text -->
+		<!-- {TaskForceNameCaps} group icon and text -->
 		<StackPanel Orientation="Vertical" Canvas.Left="450" Canvas.Top="425">
 			<TextBlock Foreground="Blue" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="{TaskForceName}"/>
+                <Run Text="{TaskForceNameCaps}"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.FriendColour}" Data="{StaticResource NTDS.Allied.Surface}"/>

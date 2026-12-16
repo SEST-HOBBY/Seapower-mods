@@ -1,0 +1,62 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,22"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <TextBlock Text="GEHEIM" Foreground="#A24F4E" FontSize="20" TextAlignment="Center"/>
+      </Border>
+      <TextBlock FontSize="20" LineHeight="26" Margin="0,0,0,20">MENSAJE "OPERACIONES"<LineBreak/>2. MAI 1982</TextBlock>
+      <Grid Margin="0,0,0,20">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="FM" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="COMANDANTE DE OPERACIONES NAVALES" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="1" Text="TO" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="COMANDANTE DE LA FLOTA DE MAR" Margin="0,0,0,6"/>
+        <TextBlock Grid.Row="2" Text="SUBJ" Margin="0,0,8,6"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="FLUGZEUGTRÄGER IM GEFECHT – ANGRIFF AUF DEN BRITISCHEN FLUGZEUGTRÄGER" Margin="0,0,0,6"/>
+      </Grid>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,20"/>
+		<TextBlock Margin="0,0,0,16">1. LAGE: EIN BRITISCHER TRÄGERVERBAND, ZU DEM VERMUTLICH DIE HMS INVINCIBLE GEHÖRT, WURDE NORDÖSTLICH DER FALKLANDINSELN GEMELDET. SEINE AKTUELLE POSITION UND ZUSAMMENSETZUNG MÜSSEN NOCH BESTÄTIGT WERDEN. GT 79.1 NÄHERT SICH AUS NORDWESTLICHER RICHTUNG, WÄHREND LANDGESTÜTZTE KAMPFFLUGZEUGE VON SÜDEN ANFLIEGEN.</TextBlock>
+		<TextBlock Margin="0,0,0,16">2. AUFTRAG: DIE GRUPO DE TAREAS 79.1 MIT DEM FLUGZEUGTRÄGER ARA 25 DE MAYO ALS KERN DES VERBANDES HAT DIE HMS INVINCIBLE ZU VERSENKEN. DIE 25 DE MAYO MUSS WÄHREND DES GESAMTEN GEFECHTS UND NOCH 30 MINUTEN NACH DER VERSENKUNG DES BRITISCHEN FLUGZEUGTRÄGERS ÜBERLEBEN. HALTEN SIE DEN GELEITSCHUTZ UND DIE LUFTRAUMSICHERUNG AUFRECHT, WÄHREND DIE ANGRIFFSFLUGZEUGE ZURÜCKKEHREN UND AN BORD GENOMMEN WERDEN.</TextBlock>
+		<TextBlock Margin="0,0,0,16">3. DURCHFÜHRUNG: SETZEN SIE DIE S-2 TRACKER EIN, UM DEN FEINDLICHEN VERBAND AUFZUKLÄREN UND DIE POSITION DES FLUGZEUGTRÄGERS ZU BESTÄTIGEN. NUTZEN SIE DIE AN BORD BEFINDLICHEN A-4Q FÜR DEN HAUPTANGRIFF. STIMMEN SIE DEREN ANFLUG MIT DEM GESCHWADER ALA, BESTEHEND AUS ZWEI MIT EXOCET-SEEZIELFLUGKÖRPERN BEWAFFNETEN SUPER ÉTENDARD, SOWIE DEM GESCHWADER ZONDA AB, DER AUS ZWEI A-4P MIT JEWEILS ZWEI MK-83-BOMBEN UND EINEM ZUSATZTANK UNTER DEM RUMPF BESTEHT. KONZENTRIEREN SIE DEN ANGRIFF GEZIELT AUF DEN FLUGZEUGTRÄGER, ANSTATT DIE KRÄFTE AUF SEINE GELEITSCHIFFE AUFZUTEILEN.</TextBlock>
+		<TextBlock Margin="0,0,0,16">HALTEN SIE DIE LUFTRAUMSICHERUNG UND DEN GELEITSCHUTZ RUND UM DIE 25 DE MAYO AUFRECHT. DIE SAN LUIS BEFINDET SICH VOR DEM VERBAND IN EINER ABFANGPOSITION FÜR DEN BRITISCHEN KAMPFVERBAND. HALTEN SIE EIGENE U-JAGD-KRÄFTE VON IHREM EINSATZGEBIET FERN. NEHMEN SIE DIE TRÄGERGESTÜTZTEN FLUGZEUGE WIEDER AN BORD DER 25 DE MAYO. GESCHWADER ALA HAT NACH RÍO GRANDE UND GESCHWADER ZONDA NACH RÍO GALLEGOS ZURÜCKZUKEHREN.</TextBlock>
+		<TextBlock Margin="0,0,0,16">EIN C-130-TANKFLUGZEUG BEFINDET SICH AUF 52 GRAD SÜDLICHER BREITE ZWISCHEN 59 UND 60 GRAD WESTLICHER LÄNGE IN 30.000 FUSS HÖHE IN WARTESCHLEIFE. NUTZEN SIE ES, UM DIE LANDGESTÜTZTEN KAMPFFLUGZEUGE NACH DEM ANGRIFF ZU BETANKEN. STEIGEN SIE FÜR DEN RÜCKFLUG AUF REISEFLUGHÖHE UND FÜHREN SIE DAS RENDEZVOUS DURCH, BEVOR DIE TREIBSTOFFRESERVEN KRITISCH WERDEN. FLUGZEUGE MIT DEN GERINGSTEN TREIBSTOFFRESERVEN HABEN VORRANG. DAS TANKFLUGZEUG HAT ANSCHLIESSEND NACH RÍO GALLEGOS ZURÜCKZUKEHREN.</TextBlock>
+		<TextBlock Margin="0,0,0,16">4. FEINDLAGE: RECHNEN SIE MIT SEA-HARRIER-PATROUILLEN, FLUGKÖRPERBEWAFFNETEN ZERSTÖRERN UND FREGATTEN SOWIE U-JAGD-HUBSCHRAUBERN. BRITISCHE AUFKLÄRUNGSFLUGZEUGE KÖNNTEN UNSEREN FLUGZEUGTRÄGER ORTEN ODER DIE ZURÜCKKEHRENDEN ANGRIFFSFLUGZEUGE VERFOLGEN. VERHINDERN SIE, DASS SICH DER FLUGZEUGTRÄGER OHNE AUSREICHENDE SICHERUNG DEN FEINDLICHEN GELEITSCHIFFEN NÄHERT.</TextBlock>
+		<TextBlock Margin="0,0,0,16">5. HINWEISE: DER BRITISCHE FLUGZEUGTRÄGER STELLT DIE LUFTRAUMSICHERUNG UND UNTERSTÜTZUNG FÜR ANGRIFFE AUF UNSERE STREITKRÄFTE AUF DEN FALKLANDINSELN SICHER. KONZENTRIEREN SIE DIE VERFÜGBAREN KRÄFTE, OHNE DIE FÄHIGKEIT ZUR VERTEIDIGUNG DES EIGENEN VERBANDES UND ZUR WIEDERAUFNAHME DER BORDLUFTGRUPPE ZU GEFÄHRDEN. ZIEHEN SIE SICH NACH ABSCHLUSS DES AUFTRAGS MIT DEM GESICHERTEN FLUGZEUGTRÄGER NACH WESTEN ZURÜCK.</TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="GEHEIM" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

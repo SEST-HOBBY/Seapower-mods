@@ -1,0 +1,89 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,26"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <Border.OpacityMask>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1">
+            <GradientStop Color="#E0000000" Offset="0"/>
+            <GradientStop Color="#B0000000" Offset="0.32"/>
+            <GradientStop Color="#F0000000" Offset="0.35"/>
+            <GradientStop Color="#B0000000" Offset="0.71"/>
+            <GradientStop Color="#E0000000" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.OpacityMask>
+        <StackPanel>
+          <TextBlock Text="SECRET" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+          <TextBlock Text="EXCLUSIVE" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+        </StackPanel>
+      </Border>
+      <TextBlock TextDecorations="Underline" FontSize="20" LineHeight="26" Margin="0,0,0,18">
+OPERATION CORPORATE
+      </TextBlock>
+      <TextBlock Margin="0,0,0,22">
+    <Run Text="FROM: CTG 317.8, REAR ADMIRAL "/><Run Text="{Binding DataSource.PersistentData[TaskForceCommanderName], Converter={StaticResource UppercaseConverter}, FallbackValue=COMMANDER, TargetNullValue=COMMANDER}"/>
+    <LineBreak/>
+AN: KOMMANDANT, {SelectedUnitName}
+    <LineBreak/>
+    11. MAI 1982
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,22"/>
+      <TextBlock Margin="0,0,0,20">
+Zeitangaben im gesamten Befehl: ZULU.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="1. LAGE:" TextDecorations="Underline"/> Vor den geplanten Landungen bei San Carlos muss der Falklandsund erkundet werden, um festzustellen, welche argentinischen Verteidigungsstellungen noch existieren. Im Falklandsund wurden feindliche Küstenfrachter und Patrouillenboote gemeldet. Ein vermintes Gebiet ist auf Ihrer Seekarte markiert.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="2. AUFTRAG:" TextDecorations="Underline"/> Suchen Sie den Falklandsund von Süden nach Norden nach feindlichen Kräften ab. Bekämpfen und vernichten Sie dabei alle feindlichen Stellungen und Einheiten, auf die Sie treffen.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="3. DURCHFÜHRUNG:" TextDecorations="Underline"/> Halten Sie die Überwachung des Seeraums auf Schiffe und U-Boote durchgehend aufrecht. Gehen Sie neuen Kontakten unverzüglich nach und klassifizieren Sie diese. Die Bekämpfung eindeutig identifizierter feindlicher Schiffe und Küstenstellungen liegt im Ermessen des Kommandanten. Meiden Sie das gemeldete Minenfeld und achten Sie darauf, jederzeit ausreichend Manövrierfreiheit zu behalten. Lassen Sie sich durch die Verfolgung eines nachrangigen Kontakts nicht von der Erfüllung Ihres Hauptauftrags abbringen.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="4. BEDROHUNGSLAGE:" TextDecorations="Underline"/> Der letzte Kontakt mit dem argentinischen U-Boot ARA SAN LUIS wurde nördlich der Falklandinseln gemeldet. Sein gegenwärtiger Aufenthaltsort ist unbekannt. Im Einsatzgebiet befinden sich weiterhin Küstenbeobachtungsposten und leichte Flugabwehrgeschütze. Von Pebble Island aus operierende Pucará-Flugzeuge könnten während der Durchfahrt Angriffe durchführen. Halten Sie Ihre Flugabwehr und die Waffen zur Bekämpfung feindlicher Schiffe jederzeit einsatzbereit.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="5. VERSORGUNG UND UNTERSTÜTZUNG:" TextDecorations="Underline"/> Gehen Sie während der Durchfahrt sparsam mit Ihrer Munition um. Nach Abschluss der Operation stehen im Logistikbereich Möglichkeiten zur Instandsetzung und Wartung Ihres Schiffes zur Verfügung.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="{Binding DataSource.PersistentData[TaskForceCommanderName], Converter={StaticResource UppercaseConverter}, FallbackValue=COMMANDER, TargetNullValue=COMMANDER}"/>
+    <LineBreak/>
+    Rear Admiral, Commander Carrier Battle Group
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="SECRET / EXCLUSIVE" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

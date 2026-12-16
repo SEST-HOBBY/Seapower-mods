@@ -1,0 +1,34 @@
+<!-- Original campaign correspondence. Pacific Strike supplies the scrollable document layout;
+UK operational briefings supply the classification, addressees and numbered-message style.
+Outcome-dependent assessments stay conditional; the campaign shell supplies navigation. -->
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+  <Border Width="900" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="45"
+          Background="#F1EBD9" TextElement.Foreground="#171714"
+          TextElement.FontFamily="Courier New" TextElement.FontSize="20">
+    <Border.Effect><DropShadowEffect/></Border.Effect>
+    <StackPanel>
+      <StackPanel HorizontalAlignment="Center" Margin="0,0,0,28">
+        <TextBlock Text="GEHEIM" FontFamily="Arial" FontSize="36" Foreground="#676767" TextAlignment="Center"/>
+        <TextBlock Text="PERSÖNLICH" FontFamily="Arial" FontSize="36" Foreground="#676767" TextAlignment="Center"/>
+      </StackPanel>
+      <Grid Margin="0,0,0,28">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <TextBlock TextWrapping="Wrap" TextDecorations="Underline">OPERATION CORPORATE<LineBreak/>HINWEISE ZUR LOGISTIK</TextBlock>
+        <TextBlock Grid.Column="2" TextWrapping="Wrap">VON: CINCFLEET NORTHWOOD<LineBreak/>AN: CTG 317.8<LineBreak/>INFO: KOMMANDEUR LANDUNGSVERBAND<LineBreak/>25. MAI 1982</TextBlock>
+      </Grid>
+      <Rectangle Height="1" Fill="#676767" Margin="0,0,0,22"/>
+      <TextBlock Text="Zeitzone: ZULU." Margin="0,0,0,22"/>
+      <TextBlock TextWrapping="Wrap" Margin="0,0,0,22"><Run Text="1. LAGE:" TextDecorations="Underline"/> Die Verteidigung von San Carlos und der Schutz des Trägerverbands vor der Küste sind beendet. Weitere Einsätze an Land hängen von den verbliebenen Schiffen und ihrer Ladung ab. Melden Sie Verluste, Schäden und entladefähige Schiffe in einer Übersicht.</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="0,0,0,22"><Run Text="2. ATLANTIC CONVEYOR:" TextDecorations="Underline"/> Melden Sie den Verbleib der ATLANTIC CONVEYOR gesondert. Bei Verlust melden Sie fehlende Ladung und verteilen die übrigen Vorräte neu. Der Schutzauftrag für San Carlos ist erfüllt. Bereiten Sie den verbliebenen Verband auf weitere Einsätze vor.</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="0,0,0,22"><Run Text="3. LANDUNGSTRANSPORTE:" TextDecorations="Underline"/> Schützen Sie die verbliebenen Landungsschiffe und Transporter. Ein Erfolg vor Ort wiegt den Verlust der Schiffe für die Versorgung an Land nicht auf. Geben Sie diesen Schiffen bei Geleitschutz und Flugabwehr Vorrang.</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="0,0,0,22"><Run Text="4. VERSORGUNG:" TextDecorations="Underline"/> Vor dem nächsten Einsatz sind weder Reparaturen noch Munitionsnachschub möglich. Melden Sie Schäden und den Bestand an Flugabwehrmunition. Geben Sie an, welche Schiffe noch entladen können. Teilen Sie geeignete Schiffe ein. Setzen Sie die wenigen Transporter keinem unnötigen Risiko aus.</TextBlock>
+      <TextBlock Text="CINCFLEET NORTHWOOD" Margin="0,0,0,28"/>
+      <StackPanel HorizontalAlignment="Center">
+        <TextBlock Text="GEHEIM" FontFamily="Arial" FontSize="36" Foreground="#676767" TextAlignment="Center"/>
+        <TextBlock Text="PERSÖNLICH" FontFamily="Arial" FontSize="36" Foreground="#676767" TextAlignment="Center"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</ScrollViewer>

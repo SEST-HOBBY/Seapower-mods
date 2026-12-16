@@ -1,0 +1,37 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualWidth, FallbackValue=700}"
+      Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentControl}}, Path=ActualHeight, FallbackValue=600}">
+  <!-- One-page rules use the shared campaign document typography and English fallback. -->
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="16,14,16,18">
+        <TextBlock Text="Ударная группа «Молния» 1985" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="Началась война! Высшее командование разместило ударную группу «Молния» на идеальной позиции для начала неограниченной крейсерской войны против сил НАТО и их союзников. Эта кампания охватывает серию операций ударной группы в Южной Атлантике и Индийском океане." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Командование и выживание" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="Флагман вашего соединения должен выжить в каждой миссии. В стандартном режиме это большой противолодочный корабль проекта 1134Б «Петропавловск». В режиме ''Очки кампании'' вы сами выбираете и назначаете свой флагман. Этот корабль должен уцелеть в каждой миссии!" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Нам поставлена задача атаковать исключительно торговые суда под флагами США и стран НАТО. Нападения на нейтральное торговое судоходство недопустимы. Потопление более двух нейтральных судов в одной миссии приведет к поражению." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Силы" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="Стандартный режим: "/><Run Text="Командуйте штатным составом «Молнии», получая подкрепления по ходу кампании. В этом режиме очки кампании для покупки боевых единиц не используются."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="''Очки кампании'': "/><Run Text="Используйте планировщик ударной группы, чтобы сформировать стартовую группу перед первой миссией. Это ваша единственная возможность укомплектовать соединение надводными кораблями, поэтому нет смысла оставлять неиспользованные очки!"/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="Развертывание и авиация: "/><Run Text="Каждая миссия включает синюю зону развертывания. Назначьте корабли и подводные лодки в соответствующие зоны. Припишите летательные аппараты к совместимым кораблям и используйте окно управления полетами для настройки вылетов перед началом развертывания."/></TextBlock>
+        <TextBlock Text="Потери, повреждения и расход боеприпасов переносятся из миссии в миссию на протяжении всей кампании. Ремонт, пополнение боезапаса и восполнение авиатехники недоступны до встречи с группой снабжения после двух операций. Объем поддержки зависит от того, какие суда обеспечения уцелеют в том бою." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Группа снабжения" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,12,0,7"/>
+        <TextBlock Text="Командование скрытно направило группу судов снабжения на театр военных действий еще до начала боевых действий. Нам приданы три судна:" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="1. Теплоход «Челябинск»: "/><Run Text="«Челябинск» перевозит боеприпасы для всех систем вооружения оперативного соединения."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="2. Теплоход «Алексей Толстой»: "/><Run Text="«Толстой» загружен разобранными самолетами и вертолетами, а также запчастями. Его выживание позволит восполнить наши авиагруппы."/></TextBlock>
+        <TextBlock FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"><Run FontWeight="Bold" Text="3. Плавучая база подводных лодок «Батур»: "/><Run Text="Крупные мастерские, водолазное снаряжение и ремонтные мощности «Батура» предназначены для ремонта наших кораблей прямо в море."/></TextBlock>
+        <TextBlock Text="Мы встретимся с этими судами после завершения двух операций." FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBlock Text="Соберите свои силы и выполните поставленные задачи. Удачи, товарищ командир!" FontSize="15" Foreground="{StaticResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Button Grid.Row="2" HorizontalAlignment="Right" Width="110" Height="32"
+            Content="{Binding Path=LanguageDictionary[dialogpopupclose], Source={StaticResource LanguageResourceInterface}, FallbackValue='Close'}"
+            Command="{Binding CloseWindowCommand}"/>
+  </Grid>
+</Page>

@@ -1,0 +1,94 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="FullBleedBriefing" BorderBrush="#92968C" BorderThickness="1" HorizontalAlignment="Stretch">
+  <Border.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+      <Setter Property="FontFamily" Value="/Assets/Resources/ui/fonts/#Special Elite"/>
+      <Setter Property="Foreground" Value="#49677F"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="24"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Border.Resources>
+  <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.8">
+      <GradientStop Color="#DADCD5" Offset="0"/>
+      <GradientStop Color="#F0F0E8" Offset="0.32"/>
+      <GradientStop Color="#E7E9E2" Offset="0.76"/>
+      <GradientStop Color="#D4D8D1" Offset="1"/>
+    </LinearGradientBrush>
+  </Border.Background>
+  <Grid>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Canvas.Left="13" Canvas.Top="39" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#9A9F94" StrokeThickness="1" Data="M 18,39 L 14,28 15,14 11,2"/>
+      <Ellipse Canvas.Left="13" Canvas.Top="76" Width="10" Height="13" Fill="#616456"/>
+      <Path Stroke="#D3D6CA" StrokeThickness="1.5" Data="M 13,83 C 14,89 20,90 24,85"/>
+    </Canvas>
+    <Border Width="2" Background="#9A9F94" Opacity="0.09" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+    <Border Width="1" Background="#FFFFFF" Opacity="0.32" HorizontalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False"/>
+    <Border Height="1" Background="#9A9F94" Opacity="0.12" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    <StackPanel Margin="38,30,28,30">
+      <Border BorderBrush="#A24F4E" BorderThickness="1.5" Padding="14,7" Margin="0,0,5,26"
+              HorizontalAlignment="Right" Opacity="0.8" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><RotateTransform Angle="-2"/></Border.RenderTransform>
+        <Border.OpacityMask>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1">
+            <GradientStop Color="#E0000000" Offset="0"/>
+            <GradientStop Color="#B0000000" Offset="0.32"/>
+            <GradientStop Color="#F0000000" Offset="0.35"/>
+            <GradientStop Color="#B0000000" Offset="0.71"/>
+            <GradientStop Color="#E0000000" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.OpacityMask>
+        <StackPanel>
+          <TextBlock Text="SECRET" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+          <TextBlock Text="UK EYES A" TextAlignment="Center" Foreground="#A24F4E" FontSize="20"/>
+        </StackPanel>
+      </Border>
+<TextBlock TextDecorations="Underline" FontSize="20" LineHeight="26" Margin="0,0,0,18">
+OPERATIONSBEFEHL 2/82
+    <LineBreak/>
+    OPERATION PARAQUET
+      </TextBlock>
+      <TextBlock Margin="0,0,0,22">
+Ausfertigung Nr. 5 von 25
+    <LineBreak/>
+    CINCFLEET NORTHWOOD
+    <LineBreak/>
+    121800Z APR 82
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.45" Margin="0,0,0,22"/>
+      <TextBlock Margin="0,0,0,20">
+Bezug: CINCFLEET AAA/ACA/IGF 072230Z APR 82 (NOTAL)
+    <LineBreak/>
+Zeitangaben im gesamten Befehl: ZULU.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="1. LAGE:" TextDecorations="Underline"/> Argentinische Streitkräfte halten Grytviken auf Südgeorgien besetzt. Die Garnison wird auf etwa 54 Marinesoldaten geschätzt, die mit Handfeuerwaffen, Mörsern und Panzerabwehrwaffen ausgerüstet sind. Weitere Verstärkungen auf dem Seeweg sowie Aufklärungsflüge durch P-2- oder C-130-Flugzeuge sind möglich, gelten jedoch als unwahrscheinlich. Das U-Boot SANTA FE und das Transportschiff BAHIA BUEN SUCESO befinden sich nach dem Transport von Verstärkungskräften zur Insel weiterhin in der Nähe. Rechnen Sie mit schlechten Wetterbedingungen, tief hängenden Wolken, Vereisung und Eisbergen.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="2. AUFTRAG:" TextDecorations="Underline"/> Südgeorgien ist schnellstmöglich zurückzuerobern.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="3. DURCHFÜHRUNG:" TextDecorations="Underline"/> Nähern Sie sich der Cumberland Bay aus nordöstlicher Richtung. Erkunden Sie das Einsatzgebiet und orten Sie die argentinischen Stellungen an Land sowie die SANTA FE und die BAHIA BUEN SUCESO. Setzen Sie Kräfte des 22 SAS von Ihren Schiffen aus mit Hubschraubern an Land. Bekämpfen Sie die argentinischen Küstenstellungen und das Transportschiff mit Schiffsartillerie. Beenden Sie die argentinische Präsenz auf der Insel unter möglichst geringen Verlusten an Menschenleben und Sachschäden. Kennwort zur Einleitung der Operation: DANDELION.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="4. VERSORGUNG UND UNTERSTÜTZUNG:" TextDecorations="Underline"/> Der Verband hat seine Vorräte an Material, Verpflegung und Munition vor Beginn der Operation bei der RFA FORT AUSTIN vollständig aufgestockt. Nach der Rückeroberung der Inseln werden ausschließlich Treibstoff und unbedingt notwendige Versorgungsgüter bereitgestellt. Eine unmittelbare Munitionsversorgung der Schiffe ist nicht vorgesehen. Gehen Sie sparsam mit der verbleibenden Munition um.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run Text="5. FÜHRUNG UND VERBINDUNGEN:" TextDecorations="Underline"/> CINCFLEET behält die operative Führung. Der Kommandant der Task Group führt die Landungskräfte. Die Entscheidung über Funk- und Radaremission liegt im Ermessen des Kommandanten der Task Group. Das Kennwort für diese Operation lautet PARAQUET. Das Kennwort ist als RESTRICTED eingestuft, seine Bedeutung unterliegt der Geheimhaltungsstufe SECRET-EXCLUSIVE. Bestätigen Sie den Empfang dieses Befehls durch eine entsprechende Meldung.
+      </TextBlock>
+      <TextBlock Margin="0,0,0,20">
+<Run>J. D. E. FIELDHOUSE</Run>
+
+    <LineBreak/>
+    Admiral, Commander-in-Chief Fleet
+      </TextBlock>
+      <Border Height="1" Background="#7F939E" Opacity="0.35" Margin="0,4,0,18"/>
+      <TextBlock Text="SECRET / UK EYES A" TextAlignment="Center" FontSize="16" Foreground="#617A8C"/>
+    </StackPanel>
+  </Grid>
+</Border>

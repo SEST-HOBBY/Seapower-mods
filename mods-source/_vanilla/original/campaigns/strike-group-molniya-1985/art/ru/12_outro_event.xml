@@ -1,0 +1,214 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Stretch="Uniform" StretchDirection="DownOnly">
+	<Border Width="1000" Height="1414" Background="#F0EFEB" TextElement.Foreground="#252524">
+		<Grid>
+			<Image Source="{Binding Assets[bkg_newsprint]}" Stretch="Fill" Opacity=".56" />
+			<Grid Margin="35,18,35,18">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="110" />
+					<RowDefinition Height="25" />
+					<RowDefinition Height="220" />
+					<RowDefinition Height="493" />
+					<RowDefinition Height="12" />
+					<RowDefinition Height="461" />
+					<RowDefinition Height="25" />
+				</Grid.RowDefinitions>
+				<Grid Grid.Row="0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="135" />
+						<ColumnDefinition Width="635" />
+						<ColumnDefinition Width="160" />
+					</Grid.ColumnDefinitions>
+					<StackPanel VerticalAlignment="Bottom" Margin="0,0,0,17">
+						<TextBlock x:Name="Weekday" Text="" FontFamily="Arial" FontSize="17" FontWeight="Bold" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="19.04" LineStackingStrategy="BlockLineHeight" />
+						<TextBlock x:Name="IssueDate" Text="Июль 20, 1985" FontFamily="Arial" FontSize="13" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="14.56" LineStackingStrategy="BlockLineHeight" />
+					</StackPanel>
+					<Border x:Name="Slot_Masthead" Width="635" Height="110" Grid.Row="0" Grid.Column="1" VerticalAlignment="Top">
+						<StackPanel>
+							<TextBlock x:Name="PaperName" Text="Exposition News" FontFamily="Times New Roman" FontSize="70" FontWeight="Bold" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="78.4" LineStackingStrategy="BlockLineHeight" />
+							<TextBlock x:Name="Strapline" Text="" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+						</StackPanel>
+					</Border>
+					<Grid x:Name="EditionBadge" Grid.Column="2" Margin="8,7,0,13">
+						<Border BorderBrush="#292927" BorderThickness="2.5" Padding="5,10">
+							<StackPanel>
+								<TextBlock x:Name="Edition" Text="Утренний выпуск" FontFamily="Arial" FontSize="23" FontWeight="Bold" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="25.76" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+					</Grid>
+				</Grid>
+				<Grid Grid.Row="1">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="4" />
+						<RowDefinition Height="18" />
+						<RowDefinition Height="3" />
+					</Grid.RowDefinitions>
+					<Border Background="#252524" Height=".7" VerticalAlignment="Top" />
+					<Grid Grid.Row="1">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="245" />
+							<ColumnDefinition Width="230" />
+							<ColumnDefinition Width="455" />
+						</Grid.ColumnDefinitions>
+						<TextBlock x:Name="Volume" Text="| Vol. 76, No. 35 |" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+						<Grid Grid.Column="1">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="100" />
+								<ColumnDefinition Width="130" />
+							</Grid.ColumnDefinitions>
+							<TextBlock x:Name="Price" Text="25 Cents" FontFamily="Arial" FontSize="11" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="12.32" LineStackingStrategy="BlockLineHeight" />
+							<Border Grid.Column="1">
+								<TextBlock x:Name="EditionMarks" Text="★ ★ ★" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+							</Border>
+						</Grid>
+						<Border Grid.Column="2">
+							<TextBlock x:Name="Publisher" Text="" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+					</Grid>
+					<Border Grid.Row="2" Background="#252524" Height=".7" VerticalAlignment="Bottom" />
+				</Grid>
+				<Grid Grid.Row="2">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="118" />
+						<RowDefinition Height="51" />
+						<RowDefinition Height="51" />
+					</Grid.RowDefinitions>
+					<Viewbox Grid.Row="0" Width="930" Height="115" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline0" Text="СОВЕТСКИЕ РЕЙДЕРЫ " FontFamily="Impact" FontSize="100" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="112" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+					<Viewbox Grid.Row="1" Width="930" Height="48" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline1" Text="УКРЫЛИСЬ В ИНДИИ. ЗАПАДНЫЕ " FontFamily="Impact" FontSize="55" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="61.6" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+					<Viewbox Grid.Row="2" Width="930" Height="48" Stretch="Fill" VerticalAlignment="Top">
+						<TextBlock x:Name="Headline2" Text="ДИПЛОМАТЫ В ЯРОСТИ!" FontFamily="Impact" FontSize="55" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="NoWrap" LineHeight="61.6" LineStackingStrategy="BlockLineHeight" Margin="0,8,0,2" />
+					</Viewbox>
+				</Grid>
+				<Grid Grid.Row="3">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="455" />
+						<ColumnDefinition Width="20" />
+						<ColumnDefinition Width="455" />
+					</Grid.ColumnDefinitions>
+					<StackPanel>
+						<Image Source="{Binding Assets[12_petropavlovsk]}" Width="455" Height="266.21555915721234" Stretch="Uniform" Opacity=".97"></Image>
+						<TextBlock x:Name="CreditOne" Text="(Фото Министерства обороны США)" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Caption0" Width="218.5" Height="194" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Caption0" Text="Советские рейдеры пересекли Атлантический и Индийский океаны, уходя от сил НАТО и нанося неожиданные удары. Военные аналитики полагают, что это вынудило отвлечь значительные силы НАТО с основных театров военных действий. " FontFamily="Arial" FontSize="17" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="17.64" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Caption1" Width="218.5" Height="194" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Caption1" FontFamily="Arial" FontSize="17" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="17.64" LineStackingStrategy="BlockLineHeight">
+										<Run Text="Сообщается что группой командует старший офицер ВМФ СССР {CommanderRank} {TaskForceCommanderName}, прозванный в западной прессе «Волком Южной Атлантики». Военные корабли США и союзников остаются в море у побережья Индии." />
+									</TextBlock>
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+					<StackPanel Grid.Column="2">
+						<Border x:Name="Slot_Deck" Width="455" Height="86" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="Deck" Text="Индию обвиняют в предвзятости" FontFamily="Arial" FontSize="34" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="38.08" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+						<Border x:Name="Slot_Desk" Width="455" Height="8" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<Border Height="0.7" Background="#343431" Margin="0,1,230,3" />
+							</StackPanel>
+						</Border>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Lead0" Width="218.5" Height="399" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Lead0" FontFamily="Times New Roman" FontSize="18" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="20.16" LineStackingStrategy="BlockLineHeight" Text="КОЧИН, ИНДИЯ — По сообщениям официальных лиц в Нью-Дели, вчера в индийский порт Кочин вошла советская группа военных кораблей, проводившая операции против торговых судов НАТО, в Южной Атлантике и Индийском океане.&#xA; Представители Минобороны США подтвердили, что американские ВМС были вынуждены прекратить преследование, когда советские корабли вошли в территориальные воды" />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Lead1" Width="218.5" Height="399" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Lead1" Text="Индии. Западные дипломаты выразили крайнее недовольство решением Индии, в то время как индийские официальные лица заявили, что этот шаг был необходим для предотвращения дальнейшего кровопролития в их региональных водах.&#xA; Военные аналитики отмечают, что действия рейдеров вынудили НАТО перенаправить значительные силы с основных театров военных действий." FontFamily="Times New Roman" FontSize="18" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="20.16" LineStackingStrategy="BlockLineHeight" />
+									<Border Height="0.7" Background="#343431" Margin="40,6,0,4" />
+									<TextBlock x:Name="LeadContinued" Text="(продолжение на странице 2)" FontFamily="Arial" FontSize="12" FontWeight="Bold" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="13.44" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+				</Grid>
+				<Border Grid.Row="4" Height=".7" Background="#333331" Margin="0,5,0,0" VerticalAlignment="Top" />
+				<Grid Grid.Row="5">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="455" />
+						<ColumnDefinition Width="20" />
+						<ColumnDefinition Width="455" />
+					</Grid.ColumnDefinitions>
+					<StackPanel>
+						<Border x:Name="Slot_ShippingHeadline" Width="455" Height="108.80000000000001" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="ShippingHeadline" Text="США УСТАНАВЛИВАЮТ МОРСКУЮ БЛОКАДУ У БЕРЕГОВ ИНДИИ." FontFamily="Arial" FontSize="30" FontWeight="Bold" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="33.6" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+						<Border x:Name="Slot_ShippingDesk" Width="455" Height="8" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<Border Height="0.7" Background="#343431" Margin="0,0,230,3" />
+							</StackPanel>
+						</Border>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="218.5" />
+								<ColumnDefinition Width="18" />
+								<ColumnDefinition Width="218.5" />
+							</Grid.ColumnDefinitions>
+							<Border x:Name="Slot_Shipping0" Width="218.5" Height="344.2" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Shipping0" Text="КОЧИН, ИНДИЯ — ВМС США установили морскую блокаду у западного побережья Индии, разместив корабли и патрульные самолеты за пределами территориальных вод Индии, в то время как советские военные корабли остаются интернированными в гавани Кочина. Представители минобороны заявили, что развертывание предназначено для поддержания наблюдения в то время, когда продолжаются дипломатические усилия.&#xA; Военные источники сообщили, что палубная авиация и корабли " FontFamily="Times New Roman" FontSize="16" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="16.24" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+							<Border x:Name="Slot_Shipping1" Width="218.5" Height="344.2" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top">
+								<StackPanel>
+									<TextBlock x:Name="Shipping1" Text="сопровождения ведут непрерывное наблюдение за акваторией Кочина, при этом командиры подчеркивают готовность соблюдения объявленной Индией зоны отчуждения.&#xA; Американские представители предупредили, что войска останутся на позиции до тех пор, пока сохраняется советское присутствие в Кочине. Представители союзников заявили, что блокада отражает обеспокоенность по поводу возможности возвращения рейдеров." FontFamily="Times New Roman" FontSize="16" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="16.24" LineStackingStrategy="BlockLineHeight" />
+									<Border Height="0.7" Background="#343431" Margin="40,6,0,4" />
+									<TextBlock x:Name="ShippingContinued" Text="(продолжение на странице 3)" FontFamily="Arial" FontSize="9" FontWeight="Bold" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="10.08" LineStackingStrategy="BlockLineHeight" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+					<StackPanel Grid.Column="2">
+						<Image Source="{Binding Assets[12_p-3c]}" Width="455" Height="298.3009153318078" Stretch="Uniform" Opacity=".97"></Image>
+						<TextBlock x:Name="CreditTwo" Text="(Фото ВМС США)" FontFamily="Arial" FontSize="10" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="11.2" LineStackingStrategy="BlockLineHeight" />
+						<Border x:Name="Slot_ShipCaption" Width="455" Height="82" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top">
+							<StackPanel>
+								<TextBlock x:Name="ShipCaption" Text="Патрульный самолет ВМС США «Орион» пролетает над всплывшей подводной лодкой в ​​рамках демонстрации силы, призванной удержать советские войска на якоре в Кочине. Представители Министерства обороны США утверждают, что действуют с полным уважением к нейтралитету Индии." FontFamily="Arial" FontSize="14.5" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="16.24" LineStackingStrategy="BlockLineHeight" />
+							</StackPanel>
+						</Border>
+					</StackPanel>
+				</Grid>
+				<StackPanel Grid.Row="6">
+					<Border Height="0.7" Background="#343431" Margin="0,0,0,3" />
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="400" />
+							<ColumnDefinition Width="130" />
+							<ColumnDefinition Width="400" />
+						</Grid.ColumnDefinitions>
+						<TextBlock x:Name="FooterPaper" Text="Exposition News" FontFamily="Times New Roman" FontSize="9" FontWeight="Normal" FontStyle="Normal" TextAlignment="Left" TextWrapping="Wrap" LineHeight="10.08" LineStackingStrategy="BlockLineHeight" />
+						<Border Grid.Column="1">
+							<TextBlock x:Name="PageNumber" Text="-1-" FontFamily="Arial" FontSize="12" FontWeight="Normal" FontStyle="Normal" TextAlignment="Center" TextWrapping="Wrap" LineHeight="13.44" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+						<Border Grid.Column="2">
+							<TextBlock x:Name="FooterDate" Text="Июль 20, 1985" FontFamily="Arial" FontSize="9" FontWeight="Normal" FontStyle="Normal" TextAlignment="Right" TextWrapping="Wrap" LineHeight="10.08" LineStackingStrategy="BlockLineHeight" />
+						</Border>
+					</Grid>
+				</StackPanel>
+			</Grid>
+		</Grid>
+	</Border>
+</Viewbox>
