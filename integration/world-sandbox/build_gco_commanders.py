@@ -9,7 +9,9 @@ gco_commanders/commanders.json beside this script (its _about says why):
   * DCM portraits to hide for GCO (each by file name and the SHA-256 of the
     picture as reviewed), with a fallback so no navy loses its last picture;
   * SEST's own portraits (mno_*.png beside it, 384 x 480 like DCM's), for a
-    navy, rank and years;
+    navy, rank and years: real photographs under a free licence, each with
+    its credit, licence, file page, the original's SHA-256 and the crop
+    (make_gco_portrait.py makes the picture and the entry);
   * new names and texts for DCM's traits and new names for its navies, the
     same three fields DCM's own campaign "wording" changes.
 
@@ -42,6 +44,23 @@ OUT = HERE / "SEST_World_Campaign" / "gco_commanders"
 RANKS = {"captain", "flag1", "rear_admiral", "vice_admiral"}
 SIZE = (384, 480)
 OWN = re.compile(r"^mno_[a-z0-9_]+\.png$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+# Free licences that allow a cropped, scaled copy in a free mod, with the
+# deed the read-me points to. Nothing NonCommercial (the pack is free, but a
+# Workshop item is not a licence-checked NC use) and nothing NoDerivatives (a
+# crop is a derivative). The owner, 16 Dec 2026: real licensed photos only.
+LICENCES = {
+    "Public domain (US government work)": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "UK Open Government Licence v3.0": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "Government of Japan Standard Terms of Use 2.0": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0",
+}
 
 
 def fail(message):
@@ -108,8 +127,19 @@ def check(spec):
         for k in ("credit", "licence", "source"):
             if not str(p.get(k, "")).strip():
                 problems.append(f"{f}: no {k} (who made it, its licence and where it is from)")
+        if p.get("licence") and p["licence"] not in LICENCES:
+            problems.append(f"{f}: licence {p['licence']!r} is not one of the free licences listed in the builder")
         if p.get("kind") != "photograph":
             problems.append(f"{f}: kind is not photograph (owner, 16 Dec 2026: real licensed photos only)")
+        if not str(p.get("source", "")).startswith("https://"):
+            problems.append(f"{f}: source is not the https address of the file's page (its licence is read there)")
+        if not HEX64.match(str(p.get("sourceSha256", ""))):
+            problems.append(f"{f}: no sourceSha256 (the SHA-256 of the original file the crop was made from)")
+        crop = p.get("crop")
+        if not (isinstance(crop, list) and len(crop) == 4 and all(isinstance(v, int) and v >= 0 for v in crop) and crop[2] > 0 and crop[3] > 0):
+            problems.append(f"{f}: no crop [x, y, width, height] in the original's pixels")
+        elif crop[2] * SIZE[1] != crop[3] * SIZE[0]:
+            problems.append(f"{f}: crop {crop[2]} x {crop[3]} is not 4:5 like {SIZE[0]} x {SIZE[1]}")
         picture = SOURCE / f
         if not picture.is_file():
             problems.append(f"{f} is not beside commanders.json")
@@ -163,8 +193,12 @@ def readme_text(spec):
     if own:
         lines += ["", "SEST's own portraits in this folder:", ""]
         for p in own:
-            lines += textwrap.wrap(f"{p['file']}: {p['kind']}; {p['credit']}; {p['licence']}", 72,
-                                   initial_indent="  ", subsequent_indent="      ")
+            who = f" of {p['subject']}" if p.get("subject") else ""
+            lines += textwrap.wrap(f"{p['file']}: {p['kind']}{who} by {p['credit']}, {p['licence']} "
+                                   f"({LICENCES[p['licence']]}). From {p['source']}, cropped and "
+                                   f"scaled to {SIZE[0]} x {SIZE[1]}.", 72,
+                                   initial_indent="  ", subsequent_indent="      ", break_long_words=False,
+                                   break_on_hyphens=False)
         if any(p["kind"] == "photograph" for p in own):
             lines += [""] + textwrap.wrap(
                 "The photographs show real officers, used only as likenesses. A commander's "
