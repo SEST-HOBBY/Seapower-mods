@@ -108,5 +108,46 @@ class ManualNorthernFlankNumbers(unittest.TestCase):
                 self.assertIn(region["name"], row(self.text, "Sea regions"))
 
 
+ROUTE = ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+
+
+class ManualNorthernSeaRouteNumbers(unittest.TestCase):
+    """Section 4.3's table, held to the cut build_northern_sea_route.py writes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = section(MANUAL.read_text(encoding="utf-8"), "### 4.3 GCO: Northern Sea Route 2028")
+        cls.campaign = json.loads(ROUTE.read_text(encoding="utf-8"))
+        cls.regions = json.loads((ROUTE.parent.parent / cls.campaign["seaRegions"]).read_text(encoding="utf-8"))["regions"]
+
+    def test_contents_table(self):
+        c = self.campaign
+        expected = {
+            "Bases": len(c["bases"]),
+            "Force groups": len(c["forces"]),
+            "Patrol routes": len(c["patrols"]),
+            "Sea regions": len(self.regions),
+            "Fleets": len(c["fleets"]),
+            "Career starts": len(c["careerStarts"]["starts"]),
+        }
+        for label, value in expected.items():
+            with self.subTest(row=label):
+                self.assertEqual(number(row(self.text, label)), value)
+        world = json.loads(GCO.read_text(encoding="utf-8"))
+        gco_bases = {b["id"] for b in world["bases"]}
+        kept_bases = sum(1 for b in c["bases"] if b["id"] in gco_bases)
+        self.assertIn(f"GCO's {kept_bases} on the Kola and at Evenes, plus {len(c['bases']) - kept_bases} Arctic bases",
+                      row(self.text, "Bases"))
+        gco = {json.dumps(f, sort_keys=True) for f in world["forces"]}
+        kept = sum(1 for f in c["forces"] if json.dumps(f, sort_keys=True) in gco)
+        self.assertIn(f"GCO's {kept} inside the area, plus {len(c['forces']) - kept} for the Arctic bases",
+                      row(self.text, "Force groups"))
+        for region in self.regions:
+            with self.subTest(region=region["id"]):
+                self.assertIn(region["name"], row(self.text, "Sea regions"))
+        self.assertEqual(len(c["traffic"]["lanes"]), 12)
+        self.assertIn("Twelve shipping lanes", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()

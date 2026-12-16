@@ -14,9 +14,21 @@ gap, the Norwegian and Barents Seas, the North Sea and the Baltic:
 34 bases, 47 forces, 5 patrols and 7 Career starts. It is rebuilt
 from GCO with every GCO build, so it keeps GCO's sides, shipyard, prices,
 ranks and rules. A US carrier strike group starts in the Norwegian Sea.
-Russian officers use Dynamic Campaign Mod's Soviet navy in both campaigns
-(WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini turns this
-off).
+
+GCO: NORTHERN SEA ROUTE 2028
+A third [Dynamic] entry is GCO along the Russian Arctic, from the Kola and
+the White Sea to the Bering Strait: 21 bases, 33 forces,
+7 patrols and 10 Career starts. It adds Arctic bases on real sites,
+from Severodvinsk, Novaya Zemlya and Franz Josef Land to Pevek and
+Provideniya, and Ramsund, Nome and Eielson for the coalition. The route is
+clear of ice until about the middle of October; then the pack closes it
+from the Vilkitsky Strait east, and a ship without an ice class can barely
+move in it. Arctic bases are supplied by convoy along the route, the
+islands by air. It is rebuilt from GCO with every GCO build.
+
+Russian officers use Dynamic Campaign Mod's Soviet navy in all three
+campaigns (WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini
+turns this off).
 
 REGIONAL EXPANSION SAVES
 The campaign ID sest.world_sandbox_2028.regional and its folder are retained.

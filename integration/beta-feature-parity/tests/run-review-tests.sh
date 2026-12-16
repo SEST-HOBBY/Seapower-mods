@@ -101,7 +101,8 @@ run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/S
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
 run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
-    "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
+    "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json" \
+    "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
 run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
