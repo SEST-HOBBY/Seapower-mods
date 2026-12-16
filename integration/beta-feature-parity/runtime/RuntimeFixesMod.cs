@@ -148,6 +148,29 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 					Api.LogFailure("runtime mission awards not installed", error11);
 				}
 			}
+			// Default on: CampaignIntel=0 in [Runtime] leaves the Task Force Mode
+			// Situation screen as each campaign's roster file writes it. Reviewed
+			// game builds only: it rebuilds the screen's rows with the game's own
+			// record constructor, so on any other build it stays off and the
+			// roster's Hide tags keep the unknown ships and boats unknown.
+			if (Policy.TextOption(lines, "CampaignIntel", "1") == "1")
+			{
+				if (!GameBuilds.IsReviewed(text))
+				{
+					Api.Log("campaign intel off: game build " + GameBuilds.Name(text) + " is not reviewed; the Situation screen keeps the roster's Hide tags");
+				}
+				else
+				{
+					try
+					{
+						CampaignIntel.Install(assembly);
+					}
+					catch (Exception errorIntel)
+					{
+						Api.LogFailure("campaign intel not installed", errorIntel);
+					}
+				}
+			}
 			// Beta only, default on: WorldSideChoice=0 in [Runtime] leaves
 			// Global Command Operations' start page as Dynamic Campaign Mod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.
