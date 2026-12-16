@@ -1,8 +1,15 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
+v3.81 - 20261215
+	- P11 Barceló class: lights positions, and minor 3d fixes
+	- F30 Descubierta class: fixed lights and flag
+	- LSM-1 class: added 20mm guns and changed main gun to Bofors 40mm L60
+	- F40 Pizarro-Mod class: replaced Mk52 director by vanilla one
+	- F-104G:3d model fixes, animations reworked, new loadouts (4x AIM9B and rockets pods)
+
 v3.80 - 20261213
 	NEW UNITS: 	- P11 Barceló class fast attack and patrol boats
-			- LSM-1 landing ship, (Spanish variant of the vanilla class)
+			- LSM-1 landing ship, (spanish variant of the vanilla class)
 
 v3.79 - 20261210
 	- F30 Pizarro and F40 Pizarro-Mod class: improved textures

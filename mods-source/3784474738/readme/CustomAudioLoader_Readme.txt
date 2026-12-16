@@ -1,42 +1,25 @@
-Custom Audio Loader 2.9.1
+Custom audio
 
-AC Pack Settings -> Audio and interface -> Custom Audio Loader
-The main switch controls all custom audio below. Fully restart Sea Power after
-changing a switch. All three child options default to enabled.
+Custom Audio Loader adds WAV sounds to Sea Power. You can switch alarms, sonar pings and distant missile audio independently.
 
-Alarms: ship, SAM-site and airbase alarms, including crew announcements.
-Sonar: custom sonar pings. Torpedo and noisemaker motors remain independent.
-Missile sounds: missile motors, missile sonic booms and missile explosions,
-including impacts, self-destruction and high-speed destruction effects.
-Turning an option off leaves the corresponding original game audio available.
+Steps
 
-Gun, CIWS and launcher sounds stay enabled whenever the main switch is enabled.
-Jet audio and aircraft sonic booms are independent of the Missile sounds option.
-Mapping Enabled flags and mod-order priority continue to apply to every domain.
+1. Open AC Pack Settings > Audio and interface > Custom Audio Loader.
+2. Enable the loader and choose Alarms, Sonar or Distant missile audio.
+3. Restart Sea Power. To restore original audio across all categories, disable the loader and restart.
 
-CustomAudioLoader.dll contains all these features and external WAV loading.
-CombatAudio.dll is retired; do not keep an older copy alongside this loader.
-The former combat-audio preference is no longer used. Existing preferences for
-other modules are preserved.
+Distant missile audio adds rumble and explosions. The pack leaves engine sounds intact and disables replacement flight audio and sonic booms. The Sonar switch affects pings only. Gun and launcher sounds use the main switch. Remove any obsolete CombatAudio.dll from the active pack.
 
-Files in systems:
-AlarmAudioClip_Mapping.ini - national, historical and model alarm profiles.
-DistantAudio_Mapping.ini - missile/aircraft flight, boom and explosion settings.
-WeaponAudioClip_Mapping.ini - weapon, CIWS and launcher replacements.
-SonarAudioClip_Mapping.ini - sonar pings.
-TorpedoAudioClip_Mapping.ini - torpedo motors.
-NoisemakerAudioClip_Mapping.ini - noisemaker motors.
-CustomAudioLoader_Priority.ini - audio-priority overrides.
-Distances in alarm/distant mappings are metres. See NavalAlarm_Readme.txt and
-FlightAudio_Readme.txt for detailed configuration.
+For mod makers
 
-Optional manual settings, in the game's persistent Mods/ACPack/submods.ini:
-[Submods]
-io.github.euromod.sonar-audio-loader=true
-io.github.euromod.sonar-audio-loader.alarms=true
-io.github.euromod.sonar-audio-loader.sonar=true
-io.github.euromod.sonar-audio-loader.missiles=true
+1. Put a PCM 16-bit WAV in your mod. Use mono for a positional sound.
+2. Use a mod-relative path including .wav. See adding_own_sounds.ini for an example.
+3. Edit the matching file under systems/ and restart. Check mod priority if another pack supplies the same sound.
 
-Pilothouse remains optional and processes supported added sounds downstream.
-Its manual General Quarters command is independent of this mod's Alarms switch.
-Crew announcements remain spatial ship sounds; player voice lines are unchanged.
+Alarms           AlarmAudioClip_Mapping.ini (see NavalAlarm_Readme.txt)
+Sonar pings      SonarAudioClip_Mapping.ini
+Underwater       TorpedoAudioClip_Mapping.ini or NoisemakerAudioClip_Mapping.ini
+Guns/launchers   WeaponAudioClip_Mapping.ini (see Gun_Firing_Audio_README.txt)
+Distant sounds   DistantAudio_Mapping.ini
+
+For rumble, edit [MissileMotor]. The supplied loop fades in from 300 to 1,200 metres. HalfLevelMetres is 5,500 and MaxDistanceMetres is 20,000. [MissileExplosion] controls explosions separately. Leave [FlightAudio] and [SonicBoom] disabled to keep the pack defaults.

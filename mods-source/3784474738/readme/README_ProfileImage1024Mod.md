@@ -1,9 +1,11 @@
-# Higher Resolution Profile Images
+# Export profile images
 
-No INI settings are required. With the submod loaded, use Sea Power's console commands:
+Large profile images exports 1024-pixel-wide images at their original proportions. No INI edits are needed.
 
-- `save_profile`: export a profile image of the selected object.
-- `save_all_profiles`: export all profile images.
-- `save_plan`: export a plan image of the selected object.
+## Steps
 
-Images are 1024 pixels wide instead of 512, with their original proportions preserved. Filenames use the vessel/INI name without numeric variant suffixes such as `_0` or `_1`; exports of different variants therefore share the same filename.
+1. Enable **Large profile images** and restart.
+2. Select a unit. Open the console and enter `save_profile` for a side view or `save_plan` for a top view.
+3. Use `save_all_profiles` for a batch export.
+
+**Save copies before exporting variants.** Names omit suffixes such as `_0` and `_1`, so variants can overwrite the same file.
