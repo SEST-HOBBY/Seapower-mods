@@ -6376,8 +6376,20 @@ def render(mission, placed, members):
     d, t = mission["date"], mission["time"]
     L += ["[Environment]", f"Date={d[0]},{d[1]},{d[2]}", f"Time={t[0]},{t[1]}",
           "ConvertTimeToLocal=True", f"SeaState={mission['sea']}",
-          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}",
-          f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
+          f"Clouds={mission['clouds']}", f"WindDirection={mission['wind']}"]
+    # Precipitation at the start: the stock Weather= key after WindDirection
+    # (Rain, Fog, or "Thunderstorm,Rain,Fog": 9 stock missions, e.g. PLAN 02
+    # Battle of the South China Sea, Weather=Rain). The game ignores it under
+    # a clear sky, so a mission that asks for rain and Clear is refused. All
+    # 84 missions were dry until the 16 Dec climate review.
+    if mission.get("precip"):
+        bad = set(mission["precip"]) - {"Rain", "Thunderstorm", "Fog"}
+        if bad or mission["clouds"] == "Clear":
+            sys.exit(f"{mission['key']}: precip={mission['precip']!r} - Rain, "
+                     "Thunderstorm or Fog, under a sky that is not Clear")
+        L.append("Weather=" + ",".join(w for w in ("Thunderstorm", "Rain", "Fog")
+                                       if w in mission["precip"]))
+    L += [f"MapCenterLatitude={centre[0]}", f"MapCenterLongitude={centre[1]}",
           "LoadBackgroundData=False", ""]
 
     # CampaignMission: the Mission Editor's "Campaign Mission" box, new in
