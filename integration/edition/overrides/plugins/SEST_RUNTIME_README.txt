@@ -46,6 +46,11 @@ Preparation and native sensor correction
 - Mission reset/unload clears the preparation cache. Replaced native plotting records can be initialized again.
 - The native towed-system active-sonar retraction uses a checked sonar link. An incomplete sonar link waits locally and retries, rather than aborting the global fixed update. Mechanical retraction and valid sonar behavior remain native. A diagnostic names any affected unit.
 
+Task Force campaign Situation screen
+- A campaign that ships sest_intel.ini (the MNO campaigns do) starts its Situation screen with what intelligence knows on the first day: some enemy ships, boats and squadrons show as "Unknown combatant", some by class only.
+- Entries clear as the campaign goes on: a recon task met, a satellite pass or intelligence report in a mission, your own sensors classifying the unit, a unit fielded or destroyed.
+- Reviewed game builds only. On any other build, or with sest_runtime.ini [Runtime] CampaignIntel=0, the screen shows the roster as written: the unknown ships and boats stay unknown.
+
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.
 - Destroyed launch-snapshot hull rows missing from the native debrief.

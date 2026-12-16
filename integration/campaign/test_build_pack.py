@@ -6091,6 +6091,15 @@ class CampaignVariables(unittest.TestCase):
             read |= {u["spawn_if"][0] for u in m["units"] if u.get("spawn_if")}
             if m.get("window", {}).get("rearm_if"):
                 read.add(m["window"]["rearm_if"][0])
+            # An event's report (mission_events.py) writes its variable;
+            # check() declares it at build time.
+            sets = {ev["sets"] for ev in m.get("events", []) if ev.get("sets")}
+            declared |= sets
+            written |= sets
+        # The Situation screen's intelligence picture (campaign_intel.py)
+        # reads the variables its INTEL table raises entries on.
+        for _label, _uid, _start, raises in (spec.get("INTEL") or {}).get("rows", []):
+            read |= {var for _level, var in raises}
         return declared, written, read
 
     def test_every_variable_read_is_declared_and_every_declared_variable_is_read(self):
@@ -6114,6 +6123,12 @@ class CampaignVariables(unittest.TestCase):
             declared, written, read = set(), set(), set()
             spine = (camp / "campaign.ini").read_text(encoding="utf-8")
             read |= set(re.findall(r"^TaskForceModeRearmByVariableAND=([^,\n]+),", spine, re.M))
+            # sest_intel.ini (campaign_intel.py): each entry's Level:Variable
+            # raises are reads, done by SEST Runtime between missions.
+            intel = camp / "sest_intel.ini"
+            if intel.is_file():
+                read |= set(re.findall(r"(?:Class|Known):(\w+)",
+                                       intel.read_text(encoding="utf-8")))
             for ini in camp.glob("missions/*.ini"):
                 text = ini.read_text(encoding="utf-8")
                 block = re.search(r"^\[CampaignVariables\]\n(.*?)(?:\n\n|\Z)", text, re.M | re.S)
