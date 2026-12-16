@@ -10076,7 +10076,7 @@ def load_order_text():
 # AnchorChain.dll in a mod folder would be loaded beside the real one.
 MENU_BACKGROUND = ROOT / "integration" / "menu-background"
 MENU_INI = """; SEST Menu Background - the film behind Sea Power's main menu.
-; Anchor Chain starts SEST.MenuBackground.dll from this folder; it finds the
+; Keel starts SEST.MenuBackground.dll from this folder; it finds the
 ; menu's background film (ClipName below) and plays the file named below instead.
 ; Enabled=0 turns it off and the game's own menu film plays.
 [Menu]
