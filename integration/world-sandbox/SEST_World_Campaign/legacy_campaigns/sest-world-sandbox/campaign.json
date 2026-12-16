@@ -6522,6 +6522,7 @@
     "mm_phm_sparviero": "home_ita_taranto, home_fra_toulon, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "rn_dd_battle": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_dd_z-class": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ff_amazon": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch1": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -6544,7 +6545,6 @@
     "rn_ddg_type45": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_22": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_26": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_ff_amazon": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_boxer": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_broadsword": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -7604,6 +7604,7 @@
     "usaf_c-130": 23,
     "usaf_c-141b": 23,
     "usaf_e-3a": 242,
+    "usaf_e-3c": 242,
     "usaf_e-3g": 242,
     "usaf_f-117": 78,
     "usaf_f-15a": 46,
@@ -8163,7 +8164,7 @@
     "rfn_ddg_21956m": 233,
     "rfn_ffg_22350_5-8": 165,
     "rfn_lha_11780": 514,
-    "rn_cv_centaur": 426,
+    "rn_cv_centaur": 510,
     "rn_cv_centaur_catobar": 516,
     "rn_cv_centaur_catobar_73": 516,
     "rn_cv_centaur_commando": 516,
@@ -8181,18 +8182,18 @@
     "rn_ddg_county_batch2_75": 181,
     "rn_ddg_sheffield": 140,
     "rn_ddg_sheffield_batch0": 140,
-    "rn_ddg_sheffield_batch2": 140,
+    "rn_ddg_sheffield_batch2": 142,
     "rn_ddg_sheffield_batch3": 160,
     "rn_ddg_type45": 224,
     "rn_ddg_type45_22": 224,
-    "rn_ff_amazon": 137,
+    "rn_ff_amazon": 117,
     "rn_ff_boxer": 145,
-    "rn_ff_broadsword": 137,
-    "rn_ff_leander": 108,
-    "rn_ff_leander_batch1": 108,
+    "rn_ff_broadsword": 145,
+    "rn_ff_leander": 96,
+    "rn_ff_leander_batch1": 107,
     "rn_ff_leander_batch2": 108,
     "rn_ff_leander_batch3": 108,
-    "rn_ff_rothesay": 98,
+    "rn_ff_rothesay": 99,
     "rn_ff_type23_early": 154,
     "rn_ff_type23_mlu": 154,
     "rn_lpd_fearless": 288,
@@ -11356,6 +11357,13 @@
       "aircraft": true
     },
     {
+      "unit": "usaf_e-3c",
+      "side": "blue",
+      "nation": "US",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
       "unit": "usaf_e-3g",
       "side": "blue",
       "nation": "US",
@@ -13445,6 +13453,12 @@
       "tier": 0
     },
     {
+      "unit": "rn_ff_amazon",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0
+    },
+    {
       "unit": "rn_ff_leander",
       "side": "blue",
       "nation": "UK",
@@ -13577,12 +13591,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_ff_amazon",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_ff_boxer",
       "side": "blue",
       "nation": "UK",
@@ -13673,12 +13681,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_cv_centaur",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
       "unit": "rn_cv_invincible_refit",
       "side": "blue",
       "nation": "UK",
@@ -13737,6 +13739,12 @@
       "side": "blue",
       "nation": "UK",
       "tier": 2
+    },
+    {
+      "unit": "rn_cv_centaur",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 3
     },
     {
       "unit": "rn_cv_centaur_catobar",

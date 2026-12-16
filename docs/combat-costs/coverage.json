@@ -3304,6 +3304,11 @@
         "CurrentYearCost": "8000",
         "Category": "Decoy"
       },
+      "rn_spearfish": {
+        "WeaponCosts": "1662679",
+        "CurrentYearCost": "4000000",
+        "Category": "Torpedo"
+      },
       "rn_spearfish_mod1": {
         "WeaponCosts": "1761962",
         "CurrentYearCost": "4000000",
@@ -4597,6 +4602,16 @@
         "CurrentYearCost": "65",
         "Category": "Gun"
       },
+      "usn_cal_406mm_ap": {
+        "WeaponCosts": "20000",
+        "CurrentYearCost": "20000",
+        "Category": "Gun"
+      },
+      "usn_cal_406mm_icm": {
+        "WeaponCosts": "20000",
+        "CurrentYearCost": "20000",
+        "Category": "Gun"
+      },
       "usn_cal_5in25": {
         "WeaponCosts": "4000",
         "CurrentYearCost": "4000",
@@ -5812,15 +5827,40 @@
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
+      "wp_rgb-15_sonobuoy": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "wp_rgb-2": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
       "wp_rgb-25": {
         "WeaponCosts": "20000",
         "CurrentYearCost": "20000",
         "Category": "ASW"
       },
+      "wp_rgb-25_sonobuoy": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "wp_rgb-55_sonobuoy": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
       "wp_rgb-60": {
         "WeaponCosts": "20000",
         "CurrentYearCost": "20000",
         "Category": "ASW"
+      },
+      "wp_rgb-75_sonobuoy": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
       },
       "wp_rgb_16": {
         "WeaponCosts": "1800",
@@ -6024,6 +6064,11 @@
       },
       "wp_sa-n-4c": {
         "WeaponCosts": "868795",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "wp_sa-n-6b": {
+        "WeaponCosts": "1039175",
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
@@ -8583,6 +8628,10 @@
       "usa_v280_systems_fixture": {
         "AircraftCosts": "85000000",
         "CurrentYearCost": "85000000"
+      },
+      "usaf_e-3c": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
       },
       "usaf_f-16c_blk40": {
         "AircraftCosts": "18800000",
@@ -17831,6 +17880,47 @@
         "AircraftCosts": "30000000",
         "CurrentYearCost": "70000000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "usaf_e-3c",
+      "origin": "completion",
+      "source": null,
+      "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+      "fields": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -73281,6 +73371,48 @@
     },
     {
       "kind": "weapon",
+      "target": "rn_spearfish",
+      "origin": "completion",
+      "source": null,
+      "basis": "modern heavyweight guided torpedo replacement proxy",
+      "fields": {
+        "WeaponCosts": "1662679",
+        "CurrentYearCost": "4000000",
+        "Category": "Torpedo"
+      },
+      "completion": {
+        "model": "heavy_torpedo",
+        "historical": "1662679",
+        "current": "4000000",
+        "category": "Torpedo",
+        "source": null,
+        "basis": "modern heavyweight guided torpedo replacement proxy",
+        "source_id": "policy",
+        "historical_year": 1992,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "2000000",
+        "current_high": "8000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "rn_spearfish_mod1",
       "origin": "completion",
       "source": null,
@@ -84911,6 +85043,90 @@
         "CurrentYearCost": "1200",
         "Category": "Gun"
       }
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_cal_406mm_ap",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "20000",
+        "CurrentYearCost": "20000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "20000",
+        "current": "20000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000",
+        "current_high": "40000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_cal_406mm_icm",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "20000",
+        "CurrentYearCost": "20000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "20000",
+        "current": "20000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000",
+        "current_high": "40000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "weapon",
@@ -97047,6 +97263,90 @@
     },
     {
       "kind": "weapon",
+      "target": "wp_rgb-15_sonobuoy",
+      "origin": "completion",
+      "source": null,
+      "basis": "passive sonobuoy allocation-derived family estimate",
+      "fields": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "completion": {
+        "model": "passive_buoy",
+        "historical": "1800",
+        "current": "1800",
+        "category": "Sonobuoy",
+        "source": null,
+        "basis": "passive sonobuoy allocation-derived family estimate",
+        "source_id": "buoys",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "900",
+        "current_high": "3600",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
+          "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_rgb-2",
+      "origin": "completion",
+      "source": null,
+      "basis": "passive sonobuoy allocation-derived family estimate",
+      "fields": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "completion": {
+        "model": "passive_buoy",
+        "historical": "1800",
+        "current": "1800",
+        "category": "Sonobuoy",
+        "source": null,
+        "basis": "passive sonobuoy allocation-derived family estimate",
+        "source_id": "buoys",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "900",
+        "current_high": "3600",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
+          "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "wp_rgb-25",
       "origin": "completion",
       "source": null,
@@ -97089,6 +97389,48 @@
     },
     {
       "kind": "weapon",
+      "target": "wp_rgb-25_sonobuoy",
+      "origin": "completion",
+      "source": null,
+      "basis": "passive sonobuoy allocation-derived family estimate",
+      "fields": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "completion": {
+        "model": "passive_buoy",
+        "historical": "1800",
+        "current": "1800",
+        "category": "Sonobuoy",
+        "source": null,
+        "basis": "passive sonobuoy allocation-derived family estimate",
+        "source_id": "buoys",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "900",
+        "current_high": "3600",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
+          "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "wp_rgb-3",
       "source": null,
       "origin": "estimate",
@@ -97115,6 +97457,48 @@
         {
           "title": "DoN FY2022 OPN BA3 book, QZ004 AN/SSQ-62",
           "url": "https://www.secnav.navy.mil/fmc/fmb/Documents/22pres/OPN_BA3_Book.pdf"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_rgb-55_sonobuoy",
+      "origin": "completion",
+      "source": null,
+      "basis": "passive sonobuoy allocation-derived family estimate",
+      "fields": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "completion": {
+        "model": "passive_buoy",
+        "historical": "1800",
+        "current": "1800",
+        "category": "Sonobuoy",
+        "source": null,
+        "basis": "passive sonobuoy allocation-derived family estimate",
+        "source_id": "buoys",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "900",
+        "current_high": "3600",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
+          "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
     },
@@ -97153,6 +97537,48 @@
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_rgb-75_sonobuoy",
+      "origin": "completion",
+      "source": null,
+      "basis": "passive sonobuoy allocation-derived family estimate",
+      "fields": {
+        "WeaponCosts": "1800",
+        "CurrentYearCost": "1800",
+        "Category": "Sonobuoy"
+      },
+      "completion": {
+        "model": "passive_buoy",
+        "historical": "1800",
+        "current": "1800",
+        "category": "Sonobuoy",
+        "source": null,
+        "basis": "passive sonobuoy allocation-derived family estimate",
+        "source_id": "buoys",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "900",
+        "current_high": "3600",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
+          "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -98939,6 +99365,48 @@
         "basis": "surface-to-air missile complete-round proxy",
         "source_id": "policy",
         "historical_year": 1987,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_sa-n-6b",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1039175",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "1039175",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1992,
         "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1250000",
@@ -102284,12 +102752,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2353,
-      "historical_known": 2353,
-      "current_known": 2353,
-      "sest_eligible": 155,
-      "sest_historical_known": 155,
-      "sest_current_known": 155,
+      "eligible": 2363,
+      "historical_known": 2363,
+      "current_known": 2363,
+      "sest_eligible": 156,
+      "sest_historical_known": 156,
+      "sest_current_known": 156,
       "unknown": []
     },
     "vessel": {
@@ -102302,9 +102770,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 806,
-      "historical_known": 806,
-      "current_known": 806,
+      "eligible": 807,
+      "historical_known": 807,
+      "current_known": 807,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -133877,6 +134345,44 @@
       },
       {
         "kind": "weapon",
+        "id": "rn_spearfish",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/rn_spearfish.ini",
+        "category": "Torpedo",
+        "type": "Torpedo",
+        "historical": "1662679",
+        "current": "4000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "modern heavyweight guided torpedo replacement proxy",
+          "current": "modern heavyweight guided torpedo replacement proxy"
+        },
+        "completion": {
+          "model": "heavy_torpedo",
+          "historical": "1662679",
+          "current": "4000000",
+          "category": "Torpedo",
+          "source": null,
+          "basis": "modern heavyweight guided torpedo replacement proxy",
+          "source_id": "policy",
+          "historical_year": 1992,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "2000000",
+          "current_high": "8000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1992,
+        "current_low": "2000000",
+        "current_high": "8000000"
+      },
+      {
+        "kind": "weapon",
         "id": "rn_spearfish_mod1",
         "owner": "3629144864",
         "path": "mods-source/3629144864/ammunition/rn_spearfish_mod1.ini",
@@ -150536,6 +151042,82 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_cal_406mm_ap",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/usn_cal_406mm_ap.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "20000",
+        "current": "20000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "20000",
+          "current": "20000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000",
+          "current_high": "40000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000",
+        "current_high": "40000"
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_cal_406mm_icm",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/usn_cal_406mm_icm.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "20000",
+        "current": "20000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "20000",
+          "current": "20000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000",
+          "current_high": "40000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000",
+        "current_high": "40000"
       },
       {
         "kind": "weapon",
@@ -168055,6 +168637,82 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_rgb-15_sonobuoy",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_rgb-15_sonobuoy.ini",
+        "category": "Sonobuoy",
+        "type": "Sonobuoy",
+        "historical": "1800",
+        "current": "1800",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "passive sonobuoy allocation-derived family estimate",
+          "current": "passive sonobuoy allocation-derived family estimate"
+        },
+        "completion": {
+          "model": "passive_buoy",
+          "historical": "1800",
+          "current": "1800",
+          "category": "Sonobuoy",
+          "source": null,
+          "basis": "passive sonobuoy allocation-derived family estimate",
+          "source_id": "buoys",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "900",
+          "current_high": "3600",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "900",
+        "current_high": "3600"
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_rgb-2",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_rgb-2.ini",
+        "category": "Sonobuoy",
+        "type": "Sonobuoy",
+        "historical": "1800",
+        "current": "1800",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "passive sonobuoy allocation-derived family estimate",
+          "current": "passive sonobuoy allocation-derived family estimate"
+        },
+        "completion": {
+          "model": "passive_buoy",
+          "historical": "1800",
+          "current": "1800",
+          "category": "Sonobuoy",
+          "source": null,
+          "basis": "passive sonobuoy allocation-derived family estimate",
+          "source_id": "buoys",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "900",
+          "current_high": "3600",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "900",
+        "current_high": "3600"
+      },
+      {
+        "kind": "weapon",
         "id": "wp_rgb-25",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/wp_rgb-25.ini",
@@ -168093,6 +168751,44 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_rgb-25_sonobuoy",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_rgb-25_sonobuoy.ini",
+        "category": "Sonobuoy",
+        "type": "Sonobuoy",
+        "historical": "1800",
+        "current": "1800",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "passive sonobuoy allocation-derived family estimate",
+          "current": "passive sonobuoy allocation-derived family estimate"
+        },
+        "completion": {
+          "model": "passive_buoy",
+          "historical": "1800",
+          "current": "1800",
+          "category": "Sonobuoy",
+          "source": null,
+          "basis": "passive sonobuoy allocation-derived family estimate",
+          "source_id": "buoys",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "900",
+          "current_high": "3600",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "900",
+        "current_high": "3600"
+      },
+      {
+        "kind": "weapon",
         "id": "wp_rgb-3",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/wp_rgb-3.ini",
@@ -168114,6 +168810,44 @@
         "historical_reference_year": "1980",
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_rgb-55_sonobuoy",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_rgb-55_sonobuoy.ini",
+        "category": "Sonobuoy",
+        "type": "Sonobuoy",
+        "historical": "1800",
+        "current": "1800",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "passive sonobuoy allocation-derived family estimate",
+          "current": "passive sonobuoy allocation-derived family estimate"
+        },
+        "completion": {
+          "model": "passive_buoy",
+          "historical": "1800",
+          "current": "1800",
+          "category": "Sonobuoy",
+          "source": null,
+          "basis": "passive sonobuoy allocation-derived family estimate",
+          "source_id": "buoys",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "900",
+          "current_high": "3600",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "900",
+        "current_high": "3600"
       },
       {
         "kind": "weapon",
@@ -168152,6 +168886,44 @@
         "historical_reference_year": 2026,
         "current_low": "10000",
         "current_high": "40000"
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_rgb-75_sonobuoy",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_rgb-75_sonobuoy.ini",
+        "category": "Sonobuoy",
+        "type": "Sonobuoy",
+        "historical": "1800",
+        "current": "1800",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "passive sonobuoy allocation-derived family estimate",
+          "current": "passive sonobuoy allocation-derived family estimate"
+        },
+        "completion": {
+          "model": "passive_buoy",
+          "historical": "1800",
+          "current": "1800",
+          "category": "Sonobuoy",
+          "source": null,
+          "basis": "passive sonobuoy allocation-derived family estimate",
+          "source_id": "buoys",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "900",
+          "current_high": "3600",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "900",
+        "current_high": "3600"
       },
       {
         "kind": "weapon",
@@ -170289,6 +171061,44 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_sa-n-6b",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/wp_sa-n-6b.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "1039175",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "1039175",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1992,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1992,
+        "current_low": "1250000",
+        "current_high": "5000000"
+      },
+      {
+        "kind": "weapon",
         "id": "wp_sa-n-7",
         "owner": "3629144864",
         "path": "mods-source/3629144864/ammunition/wp_sa-n-7.ini",
@@ -171212,6 +172022,30 @@
         "historical_reference_year": 2026,
         "current_low": "1000000",
         "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_ss-n-12b",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/wp_ss-n-12b.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1930000",
+        "current": "3650000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "tracker author catalog",
+          "current": "tracker author catalog"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -217155,6 +217989,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "usaf_e-3c",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/aircraft/usaf_e-3c.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "current": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "usaf_e-3g",
         "owner": "3781062859",
         "path": "mods-source/3781062859/aircraft/usaf_e-3g.ini",
@@ -244051,30 +244923,30 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2212,
+      "weapon": 2230,
       "vessel": 360,
-      "aircraft": 380,
+      "aircraft": 382,
       "land": 1041
     },
-    "known_fields_preserved": 5477,
+    "known_fields_preserved": 5479,
     "category_counts": {
       "Ballistic": 27,
       "Decoy": 65,
-      "Gun": 227,
-      "ASM": 408,
+      "Gun": 229,
+      "ASM": 409,
       "AAM": 267,
       "Rocket": 32,
       "Pod": 230,
       "ATGM": 41,
       "Ignore": 35,
-      "Torpedo": 231,
+      "Torpedo": 232,
       "Land Attack": 81,
       "Fuel tank": 101,
       "Bomb": 121,
       "ARM": 42,
       "ASW": 65,
-      "SAM": 309,
-      "Sonobuoy": 71,
+      "SAM": 310,
+      "Sonobuoy": 76,
       "ICBM": 5,
       "SS": 55,
       "Fishing": 22,
@@ -244146,7 +245018,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 804,
+      "Aircraft": 805,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

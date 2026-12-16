@@ -182,6 +182,11 @@ RULES_TEMPLATE = (ROOT / "mods-source" / "_vanilla" / "original" / "campaigns"
 # the description of each rule the campaign offers. These campaigns offer the
 # one rule Pacific Strike does, "points", and ship its file: the stock text,
 # read at build time so that a file the game has changed stops the build.
+# 0.9.3 Build 261204 (4 Dec 2026) gave Pacific Strike a second rule, "waves"
+# (Reinforcement Waves), and put the names of its force presets in the same
+# file. These campaigns still offer "points" alone, so their file is the
+# section header and the points rule's two stock lines; the build stops if
+# those two lines change.
 LOCALIZATION_FILE = "campaign_localizations.ini"
 LOCALIZATION_TEMPLATE = RULES_TEMPLATE.with_name(LOCALIZATION_FILE)
 ACQUISITION_KEYS = (("UnitAcquisitionRules", "points"),
@@ -205,10 +210,12 @@ def campaign_localizations(open_allocation=False, held=False):
     every base campaign here and false of an Open Allocation twin, whose file
     says what the twin does instead (`held`: the twin holds some units back,
     spec OPEN_HOLD)."""
-    stock = LOCALIZATION_TEMPLATE.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    lines = LOCALIZATION_TEMPLATE.read_text(encoding="utf-8-sig").replace("\r\n", "\n").split("\n")
+    points = "".join(f"{line}\n" for line in lines if line.startswith("CampaignMode_points_"))
+    stock = f"{lines[0]}\n{points}"
     if stock != _STOCK_POINTS_RULE:
-        raise SystemExit(f"campaign localisation: the stock {LOCALIZATION_FILE} has changed "
-                         "- read it and rebase campaign_localizations()")
+        raise SystemExit(f"campaign localisation: the points rule in the stock {LOCALIZATION_FILE} "
+                         "has changed - read it and rebase campaign_localizations()")
     if not open_allocation:
         return stock
     head, said = stock.rsplit("=", 1)

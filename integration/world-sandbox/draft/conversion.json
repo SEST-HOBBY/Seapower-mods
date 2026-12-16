@@ -8330,7 +8330,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 260,
-    "aircraft": 178
+    "aircraft": 179
    },
    "blue Australia": {
     "ships": 48,
@@ -9193,6 +9193,7 @@
   "usaf_c-130": "Role Transport",
   "usaf_c-141b": "Role Transport",
   "usaf_e-3a": "Role AEW",
+  "usaf_e-3c": "Role AEW",
   "usaf_e-3g": "Role AEW",
   "usaf_f-117": "Role Bomber",
   "usaf_f-15a": "Role Fighter",
@@ -9752,7 +9753,7 @@
   "rfn_ddg_21956m": "Displacement 9000 t",
   "rfn_ffg_22350_5-8": "Displacement 5400 t",
   "rfn_lha_11780": "Displacement 29000 t",
-  "rn_cv_centaur": "Displacement 22000 t",
+  "rn_cv_centaur": "Displacement 28700 t",
   "rn_cv_centaur_catobar": "Displacement 29200 t",
   "rn_cv_centaur_catobar_73": "Displacement 29200 t",
   "rn_cv_centaur_commando": "Displacement 29200 t",
@@ -9770,18 +9771,18 @@
   "rn_ddg_county_batch2_75": "Displacement 6200 t",
   "rn_ddg_sheffield": "Displacement 4250 t",
   "rn_ddg_sheffield_batch0": "Displacement 4250 t",
-  "rn_ddg_sheffield_batch2": "Displacement 4250 t",
+  "rn_ddg_sheffield_batch2": "Displacement 4350 t",
   "rn_ddg_sheffield_batch3": "Displacement 5200 t",
   "rn_ddg_type45": "Displacement 8500 t",
   "rn_ddg_type45_22": "Displacement 8500 t",
-  "rn_ff_amazon": "Displacement 4130 t",
+  "rn_ff_amazon": "Displacement 3250 t",
   "rn_ff_boxer": "Displacement 4500 t",
-  "rn_ff_broadsword": "Displacement 4130 t",
-  "rn_ff_leander": "Displacement 2900 t",
-  "rn_ff_leander_batch1": "Displacement 2900 t",
+  "rn_ff_broadsword": "Displacement 4500 t",
+  "rn_ff_leander": "Displacement 2450 t",
+  "rn_ff_leander_batch1": "Displacement 2860 t",
   "rn_ff_leander_batch2": "Displacement 2900 t",
   "rn_ff_leander_batch3": "Displacement 2900 t",
-  "rn_ff_rothesay": "Displacement 2500 t",
+  "rn_ff_rothesay": "Displacement 2560 t",
   "rn_ff_type23_early": "Displacement 4900 t",
   "rn_ff_type23_mlu": "Displacement 4900 t",
   "rn_lpd_fearless": "Displacement 12314 t",
@@ -10184,8 +10185,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1676,
-  "values": 1676,
+  "catalogue": 1677,
+  "values": 1677,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

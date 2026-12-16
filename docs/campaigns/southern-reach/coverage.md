@@ -87,7 +87,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `russian-navy-21` | Russian Navy 21 | `variant` | rfn_cvt_20380_7-12 | Beneath the South |
 | `russian-submarines` | Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes) | `unit` | wp_ssn_akula | Silent Track |
 | `the-redfor-mod` | THE REDFOR MOD | `asset` | wp_il-78 / materials/ships | Macquarie Passage |
-| `tu-95-as-15` | Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke) | `store` | airfield_small_1 deck / usn_p-3c / usn_rockeye | Southern Departure |
+| `tu-95-as-15` | Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke) | `store` | airfield_small_1 deck / usaf_f-4e / usn_rockeye | Southern Departure |
 | `type-003-004-maneuverwarfare` | Type 003 Fujian / Type 004 CVN Aircraft Carriers | `unit` | plan_j-15 | Cold Route |
 | `us-naval-aviation` | United States Naval Aviation | `unit` | usmc_kc-130j | The Gateway |
 | `us-navy-2027` | U.S. Navy 2027 Capabilities mod | `roster` | usn_p8_2027 at 55 points | requisition roster |
