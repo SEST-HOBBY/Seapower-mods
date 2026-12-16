@@ -7,18 +7,18 @@
     <Grid.RowDefinitions><RowDefinition Height="225"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <TextBlock x:Name="FileNumber" Text="3" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="40" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="38,55,0,0" Foreground="#57513A"/>
     <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5"><StackPanel.RenderTransform><RotateTransform Angle="-2"/></StackPanel.RenderTransform>
-     <TextBlock x:Name="ReceiptDate" Text="12 MAY" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="24" Foreground="#455F42" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+     <TextBlock x:Name="ReceiptDate" Text="5月12日" FontFamily="/Assets/Resources/ui/fonts/#Special Elite" FontSize="24" Foreground="#455F42" HorizontalAlignment="Center" Margin="0,0,0,6"/>
 
     </StackPanel>
     <Border x:Name="MountedClipping" Grid.Row="1" Background="#F8F2D8" BorderBrush="#8E8669" BorderThickness="0.8" Padding="24,24,24,30" RenderTransformOrigin="0.5,0.5">
      <Border.RenderTransform><RotateTransform Angle="0.35"/></Border.RenderTransform>
      <Grid>
       <StackPanel>
-       <TextBlock x:Name="DispatchNumber" Text="TELAM 172 - T.I. 52 (MALVINAS)" FontSize="18" FontWeight="Bold" Margin="0,0,0,17"/>
-       <TextBlock x:Name="Subject" Text="UN — THE ARGENTINE POSITION" FontSize="19" FontWeight="Bold" Margin="0,0,0,25"/>
-       <TextBlock x:Name="Paragraph1" Text="UNITED NATIONS, 12 MAY 82 (TELAM).— ARGENTINE DELEGATES INDICATED GREATER FLEXIBILITY IN THE PEACE TALKS. COSTA MÉNDEZ HAD SAID THAT DISCUSSIONS COULD BEGIN WITHOUT PRIOR ACCEPTANCE OF ARGENTINE SOVEREIGNTY." Margin="0,0,0,23"/>
-<TextBlock x:Name="Paragraph2" Text="THE SOURCES EXPECTED BRITAIN TO MAKE CONCESSIONS TOO. THEY DESCRIBED ITS STANCE AS RIGID, WHILE PRESENTING ARGENTINA AS WILLING TO SEEK A PEACEFUL SETTLEMENT." Margin="0,0,0,23"/>
-<TextBlock x:Name="Paragraph3" Text="THEY ALSO CLAIMED THAT RECENT EFFORTS WERE IMPROVING AMERICAN UNDERSTANDING OF ARGENTINA’S CASE AND COUNTERING WHAT THEY REGARDED AS MISINFORMATION." Margin="0,0,0,23"/>
+       <TextBlock x:Name="DispatchNumber" Text="阿根廷国家通讯社第172号——国际新闻专线第52号（马尔维纳斯群岛）" FontSize="18" FontWeight="Bold" Margin="0,0,0,17"/>
+       <TextBlock x:Name="Subject" Text="联合国——阿根廷的立场" FontSize="19" FontWeight="Bold" Margin="0,0,0,25"/>
+       <TextBlock x:Name="Paragraph1" Text="1982年5月12日，联合国（阿根廷国家通讯社）——阿根廷代表在和平谈判中表现出更大的灵活性。科斯塔·门德斯曾表示讨论可在无需预先承认阿根廷主权的前提下启动。" Margin="0,0,0,23"/>
+<TextBlock x:Name="Paragraph2" Text="消息人士预计英国也将让步。他们形容英国立场强硬，并表示阿根廷愿意寻求和平解决。" Margin="0,0,0,23"/>
+<TextBlock x:Name="Paragraph3" Text="他们还声称，近期的投入正在改善美国对阿根廷立场的理解，并且反击了他们认为的虚假信息。" Margin="0,0,0,23"/>
        <TextBlock x:Name="TransmissionTime" Text="1355" FontSize="18" Margin="0,8,0,0"/>
       </StackPanel>
      </Grid>

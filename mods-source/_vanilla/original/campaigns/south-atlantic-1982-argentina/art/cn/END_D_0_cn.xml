@@ -36,8 +36,8 @@
       <RowDefinition Height="64" />
     </Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="DEFEAT" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
-      <TextBlock Text="SOUTH ATLANTIC, JUNE 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
+      <TextBlock Text="失败" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Text="1982年6月，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center" />
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0">
       <TextBlock Text="1 / 3" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -57,13 +57,13 @@
              Rights: PD-self, released into the public domain by the photographer.
         -->
         <Image Source="{Binding Assets[ar_end_argentine_prisoners]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center" />
-        <TextBlock Text="Argentine prisoners in Stanley." FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
-        <TextBlock x:Name="SlideTitle" Text="The Garrison Surrenders" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
+        <TextBlock Text="阿根廷港的阿根廷战俘。" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <TextBlock x:Name="SlideTitle" Text="守军投降" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7" />
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Despite the losses inflicted by your ships and aircraft, the British landing at San Carlos could not be stopped. Troops and supplies continued to come ashore, allowing the British force to advance east towards Puerto Argentino." />
+          <Run Text="虽然你的船只和飞机造成了损失，但仍无法阻止英国在圣卡洛斯登陆。部队和补给持续被送上海岸，使得英军向东进军阿根廷港。" />
           <LineBreak />
           <LineBreak />
-          <Run Text="After fierce fighting on the surrounding heights, the Argentine garrison surrendered on 14 June. British control of the islands has been restored. The campaign to hold the Malvinas has ended in defeat." />
+          <Run Text="在周围高地爆发激战之后，阿根廷守军于6月14日投降。英国恢复了对群岛的控制权。坚守马尔维纳斯群岛的战役以失败告终。" />
         </TextBlock>
       </StackPanel>
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding OpenFileCommand}" CommandParameter="campaigns/south-atlantic-1982-argentina/art/cn/END_D_1_cn.xml" />

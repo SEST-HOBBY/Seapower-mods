@@ -10,54 +10,54 @@ This campaign newspaper is fictional editorial content, not a historical front-p
     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="32"/></Grid.RowDefinitions>
     <StackPanel x:Name="PageContent">
      <Grid Height="24">
-      <TextBlock x:Name="EditionDate" Text="Buenos Aires, martes 15 de junio de 1982" FontFamily="Arial" FontSize="13"/>
-      <TextBlock x:Name="EditionNumber" Text="Año XXXVII · N° 13.156" FontFamily="Arial" FontSize="13" HorizontalAlignment="Center"/>
-      <TextBlock x:Name="EditionPrice" Text="Precio: $ 7.000" FontFamily="Arial" FontSize="13" HorizontalAlignment="Right"/>
+      <TextBlock x:Name="EditionDate" Text="1982年6月15日，星期二，布宜诺斯艾利斯" FontFamily="Arial" FontSize="18"/>
+      <TextBlock x:Name="EditionNumber" Text="第37年 · 第13156号" FontFamily="Arial" FontSize="18" HorizontalAlignment="Center"/>
+      <TextBlock x:Name="EditionPrice" Text="价格：7000比索" FontFamily="Arial" FontSize="18" HorizontalAlignment="Right"/>
      </Grid>
      <Border Height="1" Background="#211F1B"/>
-     <Viewbox Height="105" Stretch="Fill"><TextBlock x:Name="Masthead" Text="Diario de la Plata" FontSize="100" FontWeight="Bold" FontStyle="Italic"/></Viewbox>
-     <TextBlock x:Name="MastheadTagline" Text="UN DIARIO INDEPENDIENTE DE LA MAÑANA" HorizontalAlignment="Center" FontFamily="Arial" FontSize="12" Margin="0,0,0,9"/>
+     <Viewbox Height="105"><TextBlock x:Name="Masthead" Text="拉普拉塔日报" FontSize="100" FontWeight="Bold" FontStyle="Italic"/></Viewbox>
+     <TextBlock x:Name="MastheadTagline" Text="一份独立的晨报" HorizontalAlignment="Center" FontFamily="Arial" FontSize="18" Margin="0,0,0,9"/>
      <Border Height="4" Background="#211F1B"/><Border Height="1" Background="#211F1B" Margin="0,3,0,12"/>
-     <TextBlock x:Name="Kicker" Text="EL COMBATE DE PUERTO ARGENTINO HA FINALIZADO" FontFamily="Arial" FontWeight="Bold" FontSize="18" Margin="0,0,0,8"/>
+     <TextBlock x:Name="Kicker" Text="阿根廷港之战结束" FontFamily="Arial" FontWeight="Bold" FontSize="18" Margin="0,0,0,8"/>
      <!-- Edit each headline line as a whole. The margins follow the 2 May Impact template. -->
      <StackPanel Margin="0,6,0,0">
-      <Viewbox Height="112" Stretch="Fill"><TextBlock x:Name="HeadlineLine1" Text="CEASEFIRE IN" FontFamily="Impact" FontStyle="Normal" FontSize="80" Margin="0,-12,0,-14"/></Viewbox>
-      <Viewbox Height="112" Stretch="Fill"><TextBlock x:Name="HeadlineLine2" Text="PUERTO ARGENTINO" FontFamily="Impact" FontStyle="Normal" FontSize="80" Margin="0,-12,0,-14"/></Viewbox>
+      <Viewbox Height="112"><TextBlock x:Name="HeadlineLine1" Text="阿根廷港" FontFamily="Impact" FontStyle="Normal" FontSize="90" Margin="0,0,0,0"/></Viewbox>
+      <Viewbox Height="112"><TextBlock x:Name="HeadlineLine2" Text="停火" FontFamily="Impact" FontStyle="Normal" FontSize="90" Margin="0,0,0,0"/></Viewbox>
      </StackPanel>
-     <TextBlock x:Name="MainDeck" Text="The garrison lays down its arms after three weeks of fighting from the San Carlos beachhead to the hills around the town." FontSize="24" FontWeight="Bold" TextWrapping="Wrap" LineHeight="27" Margin="0,12,0,14"/>
+     <TextBlock x:Name="MainDeck" Text="经过从圣卡洛斯滩头阵地到城镇周边高地历时三周的战斗，守军放下了武器。" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" LineHeight="27" Margin="0,12,0,14"/>
      <Border Height="2" Background="#211F1B" Margin="0,0,0,14"/>
      <Grid Height="420">
       <Grid.ColumnDefinitions><ColumnDefinition Width="610"/><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Image x:Name="MainPhotograph" Source="{Binding Assets[sa1982_photo_argentine_garrison]}" Stretch="UniformToFill"/>
       <StackPanel x:Name="OfficialReport" Grid.Column="2">
-       <TextBlock x:Name="SideHeadline" Text="COMUNICADO N° 163" FontFamily="Impact" FontSize="30" TextWrapping="Wrap" Margin="0,0,0,13"/>
-       <TextBlock x:Name="SideBody" Text="El Estado Mayor Conjunto comunica que at 16.00 yesterday the commander of the Argentine forces in the Malvinas and the commander of the British forces met in Puerto Argentino. As a result, a ceasefire is in effect in the area." FontSize="20" LineHeight="24" TextWrapping="Wrap"/>
+       <TextBlock x:Name="SideHeadline" Text="第163号公告" FontFamily="Impact" FontSize="30" TextWrapping="Wrap" Margin="0,0,0,13"/>
+       <TextBlock x:Name="SideBody" Text="阿根廷武装部队联合参谋部公告称，昨日16时，阿根廷驻马尔维纳斯群岛部队指挥官与英军指挥官在阿根廷港会面。目前此区域内已实施停火。" FontSize="20" LineHeight="24" TextWrapping="Wrap"/>
       </StackPanel>
      </Grid>
-     <TextBlock x:Name="PhotoCaption" Text="Argentine soldiers reading newspapers in the islands. Photograph: Télam. Archive image." FontFamily="Arial" FontSize="13" TextWrapping="Wrap" Margin="0,7,0,15"/>
+     <TextBlock x:Name="PhotoCaption" Text="阿根廷士兵在群岛上阅读报纸。摄影：阿根廷国家通讯社。档案图片。" FontFamily="Arial" FontSize="18" TextWrapping="Wrap" Margin="0,7,0,15"/>
      <Border Height="2" Background="#211F1B" Margin="0,0,0,15"/>
      <Grid x:Name="Articles">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <StackPanel x:Name="ArticleLeft">
-       <TextBlock x:Name="SurrenderReport" Text="The communiqué did not use the word surrender. Foreign agencies did. According to their reports, the garrison, more than ten thousand men, will be disarmed and repatriated by sea." FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify" Margin="0,0,0,12"/>
-       <TextBlock x:Name="CampaignAssessment" Text="Once the landing at San Carlos had held, the outcome depended on the fleet and the air arm stopping its supply. With the British carriers still at sea and the bridgehead fed by night, the army in the islands was left to fight alone." FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
+       <TextBlock x:Name="SurrenderReport" Text="公告中未使用“投降”一词，但外国通讯社却使用了这个词。据外国通讯社报道，这支一万多人的守军将被解除武装并从海上遣返。" FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify" Margin="0,0,0,12"/>
+       <TextBlock x:Name="CampaignAssessment" Text="在圣卡洛斯滩头阵地稳固之后，战局的走向就取决于舰队和航空兵能否切断敌方补给。由于英国航母仍漂浮在海上，而滩头阵地又能在夜间获得补给，岛上的陆军只能陷入孤立无援的绝境。" FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
       </StackPanel>
       <Border Grid.Column="1" Width="1" Background="#211F1B"/>
       <StackPanel x:Name="ArticleMiddle" Grid.Column="2">
-       <TextBlock x:Name="AngerHeadline" Text="Anger in the Plaza de Mayo" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,10"/>
-       <TextBlock x:Name="AngerBody" Text="The same square that had cheered in April filled again last night, this time in silence, then in fury. Police used tear gas to clear the crowd from in front of the Casa Rosada. Windows were broken along the Avenida de Mayo." FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
+       <TextBlock x:Name="AngerHeadline" Text="五月广场上的愤怒" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,10"/>
+       <TextBlock x:Name="AngerBody" Text="昨夜，那片4月充满欢呼声的广场再次人满为患，这次是一片寂静，随后转为愤怒。警方使用催泪弹驱散了聚集在玫瑰宫前的人群。五月大道沿街的窗户被人群砸碎。" FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
       </StackPanel>
       <Border Grid.Column="3" Width="1" Background="#211F1B"/>
       <StackPanel x:Name="ArticleRight" Grid.Column="4">
-       <TextBlock x:Name="MotherQuote" Text='"They told us we were winning," a woman whose son is on the islands said at the corner of Bolívar. "Every day, they told us."' FontSize="22" LineHeight="26" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12"/>
-       <TextBlock x:Name="FamiliesBody" Text="In the provinces, families began to gather at the regiments' gates for news of their conscripts." FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
+       <TextBlock x:Name="MotherQuote" Text='“他们告诉我们，我们正在向胜利迈进，”一位儿子尚在群岛服役的女子在玻利瓦尔街角说道，“他们每天都这么告诉我们。”' FontSize="22" LineHeight="26" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+       <TextBlock x:Name="FamiliesBody" Text="在各省，家属们开始聚集在团部大门口，打听被征召入伍的亲人。" FontSize="18" LineHeight="22" TextWrapping="Wrap" TextAlignment="Justify"/>
       </StackPanel>
      </Grid>
     </StackPanel>
     <Grid x:Name="Footer" Grid.Row="1" VerticalAlignment="Bottom">
      <Border Height="1" Background="#211F1B" VerticalAlignment="Top"/>
-     <TextBlock x:Name="Weather" Text="El tiempo: Buenos Aires, frío. Mínima 2°, máxima 10°." FontFamily="Arial" FontSize="11" Margin="0,8,0,0"/>
-     <TextBlock x:Name="Contents" Text="Deportes 18 · Espectáculos 22 · Clasificados 26" FontFamily="Arial" FontSize="11" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+     <TextBlock x:Name="Weather" Text="天气：布宜诺斯艾利斯，寒冷。最低温2度，最高温10度。" FontFamily="Arial" FontSize="18" Margin="0,8,0,0"/>
+     <TextBlock x:Name="Contents" Text="体育 18 · 娱乐 22 · 分类广告 26" FontFamily="Arial" FontSize="18" HorizontalAlignment="Right" Margin="0,8,0,0"/>
     </Grid>
    </Grid>
   </Border>

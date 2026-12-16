@@ -1,53 +1,58 @@
-<Page
-  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-  mc:Ignorable="d"
-  d:DesignWidth="1920"
-  d:DesignHeight="1080" Padding="30,30,30,30">
-  <Viewbox>
-    <Canvas Width="1360" Height="1030" >
-      <Image Source="{Binding Assets[shipping_forecast]}" Canvas.Top="0" Canvas.Left="0"/>
-      <Border Canvas.Top="437.5975" Canvas.Left="634.74976" Background="#75EEE8AA" Width="323">
-        <Border.RenderTransform>
-          <TransformGroup>
-            <ScaleTransform/>
-            <SkewTransform/>
-            <RotateTransform Angle="21"/>
-            <TranslateTransform/>
-          </TransformGroup>
-        </Border.RenderTransform>
-        <TextBlock Text="SOSUS-Barriere" TextWrapping="Wrap" Foreground="#FF000000" HorizontalAlignment="Center"/>
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--Fit each complete page within the reading window. Only additional pages create vertical scrolling.--><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center"><ScrollViewer x:Name="MapScroller" Width="1475" MaxHeight="1256" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Padding="28" Background="#101317"><StackPanel HorizontalAlignment="Center"><Viewbox Stretch="Uniform" StretchDirection="DownOnly" MaxWidth="1402" MaxHeight="1200" Margin="0"><Border Width="1402" Padding="20" BorderThickness="1" BorderBrush="#343431" Background="#F0EFEB" HorizontalAlignment="Center" Margin="0">
+        <Canvas Width="1360" Height="1030" x:Name="SituationMap">
+          <Image Source="{Binding Assets[shipping_forecast]}" Canvas.Top="0" Canvas.Left="0" Width="1360" Height="1030" Stretch="Uniform" />
+          <Border Canvas.Top="437.5975" Canvas.Left="634.74976" Background="#A6E6D99C" Width="323" BorderBrush="#8B814A" BorderThickness="1" Padding="3,2">
+            <Border.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform />
+                <SkewTransform />
+                <RotateTransform Angle="21" />
+                <TranslateTransform />
+              </TransformGroup>
+            </Border.RenderTransform>
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" HorizontalAlignment="Left" FontFamily="Arial" FontSize="14" FontWeight="Bold" x:Name="BarrierLabel1" Margin="8,0,0,0" Text="SOSUS-Barriere" />
+          </Border>
+          <Border Canvas.Top="317.19464" Canvas.Left="236.73648" Background="#A6E6D99C" Width="135" BorderBrush="#8B814A" BorderThickness="1" Padding="3,2">
+            <Border.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform />
+                <SkewTransform />
+                <RotateTransform Angle="24" />
+                <TranslateTransform />
+              </TransformGroup>
+            </Border.RenderTransform>
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" HorizontalAlignment="Center" FontFamily="Arial" FontSize="14" FontWeight="Bold" x:Name="BarrierLabel2" Text="SOSUS-Barriere" />
+          </Border>
+          <Border Canvas.Top="76.88474" Canvas.Left="1349.987" Background="#A6E6D99C" Width="312" BorderBrush="#8B814A" BorderThickness="1" Padding="3,2">
+            <Border.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform />
+                <SkewTransform />
+                <RotateTransform Angle="90" />
+                <TranslateTransform />
+              </TransformGroup>
+            </Border.RenderTransform>
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" HorizontalAlignment="Center" FontFamily="Arial" FontSize="14" FontWeight="Bold" x:Name="BarrierLabel3" Text="SOSUS-Barriere" />
+          </Border>
+          <Border Canvas.Left="824.82587" Canvas.Top="486.13742" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="515.17413">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel1" Text="RAF Seepatrouille" />
+          </Border>
+          <Border Canvas.Left="874.28265" Canvas.Top="562.9104" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="465.71735">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel2" Text="RN Schleppsonar-Patrouille" />
+          </Border>
+          <Border Canvas.Left="176.18188" Canvas.Top="420.6882" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="1163.81812">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel3" Text="US Seepatrouille" />
+          </Border>
+          <Border Canvas.Left="680" Canvas.Top="497.47742" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="660.0">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel4" Text="US SAG" />
+          </Border>
+          <Border Canvas.Left="360.19757" Canvas.Top="344.69208" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="979.80243">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel5" Text="US SAG" />
+          </Border>
+          <Border Canvas.Left="786.57245" Canvas.Top="169.6848" Background="#EDF0EFEB" BorderBrush="#69757C" BorderThickness="1" Padding="6,3" MaxWidth="553.42755">
+            <TextBlock TextWrapping="Wrap" Foreground="#252524" FontSize="16" FontFamily="Arial" FontWeight="Bold" x:Name="ForceLabel6" Text="Sowjetische U-Boote aus dem Europäischen Nordmeer" />
+          </Border>
+        </Canvas>
       </Border>
-      <Border Canvas.Top="317.19464" Canvas.Left="236.73648" Background="#75EEE8AA" Width="135">
-        <Border.RenderTransform>
-          <TransformGroup>
-            <ScaleTransform/>
-            <SkewTransform/>
-            <RotateTransform Angle="24"/>
-            <TranslateTransform/>
-          </TransformGroup>
-        </Border.RenderTransform>
-        <TextBlock Text="SOSUS-Barriere" TextWrapping="Wrap" Foreground="#FF000000" HorizontalAlignment="Center"/>
-      </Border>
-      <Border Canvas.Top="76.88474" Canvas.Left="1349.987" Background="#75EEE8AA" Width="312">
-        <Border.RenderTransform>
-          <TransformGroup>
-            <ScaleTransform/>
-            <SkewTransform/>
-            <RotateTransform Angle="90"/>
-            <TranslateTransform/>
-          </TransformGroup>
-        </Border.RenderTransform>
-        <TextBlock Text="SOSUS-Barriere" TextWrapping="Wrap" Foreground="#FF000000" HorizontalAlignment="Center"/>
-      </Border>
-      <TextBlock Text="RAF Seepatrouille" TextWrapping="Wrap" Canvas.Top="486.13742" Canvas.Left="824.82587" Foreground="#FF000000" FontSize="18"/>
-      <TextBlock Text="RN Schleppsonar-Patrouille" TextWrapping="Wrap" Canvas.Top="562.9104" Canvas.Left="874.28265" Foreground="#FF000000" FontSize="18"/>
-      <TextBlock Text="US Seepatrouille" TextWrapping="Wrap" Canvas.Top="420.6882" Canvas.Left="176.18188" Foreground="#FF000000" FontSize="18"/>
-      <TextBlock Text="US SAG" TextWrapping="Wrap" Canvas.Top="497.47742" Canvas.Left="680" Foreground="#FF000000" FontSize="18"/>
-      <TextBlock Text="US SAG" TextWrapping="Wrap" Canvas.Top="344.69208" Canvas.Left="360.19757" Foreground="#FF000000" FontSize="18"/>
-      <TextBlock Text="Sowjetische U-Boote aus dem Europäischen Nordmeer" TextWrapping="Wrap" Canvas.Top="169.6848" Canvas.Left="786.57245" Foreground="#FF000000" FontSize="18"/>
-    </Canvas>
-  </Viewbox>
-</Page>
+    </Viewbox></StackPanel></ScrollViewer></Viewbox></Page>

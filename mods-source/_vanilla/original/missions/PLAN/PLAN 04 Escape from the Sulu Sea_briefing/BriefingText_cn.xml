@@ -29,7 +29,7 @@
     <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="收件："/>
     <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="苏禄海侦察分队指挥官"/>
     <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="主题："/>
-    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="修改苏禄海行动计划"/>
+    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="修订后的苏禄海行动计划"/>
 	    <!--
 	<Image Grid.Row="1" Width="250" Grid.ColumnSpan="4" Grid.RowSpan="6" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Assets[ts_banner]}"/>
 	-->
@@ -49,7 +49,7 @@
 		4.情报显示菲律宾军队可能在你抵达海峡时发动空袭。
 		<LineBreak/>
 		<LineBreak/>
-		5.警告：美国水面行动群近期出现在了巴拉望航道附近。美国人尚未支持他们的菲律宾盟友，但我们绝不能让他们卷入。在攻击之前，你必须明确识别所有接触。祝你好运。 
+		5.警告：美国水面行动群近期出现在了巴拉望水道附近。美国人尚未支持他们的菲律宾盟友，但我们绝不能与其交战。在攻击之前，你必须明确识别所有接触。祝你好运。 
 		<LineBreak/>
 		<LineBreak/>
 		机密

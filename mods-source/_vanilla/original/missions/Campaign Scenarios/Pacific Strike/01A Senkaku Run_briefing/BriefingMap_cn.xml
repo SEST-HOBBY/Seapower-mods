@@ -106,7 +106,7 @@
 		<!-- Soviet maritime aviation -->
 		<StackPanel Orientation="Vertical" Canvas.Left="420" Canvas.Top="45">
 			<TextBlock Foreground="{StaticResource NTDS.HostileColour}" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
-                <Run Text="图-22M"/>
+                <Run Text="海上巡逻侦察机/图-22M"/>
             </TextBlock>
 			<Canvas Width="22.5" Height="22.5" HorizontalAlignment="Center">
                 <Path StrokeThickness="{DynamicResource ContactIconThickness}" Stroke="{StaticResource NTDS.HostileColour}" Data="{StaticResource NTDS.Enemy.Air}"/>

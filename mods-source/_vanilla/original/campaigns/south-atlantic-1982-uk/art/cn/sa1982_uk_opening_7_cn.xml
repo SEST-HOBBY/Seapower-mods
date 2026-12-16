@@ -13,10 +13,10 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="INTRODUCTION" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="SOUTH ATLANTIC, 19 APRIL 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="序言" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月19日，南大西洋" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
-    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="8 / 8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="8/8" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
     <Rectangle Grid.Row="1" Fill="#3E454B" Margin="22,0"/>
     <Grid Grid.Row="2" Margin="0,10,0,0">
@@ -25,14 +25,14 @@
       <Button Grid.Column="2" Width="96" Height="190" Style="{StaticResource SlideArrowButton}" Content="&gt;" Command="{Binding NextCommand}"/>
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <Image Source="{Binding Assets[sa1982_photo_rn_destroyers]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Warships of the British task force move south during the 1982 campaign." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock Text="Your Command" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年战役期间，英国特遣舰队的军舰向南航行。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock Text="你的指挥" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="Today is 19 April 1982. Diplomatic pressure has not ended the occupation, and the campaign has entered its operational phase. You now command Britain's effort to recover the Falkland Islands and South Georgia."/>
+          <Run Text="今天是1982年4月19日。外交压力未能结束占领，战役已进入实战阶段。你现在负责指挥英国收复福克兰群岛和南乔治亚岛的行动。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="Your objective: recapture the islands and demonstrate Britain's resolve on the world stage."/>
+          <Run Text="你的目标是收复这些岛屿，并在世界舞台上展现英国的决心。"/>
 		  <LineBreak/><LineBreak/>
-          <Run Text="This is Operation CORPORATE. Good luck, Commander!"/>
+          <Run Text="共同行动现在开始。祝你好运，指挥官！"/>
         </TextBlock>
       </StackPanel>
     </Grid>

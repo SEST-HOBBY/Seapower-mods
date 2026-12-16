@@ -31,12 +31,12 @@
       <TextBlock x:Name="Circulation" HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,-9,64,0" FontFamily="Segoe Print" FontSize="17" LineHeight="25"
                  LineStackingStrategy="BlockLineHeight" Foreground="#4F5148">
-        Deputy  ✓<LineBreak/>
-        Comd 5 Bde  ✓<LineBreak/>
-        Col AQ<LineBreak/>
-        G1 Ops  ✓<LineBreak/>
-        G1 Plans  ✓<LineBreak/>
-        Capt James ✓
+        副指挥官  ✓<LineBreak/>
+        第5旅旅长  ✓<LineBreak/>
+        行政/军需上校<LineBreak/>
+        第1参谋部/作战  ✓<LineBreak/>
+        第1参谋部/计划  ✓<LineBreak/>
+        詹姆斯上尉 ✓
       </TextBlock>
       <Border Width="46" Height="51" CornerRadius="24" BorderBrush="#AA282A" BorderThickness="3"
               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,1,0">
@@ -47,40 +47,40 @@
       <StackPanel Grid.Row="1" Margin="57,0,44,0" Opacity="0.84">
         <TextBlock x:Name="RoutingFlags" Text="Y      HH" Margin="137,0,0,0" FontSize="14.5"/>
         <TextBlock x:Name="Routing" LineHeight="22" LineStackingStrategy="BlockLineHeight">
-          <Run Text="Z "/><Run Text="241354Z" Background="#C8DD8A"/><Run Text=" MAY 82"/><LineBreak/>
-          <Run Text="FM CTF 317" Background="#C8DD8A"/><LineBreak/>
-          <Run Text="TO CTG 317.8" Background="#C8DD8A"/><LineBreak/>
-          CTG 317.1<LineBreak/>
-          CTG 317.0<LineBreak/>
-          CTU 317.1.1<LineBreak/>
-          BT<LineBreak/>
-          S E C R E T EXCLUSIVE UK EYES BRAVO<LineBreak/>
+          <Run Text="紧急 "/><Run Text="1982年5月25日" Background="#C8DD8A"/><Run Text="1354Z时"/><LineBreak/>
+          <Run Text="发件：第317特遣舰队指挥官" Background="#C8DD8A"/><LineBreak/>
+          <Run Text="收件：第317.8特遣大队指挥官" Background="#C8DD8A"/><LineBreak/>
+          第317.1特遣大队指挥官<LineBreak/>
+          第317.0特遣大队指挥官<LineBreak/>
+          第317.1.1特遣分队指挥官<LineBreak/>
+          正文分隔<LineBreak/>
+          机密 限定 仅限B类英国人员查看<LineBreak/>
           SIC AAA/I9F
         </TextBlock>
         <!-- Use the saved commander surname while retaining this signal's authored RADM rank.
              Wrap long surnames so the complete addressee list stays on the sheet. -->
         <TextBlock x:Name="Exclusive" TextWrapping="Wrap"
-                   Background="#C8DD8A" HorizontalAlignment="Left"><Run Text="EXCLUSIVE FOR RADM "/><Run Text="{Binding DataSource.PersistentData[TaskForceCommanderLastName], Converter={StaticResource UppercaseConverter}, FallbackValue=WOODWARD}"/><Run Text=" MGEN MOORE BRIG THOMPSON CDRE CLAPP"/></TextBlock>
+                   Background="#C8DD8A" HorizontalAlignment="Left"><Run Text="仅限海军少将"/><Run Text="{Binding DataSource.PersistentData[TaskForceCommanderLastName], Converter={StaticResource UppercaseConverter}, FallbackValue=WOODWARD}"/><Run Text="、陆军少将摩尔、陆军准将汤普森、海军准将克拉普查看"/></TextBlock>
         <TextBlock x:Name="Paragraph1" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BlockLineHeight"
-                   Text="1.  WITH THE BENEFIT OF A RELATIVELY CALM OVERVIEW OF THE LAST&#10;FEW DAYS OF BATTLE I CONCLUDE THAT NO ONE SHOULD BE IN ANY DOUBT&#10;WHATSOEVER THAT DESPITE SOME SEVERE PAIN WE ARE WINNING AND FURTHER&#10;MORE CLEARLY HOLD THE INITIATIVE.  INCREASING SIGNS OF DESPERATION&#10;FROM YOUR LOCAL ENEMY ALL SERVE TO CONFIRM."/>
+                   Text="1.在对过去数日的几场战斗进行相对冷静的复盘后，我&#10;得出结论：毫无疑问，我们虽然承受着巨大的痛苦，但&#10;仍在向胜利迈进，并且显然掌握着主动权。当地的敌军&#10;表现得日益绝望，这也印证了我的判断。"/>
         <TextBlock x:Name="Paragraph2" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BlockLineHeight"
-                   Text="2.  MY CONCERN IS TO TAKE FULL AND EARLY ADVANTAGE OF THIS SITUATION&#10;BEFORE THE INTERNATIONAL CALL FOR CEASE FIRE BECOMES UNBEARABLE.&#10;IT IS THEREFORE VITAL THAT WITH PROPER CONCERN FOR BRITISH LIVES&#10;YOU PRESS ON SINGLE MINDEDLY FOR STANLEY BEFORE THE OPPORTUNITY"/>
+                   Text="2.我的关注点：在国际社会要求停火的呼声变得难以承&#10;受之前，我们必须充分且尽早地利用当前态势。因此你&#10;们目前工作的关键点是在妥善顾及英国士兵生命的同时，"/>
         <StackPanel Orientation="Horizontal">
-          <TextBlock Text="FOR MILITARY "/>
+          <TextBlock Text="全力以赴向斯坦利继续推进，以免错过军事"/>
           <Grid Height="22" VerticalAlignment="Top">
-            <TextBlock x:Name="OriginalAction" Text="ACTION"/>
+            <TextBlock x:Name="OriginalAction" Text="行动"/>
             <Border Height="2" Background="#254D88" VerticalAlignment="Top" Margin="0,9,0,0" RenderTransformOrigin="0.5,0.5">
               <Border.RenderTransform><RotateTransform Angle="-4"/></Border.RenderTransform>
             </Border>
             <Border Height="1.3" Background="#254D88" VerticalAlignment="Top" Margin="0,11,0,0"/>
-            <TextBlock x:Name="VictoryCorrection" Text="VICTORY" FontFamily="Segoe Print" FontSize="23"
+            <TextBlock x:Name="VictoryCorrection" Text="胜利" FontFamily="Segoe Print" FontSize="23"
                        Foreground="#254D88" Margin="-6,14,-23,-30" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
               <TextBlock.RenderTransform><RotateTransform Angle="-3"/></TextBlock.RenderTransform>
             </TextBlock>
           </Grid>
-          <TextBlock Text=" IS WITHDRAWN."/>
+          <TextBlock Text="的机会。"/>
         </StackPanel>
-        <TextBlock Text="BT"/>
+        <TextBlock Text="正文分隔"/>
       </StackPanel>
 
       <TextBlock Grid.Row="2" Text="NNNNX" Opacity="0.75" VerticalAlignment="Bottom" Margin="57,0,0,20"/>
@@ -112,13 +112,13 @@
               <RowDefinition Height="36"/>
               <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <TextBlock x:Name="StampHQRM" Text="HQRM" FontWeight="Bold" FontSize="30" HorizontalAlignment="Center"/>
-            <TextBlock x:Name="StampTitle" Grid.Row="1" Text="TOP SECRET REGISTRY" FontWeight="Bold" FontSize="21" HorizontalAlignment="Center"/>
-            <TextBlock Grid.Row="2" Text="MOD FORM 102 No. ....................." FontSize="18"/>
-            <TextBlock Grid.Row="3" Text="SERIAL NUMBER.........................." FontSize="18"/>
+            <TextBlock x:Name="StampHQRM" Text="皇家海军陆战队总部" FontWeight="Bold" FontSize="30" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="StampTitle" Grid.Row="1" Text="绝密文件登记处" FontWeight="Bold" FontSize="21" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="2" Text="国防部102号表格编号....................." FontSize="18"/>
+            <TextBlock Grid.Row="3" Text="序列号.........................." FontSize="18"/>
             <TextBlock x:Name="StampSerial" Grid.Row="3" Text="4" FontFamily="Segoe Print" Foreground="#35342F" FontSize="22" Margin="186,-8,0,0"/>
-            <TextBlock Grid.Row="4" Text="DATE..........................................." FontSize="18"/>
-            <TextBlock x:Name="StampDate" Grid.Row="4" Text="25 may 82" FontFamily="Segoe Print" Foreground="#35342F" FontSize="20" Margin="66,-8,0,0"/>
+            <TextBlock Grid.Row="4" Text="日期..........................................." FontSize="18"/>
+            <TextBlock x:Name="StampDate" Grid.Row="4" Text="1982年5月25日" FontFamily="Segoe Print" Foreground="#35342F" FontSize="20" Margin="66,-8,0,0"/>
           </Grid>
         </Border>
       </Grid>

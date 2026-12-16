@@ -11,8 +11,8 @@
     </Grid.Resources>
     <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="1"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
     <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-      <TextBlock Text="OPERACIÓN ROSARIO" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
-      <TextBlock Text="2 April 1982" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
+      <TextBlock Text="罗萨里奥行动" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="1982年4月2日" FontSize="13" Foreground="#99A1A8" HorizontalAlignment="Center"/>
     </StackPanel>
     <Border Grid.Row="0" Width="76" Height="38" BorderBrush="#3E454B" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,72,0"><TextBlock Text="3 / 6" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <!-- Dismissal is provided by the host window close and Skip controls. -->
@@ -24,12 +24,12 @@
       <StackPanel Grid.Column="1" Orientation="Vertical">
         <!-- Use the existing 2 April surrender photograph for the landing narrative. -->
         <Image Source="{Binding Assets[sa1982_photo_stanley_surrender]}" Height="365" Stretch="Uniform" HorizontalAlignment="Center"/>
-        <TextBlock Text="Surrender at Stanley, 2 April 1982." FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-        <TextBlock x:Name="SlideTitle" Text="The Landing" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
+        <TextBlock Text="1982年4月2日，斯坦利的英国守军投降。" FontStyle="Italic" FontSize="11" Foreground="#99A1A8" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SlideTitle" Text="登陆" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,7"/>
         <TextBlock x:Name="SlideBody" TextWrapping="Wrap" FontSize="16" LineHeight="25" Foreground="#D0D4D8">
-          <Run Text="On the night of 1–2 April, Argentine naval commandos came ashore near Stanley ahead of the main landing force. At dawn, troops and amphibious vehicles landed from ARA Cabo San Antonio and advanced towards the town. The airfield was secured, opening the way for reinforcements from the mainland."/>
+          <Run Text="4月1日至2日夜间，阿根廷海军突击队先于主力登陆部队在斯坦利附近上岸。黎明时分，部队和两栖载具从圣安东尼奥角号登陆舰上岸并向城镇推进。机场随后被控制，为来自本土的增援部队开辟了通道。"/>
           <LineBreak/><LineBreak/>
-          <Run Text="After fighting around Government House, Governor Rex Hunt surrendered the small British garrison that morning. The Argentine flag was raised and control of the islands passed to Buenos Aires. Operation Rosario had achieved its immediate objective. Argentina now held the Malvinas, but whether Britain would accept the new situation remained uncertain."/>
+          <Run Text="战斗在总督府附近爆发后，总督雷克斯·亨特于当天上午命令英国的小规模守军投降。阿根廷国旗随后升起，群岛的控制权落入布宜诺斯艾利斯手中。罗萨里奥行动达成了短期目标，阿根廷此时控制了马尔维纳斯群岛，但英国是否会接受新局面，尚不得而知。"/>
         </TextBlock>
       </StackPanel>
     </Grid>

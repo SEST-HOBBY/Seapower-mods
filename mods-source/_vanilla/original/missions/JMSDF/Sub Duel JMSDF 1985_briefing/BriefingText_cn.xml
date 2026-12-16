@@ -27,7 +27,7 @@
     <TextBlock Grid.Row="3" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="发件："/>
     <TextBlock Grid.Row="3" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="潜水舰队司令官"/>
     <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="收件："/>
-    <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="望潮号潜艇"/>
+    <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="望潮号（SS-574）艇长"/>
     <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="主题："/>
     <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="接触报告"/>
 	    <!--
@@ -46,7 +46,7 @@
 		3.（机密）进入宗谷海峡以西的阵地，之后找到并击沉这两艘潜艇。
 		<LineBreak/>
 		<LineBreak/>
-		4.（机密）此次行动对于我方盟友在此地区内的投入非常关键。你必须为地区安全全力以赴。
+		4.（机密）此次行动对于我方盟友在此地区内的投入非常关键。你必须为国家安全全力以赴。
 		<LineBreak/>
 		<LineBreak/>
 		机密

@@ -37,7 +37,7 @@
     <TextBlock Grid.Row="9" Grid.ColumnSpan="4" FontSize="{StaticResource Font.Size.Header}" TextWrapping="Wrap">
 		紧急——绝密
 		<LineBreak/>
-		<LineBreak/>		1.（机密）美国海军设施工程系统司令部驻挪威单位报告疑似苏联的667A型弹道导弹核潜艇于昨日0030Z时经过。
+		<LineBreak/>		1.（机密）海军设施站（挪威）报告疑似苏联的667A型弹道导弹核潜艇于昨日0030Z时经过。
 		<LineBreak/>
 		<LineBreak/>		2.（绝密）国家技术情报来源表明苏联北方舰队正准备启航，无线电通信量达到正常水平的三倍。苏军可能即将大规模进入北大西洋。国家指挥当局目前正在调查他们的意图。
 		<LineBreak/>

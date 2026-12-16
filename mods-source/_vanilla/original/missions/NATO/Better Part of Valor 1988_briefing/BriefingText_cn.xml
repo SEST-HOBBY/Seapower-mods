@@ -30,7 +30,7 @@
     <TextBlock Grid.Row="4" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="收件："/>
     <TextBlock Grid.Row="4" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="飞马座号导弹艇"/>
     <TextBlock Grid.Row="7" Grid.Column="0" FontSize="{StaticResource Font.Size.Header}" Text="主题："/>
-    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="片段命令01——紧急重分配"/>
+    <TextBlock Grid.Row="7" Grid.Column="2" FontSize="{StaticResource Font.Size.Header}" Text="补充命令01——紧急重分配"/>
 	    <!--
 	<Image Grid.Row="1" Width="250" Grid.ColumnSpan="4" Grid.RowSpan="6" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Assets[ts_banner]}"/>
 	-->
@@ -44,7 +44,7 @@
 		2.（机密）飞马座号不晚于020630Z时出发，经尤卡坦海峡高速前往加勒比海西部。通过海峡后，飞马座号向第27特遣舰队报告，接受进一步任务指示。
 		<LineBreak/>
 		<LineBreak/>
-		3.（机密）警告：截获无线电显示古巴部队可能正在海峡活动，并可能尝试封锁航道。除非战术态势不允许，否则请在辐射控制下航行。此区域内的古巴部队包括2艘206M型水翼鱼雷艇、2艘183R型导弹艇和1艘1159型或1124型护卫舰。如果我方暴露位置，古巴空军战斗轰炸机可能紧急升空。
+		3.（机密）警告：截获无线电显示古巴部队可能正在海峡活动，并可能尝试封锁航道。除非战术态势不允许，否则请在辐射管制下航行。此区域内的古巴部队包括2艘206M型水翼鱼雷艇、2艘183R型导弹艇和1艘1159型或1124型护卫舰。如果我方暴露位置，古巴空军战斗轰炸机可能紧急升空。
 		<LineBreak/>
 		<LineBreak/>
 		4.（机密）一架来自HSL-36中队的SH-2F将为你侦察和瞄准目标。注意：由于基韦斯特海军航空站的鱼叉导弹库存不足，飞马座号出发时只能携带自身弹药。
