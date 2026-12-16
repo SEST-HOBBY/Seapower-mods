@@ -74,6 +74,25 @@ namespace Sest.RuntimeFixes;
 // no collider (ships are held by the speed cap; a collider would also stop
 // torpedoes, shells and sensor rays). Submarines pass under it.
 //
+// Light pass (SeaIceLightPass=1, the default; 0 is the 15 Dec behaviour): the
+// review's stutter near ice (UI Follow-up's list: this driver's Update about
+// 1.2 ms a frame, and 77-82 ms spikes, which were the garbage collector) came
+// from megabytes of garbage per chunk (growing lists, their copies, per-cell
+// arrays, then three fresh Unity arrays on the main thread) and from about 100
+// Ceto QueryWaves calls a frame, each through a reflection call for the
+// ocean, plus every chunk placed with five samples in one frame every 2 s.
+// Now each worker thread keeps its mesher's scratch (IceMeshScratch), turns
+// the chunk into pooled Vector3/Vector2/index buffers (BufferCapacity) and
+// computes the ocean clip mask itself; the main thread only hands the buffers
+// to the Mesh (SetVertices/SetNormals/SetUVs/SetTriangles over a range) and
+// returns them to the pool. The ocean is looked up once a frame. Under the
+// light pass the 4 km and 16 km chunks and the superseded ones ride the waves
+// on one centre sample every 16th or 64th frame (IceSheetRule.HeaveSamples,
+// HeavePeriod), and the 2 s re-placing of every chunk is spread over the
+// frames (each chunk about every 90 frames; all at once when the origin
+// moves). The pooling and the once-a-frame ocean apply in both passes; the
+// switch changes only the sampling and the re-placing.
+//
 // If the sheet cannot be built (no usable shader, a mesh failure), the driver
 // falls back to small flat floes (Unity cubes, scaled flat, default material)
 // within 3 km of the camera, riding Ceto's waves (re-placed at once when the
@@ -109,6 +128,16 @@ internal static class SeaIceSheet
     // Floes are what is drawn (SeaIceSheetMode=floes or the fallback): the hull contact test reads them.
     internal static bool FloesDrawn => floeMode && !failed;
     private static int floeCap = 300;
+    internal static bool LightPass = true; // SeaIceLightPass (default 1)
+    private const int PlacePeriod = 90;    // light pass: frames between two re-placings of one chunk
+    private static int slots;              // each chunk's stable number (Chunk.Slot): spreads heave and re-placing over frames
+    [ThreadStatic] private static IceMeshScratch scratch; // one per thread-pool thread
+    private static readonly ConcurrentQueue<Geometry> geometryPool = new ConcurrentQueue<Geometry>();
+    private static int pooledGeometries, waveCalls, reportFrames;
+    private static int GeometryCap => Math.Min(16, MaxBuilding + 4);
+    private static readonly List<long> dirtyTaken = new List<long>();
+    private static readonly List<IceMesher.ChunkKey> rebuildScan = new List<IceMesher.ChunkKey>();
+    private static readonly Dictionary<int, Color32[]> clipPixels = new Dictionary<int, Color32[]>();
 
     private sealed class Chunk
     {
@@ -116,7 +145,7 @@ internal static class SeaIceSheet
         internal GameObject Go;
         internal Mesh Mesh;
         internal bool Building, Empty, Stale, HasY, Rebuild;
-        internal int Triangles, Generation;
+        internal int Triangles, Generation, Slot;
         internal double East, North;
         internal float StaleSince, Y;
         internal bool[] Clip;          // Ceto clip mask (Cells x Cells), near chunks
@@ -128,8 +157,53 @@ internal static class SeaIceSheet
     {
         internal IceMesher.ChunkKey Key;
         internal IceChunkMesh Mesh;
+        internal Geometry Geo;     // Unity-ready, pooled; null when the chunk is empty or failed
+        internal bool[] Clip;      // ocean clip mask (near chunks under SeaIceOceanClip)
         internal int Generation;
         internal double Ms;
+    }
+
+    // A chunk's geometry as the Mesh takes it, filled on the worker thread from the mesher's scratch
+    // (Vector3 and Vector2 are plain structs: no engine call). Buffers only grow (BufferCapacity), so a
+    // pooled one is reused without reallocating; the Mesh copies the used range at once.
+    private sealed class Geometry
+    {
+        internal Vector3[] V = new Vector3[0], N = new Vector3[0];
+        internal Vector2[] Uv = new Vector2[0];
+        internal int[] T = new int[0];
+        internal int Vertices, Indices;
+        internal bool HasNormals;
+
+        internal void Fill(IceMeshScratch s, float tiling)
+        {
+            int nv = s.Verts.Count / 3, ni = s.Tris.Count;
+            if (V.Length < nv) { int cap = IceSheetRule.BufferCapacity(nv); V = new Vector3[cap]; N = new Vector3[cap]; Uv = new Vector2[cap]; }
+            if (T.Length < ni) T = new int[IceSheetRule.BufferCapacity(ni)];
+            var vs = s.Verts;
+            for (int i = 0; i < nv; i++)
+            {
+                float x = vs[i * 3], z = vs[i * 3 + 2];
+                V[i] = new Vector3(x, vs[i * 3 + 1], z);
+                Uv[i] = new Vector2(x * tiling, z * tiling);
+            }
+            HasNormals = s.Norms.Count == s.Verts.Count;
+            if (HasNormals) { var ns = s.Norms; for (int i = 0; i < nv; i++) N[i] = new Vector3(ns[i * 3], ns[i * 3 + 1], ns[i * 3 + 2]); }
+            s.Tris.CopyTo(0, T, 0, ni);
+            Vertices = nv; Indices = ni;
+        }
+    }
+
+    private static Geometry RentGeometry()
+    {
+        if (geometryPool.TryDequeue(out var g)) { Interlocked.Decrement(ref pooledGeometries); return g; }
+        return new Geometry();
+    }
+
+    private static void ReturnGeometry(Geometry g)
+    {
+        if (g == null) return;
+        if (Interlocked.Increment(ref pooledGeometries) > GeometryCap) { Interlocked.Decrement(ref pooledGeometries); return; } // the pool is full: this one goes to the collector
+        geometryPool.Enqueue(g);
     }
     private static readonly Dictionary<IceMesher.ChunkKey, Chunk> chunks = new Dictionary<IceMesher.ChunkKey, Chunk>();
     private static readonly Stack<GameObject> pool = new Stack<GameObject>();
@@ -169,6 +243,7 @@ internal static class SeaIceSheet
         shaderOverride = Policy.TextOption(lines, "SeaIceShader", "").Trim();
         OceanClip = Policy.TextOption(lines, "SeaIceOceanClip", "1") == "1";
         if (int.TryParse(Policy.TextOption(lines, "SeaIceFloeCells", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int fc) && fc >= MinFloeCells && fc <= CarveCells) FloeCells = fc;
+        LightPass = Policy.TextOption(lines, "SeaIceLightPass", "1").Trim() != "0";
         root = new GameObject("SEST sea ice");
         UnityEngine.Object.DontDestroyOnLoad(root);
         root.AddComponent<SeaIceSheetDriver>();
@@ -176,7 +251,7 @@ internal static class SeaIceSheet
         BindCeto();
         if (OceanClip) CetoClip.Bind(); else CetoClip.State = "off (SeaIceOceanClip=0)";
         SeaIceEffects.Install(lines, root);
-        Api.Log("sea ice sheet driver installed (" + (floeMode ? "floes by SeaIceSheetMode=floes" : "continuous sheet, floe fallback") + "); Ceto: " + cetoState + "; ocean clip: " + CetoClip.State + "; albedo " + Albedo.ToString("0.00", CultureInfo.InvariantCulture) + ", smoothness " + Smoothness.ToString("0.00", CultureInfo.InvariantCulture));
+        Api.Log("sea ice sheet driver installed (" + (floeMode ? "floes by SeaIceSheetMode=floes" : "continuous sheet, floe fallback") + "); Ceto: " + cetoState + "; ocean clip: " + CetoClip.State + "; albedo " + Albedo.ToString("0.00", CultureInfo.InvariantCulture) + ", smoothness " + Smoothness.ToString("0.00", CultureInfo.InvariantCulture) + "; " + (LightPass ? "light pass (SeaIceLightPass=0 for the full pass)" : "full pass (SeaIceLightPass=0)") + ", pooled chunk buffers");
     }
 
     private static void BindCeto()
@@ -200,23 +275,41 @@ internal static class SeaIceSheet
         catch { return null; }
     }
 
-    internal static float WaveAt(float x, float z)
+    // The battle's ocean, looked up once a frame (it was once per sample: a reflection call each), and
+    // the QueryWaves delegate over it, rebound when the instance changes.
+    private static int waveFrame = -1;
+    private static void BindWaves()
     {
-        if (oceanInstance == null) return 0f;
+        waveFrame = Time.frameCount;
+        if (oceanInstance == null) { waves = null; return; }
         try
         {
             var o = oceanInstance.GetValue(null, null);
-            if (o == null || (o is UnityEngine.Object uo && uo == null)) { waves = null; oceanBound = null; return 0f; }
-            if (!ReferenceEquals(o, oceanBound))
+            if (o == null || (o is UnityEngine.Object uo && uo == null)) { waves = null; oceanBound = null; return; }
+            if (!ReferenceEquals(o, oceanBound) || waves == null)
             {
                 waves = (Func<float, float, bool, float>)Delegate.CreateDelegate(typeof(Func<float, float, bool, float>), o, queryWaves);
                 oceanBound = o;
                 if (SeaIceBattle.Diagnostics) Api.Log("sea ice: Ceto QueryWaves delegate bound to the battle's ocean");
             }
-            float y = waves(x, z, true);
+        }
+        catch (Exception e) { oceanInstance = null; waves = null; Api.LogFailure("sea ice: Ceto QueryWaves unavailable, sea level 0 is used", e); }
+    }
+
+    // Main thread only (Time.frameCount).
+    internal static float WaveAt(float x, float z)
+    {
+        if (oceanInstance == null) return 0f;
+        if (waveFrame != Time.frameCount) BindWaves();
+        var w = waves;
+        if (w == null) return 0f;
+        try
+        {
+            waveCalls++;
+            float y = w(x, z, true);
             return float.IsNaN(y) || float.IsInfinity(y) ? 0f : y;
         }
-        catch (Exception e) { oceanInstance = null; Api.LogFailure("sea ice: Ceto QueryWaves unavailable, sea level 0 is used", e); return 0f; }
+        catch (Exception e) { oceanInstance = null; waves = null; Api.LogFailure("sea ice: Ceto QueryWaves unavailable, sea level 0 is used", e); return 0f; }
     }
 
     internal static void Tick()
@@ -235,6 +328,8 @@ internal static class SeaIceSheet
                 return;
             }
             SeaIceBattle.Report(env);
+            BindWaves();
+            reportFrames++;
             if (!ReferenceEquals(env, lastEnv)) { Clear(); lastEnv = env; started = false; SeaIceBattle.ClearSurfaceUnits(); }
             if (!started) { Start(); started = true; }
             var tile = Globals._currentCenterTile;
@@ -250,18 +345,22 @@ internal static class SeaIceSheet
             bool tileMoved = tile != lastTile;
             bool jumped = double.IsNaN(layoutE) || Math.Abs(camE - layoutE) > JumpKm || Math.Abs(camN - layoutN) > JumpKm;
             if (forceLayout || jumped || now >= nextLayout) { nextLayout = now + 0.5f; forceLayout = false; Layout(frame, camE, camN, date); }
-            Fill();
-            Rebuilds();
+            Fill(env);
+            Rebuilds(env);
             SeaIceBattle.SurfaceUnits(frame, units);
             Upload(frame, tile, env);
             RetireCovered(now);
-            if (tileMoved || now >= nextPlace)
+            if (tileMoved || (!LightPass && now >= nextPlace))
             {
                 nextPlace = now + 2f; lastTile = tile;
                 foreach (var c in chunks.Values) if (c.Go != null) Place(c, frame, tile, env);
                 foreach (var c in stale) if (c.Go != null) Place(c, frame, tile, env);
             }
-            else Heave(frame, env);
+            else
+            {
+                if (LightPass) RollingPlace(frame, tile, env);
+                Heave(frame, env);
+            }
             Report(now, camGeo);
         }
         catch (Exception e)
@@ -368,17 +467,15 @@ internal static class SeaIceSheet
     }
 
     // Start builds while a thread-pool slot is free, nearest first.
-    private static void Fill()
+    private static void Fill(Environment env)
     {
         if (pendingAt >= pending.Count || building >= MaxBuilding) return;
-        var env = SeaIceBattle.Env();
-        if (env == null) return;
         while (pendingAt < pending.Count && building < MaxBuilding)
         {
             var k = pending[pendingAt++];
             if (chunks.ContainsKey(k)) continue;
             double size = Sizes[k.Level];
-            var c = new Chunk { Key = k, Building = true, East = (k.I + 0.5) * size, North = (k.J + 0.5) * size, Generation = generation };
+            var c = new Chunk { Key = k, Building = true, East = (k.I + 0.5) * size, North = (k.J + 0.5) * size, Generation = generation, Slot = slots++ & 0x3FFFFFFF };
             chunks[k] = c;
             StartBuild(c, env);
         }
@@ -387,18 +484,19 @@ internal static class SeaIceSheet
     // Channels: rebuild the drawn 1 km chunks the carve marked dirty (bounded: MaxRebuilding at a
     // time, the old mesh drawn until the new one is uploaded); a chunk still building is rebuilt
     // again once it is done; one not drawn is built with the channel when the layout wants it.
-    private static void Rebuilds()
+    private static void Rebuilds(Environment env)
     {
         if (!SeaIceBattle.CarveOn) return;
-        var env = SeaIceBattle.Env();
-        if (env == null) return;
-        foreach (var key in SeaIceBattle.Carve.TakeDirty(64))
+        SeaIceBattle.Carve.TakeDirty(64, dirtyTaken);
+        foreach (var key in dirtyTaken)
         {
             IceCarve.ChunkOf(key, out int i, out int j);
             rebuildLater.Add(new IceMesher.ChunkKey { Level = 0, I = i, J = j });
         }
         if (rebuildLater.Count == 0) return;
-        foreach (var k in rebuildLater.ToList())
+        rebuildScan.Clear();
+        rebuildScan.AddRange(rebuildLater);
+        foreach (var k in rebuildScan)
         {
             if (rebuilding >= MaxRebuilding || building >= MaxBuilding) break;
             if (!chunks.TryGetValue(k, out var c) || c.Empty) { rebuildLater.Remove(k); continue; }
@@ -423,17 +521,28 @@ internal static class SeaIceSheet
         if (carve != null && !cut && !(SeaIceFloes.PushReachM > 0 && carve.TouchesNear(k.I, k.J))) carve = null;
         var spec = new IceChunkSpec { CentreEastKm = c.East, CentreNorthKm = c.North, SizeKm = size, Cells = cut ? CarveCells : Cells, Underside = true, FlatNormals = k.Level > 0, FreeboardM = FreeboardM, DraftM = Draft(k.Level), RidgeM = k.Level == 0 ? RidgeM : RidgeM * 0.5, EdgePercent = SeaIceBattle.EdgePercent, Seed = seed, Carve = carve, Detail = k.Level == 0, FloeCells = FloeCells };
         int gen = generation;
+        float tiling = 1f / (k.Level == 0 ? 60f : k.Level == 1 ? 240f : 960f);
+        bool clipWanted = OceanClip && k.Level <= 1;
         Interlocked.Increment(ref building);
         ThreadPool.QueueUserWorkItem(_ =>
         {
             var sw = Stopwatch.StartNew();
             IceChunkMesh mesh = null;
+            Geometry geo = null;
+            bool[] clip = null;
             try
             {
-                mesh = IceMesher.Build(spec, (e, n) => { frame.ToGeo(e, n, out double lat, out double lon); return SeaIceBattle.Cache.Percent(lat, lon, date); });
+                var sc = scratch ?? (scratch = new IceMeshScratch());
+                mesh = IceMesher.Build(spec, (e, n) => { frame.ToGeo(e, n, out double lat, out double lon); return SeaIceBattle.Cache.Percent(lat, lon, date); }, sc);
+                if (mesh.IndexCount > 0)
+                {
+                    geo = RentGeometry();
+                    geo.Fill(sc, tiling);
+                    if (clipWanted) clip = IceMesher.ClipMask(mesh.Solid, mesh.Grid, mesh.Grid >= CarveCells ? 2 : 1);
+                }
             }
-            catch (Exception ex) { mesh = null; Api.LogFailure("sea ice sheet: a chunk was not built", ex); }
-            done.Enqueue(new Built { Key = k, Mesh = mesh, Generation = gen, Ms = sw.Elapsed.TotalMilliseconds });
+            catch (Exception ex) { mesh = null; ReturnGeometry(geo); geo = null; clip = null; Api.LogFailure("sea ice sheet: a chunk was not built", ex); }
+            done.Enqueue(new Built { Key = k, Mesh = mesh, Geo = geo, Clip = clip, Generation = gen, Ms = sw.Elapsed.TotalMilliseconds });
             Interlocked.Decrement(ref building);
         });
     }
@@ -444,43 +553,32 @@ internal static class SeaIceSheet
         var frameClock = Stopwatch.StartNew();
         for (int u = 0; IceSheetRule.MayUpload(u, frameClock.Elapsed.TotalMilliseconds, budget) && done.TryDequeue(out var b);)
         {
-            if (b.Generation != generation || !chunks.TryGetValue(b.Key, out var c) || !c.Building) continue;
+            if (b.Generation != generation || !chunks.TryGetValue(b.Key, out var c) || !c.Building) { ReturnGeometry(b.Geo); continue; }
             c.Building = false;
             if (c.Rebuild) { c.Rebuild = false; rebuilding = Math.Max(0, rebuilding - 1); rebuilds++; }
             buildMs += b.Ms; builds++;
             if (b.Mesh != null && b.Mesh.Floes) floeChunks++;
             if (b.Mesh != null) pushedFloes += b.Mesh.PushedFloes;
-            if (b.Mesh == null || b.Mesh.Triangles.Length == 0) { c.Empty = true; ToPool(c); continue; }
+            if (b.Mesh == null || b.Geo == null || b.Mesh.IndexCount == 0) { c.Empty = true; ToPool(c); ReturnGeometry(b.Geo); continue; }
             u++;
             var sw = Stopwatch.StartNew();
             var go = c.Go != null ? c.Go : pool.Count > 0 ? pool.Pop() : NewChunkObject();
             var mesh = go.GetComponent<MeshFilter>().sharedMesh;
+            var g = b.Geo;
             mesh.Clear();
-            int nv = b.Mesh.Vertices.Length / 3;
-            mesh.indexFormat = nv > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
-            var v = new Vector3[nv];
-            var uv = new Vector2[nv];
-            float tiling = 1f / (b.Key.Level == 0 ? 60f : b.Key.Level == 1 ? 240f : 960f);
-            for (int i = 0; i < nv; i++)
-            {
-                v[i] = new Vector3(b.Mesh.Vertices[i * 3], b.Mesh.Vertices[i * 3 + 1], b.Mesh.Vertices[i * 3 + 2]);
-                uv[i] = new Vector2(v[i].x * tiling, v[i].z * tiling);
-            }
-            mesh.vertices = v;
-            mesh.uv = uv;
-            if (b.Mesh.Normals.Length == b.Mesh.Vertices.Length)
-            {
-                var nr = new Vector3[nv];
-                for (int i = 0; i < nv; i++) nr[i] = new Vector3(b.Mesh.Normals[i * 3], b.Mesh.Normals[i * 3 + 1], b.Mesh.Normals[i * 3 + 2]);
-                mesh.normals = nr;
-                mesh.triangles = b.Mesh.Triangles;
-            }
-            else { mesh.triangles = b.Mesh.Triangles; mesh.RecalculateNormals(); }
-            mesh.RecalculateBounds();
+            mesh.indexFormat = g.Vertices > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            // the used range of the pooled buffers: the Mesh copies it now, so the buffers go back at once
+            mesh.SetVertices(g.V, 0, g.Vertices);
+            mesh.SetUVs(0, g.Uv, 0, g.Vertices);
+            if (g.HasNormals) mesh.SetNormals(g.N, 0, g.Vertices);
+            mesh.SetTriangles(g.T, 0, g.Indices, 0, true);
+            if (!g.HasNormals) mesh.RecalculateNormals();
+            ReturnGeometry(g);
+            b.Geo = null;
             go.SetActive(true);
             c.Go = go; c.Mesh = mesh; c.Triangles = b.Mesh.TriangleCount;
             KillOverlay(c);
-            c.Clip = OceanClip && CetoClip.Ready && b.Key.Level <= 1 ? IceMesher.ClipMask(b.Mesh.Solid, b.Mesh.Grid, b.Mesh.Grid >= CarveCells ? 2 : 1) : null;
+            c.Clip = OceanClip && CetoClip.Ready && b.Key.Level <= 1 ? b.Clip : null;
             c.ClipCells = b.Mesh.Grid;
             Place(c, frame, tile, env);
             double ms = sw.Elapsed.TotalMilliseconds;
@@ -554,7 +652,7 @@ internal static class SeaIceSheet
                 if (c.ClipTex != null) UnityEngine.Object.Destroy(c.ClipTex);
                 c.ClipTex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "SEST sea ice ocean clip", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Point };
             }
-            var px = new Color32[n * n];
+            if (!clipPixels.TryGetValue(n, out var px)) clipPixels[n] = px = new Color32[n * n]; // SetPixels32 takes exactly n x n; reused, main thread only
             for (int i = 0; i < px.Length; i++) { bool on = c.Clip[i]; if (on) solid++; px[i] = on ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0); }
             if (solid == 0) { c.Clip = null; return; }
             c.ClipTex.SetPixels32(px); // row 0 is the south edge, column 0 the west edge, as the mesher's grid
@@ -579,10 +677,11 @@ internal static class SeaIceSheet
         double unitPerM = SubIceRule.MetersToUnity(1.0);
         double half = Sizes[c.Key.Level] * 500.0, q = half * 0.5;
         double sum = 0, min = double.MaxValue;
-        for (int i = 0; i < 5; i++)
+        int samples = IceSheetRule.HeaveSamples(c.Key.Level, c.Stale, LightPass);
+        for (int i = 0; i < samples; i++)
         {
             double dx = i == 1 ? q : i == 2 ? -q : 0, dz = i == 3 ? q : i == 4 ? -q : 0;
-            var w = t.TransformPoint(new Vector3((float)dx, 0, (float)dz));
+            var w = i == 0 ? t.position : t.TransformPoint(new Vector3((float)dx, 0, (float)dz));
             double m = WaveAt(w.x, w.z) / unitPerM;
             sum += m; min = Math.Min(min, m);
         }
@@ -597,7 +696,7 @@ internal static class SeaIceSheet
             }
         }
         double draft = Draft(c.Key.Level);
-        double y = IceSheetRule.ChunkY(sum / 5, min, LiftMeters(env, draft), FreeboardM, draft, waterline) - (c.Stale ? IceSheetRule.StaleSinkM : 0);
+        double y = IceSheetRule.ChunkY(sum / samples, min, LiftMeters(env, draft), FreeboardM, draft, waterline) - (c.Stale ? IceSheetRule.StaleSinkM : 0);
         float target = (float)(y * unitPerM);
         if (snap || !c.HasY || target < c.Y) c.Y = target;
         else c.Y += (target - c.Y) * Mathf.Clamp01(Time.deltaTime * 8f / 2f);
@@ -606,13 +705,22 @@ internal static class SeaIceSheet
         t.position = new Vector3(p.x, c.Y, p.z);
     }
 
-    // Every eighth drawn chunk per frame rides the waves (about 20 chunks, 100 QueryWaves calls).
-    private static int heaveFrame;
+    // The drawn chunks whose turn it is ride the waves (IceSheetRule.HeavePeriod: every eighth frame
+    // for all of them in the full pass, about 100 QueryWaves calls a frame; the light pass, about 45).
     private static void Heave(IceFrame frame, Environment env)
     {
-        int phase = heaveFrame++ & 7, k = 0;
-        foreach (var c in chunks.Values) if (c.Go != null && (k++ & 7) == phase) Height(c, env, false);
-        foreach (var c in stale) if (c.Go != null && (k++ & 7) == phase) Height(c, env, false);
+        int f = Time.frameCount;
+        foreach (var c in chunks.Values) if (c.Go != null && IceSheetRule.HeaveDue(f, c.Slot, IceSheetRule.HeavePeriod(c.Key.Level, false, LightPass))) Height(c, env, false);
+        foreach (var c in stale) if (c.Go != null && IceSheetRule.HeaveDue(f, c.Slot, IceSheetRule.HeavePeriod(c.Key.Level, true, LightPass))) Height(c, env, false);
+    }
+
+    // Light pass: the periodic re-placing of every chunk, spread over the frames (each chunk about every
+    // PlacePeriod frames) instead of all of them in one frame every 2 s.
+    private static void RollingPlace(IceFrame frame, Vector2 tile, Environment env)
+    {
+        int f = Time.frameCount + 7; // off the heave's phase
+        foreach (var c in chunks.Values) if (c.Go != null && IceSheetRule.HeaveDue(f, c.Slot, PlacePeriod)) Place(c, frame, tile, env);
+        foreach (var c in stale) if (c.Go != null && IceSheetRule.HeaveDue(f, c.Slot, PlacePeriod)) Place(c, frame, tile, env);
     }
 
     // Half the WMO significant wave height of the battle's sea state (SeaIceSheetLiftM overrides),
@@ -690,6 +798,9 @@ internal static class SeaIceSheet
             UnityEngine.Object.Destroy(go);
         }
         int f = Floes.DestroySpare();
+        while (done.TryDequeue(out _)) { }
+        while (geometryPool.TryDequeue(out _)) Interlocked.Decrement(ref pooledGeometries);
+        clipPixels.Clear();
         SeaIceEffects.DestroyPooled();
         if (SeaIceBattle.Diagnostics) Api.Log("sea ice visuals: battle over, " + n + " chunk objects and " + f + " floes destroyed");
     }
@@ -718,9 +829,10 @@ internal static class SeaIceSheet
         float wave = cam != null ? WaveAt(cam.transform.position.x, cam.transform.position.z) : 0f;
         Api.Log("sea ice visuals (" + mode + "): camera at " + SeaIceBattle.Geo(camGeo) + " ice " + SeaIceBattle.Pct(SeaIceBattle.Cache.Percent(camGeo._latitude, camGeo._longitude, SeaIceBattle.Date(env))) + (cam != null && cam.transform.position.y < 0 ? " (camera under water)" : "") + "; " + CameraNote(cam) +
             "; chunks " + active + " drawn (" + visible + " visible), " + stale.Count + " stale kept until covered, " + retired + " retired, " + empty + " empty, " + building + " building, " + (pending.Count - pendingAt) + " queued, " + tris + " triangles; " + builds + " built in " + (builds > 0 ? buildMs / builds : 0).ToString("0.0", CultureInfo.InvariantCulture) + " ms each (thread pool), " + uploads + " uploads " + (uploads > 0 ? uploadMs / uploads : 0).ToString("0.00", CultureInfo.InvariantCulture) + " ms avg, worst " + worstUploadMs.ToString("0.00", CultureInfo.InvariantCulture) + " ms (main thread); lift " + LiftMeters(env).ToString("0.0", CultureInfo.InvariantCulture) + " m (cap " + IceSheetRule.MaxLift(DraftM).ToString("0.0", CultureInfo.InvariantCulture) + "), surface units " + units.Count + ", Ceto wave at camera " + (wave / SubIceRule.MetersToUnity(1)).ToString("0.0", CultureInfo.InvariantCulture) + " m; floes " + Floes.Count +
+            "; " + (LightPass ? "light pass" : "full pass") + ", Ceto samples " + (reportFrames > 0 ? (double)waveCalls / reportFrames : 0).ToString("0.0", CultureInfo.InvariantCulture) + " a frame, " + pooledGeometries + " chunk buffers pooled" +
             "; slabs closed (near " + DraftM.ToString("0.0", CultureInfo.InvariantCulture) + " m, far " + DraftFarM.ToString("0.0", CultureInfo.InvariantCulture) + " m thick, far lift " + LiftMeters(env, DraftFarM).ToString("0.0", CultureInfo.InvariantCulture) + " m); ocean clip overlays " + clips + " (" + CetoClip.Describe() + "); channel chunks " + carved + " at " + CarveCells + " cells, " + rebuilds + " rebuilt in the last 10 s, " + rebuilding + " rebuilding, " + rebuildLater.Count + " waiting; floes " + (SeaIceFloes.On ? floeChunks + " floe chunks built at " + FloeCells + " cells, " + pushedFloes + " floes pushed out of channels" : "off (pack field everywhere" + (SeaIceFloes.FailedNote.Length > 0 ? ": " + SeaIceFloes.FailedNote : "") + ")") + " in the last 10 s");
         if (material != null) Api.Log("sea ice material in use: " + materialLine);
-        rebuilds = 0; floeChunks = pushedFloes = 0;
+        rebuilds = 0; floeChunks = pushedFloes = 0; waveCalls = reportFrames = 0;
         builds = uploads = retired = 0; buildMs = uploadMs = worstUploadMs = 0;
     }
 
