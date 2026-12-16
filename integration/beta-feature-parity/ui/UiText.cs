@@ -18,12 +18,14 @@ namespace Sest.UiFixes
             "Victory is not required. Review the campaign's warning before confirming; losses, expenditure and any unresolved fighting still apply.";
         internal static string WorldExitQuestion(string original, bool canGoBack)
         {
-            // DCM passes the debrief's BackEnabled state, not a quit-game flag.
-            // Preserve its complete warning in either return-to-map case.
-            if (string.IsNullOrEmpty(original)) return original;
-            return "END BATTLE AND RETURN TO CAMPAIGN\n\n" +
-                "Victory is not required. Leaving does not grant a victory or undo combat. " +
-                "The campaign's battle assessment and any unresolved-fighting consequences apply.\n\n" + original;
+            // DCM passes the debrief's BackEnabled state, not a quit-game flag,
+            // and its question is one short line ("Leave the battle? ...").
+            // The game's Confirm Exit box shows a single line without wrapping
+            // (seen on 0.9.3-261216), so a longer text hid DCM's question
+            // behind a clipped middle line. DCM's question stays as it is in
+            // either return-to-map case; the battle preparation briefing
+            // explains ending an unfinished battle.
+            return original;
         }
         internal const string PreparationMessage = PreparationTitle +
             "|Choose Start preparation and keep the simulation paused.\\n\\n" +
