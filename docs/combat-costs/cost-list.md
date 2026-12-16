@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2363 | 2363 | 2363 |
+| weapon | 2365 | 2365 | 2365 |
 | vessel | 1042 | 1042 | 1042 |
 | aircraft | 807 | 807 | 807 |
 | land | 534 | 534 | 534 |
 
-Preserved 5479 pre-existing usable price fields. Filled 4013 missing fields. No acquisition-point field was used as USD.
+Preserved 5479 pre-existing usable price fields. Filled 4017 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1949,7 +1949,9 @@ Preserved 5479 pre-existing usable price fields. Filled 4013 missing fields. No 
 | `usn_ugm-84d` | ASM | 760000 | 2370000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ugm-84d_mw` | ASM | 723923 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `usn_ugm-84g` | ASM | 960000 | 2360000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_ugm-84l` | ASM | 1057356 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `usn_ugm-84n` | ASM | 1470000 | 2190000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_ugm-84q` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `usn_ugm-96a` | ICBM | 13000000 | 13000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ugm_109c3` | Land Attack | 1000000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ugm_109e` | ASM | 2430000 | 3000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

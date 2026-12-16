@@ -5392,6 +5392,16 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "usn_ugm-84l": {
+        "WeaponCosts": "1057356",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "usn_ugm-84q": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "usn_w76_mk4": {
         "WeaponCosts": "492823",
         "CurrentYearCost": "2000000",
@@ -93386,6 +93396,90 @@
     },
     {
       "kind": "weapon",
+      "target": "usn_ugm-84l",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1057356",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1057356",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2001,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_ugm-84q",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "usn_w76_mk4",
       "origin": "completion",
       "source": null,
@@ -102752,9 +102846,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2363,
-      "historical_known": 2363,
-      "current_known": 2363,
+      "eligible": 2365,
+      "historical_known": 2365,
+      "current_known": 2365,
       "sest_eligible": 152,
       "sest_historical_known": 152,
       "sest_current_known": 152,
@@ -110218,8 +110312,8 @@
       {
         "kind": "weapon",
         "id": "fr_meteor",
-        "owner": "3629144864",
-        "path": "mods-source/3629144864/ammunition/fr_meteor.ini",
+        "owner": "3758943352",
+        "path": "mods-source/3758943352/ammunition/fr_meteor.ini",
         "category": "AAM",
         "type": "Missile",
         "historical": "2000000",
@@ -110242,8 +110336,8 @@
       {
         "kind": "weapon",
         "id": "fr_meteor_LQS",
-        "owner": "3629144864",
-        "path": "mods-source/3629144864/ammunition/fr_meteor_LQS.ini",
+        "owner": "3520352434",
+        "path": "mods-source/3520352434/ammunition/fr_meteor_LQS.ini",
         "category": "AAM",
         "type": "Missile",
         "historical": "2000000",
@@ -161813,6 +161907,44 @@
       },
       {
         "kind": "weapon",
+        "id": "usn_ugm-84l",
+        "owner": "3629144864",
+        "path": "mods-source/3629144864/ammunition/usn_ugm-84l.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1057356",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "1057356",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2001,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2001,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
         "id": "usn_ugm-84n",
         "owner": "3629144864",
         "path": "mods-source/3629144864/ammunition/usn_ugm-84n.ini",
@@ -161834,6 +161966,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_ugm-84q",
+        "owner": "3629144864",
+        "path": "mods-source/3629144864/ammunition/usn_ugm-84q.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "2000000",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2026,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -244923,7 +245093,7 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2230,
+      "weapon": 2234,
       "vessel": 360,
       "aircraft": 382,
       "land": 1041
@@ -244933,7 +245103,7 @@
       "Ballistic": 27,
       "Decoy": 65,
       "Gun": 229,
-      "ASM": 409,
+      "ASM": 411,
       "AAM": 267,
       "Rocket": 32,
       "Pod": 230,
