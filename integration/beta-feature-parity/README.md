@@ -1511,6 +1511,33 @@ without it the closed slab still hides the sea between top and underside,
 and only a crest higher than the lifted top can poke through (sea state 5+
 near the camera).
 
+**Light pass (`SeaIceLightPass=1`, default; 16 Dec 2026).** The review's
+stutter near ice (UI Follow-up's list: `SeaIceSheetDriver.Update` about
+1.2 ms a frame, with 77-82 ms spikes) had two causes. The first was garbage:
+a 1 km pack chunk left about 1 MB behind (the mesher's growing lists, their
+`ToArray` copies, three small arrays per cell, then three fresh Unity arrays
+on the main thread), a 64-cell floe chunk about 4 MB, so a refill of the
+156-chunk layout fed the collector hundreds of MB. Each thread-pool thread now
+keeps one `IceMeshScratch`, fills pooled `Vector3`/`Vector2`/index buffers
+(`IceSheetRule.BufferCapacity`, at most 16 pooled) and computes the ocean clip
+mask itself. The main thread hands the used range to the `Mesh`
+(`SetVertices`/`SetNormals`/`SetUVs`/`SetTriangles`) and returns the buffers,
+which leaves 2-5 KB per chunk (measured with Mono, `SeaIceTests` holds the
+scratch geometry equal to the fresh build). The second was Ceto: about 100
+`QueryWaves` calls a frame, each behind a reflection lookup of the ocean, and
+every chunk re-placed with five samples in one frame every 2 s (780 calls).
+The ocean is now looked up once a frame. Under the light pass the 4 km and
+16 km chunks and the superseded ones ride the waves on one centre sample
+every 16th or 64th frame while the 1 km chunks round the camera keep five
+samples every eighth frame (`IceSheetRule.HeaveSamples`/`HeavePeriod`: about
+44 calls a frame instead of 98), and the 2 s re-placing is spread over the
+frames (each chunk about every 90 frames; all at once when the origin moves).
+The breaking-ice effects stopped allocating per frame (lists, LINQ, a
+dictionary, boxed volume and pitch on every frame). `SeaIceLightPass=0` brings
+back the full sampling and the 2 s re-placing; the pooling stays. The
+diagnostics line (`SeaIceDiagnostics=1`) reports the pass, the Ceto samples a
+frame and the pooled buffers.
+
 **Channels (`IceCarve`, `SeaIceCarve=1`).** The speed postfix records every
 surface ship moving at 1 kn or more through ice at or above the sheet's edge
 (10 %), five times a second, as segments every 25 m in the battle's geo frame

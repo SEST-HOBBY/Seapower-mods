@@ -48,6 +48,9 @@ internal static class SeaIceEffects
     private static int cap = IcePieceSim.DefaultCap;
     private static string loopName = "audio/ships/Ship-Flow", crackName = "";
     private static double soundVolume = 1.0;
+    // Reused every frame (the light pass: no per-frame lists, LINQ or dictionaries here).
+    private static readonly List<(SeaIceBattle.Breaker b, double dist, double e, double n, double headingRad, Vector3 bow)> near = new List<(SeaIceBattle.Breaker b, double dist, double e, double n, double headingRad, Vector3 bow)>();
+    private static readonly List<(SeaIceBattle.Breaker b, Vector3 bow)> heard = new List<(SeaIceBattle.Breaker b, Vector3 bow)>();
 
     internal static void Install(string[] lines, GameObject parent)
     {
@@ -85,7 +88,7 @@ internal static class SeaIceEffects
             var east = (Utils.longLatToLocalV3(new GeoPosition { _latitude = latE, _longitude = lonE, _height = 0 }, tile) - p0) / 1000f;
             var north = (Utils.longLatToLocalV3(new GeoPosition { _latitude = latN, _longitude = lonN, _height = 0 }, tile) - p0) / 1000f;
             float unitPerM = SubIceRule.MetersToUnity(1.0);
-            var near = new List<(SeaIceBattle.Breaker b, double dist, double e, double n, double headingRad, Vector3 bow)>();
+            near.Clear();
             foreach (var b in SeaIceBattle.Breakers.Values)
             {
                 if (!SeaIceBattle.IsCurrent(b, now, frameS) || !(b.Intensity > 0)) continue;
@@ -98,9 +101,15 @@ internal static class SeaIceEffects
                 double heading = Utils.UnityYawToTrueHeading(t.eulerAngles.y, g) * Math.PI / 180;
                 near.Add((b, d, e, n, heading, bow));
             }
-            near.Sort((x, y) => x.dist.CompareTo(y.dist));
+            if (near.Count > 1) near.Sort((x, y) => x.dist.CompareTo(y.dist));
             if (SeaIceBattle.BreakupOn) { piecesLive = true; Pieces(near, dt, p0, east, north, camE, camN, unitPerM, material); }
-            if (SeaIceBattle.SoundOn) { soundLive = true; Sound.Tick(near.Where(x => x.dist <= 5).Select(x => (x.b, x.bow)).Take(3).ToList(), real, SeaIceBattle.Compression()); }
+            if (SeaIceBattle.SoundOn)
+            {
+                soundLive = true;
+                heard.Clear();
+                foreach (var x in near) { if (heard.Count >= 3 || x.dist > 5) break; heard.Add((x.b, x.bow)); } // near is sorted: the three nearest within 5 km
+                Sound.Tick(heard, real, SeaIceBattle.Compression());
+            }
             Report();
         }
         catch (Exception e)
@@ -217,7 +226,9 @@ internal static class SeaIceEffects
         private static object loopClip, crackClip;
         private static bool loaded;
         private static readonly IceSoundGate gate = new IceSoundGate();
-        private sealed class Voice { internal GameObject Go; internal Component Loop, Crack; internal float Volume, NextCrack; internal int Ship; internal bool Mixed; } // NextCrack: real seconds
+        private sealed class Voice { internal GameObject Go; internal Component Loop, Crack; internal float Volume, NextCrack, SetVolume = -1f, SetPitch = -1f; internal int Ship; internal bool Mixed; } // NextCrack: real seconds; Set*: last value handed to the AudioSource
+        private static readonly Dictionary<int, (SeaIceBattle.Breaker b, Vector3 bow)> want = new Dictionary<int, (SeaIceBattle.Breaker b, Vector3 bow)>();
+        private static readonly List<(SeaIceBattle.Breaker b, Vector3 bow)> none = new List<(SeaIceBattle.Breaker b, Vector3 bow)>();
         private static readonly List<Voice> voices = new List<Voice>();
         private static int loopsStarted, mutedFrames;
         private static uint rng = 0xBEEFu;
@@ -270,7 +281,7 @@ internal static class SeaIceEffects
             float now = real;
             double gain = IceBreakRule.SoundGain(compression);
             bool cracks = IceBreakRule.CracksAllowed(compression);
-            if (gain <= 0) { mutedFrames++; ships = new List<(SeaIceBattle.Breaker b, Vector3 bow)>(); } // muted: every voice fades out and stops
+            if (gain <= 0) { mutedFrames++; ships = none; } // muted: every voice fades out and stops
             if (sourceType == null) return;
             if (!loaded)
             {
@@ -282,7 +293,7 @@ internal static class SeaIceEffects
                 if (loopClip == null && crackClip == null) { Off("no clip found"); return; }
             }
             // voices follow their ship; ships without a voice take a free one
-            var want = new Dictionary<int, (SeaIceBattle.Breaker b, Vector3 bow)>();
+            want.Clear();
             foreach (var s in ships) want[s.b.Ob.GetInstanceID()] = s;
             foreach (var v in voices)
             {
@@ -294,7 +305,8 @@ internal static class SeaIceEffects
                 {
                     var sh = want[v.Ship];
                     v.Go.transform.position = sh.bow;
-                    if (v.Loop != null) pPitch.SetValue(v.Loop, (float)IceBreakRule.LoopPitch(sh.b.Intensity), null);
+                    float pitch = (float)IceBreakRule.LoopPitch(sh.b.Intensity);
+                    if (v.Loop != null && Math.Abs(pitch - v.SetPitch) > 0.002f) { pPitch.SetValue(v.Loop, pitch, null); v.SetPitch = pitch; } // a reflection call boxes its float: only on a change
                     if (crackClip != null && cracks && (now >= v.NextCrack || now < v.NextCrack - 60f))
                     {
                         v.NextCrack = now + (float)IceBreakRule.CrackInterval(sh.b.Intensity, U());
@@ -306,7 +318,7 @@ internal static class SeaIceEffects
                     }
                     want.Remove(v.Ship);
                 }
-                if (v.Loop != null) pVolume.SetValue(v.Loop, v.Volume, null);
+                if (v.Loop != null && Math.Abs(v.Volume - v.SetVolume) > 0.0005f) { pVolume.SetValue(v.Loop, v.Volume, null); v.SetVolume = v.Volume; }
                 if (!has && v.Volume <= 0.001f && v.Ship != 0)
                 {
                     if (v.Loop != null) mStop.Invoke(v.Loop, null);
@@ -320,7 +332,7 @@ internal static class SeaIceEffects
                 v.Ship = kv.Key; v.Volume = 0; v.NextCrack = now + 0.5f + U();
                 v.Go.transform.position = kv.Value.bow;
                 Mix(v, kv.Value.b.Ob);
-                if (v.Loop != null) { pVolume.SetValue(v.Loop, 0f, null); mPlay.Invoke(v.Loop, null); loopsStarted++; }
+                if (v.Loop != null) { pVolume.SetValue(v.Loop, 0f, null); v.SetVolume = 0f; mPlay.Invoke(v.Loop, null); loopsStarted++; }
             }
         }
 
