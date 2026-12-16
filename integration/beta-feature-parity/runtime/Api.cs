@@ -63,12 +63,13 @@ internal static class Api
 		Log(label + ": " + error.GetType().Name + ": " + error.Message);
 	}
 
-	internal static void Postfix(MethodInfo target, Type owner, string callback, string harmonyId)
+	internal static void Postfix(MethodBase target, Type owner, string callback, string harmonyId)
 	{
 		Hooks(target, owner, null, callback, harmonyId);
 	}
 
-	internal static void Hooks(MethodInfo target, Type owner, string before, string after, string harmonyId, string finalizer = null, string transpiler = null)
+	// MethodBase: a method or a constructor (WorldCableTap patches Admiralty's).
+	internal static void Hooks(MethodBase target, Type owner, string before, string after, string harmonyId, string finalizer = null, string transpiler = null)
 	{
 		Type type = FindType("HarmonyLib.Harmony");
 		Type type2 = FindType("HarmonyLib.HarmonyMethod");

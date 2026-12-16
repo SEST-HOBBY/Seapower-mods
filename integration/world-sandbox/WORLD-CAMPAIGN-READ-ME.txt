@@ -52,6 +52,15 @@ at sea. Raise an exposed base's supply priority and escort its deliveries.
 The 40 additional airfields start at quarter stock and add no income,
 production depots or extra aircraft. Existing forces remain available.
 
+INTELLIGENCE AND ENEMY MOVES
+Fog of war is on: enemy forces show as your sensors, satellite passes and
+intelligence reports find them. From the second day of the war the
+Admiralty may ask for a submarine to tap an enemy cable for 24 hours
+(Blue: Hainan-Paracels; Red: Okinawa-Guam); a week of daily reports on
+the enemy's groups, bases and intentions follows. The side the computer
+plays also feints with landing forces toward your bases and shows its
+capital ships off your coasts, to draw your ships away from its real blow.
+
 GEOGRAPHY
 37 airfield positions or orientations were reviewed against public airport
 data, including Muharraq, Chambers Field, Souda and Diego Garcia. Small
