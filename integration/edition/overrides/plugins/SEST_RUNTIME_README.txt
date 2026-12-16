@@ -1,6 +1,6 @@
-SEST R16 runtime features
+SEST Runtime 1.8.0 (Modern Naval Operations 1.0)
 
-Own code for Sea Power 0.9.3, reviewed on Build 261130 and Build 261204b (data/game-builds.json in the source). On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. Use the same-version Companion Kit migration guide for an existing enabled, journalled R16 profile. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
+Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
 Startup correction: native cost-window templates, input hooks and the pop-out bridge wait until the game's Noesis UI is initialized and a loaded game view is attached. No native UI setup runs from the early mod-assembly loading callback. The original tracker remains available until the replacement is ready.
 
@@ -14,19 +14,19 @@ F11: CUMULATIVE COMBAT COSTS
 - F11 or the window's close control closes it. The old currency/economy/year selector buttons are removed.
 - With Pop-Out Windows enabled (2.0.1 and 2.1.0 reviewed), use the native title-bar pop-out control to float the window in a desktop window of its own, which can sit on any monitor. Use its return control to bring it back. The existing pop-out configuration and remembered windows are retained.
 
-Group Manager (receipt-matched reference)
+Group Manager (versions on MNO's reviewed list)
 - Its compact toolbar gains a pop-out/return arrow beside the category controls and move handle. Hover over the panel to show the toolbar.
 - The original group selection, filter, tree, drag/drop and resize controls remain.
 - SEST scopes the panel's host lookup to the detached screen while it updates, then restores the normal root lookup. Main-screen placement remains separate from Pop-Out's placement. The third-party DLL is not edited or included.
 - The bridge declines unknown versions rather than modifying an unreviewed UI.
 
 SEST default UI keys
-- Contacts: open it with its existing on-screen button. The Companion Kit migration preserves existing Contact Log and Topographic Map key settings.
-- An earlier installation may already have unbound Contact Log's default F6 window shortcut and F8 diagnostic probe to avoid conflicts with Topographic Map and Coordinated Strike Tool. Migration does not apply those edits again.
-- Check any key conflict through the current Companion Kit guide and the authors' settings. Keys you chose remain part of the existing profile.
+- Contacts: open it with its existing on-screen button. SEST does not change Contact Log's or Topographic Map's keys.
+- Contact Log's default F6 window key clashes with Topographic Map's F6, and its F8 diagnostic probe with Coordinated Strike Tool's F8 planner. An earlier MNO SETUP may already have unbound both; 1.0 leaves them as they are.
+- To change them, edit [Input] in BepInEx\config\com.seapower.contactlog.cfg with the game closed.
 - Where SEST UI Follow-up is active, the game's Quick Load moves from F9 alone to Ctrl+F9; see plugins/README.txt.
 
-Contact Log (receipt-matched reference)
+Contact Log (versions on MNO's reviewed list)
 - The Contacts launcher and its window choose the main tactical view instead of the first view found across both monitors.
 - Open Contacts with its existing on-screen button. A Pop out / Return to game button beside the Contacts and Classification Rules tabs moves their existing window between screens.
 - Contact lists, filtering, classification editing, reference links and the original close controls remain the author's UI. The original DLL and configuration are not replaced.
@@ -35,7 +35,7 @@ Contact Log (receipt-matched reference)
 - When a game window opens after Contacts (the Formation Manager, Standing Orders and others), Contact Log 1.0.1 and the game's window list used to hand the last place back and forth four times a second, which cost about 15 frames a second. SEST now pauses Contact Log's move to the end while the other window keeps coming back; clicking either window still brings it to the front.
 - The bridge requires Contact Log and Pop-Out Windows DLLs on MNO's reviewed list (data/author-images.json: Contact Log 1.0.1; Pop-Out Windows 2.0.1 and 2.1.0). Unknown DLLs are left alone.
 
-Coordinated Strike F8 panel (receipt-matched reference)
+Coordinated Strike F8 panel (versions on MNO's reviewed list)
 - With Pop-Out Windows (2.0.1 and 2.1.0 reviewed), a Pop out / Return button at the right of the F8 panel's title strip floats the author's own panel in a desktop window of its own, which can sit on any monitor. Pop-Out's own title-bar menu can also return it.
 - The plan, timing, selection, salvo and launch controls remain the author's. SEST draws the panel into that window and passes it the clicks, wheel and typing it receives; the game window shows nothing of the panel while it is out.
 - Hiding the panel with F8 or ending the mission takes the window away; the panel comes back out when shown again. Return or closing the window keeps it on the main screen. The choice is stored under the user's SEST folder; the author's main-screen position stays in its own settings.
@@ -59,6 +59,6 @@ Other retained corrections
 - Native debrief times are unchanged.
 
 Mods made for a newer game version
-The current Companion Kit route preserves author _info.ini files and compatibility declarations. It does not apply the earlier REDFOR declaration edit or offer the old RestoreModFiles operation. Existing declarations remain part of the observed profile; changed exact source/reference bytes require review through the current guide. This does not claim every REDFOR unit has been playtested.
+1.0 changes no author's _info.ini or compatibility declaration. The game names mods that declare a newer or older version at start; choose Ignore to play with them. This does not claim every REDFOR unit has been playtested.
 
 Settings: plugins/sest_runtime.ini. Set an individual option to 0 and restart to disable that SEST correction. This plugin changes no key bindings; SEST UI Follow-up's Quick Load move is described in plugins/README.txt.
