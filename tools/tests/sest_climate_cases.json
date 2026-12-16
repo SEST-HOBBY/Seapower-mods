@@ -1,0 +1,496 @@
+{
+ "note": "Edge cases for sest-climate.json, each a change to the shipped GCO file (integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/sest-climate.json). tools/tests/test_world_climate.py (world_climate.check) and integration/beta-feature-parity/tests/WorldClimateTests.cs (ClimateSidecar.Parse) both assert every 'accept', so the builder's check and the runtime agree on each. path: keys and list indices from the top; value replaces what is there, or delete: true removes it.",
+ "cases": [
+  {
+   "name": "the shipped file",
+   "accept": true
+  },
+  {
+   "name": "another format version",
+   "accept": false,
+   "path": [
+    "format"
+   ],
+   "value": "sest-climate/2"
+  },
+  {
+   "name": "a forecast is not climatology",
+   "accept": false,
+   "path": [
+    "kind"
+   ],
+   "value": "forecast"
+  },
+  {
+   "name": "an id without the sest- prefix",
+   "accept": false,
+   "path": [
+    "id"
+   ],
+   "value": "world"
+  },
+  {
+   "name": "an id with capitals",
+   "accept": false,
+   "path": [
+    "id"
+   ],
+   "value": "sest-World"
+  },
+  {
+   "name": "an empty name",
+   "accept": false,
+   "path": [
+    "name"
+   ],
+   "value": ""
+  },
+  {
+   "name": "no regions",
+   "accept": false,
+   "path": [
+    "regions"
+   ],
+   "value": []
+  },
+  {
+   "name": "an unknown top-level field",
+   "accept": false,
+   "path": [
+    "wind"
+   ],
+   "value": 5
+  },
+  {
+   "name": "an unknown DCM theatre",
+   "accept": false,
+   "path": [
+    "include"
+   ],
+   "value": [
+    "dcm:indian"
+   ]
+  },
+  {
+   "name": "no include: the file's regions alone",
+   "accept": true,
+   "path": [
+    "include"
+   ],
+   "delete": true
+  },
+  {
+   "name": "no steering: the included theatres' mean",
+   "accept": true,
+   "path": [
+    "steering"
+   ],
+   "delete": true
+  },
+  {
+   "name": "steering without ridgeS",
+   "accept": false,
+   "path": [
+    "steering",
+    "ridgeS"
+   ],
+   "delete": true
+  },
+  {
+   "name": "a ridge latitude past 50",
+   "accept": false,
+   "path": [
+    "steering",
+    "ridgeN",
+    6
+   ],
+   "value": 51
+  },
+  {
+   "name": "no fallback: DCM's",
+   "accept": true,
+   "path": [
+    "fallback"
+   ],
+   "delete": true
+  },
+  {
+   "name": "a fallback without gales",
+   "accept": false,
+   "path": [
+    "fallback",
+    "gales"
+   ],
+   "delete": true
+  },
+  {
+   "name": "an unknown region field",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "wind"
+   ],
+   "value": 5
+  },
+  {
+   "name": "a region without lows",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "lows"
+   ],
+   "delete": true
+  },
+  {
+   "name": "41 knots of mean wind",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "kn",
+    0
+   ],
+   "value": 41
+  },
+  {
+   "name": "wind from 361 degrees",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "from",
+    0
+   ],
+   "value": 361
+  },
+  {
+   "name": "11 months",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "rain"
+   ],
+   "value": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "name": "a month as text",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "cloud",
+    3
+   ],
+   "value": "0.5"
+  },
+  {
+   "name": "pressure 1051 hPa",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "slp",
+    0
+   ],
+   "value": 1051
+  },
+  {
+   "name": "latitudes the wrong way round",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "lat"
+   ],
+   "value": [
+    10,
+    5
+   ]
+  },
+  {
+   "name": "a region wider than 360 degrees",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "lon"
+   ],
+   "value": [
+    -180,
+    181
+   ]
+  },
+  {
+   "name": "a region across the date line",
+   "accept": true,
+   "path": [
+    "regions",
+    1,
+    "lon"
+   ],
+   "value": [
+    170,
+    200
+   ]
+  },
+  {
+   "name": "feather 16",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "feather"
+   ],
+   "value": 16
+  },
+  {
+   "name": "priority 0",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "priority"
+   ],
+   "value": 0
+  },
+  {
+   "name": "two regions of one name",
+   "accept": false,
+   "path": [
+    "regions",
+    1,
+    "name"
+   ],
+   "value": "Central Arctic Ocean"
+  },
+  {
+   "name": "a regime in month 13",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "regimes",
+    0,
+    1
+   ],
+   "value": 13
+  },
+  {
+   "name": "a regime without a name",
+   "accept": false,
+   "path": [
+    "regions",
+    0,
+    "regimes",
+    0
+   ],
+   "value": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "a region without regimes",
+   "accept": true,
+   "path": [
+    "regions",
+    0,
+    "regimes"
+   ],
+   "delete": true
+  },
+  {
+   "name": "a basin named as DCM's wpac",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "id"
+   ],
+   "value": "wpac"
+  },
+  {
+   "name": "two basins of one id",
+   "accept": false,
+   "path": [
+    "basins",
+    1,
+    "id"
+   ],
+   "value": "nio"
+  },
+  {
+   "name": "a basin of storms, not cyclones",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "word"
+   ],
+   "value": "Storm"
+  },
+  {
+   "name": "south as text",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "south"
+   ],
+   "value": "no"
+  },
+  {
+   "name": "a season starting in month 0",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "seasonStart"
+   ],
+   "value": 0
+  },
+  {
+   "name": "a northern genesis box past 40N",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "boxes",
+    0,
+    "lat"
+   ],
+   "value": [
+    10,
+    41
+   ]
+  },
+  {
+   "name": "a southern basin with a northern box",
+   "accept": false,
+   "path": [
+    "basins",
+    1,
+    "boxes",
+    0,
+    "lat"
+   ],
+   "value": [
+    5,
+    15
+   ]
+  },
+  {
+   "name": "a genesis box 130 degrees wide",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "boxes",
+    0,
+    "lon"
+   ],
+   "value": [
+    0,
+    130
+   ]
+  },
+  {
+   "name": "no genesis boxes",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "boxes"
+   ],
+   "value": []
+  },
+  {
+   "name": "a storm name with an accent",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "names",
+    0
+   ],
+   "value": "Zo\u00eb"
+  },
+  {
+   "name": "9 cyclones a month",
+   "accept": false,
+   "path": [
+    "basins",
+    0,
+    "count",
+    5
+   ],
+   "value": 9
+  },
+  {
+   "name": "no basins",
+   "accept": true,
+   "path": [
+    "basins"
+   ],
+   "delete": true
+  },
+  {
+   "name": "a land box the wrong way round",
+   "accept": false,
+   "path": [
+    "land",
+    0
+   ],
+   "value": [
+    10,
+    5,
+    0,
+    10
+   ]
+  },
+  {
+   "name": "a land box of three numbers",
+   "accept": false,
+   "path": [
+    "land",
+    0
+   ],
+   "value": [
+    10,
+    20,
+    0
+   ]
+  },
+  {
+   "name": "no land",
+   "accept": true,
+   "path": [
+    "land"
+   ],
+   "delete": true
+  },
+  {
+   "name": "no sources (they are for people, not the runtime)",
+   "accept": true,
+   "path": [
+    "sources"
+   ],
+   "delete": true
+  }
+ ]
+}

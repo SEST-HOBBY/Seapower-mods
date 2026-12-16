@@ -378,6 +378,24 @@ In a mission, F11 opens the mission's cost windows.
 
 ### 5.3 Weather, storms and local battle weather
 
+#### World weather in GCO
+
+**What it does.** Dynamic Campaign Mod's weather knows two theatres, the Western Pacific and the North Atlantic, and gives a campaign one of them. GCO spans the world, so without this feature it got the Pacific theatre everywhere: outside the Pacific every sea had the same flat weather (a light westerly, 60 % cloud) and only Pacific cyclones formed. GCO now has a world theatre: Dynamic Campaign Mod's own Pacific and Atlantic regions, plus 45 more seas with their own seasons, among them:
+
+- the monsoons of the Arabian Sea, the Bay of Bengal and the Gulf of Aden (south-west winds of 20 knots and more in July, a dry north-east monsoon in January);
+- the Persian Gulf's shamal, the Red Sea, the Gulf of Oman and the Strait of Hormuz;
+- the Arctic Ocean, Kara, Laptev, Chukchi and Beaufort Seas, the Bering Sea and the Gulf of Alaska;
+- the Southern Ocean, the Drake Passage, the Falklands, the Cape of Good Hope and the Antarctic coast;
+- the eastern Pacific, the Caribbean, the Gulf of Mexico, the Labrador Sea and Hudson Bay.
+
+Three cyclone seasons are added to Dynamic Campaign Mod's Western Pacific, Australian and Atlantic ones: North Indian Ocean cyclones (peaks in May and November), South-West Indian Ocean cyclones (November to April) and East Pacific hurricanes (June to October).
+
+Everything after that is Dynamic Campaign Mod's own weather: its lows, gales, cyclones, battle weather, deck closures, speed limits in heavy seas and search penalties in fog and rain now follow each sea's season. Placed storms and local battle weather work on top as before. The values are climatological monthly normals set from public marine climate atlases (sources listed in `sest-climate.json`), not a forecast and not a record of a real year. An existing GCO save gets the new weather from its next load (the hour-to-hour weather is new, as with another seed).
+
+**Where you see it.** The campaign map's weather layer and hover, the storm list, and each battle's weather.
+
+**Options.** `WorldClimate=0` gives GCO Dynamic Campaign Mod's own Pacific theatre again. A campaign without a `sest-climate.json` file is never changed.
+
 #### Placed storms
 
 **What it does.** A campaign author can place named storms with tracks. They appear inside Dynamic Campaign Mod's own weather: the weather layer, the storm list (past track, forecast points, cone), map hover, battle weather and Dynamic Campaign Mod's route and deck rules all see the same storm. Your saves and Dynamic Campaign Mod's files are not changed. A campaign without placed storms is untouched.
