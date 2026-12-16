@@ -1532,6 +1532,11 @@ def main():
                        .read_text(encoding="utf-8"))
     counts = {"bases": len(world["bases"]), "forces": len(world["forces"]),
               "patrols": len(world["patrols"]), "catalogue": f"{len(world['catalogue']):,}"}
+    # The regional cut build_regions.py writes from that world (build_northern_flank.py).
+    flank = json.loads((PACK / "dynamic_campaigns" / "sest-gco-northern-flank-2028" / "campaign.json")
+                       .read_text(encoding="utf-8"))
+    counts.update({"nf_bases": len(flank["bases"]), "nf_forces": len(flank["forces"]),
+                   "nf_patrols": len(flank["patrols"]), "nf_starts": len(flank["careerStarts"]["starts"])})
     for name in counts:
         if readme.count("{" + name + "}") != 1:
             sys.exit(f"WORLD-CAMPAIGN-READ-ME.txt: expected one {{{name}}} placeholder")

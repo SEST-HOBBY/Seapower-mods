@@ -250,7 +250,28 @@ MNO has two layers:
 
 [owner to confirm: on R15 the game warned that 44 named ships used their class's default hull under the campaign name (for example Warramunga and Toowoomba). Is this fixed in R16?]
 
-### 4.2 The five Task Force campaigns
+### 4.2 GCO: Northern Flank 2028
+
+A second **[Dynamic]** entry, *GCO: Northern Flank 2028*, is GCO cut down to the North Atlantic, the GIUK gap, the Norwegian and Barents Seas, the North Sea and the Baltic (50° to 81° N, 35° W to 60° E). It is built from GCO every time GCO is built, so it keeps GCO's sides, shipyard, prices, ranks, command stages, supply and rules; only what lies inside its area is kept.
+
+| Item | Number |
+|---|---|
+| Bases | 34 |
+| Force groups | 47 (GCO's 46 inside the area, plus a US carrier strike group) |
+| Patrol routes | 5 |
+| Sea regions | 5: Greenland Sea and GIUK Gap; North Atlantic Approaches; Norwegian, Barents and White Seas; North Sea and Norwegian Coast; Baltic Sea and Gulf of Bothnia |
+| Fleets | 5: Royal Navy, Royal Norwegian Navy and German Navy (Blue); Russia's Northern and Baltic Fleets (Red) |
+| Career starts | 7: GCO's four northern starts, plus a Norwegian group in Vestfjorden, a German group in the Fehmarn Belt and a Russian group in Gdansk Bay |
+
+- **The carrier.** The USS *Gerald R. Ford* (CVN-78), two Arleigh Burke destroyers and a Lewis and Clark supply ship start in the Norwegian Sea, supplied from Portsmouth.
+- **Supply and shipyards.** Three bases whose depot lies outside the area are supplied from the nearest depot of their side inside it (Engels-2 from Baltiysk; Lakenheath and Mildenhall from Portsmouth). Each nation builds at its own yards inside the area; a nation with none builds at Portsmouth (Blue) or Severomorsk (Red).
+- **Traffic.** Seven shipping lanes (the Dover Strait, the Danish straits, the Baltic, the Gulf of Finland, the Norwegian coast, the North Channel and the GIUK gap) and six airline routes with matching airline colours.
+- **Officers.** Norwegian and German officers get Dynamic Campaign Mod's Royal Norwegian Navy and Bundesmarine. Dynamic Campaign Mod has no Russian navy: a Russian officer gets the first navy of the Red coalition, the PLA Navy's (see 4.1).
+- **Not in this campaign (GCO only):** SEST's Blue/Red choice on the start page (Theatre Commander plays Blue; a Career's navy sets its side), the short SEST opening brief, the shipyard's service years and the photo card and chart on battle briefings. Its battles open with Dynamic Campaign Mod's own briefing.
+
+**Status:** built and checked here (Dynamic Campaign Mod 1.0.4 and 1.0.5 load it with their own campaign loader); not yet played on a PC.
+
+### 4.3 The five Task Force campaigns
 
 All five use the game's own **Task Force Mode**, like the stock Pacific Strike campaign. You buy your force from a priced roster. The story releases more of it as you go. Losses, damage, ammunition and crew experience carry forward.
 
@@ -533,7 +554,7 @@ Most auxiliaries serve two ships at once. The Akademik Pashin serves one.
 - Some rounds still cannot be reloaded: sealed deck tubes on Cold War hulls, some Italian and French hulls, and SS-N-19 Granit by design.
 - Aircraft rearm from their deck or airbase as normal. This feature does not touch them.
 
-**In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.2.
+**In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.3.
 
 **Status.** Transfers from HMAS Supply and Stalwart, and Sulu Line's no-rearm rule, were listed as not yet confirmed in game.
 
