@@ -127,13 +127,15 @@ static class PreparerTests
         var adapters = ((IEnumerable)policy.GetProperty("Adapters", any).GetValue(null)).Cast<object>().ToList();
         Type adapterType = adapters[0].GetType();
         string Field(object o, string name) => (string)adapterType.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(o);
-        var expectedAudit = new Dictionary<string, string>(StringComparer.Ordinal);
+        // Each adapted hash's adapter; its audit for this game build is asked
+        // of it (ExpectedAuditOn) once the native is read, in 5c.
+        var adapterOf = new Dictionary<string, object>(StringComparer.Ordinal);
         var adapted = new HashSet<string>(StringComparer.Ordinal);
-        var byHashField = adapterType.GetField("AuditByHash", BindingFlags.NonPublic | BindingFlags.Instance);
+        var auditOn = adapterType.GetMethod("ExpectedAuditOn", BindingFlags.NonPublic | BindingFlags.Instance);
+        Check(auditOn != null, "the fork's ImageAdapter gives its audit for a game build (ExpectedAuditOn)");
         foreach (var adapter in adapters)
             foreach (string hash in (string[])adapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(adapter)) {
-                var byHash = byHashField?.GetValue(adapter) as IDictionary<string, string>;
-                adapted.Add(hash); expectedAudit[hash] = byHash != null && byHash.TryGetValue(hash, out string own) ? own : Field(adapter, "ExpectedAudit");
+                adapted.Add(hash); adapterOf[hash] = adapter;
             }
         Check(adapters.Count == 13, "the fork has 13 ImageAdapters (found " + adapters.Count + ")");
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
@@ -241,7 +243,10 @@ static class PreparerTests
             using var module = ModuleDefinition.ReadModule(image, new ReaderParameters { AssemblyResolver = imageResolver });
             using var original = ModuleDefinition.ReadModule(source, new ReaderParameters { AssemblyResolver = imageResolver });
             string name = module.Assembly.Name.Name;
-            if (expectedAudit.TryGetValue(hash, out string expected)) Check(audit == expected, name + " audit equals the fork's ExpectedAudit: " + audit + " / " + expected);
+            if (adapterOf.TryGetValue(hash, out object owner)) {
+                string expected = (string)auditOn.Invoke(owner, new object[] { hash, game });
+                Check(audit == expected, name + " audit equals the fork's ExpectedAudit on this build: " + audit + " / " + expected);
+            }
             Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
             var layout = (List<string>)inspect.Invoke(null, new object[] { module, game });
             Check(layout.Count == 0, name + " passes the native-field re-check (" + String.Join("; ", layout) + ")");
