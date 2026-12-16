@@ -9,9 +9,11 @@ apply, and that the shipped manifest is what the builder writes now.
 """
 import copy
 import importlib.util
+import io
 import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -24,6 +26,9 @@ RUNTIME = ROOT / "integration/beta-feature-parity/runtime"
 spec_ = importlib.util.spec_from_file_location("build_gco_commanders", BUILDER)
 build = importlib.util.module_from_spec(spec_)
 spec_.loader.exec_module(build)
+tool_ = importlib.util.spec_from_file_location("make_gco_portrait", ROOT / "integration/world-sandbox/make_gco_portrait.py")
+tool = importlib.util.module_from_spec(tool_)
+tool_.loader.exec_module(tool)
 
 
 def source():
@@ -83,6 +88,57 @@ class GcoCommanders(unittest.TestCase):
                          "indian is not a DCM navy id", "navy rcn would have no portrait left",
                          "rn_06.png': name it mno_", "rn_06.png: no credit", "kind is not photograph"):
             self.assertIn(expected, problems)
+
+    def test_own_photo_licence_and_provenance_refusals(self):
+        bad = copy.deepcopy(source())
+        bad["portraits"].append({"navy": "rn", "file": "mno_rn_90.png", "kind": "photograph", "credit": "x",
+                                 "licence": "CC BY-NC-SA 4.0", "source": "http://example.org/x.jpg"})
+        bad["portraits"].append({"navy": "rn", "file": "mno_rn_91.png", "kind": "photograph", "credit": "x",
+                                 "licence": "CC BY-ND 4.0", "source": "https://example.org/y", "sourceSha256": "0" * 64,
+                                 "crop": [0, 0, 400, 400]})
+        problems = "\n".join(build.check(bad))
+        for expected in ("mno_rn_90.png: licence 'CC BY-NC-SA 4.0' is not one", "mno_rn_90.png: source is not the https",
+                         "mno_rn_90.png: no sourceSha256", "mno_rn_90.png: no crop", "mno_rn_91.png: licence 'CC BY-ND 4.0'",
+                         "mno_rn_91.png: crop 400 x 400 is not 4:5", "mno_rn_91.png is not beside commanders.json"):
+            self.assertIn(expected, problems)
+
+    def test_portrait_tool_makes_a_checked_entry(self):
+        from PIL import Image
+        original = Image.new("RGB", (1200, 1600))
+        original.putdata([((x * 7) % 256, (y * 3) % 256, (x + y) % 256) for y in range(1600) for x in range(1200)])
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            original.save(tmp / "original.jpg", quality=90)
+            first = io.StringIO()
+            args = [str(tmp / "original.jpg"), "mno_rn_01.png", "--box", "300,200,500,500", "--navy", "rn",
+                    "--rank", "vice_admiral", "--from", "2019", "--credit", "Test photographer",
+                    "--licence", "CC BY 4.0", "--source", "https://commons.wikimedia.org/wiki/File:Test.jpg",
+                    "--subject", "Vice Admiral Test", "--out", str(tmp)]
+            stdout = sys.stdout
+            try:
+                sys.stdout = first
+                tool.main(args)
+            finally:
+                sys.stdout = stdout
+            entry = json.loads(first.getvalue())
+            png = (tmp / "mno_rn_01.png").read_bytes()
+            self.assertEqual(build.png_size(png), build.SIZE)
+            self.assertEqual(entry["crop"], [300, 138, 500, 625])
+            self.assertEqual(tool.make(tmp / "original.jpg", [300, 200, 500, 500])[0], png)
+            with self.assertRaises(ValueError):
+                tool.make(tmp / "original.jpg", [0, 0, 120, 150])
+            spec = copy.deepcopy(source())
+            spec["portraits"] = [entry]
+            saved = build.SOURCE
+            try:
+                build.SOURCE = tmp
+                self.assertEqual(build.check(spec), [])
+            finally:
+                build.SOURCE = saved
+            readme = " ".join(build.readme_text(spec).split())
+            self.assertIn("mno_rn_01.png: photograph of Vice Admiral Test by Test photographer, CC BY 4.0", readme)
+            self.assertIn("https://commons.wikimedia.org/wiki/File:Test.jpg", readme)
+            self.assertIn("cropped and scaled to 384 x 480", readme)
 
     def test_runtime_is_wired(self):
         mod = (RUNTIME / "RuntimeFixesMod.cs").read_text(encoding="utf-8")
