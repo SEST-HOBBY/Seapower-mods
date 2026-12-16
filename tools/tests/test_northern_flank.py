@@ -163,6 +163,19 @@ class NorthernFlank(unittest.TestCase):
         self.assertTrue(any(u in self.nf["replenishment"] for u in units))
         self.assertEqual(cs.region_of(*group["at"], nf.REGIONS), ["norwegian_barents"])
 
+    def test_the_world_weather_sidecar_is_gcos_under_its_own_id(self):
+        import world_climate
+        rel = nf.FOLDER + "/" + world_climate.FILE_NAME
+        shipped = (PACK / rel).read_text(encoding="utf-8")
+        self.assertEqual(shipped, world_climate.render(nf.climate()))
+        self.assertEqual((DIST / rel).read_bytes(), (PACK / rel).read_bytes())
+        doc, world = json.loads(shipped), world_climate.document()
+        self.assertEqual(doc["id"], "sest-world-northern-flank")
+        self.assertNotEqual(doc["id"], world["id"])
+        self.assertEqual({k: v for k, v in doc.items() if k not in ("id", "name")},
+                         {k: v for k, v in world.items() if k not in ("id", "name")})
+        self.assertEqual(world_climate.check(doc), [])
+
     def test_the_campaign_checker_passes(self):
         result = subprocess.run([sys.executable, str(HERE / "check_dynamic_campaign.py"), str(PACK / CAMPAIGN)],
                                 capture_output=True, text=True)
