@@ -4287,7 +4287,9 @@
         "jmsdf_ddg_atago x2",
         "jmsdf_dd_asahi x2",
         "js_ffg_mogami x3",
-        "jmsdf_aoe_mashuu"
+        "jmsdf_aoe_mashuu",
+        "jmsdf_cg_asev",
+        "jmsdf_ddg_kongo_bmd named DDG-174 Kirishima"
       ]
     },
     {
@@ -4585,7 +4587,8 @@
         "ko_ddg-991 x3",
         "ko_ddh-975_kvls x2",
         "ko_ffg-818 x3",
-        "ko_ffg-828 x2"
+        "ko_ffg-828 x2",
+        "ko_ffg-811 x2"
       ]
     },
     {
@@ -4616,7 +4619,9 @@
         "pn_ffg-06 x2",
         "phl_ff_hamilton x2",
         "phl_lpd_tarlac",
-        "phl_fs_pohang"
+        "phl_fs_pohang",
+        "pn_ffg-150 named FF-150 BRP Jose Rizal",
+        "ko_pcc-756_pn named PS-39 BRP Conrado Yap"
       ]
     },
     {
@@ -4758,7 +4763,8 @@
       "type": "Surface",
       "units": [
         "ins_d-66 x2",
-        "ins_d-63 x2"
+        "ins_d-63 x2",
+        "ins_F-33 x2 named INS Nilgiri; INS Udaygiri"
       ]
     },
     {
@@ -4882,7 +4888,8 @@
         "plan_type_055_2020 x2",
         "plan_type_052d_p2_1 x2",
         "plan_type_054a_p4 x2",
-        "plan_aor_type901"
+        "plan_aor_type901",
+        "plan_type_052d_p4 x2"
       ]
     },
     {
@@ -4894,7 +4901,8 @@
         "plan_type_052d_p3 x2",
         "plan_type_054a_p5 x2",
         "plan_type_056a x3",
-        "plan_lpd_type_071 x2"
+        "plan_lpd_type_071 x2",
+        "plan_type_054b_p1"
       ]
     },
     {
@@ -5047,7 +5055,8 @@
       "type": "Surface",
       "units": [
         "rfn_ffg_11356 x2",
-        "rfn_cvt_21631 x3"
+        "rfn_cvt_21631 x3",
+        "wp_pk_bykov x2 named Vasily Bykov (368); Dmitry Rogachev (375)"
       ]
     },
     {
@@ -5221,7 +5230,8 @@
         "plan_ss_type_039b named Changcheng334",
         "plan_ss_type_039a named Changcheng330",
         "plan_ssn_type_093b x2",
-        "plan_ss_type_039a x2"
+        "plan_ss_type_039a x2",
+        "plan_ssn_type_093b x2"
       ]
     },
     {
@@ -5233,7 +5243,8 @@
         "plan_ss_type_039 named PLAN Changcheng 320",
         "plan_ss_kilo named Yuan Zheng 64 Hao (364)",
         "plan_ss_type_039a x3",
-        "plan_ss_kilo x4"
+        "plan_ss_kilo x4",
+        "plan_ss_type_039c x2"
       ]
     },
     {
@@ -5435,7 +5446,8 @@
         "plan_ssn_type_093a",
         "plan_ssn_type_093a x2",
         "plan_ssn_type_093b",
-        "plan_ssn_type_093 x2"
+        "plan_ssn_type_093 x2",
+        "plan_ssn_type_095"
       ]
     },
     {
@@ -5459,7 +5471,8 @@
       "units": [
         "plan_ss_type_039c",
         "plan_ss_type_039b x3",
-        "plan_ss_kilo x2"
+        "plan_ss_kilo x2",
+        "plan_ss_type_039c x2"
       ]
     },
     {
@@ -5551,7 +5564,9 @@
         "wp_ssgn_yasen",
         "wp_ssbn_borei x2",
         "wp_ssgn_oscar2 x2",
-        "wp_ssn_akula"
+        "wp_ssn_akula",
+        "wp_ssgn_yasen_m x2 named K-573 Novosibirsk; K-571 Krasnoyarsk",
+        "wp_ssbn_borei_a x2 named K-552 Knyaz Oleg; K-553 Generalissimus Suvorov"
       ]
     },
     {
@@ -5653,7 +5668,8 @@
       "units": [
         "usn_ssn_virginia_block3 x2",
         "usn_ssn_virginia_block4 x2",
-        "usn_ssn_los_angeles_flt3_2026 x3"
+        "usn_ssn_los_angeles_flt3_2026 x3",
+        "usn_ssn_virginia_block4"
       ]
     },
     {
@@ -5677,7 +5693,8 @@
       "units": [
         "usn_ssn_virginia_block4 x2",
         "usn_ssn_virginia_block3 x2",
-        "usn_ssn_los_angeles_flt3_2026"
+        "usn_ssn_los_angeles_flt3_2026",
+        "usn_ssn_virginia_block4 x2"
       ]
     },
     {
@@ -5699,7 +5716,8 @@
       "base": "home_jpn_yokosuka",
       "type": "Surface",
       "units": [
-        "jmsdf_ssn_unryu x4"
+        "jmsdf_ssn_unryu x4",
+        "jmsdf_ss_taigei x3 named SS-513 Taigei; SS-514 Hakugei; SS-515 Jingei"
       ]
     },
     {
@@ -5876,7 +5894,9 @@
       "base": "home_jpn_kure",
       "type": "Surface",
       "units": [
-        "jmsdf_ssn_unryu x3"
+        "jmsdf_ssn_unryu x3",
+        "jmsdf_ss_taigei x2 named SS-516 Raigei; SS-517 Chogei",
+        "jmsdf_ss_oryu x2 named SS-511 Oryu; SS-512 Toryu"
       ]
     },
     {
@@ -6236,7 +6256,8 @@
       "name": "Russian Eastern Mediterranean detachment",
       "type": "Surface",
       "units": [
-        "rfn_ffg_11356"
+        "rfn_ffg_11356",
+        "wp_skr_admiral_grigorovich_rsa named Admiral Essen (751)"
       ],
       "at": [
         35,
@@ -6338,6 +6359,492 @@
         "plan_aor_type903a"
       ],
       "cargo": "full"
+    },
+    {
+      "name": "CVN-78 Gerald R. Ford group",
+      "side": "blue",
+      "base": "usa_norfolk_naval_station_norfolk",
+      "type": "Surface",
+      "at": [
+        34.5,
+        19.5
+      ],
+      "units": [
+        "usn_cvn_gerald_r_ford named CVN-78 Gerald R. Ford",
+        "usn_ddg_burke_f1_062_late named DDG-61 Ramage",
+        "usn_ddg_burke_f2_075_late named DDG-74 McFaul",
+        "usn_ddg_burke_f2a_113 named DDG-116 Thomas Hudner",
+        "usn_tao_kaiser named T-AO 203 USNS Laramie"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "LHD-8 Makin Island amphibious ready group",
+      "side": "blue",
+      "base": "usp_sandiego_naval_base_san_diego",
+      "type": "Surface",
+      "at": [
+        26.0,
+        128.5
+      ],
+      "units": [
+        "usn_lhd_wasp named LHD-8 Makin Island",
+        "usn_ddg_burke_f2a_113"
+      ]
+    },
+    {
+      "name": "NAS Oceana F/A-18E Block III",
+      "side": "blue",
+      "base": "ops_usa_oceana",
+      "type": "Air",
+      "units": [
+        "usn_fa-18e_blk3 x12"
+      ]
+    },
+    {
+      "name": "NAS Oceana F/A-18F Block III",
+      "side": "blue",
+      "base": "ops_usa_oceana",
+      "type": "Air",
+      "units": [
+        "usn_fa-18f_blk3c x8"
+      ]
+    },
+    {
+      "name": "NAS Oceana MQ-28N Ghost Bat (evaluation)",
+      "side": "blue",
+      "base": "ops_usa_oceana",
+      "type": "Air",
+      "units": [
+        "usn_mq-28n x6"
+      ]
+    },
+    {
+      "name": "NAS Whidbey Island EA-18G Growler",
+      "side": "blue",
+      "base": "ops_usa_whidbey",
+      "type": "Air",
+      "units": [
+        "usn_ea-18g x6"
+      ]
+    },
+    {
+      "name": "Kadena Air Base F-15EX Eagle II",
+      "side": "blue",
+      "base": "ops_usa_kadena",
+      "type": "Air",
+      "units": [
+        "usaf_f-15ex_SEII x12"
+      ]
+    },
+    {
+      "name": "Kadena Air Base E-3G Sentry",
+      "side": "blue",
+      "base": "ops_usa_kadena",
+      "type": "Air",
+      "units": [
+        "usaf_e-3g x2"
+      ]
+    },
+    {
+      "name": "Kadena Air Base KC-135",
+      "side": "blue",
+      "base": "ops_usa_kadena",
+      "type": "Air",
+      "units": [
+        "usaf_stratotanker x4"
+      ]
+    },
+    {
+      "name": "Misawa Air Base F-16CM",
+      "side": "blue",
+      "base": "ops_usa_misawa",
+      "type": "Air",
+      "units": [
+        "usaf_f-16cm-bl52d x12"
+      ]
+    },
+    {
+      "name": "Hickam Airfield F-22A Raptor",
+      "side": "blue",
+      "base": "ops_usa_hickam",
+      "type": "Air",
+      "units": [
+        "usaf_f-22 x12"
+      ]
+    },
+    {
+      "name": "HMAS Hobart task group",
+      "side": "blue",
+      "base": "aus_stirling_hmas_stirling",
+      "type": "Surface",
+      "at": [
+        -34.3,
+        151.6
+      ],
+      "units": [
+        "ran_ddg_hobart_alt_late x3 named DDG 39 HMAS Hobart; DDG 41 HMAS Brisbane; DDG 42 HMAS Sydney",
+        "ran_ffh_anzac named FFH 153 HMAS Stuart",
+        "ran_aor_supply named A195 HMAS Supply"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "HMAS Canberra amphibious group",
+      "side": "blue",
+      "base": "aus_stirling_hmas_stirling",
+      "type": "Surface",
+      "at": [
+        -11.9,
+        129.6
+      ],
+      "units": [
+        "ran_lhd_canberra_late named L02 HMAS Canberra",
+        "ran_ffh_anzac named FFH 155 HMAS Ballarat"
+      ]
+    },
+    {
+      "name": "Ghost Shark XL-AUV flotilla",
+      "side": "blue",
+      "base": "aus_stirling_hmas_stirling",
+      "type": "Surface",
+      "at": [
+        -31.6,
+        114.9
+      ],
+      "units": [
+        "ran_ghost_shark_torpedo2_esm x3 named Ghost Shark GS-01; Ghost Shark GS-03; Ghost Shark GS-04"
+      ]
+    },
+    {
+      "name": "RAAF Base Amberley F/A-18F Super Hornet",
+      "side": "blue",
+      "base": "ops_aus_amberley",
+      "type": "Air",
+      "units": [
+        "raaf_fa-18f x12"
+      ]
+    },
+    {
+      "name": "RAAF Base Amberley EA-18G Growler",
+      "side": "blue",
+      "base": "ops_aus_amberley",
+      "type": "Air",
+      "units": [
+        "raaf_ea-18g_2026 x6"
+      ]
+    },
+    {
+      "name": "RAAF Base Amberley MQ-28A Ghost Bat",
+      "side": "blue",
+      "base": "ops_aus_amberley",
+      "type": "Air",
+      "units": [
+        "raaf_mq-28a x8"
+      ]
+    },
+    {
+      "name": "RAAF Base Amberley KC-30A",
+      "side": "blue",
+      "base": "ops_aus_amberley",
+      "type": "Air",
+      "units": [
+        "aus_a330_mrtt x2"
+      ]
+    },
+    {
+      "name": "RAAF Base Williamtown F-35A",
+      "side": "blue",
+      "base": "ops_aus_williamtown",
+      "type": "Air",
+      "units": [
+        "raaf_f-35a x16"
+      ]
+    },
+    {
+      "name": "RAAF Base Williamtown E-7A Wedgetail",
+      "side": "blue",
+      "base": "ops_aus_williamtown",
+      "type": "Air",
+      "units": [
+        "E7A_Wedgetail x2"
+      ]
+    },
+    {
+      "name": "RAAF Base Edinburgh P-8A Poseidon",
+      "side": "blue",
+      "base": "ops_aus_edinburgh",
+      "type": "Air",
+      "units": [
+        "raaf_p8 x6"
+      ]
+    },
+    {
+      "name": "JS Kaga escort flotilla",
+      "side": "blue",
+      "base": "home_jpn_kure",
+      "type": "Surface",
+      "at": [
+        33.2,
+        133.9
+      ],
+      "units": [
+        "jmsdf_cvm_kaga named DDH-184 Kaga",
+        "jmsdf_ddg_kongo_bmd named DDG-176 Chokai",
+        "jmsdf_dd_akizuki x2 named DD-115 Akizuki; DD-118 Fuyuzuki"
+      ]
+    },
+    {
+      "name": "JS Izumo escort flotilla",
+      "side": "blue",
+      "base": "home_jpn_yokosuka",
+      "type": "Surface",
+      "at": [
+        34.4,
+        139.9
+      ],
+      "units": [
+        "jmsdf_ddh_izumo named DDH-183 Izumo",
+        "jmsdf_ddg_kongo_bmd named DDG-175 Myoko",
+        "jmsdf_dd_akizuki x2 named DD-116 Teruzuki; DD-117 Suzutsuki",
+        "jmsdf_aoe_mashu named AOE-426 Oumi"
+      ]
+    },
+    {
+      "name": "Mogami-class frigate division",
+      "side": "blue",
+      "base": "home_jpn_kure",
+      "type": "Surface",
+      "at": [
+        37.0,
+        133.5
+      ],
+      "units": [
+        "jmsdf_ffg_mogami x4 named FFM-5 Yubetsu; FFM-6 Natori; FFM-7 Niyodo; FFM-8 Agano"
+      ]
+    },
+    {
+      "name": "Iwakuni Air Base F-35B (JASDF)",
+      "side": "blue",
+      "base": "ops_jpn_iwakuni",
+      "type": "Air",
+      "units": [
+        "jasdf_f-35b x8"
+      ]
+    },
+    {
+      "name": "Gimhae Air Base F-35A (ROKAF)",
+      "side": "blue",
+      "base": "home_kor_gimhae",
+      "type": "Air",
+      "units": [
+        "rok_f35a x12"
+      ]
+    },
+    {
+      "name": "PLANS Shandong CV17 group",
+      "side": "red",
+      "base": "chn_hainan_yulin_naval_base",
+      "type": "Surface",
+      "at": [
+        17.2,
+        112.6
+      ],
+      "units": [
+        "plan_cv16_liaoning named PLANS Shandong CV17",
+        "plan_type_055_2026 x2 named Dalian (105); Yan'an (106)",
+        "plan_type_052d_p4 x2",
+        "plan_type_054b_p1 named Qinzhou (555)",
+        "plan_type_054a_p5",
+        "plan_aor_type901 named 967 CNS Chaganhu"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "Eastern Theatre surface action group",
+      "side": "red",
+      "base": "chn_zhejiang_ningbo_naval_base",
+      "type": "Surface",
+      "at": [
+        28.6,
+        123.4
+      ],
+      "units": [
+        "plan_type_055_2026 x2 named Wuxi (104); Zunyi (107)",
+        "plan_type_052d_p4 x2",
+        "plan_type_054b_p1",
+        "plan_aor_type903a"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "Eastern Theatre amphibious group",
+      "side": "red",
+      "base": "chn_zhejiang_ningbo_naval_base",
+      "type": "Surface",
+      "at": [
+        29.3,
+        122.9
+      ],
+      "units": [
+        "plan_lpd_type_071 x2",
+        "plan_type_054a_p5 x2"
+      ]
+    },
+    {
+      "name": "South Sea patrol group",
+      "side": "red",
+      "base": "home_chn_zhanjiang",
+      "type": "Surface",
+      "at": [
+        17.4,
+        111.2
+      ],
+      "units": [
+        "plan_type_052d_p4 x2",
+        "plan_type_054a_p5 x2"
+      ]
+    },
+    {
+      "name": "Lingshui Airbase J-35",
+      "side": "red",
+      "base": "chn_hainan_lingshui_airbase",
+      "type": "Air",
+      "units": [
+        "plan_j-35 x12"
+      ]
+    },
+    {
+      "name": "Lingshui Airbase KJ-600",
+      "side": "red",
+      "base": "chn_hainan_lingshui_airbase",
+      "type": "Air",
+      "units": [
+        "plan_kj-600 x2"
+      ]
+    },
+    {
+      "name": "Ledong Naval Air Base H-6J",
+      "side": "red",
+      "base": "ops_chn_ledong",
+      "type": "Air",
+      "units": [
+        "plaaf_h-6j x8"
+      ]
+    },
+    {
+      "name": "Suixi Air Base J-20A",
+      "side": "red",
+      "base": "ops_chn_suixi",
+      "type": "Air",
+      "units": [
+        "plaaf_j-20a x12"
+      ]
+    },
+    {
+      "name": "Zhangzhou Air Base J-16",
+      "side": "red",
+      "base": "ops_chn_zhangzhou",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16 x12"
+      ]
+    },
+    {
+      "name": "Zhangzhou Air Base J-16D",
+      "side": "red",
+      "base": "ops_chn_zhangzhou",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16d x4"
+      ]
+    },
+    {
+      "name": "Anshan Air Base J-16",
+      "side": "red",
+      "base": "ops_chn_anshan",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16 x12"
+      ]
+    },
+    {
+      "name": "Zhangzhou Air Base KJ-500",
+      "side": "red",
+      "base": "ops_chn_zhangzhou",
+      "type": "Air",
+      "units": [
+        "plaaf_kj-500 x2"
+      ]
+    },
+    {
+      "name": "Wugong Air Base H-6N",
+      "side": "red",
+      "base": "home_chn_wugong",
+      "type": "Air",
+      "units": [
+        "plaaf_h-6n x6"
+      ]
+    },
+    {
+      "name": "Cangxian Air Base KJ-500",
+      "side": "red",
+      "base": "ops_chn_cangxian",
+      "type": "Air",
+      "units": [
+        "plaaf_kj-500 x2"
+      ]
+    },
+    {
+      "name": "Pacific Fleet surface action group",
+      "side": "red",
+      "base": "home_rus_vladivostok",
+      "type": "Surface",
+      "at": [
+        41.6,
+        133.8
+      ],
+      "units": [
+        "wp_bpk_udaloy_98 named Admiral Panteleyev (548)",
+        "rfn_cvt_20380_7-12 x2",
+        "rfn_cvt_20385 named Gremyashchiy (337)"
+      ]
+    },
+    {
+      "name": "Knevichi Airfield Su-30SM2",
+      "side": "red",
+      "base": "ops_rus_knevichi",
+      "type": "Air",
+      "units": [
+        "wp_su-30sm2 x12"
+      ]
+    },
+    {
+      "name": "Kamenny Ruchey Tu-22M Backfire",
+      "side": "red",
+      "base": "ops_rus_mongokhto",
+      "type": "Air",
+      "units": [
+        "wp_tu-22m2 x8"
+      ]
+    },
+    {
+      "name": "Kamenny Ruchey Tu-142M Bear-F",
+      "side": "red",
+      "base": "ops_rus_mongokhto",
+      "type": "Air",
+      "units": [
+        "wp_tu-142m x2"
+      ]
+    },
+    {
+      "name": "Yelizovo (Kamchatka) Il-38N",
+      "side": "red",
+      "base": "home_rus_yelizovo",
+      "type": "Air",
+      "units": [
+        "wp_il-38N x3"
+      ]
     }
   ],
   "fogOfWar": true,
@@ -7500,6 +8007,91 @@
         [
           13.15,
           46.3
+        ]
+      ]
+    },
+    {
+      "force": "Ghost Shark XL-AUV flotilla",
+      "points": [
+        [
+          -31.6,
+          114.9
+        ],
+        [
+          -32.4,
+          114.6
+        ],
+        [
+          -33.2,
+          114.7
+        ]
+      ]
+    },
+    {
+      "force": "Mogami-class frigate division",
+      "points": [
+        [
+          37.0,
+          133.5
+        ],
+        [
+          38.6,
+          135.8
+        ],
+        [
+          36.6,
+          136.4
+        ]
+      ]
+    },
+    {
+      "force": "Eastern Theatre surface action group",
+      "points": [
+        [
+          28.6,
+          123.4
+        ],
+        [
+          27.2,
+          122.6
+        ],
+        [
+          26.0,
+          121.4
+        ]
+      ]
+    },
+    {
+      "force": "South Sea patrol group",
+      "points": [
+        [
+          17.4,
+          111.2
+        ],
+        [
+          16.2,
+          112.8
+        ],
+        [
+          15.6,
+          111.0
+        ]
+      ]
+    },
+    {
+      "force": "Pacific Fleet surface action group",
+      "points": [
+        [
+          41.6,
+          133.8
+        ],
+        [
+          40.2,
+          135.6
+        ],
+        [
+          39.0,
+          134.0
         ]
       ]
     }
@@ -8809,6 +9401,7 @@
     "raaf_fa-18a": 46,
     "raaf_fa-18a_2011": 46,
     "raaf_fa-18f": 46,
+    "raaf_mq-28a": 40,
     "raaf_n22": 2,
     "raaf_p8": 89,
     "raaf_queenair": 2,
@@ -9077,6 +9670,7 @@
     "usn_ka-3b": 118,
     "usn_mh-60r_p2": 39,
     "usn_mh-60s": 39,
+    "usn_mq-28n": 40,
     "usn_Mugin5705": 28,
     "usn_orlan10705": 28,
     "usn_p-2h": 89,
@@ -12480,6 +13074,13 @@
       "aircraft": true
     },
     {
+      "unit": "usn_mq-28n",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usn_p-2h",
       "side": "blue",
       "nation": "US",
@@ -13189,6 +13790,13 @@
     },
     {
       "unit": "raaf_fa-18f",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_mq-28a",
       "side": "blue",
       "nation": "Australia",
       "tier": 0,
