@@ -201,6 +201,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// 1500) is the height above which an aircraft view holds the sea;
 			// LocalWeatherClouds=1 (default 0) lets clouds follow too;
 			// LocalWeatherFollow=centre (default view) samples the battle centre.
+			// Beta only, default on: WorldClimate=0 in [Runtime] keeps Dynamic
+			// Campaign Mod's two weather theatres as they are. On, a campaign
+			// whose folder holds sest-climate.json (Global Command Operations)
+			// gets a world theatre: DCM's Pacific and Atlantic regions plus the
+			// file's other seas, monsoons and cyclone basins (WorldClimate.cs).
+			// Independent of WorldStorms; binds DCM on its own and never throws.
+			// WorldClimateDiagnostics=1 (default off) logs the binding.
+			if (Policy.TextOption(lines, "WorldClimate", "1") == "1")
+				WorldClimate.Start(assembly, Policy.TextOption(lines, "WorldClimateDiagnostics", "0") == "1");
 			if (Policy.TextOption(lines, "WorldStorms", "1") == "1")
 			{
 				var localWeather = LocalWeatherOptions.Parse((name, fallback) => Policy.TextOption(lines, name, fallback));
