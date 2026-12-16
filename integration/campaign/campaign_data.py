@@ -202,6 +202,10 @@ EXCUSES = {
         "library", "recolours the tactical map (`ui/`); no unit, no round"),
     "SEST_Name_Fixes": (
         "library", "display-name corrections, one language key each; no unit, no round"),
+    "SEST_Modern_Aircraft": (
+        "library", "one `#!extend` per aircraft it reviews: loadout lists another mod's "
+        "patch hid, altitude presets, F-15E/EX flight data and added loadouts on "
+        "aircraft other mods ship; no unit or round of its own"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "

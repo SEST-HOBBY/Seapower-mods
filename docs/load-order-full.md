@@ -1,6 +1,6 @@
 # Mod tiers — every active mod by tier
 
-Generated from `data/mod-catalog.json` by `tools/generate_load_order.py` — 219 active subscriptions plus the SEST Integration Pack (25 packs consolidated). Top of the Mod Manager = highest priority: the higher-listed mod wins file conflicts.
+Generated from `data/mod-catalog.json` by `tools/generate_load_order.py` — 219 active subscriptions plus the SEST Integration Pack (26 packs consolidated). Top of the Mod Manager = highest priority: the higher-listed mod wins file conflicts.
 
 This is a tier grouping, NOT the load order. The canonical Mod Manager order is `data/load-order.tokens.txt` (220 entries: SEST_Integration plus the 219 Workshop mods); the pack ships it as LOAD-ORDER.txt and SETUP writes it. Where the numbering below differs, the canonical order wins (for example, its last four are **Mil Mi-26 Halo**, **Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)**, **Marine Fauna Expansion** and **Real photos of airplanes and helicopters**).
 
