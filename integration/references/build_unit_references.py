@@ -43,7 +43,7 @@ SHEET = HERE / "UNIT-REFERENCES.csv"
 REVIEW = HERE / "REVIEW.md"
 CACHE = Path.home() / ".cache" / "sest-unit-references"  # raw wikitext, outside the repository
 UA = "SESTUnitReferences/1.0 (https://github.com/SEST-HOBBY/Seapower-mods; offline game-mod reference sheet)"
-GAP = 3.0
+GAP = 2.0
 
 VESSEL_KEYS = ("displacement", "length", "beam", "draft", "draught", "speed", "range",
                "complement", "endurance", "test depth")
@@ -212,12 +212,13 @@ def latest(art):
 def fetch():
     """Fetch every mapped article not already read today; resumable."""
     today = dt.date.today().isoformat()
+    fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
     out = json.loads(EXTRACTS.read_text(encoding="utf-8")) if EXTRACTS.is_file() else {}
     kinds = {}
     for u in units():
         kinds.setdefault(u["article"], u["kind"])
     for n, (art, kind) in enumerate(kinds.items()):
-        if art in out and out[art].get("retrieved") == today:
+        if art in out and out[art].get("retrieved", "") >= fresh:
             continue
         got = latest(art)
         if got is None:
@@ -278,14 +279,66 @@ def designations(text):
 
 
 def query_of(name):
-    name = re.sub(r"\(.*?\)|\[.*?\]|`\d+|\b(Phase|Batch|Block|Flight|Flt\.?)\s*[0-9IVX]+[A-Z]?\b", "", name, flags=re.I)
+    name = re.sub(r"\(.*?\)|\[.*?\]|`\d+|\b(Phase|Batch|Block|Blk\.?|Flight|Flt\.?|Mod\.?)\s*[0-9IVX]+[A-Za-z]{0,2}\b", "", name, flags=re.I)
+    name = re.sub(r"\bPrj\.\s*", "Project ", name).replace('"', " ")
+    name = re.sub(r"\b(Late|Early|MLU|Modernized|Modernised|Upgraded|first batch|second batch)\b", "", name, flags=re.I)
     return re.sub(r"\s+", " ", name).strip(" ,-")
 
 
-def pick(query, titles):
+# What a vessel's type code is called in article titles: the word added to its search, and the
+# group that decides which titles can describe it (a destroyer is never a battleship article).
+TYPE_GROUPS = {
+    "submarine": ("submarine", "SS SSK SSN SSBN SSGN SSG SSHN SSA SSP SSB", ),
+    "carrier": ("aircraft carrier", "CV CVN CVL CVS CVM CVH CVA TAVKR"),
+    "amphibious": ("amphibious ship", "LHD LHA LPH LPD LSD LST LSM LC BDK LSH LSL LPA APA LKA"),
+    "destroyer": ("destroyer", "DDG DD DDH DDL EM BPK DLG"),
+    "cruiser": ("cruiser", "CG CGN CGH RKR TARKR KR CL CLG"),
+    "frigate": ("frigate", "FFG FF FFH DE SKR FRIGATE PF"),
+    "corvette": ("corvette", "FS FSG MPK MRK"),
+    "fast attack": ("missile boat", "PTG PTM FAC PCG PFG"),
+    "patrol": ("patrol vessel", "PT PB FPC FAB PG PKR OPV"),
+    "littoral": ("littoral combat ship", "LCS"),
+    "battleship": ("battleship", "BB BBG"),
+    "auxiliary": ("replenishment ship", "AOE AOR AO T-AO T-AOE AE"),
+    "cargo": ("cargo ship", "AKL T-AKE T-AKR"),
+    "mine warfare": ("minesweeper", "MSC MSO MCM"),
+}
+TYPE_GROUP = {code: group for group, (_, codes) in TYPE_GROUPS.items() for code in codes.split()}
+SHIP_TITLE = re.compile(r"class|ship|frigate|destroyer|corvette|cruiser|battleship|carrier|submarine|vessel|boat|cutter"
+                        r"|oiler|tanker|minesweeper|minehunter|dock|craft|landing|^(USS|HMS|USNS|ROKS|INS|HMAS|HMCS|HMNZS|JS"
+                        r"|TCG|HNLMS|HDMS|HNoMS|HSwMS|BRP|PNS|KRI|HTMS|ARA|BNS|IRIS|ITS|ESPS|FGS|NRP|SPS|ORP|HS|RSS|KD"
+                        r"|ROCS|Project|Type) ", re.I)
+
+
+def title_ok(kind, typ, title):
+    """False for an article that cannot describe a unit of this kind and type code."""
+    t = title.lower()
+    if kind == "aircraft":
+        return not SHIP_TITLE.search(title) or bool(re.search(r"aircraft|helicopter|\d", t))
+    if not SHIP_TITLE.search(title):
+        return False  # 'Tarlac City', 'Hangzhou railway station', 'Antonio Vivaldi'
+    group = TYPE_GROUP.get(typ, "")
+    if group == "submarine":
+        return "submarine" in t
+    if "submarine" in t and group:
+        return False
+    if "battleship" in t and group != "battleship":
+        return False
+    if "battlecruiser" in t and group not in ("cruiser", "battleship"):
+        return False  # Kirov is a battlecruiser on Wikipedia; a Kongo DDG is not
+    if "aircraft carrier" in t and group not in ("carrier", "amphibious", ""):
+        return False
+    if re.search(r"destroyer|cruiser", t) and group in ("corvette", "fast attack", "patrol", "auxiliary", "cargo",
+                                                        "mine warfare", "littoral", "amphibious"):
+        return False  # 'River-class destroyer' for a River-class OPV
+    return True
+
+
+def pick(query, titles, ok=lambda t: True):
     """The first result that is not a list and shares a designation (or, with none, a word) with the query."""
+    titles = [t for t in titles if ok(t)]
     want = designations(query)
-    words = {w for w in re.findall(r"[a-z]{4,}", query.lower())} - {"class", "type", "late", "early", "fictional"}
+    words = {w for w in re.findall(r"[a-z]{4,}", query.lower())} - {"class", "type", "late", "early"} - GENERIC
     for rank, t in enumerate(titles):
         if t.lower().startswith(("list of", "lists of")) or "(disambiguation)" in t.lower():
             continue
@@ -318,27 +371,24 @@ def map_units():
     rows = ca.collect()
     use = ca.usage({r["unit_id"] for r in rows})
     curated = {u["unit_id"] for u in units() if u["mapping"] == "curated"}
-    done = {}
-    if AUTO.is_file():
-        for line in AUTO.read_text(encoding="utf-8").splitlines()[1:]:
-            parts = line.split("\t")
-            done[parts[0]] = parts
     todo = sorted((r for r in rows if use.get(r["unit_id"], 0) and r["name"] and r["unit_id"] not in curated
                    and not r["unit_id"].startswith(("civ_", "all_"))), key=lambda r: -use.get(r["unit_id"], 0))
     out = []
     for n, r in enumerate(todo):
-        if r["unit_id"] in done:
-            out.append(done[r["unit_id"]])
-            continue
+        # searches are cached, so a rerun re-picks every unit with the current rules at no network cost
         kind = "aircraft" if r["kind"] == "aircraft" else "vessel"
         q = query_of(r["name"])
-        titles = search(q)
-        art = pick(q, titles)
-        if not art:
-            q2 = f"{q} {'aircraft' if kind == 'aircraft' else 'ship'}"
-            titles = search(q2)
-            art = pick(q, titles)
-        out.append([r["unit_id"], kind, art.replace(" ", "_"), q, " | ".join(titles[:3])])
+        ok = lambda t, kind=kind, typ=r["type"]: title_ok(kind, typ, t)
+        word = TYPE_GROUPS.get(TYPE_GROUP.get(r["type"], ""), ("",))[0] if kind == "vessel" else ""
+        tries = ([f"{q} {word}"] if word and word.split()[0] not in q.lower() else []) + [q] + \
+                [f"{q} {'aircraft' if kind == 'aircraft' else 'ship'}"]
+        art, titles = "", []
+        for query in tries:
+            titles = search(query)
+            art = pick(q, titles, ok)
+            if art:
+                break
+        out.append([r["unit_id"], kind, art.replace(" ", "_"), q, r["type"], " | ".join(titles[:3])])
         print(f"[{n + 1}/{len(todo)}] {r['unit_id']}: {q!r} -> {art or '-'}", flush=True)
         if n % 20 == 0:
             write_auto(out)
@@ -346,7 +396,7 @@ def map_units():
 
 
 def write_auto(out):
-    AUTO.write_text("unit_id\tkind\tarticle\tquery\tsearch_results\n"
+    AUTO.write_text("unit_id\tkind\tarticle\tquery\ttype\tsearch_results\n"
                     + "".join("\t".join(r) + "\n" for r in sorted(out)), encoding="utf-8")
 
 

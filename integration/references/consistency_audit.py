@@ -333,6 +333,28 @@ def copies(rows, use):
     return sorted(out, key=lambda x: -x["uses"])
 
 
+def guard(rows):
+    """Flags on values that an SEST pack itself sets: the part of this audit SEST can be held to.
+
+    [{subject, check, detail, file}]: pass 1's checks where the flagged key comes from an
+    integration/ file, and copy groups where an SEST file sets the shared mass or hull of a
+    different family. tools/tests/test_unit_stat_guard.py compares them with a reviewed baseline."""
+    out = []
+    for f in checks(rows, {}):
+        if f["file"].startswith("integration/"):
+            out.append({"subject": f["unit_id"], "check": f["check"], "detail": f["detail"], "file": f["file"]})
+    for g in copies(rows, {}):
+        if g["note"]:
+            continue
+        ids = {m.split(" (")[0] for fam in g["members"].split(" | ") for m in fam.split("; ")}
+        keys = ("EmptyMass", "MaxFuel") if g["kind"] == "aircraft" else ("Length", "Beam", "Displacement")
+        for r in rows:
+            if r["unit_id"] in ids and all(r["where"].get(k, "").startswith("integration/") for k in keys):
+                out.append({"subject": r["unit_id"], "check": "another family's exact numbers",
+                            "detail": g["shared"], "file": r["where"][keys[0]]})
+    return out
+
+
 def main():
     rows = collect()
     use = usage({r["unit_id"] for r in rows})
