@@ -12,7 +12,7 @@ that is not on its list.
     python3 integration/world-sandbox/make_gco_portrait.py <original> mno_rn_01.png \\
         --box X,Y,W,H --navy rn --rank vice_admiral --from 2015 \\
         --credit "..." --licence "CC BY 4.0" --source https://commons.wikimedia.org/wiki/File:... \\
-        [--subject "Vice Admiral ..."] [--to 2030]
+        [--subject "Vice Admiral ..."] [--to 2030] [--source-file https://upload.wikimedia.org/...]
 
 --box is the head-and-shoulders box in the original's pixels: X, Y of its top
 left corner, then width and height. A box that is not 4:5 is grown around its
@@ -20,6 +20,12 @@ centre to 4:5 (never shrunk), then kept inside the picture. A box smaller than
 the output is refused unless --upscale is given: a blown-up face looks worse
 than DCM's painted one. The original is read, never written. Output is
 deterministic: same original and box, same bytes.
+
+--source-file is the https address of the exact file read, when that is not
+the original named on the file page: Wikimedia serves busy clients only its
+standard thumbnail sizes, so a picture may be cut from the 960-pixel copy.
+The entry then records it as sourceFile, and sourceSha256 and crop are that
+file's.
 """
 import argparse
 import hashlib
@@ -76,6 +82,7 @@ def main(argv=None):
     a.add_argument("--licence", required=True)
     a.add_argument("--source", required=True)
     a.add_argument("--subject")
+    a.add_argument("--source-file", help="https address of the exact file read, if not the page's original")
     a.add_argument("--upscale", action="store_true")
     a.add_argument("--out", default=str(SOURCE), help="folder to write the PNG to (default: gco_commanders)")
     args = a.parse_args(argv)
@@ -90,6 +97,8 @@ def main(argv=None):
             entry[k] = v
     entry.update({"kind": "photograph", "subject": args.subject, "credit": args.credit, "licence": args.licence,
                   "source": args.source, "sourceSha256": sha, "crop": crop})
+    if args.source_file:
+        entry["sourceFile"] = args.source_file
     if entry["subject"] is None:
         del entry["subject"]
     json.dump(entry, sys.stdout, ensure_ascii=False)

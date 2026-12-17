@@ -133,6 +133,8 @@ def check(spec):
             problems.append(f"{f}: kind is not photograph (owner, 16 Dec 2026: real licensed photos only)")
         if not str(p.get("source", "")).startswith("https://"):
             problems.append(f"{f}: source is not the https address of the file's page (its licence is read there)")
+        if "sourceFile" in p and not str(p["sourceFile"]).startswith("https://"):
+            problems.append(f"{f}: sourceFile is not the https address of the file the crop was made from")
         if not HEX64.match(str(p.get("sourceSha256", ""))):
             problems.append(f"{f}: no sourceSha256 (the SHA-256 of the original file the crop was made from)")
         crop = p.get("crop")
