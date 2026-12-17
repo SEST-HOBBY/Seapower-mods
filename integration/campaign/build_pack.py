@@ -2507,7 +2507,8 @@ def standalone_escorts(mission):
     A window that caps the force (max_units) caps the task group too: the
     anchor is one of them, so Weapons Free ("one ship of your choosing")
     sails its anchor alone, as its briefing says. Each escort is a hull no
-    blue unit of the mission already sails (see STANDALONE_ESCORTS)."""
+    blue unit of the mission already sails (see STANDALONE_ESCORTS); a row
+    with no free hull is left out."""
     if (not (mission.get("generation") and mission.get("anchor"))
             or mission.get("detached") or mission.get("group") == "dispatch"):
         return []
@@ -2525,7 +2526,9 @@ def standalone_escorts(mission):
     # contacts the Tight missions want identified first (28 copies, 17 Dec).
     carry = {k: lead[k] for k in ("route", "telegraph", "loop", "weapons", "radars", "skill")
              if k in lead}
-    taken ={(u["type"], unit_variant(u)) for u in mission["units"]
+    # Held units count: a ship an event releases later (the SL07 relief
+    # corvette BRP Conrado Yap, a Pohang) still sails in the mission.
+    taken = {(u["type"], unit_variant(u)) for u in mission["units"]
              if u["side"] == "blue" and u["station"] != STANDALONE_STATION}
     out = []
     for r in rows:
@@ -2534,8 +2537,10 @@ def standalone_escorts(mission):
         names = r.pop("names", {})
         pick = next((v for v in prefs if (r["type"], v) not in taken), None)
         if pick is None:
-            raise SystemExit(f"{mission['key']}: every {r['type']} hull the Scenario "
-                             f"escort may take ({', '.join(prefs)}) already sails in it")
+            # Every hull this row may take already sails: one escort fewer
+            # beats two ships with one name. The SCENARIO PLAY note lists
+            # only the escorts that sail.
+            continue
         taken.add((r["type"], pick))
         row = dict(carry, side="blue", station=STANDALONE_STATION, variant=pick, **r)
         if pick in names:
