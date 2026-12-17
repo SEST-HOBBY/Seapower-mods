@@ -57,6 +57,16 @@
 // 0): see TileGuard below. It is the only part that patches game code, and
 // it does so through the HarmonyX BepInEx has already loaded.
 //
+// Since 17 Dec 2026 (1.3.1) the DLL asks Keel to start it before the game's
+// first load screen (Keel.BlockingStart, Keel 0.9.0 and later: "a mod that
+// replaces the load-screen pictures must run before the first one shows").
+// Without it Keel starts the plugin with the other mods once the game's
+// start-up load screen is done, about two minutes in on a 218-mod install,
+// so that whole screen and the first seconds of the menu showed the game's
+// own pictures and film. The start itself takes about 12 ms. The pack's own
+// Workshop folder (3849057685) now counts as SEST's, like SEST_Integration,
+// so its photographs are no longer painted over with other SEST photographs.
+//
 // Built by build_plugin.py against Unity's public API and Anchor Chain's
 // two public types (stubs/AnchorChain.cs).
 using System;
@@ -68,12 +78,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
+// Keel reads this before the game's first frame; loaders that do not know it
+// ignore it and start the plugin as before.
+[assembly: AssemblyMetadata("Keel.BlockingStart", "true")]
+
 namespace Sest.MenuBackground
 {
     // Anchor Chain creates this with Activator.CreateInstance, which a Unity
     // component cannot be, so the entry point builds the component itself on
     // a GameObject that survives scene changes.
-    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.3.0")]
+    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.3.1")]
     public class MenuBackgroundMod : IAnchorChainMod
     {
         public void TriggerEntryPoint()
@@ -88,7 +102,8 @@ namespace Sest.MenuBackground
     {
         const string Tag = "[SEST Menu] ";
         const string IniName = "sest_menu.ini";
-        const string SestWorkshopId = "3812461539";
+        // Modern Naval Operations, then the retired R16 item.
+        static readonly string[] SestWorkshopIds = { "3849057685", "3812461539" };
 
         class Swapped
         {
@@ -358,7 +373,7 @@ namespace Sest.MenuBackground
             {
                 DirectoryInfo steamapps = new DirectoryInfo(Application.dataPath).Parent.Parent.Parent;
                 string content = Path.Combine(Path.Combine(Path.Combine(steamapps.FullName, "workshop"), "content"), "1286220");
-                tries.Add(Path.Combine(Path.Combine(content, SestWorkshopId), "plugins"));
+                foreach (string id in SestWorkshopIds) tries.Add(Path.Combine(Path.Combine(content, id), "plugins"));
                 if (Directory.Exists(content))
                     foreach (string d in Directory.GetDirectories(content)) tries.Add(Path.Combine(d, "plugins"));
             }
@@ -1194,7 +1209,7 @@ namespace Sest.MenuBackground
             string n = name.Replace('\\', '/').ToLowerInvariant();
             if (n.IndexOf(":/", StringComparison.Ordinal) < 0 && !n.StartsWith("/")) return false;   // not a file
             if (!(n.EndsWith(".png") || n.EndsWith(".jpg") || n.EndsWith(".jpeg"))) return false;
-            if (n.Contains("/sest_integration/") || n.Contains("/3812461539/")) return false;
+            if (n.Contains("/sest_integration/") || n.Contains("/3849057685/") || n.Contains("/3812461539/")) return false;
             // Menu backdrops and loading screens only. Anything in a campaigns
             // or missions folder (title art, briefing pictures, maps) is the
             // scenario's own and is never painted over.

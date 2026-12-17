@@ -1,12 +1,16 @@
-MODERN NAVAL OPERATIONS 1.0 - the load order it was tested with
+MODERN NAVAL OPERATIONS 1.0.1 - the load order it was tested with
 
 218 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against.
 
-The one rule that matters: Modern Naval Operations sits ABOVE every
-Workshop mod. Its unit and campaign files are whole-file replacements,
+Two rules matter. Modern Naval Operations sits ABOVE every other
+Workshop mod: its unit and campaign files are whole-file replacements,
 so anything that outranks them wins instead and the fix they carry is
-gone. MNO Loader and Keel can sit anywhere, as long as both are on.
+gone. MNO Loader sits directly above it, at the very top: SEST's
+plugins in Modern Naval Operations start after MNO Compat in MNO
+Loader, and Keel warns about the load order when they are the other
+way round. MNO Loader has no unit or campaign files, so it outranks
+nothing. Keel can sit anywhere, as long as it is on.
 
 A mod you have subscribed to that is not on this list is not a
 problem: put it at the bottom, where it cannot outrank anything
@@ -14,8 +18,8 @@ named here.
 
    #  workshop id   mod
 
-   1. 3849057685    Modern Naval Operations (this item)
-   2. (Required)    MNO Loader (see Required Items on the Steam page)
+   1. (Required)    MNO Loader (see Required Items on the Steam page)
+   2. 3849057685    Modern Naval Operations (this item)
    3. 3380210757    Anchor Chain
    4. 3784474738    Euromod - Anchorchain Expansion Pack
    5. 3789188689    PLA & PLAN & PLAAF AEP
