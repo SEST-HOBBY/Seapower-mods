@@ -1593,6 +1593,12 @@ Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Royal_Saudi_Navy_AS565_Panther.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+pashin - Akademik Pashin tanker
+Creator: Anastas nevsky
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File:Tanker_Akademik_Pashin.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 pegasus - Pegasus class hydrofoil
 Creator: U.S. Navy
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:USS_Pegasus_(PHM-1)_underway_c1975.jpg#Licensing
