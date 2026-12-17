@@ -4209,6 +4209,12 @@ class StandalonePlay(unittest.TestCase):
                                         variant="Variant1", route=[(6.0, 121.0, 0)])])
         first = bp.standalone_escorts(sulu)[0]
         self.assertEqual((first["variant"], first["name"]), ("Variant2", "Antonio Luna FFG-151"))
+        # A held ship counts (1.1's SL07 relief corvette is a Pohang, the
+        # only Pohang hull): that escort row stays home, the rest sail.
+        relief = U("blue", "philippines-luzon-line", "phl_fs_pohang", "relief",
+                   variant="Variant1", held="Relief")
+        rows = bp.standalone_escorts(dict(sulu, units=sulu["units"] + [relief]))
+        self.assertEqual([(r["type"], r["variant"]) for r in rows], [("pn_ffg-150", "Variant2")])
 
     def test_the_escorts_hold_the_anchors_stance(self):
         # Ayungin's "fire on nothing": an escort at Free beside an anchor at
