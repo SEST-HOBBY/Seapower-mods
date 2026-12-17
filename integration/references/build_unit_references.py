@@ -23,6 +23,7 @@ Only short factual extracts are stored (figures are facts; the article text
 stays on Wikipedia under CC BY-SA 4.0, credited by its link).
 """
 import csv
+from collections import defaultdict
 import datetime as dt
 import json
 import re
@@ -365,6 +366,43 @@ GENERIC = {"class", "frigate", "destroyer", "corvette", "cruiser", "carrier", "s
            "replenishment", "amphibious", "assault", "escort", "auxiliary", "training", "trainer", "light", "heavy"}
 
 
+# Names the search cannot resolve: Soviet project numbers, NATO and export names, marks of a family
+# whose article carries the family name. Matched on the unit's in-game name before any search.
+PRJ = r"(?:Proje[ck]t|Prj\.?|pr\.?)\s*"  # "Project 941", "Projekt 12411", "Prj.941"
+KNOWN = [(re.compile(rx, re.I), art) for rx, art in (
+    (PRJ + r"667BDRM|Delta IV", "Delta-class submarine"), (PRJ + r"941\b|Typhoon-class", "Typhoon-class submarine"),
+    (PRJ + r"949A?\b|Oscar", "Oscar-class submarine"), (PRJ + r"661\b|Papa-class", "Soviet submarine K-222"),
+    (PRJ + r"971|Shchuka-B", "Akula-class submarine"), (PRJ + r"685\b|Plavnik", "Soviet submarine K-278 Komsomolets"),
+    (PRJ + r"945|Barrakuda|Kondor", "Sierra-class submarine"), (PRJ + r"671", "Victor-class submarine"),
+    (PRJ + r"677\b|\bLada\b", "Lada-class submarine"), (PRJ + r"955|Borei|Borey", "Borei-class submarine"),
+    (PRJ + r"885|Yasen", "Yasen-class submarine"), (PRJ + r"1124|Grisha|Albatros", "Grisha-class corvette"),
+    (PRJ + r"1241|Tarantul|Molniya", "Tarantul-class corvette"), (PRJ + r"1135[0-5]?\b|Krivak", "Krivak-class frigate"),
+    (PRJ + r"61(M|MP|E|ME)?\b|Kashin|Sderzhanny", "Kashin-class destroyer"),
+    (PRJ + r"20380|Steregushchiy|Soobrazitelnyy", "Steregushchiy-class corvette"),
+    (r"Sovremenn|Type 956|" + PRJ + r"956", "Sovremenny-class destroyer"),
+    (r"\bAlligator|" + PRJ + r"1171", "Alligator-class landing ship"),
+    (r"\bOsa\b", "Osa-class missile boat"), (r"\bP4-class", "P 4-class torpedo boat"),
+    (r"\bP6-class", "P 6-class torpedo boat"), (r"\bZhuk\b", "Zhuk-class patrol boat"),
+    (r"Ka-27RLD|Ka-31", "Kamov Ka-31"), (r"\bKa-2[78]", "Kamov Ka-27"), (r"\bMi-8", "Mil Mi-8"),
+    (r"MiG-29K", "Mikoyan MiG-29K"), (r"MiG-29", "Mikoyan MiG-29"), (r"\bZ-9", "Harbin Z-9"),
+    (r"Sea Lynx|Super Lynx|\bLynx\b", "Westland Lynx"), (r"Merlin HM", "AgustaWestland AW101"),
+    (r"\b(AB|Bell)[- ]?212", "Bell 212"), (r"KC-30|A330 MRTT", "Airbus A330 MRTT"),
+    (r"Eurofighter|Typhoon FGR|EF2000|C\.16 Typhoon", "Eurofighter Typhoon"), (r"\bB-52", "Boeing B-52 Stratofortress"),
+    (r"\bAH-64", "Boeing AH-64 Apache"), (r"Alvaro de Bazan|Álvaro de Bazán", "Álvaro de Bazán-class frigate"),
+    (r"\bF123\b|Brandenburg-class", "Brandenburg-class frigate"), (r"Mash[uū]+-class", "Mashū-class replenishment ship"),
+    (r"Hy[uū]+ga", "Hyūga-class helicopter destroyer"), (r"Unry[uū]|S[oō]ry[uū]", "Sōryū-class submarine"),
+    (r"Sn[oø]gg", "Snøgg-class torpedo boat"), (r"Type 004", "Type 004 aircraft carrier"),
+    (r"\bLuda\b|Type 051\b", "Type 051 destroyer"), (r"Type 033\b|Romeo", "Romeo-class submarine"),
+    (r"Perry", "Oliver Hazard Perry-class frigate"), (r"Tide-class", "Tide-class tanker"),
+    (r"Kongō-class|Kongo-class", "Kongō-class destroyer"), (r"Andrea Doria class|Orizzonte", "Horizon-class frigate"),
+    (r"River-class", "River-class offshore patrol vessel"), (r"Galicia", "Galicia-class landing platform dock"),
+)]
+
+
+def known(name):
+    return next((art for rx, art in KNOWN if rx.search(name)), "")
+
+
 def map_units():
     """Search an article for every unit MNO places that units.tsv does not list; writes units-auto.tsv."""
     import consistency_audit as ca  # same folder
@@ -382,8 +420,8 @@ def map_units():
         word = TYPE_GROUPS.get(TYPE_GROUP.get(r["type"], ""), ("",))[0] if kind == "vessel" else ""
         tries = ([f"{q} {word}"] if word and word.split()[0] not in q.lower() else []) + [q] + \
                 [f"{q} {'aircraft' if kind == 'aircraft' else 'ship'}"]
-        art, titles = "", []
-        for query in tries:
+        art, titles = known(r["name"]), []
+        for query in ([] if art else tries):
             titles = search(query)
             art = pick(q, titles, ok)
             if art:
@@ -556,6 +594,7 @@ def game_values(u):
     return e, vals, {fig: where.get(k) for fig, k in key_of.items()}
 
 
+FLOOR = re.compile(r"in excess of|or over|\bover\b|more than|or more|\d\s*\+|exceed|at least|\bplus\b", re.I)
 GAME_KEY = {"length_m": "[General] Length", "beam_m": "[General] Beam", "displacement_t": "[Physics] Displacement",
             "max_speed_kn": "[Physics] MaxForwardVelocity", "ceiling_ft": "Ceiling", "span_m": "WingSpan",
             "empty_kg": "EmptyMass", "fuel_kg": "MaxFuel", "range_km": "SpeedAndRange_Cruise range",
@@ -595,7 +634,7 @@ def report():
                 row_note = (f"PerEngineMaxPower is not set; PerEngineMaxThrust {game['thrust_kn'] * 1000:g} looks like "
                             f"the power in watts, which the game reads as {game['thrust_kn']:g} kN of jet thrust")
                 rows.append({"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "mapping": u["mapping"],
-                             "figure": fig, "game_key": "PerEngineMaxThrust (power typed as thrust)",
+                             "article": a["title"], "figure": fig, "game_key": "PerEngineMaxThrust (power typed as thrust)",
                              "game_value": "", "game_file": str(Path(e.set_by(*where["thrust_kn"])).relative_to(ROOT))
                              if where.get("thrust_kn") else "", "published_value": f"{pv:g}", "published_unit": punit,
                              "difference": "", "flag": "check", "note": row_note, "published_text": raw[:240],
@@ -622,10 +661,14 @@ def report():
                 # the sea-level key may sit well below it, never above it
                 flag = "check" if delta > TOLERANCE[fig] else "ok (sea level below the published maximum)" \
                     if delta < -TOLERANCE[fig] else "ok"
+            elif fig == "max_speed_kn" and delta > 0 and FLOOR.search(expand_convert(raw)):
+                # navies publish warship and submarine speeds as a floor ("in excess of 30 knots", "25+")
+                flag = "ok (published as a minimum)"
             else:
                 flag = "check" if abs(delta) > TOLERANCE[fig] else "ok"
             src = e.set_by(*where[fig]) if (e and where.get(fig)) else None
-            row = {"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "mapping": u["mapping"], "figure": fig,
+            row = {"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "mapping": u["mapping"],
+                   "article": a["title"], "figure": fig,
                    "game_key": (f"[{where[fig][0]}] {where[fig][1]}" if where.get(fig) and fig != "empty_plus_fuel_kg" else GAME_KEY[fig]),
                    "game_value": "" if gv is None else f"{gv:g}",
                    "game_file": str(Path(src).relative_to(ROOT)) if src else "",
@@ -637,13 +680,27 @@ def report():
             rows.append(row)
             if flag == "check":
                 flagged.append(row)
+    # An article about another ship or aircraft (the 1912 Kongo battlecruiser for the Kongo DDG) differs on
+    # every size figure at once; a wrong value in the game file differs on one. Two size figures more than
+    # 40% off mark the match itself as doubtful, and those rows are read as a mapping question first.
+    size = {"length_m", "beam_m", "displacement_t", "span_m", "empty_kg"}
+    off = defaultdict(int)
+    for r in rows:
+        if r["figure"] in size and r["difference"] and abs(float(r["difference"].rstrip("%"))) > 40:
+            off[r["unit_id"]] += 1
+    for r in rows:
+        if r["flag"] == "check" and off[r["unit_id"]] >= 2 and r["mapping"] == "auto":
+            r["flag"] = "check mapping"
+    flagged = [r for r in rows if r["flag"] == "check"]
+    doubtful = sorted({(r["unit_id"], r["article"]) for r in rows if r["flag"] == "check mapping"})
     cols = list(rows[0])
     with SHEET.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    write_review(rows, flagged)
-    print(f"{len(rows)} figures for {len({r['unit_id'] for r in rows})} units; {len(flagged)} to check")
+    write_review(rows, flagged, doubtful)
+    print(f"{len(rows)} figures for {len({r['unit_id'] for r in rows})} units; {len(flagged)} to check; "
+          f"{len(doubtful)} units matched to a doubtful article")
 
 
 def owner(path):
@@ -656,23 +713,38 @@ def owner(path):
     return path
 
 
-def write_review(rows, flagged):
+def write_review(rows, flagged, doubtful=()):
+    import consistency_audit as ca  # same folder
+    use = ca.usage({r["unit_id"] for r in rows})
     n_units = len({r["unit_id"] for r in rows})
     ok = sum(r["flag"].startswith("ok") for r in rows)
     lines = ["# Unit figures against published sources", "",
-             f"{n_units} of MNO's most-used units, {len(rows)} figures: {ok} agree within tolerance, "
+             f"{n_units} units that MNO places, {len(rows)} figures: {ok} agree within tolerance, "
              f"{len(flagged)} differ by more than it. Built by build_unit_references.py from extracts.json "
              "(Wikipedia revisions linked per row, which cite the navies' and makers' figures). "
              "Tolerances: dimensions 5%, speed 8%, ceiling and weights 10%, displacement 15%, range 25%; "
              "empty mass plus full fuel must not pass the maximum take-off weight.", "",
              "A difference is a question for the unit's owner, not an error by itself: the game's keys do not "
              "always mean what the published figure means (see the note column), and a mod author may have "
-             "chosen a value on purpose. Nothing here changes a game file.", "",
-             "| Unit | Figure | Game | Published | Diff | Set by | Note |", "|---|---|---|---|---|---|---|"]
-    for r in sorted(flagged, key=lambda r: (r["unit_id"], r["figure"])):
-        lines.append(f"| {r['unit_id']} | {r['figure']} | {r['game_value']} | {r['published_value']} {r['published_unit'].split(' ')[0]} "
-                     f"| {r['difference']} | {owner(r['game_file'])} "
-                     f"| {r['note']} — [source]({r['source']}) |")
+             "chosen a value on purpose. Units in units.tsv were matched to their article by hand (curated); "
+             "the others by search (auto, see units-auto.tsv): read the article column before the figure. "
+             "Nothing here changes a game file.", ""]
+    for title, sel in (("Curated matches", lambda r: r["mapping"] == "curated"),
+                       ("Matched by search", lambda r: r["mapping"] != "curated")):
+        part = [r for r in flagged if sel(r)]
+        lines += [f"## {title}: {len(part)} figures on {len({r['unit_id'] for r in part})} units", "",
+                  "| Unit | Placed | Figure | Game | Published | Diff | Set by | Article |", "|---|---|---|---|---|---|---|---|"]
+        for r in sorted(part, key=lambda r: (-use.get(r["unit_id"], 0), r["unit_id"], r["figure"])):
+            lines.append(f"| {r['unit_id']} | {use.get(r['unit_id'], 0)} | {r['figure']} | {r['game_value']} "
+                         f"| {r['published_value']} {r['published_unit'].split(' ')[0]} | {r['difference']} "
+                         f"| {owner(r['game_file'])} | [{r['article']}]({r['source']}) |")
+        lines.append("")
+    if doubtful:
+        lines += [f"## Doubtful matches: {len(doubtful)} units", "",
+                  "Two or more size figures more than 40% away from the article: most likely the search found "
+                  "another ship or aircraft. Their rows are flagged `check mapping` in UNIT-REFERENCES.csv; "
+                  "match them by hand in units.tsv before reading their figures.", ""]
+        lines += [f"* {uid}: {art}" for uid, art in doubtful]
     REVIEW.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
