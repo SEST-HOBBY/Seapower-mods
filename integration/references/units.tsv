@@ -1,0 +1,56 @@
+# Units checked against published figures: the military units most used in SEST missions and
+# campaigns (count of missions in the 1.0 pack, 17 Dec 2026), plus the 1.0 headline units.
+# kind: vessel or aircraft. article: English Wikipedia title (the infobox and the
+# specifications section, which cite the navies' and makers' own figures). variant: which
+# column of a multi-variant specification applies.
+unit_id	kind	article	variant
+usn_p8	aircraft	Boeing_P-8_Poseidon	P-8A
+raaf_f-35a	aircraft	Lockheed_Martin_F-35_Lightning_II	F-35A
+ran_mh-60r	aircraft	Sikorsky_SH-60_Seahawk	SH-60B (airframe)
+e7a_wedgetail	aircraft	Boeing_E-7_Wedgetail	E-7A
+raaf_mq-4c_triton	aircraft	Northrop_Grumman_MQ-4C_Triton	MQ-4C
+raaf_mq-28a	aircraft	Boeing_MQ-28_Ghost_Bat	MQ-28A
+usn_ea-18g	aircraft	Boeing_EA-18G_Growler	EA-18G
+usn_fa-18f_blk3	aircraft	Boeing_F/A-18E/F_Super_Hornet	F/A-18E/F
+usaf_f-15ex_seii	aircraft	Boeing_F-15EX_Eagle_II	F-15EX
+usaf_kc-46a_boom	aircraft	Boeing_KC-46_Pegasus	KC-46A
+rok_f-50_ph	aircraft	KAI_T-50_Golden_Eagle	FA-50
+jp_f-2a_late	aircraft	Mitsubishi_F-2	F-2A
+plan_j-15	aircraft	Shenyang_J-15	J-15
+plaaf_j16	aircraft	Shenyang_J-16	J-16
+plaaf_jh7a	aircraft	Xian_JH-7	JH-7A
+plaaf_kj-500	aircraft	Shaanxi_KJ-500	KJ-500
+plan_y-9fq	aircraft	Shaanxi_Y-9	Y-9
+plan_ka-31	aircraft	Kamov_Ka-31	Ka-31
+plan_z-9c	aircraft	Harbin_Z-9	Z-9
+phl_h-76	aircraft	Sikorsky_S-76	S-76
+wp_il-78	aircraft	Ilyushin_Il-78	Il-78
+wp_mi-24p	aircraft	Mil_Mi-24	Mi-24
+usn_rq7705	aircraft	AAI_RQ-7_Shadow	RQ-7B
+ran_ffh_anzac	vessel	Anzac-class_frigate	Anzac
+plan_type_054a_p5	vessel	Type_054A_frigate	Type 054A
+plan_type_056a	vessel	Type_056_corvette	Type 056A
+ran_ssg_collins	vessel	Collins-class_submarine	Collins
+ran_ddg_hobart	vessel	Hobart-class_destroyer	Hobart
+plan_cv16_liaoning	vessel	Chinese_aircraft_carrier_Liaoning	Liaoning
+pn_ffg-150	vessel	Jose_Rizal-class_frigate	Jose Rizal
+plan_ss_type_039c	vessel	Type_039A_submarine	Type 039A/B/C
+plan_ssn_type_093b	vessel	Type_093_submarine	Type 093
+wp_ssn_akula	vessel	Akula-class_submarine	Project 971
+ran_opv_arafura	vessel	Arafura-class_offshore_patrol_vessel	Arafura
+usn_ssn_virginia_block2	vessel	Virginia-class_submarine	Blocks I-IV
+plan_ss_kilo	vessel	Kilo-class_submarine	Project 636
+phl_fs_pohang	vessel	Pohang-class_corvette	Pohang
+plan_type_052d_p3	vessel	Type_052D_destroyer	Type 052D
+ran_aor_supply	vessel	Supply-class_replenishment_oiler	Supply (AOR)
+plan_lpd_type_071	vessel	Type_071_amphibious_transport_dock	Type 071
+pns_type_054a_p	vessel	Tughril-class_frigate	Type 054A/P
+phl_pt_jacinto	vessel	Jacinto-class_patrol_vessel	Jacinto
+jmsdf_ddg_maya	vessel	Maya-class_destroyer	Maya
+js_ffg_mogami	vessel	Mogami-class_frigate	Mogami
+rfn_cvt_20380_7-12	vessel	Steregushchiy-class_corvette	Project 20380
+usn_cvn_gerald_r_ford	vessel	Gerald_R._Ford-class_aircraft_carrier	CVN-78
+usn_lhd_wasp	vessel	Wasp-class_amphibious_assault_ship	LHD
+rn_ddg_type45	vessel	Type_45_destroyer	Type 45
+plan_type_055_2026	vessel	Type_055_destroyer	Type 055
+plan_cv_type_003	vessel	Chinese_aircraft_carrier_Fujian	Fujian
