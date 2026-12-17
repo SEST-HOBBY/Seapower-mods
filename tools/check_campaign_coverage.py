@@ -52,7 +52,9 @@ def missions():
                                      "player_task_force_roster.ini",
                                      "enemy_theater_roster.ini",
                                      "commander_settings.ini",
-                                     "campaign_localizations.ini")
+                                     "campaign_localizations.ini",
+                                     # CampaignIntel's sidecar (campaign_intel.py)
+                                     "sest_intel.ini")
                    and not f.parent.name.endswith("_briefing"))
     # A campaign mission ships twice - once for the campaign, once for the
     # mission browser - and the two copies must stay the same bytes, or the
