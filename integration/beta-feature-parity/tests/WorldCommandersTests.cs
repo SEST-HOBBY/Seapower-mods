@@ -14,8 +14,8 @@ using System.Text;
 // not in the repository, so each is a stand-in file, and the test's copy of
 // the shipped manifest takes the stand-ins' SHA-256 (all but usn_18's, which
 // stands for a picture the author has changed since the review). A pack
-// folder holds the shipped GCO campaign.json, that manifest and one SEST
-// picture. Every check runs DCM's own CampaignDefinition.Load, CommanderBook
+// folder holds the shipped GCO campaign.json, that manifest, SEST's shipped
+// photographs and one test picture. Every check runs DCM's own CampaignDefinition.Load, CommanderBook
 // lookups and PlayerCommander.PortraitPath.
 //   mono WorldCommandersTests.exe <flat refs> SEST.RuntimeFixes.dll DynamicCampaignMod.dll <mods-source/3813157776> <GCO campaign.json> <gco_commanders/manifest.json> <another pack's campaign.json>
 static class WorldCommandersTests
@@ -118,17 +118,30 @@ static class WorldCommandersTests
             swapped++;
         }
         Check(swapped == 18, "The test's manifest takes the stand-ins' hashes for 18 of the 19 hidden portraits");
-        Check(text.Contains("\"portraits\": []"), "The shipped manifest lists no SEST portraits yet");
-        text = text.Replace("\"portraits\": []", "\"portraits\": [ { \"navy\": \"rn\", \"rank\": null, \"file\": \"mno_rn_test_01.png\", \"kind\": \"photograph\" } ]");
+        // SEST's own photographs as shipped (the pictures beside the manifest),
+        // plus one test picture listed first. A listed picture that is not on
+        // disk is skipped: the test picture's twin mno_rn_test_02 has no file.
+        var ownShipped = text.Split('\n').Select(l => l.Trim()).Where(l => l.Contains("\"file\": \"mno_"))
+            .Select(l => l.Substring(l.IndexOf("\"file\": \"mno_") + 9).Split('"')[0]).ToList();
+        Check(ownShipped.Count == ownShipped.Distinct().Count() && ownShipped.All(f => File.Exists(Path.Combine(Path.GetDirectoryName(shipped), f))),
+              "Each SEST picture the shipped manifest lists is beside it, once (" + ownShipped.Count + ")");
+        const string list = "\"portraits\": [";
+        int open = text.IndexOf(list, StringComparison.Ordinal) + list.Length;
+        Check(open >= list.Length && text.IndexOf(list, open, StringComparison.Ordinal) < 0, "The shipped manifest has one portraits list");
+        bool none = text.Substring(open).TrimStart().StartsWith("]");
+        text = text.Substring(0, open) + " { \"navy\": \"rn\", \"rank\": null, \"file\": \"mno_rn_test_01.png\", \"kind\": \"photograph\" }," +
+               " { \"navy\": \"rn\", \"file\": \"mno_rn_test_02.png\", \"kind\": \"photograph\" }" + (none ? " " : ",") + text.Substring(open);
         Directory.CreateDirectory(Path.Combine(pack, "gco_commanders"));
         File.WriteAllText(Path.Combine(pack, "gco_commanders", "manifest.json"), text);
         string mine = Path.Combine(pack, "gco_commanders", "mno_rn_test_01.png");
         File.WriteAllBytes(mine, Encoding.UTF8.GetBytes("SEST picture"));
+        foreach (string f in ownShipped) Copy(Path.Combine(Path.GetDirectoryName(shipped), f), Path.Combine(pack, "gco_commanders", f));
+        int ownCount = ownShipped.Count + 1;
 
         // The shipped manifest parses, and a wrong format is refused.
         object parsed = Call(hook, "Parse", new[] { typeof(string) }, File.ReadAllText(shipped));
-        Check(((IList)Get(parsed, "Hide")).Count == 19 && ((IList)Get(parsed, "Portraits")).Count == 0 && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1,
-              "The shipped manifest reads as 19 hidden portraits, no SEST ones, 27 traits and 1 navy");
+        Check(((IList)Get(parsed, "Hide")).Count == 19 && ((IList)Get(parsed, "Portraits")).Count == ownShipped.Count && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1,
+              "The shipped manifest reads as 19 hidden portraits, " + ownShipped.Count + " SEST ones, 27 traits and 1 navy");
         bool refused = false;
         try { Call(hook, "Parse", new[] { typeof(string) }, "{ \"format\": 2 }"); } catch (InvalidDataException) { refused = true; }
         Check(refused, "A manifest of another format is refused");
@@ -171,7 +184,8 @@ static class WorldCommandersTests
         object gcoBook = Get(loaded, "commanders");
         Check(!ReferenceEquals(gcoBook, dcmBook), "GCO's definition gets a book of its own, not DCM's cached one");
         var files = Files(gcoBook);
-        Check(files.Count == 70, "GCO's book has DCM's 86 portraits less 17 left out, plus SEST's one (" + files.Count + ")");
+        Check(files.Count == 69 + ownCount, "GCO's book has DCM's 86 portraits less 17 left out, plus SEST's " + ownCount + " on disk (" + files.Count + ")");
+        Check(ownShipped.All(files.Contains) && !files.Contains("mno_rn_test_02.png"), "Every shipped SEST picture is added; a listed one missing on disk is not");
         foreach (string gone in new[] { "usn_03.png", "usn_05.png", "usn_07.png", "usn_13.png", "usn_17.png", "soviet_03.png", "soviet_13.png", "plan_05.png", "jmsdf_01.png", "rn_05.png", "rcn_01.png" })
             Check(!files.Contains(gone), gone + " is left out of GCO's book");
         Check(files.Contains("usn_18.png"), "usn_18, whose picture differs from the reviewed one, is shown");
@@ -216,7 +230,7 @@ static class WorldCommandersTests
 
         // Again: a new book for the new definition, the line said once.
         object again = Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders");
-        Check(!ReferenceEquals(again, gcoBook) && Files(again).Count == 70 && Lines("17 of DCM's 86 portraits left out") == 1, "Each load gets its own book; the line is said once");
+        Check(!ReferenceEquals(again, gcoBook) && Files(again).Count == 69 + ownCount && Lines("17 of DCM's 86 portraits left out") == 1, "Each load gets its own book; the line is said once");
 
         // A campaign of another pack keeps DCM's book.
         object otherBook = Get(Call(definition, "Load", new[] { typeof(string) }, other), "commanders");
