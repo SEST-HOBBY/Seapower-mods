@@ -1,0 +1,325 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+
+namespace Sest.RuntimeFixes;
+
+// MNO METOC: one weather picture and forecast for a battle, whatever drives
+// the weather, for every consumer (the in-mission forecast in the Intel
+// screen, the Tacview recording, other mods through MnoMetoc). Pure C#: no
+// game or DCM types here, so every rule is tested without Unity
+// (tests/MetocTests.cs); MetocService.cs binds the game.
+//
+// Each forecast says what it comes from, by kind (the GSCO rule: data is
+// labelled by kind and never passed off as another):
+//   dcm-model       Dynamic Campaign Mod's weather model at the view point
+//                   (Global Command Operations and every DCM battle), the
+//                   same model the local battle weather follows;
+//   mission-script  the mission's own timed weather changes (its time
+//                   triggers' Set Weather), read from the loaded mission;
+//   live-cached     a real-world forecast or reanalysis for the area, fetched
+//                   beforehand by tools/fetch_live_weather.py into a
+//                   cache file (the game itself never goes online);
+//   persistence     none of the above: the present weather, held.
+internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached }
+
+// The weather at one time, in the game's own terms (Environment's sea state
+// 0-12, CloudsManager's eight wind points, the four weather flags, a cloud
+// cover name) plus the numbers a source may know beyond them.
+internal struct MetocState : IEquatable<MetocState>
+{
+    internal int SeaState;
+    internal string Wind;          // N NE E SE S SW W NW
+    internal double WindKnots;     // NaN: the game's own figure for the sea state
+    internal double GustKnots;     // NaN when unknown
+    internal double WaveMetres;    // NaN when unknown
+    internal double VisibilityKm;  // NaN when unknown
+    internal bool Rain, Snow, Thunder, Fog;
+    internal string Clouds;        // DCM/clouds.ini cover name, or null when unknown
+
+    internal static MetocState Of(ViewWeather w) => new MetocState
+    {
+        SeaState = w.SeaState, Wind = w.Wind, Rain = w.Rain, Snow = w.Snow, Thunder = w.Lightning, Fog = w.Fog, Clouds = w.Clouds,
+        WindKnots = double.NaN, GustKnots = double.NaN, WaveMetres = double.NaN, VisibilityKm = double.NaN,
+    };
+
+    internal ViewWeather ToView() => new ViewWeather { SeaState = SeaState, Wind = Wind, Rain = Rain, Snow = Snow, Lightning = Thunder, Fog = Fog, Clouds = Clouds };
+
+    // The knots the game itself gives a sea state (CloudsManager.GetWindSpeedInKnots, 0.9.3-261216).
+    internal static readonly double[] GameKnots = { 0, 2, 5, 8.5, 13.5, 19, 24.5, 30.5, 37, 44, 51.5, 59.5, 64 };
+    internal double Knots => !double.IsNaN(WindKnots) ? WindKnots : GameKnots[Math.Max(0, Math.Min(12, SeaState))];
+
+    public bool Equals(MetocState o) => SeaState == o.SeaState && string.Equals(Wind, o.Wind, StringComparison.Ordinal) && Rain == o.Rain && Snow == o.Snow &&
+                                        Thunder == o.Thunder && Fog == o.Fog && string.Equals(Clouds, o.Clouds, StringComparison.OrdinalIgnoreCase);
+    public override bool Equals(object obj) => obj is MetocState o && Equals(o);
+    public override int GetHashCode() => SeaState * 397 ^ (Wind?.GetHashCode() ?? 0) ^ (Rain ? 1 : 0) ^ (Snow ? 2 : 0) ^ (Thunder ? 4 : 0) ^ (Fog ? 8 : 0);
+}
+
+internal struct MetocStep
+{
+    internal double LeadHours;
+    internal MetocState State;
+}
+
+internal sealed class MetocForecast
+{
+    internal MetocKind Kind;
+    internal string Source = "";   // e.g. "Open-Meteo forecast retrieved 2026-12-17 22:00Z"
+    internal DateTime Issued;      // game clock
+    internal double Lat = double.NaN, Lon = double.NaN;
+    internal readonly List<MetocStep> Steps = new List<MetocStep>();
+    internal MetocState Now => Steps.Count > 0 ? Steps[0].State : default;
+}
+
+// One timed weather change from a mission: what its trigger sets (null: not set).
+internal sealed class ScriptedWeather
+{
+    internal double AtSeconds;     // mission elapsed time (Condition_Time)
+    internal string Name;          // trigger name, for the log only
+    internal int? SeaState;
+    internal string Wind;
+    internal bool? Rain, Snow, Thunder, Fog;
+    internal string Clouds;
+    internal bool Any => SeaState.HasValue || Wind != null || Rain.HasValue || Snow.HasValue || Thunder.HasValue || Fog.HasValue || Clouds != null;
+
+    internal MetocState ApplyTo(MetocState s)
+    {
+        if (SeaState.HasValue) { s.SeaState = SeaState.Value; s.WindKnots = double.NaN; }
+        if (Wind != null) s.Wind = Wind;
+        if (Rain.HasValue) s.Rain = Rain.Value;
+        if (Snow.HasValue) s.Snow = Snow.Value;
+        if (Thunder.HasValue) s.Thunder = Thunder.Value;
+        if (Fog.HasValue) s.Fog = Fog.Value;
+        if (Clouds != null) s.Clouds = Clouds;
+        return s;
+    }
+}
+
+internal static class Metoc
+{
+    // Forecast leads, hours. The Intel entry and the public API both use these.
+    internal static readonly double[] Leads = { 0, 1, 3, 6, 12, 24 };
+    internal static readonly string[] Points = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+
+    // ---- builders -------------------------------------------------------------
+
+    // The mission's own timetable: the present weather, then each pending
+    // timed change folded in at its time. Changes already due are the
+    // present (the game applies them on the next trigger check).
+    internal static MetocForecast FromScript(MetocState now, DateTime clock, double elapsedSeconds, IEnumerable<ScriptedWeather> changes, double[] leads = null)
+    {
+        leads = leads ?? Leads;
+        var f = new MetocForecast { Kind = MetocKind.MissionScript, Issued = clock, Source = "the mission's timetable" };
+        var pending = changes.Where(c => c != null && c.Any && c.AtSeconds > elapsedSeconds).OrderBy(c => c.AtSeconds).ToList();
+        foreach (double lead in leads)
+        {
+            double until = elapsedSeconds + lead * 3600;
+            var s = now;
+            foreach (var c in pending)
+                if (c.AtSeconds <= until) s = c.ApplyTo(s);
+            f.Steps.Add(new MetocStep { LeadHours = lead, State = s });
+        }
+        if (pending.Count == 0) f.Kind = MetocKind.Persistence;
+        return f;
+    }
+
+    // A model or a series sampled at each lead (sample returns false where it has no value).
+    internal static MetocForecast FromSampler(MetocKind kind, string source, DateTime clock, Func<double, (bool ok, MetocState state)> sample, double[] leads = null)
+    {
+        leads = leads ?? Leads;
+        var f = new MetocForecast { Kind = kind, Issued = clock, Source = source };
+        foreach (double lead in leads)
+        {
+            var (ok, s) = sample(lead);
+            if (!ok) break;
+            f.Steps.Add(new MetocStep { LeadHours = lead, State = s });
+        }
+        return f;
+    }
+
+    // ---- when to issue a new Intel entry ------------------------------------
+
+    // A forecast is worth a new entry when, over the next 12 hours, the sea
+    // state differs by 2 or more at any step, or precipitation, thunder or fog
+    // starts or stops at a different step, or the wind backs or veers by two
+    // points or more; or when the last one is older than `routineHours`.
+    internal static bool Significant(MetocForecast last, MetocForecast next, double routineHours = 6)
+    {
+        if (next == null || next.Steps.Count == 0) return false;
+        if (last == null || last.Steps.Count == 0 || last.Kind != next.Kind) return true;
+        if ((next.Issued - last.Issued).TotalHours >= routineHours) return true;
+        double shift = (next.Issued - last.Issued).TotalHours;
+        foreach (var step in next.Steps.Where(s => s.LeadHours <= 12))
+        {
+            // the last forecast's view of the same moment
+            double lead = step.LeadHours + shift;
+            if (!TryAt(last, lead, out var then)) continue;
+            var s = step.State;
+            if (Math.Abs(s.SeaState - then.SeaState) >= 2) return true;
+            if (s.Rain != then.Rain || s.Snow != then.Snow || s.Thunder != then.Thunder || s.Fog != then.Fog) return true;
+            if (PointsApart(s.Wind, then.Wind) >= 2) return true;
+        }
+        return false;
+    }
+
+    // The state a forecast gives at a lead (step function: the last step at or before it).
+    internal static bool TryAt(MetocForecast f, double lead, out MetocState state)
+    {
+        state = default;
+        if (f == null || f.Steps.Count == 0 || lead < 0) return false;
+        if (lead > f.Steps[f.Steps.Count - 1].LeadHours + 1e-9) return false;
+        foreach (var s in f.Steps)
+            if (s.LeadHours <= lead + 1e-9) state = s.State;
+        return true;
+    }
+
+    internal static int PointsApart(string a, string b)
+    {
+        int i = Array.IndexOf(Points, a), j = Array.IndexOf(Points, b);
+        if (i < 0 || j < 0) return 0;
+        int d = Math.Abs(i - j) % 8;
+        return Math.Min(d, 8 - d);
+    }
+
+    // ---- words ----------------------------------------------------------------
+
+    internal static string KindWord(MetocKind k) => k switch
+    {
+        MetocKind.DcmModel => "campaign weather model",
+        MetocKind.MissionScript => "mission timetable",
+        MetocKind.LiveCached => "real-world data",
+        _ => "persistence",
+    };
+
+    internal static string KindId(MetocKind k) => k switch
+    {
+        MetocKind.DcmModel => "dcm-model",
+        MetocKind.MissionScript => "mission-script",
+        MetocKind.LiveCached => "live-cached",
+        _ => "persistence",
+    };
+
+    private static string N(double v, string f = "0") => v.ToString(f, CultureInfo.InvariantCulture);
+
+    internal static string CloudWord(string c)
+    {
+        if (string.IsNullOrEmpty(c)) return null;
+        string k = c.ToLowerInvariant();
+        if (k.StartsWith("clear", StringComparison.Ordinal)) return "clear sky";
+        if (k.StartsWith("few", StringComparison.Ordinal)) return "few clouds";
+        if (k.StartsWith("scattered", StringComparison.Ordinal)) return "scattered cloud";
+        if (k.StartsWith("broken", StringComparison.Ordinal)) return "broken cloud";
+        if (k.StartsWith("overcast", StringComparison.Ordinal)) return "overcast";
+        return k.Replace('_', ' ');
+    }
+
+    // "sea state 4, wind NE 14 kt, rain, broken cloud"
+    internal static string Describe(MetocState s)
+    {
+        var parts = new List<string> { "sea state " + s.SeaState, "wind " + (s.Wind ?? "?") + " " + N(Math.Round(s.Knots)) + " kt" + (!double.IsNaN(s.GustKnots) && s.GustKnots >= s.Knots + 8 ? " gusting " + N(Math.Round(s.GustKnots)) : "") };
+        if (!double.IsNaN(s.WaveMetres)) parts.Add("waves " + N(s.WaveMetres, "0.0") + " m");
+        var wx = new List<string>();
+        if (s.Thunder) wx.Add("thunderstorms");
+        if (s.Rain) wx.Add("rain");
+        if (s.Snow) wx.Add("snow");
+        if (s.Fog) wx.Add(!double.IsNaN(s.VisibilityKm) ? "fog (visibility " + N(s.VisibilityKm, s.VisibilityKm < 1 ? "0.0" : "0") + " km)" : "fog");
+        parts.Add(wx.Count == 0 ? "dry" : string.Join(" and ", wx));
+        string cw = CloudWord(s.Clouds);
+        if (cw != null) parts.Add(cw);
+        return string.Join(", ", parts);
+    }
+
+    // What changed from a to b, in words ("sea state 3 to 5, rain begins").
+    internal static string Change(MetocState a, MetocState b)
+    {
+        var parts = new List<string>();
+        if (a.SeaState != b.SeaState) parts.Add("sea state " + (b.SeaState > a.SeaState ? "rising " : "easing ") + a.SeaState + " to " + b.SeaState);
+        if (PointsApart(a.Wind, b.Wind) >= 1) parts.Add("wind " + a.Wind + " to " + b.Wind);
+        if (!double.IsNaN(a.WindKnots) && !double.IsNaN(b.WindKnots) && Math.Abs(a.WindKnots - b.WindKnots) >= 8)
+            parts.Add("wind " + N(Math.Round(a.WindKnots)) + " to " + N(Math.Round(b.WindKnots)) + " kt");
+        void Flag(bool x, bool y, string what) { if (x != y) parts.Add(what + (y ? " begins" : " ends")); }
+        Flag(a.Thunder, b.Thunder, "thunder");
+        Flag(a.Rain, b.Rain, "rain");
+        Flag(a.Snow, b.Snow, "snow");
+        Flag(a.Fog, b.Fog, "fog");
+        if (!string.Equals(CloudWord(a.Clouds), CloudWord(b.Clouds), StringComparison.Ordinal) && CloudWord(b.Clouds) != null) parts.Add(CloudWord(b.Clouds));
+        return string.Join(", ", parts);
+    }
+
+    internal static string Lead(double h) => h < 1 ? N(h * 60) + " min" : N(h) + " h";
+
+    // The Intel entry: a headline, the present, then only the leads where
+    // something changes ("No significant change" when nothing does).
+    internal static string IntelText(MetocForecast f, string place = null)
+    {
+        var sb = new StringBuilder();
+        sb.Append("METOC FORECAST ").Append(f.Issued.ToString("HHmm", CultureInfo.InvariantCulture));
+        if (!string.IsNullOrEmpty(place)) sb.Append(" ").Append(place);
+        sb.Append(" (").Append(KindWord(f.Kind)).Append(")");
+        sb.Append(": now ").Append(Describe(f.Now)).Append(".");
+        var last = f.Now;
+        bool any = false;
+        foreach (var step in f.Steps.Skip(1))
+        {
+            string c = Change(last, step.State);
+            if (c.Length == 0) continue;
+            sb.Append(" By +").Append(Lead(step.LeadHours)).Append(": ").Append(c).Append(".");
+            last = step.State;
+            any = true;
+        }
+        if (!any && f.Steps.Count > 1)
+            sb.Append(" No significant change through +").Append(Lead(f.Steps[f.Steps.Count - 1].LeadHours)).Append(".");
+        if (f.Kind == MetocKind.LiveCached && !string.IsNullOrEmpty(f.Source)) sb.Append(" Source: ").Append(f.Source).Append(".");
+        if (f.Kind == MetocKind.Persistence) sb.Append(" No forecast source for this mission: present conditions held.");
+        return sb.ToString();
+    }
+
+    // One line for a Tacview bookmark.
+    internal static string BookmarkText(MetocState s) => "Weather: " + Describe(s);
+
+    // ---- JSON for other mods (MnoMetoc.ForecastJson) -------------------------
+
+    internal static string Json(MetocForecast f)
+    {
+        var sb = new StringBuilder();
+        sb.Append("{\"format\":\"mno-metoc/1\",\"kind\":\"").Append(KindId(f.Kind)).Append("\",\"source\":").Append(Q(f.Source));
+        sb.Append(",\"issued\":").Append(Q(f.Issued.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture)));
+        if (!double.IsNaN(f.Lat)) sb.Append(",\"lat\":").Append(N(f.Lat, "0.####")).Append(",\"lon\":").Append(N(f.Lon, "0.####"));
+        sb.Append(",\"steps\":[");
+        for (int i = 0; i < f.Steps.Count; i++)
+        {
+            var s = f.Steps[i].State;
+            if (i > 0) sb.Append(',');
+            sb.Append("{\"lead_h\":").Append(N(f.Steps[i].LeadHours, "0.##"))
+              .Append(",\"sea_state\":").Append(s.SeaState)
+              .Append(",\"wind_from\":").Append(Q(s.Wind))
+              .Append(",\"wind_kt\":").Append(N(s.Knots, "0.#"))
+              .Append(",\"rain\":").Append(s.Rain ? "true" : "false")
+              .Append(",\"snow\":").Append(s.Snow ? "true" : "false")
+              .Append(",\"thunder\":").Append(s.Thunder ? "true" : "false")
+              .Append(",\"fog\":").Append(s.Fog ? "true" : "false")
+              .Append(",\"clouds\":").Append(s.Clouds == null ? "null" : Q(s.Clouds));
+            if (!double.IsNaN(s.WaveMetres)) sb.Append(",\"wave_m\":").Append(N(s.WaveMetres, "0.##"));
+            if (!double.IsNaN(s.GustKnots)) sb.Append(",\"gust_kt\":").Append(N(s.GustKnots, "0.#"));
+            if (!double.IsNaN(s.VisibilityKm)) sb.Append(",\"vis_km\":").Append(N(s.VisibilityKm, "0.##"));
+            sb.Append('}');
+        }
+        sb.Append("]}");
+        return sb.ToString();
+    }
+
+    internal static string Q(string s)
+    {
+        if (s == null) return "null";
+        var sb = new StringBuilder("\"");
+        foreach (char c in s)
+        {
+            if (c == '"' || c == '\\') sb.Append('\\').Append(c);
+            else if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+            else sb.Append(c);
+        }
+        return sb.Append('"').ToString();
+    }
+}
