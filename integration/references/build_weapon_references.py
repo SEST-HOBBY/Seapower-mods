@@ -114,6 +114,30 @@ def weapons():
 NOT_WEAPON = re.compile(r"-class|class |destroyer|frigate|corvette|aircraft carrier|\(ship\)|^(USS|HMS|INS|JS|ROKS) ", re.I)
 
 
+# NATO reporting codes the game's Soviet and Russian weapons are often named by -> the English
+# Wikipedia article of the weapon (searching 'AA-10C' finds nothing useful).
+NATO = {
+    "AA-2": "K-13 (missile)", "AA-6": "Bisnovat R-40", "AA-7": "Vympel R-23", "AA-8": "Molniya R-60",
+    "AA-9": "Vympel R-33", "AA-10": "Vympel R-27", "AA-11": "Vympel R-73", "AA-12": "Vympel R-77",
+    "AA-13": "Vympel R-37", "AS-4": "Kh-22", "AS-6": "KSR-5", "AS-7": "Kh-23 Grom", "AS-9": "Kh-28",
+    "AS-10": "Kh-25", "AS-11": "Kh-58", "AS-12": "Kh-25", "AS-13": "Kh-59", "AS-14": "Kh-29", "AS-15": "Kh-55",
+    "AS-16": "Kh-15", "AS-17": "Kh-31", "AS-18": "Kh-59", "AS-20": "Kh-35", "AS-23": "Kh-101",
+    "SS-N-2": "P-15 Termit", "SS-N-3": "P-5 Pyatyorka", "SS-N-7": "P-70 Ametist", "SS-N-9": "P-120 Malakhit",
+    "SS-N-12": "P-500 Bazalt", "SS-N-14": "Metel Anti-Ship Complex", "SS-N-19": "P-700 Granit",
+    "SS-N-22": "P-270 Moskit", "SS-N-25": "Kh-35", "SS-N-26": "P-800 Oniks", "SS-N-27": "3M-54 Kalibr",
+    "SS-N-30": "3M-54 Kalibr", "SS-N-33": "3M22 Zircon", "SA-N-3": "M-11 Shtorm", "SA-N-4": "9K33 Osa",
+    "SA-N-6": "S-300 missile system", "SA-N-7": "Buk missile system", "SA-N-9": "Tor missile system",
+    "SA-N-12": "Buk missile system", "SA-N-20": "S-300 missile system",
+}
+
+
+def nato(text):
+    """The article for a NATO code written with its hyphen ('AA-10C', 'SS-N-12'), else ''.
+    The hyphen keeps the French AS.12 (an AS12 in ids) out of the Soviet AS-12."""
+    m = re.search(r"\b(AA|AS|SS-N|SA-N)-(\d+)", text, flags=re.I)
+    return NATO.get(f"{m.group(1).upper()}-{m.group(2)}", "") if m else ""
+
+
 WEAPON_WORD = re.compile(r"missile|torpedo|rocket|bomb|munition|weapon|interceptor|\bSAM\b", re.I)
 
 
@@ -153,8 +177,9 @@ def map_weapons():
     for n, w in enumerate(todo):
         # searches are cached: a rerun re-picks every weapon with the current rules at no network cost
         q = bur.query_of(w["name"] or w["ammo_id"])
-        art, titles = "", []
-        for query in dict.fromkeys([q, stem(q), f"{stem(q)} {w['type'].lower()}"]):
+        soviet = w["ammo_id"].startswith(("wp_", "su_", "rfn_", "ru_", "sov_"))
+        art, titles = nato(q) or (nato(w["ammo_id"].replace("_", "-")) if soviet else ""), []
+        for query in ([] if art else dict.fromkeys([q, stem(q), f"{stem(q)} {w['type'].lower()}"])):
             titles = bur.search(query)
             art = pick(q, titles)
             if art:

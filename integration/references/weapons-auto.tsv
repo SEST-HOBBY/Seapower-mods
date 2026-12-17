@@ -1,0 +1,162 @@
+ammo_id	type	uses	article	query	search_results
+usn_rum-139c	Missile	758	RUM-139_VL-ASROC	RUM-139C VL-ASROC	RUM-139 VL-ASROC | Bhumibol Adulyadej-class frigate
+usn_rim-66m-5	Missile	585	RIM-66_Standard	RIM-66M-5 SM-2MR	RIM-66 Standard | Ticonderoga-class cruiser | USS Robert Smalls
+knm_nsm_1a	Missile	551	Naval_Strike_Missile	NSM Naval Strike Missile	Naval Strike Missile | Joint Strike Missile | Precision Strike Missile
+usn_rim-66p	Missile	549	RIM-66_Standard	RIM-66P SM-2MR	RIM-66 Standard
+usn_mk54_ship	Torpedo	547	Mark_54_lightweight_torpedo	MK 54 LHT	Mark 54 lightweight torpedo | Mark 50 torpedo | Philippine Airlines fleet
+usn_rim-162h	Missile	546	RIM-162_ESSM	RIM-162H ESSM	RIM-162 ESSM | RIM-7 Sea Sparrow | AIM-7 Sparrow
+usn_rim-161d	Missile	531	RIM-161_Standard_Missile_3	RIM-161D SM-3	RIM-161 Standard Missile 3
+usn_rim-174b	Missile	516	RIM-174_Standard_ERAM	RIM-174B SM-6	RIM-174 Standard ERAM | AIM-174B Gunslinger | Standard Missile
+wp_set-65	Torpedo	509		SET-65	Type 53 torpedo | Kara-class cruiser | Torpedo
+usn_mk46_mod5_ship	Torpedo	490	Mark_46_torpedo	Mk-46 NEARTIP	Mark 46 torpedo | List of equipment of the Republic of China Navy | Republic of China Navy
+usn_rgm-84d	Missile	486	Harpoon_(missile)	RGM-84D Harpoon	Harpoon (missile) | List of frigate classes in service | USS Coronado (LCS-4)
+usn_rgm-109e5a	Missile	476		RGM-109E5a MST	Tomahawk missile
+usn_mk54_2_ship	Torpedo	463	Mark_54_lightweight_torpedo	MK 54 LHT	Mark 54 lightweight torpedo | Mark 50 torpedo | Philippine Airlines fleet
+usn_mk46_ship	Torpedo	424	Mark_46_torpedo	Mk-46	Mark 46 torpedo | M249 Squad Automatic Weapon | Mark 46
+usn_rim-116c	Missile	418	RIM-116_Rolling_Airframe_Missile	RIM-116C RAM	RIM-116 Rolling Airframe Missile | Hunter-class frigate | Freedom-class littoral combat ship
+usn_rgm-109e	Missile	407		RGM-109E TLAM	Tomahawk missile | 2026 Minab school attack | Aegis system equipped vessels
+usn_mk54_air	Torpedo	402	Mark_54_lightweight_torpedo	MK 54 LHT	Mark 54 lightweight torpedo | Mark 50 torpedo | Philippine Airlines fleet
+usn_rim-156a	Missile	393		RIM-156A SM-2ER	RIM-67 Standard | RIM-66 Standard | Standard Missile
+usn_mk46_5_ship	Torpedo	390	Mark_46_torpedo	MK 46 NEARTIP	Mark 46 torpedo | List of equipment of the Republic of China Navy | Republic of China Navy
+usn_aim-9l	Missile	378	AIM-9_Sidewinder	AIM-9L Sidewinder	AIM-9 Sidewinder | British Aerospace Hawk 200 | 9L
+dts_aim-260	Missile	374	AIM-260_JATM	AIM-260 JATM	AIM-260 JATM | AIM-120 AMRAAM | Small Advanced Capabilities Missile
+sest_aim-424	Missile	367	AIM-424_LRAAM	AIM-424 MALICE	AIM-424 LRAAM | AIM-260 JATM | AIM-54 Phoenix
+usn_aim-9x	Missile	365	AIM-9_Sidewinder	AIM-9X Sidewinder	AIM-9 Sidewinder | AIM-174B Gunslinger | Raytheon Peregrine
+usn_rim-161b	Missile	337	RIM-161_Standard_Missile_3	RIM-161B SM-3	RIM-161 Standard Missile 3 | List of organisms named after works of fiction
+usn_mk46_air	Torpedo	332	Mark_46_torpedo	Mk-46	Mark 46 torpedo | M249 Squad Automatic Weapon | Mark 46
+plan_yu-7c_ship	Torpedo	328	Yu-7_torpedo	Yu-7C Torpedo	Yu-7 torpedo | Yu-7 | Yu-11 torpedo
+usn_rum-139a	Missile	304	RUM-139_VL-ASROC	RUM-139A VL-ASROC	RUM-139 VL-ASROC | USS Shiloh (CG-67) | USS Antietam (CG-54)
+eu_mu_90_ship	Torpedo	290	MU90_Impact	MU90 Impact	MU90 Impact | French frigate Amiral Ronarc'h | Type F127 frigate
+usn_rim-162b	Missile	283	RIM-162_ESSM	RIM-162B ESSM	RIM-162 ESSM | RIM-7 Sea Sparrow | AIM-7 Sparrow
+usn_rgm-109c3	Missile	265		RGM-109C3 TLAM	Tomahawk missile | 2026 Minab school attack | Aegis system equipped vessels
+usn_rim-162a	Missile	264	RIM-162_ESSM	RIM-162A ESSM	RIM-162 ESSM | USS Shiloh (CG-67) | USS Lake Champlain (CG-57)
+usn_rgm-84l	Missile	263	Harpoon_(missile)	RGM-84L Harpoon	Harpoon (missile) | ARM Benito Juárez (POLA-101) | List of frigate classes in service
+usn_mk44_air	Torpedo	263	Mk44_Bushmaster_II	Mk-44	Mk44 Bushmaster II | Mark 44 torpedo | M134 Minigun
+wp_ss-n-2	Missile	254	P-15_Termit	P-15U Termit	P-15 Termit | Osa-class missile boat | Main Missile and Artillery Directorate
+usn_rim-162e	Missile	240	RIM-162_ESSM	RIM-162E ESSM	RIM-162 ESSM | RIM-7 Sea Sparrow | AIM-7 Sparrow
+fr_am-39	Missile	238	Exocet	AM39 Exocet	Exocet | SS Atlantic Conveyor | List of ships sunk by missiles
+usn_aim-9m	Missile	234	AIM-9_Sidewinder	AIM-9M Sidewinder	AIM-9 Sidewinder | 9M | IRIS-T
+usn_agm-88g	Missile	233	AGM-88_HARM	AGM-88G AARGM-ER	AGM-88 HARM | AGM-88J SiAW | Lockheed Martin F-35 Lightning II
+wp_aa-2c	Missile	224		R-3R	R-36 (missile) | R-73 (missile) | K-8 (missile)
+usn_mk46_mod5_air	Torpedo	221	Mark_46_torpedo	Mk-46 NEARTIP	Mark 46 torpedo | List of equipment of the Republic of China Navy | Republic of China Navy
+plan_yu-12_ship	Torpedo	221	Yu-11_torpedo	Yu-12 Torpedo	Yu-11 torpedo | Yu-7 torpedo | Mark 46 torpedo
+usn_aim-120d-3	Missile	220	AIM-120_AMRAAM	AIM-120D-3 AMRAAM F3R	AIM-120 AMRAAM
+rok_ssm-700k	Missile	219		rok_ssm-700k south korea anti ship missile	SSM-700K C-Star | List of equipment of the Republic of Korea Armed Forces | ROKS Jeongjo the Great
+wp_53-65k	Torpedo	215		53-65K	Type 53 torpedo | Wake homing | Kara-class cruiser
+plaaf_pl-15	Missile	214	PL-15	PL-15 Thunderbolt-15	PL-15 | PL-12 | Fairchild Republic A-10 Thunderbolt II
+usn_rgm-84c	Missile	211	Harpoon_(missile)	RGM-84C Harpoon	Harpoon (missile) | Pohang-class corvette | Gangwon-class destroyer
+usn_aim-120d3	Missile	208	AIM-120_AMRAAM	AIM-120D3 AMRAAM	AIM-120 AMRAAM | NASAMS | AIM-260 JATM
+usa_agm-114k_hh	Missile	208	AGM-114_Hellfire	AGM-114K Hellfire II	AGM-114 Hellfire | List of equipment of the Turkish Land Forces | List of equipment of the Turkish Naval Forces
+usn_mk44_ship	Torpedo	204	Mk44_Bushmaster_II	Mk-44	Mk44 Bushmaster II | Mark 44 torpedo | M134 Minigun
+plaaf_pl-10	Missile	203	PL-10	PL-10 Thunderbolt-10	PL-10 | Fairchild Republic A-10 Thunderbolt II | PL-15
+usn_agm-84d	Missile	199	AGM-84E_Standoff_Land_Attack_Missile	AGM-84D Harpoon	Harpoon (missile) | AGM-84E Standoff Land Attack Missile | AGM-84H/K SLAM-ER
+plaaf_pl-12	Missile	198	PL-12	PL-12 Thunderbolt-12	PL-12 | Fairchild Republic A-10 Thunderbolt II | PL-15
+usn_mk48_7	Torpedo	197	Mark_48_torpedo	MK 48 CBASS	Mark 48 torpedo | HMAS Farncomb | Collins-class submarine
+usn_haawc_p8	Missile	195		HAAWC ASROC	Mark 54 lightweight torpedo
+usn_rim-162j	Missile	195	RIM-162_ESSM	RIM-162J ESSM	RIM-162 ESSM | RIM-7 Sea Sparrow | AIM-7 Sparrow
+wp_aa-11	Missile	194	AA11	AA-11 Archer	R-73 (missile) | AA11 | R-60 (missile)
+plaaf_yj-91	Missile	192	YJ-91	YJ-91	YJ-91 | YJ-12 | YJ-21
+usn_agm-84n	Missile	189	Harpoon_(missile)	AGM-84N + Enhanced Harpoon	Harpoon (missile)
+usn_rim-66m-2	Missile	189	RIM-66_Standard	RIM-66M-2 SM-2MR	RIM-66 Standard | Ticonderoga-class cruiser | USS Robert Smalls
+wp_aa-8	Missile	188	R-60_(missile)	R-60MK	R-60 (missile) | Mikoyan MiG-31 | Sukhoi Su-24
+usn_rim-116e	Missile	187	RIM-116_Rolling_Airframe_Missile	RIM-116E RAM	RIM-116 Rolling Airframe Missile | SeaRAM weapon system | MEKO A-200 DEU-class frigate
+usn_rgm-84a	Missile	186	Harpoon_(missile)	RGM-84A Harpoon	Harpoon (missile) | Mark 11 missile launcher | List of active weapons of the German Navy
+fr_mica-em	Missile	184	MICA_(missile)	MICA-EM	MICA (missile) | Advanced Mirage 2000 interceptor variants | Dassault Rafale
+usn_rgm_84d	Missile	181	Harpoon_(missile)	RGM-84D Harpoon IC	Harpoon (missile)
+wp_uset-80	Torpedo	180		USET-80	Kursk submarine disaster | Torpedo | Type 53 torpedo
+usn_aim-7m	Missile	176	AIM-7_Sparrow	AIM-7M Sparrow	AIM-7 Sparrow | 7M | RIM-7 Sea Sparrow
+fr_mistral	Missile	175	Mistral_(missile)	Mistral	Mistral (missile) | Mistral AI | Mistral
+plan_yj-83a	Missile	171	YJ-83	YJ-83A Cruise Missile	YJ-83
+wp_fizik-2_mw	Torpedo	171	Futlyar	Fizik-2 Futlyar	Futlyar | Type 53 torpedo | Torpedo
+usn_rum_139c	Missile	167	RUM-139_VL-ASROC	RUM-139C VL-ASROC	RUM-139 VL-ASROC | Bhumibol Adulyadej-class frigate
+usn_rim-66e	Missile	162	RIM-66_Standard	RIM-66E SM-1MR	RIM-66 Standard
+usn_rim-174a	Missile	161	RIM-174_Standard_ERAM	RIM-174A SM-6	RIM-174 Standard ERAM | Type F127 frigate | USS Mason (DDG-87)
+plan_hq-16c	Missile	161	HQ-16	HQ-16C	HQ-16 | General Dynamics F-16 Fighting Falcon | 2025 China Victory Day Parade
+usn_agm-65b	Missile	160	AGM-65_Maverick	AGM-65B Maverick	AGM-65 Maverick | McDonnell Douglas F-4 Phantom II | Soko J-22 Orao
+plan_yj-83	Missile	157	YJ-83	YJ-83 Cruise Missile	YJ-83 | YJ-82 | YJ-21
+rn_seacat	Missile	157		GWS-21 Sea Cat Mk.1	Type 21 frigate | HMS Fife | Salisbury-class frigate
+usa_agm-114l_mm	Missile	152	AGM-114_Hellfire	AGM-114L Longbow Hellfire	AGM-114 Hellfire | Longbow | AGM-176 Griffin
+plan_hq-10a	Missile	152	HQ-10	HQ-10A	HQ-10 | FB-10 | Vake District
+b-2_lrasm_er	Missile	151	AGM-158C_LRASM	AGM-158C-3 LRASM-ER	AGM-158C LRASM | AGM-158 JASSM | AGM-154 Joint Standoff Weapon
+usn_rim-66h	Missile	145	RIM-66_Standard	RIM-66H SM-2MR	RIM-66 Standard
+usn_mk48_mod8_adcap	Torpedo	141		MK 48 ADCAP TI-1	
+wp_sa-n-5	Missile	141	9K34_Strela-3	9M32M Strela-2M	ZU-23-2 | 9K34 Strela-3 | Opal (armoured personnel carrier)
+usn_adm-160b	Missile	138	ADM-160_MALD	ADM-160B MALD	ADM-160 MALD
+usn_aim-9b	Missile	138	AIM-9_Sidewinder	AIM-9B Sidewinder	AIM-9 Sidewinder | AAM-1 (Japanese missile) | PL-2
+usn_aim-424	Missile	137	AIM-424_LRAAM	AIM-424	AIM-424 LRAAM | AIM-260 JATM | AIM-174B Gunslinger
+usn_gbu-31v4	Missile	137		GBU-314/B JDAM Bunker Buster	GBU-15 | McDonnell Douglas F-15E Strike Eagle | AGM-86 ALCM
+usn_rim-66b	Missile	137	RIM-66_Standard	RIM-66B SM-1MR	RIM-66 Standard | Republic of China Navy | List of equipment of the Republic of China Navy
+wp_as-14b	Missile	137	Kh-29	Kh-29T	Kh-29 | Sukhoi Su-25 | Mikoyan MiG-31
+plaaf_ls-6_500	Missile	135	LS6	LS-6 Glide Bomb	LS PGB | UMPK (bomb kit) | LS6
+jmsdf_type12_ship	Torpedo	133	Type_12_torpedo	Type 12 Torpedo Type 12	Type 12 torpedo | Type 93 torpedo | Type 65 torpedo
+b-2_jassm	Missile	132	AGM-158_JASSM	AGM-158B-2 JASSM-ER	AGM-158 JASSM | AGM-154 Joint Standoff Weapon | AGM-158C LRASM
+b-2_jsow	Missile	132	AGM-154_Joint_Standoff_Weapon	AGM-154A-1 JSOW	AGM-154 Joint Standoff Weapon | List of A1 weapons | List of equipment of the Turkish Air Force
+b-2_jsow_clus	Missile	132	AGM-154_Joint_Standoff_Weapon	AGM-154A JSOW	AGM-154 Joint Standoff Weapon | TG PGB | Republic of Singapore Air Force
+usn_rim_66m5	Missile	132	RIM-66_Standard	RIM-66M-5 SM-2MR	RIM-66 Standard | Ticonderoga-class cruiser | USS Robert Smalls
+usn_gbu-53	Missile	131	GBU-53/B_StormBreaker	GBU-53 StormBreaker	GBU-53/B StormBreaker | Stormbreaker | GBU-39 Small Diameter Bomb
+usn_agm-88e	Missile	131	AGM-88_HARM	AGM-88E AARGM	AGM-88 HARM | AN/APG-83 | AN/APG-76 radar family
+usn_agm-65d	Missile	129	AGM-65_Maverick	AGM-65D Maverick	AGM-65 Maverick | Brimstone (missile) | List of active missiles of the United States military
+usn_gbu-38_qcsk	Missile	124		GBU-381/B JDAM Quicksink	
+usn_gbu-31_qcsk	Missile	124		GBU-311/B JDAM Quicksink	
+usn_gbu-31v2	Missile	124		GBU-312/B JDAM High Explosive	AGM-154 Joint Standoff Weapon | Eurofighter Typhoon | Ukrainian Air Force
+wp_65-76	Torpedo	124		65-76	Type 65 torpedo | Supercavitation | Torpedo
+usn_ugm-109e5a	Missile	123		UGM-109E5a MST	Tomahawk missile
+fr_scalp-eg	Missile	121	Storm_Shadow	SCALP-EG Storm Shadow	Storm Shadow | Cruise missile | List of cruise missiles
+fr_mica-ir	Missile	120	MICA_(missile)	MICA-IR	MICA (missile) | Advanced Mirage 2000 interceptor variants | MBDA
+fr_r550-2	Missile	120	R.550_Magic	R.550-2 Magic-2	R.550 Magic | Magic square | AAM-2
+mm_mu_90_ship	Torpedo	119	MU90_Impact	MU90 Impact	MU90 Impact | French frigate Amiral Ronarc'h | Type F127 frigate
+wp_aa-10c	Missile	119		AA-10C	PL-15 | R-27 (air-to-air missile) | Nord AA.20
+mbda_aster_15	Missile	114	Aster_(missile_family)	Aster 15	Aster (missile family) | Ari Aster | Aster (genus)
+plaaf_yj-91a	Missile	114	YJ-91	YJ-91A	YJ-91 | YJ-21 | CJ-10 (missile)
+usn_ugm-109e5	Missile	112		UGM-109E5 TLAM	Tomahawk missile | 2026 Minab school attack | Armament of the Iowa-class battleship
+usn_mk48	Torpedo	110	Mark_48_torpedo	Mk-48	Mark 48 torpedo | M249 Squad Automatic Weapon | RIM-162 ESSM
+usaf_aim-120c7	Missile	109	AIM-120_AMRAAM	AIM-120C-7 AMRAAM	AIM-120 AMRAAM | Finnish Air Force | Saab JAS 39 Gripen
+usaf_jsm_land	Missile	109	Joint_Strike_Missile	JSM LAND Land Strike	Joint Strike Missile | Naval Strike Missile | List of equipment of the Romanian Armed Forces
+usaf_gbu-53	Missile	109	GBU-53/B_StormBreaker	GBU-53 StormBreaker	GBU-53/B StormBreaker | Stormbreaker | GBU-39 Small Diameter Bomb
+usaf_jsm	Missile	109		JSM NSM Anti Ship	Naval Strike Missile | Joint Strike Missile | List of cruise missiles
+usn_ugm-109e5b	Missile	109		UGM-109E5b TLAM	Tomahawk missile | 2026 Minab school attack | Armament of the Iowa-class battleship
+plan_hq-10	Missile	109	HQ-10	HQ-10	HQ-10 | HQ-9 | HQ-11
+usn_ugm-84g	Missile	108	Harpoon_(missile)	UGM-84G Harpoon	Harpoon (missile) | AGM-84H/K SLAM-ER | List of active Portuguese Navy ships
+fr_mm-40_block3	Missile	108	Exocet	MM.40 Exocet	Exocet | Mubarraz-class fast attack craft | Microturbo TRI-40
+js_ssm-1b	Missile	107	Type_90_ship-to-ship_missile	SSM-1B Type 90	Type 90 ship-to-ship missile | Type 88 surface-to-ship missile | Rockwell B-1 Lancer
+rok_ssm-750k	Missile	107		rok_ssm-750k south korea anti ground missile	SSM-700K C-Star | Defense Acquisition Program Administration
+usn_ugm-84d	Missile	106	Harpoon_(missile)	UGM-84D Harpoon	Harpoon (missile) | AGM-84H/K SLAM-ER | AGM-84E Standoff Land Attack Missile
+dts_agm-158c-3	Missile	105	AGM-158C_LRASM	AGM-158C-3 LRASM-ER	AGM-158C LRASM | AGM-158 JASSM | AGM-154 Joint Standoff Weapon
+usn_ugm-109e	Missile	105		UGM-109E TLAM	Tomahawk missile | 2026 Minab school attack | Armament of the Iowa-class battleship
+usn_aim-7f	Missile	105	AIM-7_Sparrow	AIM-7F Sparrow	AIM-7 Sparrow | RIM-7 Sea Sparrow | 7F
+usn_rim-7	Missile	104	RIM-7_Sea_Sparrow	RIM-7E Sea Sparrow	AIM-7 Sparrow | RIM-7 Sea Sparrow | RIM-101
+usn_rgm-109c	Missile	104		RGM-109C TLAM-C	Tomahawk missile | RUR-5 ASROC | Armament of the Iowa-class battleship
+usn_rim-7m	Missile	104	RIM-7_Sea_Sparrow	RIM-7M Sea Sparrow	AIM-7 Sparrow | RIM-7 Sea Sparrow | Oslo-class frigate
+rok_saam-400k	Missile	103	K-SAAM	K-SAAM south korea sam	K-SAAM | M-SAM | Korean vertical launching system
+usn_rgm-109e5	Missile	101		RGM-109E5 TLAM	Tomahawk missile | 2026 Minab school attack | Aegis system equipped vessels
+wp_ss-n-27a_mw	Missile	101	Kalibr_(missile_family)	3M54K Kalibr Kalibr	Kalibr (missile family) | Yasen-class submarine
+plaaf_pl-8b	Missile	99	PL-8_(missile)	PL-8B	PL-8 (missile) | PL-5 | Shenyang J-8
+usn_rim_162a_blk2	Missile	98	RIM-162_ESSM	RIM-162H ESSM	RIM-162 ESSM | RIM-7 Sea Sparrow | AIM-7 Sparrow
+usn_rgm-84g	Missile	98	Harpoon_(missile)	RGM-84G Harpoon	Harpoon (missile) | AGM-84H/K SLAM-ER | List of active Portuguese Navy ships
+usn_mk48_6	Torpedo	98	Mark_48_torpedo	MK 48 ADCAP	Mark 48 torpedo | Mark 54 lightweight torpedo | Los Angeles-class submarine
+usn_rgm-109j	Missile	98	Tomahawk_missile	RGM-109J Maritime Strike Tomahawk	Tomahawk missile | Aegis system equipped vessels | De Zeven Provinciën-class frigate
+usn_agm-45	Missile	98	AGM-45_Shrike	AGM-45B-10 Shrike	AGM-45 Shrike
+pla_yj-83	Missile	97	YJ-83	YJ-83 Eagle Strike	YJ-83 | YJ-21 | YJ-82
+pla_kd-88	Missile	97	KD-88	KD-88	KD-88 | YJ-83 | Chengdu J-10
+pla_ls-6_500	Missile	97	LS6	LS-6 Glide Bomb	LS PGB | UMPK (bomb kit) | LS6
+b-2_gbu_38	Missile	96		GBU-382/B JDAM High Explosive	Fairchild Republic A-10 Thunderbolt II
+mbda_camm	Missile	96	CAMM_(missile_family)	CAMM	CAMM (missile family) | Camm | Wrongful conviction of David Camm
+wp_ugst-1_mw	Torpedo	95		UGST Fizik	Type 53 torpedo | Torpedo | Futlyar
+wp_aa-10d	Missile	95		AA-10D	PL-15 | R-27 (air-to-air missile) | Nord AA.20
+usaf_aim-9j	Missile	95	AIM-9_Sidewinder	AIM-9J Sidewinder	AIM-9 Sidewinder | 9J | Saab 35 Draken
+pla_yu-6_mw	Torpedo	95	Yu-6	Yu-6	Yu-6 | Yu-6 torpedo | Japanese submarine Yu 6
+ita_cal_76mm_dart	Missile	93		76.2mm DART	List of aircraft of the Fleet Air Arm | List of G.I. Joe: A Real American Hero playsets and vehicles
+usn_rim_174b	Missile	91	RIM-174_Standard_ERAM	RIM-174B SM-6	RIM-174 Standard ERAM | AIM-174B Gunslinger | Standard Missile
+usn_rim-161c	Missile	91	RIM-161_Standard_Missile_3	RIM-161C SM-3	RIM-161 Standard Missile 3 | 2013 in spaceflight | 2011 in spaceflight
+ir_nasir	Missile	91	Nasir	Nasir	Nasir | Ea-nāṣir | Nasir Khan
+wp_test-71m	Torpedo	91	2025–2027_World_Test_Championship	TEST-71M	Lockheed SR-71 Blackbird | Yu-5 torpedo | 2025–2027 World Test Championship
+fr_sbu-38	Missile	90		SBU-38 Hammer	Timeline of the Russo-Ukrainian war (1 September 2026 – present) | Armement Air-Sol Modulaire | Fire-and-forget
+fr_sbu-64	Missile	90		SBU-64 Hammer	Timeline of the Russo-Ukrainian war (1 September 2026 – present) | Armement Air-Sol Modulaire | Fire-and-forget
+fr_sbu-54	Missile	90		SBU-54 Hammer	Armement Air-Sol Modulaire | Fire-and-forget | Timeline of the Russo-Ukrainian war (1 December 2023 – 31 March 2024)
+rfn_mtt	Torpedo	90		MTT	NHIndustries NH90 | Lester Hogan | November 23
+rfn_m15at	Torpedo	90		M15 Antitorpedo	List of military vehicles
+usaf_aim-9p	Missile	90	AIM-9_Sidewinder	AIM-9P Sidewinder	AIM-9 Sidewinder | 9P | Air-to-air missile
+usn_agm-84c	Missile	90	AGM-84E_Standoff_Land_Attack_Missile	AGM-84C Harpoon	Harpoon (missile) | AGM-84E Standoff Land Attack Missile | AGM-84H/K SLAM-ER
+b-2_lrasm	Missile	89	AGM-158C_LRASM	AGM-158C LRASM	AGM-158C LRASM | AGM-158 JASSM | AGM-114 Hellfire
+usn_agm-88a	Missile	89	AGM-88_HARM	AGM-88A HARM	AGM-88 HARM | F-16 Combat Pilot | VAQ-129
+usn_adm-160n	Missile	88	ADM-160_MALD	ADM-160-N MALD-N	ADM-160 MALD | ADM-20 Quail | ADM-141 TALD
