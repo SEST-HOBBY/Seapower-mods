@@ -37,6 +37,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "integration"))
 
 UNITS = HERE / "units.tsv"
+AUTO = HERE / "units-auto.tsv"
 EXTRACTS = HERE / "extracts.json"
 SHEET = HERE / "UNIT-REFERENCES.csv"
 REVIEW = HERE / "REVIEW.md"
@@ -53,16 +54,25 @@ AIRCRAFT_KEYS = ("length m", "length ft", "span m", "span ft", "rot dia m", "rot
                  "max speed note", "cruise speed kmh", "cruise speed kn", "cruise speed kts",
                  "range km", "range nmi", "range miles", "combat range km", "combat range nmi",
                  "combat range miles", "ferry range km", "ferry range nmi", "ferry range miles",
-                 "endurance", "ceiling m", "ceiling ft", "g limits", "climb rate ms")
+                 "endurance", "ceiling m", "ceiling ft", "g limits", "climb rate ms",
+                 "eng1 number", "eng1 kn", "eng1 kn-ab", "eng1 lbf", "eng1 lbf-ab", "eng1 kw", "eng1 shp", "eng1 hp")
 
 
 def units():
-    rows = []
-    for line in UNITS.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#") or line.startswith("unit_id\t"):
+    """Curated rows of units.tsv, then the searched rows of units-auto.tsv for every other unit."""
+    rows, seen = [], set()
+    for path, mapping in ((UNITS, "curated"), (AUTO, "auto")):
+        if not path.is_file():
             continue
-        uid, kind, article, variant = (line.split("\t") + [""])[:4]
-        rows.append({"unit_id": uid, "kind": kind, "article": article, "variant": variant})
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#") or line.startswith("unit_id\t"):
+                continue
+            uid, kind, article, variant = (line.split("\t") + ["", ""])[:4]
+            if uid in seen or not article:
+                continue
+            seen.add(uid)
+            rows.append({"unit_id": uid, "kind": kind, "article": article,
+                         "variant": variant if mapping == "curated" else "", "mapping": mapping})
     return rows
 
 
@@ -158,56 +168,186 @@ def fields(wikitext, keys):
     return out
 
 
-def latest(art):
-    """(title, revision id, ISO time) of the article's current revision, following one redirect.
-
-    Read from the plain history page: the REST and action APIs answer 429 to shared cloud
-    addresses, the ordinary page views do not."""
-    q = urllib.parse.quote(art, safe="")
-    text = http(f"https://en.wikipedia.org/w/index.php?title={q}&action=raw")
-    time.sleep(GAP)
-    m = re.match(r"\s*#REDIRECT\s*\[\[([^\]|#]+)", text, flags=re.I)
-    if m:
-        art = m.group(1).strip().replace(" ", "_")
-        q = urllib.parse.quote(art, safe="")
+def history(art):
+    q = urllib.parse.quote(art.replace(" ", "_"), safe="")
     page = http(f"https://en.wikipedia.org/w/index.php?title={q}&action=history&limit=1")
     time.sleep(GAP)
     rev = re.search(r'data-mw-revid="(\d+)"', page)
     when = re.search(r'mw-changeslist-date"[^>]*>([^<]+)<', page)
     if not rev:
-        raise SystemExit(f"{art}: no revision id on the history page")
+        return None, ""
     stamp = dt.datetime.strptime(when.group(1), "%H:%M, %d %B %Y").isoformat() + "Z" if when else ""
-    return art.replace("_", " "), int(rev.group(1)), stamp
+    return int(rev.group(1)), stamp
+
+
+def raw(art, rev):
+    q = urllib.parse.quote(art.replace(" ", "_"), safe="")
+    cached = CACHE / f"{q}.{rev}.wiki"
+    if cached.is_file():
+        return cached.read_text(encoding="utf-8")
+    text = http(f"https://en.wikipedia.org/w/index.php?title={q}&action=raw&oldid={rev}")
+    time.sleep(GAP)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cached.write_text(text, encoding="utf-8")
+    return text
+
+
+def latest(art):
+    """(title, revision id, ISO time, wikitext) of the article's current revision, following redirects.
+
+    Read from the plain history and raw pages: the REST and action APIs answer 429 to shared
+    cloud addresses, the ordinary page views do not."""
+    for _ in range(3):
+        rev, stamp = history(art)
+        if rev is None:
+            return None
+        text = raw(art, rev)
+        m = re.match(r"\s*#REDIRECT\s*\[\[([^\]|#]+)", text, flags=re.I)
+        if not m:
+            return art.replace("_", " "), rev, stamp, text
+        art = m.group(1).strip()
+    return None
 
 
 def fetch():
+    """Fetch every mapped article not already read today; resumable."""
     today = dt.date.today().isoformat()
-    old = json.loads(EXTRACTS.read_text(encoding="utf-8")) if EXTRACTS.is_file() else {}
-    out = {}
+    out = json.loads(EXTRACTS.read_text(encoding="utf-8")) if EXTRACTS.is_file() else {}
+    kinds = {}
     for u in units():
-        art = u["article"]
-        if art in out:
+        kinds.setdefault(u["article"], u["kind"])
+    for n, (art, kind) in enumerate(kinds.items()):
+        if art in out and out[art].get("retrieved") == today:
             continue
-        title, rev, stamp = latest(art)
-        if art in old and old[art]["revision"] == rev and not (CACHE / f"{urllib.parse.quote(title.replace(' ', '_'), safe='')}.{rev}.wiki").is_file():
-            out[art] = old[art]
+        got = latest(art)
+        if got is None:
+            print(f"{art}: no such article", flush=True)
             continue
+        title, rev, stamp, text = got
         q = urllib.parse.quote(title.replace(" ", "_"), safe="")
-        cached = CACHE / f"{q}.{rev}.wiki"
-        if cached.is_file():
-            text = cached.read_text(encoding="utf-8")
-        else:
-            text = http(f"https://en.wikipedia.org/w/index.php?title={q}&action=raw&oldid={rev}")
-            time.sleep(GAP)
-            CACHE.mkdir(parents=True, exist_ok=True)
-            cached.write_text(text, encoding="utf-8")
-        keys = VESSEL_KEYS if u["kind"] == "vessel" else AIRCRAFT_KEYS
         out[art] = {"title": title, "revision": rev, "revision_time": stamp, "retrieved": today,
                     "permalink": f"https://en.wikipedia.org/w/index.php?title={q}&oldid={rev}",
-                    "fields": fields(text, keys)}
-        print(f"{art}: rev {rev}, {len(out[art]['fields'])} fields", flush=True)
-        EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                    "fields": fields(text, VESSEL_KEYS if kind == "vessel" else AIRCRAFT_KEYS)}
+        print(f"[{n + 1}/{len(kinds)}] {art}: rev {rev}, {len(out[art]['fields'])} fields", flush=True)
+        EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def reparse():
+    """Re-read the fields of every fetched article from the cached wikitext; no network."""
+    out = json.loads(EXTRACTS.read_text(encoding="utf-8"))
+    kinds = {}
+    for u in units():
+        kinds.setdefault(u["article"], u["kind"])
+    for art, a in out.items():
+        cached = CACHE / f"{urllib.parse.quote(a['title'].replace(' ', '_'), safe='')}.{a['revision']}.wiki"
+        if cached.is_file():
+            a["fields"] = fields(cached.read_text(encoding="utf-8"),
+                                 VESSEL_KEYS if kinds.get(art) == "vessel" else AIRCRAFT_KEYS)
+    EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------- map
+
+def search(query):
+    """Titles of the first results of an English Wikipedia full-text search (the plain HTML page)."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cached = CACHE / ("search." + re.sub(r"[^a-z0-9]+", "_", query.lower())[:120] + ".txt")
+    if cached.is_file():
+        return cached.read_text(encoding="utf-8").splitlines()
+    page = http("https://en.wikipedia.org/w/index.php?" + urllib.parse.urlencode(
+        {"search": query, "title": "Special:Search", "ns0": "1", "fulltext": "1", "limit": "5"}))
+    time.sleep(GAP)
+    titles = [urllib.parse.unquote(t).replace("_", " ")
+              for t in re.findall(r'mw-search-result-heading"><a href="/wiki/([^"]+)"', page)][:5]
+    cached.write_text("\n".join(titles), encoding="utf-8")
+    return titles
+
+
+def designations(text):
+    """'Type 054A Phase 5' -> {'054a'}, 'J-11BG' -> {'j11bg', 'j11'}: tokens with a digit, and their stems."""
+    out = set()
+    for w in re.split(r"[\s,/()\[\]]+", text.lower()):
+        w = re.sub(r"[^a-z0-9]", "", w)
+        if re.search(r"\d", w) and len(w) >= 2:
+            out.add(w)
+            m = re.match(r"([a-z]*\d+)", w)
+            if m:
+                out.add(m.group(1))
+    return out
+
+
+def query_of(name):
+    name = re.sub(r"\(.*?\)|\[.*?\]|`\d+|\b(Phase|Batch|Block|Flight|Flt\.?)\s*[0-9IVX]+[A-Z]?\b", "", name, flags=re.I)
+    return re.sub(r"\s+", " ", name).strip(" ,-")
+
+
+def pick(query, titles):
+    """The first result that is not a list and shares a designation (or, with none, a word) with the query."""
+    want = designations(query)
+    words = {w for w in re.findall(r"[a-z]{4,}", query.lower())} - {"class", "type", "late", "early", "fictional"}
+    for rank, t in enumerate(titles):
+        if t.lower().startswith(("list of", "lists of")) or "(disambiguation)" in t.lower():
+            continue
+        have = designations(t)
+        cores = {re.sub(r"\D", "", w) for w in want if len(re.sub(r"\D", "", w)) >= 2}
+        if rank == 0 and cores & {re.sub(r"\D", "", h) for h in have}:
+            return t  # top result, same number (MH-60R -> Sikorsky SH-60 Seahawk)
+        if want and (want & have or any(w.startswith(h) or h.startswith(w) for w in want for h in have
+                                         if min(len(w), len(h)) >= 3)):
+            return t
+        if not want and words & set(re.findall(r"[a-z]{4,}", t.lower())):
+            return t
+    # a name with a project number but a class name in the title: 'Prj.955 "Borei"' -> Borei-class submarine
+    names = {w for w in re.findall(r"[a-z]{5,}", query.lower())} - GENERIC
+    for t in titles[:2]:
+        if not t.lower().startswith(("list of", "lists of")) and names & set(re.findall(r"[a-z]{5,}", t.lower())):
+            return t
+    return ""
+
+
+GENERIC = {"class", "frigate", "destroyer", "corvette", "cruiser", "carrier", "submarine", "aircraft", "helicopter",
+           "fighter", "bomber", "tanker", "transport", "patrol", "landing", "missile", "early", "fictional", "modernized",
+           "variant", "navy", "naval", "royal", "force", "ship", "boat", "vessel", "craft", "attack", "strike", "guided",
+           "replenishment", "amphibious", "assault", "escort", "auxiliary", "training", "trainer", "light", "heavy"}
+
+
+def map_units():
+    """Search an article for every unit MNO places that units.tsv does not list; writes units-auto.tsv."""
+    import consistency_audit as ca  # same folder
+    rows = ca.collect()
+    use = ca.usage({r["unit_id"] for r in rows})
+    curated = {u["unit_id"] for u in units() if u["mapping"] == "curated"}
+    done = {}
+    if AUTO.is_file():
+        for line in AUTO.read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split("\t")
+            done[parts[0]] = parts
+    todo = sorted((r for r in rows if use.get(r["unit_id"], 0) and r["name"] and r["unit_id"] not in curated
+                   and not r["unit_id"].startswith(("civ_", "all_"))), key=lambda r: -use.get(r["unit_id"], 0))
+    out = []
+    for n, r in enumerate(todo):
+        if r["unit_id"] in done:
+            out.append(done[r["unit_id"]])
+            continue
+        kind = "aircraft" if r["kind"] == "aircraft" else "vessel"
+        q = query_of(r["name"])
+        titles = search(q)
+        art = pick(q, titles)
+        if not art:
+            q2 = f"{q} {'aircraft' if kind == 'aircraft' else 'ship'}"
+            titles = search(q2)
+            art = pick(q, titles)
+        out.append([r["unit_id"], kind, art.replace(" ", "_"), q, " | ".join(titles[:3])])
+        print(f"[{n + 1}/{len(todo)}] {r['unit_id']}: {q!r} -> {art or '-'}", flush=True)
+        if n % 20 == 0:
+            write_auto(out)
+    write_auto(out)
+
+
+def write_auto(out):
+    AUTO.write_text("unit_id\tkind\tarticle\tquery\tsearch_results\n"
+                    + "".join("\t".join(r) + "\n" for r in sorted(out)), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- compare
@@ -285,6 +425,18 @@ def published(u, f):
     fuel_lb = numbers(g("fuel capacity"), r"lb|lbs|pounds")
     if fuel or fuel_lb:
         out["fuel_kg"] = (round(fuel[0] if fuel else fuel_lb[0] * 0.453592), "kg (internal, first figure)", g("fuel capacity"))
+    eng = one("eng1 number")
+    if eng:
+        out["engines"] = (eng, "engines", g("eng1 number"))
+    thrust = one("eng1 kn") or (one("eng1 lbf") or 0) * 0.00444822
+    if thrust:
+        out["thrust_kn"] = (round(thrust, 1), "kN per engine, dry", g("eng1 kn") or g("eng1 lbf"))
+    ab = one("eng1 kn-ab") or (one("eng1 lbf-ab") or 0) * 0.00444822
+    if ab:
+        out["thrust_ab_kn"] = (round(ab, 1), "kN per engine, afterburner", g("eng1 kn-ab") or g("eng1 lbf-ab"))
+    power = one("eng1 kw") or (one("eng1 shp") or one("eng1 hp") or 0) * 0.7457
+    if power:
+        out["power_kw"] = (round(power), "kW per engine", g("eng1 kw") or g("eng1 shp") or g("eng1 hp"))
     mtow = one("max takeoff weight kg") or (one("max takeoff weight lb") or 0) * 0.453592
     if mtow:
         out["empty_plus_fuel_kg"] = (round(mtow), "kg maximum take-off weight (the sum must stay below it)",
@@ -337,6 +489,10 @@ def game_values(u):
         vals = {"max_speed_kn": num("Performance", "MaxSpeedAtSeaLevel"), "ceiling_ft": num("Performance", "Ceiling"),
                 "span_m": num("FlightModel", "WingSpan"), "empty_kg": num("FlightModel", "EmptyMass"),
                 "fuel_kg": num("FlightModel", "MaxFuel"), "range_km": round(rng) if rng else None}
+        thrust, ab, power = (num("Performance", "PerEngineMaxThrust"), num("Performance", "PerEngineMaxAfterburnerThrust"),
+                             num("Performance", "PerEngineMaxPower"))
+        vals.update({"engines": num("Performance", "EngineCount"), "thrust_kn": thrust / 1000 if thrust else None,
+                     "thrust_ab_kn": ab / 1000 if ab else None, "power_kw": power / 1000 if power else None})
         if vals["empty_kg"] and vals["fuel_kg"]:
             vals["empty_plus_fuel_kg"] = round(vals["empty_kg"] + vals["fuel_kg"])
         if rng:
@@ -344,21 +500,27 @@ def game_values(u):
     key_of = {"length_m": "Length", "beam_m": "Beam", "displacement_t": "Displacement",
               "max_speed_kn": "MaxForwardVelocity" if u["kind"] == "vessel" else "MaxSpeedAtSeaLevel",
               "ceiling_ft": "Ceiling", "span_m": "WingSpan", "empty_kg": "EmptyMass", "fuel_kg": "MaxFuel",
-              "range_km": "SpeedAndRange_Cruise", "empty_plus_fuel_kg": "EmptyMass"}
+              "range_km": "SpeedAndRange_Cruise", "empty_plus_fuel_kg": "EmptyMass", "engines": "EngineCount",
+              "thrust_kn": "PerEngineMaxThrust", "thrust_ab_kn": "PerEngineMaxAfterburnerThrust",
+              "power_kw": "PerEngineMaxPower"}
     return e, vals, {fig: where.get(k) for fig, k in key_of.items()}
 
 
 GAME_KEY = {"length_m": "[General] Length", "beam_m": "[General] Beam", "displacement_t": "[Physics] Displacement",
             "max_speed_kn": "[Physics] MaxForwardVelocity", "ceiling_ft": "Ceiling", "span_m": "WingSpan",
             "empty_kg": "EmptyMass", "fuel_kg": "MaxFuel", "range_km": "SpeedAndRange_Cruise range",
-            "empty_plus_fuel_kg": "EmptyMass + MaxFuel"}
+            "empty_plus_fuel_kg": "EmptyMass + MaxFuel", "engines": "EngineCount", "thrust_kn": "PerEngineMaxThrust / 1000",
+            "thrust_ab_kn": "PerEngineMaxAfterburnerThrust / 1000", "power_kw": "PerEngineMaxPower / 1000"}
 TOLERANCE = {"length_m": 0.05, "beam_m": 0.05, "displacement_t": 0.15, "max_speed_kn": 0.08,
              "ceiling_ft": 0.10, "span_m": 0.05, "empty_kg": 0.10, "fuel_kg": 0.10, "range_km": 0.25,
-             "empty_plus_fuel_kg": 0.0}
+             "empty_plus_fuel_kg": 0.0, "engines": 0.0, "thrust_kn": 0.15, "thrust_ab_kn": 0.15, "power_kw": 0.15}
 NOTE = {
     ("aircraft", "max_speed_kn"): "published maximum is usually at altitude; the game key is the sea-level maximum",
     ("aircraft", "range_km"): "published range may be ferry or with external fuel; the game's cruise range is clean internal fuel",
     ("aircraft", "empty_plus_fuel_kg"): "empty mass plus full internal fuel; above the maximum take-off weight leaves no payload",
+    ("aircraft", "thrust_kn"): "since 0.9.3 thrust against drag sets the computed step speeds",
+    ("aircraft", "engines"): "the game multiplies per-engine thrust by this count",
+    ("aircraft", "power_kw"): "turboprop power in the game is in watts (PerEngineMaxPower)",
     ("vessel", "displacement_t"): "largest published figure: full load, or submerged where given",
     ("vessel", "max_speed_kn"): "largest published figure: submerged where given; navies often publish only a floor (\"30+ knots\")",
 }
@@ -378,8 +540,22 @@ def report():
                 continue
             pv, punit, raw = pub.get(fig, (None, "", ""))
             gv = game.get(fig)
+            if fig == "power_kw" and gv is None and pv and game.get("thrust_kn") and game.get("power_kw") is None:
+                # a turboprop whose power was typed into the thrust key (watts read as newtons)
+                row_note = (f"PerEngineMaxPower is not set; PerEngineMaxThrust {game['thrust_kn'] * 1000:g} looks like "
+                            f"the power in watts, which the game reads as {game['thrust_kn']:g} kN of jet thrust")
+                rows.append({"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "mapping": u["mapping"],
+                             "figure": fig, "game_key": "PerEngineMaxThrust (power typed as thrust)",
+                             "game_value": "", "game_file": str(Path(e.set_by(*where["thrust_kn"])).relative_to(ROOT))
+                             if where.get("thrust_kn") else "", "published_value": f"{pv:g}", "published_unit": punit,
+                             "difference": "", "flag": "check", "note": row_note, "published_text": raw[:240],
+                             "source": a["permalink"], "source_revision_time": a["revision_time"], "retrieved": a["retrieved"]})
+                flagged.append(rows[-1])
+                continue
+            if gv is None and fig in ("engines", "thrust_kn", "thrust_ab_kn", "power_kw"):
+                continue  # helicopters and some mods describe engines with other keys
             if u["kind"] == "vessel" and fig in ("ceiling_ft", "span_m", "empty_kg", "fuel_kg", "range_km",
-                                                 "empty_plus_fuel_kg"):
+                                                 "empty_plus_fuel_kg", "engines", "thrust_kn", "thrust_ab_kn", "power_kw"):
                 continue
             if u["kind"] == "aircraft" and fig in ("length_m", "beam_m", "displacement_t"):
                 continue
@@ -399,7 +575,7 @@ def report():
             else:
                 flag = "check" if abs(delta) > TOLERANCE[fig] else "ok"
             src = e.set_by(*where[fig]) if (e and where.get(fig)) else None
-            row = {"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "figure": fig,
+            row = {"unit_id": u["unit_id"], "kind": u["kind"], "variant": u["variant"], "mapping": u["mapping"], "figure": fig,
                    "game_key": (f"[{where[fig][0]}] {where[fig][1]}" if where.get(fig) and fig != "empty_plus_fuel_kg" else GAME_KEY[fig]),
                    "game_value": "" if gv is None else f"{gv:g}",
                    "game_file": str(Path(src).relative_to(ROOT)) if src else "",
@@ -453,6 +629,11 @@ def write_review(rows, flagged):
 if __name__ == "__main__":
     if sys.argv[1:] == ["fetch"]:
         fetch()
+    elif sys.argv[1:] == ["reparse"]:
+        reparse()
+    elif sys.argv[1:] == ["map"]:
+        sys.path.insert(0, str(HERE))
+        map_units()
     elif not sys.argv[1:]:
         report()
     else:
