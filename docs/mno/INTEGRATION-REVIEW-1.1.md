@@ -123,8 +123,10 @@ does on the 1.0.1 build (a Runtime 1.5.0 member replaced long ago), so that is n
 
 ## 5. PC test (not done)
 
-Build the Keel flavour from this branch (`integration/mno-loader/build-keel-mods.sh`), swap `SEST.RuntimeFixes.dll`
-and `plugins/sest_runtime.ini` into the Workshop copy of 3849057685 with a backup, as for 1.0.1, then:
+Build the Keel flavour from this branch (`integration/mno-loader/build-keel-mods.sh`; staged with steps in
+`/mnt/project-files/mno/integration-1.1/pc-test-f12a128e/`) and swap all three SEST DLLs plus `plugins/sest_runtime.ini`
+into the Workshop copy of 3849057685 with a backup, as for 1.0.1 (ContactsFix and IdentifyDataPaths pin the Runtime
+DLL's hash, so the three go together), then:
 1. Southern Watch mission with timed weather (SW05): Intel screen shows "METOC FORECAST ... (mission timetable)" within
    ~10 s; log `[SEST Runtime] METOC mission at ...` and `METOC mission-script: ...`.
 2. A GCO battle: "(campaign weather model)" forecast; changes as the battle runs.
