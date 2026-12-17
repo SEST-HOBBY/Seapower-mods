@@ -14,7 +14,9 @@ the battle, or stops the mission loading.
 
 Subscribing is not ordering: check the Mod Manager against
 LOAD-ORDER.txt in this folder. Order decides which copy of a shared
-file the game reads, and Modern Naval Operations goes at the top.
+file the game reads. MNO Loader goes at the very top and Modern
+Naval Operations right below it (MNO Loader has no unit or campaign
+files, so this changes no shared file).
 
 The five Sensor View items its author removed from the Workshop in
 December 2026 are no longer listed; 1.0 was tested without them.
