@@ -111,7 +111,26 @@ def weapons():
     return out
 
 
+NOT_WEAPON = re.compile(r"-class|class |destroyer|frigate|corvette|aircraft carrier|\(ship\)|^(USS|HMS|INS|JS|ROKS) ", re.I)
+
+
+WEAPON_WORD = re.compile(r"missile|torpedo|rocket|bomb|munition|weapon|interceptor|\bSAM\b", re.I)
+
+
+def stem(query):
+    """'RIM-162H ESSM' -> 'RIM-162 ESSM': Wikipedia's search splits a variant letter off badly."""
+    return " ".join(re.sub(r"^([A-Za-z]+-?\d+)[A-Za-z][A-Za-z0-9\-]*$", r"\1", w) for w in query.split())
+
+
 def pick(query, titles):
+    want = bur.designations(query)
+    words = set(re.findall(r"[a-z]{4,}", query.lower())) - {"missile", "torpedo", "block", "late", "early"}
+
+    def plausible(t):
+        have = bur.designations(t)
+        return (bool(WEAPON_WORD.search(t)) or bool(words & set(re.findall(r"[a-z]{4,}", t.lower())))
+                or any(w.startswith(h) or h.startswith(w) for w in want for h in have if min(len(w), len(h)) >= 3))
+    titles = [t for t in titles if not NOT_WEAPON.search(t) and plausible(t)]  # not 'Chicken 65' for SET-65
     hit = bur.pick(query, titles)
     if hit:
         return hit
@@ -132,15 +151,14 @@ def map_weapons():
     out = []
     todo = weapons()
     for n, w in enumerate(todo):
-        if w["ammo_id"] in done:
-            out.append(done[w["ammo_id"]])
-            continue
+        # searches are cached: a rerun re-picks every weapon with the current rules at no network cost
         q = bur.query_of(w["name"] or w["ammo_id"])
-        titles = bur.search(q)
-        art = pick(q, titles)
-        if not art:
-            titles = bur.search(f"{q} {w['type'].lower()}")
+        art, titles = "", []
+        for query in dict.fromkeys([q, stem(q), f"{stem(q)} {w['type'].lower()}"]):
+            titles = bur.search(query)
             art = pick(q, titles)
+            if art:
+                break
         out.append([w["ammo_id"], w["type"], str(w["uses"]), art.replace(" ", "_"), q, " | ".join(titles[:3])])
         print(f"[{n + 1}/{len(todo)}] {w['ammo_id']}: {q!r} -> {art or '-'}", flush=True)
         if n % 20 == 0:
@@ -164,10 +182,11 @@ def mapped():
 
 def fetch():
     today = dt.date.today().isoformat()
+    fresh = (dt.date.today() - dt.timedelta(days=2)).isoformat()
     out = json.loads(EXTRACTS.read_text(encoding="utf-8")) if EXTRACTS.is_file() else {}
     arts = list(dict.fromkeys(r["article"] for r in mapped()))
     for n, art in enumerate(arts):
-        if art in out and out[art].get("retrieved") == today:
+        if art in out and out[art].get("retrieved", "") >= fresh:
             continue
         got = bur.latest(art)
         if got is None:
@@ -210,7 +229,16 @@ def to_kg(text):
     return max(vals) if vals else None
 
 
+def first_number(v):
+    m = re.match(r"\s*(-?\d+(?:\.\d+)?)", str(v)) if v is not None else None
+    return float(m.group(1)) if m else None
+
+
 def game(aid, fname):
+    """(effective file, {figure: (value, file that set it)}) with range in km, speed in kn, mass in kg.
+
+    Torpedoes give speed and range as lists (SpeedSettings, SpeedSettingRanges): the top speed and
+    the longest range (at the lowest speed) are compared, as published figures usually quote both."""
     e = effective(f"ammunition/{fname}")
     if not e:
         return None, {}
@@ -219,14 +247,24 @@ def game(aid, fname):
         for s in e.order:
             v = e.get(s, key)
             if v is not None:
-                m = re.match(r"\s*(-?\d+(?:\.\d+)?)", str(v))
-                return (float(m.group(1)) if m else None), e.set_by(s, key)
+                return str(v).split("//")[0].strip(), e.set_by(s, key)
         return None, None
     out = {}
     for fig, key, scale in (("range_km", "MaxLaunchRange", 1.852), ("speed_kn", "MaxVelocity", 1.0),
                             ("mass_kg", "Mass", 1.0), ("power", "Power", 1.0)):
         v, src = get(key)
+        v = first_number(v)
         out[fig] = (v * scale if v else None, src)
+    speeds, src_s = get("SpeedSettings")
+    ranges, src_r = get("SpeedSettingRanges")
+    if speeds:
+        vals = [first_number(x) for x in speeds.split(",") if first_number(x)]
+        if vals:
+            out["speed_kn"] = (max(vals), src_s)
+    if ranges and not out["range_km"][0]:
+        vals = [first_number(x) for x in ranges.split(",") if first_number(x)]
+        if vals:
+            out["range_km"] = (max(vals) * 1.852, src_r)
     return e, out
 
 
