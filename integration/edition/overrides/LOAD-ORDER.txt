@@ -258,11 +258,11 @@ profile named MNO 1.1. To add it:
    Operations move to the top and the list falls into this order.
 5. Press Accept, then Restart in Keel's box. The game saves the
    list and starts again with it.
-6. First time only: at the main menu, click Keel's card at the
-   bottom left (or press Ctrl+Shift+K). If the report starts with
-   "Waiting for your OK: MNO Loader", press Trust there and
-   restart the game. Keel 0.9.0 does not show its Trust question
-   while MNO's menu background is starting, so it may never ask.
+6. Keel asks you to Trust MNO Loader the first time, and again
+   after an MNO Loader update. Press Trust. Missed it? At the
+   main menu click Keel's card at the bottom left (or press
+   Ctrl+Shift+K). If the report starts with "Waiting for your
+   OK: MNO Loader", press Trust there and restart the game.
 
 Loading a profile switches off every mod the profile does not
 list. Your other mods stay at the bottom: tick the ones you want
