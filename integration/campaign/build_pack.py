@@ -7401,9 +7401,13 @@ def render(mission, placed, members):
     # force_loss=False: a mission whose player force is batteries on land
     # (D5) is not lost when its last aircraft is; its own fatal rule says
     # what losing it means.
-    # With no ships, the force is whatever flies; stock lists several types
-    # in one HasNoUnitsOfType (`Condition_UnitType=Vessel,Submarine,Aircraft`),
-    # so a helicopter left in the air is still a force.
+    # With no ships, the force is whatever flies, so a helicopter left in the
+    # air is still a force. Each type is its own HasNoUnitsOfType, joined
+    # with AND: the game reads Condition_UnitType with Enum.TryParse, which
+    # ORs a comma list into ONE value. `Aircraft,Helicopter` (3|4) is
+    # Missile, so D8's force was "gone" at the first tick, and the stock
+    # `Vessel,Submarine,Aircraft` (1|2|3) is Aircraft alone (game 261216,
+    # SceneCreator.ReadTriggerConditions; 18 Dec 2026).
     flying = [u for u, fam in (("Aircraft", "Taskforce1Aircraft"),
                                ("Helicopter", "Taskforce1Helicopter"))
               if placed.get(fam)]
@@ -7431,12 +7435,21 @@ def render(mission, placed, members):
                     if o != main] if certain else []
         held_on = [o for o in failed_with(mission, members, [t for t, _k in tags], len(tags))
                    if o != main and o not in lost_too]
-        terminal("Player force gone", [
-            "Condition_Type=HasNoUnitsOfType", "Condition_Taskforce=Taskforce1",
-            "Condition_UnitType=" + ("Vessel" if placed.get("Taskforce1Vessel")
-                                     else ",".join(flying))],
-            failed=[main] + lost_too, message="Taskforce1DefeatMessage",
-            victor="Taskforce2", keep=held_on)
+        kinds = ["Vessel"] if placed.get("Taskforce1Vessel") else flying
+        if len(kinds) == 1:
+            gone = ["Condition_Type=HasNoUnitsOfType",
+                    "Condition_Taskforce=Taskforce1",
+                    f"Condition_UnitType={kinds[0]}"]
+        else:
+            gone = [line for i, kind in enumerate(kinds, 1) for line in (
+                f"Condition_Condition{i}_Type=HasNoUnitsOfType",
+                f"Condition_Condition{i}_Taskforce=Taskforce1",
+                f"Condition_Condition{i}_UnitType={kind}")]
+            gone.append("ConditionsCompleted=" + " AND ".join(
+                f"<Condition{i}>" for i in range(1, len(kinds) + 1)))
+        terminal("Player force gone", gone,
+                 failed=[main] + lost_too, message="Taskforce1DefeatMessage",
+                 victor="Taskforce2", keep=held_on)
     if neutral_tags:
         # A `spare` objective on a neutral hull (Cook Strait's ferries, the
         # Bass Strait platforms, the withdrawing group under the ceasefire)
