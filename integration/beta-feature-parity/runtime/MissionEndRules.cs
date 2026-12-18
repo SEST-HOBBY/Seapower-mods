@@ -16,7 +16,8 @@ namespace Sest.RuntimeFixes;
 // outcome trigger sets its verdict and enables it).
 //
 // The owner's rules (18 Dec 2026):
-// - The win or loss does not change once the mission's end point is reached.
+// - The win or loss does not change once the mission's end point is reached
+//   (nor do the objectives already decided then).
 // - An end that comes from a time limit is the end: the mission closes as the
 //   game closes it.
 // - An end that comes from the objectives keeps the mission open: the closing
@@ -41,7 +42,9 @@ internal static class MissionEndRules
 		// Leave Action_EndMission out of this run: the mission stays open.
 		internal bool HoldEnd;
 
-		// Leave Action_Victory out of this run: the result was fixed at the end point.
+		// Leave Action_Victory out of this run, with the trigger's player
+		// message (it announces that verdict): the result was fixed at the end
+		// point.
 		internal bool KeepResult;
 
 		// The trigger's own player message is the closing message: show it as
@@ -74,6 +77,35 @@ internal static class MissionEndRules
 		plan.ConvertMessage = hasMessage && !endReached && plan.ReachesEnd && !timeBound;
 		plan.Watch = plan.ReachesEnd && !timeBound && !endReached;
 		return plan;
+	}
+
+	// After the end point an objective already completed, failed or
+	// cancelled stays as it is: a later trigger does not turn a completed
+	// objective into a failed or cancelled one (the report scores a failed
+	// objective over a completed one, and leaves a cancelled one out), so the
+	// fixed result and its objectives agree. Objectives still open can be
+	// decided as the mission goes on.
+	internal static bool FreezesObjective(bool endReached, bool completed, bool failed, bool cancelled)
+	{
+		return endReached && (completed || failed || cancelled);
+	}
+
+	// A held end request from a trigger that another trigger enabled (MNO's
+	// shared exit, which waits disabled until an outcome trigger enables it):
+	// the trigger goes back to waiting (disabled, not completed), so the next
+	// trigger that enables it, such as a time limit, can end the mission.
+	// The game never runs a completed trigger again, so without this a time
+	// limit after an objective end would only enable a spent exit.
+	internal static bool RearmsExit(bool endHeld, bool enabledByAnother)
+	{
+		return endHeld && enabledByAnother;
+	}
+
+	// A save: was this mission past its end point? A completed trigger that
+	// ended it, or gave the verdict and enabled the trigger that ends it.
+	internal static bool SavedPastEnd(bool completed, bool endMission, bool setsVictory, bool enablesEnd)
+	{
+		return completed && (endMission || (setsVictory && enablesEnd));
 	}
 
 	// After a trigger has run: does MNO show its own closing message? When
@@ -133,7 +165,7 @@ internal static class MissionEndRules
 	internal static string Note()
 	{
 		return "The mission stays open. Choose Continue playing to carry on: what you sink, shoot down, rescue or lose from now on still counts toward your score and grade, "
-			+ "but the result stays as it is, unless your forces destroy a friendly, neutral or civilian unit, which loses the mission. "
+			+ "but the result and the objectives already decided stay as they are, unless your forces destroy a friendly, neutral or civilian unit, which loses the mission. "
 			+ "A time limit still ends the mission. Choose Exit mission when you are ready, or end it at any time with End Mission in the pause menu (Esc).";
 	}
 

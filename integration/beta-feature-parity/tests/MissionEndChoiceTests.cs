@@ -89,6 +89,15 @@ static class MissionEndChoiceTests
         Check(!MissionEndRules.LosesMission(true, true, true, true), "already a defeat: stays");
         Check(!MissionEndRules.LosesMission(true, false, false, true), "hostile unit: score only");
         Check(!MissionEndRules.LosesMission(true, false, true, false), "friendly unit lost to the enemy or an accident: score only");
+        Check(MissionEndRules.FreezesObjective(true, true, false, false) && MissionEndRules.FreezesObjective(true, false, true, false) && MissionEndRules.FreezesObjective(true, false, false, true),
+            "past the end point a completed, failed or cancelled objective stays as it is");
+        Check(!MissionEndRules.FreezesObjective(true, false, false, false), "an objective still open can be decided past the end point");
+        Check(!MissionEndRules.FreezesObjective(false, true, false, false), "before the end point objectives change as the mission says");
+        Check(MissionEndRules.RearmsExit(true, true), "a held shared exit waits again for the next trigger that enables it (a time limit then ends the mission)");
+        Check(!MissionEndRules.RearmsExit(true, false), "a held trigger nobody enabled stays spent (its own condition would fire it again)");
+        Check(!MissionEndRules.RearmsExit(false, true), "an exit that ended the mission is left alone");
+        Check(MissionEndRules.SavedPastEnd(true, false, true, true) && MissionEndRules.SavedPastEnd(true, true, false, false), "a save past the end point: a completed outcome or ending trigger");
+        Check(!MissionEndRules.SavedPastEnd(false, true, true, true) && !MissionEndRules.SavedPastEnd(true, false, true, false), "not past the end point: nothing completed that ends it, or a milestone verdict");
         Check(MissionEndRules.CivilianTallyRose(2f, 2.5f) && !MissionEndRules.CivilianTallyRose(2f, 2f) && !MissionEndRules.CivilianTallyRose(2f, 2.0005f), "civilian tally rise");
     }
 
@@ -98,7 +107,7 @@ static class MissionEndChoiceTests
         Check(MissionEndRules.PauseLabel("Beenden") == null && MissionEndRules.PauseLabel(null) == null, "other languages keep the game's word");
         string note = MissionEndRules.Note();
         Check(note.Contains("Continue playing") && note.Contains("Exit mission") && note.Contains("End Mission") && note.Contains("time limit")
-              && note.Contains("friendly, neutral or civilian") && note.Contains("result stays"), "the note says how to go on, how to end, and the rules");
+              && note.Contains("friendly, neutral or civilian") && note.Contains("the result and the objectives already decided stay"), "the note says how to go on, how to end, and the rules");
         string once = MissionEndRules.AppendNote("All enemy ships sunk. Well done.");
         Check(once.StartsWith("All enemy ships sunk. Well done.\n\n") && once.EndsWith(note), "the mission's words first, the note after a blank line");
         Check(MissionEndRules.AppendNote(once) == once, "the note is added once");
@@ -134,7 +143,19 @@ static class MissionEndChoiceTests
         Check(Calls(act, "Trigger", "get_BlueSideMessageText") && Calls(act, "RichMissionMessages", "CreateMissionPopupModal") && Calls(act, "Alert", ".ctor"),
               "TryActionTrigger shows the player message through CreateMissionPopupModal and keeps it as an alert");
         Check(act.Body.Instructions.Count(i => i.Operand is MethodReference r && r.Name == "CreateMissionPopupModal") == 1, "one popup per trigger run (the one MNO may turn into the Outro)");
-        Check(Loads(act, "Trigger", "_actionEnableTriggers"), "TryActionTrigger enables triggers from _actionEnableTriggers");
+        Check(Loads(act, "Trigger", "_actionEnableTriggers") && Calls(act, "Trigger", "set_Disabled"), "TryActionTrigger enables triggers from _actionEnableTriggers (Disabled = false)");
+        var check = trigger.Methods.Single(m => m.Name == "CheckTrigger" && m.Parameters.Count == 0);
+        Check(Loads(check, "Trigger", "_disabled") && Loads(check, "Trigger", "_completed") && Calls(check, "Trigger", "TryActionTrigger"),
+            "CheckTrigger skips a disabled or completed trigger (so a held exit must be re-armed to end the mission later)");
+        Check(trigger.Properties.Single(p => p.Name == "Disabled").SetMethod.Body.Instructions.Any(i => i.OpCode.Code == Code.Stfld && i.Operand is FieldReference f && f.Name == "_disabled"),
+            "Trigger.Disabled sets _disabled");
+        int apply = act.Body.Instructions.ToList().FindIndex(i => i.Operand is MethodReference r && r.Name == "ApplyObjectiveActions");
+        int shown = act.Body.Instructions.ToList().FindIndex(i => i.Operand is MethodReference r && r.Name == "CreateMissionPopupModal");
+        Check(apply >= 0 && apply < shown, "TryActionTrigger applies the objective lists before the message (same run MNO filters)");
+        MethodDefinition objectives = trigger.Methods.Single(m => m.Name == "ApplyObjectiveActions");
+        Check(Loads(objectives, "Trigger", "_objectivesToComplete") && Loads(objectives, "Trigger", "_objectivesToFail") && Loads(objectives, "Trigger", "_objectivesToCancel")
+            && Stores(objectives, "MissionObjective", "_isCompleted") && Stores(objectives, "MissionObjective", "_isFailed") && Stores(objectives, "MissionObjective", "_isCanceled"),
+            "ApplyObjectiveActions reads the three objective lists and sets the objective flags");
         var writers = module.Types.SelectMany(t => WithLambdas(t)).Where(m => Stores(m, "MissionManager", "_endMissionTime")).Select(m => m.DeclaringType.FullName + "::" + m.Name).Distinct().ToList();
         Check(writers.OrderBy(x => x).SequenceEqual(new[] { "SeaPower.MissionManager::.ctor", "SeaPower.MissionManager::BeginAcceptedExit", "SeaPower.MissionManager::OnUpdate", "SeaPower.MissionManager::ResetData", "SeaPower.Trigger::TryActionTrigger" }),
               "only TryActionTrigger asks for an end (the others set -1, none): " + string.Join(", ", writers));
