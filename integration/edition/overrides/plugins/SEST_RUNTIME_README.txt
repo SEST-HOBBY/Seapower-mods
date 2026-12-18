@@ -1,4 +1,4 @@
-SEST Runtime 1.8.0 (Modern Naval Operations 1.0)
+SEST Runtime 1.10.0 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -45,6 +45,14 @@ Preparation and native sensor correction
 - Own-unit plotting records initialize while paused at mission start or while the game's flight-preparation queue is active. No simulation step, sensor scan, pause toggle or enemy detection is run.
 - Mission reset/unload clears the preparation cache. Replaced native plotting records can be initialized again.
 - The native towed-system active-sonar retraction uses a checked sonar link. An incomplete sonar link waits locally and retries, rather than aborting the global fixed update. Mechanical retraction and valid sonar behavior remain native. A diagnostic names any affected unit.
+
+Ending a mission when you choose (Runtime 1.10)
+- When a mission's objectives are decided, the mission no longer closes by itself. Its closing message becomes the game's own end-of-mission message: the objectives with their status, Continue playing and Exit mission. Where the mission has no closing message, MNO shows one ("Mission accomplished", "Mission failed" or "Mission end reached").
+- Continue playing keeps the mission running. What you sink, shoot down, rescue or lose from then on still counts toward the score and grade in the debrief.
+- The win or loss stays as it was when the mission reached its end: a later event in the mission cannot turn a victory into a defeat or a defeat into a victory. One exception: if your forces destroy a friendly, neutral or civilian unit after that point, the mission is lost, and a message says so.
+- A time limit is still the end: a mission that ends because its time ran out closes as the game closes it.
+- End the mission when you are ready with Exit mission in that message (it stays in the event log's alerts) or with End Mission in the pause menu (Esc; the game's Exit, renamed when the game is in English). Both open the debrief, where Back returns to the mission.
+- Every mission: MNO's campaigns and scenarios, the game's own, other authors' and Dynamic Campaign Mod battles. sest_runtime.ini [Runtime] MissionEndChoice=0 restores the game's automatic ending. If a game update changes the code this relies on, missions end as the game ends them and the log says why.
 
 Task Force campaign Situation screen
 - A campaign that ships sest_intel.ini (the MNO campaigns do) starts its Situation screen with what intelligence knows on the first day: some enemy ships, boats and squadrons show as "Unknown combatant", some by class only.
