@@ -113,7 +113,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (150): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (151): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -236,6 +236,7 @@ shared file wins for the mods above.
   (local)       SEST Name Fixes
   (local)       SEST Rafale F5
   (local)       SEST Southern Watch Campaign
+  (local)       SEST Stat Fixes
   (local)       SEST TacMap Colors
   (local)       SEST World Campaign (Dynamic Campaign Mod)
   3497601759    Shahed-136 Kamikaze Drone (Geran-2)

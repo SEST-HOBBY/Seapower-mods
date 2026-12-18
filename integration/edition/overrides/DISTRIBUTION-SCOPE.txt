@@ -16,6 +16,13 @@ CREDITS.txt credits the authors whose work they build on. This item
 contains no other author's DLL, 3D model or model texture: those come
 from the authors' own Workshop items, listed in REQUIRED-MODS.txt.
 
+Published-figure corrections (SEST Stat Fixes, new in 1.1): 366 small
+files named *_SEST_stat.ini under aircraft_overwrite\, vessels_overwrite\
+and ammunition_overwrite\. Each changes only the values the December
+2026 stat audit sourced (mass, fuel, thrust, ceiling, span,
+displacement, weapon range, speed and warhead) on another author's unit
+or round, names its source, and copies no author file.
+
 Code that adapts author mods to the game build is in the separate MNO
 Loader item, which Keel runs only after you choose Trust.
 
