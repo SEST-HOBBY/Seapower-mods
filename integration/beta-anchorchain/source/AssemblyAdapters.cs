@@ -93,7 +93,10 @@ public static partial class BetaAssemblyPolicy
     internal const string CampaignHash = "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25";
     // Dynamic Campaign Mod 1.0.5 (15 Dec 2026 capture).
     internal const string Campaign105Hash = "c6b7b7b112b7547baf9498688c41cdb102aa1008a3d0c2ee8421062ebd4ae30c";
-    internal static readonly string[] CampaignHashes = { CampaignHash, Campaign105Hash };
+    // Dynamic Campaign Mod 1.0.6 (18 Dec 2026, 16:49 UTC Workshop update): campaign events and
+    // newspapers; it still names the same members at the same sites as 1.0.5.
+    internal const string Campaign106Hash = "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e";
+    internal static readonly string[] CampaignHashes = { CampaignHash, Campaign105Hash, Campaign106Hash };
     internal const string StrikeHash = "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941";
 
     private static string AdaptCapturedImage(ModuleDefinition module, ModuleDefinition native, string hash)

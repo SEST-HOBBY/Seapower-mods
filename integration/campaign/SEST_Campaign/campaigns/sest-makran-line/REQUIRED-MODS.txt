@@ -41,7 +41,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (228): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (232): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -68,6 +68,7 @@ shared file wins for the mods above.
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
   3768036424    Better TacMap
+  3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3602046770    Boeing P-8 Poseidon
   3628203171    Bréguet Br.1050 Alizé
@@ -83,6 +84,7 @@ shared file wins for the mods above.
   3807187341    Combat Cost Tracker
   3819427362    Contact Log
   3806686336    Coordinated Strike Tool
+  3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor
   3558173926    David's Sling
   3760871384    Dingtools Weapon Pack
@@ -127,6 +129,7 @@ shared file wins for the mods above.
   3508275114    Ground Upgrade: SPAA
   3818251045    Group Manager
   3384079999    Humpback Whale
+  3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
   3556629790    ICBM silos
   3790594162    Identify Expanded
   3717610332    IL-78 TANKER
@@ -141,6 +144,7 @@ shared file wins for the mods above.
   3520352434    JAS-39 Gripen
   3802216383    JMSDF Hyūga Class — Hyūga & Ise
   3776340577    Ka-27RLD
+  3854411880    Ka-52K Katran (alt-history 1985)
   3722749887    KC-135 STRATOTANKER
   3744475027    KC-46A Pegasus - Strategic Tanker
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)

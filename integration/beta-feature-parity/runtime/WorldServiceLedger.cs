@@ -44,11 +44,13 @@ internal sealed class WorldServiceLedger
     // binaries ignore every non-manual line except their own legacy keys.
     internal const string LegacyOrderPrefix = ":admiralty:", OrderPrefix = ":admiralty-order:", OperationPrefix = ":admiralty-operation:";
     // Every OrderKind and OperationTemplate name of the inspected Dynamic
-    // Campaign Mod image. The second line of each list is what 1.0.0 added:
-    // those count as tasks (Commendation) and as task types (Versatility), and
-    // feed no convoy, surveillance or route ribbon.
+    // Campaign Mod image. The second line of each list is what 1.0.0 added,
+    // the third what 1.0.6 added (its event orders): those count as tasks
+    // (Commendation) and as task types (Versatility), and feed no convoy,
+    // surveillance or route ribbon.
     private static readonly string[] Kinds = { "Intercept", "CoverConvoy", "HuntSubmarine", "Interdict", "Blockade", "CapturePort", "DefendBase", "Shadow", "Barrier", "ClearRoute", "FleetAction",
-        "CoverLane", "PrepareBeach", "LandBeach", "LandStrike", "Rescue", "CableTap", "AirSupport", "SealInsertion" };
+        "CoverLane", "PrepareBeach", "LandBeach", "LandStrike", "Rescue", "CableTap", "AirSupport", "SealInsertion",
+        "Recovery", "StormRescue", "Splashdown", "Defector", "Agent", "RunSupplies", "Evacuate" };
     private static readonly string[] Templates = { "SeaControl", "Amphibious", "ConvoyRun", "FleetAction",
         "CounterLanding", "Blockade", "Barrier", "LaneRaid", "AswArea", "LandStrike", "CableTap", "FrontSupport", "SealInsertion" };
     private readonly string path;
