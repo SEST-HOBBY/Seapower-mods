@@ -143,9 +143,13 @@ class Online(unittest.TestCase):
                          [("1001", 2000), ("9999", 500)])
 
     def test_community_report(self):
-        gone, renamed, updated = ww.community_report(fixture_index(), 1000, fetch=self.fetch, pause=0)
+        seen = {"1001": "India Navy", "1003": "Movers"}
+        gone, renamed, updated, titles = ww.community_report(fixture_index(), 1000, fetch=self.fetch,
+                                                             pause=0, seen=seen)
         self.assertEqual([g["id"] for g in gone], ["1002"])
+        # Retitled only against Steam's last-seen title, never against MNO's curated name.
         self.assertEqual([(r["id"], r["now"]) for r in renamed], [("1003", "Movers & Shakers")])
+        self.assertEqual(titles["1003"], "Movers & Shakers")
         self.assertEqual([u["id"] for u in updated], ["1001"])
 
     def test_api_report(self):
@@ -159,7 +163,8 @@ class Online(unittest.TestCase):
                 {"publishedfileid": ww.MNO_LOADER, "result": 1, "title": "MNO Loader",
                  "time_updated": 10, "visibility": 0},
             ]}})
-        gone, renamed, updated = ww.api_report(fixture_index(), 1000, fetch=fetch)
+        gone, renamed, updated, titles = ww.api_report(fixture_index(), 1000, fetch=fetch)
+        self.assertEqual(renamed, [])
         self.assertEqual([g["id"] for g in gone], ["1002", "1003"])
         self.assertEqual([u["id"] for u in updated], ["1001"])
 

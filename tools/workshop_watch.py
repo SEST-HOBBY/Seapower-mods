@@ -63,6 +63,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data" / "workshop-watch.json"
+# Steam's own titles as last seen (MNO's REQUIRED-MODS.txt uses curated names,
+# so a title change is only news against what Steam said before).
+STEAM_TITLES = ROOT / "data" / "workshop-steam-titles.json"
 FINGERPRINTS = ROOT / "data" / "mod-fingerprints.json"
 DIST = ROOT / "integration" / "dist" / "SEST_Integration"
 OVERRIDES = ROOT / "integration" / "edition" / "overrides"
@@ -507,14 +510,19 @@ def parse_browse(page):
     return rows
 
 
-def community_report(index, since_ts, fetch=_get, max_pages=12, pause=3.0):
-    """(gone, renamed, updated) using only steamcommunity.com pages."""
+def _renamed(want, now, seen):
+    """Items whose Steam title differs from the last one seen (not from MNO's name)."""
+    return [{"id": w, "title": seen[w], "now": now[w]} for w in want
+            if w in now and w in seen and now[w] and seen[w] != now[w]]
+
+
+def community_report(index, since_ts, fetch=_get, max_pages=12, pause=3.0, seen=None):
+    """(gone, renamed, updated, titles) using only steamcommunity.com pages."""
     coll = parse_collection(fetch(f"https://steamcommunity.com/sharedfiles/filedetails/?id={COLLECTION}"))
     want = {r["id"]: r["title"] for r in index["required"]}
     want.update(index["loaders"])
     gone = [{"id": w, "title": t} for w, t in want.items() if w not in coll]
-    renamed = [{"id": w, "title": t, "now": coll[w]} for w, t in want.items()
-               if w in coll and coll[w] and t and coll[w] != t]
+    renamed = _renamed(want, coll, seen or {})
     updated = []
     for p in range(1, max_pages + 1):
         page = fetch(f"https://steamcommunity.com/workshop/browse/?appid={APP_ID}&browsesort=lastupdated"
@@ -529,14 +537,15 @@ def community_report(index, since_ts, fetch=_get, max_pages=12, pause=3.0):
         if rows[-1]["time_updated"] < since_ts:
             break
         time.sleep(pause)
-    return gone, renamed, updated
+    return gone, renamed, updated, {w: coll[w] for w in want if w in coll}
 
 
-def api_report(index, since_ts, fetch=_get):
+def api_report(index, since_ts, fetch=_get, seen=None):
     want = {r["id"]: r["title"] for r in index["required"]}
     want.update(index["loaders"])
     det = api_details(list(want) + [MNO_ITEM], fetch)
     gone, renamed, updated = [], [], []
+    titles = {w: det[w].get("title", "") for w in want if w in det and det[w].get("result") == 1}
     for wid, title in want.items():
         d = det.get(wid)
         # result 1 = OK; 9 = not found (deleted); visibility 0 = public.
@@ -546,11 +555,9 @@ def api_report(index, since_ts, fetch=_get):
                          + (", banned" if d and d.get("banned") else "")
                          + (f", visibility {d.get('visibility')}" if d and d.get("visibility") else "")})
             continue
-        if d.get("title") and title and d["title"] != title:
-            renamed.append({"id": wid, "title": title, "now": d["title"]})
         if d.get("time_updated", 0) >= since_ts:
             updated.append({"id": wid, "title": title, "time_updated": d["time_updated"]})
-    return gone, renamed, updated
+    return gone, _renamed(want, titles, seen or {}), updated, titles
 
 
 def cmd_online(args):
@@ -558,20 +565,30 @@ def cmd_online(args):
     since = datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=timezone.utc) if args.since \
         else datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     since_ts = int(since.timestamp())
+    seen = json.loads(STEAM_TITLES.read_text(encoding="utf-8")).get("titles", {}) \
+        if STEAM_TITLES.is_file() else {}
     source = args.source
     if source == "auto":
         try:
-            result = api_report(index, since_ts)
+            result = api_report(index, since_ts, seen=seen)
             source = "api"
         except Exception as exc:  # no route to api.steampowered.com
             print(f"(Steam Web API not reachable: {exc.__class__.__name__}; using community pages)")
-            result = community_report(index, since_ts)
+            result = community_report(index, since_ts, seen=seen)
             source = "community"
     elif source == "api":
-        result = api_report(index, since_ts)
+        result = api_report(index, since_ts, seen=seen)
     else:
-        result = community_report(index, since_ts)
-    gone, renamed, updated = result
+        result = community_report(index, since_ts, seen=seen)
+    gone, renamed, updated, titles = result
+    if args.write_titles:
+        STEAM_TITLES.write_text(json.dumps({
+            "_comment": "Steam titles of the Required Items as last seen by "
+                        "tools/workshop_watch.py online --write-titles. A later run reports "
+                        "items whose Steam title changed since.",
+            "seen": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "titles": dict(sorted(titles.items())),
+        }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     n = len(index["required"]) + len(index["loaders"])
     print(f"Source: {source}. Required Items checked: {n}. Updated since {since:%Y-%m-%d %H:%M} UTC:")
     for g in gone:
@@ -610,6 +627,8 @@ def main(argv=None):
     p.add_argument("--since", help="report updates at or after this UTC date (default: today 00:00)")
     p.add_argument("--index", help="index file (default data/workshop-watch.json)")
     p.add_argument("--json", help="also write the result as JSON")
+    p.add_argument("--write-titles", action="store_true",
+                   help="save the Steam titles seen now to data/workshop-steam-titles.json")
     p.set_defaults(func=cmd_online)
     args = ap.parse_args(argv)
     return args.func(args)
