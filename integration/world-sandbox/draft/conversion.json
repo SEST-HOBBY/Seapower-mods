@@ -8455,7 +8455,7 @@
    },
    "red Russia": {
     "ships": 124,
-    "aircraft": 107
+    "aircraft": 108
    },
    "red Iran": {
     "ships": 12,
@@ -9352,6 +9352,7 @@
   "wp_ka-27": "Role ASW",
   "wp_ka-27rdl": "Role AEW",
   "wp_ka-29": "Role Attack",
+  "wp_ka-31": "Role AEW",
   "wp_ka_25e": "Role EW",
   "wp_ka_27PL": "Role ASW",
   "wp_lim-6": "Role Fighter",
@@ -10191,8 +10192,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1682,
-  "values": 1682,
+  "catalogue": 1683,
+  "values": 1683,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

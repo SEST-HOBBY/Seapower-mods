@@ -1,11 +1,23 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
+v3.82 - 202612xx
+
+	- The ';' character has been removed throughout the entire mod to avoid potential issues, regardless of where it might have appeared.
+	- Vessels: The "Automatic=True" option has been removed for light weapons that lack remote or autonomous control.
+	- AB212: New low-altitude levels, introduced in the latest version of the game.
+	- S-55: New low-altitude levels, introduced in the latest version of the game.
+	- F30 Descubierta: Changed to the constitutional flag in the Early version.
+	- LSM: Fixed the angle to which the 40mm gun returns when at rest—an issue stemming from the LSM game version, as we are using an alias for the LSM ship version found in the game.
+	- LSM: Adjusted FiringArcs and colliders.
+	- P10 Barceló: 3d model fixes.
+
+
 v3.81 - 20261215
 	- P11 Barceló class: lights positions, and minor 3d fixes
 	- F30 Descubierta class: fixed lights and flag
 	- LSM-1 class: added 20mm guns and changed main gun to Bofors 40mm L60
 	- F40 Pizarro-Mod class: replaced Mk52 director by vanilla one
-	- F-104G:3d model fixes, animations reworked, new loadouts (4x AIM9B and rockets pods)
+	- F-104G: 3d model fixes, animations reworked, new loadouts (4x AIM9B and rockets pods)
 
 v3.80 - 20261213
 	NEW UNITS: 	- P11 Barceló class fast attack and patrol boats
