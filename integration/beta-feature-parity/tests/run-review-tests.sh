@@ -78,6 +78,8 @@ t WorldRestationTests "$here/WorldRestationTests.cs"
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
+t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
+t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
@@ -132,6 +134,8 @@ run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" 
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run deck-stock-costs mono "$out/DeckStockTests.exe"
+run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.

@@ -1,4 +1,4 @@
-SEST Runtime 1.10.0 (Modern Naval Operations)
+SEST Runtime 1.10.1 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -12,6 +12,7 @@ F11: CUMULATIVE COMBAT COSTS
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.
 - Drag the native title bar to move the window; use its edges to resize. Placement is saved outside the game/mod files, separately for the mission and campaign.
 - F11 or the window's close control closes it. The old currency/economy/year selector buttons are removed.
+- Stores lost with a ship that carries aircraft (Runtime 1.10.1): the game keeps a flight deck's stores as a pool of ammunition points and a count per supply category (AirTorpedo, Harpoon and others), not as named weapons. When the ship is lost, MNO now costs that stock as the weapons its own air group loads: a category count as those rounds, exactly as many; the points pool as the air group's loadout mix, rounded to whole rounds, which is an estimate. These rows read "(deck stock, est.)". Weapons already on an aircraft being readied are costed as that loadout. An aircraft still aboard when its ship is lost counts with no stores of its own, since its stores are the deck's. "+ ?" stays only where the air group loads nothing that could stand for the stock.
 - With Pop-Out Windows enabled (2.0.1 and 2.1.0 reviewed), use the native title-bar pop-out control to float the window in a desktop window of its own, which can sit on any monitor. Use its return control to bring it back. The existing pop-out configuration and remembered windows are retained.
 
 Group Manager (versions on MNO's reviewed list)
