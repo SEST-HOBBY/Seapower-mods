@@ -1,37 +1,45 @@
 # Seapower-mods
 
-Custom loadouts, upgrade variants, cross-mod fixes and missions for a
-**Sea Power: Naval Combat in the Missile Age** install with **209 Workshop
-dependencies** — all shipped as one deployable mod, the **SEST Integration Pack**.
+The source of **Modern Naval Operations (MNO)**, a modernisation and integration mod for
+**Sea Power: Naval Combat in the Missile Age**: custom loadouts, upgrade variants,
+cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
+**215 Workshop mods** and shipped as one Workshop item.
 
-The pack is published on the Steam Workshop as *SEST Integration Pack - Modernised
-Campaigns* (item 3812461539, public), carrying the campaigns and the two World Sandbox
-worlds for the Dynamic Campaign Mod. Its Required Items are
-the Workshop mods in `data/load-order.tokens.txt`, so subscribing to the item offers all of
-them in one click; the collection *SEST - Modernised Campaign Collection* (3812390790: the
-same mods plus the pack) does the same job. Both must follow the load order. Subscribers
-then run `SETUP - double-click me.cmd` in the pack folder with the game closed, which sets
-the order: the pack first, above every Workshop mod. If the Mod Manager offers to move the
-pack's dependencies above it, the answer is no (that would undo every fix in it), and SETUP
-run again puts the order back. Every upload is an update to the same item;
-`docs/campaigns/southern-watch/publishing.md` is the procedure.
+**Published: MNO 1.1** (18 Dec 2026), Steam Workshop item **3849057685** (public, 5,597
+files). Its Required Items are the 215 Workshop mods in
+`integration/edition/overrides/REQUIRED-MODS.txt` plus **MNO Loader** (3857664985), whose
+own Required Item is **R.A.T.S. Keel** (3835527459). The collection *Modern Naval
+Operations | Required Mods* (3812390790) holds the same items plus MNO, for Subscribe to all.
 
-The pack's data is built for Sea Power 0.9.0 Build 261111, the release of 11
-Nov 2026: every pack declares 0.9.0 since 13 Nov 2026 (`docs/packaging-and-recovery.md`,
-*The 0.9.0 run*). SEST's code is a separate matter. Each plugin is matched to
-one game file by the SHA-256 of `Seapower-Scripts.dll` and switches itself off
-on any other: Runtime 1.5.0 and UI Follow-up in `plugins/` are matched to 0.8.7
-Build 261021, and the bundled beta features (Runtime 1.6.5, R13) to the
-0.8.7-261107 beta. None is matched to 0.9.0 yet, so there the campaigns and data
-load and SEST's code does not; matching it starts from a reference capture on
-the 0.9.0 PC (`tools\capture-beta-references.ps1`). SETUP reports which game file
-it finds, in those words, and warns when the game's last launch loaded no code
-mod.
-The load order names Pop-Out Windows 1.0.2 since the 28 Oct capture, and the
-collection will carry it once the owner adds it. With 1.0.2 the pop-out parts
-of both plugins stay off, since both are pinned to Pop-Out Windows 1.0.1.
-`docs/release-20261103-consolidated.md` says what the current release branch
-carries and what gates it.
+The load order is the one players are given in `integration/edition/overrides/LOAD-ORDER.txt`:
+**MNO Loader at the very top, MNO directly below it, then every other mod.** MNO's unit and
+campaign files are whole-file replacements, so anything above it wins instead; MNO Loader
+has no data files and must sit above MNO, or Keel reports load-order warnings. SEST's code
+(Runtime Fixes, Contacts Fix, Identify Data Paths) loads through Keel and MNO Loader; no
+SETUP step is needed. The retired *SEST Integration Pack* item (3812461539) is never
+updated again.
+
+Built and tested on the Sea Power public beta 0.9.3 (build 261216) with Keel 0.9.0. Every
+SEST plugin is matched to one game build and switches itself off on any other, so on a
+different build the data and campaigns load while SEST's code does not.
+
+How a release is put together:
+
+* `tools/build_all.py --from-scratch` builds every SEST pack and `tools/consolidate_packs.py`
+  merges them into `integration/dist/SEST_Integration/` (the canonical pack).
+* `integration/edition/build_edition.py` composes the Steam upload from it: the canonical
+  files minus what the content audit leaves out, plus `integration/edition/overrides/` and
+  the three Keel DLLs (`integration/mno-loader/build-keel-mods.sh`).
+* The game's own uploader (Mod Manager, Create Mod, Update Existing) publishes it; it
+  measures unit silhouettes on the way. Nothing in this repository uploads to Steam.
+* `tools/workshop_watch.py` (and the daily *Workshop watch* Action) reports Required Items
+  that were removed, renamed or updated, and which MNO units, campaigns and loadouts
+  depend on each, before players find out.
+* `integration/stat-fixes/` holds **SEST Stat Fixes**: published figures, each with its
+  source, for the unit and weapon values the 18 Dec 2026 audit
+  (`integration/references/`) found wrong.
+* `docs/mno/` holds the 1.1 integration review, owner decisions, GPT's review notes and
+  the permission records.
 
 **[docs/FEATURES.md](docs/FEATURES.md)** is the full feature list; **[docs/play-test-guide.md](docs/play-test-guide.md)** is how to test the five campaigns in the game. Combat Cost Tracker compatibility is documented in **[docs/combat-costs/README.md](docs/combat-costs/README.md)**. The private fleet, weapons and forward-UAV revision is documented in **[docs/playtest-20261020.md](docs/playtest-20261020.md)**.
 
