@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.0 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.1 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 five Task Force campaigns, their missions, briefings and service records,
@@ -24,7 +24,11 @@ Changes from earlier MNO releases that remove author content:
   animation and squadrons; MNO no longer ships a copy. Mission loadouts
   use its names: AirToAirStealth and Intercept260Stealth become
   AirToAirLongRange (four internal date-selected AMRAAMs), and
-  StrikeLongRangeStealth becomes StrikeLongRange (GBU-12). Mission
+  StrikeLongRangeStealth becomes StrikeLongRange (GBU-12). The
+  scenario-play Maritime Strike slots of Southern Watch 05, which fly
+  AntiShip (JSM) on MNO's own F-35A, also fly StrikeLongRange: the
+  Modern RAN aircraft carries no anti-ship missile, and a laser-guided
+  bomb can hit a ship under way. Mission
   Squadron1 (No.77) becomes its Squadron2 (No.77) and Squadron2 (No.3)
   its Squadron1 (No.3); Squadron3 stays No.75.
 - The YF-23 and FQ-44 Fury AIM-424 overrides are left out; their
