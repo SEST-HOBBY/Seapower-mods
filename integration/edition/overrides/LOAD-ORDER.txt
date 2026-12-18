@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.0.1 - the load order it was tested with
+MODERN NAVAL OPERATIONS 1.1 - the load order it was tested with
 
-218 entries, top of the list first. The game reads the Mod
+217 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against.
 
 Two rules matter. Modern Naval Operations sits ABOVE every other
@@ -91,7 +91,7 @@ named here.
   71. 3630495619    Euromod - Cold War Spanish Navy
   72. 3731208477    Euromod - Modern Spanish Navy
   73. 3678767059    Euromod-Brazilian Armed Forces(2000)
-  74. 3807164392    Euromod-India-Navy
+  74. 3807164392    Euromod - Modern Indian Navy
   75. 3812454152    Euromod-HD Hyundai Export Ships Mod
   76. 3378409795    Royal Navy Type 23 'Duke Class' Frigate [OLD]
   77. 3590477166    MH-60R Seahawk
@@ -158,81 +158,80 @@ named here.
  138. 3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
  139. 3681873198    Pickup truck extension
  140. 3412480633    Ground Upgrade: IFV
- 141. 3774746803    AVIC HARBIN Z-21
- 142. 3729578404    PLA Shenyang J-11BS
- 143. 3729579342    PLA Sukhoi Su-27UBK
- 144. 3731931836    Prithvi TBM (大地弹道导弹)
- 145. 3796113927    RQ-180 White Bat Airframe
- 146. 3652906664    S-300PMU2
- 147. 3392434750    SA-21/S-400 SAM
- 148. 3496055699    S-500
- 149. 3524446392    S-350 Vityaz
- 150. 3564792549    BUK-M3
- 151. 3673250557    SAAB AEW&C PACK
- 152. 3461519690    SCUD-B
- 153. 3455931957    Sea Lynx
- 154. 3551676319    SEJJIL (Iran Ballistic Missiles)
- 155. 3497601759    Shahed-136 Kamikaze Drone (Geran-2)
- 156. 3686449681    Iran UAV Shahed 238
- 157. 3493115616    EMAD
- 158. 3673703427    Fattah-1
- 159. 3672497668    Fattah-2
- 160. 3549377308    Iran Bell-212
- 161. 3451166840    Su-25 Frogfoot
- 162. 3762023575    Su-30SM2
- 163. 3503594612    SU-57 Felon (重刑犯)
- 164. 3434072450    Sukhoi Flanker Family (苏霍伊侧卫家族)
- 165. 3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
- 166. 3558173926    David's Sling
- 167. 3502273861    ARRW (AGM-183)
- 168. 3509329205    TU-160 Blackjack
- 169. 3673908868    <<Tu-16N>>
- 170. 3780118683    Tu-214R Family (图-214R家族)
- 171. 3411341227    Tu-95K-22 Bear G MOD
- 172. 3715323261    Tu-95MS (X-101)
- 173. 3468959181    U-2 "Dragon Lady"
- 174. 3478767194    VH-3D Marine One MOD
- 175. 3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
- 176. 3782020901    Y-20 / KJ-3000
- 177. 3796349767    YF-23 Black Widow II
- 178. 3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
- 179. 3408662804    Iskander TBM
- 180. 3681748718    ISKANDER-M
- 181. 3470643173    Type 12 SSM-ER Anti-Ship Missile System
- 182. 3556629790    ICBM silos
- 183. 3571718093    Road Mobile ICBMs (Topol-M, DF-41)
- 184. 3603306548    Russian Ground Enhancement Series 1: Artillery
- 185. 3603367264    NATO Ground Enhancement Series 2: Artillery
- 186. 3709961172    The Second Northern War
- 187. 3631042692    Modern Chinese Airbase (Large)
- 188. 3629269283    Modern Russian Airbase (Large)
- 189. 3592460366    Modern US Airbase
- 190. 3732654992    THE REDFOR MOD
- 191. 3569219326    ISKANDER-K
- 192. 3636213685    wp_sattelite_center
- 193. 3758943352    French Air Force
- 194. 3555361900    Etendard Family Jets
- 195. 3591820675    F-8 Crusader
- 196. 3520352434    JAS-39 Gripen
- 197. 3812111085    PLAAF Aircraft Pack
- 198. 3672072359    Ultimate Missile Workshop
- 199. 3413868677    Red Storm Arsenal
- 200. 3812140001    Pakistani Pack
- 201. 3455404959    Royal Australian Defence Forces
- 202. 3491248180    The Royal Navy
- 203. 3628203171    Bréguet Br.1050 Alizé
- 204. 3628247436    Sea Venom - Aquilon
- 205. 3776730617    EUROMOD-Armada de Chile
- 206. 3752415457    Philippines: The Luzon Line
- 207. 3711297532    Thailand: The Siam Shield
- 208. 3605013271    RE-power: the resupply mod
- 209. 3829171147    Swedish Army Air Defence (Tridon Mk2)
- 210. 3832576339    RBS 15 KA - Swedish Coastal Missile Battery
- 211. 3836364774    Swedish Army Radar UndE 23 (Giraffe AMB)
- 212. 3836566168    Chinese UAV Collection — Fictional
- 213. 3840452782    Swedish Army Air Defence - Giraffe 4A
- 214. 3840530663    Mil Mi-6 Hook
- 215. 3841089493    Mil Mi-26 Halo
- 216. 3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
- 217. 3842721832    Marine Fauna Expansion
- 218. 3796706214    Real photos of airplanes and helicopters
+ 141. 3729578404    PLA Shenyang J-11BS
+ 142. 3729579342    PLA Sukhoi Su-27UBK
+ 143. 3731931836    Prithvi TBM (大地弹道导弹)
+ 144. 3796113927    RQ-180 White Bat Airframe
+ 145. 3652906664    S-300PMU2
+ 146. 3392434750    SA-21/S-400 SAM
+ 147. 3496055699    S-500
+ 148. 3524446392    S-350 Vityaz
+ 149. 3564792549    BUK-M3
+ 150. 3673250557    SAAB AEW&C PACK
+ 151. 3461519690    SCUD-B
+ 152. 3455931957    Sea Lynx
+ 153. 3551676319    SEJJIL (Iran Ballistic Missiles)
+ 154. 3497601759    Shahed-136 Kamikaze Drone (Geran-2)
+ 155. 3686449681    Iran UAV Shahed 238
+ 156. 3493115616    EMAD
+ 157. 3673703427    Fattah-1
+ 158. 3672497668    Fattah-2
+ 159. 3549377308    Iran Bell-212
+ 160. 3451166840    Su-25 Frogfoot
+ 161. 3762023575    Su-30SM2
+ 162. 3503594612    SU-57 Felon (重刑犯)
+ 163. 3434072450    Sukhoi Flanker Family (苏霍伊侧卫家族)
+ 164. 3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
+ 165. 3558173926    David's Sling
+ 166. 3502273861    ARRW (AGM-183)
+ 167. 3509329205    TU-160 Blackjack
+ 168. 3673908868    <<Tu-16N>>
+ 169. 3780118683    Tu-214R Family (图-214R家族)
+ 170. 3411341227    Tu-95K-22 Bear G MOD
+ 171. 3715323261    Tu-95MS (X-101)
+ 172. 3468959181    U-2 "Dragon Lady"
+ 173. 3478767194    VH-3D Marine One MOD
+ 174. 3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
+ 175. 3782020901    Y-20 / KJ-3000
+ 176. 3796349767    YF-23 Black Widow II
+ 177. 3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
+ 178. 3408662804    Iskander TBM
+ 179. 3681748718    ISKANDER-M
+ 180. 3470643173    Type 12 SSM-ER Anti-Ship Missile System
+ 181. 3556629790    ICBM silos
+ 182. 3571718093    Road Mobile ICBMs (Topol-M, DF-41)
+ 183. 3603306548    Russian Ground Enhancement Series 1: Artillery
+ 184. 3603367264    NATO Ground Enhancement Series 2: Artillery
+ 185. 3709961172    The Second Northern War
+ 186. 3631042692    Modern Chinese Airbase (Large)
+ 187. 3629269283    Modern Russian Airbase (Large)
+ 188. 3592460366    Modern US Airbase
+ 189. 3732654992    THE REDFOR MOD
+ 190. 3569219326    ISKANDER-K
+ 191. 3636213685    wp_sattelite_center
+ 192. 3758943352    French Air Force
+ 193. 3555361900    Etendard Family Jets
+ 194. 3591820675    F-8 Crusader
+ 195. 3520352434    JAS-39 Gripen
+ 196. 3812111085    PLAAF Aircraft Pack
+ 197. 3672072359    Ultimate Missile Workshop
+ 198. 3413868677    Red Storm Arsenal
+ 199. 3812140001    Pakistani Pack
+ 200. 3455404959    Royal Australian Defence Forces
+ 201. 3491248180    The Royal Navy
+ 202. 3628203171    Bréguet Br.1050 Alizé
+ 203. 3628247436    Sea Venom - Aquilon
+ 204. 3776730617    EUROMOD-Armada de Chile
+ 205. 3752415457    Philippines: The Luzon Line
+ 206. 3711297532    Thailand: The Siam Shield
+ 207. 3605013271    RE-power: the resupply mod
+ 208. 3829171147    Swedish Army Air Defence (Tridon Mk2)
+ 209. 3832576339    RBS 15 KA - Swedish Coastal Missile Battery
+ 210. 3836364774    Swedish Army Radar UndE 23 (Giraffe AMB)
+ 211. 3836566168    Chinese UAV Collection — Fictional
+ 212. 3840452782    Swedish Army Air Defence - Giraffe 4A
+ 213. 3840530663    Mil Mi-6 Hook
+ 214. 3841089493    Mil Mi-26 Halo
+ 215. 3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
+ 216. 3842721832    Marine Fauna Expansion
+ 217. 3796706214    Real photos of airplanes and helicopters
