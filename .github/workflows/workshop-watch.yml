@@ -1,0 +1,49 @@
+# Daily check that every Required Item of MNO (Workshop 3849057685) is still on
+# the Steam Workshop, and which ones their authors updated in the last day.
+#
+# It reads the repository and Steam's public Web API (GetPublishedFileDetails
+# needs no key) and nothing else: no secrets, no push, no artifact, no Steam
+# login. A red run means an item is gone, hidden or banned, which is what
+# stopped the campaigns on 17 Dec 2026. An update shows in the log; whether it
+# renamed a unit MNO names is answered on a PC with
+#   python tools/workshop_watch.py check --workshop <steamapps/workshop/content/1286220>
+#
+# GitHub runs scheduled workflows from the default branch only, so the daily
+# run starts once this file is on that branch; until then use "Run workflow".
+name: Workshop watch
+
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 06:00 AEST
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Report updates at or after this UTC date (YYYY-MM-DD); empty = the last 24 hours'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/workshop_watch.py
+            data/workshop-watch.json
+            data/workshop-steam-titles.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Required Items on the Workshop
+        env:
+          SINCE: ${{ github.event.inputs.since }}
+        run: |
+          if [ -z "$SINCE" ]; then SINCE=$(date -u -d 'yesterday' +%Y-%m-%d); fi
+          python tools/workshop_watch.py online --source api --since "$SINCE" --json watch.json

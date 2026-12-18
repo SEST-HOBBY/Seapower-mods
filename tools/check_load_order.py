@@ -40,6 +40,8 @@ OVERRIDE_DIRS = {"aircraft", "vessels", "submarines", "land_units",
 # own Workshop item instead (lib/common.ps1 $SestOwnWorkshopIds).
 DIST_TOKEN = "SEST_Integration"
 SEST_OWN = {"3849057685", "3812461539"}  # MNO item, retired SEST Integration Pack item
+# MNO Loader (lib/common.ps1 $MnoLoaderWorkshopId): no data files, sits directly above MNO.
+MNO_LOADER = "3857664985"
 
 
 def mod_name(token):
@@ -175,7 +177,7 @@ def live_check(tokens, live, overlap_rules):
              "order of shared entries: " + ("same as canonical" if shared_canon == shared_live
                                             else "DIFFERENT - the game has reordered them"),
              f"disabled in game ({len(off)}): {', '.join(off) or '-'}"]
-    is_sest = lambda t: t.startswith("SEST_") or t in SEST_OWN   # noqa: E731
+    is_sest = lambda t: t.startswith("SEST_") or t in SEST_OWN or t == MNO_LOADER   # noqa: E731
     sest = [t for t in live_tokens if t == DIST_TOKEN or t in SEST_OWN]
     sest_on = [t for t in sest if t in enabled]
     if not sest_on:

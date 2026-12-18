@@ -12,13 +12,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# Hulls whose 3D model was checked against the published length and beam (18 Dec 2026).
+MODEL_CHECKED = {
+    # plan_ffg_056a.obj hull mesh 056a_hull_deck is 1.190 x 0.150 model units: length/beam 7.9, as the published
+    # 90 x 11.14 m (8.0) and not the unit's 112 x 12.4 m (9.0). The game's own measurement of the model
+    # ([Measured] BottomArea 706 m2) fits a 90 x 11 m hull, not a 112 x 12.4 m one: across the 234 MNO vessels
+    # BottomArea / (Length x Beam) has median 0.85 (p10 0.74); 112 x 12.4 m gives 0.51, 90 x 11.14 m gives 0.70.
+    "plan_type_056a",
+}
+
+
 # Left out whole classes, with the reason.
 def class_reason(r):
     unit = r["target"].split("/")[1][:-4]
     folder = r["target"].split("/")[0]
     if r["file_owner"] == "base game" or r["number_from"] == "base game":
         return "the base game's own number (developer calibration); reported, not overridden"
-    if folder in ("vessels", "submarines") and r["key"] in ("Length", "Beam"):
+    if folder in ("vessels", "submarines") and r["key"] in ("Length", "Beam") and unit not in MODEL_CHECKED:
         return "a hull's length and beam belong to its 3D model; changing them needs the model checked"
     if folder == "submarines" and r["key"] == "MaxForwardVelocity":
         return "a submarine's speed key mixes surfaced and submerged figures"
@@ -68,8 +78,6 @@ SKIP = [
     (r"^ger_iris-t_slx$|^shahed_136|^usn_agm_188$", "Power", "warhead not published for this variant"),
     (r"^ae_ss_s31$", "MaxForwardVelocity", "a submarine kept in vessels/: surfaced and submerged speeds differ"),
     (r"^ko_pkmr-211$", "Displacement", "the article's 156 t is another batch of the class"),
-    (r"^plan_type_056a$", "Displacement", "the unit's hull is 112 x 12.4 m (published 89 x 11.1 m): a 1,500 t "
-     "displacement on that hull waits for the 3D model check"),
 ]
 
 # Values changed from the proposal after review: (target, key) -> (value, note).
@@ -77,9 +85,16 @@ OVERRIDE = {
     ("ammunition/usaf_jsm.ini", "Power"): ("34", "same 120 kg warhead as the NSM, which MNO flies at Power 34"),
     ("ammunition/usaf_jsm_land.ini", "Power"): ("34", "same 120 kg warhead as the NSM, which MNO flies at Power 34"),
     ("ammunition/spa_jsm-sl.ini", "Power"): ("34", "same 120 kg warhead as the NSM, which MNO flies at Power 34"),
+    ("vessels/plan_type_056a.ini", "Length"): ("90", "the 3D model's hull has the published proportions (length/beam "
+                                              "7.9) and the game's own measurement of it fits 90 x 11 m"),
+    ("vessels/plan_type_056a.ini", "Beam"): ("11.14", "see Length: the model, not the old figures, is 90 x 11 m"),
 }
 # Fixes the proposal rules do not produce: (target, key, value, published, source, note)
 EXTRA = [
+    ("aircraft/usaf_b-52h_419_flts.ini", "MaxFuel", "141610", "312,197 lb (141,610 kg)",
+     "https://en.wikipedia.org/w/index.php?title=Boeing_B-52_Stratofortress&oldid=1390749909",
+     "185,380 kg with the published 83,250 kg empty mass came to 268,630 kg, 21% over the 221,323 kg maximum take-off "
+     "weight; 141,610 kg is the published capacity and the base game's B-52G figure"),
     ("ammunition/usn_rim_174c.ini", "MaxVelocity", "3600", "SM-6: Mach 3.5", "https://en.wikipedia.org/w/index.php?"
      "title=RIM-174_Standard_ERAM&oldid=1371483451", "5,444 kn (Mach 8) for an SM-6; set to the 3,600 kn the other "
      "SM-6 copies and the base game's RIM-67C fly"),
@@ -106,8 +121,10 @@ def main():
             r["value"], r["note"] = OVERRIDE[(r["target"], r["key"])]
         keep.append(r)
     for target, key, value, published, source, note in EXTRA:
+        article = re.search(r"title=([^&]+)", source)
         keep.append({"target": target, "key": key, "value": value, "was": "", "figure": "", "published": published,
-                     "source": source, "article": "", "file_owner": "", "number_from": "", "uses": "",
+                     "source": source, "article": article.group(1).replace("_", " ") if article else "",
+                     "file_owner": "", "number_from": "", "uses": "",
                      "priority": "1", "note": note})
     cols = list(rows[0])
     for name, data in (("fixes.tsv", keep), ("not-applied.tsv", dropped)):

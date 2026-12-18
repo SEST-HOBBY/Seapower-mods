@@ -48,7 +48,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "data" / "install-snapshot"
 SUBS = "data/install-snapshot/workshop-subscriptions.txt"
 MANIFEST = "mods-source/_export-manifest.csv"
-SEST_OWN = {"3849057685", "3812461539"}   # SEST's own Workshop items (lib/common.ps1 $SestOwnWorkshopIds)
+SEST_OWN = {"3849057685", "3812461539", "3857664985"}   # SEST's own Workshop items (lib/common.ps1 $SestOwnWorkshopIds,
+                                                       # plus MNO Loader, $MnoLoaderWorkshopId)
 OUT = SNAP / "workshop-refresh-summary.txt"
 NOTES = SNAP / "workshop-change-notes.txt"   # authors' Steam change notes, pasted by the player
 INSTALLED = {"active", "deprecated", "wip"}

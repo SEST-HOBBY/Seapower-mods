@@ -193,6 +193,13 @@ foreach ($id in $SestOwnWorkshopIds) {
 $final = New-Object System.Collections.Generic.List[string]
 $flags = @{}
 $added = @()
+# MNO Loader goes above everything, MNO's own data pack included (lib\common.ps1,
+# $MnoLoaderWorkshopId). Placed only when the game lists it or Steam has it on disk.
+if ($current.Contains($MnoLoaderWorkshopId) -or ($AddMissing -and $workshopIds.ContainsKey($MnoLoaderWorkshopId))) {
+    $final.Add($MnoLoaderWorkshopId)
+    $flags[$MnoLoaderWorkshopId] = $(if ($current.Contains($MnoLoaderWorkshopId)) { $current[$MnoLoaderWorkshopId] } else { "True" })
+    if (-not $current.Contains($MnoLoaderWorkshopId)) { $added += $MnoLoaderWorkshopId }
+}
 foreach ($tok in $canonical) {
     if ($tok -eq $SestDistToken) {
         # SEST's slot, position 1: the local folder, or SEST's own Workshop
