@@ -3349,6 +3349,12 @@ class DefeatCancels(unittest.TestCase):
                 m = re.match(r"Condition_(?:Condition(\d+)_)?(\w+)$", k)
                 if m:
                     conds.setdefault(m.group(1) or "1", {})[m.group(2)] = v
+            if len(conds) > 1 and all(
+                    c.get("Type") == "HasNoUnitsOfType" and c.get("Taskforce") == "Taskforce1"
+                    for c in conds.values()) and "OR" not in b.get("ConditionsCompleted", ""):
+                # the flying force: Aircraft AND Helicopter, one condition each
+                return {"Type": "HasNoUnitsOfType", "Taskforce": "Taskforce1",
+                        "UnitType": ",".join(c.get("UnitType", "") for c in conds.values())}
             return next(iter(conds.values())) if len(conds) == 1 else None
 
         family = {"Vessel": "Taskforce1Vessel", "Submarine": "Taskforce1Submarine",
@@ -3388,6 +3394,32 @@ class DefeatCancels(unittest.TestCase):
                         bad.append(f"{f.name}: {name} ({t.get('Name')}) cancels {o}, "
                                    f"which its own condition fails")
         self.assertEqual(bad, [])
+
+    def test_no_built_trigger_lists_several_unit_types_in_one_condition(self):
+        # The game parses Condition_UnitType with Enum.TryParse, which ORs a
+        # comma list into one ObjectType: Aircraft,Helicopter (3|4) is
+        # Missile, so D8 - The Long Perimeter was lost at its first tick
+        # (PC playtest 18 Dec 2026). One type per condition, joined by AND.
+        files = _built_missions()
+        if not files:
+            self.skipTest("pack not built")
+        bad = [f"{f.name}: {line.strip()}"
+               for f in files for line in f.read_text(encoding="utf-8").splitlines()
+               if re.match(r"Condition_(?:Condition\d+_)?UnitType=.*,", line)]
+        self.assertEqual(bad, [])
+
+    def test_the_long_perimeter_is_lost_only_when_nothing_flies(self):
+        f = PACK / "missions" / "Southern Watch - Dispatches" / \
+            "Southern Watch D8 - The Long Perimeter.ini"
+        if not f.is_file():
+            self.skipTest("pack not built")
+        trig = {b.get("Name"): b for k, b in coverage_check.blocks(
+            f.read_text(encoding="utf-8")).items() if re.match(r"Trigger\d+$", k)}
+        gone = trig["Player force gone"]
+        self.assertEqual(gone["ConditionsCompleted"], "<Condition1> AND <Condition2>")
+        self.assertEqual([gone[f"Condition_Condition{i}_UnitType"] for i in (1, 2)],
+                         ["Aircraft", "Helicopter"])
+        self.assertNotIn("Condition_UnitType", gone)
 
 
 class SouthernReachStrikeRow(unittest.TestCase):
