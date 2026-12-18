@@ -123,7 +123,7 @@ internal static class WorldCommanders
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(DefinitionType, false) != null);
+        var a = DcmAttach.Find(DefinitionType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
