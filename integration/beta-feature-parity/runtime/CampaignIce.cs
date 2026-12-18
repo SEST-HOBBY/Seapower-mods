@@ -85,7 +85,7 @@ namespace Sest.RuntimeFixes;
 // degrees of latitude is left after one field read. WeatherKnots is
 // [NonSerialized], so saves are unchanged. Movement.SpeedText postfix:
 // "(heavy seas)" reads "(ice)" while the ice cap is the binding one;
-// FleetViewModel.Line postfix: an out-of-fuel group's "(out of fuel, heavy
+// FleetViewModel.Line postfix (second argument long, string in 1.0.6): an out-of-fuel group's "(out of fuel, heavy
 // seas)", which Line formats itself, reads "(out of fuel, ice)". Routing
 // (NavGrid) is NOT changed in this version: routes still cross the pack, and
 // the group slows in it.
@@ -312,7 +312,12 @@ internal static class CampaignIce
             logisticsSpeedOf = M(T("Core.Sim.Logistics"), "SpeedOf", typeof(double), true, taskForceType, catalogType);
             Member("Logistics.SpeedOf is public (DCM's AI reads it with WeatherKnots)", logisticsSpeedOf.IsPublic);
             // The fleet list's out-of-fuel text, and DCM's weather perf toggle.
-            fleetLine = M(T("UI.Strategy.FleetViewModel"), "Line", typeof(string), false, taskForceType, typeof(long));
+            // 1.0.4/1.0.5 pass the supply hours (long); 1.0.6 passes the supply
+            // text (string). The postfix reads only the group and the result.
+            var fleetModel = T("UI.Strategy.FleetViewModel");
+            fleetLine = fleetModel.GetMethod("Line", Api.All, null, new[] { taskForceType, typeof(string) }, null) != null
+                ? M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(string))
+                : M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(long));
             hideWeather = F(T("UI.Map.MapPerf"), "HideWeather", typeof(bool), true);
             Compile();
             Member("movement delegates compiled", fAtSea != null && fLat != null && fCapability != null && fIsSubmarine != null && fHideWeather != null);
@@ -867,7 +872,8 @@ internal static class CampaignIce
         catch (Exception ex) { StopMovement("campaign ice movement stopped; Dynamic Campaign Mod's movement unchanged", ex); }
     }
 
-    // Postfix on FleetViewModel.Line(TaskForce, long): the fleet list formats
+    // Postfix on FleetViewModel.Line(TaskForce, long), Line(TaskForce, string)
+    // in 1.0.6: the fleet list formats
     // an out-of-fuel group's speed itself ("{0:0} kn (out of fuel, heavy
     // seas)" when held), without SpeedText.
     internal static void AfterFleetLine(object __0, ref string __result)

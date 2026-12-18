@@ -483,7 +483,7 @@ static class WorldOperationsTests
                 Set(e, "Scope", scope); Set(e, "Key", scope + prefix + kind + ":7:" + accepted0.Ticks); Set(e, "At", accepted0.AddDays(1).Ticks); Set(e, "Manual", false);
                 return (bool)ledger.GetMethod("TryTask", All).Invoke(null, new object[] { e, null });
             };
-            Check(Enum.GetNames(orderKind).Length == 19 && Enum.GetNames(orderKind).All(k => isTask(":admiralty-order:", k)), "Every order kind of the captured DCM counts as a task");
+            Check((Enum.GetNames(orderKind).Length == 19 || Enum.GetNames(orderKind).Length == 26) && Enum.GetNames(orderKind).All(k => isTask(":admiralty-order:", k)), "Every order kind of the captured DCM counts as a task (19; 26 from 1.0.6)");
             Check(Enum.GetNames(templateType).Length == 13 && Enum.GetNames(templateType).All(t => isTask(":admiralty-operation:", t)), "Every operation template of the captured DCM counts as a task");
             Check(!isTask(":admiralty-order:", "SeaControl") && !isTask(":admiralty-operation:", "CoverConvoy"), "An order key never takes a template-only name, nor an operation key an order-only kind");
             object added = Open(Path.Combine(dir, "added.txt"));
@@ -498,8 +498,9 @@ static class WorldOperationsTests
                 addedEvents.Add(e);
             }
             Call(added, "Merge", addedEvents);
-            Check(addedEvents.Count == 17 && Progress(added, scope, "admiralty-service") == 17 && Progress(added, scope, "operational-versatility") == 17,
-                "The 8 order kinds and 9 operation templates added in DCM 1.0.0 each count as a task and as a task type");
+            int addedKinds = Enum.GetNames(orderKind).Length == 26 ? 15 : 8;
+            Check(addedEvents.Count == addedKinds + 9 && Progress(added, scope, "admiralty-service") == addedKinds + 9 && Progress(added, scope, "operational-versatility") == addedKinds + 9,
+                "The " + addedKinds + " order kinds (8 from DCM 1.0.0, 7 more from 1.0.6) and 9 operation templates added since DCM 1.0.0 each count as a task and as a task type");
             Check(Progress(added, scope, "convoy-protection") == 0 && Progress(added, scope, "surveillance-service") == 0 && Progress(added, scope, "route-security") == 0 && Progress(added, scope, "meridian") == 0,
                 "The added task types feed no convoy, surveillance, route or battle ribbon");
             object outcome = papers[0];
