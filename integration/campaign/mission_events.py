@@ -100,6 +100,24 @@ def detected(units, by="blue", min_units=1):
     return dict(kind="detected", units=units, by=by, min_units=min_units)
 
 
+def like(mission, ref, station, **kw):
+    """A unit for a held station, copied from one the mission already places
+    (`ref` = "station#n", counted from 1): the same file, mod, flag, variant,
+    loadout and orders, so a second boat is the first boat's sister and not a
+    guess at her. What belongs to the original's own place in the plan is
+    left behind - when it enters, a bought slot, a join, a spawn condition,
+    its scripted shots - and `kw` sets the rest (name, held, route, ...)."""
+    st, _, n = ref.partition("#")
+    same = [u for u in mission["units"] if u["station"] == st]
+    if not same or not 1 <= int(n or 1) <= len(same):
+        raise SystemExit(f"{mission['key']}: like({ref!r}) - no such unit")
+    unit = {k: v for k, v in same[int(n or 1) - 1].items()
+            if k not in ("enter", "slot", "join", "spawn_if", "attacks", "contact", "name")}
+    unit["station"] = station
+    unit.update(kw)
+    return unit
+
+
 def _list(v):
     return [v] if isinstance(v, str) else list(v or [])
 

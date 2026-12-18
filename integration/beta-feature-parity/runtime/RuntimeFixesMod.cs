@@ -219,6 +219,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (WorldRussianNavy.cs). Independent of every other switch; binds DCM
 			// on its own, never throws and logs one line either way.
 			WorldRussianNavy.Start(assembly, Policy.TextOption(lines, "WorldRussianNavy", "1") == "1");
+			// Beta only, default on: WorldCableTap=0 in [Runtime] leaves Dynamic
+			// Campaign Mod's cable-tap recon order with the one cable a campaign.json
+			// names. On, a campaign with sest-cable-taps.json beside it offers the
+			// player the enemy's cable for the side taken (Global Command Operations:
+			// Blue or Red; WorldCableTap.cs). Binds DCM on its own, never throws.
+			WorldCableTap.Start(assembly, Policy.TextOption(lines, "WorldCableTap", "1") == "1");
 			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
 			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
 			// DCM gives it. On, the book DCM attaches to a campaign of this pack

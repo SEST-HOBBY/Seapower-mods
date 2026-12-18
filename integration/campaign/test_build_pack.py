@@ -4450,6 +4450,7 @@ class SameNationDiscount(unittest.TestCase):
         self.assertIn("[SurfaceMajorFlagships_PLAN]\nplan_lpd_type_071=Variant1", text)
         self.assertIn("[SurfacePersistent_PLAN]\nplan_type_054a_p5=Variant1", text)
         # the Peykaap registers Iran; the story flies it under the Meridian flag
+        # placed with no variant, so Default (which the Situation window skips)
         self.assertIn("[SurfaceReusable_Meridian Maritime Group]\nir_ptg_peykaap_3=Default", text)
         self.assertIn("[SubmarinesPersistent_PLAN]\nplan_ss_type_039c=Variant1", text)
         self.assertIn("[AircraftReusable_PLAN]\nplan_j-15d=Squadron1,2", text)
@@ -4467,9 +4468,12 @@ class SameNationDiscount(unittest.TestCase):
         once = ("Taskforce2Vessel9", {"Type": "plan_type_054a_p5", "VariantReference": "Variant1"}, None, False)
         text = bp.enemy_roster_ini(missions, {"m1": {"Taskforce2Vessel": [boat(1), boat(2), once]},
                                               "m2": {"Taskforce2Vessel": [boat(1)]}})
-        self.assertIn("[SurfaceReusable_PLAN]\nplan_type_056a=Default", text)
+        # Filed by the variant placed, never Default: the Situation window
+        # skips a Default candidate (16 Dec 2026 PC smoke test).
+        self.assertIn("[SurfaceReusable_PLAN]\nplan_type_056a=Variant1", text)
         self.assertIn("[SurfacePersistent_PLAN]\nplan_type_054a_p5=Variant1", text)
-        self.assertNotIn("plan_type_056a=Variant1", text)
+        self.assertEqual(text.count("plan_type_056a="), 1)
+        self.assertNotIn("=Default", text)
 
     def test_the_narco_submarine_files_under_a_capitalised_pirates_tab(self):
         # The narco-sub mod registers Nation=pirates; the Situation window shows

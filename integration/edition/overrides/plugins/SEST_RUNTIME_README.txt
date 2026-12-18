@@ -63,6 +63,10 @@ Tacview
 
 Compatibility report
 - 20 seconds into the first mission of a session, LocalLow\Triassic Games\Sea Power\SEST\patch-census.txt lists every game method a mod patches, by mod, and marks those two or more mods share where one can replace the method or two rewrite it. One log line sums it up. Please attach it to compatibility reports. PatchCensus=0 skips it.
+Global Command Operations recon order
+- Dynamic Campaign Mod's Admiralty offers a cable-tap order from the second day of the war: a submarine holds a 30 NM ring at an enemy cable for 24 hours, then for seven days a daily "Cable tap" report covers the enemy's groups at sea, bases, commanders and intentions.
+- GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
+- Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.

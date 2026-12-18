@@ -94,6 +94,11 @@ def main():
     sys.path.insert(0, str(ROOT / "integration" / "campaign"))
     import build_pack as bp
     new = fleet_detail.apply(new, resolves=lambda uid: bp.unit_file(uid)[1] is not None)
+    # DCM's own enemy feints and demonstrations, and its cable-tap recon
+    # order (16 Dec 2026); the cable for each side is in sest-cable-taps.json.
+    import world_distractions
+    import world_cable_taps
+    new = world_cable_taps.apply(world_distractions.apply(new))
     # Shipyard service years for the SEST runtime (WorldShipyard.cs). DCM's
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
@@ -102,6 +107,8 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(render(new), encoding="utf-8")
     (output.parent / "sest_operations.json").write_text(render(operations_manifest(new)), encoding="utf-8")
+    # The cable a player of each side may tap, for the SEST runtime (WorldCableTap.cs).
+    world_cable_taps.write(output.parent, new)
     # World weather for the SEST runtime (WorldClimate.cs); campaign.json is not changed.
     import world_climate
     world_climate.write(output.parent)
