@@ -12085,10 +12085,9 @@
    "unit": "plan_type_056a",
    "supplier": "3775128499",
    "mno_copy": true,
-   "uses": 40,
+   "uses": 1,
    "examples": [
-    "campaigns/sest-red-line/player_task_force_roster.ini",
-    "campaigns/sest-southern-reach/enemy_theater_roster.ini"
+    "vessels_overwrite/plan_type_056a_SEST_stat.ini"
    ]
   },
   "aircraft/plan_y10d": {
@@ -18769,7 +18768,7 @@
  },
  "stats": {
   "required_items": 215,
-  "units_named": 2792,
+  "units_named": 2793,
   "units_from_required_items": 1809,
   "names_that_are_not_units": 195,
   "suppliers": 182
