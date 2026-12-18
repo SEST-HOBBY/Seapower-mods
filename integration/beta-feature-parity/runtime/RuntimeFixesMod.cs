@@ -370,6 +370,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				PatchCensus.Start(assembly, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
 					"AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST"));
 			}
+			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
+			// is enabled, the stock replenishment ships load without MNO's supply
+			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
+			// UnrepHandoff=0 keeps MNO's; force skips it without [CT] UNREP too.
+			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

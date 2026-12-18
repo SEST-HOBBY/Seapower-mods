@@ -606,6 +606,8 @@ Most auxiliaries serve two ships at once. The Akademik Pashin serves one.
 - Some rounds still cannot be reloaded: sealed deck tubes on Cold War hulls, some Italian and French hulls, and SS-N-19 Granit by design.
 - Aircraft rearm from their deck or airbase as normal. This feature does not touch them.
 
+**With [CT] UNREP.** If you also run AGM-114's [CT] UNREP (Workshop 3817593145), it takes over the stock supply ships it fits out (Sacramento, Kilauea, T2, Boris Chilikin, Kazbek, Delvar): MNO leaves its own supply system off those six while [CT] UNREP is ticked. MNO's eight modern supply ships and the reloadable launchers stay as above. `UnrepHandoff=0` in `plugins/sest_runtime.ini` keeps MNO's supply on them.
+
 **In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.4.
 
 **Status.** Transfers from HMAS Supply and Stalwart, and Sulu Line's no-rearm rule, were listed as not yet confirmed in game.
