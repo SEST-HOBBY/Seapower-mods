@@ -63,7 +63,14 @@ class CompleteCatalog(unittest.TestCase):
         backlog=re.findall(r'^\| `([^`]+)`',text,re.M)
         self.assertEqual((len(backlog),len(set(backlog))),(381,377))
         ids={uid for kind,uid in self.rows}
-        self.assertFalse([uid for uid in backlog if uid.casefold() not in ids])
+        # The AVIC HARBIN Z-21 (3774746803) left the Workshop on 17 Dec 2026:
+        # its five references stay in the original backlog and are listed as
+        # retired in the crosswalk; every other reference has an installed row.
+        retired={'pla_z21','pla_akd-10-z21','pla_akk-90a-z21','z21_type-70_launcher','z21_type-70_rocket'}
+        self.assertEqual(sorted(uid for uid in set(backlog) if uid.casefold() not in ids),sorted(retired))
+        crosswalk=(ROOT/'docs/combat-costs/backlog-resolution.md').read_text()
+        self.assertIn('Retired references (no installed mod defines them any more): '
+                      +', '.join(f'`{u}`' for u in sorted(retired))+'.',crosswalk)
         self.assertNotIn('confirmed',self.rows['weapon','sest_aim-424']['field_methods']['current'])
 
     def test_expendables_have_countable_valid_categories(self):

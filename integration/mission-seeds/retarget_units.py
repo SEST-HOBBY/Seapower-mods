@@ -80,6 +80,16 @@ RETARGET = {
     # The World Sandbox register names the old id; build_dynamic_campaign.py
     # resolves through this table.
     "usn_hh-60": "usn_hh-60h",
+    # Euromod - Modern Indian Navy (3807164392), 17 Dec 2026 update: every
+    # hull renamed to the base game's pattern (its changelog: "Changed file
+    # names of all vessels to abide by base-game standards"). Same classes,
+    # same variant count and order, Variant1 the lead ship in both, so no
+    # REVARIANT. GCO's old-save aliases: build_dynamic_campaign.py
+    # LEGACY_HULL_ALIASES.
+    "ins_d-63": "ins_ddg_kolkata",
+    "ins_d-66": "ins_ddg_visakhapatnam",
+    "ins_F-33": "ins_ffg_nilgiri",
+    "ins_F-47": "ins_ffg_shivalik",
 }
 
 # (retired unit id, its variant) -> the variant of the RETARGET replacement

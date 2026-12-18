@@ -1231,7 +1231,7 @@ MISSIONS.append(dict(
         "SANCTIONED on a manifest."),
     forces="One escort of your choice, with her anti-ship missiles and her flight, and RAAF Base "
            "Darwin for the strike aircraft you task. Opposing: a Sovremenny, "
-           "a Type 071 with its Z-20J, a JH-7A pair, a Z-21 and Meridian Escort "
+           "a Type 071 with its Z-20J, a JH-7A pair and Meridian Escort "
            "Seven. Four protected merchants behind you, two neutral ones ahead.",
     objectives=[
         ("Escort", "Neutralise the Sovremenny screening the transport", "35,-30,Fail,Main"),
@@ -3701,8 +3701,7 @@ MISSIONS.append(dict(
     forces="An AH-64E and an AH-64D, two A-10Cs, an AC-130J, an F-15E, a "
            "Polish F-16C, a "
            "B-2 on a single allocated pass, two MV-22B and an Army MV-75 with the airhead's "
-           "first lift. Opposing: a J-16, an attack "
-           "helicopter, a PLA road "
+           "first lift. Opposing: a J-16, a PLA road "
            "detachment and a mobile SAM on the ridge.",
     objectives=[
         ("Column", "Get the relief truck to the airstrip", "35,-35,Fail,Main"),
@@ -3734,7 +3733,6 @@ MISSIONS.append(dict(
         # ground in this theatre is around the column - instead of 156 NM
         # up-country where a 6 NM SAM covers nothing.
         "ridge": S(-8.45, 140.42, "Covered ridge", heading=120),
-        "ridge_air": S(-8.3, 140.72, "Attack helicopter", heading=250, alt=1500),
         "red_air": S(-8.6, 141.4, "Opposing fighter", heading=270, alt=30000),
         "home": S(-12.6188, 142.094, "RAAF Base Scherger"),
         # A perimeter operation flies from the perimeter. Everything here
@@ -3771,9 +3769,10 @@ MISSIONS.append(dict(
         # From the first second the lift (Valor 73) was 105 NM from it,
         # inside its PL-15s' 108, and the gunship had no window to work in.
         U("red", "j-16a", "plaf_j16a", "red_air", name="Enclave 61", enter=10),
-        # The attack helicopter's own file says CarrierCapable=False; it was
-        # homed on a Type 071 that does not list it. It belongs over a road.
-        U("red", "z-21", "pla_z21", "ridge_air", name="Ridge flight", alt=1500),
+        # The Ridge flight (AVIC HARBIN Z-21, 3774746803) left with its mod:
+        # the author removed it from the Workshop on 17 Dec 2026 and no other
+        # mod in the collection ships a PLA attack helicopter, so the ridge
+        # is held by the SAM and the road detachment alone.
         U("neutral", "buildings-targets-missions", "4tentgroup", "ridge",
           name="Settlement"),
         U("neutral", "pickup-truck-extension", "civ_car_pickup_1983", "traffic",

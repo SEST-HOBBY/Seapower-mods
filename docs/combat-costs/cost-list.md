@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2372 | 2372 | 2372 |
-| vessel | 1042 | 1042 | 1042 |
-| aircraft | 810 | 810 | 810 |
+| weapon | 2366 | 2366 | 2366 |
+| vessel | 1046 | 1046 | 1046 |
+| aircraft | 813 | 813 | 813 |
 | land | 534 | 534 | 534 |
 
-Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No acquisition-point field was used as USD.
+Preserved 5481 pre-existing usable price fields. Filled 4037 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -394,7 +394,6 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `ins_barak_8-er` | SAM | 2500000 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `ins_brahmos` | ASM | 2240000 | 3830000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ins_brahmos-er` | ASM | 4060000 | 5550000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `ins_stil-1` | SAM | 2500000 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `ir_107mm_rocket` | Rocket | 5000 | 5000 | historical: rough model (unguided artillery-rocket complete-round proxy); current: rough model (unguided artillery-rocket complete-round proxy) | counted |
 | `ir_cm_90` | ASM | 305000 | 1060000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ir_kowsar` | ASM | 730000 | 1650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -607,8 +606,6 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `pla_9m331` | SAM | 150000 | 455000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_ahead_pmd062` | Gun | 610 | 1200 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_airdrop_type63` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
-| `pla_akd-10-z21` | ATGM | 24000 | 56000 | historical: catalog comparator estimate (design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote) | counted |
-| `pla_akk-90a-z21` | AAM | 295000 | 535000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote) | counted |
 | `pla_aps03` | ATGM | 10000 | 40000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_c-602` | ASM | 1349641 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `pla_cal_125-i` | Gun | 2000 | 6300 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -643,7 +640,6 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `pla_gun_pod_qjk-99_left` | Pod | 144354 | 200000 | historical: rough model (gun-pod hardware proxy, excluding separately counted ammunition); current: rough model (gun-pod hardware proxy, excluding separately counted ammunition) | counted |
 | `pla_gun_pod_qjk-99_right` | Pod | 144354 | 200000 | historical: rough model (gun-pod hardware proxy, excluding separately counted ammunition); current: rough model (gun-pod hardware proxy, excluding separately counted ammunition) | counted |
 | `pla_hj-10a` | ATGM | 100000 | 180000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `pla_hj-10a_air_z21` | ATGM | 100000 | 180000 | historical: existing usable value preserved (SEST checked research: Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price); current: existing usable value preserved (SEST checked research: Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price) | counted |
 | `pla_hj-73e` | ATGM | 3000 | 15000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_hq-10` | SAM | 390000 | 560000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_hq-11` | SAM | 300000 | 520000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2389,8 +2385,6 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `YL2_TY90` | AAM | 295000 | 535000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote) | counted |
 | `YL2_Y7C` | Torpedo | 1500000 | 1500000 | historical: rough model (generic lightweight ASW torpedo replacement proxy); current: rough model (generic lightweight ASW torpedo replacement proxy) | counted |
 | `YL2_YJ9` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
-| `z21_type-70_launcher` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
-| `z21_type-70_rocket` | Rocket | 3000 | 3000 | historical: rough model (unguided aircraft rocket complete-round proxy); current: rough model (unguided aircraft rocket complete-round proxy) | counted |
 
 ## Vessel
 
@@ -2611,9 +2605,13 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `idn_vt_uda` | AO | 36000000 | 379000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ins_d-63` | DDG | 2000000000 | 2000000000 | historical: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft); current: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft) | counted |
 | `ins_d-66` | DDG | 2000000000 | 2000000000 | historical: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft); current: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft) | counted |
+| `ins_ddg_kolkata` | DDG | 2000000000 | 2000000000 | historical: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft); current: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft) | counted |
+| `ins_ddg_visakhapatnam` | DDG | 2000000000 | 2000000000 | historical: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft); current: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft) | counted |
 | `ins_F-33` | FFG | 700000000 | 700000000 | historical: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft); current: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft) | counted |
 | `ins_F-47` | FFG | 700000000 | 700000000 | historical: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft); current: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft) | counted |
 | `ins_ff_blackwood` | FF | 43000000 | 475000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ins_ffg_nilgiri` | FFG | 700000000 | 700000000 | historical: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft); current: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft) | counted |
+| `ins_ffg_shivalik` | FFG | 700000000 | 700000000 | historical: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft); current: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft) | counted |
 | `ins_pt_saar` | FAC | 10000000 | 35000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ins_ptg_aliya` | FAC | 10000000 | 35000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ins_ptg_hetz` | FAC | 10000000 | 35000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3619,6 +3617,10 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `in_br1050` | Aircraft | 1200000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ind_a400m_airdroop-para` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ind_a400m_tankers` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ins_sea_king_mk42` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
+| `ins_sea_king_mk42a` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
+| `ins_sea_king_mk42b` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
+| `ins_sea_king_mk42c` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
 | `iqaf_md500` | Aircraft | 210000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ir_il-76md` | Aircraft | 20000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `irh_bell-212` | Aircraft | 1900000 | 11200000 | historical: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote) | counted |
@@ -3696,7 +3698,6 @@ Preserved 5483 pre-existing usable price fields. Filled 4033 missing fields. No 
 | `pla_q-5a` | Aircraft | 400000 | 8000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pla_spy_balloon` | Aircraft | 200000 | 200000 | historical: rough model (small reusable UAV air vehicle; ground-control station is separate); current: rough model (small reusable UAV air vehicle; ground-control station is separate) | counted |
 | `pla_z-8` | Aircraft | 1400000 | 14100000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `pla_z21` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
 | `plaaf_53536_cca` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
 | `plaaf_h-6j` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
 | `plaaf_h-6k_early` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
