@@ -87,7 +87,7 @@ $haveOrder = @($live.Keys | Where-Object { $canonical -contains $_ })
 $outOfOrder = 0
 for ($i = 0; $i -lt $wantOrder.Count; $i++) { if ($wantOrder[$i] -ne $haveOrder[$i]) { $outOfOrder++ } }
 
-$unknown  = @($live.Keys | Where-Object { $canonical -notcontains $_ -and $SestOwnWorkshopIds -notcontains $_ })
+$unknown  = @($live.Keys | Where-Object { $canonical -notcontains $_ -and $SestOwnWorkshopIds -notcontains $_ -and $_ -ne $MnoLoaderWorkshopId })
 $sestOwn  = @($live.Keys | Where-Object { $SestOwnWorkshopIds -contains $_ })
 $sestOff  = @($live.Keys | Where-Object { ($_ -like "SEST_*" -or $SestOwnWorkshopIds -contains $_) -and $live[$_] -eq "False" })
 $notListed = @($canonical | Where-Object { -not $live.Contains($_) })

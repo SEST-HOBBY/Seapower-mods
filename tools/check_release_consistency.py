@@ -163,8 +163,31 @@ def check_file(a, root, entries, name):
     a.error('DIST_HASH', name, file_digest(path), row['sha256'])
 
 
+def edition_omits(root, name):
+    """True when the Steam edition's content audit leaves `name` (a dist path) out of the upload."""
+    path = Path(root) / 'integration/edition/gpt-20261130/content-audit.json'
+    if not path.is_file():
+        return False
+
+    def rows(o):
+        if isinstance(o, dict):
+            if o.get('path') == name and 'action' in o:
+                yield o
+            for v in o.values():
+                yield from rows(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from rows(v)
+    return any(r['action'] == 'omit' for r in rows(read_json(path)))
+
+
 def check_archive(a, root, support, receipt, validation, candidate):
     archive = support['archive']
+    # The Keel edition on Steam (MNO 1.0 onwards) leaves the old SETUP installer's archive out of the upload,
+    # so a payload that lags the current candidate DLLs is reported, not a release error.
+    legacy = edition_omits(root, 'beta-support/' + archive)
+    a.facts['beta_support_in_steam_edition'] = not legacy
+    payload_level = 'advisory' if legacy else 'error'
     if archive != 'SEST-Beta-Features.zip':
         raise ValueError('unrecognised beta-support archive')
     path = root / DIST / 'beta-support' / archive
@@ -183,12 +206,12 @@ def check_archive(a, root, support, receipt, validation, candidate):
             if not safe_rel(name) or '/' in name or not is_hash(expected):
                 raise ValueError('invalid candidate filename or digest')
             a.error('CANDIDATE_HASH', name, file_digest(candidate / name), expected)
-            a.error('SUPPORT_PAYLOAD_HASH', 'payload/' + name, declared.get('payload/' + name), expected)
+            a.compare(payload_level, 'SUPPORT_PAYLOAD_HASH', 'payload/' + name, declared.get('payload/' + name), expected)
         for member, expected in [('payload/build-receipt.json', receipt), ('VALIDATION.json', validation)]:
             if member not in names:
                 a.add('error', 'ARCHIVE_RECORD_MISSING', member, None, 'packaged record')
             else:
-                a.error('ARCHIVE_RECORD_MISMATCH', member, json_bytes(z.read(member)) == expected, True)
+                a.compare(payload_level, 'ARCHIVE_RECORD_MISMATCH', member, json_bytes(z.read(member)) == expected, True)
     # The setup and campaign copies are generated mirrors, not separate profiles.
     for folder in ('integration/campaign/setup/beta-support', 'integration/campaign/SEST_Campaign/beta-support'):
         for name in ('manifest.json', archive):

@@ -36,11 +36,25 @@ def inventory(path):
     return result
 
 
+# Internal members whose parameter type was deliberately widened after 1.5.0: each old signature is kept by
+# the new one (every old call still compiles and runs). Anything else missing is still a failure.
+WIDENED = {
+    # fa1e79bf (DCM 1.0.5): a list of reviewed author images instead of one hash.
+    ('Sest.RuntimeFixes.PopOutBridge', 'HashMatches:0/0:0x2(System.Reflection.Assembly,0xe)'):
+        'HashMatches:0/0:0x2(System.Reflection.Assembly,0xe[])',
+    # b8db72d7 (GCO feints): hooks on constructors as well as methods (MethodInfo -> MethodBase).
+    ('Sest.RuntimeFixes.Api', 'Postfix:0/0:0x1(System.Reflection.MethodInfo,System.Type,0xe,0xe)'):
+        'Postfix:0/0:0x1(System.Reflection.MethodBase,System.Type,0xe,0xe)',
+    ('Sest.RuntimeFixes.Api', 'Hooks:0/0:0x1(System.Reflection.MethodInfo,System.Type,0xe,0xe,0xe,0xe,0xe)'):
+        'Hooks:0/0:0x1(System.Reflection.MethodBase,System.Type,0xe,0xe,0xe,0xe,0xe)',
+}
+
 old, new = inventory(a.captured), inventory(a.candidate)
 checks = 0
 for name, methods in old.items():
     assert name in new, 'Missing Runtime type: ' + name
     checks += 1
-    assert methods <= new[name], 'Missing methods in ' + name + ': ' + str(methods - new[name])
+    missing = {m for m in methods - new[name] if WIDENED.get((name, m)) not in new[name]}
+    assert not missing, 'Missing methods in ' + name + ': ' + str(missing)
     checks += len(methods)
 print(f'Runtime API preservation passed: {checks} type/method contracts across {len(old)} types; no gameplay claim.')

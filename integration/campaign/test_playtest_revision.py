@@ -76,7 +76,15 @@ class PlaytestRevision(unittest.TestCase):
                 self.assertTrue(drone["HomeBase"].startswith("Taskforce1LandUnit"))
                 self.assertEqual(drone["Disabled"], "True")
                 self.assertIn(10, m["_enter"].values())
-                self.assertEqual(m["resolve"]["ForwardRecon"][0], "classify")
+                if "ForwardRecon" in m.get("resolve", {}):
+                    self.assertEqual(m["resolve"]["ForwardRecon"][0], "classify")
+
+    def test_forward_recon_follows_the_no_credit_list(self):
+        from mission_depth import NO_RECON_CREDIT
+        for code in UAV_SITES:
+            with self.subTest(code=code):
+                m = self.missions[code]
+                self.assertEqual("ForwardRecon" in m.get("resolve", {}), code not in NO_RECON_CREDIT)
 
     def test_uav_strip_has_a_registered_and_localized_mission_variant(self):
         uid = "sest_uav_forward"

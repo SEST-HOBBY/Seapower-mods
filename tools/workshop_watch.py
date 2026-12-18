@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""Watch MNO's Required Items for removals, renames and updates.
+
+MNO ships no other author's unit: a campaign that names ins_d63 counts on
+Euromod's Modern India Navy still having vessels/ins_d63.ini on the player's
+PC. On 17 Dec 2026 two Required Items moved under the released 1.0.1. The
+AVIC HARBIN Z-21 item (3774746803) left the Workshop, and Modern India Navy
+renamed four ships. Campaigns stopped starting, and a player's bug report was
+the first anyone heard of it. Nothing compared the live Workshop with what the
+campaigns name. This does.
+
+It works in three places, and each one needs only what it has:
+
+  index    (the repository) writes data/workshop-watch.json: the Required Items
+           MNO's Workshop page lists, and every unit MNO's shipped missions,
+           rosters, world campaigns and unit stubs name, with the Required
+           Item that supplied it when mods-source was captured. Rerun after a
+           capture take-in or a campaign rebuild; tools/tests checks it is
+           current.
+
+  check    (any PC with the game) reads the installed Workshop folder,
+           steamapps/workshop/content/1286220, read-only, and reports
+             MISSING   a Required Item whose folder is gone,
+             BROKEN    a unit a campaign names that no installed item defines
+                       any more (with the nearest name the supplier now has,
+                       which is how a rename shows),
+             MOVED     a unit that is still defined, but by another item,
+             UPDATED   an item whose text files changed since the capture
+                       (data/mod-fingerprints.json; the same hash as
+                       tools/fingerprint_mods.py and export-mod-configs.ps1).
+           Exit code 1 on MISSING or BROKEN.
+
+  online   (anywhere with web access) asks Steam which Required Items still
+           exist and which changed since a date. With api.steampowered.com
+           (a PC or a GitHub runner) it uses GetPublishedFileDetails, which
+           needs no key. Without it, --source community reads the MNO
+           collection page once (every item that still exists is listed) and
+           the Workshop's "last updated" browse pages until they pass --since.
+           Exit code 1 when an item is gone, hidden or banned.
+
+    python3 tools/workshop_watch.py index
+    python3 tools/workshop_watch.py index --check          # is the index current?
+    python3 tools/workshop_watch.py check --workshop "C:/Program Files (x86)/Steam/steamapps/workshop/content/1286220"
+    python3 tools/workshop_watch.py online --since 2026-12-18
+    python3 tools/workshop_watch.py online --source community
+
+Only the standard library is used, so the same file runs on the owner's PC,
+in a GitHub Actions runner and here. Nothing is ever written outside the
+repository's data/ folder, and the Workshop folder is only read.
+"""
+import argparse
+import difflib
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / "data" / "workshop-watch.json"
+# Steam's own titles as last seen (MNO's REQUIRED-MODS.txt uses curated names,
+# so a title change is only news against what Steam said before).
+STEAM_TITLES = ROOT / "data" / "workshop-steam-titles.json"
+FINGERPRINTS = ROOT / "data" / "mod-fingerprints.json"
+DIST = ROOT / "integration" / "dist" / "SEST_Integration"
+OVERRIDES = ROOT / "integration" / "edition" / "overrides"
+MODS = ROOT / "mods-source"
+
+FORMAT = "mno-workshop-watch/1"
+APP_ID = "1286220"
+MNO_ITEM = "3849057685"
+MNO_LOADER = "3857664985"
+KEEL = "3835527459"
+COLLECTION = "3812390790"
+UNIT_DIRS = ("aircraft", "vessels", "submarines", "land_units", "biologic")
+# Folders whose files a reference can name. A store on a pylon (Station<N>=)
+# and a weapon a stat stub extends live in ammunition/.
+INDEXED_DIRS = UNIT_DIRS + ("ammunition",)
+STATION = re.compile(r"^Station\d+=([^|,\s]+)", re.M)
+
+# Must match tools/fingerprint_mods.py (and $TextExtensions / $MaxFileBytes in
+# tools/export-mod-configs.ps1); test_workshop_watch.py holds them together.
+FP_EXTS = {".ini", ".txt", ".json", ".cfg", ".xml", ".md", ".yaml", ".yml", ".csv"}
+FP_MAX_BYTES = 2 * 1024 * 1024
+FP_RUNTIME_FILES = {"helicopterdoorgunnerreport.txt"}
+
+UNIT_SECTION = re.compile(r"^\[(?:Taskforce\d+|Neutral)"
+                          r"(?:Vessel|Submarine|Aircraft|Helicopter|LandUnit|Biologic)\d+\]$")
+REQUIRED_ROW = re.compile(r"^(\d{9,11})\s{2,}(.+?)\s{2,}(.+?)\s*$")
+UNIT_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-\.]*$")
+
+
+# --------------------------------------------------------------------- shared
+
+def fingerprint(mod_dir):
+    """(sha256, files) of a mod's text files: tools/fingerprint_mods.py's hash."""
+    parts = []
+    for f in sorted(mod_dir.rglob("*")):
+        if not f.is_file() or f.suffix.lower() not in FP_EXTS:
+            continue
+        if f.name.lower() in FP_RUNTIME_FILES:
+            continue
+        if f.stat().st_size > FP_MAX_BYTES:
+            continue
+        rel = f.relative_to(mod_dir).as_posix().lower()
+        parts.append(f"{rel}:{hashlib.sha256(f.read_bytes()).hexdigest()}")
+    if not parts:
+        return None, 0
+    return hashlib.sha256("\n".join(sorted(parts)).encode("utf-8")).hexdigest(), len(parts)
+
+
+def read_required(path):
+    """[(id, supplies, title)] from a REQUIRED-MODS.txt in the 1.0 layout."""
+    rows = []
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        m = REQUIRED_ROW.match(line)
+        if m:
+            rows.append((m.group(1), m.group(2).strip(), m.group(3).strip()))
+    return rows
+
+
+def unit_index(mod_root):
+    """{'vessels/ins_d63': 'vessels/ins_d63.ini'} for one mod folder, lower-cased keys.
+
+    Only the unit folders and ammunition/ at the mod's root count: that is
+    where the game looks. Unit stubs (#!extend, *_variants.ini) are not units.
+    """
+    out = {}
+    for kind in INDEXED_DIRS:
+        d = None
+        for child in (mod_root.iterdir() if mod_root.is_dir() else ()):
+            if child.is_dir() and child.name.lower() == kind:
+                d = child
+                break
+        if d is None:
+            continue
+        for f in d.iterdir():
+            n = f.name.lower()
+            if f.is_file() and n.endswith(".ini") and not n.endswith("_variants.ini") \
+                    and not n.endswith("_loadouts.ini"):
+                out[f"{kind}/{n[:-4]}"] = f"{kind}/{f.name}"
+    return out
+
+
+# ---------------------------------------------------------------------- index
+
+def _unit_refs_in_mission(text):
+    refs = []
+    in_unit = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("["):
+            in_unit = bool(UNIT_SECTION.match(line))
+            continue
+        if in_unit and line.startswith("Type="):
+            v = line[5:].strip()
+            if UNIT_ID.match(v):
+                refs.append(v)
+    return refs
+
+
+def _unit_refs_in_roster(text):
+    refs = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line[0] in ";#[" or "=" not in line:
+            continue
+        key = line.split("=", 1)[0].strip()
+        if UNIT_ID.match(key):
+            refs.append(key)
+    return refs
+
+
+def _unit_refs_in_dcm(obj, out):
+    """Every 'unit' string and 'units' list entry in a DCM campaign.json."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "unit" and isinstance(v, str):
+                out.append(v.split()[0] if v.split() else v)
+            elif k == "units" and isinstance(v, list):
+                for e in v:
+                    if isinstance(e, str) and e.split():
+                        out.append(e.split()[0])
+                    else:
+                        _unit_refs_in_dcm(e, out)
+            else:
+                _unit_refs_in_dcm(v, out)
+    elif isinstance(obj, list):
+        for e in obj:
+            _unit_refs_in_dcm(e, out)
+
+
+def shipped_references(dist=DIST, overrides=OVERRIDES):
+    """{unit_id: set(relative file that names it)} over what MNO ships.
+
+    Edition overrides replace dist files at the same path, so a path present in
+    both is read from the override.
+    """
+    files = {}
+    for base in (dist, overrides):
+        if not base.is_dir():
+            continue
+        for f in base.rglob("*"):
+            if f.is_file():
+                files[f.relative_to(base).as_posix()] = f
+    refs = {}
+
+    def add(uid, rel):
+        refs.setdefault(uid, set()).add(rel)
+
+    for rel, f in sorted(files.items()):
+        low = rel.lower()
+        name = f.name.lower()
+        if low.endswith(".ini") and (low.startswith("campaigns/") or low.startswith("missions/")
+                                     or low.startswith("legacy_campaigns/")):
+            text = f.read_text(encoding="utf-8", errors="replace")
+            if name.endswith("_roster.ini"):
+                for u in _unit_refs_in_roster(text):
+                    add(u, rel)
+            else:
+                for u in _unit_refs_in_mission(text):
+                    add(u, rel)
+        elif low.startswith("dynamic_campaigns/") and name == "campaign.json":
+            try:
+                data = json.loads(f.read_text(encoding="utf-8-sig"))
+            except ValueError:
+                continue
+            found = []
+            _unit_refs_in_dcm(data, found)
+            for u in found:
+                if UNIT_ID.match(u):
+                    add(u, rel)
+        elif low.endswith(".ini") and low.split("/", 1)[0] in (
+                UNIT_DIRS + tuple(d + "_overwrite" for d in INDEXED_DIRS)):
+            text = f.read_text(encoding="utf-8", errors="replace")
+            first = text.lstrip().split("\n", 1)[0].strip()
+            # A #!extend stub names the file it extends: "#!extend aircraft/x.ini".
+            if first.lower().startswith("#!extend "):
+                target = first.split(None, 1)[1].strip().replace("\\", "/")
+                kind = target.split("/", 1)[0].lower()
+                if kind in INDEXED_DIRS and target.lower().endswith(".ini"):
+                    add(f"{kind}/{Path(target).stem}", rel)
+            for store in STATION.findall(text):
+                if UNIT_ID.match(store):
+                    add(f"ammunition/{store}", rel)
+    return refs
+
+
+def supplier_at_capture(uid, order, mods=MODS):
+    """(kind, supplier, mno_copy) for <uid> at capture time, or None.
+
+    supplier is the highest Required Item in load order that defines the unit
+    in mods-source, else 'vanilla', else 'MNO' (a unit only MNO defines).
+    mno_copy says MNO also ships its own copy of the unit file (one of the
+    author files MNO edits), which outranks the author's: a rename upstream
+    then leaves MNO's copy working, but drawing on a folder that may move.
+    None when nothing defines it (an id the scan picked up that is no unit).
+    """
+    kinds = UNIT_DIRS
+    if "/" in uid:
+        kind0, uid = uid.split("/", 1)
+        kinds = (kind0,)
+
+    def find(base):
+        if not base.is_dir():
+            return None
+        idx = _UNIT_CACHE.get(base)
+        if idx is None:
+            idx = _UNIT_CACHE[base] = unit_index(base)
+        for kind in kinds:
+            if f"{kind}/{uid.lower()}" in idx:
+                return kind
+        return None
+
+    own = find(DIST)
+    for token in order:
+        if token.startswith("SEST_") or not token[:1].isdigit():
+            continue
+        kind = find(mods / token)
+        if kind:
+            return kind, token, bool(own)
+    kind = find(mods / "_vanilla" / "original")
+    if kind:
+        return kind, "vanilla", bool(own)
+    if own:
+        return own, "MNO", True
+    return None
+
+
+_UNIT_CACHE = {}
+
+
+def build_index():
+    required = read_required(OVERRIDES / "REQUIRED-MODS.txt")
+    order = [l.strip() for l in (ROOT / "data" / "load-order.tokens.txt").read_text(
+        encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    req_ids = [r[0] for r in required]
+    # Required Items first in their load-order rank, then any other exported mod.
+    ranked = [t for t in order if t in req_ids] + [t for t in req_ids if t not in order]
+    refs = shipped_references()
+    units = {}
+    unresolved = 0
+    for uid in sorted(refs, key=str.lower):
+        hit = supplier_at_capture(uid, ranked)
+        if hit is None:
+            unresolved += 1
+            continue
+        kind, supplier, mno_copy = hit
+        if supplier in ("MNO", "vanilla"):
+            continue
+        used = sorted(refs[uid])
+        name = uid.split("/", 1)[-1]
+        units[f"{kind}/{name.lower()}"] = {
+            "unit": name,
+            "supplier": supplier,
+            "mno_copy": mno_copy,
+            "uses": len(used),
+            "examples": used[:2],
+        }
+    titles = {r[0]: r[2] for r in required}
+    return {
+        "format": FORMAT,
+        "_comment": "Generated by tools/workshop_watch.py index from the shipped MNO files "
+                    "(dist + edition overrides) and mods-source. Regenerate after a capture "
+                    "take-in or a campaign rebuild.",
+        "app": APP_ID,
+        "mno_item": MNO_ITEM,
+        "collection": COLLECTION,
+        "loaders": {MNO_LOADER: "MNO Loader", KEEL: "Keel - Sea Power Mod Loader"},
+        "required": [{"id": r[0], "supplies": r[1], "title": r[2]} for r in required],
+        "units": units,
+        "stats": {
+            "required_items": len(required),
+            "units_named": len(refs),
+            "units_from_required_items": len(units),
+            "names_that_are_not_units": unresolved,
+            "suppliers": len({u["supplier"] for u in units.values()}),
+        },
+        "titles": titles,
+    }
+
+
+def cmd_index(args):
+    data = build_index()
+    text = json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
+    if args.check:
+        if not INDEX.is_file() or INDEX.read_text(encoding="utf-8") != text:
+            print(f"{INDEX.relative_to(ROOT)} is stale: run python3 tools/workshop_watch.py index")
+            return 1
+        print(f"{INDEX.relative_to(ROOT)} is current ({data['stats']['units_from_required_items']} units, "
+              f"{data['stats']['required_items']} Required Items)")
+        return 0
+    INDEX.write_text(text, encoding="utf-8")
+    s = data["stats"]
+    print(f"wrote {INDEX.relative_to(ROOT)}: {s['required_items']} Required Items, "
+          f"{s['units_from_required_items']} units from {s['suppliers']} of them "
+          f"({s['units_named']} names scanned, {s['names_that_are_not_units']} not units)")
+    return 0
+
+
+# ---------------------------------------------------------------------- check
+
+def load_index(path=None):
+    p = Path(path) if path else INDEX
+    data = json.loads(p.read_text(encoding="utf-8"))
+    if data.get("format") != FORMAT:
+        sys.exit(f"{p}: format {data.get('format')!r}, expected {FORMAT}")
+    return data
+
+
+def check_workshop(index, workshop, fingerprints=None, game=None):
+    """The offline report: a dict of finding lists. Reads <workshop> only."""
+    workshop = Path(workshop)
+    findings = {"missing": [], "broken": [], "moved": [], "copies": [], "updated": [], "ok_items": 0}
+    present = {}
+    for row in index["required"] + [{"id": k, "title": v} for k, v in index["loaders"].items()]:
+        d = workshop / row["id"]
+        if d.is_dir():
+            present[row["id"]] = d
+        else:
+            findings["missing"].append({"id": row["id"], "title": row.get("title", "")})
+    if fingerprints:
+        for wid, d in present.items():
+            old = fingerprints.get(wid)
+            if not old:
+                continue
+            fp, _ = fingerprint(d)
+            if fp and fp != old.get("fingerprint"):
+                findings["updated"].append({"id": wid, "title": index["titles"].get(wid, "")})
+    indexes = {wid: unit_index(d) for wid, d in present.items()}
+    vanilla = unit_index(Path(game)) if game else None
+    for key, u in sorted(index["units"].items()):
+        sup = u["supplier"]
+        if key in indexes.get(sup, {}):
+            continue
+        elsewhere = [w for w, idx in indexes.items() if key in idx]
+        if vanilla is not None and key in vanilla:
+            elsewhere.append("vanilla")
+        row = {"unit": u["unit"], "kind": key.split("/", 1)[0], "supplier": sup,
+               "supplier_title": index["titles"].get(sup, ""), "uses": u["uses"],
+               "examples": u["examples"]}
+        if elsewhere:
+            row["now_in"] = elsewhere
+            findings["moved"].append(row)
+            continue
+        if u.get("mno_copy") and sup in present:
+            # MNO's own copy still defines the unit; the author no longer does.
+            findings["copies"].append(row)
+            continue
+        if sup in present:
+            kind = key.split("/", 1)[0]
+            names = [k.split("/", 1)[1] for k in indexes[sup] if k.startswith(kind + "/")]
+            row["nearest"] = difflib.get_close_matches(u["unit"].lower(), names, n=3, cutoff=0.6)
+        else:
+            row["nearest"] = []
+            row["supplier_missing"] = True
+        findings["broken"].append(row)
+    findings["ok_items"] = len(present)
+    return findings
+
+
+def print_check(findings, index):
+    n_req = len(index["required"]) + len(index["loaders"])
+    print(f"Required Items installed: {findings['ok_items']} of {n_req}")
+    for m in findings["missing"]:
+        print(f"MISSING  {m['id']}  {m['title']}")
+    for b in findings["broken"]:
+        why = "its item is not installed" if b.get("supplier_missing") else (
+            "nearest now: " + ", ".join(b["nearest"]) if b["nearest"] else "no similar name in the item")
+        print(f"BROKEN   {b['kind']}/{b['unit']}  (was in {b['supplier']} {b['supplier_title']}; "
+              f"{why}) used by {b['uses']} file(s), e.g. {b['examples'][0]}")
+    for m in findings["moved"]:
+        print(f"MOVED    {m['kind']}/{m['unit']}  (was in {m['supplier']}, now in {', '.join(m['now_in'])})")
+    for c in findings["copies"]:
+        print(f"COPY     {c['kind']}/{c['unit']}  ({c['supplier']} {c['supplier_title']} dropped it; "
+              f"MNO's own copy still loads, check the models it draws)")
+    for u in findings["updated"]:
+        print(f"UPDATED  {u['id']}  {u['title']}")
+    bad = bool(findings["missing"] or findings["broken"])
+    print("RESULT   " + ("ACTION NEEDED" if bad else "every unit MNO names is still defined"))
+    return 1 if bad else 0
+
+
+def cmd_check(args):
+    index = load_index(args.index)
+    fps = None
+    if not args.no_fingerprints and FINGERPRINTS.is_file():
+        fps = json.loads(FINGERPRINTS.read_text(encoding="utf-8")).get("mods", {})
+    findings = check_workshop(index, args.workshop, fps, args.game)
+    if args.json:
+        Path(args.json).write_text(json.dumps(findings, indent=1) + "\n", encoding="utf-8")
+    return print_check(findings, index)
+
+
+# --------------------------------------------------------------------- online
+
+UA = "mno-workshop-watch/1 (+https://github.com/SEST-HOBBY/Seapower-mods)"
+
+
+def _get(url, data=None, timeout=30):
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def api_details(ids, fetch=_get):
+    """{id: details} from ISteamRemoteStorage/GetPublishedFileDetails (no key)."""
+    out = {}
+    ids = list(ids)
+    for i in range(0, len(ids), 100):
+        chunk = ids[i:i + 100]
+        form = {"itemcount": str(len(chunk))}
+        for n, wid in enumerate(chunk):
+            form[f"publishedfileids[{n}]"] = wid
+        body = fetch("https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/",
+                     urllib.parse.urlencode(form).encode())
+        for d in json.loads(body)["response"].get("publishedfiledetails", []):
+            out[str(d.get("publishedfileid"))] = d
+    return out
+
+
+def parse_collection(page):
+    """{id: title} of every child a Workshop collection page lists."""
+    out = {}
+    for m in re.finditer(r'id="sharedfile_(\d+)"(.*?)class="workshopItemTitle">([^<]*)<', page, re.S):
+        out[m.group(1)] = html.unescape(m.group(3)).strip()
+    return out
+
+
+def parse_browse(page):
+    """[{publishedfileid, title, time_updated, banned}] from a Workshop browse page.
+
+    The page embeds its query result as escaped JSON; only the fields this
+    needs are read, with a pattern per item so a layout change fails loudly
+    (no rows) rather than quietly.
+    """
+    text = page.replace('\\"', '"')
+    rows = []
+    for m in re.finditer(r'\{"publishedfileid":"(\d+)","creator":"\d*",'
+                         r'"consumer_appid":(\d+).*?"title":"((?:[^"\\]|\\.)*)".*?'
+                         r'"banned":(true|false).*?"time_updated":(\d+)', text, re.S):
+        rows.append({"publishedfileid": m.group(1), "appid": m.group(2),
+                     "title": m.group(3), "banned": m.group(4) == "true",
+                     "time_updated": int(m.group(5))})
+    return rows
+
+
+def _renamed(want, now, seen):
+    """Items whose Steam title differs from the last one seen (not from MNO's name)."""
+    return [{"id": w, "title": seen[w], "now": now[w]} for w in want
+            if w in now and w in seen and now[w] and seen[w] != now[w]]
+
+
+def community_report(index, since_ts, fetch=_get, max_pages=12, pause=3.0, seen=None):
+    """(gone, renamed, updated, titles) using only steamcommunity.com pages."""
+    coll = parse_collection(fetch(f"https://steamcommunity.com/sharedfiles/filedetails/?id={COLLECTION}"))
+    want = {r["id"]: r["title"] for r in index["required"]}
+    want.update(index["loaders"])
+    gone = [{"id": w, "title": t} for w, t in want.items() if w not in coll]
+    renamed = _renamed(want, coll, seen or {})
+    updated = []
+    for p in range(1, max_pages + 1):
+        page = fetch(f"https://steamcommunity.com/workshop/browse/?appid={APP_ID}&browsesort=lastupdated"
+                     f"&section=readytouseitems&actualsort=lastupdated&p={p}&numperpage=30")
+        rows = parse_browse(page)
+        if not rows:
+            break
+        for r in rows:
+            if r["publishedfileid"] in want and r["time_updated"] >= since_ts:
+                updated.append({"id": r["publishedfileid"], "title": want[r["publishedfileid"]],
+                                "time_updated": r["time_updated"], "banned": r["banned"]})
+        if rows[-1]["time_updated"] < since_ts:
+            break
+        time.sleep(pause)
+    return gone, renamed, updated, {w: coll[w] for w in want if w in coll}
+
+
+def api_report(index, since_ts, fetch=_get, seen=None):
+    want = {r["id"]: r["title"] for r in index["required"]}
+    want.update(index["loaders"])
+    det = api_details(list(want) + [MNO_ITEM], fetch)
+    gone, renamed, updated = [], [], []
+    titles = {w: det[w].get("title", "") for w in want if w in det and det[w].get("result") == 1}
+    for wid, title in want.items():
+        d = det.get(wid)
+        # result 1 = OK; 9 = not found (deleted); visibility 0 = public.
+        if not d or d.get("result") != 1 or d.get("banned") or d.get("visibility", 0) != 0:
+            gone.append({"id": wid, "title": title,
+                         "why": (f"result {d.get('result')}" if d else "no answer")
+                         + (", banned" if d and d.get("banned") else "")
+                         + (f", visibility {d.get('visibility')}" if d and d.get("visibility") else "")})
+            continue
+        if d.get("time_updated", 0) >= since_ts:
+            updated.append({"id": wid, "title": title, "time_updated": d["time_updated"]})
+    return gone, _renamed(want, titles, seen or {}), updated, titles
+
+
+def cmd_online(args):
+    index = load_index(args.index)
+    since = datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=timezone.utc) if args.since \
+        else datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    since_ts = int(since.timestamp())
+    seen = json.loads(STEAM_TITLES.read_text(encoding="utf-8")).get("titles", {}) \
+        if STEAM_TITLES.is_file() else {}
+    source = args.source
+    if source == "auto":
+        try:
+            result = api_report(index, since_ts, seen=seen)
+            source = "api"
+        except Exception as exc:  # no route to api.steampowered.com
+            print(f"(Steam Web API not reachable: {exc.__class__.__name__}; using community pages)")
+            result = community_report(index, since_ts, seen=seen)
+            source = "community"
+    elif source == "api":
+        result = api_report(index, since_ts, seen=seen)
+    else:
+        result = community_report(index, since_ts, seen=seen)
+    gone, renamed, updated, titles = result
+    if args.write_titles:
+        STEAM_TITLES.write_text(json.dumps({
+            "_comment": "Steam titles of the Required Items as last seen by "
+                        "tools/workshop_watch.py online --write-titles. A later run reports "
+                        "items whose Steam title changed since.",
+            "seen": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "titles": dict(sorted(titles.items())),
+        }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    n = len(index["required"]) + len(index["loaders"])
+    print(f"Source: {source}. Required Items checked: {n}. Updated since {since:%Y-%m-%d %H:%M} UTC:")
+    for g in gone:
+        print(f"GONE     {g['id']}  {g['title']}" + (f"  ({g['why']})" if g.get("why") else ""))
+    for r in renamed:
+        print(f"RETITLED {r['id']}  {r['title']} -> {r['now']}")
+    for u in sorted(updated, key=lambda x: -x["time_updated"]):
+        t = datetime.fromtimestamp(u["time_updated"], timezone.utc)
+        print(f"UPDATED  {u['id']}  {t:%Y-%m-%d %H:%M} UTC  {u['title']}")
+    if updated:
+        print("An update can rename or drop a unit: run 'check --workshop' on a PC once Steam has "
+              "downloaded it.")
+    if args.json:
+        Path(args.json).write_text(json.dumps({"source": source, "since": since_ts, "gone": gone,
+                                               "renamed": renamed, "updated": updated}, indent=1) + "\n",
+                                   encoding="utf-8")
+    print("RESULT   " + ("ACTION NEEDED" if gone else "every Required Item is still on the Workshop"))
+    return 1 if gone else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("index", help="write data/workshop-watch.json from the repository")
+    p.add_argument("--check", action="store_true", help="fail if the committed index is stale")
+    p.set_defaults(func=cmd_index)
+    p = sub.add_parser("check", help="compare an installed Workshop folder with the index (read-only)")
+    p.add_argument("--workshop", required=True, help="steamapps/workshop/content/1286220")
+    p.add_argument("--game", help="optional: Sea Power_Data/StreamingAssets/original, to count vanilla units")
+    p.add_argument("--index", help="index file (default data/workshop-watch.json)")
+    p.add_argument("--no-fingerprints", action="store_true", help="skip the UPDATED hashes (faster)")
+    p.add_argument("--json", help="also write the findings as JSON")
+    p.set_defaults(func=cmd_check)
+    p = sub.add_parser("online", help="ask Steam which Required Items are gone or updated")
+    p.add_argument("--source", choices=("auto", "api", "community"), default="auto")
+    p.add_argument("--since", help="report updates at or after this UTC date (default: today 00:00)")
+    p.add_argument("--index", help="index file (default data/workshop-watch.json)")
+    p.add_argument("--json", help="also write the result as JSON")
+    p.add_argument("--write-titles", action="store_true",
+                   help="save the Steam titles seen now to data/workshop-steam-titles.json")
+    p.set_defaults(func=cmd_online)
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
