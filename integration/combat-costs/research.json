@@ -57,28 +57,6 @@
       ]
     },
     {
-      "target": "pla_z21",
-      "kind": "aircraft",
-      "decision": "refuted",
-      "candidate": "Proposed: AH-64E family proxy (usa_ah-64e)",
-      "why": "Refuted: a cross-nation weight-class analogy, not a documented family proxy; a Z-20-family proxy would need a readable source, and the network is blocked. Re-checked: Z-21: no published price, and no documented lineage that would support a family proxy (an AH-64E weight-class analogy was refuted earlier; no Z-20 link is documented); no web access this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "pla_z21 config and squadrons",
-          "url": "mods-source/3774746803/aircraft/pla_z21.ini#L37"
-        },
-        {
-          "title": "Combat Cost Tracker aircraftcosts.ini [usa_ah-64e] (L2910-2913)",
-          "url": "mods-source/3807187341/systems/aircraftcosts.ini#L2910"
-        },
-        {
-          "title": "pla_z21 squadrons (mod 3774746803)",
-          "url": "file:mods-source/3774746803/aircraft/pla_z21_squadrons.ini"
-        }
-      ]
-    },
-    {
       "target": "plaaf_j36",
       "kind": "aircraft",
       "decision": "mapping adds nothing",
@@ -1133,34 +1111,6 @@
         {
           "title": "3782020901 ammunition_names.ini line 4",
           "url": "file:mods-source/3782020901/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "pla_akd-10-z21",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Real but unpriced Chinese helicopter ATGM: no published unit or contract price, no AKD-10/Blue Arrow entry in the catalog, and a cross-nation Hellfire analogy is not a family proxy. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "pla_akd-10-z21 config and English name",
-          "url": "file:mods-source/3774746803/ammunition/pla_akd-10-z21.ini"
-        }
-      ]
-    },
-    {
-      "target": "pla_akk-90a-z21",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "No published unit or contract price for the TY-90 family and no TY-90 entry in the catalog; a Stinger comparison would be a cross-nation analogy. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "pla_akk-90a-z21 config and English name",
-          "url": "file:mods-source/3774746803/ammunition/pla_akk-90a-z21.ini"
         }
       ]
     },
@@ -2718,29 +2668,6 @@
         {
           "title": "yf23_aim424_internal name",
           "url": "file:mods-source/3796349767/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "z21_type-70_launcher",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Seven-tube 70 mm rocket pod for the Z-21; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "z21_type-70_rocket",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Chinese 70mm unguided rocket: no priced 70mm rocket to compare with (usn_hydra itself is unpriced), and no public price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3774746803 ammunition_names.ini line 6 (identity)",
-          "url": "file:mods-source/3774746803/language_en/ammunition_names.ini"
         }
       ]
     },

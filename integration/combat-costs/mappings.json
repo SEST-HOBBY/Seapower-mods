@@ -448,30 +448,6 @@
       "basis": "Same LS-6 250 kg glide bomb (same name, same 32 nm range); copies the author's LS-6(250kg) entry plaaf_ls-6_250 (JDAM complete-round model, reference 2007)"
     },
     {
-      "target": "pla_hj-10a_air_z21",
-      "basis": "Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price",
-      "category": "ATGM",
-      "estimate": {
-        "historical": "100000",
-        "historical_year": "2015",
-        "historical_method": "model estimate",
-        "current": "180000",
-        "current_year": "2026",
-        "current_method": "model estimate",
-        "note": "The file forks pla_hj-10a's config: same mass, warhead and launch range"
-      },
-      "sources": [
-        {
-          "title": "Tracker catalog weaponcosts.ini [pla_hj-10a]",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini#L3764-L3769"
-        },
-        {
-          "title": "pla_hj-10a_air_z21 config and English name",
-          "url": "file:mods-source/3774746803/ammunition/pla_hj-10a_air_z21.ini"
-        }
-      ]
-    },
-    {
       "target": "plaaf_cj-20",
       "source": "plan_cj-20",
       "basis": "Same CJ-20 missile (identical 2500 kg mass and 1600 nm range to the PLAN Pack file); copies the author's plan_cj-20 values exactly, including its blank reference year"

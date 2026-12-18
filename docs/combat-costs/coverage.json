@@ -171,11 +171,6 @@
         "CurrentYearCost": "3050000",
         "Category": "Torpedo"
       },
-      "pla_hj-10a_air_z21": {
-        "WeaponCosts": "100000",
-        "CurrentYearCost": "180000",
-        "Category": "ATGM"
-      },
       "pla_type-3-250": {
         "WeaponCosts": "500",
         "CurrentYearCost": "4000",
@@ -1789,11 +1784,6 @@
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
-      "ins_stil-1": {
-        "WeaponCosts": "2500000",
-        "CurrentYearCost": "2500000",
-        "Category": "SAM"
-      },
       "ir_107mm_rocket": {
         "WeaponCosts": "5000",
         "CurrentYearCost": "5000",
@@ -2403,16 +2393,6 @@
         "WeaponCosts": "0",
         "CurrentYearCost": "0",
         "Category": "Ignore"
-      },
-      "pla_akd-10-z21": {
-        "WeaponCosts": "24000",
-        "CurrentYearCost": "56000",
-        "Category": "ATGM"
-      },
-      "pla_akk-90a-z21": {
-        "WeaponCosts": "295000",
-        "CurrentYearCost": "535000",
-        "Category": "AAM"
       },
       "pla_c-602": {
         "WeaponCosts": "1349641",
@@ -6486,16 +6466,6 @@
         "WeaponCosts": "2000000",
         "CurrentYearCost": "2000000",
         "Category": "ASM"
-      },
-      "z21_type-70_launcher": {
-        "WeaponCosts": "5000",
-        "CurrentYearCost": "5000",
-        "Category": "Pod"
-      },
-      "z21_type-70_rocket": {
-        "WeaponCosts": "3000",
-        "CurrentYearCost": "3000",
-        "Category": "Rocket"
       }
     },
     "vessel": {
@@ -7108,12 +7078,32 @@
         "CurrentYearCost": "2000000000",
         "Category": "DDG"
       },
+      "ins_ddg_kolkata": {
+        "VesselCosts": "2000000000",
+        "CurrentYearCost": "2000000000",
+        "Category": "DDG"
+      },
+      "ins_ddg_visakhapatnam": {
+        "VesselCosts": "2000000000",
+        "CurrentYearCost": "2000000000",
+        "Category": "DDG"
+      },
       "ins_f-33": {
         "VesselCosts": "700000000",
         "CurrentYearCost": "700000000",
         "Category": "FFG"
       },
       "ins_f-47": {
+        "VesselCosts": "700000000",
+        "CurrentYearCost": "700000000",
+        "Category": "FFG"
+      },
+      "ins_ffg_nilgiri": {
+        "VesselCosts": "700000000",
+        "CurrentYearCost": "700000000",
+        "Category": "FFG"
+      },
+      "ins_ffg_shivalik": {
         "VesselCosts": "700000000",
         "CurrentYearCost": "700000000",
         "Category": "FFG"
@@ -8165,6 +8155,22 @@
         "AircraftCosts": "2000000",
         "CurrentYearCost": "2000000"
       },
+      "ins_sea_king_mk42": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "ins_sea_king_mk42a": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "ins_sea_king_mk42b": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "ins_sea_king_mk42c": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
       "irh_bell-212": {
         "AircraftCosts": "1900000",
         "CurrentYearCost": "11200000"
@@ -8256,10 +8262,6 @@
       "pla_spy_balloon": {
         "AircraftCosts": "200000",
         "CurrentYearCost": "200000"
-      },
-      "pla_z21": {
-        "AircraftCosts": "30000000",
-        "CurrentYearCost": "30000000"
       },
       "plaaf_53536_cca": {
         "AircraftCosts": "75000000",
@@ -12262,6 +12264,170 @@
     },
     {
       "kind": "aircraft",
+      "target": "ins_sea_king_mk42",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "ins_sea_king_mk42a",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "ins_sea_king_mk42b",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "ins_sea_king_mk42c",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "irh_bell-212",
       "origin": "completion",
       "source": "mm_ab212",
@@ -13310,47 +13476,6 @@
         "confidence": "rough model",
         "current_low": "100000",
         "current_high": "400000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "aircraft",
-      "target": "pla_z21",
-      "origin": "completion",
-      "source": null,
-      "basis": "medium military helicopter fitted replacement proxy",
-      "fields": {
-        "AircraftCosts": "30000000",
-        "CurrentYearCost": "30000000"
-      },
-      "completion": {
-        "model": "helo",
-        "historical": "30000000",
-        "current": "30000000",
-        "category": "Aircraft",
-        "source": null,
-        "basis": "medium military helicopter fitted replacement proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "15000000",
-        "current_high": "60000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -43570,6 +43695,90 @@
     },
     {
       "kind": "vessel",
+      "target": "ins_ddg_kolkata",
+      "origin": "completion",
+      "source": null,
+      "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+      "fields": {
+        "VesselCosts": "2000000000",
+        "CurrentYearCost": "2000000000",
+        "Category": "DDG"
+      },
+      "completion": {
+        "model": "destroyer",
+        "historical": "2000000000",
+        "current": "2000000000",
+        "category": "DDG",
+        "source": null,
+        "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000000",
+        "current_high": "4000000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "ins_ddg_visakhapatnam",
+      "origin": "completion",
+      "source": null,
+      "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+      "fields": {
+        "VesselCosts": "2000000000",
+        "CurrentYearCost": "2000000000",
+        "Category": "DDG"
+      },
+      "completion": {
+        "model": "destroyer",
+        "historical": "2000000000",
+        "current": "2000000000",
+        "category": "DDG",
+        "source": null,
+        "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000000",
+        "current_high": "4000000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "ins_F-33",
       "origin": "completion",
       "source": null,
@@ -43613,6 +43822,90 @@
     {
       "kind": "vessel",
       "target": "ins_F-47",
+      "origin": "completion",
+      "source": null,
+      "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+      "fields": {
+        "VesselCosts": "700000000",
+        "CurrentYearCost": "700000000",
+        "Category": "FFG"
+      },
+      "completion": {
+        "model": "frigate",
+        "historical": "700000000",
+        "current": "700000000",
+        "category": "FFG",
+        "source": null,
+        "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "350000000",
+        "current_high": "1400000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "ins_ffg_nilgiri",
+      "origin": "completion",
+      "source": null,
+      "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+      "fields": {
+        "VesselCosts": "700000000",
+        "CurrentYearCost": "700000000",
+        "Category": "FFG"
+      },
+      "completion": {
+        "model": "frigate",
+        "historical": "700000000",
+        "current": "700000000",
+        "category": "FFG",
+        "source": null,
+        "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "350000000",
+        "current_high": "1400000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "ins_ffg_shivalik",
       "origin": "completion",
       "source": null,
       "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
@@ -59668,48 +59961,6 @@
     },
     {
       "kind": "weapon",
-      "target": "ins_stil-1",
-      "origin": "completion",
-      "source": null,
-      "basis": "surface-to-air missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "2500000",
-        "CurrentYearCost": "2500000",
-        "Category": "SAM"
-      },
-      "completion": {
-        "model": "sam",
-        "historical": "2500000",
-        "current": "2500000",
-        "category": "SAM",
-        "source": null,
-        "basis": "surface-to-air missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "1250000",
-        "current_high": "5000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "ir_107mm_rocket",
       "origin": "completion",
       "source": null,
@@ -64948,90 +65199,6 @@
     },
     {
       "kind": "weapon",
-      "target": "pla_akd-10-z21",
-      "origin": "completion",
-      "source": "uav_agm-114k",
-      "basis": "design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote",
-      "fields": {
-        "WeaponCosts": "24000",
-        "CurrentYearCost": "56000",
-        "Category": "ATGM"
-      },
-      "completion": {
-        "model": "atgm",
-        "historical": "24000",
-        "current": "56000",
-        "category": "ATGM",
-        "source": "uav_agm-114k",
-        "basis": "design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote",
-        "source_id": "tracker",
-        "historical_year": null,
-        "historical_basis": "donor reference year",
-        "confidence": "catalog comparator estimate",
-        "current_low": "28000",
-        "current_high": "112000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "catalog comparator estimate",
-        "current": "catalog comparator estimate"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
-          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "pla_akk-90a-z21",
-      "origin": "completion",
-      "source": "usn_aim-9x",
-      "basis": "design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote",
-      "fields": {
-        "WeaponCosts": "295000",
-        "CurrentYearCost": "535000",
-        "Category": "AAM"
-      },
-      "completion": {
-        "model": "ir_aam",
-        "historical": "295000",
-        "current": "535000",
-        "category": "AAM",
-        "source": "usn_aim-9x",
-        "basis": "design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote",
-        "source_id": "tracker",
-        "historical_year": null,
-        "historical_basis": "donor reference year",
-        "confidence": "catalog comparator estimate",
-        "current_low": "267500",
-        "current_high": "1070000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "catalog comparator estimate",
-        "current": "catalog comparator estimate"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
-          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "pla_c-602",
       "origin": "completion",
       "source": null,
@@ -65321,37 +65488,6 @@
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "pla_hj-10a_air_z21",
-      "source": null,
-      "origin": "estimate",
-      "basis": "Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price",
-      "fields": {
-        "WeaponCosts": "100000",
-        "CurrentYearCost": "180000",
-        "Category": "ATGM"
-      },
-      "estimate": {
-        "historical": "100000",
-        "historical_year": "2015",
-        "historical_method": "model estimate",
-        "current": "180000",
-        "current_year": "2026",
-        "current_method": "model estimate",
-        "note": "The file forks pla_hj-10a's config: same mass, warhead and launch range"
-      },
-      "sources": [
-        {
-          "title": "Tracker catalog weaponcosts.ini [pla_hj-10a]",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini#L3764-L3769"
-        },
-        {
-          "title": "pla_hj-10a_air_z21 config and English name",
-          "url": "file:mods-source/3774746803/ammunition/pla_hj-10a_air_z21.ini"
         }
       ]
     },
@@ -103130,115 +103266,31 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
-    },
-    {
-      "kind": "weapon",
-      "target": "z21_type-70_launcher",
-      "origin": "completion",
-      "source": null,
-      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
-      "fields": {
-        "WeaponCosts": "5000",
-        "CurrentYearCost": "5000",
-        "Category": "Pod"
-      },
-      "completion": {
-        "model": "rack",
-        "historical": "5000",
-        "current": "5000",
-        "category": "Pod",
-        "source": null,
-        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "2500",
-        "current_high": "10000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "z21_type-70_rocket",
-      "origin": "completion",
-      "source": null,
-      "basis": "unguided aircraft rocket complete-round proxy",
-      "fields": {
-        "WeaponCosts": "3000",
-        "CurrentYearCost": "3000",
-        "Category": "Rocket"
-      },
-      "completion": {
-        "model": "air_rocket",
-        "historical": "3000",
-        "current": "3000",
-        "category": "Rocket",
-        "source": null,
-        "basis": "unguided aircraft rocket complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "1500",
-        "current_high": "6000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
     }
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2372,
-      "historical_known": 2372,
-      "current_known": 2372,
+      "eligible": 2366,
+      "historical_known": 2366,
+      "current_known": 2366,
       "sest_eligible": 152,
       "sest_historical_known": 152,
       "sest_current_known": 152,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1042,
-      "historical_known": 1042,
-      "current_known": 1042,
-      "sest_eligible": 373,
-      "sest_historical_known": 373,
-      "sest_current_known": 373,
+      "eligible": 1046,
+      "historical_known": 1046,
+      "current_known": 1046,
+      "sest_eligible": 377,
+      "sest_historical_known": 377,
+      "sest_current_known": 377,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 810,
-      "historical_known": 810,
-      "current_known": 810,
+      "eligible": 813,
+      "historical_known": 813,
+      "current_known": 813,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -114683,44 +114735,6 @@
       },
       {
         "kind": "weapon",
-        "id": "ins_stil-1",
-        "owner": "3807164392",
-        "path": "mods-source/3807164392/ammunition/ins_stil-1.ini",
-        "category": "SAM",
-        "type": "Missile",
-        "historical": "2500000",
-        "current": "2500000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "surface-to-air missile complete-round proxy",
-          "current": "surface-to-air missile complete-round proxy"
-        },
-        "completion": {
-          "model": "sam",
-          "historical": "2500000",
-          "current": "2500000",
-          "category": "SAM",
-          "source": null,
-          "basis": "surface-to-air missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "1250000",
-          "current_high": "5000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "1250000",
-        "current_high": "5000000"
-      },
-      {
-        "kind": "weapon",
         "id": "ir_107mm_rocket",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/ir_107mm_rocket.ini",
@@ -121517,82 +121531,6 @@
       },
       {
         "kind": "weapon",
-        "id": "pla_akd-10-z21",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/ammunition/pla_akd-10-z21.ini",
-        "category": "ATGM",
-        "type": "Missile",
-        "historical": "24000",
-        "current": "56000",
-        "field_methods": {
-          "historical": "catalog comparator estimate",
-          "current": "catalog comparator estimate"
-        },
-        "field_sources": {
-          "historical": "design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote"
-        },
-        "completion": {
-          "model": "atgm",
-          "historical": "24000",
-          "current": "56000",
-          "category": "ATGM",
-          "source": "uav_agm-114k",
-          "basis": "design/family/role catalog comparator uav_agm-114k; donor reference-year series retained; not a class-specific quote",
-          "source_id": "tracker",
-          "historical_year": null,
-          "historical_basis": "donor reference year",
-          "confidence": "catalog comparator estimate",
-          "current_low": "28000",
-          "current_high": "112000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "donor reference year",
-        "historical_reference_year": null,
-        "current_low": "28000",
-        "current_high": "112000"
-      },
-      {
-        "kind": "weapon",
-        "id": "pla_akk-90a-z21",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/ammunition/pla_akk-90a-z21.ini",
-        "category": "AAM",
-        "type": "Missile",
-        "historical": "295000",
-        "current": "535000",
-        "field_methods": {
-          "historical": "catalog comparator estimate",
-          "current": "catalog comparator estimate"
-        },
-        "field_sources": {
-          "historical": "design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote"
-        },
-        "completion": {
-          "model": "ir_aam",
-          "historical": "295000",
-          "current": "535000",
-          "category": "AAM",
-          "source": "usn_aim-9x",
-          "basis": "design/family/role catalog comparator usn_aim-9x; donor reference-year series retained; not a class-specific quote",
-          "source_id": "tracker",
-          "historical_year": null,
-          "historical_basis": "donor reference year",
-          "confidence": "catalog comparator estimate",
-          "current_low": "267500",
-          "current_high": "1070000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "donor reference year",
-        "historical_reference_year": null,
-        "current_low": "267500",
-        "current_high": "1070000"
-      },
-      {
-        "kind": "weapon",
         "id": "pla_aps03",
         "owner": "3733719765",
         "path": "mods-source/3733719765/ammunition/pla_aps03.ini",
@@ -122502,30 +122440,6 @@
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
         "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "pla_hj-10a_air_z21",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/ammunition/pla_hj-10a_air_z21.ini",
-        "category": "ATGM",
-        "type": "Missile",
-        "historical": "100000",
-        "current": "180000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "SEST checked research: Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price",
-          "current": "SEST checked research: Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "SEST checked research: Concept 'AKD-XX' that forks the HJ-10A config: model estimate using the HJ-10A catalog pair (pla_hj-10a, author 'Modern antitank missile' model, reference 2015) as a comparison, not a published price; original reference-year basis retained",
-        "historical_reference_year": "2015",
         "current_low": null,
         "current_high": null
       },
@@ -175932,82 +175846,6 @@
         "current_high": "4000000"
       },
       {
-        "kind": "weapon",
-        "id": "z21_type-70_launcher",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/ammunition/z21_type-70_launcher.ini",
-        "category": "Pod",
-        "type": "Container",
-        "historical": "5000",
-        "current": "5000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
-          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
-        },
-        "completion": {
-          "model": "rack",
-          "historical": "5000",
-          "current": "5000",
-          "category": "Pod",
-          "source": null,
-          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "2500",
-          "current_high": "10000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "2500",
-        "current_high": "10000"
-      },
-      {
-        "kind": "weapon",
-        "id": "z21_type-70_rocket",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/ammunition/z21_type-70_rocket.ini",
-        "category": "Rocket",
-        "type": "AerialRocket",
-        "historical": "3000",
-        "current": "3000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "unguided aircraft rocket complete-round proxy",
-          "current": "unguided aircraft rocket complete-round proxy"
-        },
-        "completion": {
-          "model": "air_rocket",
-          "historical": "3000",
-          "current": "3000",
-          "category": "Rocket",
-          "source": null,
-          "basis": "unguided aircraft rocket complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "1500",
-          "current_high": "6000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "1500",
-        "current_high": "6000"
-      },
-      {
         "kind": "vessel",
         "id": "_narco_narcosub_adv",
         "owner": "3413868677",
@@ -181332,8 +181170,8 @@
       {
         "kind": "vessel",
         "id": "ins_d-63",
-        "owner": "3807164392",
-        "path": "mods-source/3807164392/vessels/ins_d-63.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/ins_d-63.ini",
         "category": "DDG",
         "type": "Vessel",
         "historical": "2000000000",
@@ -181370,8 +181208,84 @@
       {
         "kind": "vessel",
         "id": "ins_d-66",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/ins_d-66.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "2000000000",
+        "current": "2000000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+          "current": "fitted destroyer replacement proxy, excluding ammunition and aircraft"
+        },
+        "completion": {
+          "model": "destroyer",
+          "historical": "2000000000",
+          "current": "2000000000",
+          "category": "DDG",
+          "source": null,
+          "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000000",
+          "current_high": "4000000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000000",
+        "current_high": "4000000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "ins_ddg_kolkata",
         "owner": "3807164392",
-        "path": "mods-source/3807164392/vessels/ins_d-66.ini",
+        "path": "mods-source/3807164392/vessels/ins_ddg_kolkata.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "2000000000",
+        "current": "2000000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+          "current": "fitted destroyer replacement proxy, excluding ammunition and aircraft"
+        },
+        "completion": {
+          "model": "destroyer",
+          "historical": "2000000000",
+          "current": "2000000000",
+          "category": "DDG",
+          "source": null,
+          "basis": "fitted destroyer replacement proxy, excluding ammunition and aircraft",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000000",
+          "current_high": "4000000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000000",
+        "current_high": "4000000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "ins_ddg_visakhapatnam",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/vessels/ins_ddg_visakhapatnam.ini",
         "category": "DDG",
         "type": "Vessel",
         "historical": "2000000000",
@@ -181408,8 +181322,8 @@
       {
         "kind": "vessel",
         "id": "ins_F-33",
-        "owner": "3807164392",
-        "path": "mods-source/3807164392/vessels/ins_F-33.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/ins_F-33.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "700000000",
@@ -181446,8 +181360,8 @@
       {
         "kind": "vessel",
         "id": "ins_F-47",
-        "owner": "3807164392",
-        "path": "mods-source/3807164392/vessels/ins_F-47.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/ins_F-47.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "700000000",
@@ -181504,6 +181418,82 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "ins_ffg_nilgiri",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/vessels/ins_ffg_nilgiri.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "700000000",
+        "current": "700000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+          "current": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft"
+        },
+        "completion": {
+          "model": "frigate",
+          "historical": "700000000",
+          "current": "700000000",
+          "category": "FFG",
+          "source": null,
+          "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "350000000",
+          "current_high": "1400000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "350000000",
+        "current_high": "1400000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "ins_ffg_shivalik",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/vessels/ins_ffg_shivalik.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "700000000",
+        "current": "700000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+          "current": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft"
+        },
+        "completion": {
+          "model": "frigate",
+          "historical": "700000000",
+          "current": "700000000",
+          "category": "FFG",
+          "source": null,
+          "basis": "fitted frigate replacement proxy, excluding ammunition and embarked aircraft",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "350000000",
+          "current_high": "1400000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "350000000",
+        "current_high": "1400000000"
       },
       {
         "kind": "vessel",
@@ -207957,6 +207947,158 @@
       },
       {
         "kind": "aircraft",
+        "id": "ins_sea_king_mk42",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/aircraft/ins_sea_king_mk42.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "ins_sea_king_mk42a",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/aircraft/ins_sea_king_mk42a.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "ins_sea_king_mk42b",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/aircraft/ins_sea_king_mk42b.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "ins_sea_king_mk42c",
+        "owner": "3807164392",
+        "path": "mods-source/3807164392/aircraft/ins_sea_king_mk42c.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "iqaf_md500",
         "owner": "3373960386",
         "path": "mods-source/3373960386/aircraft/iqaf_md500.ini",
@@ -210124,44 +210266,6 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
-      },
-      {
-        "kind": "aircraft",
-        "id": "pla_z21",
-        "owner": "3774746803",
-        "path": "mods-source/3774746803/aircraft/pla_z21.ini",
-        "category": "Aircraft",
-        "type": "Helicopter",
-        "historical": "30000000",
-        "current": "30000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "medium military helicopter fitted replacement proxy",
-          "current": "medium military helicopter fitted replacement proxy"
-        },
-        "completion": {
-          "model": "helo",
-          "historical": "30000000",
-          "current": "30000000",
-          "category": "Aircraft",
-          "source": null,
-          "basis": "medium military helicopter fitted replacement proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "15000000",
-          "current_high": "60000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "15000000",
-        "current_high": "60000000"
       },
       {
         "kind": "aircraft",
@@ -245817,21 +245921,21 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2246,
-      "vessel": 360,
-      "aircraft": 386,
+      "weapon": 2236,
+      "vessel": 368,
+      "aircraft": 392,
       "land": 1041
     },
-    "known_fields_preserved": 5483,
+    "known_fields_preserved": 5481,
     "category_counts": {
       "Ballistic": 27,
       "Decoy": 66,
       "Gun": 229,
       "ASM": 414,
-      "AAM": 269,
-      "Rocket": 32,
-      "Pod": 230,
-      "ATGM": 41,
+      "AAM": 268,
+      "Rocket": 31,
+      "Pod": 229,
+      "ATGM": 39,
       "Ignore": 35,
       "Torpedo": 232,
       "Land Attack": 81,
@@ -245839,7 +245943,7 @@
       "Bomb": 122,
       "ARM": 42,
       "ASW": 65,
-      "SAM": 310,
+      "SAM": 309,
       "Sonobuoy": 76,
       "ICBM": 5,
       "SS": 55,
@@ -245849,7 +245953,7 @@
       "DD": 26,
       "Merchant": 70,
       "PTG": 21,
-      "FFG": 119,
+      "FFG": 121,
       "FS": 17,
       "LHD": 7,
       "LPA": 1,
@@ -245865,7 +245969,7 @@
       "RAFT": 8,
       "AGI": 6,
       "CL": 3,
-      "DDG": 206,
+      "DDG": 208,
       "CV": 27,
       "FF": 45,
       "LPH": 7,
@@ -245912,7 +246016,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 808,
+      "Aircraft": 811,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

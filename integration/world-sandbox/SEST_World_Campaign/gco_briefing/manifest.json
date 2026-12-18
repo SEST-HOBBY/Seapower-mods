@@ -3881,8 +3881,8 @@
   "in_br1050": "alize",
   "ind_a400m_airdroop-para": "a400m",
   "ind_a400m_tankers": "a400m",
-  "ins_d-63": "kolkata",
-  "ins_d-66": "g24_ships_ins_visakhapatnam_d66",
+  "ins_ddg_kolkata": "kolkata",
+  "ins_ddg_visakhapatnam": "g24_ships_ins_visakhapatnam_d66",
   "ir_ffg_alvand_95": "alvand",
   "ir_il-76md": "il76",
   "ir_ptg_peykaap_3": "peykaap3",
@@ -4588,7 +4588,8 @@
    "g24_subs_air_rubis_class_meraude_s604_triomphant_clas"
   ],
   "India": [
-   "g24_ships_ins_visakhapatnam_d66"
+   "g24_ships_ins_visakhapatnam_d66",
+   "kolkata"
   ],
   "Iran": [
    "peykaap3"

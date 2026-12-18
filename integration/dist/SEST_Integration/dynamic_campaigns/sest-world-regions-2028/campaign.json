@@ -4763,9 +4763,9 @@
       "base": "home_ind_mumbai",
       "type": "Surface",
       "units": [
-        "ins_d-66 x2",
-        "ins_d-63 x2",
-        "ins_F-33 x2 named INS Nilgiri; INS Udaygiri"
+        "ins_ddg_visakhapatnam x2",
+        "ins_ddg_kolkata x2",
+        "ins_ffg_nilgiri x2 named INS Nilgiri; INS Udaygiri"
       ]
     },
     {
@@ -8951,8 +8951,8 @@
     "hdms_iver_huitfeldt": 189,
     "iaf_f-16c-barakII": 46,
     "idn_ff_vanspeijk": 107,
-    "ins_d-63": 204,
-    "ins_d-66": 204,
+    "ins_ddg_kolkata": 204,
+    "ins_ddg_visakhapatnam": 204,
     "ins_ptg_hetz": 33,
     "ir_ffg_alvand": 70,
     "ir_ffg_alvand_95": 70,
@@ -9270,6 +9270,10 @@
     "in_br1050": 89,
     "ind_a400m_airdroop-para": 242,
     "ind_a400m_tankers": 242,
+    "ins_sea_king_mk42": 39,
+    "ins_sea_king_mk42a": 39,
+    "ins_sea_king_mk42b": 39,
+    "ins_sea_king_mk42c": 23,
     "iqaf_md500": 25,
     "ir_il-76md": 2,
     "irh_bell-212": 39,
@@ -9336,7 +9340,6 @@
     "pla_q-5": 28,
     "pla_q-5a": 28,
     "pla_z-8": 39,
-    "pla_z21": 25,
     "plaaf_53536_cca": 46,
     "plaaf_h-6j": 172,
     "plaaf_h-6k_early": 172,
@@ -9932,9 +9935,9 @@
     "idn_kr_sverdlov": 353,
     "idn_ss_tjakra_71": 64,
     "idn_vt_uda": 347,
-    "ins_F-33": 190,
-    "ins_F-47": 181,
     "ins_ff_blackwood": 68,
+    "ins_ffg_nilgiri": 190,
+    "ins_ffg_shivalik": 181,
     "ins_pt_saar": 18,
     "ins_ptg_aliya": 33,
     "ins_ptg_saar_2": 21,
@@ -18005,28 +18008,28 @@
       "tier": 1
     },
     {
-      "unit": "ins_F-33",
-      "side": "blue",
-      "nation": "India",
-      "tier": 2
-    },
-    {
-      "unit": "ins_F-47",
-      "side": "blue",
-      "nation": "India",
-      "tier": 2
-    },
-    {
-      "unit": "ins_d-63",
+      "unit": "ins_ddg_kolkata",
       "side": "blue",
       "nation": "India",
       "tier": 3
     },
     {
-      "unit": "ins_d-66",
+      "unit": "ins_ddg_visakhapatnam",
       "side": "blue",
       "nation": "India",
       "tier": 3
+    },
+    {
+      "unit": "ins_ffg_nilgiri",
+      "side": "blue",
+      "nation": "India",
+      "tier": 2
+    },
+    {
+      "unit": "ins_ffg_shivalik",
+      "side": "blue",
+      "nation": "India",
+      "tier": 2
     },
     {
       "unit": "exp_rafale_b",
@@ -18103,6 +18106,34 @@
       "side": "blue",
       "nation": "India",
       "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42a",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42b",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42c",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
       "aircraft": true
     },
     {
@@ -18871,13 +18902,6 @@
     },
     {
       "unit": "pla_z-8",
-      "side": "red",
-      "nation": "China",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "pla_z21",
       "side": "red",
       "nation": "China",
       "tier": 0,

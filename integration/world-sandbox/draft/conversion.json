@@ -8439,7 +8439,7 @@
    },
    "blue India": {
     "ships": 6,
-    "aircraft": 11
+    "aircraft": 15
    },
    "blue Egypt": {
     "ships": 2,
@@ -8451,7 +8451,7 @@
    },
    "red China": {
     "ships": 100,
-    "aircraft": 113
+    "aircraft": 112
    },
    "red Russia": {
     "ships": 124,
@@ -8542,8 +8542,8 @@
   "hdms_iver_huitfeldt": "Displacement 6645 t",
   "iaf_f-16c-barakII": "Role Fighter",
   "idn_ff_vanspeijk": "Displacement 2850 t",
-  "ins_d-63": "Displacement 7400 t",
-  "ins_d-66": "Displacement 7400 t",
+  "ins_ddg_kolkata": "Displacement 7400 t",
+  "ins_ddg_visakhapatnam": "Displacement 7400 t",
   "ins_ptg_hetz": "Displacement 498 t",
   "ir_ffg_alvand": "Displacement 1540 t",
   "ir_ffg_alvand_95": "Displacement 1540 t",
@@ -8861,6 +8861,10 @@
   "in_br1050": "Role MPA",
   "ind_a400m_airdroop-para": "Role AEW",
   "ind_a400m_tankers": "Role AEW",
+  "ins_sea_king_mk42": "Role ASW",
+  "ins_sea_king_mk42a": "Role ASW",
+  "ins_sea_king_mk42b": "Role ASW",
+  "ins_sea_king_mk42c": "Role Transport",
   "iqaf_md500": "Role Attack",
   "ir_il-76md": "Role Airliner",
   "irh_bell-212": "Role ASuW",
@@ -8927,7 +8931,6 @@
   "pla_q-5": "Role Recon",
   "pla_q-5a": "Role Recon",
   "pla_z-8": "Role ASW",
-  "pla_z21": "Role Attack",
   "plaaf_53536_cca": "Role Fighter",
   "plaaf_h-6j": "Role HeavyBomber",
   "plaaf_h-6k_early": "Role HeavyBomber",
@@ -9523,9 +9526,9 @@
   "idn_kr_sverdlov": "Displacement 16640 t",
   "idn_ss_tjakra_71": "Displacement 1342 t",
   "idn_vt_uda": "Displacement 16250 t",
-  "ins_F-33": "Displacement 6670 t",
-  "ins_F-47": "Displacement 6200 t",
   "ins_ff_blackwood": "Displacement 1456 t",
+  "ins_ffg_nilgiri": "Displacement 6670 t",
+  "ins_ffg_shivalik": "Displacement 6200 t",
   "ins_pt_saar": "Displacement 206 t",
   "ins_ptg_aliya": "Displacement 498 t",
   "ins_ptg_saar_2": "Displacement 250 t",
@@ -10188,8 +10191,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1679,
-  "values": 1679,
+  "catalogue": 1682,
+  "values": 1682,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

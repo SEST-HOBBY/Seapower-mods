@@ -912,7 +912,7 @@ As of 4 Oct 2026 the table below omits seven enabled mods (Anduril FQ-44 Fury, R
 | 101 | `3810611344` | MV-75 Cheyenne II — active | Allied Dispatch: US Army tiltrotor lift beside the Marine Ospreys in The Long Perimeter. |
 | 102 | `3587091564` | 3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala) — active | Cold Sea / Future Front: experimental weapon; not a documented modern operational baseline. |
 | 103 | `3681873198` | Pickup truck extension — active | World / local crisis: separate civilians, medical vehicles and identified armed technicals. |
-| 104 | `3774746803` | AVIC HARBIN Z-21 — active | Future Front / exercise: advanced helicopter representation with declared assumptions. |
+| 104 | `3774746803` | AVIC HARBIN Z-21 — retired 17 Dec 2026 (removed from the Workshop; D8 no longer fields it) | Future Front / exercise: advanced helicopter representation with declared assumptions. |
 | 105 | `3729578404` | PLA Shenyang J-11BS — active | Opposition: distinct Flanker variants; avoid flooding the map with every subtype. |
 | 106 | `3433577445` | Shenyang J-8 — retired 12 Nov 2026 (removed from the Workshop; the PLAAF Aircraft Pack carries the J-8) | Cold Sea / exercise: older interceptor; core uses newer threats. |
 | 107 | `3729579342` | PLA Sukhoi Su-27UBK — active | Opposition / exercise: second-line aircraft and training detachment. |

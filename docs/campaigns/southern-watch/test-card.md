@@ -298,7 +298,7 @@ SW09 and SW12.
 | 6C.11 | D1 Western Passage, T+0 | The MiG-35 pair and the Su-24MP are on the plot from the first second (the brief says ARGUS 70 holds them), about 111 NM north of the escort flights; no air-to-air missile at a helicopter before you have had time to cue the Typhoons |
 | 6C.12 | D4 Return Passage | No P-8 or F-35A for the first 10 minutes; both appear at 10:00 about 123-126 NM from the auxiliary, as the brief says. HMAS Hobart is weapons Tight - self-defence only - so no SAM at the J-16D unprovoked; Perth is free and may fire once the P-8 gives her a track. A Hobart launch at an aircraft that has not fired = note the state of H.3's "Ships on Weapons Tight engage hostile aircraft" |
 | 6C.13 | D6 Long Reach | Nothing Chinese flies for the first 5 minutes; the J-36 and J-50 appear at 5:00 and run the stream's line, the Tu-95MA at 10:00, 242 NM from Enterprise. The picket, the launcher and the radar are there from the start |
-| 6C.14 | D8 The Long Perimeter | No J-16 for the first 10 minutes; it appears at 10:00 about 54-59 NM from the column and the ridge, as the brief's "within about ten minutes" says - pull the gunship when its radar comes up. The ridge SAM, the road detachment and the Z-21 are there from the start |
+| 6C.14 | D8 The Long Perimeter | No J-16 for the first 10 minutes; it appears at 10:00 about 54-59 NM from the column and the ridge, as the brief's "within about ten minutes" says - pull the gunship when its radar comes up. The ridge SAM and the road detachment are there from the start (the Z-21 left with its mod on 17 Dec 2026) |
 
 ## 6D — the A-10C+ (new)
 

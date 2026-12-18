@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-174 mods. Each supplies a file a mission names directly - by
+173 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -40,7 +40,6 @@ Workshop id   supplies                         mod
 3403993583    a unit a mission places          Armed Oil Rig with Helo MOD
 3502273861    a unit a mission places          ARRW (AGM-183)
 3432668460    a unit a mission places          Auxilliary Merchant Pack
-3774746803    a unit a mission places          AVIC HARBIN Z-21
 3652097318    a squadron a flight comes from   B-1B Lancer
 3480965706    a unit a mission places          B-2 Spirit
 3821992229    a unit a mission places          B-21 Raider
@@ -68,13 +67,13 @@ Workshop id   supplies                         mod
 3599752717    a unit a mission places          Euromod - Modern British Navy
 3444379330    a hull variant in use            Euromod - Modern Dutch navy
 3575847216    a unit a mission places          Euromod - Modern German Navy
+3807164392    a unit a mission places          Euromod - Modern Indian Navy
 3488139470    a unit a mission places          Euromod - Modern Italian Navy
 3695809489    a unit a mission places          Euromod - Modern Japanese Maritime Self Defence Force
 3642656500    a unit a mission places          Euromod - Modern Nordic Navy
 3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
 3731208477    a unit a mission places          Euromod - Modern Spanish Navy
 3812454152    a hull variant in use            Euromod-HD Hyundai Export Ships Mod
-3807164392    a unit a mission places          Euromod-India-Navy
 3789208859    a unit a mission places          Euromod-South Korea Navy
 3448845252    a unit a mission places          F-117 Nighthawk
 3636386513    a weapon a loadout hangs         F-15 EX Eagle II

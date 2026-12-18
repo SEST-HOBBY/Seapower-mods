@@ -68,6 +68,16 @@ CAMPAIGN_ID = "sest.world_sandbox_2028"
 # Dynamic Campaign Mod saves can still refer to its earlier unit id.
 # Keep the legacy definition loadable, but never sell both ids as two ships.
 LEGACY_HULL_ALIASES = {"ch_ffg_jvh": "ch_ffg_jacob_van_heemskerck"}
+# Euromod - Modern Indian Navy (3807164392) renamed all four of its hulls on
+# 17 Dec 2026 "to abide by base-game standards". Same ships, same variant
+# numbers (Variant1 is the lead ship in both), so GCO careers saved before the
+# rename keep their Indian destroyers and frigates through an alias.
+LEGACY_HULL_ALIASES |= {
+    "ins_d-63": "ins_ddg_kolkata",
+    "ins_d-66": "ins_ddg_visakhapatnam",
+    "ins_F-33": "ins_ffg_nilgiri",
+    "ins_F-47": "ins_ffg_shivalik",
+}
 # US Naval Aviation renamed its HH-60H on 25 October 2026. The same
 # treatment: new campaigns name the current id (RETARGET), and saves made
 # before the rename keep their helicopters through an alias.
@@ -76,14 +86,15 @@ LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h"}
 
 def write_legacy_hull_compatibility():
     """Restore pre-rename save ids from current Workshop assets, without a fork."""
+    names_out = PACK / "language_en" / "vessel_names.ini"
+    sections = []
     for legacy, current in LEGACY_HULL_ALIASES.items():
         hull_out = PACK / "vessels" / f"{legacy}.ini"
         variants_out = PACK / "vessels" / f"{legacy}_variants.ini"
-        names_out = PACK / "language_en" / "vessel_names.ini"
         kind, source = bp.unit_file(current)
         if kind != "vessels" or source is None:
             # Old captures still provide the original definition themselves.
-            for old in (hull_out, variants_out, names_out):
+            for old in (hull_out, variants_out):
                 old.unlink(missing_ok=True)
             continue
 
@@ -116,7 +127,14 @@ def write_legacy_hull_compatibility():
         # follow #!alias in every engine path, unlike vessel definitions.
         variants_out.write_text(bp.read(variant_source).replace("\r\n", "\n").rstrip() + "\n",
                                 encoding="utf-8")
-        names_out.write_text(f"[{legacy}]\n{name_section.rstrip()}\n", encoding="utf-8")
+        sections.append(f"[{legacy}]\n{name_section.rstrip()}\n")
+    # One file for every alias: written per alias, the last one won and the
+    # others' hulls lost their names.
+    if sections:
+        names_out.parent.mkdir(parents=True, exist_ok=True)
+        names_out.write_text("\n".join(sections), encoding="utf-8")
+    else:
+        names_out.unlink(missing_ok=True)
 
 
 def write_legacy_aircraft_compatibility():

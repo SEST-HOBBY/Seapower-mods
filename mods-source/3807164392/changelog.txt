@@ -1,0 +1,59 @@
+### Additions ###
+
+- Added Sea King Mk. 42, Mk. 42A, Mk, 42B and Mk. 42C
+
+### Minor additions ###
+
+- Added helicopters to all ships
+- Added optical view modes to all ships
+
+### Fixes ###
+
+- Fixed all ships beside the lead units missing their name entries in vessel_names.ini
+- Corrected service date entries of all Kolkata units from launch dates to acutal commissioning Dates
+- Added MachineryRaftingGeneration and PropellerType definitions to all ships
+- Corrected BladesCount definition on Shivalik, Nilgiri, Kolkata and Visakhapatnam from 4 to 5
+- Removed duplicated AI role definitions from the very top of vessel files of Shivalik, Nilgiri, Kolkata and Visakhapatnam
+- Added "AAW" to AI roles of Shivalik, Nilgiri, Kolkata and Visakhapatnam
+- Reduced base noise of Shivalik, Kolkata and Visakhapatnam from 150 to 138 dB
+- Added torpedo launchers to Shivalik, Nilgiri, Kolkata and Visakhapatnam
+- Fixed firing arcs of AK-630 CIWS on Shivalik, Nilgiri, Kolkata and Visakhapatnam
+- Increased amount of 76.2mm ammo on Shivalik, Nilgiri, Kolkata from 600 to 1,200 rounds
+- Fixed sensor associations of all weapon systems on Shivalik, Nilgiri, Kolkata and Visakhapatnam
+- Removed additional chaff launchers with non-existent ammunition from Shivalik, Nilgiri, Kolkata
+- Corrected Mirador being defined as "radar" instead of "visual" sensor on all ships
+- Corrected rotation direction of propellers on Shivalik, Nilgiri, Kolkata
+- Fixed MountPosition of all sensors on all ships to actually be where the sensors are in physical space
+- Fixed water effects on all ships
+- Removed mod-native "Shtil-1" Missile
+- Changed file names of all vessels to abide by base-game standards
+
+- Replaced placeholder AN/SPG-62 on Shivalik with Euromod EL/M-2221
+- Replaced placeholder SMART-S on Shivalik with Euromod EL/M-2238
+- Replaced placeholder SMART-L on Shivalik with Euromod Fregat M2EM
+- Replaced placeholder TRS-3D on Shivalik with Euromod 3TS-25E
+- Replaced placeholder AN/SPS-67(V)3 on Shivalik with generic Nav Radar
+- Replaced placeholder DSQS-24C on Shivalik with Euromod HUMSA-NG
+- Replaced placeholder AN/SLQ-32A on Shivalik with Euromod Ellora ESM
+- Added missing Bass Tilt FCRs for AK-630s to Shivalik
+- Added Ellora ECM to Shivalik
+- Replaced mod-native "Shtil-1" missile with Euromod 9M317M on Shivalik
+- Fixed rest angles of aft EL/M-2221 radar on Shivalik
+
+- Reduced base noise of Nilgiri from 150 to 135 dB
+- Replaced placeholder SMART-S on Nilgiri with Euromod LANZA-N
+- Replaced placeholder APAR Block 2 on Nilgiri with Euromod EL/M-2248
+- Replaced all AN/SPS-67(V)3 on Nilgiri with generic Nav Radar
+- Replaced placeholder TRS-3D on Nilgiri with Kelvin Hughes SharpEye (S-Band)
+- Replaced placeholder DSQS-24C on Nilgiri with Euromod HUMSA-NG
+- Replaced placeholder AN/SLQ-32A on Nilgiri with Euromod Ellora ESM
+- Added Nagin towed sonar array to Nilgiri
+- Added Ellora ECM to Nilgiri
+
+- Replaced placeholder APAR Block 2 on Kolkata and Visakhapatnam with Euromod EL/M-2248
+- Replaced all AN/SPS-67(V)3 on Kolkata and Visakhapatnam with generic Nav Radar
+- Replaced placeholder TRS-3D on Kolkata with Euromod 3TS-25E
+- Replaced placeholder TRS-3D on Visakhapatnam with SCANTER 6000
+- Replaced placeholder DSQS-24C on Kolkata and Visakhapatnam with Euromod HUMSA-NG
+- Replaced placeholder AN/SLQ-32A on Kolkata and Visakhapatnam with Euromod Ellora ESM
+- Added Ellora ECM to Kolkata and Visakhapatnam 
