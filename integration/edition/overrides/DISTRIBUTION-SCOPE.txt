@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.1 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.1.1 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 five Task Force campaigns, their missions, briefings and service records,
@@ -25,6 +25,10 @@ or round, names its source, and copies no author file.
 
 Code that adapts author mods to the game build is in the separate MNO
 Loader item, which Keel runs only after you choose Trust.
+
+Game versions: 1.1.1 runs on Sea Power's Default Public Version
+(0.9.3-261116) and on the stable Public Beta (0.9.3-261216). On the
+default version the SEST UI Follow-up features stay off.
 
 Changes from earlier MNO releases that remove author content:
 - The RAAF F-35A is the Modern RAN RAAF F-35A item's own aircraft, model,
