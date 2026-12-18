@@ -17808,6 +17808,16 @@
     "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini"
    ]
   },
+  "aircraft/wp_ka-31": {
+   "unit": "wp_ka-31",
+   "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/wp_ka_25e": {
    "unit": "wp_ka_25e",
    "supplier": "3413868677",
@@ -18768,8 +18778,8 @@
  },
  "stats": {
   "required_items": 215,
-  "units_named": 2791,
-  "units_from_required_items": 1809,
+  "units_named": 2792,
+  "units_from_required_items": 1810,
   "names_that_are_not_units": 195,
   "suppliers": 182
  },

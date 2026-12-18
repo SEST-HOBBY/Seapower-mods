@@ -8835,6 +8835,10 @@
         "AircraftCosts": "75000000",
         "CurrentYearCost": "75000000"
       },
+      "wp_ka-31": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
       "wp_mig-23p": {
         "AircraftCosts": "75000000",
         "CurrentYearCost": "75000000"
@@ -19811,6 +19815,47 @@
         "AircraftCosts": "12800000",
         "CurrentYearCost": "28100000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "wp_ka-31",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -103288,9 +103333,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 813,
-      "historical_known": 813,
-      "current_known": 813,
+      "eligible": 814,
+      "historical_known": 814,
+      "current_known": 814,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -223541,6 +223586,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "wp_ka-31",
+        "owner": "3438479626",
+        "path": "mods-source/3438479626/aircraft/wp_ka-31.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "wp_ka_25e",
         "owner": "3413868677",
         "path": "mods-source/3413868677/aircraft/wp_ka_25e.ini",
@@ -245923,7 +246006,7 @@
     "filled_fields": {
       "weapon": 2236,
       "vessel": 368,
-      "aircraft": 392,
+      "aircraft": 394,
       "land": 1041
     },
     "known_fields_preserved": 5481,
@@ -246016,7 +246099,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 811,
+      "Aircraft": 812,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

@@ -7762,6 +7762,7 @@
     "wp_ka-27": 39,
     "wp_ka-27rdl": 242,
     "wp_ka-29": 25,
+    "wp_ka-31": 242,
     "wp_ka_25e": 118,
     "wp_ka_27PL": 39,
     "wp_lim-6": 46,
@@ -19067,6 +19068,13 @@
     },
     {
       "unit": "wp_ka-27rdl",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_ka-31",
       "side": "red",
       "nation": "Russia",
       "tier": 1,

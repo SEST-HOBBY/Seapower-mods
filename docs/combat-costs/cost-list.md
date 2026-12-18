@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2366 | 2366 | 2366 |
 | vessel | 1046 | 1046 | 1046 |
-| aircraft | 813 | 813 | 813 |
+| aircraft | 814 | 814 | 814 |
 | land | 534 | 534 | 534 |
 
-Preserved 5481 pre-existing usable price fields. Filled 4037 missing fields. No acquisition-point field was used as USD.
+Preserved 5481 pre-existing usable price fields. Filled 4039 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4167,6 +4167,7 @@ Preserved 5481 pre-existing usable price fields. Filled 4037 missing fields. No 
 | `wp_ka-27` | Aircraft | 4600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ka-27rdl` | Aircraft | 12800000 | 28100000 | historical: existing usable value preserved (reviewed catalog mapping: plan_ka-31); current: existing usable value preserved (reviewed catalog mapping: plan_ka-31) | counted |
 | `wp_ka-29` | Aircraft | 4600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_ka-31` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
 | `wp_ka_25e` | Aircraft | 790000 | 8400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ka_27PL` | Aircraft | 4600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_lim-6` | Aircraft | 400000 | 8000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
