@@ -1646,8 +1646,8 @@
       "author": "Meltemi",
       "faction": "china",
       "type": "rotary",
-      "status": "active",
-      "notes": "Speculative Chinese heavy attack helicopter based on the Z-20 platform."
+      "status": "unsubscribed",
+      "notes": "REMOVED FROM THE WORKSHOP (found 17 Dec 2026: a player reported it in MNO's Bug reports topic; its item page answers HTTP 500 signed out and the MNO collection dropped to 217 items). Subscribe to all can no longer deliver it, and the Dynamic Campaign Mod rejects a campaign that names a unit nothing defines, so GCO, Northern Flank and Northern Sea Route would not start for a new player. Retired from SEST for MNO 1.1: out of data/load-order.tokens.txt, so out of LOAD-ORDER.txt, every REQUIRED-MODS.txt and the GCO catalogues; Southern Watch D8's Ridge flight (its only placed unit) is gone. No other mod ships pla_z21 or its rounds, and nothing else mounts its systems ([Z21_*]); the PLA airbase file still names it in its air group, as it names other aircraft the collection lacks, which the game skips. mods-source/3774746803 keeps the last export until a capture removes it. Previously: speculative Chinese heavy attack helicopter based on the Z-20 platform."
     },
     {
       "id": "f-16c-modern",
@@ -2602,7 +2602,7 @@
     {
       "id": "euromod-india",
       "workshop_id": "3807164392",
-      "title": "Euromod-India-Navy",
+      "title": "Euromod - Modern Indian Navy",
       "author": "unknown",
       "faction": "india",
       "type": "ship",
@@ -2612,7 +2612,7 @@
         "3789208859"
       ],
       "load_order": "Directly below Euromod-Brazilian Armed Forces(2000), above Euromod-Philippine-Navy; it collides with nothing that changes hands, so the slot is a grouping choice.",
-      "notes": "Indian Navy addon to Euromod: Kolkata (ins_d-63) and Visakhapatnam (ins_d-66) destroyers with Barak-8 (its own ins_barak_8, AmmoPoints 650) in four Mk41 cells, BrahMos-ER (Euromod's ins_brahmos-er) in two K-VLS cells, 76 mm, AK-630 and RBU-6000. It needs Euromod Main and Euromod-South Korea Navy (3789208859), whose [ko_kvls] is the only definition of the launcher that holds the BrahMos. It ships five unit and ammunition files that nothing else ships, and no systems file. On both hulls the four AK-630 mounts associate SensorSystem10/11, which neither file defines (NumberOfSensorSystems=9). Verified 4 Oct 2026 from the export; not yet seen in the game. 20 Oct 2026 (afternoon): the F-33 and F-47 hulls' mount positions moved; no SEST mission places them. 20 Oct 2026 (late): the Shtil-1 round and the F-47 hull edited again; no SEST mission places them. 3 Nov 2026: cosmetic only: animated flags, propeller and rudder meshes and flag textures on four hulls."
+      "notes": "Indian Navy addon to Euromod: Kolkata (ins_d-63) and Visakhapatnam (ins_d-66) destroyers with Barak-8 (its own ins_barak_8, AmmoPoints 650) in four Mk41 cells, BrahMos-ER (Euromod's ins_brahmos-er) in two K-VLS cells, 76 mm, AK-630 and RBU-6000. It needs Euromod Main and Euromod-South Korea Navy (3789208859), whose [ko_kvls] is the only definition of the launcher that holds the BrahMos. It ships five unit and ammunition files that nothing else ships, and no systems file. On both hulls the four AK-630 mounts associate SensorSystem10/11, which neither file defines (NumberOfSensorSystems=9). Verified 4 Oct 2026 from the export; not yet seen in the game. 20 Oct 2026 (afternoon): the F-33 and F-47 hulls' mount positions moved; no SEST mission places them. 20 Oct 2026 (late): the Shtil-1 round and the F-47 hull edited again; no SEST mission places them. 3 Nov 2026: cosmetic only: animated flags, propeller and rudder meshes and flag textures on four hulls. 17 Dec 2026 (~15:31 UTC, after the 1.0.1 smoke tests): renamed every hull to the base game's pattern - ins_d-63 -> ins_ddg_kolkata, ins_d-66 -> ins_ddg_visakhapatnam, ins_F-33 -> ins_ffg_nilgiri, ins_F-47 -> ins_ffg_shivalik (same variants; every ship now named), removed its Shtil-1 round (Shivalik fires Euromod's 9M317M), added Sea King Mk 42/42A/42B/42C helicopters carried by all four classes, torpedo tubes, Euromod sensors in place of placeholders. A player found GCO and Makran Line no longer resolved the old ids; MNO 1.1 names the new ids (integration/mission-seeds/retarget_units.py RETARGET) and keeps the old ones as aliases for GCO saves (build_dynamic_campaign.py LEGACY_HULL_ALIASES)."
     },
     {
       "id": "euromod-philippines",

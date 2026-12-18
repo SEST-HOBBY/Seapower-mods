@@ -82,7 +82,12 @@ class RegionalExpansionTest(unittest.TestCase):
         # serialisation on the same inputs give the same bytes.
         builder = load_builder()
         from modern_world import modernise
-        text = builder.render(fleet_detail.apply(modernise(builder.build(self.original, self.cfg))))
+        # The last layers: DCM's enemy feints and demonstrations and the
+        # cable-tap order (world_distractions.py, world_cable_taps.py).
+        import world_cable_taps
+        import world_distractions
+        text = builder.render(world_cable_taps.apply(world_distractions.apply(
+            fleet_detail.apply(modernise(builder.build(self.original, self.cfg))))))
         self.assertEqual(text, (PACK / VARIANT).read_text(encoding="utf-8"))
 
     def test_regional_supply_ships_replenish_without_changing_the_original(self):

@@ -140,7 +140,7 @@ across every campaign in the pack.
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines
                                                    asked for by: U.S. Navy 2027 Capabilities mod
 
-1b. ONLY FOR THE DISPATCHES (37): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
+1b. ONLY FOR THE DISPATCHES (36): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
 itself never loads them. Keep them installed anyway: SETUP checks every
 mod in LOAD-ORDER.txt and stops if one is missing.
 
@@ -153,7 +153,6 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3461091581    a unit a mission places          Air Deck Operations Upgrade - Nimitz (2000s)
   3804868806    a unit a mission places          Anduril FQ-44 Fury US Navy Carrier Wingmen
   3502273861    a unit a mission places          ARRW (AGM-183)
-  3774746803    a unit a mission places          AVIC HARBIN Z-21
   3558173926    a unit a mission places          David's Sling
   3448845252    a unit a mission places          F-117 Nighthawk
   3373960386    a unit a mission places          Flight Deck Ops
@@ -265,8 +264,8 @@ shared file wins for the mods above.
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
+  3807164392    Euromod - Modern Indian Navy
   3812454152    Euromod-HD Hyundai Export Ships Mod
-  3807164392    Euromod-India-Navy
   3549377308    Iran Bell-212
   3569219326    ISKANDER-K
   3520352434    JAS-39 Gripen

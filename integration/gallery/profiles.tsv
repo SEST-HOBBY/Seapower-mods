@@ -207,6 +207,7 @@ in_br1050	alize	same_type	Br.1050 Alizé in French markings; same airframe as th
 ind_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
 ind_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
 ins_d-63	kolkata	same_type	INS Kolkata (D63) in full broadside at sea. / Full broadside of INS Kolkata (D63) at sea.
+ins_ddg_kolkata	kolkata	same_type	INS Kolkata (D63) in full broadside at sea. / Full broadside of INS Kolkata (D63) at sea. (renamed from ins_d-63 by the 17 Dec 2026 Indian Navy update)
 ir_fv_fishingboat_armed	trawler	same_family	Civilian beam trawler with outrigger booms, broadly like an outrigger shrimp trawler. / A small beam trawler with outrigger booms broadly resembles an outrigger shrimp trawler; it is unarmed and European.
 ir_il-76md	il76	same_type	Aeroflot-liveried Il-76MD (RA-78791) parked; Russian rather than Iranian markings. / Il-76MD (RA-78791, Aeroflot livery) parked on grass; Russian rather than Iranian operator.
 it_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering; the Italian UH-90 is the same TTH airframe. / German Army NH90 TTH; same type as the Italian UH-90.
@@ -888,6 +889,7 @@ type_21+ACSL_lynx	g24_ships_hms_amazon_f169_type_21_1986	same_family	Wikimedia C
 rn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 15 Oct 2026
 rnzn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 15 Oct 2026
 ins_d-66	g24_ships_ins_visakhapatnam_d66	same_type	Wikimedia Commons, reviewed 15 Oct 2026
+ins_ddg_visakhapatnam	g24_ships_ins_visakhapatnam_d66	same_type	Wikimedia Commons, reviewed 15 Oct 2026 (renamed from ins_d-66 by the 17 Dec 2026 Indian Navy update)
 jmsdf_ddh_hyuga	g24_ships_js_hy_ga_ddh_181	same_type	Wikimedia Commons, reviewed 15 Oct 2026
 wp_bpk_karaL	g24_ships_kara_class_cruiser_class_photo	same_family	Wikimedia Commons, reviewed 15 Oct 2026
 wp_rkr_slavaLU	g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu	same_type	Wikimedia Commons, reviewed 15 Oct 2026

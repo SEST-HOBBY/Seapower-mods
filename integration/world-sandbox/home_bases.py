@@ -158,7 +158,7 @@ HOME_BASES = [
     air("Brazil", "home_bra_salvador", "Salvador Air Base", -12.911, -38.331, 280, [
         ("bra_p-3am", 3)]),
     naval("India", "home_ind_mumbai", "Mumbai (Western Naval Command)", 18.92, 72.835, [
-        ("ins_d-66", 2), ("ins_d-63", 2), ("wp_ss_kilo", 2, "Sindhughosh-class")]),
+        ("ins_ddg_visakhapatnam", 2), ("ins_ddg_kolkata", 2), ("wp_ss_kilo", 2, "Sindhughosh-class")]),
     air("India", "home_ind_ambala", "Ambala Air Force Station", 30.368, 76.817, 300, [
         ("exp_rafale_c_l", 12, "Rafale EH")]),
     air("India", "home_ind_rajali", "INS Rajali (Arakkonam)", 13.071, 79.691, 240, [

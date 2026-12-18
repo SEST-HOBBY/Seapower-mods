@@ -114,6 +114,18 @@ def scenario_copy(campaign_bytes, name):
     return campaign_bytes.replace(flag, b"[Mission]\nCampaignMission=False\n")
 
 
+SCENARIO_PLAY_XML = re.compile(
+    rb'<TextBlock FontSize="20" Margin="0,14,0,6" Text="SCENARIO PLAY"/>'
+    rb'<TextBlock FontSize="16" TextWrapping="Wrap" Margin="0,0,0,10" Text="[^"]*"/>')
+
+
+def without_scenario_play(page):
+    """A briefing page without the Scenarios-menu copy's SCENARIO PLAY
+    section (bp.scenario_note), the one block the two copies' pages may
+    differ by."""
+    return SCENARIO_PLAY_XML.sub(b"", page)
+
+
 def browser_copy_problems(campaign_bytes, browser_bytes, name):
     """What is wrong with a mission-browser copy: [] when it is the campaign
     copy but for the CampaignMission flag and, in a Generated or Replaced
@@ -4030,7 +4042,8 @@ class SuluLineCoalition(unittest.TestCase):
             self.assertTrue(files, brief.name)
             for f in files:
                 twin = self.BROWSE / f.relative_to(camp / "missions")
-                self.assertEqual(f.read_bytes(), twin.read_bytes(), str(twin))
+                self.assertEqual(without_scenario_play(f.read_bytes()),
+                                 without_scenario_play(twin.read_bytes()), str(twin))
 
 
 class StandaloneEscorts(unittest.TestCase):
@@ -4145,6 +4158,186 @@ class StandaloneEscorts(unittest.TestCase):
         self.assertGreater(checked, 40)
 
 
+def ini_sections(text):
+    return {k: dict(l.split("=", 1) for l in v.splitlines() if "=" in l)
+            for k, v in re.findall(r"(?ms)^\[([^\]]+)\][^\n]*\n(.*?)(?=^\[|\Z)", text)}
+
+
+class StandalonePlay(unittest.TestCase):
+    """The review of 17 Dec 2026: every campaign mission played from the
+    Scenarios menu, where no campaign state exists. Four things the campaign
+    supplied and the Scenarios copy did not: the campaign's variables (a
+    consequence unit vanished), distinct hulls (the escort copied the
+    anchor's), the window's force cap (Weapons Free's "one ship") and the
+    tasking row's fit (a strike placeholder flew a fighter fit)."""
+
+    BASE = dict(generation="Generated", anchor="escort", group="core", key="Test",
+                units=[U("blue", "SEST_RAN_Fleet", "ran_ffh_anzac", "escort",
+                         variant="Variant3", route=[(-10.0, 131.0, 0)])])
+
+    def setUp(self):
+        bp.set_campaign(next(s for s in bp.campaign_specs()
+                             if s["SLUG"] == "sest-southern-watch"))
+
+    def tearDown(self):
+        bp.set_campaign(bp.campaign_specs()[0])
+
+    def built(self):
+        out = []
+        for spec in bp.campaign_specs():
+            bp.set_campaign(spec)
+            camp = PACK / "campaigns" / spec["SLUG"]
+            if not (camp / "campaign.ini").is_file():
+                self.skipTest("pack not built")
+            for m in spec["MISSIONS"]:
+                name = bp.mission_name(m) + ".ini"
+                browse = PACK / "missions" / bp.browse_folder(m) / name
+                ours = camp / "missions" / name if m["group"] != "dispatch" else None
+                out.append((m, name, ours, browse))
+        return out
+
+    def test_the_escort_never_copies_a_hull_the_mission_sails(self):
+        rows = bp.standalone_escorts(self.BASE)
+        self.assertEqual([(r["type"], r["variant"]) for r in rows],
+                         [("ran_ffh_anzac", "Variant4")])
+        other = dict(self.BASE, units=[dict(self.BASE["units"][0], type="ran_ddg_hobart",
+                                            variant="Variant1")])
+        self.assertEqual(bp.standalone_escorts(other)[0]["variant"], "Variant3")
+        # The Jose Rizal mod names no Variant2: the escort carries its name.
+        bp.set_campaign(next(s for s in bp.campaign_specs() if s["SLUG"] == "sest-sulu-line"))
+        sulu = dict(self.BASE, units=[U("blue", "euromod-philippines", "pn_ffg-150", "escort",
+                                        variant="Variant1", route=[(6.0, 121.0, 0)])])
+        first = bp.standalone_escorts(sulu)[0]
+        self.assertEqual((first["variant"], first["name"]), ("Variant2", "Antonio Luna FFG-151"))
+        # A held ship counts (1.1's SL07 relief corvette is a Pohang, the
+        # only Pohang hull): that escort row stays home, the rest sail.
+        relief = U("blue", "philippines-luzon-line", "phl_fs_pohang", "relief",
+                   variant="Variant1", held="Relief")
+        rows = bp.standalone_escorts(dict(sulu, units=sulu["units"] + [relief]))
+        self.assertEqual([(r["type"], r["variant"]) for r in rows], [("pn_ffg-150", "Variant2")])
+
+    def test_the_escorts_hold_the_anchors_stance(self):
+        # Ayungin's "fire on nothing": an escort at Free beside an anchor at
+        # Hold engaged the cutters. Escorts are the sections past the
+        # campaign copy's vessel count.
+        checked = 0
+        for m, name, ours, browse in self.built():
+            if ours is None or not bp.standalone_escorts(m):
+                continue
+            n = int(ini_sections(ours.read_text(encoding="utf-8"))["Mission"]
+                    ["NumberOfTaskforce1Vessels"])
+            s = ini_sections(browse.read_text(encoding="utf-8"))
+            anchor = next(k for t, k in s.items() if k.get("TaskForceModeAnchor") == "True")
+            for i in range(n + 1, int(s["Mission"]["NumberOfTaskforce1Vessels"]) + 1):
+                escort = s[f"Taskforce1Vessel{i}"]
+                for key in ("WeaponStatus", "RadarsActive"):
+                    self.assertEqual(escort[key], anchor[key], f"{name}: {key}")
+                checked += 1
+        self.assertGreater(checked, 50)
+
+    def test_a_capped_window_caps_the_task_group(self):
+        self.assertEqual(bp.standalone_escorts(dict(self.BASE, window=dict(max_units=1))), [])
+        self.assertEqual(len(bp.standalone_escorts(dict(self.BASE, window=dict(max_units=2)))), 1)
+
+    def test_no_two_player_ships_of_a_scenario_share_a_hull(self):
+        checked = 0
+        for m, name, _ours, browse in self.built():
+            s = ini_sections(browse.read_text(encoding="utf-8"))
+            lang = s.get("Language_en", {})
+            seen = collections.Counter()
+            for tag, keys in s.items():
+                if not re.match(r"Taskforce1(Vessel|Submarine)\d+$", tag):
+                    continue
+                if lang.get(f"{tag}NameOverride"):
+                    seen[("name", lang[f"{tag}NameOverride"])] += 1
+                else:
+                    seen[(keys.get("Type"), keys.get("VariantReference"))] += 1
+            twice = [k for k, n in seen.items() if n > 1]
+            self.assertEqual(twice, [], name)
+            checked += 1
+        self.assertGreater(checked, 80)
+
+    def test_weapons_free_sails_one_ship_with_a_strike_fit_in_the_air(self):
+        for m, name, ours, browse in self.built():
+            if m.get("key") != "Weapons Free":
+                continue
+            camp, solo = (ini_sections(p.read_text(encoding="utf-8")) for p in (ours, browse))
+            self.assertEqual(solo["Mission"]["NumberOfTaskforce1Vessels"],
+                             camp["Mission"]["NumberOfTaskforce1Vessels"])
+            strike = [t for t, k in solo.items()
+                      if k.get("TaskForceModeAirTaskingRole") == "Attack"]
+            self.assertEqual(len(strike), 2)
+            for t in strike:
+                self.assertEqual(solo[t]["LoadoutVariant"], "AntiShip", t)
+                self.assertEqual(camp[t]["LoadoutVariant"], "AirToAirStealth", t)
+            return
+        self.fail("Weapons Free not built")
+
+    def test_a_placeholder_flies_a_fit_its_row_offers(self):
+        checked = 0
+        for spec in bp.campaign_specs():
+            bp.set_campaign(spec)
+            if not (PACK / "campaigns" / spec["SLUG"] / "campaign.ini").is_file():
+                self.skipTest("pack not built")
+            camp_ini = (PACK / "campaigns" / spec["SLUG"] / "campaign.ini").read_text(
+                encoding="utf-8")
+            for sec in ini_sections(camp_ini).values():
+                if "MissionFile" not in sec or "TaskForceModeAirTaskingFlight1" not in sec:
+                    continue
+                rows = {v.split("|")[0]: v.split("|")[4].split("/") for k, v in sec.items()
+                        if k.startswith("TaskForceModeAirTaskingFlight")}
+                name = sec["MissionFile"].rsplit("/", 1)[1]
+                m = next(x for x in spec["MISSIONS"] if bp.mission_name(x) + ".ini" == name)
+                # A fit the mission declares is its own choice (TS11's MALD-N).
+                declared = {(u["type"], u["loadout"]) for u in m["units"]
+                            if u.get("slot") and u.get("loadout")}
+                browse = PACK / "missions" / bp.browse_folder(m) / name
+                for keys in ini_sections(browse.read_text(encoding="utf-8")).values():
+                    role, fit = keys.get("TaskForceModeAirTaskingRole"), keys.get("LoadoutVariant")
+                    if not role or not fit or (keys["Type"], fit) in declared:
+                        continue
+                    self.assertIn(fit, rows[role], f"{name}: {keys['Type']}")
+                    checked += 1
+        self.assertGreater(checked, 60)
+
+    def test_every_variable_a_mission_reads_it_declares_false(self):
+        # SceneCreator.CheckVariableCondition: a variable defined nowhere
+        # fails IsTrue and IsFalse alike, so an undeclared read removed the
+        # unit in every Scenarios copy and after a skipped optional operation.
+        readers = 0
+        for m, name, ours, browse in self.built():
+            for path in (p for p in (ours, browse) if p):
+                text = path.read_text(encoding="utf-8")
+                reads = {v.split(",")[0] for line in
+                         re.findall(r"(?m)^\w*ByVariable(?:AND|OR)=(.*)$", text)
+                         for v in line.split("|")}
+                declared = ini_sections(text).get("CampaignVariables", {})
+                for var in reads:
+                    self.assertEqual(declared.get(var), "False", f"{name}: {var}")
+                readers += bool(reads)
+        self.assertGreaterEqual(readers, 30)
+
+    def test_the_scenario_copy_says_how_it_plays(self):
+        notes = 0
+        for m, name, ours, browse in self.built():
+            text = browse.read_text(encoding="utf-8")
+            page = (browse.parent / f"{name[:-4]}_briefing" / "BriefingText_en.xml").read_text(
+                encoding="utf-8")
+            desc = ini_sections(text)["Language_en"]["Description"]
+            if ours is not None:
+                self.assertNotIn("SCENARIO PLAY", ours.read_text(encoding="utf-8"), name)
+            planned = m.get("generation") and m.get("anchor") and not m.get("detached")
+            if "SCENARIO PLAY: " in desc:
+                notes += 1
+                self.assertIn('Text="SCENARIO PLAY"', page, name)
+                if planned:
+                    self.assertIn("no force allocation", desc, name)
+            else:
+                self.assertFalse(planned, name)
+                self.assertNotIn('Text="SCENARIO PLAY"', page, name)
+        self.assertGreater(notes, 50)
+
+
 class OpenAllocation(unittest.TestCase):
     """The Open Allocation twin sells the whole roster at every open window
     and is otherwise its base campaign's spine, line for line. Dormant since
@@ -4257,6 +4450,7 @@ class SameNationDiscount(unittest.TestCase):
         self.assertIn("[SurfaceMajorFlagships_PLAN]\nplan_lpd_type_071=Variant1", text)
         self.assertIn("[SurfacePersistent_PLAN]\nplan_type_054a_p5=Variant1", text)
         # the Peykaap registers Iran; the story flies it under the Meridian flag
+        # placed with no variant, so Default (which the Situation window skips)
         self.assertIn("[SurfaceReusable_Meridian Maritime Group]\nir_ptg_peykaap_3=Default", text)
         self.assertIn("[SubmarinesPersistent_PLAN]\nplan_ss_type_039c=Variant1", text)
         self.assertIn("[AircraftReusable_PLAN]\nplan_j-15d=Squadron1,2", text)
@@ -4274,9 +4468,12 @@ class SameNationDiscount(unittest.TestCase):
         once = ("Taskforce2Vessel9", {"Type": "plan_type_054a_p5", "VariantReference": "Variant1"}, None, False)
         text = bp.enemy_roster_ini(missions, {"m1": {"Taskforce2Vessel": [boat(1), boat(2), once]},
                                               "m2": {"Taskforce2Vessel": [boat(1)]}})
-        self.assertIn("[SurfaceReusable_PLAN]\nplan_type_056a=Default", text)
+        # Filed by the variant placed, never Default: the Situation window
+        # skips a Default candidate (16 Dec 2026 PC smoke test).
+        self.assertIn("[SurfaceReusable_PLAN]\nplan_type_056a=Variant1", text)
         self.assertIn("[SurfacePersistent_PLAN]\nplan_type_054a_p5=Variant1", text)
-        self.assertNotIn("plan_type_056a=Variant1", text)
+        self.assertEqual(text.count("plan_type_056a="), 1)
+        self.assertNotIn("=Default", text)
 
     def test_the_narco_submarine_files_under_a_capitalised_pirates_tab(self):
         # The narco-sub mod registers Nation=pirates; the Situation window shows

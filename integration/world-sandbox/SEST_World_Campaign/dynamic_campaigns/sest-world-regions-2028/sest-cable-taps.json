@@ -1,0 +1,21 @@
+{
+ "format": "1",
+ "campaign": "sest.world_sandbox_2028.regional",
+ "note": "Global Command Operations: the cable each side's player may tap, read by SEST's runtime (WorldCableTap.cs). Built by integration/world-sandbox/world_cable_taps.py; edit there.",
+ "taps": {
+  "blue": {
+   "name": "Hainan-Paracels",
+   "sea": "South China Sea",
+   "story": "The fibre from Hainan to Woody Island carries the Southern Theater Navy's traffic between Yulin and its Paracels garrison. A tap on it, laid unseen, reads that traffic for a week.",
+   "lat": 17.55,
+   "lon": 110.95
+  },
+  "red": {
+   "name": "Okinawa-Guam",
+   "sea": "Philippine Sea",
+   "story": "The fibre from Okinawa to Guam carries the US fleet's traffic between the Ryukyus and its Marianas bases. A tap on it, laid unseen east of Okinawa, reads that traffic for a week.",
+   "lat": 25.6,
+   "lon": 129.3
+  }
+ }
+}

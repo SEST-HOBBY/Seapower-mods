@@ -10,7 +10,7 @@ across every campaign in the pack.
 
   3746453639    a unit a mission places          Civil Aircraft Mod (Airbus Family)
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
-  3807164392    a unit a mission places          Euromod-India-Navy
+  3807164392    a unit a mission places          Euromod - Modern Indian Navy
   3775128499    a weapon a loadout hangs         Modern PLAN Systems
   3485917612    a unit a mission places          Moloti's Armed Merchantmen
   3812140001    a unit a mission places          Pakistani Pack
@@ -23,7 +23,7 @@ across every campaign in the pack.
   3380210757    required by another mod          Anchor Chain
                                                    asked for by: PLA & PLAN & PLAAF AEP
   3789208859    required by another mod          Euromod-South Korea Navy
-                                                   asked for by: Euromod-India-Navy
+                                                   asked for by: Euromod - Modern Indian Navy
   3413868677    required by another mod          Red Storm Arsenal
                                                    asked for by: Pakistani Pack
   3470643173    required by another mod          Type 12 SSM-ER Anti-Ship Missile System
@@ -41,7 +41,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (228): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (227): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -62,7 +62,6 @@ shared file wins for the mods above.
   3502273861    ARRW (AGM-183)
   3774105087    Automatic SAR
   3432668460    Auxilliary Merchant Pack
-  3774746803    AVIC HARBIN Z-21
   3652097318    B-1B Lancer
   3480965706    B-2 Spirit
   3821992229    B-21 Raider

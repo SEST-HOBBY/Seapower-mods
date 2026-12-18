@@ -1,7 +1,7 @@
 GLOBAL COMMAND OPERATIONS (GCO)
 
 One new-game entry combines the original World Sandbox and the complete
-regional expansion: 196 bases, 343 forces, 59 patrols and 1,679 buy entries.
+regional expansion: 196 bases, 343 forces, 59 patrols and 1,682 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
@@ -73,6 +73,15 @@ them, airlift carries ammunition and replenishment ships support forces
 at sea. Raise an exposed base's supply priority and escort its deliveries.
 The 40 additional airfields start at quarter stock and add no income,
 production depots or extra aircraft. Existing forces remain available.
+
+INTELLIGENCE AND ENEMY MOVES
+Fog of war is on: enemy forces show as your sensors, satellite passes and
+intelligence reports find them. From the second day of the war the
+Admiralty may ask for a submarine to tap an enemy cable for 24 hours
+(Blue: Hainan-Paracels; Red: Okinawa-Guam); a week of daily reports on
+the enemy's groups, bases and intentions follows. The side the computer
+plays also feints with landing forces toward your bases and shows its
+capital ships off your coasts, to draw your ships away from its real blow.
 
 GEOGRAPHY
 37 airfield positions or orientations were reviewed against public airport
