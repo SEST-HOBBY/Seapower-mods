@@ -111,7 +111,10 @@ def weapons():
     return out
 
 
-NOT_WEAPON = re.compile(r"-class|class |destroyer|frigate|corvette|aircraft carrier|\(ship\)|^(USS|HMS|INS|JS|ROKS) ", re.I)
+MAKER = re.compile(r"\b(Fairchild|Republic|Grumman|Sukhoi|Mikoyan|Tupolev|Ilyushin|Dassault|Northrop|McDonnell|Boeing|"
+                   r"Lockheed|Chengdu|Shenyang|Xi'an|Kawasaki|Mitsubishi|Saab|Panavia|Eurofighter)\b")
+NOT_WEAPON = re.compile(r"-class|class |destroyer|frigate|corvette|aircraft carrier|\(ship\)|^(USS|HMS|INS|JS|ROKS) |"
+                        r"\btank\b|championship|pistol|rifle", re.I)
 
 
 # NATO reporting codes the game's Soviet and Russian weapons are often named by -> the English
@@ -129,6 +132,40 @@ NATO = {
     "SA-N-6": "S-300 missile system", "SA-N-7": "Buk missile system", "SA-N-9": "Tor missile system",
     "SA-N-12": "Buk missile system", "SA-N-20": "S-300 missile system",
 }
+
+
+# Families whose marks share one article; searching 'RGM-109M MST' finds nothing.
+FAMILIES = [(re.compile(rx, re.I), art) for rx, art in (
+    (r"\b[RUB]GM-?109|Tomahawk|TLAM", "Tomahawk (missile)"), (r"\b[RAU]GM-?84|Harpoon", "Harpoon (missile)"),
+    (r"\bRIM-?66|SM-2MR|SM-1MR", "RIM-66 Standard"), (r"\bRIM-?67|SM-2ER Block I\b|SM-1ER", "RIM-67 Standard"),
+    (r"\bRIM-?156|SM-2ER", "RIM-156 Standard ER"), (r"\b[RA]IM-?174|SM-6", "RIM-174 Standard ERAM"),
+    (r"\bR-77\b|AA-12", "R-77"), (r"\bRIM-?161|\bSM-3(?!\d)", "RIM-161 Standard Missile 3"), (r"\bRIM-?162|ESSM", "RIM-162 ESSM"),
+    (r"\bRIM-?116|\bRAM\b", "RIM-116 Rolling Airframe Missile"), (r"\bAIM-?120|AMRAAM", "AIM-120 AMRAAM"),
+    (r"\bAIM-?9|Sidewinder", "AIM-9 Sidewinder"), (r"\b[AR]IM-?7|Sparrow", "AIM-7 Sparrow"),
+    (r"\bAIM-?54|Phoenix", "AIM-54 Phoenix"), (r"\bAIM-?260|JATM", "AIM-260 JATM"), (r"\bAIM-?424", "AIM-424 LRAAM"),
+    (r"\bAGM-?88|HARM\b|AARGM", "AGM-88 HARM"), (r"\bAGM-?158C|LRASM", "AGM-158C LRASM"),
+    (r"\bAGM-?158|JASSM", "AGM-158 JASSM"), (r"\bAGM-?114|Hellfire", "AGM-114 Hellfire"),
+    (r"\bAGM-?65|Maverick", "AGM-65 Maverick"), (r"\bAGM-?183|ARRW", "AGM-183 ARRW"),
+    (r"\bAGM-?154|JSOW", "AGM-154 Joint Standoff Weapon"), (r"\bGBU-?53|StormBreaker", "GBU-53/B StormBreaker"),
+    (r"\bMk[.\- ]?48\b|Mark 48", "Mark 48 torpedo"), (r"\bMk[.\- ]?46\b|Mark 46|NEARTIP", "Mark 46 torpedo"),
+    (r"\bMk[.\- ]?54\b|Mark 54", "Mark 54 lightweight torpedo"), (r"\bMk[.\- ]?50\b|Mark 50", "Mark 50 torpedo"),
+    (r"\bNSM\b|Naval Strike", "Naval Strike Missile"), (r"\bJSM\b|Joint Strike Missile", "Joint Strike Missile"),
+    (r"MU ?90", "MU90 Impact"), (r"Exocet|\b[AMS]M-?\.?(38|39|40)\b", "Exocet"), (r"\bAster\b", "Aster (missile family)"),
+    (r"SCALP|Storm Shadow|Black Shaheen", "Storm Shadow"), (r"Taurus|KEPD", "Taurus KEPD 350"),
+    (r"\bMeteor\b", "Meteor (missile)"), (r"Kalibr|3M-?54|3M-?14", "3M-54 Kalibr"), (r"\bYJ-?18", "YJ-18"),
+    (r"\bYJ-?12", "YJ-12"), (r"\bYJ-?8[23]|C-80[23]", "C-802"), (r"\bH?HQ-?9", "HQ-9"), (r"\bHQ-?16", "HQ-16"),
+    (r"\bPL-?15", "PL-15"), (r"\bPL-?10", "PL-10 (missile)"), (r"\bPL-?12", "PL-12"), (r"\bYu-?6\b", "Yu-6 torpedo"),
+    (r"BrahMos", "BrahMos"), (r"Spearfish", "Spearfish torpedo"), (r"Sting ?Ray", "Sting Ray (torpedo)"),
+    (r"\bCAMM\b|Sea Ceptor", "CAMM (missile family)"), (r"Haeseong|SSM-700K", "SSM-700K Haeseong"),
+    (r"Bulava|RSM-56", "RSM-56 Bulava"), (r"Trident II|UGM-?133|D5\b", "UGM-133 Trident II"),
+    (r"Trident I\b|UGM-?96|C4\b", "UGM-96 Trident I"), (r"\bM51\b", "M51 (missile)"), (r"\bJL-?2\b", "JL-2"),
+    (r"\bJL-?3\b", "JL-3"), (r"\bDF-?21", "DF-21"), (r"\bDF-?26", "DF-26"), (r"\bKD-?88", "KD-88"),
+    (r"\bYJ-?91|Kh-31", "Kh-31"), (r"\bASMP", "ASMP"), (r"\bType 89\b", "Type 89 torpedo"),
+)]
+
+
+def family(text):
+    return next((art for rx, art in FAMILIES if rx.search(text)), "")
 
 
 def nato(text):
@@ -152,7 +189,8 @@ def pick(query, titles):
 
     def plausible(t):
         have = bur.designations(t)
-        return (bool(WEAPON_WORD.search(t)) or bool(words & set(re.findall(r"[a-z]{4,}", t.lower())))
+        return (bool(WEAPON_WORD.search(t)) or (bool(words & set(re.findall(r"[a-z]{4,}", t.lower())))
+                                                 and not MAKER.search(t))  # 'Thunderbolt-21' is no A-10
                 or any(w.startswith(h) or h.startswith(w) for w in want for h in have if min(len(w), len(h)) >= 3))
     titles = [t for t in titles if not NOT_WEAPON.search(t) and plausible(t)]  # not 'Chicken 65' for SET-65
     hit = bur.pick(query, titles)
@@ -178,7 +216,8 @@ def map_weapons():
         # searches are cached: a rerun re-picks every weapon with the current rules at no network cost
         q = bur.query_of(w["name"] or w["ammo_id"])
         soviet = w["ammo_id"].startswith(("wp_", "su_", "rfn_", "ru_", "sov_"))
-        art, titles = nato(q) or (nato(w["ammo_id"].replace("_", "-")) if soviet else ""), []
+        art, titles = (nato(q) or (nato(w["ammo_id"].replace("_", "-")) if soviet else "")
+                       or family(f"{w['name']} {w['ammo_id'].replace('_', '-')}")), []
         for query in ([] if art else dict.fromkeys([q, stem(q), f"{stem(q)} {w['type'].lower()}"])):
             titles = bur.search(query)
             art = pick(q, titles)
@@ -196,11 +235,16 @@ def write(out):
                     + "".join("\t".join(r) + "\n" for r in sorted(out, key=lambda r: -int(r[2]))), encoding="utf-8")
 
 
+# Weapons whose names cite another missile ("L-SAM ... SM-3 & SM-6 ver.") but are a different missile,
+# with no article of their own: left unmatched rather than read against the missile they cite.
+UNMATCHED = re.compile(r"^rok_l-sam|^rok_k-sam|type23_asam|hyunmoo_4", re.I)
+
+
 def mapped():
     rows = []
     for line in AUTO.read_text(encoding="utf-8").splitlines()[1:]:
         p = line.split("\t")
-        if len(p) >= 4 and p[3]:
+        if len(p) >= 4 and p[3] and not UNMATCHED.search(p[0]):
             rows.append({"ammo_id": p[0], "type": p[1], "uses": int(p[2]), "article": p[3]})
     return rows
 
@@ -225,33 +269,34 @@ def fetch():
         EXTRACTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def to_kn(text):
+def to_kn(text, every=False):
     t = bur.expand_convert(text)
-    mach = re.search(r"Mach\s*([\d.]+)", t, flags=re.I) or re.search(r"([\d.]+)\s*Mach", t, flags=re.I)
     vals = []
-    if mach:
+    for m in list(re.finditer(r"Mach\s*([\d.]+)", t, flags=re.I)) + list(re.finditer(r"([\d.]+)\s*Mach", t, flags=re.I)):
         try:
-            vals.append(float(mach.group(1).rstrip(".")) * 661.5)
+            vals.append(float(m.group(1).rstrip(".")) * 661.5)
         except ValueError:
             pass
     vals += [v / 1.852 for v in bur.numbers(t, r"km/h|kph|km per hour")]
     vals += [v for v in bur.numbers(t, r"kn|knots|kt|kts")]
     vals += [v * 0.868976 for v in bur.numbers(t, r"mph")]
-    vals += [v * 3.6 / 1.852 for v in bur.numbers(t, r"m/s")]
-    return max(vals) if vals else None
+    vals += [v * 3600 / 1.852 for v in bur.numbers(t, r"km/s")]
+    vals += [v * 3.6 / 1.852 for v in bur.numbers(t, r"m/s") if not re.search(r"\d\s*km/s", t) or v > 50]
+    return vals if every else (max(vals) if vals else None)
 
 
-def to_km(text):
+def to_km(text, every=False):
     t = bur.expand_convert(text)
     vals = bur.numbers(t, r"km|kilometres|kilometers") + [v * 1.852 for v in bur.numbers(t, r"nmi|nautical miles|NM")] \
         + [v * 1.609344 for v in bur.numbers(t, r"mi|miles")] + [v / 1000 for v in bur.numbers(t, r"m|metres|meters")]
-    return max(vals) if vals else None
+    return vals if every else (max(vals) if vals else None)
 
 
-def to_kg(text):
+def to_kg(text, every=False):
     t = bur.expand_convert(text)
-    vals = bur.numbers(t, r"kg|kilograms") + [v * 0.453592 for v in bur.numbers(t, r"lb|lbs|pounds")]
-    return max(vals) if vals else None
+    vals = bur.numbers(t, r"kg|kilograms") + [v * 0.453592 for v in bur.numbers(t, r"lb|lbs|pounds")] \
+        + [v * 1000 for v in bur.numbers(t, r"t|tonnes|tons")]
+    return vals if every else (max(vals) if vals else None)
 
 
 def first_number(v):
@@ -308,27 +353,31 @@ def power_relation(pairs):
 def report():
     ex = json.loads(EXTRACTS.read_text(encoding="utf-8"))
     files = ammo_files()
-    rows, base_pairs, cache = [], [], {}
+    rows, base_pairs, torp_pairs, cache = [], [], [], {}
     for w in mapped():
         a = ex.get(w["article"])
         if not a or w["ammo_id"] not in files:
             continue
         e, g = game(w["ammo_id"], files[w["ammo_id"]])
         f = a["fields"]
-        joined = lambda *ks: " | ".join(x for k in ks for x in f.get(k, []))  # noqa: E731
+        joined = lambda *ks, f=f: " | ".join(x for k in ks for x in f.get(k, []))  # noqa: E731
         pub = {"range_km": to_km(joined("range", "vehicle_range", "max_range")),
                "speed_kn": to_kn(joined("speed")), "mass_kg": to_kg(joined("weight")),
                "warhead_kg": to_kg(joined("filling_weight", "warhead_weight"))}
         cache[w["ammo_id"]] = (w, a, g, pub, joined)
         src = g.get("power", (None, None))[1]
-        if src and "_vanilla" in src and pub["warhead_kg"]:
-            base_pairs.append((g["power"][0], pub["warhead_kg"]))
+        if src and "_vanilla" in str(src) and pub["warhead_kg"]:
+            (torp_pairs if w["type"] == "Torpedo" else base_pairs).append((g["power"][0], pub["warhead_kg"]))
+    # torpedoes sit on a scale of their own in the base game (its Mk 46 carries a third more Power than a
+    # missile with the same 44 kg warhead), so each kind is read against its own base-game relation
     rel = power_relation(base_pairs)
+    rel_torp = power_relation(torp_pairs) or rel
     flagged = []
     for aid, (w, a, g, pub, joined) in cache.items():
         for fig in ("range_km", "speed_kn", "mass_kg", "warhead_kg"):
             if fig == "warhead_kg":
-                gv = rel[0] * g["power"][0] ** rel[1] if (rel and g.get("power", (None,))[0]) else None
+                r_ = rel_torp if w["type"] == "Torpedo" else rel
+                gv = r_[0] * g["power"][0] ** r_[1] if (r_ and g.get("power", (None,))[0]) else None
                 src = g.get("power", (None, None))[1]
             else:
                 gv, src = g.get(fig, (None, None))
@@ -336,10 +385,15 @@ def report():
             if gv is None and pv is None:
                 continue
             delta = (gv - pv) / pv if gv is not None and pv else None
-            flag = ("no game value" if gv is None else "no published value" if pv is None else
+            flag = ("no game value" if gv is None else "no published value" if not pv else
                     "check" if abs(delta) > TOLERANCE[fig] else "ok")
             raw = {"range_km": joined("range", "vehicle_range", "max_range"), "speed_kn": joined("speed"),
                    "mass_kg": joined("weight"), "warhead_kg": joined("filling_weight", "warhead_weight")}[fig]
+            if flag == "check" and fig != "warhead_kg":
+                every = {"range_km": to_km, "speed_kn": to_kn, "mass_kg": to_kg}[fig](raw, every=True)
+                if any(x and abs(gv - x) <= TOLERANCE[fig] * x for x in every):
+                    # 'Block IA/B: 3 km/s; Block IIA: 4.5 km/s', 'from 1,300 kg-1,780 kg-2,300 kg'
+                    flag = "ok (matches one of the published figures)"
             row = {"ammo_id": aid, "type": w["type"], "uses": w["uses"], "figure": fig,
                    "game_value": "" if gv is None else f"{gv:.0f}", "published_value": "" if pv is None else f"{pv:.0f}",
                    "difference": "" if delta is None else f"{delta:+.0%}", "flag": flag,
@@ -353,13 +407,14 @@ def report():
         wr = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         wr.writeheader()
         wr.writerows(rows)
-    ok = sum(r["flag"] == "ok" for r in rows)
+    ok = sum(r["flag"].startswith("ok") for r in rows)
     lines = ["# Weapon figures against published sources", "",
              f"{len(cache)} missiles and torpedoes carried by units MNO places, {len(rows)} figures: {ok} agree "
              f"within tolerance, {len(flagged)} differ by more. Tolerances: range 25%, speed and mass 15%, "
              "warhead 35%. Articles were matched by search (see weapons-auto.tsv); check the article column first.",
              "", ("Warhead: the game's Power is converted to kilograms with kg = {:.3g} x Power^{:.2f}, fitted on {} "
-                  "base-game weapons.".format(*rel) if rel else "Warhead: too few base-game pairs to fit Power."), "",
+                  "base-game missiles; torpedoes with kg = {:.3g} x Power^{:.2f} on {} base-game torpedoes."
+                  .format(*rel, *rel_torp) if rel else "Warhead: too few base-game pairs to fit Power."), "",
              "| Weapon | Uses | Figure | Game | Published | Diff | Set by | Article |", "|---|---|---|---|---|---|---|---|"]
     for r in sorted(flagged, key=lambda r: (-r["uses"], r["ammo_id"])):
         lines.append(f"| {r['ammo_id']} | {r['uses']} | {r['figure']} | {r['game_value']} | {r['published_value']} "

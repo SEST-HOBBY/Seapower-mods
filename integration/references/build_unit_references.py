@@ -81,15 +81,19 @@ def units():
 
 def http(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for wait in (5, 15, 45, 90):
+    for wait in (5, 15, 45, 90, 180):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503):
+            if e.code == 404:
+                return ""
+            if e.code not in (429, 500, 502, 503, 504):
                 raise
-            time.sleep(wait)
-    raise SystemExit(f"{url}: still rate-limited after four tries")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            print(f"{url}: {e}; retrying in {wait} s", flush=True)
+        time.sleep(wait)
+    raise SystemExit(f"{url}: no answer after five tries")
 
 
 def clean(value):
@@ -170,9 +174,22 @@ def fields(wikitext, keys):
 
 
 def history(art):
+    """(latest revision id, its time) from the plain history page; cached for the day, so a second
+    worker filling the cache saves the main run its requests."""
     q = urllib.parse.quote(art.replace(" ", "_"), safe="")
+    cached = CACHE / f"history.{q[:150]}.{dt.date.today().isoformat()}.txt"
+    if cached.is_file():
+        rev, _, stamp = cached.read_text(encoding="utf-8").partition(" ")
+        return (int(rev), stamp) if rev.isdigit() else (None, "")
     page = http(f"https://en.wikipedia.org/w/index.php?title={q}&action=history&limit=1")
     time.sleep(GAP)
+    rev, stamp = parse_history(page)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cached.write_text(f"{rev or '-'} {stamp}", encoding="utf-8")
+    return rev, stamp
+
+
+def parse_history(page):
     rev = re.search(r'data-mw-revid="(\d+)"', page)
     when = re.search(r'mw-changeslist-date"[^>]*>([^<]+)<', page)
     if not rev:
@@ -335,19 +352,36 @@ def title_ok(kind, typ, title):
     return True
 
 
+def related_prefix(a, b):
+    """'mh60r' and 'sh60' share a letter of their prefixes; 'a10c' and 'j10' do not (A-10 is no J-10)."""
+    pa, pb = re.match(r"[a-z]*", a).group(0), re.match(r"[a-z]*", b).group(0)
+    return not pa or not pb or bool(set(pa) & set(pb))
+
+
+# British mark numbers ('AH.1', 'HAS.31B', 'HMA.8', 'Mk.50A', 'MK88A') name a mark, not a designation
+MARK = re.compile(r"\b(?:(?:AH|HAS|HMA|HM|HC|HU|HAR|HT|AEW|ASaC|FRS|FA|GR|FGR|FG|MRA|MR|PR|S|T)\.\s?\d+[A-Z]?"
+                  r"|M[Kk]\.?\s?\d+[A-Z]?(?:/[A-Z0-9]+)?)(?=\W|$)")
+
+
+def extends(a, b):
+    """'mh60r' extends 'mh60'; 'sh60' does not extend 'sh6' (another number, not a variant letter)."""
+    return a.startswith(b) and not a[len(b):len(b) + 1].isdigit()
+
+
 def pick(query, titles, ok=lambda t: True):
     """The first result that is not a list and shares a designation (or, with none, a word) with the query."""
     titles = [t for t in titles if ok(t)]
-    want = designations(query)
+    want = designations(MARK.sub(" ", query))  # 'Scout AH.1' is no Bell AH-1
     words = {w for w in re.findall(r"[a-z]{4,}", query.lower())} - {"class", "type", "late", "early"} - GENERIC
     for rank, t in enumerate(titles):
         if t.lower().startswith(("list of", "lists of")) or "(disambiguation)" in t.lower():
             continue
         have = designations(t)
         cores = {re.sub(r"\D", "", w) for w in want if len(re.sub(r"\D", "", w)) >= 2}
-        if rank == 0 and cores & {re.sub(r"\D", "", h) for h in have}:
+        if rank == 0 and any(re.sub(r"\D", "", w) == re.sub(r"\D", "", h) and re.sub(r"\D", "", w) in cores
+                             and related_prefix(w, h) for w in want for h in have):
             return t  # top result, same number (MH-60R -> Sikorsky SH-60 Seahawk)
-        if want and (want & have or any(w.startswith(h) or h.startswith(w) for w in want for h in have
+        if want and (want & have or any(extends(w, h) or extends(h, w) for w in want for h in have
                                          if min(len(w), len(h)) >= 3)):
             return t
         if not want and words & set(re.findall(r"[a-z]{4,}", t.lower())):
@@ -370,6 +404,7 @@ GENERIC = {"class", "frigate", "destroyer", "corvette", "cruiser", "carrier", "s
 # whose article carries the family name. Matched on the unit's in-game name before any search.
 PRJ = r"(?:Proje[ck]t|Prj\.?|pr\.?)\s*"  # "Project 941", "Projekt 12411", "Prj.941"
 KNOWN = [(re.compile(rx, re.I), art) for rx, art in (
+    (r"fictional|hypothetical", "-"),  # no article describes an invented ship; the real one of that name misleads
     (PRJ + r"667BDRM|Delta IV", "Delta-class submarine"), (PRJ + r"941\b|Typhoon-class", "Typhoon-class submarine"),
     (PRJ + r"949A?\b|Oscar", "Oscar-class submarine"), (PRJ + r"661\b|Papa-class", "Soviet submarine K-222"),
     (PRJ + r"971|Shchuka-B", "Akula-class submarine"), (PRJ + r"685\b|Plavnik", "Soviet submarine K-278 Komsomolets"),
@@ -385,8 +420,8 @@ KNOWN = [(re.compile(rx, re.I), art) for rx, art in (
     (r"\bP6-class", "P 6-class torpedo boat"), (r"\bZhuk\b", "Zhuk-class patrol boat"),
     (r"Ka-27RLD|Ka-31", "Kamov Ka-31"), (r"\bKa-2[78]", "Kamov Ka-27"), (r"\bMi-8", "Mil Mi-8"),
     (r"MiG-29K", "Mikoyan MiG-29K"), (r"MiG-29", "Mikoyan MiG-29"), (r"\bZ-9", "Harbin Z-9"),
-    (r"Sea Lynx|Super Lynx|\bLynx\b", "Westland Lynx"), (r"Merlin HM", "AgustaWestland AW101"),
-    (r"\b(AB|Bell)[- ]?212", "Bell 212"), (r"KC-30|A330 MRTT", "Airbus A330 MRTT"),
+    (r"Sea Lynx|Super Lynx|\bLynx\b", "Westland Lynx"), (r"Merlin HM|MCH-101|\b[AE]W ?101", "AgustaWestland AW101"),
+    (r"\b(AB|Bell)[- ]?212", "Bell 212"), (r"KC-30|KC-330|A330 MRTT", "Airbus A330 MRTT"),
     (r"Eurofighter|Typhoon FGR|EF2000|C\.16 Typhoon", "Eurofighter Typhoon"), (r"\bB-52", "Boeing B-52 Stratofortress"),
     (r"\bAH-64", "Boeing AH-64 Apache"), (r"Alvaro de Bazan|Álvaro de Bazán", "Álvaro de Bazán-class frigate"),
     (r"\bF123\b|Brandenburg-class", "Brandenburg-class frigate"), (r"Mash[uū]+-class", "Mashū-class replenishment ship"),
@@ -396,6 +431,17 @@ KNOWN = [(re.compile(rx, re.I), art) for rx, art in (
     (r"Perry", "Oliver Hazard Perry-class frigate"), (r"Tide-class", "Tide-class tanker"),
     (r"Kongō-class|Kongo-class", "Kongō-class destroyer"), (r"Andrea Doria class|Orizzonte", "Horizon-class frigate"),
     (r"River-class", "River-class offshore patrol vessel"), (r"Galicia", "Galicia-class landing platform dock"),
+    (r"Bergamini class \((GP|ASW)\)|FREMM", "FREMM multipurpose frigate"), (r"Bergamini", "Bergamini-class frigate"),
+    (r"\bKirov\b|\b1144\b|Orlan", "Kirov-class battlecruiser"), (r"\bA-50", "Beriev A-50"), (r"Okean", "-"), (r"^Akizuki-class", "Akizuki-class destroyer (2010)"),
+    (r"^EC-2$", "Kawasaki C-2"), (r"\bSu-24", "Sukhoi Su-24"), (r"Mirage 2000|\bM2K", "Dassault Mirage 2000"), (r"\bJ-15", "Shenyang J-15"), (r"\b[FT]A-50\b", "KAI T-50 Golden Eagle"),
+    (r"\bE?F-18[AB]?\b|^C\.15\b", "McDonnell Douglas F/A-18 Hornet"), (r"\bScout AH", "Westland Scout"), (r"\bWasp HAS", "Westland Wasp"),
+    (r"Apache AH|\bAH MK 1\b", "AgustaWestland Apache"), (r"\bSH-14", "Westland Lynx"),
+    (r"Sea King (HAS|HC|HU|HAR|AEW|ASaC|Mk)", "Westland Sea King"), (r"Wessex", "Westland Wessex"),
+    # no article describes these units: leave them unmatched rather than take a wrong one
+    (r"^M21-class|^SH-6$", "-"),
+    (r"^Marconi-class$|^Archimede-class$", "-"),
+    (r"^WZ-10$", "-"),  # a jet drone in the game, not the Z-10 helicopter (whose PLA designation is also WZ-10)
+    (r"UH-15|EC725|H225M|Super Cougar", "Eurocopter EC725"),  # Italian nuclear submarines that were never built
 )]
 
 
@@ -426,6 +472,7 @@ def map_units():
             art = pick(q, titles, ok)
             if art:
                 break
+        art = "" if art == "-" else art
         out.append([r["unit_id"], kind, art.replace(" ", "_"), q, r["type"], " | ".join(titles[:3])])
         print(f"[{n + 1}/{len(todo)}] {r['unit_id']}: {q!r} -> {art or '-'}", flush=True)
         if n % 20 == 0:
@@ -458,9 +505,14 @@ def expand_convert(s):
 NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
 
 
-def numbers(s, units_rx):
+def numbers(s, units_rx, euro=False):
+    """Figures followed by a unit. euro=True reads '3.500 t' as 3,500 t (a dot as thousands separator)."""
     s = expand_convert(s)
-    return [float(m.group(1).replace(",", "")) for m in re.finditer(NUM + r"\s*(?:" + units_rx + r")\b", s, flags=re.I)]
+    out = []
+    for m in re.finditer(NUM + r"\s*(?:" + units_rx + r")\b", s, flags=re.I):
+        x = m.group(1)
+        out.append(float(x.replace(".", "")) if euro and re.fullmatch(r"\d{1,3}\.\d{3}", x) else float(x.replace(",", "")))
+    return out
 
 
 def first(vals):
@@ -479,7 +531,7 @@ def published(u, f):
         B = numbers(g("beam"), r"m|metres|meters")
         if B:
             out["beam_m"] = (max(B), "m", g("beam"))
-        D = numbers(g("displacement"), r"t|tons|tonnes|long tons|LT|tonnes full load")
+        D = numbers(g("displacement"), r"t|tons|tonnes|long tons|LT|tonnes full load", euro=True)
         if D:
             out["displacement_t"] = (max(D), "t (largest figure, normally full load or submerged)", g("displacement"))
         S = numbers(g("speed"), r"kn|knots|kt")
@@ -516,12 +568,16 @@ def published(u, f):
     eng = one("eng1 number")
     if eng:
         out["engines"] = (eng, "engines", g("eng1 number"))
-    thrust = one("eng1 kn") or (one("eng1 lbf") or 0) * 0.00444822
-    if thrust:
-        out["thrust_kn"] = (round(thrust, 1), "kN per engine, dry", g("eng1 kn") or g("eng1 lbf"))
-    ab = one("eng1 kn-ab") or (one("eng1 lbf-ab") or 0) * 0.00444822
-    if ab:
-        out["thrust_ab_kn"] = (round(ab, 1), "kN per engine, afterburner", g("eng1 kn-ab") or g("eng1 lbf-ab"))
+    for fig, kn_key, lbf_key, what in (("thrust_kn", "eng1 kn", "eng1 lbf", "dry"),
+                                       ("thrust_ab_kn", "eng1 kn-ab", "eng1 lbf-ab", "afterburner")):
+        kn, lbf = one(kn_key), (one(lbf_key) or 0) * 0.00444822
+        if kn and lbf and abs(kn - lbf) > 0.05 * max(kn, lbf):
+            # the infobox contradicts itself (Super Hornet: 13,000 lbf = 57.8 kN next to 62.3 kN): accept the span
+            lo, hi = sorted((kn, lbf))
+            out[fig] = (round(kn, 1), f"kN per engine, {what} (the article also gives {lbf:.1f} kN in lbf)",
+                        f"{lo:.1f} - {hi:.1f} kN ({g(kn_key)} kN; {g(lbf_key)} lbf)")
+        elif kn or lbf:
+            out[fig] = (round(kn or lbf, 1), f"kN per engine, {what}", g(kn_key) or g(lbf_key))
     power = one("eng1 kw") or (one("eng1 shp") or one("eng1 hp") or 0) * 0.7457
     if power:
         out["power_kw"] = (round(power), "kW per engine", g("eng1 kw") or g("eng1 shp") or g("eng1 hp"))
@@ -594,6 +650,20 @@ def game_values(u):
     return e, vals, {fig: where.get(k) for fig, k in key_of.items()}
 
 
+def in_published_range(gv, raw, fig):
+    """True when the article gives a span ('28.9-39.7 kN', '6,700-7,200 t') and the game value is in it."""
+    m = re.search(NUM + r"\s*(?:-|–|to)\s*" + NUM, expand_convert(raw or ""))
+    if gv is None or not m or fig in ("engines",):
+        return False
+    lo, hi = sorted(float(x.replace(",", "")) for x in m.groups())
+    tol = TOLERANCE.get(fig, 0)
+    return lo > 0 and lo * (1 - tol) <= gv <= hi * (1 + tol)
+
+
+VARIANT_FIGS = {"length_m": lambda raw: numbers(raw, r"m|metres|meters"),
+                "beam_m": lambda raw: numbers(raw, r"m|metres|meters"),
+                "displacement_t": lambda raw: numbers(raw, r"t|tons|tonnes|long tons|LT|tonnes full load", euro=True),
+                "max_speed_kn": lambda raw: numbers(raw, r"kn|knots|kt")}
 FLOOR = re.compile(r"in excess of|or over|\bover\b|more than|or more|\d\s*\+|exceed|at least|\bplus\b", re.I)
 GAME_KEY = {"length_m": "[General] Length", "beam_m": "[General] Beam", "displacement_t": "[Physics] Displacement",
             "max_speed_kn": "[Physics] MaxForwardVelocity", "ceiling_ft": "Ceiling", "span_m": "WingSpan",
@@ -661,7 +731,17 @@ def report():
                 # the sea-level key may sit well below it, never above it
                 flag = "check" if delta > TOLERANCE[fig] else "ok (sea level below the published maximum)" \
                     if delta < -TOLERANCE[fig] else "ok"
-            elif fig == "max_speed_kn" and delta > 0 and FLOOR.search(expand_convert(raw)):
+            elif in_published_range(gv, raw, fig):
+                flag = "ok (within the published range)"
+            elif fig == "thrust_kn" and "thrust_ab_kn" not in pub and game.get("thrust_ab_kn") and \
+                    abs(game["thrust_ab_kn"] - pv) <= TOLERANCE[fig] * pv:
+                # one thrust figure in the infobox, and it is the game's afterburner value (J-11B: 132 kN)
+                flag = "ok (the article's one figure is the afterburning thrust)"
+            elif u["kind"] == "vessel" and fig in VARIANT_FIGS and \
+                    any(abs(gv - x) <= TOLERANCE[fig] * x for x in VARIANT_FIGS[fig](raw)):
+                # 'Diesel-electric: 1,900 t *Nuclear: 6,000 t', '2,400 t (surfaced) * 2,600 t (submerged)'
+                flag = "ok (matches one of the published figures)"
+            elif fig in ("max_speed_kn", "ceiling_ft") and delta > 0 and FLOOR.search(expand_convert(raw)):
                 # navies publish warship and submarine speeds as a floor ("in excess of 30 knots", "25+")
                 flag = "ok (published as a minimum)"
             else:
@@ -682,14 +762,17 @@ def report():
                 flagged.append(row)
     # An article about another ship or aircraft (the 1912 Kongo battlecruiser for the Kongo DDG) differs on
     # every size figure at once; a wrong value in the game file differs on one. Two size figures more than
-    # 40% off mark the match itself as doubtful, and those rows are read as a mapping question first.
+    # 40% off mark the match itself as doubtful, and those rows are read as a mapping question first, unless
+    # another size figure agrees (Pohang PCC-756: 1,220 t as published, but a 130 m hull in the game file).
     size = {"length_m", "beam_m", "displacement_t", "span_m", "empty_kg"}
-    off = defaultdict(int)
+    off, agrees = defaultdict(int), set()
     for r in rows:
         if r["figure"] in size and r["difference"] and abs(float(r["difference"].rstrip("%"))) > 40:
             off[r["unit_id"]] += 1
+        if r["figure"] in size and r["flag"].startswith("ok"):
+            agrees.add(r["unit_id"])
     for r in rows:
-        if r["flag"] == "check" and off[r["unit_id"]] >= 2 and r["mapping"] == "auto":
+        if r["flag"] == "check" and off[r["unit_id"]] >= 2 and r["mapping"] == "auto" and r["unit_id"] not in agrees:
             r["flag"] = "check mapping"
     flagged = [r for r in rows if r["flag"] == "check"]
     doubtful = sorted({(r["unit_id"], r["article"]) for r in rows if r["flag"] == "check mapping"})
