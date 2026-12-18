@@ -2064,6 +2064,61 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "ka52k_9m120_ataka": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "ka52k_9m127_vikhr": {
+        "WeaponCosts": "78170",
+        "CurrentYearCost": "200000",
+        "Category": "ATGM"
+      },
+      "ka52k_9m39_igla-v": {
+        "WeaponCosts": "47795",
+        "CurrentYearCost": "150000",
+        "Category": "SAM"
+      },
+      "ka52k_ataka_launcher": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "ka52k_b8v20a": {
+        "WeaponCosts": "70000",
+        "CurrentYearCost": "70000",
+        "Category": "Pod"
+      },
+      "ka52k_fuel_tank": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "ka52k_igla_launcher": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "ka52k_kh-31a": {
+        "WeaponCosts": "806519",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "ka52k_kh-31p": {
+        "WeaponCosts": "781699",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "ka52k_kh35_rail": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "ka52k_vikhr_launcher": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
       "kai_fueltank_150": {
         "WeaponCosts": "25000",
         "CurrentYearCost": "25000",
@@ -2073,6 +2128,11 @@
         "WeaponCosts": "8000000",
         "CurrentYearCost": "8000000",
         "Category": "Pod"
+      },
+      "kh35_kh-35": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
       },
       "knm_terne_shell": {
         "WeaponCosts": "20000",
@@ -5187,6 +5247,16 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "usn_rgm-111e": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "usn_rim-111e-a": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
       "usn_rim-72c": {
         "WeaponCosts": "550837",
         "CurrentYearCost": "2500000",
@@ -5396,6 +5466,11 @@
         "WeaponCosts": "11725478",
         "CurrentYearCost": "30000000",
         "Category": "ICBM"
+      },
+      "usn_ugm-111e": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
       },
       "usn_ugm-84d_mw": {
         "WeaponCosts": "723923",
@@ -7043,7 +7118,132 @@
         "CurrentYearCost": "0",
         "Category": "Ignore"
       },
+      "civ_ms_adventure_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_allure_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_carnival_conquest": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_carnival_freedom": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_carnival_glory": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_carnival_liberty": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_carnival_valor": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_disney_wish": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_explorer_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_f_diamond": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_harmony_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_majestic_princess": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_mariner_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_midnatsol": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_navigator_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_oasis_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_regal_princess": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_royal_princess": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_seabourn_odyssey": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_seabourn_quest": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_seabourn_sojourn": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
       "civ_ms_searunner_armed": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_symphony_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_trollfjord": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_voyager_of_the_seas": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "civ_ms_wonder_of_the_seas": {
         "VesselCosts": "75000000",
         "CurrentYearCost": "75000000",
         "Category": "Merchant"
@@ -7264,6 +7464,11 @@
         "Category": "Merchant"
       },
       "mor_ptg_lazaga": {
+        "VesselCosts": "50000000",
+        "CurrentYearCost": "50000000",
+        "Category": "PTG"
+      },
+      "neutral_lifeboat_regal": {
         "VesselCosts": "50000000",
         "CurrentYearCost": "50000000",
         "Category": "PTG"
@@ -7541,6 +7746,11 @@
         "CurrentYearCost": "3269000000",
         "Category": "DDG"
       },
+      "usn_cg_bunker_hill_111e": {
+        "VesselCosts": "972000000",
+        "CurrentYearCost": "3269000000",
+        "Category": "DDG"
+      },
       "usn_cg_bunker_hill_vls_2014": {
         "VesselCosts": "972000000",
         "CurrentYearCost": "3269000000",
@@ -7725,6 +7935,11 @@
         "VesselCosts": "6000000000",
         "CurrentYearCost": "6000000000",
         "Category": "SSBN"
+      },
+      "usn_ssn_los_angeles_111e": {
+        "VesselCosts": "3500000000",
+        "CurrentYearCost": "3500000000",
+        "Category": "SSN"
       },
       "usn_ssn_seawolf_2027": {
         "VesselCosts": "2333000000",
@@ -8819,6 +9034,10 @@
         "AircraftCosts": "33800000",
         "CurrentYearCost": "56200000"
       },
+      "usn_mq-25a": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
       "usn_mq-28n": {
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
@@ -8836,6 +9055,18 @@
         "CurrentYearCost": "75000000"
       },
       "wp_ka-31": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "wp_ka-52k": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "wp_ka-52k_1991": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "wp_ka-52k_2010": {
         "AircraftCosts": "30000000",
         "CurrentYearCost": "30000000"
       },
@@ -19599,6 +19830,47 @@
     },
     {
       "kind": "aircraft",
+      "target": "usn_mq-25a",
+      "origin": "completion",
+      "source": null,
+      "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+      "fields": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "usn_mq-28n",
       "origin": "completion",
       "source": null,
@@ -19819,6 +20091,129 @@
     {
       "kind": "aircraft",
       "target": "wp_ka-31",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "wp_ka-52k",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "wp_ka-52k_1991",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "wp_ka-52k_2010",
       "origin": "completion",
       "source": null,
       "basis": "medium military helicopter fitted replacement proxy",
@@ -43398,6 +43793,720 @@
     },
     {
       "kind": "vessel",
+      "target": "civ_ms_adventure_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_allure_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_carnival_conquest",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_carnival_freedom",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_carnival_glory",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_carnival_liberty",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_carnival_valor",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_disney_wish",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_explorer_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_f_diamond",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_harmony_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_majestic_princess",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_mariner_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_midnatsol",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_navigator_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_oasis_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_regal_princess",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "civ_ms_roro_ferry",
       "source": "civ_ms_roro_b",
       "origin": "mapping",
@@ -43407,6 +44516,174 @@
         "CurrentYearCost": "117000000",
         "Category": "Merchant"
       }
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_royal_princess",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_seabourn_odyssey",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_seabourn_quest",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_seabourn_sojourn",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "vessel",
@@ -43473,6 +44750,174 @@
         "CurrentYearCost": "117000000",
         "Category": "Merchant"
       }
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_symphony_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_trollfjord",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_voyager_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_ms_wonder_of_the_seas",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "vessel",
@@ -45463,6 +46908,48 @@
         "CurrentYearCost": "35000000",
         "Category": "PTM"
       }
+    },
+    {
+      "kind": "vessel",
+      "target": "neutral_lifeboat_regal",
+      "origin": "completion",
+      "source": null,
+      "basis": "small patrol/missile craft replacement proxy, excluding ammunition",
+      "fields": {
+        "VesselCosts": "50000000",
+        "CurrentYearCost": "50000000",
+        "Category": "PTG"
+      },
+      "completion": {
+        "model": "missile_boat",
+        "historical": "50000000",
+        "current": "50000000",
+        "category": "PTG",
+        "source": null,
+        "basis": "small patrol/missile craft replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "25000000",
+        "current_high": "100000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "vessel",
@@ -48872,6 +50359,48 @@
     },
     {
       "kind": "vessel",
+      "target": "usn_cg_bunker_hill_111e",
+      "origin": "completion",
+      "source": "usn_cg_ticonderogavls",
+      "basis": "design/family/role catalog comparator usn_cg_ticonderogavls; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "VesselCosts": "972000000",
+        "CurrentYearCost": "3269000000",
+        "Category": "DDG"
+      },
+      "completion": {
+        "model": "destroyer",
+        "historical": "972000000",
+        "current": "3269000000",
+        "category": "DDG",
+        "source": "usn_cg_ticonderogavls",
+        "basis": "design/family/role catalog comparator usn_cg_ticonderogavls; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "1634500000",
+        "current_high": "6538000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "usn_cg_bunker_hill_vls_2004",
       "source": "usn_cg_ticonderoga_vls_2004",
       "origin": "mapping",
@@ -50586,6 +52115,48 @@
         "confidence": "rough model",
         "current_low": "3000000000",
         "current_high": "12000000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "usn_ssn_los_angeles_111e",
+      "origin": "completion",
+      "source": null,
+      "basis": "nuclear attack submarine replacement proxy, excluding weapons",
+      "fields": {
+        "VesselCosts": "3500000000",
+        "CurrentYearCost": "3500000000",
+        "Category": "SSN"
+      },
+      "completion": {
+        "model": "ssn",
+        "historical": "3500000000",
+        "current": "3500000000",
+        "category": "SSN",
+        "source": null,
+        "basis": "nuclear attack submarine replacement proxy, excluding weapons",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1750000000",
+        "current_high": "7000000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -62437,6 +64008,468 @@
     },
     {
       "kind": "weapon",
+      "target": "ka52k_9m120_ataka",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "695036",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1987,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_9m127_vikhr",
+      "origin": "completion",
+      "source": null,
+      "basis": "guided anti-armour/light-strike missile proxy",
+      "fields": {
+        "WeaponCosts": "78170",
+        "CurrentYearCost": "200000",
+        "Category": "ATGM"
+      },
+      "completion": {
+        "model": "atgm",
+        "historical": "78170",
+        "current": "200000",
+        "category": "ATGM",
+        "source": null,
+        "basis": "guided anti-armour/light-strike missile proxy",
+        "source_id": "policy",
+        "historical_year": 1990,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "100000",
+        "current_high": "400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_9m39_igla-v",
+      "origin": "completion",
+      "source": null,
+      "basis": "man-portable/short-range missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "47795",
+        "CurrentYearCost": "150000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "manpad",
+        "historical": "47795",
+        "current": "150000",
+        "category": "SAM",
+        "source": null,
+        "basis": "man-portable/short-range missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1985,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "75000",
+        "current_high": "300000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_ataka_launcher",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_b8v20a",
+      "origin": "completion",
+      "source": null,
+      "basis": "nineteen-tube reusable digital rocket-pod hardware, excluding rockets; PB2020 LAU-61 comparator rounded to 2026",
+      "fields": {
+        "WeaponCosts": "70000",
+        "CurrentYearCost": "70000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "large_pod",
+        "historical": "70000",
+        "current": "70000",
+        "category": "Pod",
+        "source": null,
+        "basis": "nineteen-tube reusable digital rocket-pod hardware, excluding rockets; PB2020 LAU-61 comparator rounded to 2026",
+        "source_id": "pods",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "35000",
+        "current_high": "140000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Navy PB2020 PANMC, Airborne Rockets P-40a: LAU-68 F/A $19,000 and LAU-61 G/A $52,188.40, launcher hardware excluding separate rockets",
+          "url": "https://www.secnav.navy.mil/fmc/fmb/Documents/20pres/PANMC_BOOK.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_fuel_tank",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_igla_launcher",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_kh-31a",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "806519",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "806519",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1991,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_kh-31p",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "781699",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "781699",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1990,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_kh35_rail",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "ka52k_vikhr_launcher",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "kai_fueltank_150",
       "origin": "completion",
       "source": null,
@@ -62501,6 +64534,48 @@
         "confidence": "rough model",
         "current_low": "4000000",
         "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "kh35_kh-35",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "695036",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "695036",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1987,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -91528,6 +93603,90 @@
     },
     {
       "kind": "weapon",
+      "target": "usn_rgm-111e",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_rim-111e-a",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "2500000",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "usn_rim-162e",
       "source": "usn_rim-162h",
       "origin": "mapping",
@@ -93904,6 +96063,48 @@
         "CurrentYearCost": "3000000",
         "Category": "ASM"
       }
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_ugm-111e",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "weapon",
@@ -103315,27 +105516,27 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2366,
-      "historical_known": 2366,
-      "current_known": 2366,
-      "sest_eligible": 152,
-      "sest_historical_known": 152,
-      "sest_current_known": 152,
+      "eligible": 2381,
+      "historical_known": 2381,
+      "current_known": 2381,
+      "sest_eligible": 155,
+      "sest_historical_known": 155,
+      "sest_current_known": 155,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1046,
-      "historical_known": 1046,
-      "current_known": 1046,
+      "eligible": 1074,
+      "historical_known": 1074,
+      "current_known": 1074,
       "sest_eligible": 377,
       "sest_historical_known": 377,
       "sest_current_known": 377,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 814,
-      "historical_known": 814,
-      "current_known": 814,
+      "eligible": 818,
+      "historical_known": 818,
+      "current_known": 818,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -117580,6 +119781,424 @@
       },
       {
         "kind": "weapon",
+        "id": "ka52k_9m120_ataka",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_9m120_ataka.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "695036",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "695036",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1987,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1987,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_9m127_vikhr",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_9m127_vikhr.ini",
+        "category": "ATGM",
+        "type": "Missile",
+        "historical": "78170",
+        "current": "200000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "guided anti-armour/light-strike missile proxy",
+          "current": "guided anti-armour/light-strike missile proxy"
+        },
+        "completion": {
+          "model": "atgm",
+          "historical": "78170",
+          "current": "200000",
+          "category": "ATGM",
+          "source": null,
+          "basis": "guided anti-armour/light-strike missile proxy",
+          "source_id": "policy",
+          "historical_year": 1990,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "100000",
+          "current_high": "400000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1990,
+        "current_low": "100000",
+        "current_high": "400000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_9m39_igla-v",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_9m39_igla-v.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "47795",
+        "current": "150000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "man-portable/short-range missile complete-round proxy",
+          "current": "man-portable/short-range missile complete-round proxy"
+        },
+        "completion": {
+          "model": "manpad",
+          "historical": "47795",
+          "current": "150000",
+          "category": "SAM",
+          "source": null,
+          "basis": "man-portable/short-range missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1985,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "75000",
+          "current_high": "300000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1985,
+        "current_low": "75000",
+        "current_high": "300000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_ataka_launcher",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_ataka_launcher.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_b8v20a",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_b8v20a.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "70000",
+        "current": "70000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "nineteen-tube reusable digital rocket-pod hardware, excluding rockets; PB2020 LAU-61 comparator rounded to 2026",
+          "current": "nineteen-tube reusable digital rocket-pod hardware, excluding rockets; PB2020 LAU-61 comparator rounded to 2026"
+        },
+        "completion": {
+          "model": "large_pod",
+          "historical": "70000",
+          "current": "70000",
+          "category": "Pod",
+          "source": null,
+          "basis": "nineteen-tube reusable digital rocket-pod hardware, excluding rockets; PB2020 LAU-61 comparator rounded to 2026",
+          "source_id": "pods",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "35000",
+          "current_high": "140000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "35000",
+        "current_high": "140000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_fuel_tank",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_fuel_tank.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_igla_launcher",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_igla_launcher.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_kh-31a",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_kh-31a.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "806519",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "806519",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1991,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1991,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_kh-31p",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_kh-31p.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "781699",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "781699",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1990,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1990,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_kh35_rail",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_kh35_rail.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "ka52k_vikhr_launcher",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/ka52k_vikhr_launcher.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
         "id": "kai_fueltank_150",
         "owner": "3752415457",
         "path": "mods-source/3752415457/ammunition/kai_fueltank_150.ini",
@@ -117773,6 +120392,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "kh35_kh-35",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/ammunition/kh35_kh-35.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "695036",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "695036",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1987,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1987,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -157736,6 +160393,44 @@
       },
       {
         "kind": "weapon",
+        "id": "usn_rgm-111e",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/usn_rgm-111e.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "2000000",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
         "id": "usn_rgm-184a",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/ammunition/usn_rgm-184a.ini",
@@ -158237,6 +160932,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_rim-111e-a",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/usn_rim-111e-a.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "2500000",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "2500000",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1250000",
+        "current_high": "5000000"
       },
       {
         "kind": "weapon",
@@ -162305,6 +165038,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_ugm-111e",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/usn_ugm-111e.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "2000000",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -178456,6 +181227,82 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_adventure_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_adventure_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_allure_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_allure_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_amra",
         "owner": "3605013271",
         "path": "mods-source/3605013271/vessels/civ_ms_amra.ini",
@@ -178600,6 +181447,234 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_carnival_conquest",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_carnival_conquest.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_carnival_freedom",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_carnival_freedom.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_carnival_glory",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_carnival_glory.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_carnival_liberty",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_carnival_liberty.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_carnival_valor",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_carnival_valor.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_disney_wish",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_disney_wish.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_encounter",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/vessels/civ_ms_encounter.ini",
@@ -178621,6 +181696,82 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_explorer_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_explorer_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_f_diamond",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_f_diamond.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
       },
       {
         "kind": "vessel",
@@ -178693,6 +181844,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_harmony_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_harmony_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
       },
       {
         "kind": "vessel",
@@ -178792,6 +181981,82 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_majestic_princess",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_majestic_princess.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_mariner_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_mariner_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_mercur",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/civ_ms_mercur.ini",
@@ -178840,6 +182105,44 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_midnatsol",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_midnatsol.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_murom",
         "owner": "3605013271",
         "path": "mods-source/3605013271/vessels/civ_ms_murom.ini",
@@ -178864,6 +182167,82 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_navigator_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_navigator_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_oasis_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_oasis_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_poltava",
         "owner": "3605013271",
         "path": "mods-source/3605013271/vessels/civ_ms_poltava.ini",
@@ -178885,6 +182264,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_regal_princess",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_regal_princess.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
       },
       {
         "kind": "vessel",
@@ -179032,6 +182449,44 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_ms_royal_princess",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_royal_princess.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "civ_ms_seabee",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/civ_ms_seabee.ini",
@@ -179053,6 +182508,120 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_seabourn_odyssey",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_seabourn_odyssey.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_seabourn_quest",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_seabourn_quest.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_seabourn_sojourn",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_seabourn_sojourn.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
       },
       {
         "kind": "vessel",
@@ -179211,6 +182780,158 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_symphony_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_symphony_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_trollfjord",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_trollfjord.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_voyager_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_voyager_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_ms_wonder_of_the_seas",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/civ_ms_wonder_of_the_seas.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
       },
       {
         "kind": "vessel",
@@ -185179,6 +188900,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "neutral_lifeboat_regal",
+        "owner": "3850035178",
+        "path": "mods-source/3850035178/vessels/neutral_lifeboat_regal.ini",
+        "category": "PTG",
+        "type": "Vessel",
+        "historical": "50000000",
+        "current": "50000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "small patrol/missile craft replacement proxy, excluding ammunition",
+          "current": "small patrol/missile craft replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "missile_boat",
+          "historical": "50000000",
+          "current": "50000000",
+          "category": "PTG",
+          "source": null,
+          "basis": "small patrol/missile craft replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "25000000",
+          "current_high": "100000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "25000000",
+        "current_high": "100000000"
       },
       {
         "kind": "vessel",
@@ -193452,6 +197211,44 @@
       },
       {
         "kind": "vessel",
+        "id": "usn_cg_bunker_hill_111e",
+        "owner": "3856830765",
+        "path": "mods-source/3856830765/vessels/usn_cg_bunker_hill_111e.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "972000000",
+        "current": "3269000000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator usn_cg_ticonderogavls; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator usn_cg_ticonderogavls; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "destroyer",
+          "historical": "972000000",
+          "current": "3269000000",
+          "category": "DDG",
+          "source": "usn_cg_ticonderogavls",
+          "basis": "design/family/role catalog comparator usn_cg_ticonderogavls; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "1634500000",
+          "current_high": "6538000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "1634500000",
+        "current_high": "6538000000"
+      },
+      {
+        "kind": "vessel",
         "id": "usn_cg_bunker_hill_vls_2004",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/usn_cg_bunker_hill_vls_2004.ini",
@@ -198959,6 +202756,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "usn_ssn_los_angeles_111e",
+        "owner": "3856830765",
+        "path": "mods-source/3856830765/vessels/usn_ssn_los_angeles_111e.ini",
+        "category": "SSN",
+        "type": "Submarine",
+        "historical": "3500000000",
+        "current": "3500000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "nuclear attack submarine replacement proxy, excluding weapons",
+          "current": "nuclear attack submarine replacement proxy, excluding weapons"
+        },
+        "completion": {
+          "model": "ssn",
+          "historical": "3500000000",
+          "current": "3500000000",
+          "category": "SSN",
+          "source": null,
+          "basis": "nuclear attack submarine replacement proxy, excluding weapons",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1750000000",
+          "current_high": "7000000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1750000000",
+        "current_high": "7000000000"
       },
       {
         "kind": "vessel",
@@ -222378,6 +226213,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "usn_mq-25a",
+        "owner": "3851166726",
+        "path": "mods-source/3851166726/aircraft/usn_mq-25a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "current": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "usn_mq-28n",
         "owner": "3855033344",
         "path": "mods-source/3855033344/aircraft/usn_mq-28n.ini",
@@ -223589,6 +227462,120 @@
         "id": "wp_ka-31",
         "owner": "3438479626",
         "path": "mods-source/3438479626/aircraft/wp_ka-31.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "wp_ka-52k",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/aircraft/wp_ka-52k.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "wp_ka-52k_1991",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/aircraft/wp_ka-52k_1991.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "wp_ka-52k_2010",
+        "owner": "3854411880",
+        "path": "mods-source/3854411880/aircraft/wp_ka-52k_2010.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "30000000",
@@ -246004,9 +249991,9 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2236,
-      "vessel": 368,
-      "aircraft": 394,
+      "weapon": 2266,
+      "vessel": 424,
+      "aircraft": 402,
       "land": 1041
     },
     "known_fields_preserved": 5481,
@@ -246014,19 +250001,19 @@
       "Ballistic": 27,
       "Decoy": 66,
       "Gun": 229,
-      "ASM": 414,
+      "ASM": 420,
       "AAM": 268,
       "Rocket": 31,
-      "Pod": 229,
-      "ATGM": 39,
+      "Pod": 234,
+      "ATGM": 40,
       "Ignore": 35,
       "Torpedo": 232,
       "Land Attack": 81,
-      "Fuel tank": 101,
+      "Fuel tank": 102,
       "Bomb": 122,
       "ARM": 42,
       "ASW": 65,
-      "SAM": 309,
+      "SAM": 311,
       "Sonobuoy": 76,
       "ICBM": 5,
       "SS": 55,
@@ -246034,8 +250021,8 @@
       "AO": 14,
       "CVL": 20,
       "DD": 26,
-      "Merchant": 70,
-      "PTG": 21,
+      "Merchant": 95,
+      "PTG": 22,
       "FFG": 121,
       "FS": 17,
       "LHD": 7,
@@ -246052,7 +250039,7 @@
       "RAFT": 8,
       "AGI": 6,
       "CL": 3,
-      "DDG": 208,
+      "DDG": 209,
       "CV": 27,
       "FF": 45,
       "LPH": 7,
@@ -246060,7 +250047,7 @@
       "CVN": 17,
       "LC": 12,
       "SSBN": 26,
-      "SSN": 71,
+      "SSN": 72,
       "FSG": 6,
       "TUG": 1,
       "AKL": 1,
@@ -246099,7 +250086,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 812,
+      "Aircraft": 816,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

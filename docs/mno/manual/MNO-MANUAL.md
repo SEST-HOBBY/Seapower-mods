@@ -174,7 +174,7 @@ MNO has two layers:
 | Bases | 196 |
 | Force groups | 343 |
 | Patrol routes | 59 |
-| Recruitment (shipyard) entries | 1,682 |
+| Recruitment (shipyard) entries | 1,689 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |

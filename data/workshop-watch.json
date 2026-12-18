@@ -975,6 +975,11 @@
    "title": "wp_sattelite_center"
   },
   {
+   "id": "3851166726",
+   "supplies": "other campaigns",
+   "title": "Boeing MQ-25A Stingray Carrier UAV"
+  },
+  {
    "id": "3628203171",
    "supplies": "other campaigns",
    "title": "Bréguet Br.1050 Alizé"
@@ -983,6 +988,11 @@
    "id": "3628201887",
    "supplies": "other campaigns",
    "title": "Clemenceau-class Aircraft Carrier"
+  },
+  {
+   "id": "3850035178",
+   "supplies": "other campaigns",
+   "title": "Cruise Ships & Liners"
   },
   {
    "id": "3555361900",
@@ -1020,9 +1030,19 @@
    "title": "Ground Upgrade: MBT"
   },
   {
+   "id": "3856830765",
+   "supplies": "other campaigns",
+   "title": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)"
+  },
+  {
    "id": "3556629790",
    "supplies": "other campaigns",
    "title": "ICBM silos"
+  },
+  {
+   "id": "3854411880",
+   "supplies": "other campaigns",
+   "title": "Ka-52K Katran (alt-history 1985)"
   },
   {
    "id": "3759042728",
@@ -3707,6 +3727,24 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_ka-27rdl_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_ka-31_squadrons": {
+   "unit": "wp_ka-31_squadrons",
+   "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/wp_ka-31_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_ka-52k_2010_squadrons": {
+   "unit": "wp_ka-52k_2010_squadrons",
+   "supplier": "3854411880",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/wp_ka-52k_2010_squadrons_RU_SEST.ini"
    ]
   },
   "aircraft/wp_mig-29a": {
@@ -15122,6 +15160,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "vessels/usn_cg_bunker_hill_111e": {
+   "unit": "usn_cg_bunker_hill_111e",
+   "supplier": "3856830765",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "vessels/usn_cg_bunker_hill_vls_2004": {
    "unit": "usn_cg_bunker_hill_vls_2004",
    "supplier": "3390330875",
@@ -16912,6 +16960,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usn_mq-25a": {
+   "unit": "usn_mq-25a",
+   "supplier": "3851166726",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_mq-28n": {
    "unit": "usn_mq-28n",
    "supplier": "3855033344",
@@ -17176,6 +17234,16 @@
    "unit": "usn_ssgn_virginia_blk5_vpm",
    "supplier": "3390330875",
    "mno_copy": true,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "vessels/usn_ssn_los_angeles_111e": {
+   "unit": "usn_ssn_los_angeles_111e",
+   "supplier": "3856830765",
+   "mno_copy": false,
    "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
@@ -17811,6 +17879,36 @@
   "aircraft/wp_ka-31": {
    "unit": "wp_ka-31",
    "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_ka-52k": {
+   "unit": "wp_ka-52k",
+   "supplier": "3854411880",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_ka-52k_1991": {
+   "unit": "wp_ka-52k_1991",
+   "supplier": "3854411880",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_ka-52k_2010": {
+   "unit": "wp_ka-52k_2010",
+   "supplier": "3854411880",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -18777,11 +18875,11 @@
   }
  },
  "stats": {
-  "required_items": 215,
-  "units_named": 2792,
-  "units_from_required_items": 1810,
+  "required_items": 219,
+  "units_named": 2800,
+  "units_from_required_items": 1818,
   "names_that_are_not_units": 195,
-  "suppliers": 182
+  "suppliers": 185
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
@@ -18977,8 +19075,10 @@
   "3826396311": "Sea Power Pop-Out Windows",
   "3826122523": "Sea Power Topographic Map",
   "3636213685": "wp_sattelite_center",
+  "3851166726": "Boeing MQ-25A Stingray Carrier UAV",
   "3628203171": "Bréguet Br.1050 Alizé",
   "3628201887": "Clemenceau-class Aircraft Carrier",
+  "3850035178": "Cruise Ships & Liners",
   "3555361900": "Etendard Family Jets",
   "3776730617": "EUROMOD-Armada de Chile",
   "3678767059": "Euromod-Brazilian Armed Forces(2000)",
@@ -18986,7 +19086,9 @@
   "3591820675": "F-8 Crusader",
   "3412480633": "Ground Upgrade: IFV",
   "3410473695": "Ground Upgrade: MBT",
+  "3856830765": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)",
   "3556629790": "ICBM silos",
+  "3854411880": "Ka-52K Katran (alt-history 1985)",
   "3759042728": "Mare Nostrum '28",
   "3840530663": "Mil Mi-6 Hook",
   "3779799226": "Operation STEADFAST LANTERN",

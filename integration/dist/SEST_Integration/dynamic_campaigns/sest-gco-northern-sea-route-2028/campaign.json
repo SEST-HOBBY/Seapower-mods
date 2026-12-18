@@ -2030,6 +2030,7 @@
     "usn_ka-3b": 118,
     "usn_mh-60r_p2": 39,
     "usn_mh-60s": 39,
+    "usn_mq-25a": 60,
     "usn_mq-28n": 40,
     "usn_Mugin5705": 28,
     "usn_orlan10705": 28,
@@ -2073,6 +2074,9 @@
     "wp_ka-27rdl": 242,
     "wp_ka-29": 25,
     "wp_ka-31": 242,
+    "wp_ka-52k": 25,
+    "wp_ka-52k_1991": 25,
+    "wp_ka-52k_2010": 25,
     "wp_ka_25e": 118,
     "wp_ka_27PL": 39,
     "wp_lim-6": 46,
@@ -2575,6 +2579,7 @@
     "usn_cg_belknap": 232,
     "usn_cg_belknap_72": 232,
     "usn_cg_bunker_hill": 243,
+    "usn_cg_bunker_hill_111e": 243,
     "usn_cg_bunker_hill_vls_2004": 243,
     "usn_cg_bunker_hill_vls_2014": 243,
     "usn_cg_bunker_hill_vls_2024_late": 243,
@@ -2761,6 +2766,7 @@
     "usn_ssgn_virginia_blk5_ext": 253,
     "usn_ssgn_virginia_blk5_vpm": 253,
     "usn_ssn_los_angeles": 195,
+    "usn_ssn_los_angeles_111e": 195,
     "usn_ssn_los_angeles_76": 195,
     "usn_ssn_los_angeles_flight2": 180,
     "usn_ssn_los_angeles_flight3": 180,
@@ -3052,6 +3058,12 @@
     },
     {
       "unit": "usn_cg_bunker_hill",
+      "side": "blue",
+      "nation": "US",
+      "tier": 3
+    },
+    {
+      "unit": "usn_cg_bunker_hill_111e",
       "side": "blue",
       "nation": "US",
       "tier": 3
@@ -3946,6 +3958,12 @@
     },
     {
       "unit": "usn_ssn_los_angeles",
+      "side": "blue",
+      "nation": "US",
+      "tier": 2
+    },
+    {
+      "unit": "usn_ssn_los_angeles_111e",
       "side": "blue",
       "nation": "US",
       "tier": 2
@@ -5429,6 +5447,13 @@
     },
     {
       "unit": "usn_mh-60s",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usn_mq-25a",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -12818,6 +12843,27 @@
     },
     {
       "unit": "wp_ka-29",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_ka-52k",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_ka-52k_1991",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_ka-52k_2010",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

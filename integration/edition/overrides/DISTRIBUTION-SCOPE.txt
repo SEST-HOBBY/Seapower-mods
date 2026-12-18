@@ -8,7 +8,7 @@ SEST-DEV). The photographs (Gallery, loading screens, menu film) keep
 their own licences, listed in Gallery\PHOTO_CREDITS.txt,
 LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt.
 
-Edited copies of other authors' unit, weapon and base files (616 files,
+Edited copies of other authors' unit, weapon and base files (619 files,
 most under vessels\, ammunition\, aircraft\ and land_units\). They
 correct data and add the loadouts, bases and cross-deck entries the
 campaigns use. They stay under their original authors' terms, and

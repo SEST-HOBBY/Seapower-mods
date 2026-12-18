@@ -113,7 +113,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (151): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (155): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -132,6 +132,7 @@ shared file wins for the mods above.
   3480965706    B-2 Spirit
   3821992229    B-21 Raider
   3768036424    Better TacMap
+  3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3628203171    Bréguet Br.1050 Alizé
   3600788156    Buildings and Targets for Missions
   3564792549    BUK-M3
@@ -143,6 +144,7 @@ shared file wins for the mods above.
   3807187341    Combat Cost Tracker
   3819427362    Contact Log
   3806686336    Coordinated Strike Tool
+  3850035178    Cruise Ships & Liners
   3558173926    David's Sling
   3813157776    Dynamic Campaign Mod
   3813033771    EC-2 Stand Off Jammer
@@ -164,6 +166,7 @@ shared file wins for the mods above.
   3410473695    Ground Upgrade: MBT
   3508275114    Ground Upgrade: SPAA
   3818251045    Group Manager
+  3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
   3556629790    ICBM silos
   3790594162    Identify Expanded
   3549377308    Iran Bell-212
@@ -175,6 +178,7 @@ shared file wins for the mods above.
   3520352434    JAS-39 Gripen
   3802216383    JMSDF Hyūga Class — Hyūga & Ise
   3776340577    Ka-27RLD
+  3854411880    Ka-52K Katran (alt-history 1985)
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)
   3559495372    Lockheed AC-130 Pack
   3759042728    Mare Nostrum '28
