@@ -1,0 +1,74 @@
+# The game's own vessels with a [FlightDeck] on Steam's Default Public Version,
+# Sea Power 0.9.3-261116 (Seapower-Scripts.dll 5e9d1a19...), read from
+# StreamingAssets/original/vessels on the owner's PC on 18 Dec 2026.
+#
+# MNO 1.1.1 supports the latest standard build and the latest public beta.
+# Later builds gave more of the game's hulls a flight deck (usn_ddg_coontz and
+# usn_lpd_austin by 0.9.3-261216). A #!extend stub that writes [FlightDeck] into
+# a hull that has none on the standard build makes one: the game's unit loader
+# (SimpleObjectParameters.InitializeSimpleParameters) then reads the missing
+# [AirGroup] as null and stops at "Loading Unit Metadata". SEST Cross-Deck
+# (integration/cross-deck/build_pack.py) therefore extends a game hull only
+# when it is listed here. Update this list when the standard build changes.
+ara_cl_belgrano
+ara_cv_veinticinco_de_mayo
+ara_dd_comodoro_py
+ara_dd_sumner_fram2
+ara_ddg_hercules
+ins_ptg_aliya
+jmsdf_dd_hatsuyuki
+jmsdf_dd_minegumo
+jmsdf_dd_takatsuki
+jmsdf_ddh_haruna
+ran_ffg_adelaide_shorthull
+rn_cv_centaur
+rn_cvs_invincible
+rn_ddg_county_batch1
+rn_ddg_county_batch2
+rn_ddg_county_batch2_75
+rn_ddg_sheffield
+rn_ddg_sheffield_batch0
+rn_ddg_sheffield_batch2
+rn_ff_amazon
+rn_ff_broadsword
+rn_ff_leander
+rn_ff_leander_batch1
+rn_ff_leander_batch2
+rn_ff_rothesay
+usn_avp_barnegat_mod
+usn_cg_belknap
+usn_cg_belknap_72
+usn_cg_bunker_hill
+usn_cg_ticonderoga
+usn_cgn_alaska
+usn_cv_america_79
+usn_cv_forrestal_75
+usn_cv_kitty_hawk
+usn_cvn_enterprise
+usn_cvn_nimitz
+usn_dd_gearing
+usn_dd_gearing_fram2
+usn_dd_spruance
+usn_dd_spruance_abl
+usn_dd_spruance_vls
+usn_ddg_kidd
+usn_ff_garcia
+usn_ff_knox
+usn_ff_knox_72
+usn_ff_knox_84
+usn_ffg_brooke
+usn_ffg_oliver_hazard_perry
+usn_ffg_oliver_hazard_perry_longhull
+usn_lha_tarawa
+wp_bdk_ivan_rogov
+wp_bpk_kara
+wp_bpk_kresta2
+wp_bpk_udaloy
+wp_cv_orel
+wp_em_sovremenny
+wp_ms_roro_b
+wp_pkr_moskva
+wp_rkr_kirov
+wp_rkr_kresta1
+wp_rkr_slava
+wp_takr_kiev
