@@ -100,14 +100,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-572 of the unit files here are another author's file with
+575 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 572 below
+every file of its kind in the collection, and the 575 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -413,6 +413,11 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/usn_cvn_ford.ini
       100%  vessels/usn_cvn_ford_jsf.ini
       100%  vessels/usn_cvn_ford_legacy.ini
+
+  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor  (workshop 3856830765)
+      100%  ammunition/usn_rgm-111e.ini
+      100%  ammunition/usn_rim-111e-a.ini
+      100%  ammunition/usn_ugm-111e.ini
 
   J-20 (歼-20 威龙)  (workshop 3591563716)
       100%  aircraft/plaaf_j-20a.ini

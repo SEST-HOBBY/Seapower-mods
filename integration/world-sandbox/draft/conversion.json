@@ -8254,8 +8254,10 @@
     "civ_ms_ivan_franko",
     "civ_ms_kommunist",
     "civ_ms_mairangi_bay",
+    "civ_ms_majestic_princess",
     "civ_ms_mercur",
     "civ_ms_metallurg_anosov",
+    "civ_ms_midnatsol",
     "civ_ms_murom",
     "civ_ms_poltava",
     "civ_ms_ritina",
@@ -8270,6 +8272,7 @@
     "civ_ms_searunner_mod",
     "civ_ms_slavyansk",
     "civ_ms_super_p",
+    "civ_ms_trollfjord",
     "civ_ms_yuniy_partizan",
     "civ_tu-154",
     "civ_v35",
@@ -8314,24 +8317,29 @@
   },
   "other_nations": {
    "Argentina": 15,
+   "Bahamas": 14,
    "Unknown": 5,
+   "Panama": 5,
    "DDR": 4,
    "Peru": 3,
    "Kazakhstan": 2,
    "Malaysia": 2,
    "Yuktobanian": 2,
    "pirates": 2,
+   "Bermuda": 2,
    "Morocco": 2,
    "South_Vietnam": 2,
    "Finland": 1,
    "Singapore": 1,
    "Ukraine": 1,
-   "Libya": 1
+   "Malta": 1,
+   "Libya": 1,
+   "Civilian": 1
   },
   "catalogue_by_side_nation": {
    "blue US": {
-    "ships": 260,
-    "aircraft": 180
+    "ships": 262,
+    "aircraft": 181
    },
    "blue Australia": {
     "ships": 48,
@@ -8455,7 +8463,7 @@
    },
    "red Russia": {
     "ships": 124,
-    "aircraft": 108
+    "aircraft": 111
    },
    "red Iran": {
     "ships": 12,
@@ -9310,6 +9318,7 @@
   "usn_ka-3b": "Role EW",
   "usn_mh-60r_p2": "Role ASW",
   "usn_mh-60s": "Role ASuW",
+  "usn_mq-25a": "Role Tanker",
   "usn_mq-28n": "Role AirSuperiority",
   "usn_Mugin5705": "Role Recon",
   "usn_orlan10705": "Role Recon",
@@ -9353,6 +9362,9 @@
   "wp_ka-27rdl": "Role AEW",
   "wp_ka-29": "Role Attack",
   "wp_ka-31": "Role AEW",
+  "wp_ka-52k": "Role Attack",
+  "wp_ka-52k_1991": "Role Attack",
+  "wp_ka-52k_2010": "Role Attack",
   "wp_ka_25e": "Role EW",
   "wp_ka_27PL": "Role ASW",
   "wp_lim-6": "Role Fighter",
@@ -9855,6 +9867,7 @@
   "usn_cg_belknap": "Displacement 8957 t",
   "usn_cg_belknap_72": "Displacement 8957 t",
   "usn_cg_bunker_hill": "Displacement 9600 t",
+  "usn_cg_bunker_hill_111e": "Displacement 9600 t",
   "usn_cg_bunker_hill_vls_2004": "Displacement 9600 t",
   "usn_cg_bunker_hill_vls_2014": "Displacement 9600 t",
   "usn_cg_bunker_hill_vls_2024_late": "Displacement 9600 t",
@@ -10041,6 +10054,7 @@
   "usn_ssgn_virginia_blk5_ext": "Displacement 10200 t",
   "usn_ssgn_virginia_blk5_vpm": "Displacement 10200 t",
   "usn_ssn_los_angeles": "Displacement 6920 t",
+  "usn_ssn_los_angeles_111e": "Displacement 6920 t",
   "usn_ssn_los_angeles_76": "Displacement 6920 t",
   "usn_ssn_los_angeles_flight2": "Displacement 6150 t",
   "usn_ssn_los_angeles_flight3": "Displacement 6180 t",
@@ -10192,8 +10206,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1683,
-  "values": 1683,
+  "catalogue": 1689,
+  "values": 1689,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
