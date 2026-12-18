@@ -17,9 +17,13 @@ FIRST START
 2. In the Mod Manager put MNO Loader at the very top and Modern Naval
    Operations right below it, and make sure Keel is enabled. With MNO
    above MNO Loader, Keel shows three load-order warnings.
-3. Start the game. Keel asks once whether to trust MNO Loader's
-   MNO.Preparer.dll. Choose Trust: MNO never trusts itself, and Keel
-   asks again only when that file changes.
+3. Start the game to the main menu and click Keel's card at the
+   bottom left (or press Ctrl+Shift+K). If the report starts with
+   "Waiting for your OK: MNO Loader", press Trust and restart the
+   game. Keel 0.9.0 does not show its Trust question while MNO's
+   menu background is starting, so it may never ask on its own.
+   MNO never trusts itself; Keel asks again only when MNO Loader's
+   MNO.Preparer.dll changes.
 4. At the main menu Keel's panel (and BepInEx\Keel-report.txt) lists
    what MNO Loader adapted, what it held and why.
 
