@@ -204,5 +204,33 @@ class BuiltStubs(unittest.TestCase):
                 self.assertEqual(dist.read_bytes(), built.read_bytes())
 
 
+class StandardBuildDecks(unittest.TestCase):
+    """MNO supports the latest standard build (0.9.3-261116) and the latest
+    public beta. A stub that writes [FlightDeck] into a game hull with no deck
+    on the standard build makes a deck without an [AirGroup], and that build's
+    unit loader (SimpleObjectParameters.InitializeSimpleParameters) stops at
+    "Loading Unit Metadata" on it: MNO 1.1's Coontz and Austin stubs did, on
+    the owner's PC, 18 Dec 2026. No shipped #!extend file may do that."""
+
+    def test_no_shipped_extend_gives_a_standard_build_hull_a_deck(self):
+        decks = builder().standard_build_decks()
+        self.assertIn("usn_ffg_oliver_hazard_perry", decks)
+        vanilla = ROOT / "mods-source/_vanilla/original/vessels"
+        bad = []
+        for f in sorted(DIST.parent.rglob("*.ini")):
+            text = f.read_text(encoding="utf-8-sig", errors="replace")
+            head = re.match(r"\s*#!extend\s+vessels/([^\s,]+)\.ini", text)
+            if not head or not re.search(r"^\[FlightDeck\]", text, re.M | re.I):
+                continue
+            uid = head.group(1)
+            if (vanilla / f"{uid}.ini").is_file() and uid not in decks:
+                bad.append(f.relative_to(DIST.parent).as_posix())
+        self.assertEqual(bad, [])
+
+    def test_coontz_and_austin_have_no_stub(self):
+        for uid in ("usn_ddg_coontz", "usn_lpd_austin"):
+            self.assertFalse((DIST / f"{uid}_CrossDeck_SEST.ini").exists(), uid)
+
+
 if __name__ == "__main__":
     unittest.main()
