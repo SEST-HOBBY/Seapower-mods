@@ -257,7 +257,8 @@ profile named MNO 1.1. To add it:
    press Load next to MNO 1.1: MNO Loader and Modern Naval
    Operations move to the top and the list falls into this order.
 5. Press Accept, then Restart in Keel's box. The game saves the
-   list and starts again with it.
+   list and starts again with it. If Keel asks whether to trust
+   MNO Loader, choose Trust.
 
 Loading a profile switches off every mod the profile does not
 list. Your other mods stay at the bottom: tick the ones you want
@@ -269,6 +270,9 @@ and the one beside MNO Loader names Keel: both are expected, ignore
 them. The fix behind the ! ("Move dependencies above this mod") and
 the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
+
+The same steps are pinned on MNO's Steam page as the discussion
+"Paste-in load order for MNO 1.1".
 
 Pasted it twice, or an older MNO profile is in the file? The game
 reads only the first section of each name, so remove the extra copy
