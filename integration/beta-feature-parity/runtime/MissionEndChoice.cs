@@ -29,7 +29,8 @@ namespace Sest.RuntimeFixes;
 // shows English): each opens the game's own after-action report, which
 // scores the mission as it is then and from which Back returns to it. The
 // verdict stays as it was at the end point (a later Action_Victory is left
-// out), except that a friendly, neutral or civilian unit destroyed by the
+// out, with that trigger's message, and objectives already completed, failed
+// or cancelled stay so), except that a friendly, neutral or civilian unit destroyed by the
 // player's forces after it makes the mission a defeat. An end that comes from
 // a time limit closes the mission as the game does, before or after the end
 // point.
@@ -39,7 +40,8 @@ namespace Sest.RuntimeFixes;
 // _victory to _missionStatus; MissionManager.OnUpdate calls ExitToMainMenu
 // once that time passes, which opens MissionDebriefView with Back disabled.
 // A prefix on TryActionTrigger takes _endMission (and, past the end point,
-// _victory) out for that one run, and the postfix and finalizer put them
+// _victory with the player message, and decided objectives from the
+// objective lists) out for that one run, and the postfix and finalizer put them
 // back, so the mission file, saves and the editor see the trigger unchanged.
 // A prefix on RichMissionMessages.CreateMissionPopupModal turns the one
 // closing message into an Outro message while that trigger runs. Binding is
@@ -59,6 +61,17 @@ internal static class MissionEndChoice
 		internal bool VictoryHeld;
 
 		internal (bool enabled, Taskforce taskforce) Victory;
+
+		// The player message held with a later verdict.
+		internal bool MessageHeld;
+
+		internal string Message;
+
+		// The objective lists as the mission has them, while this run sees
+		// them without the objectives already decided.
+		internal bool ObjectivesHeld;
+
+		internal List<MissionManager.MissionObjective> Complete, Fail, Cancel;
 
 		internal MissionEndRules.Plan Plan;
 
@@ -157,7 +170,7 @@ internal static class MissionEndChoice
 				"SeaPower.MissionManager+MissionStatus", "SeaPower.MissionPopupData", "SeaPower.MissionMessageRole", "SeaPower.MissionPopupStyle",
 				"SeapowerUI.ViewModels.PauseMenuViewModel", "SeapowerUI.ViewModels.PauseMenuButton", "SeaPower.RichMissionMessages",
 				"SeapowerUI.ViewModels.Alert", "SeapowerUI.Modal", "SeaPower.ObjectBase", "SeaPower.ObjectBaseInfo", "SeaPower.TacView+TCEvent",
-				"SeaPower.RelationsState", "SeaPower.Globals"
+				"SeaPower.RelationsState", "SeaPower.Globals", "SeaPower.MissionManager+MissionObjective"
 			};
 			Dictionary<string, Type> types = new Dictionary<string, Type>();
 			foreach (string name in names)
@@ -175,6 +188,8 @@ internal static class MissionEndChoice
 			Type pause = types["SeapowerUI.ViewModels.PauseMenuViewModel"], button = types["SeapowerUI.ViewModels.PauseMenuButton"];
 			Type unit = types["SeaPower.ObjectBase"], info = types["SeaPower.ObjectBaseInfo"];
 			Type conditions = typeof(System.Collections.ObjectModel.ObservableCollection<>).MakeGenericType(condition);
+			Type objective = types["SeaPower.MissionManager+MissionObjective"];
+			Type objectives = typeof(List<>).MakeGenericType(objective);
 			string f = Field(trigger, "_endMission", typeof(bool)) ?? Field(trigger, "_completed", typeof(bool))
 				?? Field(trigger, "_victory", typeof(ValueTuple<, >).MakeGenericType(typeof(bool), taskforce))
 				?? Field(trigger, "_actionEnableTriggers", typeof(List<>).MakeGenericType(trigger))
@@ -183,7 +198,9 @@ internal static class MissionEndChoice
 				?? Field(manager, "_missionStatus", status) ?? Field(manager, "_triggers", typeof(List<>).MakeGenericType(trigger))
 				?? Field(taskforce, "_civKillScore", typeof(float)) ?? Field(taskforce, "_neutralMilitaryKillScore", typeof(float))
 				?? Field(info, "_damageByTaskforce", typeof(Dictionary<, >).MakeGenericType(taskforce, typeof(float)))
-				?? Field(button, "contentKey", typeof(string)) ?? Field(button, "contentSection", typeof(string));
+				?? Field(button, "contentKey", typeof(string)) ?? Field(button, "contentSection", typeof(string))
+				?? Field(trigger, "_objectivesToComplete", objectives) ?? Field(trigger, "_objectivesToFail", objectives) ?? Field(trigger, "_objectivesToCancel", objectives)
+				?? Field(objective, "_isCompleted", typeof(bool)) ?? Field(objective, "_isFailed", typeof(bool)) ?? Field(objective, "_isCanceled", typeof(bool));
 			if (f != null)
 			{
 				return f;
@@ -191,6 +208,16 @@ internal static class MissionEndChoice
 			if (trigger.GetProperty("Conditions", Api.All)?.PropertyType != conditions || condition.GetProperty("Conditions", Api.All)?.PropertyType != conditions)
 			{
 				return "Trigger.Conditions / Condition.Conditions";
+			}
+			PropertyInfo disabled = trigger.GetProperty("Disabled", Api.All);
+			if (disabled?.PropertyType != typeof(bool) || disabled.GetSetMethod(true) == null)
+			{
+				return "Trigger.Disabled";
+			}
+			PropertyInfo message = trigger.GetProperty("BlueSideMessageText", Api.All);
+			if (message?.PropertyType != typeof(string) || message.GetSetMethod(true) == null)
+			{
+				return "Trigger.BlueSideMessageText";
 			}
 			if (trigger.GetMethod("TryActionTrigger", Api.All, null, Type.EmptyTypes, null)?.ReturnType != typeof(bool))
 			{
@@ -293,8 +320,10 @@ internal static class MissionEndChoice
 		return active && !Globals._inToolMission;
 	}
 
-	// A trigger of this mission with Action_EndMission has fired: in a save
-	// made past the end point the mission is open past it.
+	// A trigger of this mission that reaches the end point has fired: in a
+	// save made past the end point the mission is open past it. (A held
+	// shared exit is re-armed, so the outcome trigger that enabled it is what
+	// the save shows.)
 	private static bool CompletedEndTrigger(Trigger current)
 	{
 		List<Trigger> triggers = Singleton<MissionManager>.Instance?._triggers;
@@ -302,7 +331,22 @@ internal static class MissionEndChoice
 		{
 			foreach (Trigger t in triggers)
 			{
-				if (t != null && t != current && t._completed && t._endMission)
+				if (t != null && t != current && MissionEndRules.SavedPastEnd(t._completed, t._endMission, t._victory.enabled, EnablesEnd(t)))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static bool EnablesEnd(Trigger trigger)
+	{
+		if (trigger._actionEnableTriggers != null)
+		{
+			foreach (Trigger t in trigger._actionEnableTriggers)
+			{
+				if (t != null && t._endMission)
 				{
 					return true;
 				}
@@ -397,11 +441,24 @@ internal static class MissionEndChoice
 		bool timeBound = trigger._endMission && enabledOnTime.TryGetValue(trigger, out bool enablerOnTime) ? enablerOnTime : onTime;
 		MissionEndRules.Plan plan = MissionEndRules.Decide(trigger._endMission, trigger._victory.enabled, enablesEnd != null,
 			!string.IsNullOrEmpty(trigger.BlueSideMessageText), endReached, timeBound);
-		if (!plan.HoldEnd && !plan.KeepResult && !plan.ConvertMessage && !plan.ReachesEnd && enablesEnd == null)
+		List<MissionManager.MissionObjective> complete = Undecided(trigger._objectivesToComplete), fail = Undecided(trigger._objectivesToFail),
+			cancel = Undecided(trigger._objectivesToCancel);
+		bool objectivesHeld = complete != trigger._objectivesToComplete || fail != trigger._objectivesToFail || cancel != trigger._objectivesToCancel;
+		if (!plan.HoldEnd && !plan.KeepResult && !plan.ConvertMessage && !plan.ReachesEnd && enablesEnd == null && !objectivesHeld)
 		{
 			return null;
 		}
 		Held held = new Held { Trigger = trigger, Plan = plan, EndMission = trigger._endMission, Victory = trigger._victory, EnablesEnd = enablesEnd, OnTime = onTime, Restored = false };
+		if (objectivesHeld)
+		{
+			held.ObjectivesHeld = true;
+			held.Complete = trigger._objectivesToComplete;
+			held.Fail = trigger._objectivesToFail;
+			held.Cancel = trigger._objectivesToCancel;
+			trigger._objectivesToComplete = complete;
+			trigger._objectivesToFail = fail;
+			trigger._objectivesToCancel = cancel;
+		}
 		if (plan.HoldEnd)
 		{
 			trigger._endMission = false;
@@ -410,12 +467,44 @@ internal static class MissionEndChoice
 		{
 			held.VictoryHeld = true;
 			trigger._victory = (false, trigger._victory.taskforce);
+			held.MessageHeld = true;
+			held.Message = trigger.BlueSideMessageText;
+			trigger.BlueSideMessageText = null;
 		}
 		if (plan.ConvertMessage)
 		{
 			converting = trigger;
 		}
 		return held;
+	}
+
+	// The list itself past the end point when none of its objectives is
+	// decided yet; otherwise a copy without the decided ones.
+	private static List<MissionManager.MissionObjective> Undecided(List<MissionManager.MissionObjective> list)
+	{
+		if (!endReached || list == null || list.Count == 0)
+		{
+			return list;
+		}
+		List<MissionManager.MissionObjective> open = null;
+		for (int i = 0; i < list.Count; i++)
+		{
+			MissionManager.MissionObjective o = list[i];
+			bool frozen = o != null && MissionEndRules.FreezesObjective(endReached, o._isCompleted, o._isFailed, o._isCanceled);
+			if (frozen && open == null)
+			{
+				open = new List<MissionManager.MissionObjective>(list.Count);
+				for (int j = 0; j < i; j++)
+				{
+					open.Add(list[j]);
+				}
+			}
+			else if (!frozen && open != null)
+			{
+				open.Add(o);
+			}
+		}
+		return open ?? list;
 	}
 
 	private static void Restore(Held held)
@@ -429,6 +518,16 @@ internal static class MissionEndChoice
 		if (held.VictoryHeld)
 		{
 			held.Trigger._victory = held.Victory;
+		}
+		if (held.MessageHeld)
+		{
+			held.Trigger.BlueSideMessageText = held.Message;
+		}
+		if (held.ObjectivesHeld)
+		{
+			held.Trigger._objectivesToComplete = held.Complete;
+			held.Trigger._objectivesToFail = held.Fail;
+			held.Trigger._objectivesToCancel = held.Cancel;
 		}
 		if (converting == held.Trigger)
 		{
@@ -470,7 +569,11 @@ internal static class MissionEndChoice
 		}
 		if (plan.KeepResult)
 		{
-			Api.Log("mission end choice: trigger '" + name + "' would have set the result after the end point; kept " + Status());
+			Api.Log("mission end choice: trigger '" + name + "' would have set the result after the end point; kept " + Status() + ", its message left out");
+		}
+		if (held.ObjectivesHeld)
+		{
+			Api.Log("mission end choice: trigger '" + name + "' left the objectives already decided as they are");
 		}
 		if (plan.ReachesEnd && !endReached)
 		{
@@ -481,6 +584,12 @@ internal static class MissionEndChoice
 		else if (plan.HoldEnd)
 		{
 			Api.Log("mission end choice: trigger '" + name + "' asked again to end the mission; held");
+		}
+		if (MissionEndRules.RearmsExit(plan.HoldEnd, enabledOnTime.ContainsKey(trigger)))
+		{
+			trigger._completed = false;
+			trigger.Disabled = true;
+			Api.Log("mission end choice: trigger '" + name + "' waits again until a trigger enables it (a time limit then ends the mission)");
 		}
 		else if (held.EndMission)
 		{
