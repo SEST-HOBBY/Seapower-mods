@@ -1160,11 +1160,13 @@ class EnemyMissileModels(unittest.TestCase):
         # integration/dist is refreshed only by the full rebuild
         # (tools/build_all.py), so this reads what consolidate_packs stages from
         # the per-pack outputs, not dist: the folder's files in every source
-        # pack. dist holds these 17 once the rebuild has run.
+        # pack. dist holds these 17 once the rebuild has run. SEST Stat Fixes'
+        # <round>_SEST_stat.ini figure stubs share the folder and are counted by
+        # tools/tests/test_stat_fixes.py instead.
         if not any((FIXES / "ammunition_overwrite" / n).exists() for n in self.built):
             self.skipTest("SEST Collection Fixes not built")
         cp = consolidator()
-        names = sorted({p.name for pack in cp.source_packs()
+        names = sorted({p.name for pack in cp.source_packs() if pack.name != "SEST_Stat_Fixes"
                         for p in (pack / "ammunition_overwrite").glob("*") if p.is_file()})
         self.assertEqual(names, sorted(self.AIM424 + tuple(self.built)))
         self.assertEqual(len(names), 17)

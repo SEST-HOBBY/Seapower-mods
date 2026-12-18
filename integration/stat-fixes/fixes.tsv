@@ -1,0 +1,459 @@
+target	key	value	was	figure	published	source	article	file_owner	number_from	uses	priority	note
+aircraft/ace_f-2a.ini	Ceiling	59055	66000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889	Mitsubishi F-2	mod 3755769170		6	2	
+aircraft/am_f104sasa.ini	PerEngineMaxThrust	52800	44.5	thrust_kn	52.8 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Aeritalia_F-104S_Starfighter&oldid=1388992120	Aeritalia F-104S Starfighter	mod 3505420313		6	1	
+aircraft/aus_ec_665_had-e.ini	MaxFuel	1105	700	fuel_kg	1105 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_Tiger&oldid=1388715715	Eurocopter Tiger	mod 3820759806		6	2	
+aircraft/boeing_rc135.ini	EmptyMass	56245	78743	empty_kg	56245 kg	https://en.wikipedia.org/w/index.php?title=Boeing_RC-135&oldid=1386910003	Boeing RC-135	mod 3808882954		13	2	
+aircraft/boeing_rc135_early.ini	EmptyMass	56245	78743	empty_kg	56245 kg	https://en.wikipedia.org/w/index.php?title=Boeing_RC-135&oldid=1386910003	Boeing RC-135	mod 3808882954		6	2	
+aircraft/bra_ah15.ini	EmptyMass	5330	6895	empty_kg	5330 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_EC725&oldid=1386699010	Eurocopter EC725	mod 3678767059		6	2	
+aircraft/bra_uh14.ini	EmptyMass	4660	6895	empty_kg	4660 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_AS332_Super_Puma&oldid=1385243866	Eurocopter AS332 Super Puma	mod 3678767059		6	2	
+aircraft/bra_uh15.ini	EmptyMass	5330	6895	empty_kg	5330 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_EC725&oldid=1386699010	Eurocopter EC725	mod 3678767059		6	2	
+aircraft/bw_ec_665_had-e.ini	MaxFuel	1105	700	fuel_kg	1105 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_Tiger&oldid=1388715715	Eurocopter Tiger	mod 3567228449		6	2	
+aircraft/ch_e3d.ini	Ceiling	29000	35000	ceiling_ft	29000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_E-3_Sentry&oldid=1389506527	Boeing E-3 Sentry	mod 3776730617		7	2	
+aircraft/ch_kc135.ini	Ceiling	50000	42000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3776730617		6	2	
+aircraft/ch_kc135.ini	EmptyMass	44630	64700	empty_kg	44630 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3776730617		6	2	
+aircraft/ch_kc135.ini	MaxFuel	90718	63140	fuel_kg	90718 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3776730617		6	2	
+aircraft/ch_kc135.ini	WingSpan	39.62	43	span_m	39.62 m	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3776730617		6	2	
+aircraft/de_sea_lynx_mk88.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		6	1	
+aircraft/eu_ef2000_fgr4.ini	Ceiling	55000	65000	ceiling_ft	55000 ft	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3587877691		6	2	
+aircraft/eu_ef2000_fgr4_late.ini	Ceiling	55000	65000	ceiling_ft	55000 ft	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3587877691		23	2	
+aircraft/exp_rafale_c.ini	WingSpan	10.9	9.1	span_m	10.9 m	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	mod 3758943352		6	2	
+aircraft/exp_rafale_c_l.ini	WingSpan	10.9	9.1	span_m	10.9 m	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	mod 3758943352		10	2	
+aircraft/exp_rafale_m.ini	PerEngineMaxThrust	50000	59.3	thrust_kn	50 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	mod 3758943352		6	1	
+aircraft/fr_as-565_sa.ini	EmptyMass	2380	1975	empty_kg	2380 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_AS565_Panther&oldid=1384252966	Eurocopter AS565 Panther	mod 3567228449		9	2	
+aircraft/fr_atl2.ini	EngineCount	2	4	engines	2 engines	https://en.wikipedia.org/w/index.php?title=Breguet_1150_Atlantic&oldid=1389214487	Breguet 1150 Atlantic	mod 3567256221		19	1	
+aircraft/fr_mirage_iii.ini	Ceiling	55774	66000	ceiling_ft	55774 ft	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3455404959		6	2	
+aircraft/fr_mirage_iii.ini	PerEngineMaxAfterburnerThrust	60800	70.6	thrust_ab_kn	60.8 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3455404959		6	1	
+aircraft/fr_mirage_iii.ini	PerEngineMaxThrust	42000	49.03	thrust_kn	42 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3455404959		6	1	
+aircraft/fr_rafale_c.ini	WingSpan	10.9	9.1	span_m	10.9 m	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	mod 3758943352		6	2	
+aircraft/fr_rafale_c_l.ini	WingSpan	10.9	9.1	span_m	10.9 m	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	SEST rafale-f5	mod 3758943352	6	2	
+aircraft/fr_rafale_m.ini	PerEngineMaxThrust	50000	59.3	thrust_kn	50 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Rafale&oldid=1390750019	Dassault Rafale	mod 3758943352		8	1	
+aircraft/fr_sa_342_gazelle.ini	EmptyMass	917	1200	empty_kg	917 kg	https://en.wikipedia.org/w/index.php?title=A%C3%A9rospatiale_Gazelle&oldid=1390287587	Aérospatiale Gazelle	mod 3567228449		7	2	
+aircraft/fr_sa_342_gazelle_special_forces.ini	EmptyMass	917	1200	empty_kg	917 kg	https://en.wikipedia.org/w/index.php?title=A%C3%A9rospatiale_Gazelle&oldid=1390287587	Aérospatiale Gazelle	mod 3567228449		6	2	
+aircraft/fr_sea_lynx.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		7	1	
+aircraft/fr_sea_lynx_4.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		6	1	
+aircraft/ger_sea_lynx_mk88.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		1	1	
+aircraft/gre_m2k-5_bg.ini	PerEngineMaxThrust	64300	80	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/gre_m2k-5_mk2.ini	PerEngineMaxThrust	64300	78.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/gre_m2k-5_mk2_late.ini	PerEngineMaxThrust	64300	79.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		7	1	
+aircraft/haf_f-16c-bl50.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=General_Dynamics_F-16_Fighting_Falcon&oldid=1391728633	General Dynamics F-16 Fighting Falcon	mod 3758320372		6	2	
+aircraft/haf_f-16c-bl52plus.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=General_Dynamics_F-16_Fighting_Falcon&oldid=1391728633	General Dynamics F-16 Fighting Falcon	mod 3758320372		7	2	
+aircraft/iaf_m2ki.ini	PerEngineMaxThrust	64300	79.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/iaf_m2kti.ini	PerEngineMaxThrust	64300	80	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/jasdf_f-35b.ini	Ceiling	50000	65000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3695809489		7	2	
+aircraft/jmsdf_mch-101.ini	EmptyMass	10500	6400	empty_kg	10500 kg	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW101&oldid=1390373851	AgustaWestland AW101	mod 3695809489		6	2	
+aircraft/jp_f-2a.ini	Ceiling	59055	66000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889	Mitsubishi F-2	mod 3755769170		6	2	
+aircraft/jp_f-2a_late.ini	Ceiling	59055	66000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889	Mitsubishi F-2	mod 3755769170		28	2	
+aircraft/mm_av-8b_plus.ini	PerEngineMaxThrust	105000	68	thrust_kn	105 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3505420313		11	1	
+aircraft/mm_av-8b_plus.ini	WingSpan	9.25	7.75	span_m	9.25 m	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3505420313		11	2	
+aircraft/mm_br1150.ini	EngineCount	2	4	engines	2 engines	https://en.wikipedia.org/w/index.php?title=Breguet_1150_Atlantic&oldid=1389214487	Breguet 1150 Atlantic	mod 3505420313		6	1	
+aircraft/mm_s-2f_tracker.ini	Ceiling	22000	34700	ceiling_ft	22000 ft	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3505420313		6	1	
+aircraft/mm_s-2f_tracker.ini	EmptyMass	8308	18234	empty_kg	8308 kg	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3505420313		6	1	
+aircraft/mm_s-2f_tracker.ini	PerEngineMaxPower	1137000	3800	power_kw	1137 kW per engine	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3505420313		6	1	
+aircraft/mm_s-2f_tracker.ini	WingSpan	21.95	24.56	span_m	21.95 m	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3505420313		6	2	
+aircraft/nato_e-3a.ini	Ceiling	29000	35000	ceiling_ft	29000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_E-3_Sentry&oldid=1389506527	Boeing E-3 Sentry	mod 3595014060		6	2	
+aircraft/nl_sea_lynx.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		6	1	
+aircraft/nl_sea_lynx_d.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		6	1	
+aircraft/paf_j-10ce.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=Chengdu_J-10&oldid=1391279981	Chengdu J-10	mod 3812140001		7	1	
+aircraft/paf_jf-17_blk_i.ini	MaxFuel	2449	1926	fuel_kg	2449 kg	https://en.wikipedia.org/w/index.php?title=CAC%2FPAC_JF-17_Thunder&oldid=1389116428	CAC/PAC JF-17 Thunder	mod 3812140001		6	2	
+aircraft/paf_jf-17_blk_ii.ini	MaxFuel	2449	1926	fuel_kg	2449 kg	https://en.wikipedia.org/w/index.php?title=CAC%2FPAC_JF-17_Thunder&oldid=1389116428	CAC/PAC JF-17 Thunder	mod 3812140001		17	2	
+aircraft/paf_jf-17_blk_iii.ini	MaxFuel	2449	1926	fuel_kg	2449 kg	https://en.wikipedia.org/w/index.php?title=CAC%2FPAC_JF-17_Thunder&oldid=1389116428	CAC/PAC JF-17 Thunder	mod 3812140001		18	2	
+aircraft/paf_mirage_iii.ini	Ceiling	55774	66000	ceiling_ft	55774 ft	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3812140001		6	2	
+aircraft/paf_mirage_iii.ini	PerEngineMaxAfterburnerThrust	60800	70.6	thrust_ab_kn	60.8 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3812140001		6	1	
+aircraft/paf_mirage_iii.ini	PerEngineMaxThrust	42000	58.2	thrust_kn	42 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_III&oldid=1388228193	Dassault Mirage III	mod 3812140001		6	1	
+aircraft/ph_f-8h.ini	Ceiling	58000	51600	ceiling_ft	58000 ft	https://en.wikipedia.org/w/index.php?title=Vought_F-8_Crusader&oldid=1389558781	Vought F-8 Crusader	mod 3591820675		6	2	
+aircraft/plaaf_h-6j.ini	EmptyMass	37200	26040	empty_kg	37200 kg	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		7	2	
+aircraft/plaaf_h-6j.ini	PerEngineMaxThrust	118000	1320	thrust_kn	118 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		7	1	
+aircraft/plaaf_h-6k_early.ini	EmptyMass	37200	26040	empty_kg	37200 kg	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		6	2	
+aircraft/plaaf_h-6k_early.ini	PerEngineMaxThrust	118000	1226	thrust_kn	118 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		6	1	
+aircraft/plaaf_h-6k_late.ini	EmptyMass	37200	26040	empty_kg	37200 kg	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		27	2	
+aircraft/plaaf_h-6k_late.ini	PerEngineMaxThrust	118000	1320	thrust_kn	118 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		27	1	
+aircraft/plaaf_h-6n.ini	EmptyMass	37200	26040	empty_kg	37200 kg	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		7	2	
+aircraft/plaaf_h-6n.ini	PerEngineMaxThrust	118000	1320	thrust_kn	118 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3812111085		7	1	
+aircraft/plaaf_h6k.ini	PerEngineMaxThrust	118000	85.808	thrust_kn	118 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Xi%27an_H-6&oldid=1388245256	Xi'an H-6	mod 3413868677		6	1	
+aircraft/plaaf_j-10a.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=Chengdu_J-10&oldid=1391279981	Chengdu J-10	mod 3812111085		6	1	
+aircraft/plaaf_j-10c.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=Chengdu_J-10&oldid=1391279981	Chengdu J-10	mod 3812111085		9	1	
+aircraft/plaaf_j-11.ini	MaxFuel	9400	5600	fuel_kg	9400 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	Shenyang J-11	mod 3812111085		6	2	
+aircraft/plaaf_j-11a.ini	MaxFuel	9400	5600	fuel_kg	9400 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	Shenyang J-11	mod 3812111085		6	2	
+aircraft/plaaf_j-11b.ini	MaxFuel	9400	5600	fuel_kg	9400 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	Shenyang J-11	mod 3812111085		8	2	
+aircraft/plaaf_j-11bg.ini	MaxFuel	9400	5600	fuel_kg	9400 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	Shenyang J-11	mod 3812111085		14	2	
+aircraft/plaaf_j-11bh.ini	MaxFuel	9400	5600	fuel_kg	9400 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	Shenyang J-11	mod 3812111085		6	2	
+aircraft/plaaf_j-16d.ini	Ceiling	56759	65616	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	Shenyang J-16	mod 3812111085		7	2	
+aircraft/plaaf_j10c.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=Chengdu_J-10&oldid=1391279981	Chengdu J-10	mod 3481228992		14	1	
+aircraft/plaaf_j16.ini	Ceiling	56759	65000	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	Shenyang J-16	mod 3769142422		34	2	
+aircraft/plaaf_wz-7_r7.ini	PerEngineMaxThrust	43100	30	thrust_kn	43.1 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Guizhou_WZ-7_Soaring_Dragon&oldid=1390392352	Guizhou WZ-7 Soaring Dragon	mod 3836566168		8	1	
+aircraft/plaaf_wz-7_r7.ini	WingSpan	24.86	22.7536	span_m	24.86 m	https://en.wikipedia.org/w/index.php?title=Guizhou_WZ-7_Soaring_Dragon&oldid=1390392352	Guizhou WZ-7 Soaring Dragon	mod 3836566168		8	2	
+aircraft/plaaf_y-9dz.ini	Ceiling	34121	30000	ceiling_ft	34121 ft	https://en.wikipedia.org/w/index.php?title=Shaanxi_Y-9&oldid=1386441331	Shaanxi Y-9	mod 3775128499		6	2	
+aircraft/plaf_j16d.ini	Ceiling	56759	65000	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	Shenyang J-16	mod 3506979898		7	2	
+aircraft/plaf_j16d.ini	EmptyMass	18700	13000	empty_kg	18700 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	Shenyang J-16	mod 3506979898		7	2	
+aircraft/plaf_j16d.ini	PerEngineMaxAfterburnerThrust	135000	185	thrust_ab_kn	135 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	Shenyang J-16	mod 3506979898		7	1	
+aircraft/plan_j-15a.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3417801942		6	2	
+aircraft/plan_j-15a.ini	EmptyMass	17500	12701	empty_kg	17500 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3417801942		6	2	
+aircraft/plan_j-15a.ini	MaxFuel	9800	6103	fuel_kg	9800 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3417801942		6	2	
+aircraft/plan_j-15a.ini	WingSpan	14.7	13.06	span_m	14.7 m	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3417801942		6	2	
+aircraft/plan_j-15d.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3486502935		40	2	
+aircraft/plan_j-15t.ini	Ceiling	59055	65616	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889	Shenyang J-15	mod 3775128499		6	2	
+aircraft/plan_y-8fq.ini	Ceiling	34121	30000	ceiling_ft	34121 ft	https://en.wikipedia.org/w/index.php?title=Shaanxi_Y-8&oldid=1386766641	Shaanxi Y-8	mod 3775128499		7	2	
+aircraft/plan_y-9fq.ini	Ceiling	34121	30000	ceiling_ft	34121 ft	https://en.wikipedia.org/w/index.php?title=Shaanxi_Y-9&oldid=1386441331	Shaanxi Y-9	mod 3775128499		20	2	
+aircraft/plan_z-20f.ini	EmptyMass	5000	1975	empty_kg	5000 kg	https://en.wikipedia.org/w/index.php?title=Harbin_Z-20&oldid=1389448875	Harbin Z-20	mod 3775128499		11	1	
+aircraft/qeaf_m2k-5dda.ini	PerEngineMaxThrust	64300	79	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/qeaf_m2k-5dda_late.ini	PerEngineMaxThrust	64300	80	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/qeaf_m2k-5eda.ini	PerEngineMaxThrust	64300	78.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/qeaf_m2k-5eda_late.ini	PerEngineMaxThrust	64300	79.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/raac_lynx_ah7.ini	EmptyMass	3277	2323	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3599752717		6	2	
+aircraft/raaf_ea-18g.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		6	2	
+aircraft/raaf_ea-18g.ini	EmptyMass	15011	12701	empty_kg	15011 kg	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		6	2	
+aircraft/raaf_ea-18g.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		6	1	
+aircraft/raaf_ea-18g_2026.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		7	2	
+aircraft/raaf_ea-18g_2026.ini	EmptyMass	15011	12701	empty_kg	15011 kg	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		7	2	
+aircraft/raaf_ea-18g_2026.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3820759806		7	1	
+aircraft/raaf_f-111c_aup.ini	Ceiling	66000	50000	ceiling_ft	66000 ft	https://en.wikipedia.org/w/index.php?title=General_Dynamics_F-111_Aardvark&oldid=1388213206	General Dynamics F-111 Aardvark	mod 3820759806		6	2	
+aircraft/raaf_f-35a.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	SEST raaf-f-35a-jatm	SEST's own value	109	1	
+aircraft/raaf_f-35a.ini	MaxSpeedAtSeaLevel	700	1035	max_speed_kn	700 kn at sea level	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	SEST raaf-f-35a-jatm		109	1	
+aircraft/raaf_p8.ini	EmptyMass	62730	46606	empty_kg	62730 kg	https://en.wikipedia.org/w/index.php?title=Boeing_P-8_Poseidon&oldid=1390762897	Boeing P-8 Poseidon	mod 3820759806		7	2	
+aircraft/raaf_winjeel.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=CAC_Winjeel&oldid=1338990930	CAC Winjeel	mod 3455404959		6	1	
+aircraft/raaf_winjeel.ini	PerEngineMaxPower	332000	230	power_kw	332 kW per engine	https://en.wikipedia.org/w/index.php?title=CAC_Winjeel&oldid=1338990930	CAC Winjeel	mod 3455404959		6	1	
+aircraft/raf_ef2000_fgr4.ini	Ceiling	55000	65000	ceiling_ft	55000 ft	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3587877691		6	2	
+aircraft/raf_ef2000_fgr4_late.ini	Ceiling	55000	65000	ceiling_ft	55000 ft	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3587877691		24	2	
+aircraft/ran_a-4g.ini	EngineCount	1	2	engines	1 engines	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_A-4G_Skyhawk&oldid=1387695761	McDonnell Douglas A-4G Skyhawk	mod 3373960386		6	1	
+aircraft/ran_as350.ini	EmptyMass	1174	1350	empty_kg	1174 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_AS350_%C3%89cureuil&oldid=1390883801	Eurocopter AS350 Écureuil	mod 3455404959		6	2	
+aircraft/ran_as350_recon.ini	EmptyMass	1174	1350	empty_kg	1174 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_AS350_%C3%89cureuil&oldid=1390883801	Eurocopter AS350 Écureuil	mod 3455404959		6	2	
+aircraft/ran_sea_king_aew2.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3455404959		6	2	
+aircraft/ran_uh-60m.ini	EmptyMass	5675	6538	empty_kg	5675 kg	https://en.wikipedia.org/w/index.php?title=Sikorsky_UH-60_Black_Hawk&oldid=1391894655	Sikorsky UH-60 Black Hawk	mod 3820759806		6	2	
+aircraft/ran_westlandseaking.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3455404959		6	2	
+aircraft/rn_merlin_hm1.ini	EmptyMass	10500	6400	empty_kg	10500 kg	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW101&oldid=1390373851	AgustaWestland AW101	mod 3599752717		6	2	
+aircraft/rn_merlin_hm2.ini	EmptyMass	10500	6400	empty_kg	10500 kg	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW101&oldid=1390373851	AgustaWestland AW101	mod 3599752717		8	2	
+aircraft/rn_sea_king_aew.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3491248180		6	2	
+aircraft/rn_sea_king_has5.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3373960386		6	2	
+aircraft/rn_sea_king_has6.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3599752717		6	2	
+aircraft/rn_sea_king_hc4.ini	EmptyMass	6373	5382	empty_kg	6373 kg	https://en.wikipedia.org/w/index.php?title=Westland_Sea_King&oldid=1390291962	Westland Sea King	mod 3599752717		6	2	
+aircraft/rn_sea_lynx.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3455931957		6	1	
+aircraft/rn_sea_lynx_has3.ini	EmptyMass	3277	2486	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3599752717		6	2	
+aircraft/rn_sea_lynx_mk8.ini	EmptyMass	3277	1566	empty_kg	3277 kg	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Westland Lynx	mod 3599752717		6	1	
+aircraft/rnzaf_p8.ini	EmptyMass	62730	46606	empty_kg	62730 kg	https://en.wikipedia.org/w/index.php?title=Boeing_P-8_Poseidon&oldid=1390762897	Boeing P-8 Poseidon	mod 3820759806		20	2	
+aircraft/rnzn_sh-2gi.ini	EmptyMass	4170	3193	empty_kg	4170 kg	https://en.wikipedia.org/w/index.php?title=Kaman_SH-2G_Super_Seasprite&oldid=1390395323	Kaman SH-2G Super Seasprite	mod 3455404959		6	2	
+aircraft/rok_f35a.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3789208859		7	2	
+aircraft/rok_f35a.ini	EmptyMass	13290	15686	empty_kg	13290 kg	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3789208859		7	2	
+aircraft/rok_f35a.ini	WingSpan	10.67	13.1	span_m	10.67 m	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3789208859		7	2	
+aircraft/rok_fa50.ini	Ceiling	47999	66000	ceiling_ft	47999 ft	https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197	KAI T-50 Golden Eagle	mod 3789208859		6	2	
+aircraft/rok_fa50.ini	EmptyMass	6470	8570	empty_kg	6470 kg	https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197	KAI T-50 Golden Eagle	mod 3789208859		6	2	
+aircraft/rok_fa50.ini	PerEngineMaxAfterburnerThrust	78700	131	thrust_ab_kn	78.7 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197	KAI T-50 Golden Eagle	mod 3789208859		6	1	
+aircraft/rok_fa50.ini	PerEngineMaxThrust	53100	76.3	thrust_kn	53.1 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197	KAI T-50 Golden Eagle	mod 3789208859		6	1	
+aircraft/rok_fa50.ini	WingSpan	9.45	12	span_m	9.45 m	https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197	KAI T-50 Golden Eagle	mod 3789208859		6	2	
+aircraft/rok_kf21.ini	EmptyMass	11800	13900	empty_kg	11800 kg	https://en.wikipedia.org/w/index.php?title=KAI_KF-21_Boramae&oldid=1392064793	KAI KF-21 Boramae	mod 3789208859		6	2	
+aircraft/rok_kf21.ini	MaxFuel	6000	5100	fuel_kg	6000 kg	https://en.wikipedia.org/w/index.php?title=KAI_KF-21_Boramae&oldid=1392064793	KAI KF-21 Boramae	mod 3789208859		6	2	
+aircraft/rok_kf21.ini	WingSpan	11.2	14	span_m	11.2 m	https://en.wikipedia.org/w/index.php?title=KAI_KF-21_Boramae&oldid=1392064793	KAI KF-21 Boramae	mod 3789208859		6	2	
+aircraft/sov_mi6.ini	MaxFuel	6315	9805	fuel_kg	6315 kg	https://en.wikipedia.org/w/index.php?title=Mil_Mi-6&oldid=1388463034	Mil Mi-6	mod 3840530663		6	1	
+aircraft/sp_ec_665_had-e.ini	MaxFuel	1105	700	fuel_kg	1105 kg	https://en.wikipedia.org/w/index.php?title=Eurocopter_Tiger&oldid=1388715715	Eurocopter Tiger	mod 3567228449		6	2	
+aircraft/spa_av-8a.ini	WingSpan	9.25	7.75	span_m	9.25 m	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3373960386		6	2	
+aircraft/spa_ef2000.ini	Ceiling	55000	65000	ceiling_ft	55000 ft	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3731208477		12	2	
+aircraft/spa_ef2000.ini	MaxFuel	4500	4996	fuel_kg	4500 kg	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1391660509	Eurofighter Typhoon	mod 3731208477		12	2	
+aircraft/spa_f-18a.ini	EmptyMass	10433	12701	empty_kg	10433 kg	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3731208477		6	2	
+aircraft/tuaf_f-16c.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=General_Dynamics_F-16_Fighting_Falcon&oldid=1391728633	General Dynamics F-16 Fighting Falcon	mod 3758320372		7	2	
+aircraft/tw_m2k-5di.ini	PerEngineMaxThrust	64300	80	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/tw_m2k-5ei.ini	PerEngineMaxThrust	64300	79.1	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		7	1	
+aircraft/uae_m2k-9.ini	PerEngineMaxThrust	64300	83.8	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		7	1	
+aircraft/uae_m2k-9_dad.ini	PerEngineMaxThrust	64300	79.4	thrust_kn	64.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Dassault Mirage 2000	mod 3758943352		6	1	
+aircraft/usa_a-10a.ini	MaxFuel	4990	3600	fuel_kg	4990 kg	https://en.wikipedia.org/w/index.php?title=Fairchild_Republic_A-10_Thunderbolt_II&oldid=1389595504	Fairchild Republic A-10 Thunderbolt II	SEST allied-fixes	mod 3414146266	6	2	
+aircraft/usaf_a-10c_plus.ini	MaxFuel	4990	3600	fuel_kg	4990 kg	https://en.wikipedia.org/w/index.php?title=Fairchild_Republic_A-10_Thunderbolt_II&oldid=1389595504	Fairchild Republic A-10 Thunderbolt II	SEST a10c-plus	SEST's own value	8	2	
+aircraft/usaf_b-1b_dts.ini	Ceiling	60000	41300	ceiling_ft	60000 ft	https://en.wikipedia.org/w/index.php?title=Rockwell_B-1_Lancer&oldid=1387003754	Rockwell B-1 Lancer	SEST b52-arrw	mod 3652097318	8	2	
+aircraft/usaf_b-2_spirit.ini	EmptyMass	71700	80000	empty_kg	71700 kg	https://en.wikipedia.org/w/index.php?title=Northrop_B-2_Spirit&oldid=1389494092	Northrop B-2 Spirit	mod 3480965706		8	2	
+aircraft/usaf_b-52h_419_flts.ini	EmptyMass	83250	63250	empty_kg	83250 kg	https://en.wikipedia.org/w/index.php?title=Boeing_B-52_Stratofortress&oldid=1390749909	Boeing B-52 Stratofortress	SEST b52-arrw	mod 3502273861	6	1	
+aircraft/usaf_b-52h_419_flts.ini	PerEngineMaxThrust	76000	181.2	thrust_kn	76 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Boeing_B-52_Stratofortress&oldid=1390749909	Boeing B-52 Stratofortress	SEST b52-arrw	mod 3502273861	6	1	
+aircraft/usaf_e-3g.ini	Ceiling	29000	35000	ceiling_ft	29000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_E-3_Sentry&oldid=1389506527	Boeing E-3 Sentry	mod 3781062859		8	2	
+aircraft/usaf_f-16cm-bl52d.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=General_Dynamics_F-16_Fighting_Falcon&oldid=1391728633	General Dynamics F-16 Fighting Falcon	SEST f-16cm-jatm	mod 3758320372	26	2	
+aircraft/usaf_f-2a.ini	Ceiling	59055	66000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889	Mitsubishi F-2	mod 3755769170		6	2	
+aircraft/usaf_f-2a_late.ini	Ceiling	59055	66000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889	Mitsubishi F-2	mod 3755769170		6	2	
+aircraft/usaf_kc-46a_boom.ini	EmptyMass	82377	93000	empty_kg	82377 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-46_Pegasus&oldid=1390387035	Boeing KC-46 Pegasus	mod 3744475027		35	2	
+aircraft/usaf_kc-46a_warp.ini	EmptyMass	82377	93000	empty_kg	82377 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-46_Pegasus&oldid=1390387035	Boeing KC-46 Pegasus	mod 3744475027		6	2	
+aircraft/usaf_rc_135.ini	EmptyMass	56245	77996	empty_kg	56245 kg	https://en.wikipedia.org/w/index.php?title=Boeing_RC-135&oldid=1386910003	Boeing RC-135	mod 3413868677		6	2	
+aircraft/usaf_rc_135.ini	WingSpan	39.62	44	span_m	39.62 m	https://en.wikipedia.org/w/index.php?title=Boeing_RC-135&oldid=1386910003	Boeing RC-135	mod 3413868677		6	2	
+aircraft/usaf_stratotanker.ini	Ceiling	50000	42000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3722749887		13	2	
+aircraft/usaf_stratotanker.ini	EmptyMass	44630	64700	empty_kg	44630 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3722749887		13	2	
+aircraft/usaf_stratotanker.ini	MaxFuel	90718	140000	fuel_kg	90718 kg	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3722749887		13	1	
+aircraft/usaf_stratotanker.ini	PerEngineMaxThrust	96200	78	thrust_kn	96.2 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3722749887		13	1	
+aircraft/usaf_stratotanker.ini	WingSpan	39.62	43	span_m	39.62 m	https://en.wikipedia.org/w/index.php?title=Boeing_KC-135_Stratotanker&oldid=1390518491	Boeing KC-135 Stratotanker	mod 3722749887		13	2	
+aircraft/usaf_u-2.ini	WingSpan	31.39	34	span_m	31.39 m	https://en.wikipedia.org/w/index.php?title=Lockheed_U-2&oldid=1391164827	Lockheed U-2	mod 3468959181		6	2	
+aircraft/usaf_yf-23_black_widow_ii.ini	EmptyMass	13154	14550	empty_kg	13154 kg	https://en.wikipedia.org/w/index.php?title=Northrop_YF-23&oldid=1379046008	Northrop YF-23	mod 3796349767		8	2	
+aircraft/usmc_ah-1z.ini	EmptyMass	5579	3000	empty_kg	5579 kg	https://en.wikipedia.org/w/index.php?title=Bell_AH-1Z_Viper&oldid=1390382234	Bell AH-1Z Viper	mod 3737267013		6	2	
+aircraft/usmc_av-8a.ini	WingSpan	9.25	7.75	span_m	9.25 m	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3373960386		6	2	
+aircraft/usmc_av_8b.ini	PerEngineMaxThrust	105000	72	thrust_kn	105 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3413868677		6	1	
+aircraft/usmc_av_8b_plus.ini	PerEngineMaxThrust	105000	72	thrust_kn	105 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_AV-8B_Harrier_II&oldid=1384691117	McDonnell Douglas AV-8B Harrier II	mod 3413868677		6	1	
+aircraft/usmc_f-35b.ini	Ceiling	50000	65000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3737267013		6	2	
+aircraft/usmc_f-35b_blk4.ini	Ceiling	50000	65000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3737267013		6	2	
+aircraft/usmc_kc-130j.ini	Ceiling	28000	39000	ceiling_ft	28000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_KC-130&oldid=1383605632	Lockheed Martin KC-130	mod 3737267013		106	2	
+aircraft/usmc_kc-130j.ini	WingSpan	40.23	29.79	span_m	40.23 m	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_KC-130&oldid=1383605632	Lockheed Martin KC-130	mod 3737267013		106	2	
+aircraft/usmc_kc-130t.ini	WingSpan	40.23	29.79	span_m	40.23 m	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_KC-130&oldid=1383605632	Lockheed Martin KC-130	mod 3737267013		6	2	
+aircraft/usmc_uh-1y.ini	EmptyMass	5371	3000	empty_kg	5371 kg	https://en.wikipedia.org/w/index.php?title=Bell_UH-1Y_Venom&oldid=1389995040	Bell UH-1Y Venom	mod 3737267013		6	2	
+aircraft/usn_ea-18g.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3606774881	50	1	
+aircraft/usn_ea-18g.ini	EmptyMass	15011	12701	empty_kg	15011 kg	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3606774881	50	1	
+aircraft/usn_ea-18g.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3606774881	50	1	
+aircraft/usn_ea-18g_2020.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3737267013	14	1	
+aircraft/usn_ea-18g_2020.ini	EmptyMass	15011	12701	empty_kg	15011 kg	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3737267013	14	1	
+aircraft/usn_ea-18g_2020.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	SEST growler-ngj-malice	mod 3737267013	14	1	
+aircraft/usn_ea_18g_rsa.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3413868677		6	2	
+aircraft/usn_ea_18g_rsa.ini	EmptyMass	15011	12701	empty_kg	15011 kg	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3413868677		6	2	
+aircraft/usn_ea_18g_rsa.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529	Boeing EA-18G Growler	mod 3413868677		6	1	
+aircraft/usn_f-35c.ini	Ceiling	50000	65000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	SEST f-35c-jatm	mod 3607989779	30	2	
+aircraft/usn_f-35c_blk4.ini	Ceiling	50000	65000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	SEST f-35c-jatm	mod 3607989779	6	2	
+aircraft/usn_f-8a.ini	Ceiling	58000	51500	ceiling_ft	58000 ft	https://en.wikipedia.org/w/index.php?title=Vought_F-8_Crusader&oldid=1389558781	Vought F-8 Crusader	mod 3591820675		6	2	
+aircraft/usn_f-8b.ini	Ceiling	58000	51500	ceiling_ft	58000 ft	https://en.wikipedia.org/w/index.php?title=Vought_F-8_Crusader&oldid=1389558781	Vought F-8 Crusader	mod 3591820675		6	2	
+aircraft/usn_f-8h.ini	Ceiling	58000	51600	ceiling_ft	58000 ft	https://en.wikipedia.org/w/index.php?title=Vought_F-8_Crusader&oldid=1389558781	Vought F-8 Crusader	mod 3591820675		6	2	
+aircraft/usn_f-8j.ini	Ceiling	58000	51000	ceiling_ft	58000 ft	https://en.wikipedia.org/w/index.php?title=Vought_F-8_Crusader&oldid=1389558781	Vought F-8 Crusader	mod 3591820675		6	2	
+aircraft/usn_f_14d.ini	PerEngineMaxAfterburnerThrust	119900	93	thrust_ab_kn	119.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Grumman_F-14_Tomcat&oldid=1390074211	Grumman F-14 Tomcat	mod 3413868677		6	1	
+aircraft/usn_f_14d.ini	PerEngineMaxThrust	72700	54.96	thrust_kn	72.7 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Grumman_F-14_Tomcat&oldid=1390074211	Grumman F-14 Tomcat	mod 3413868677		6	1	
+aircraft/usn_f_35c.ini	Ceiling	50000	66000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423	Lockheed Martin F-35 Lightning II	mod 3413868677		6	2	
+aircraft/usn_fa_18c_rsa.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18c_rsa.ini	EmptyMass	10433	12701	empty_kg	10433 kg	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18c_rsa.ini	MaxFuel	4926	6052	fuel_kg	4926 kg	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18d_rsa.ini	Ceiling	50000	60000	ceiling_ft	50000 ft	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18d_rsa.ini	EmptyMass	10433	12701	empty_kg	10433 kg	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18d_rsa.ini	MaxFuel	4926	6052	fuel_kg	4926 kg	https://en.wikipedia.org/w/index.php?title=McDonnell_Douglas_F%2FA-18_Hornet&oldid=1390816851	McDonnell Douglas F/A-18 Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18e_rsa.ini	Ceiling	52300	60000	ceiling_ft	52300 ft	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18e_rsa.ini	EmptyMass	14552	12701	empty_kg	14552 kg	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18e_rsa.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	1	
+aircraft/usn_fa_18f_rsa.ini	Ceiling	52300	60000	ceiling_ft	52300 ft	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18f_rsa.ini	EmptyMass	14552	12701	empty_kg	14552 kg	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	2	
+aircraft/usn_fa_18f_rsa.ini	PerEngineMaxAfterburnerThrust	97900	79.38	thrust_ab_kn	97.9 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188	Boeing F/A-18E/F Super Hornet	mod 3413868677		6	1	
+aircraft/usn_p8.ini	EmptyMass	62730	46606	empty_kg	62730 kg	https://en.wikipedia.org/w/index.php?title=Boeing_P-8_Poseidon&oldid=1390762897	Boeing P-8 Poseidon	SEST allied-fixes	mod 3602046770	155	1	
+aircraft/usn_rq7705.ini	Ceiling	15000	13100	ceiling_ft	15000 ft	https://en.wikipedia.org/w/index.php?title=AAI_RQ-7_Shadow&oldid=1390468720	AAI RQ-7 Shadow	mod 3601891050		44	2	
+aircraft/usn_rq7705.ini	EmptyMass	77	50	empty_kg	77 kg	https://en.wikipedia.org/w/index.php?title=AAI_RQ-7_Shadow&oldid=1390468720	AAI RQ-7 Shadow	mod 3601891050		44	2	
+aircraft/usn_rq7705.ini	PerEngineMaxPower	28000	19	power_kw	28 kW per engine	https://en.wikipedia.org/w/index.php?title=AAI_RQ-7_Shadow&oldid=1390468720	AAI RQ-7 Shadow	mod 3601891050		44	1	
+aircraft/usn_s-2e.ini	Ceiling	22000	34700	ceiling_ft	22000 ft	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3373960386		6	1	
+aircraft/usn_s-2e.ini	EmptyMass	8308	18234	empty_kg	8308 kg	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3373960386		6	1	
+aircraft/usn_s-2e.ini	PerEngineMaxPower	1137000	3800	power_kw	1137 kW per engine	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3373960386		6	1	
+aircraft/usn_s-2e.ini	WingSpan	21.95	24.56	span_m	21.95 m	https://en.wikipedia.org/w/index.php?title=Grumman_S-2_Tracker&oldid=1391299643	Grumman S-2 Tracker	mod 3373960386		6	2	
+aircraft/wp_il-38n.ini	Ceiling	36089	32000	ceiling_ft	36089 ft	https://en.wikipedia.org/w/index.php?title=Ilyushin_Il-38&oldid=1390393421	Ilyushin Il-38	mod 3732654992		8	2	
+aircraft/wp_il_76md.ini	EmptyMass	92500	61000	empty_kg	92500 kg	https://en.wikipedia.org/w/index.php?title=Ilyushin_Il-76&oldid=1390712225	Ilyushin Il-76	mod 3413868677		6	2	
+aircraft/wp_mig-29a.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29&oldid=1389472937	Mikoyan MiG-29	mod 3417446309		8	2	
+aircraft/wp_mig-29k.ini	Ceiling	57415	65000	ceiling_ft	57415 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29K&oldid=1388197205	Mikoyan MiG-29K	mod 3417446309		7	2	
+aircraft/wp_mig-29k_941.ini	Ceiling	57415	65000	ceiling_ft	57415 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29K&oldid=1388197205	Mikoyan MiG-29K	mod 3417446309		9	2	
+aircraft/wp_mig-29k_947.ini	Ceiling	57415	65000	ceiling_ft	57415 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29K&oldid=1388197205	Mikoyan MiG-29K	mod 3417446309		6	2	
+aircraft/wp_mig-29m2_967.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29&oldid=1389472937	Mikoyan MiG-29	mod 3417446309		6	2	
+aircraft/wp_mig-29m_915.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29&oldid=1389472937	Mikoyan MiG-29	mod 3417446309		6	2	
+aircraft/wp_mig-29m_961.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29&oldid=1389472937	Mikoyan MiG-29	mod 3417446309		6	2	
+aircraft/wp_mig-29smt_918.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-29&oldid=1389472937	Mikoyan MiG-29	mod 3417446309		6	2	
+aircraft/wp_mig-35.ini	Ceiling	52493	65000	ceiling_ft	52493 ft	https://en.wikipedia.org/w/index.php?title=Mikoyan_MiG-35&oldid=1382014705	Mikoyan MiG-35	mod 3659742367		8	2	
+aircraft/wp_su-24m2.ini	MaxFuel	11100	9800	fuel_kg	11100 kg	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-24&oldid=1390441797	Sukhoi Su-24	mod 3716049886		8	2	
+aircraft/wp_su-24mp.ini	MaxFuel	11100	9800	fuel_kg	11100 kg	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-24&oldid=1390441797	Sukhoi Su-24	mod 3716049886		7	2	
+aircraft/wp_su-24sm3.ini	MaxFuel	11100	9800	fuel_kg	11100 kg	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-24&oldid=1390441797	Sukhoi Su-24	mod 3716049886		6	2	
+aircraft/wp_su-25.ini	Ceiling	22966	45000	ceiling_ft	22966 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	Sukhoi Su-25	mod 3451166840		6	1	
+aircraft/wp_su-25.ini	WingSpan	14.36	15.6	span_m	14.36 m	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	Sukhoi Su-25	mod 3451166840		6	2	
+aircraft/wp_su-25sm3.ini	Ceiling	22966	45000	ceiling_ft	22966 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	Sukhoi Su-25	mod 3451166840		15	1	
+aircraft/wp_su-25sm3.ini	WingSpan	14.36	15.6	span_m	14.36 m	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	Sukhoi Su-25	mod 3451166840		15	2	
+aircraft/wp_su-57.ini	PerEngineMaxThrust	88300	104	thrust_kn	88.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-57&oldid=1391570793	Sukhoi Su-57	mod 3503594612		9	1	
+aircraft/wp_su_27sm.ini	PerEngineMaxAfterburnerThrust	122600	145	thrust_ab_kn	122.6 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-27&oldid=1392134025	Sukhoi Su-27	mod 3413868677		6	1	
+aircraft/wp_su_27sm.ini	PerEngineMaxThrust	75200	132.4	thrust_kn	75.2 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-27&oldid=1392134025	Sukhoi Su-27	mod 3413868677		6	1	
+aircraft/wp_su_30m.ini	Ceiling	56759	65000	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	Sukhoi Su-30	mod 3413868677		6	2	
+aircraft/wp_su_30m.ini	PerEngineMaxAfterburnerThrust	122600	145	thrust_ab_kn	122.6 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	Sukhoi Su-30	mod 3413868677		6	1	
+aircraft/wp_su_30m.ini	PerEngineMaxThrust	74500	132.4	thrust_kn	74.5 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	Sukhoi Su-30	mod 3413868677		6	1	
+aircraft/wp_su_30mkk.ini	Ceiling	56759	65000	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30MKK&oldid=1386955040	Sukhoi Su-30MKK	mod 3413868677		6	2	
+aircraft/wp_su_30mkk.ini	PerEngineMaxAfterburnerThrust	122600	145	thrust_ab_kn	122.6 kN per engine, afterburner	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30MKK&oldid=1386955040	Sukhoi Su-30MKK	mod 3413868677		6	1	
+aircraft/wp_su_30sm.ini	Ceiling	56759	65000	ceiling_ft	56759 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	Sukhoi Su-30	mod 3413868677		6	2	
+aircraft/wp_su_35s.ini	Ceiling	59055	65000	ceiling_ft	59055 ft	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-35&oldid=1390685126	Sukhoi Su-35	mod 3413868677		6	2	
+aircraft/wp_tu-160.ini	PerEngineMaxThrust	137300	220	thrust_kn	137.3 kN per engine, dry	https://en.wikipedia.org/w/index.php?title=Tupolev_Tu-160&oldid=1383463545	Tupolev Tu-160	mod 3509329205		12	1	
+aircraft/wp_tu-95ma.ini	Ceiling	45000	33800	ceiling_ft	45000 ft	https://en.wikipedia.org/w/index.php?title=Tupolev_Tu-95&oldid=1391138889	Tupolev Tu-95	mod 3587091564		7	2	
+ammunition/agm-114.ini	MaxVelocity	865	1601	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3403661005		39	1	
+ammunition/am_slyflash.ini	MaxLaunchRange	24.3	59	range_km	45	https://en.wikipedia.org/w/index.php?title=Skyflash&oldid=1388560785	Skyflash	mod 3629144864		6	2	
+ammunition/b-2_jassm.ini	Power	59	752	warhead_kg	454	https://en.wikipedia.org/w/index.php?title=AGM-158_JASSM&oldid=1391581711	AGM-158 JASSM	mod 3607989779		132	1	
+ammunition/b-2_lrasm.ini	Power	59	752	warhead_kg	454	https://en.wikipedia.org/w/index.php?title=AGM-158C_LRASM&oldid=1381007027	AGM-158C LRASM	mod 3607989779		89	1	
+ammunition/b-2_lrasm_er.ini	Power	59	752	warhead_kg	454	https://en.wikipedia.org/w/index.php?title=AGM-158C_LRASM&oldid=1381007027	AGM-158C LRASM	mod 3607989779		151	1	
+ammunition/bra_mansup.ini	Power	33	206	warhead_kg	150	https://en.wikipedia.org/w/index.php?title=MANSUP_%28missile_family%29&oldid=1388501316	MANSUP (missile family)	mod 3678767059		7	2	
+ammunition/bra_python4.ini	Mass	104	120	mass_kg	104	https://en.wikipedia.org/w/index.php?title=Python_%28missile%29&oldid=1391875054	Python (missile)	mod 3678767059		7	2	
+ammunition/dts_agm-183a.ini	Mass	2994	2270	mass_kg	2994	https://en.wikipedia.org/w/index.php?title=AGM-183_ARRW&oldid=1389221863	AGM-183 ARRW	SEST b52-arrw	mod 3741944366	69	2	
+ammunition/dts_aim-120c.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3760871384		23	1	
+ammunition/dts_aim-120d-3.ini	Power	11	58	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3760871384		44	1	
+ammunition/dvd_kh-59mk2.ini	MaxVelocity	582	815	speed_kn	582	https://en.wikipedia.org/w/index.php?title=Kh-59&oldid=1388326089	Kh-59	mod 3780118683		6	2	
+ammunition/eu_aim-120c-5.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3587877691		36	1	
+ammunition/eu_aim-120d-3.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3587877691		47	1	
+ammunition/eu_brimstone_l.ini	MaxVelocity	860	1300	speed_kn	860	https://en.wikipedia.org/w/index.php?title=Brimstone_%28missile%29&oldid=1390163862	Brimstone (missile)	mod 3587877691		59	1	
+ammunition/eu_brimstone_mmw.ini	MaxVelocity	860	1300	speed_kn	860	https://en.wikipedia.org/w/index.php?title=Brimstone_%28missile%29&oldid=1390163862	Brimstone (missile)	mod 3587877691		59	1	
+ammunition/eu_kepd_350.ini	Power	60	47891	warhead_kg	480	https://en.wikipedia.org/w/index.php?title=Taurus_KEPD_350&oldid=1390407626	Taurus KEPD 350	mod 3587877691		29	1	
+ammunition/eu_mu_90_ship.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3629144864		290	1	
+ammunition/eu_scalp-eg.ini	Power	58	46160	warhead_kg	450	https://en.wikipedia.org/w/index.php?title=Storm_Shadow&oldid=1390407110	Storm Shadow	mod 3587877691		30	1	
+ammunition/f16_agm-158b-2.ini	Power	59	627	warhead_kg	454	https://en.wikipedia.org/w/index.php?title=AGM-158_JASSM&oldid=1391581711	AGM-158 JASSM	mod 3758320372		41	2	
+ammunition/fr__m51.ini	MaxVelocity	16538	25000	speed_kn	16538	https://en.wikipedia.org/w/index.php?title=M51_%28missile%29&oldid=1383409559	M51 (missile)	mod 3567256221		8	2	
+ammunition/fr_crotale_vt1.ini	Power	10	58	warhead_kg	15	https://en.wikipedia.org/w/index.php?title=Crotale_%28missile%29&oldid=1389429134	Crotale (missile)	mod 3629144864		14	2	
+ammunition/fr_mistral.ini	Power	4	13	warhead_kg	3	https://en.wikipedia.org/w/index.php?title=Mistral_%28missile%29&oldid=1388191564	Mistral (missile)	mod 3629144864		175	1	
+ammunition/fr_mistral_air.ini	Power	4	13	warhead_kg	3	https://en.wikipedia.org/w/index.php?title=Mistral_%28missile%29&oldid=1388191564	Mistral (missile)	mod 3567228449		25	1	
+ammunition/fr_mu_90_air.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3629144864		44	1	
+ammunition/fr_mu_90_ship.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3567256221		53	1	
+ammunition/fr_scalp-eg.ini	Power	58	46160	warhead_kg	450	https://en.wikipedia.org/w/index.php?title=Storm_Shadow&oldid=1390407110	Storm Shadow	mod 3758943352		121	1	
+ammunition/fr_scalp-eg_lqs.ini	Power	58	46160	warhead_kg	450	https://en.wikipedia.org/w/index.php?title=Storm_Shadow&oldid=1390407110	Storm Shadow	mod 3520352434		12	2	
+ammunition/fury_aim120d.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3804868806		7	2	
+ammunition/ger_dm2a4.ini	Power	63	358	warhead_kg	260	https://en.wikipedia.org/w/index.php?title=DM2A4&oldid=1379793602	DM2A4	mod 3629144864		35	2	
+ammunition/ger_dm2a5.ini	Power	63	397	warhead_kg	260	https://en.wikipedia.org/w/index.php?title=DM2A4&oldid=1379793602	DM2A4	mod 3629144864		6	2	
+ammunition/ger_iris-t_slm.ini	Power	8	47	warhead_kg	11	https://en.wikipedia.org/w/index.php?title=IRIS-T_SL&oldid=1389600290	IRIS-T SL	SEST replenishment	mod 3629144864	22	1	
+ammunition/ger_mu_90_ship.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3629144864		36	1	
+ammunition/idaf_python5.ini	Mass	104	120	mass_kg	104	https://en.wikipedia.org/w/index.php?title=Python_%28missile%29&oldid=1391875054	Python (missile)	mod 3758320372		13	2	
+ammunition/ins_barak_1.ini	Mass	98	270	mass_kg	98	https://en.wikipedia.org/w/index.php?title=Barak_1&oldid=1387668120	Barak 1	mod 3807164392		6	2	
+ammunition/ins_barak_8-er.ini	MaxVelocity	1984	3200	speed_kn	1984	https://en.wikipedia.org/w/index.php?title=Barak_8&oldid=1387981871	Barak 8	mod 3807164392		7	2	
+ammunition/ins_barak_8.ini	MaxVelocity	1984	2700	speed_kn	1984	https://en.wikipedia.org/w/index.php?title=Barak_8&oldid=1387981871	Barak 8	mod 3807164392		16	2	
+ammunition/is_python4.ini	Mass	104	120	mass_kg	104	https://en.wikipedia.org/w/index.php?title=Python_%28missile%29&oldid=1391875054	Python (missile)	mod 3776730617		7	2	
+ammunition/j16_hq19.ini	MaxVelocity	19438	50000	speed_kn	19438	https://en.wikipedia.org/w/index.php?title=HQ-19&oldid=1389117393	HQ-19	mod 3769142422		34	1	
+ammunition/jmsdf_type_89.ini	Power	64	5320	warhead_kg	267	https://en.wikipedia.org/w/index.php?title=Type_89_torpedo&oldid=1342716940	Type 89 torpedo	mod 3413868677		16	2	
+ammunition/jp_aam-3.ini	MaxLaunchRange	7	19	range_km	13	https://en.wikipedia.org/w/index.php?title=AAM-3&oldid=1385671126	AAM-3	mod 3755769170		46	2	
+ammunition/jp_aam-4.ini	Power	14	88	warhead_kg	31	https://en.wikipedia.org/w/index.php?title=AAM-4&oldid=1388727297	AAM-4	mod 3755769170		46	1	
+ammunition/jt_kd88.ini	Mass	600	850	mass_kg	600	https://en.wikipedia.org/w/index.php?title=KD-88&oldid=1388326139	KD-88	mod 3836566168		6	2	
+ammunition/jt_pl12a.ini	Mass	180	215	mass_kg	180	https://en.wikipedia.org/w/index.php?title=PL-12&oldid=1391204079	PL-12	mod 3836566168		6	2	
+ammunition/kh-101.ini	Mass	2400	1550	mass_kg	2400	https://en.wikipedia.org/w/index.php?title=Kh-101&oldid=1390475530	Kh-101	mod 3509329205		26	2	
+ammunition/mbda_camm-er.ini	Power	8	69	warhead_kg	10	https://en.wikipedia.org/w/index.php?title=CAMM_%28missile_family%29&oldid=1391114672	CAMM (missile family)	mod 3629144864		6	2	
+ammunition/mbda_camm.ini	Power	8	69	warhead_kg	10	https://en.wikipedia.org/w/index.php?title=CAMM_%28missile_family%29&oldid=1391114672	CAMM (missile family)	mod 3629144864		96	1	
+ammunition/mm_mu_90.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3629144864		12	2	
+ammunition/mm_mu_90_ship.ini	Power	22	50	warhead_kg	33	https://en.wikipedia.org/w/index.php?title=MU90_Impact&oldid=1391931223	MU90 Impact	mod 3629144864		119	1	
+ammunition/mq28_aim-120c7.ini	Power	11	58	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3855033344		26	1	
+ammunition/mq28_aim-9x.ini	Power	8	29	warhead_kg	9	https://en.wikipedia.org/w/index.php?title=AIM-9_Sidewinder&oldid=1391452310	AIM-9 Sidewinder	mod 3855033344		26	1	
+ammunition/pla_cj-10.ini	MaxLaunchRange	1080	2503	range_km	2000	https://en.wikipedia.org/w/index.php?title=CJ-10_%28missile%29&oldid=1382874305	CJ-10 (missile)	mod 3733719765		14	2	
+ammunition/pla_hq-9b.ini	MaxLaunchRange	140	454	range_km	260	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	mod 3733719765		14	2	
+ammunition/pla_hq-9b.ini	MaxVelocity	2646	3800	speed_kn	2646	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	mod 3733719765		14	2	
+ammunition/pla_kd-88.ini	MaxLaunchRange	108	289	range_km	200	https://en.wikipedia.org/w/index.php?title=KD-88&oldid=1388326139	KD-88	mod 3486502935		97	2	
+ammunition/pla_yj-83.ini	MaxLaunchRange	124	289	range_km	230	https://en.wikipedia.org/w/index.php?title=YJ-83&oldid=1371701806	YJ-83	mod 3486502935		97	2	
+ammunition/pla_yj-83_mw.ini	MaxLaunchRange	124	289	range_km	230	https://en.wikipedia.org/w/index.php?title=YJ-83&oldid=1371701806	YJ-83	mod 3594891803		71	2	
+ammunition/plaaf_aspide-1a.ini	MaxLaunchRange	21.6	80	range_km	40	https://en.wikipedia.org/w/index.php?title=Aspide&oldid=1390161207	Aspide	mod 3812111085		6	2	
+ammunition/plaaf_kd-88a.ini	Mass	600	850	mass_kg	600	https://en.wikipedia.org/w/index.php?title=KD-88&oldid=1388326139	KD-88	mod 3812111085		65	2	
+ammunition/plaaf_pl-12a.ini	Mass	180	215	mass_kg	180	https://en.wikipedia.org/w/index.php?title=PL-12&oldid=1391204079	PL-12	mod 3812111085		47	2	
+ammunition/plaaf_pl-9.ini	MaxVelocity	1323	1750	speed_kn	1323	https://en.wikipedia.org/w/index.php?title=PL-9&oldid=1364624839	PL-9	mod 3812140001		6	2	
+ammunition/plaaf_yj-91_ayone.ini	MaxLaunchRange	59.4	150	range_km	110	https://en.wikipedia.org/w/index.php?title=Kh-31&oldid=1386789150	Kh-31	mod 3774859959		6	2	
+ammunition/plan_cj-10.ini	MaxLaunchRange	1080	2503	range_km	2000	https://en.wikipedia.org/w/index.php?title=CJ-10_%28missile%29&oldid=1382874305	CJ-10 (missile)	SEST replenishment	mod 3775128499	31	2	
+ammunition/plan_hhq-9b.ini	MaxLaunchRange	140	454	range_km	260	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	SEST replenishment	mod 3775128499	82	1	
+ammunition/plan_hhq-9b.ini	MaxVelocity	2646	3800	speed_kn	2646	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	SEST replenishment	mod 3775128499	82	2	
+ammunition/plan_hhq-9b_early.ini	MaxVelocity	2646	3800	speed_kn	2646	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	SEST replenishment	mod 3775128499	7	2	
+ammunition/plan_hhq_9b.ini	MaxVelocity	2646	3910	speed_kn	2646	https://en.wikipedia.org/w/index.php?title=HQ-9&oldid=1391674120	HQ-9	mod 3413868677		35	2	
+ammunition/plan_pl12a.ini	Mass	180	215	mass_kg	180	https://en.wikipedia.org/w/index.php?title=PL-12&oldid=1391204079	PL-12	mod 3413868677		18	2	
+ammunition/plan_pl9.ini	Mass	123	45	mass_kg	123	https://en.wikipedia.org/w/index.php?title=PL-9&oldid=1364624839	PL-9	mod 3413868677		42	1	
+ammunition/plan_pl9.ini	MaxVelocity	1323	1720	speed_kn	1323	https://en.wikipedia.org/w/index.php?title=PL-9&oldid=1364624839	PL-9	mod 3413868677		42	2	
+ammunition/plan_yj-62.ini	MaxVelocity	397	533	speed_kn	397	https://en.wikipedia.org/w/index.php?title=YJ-62&oldid=1356117976	YJ-62	SEST replenishment	mod 3775128499	7	2	
+ammunition/plan_yj_62.ini	MaxVelocity	397	533	speed_kn	397	https://en.wikipedia.org/w/index.php?title=YJ-62&oldid=1356117976	YJ-62	SEST replenishment	mod 3413868677	7	2	
+ammunition/plan_yu6.ini	MaxLaunchRange	24.3	60	range_km	45	https://en.wikipedia.org/w/index.php?title=Yu-6_torpedo&oldid=1381414965	Yu-6 torpedo	mod 3413868677		42	2	
+ammunition/raaf_agm-158a.ini	Power	59	270	warhead_kg	454	https://en.wikipedia.org/w/index.php?title=AGM-158_JASSM&oldid=1391581711	AGM-158 JASSM	mod 3820759806		12	2	
+ammunition/rn_sea_skua.ini	MaxLaunchRange	13.5	46	range_km	25	https://en.wikipedia.org/w/index.php?title=Sea_Skua&oldid=1388506731	Sea Skua	mod 3820759806		57	1	
+ammunition/rn_seaceptor.ini	Power	8	33	warhead_kg	10	https://en.wikipedia.org/w/index.php?title=CAMM_%28missile_family%29&oldid=1391114672	CAMM (missile family)	mod 3378409795		8	2	
+ammunition/rn_seaskua.ini	Mass	145	385	mass_kg	145	https://en.wikipedia.org/w/index.php?title=Sea_Skua&oldid=1388506731	Sea Skua	mod 3373356293		6	2	
+ammunition/rn_seaskua.ini	MaxLaunchRange	13.5	35	range_km	25	https://en.wikipedia.org/w/index.php?title=Sea_Skua&oldid=1388506731	Sea Skua	mod 3373356293		6	2	
+ammunition/rok_harm-ii.ini	Power	22	158	warhead_kg	68	https://en.wikipedia.org/w/index.php?title=AGM-88_HARM&oldid=1390379657	AGM-88 HARM	SEST replenishment	mod 3789208859	19	2	
+ammunition/rok_saam-400k.ini	MaxLaunchRange	10.8	58	range_km	20	https://en.wikipedia.org/w/index.php?title=K-SAAM&oldid=1364818731	K-SAAM	mod 3789208859		103	1	
+ammunition/scalp-eg.ini	Power	58	627	warhead_kg	450	https://en.wikipedia.org/w/index.php?title=Storm_Shadow&oldid=1390407110	Storm Shadow	mod 3758320372		7	2	
+ammunition/se_kepd_350_lqs.ini	Power	60	47891	warhead_kg	480	https://en.wikipedia.org/w/index.php?title=Taurus_KEPD_350&oldid=1390407626	Taurus KEPD 350	mod 3520352434		12	2	
+ammunition/spa_aim-120b.ini	Power	11	38	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3731208477		36	1	
+ammunition/spa_aim-120c.ini	Power	11	47	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3731208477		12	2	
+ammunition/spa_jsm-sl.ini	Power	34	167	warhead_kg	120	https://en.wikipedia.org/w/index.php?title=Joint_Strike_Missile&oldid=1389893617	Joint Strike Missile	mod 3731208477		6	2	same 120 kg warhead as the NSM, which MNO flies at Power 34
+ammunition/spa_kepd-350.ini	Power	60	10058	warhead_kg	480	https://en.wikipedia.org/w/index.php?title=Taurus_KEPD_350&oldid=1390407626	Taurus KEPD 350	mod 3731208477		18	2	
+ammunition/su_aa-11_lqs.ini	MaxVelocity	1654	2915	speed_kn	1654	https://en.wikipedia.org/w/index.php?title=R-73_%28missile%29&oldid=1386324331	R-73 (missile)	mod 3659742367		17	2	
+ammunition/su_as-18.ini	Mass	930	760	mass_kg	930	https://en.wikipedia.org/w/index.php?title=Kh-59&oldid=1388326089	Kh-59	mod 3434072450		50	2	
+ammunition/su_as-18a_lqs.ini	Mass	930	760	mass_kg	930	https://en.wikipedia.org/w/index.php?title=Kh-59&oldid=1388326089	Kh-59	mod 3659742367		17	2	
+ammunition/su_kh-38.ini	Power	43	47	warhead_kg	250	https://en.wikipedia.org/w/index.php?title=Kh-38&oldid=1381050546	Kh-38	mod 3434072450		12	2	
+ammunition/su_kh-38_lqs.ini	Power	43	47	warhead_kg	250	https://en.wikipedia.org/w/index.php?title=Kh-38&oldid=1381050546	Kh-38	mod 3659742367		8	2	
+ammunition/sv22_2024_mk54_mod1_air.ini	Power	25	137	warhead_kg	44	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3806466625		6	2	
+ammunition/swe_torped_45.ini	Power	27	83	warhead_kg	50	https://en.wikipedia.org/w/index.php?title=Torped_47&oldid=1391931550	Torped 47	mod 3629144864		8	2	
+ammunition/swe_torped_47.ini	Power	27	135	warhead_kg	50	https://en.wikipedia.org/w/index.php?title=Torped_47&oldid=1391931550	Torped 47	mod 3629144864		10	2	
+ammunition/uae_black_shaheen.ini	Power	58	46160	warhead_kg	450	https://en.wikipedia.org/w/index.php?title=Storm_Shadow&oldid=1390407110	Storm Shadow	mod 3758943352		13	2	
+ammunition/uk_brimstone_l_heli.ini	MaxVelocity	860	1300	speed_kn	860	https://en.wikipedia.org/w/index.php?title=Brimstone_%28missile%29&oldid=1390163862	Brimstone (missile)	mod 3425450153		13	2	
+ammunition/uk_brimstone_mmw_heli.ini	MaxVelocity	860	1300	speed_kn	860	https://en.wikipedia.org/w/index.php?title=Brimstone_%28missile%29&oldid=1390163862	Brimstone (missile)	mod 3425450153		13	2	
+ammunition/usa_agm-114b_misaka.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3425450153		12	2	
+ammunition/usa_agm-114b_zz.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3737267013		30	1	
+ammunition/usa_agm-114k_hh.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3737267013		208	1	
+ammunition/usa_agm-114k_misaka.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3425450153		14	2	
+ammunition/usa_agm-114l_misaka.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3425450153		14	2	
+ammunition/usa_agm-114l_mm.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3737267013		152	1	
+ammunition/usa_agm-114m_bf.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3820759806		6	2	
+ammunition/usa_agm-114r2_hob.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3820759806		10	2	
+ammunition/usa_agm-114r_mp.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3820759806		6	2	
+ammunition/usa_agm_114r.ini	MaxVelocity	865	1300	speed_kn	865	https://en.wikipedia.org/w/index.php?title=AGM-114_Hellfire&oldid=1387534416	AGM-114 Hellfire	mod 3413868677		6	2	
+ammunition/usa_bgm_71f.ini	Power	6	81	warhead_kg	6	https://en.wikipedia.org/w/index.php?title=BGM-71_TOW&oldid=1391582727	BGM-71 TOW	mod 3413868677		6	2	
+ammunition/usaf_agm-86c.ini	Power	104	529	warhead_kg	1362	https://en.wikipedia.org/w/index.php?title=AGM-86_ALCM&oldid=1387547030	AGM-86 ALCM	mod 3394781441		48	1	
+ammunition/usaf_aim-120a.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3505420313		11	2	
+ammunition/usaf_aim-120a_f-2a.ini	Power	11	88	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3755769170		6	2	
+ammunition/usaf_aim-120b_f-2a.ini	Power	11	88	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3755769170		12	2	
+ammunition/usaf_aim-120c-8.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3752415457		7	2	
+ammunition/usaf_aim-120c7.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	SEST raaf-f-35a-jatm	SEST's own value	109	1	
+ammunition/usaf_aim-120c7_lqs.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3520352434		12	2	
+ammunition/usaf_aim-120d.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3758320372		73	1	
+ammunition/usaf_jsm.ini	Power	34	627	warhead_kg	120	https://en.wikipedia.org/w/index.php?title=Naval_Strike_Missile&oldid=1387274133	Naval Strike Missile	SEST raaf-f-35a-jatm	SEST's own value	109	1	same 120 kg warhead as the NSM, which MNO flies at Power 34
+ammunition/usaf_jsm_land.ini	Power	34	627	warhead_kg	120	https://en.wikipedia.org/w/index.php?title=Joint_Strike_Missile&oldid=1389893617	Joint Strike Missile	SEST raaf-f-35a-jatm	SEST's own value	109	1	same 120 kg warhead as the NSM, which MNO flies at Power 34
+ammunition/usn_adm-160b.ini	MaxLaunchRange	500	1852	range_km	926	https://en.wikipedia.org/w/index.php?title=ADM-160_MALD&oldid=1380840774	ADM-160 MALD	mod 3737267013		138	1	
+ammunition/usn_adm-160b.ini	MaxVelocity	595	1095	speed_kn	595	https://en.wikipedia.org/w/index.php?title=ADM-160_MALD&oldid=1380840774	ADM-160 MALD	mod 3737267013		138	1	
+ammunition/usn_agm-176.ini	Mass	20	16	mass_kg	20	https://en.wikipedia.org/w/index.php?title=AGM-176_Griffin&oldid=1391060354	AGM-176 Griffin	mod 3559495372		7	2	
+ammunition/usn_agm-176.ini	Power	6	47	warhead_kg	6	https://en.wikipedia.org/w/index.php?title=AGM-176_Griffin&oldid=1391060354	AGM-176 Griffin	mod 3559495372		7	2	
+ammunition/usn_agm-88c.ini	Power	22	109	warhead_kg	68	https://en.wikipedia.org/w/index.php?title=AGM-88_HARM&oldid=1390379657	AGM-88 HARM	mod 3629144864		64	1	
+ammunition/usn_agm-88e.ini	Power	22	109	warhead_kg	68	https://en.wikipedia.org/w/index.php?title=AGM-88_HARM&oldid=1390379657	AGM-88 HARM	mod 3629144864		131	1	
+ammunition/usn_agm-88g.ini	Power	22	167	warhead_kg	68	https://en.wikipedia.org/w/index.php?title=AGM-88_HARM&oldid=1390379657	AGM-88 HARM	mod 3607989779		233	1	
+ammunition/usn_agm_78d.ini	Power	26	186	warhead_kg	98	https://en.wikipedia.org/w/index.php?title=AGM-78_Standard_ARM&oldid=1377668337	AGM-78 Standard ARM	mod 3413868677		6	2	
+ammunition/usn_agm_84d.ini	Mass	691	540	mass_kg	691	https://en.wikipedia.org/w/index.php?title=Harpoon_%28missile%29&oldid=1386461328	Harpoon (missile)	mod 3413868677		30	2	
+ammunition/usn_agm_84n.ini	Mass	691	540	mass_kg	691	https://en.wikipedia.org/w/index.php?title=Harpoon_%28missile%29&oldid=1386461328	Harpoon (missile)	mod 3413868677		61	2	
+ammunition/usn_agm_88g.ini	Power	22	237	warhead_kg	68	https://en.wikipedia.org/w/index.php?title=AGM-88_HARM&oldid=1390379657	AGM-88 HARM	mod 3413868677		60	1	
+ammunition/usn_aim-120b.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3606134711		6	2	
+ammunition/usn_aim-120c-5_air.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3418252667		8	2	
+ammunition/usn_aim-120c.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3737267013		6	2	
+ammunition/usn_aim-120c5.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3820759806		19	2	
+ammunition/usn_aim-120c7.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3737267013		25	1	
+ammunition/usn_aim-120d-3.ini	MaxLaunchRange	86.4	222	range_km	160	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3607989779		220	2	
+ammunition/usn_aim-120d-3.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3607989779		220	1	
+ammunition/usn_aim-120d-3_w.ini	MaxLaunchRange	86.4	222	range_km	160	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3607989779		88	2	
+ammunition/usn_aim-120d-3_w.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3607989779		88	1	
+ammunition/usn_aim-120d.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3737267013		13	2	
+ammunition/usn_aim-120d3.ini	MaxLaunchRange	86.4	200	range_km	160	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3737267013		208	2	
+ammunition/usn_aim-120d3.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3737267013		208	1	
+ammunition/usn_aim_120b.ini	MaxVelocity	2646	3500	speed_kn	2646	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3413868677		18	2	
+ammunition/usn_aim_120b.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3413868677		18	2	
+ammunition/usn_aim_120c.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3413868677		36	1	
+ammunition/usn_aim_120d.ini	Power	11	52	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3430135740		30	1	
+ammunition/usn_aim_9x.ini	Power	8	15	warhead_kg	9	https://en.wikipedia.org/w/index.php?title=AIM-9_Sidewinder&oldid=1391452310	AIM-9 Sidewinder	mod 3430135740		60	1	
+ammunition/usn_arrw.ini	Mass	2994	850	mass_kg	2994	https://en.wikipedia.org/w/index.php?title=AGM-183_ARRW&oldid=1389221863	AGM-183 ARRW	SEST b52-arrw	mod 3502273861	47	1	
+ammunition/usn_arrw.ini	MaxLaunchRange	869	2546	range_km	1609	https://en.wikipedia.org/w/index.php?title=AGM-183_ARRW&oldid=1389221863	AGM-183 ARRW	SEST b52-arrw	mod 3502273861	47	1	
+ammunition/usn_arrw.ini	MaxVelocity	4630	10648	speed_kn	4630	https://en.wikipedia.org/w/index.php?title=AGM-183_ARRW&oldid=1389221863	AGM-183 ARRW	SEST b52-arrw	SEST's own value	47	1	
+ammunition/usn_mk50_air.ini	Power	26	107	warhead_kg	45	https://en.wikipedia.org/w/index.php?title=Mark_50_torpedo&oldid=1365673332	Mark 50 torpedo	mod 3629144864		67	1	
+ammunition/usn_mk50_ship.ini	Power	26	107	warhead_kg	45	https://en.wikipedia.org/w/index.php?title=Mark_50_torpedo&oldid=1365673332	Mark 50 torpedo	mod 3629144864		85	1	
+ammunition/usn_mk54_1_ship.ini	Mass	276	230	mass_kg	276	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		47	2	
+ammunition/usn_mk54_2_air.ini	Mass	276	230	mass_kg	276	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		47	2	
+ammunition/usn_mk54_2_air.ini	Power	25	69	warhead_kg	44	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		47	1	
+ammunition/usn_mk54_2_ship.ini	Mass	276	230	mass_kg	276	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		463	2	
+ammunition/usn_mk54_2_ship.ini	Power	25	69	warhead_kg	44	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		463	1	
+ammunition/usn_mk54_air.ini	Mass	276	230	mass_kg	276	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		402	2	
+ammunition/usn_mk54_ship.ini	Mass	276	230	mass_kg	276	https://en.wikipedia.org/w/index.php?title=Mark_54_lightweight_torpedo&oldid=1391932849	Mark 54 lightweight torpedo	mod 3629144864		547	2	
+ammunition/usn_mk_50_air.ini	Power	26	107	warhead_kg	45	https://en.wikipedia.org/w/index.php?title=Mark_50_torpedo&oldid=1365673332	Mark 50 torpedo	mod 3413868677		18	2	
+ammunition/usn_mk_50_ship.ini	MaxLaunchRange	8.1	30	range_km	15	https://en.wikipedia.org/w/index.php?title=Mark_50_torpedo&oldid=1365673332	Mark 50 torpedo	mod 3413868677		28	1	
+ammunition/usn_mk_50_ship.ini	Power	26	107	warhead_kg	45	https://en.wikipedia.org/w/index.php?title=Mark_50_torpedo&oldid=1365673332	Mark 50 torpedo	mod 3413868677		28	1	
+ammunition/usn_rim-156a.ini	MaxLaunchRange	200	482	range_km	370	https://en.wikipedia.org/w/index.php?title=RIM-67_Standard&oldid=1383887738	RIM-67 Standard	SEST replenishment	mod 3629144864	393	2	
+ammunition/usn_rim-174c.ini	Mass	1497	705	mass_kg	1497	https://en.wikipedia.org/w/index.php?title=RIM-174_Standard_ERAM&oldid=1371483451	RIM-174 Standard ERAM	SEST replenishment	mod 3606774881	44	1	
+ammunition/usn_rim-174c.ini	MaxVelocity	3600			SM-6: Mach 3.5	https://en.wikipedia.org/w/index.php?title=RIM-174_Standard_ERAM&oldid=1371483451					1	2,900 kn against 3,600 kn in the other SM-6 copy; both now fly the 3,600 kn the base game gives its Standard missiles
+ammunition/usn_rim_156a.ini	MaxLaunchRange	200	482	range_km	370	https://en.wikipedia.org/w/index.php?title=RIM-67_Standard&oldid=1383887738	RIM-67 Standard	SEST replenishment	mod 3413868677	21	2	
+ammunition/usn_rim_174c.ini	MaxVelocity	3600			SM-6: Mach 3.5	https://en.wikipedia.org/w/index.php?title=RIM-174_Standard_ERAM&oldid=1371483451					1	5,444 kn (Mach 8) for an SM-6; set to the 3,600 kn the other SM-6 copies and the base game's RIM-67C fly
+ammunition/usn_rim_66m.ini	Mass	707	600	mass_kg	707	https://en.wikipedia.org/w/index.php?title=RIM-66_Standard&oldid=1376180595	RIM-66 Standard	mod 3413868677		42	2	
+ammunition/usn_rim_66m_rail.ini	Mass	707	600	mass_kg	707	https://en.wikipedia.org/w/index.php?title=RIM-66_Standard&oldid=1376180595	RIM-66 Standard	mod 3413868677		7	2	
+ammunition/usn_rum-139c.ini	MaxLaunchRange	11.9	30	range_km	22	https://en.wikipedia.org/w/index.php?title=RUM-139_VL-ASROC&oldid=1389587905	RUM-139 VL-ASROC	mod 3629144864		758	2	
+ammunition/usn_rum_139c.ini	MaxLaunchRange	11.9	30	range_km	22	https://en.wikipedia.org/w/index.php?title=RUM-139_VL-ASROC&oldid=1389587905	RUM-139 VL-ASROC	mod 3413868677		167	2	
+ammunition/usn_ugm-96a.ini	Mass	33850	59000	mass_kg	33850	https://en.wikipedia.org/w/index.php?title=UGM-96_Trident_I&oldid=1391904270	UGM-96 Trident I	SEST replenishment	mod 3629144864	14	2	
+ammunition/wp_as-6.ini	Power	89	2961	warhead_kg	1000	https://en.wikipedia.org/w/index.php?title=KSR-5&oldid=1391335951	KSR-5	mod 3395022688		6	2	
+ammunition/wp_as_18.ini	Mass	930	760	mass_kg	930	https://en.wikipedia.org/w/index.php?title=Kh-59&oldid=1388326089	Kh-59	mod 3413868677		30	2	
+ammunition/wp_fizik-2_mw.ini	MaxLaunchRange	27	65	range_km	50	https://en.wikipedia.org/w/index.php?title=Futlyar&oldid=1337513531	Futlyar	mod 3468260539		171	2	
+ammunition/wp_kh_38.ini	Power	43	47	warhead_kg	250	https://en.wikipedia.org/w/index.php?title=Kh-38&oldid=1381050546	Kh-38	mod 3413868677		6	2	
+ammunition/wp_sa-n-9.ini	MaxVelocity	1652	2150	speed_kn	1652	https://en.wikipedia.org/w/index.php?title=Tor_missile_system&oldid=1391281500	Tor missile system	mod 3629144864		53	2	
+ammunition/wp_sa-n-9.ini	Power	10	22	warhead_kg	15	https://en.wikipedia.org/w/index.php?title=Tor_missile_system&oldid=1391281500	Tor missile system	mod 3629144864		53	2	
+ammunition/wp_sa_n_9a.ini	MaxVelocity	1652	2150	speed_kn	1652	https://en.wikipedia.org/w/index.php?title=Tor_missile_system&oldid=1391281500	Tor missile system	mod 3413868677		73	2	
+ammunition/wp_sa_n_9a.ini	Power	10	22	warhead_kg	15	https://en.wikipedia.org/w/index.php?title=Tor_missile_system&oldid=1391281500	Tor missile system	mod 3413868677		73	2	
+ammunition/wp_ss-n-19.ini	MaxLaunchRange	300	700	range_km	556	https://en.wikipedia.org/w/index.php?title=P-700_Granit&oldid=1370296173	P-700 Granit	SEST replenishment	mod 3395022688	60	2	
+ammunition/wp_ss-n-19.ini	Power	76	2256	warhead_kg	750	https://en.wikipedia.org/w/index.php?title=P-700_Granit&oldid=1370296173	P-700 Granit	SEST replenishment	mod 3395022688	60	1	
+ammunition/wp_ss-n-3.ini	Power	83	2961	warhead_kg	870	https://en.wikipedia.org/w/index.php?title=SS-N-3_Shaddock&oldid=1391582235	SS-N-3 Shaddock	mod 3395022688		72	1	
+ammunition/wp_ss-n-7.ini	Power	89	2961	warhead_kg	1000	https://en.wikipedia.org/w/index.php?title=P-70_Ametist&oldid=1268664555	P-70 Ametist	mod 3395022688		16	2	
+ammunition/wp_ss-n-9.ini	Power	81	2416	warhead_kg	840	https://en.wikipedia.org/w/index.php?title=P-120_Malakhit&oldid=1387341374	P-120 Malakhit	mod 3395022688		23	1	
+ammunition/wp_ss_n_12b.ini	MaxLaunchRange	297	769	range_km	550	https://en.wikipedia.org/w/index.php?title=P-500_Bazalt&oldid=1354196137	P-500 Bazalt	mod 3413868677		15	2	
+ammunition/wp_ss_n_14c.ini	MaxLaunchRange	54	241	range_km	100	https://en.wikipedia.org/w/index.php?title=Metel_Anti-Ship_Complex&oldid=1379637679	Metel Anti-Ship Complex	SEST replenishment	mod 3413868677	30	1	
+ammunition/wp_ss_n_19a.ini	MaxLaunchRange	300	895	range_km	556	https://en.wikipedia.org/w/index.php?title=P-700_Granit&oldid=1370296173	P-700 Granit	mod 3413868677		24	1	
+ammunition/yf23_aim120d_internal.ini	Power	11	33	warhead_kg	20	https://en.wikipedia.org/w/index.php?title=AIM-120_AMRAAM&oldid=1390148633	AIM-120 AMRAAM	mod 3796349767		8	2	
+ammunition/yl2_ty90.ini	Mass	25	20	mass_kg	25	https://en.wikipedia.org/w/index.php?title=TY-90&oldid=1390010749	TY-90	mod 3836566168		6	2	
+vessels/ae_lsd_galicia.ini	Displacement	13815	9375	displacement_t	13815 t	https://en.wikipedia.org/w/index.php?title=Galicia-class_landing_platform_dock&oldid=1351013844	Galicia-class landing platform dock	mod 3630495619		6	2	
+vessels/bra_ffg_niteroi.ini	Displacement	3355	33550	displacement_t	3355 t	https://en.wikipedia.org/w/index.php?title=Niter%C3%B3i-class_frigate&oldid=1363490095	Niterói-class frigate	mod 3678767059		6	1	
+vessels/bra_ffg_niteroi_2005.ini	Displacement	3355	33550	displacement_t	3355 t	https://en.wikipedia.org/w/index.php?title=Niter%C3%B3i-class_frigate&oldid=1363490095	Niterói-class frigate	mod 3678767059		7	1	
+vessels/fr_ssn_rubis.ini	Displacement	2600	6920	displacement_t	2600 t	https://en.wikipedia.org/w/index.php?title=Rubis-class_submarine&oldid=1384239308	Rubis-class submarine	mod 3567256221		6	1	
+vessels/ger_ffg_f125.ini	Displacement	7200	5800	displacement_t	7200 t	https://en.wikipedia.org/w/index.php?title=Baden-W%C3%BCrttemberg-class_frigate&oldid=1381249673	Baden-Württemberg-class frigate	SEST replenishment	mod 3575847216	6	1	
+vessels/ger_ffg_f125_mlu.ini	Displacement	7200	5800	displacement_t	7200 t	https://en.wikipedia.org/w/index.php?title=Baden-W%C3%BCrttemberg-class_frigate&oldid=1381249673	Baden-Württemberg-class frigate	SEST replenishment	mod 3575847216	22	1	
+vessels/ko_ff-951.ini	Displacement	2215	1220	displacement_t	2215 t	https://en.wikipedia.org/w/index.php?title=Ulsan-class_frigate&oldid=1336568594	Ulsan-class frigate	SEST replenishment	mod 3789208859	6	1	
+vessels/ko_pkm-329.ini	MaxForwardVelocity	38	28	max_speed_kn	38 kn	https://en.wikipedia.org/w/index.php?title=Chamsuri-class_patrol_boat&oldid=1387505787	Chamsuri-class patrol boat	mod 3789208859		6	2	
+vessels/mm_ss_longobardo.ini	Displacement	1862	2440	displacement_t	1862 t	https://en.wikipedia.org/w/index.php?title=Italian_submarine_Primo_Longobardo_%28S_524%29&oldid=1380375137	Italian submarine Primo Longobardo (S 524)	mod 3505420313		6	2	
+vessels/plan_ddg_luda_typ_051.ini	Displacement	3670	4526	displacement_t	3670 t	https://en.wikipedia.org/w/index.php?title=Type_051_destroyer&oldid=1377614513	Type 051 destroyer	SEST replenishment	mod 3417801942	7	2	
+vessels/plan_ddg_luda_typ_051d.ini	Displacement	3670	4526	displacement_t	3670 t	https://en.wikipedia.org/w/index.php?title=Type_051_destroyer&oldid=1377614513	Type 051 destroyer	SEST replenishment	mod 3417801942	9	2	
+vessels/plan_ddg_luda_typ_051dt.ini	Displacement	3670	4526	displacement_t	3670 t	https://en.wikipedia.org/w/index.php?title=Type_051_destroyer&oldid=1377614513	Type 051 destroyer	SEST replenishment	mod 3417801942	26	2	
+vessels/plan_ss_ming.ini	Displacement	2110	1730	displacement_t	2110 t	https://en.wikipedia.org/w/index.php?title=Type_035_submarine&oldid=1352001549	Type 035 submarine	mod 3417801942		7	2	
+vessels/ran_aor_supply.ini	MaxForwardVelocity	20	12	max_speed_kn	20 kn	https://en.wikipedia.org/w/index.php?title=Supply-class_replenishment_oiler&oldid=1380148760	Supply-class replenishment oiler	SEST ran-fleet		17	2	
+vessels/rn_aor_tide.ini	MaxForwardVelocity	20	26	max_speed_kn	20 kn	https://en.wikipedia.org/w/index.php?title=Tide-class_tanker&oldid=1384353927	Tide-class tanker	SEST replenishment		29	2	
+vessels/rn_type23.ini	Displacement	4900	4130	displacement_t	4900 t	https://en.wikipedia.org/w/index.php?title=Type_23_frigate&oldid=1390291745	Type 23 frigate	SEST replenishment	mod 3378409795	7	1	
+vessels/usn_tao_kaiser.ini	MaxForwardVelocity	20	12	max_speed_kn	20 kn	https://en.wikipedia.org/w/index.php?title=Henry_J._Kaiser-class_replenishment_oiler&oldid=1384629148	Henry J. Kaiser-class replenishment oiler	SEST replenishment		28	2	
