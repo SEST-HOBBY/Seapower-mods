@@ -2456,18 +2456,43 @@ def waypoint_orders(mission, spec, kind, keys, orders, pending, tag, n):
 # mission played from there used to give the player the anchor hull alone.
 # The browser copy gets a small default task group beside it. Never written
 # under campaigns/: the campaign copy stays what the campaign generates on.
-# Types and variants are the ones each campaign already places.
+# Types are the ones each campaign already places. `variants` is an order of
+# preference among real hulls of the class: the escort takes the first that
+# no blue unit of the mission already sails, because the anchor is usually
+# the same class, and a copy of the anchor's own variant put two FFH 152 HMAS
+# Warramunga (or two Jose Rizal, or two Tipu Sultan) in 38 Scenario copies
+# (17 Dec 2026). `names` is a NameOverride for a hull its class's names file
+# does not name: the Jose Rizal mod writes Variant1= twice and no Variant2=.
 STANDALONE_ESCORTS = {
-    "sest-sulu-line": [dict(mod="euromod-philippines", type="pn_ffg-150", variant="Variant1"),
+    "sest-sulu-line": [dict(mod="euromod-philippines", type="pn_ffg-150",
+                            variants=("Variant1", "Variant2"),
+                            names={"Variant2": "Antonio Luna FFG-151"}),
                        dict(mod="philippines-luzon-line", type="phl_fs_pohang",
-                            variant="Variant1")],
-    "sest-makran-line": [dict(mod="pakistani-pack", type="pns_type_054a_p", variant="Variant3")],
-    "sest-red-line": [dict(mod="modern-plan-systems", type="plan_type_056a", variant="Variant1")],
-    "sest-southern-reach": [dict(mod="SEST_RAN_Fleet", type="ran_ffh_anzac", variant="Variant7")],
-    "sest-southern-watch": [dict(mod="SEST_RAN_Fleet", type="ran_ffh_anzac", variant="Variant3")],
+                            variants=("Variant1",))],
+    "sest-makran-line": [dict(mod="pakistani-pack", type="pns_type_054a_p",
+                              variants=("Variant3", "Variant4", "Variant2", "Variant1"))],
+    "sest-red-line": [dict(mod="modern-plan-systems", type="plan_type_056a",
+                           variants=("Variant1", "Variant2", "Variant3", "Variant4"))],
+    # HMAS Anzac (Variant1) paid off in 2024 and is not offered for 2028-29.
+    "sest-southern-reach": [dict(mod="SEST_RAN_Fleet", type="ran_ffh_anzac",
+                                 variants=("Variant7", "Variant4", "Variant2", "Variant5",
+                                           "Variant6", "Variant8", "Variant3"))],
+    "sest-southern-watch": [dict(mod="SEST_RAN_Fleet", type="ran_ffh_anzac",
+                                 variants=("Variant3", "Variant4", "Variant7", "Variant2",
+                                           "Variant5", "Variant6", "Variant8"))],
 }
 STANDALONE_STATION = "_standalone"
 STANDALONE_ASTERN_NM = 1.5   # the clone station's distance behind the anchor's
+
+
+def unit_variant(u):
+    """The variant an authored unit resolves to (resolve(): its own, else the
+    class's first)."""
+    if u.get("variant"):
+        return u["variant"]
+    kind, path = unit_file(u["type"])
+    pool = variants(u["type"], kind) if path else []
+    return pool[0] if pool else None
 
 
 def standalone_escorts(mission):
@@ -2477,18 +2502,141 @@ def standalone_escorts(mission):
     detached operation (the player's force deliberately does not sail) or a
     mission that opts out with standalone_escorts=[]. They sail on their own
     cloned station, so no resolver or trigger that names the anchor's station
-    counts them, and they follow the anchor's route."""
+    counts them, and they follow the anchor's route.
+
+    A window that caps the force (max_units) caps the task group too: the
+    anchor is one of them, so Weapons Free ("one ship of your choosing")
+    sails its anchor alone, as its briefing says. Each escort is a hull no
+    blue unit of the mission already sails (see STANDALONE_ESCORTS); a row
+    with no free hull is left out."""
     if (not (mission.get("generation") and mission.get("anchor"))
             or mission.get("detached") or mission.get("group") == "dispatch"):
         return []
     rows = mission.get("standalone_escorts", STANDALONE_ESCORTS.get(SLUG, []))
+    cap = mission.get("window", {}).get("max_units")
+    if cap:
+        rows = rows[:max(0, cap - 1)]
     if not rows:
         return []
     station, _, idx = mission["anchor"].partition("#")
     ours = [u for u in mission["units"] if u["side"] == "blue" and u["station"] == station]
     lead = ours[int(idx or 1) - 1]
-    carry = {k: lead[k] for k in ("route", "telegraph", "loop") if k in lead}
-    return [dict(carry, side="blue", station=STANDALONE_STATION, **r) for r in rows]
+    # The lead's stance too: an escort at weapons Free beside an anchor at
+    # Hold fired on the cutters in Ayungin ("fire on nothing") and on the
+    # contacts the Tight missions want identified first (28 copies, 17 Dec).
+    carry = {k: lead[k] for k in ("route", "telegraph", "loop", "weapons", "radars", "skill")
+             if k in lead}
+    # Held units count: a ship an event releases later (the SL07 relief
+    # corvette BRP Conrado Yap, a Pohang) still sails in the mission.
+    taken = {(u["type"], unit_variant(u)) for u in mission["units"]
+             if u["side"] == "blue" and u["station"] != STANDALONE_STATION}
+    out = []
+    for r in rows:
+        r = dict(r)
+        prefs = r.pop("variants", None) or (r.pop("variant"),)
+        names = r.pop("names", {})
+        pick = next((v for v in prefs if (r["type"], v) not in taken), None)
+        if pick is None:
+            # Every hull this row may take already sails: one escort fewer
+            # beats two ships with one name. The SCENARIO PLAY note lists
+            # only the escorts that sail.
+            continue
+        taken.add((r["type"], pick))
+        row = dict(carry, side="blue", station=STANDALONE_STATION, variant=pick, **r)
+        if pick in names:
+            row["name"] = names[pick]
+        out.append(row)
+    return out
+
+
+def display_name(uid, variant=None):
+    """What the game shows for a unit: its variant's name (vessels), else the
+    class's Default=, from the first language_en names file in the load order
+    whose [uid] section has the key. None when no file names it."""
+    for kind_file in ("vessel_names.ini", "aircraft_names.ini", "land_units_names.ini"):
+        for _token, base in providers():
+            f = base / "language_en" / kind_file
+            if not f.is_file():
+                continue
+            sec = re.search(rf"(?ms)^\[{re.escape(uid)}\][^\n]*\n(.*?)(?=^\[|\Z)", read(f))
+            if not sec:
+                continue
+            for key in ((variant, "Default") if variant else ("Default",)):
+                hit = re.search(rf"(?m)^{re.escape(key)}\s*=\s*([^,\n]+)", sec.group(1))
+                if hit:
+                    return hit.group(1).strip()
+    return None
+
+
+# A placeholder whose authored fit its own tasking row does not offer: the
+# campaign swaps the fit for the player's choice, and the Scenarios menu flies
+# it as written - Weapons Free's two "Maritime Strike" F-35As took off with
+# air-to-air missiles only. Anti-ship fits come first on a strike row: every
+# SEST strike row is a maritime one.
+STRIKE_FIRST = ("AntiShip", "LRASM")
+
+
+def standalone_fits(mission):
+    """{unit index: fit} for the browser copy's air-tasking placeholders.
+
+    Only a slot unit with no declared loadout (a declared one - Tasman Shield
+    11's MALD-N Super Hornet - is the mission's own choice) whose automatic
+    fit is not on its row gets the row's first fit the airframe offers."""
+    rows = {r.split("|")[0]: r.split("|") for r in mission.get("window", {}).get("flights", [])}
+    year = (mission.get("date") or (None,))[0]
+    out = {}
+    for i, u in enumerate(mission["units"]):
+        role = u.get("slot")
+        if not role or u.get("loadout") or role not in rows:
+            continue
+        _kind, path = unit_file(u["type"])
+        if path is None:
+            continue
+        fit, _why = pick_loadout(u["type"], path, None, year)
+        allowed = rows[role][4].split("/") if len(rows[role]) > 4 else []
+        if not fit or not allowed or fit in allowed:
+            continue
+        offered = loadouts(path)
+        fits = [f for f in allowed if f in offered]
+        if not fits:
+            continue
+        if role == "Attack":
+            fits.sort(key=lambda f: not any(k.lower() in f.lower() for k in STRIKE_FIRST))
+        out[i] = fits[0]
+    return out
+
+
+def reads_variables(mission):
+    """Campaign variables the mission's units spawn against (spawn_if)."""
+    return sorted({u["spawn_if"][0] for u in mission["units"] if u.get("spawn_if")})
+
+
+def scenario_note(mission, escorts=(), tasking=()):
+    """The SCENARIO PLAY paragraph of the browser copy (description and
+    briefing page), or "" when the copy plays exactly as the campaign does.
+
+    `escorts` are the standalone escort rows, `tasking` the (role label,
+    aircraft name) of every air-tasking placeholder the copy flies."""
+    parts = []
+    if mission.get("generation") and mission.get("anchor") and not mission.get("detached"):
+        station, _, idx = mission["anchor"].partition("#")
+        ours = [u for u in mission["units"] if u["side"] == "blue" and u["station"] == station]
+        lead = ours[int(idx or 1) - 1]
+        lead_name = (lead.get("name") or display_name(lead["type"], unit_variant(lead))
+                     or lead["type"])
+        line = (f"Played from the Scenarios menu there is no force allocation: "
+                f"{lead_name} leads")
+        names = [e.get("name") or display_name(e["type"], e["variant"]) or e["type"]
+                 for e in escorts]
+        line += f", with {' and '.join(names)} in company." if names else " alone."
+        parts.append(line)
+        if tasking:
+            count = collections.Counter(tasking)
+            parts.append("The air tasking is filled for you: " + ", ".join(
+                f"{n} {plane} ({label})" for (label, plane), n in count.items()) + ".")
+    if reads_variables(mission):
+        parts.append("Results carried from earlier operations count as not achieved.")
+    return " ".join(parts)
 
 
 def standalone_station(mission, coast=None):
@@ -2535,13 +2683,21 @@ def standalone_extra(campaign_text, browser_text):
     and formations), [Language_en] and the Zone sections, every campaign
     section is in the browser copy unchanged, and the only sections the copy
     adds are Taskforce1VesselN past the campaign's NumberOfTaskforce1Vessels
-    - the standalone escorts (STANDALONE_ESCORTS)."""
+    - the standalone escorts (STANDALONE_ESCORTS). An air-tasking placeholder
+    (a section with TaskForceModeAirTaskingRole) may differ in its
+    LoadoutVariant line alone (standalone_fits)."""
     def secs(t):
         return dict(re.findall(r"(?ms)^\[([^\]]+)\][^\n]*\n(.*?)(?=^\[|\Z)", t))
+
+    def refit(x, y):
+        fit = re.compile(r"(?m)^LoadoutVariant=.*$")
+        return ("TaskForceModeAirTaskingRole=" in x and y is not None
+                and fit.sub("", x) == fit.sub("", y))
     a = secs(campaign_text.replace("CampaignMission=True", "CampaignMission=False"))
     b = secs(browser_text)
     free = {"Mission", "Language_en", "Zones"}
-    bad = [s for s in a if s not in free and not s.startswith("Zone") and a[s] != b.get(s)]
+    bad = [s for s in a if s not in free and not s.startswith("Zone") and a[s] != b.get(s)
+           and not refit(a[s], b.get(s))]
     n = int((re.search(r"(?m)^NumberOfTaskforce1Vessels=(\d+)", campaign_text) or [0, 0])[1])
     for s in b:
         if s not in a:
@@ -7398,9 +7554,19 @@ def render(mission, placed, members):
     L.append("")
 
     # Variables this mission WRITES are declared here with their default, the
-    # way 07A and 08A declare theirs. A mission that only reads one does not
-    # declare it.
-    declared = sorted(mission.get("declares", []))
+    # way 07A and 08A declare theirs - and, since 17 Dec 2026, every variable
+    # it READS (spawn_if), with the same False: "it did not happen". The game
+    # tests a spawn condition against the campaign's variables and then this
+    # file's, keeping the campaign's value where it has one (SceneCreator
+    # .ReadCampaignVariables, preserveExisting), and a variable defined
+    # nowhere fails IsTrue AND IsFalse alike (CheckVariableCondition returns
+    # false). Undeclared, a reader played from the Scenarios menu, or in a
+    # campaign whose writer was an optional or alternative operation the
+    # player did not fly, silently lost every unit that should be there
+    # because something did NOT happen: Southern Watch 12 sailed without the
+    # Fujian group, Tasman Shield 11 without the element whose priority was
+    # not held, Second Ring without the defences Open Door left standing.
+    declared = sorted(set(mission.get("declares", [])) | set(reads_variables(mission)))
     if declared:
         L.append("[CampaignVariables]")
         for var in declared:
@@ -7671,8 +7837,12 @@ def recognition(mission, credited=True):
         for u in units:
             # recognise=False: a unit whose class is the puzzle (Red Line's
             # ALPHA and GOLF). A photo of her under "Expected opposition"
-            # answered it before the first contact.
-            if u["side"] != side or u.get("spawn_if") or u.get("recognise") is False:
+            # answered it before the first contact. A held unit
+            # (mission_events.py) is a group that may not sail on this play,
+            # or help that comes only if something goes wrong: the brief
+            # does not promise either, so its class is not shown either.
+            if (u["side"] != side or u.get("spawn_if") or u.get("held")
+                    or u.get("recognise") is False):
                 continue
             uid = u["type"].lower()
             hit = cat.get(uid) or prof.get(uid) or late.get(uid)
@@ -8015,7 +8185,10 @@ def protected_classes(mission):
     frigate locks the corvette. A hull an unlifted restraint also names
     stays protected. A class with one spared hull among others, or with
     hulls under both rules, keeps the plain label - the photo cannot say
-    which one."""
+    which one. Units that may not be there (spawn_if, held=) are not
+    counted: Under the Convergence's relief Poseidon is not in the orders'
+    restraint (a group held for an event is named only by events), and it
+    must not turn the barrier patrol's photo into "Expected opposition"."""
     by_station = collections.defaultdict(list)
     for u in mission["units"]:
         by_station[u["station"]].append(u)
@@ -8032,7 +8205,7 @@ def protected_classes(mission):
                         rule[id(u)] = label
     red = collections.defaultdict(list)
     for u in mission["units"]:
-        if u["side"] == "red" and not u.get("spawn_if"):
+        if u["side"] == "red" and not u.get("spawn_if") and not u.get("held"):
             red[u["type"].lower()].append(rule.get(id(u)))
     return {uid: marks[0] for uid, marks in red.items()
             if marks[0] and len(set(marks)) == 1}
@@ -8070,7 +8243,10 @@ def recognition_xml(picked, protected=None):
             '<WrapPanel>' + "".join(cells) + '</WrapPanel>')
 
 
-def briefing_page(mission):
+def briefing_page(mission, scenario=""):
+    """The briefing pane. `scenario` is the SCENARIO PLAY note the
+    Scenarios-menu copy adds after FORCES (scenario_note); the campaign copy
+    passes none."""
     parts = []
 
     def section(head, text):
@@ -8100,7 +8276,9 @@ def briefing_page(mission):
     section("TASK", "\n\n".join(f"• {text}"
                                 for _oid, text, _s in mission["objectives"]))
     section("FORCES", mission["forces"])
-    section("TIME", f"The planned window is {mission['minutes']} minutes. At that "
+    if scenario:
+        section("SCENARIO PLAY", scenario)
+    section("TIME",f"The planned window is {mission['minutes']} minutes. At that "
                     "minute Command signals that you are behind schedule and holds "
                     f"the line for about {deadline_minutes(mission) - mission['minutes']} "
                     f"minutes more; the operation is closed at {deadline_minutes(mission)} "
@@ -8315,7 +8493,14 @@ def enemy_roster_ini(missions, placements, intel=None):
                     elif variant and placed_times[(uid, variant)] == 1:
                         section = "SurfacePersistent"
                     else:
-                        section, variant = "SurfaceReusable", None
+                        # The variants the missions place, not "Default": the
+                        # Situation window lists a roster candidate only when
+                        # its variant is not Default (DynamicUnitGeneration.
+                        # ReadTheaterSituation), so a Default row is never
+                        # shown - Southern Watch's Peykaaps were missing from
+                        # the list in the 16 Dec 2026 PC smoke test. A file
+                        # with no variants is still Default, and still unlisted.
+                        section = "SurfaceReusable"
                     picks[(label, section)][uid].add(variant or "Default")
                 elif utype == "Submarine":
                     picks[(label, "SubmarinesPersistent")][uid].add(
@@ -10405,10 +10590,19 @@ def main():
         for mission in missions:
             if intel:
                 mission["_intel"] = intel
-            # The Scenario-menu copy's task group (STANDALONE_ESCORTS) is
-            # placed on a copy taken before anything is placed or rendered:
-            # render() rewrites a mission's rows in place.
-            solo = copy.deepcopy(mission) if standalone_escorts(mission) else None
+            # The Scenario-menu copy's task group (STANDALONE_ESCORTS) and its
+            # placeholder fits (standalone_fits) are placed on a copy taken
+            # before anything is placed or rendered: render() rewrites a
+            # mission's rows in place. Its SCENARIO PLAY note is written now
+            # for the same reason.
+            escorts = standalone_escorts(mission)
+            fits = standalone_fits(mission)
+            rows = {r.split("|")[0]: r.split("|")[1]
+                    for r in mission.get("window", {}).get("flights", [])}
+            tasking = [(rows.get(u["slot"], u["slot"]), display_name(u["type"]) or u["type"])
+                       for u in mission["units"] if u.get("slot")]
+            mission["_scenario_note"] = scenario_note(mission, escorts, tasking)
+            solo = copy.deepcopy(mission) if (escorts or fits) else None
             if (mission.get("geography") or GEOGRAPHY) == "coast":
                 placer = CoastPlacer(coast_data(mission), mission)
             else:
@@ -10439,10 +10633,15 @@ def main():
                 coastal = (solo.get("geography") or GEOGRAPHY) == "coast"
                 sp = (CoastPlacer(coast_data(solo), solo) if coastal
                       else Snapper(pool, limit_nm=solo.get("snap_limit", 60.0)))
-                solo["stations"][STANDALONE_STATION] = standalone_station(
-                    solo, sp.coast if coastal else None)
-                solo["units"] = list(solo["units"]) + standalone_escorts(solo)
-                notes = (COAST_CHECKED, UNPROVEN, RECOVERY_NOTES, CLOSURE_NOTES, PARKED_NOTES)
+                # Fits first: the escorts are appended after the authored
+                # units, so the indices standalone_fits() returned still hold.
+                for i, fit in fits.items():
+                    solo["units"][i] = dict(solo["units"][i], loadout=fit)
+                if escorts:
+                    solo["stations"][STANDALONE_STATION] = standalone_station(
+                        solo, sp.coast if coastal else None)
+                    solo["units"] = list(solo["units"]) + standalone_escorts(solo)
+                notes =(COAST_CHECKED, UNPROVEN, RECOVERY_NOTES, CLOSURE_NOTES, PARKED_NOTES)
                 marks = [len(n) for n in notes]
                 splaced, smembers, _c, _f = place(solo, sp)
                 solo["_standalone_tags"] = {
@@ -10658,6 +10857,15 @@ def main():
             if text.count(flag) != 1:
                 sys.exit(f"{name}: expected one CampaignMission=True under [Mission]")
             text = text.replace(flag, "[Mission]\nCampaignMission=False\n")
+        note = mission.get("_scenario_note") if browsed else ""
+        if note:
+            # The Scenarios list shows [Language_en] Description=; the
+            # campaign copy keeps the campaign's own words.
+            text, n = re.subn(r"(?m)^(Description=.*)$",
+                              lambda m: m.group(1) + "\\n\\nSCENARIO PLAY: "
+                              + ini_text(note), text, count=1)
+            if n != 1:
+                sys.exit(f"{name}: no Description= line for the SCENARIO PLAY note")
         (base / f"{name}.ini").write_text(text, encoding="utf-8")
         brief = base / f"{name}_briefing"
         brief.mkdir(exist_ok=True)
@@ -10667,7 +10875,7 @@ def main():
                 "[Language_en]\nName=Briefing folder\n"
                 "Description=Folder with files of mission briefing.\n",
                 encoding="utf-8")
-        (brief / "BriefingText_en.xml").write_text(briefing_page(mission),
+        (brief / "BriefingText_en.xml").write_text(briefing_page(mission, scenario=note),
                                                    encoding="utf-8")
         for stem, _entry, asset, _side in recognition(mission):
             (brief / f"{stem}.png").write_bytes(recognition_png(asset["file"]))

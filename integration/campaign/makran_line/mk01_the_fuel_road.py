@@ -139,8 +139,9 @@ MISSION = dict(
         U("neutral", "re-power-resupply", "civ_ms_freighter_a", "freighter",
           name="MV Gulf Courier (Karachi for Jebel Ali)", nation="Panama",
           route=[(24.30, 66.20, 0)], telegraph=3),
-        # Euromod-India-Navy (3807164392).
-        U("neutral", "euromod-india", "ins_d-66", "observer",
+        # Euromod - Modern Indian Navy (3807164392); its 17 Dec 2026 update
+        # renamed ins_d-66 to ins_ddg_visakhapatnam.
+        U("neutral", "euromod-india", "ins_ddg_visakhapatnam", "observer",
           name="Indian destroyer (Visakhapatnam class)", weapons="Hold",
           route=[(23.65, 67.30, 0)], telegraph=1),
         U("neutral", "civil-aircraft-airbus", "civ_a330", "airliner",

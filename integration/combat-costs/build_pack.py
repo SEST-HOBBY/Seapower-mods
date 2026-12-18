@@ -50,9 +50,19 @@ def write_list(mappings, research, built=None):
         lines=["# Original research backlog: installed price crosswalk","",
                f"{len(ids)} original rows; {len(set(ids))} unique references. Original research decisions are retained in not-yet-confirmed.md and research.json. Coverage does not confirm a candidate price: preserved checked values and model estimates are distinguished below.","",
                "| Reference | Kind | Historical USD | Current USD | Historical method | Current method |","|---|---|---:|---:|---|---|"]
+        # A reference whose mod left the collection (AVIC HARBIN Z-21, removed
+        # from the Workshop on 17 Dec 2026) has no installed row any more; it
+        # is listed as retired instead of stopping the build.
+        retired=[]
         for uid in sorted(set(ids)):
-            row=rows[uid.casefold()]
+            row=rows.get(uid.casefold())
+            if row is None:
+                retired.append(uid)
+                continue
             lines.append(f"| `{uid}` | {row['kind']} | {row['historical']} | {row['current']} | {row['field_methods']['historical']} | {row['field_methods']['current']} |")
+        if retired:
+            lines += ["", "Retired references (no installed mod defines them any more): "
+                      + ", ".join(f"`{u}`" for u in retired) + "."]
         write(REPORT / "backlog-resolution.md","\n".join(lines)+"\n")
     print("cost list:", md.count("\n"), "lines,", table.count("\n") - 1, "CSV rows")
 

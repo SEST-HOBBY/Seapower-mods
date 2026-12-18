@@ -109,8 +109,6 @@
 | `pla_aaa_type55` | land | 2500000 | 2500000 | rough model | rough model |
 | `pla_airbase_modern` | land | 250000000 | 250000000 | rough model | rough model |
 | `pla_airdrop_type63` | weapon | 0 | 0 | rough model | rough model |
-| `pla_akd-10-z21` | weapon | 24000 | 56000 | catalog comparator estimate | catalog comparator estimate |
-| `pla_akk-90a-z21` | weapon | 295000 | 535000 | catalog comparator estimate | catalog comparator estimate |
 | `pla_apc_zbl-08` | land | 3000000 | 3000000 | rough model | rough model |
 | `pla_df-21c_tel` | land | 1000000 | 1000000 | rough model | rough model |
 | `pla_df-26b_tel` | land | 1000000 | 1000000 | rough model | rough model |
@@ -122,7 +120,6 @@
 | `pla_pod_kg-800` | weapon | 5000 | 5000 | rough model | rough model |
 | `pla_spaag_type63` | land | 2500000 | 2500000 | rough model | rough model |
 | `pla_type-3-250` | weapon | 500 | 4000 | existing usable value preserved | existing usable value preserved |
-| `pla_z21` | aircraft | 30000000 | 30000000 | rough model | rough model |
 | `plaaf_1400l_fueltank_new` | weapon | 25000 | 25000 | rough model | rough model |
 | `plaaf_250-Ⅲ` | weapon | 500 | 4000 | existing usable value preserved | existing usable value preserved |
 | `plaaf_4xgj` | weapon | 5000 | 5000 | rough model | rough model |
@@ -379,5 +376,5 @@
 | `wp_umgt-1` | weapon | 4000000 | 4000000 | rough model | rough model |
 | `wp_upk_23-250` | weapon | 5000 | 5000 | rough model | rough model |
 | `yf23_aim424_internal` | weapon | 4200000 | 4500000 | catalog comparator estimate | catalog comparator estimate |
-| `z21_type-70_launcher` | weapon | 5000 | 5000 | rough model | rough model |
-| `z21_type-70_rocket` | weapon | 3000 | 3000 | rough model | rough model |
+
+Retired references (no installed mod defines them any more): `pla_akd-10-z21`, `pla_akk-90a-z21`, `pla_z21`, `z21_type-70_launcher`, `z21_type-70_rocket`.

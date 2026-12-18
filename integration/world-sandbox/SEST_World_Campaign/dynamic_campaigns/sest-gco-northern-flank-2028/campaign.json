@@ -1696,8 +1696,8 @@
     "hdms_iver_huitfeldt": 189,
     "iaf_f-16c-barakII": 46,
     "idn_ff_vanspeijk": 107,
-    "ins_d-63": 204,
-    "ins_d-66": 204,
+    "ins_ddg_kolkata": 204,
+    "ins_ddg_visakhapatnam": 204,
     "ins_ptg_hetz": 33,
     "ir_ffg_alvand": 70,
     "ir_ffg_alvand_95": 70,
@@ -2015,6 +2015,10 @@
     "in_br1050": 89,
     "ind_a400m_airdroop-para": 242,
     "ind_a400m_tankers": 242,
+    "ins_sea_king_mk42": 39,
+    "ins_sea_king_mk42a": 39,
+    "ins_sea_king_mk42b": 39,
+    "ins_sea_king_mk42c": 23,
     "iqaf_md500": 25,
     "ir_il-76md": 2,
     "irh_bell-212": 39,
@@ -2081,7 +2085,6 @@
     "pla_q-5": 28,
     "pla_q-5a": 28,
     "pla_z-8": 39,
-    "pla_z21": 25,
     "plaaf_53536_cca": 46,
     "plaaf_h-6j": 172,
     "plaaf_h-6k_early": 172,
@@ -2677,9 +2680,9 @@
     "idn_kr_sverdlov": 353,
     "idn_ss_tjakra_71": 64,
     "idn_vt_uda": 347,
-    "ins_F-33": 190,
-    "ins_F-47": 181,
     "ins_ff_blackwood": 68,
+    "ins_ffg_nilgiri": 190,
+    "ins_ffg_shivalik": 181,
     "ins_pt_saar": 18,
     "ins_ptg_aliya": 33,
     "ins_ptg_saar_2": 21,
@@ -10750,28 +10753,28 @@
       "tier": 1
     },
     {
-      "unit": "ins_F-33",
-      "side": "blue",
-      "nation": "India",
-      "tier": 2
-    },
-    {
-      "unit": "ins_F-47",
-      "side": "blue",
-      "nation": "India",
-      "tier": 2
-    },
-    {
-      "unit": "ins_d-63",
+      "unit": "ins_ddg_kolkata",
       "side": "blue",
       "nation": "India",
       "tier": 3
     },
     {
-      "unit": "ins_d-66",
+      "unit": "ins_ddg_visakhapatnam",
       "side": "blue",
       "nation": "India",
       "tier": 3
+    },
+    {
+      "unit": "ins_ffg_nilgiri",
+      "side": "blue",
+      "nation": "India",
+      "tier": 2
+    },
+    {
+      "unit": "ins_ffg_shivalik",
+      "side": "blue",
+      "nation": "India",
+      "tier": 2
     },
     {
       "unit": "exp_rafale_b",
@@ -10848,6 +10851,34 @@
       "side": "blue",
       "nation": "India",
       "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42a",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42b",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ins_sea_king_mk42c",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
       "aircraft": true
     },
     {
@@ -11616,13 +11647,6 @@
     },
     {
       "unit": "pla_z-8",
-      "side": "red",
-      "nation": "China",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "pla_z21",
       "side": "red",
       "nation": "China",
       "tier": 0,
@@ -15611,5 +15635,168 @@
         }
       }
     ]
+  },
+  "enemyDistractions": [
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Taiwan north-west coast",
+      "target": "home_twn_hsinchu",
+      "from": [
+        "chn_zhejiang_ningbo_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Okinawa",
+      "target": "jpn_okinawa_naha",
+      "from": [
+        "chn_zhejiang_ningbo_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Luzon",
+      "target": "home_phl_subic",
+      "from": [
+        "home_chn_zhanjiang",
+        "chn_hainan_yulin_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "East of Taiwan",
+      "point": [
+        23.8,
+        122.6
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Miyako Strait",
+      "point": [
+        24.9,
+        125.8
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Gulf of Aden",
+      "point": [
+        12.3,
+        45.5
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Off western Norway",
+      "point": [
+        61.5,
+        2.5
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "South of Crete",
+      "point": [
+        34.4,
+        25.2
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Central Gulf",
+      "point": [
+        26.6,
+        52.6
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "feint",
+      "name": "Woody Island",
+      "target": "home_chn_woody_island",
+      "from": [
+        "home_phl_subic"
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "feint",
+      "name": "Mischief Reef",
+      "target": "home_chn_mischief",
+      "from": [
+        "home_phl_subic"
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Taiwan Strait transit",
+      "point": [
+        24.3,
+        119.7
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Paracels transit",
+      "point": [
+        16.2,
+        111.6
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Off Vladivostok",
+      "point": [
+        41.9,
+        132.3
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Barents Sea",
+      "point": [
+        71.0,
+        36.0
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Southern Baltic",
+      "point": [
+        55.3,
+        18.3
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Hormuz transit",
+      "point": [
+        26.4,
+        56.6
+      ]
+    }
+  ],
+  "cableTap": {
+    "name": "Hainan-Paracels",
+    "sea": "South China Sea",
+    "story": "The fibre from Hainan to Woody Island carries the Southern Theater Navy's traffic between Yulin and its Paracels garrison. A tap on it, laid unseen, reads that traffic for a week.",
+    "lat": 17.55,
+    "lon": 110.95
   }
 }

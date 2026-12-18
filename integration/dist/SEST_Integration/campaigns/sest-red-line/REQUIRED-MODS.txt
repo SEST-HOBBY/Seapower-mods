@@ -91,7 +91,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (182): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (181): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -108,7 +108,6 @@ shared file wins for the mods above.
   3403993583    Armed Oil Rig with Helo MOD
   3502273861    ARRW (AGM-183)
   3774105087    Automatic SAR
-  3774746803    AVIC HARBIN Z-21
   3652097318    B-1B Lancer
   3480965706    B-2 Spirit
   3821992229    B-21 Raider
@@ -137,12 +136,12 @@ shared file wins for the mods above.
   3599752717    Euromod - Modern British Navy
   3444379330    Euromod - Modern Dutch navy
   3575847216    Euromod - Modern German Navy
+  3807164392    Euromod - Modern Indian Navy
   3488139470    Euromod - Modern Italian Navy
   3642656500    Euromod - Modern Nordic Navy
   3776730617    EUROMOD-Armada de Chile
   3678767059    Euromod-Brazilian Armed Forces(2000)
   3812454152    Euromod-HD Hyundai Export Ships Mod
-  3807164392    Euromod-India-Navy
   3448845252    F-117 Nighthawk
   3636386513    F-15 EX Eagle II
   3553116604    F-15E StrikeEagle

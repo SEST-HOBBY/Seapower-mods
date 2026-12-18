@@ -87,7 +87,7 @@ ADD_TO = {
         "wp_skr_admiral_grigorovich_rsa named Admiral Essen (751)"],
     # Allies: India's first Project 17A frigates, Korea's newer frigates,
     # the Philippine Navy's Pohang-class transfers.
-    "Mumbai (Western Naval Command) harbour": ["ins_F-33 x2 named INS Nilgiri; INS Udaygiri"],
+    "Mumbai (Western Naval Command) harbour": ["ins_ffg_nilgiri x2 named INS Nilgiri; INS Udaygiri"],
     "Jinhae Naval Base harbour": ["ko_ffg-811 x2"],
     "Subic Bay Naval Base harbour": [
         "pn_ffg-150 named FF-150 BRP Jose Rizal", "ko_pcc-756_pn named PS-39 BRP Conrado Yap"],

@@ -6,9 +6,11 @@ using AnchorChain;
 
 namespace Sest.RuntimeFixes;
 
-[ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", "1.8.0", null, null)]
+[ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
+	internal const string Version = "1.9.0";
+
 	public void TriggerEntryPoint()
 	{
 		try
@@ -217,6 +219,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (WorldRussianNavy.cs). Independent of every other switch; binds DCM
 			// on its own, never throws and logs one line either way.
 			WorldRussianNavy.Start(assembly, Policy.TextOption(lines, "WorldRussianNavy", "1") == "1");
+			// Beta only, default on: WorldCableTap=0 in [Runtime] leaves Dynamic
+			// Campaign Mod's cable-tap recon order with the one cable a campaign.json
+			// names. On, a campaign with sest-cable-taps.json beside it offers the
+			// player the enemy's cable for the side taken (Global Command Operations:
+			// Blue or Red; WorldCableTap.cs). Binds DCM on its own, never throws.
+			WorldCableTap.Start(assembly, Policy.TextOption(lines, "WorldCableTap", "1") == "1");
 			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
 			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
 			// DCM gives it. On, the book DCM attaches to a campaign of this pack
@@ -322,6 +330,45 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			if (Policy.TextOption(lines, "CampaignIce", "1") == "1")
 			{
 				CampaignIce.Start(assembly, lines);
+			}
+			// 1.9, default on: Metoc=0 in [Runtime] leaves out the METOC forecast.
+			// On, every mission gets one forecast, from the best source it has:
+			// Dynamic Campaign Mod's weather model in a DCM battle, else a cached
+			// real-world file from LocalLow\...\SEST\live-weather (made offline by
+			// tools/fetch_live_weather.py; the game never goes online),
+			// else the mission's own timed weather triggers, else persistence. It
+			// is issued as a METOC entry in the game's Intel screen when it
+			// changes significantly. MetocIntel=1 (default) puts the forecasts
+			// that have a source in the Intel screen, all adds the persistence
+			// one of a mission without any, 0 keeps them out (the log, Tacview
+			// and other mods through MnoMetoc still get them). LiveWeather=1
+			// (default) applies a covering live file only to missions without
+			// scripted weather and outside DCM battles; force applies it to
+			// scripted missions too; 0 ignores live files (Metoc*.cs).
+			if (Policy.TextOption(lines, "Metoc", "1") == "1")
+			{
+				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
+					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
+			}
+			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
+			// own Tacview recording exactly as it writes it. On (only when the
+			// player has Tacview turned on in the game's options), the .acmi file
+			// and real-time feed also carry the mission title, briefing, recorder
+			// name and the METOC forecast, and weather changes as bookmarks
+			// (TacviewBridge.cs).
+			if (Policy.TextOption(lines, "TacviewMetadata", "1") == "1")
+			{
+				TacviewBridge.Start(assembly, Version);
+			}
+			// 1.9, default on: PatchCensus=0 in [Runtime] skips the patch report.
+			// On, 20 s into the first mission it writes every Harmony patch in
+			// the game (owner, kind, priority, assembly) to
+			// LocalLow\...\SEST\patch-census.txt and logs one summary line, so a
+			// clash between mods can be read on a player's PC (PatchCensus.cs).
+			if (Policy.TextOption(lines, "PatchCensus", "1") == "1")
+			{
+				PatchCensus.Start(assembly, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+					"AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST"));
 			}
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{

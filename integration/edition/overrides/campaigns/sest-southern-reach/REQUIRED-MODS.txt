@@ -113,7 +113,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (151): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (150): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -129,7 +129,6 @@ shared file wins for the mods above.
   3403993583    Armed Oil Rig with Helo MOD
   3502273861    ARRW (AGM-183)
   3774105087    Automatic SAR
-  3774746803    AVIC HARBIN Z-21
   3480965706    B-2 Spirit
   3821992229    B-21 Raider
   3768036424    Better TacMap
@@ -149,10 +148,10 @@ shared file wins for the mods above.
   3813033771    EC-2 Stand Off Jammer
   3493115616    EMAD
   3555361900    Etendard Family Jets
+  3807164392    Euromod - Modern Indian Navy
   3776730617    EUROMOD-Armada de Chile
   3678767059    Euromod-Brazilian Armed Forces(2000)
   3812454152    Euromod-HD Hyundai Export Ships Mod
-  3807164392    Euromod-India-Navy
   3448845252    F-117 Nighthawk
   3434693420    F-15J Peace Eagle
   3755769170    F-2A 'Viper Zero'

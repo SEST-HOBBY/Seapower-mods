@@ -336,6 +336,37 @@ internal static class LocalWeatherView
         return LocalWeatherPolicy.Target(ss, rain, thunder, snow, fog, from, held, baseline, bClouds.GetValue(w) as string);
     }
 
+    // MNO METOC (MetocService.cs): DCM's weather for the battle centre at a
+    // lead (hours) after the battle's present model time, with DCM's own wind
+    // speed and cloud cover; the flags are judged as the view judges them.
+    // False when no local-weather battle is running. Main thread only.
+    internal static bool ForecastSampler(out Func<double, (bool, MetocState)> sampler, out double lat, out double lon, out string source)
+    {
+        sampler = null; lat = lon = double.NaN; source = null;
+        if (!installed || stopped || controller == null || weather == null) return false;
+        object engagement = WorldStorms.BattleEngagement();
+        if (engagement == null) return false;
+        object model = WorldStorms.BattleModel(out source);
+        if (model == null) return false;
+        WorldStorms.EngagementOf(engagement, out _, out double cLat, out double cLon, out DateTime utc);
+        var at = LocalWeatherPolicy.SampleTime(WorldStorms.EngagementStart(engagement), utc);
+        string held = getClouds.Invoke(weather.Env, null) as string ?? heldClouds;
+        var baseline = controller.Baseline;
+        lat = cLat; lon = cLon;
+        sampler = lead =>
+        {
+            object w = modelBattle.Invoke(model, new[] { geoPoint.Invoke(new object[] { cLat, cLon }), (object)DateTime.SpecifyKind(at.AddHours(lead), DateTimeKind.Utc) });
+            string cover = bClouds.GetValue(w) as string;
+            var view = LocalWeatherPolicy.Target((int)bSeaState.GetValue(w), (bool)bRain.GetValue(w), (bool)bThunder.GetValue(w), (bool)bSnow.GetValue(w),
+                (bool)bFog.GetValue(w), bWindFrom.GetValue(w) as string, held, baseline, cover);
+            var s = MetocState.Of(view);
+            s.WindKnots = (int)bWindKnots.GetValue(w);
+            if (cover != null) s.Clouds = cover;
+            return (true, s);
+        };
+        return true;
+    }
+
     // The view point: the unit the camera is attached to, else the free
     // camera's focus (RenderPosition's transform, converted as RenderPosition
     // itself does: Utils.worldPositionFromUnityToLongLat with

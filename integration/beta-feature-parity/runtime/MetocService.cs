@@ -1,0 +1,446 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+namespace Sest.RuntimeFixes;
+
+// MNO METOC in a battle (Metoc.cs has the rules; this file binds the game).
+//
+// Every 2 s real time (a GameMain.Update postfix, main thread) while a mission
+// is loaded it builds one forecast for the battle area from the first source
+// that has one:
+//   1. a Dynamic Campaign Mod battle whose local weather is running
+//      (LocalWeatherView): DCM's model at the battle centre, +0 to +24 h;
+//   2. a cached real-world file (MetocLive.cs) whose area covers the
+//      mission's map centre, when [Runtime] LiveWeather=1 (default);
+//   3. the mission's own time triggers that set weather (Trigger.Conditions
+//      of type Time, or the legacy Trigger._type Time, with _conditionTime);
+//   4. persistence.
+// A forecast that differs in substance from the last one issued (Metoc.Significant)
+// becomes an entry in the game's Intel screen (EventLog.InsertIntelligence,
+// as a mission's Intel action makes one), once the clock has run 5 s, and at
+// most one per 10 real seconds; the same text goes to the log and to Tacview.
+// Weather changes go to Tacview as bookmarks (TacviewBridge.cs).
+//
+// Live weather in the mission: with a cached file for the area and
+// LiveWeather=1, a mission without timed weather of its own gets the file's
+// weather at the start and at each following hour, through the setters a
+// trigger's Set Weather uses. A mission that sets weather on time triggers
+// keeps its own (the file then only feeds the forecast), and so does every
+// DCM battle (its local weather already follows DCM's model).
+// LiveWeather=force applies it there too; LiveWeather=0 ignores the files.
+//
+// Other mods read the same forecast through MnoMetoc (public, below).
+// Never throws into the game: any fault stops METOC for the session with one
+// log line and leaves the game's weather as it is.
+internal static class MetocService
+{
+    private const string HarmonyId = "io.github.sest-hobby.metoc";
+    private static bool installed, stopped, liveEnabled, liveForce;
+    private static string intelMode = "1";
+    private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
+
+    // Sea Power 0.9.3-261216.
+    private static Type envType, cloudsType, windType;
+    private static MethodInfo envExists, envInstance, cloudsExists, cloudsInstance, sceneExists, sceneInstance, missionExists, missionInstance, logExists, logInstance, skyExists, skyInstance;
+    private static MethodInfo getSea, getRain, getSnow, getThunder, getFog, getCloudsCover, getDate, getWind, loadingDone, missionIni, readValue, elapsed, insertIntel;
+    private static MethodInfo setSea, setRain, setSnow, setThunder, setFog, changeClouds, setWind, skyUpdate;
+    private static ConstructorInfo intelCtor;
+    private static FieldInfo triggers, tType, tTime, tCompleted, tSea, tWind, tRain, tThunder, tSnow, tFog, tClouds, cType, cTime;
+    private static PropertyInfo tDisabled, tConditions, tName;
+    private static object timeType;
+
+    // One mission.
+    private static object mission;          // the loaded MissionIni (identity marks a new mission)
+    private static double lat = double.NaN, lon = double.NaN;
+    private static string place;
+    private static DateTime start;
+    private static LiveWeatherFile live;
+    private static int liveAnchor = -1, liveIndex = -1;
+    private static bool liveExact, liveApplies, scripted;
+    private static MetocForecast issued;
+    private static MetocState? marked;
+    private static double nextTick, nextIntel;
+    private static List<LiveWeatherFile> files;
+    private static readonly HashSet<string> reported = new HashSet<string>();
+    private static string folder;
+
+    internal static MetocForecast Last => issued;
+
+    // The forecast issued for this loaded mission (null for another one or none yet).
+    internal static MetocForecast LastFor(object missionIni) => missionIni != null && ReferenceEquals(missionIni, mission) ? issued : null;
+
+    // The weather the game holds now, when a mission is loaded.
+    internal static bool Present(out MetocState state)
+    {
+        state = default;
+        if (!installed || stopped || !Exists(envExists) || !Exists(cloudsExists)) return false;
+        state = Read(envInstance.Invoke(null, null), cloudsInstance.Invoke(null, null));
+        return true;
+    }
+
+    // Which forecasts go to the Intel screen: "1" (default) every forecast
+    // with a source (DCM model, mission timetable, live data); "all" also the
+    // persistence one a mission without any source gets at its start; "0" none.
+    internal static bool ToIntel(string mode, MetocKind kind) => mode == "all" || (mode == "1" && kind != MetocKind.Persistence);
+
+    private static void Member(string name, bool ok)
+    {
+        if (!ok) throw new MissingMemberException("METOC needs " + name);
+    }
+
+    private static MethodInfo M(Type t, string name, Type returns, bool isStatic, params Type[] args)
+    {
+        var m = t.GetMethod(name, Api.All, null, args, null);
+        Member(t.Name + "." + name, m != null && (returns == null || m.ReturnType == returns) && m.IsStatic == isStatic);
+        return m;
+    }
+
+    private static FieldInfo F(Type t, string name, Type expected = null)
+    {
+        var f = t.GetField(name, Api.All);
+        Member(t.Name + "." + name, f != null && (expected == null || f.FieldType == expected));
+        return f;
+    }
+
+    private static void Singleton(Assembly game, Type t, out MethodInfo exists, out MethodInfo instance)
+    {
+        var s = Api.Type(game, "SeaPower.Singleton`1").MakeGenericType(t);
+        exists = M(s, "InstanceExists", typeof(bool), true, typeof(bool));
+        instance = M(s, "get_Instance", t, true);
+    }
+
+    internal static bool Bind(Assembly game)
+    {
+        Type T(string n) => Api.Type(game, n);
+        envType = T("SeaPower.Environment");
+        cloudsType = T("SeaPower.CloudsManager");
+        windType = T("SeaPower.CloudsManager+WindDirection");
+        Member("CloudsManager.WindDirection N..NW", windType.IsEnum && Metoc.Points.Select((n, i) => Enum.IsDefined(windType, n) && Convert.ToInt32(Enum.Parse(windType, n)) == i).All(x => x));
+        var scene = T("SeaPower.SceneCreator");
+        var missionManager = T("SeaPower.MissionManager");
+        var eventLog = T("SeaPower.EventLog");
+        var sky = T("SeaPower.DynamicSky");
+        Singleton(game, envType, out envExists, out envInstance);
+        Singleton(game, cloudsType, out cloudsExists, out cloudsInstance);
+        Singleton(game, scene, out sceneExists, out sceneInstance);
+        Singleton(game, missionManager, out missionExists, out missionInstance);
+        Singleton(game, eventLog, out logExists, out logInstance);
+        Singleton(game, sky, out skyExists, out skyInstance);
+        getSea = M(envType, "get_SeaState", typeof(int), false);
+        getRain = M(envType, "get_IsRaining", typeof(bool), false);
+        getSnow = M(envType, "get_IsSnowing", typeof(bool), false);
+        getThunder = M(envType, "get_IsLightning", typeof(bool), false);
+        getFog = M(envType, "get_IsFog", typeof(bool), false);
+        getCloudsCover = M(envType, "get_CloudsCoverage", typeof(string), false);
+        getDate = M(envType, "get_DateTime", typeof(DateTime), false);
+        setSea = M(envType, "setSeaState", typeof(void), false, typeof(int));
+        setRain = M(envType, "set_IsRaining", typeof(void), false, typeof(bool));
+        setSnow = M(envType, "set_IsSnowing", typeof(void), false, typeof(bool));
+        setThunder = M(envType, "set_IsLightning", typeof(void), false, typeof(bool));
+        setFog = M(envType, "set_IsFog", typeof(void), false, typeof(bool));
+        changeClouds = M(envType, "changeCloudsCoverage", typeof(void), false, typeof(string));
+        getWind = M(cloudsType, "get_CurrentWindDirection", windType, false);
+        setWind = M(cloudsType, "set_CurrentWindDirection", typeof(void), false, windType);
+        skyUpdate = M(sky, "ForceUpdate", typeof(void), false);
+        loadingDone = M(scene, "get_IsLoadingDone", typeof(bool), false);
+        var ini = T("SeaPower.IniHandler");
+        missionIni = M(scene, "get_MissionIni", ini, false);
+        readValue = M(ini, "readValue", typeof(string), false, typeof(string), typeof(string), typeof(string), typeof(bool));
+        elapsed = M(T("SeaPower.GameTime"), "get_missionElapsedTime", typeof(double), true);
+        var intel = T("SeapowerUI.ViewModels.Intelligence");
+        intelCtor = intel.GetConstructor(Api.All, null, new[] { typeof(DateTime), typeof(string) }, null);
+        Member("Intelligence(DateTime, string)", intelCtor != null);
+        insertIntel = M(eventLog, "InsertIntelligence", typeof(void), false, intel);
+        var trigger = T("SeaPower.Trigger");
+        var triggerType = T("SeaPower.Trigger+TriggerType");
+        timeType = Enum.Parse(triggerType, "Time");
+        triggers = F(missionManager, "_triggers", typeof(List<>).MakeGenericType(trigger));
+        tType = F(trigger, "_type", triggerType);
+        tTime = F(trigger, "_conditionTime", typeof(float));
+        tCompleted = F(trigger, "_completed", typeof(bool));
+        tDisabled = trigger.GetProperty("Disabled", Api.All);
+        Member("Trigger.Disabled", tDisabled != null && tDisabled.PropertyType == typeof(bool));
+        tName = trigger.GetProperty("Name", Api.All);
+        tConditions = trigger.GetProperty("Conditions", Api.All);
+        Member("Trigger.Conditions", tConditions != null && typeof(IEnumerable).IsAssignableFrom(tConditions.PropertyType));
+        var condition = T("SeaPower.Condition");
+        cType = F(condition, "_type", triggerType);
+        cTime = F(condition, "_conditionTime", typeof(double));
+        FieldInfo Tuple(string name, Type value) => F(trigger, name, typeof(ValueTuple<,>).MakeGenericType(typeof(bool), value));
+        tSea = Tuple("_setSeaState", typeof(int));
+        tWind = Tuple("_setWindDirection", windType);
+        tRain = Tuple("_setRain", typeof(bool));
+        tThunder = Tuple("_setThunderstorm", typeof(bool));
+        tSnow = Tuple("_setSnow", typeof(bool));
+        tFog = Tuple("_setFog", typeof(bool));
+        tClouds = Tuple("_setClouds", typeof(string));
+        return true;
+    }
+
+    internal static void Start(Assembly game, string liveOption, string intel, string pack)
+    {
+        if (installed || stopped) return;
+        try
+        {
+            Bind(game);
+            liveEnabled = liveOption != "0";
+            liveForce = liveOption == "force";
+            intelMode = intel == "0" || intel == "all" ? intel : "1";
+            folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST", MetocLive.FolderName);
+            Api.Postfix(M(Api.Type(game, "SeaPower.GameMain"), "Update", typeof(void), false), typeof(MetocService), nameof(Tick), HarmonyId);
+            installed = true;
+            Api.Log("METOC installed: forecasts in the Intel screen " + (intelMode == "0" ? "off (MetocIntel=0; log, Tacview and MnoMetoc only)" : intelMode == "all" ? "(all, persistence too)" : "(those with a source)") +
+                    "; live weather " + (liveEnabled ? (liveForce ? "forced in every mission" : "from " + folder + " in missions without timed weather") : "off (LiveWeather=0)"));
+        }
+        catch (Exception e) { Stop("METOC not installed; the game's weather and Intel screen are unchanged", e); }
+    }
+
+    private static void Stop(string label, Exception e)
+    {
+        bool first = !stopped;
+        stopped = true;
+        if (first) Api.LogFailure(label, e);
+    }
+
+    private static bool Exists(MethodInfo exists) => (bool)exists.Invoke(null, new object[] { false });
+
+    // A Dynamic Campaign Mod battle is running (false when DCM is not bound).
+    private static bool DcmBattle()
+    {
+        try { return WorldStorms.BattleEngagement() != null; }
+        catch { return false; }
+    }
+
+    // Postfix on GameMain.Update.
+    internal static void Tick()
+    {
+        if (!installed || stopped) return;
+        double now = Now;
+        if (now < nextTick) return;
+        nextTick = now + 2;
+        try { Step(now); }
+        catch (Exception e) { Stop("METOC stopped for this session; the game's weather is unchanged", e); }
+    }
+
+    private static void Step(double now)
+    {
+        if (!Exists(sceneExists) || !Exists(envExists) || !Exists(cloudsExists)) { mission = null; return; }
+        object scene = sceneInstance.Invoke(null, null);
+        if (!(bool)loadingDone.Invoke(scene, null)) return;
+        object ini = missionIni.Invoke(scene, null);
+        if (ini == null) { mission = null; return; }
+        object env = envInstance.Invoke(null, null), clouds = cloudsInstance.Invoke(null, null);
+        DateTime clock = (DateTime)getDate.Invoke(env, null);
+        double t = (double)elapsed.Invoke(null, null);
+        if (!ReferenceEquals(ini, mission)) Begin(ini, clock, t);
+
+        var present = Read(env, clouds);
+        var forecast = Build(present, clock, t);
+        if (forecast == null) return;
+        forecast.Lat = lat; forecast.Lon = lon;
+
+        // Live weather into the mission, hour by hour.
+        if (liveApplies && forecast.Kind == MetocKind.LiveCached && MetocLive.At(live, liveAnchor, start, clock, out var hour, out int index) && index != liveIndex)
+        {
+            liveIndex = index;
+            Apply(env, clouds, present, hour);
+            present = Read(env, clouds);
+            forecast.Steps[0] = new MetocStep { LeadHours = 0, State = Merge(hour, present) };
+            Api.Log("METOC live weather: hour " + (index - liveAnchor) + " of " + Path.GetFileName(live.Path) + " applied: " + Metoc.Describe(hour));
+        }
+
+        // Tacview: a bookmark whenever the weather in play changes.
+        if (marked == null || !marked.Value.Equals(present))
+        {
+            if (marked != null) TacviewBridge.Bookmark(Metoc.BookmarkText(Merge(forecast.Now, present)));
+            marked = present;
+        }
+
+        if (t < 5 || now < nextIntel || !Metoc.Significant(issued, forecast)) return;
+        issued = forecast;
+        nextIntel = now + 10;
+        string text = Metoc.IntelText(forecast, place);
+        Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
+        if (ToIntel(intelMode, forecast.Kind) && Exists(logExists))
+            insertIntel.Invoke(logInstance.Invoke(null, null), new[] { intelCtor.Invoke(new object[] { clock, text }) });
+        TacviewBridge.Message(text);
+        MnoMetoc.Publish(forecast);
+    }
+
+    // The measured numbers of a source, on the weather the game holds.
+    private static MetocState Merge(MetocState source, MetocState game)
+    {
+        var s = game;
+        if (source.SeaState == game.SeaState) { s.WindKnots = source.WindKnots; s.WaveMetres = source.WaveMetres; s.GustKnots = source.GustKnots; }
+        if (source.Fog == game.Fog) s.VisibilityKm = source.VisibilityKm;
+        if (s.Clouds == null) s.Clouds = source.Clouds;
+        return s;
+    }
+
+    private static string Text(object ini, string section, string key) =>
+        readValue.Invoke(ini, new object[] { section, key, "", false }) as string ?? "";
+
+    private static void Begin(object ini, DateTime clock, double t)
+    {
+        mission = ini;
+        issued = null; marked = null; liveIndex = -1; nextIntel = 0;
+        MnoMetoc.Reset();
+        start = clock.AddSeconds(-t);
+        lat = double.TryParse(Text(ini, "Environment", "MapCenterLatitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var a) ? a : double.NaN;
+        lon = double.TryParse(Text(ini, "Environment", "MapCenterLongitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var o) ? o : double.NaN;
+        place = null;
+        scripted = Scripted().Any();
+        live = null; liveAnchor = -1; liveApplies = false;
+        if (liveEnabled && !double.IsNaN(lat) && !double.IsNaN(lon))
+        {
+            // Read again for each mission, so a file fetched during the session counts.
+            files = MetocLive.Load(folder, line => { if (reported.Add(line)) Api.Log("METOC live weather: " + line); });
+            live = MetocLive.Choose(files, lat, lon);
+            if (live != null)
+            {
+                liveAnchor = MetocLive.Anchor(live, start, out liveExact);
+                if (liveAnchor < 0) live = null;
+            }
+        }
+        bool dcm = DcmBattle();
+        liveApplies = live != null && !dcm && (!scripted || liveForce);
+        if (live != null) place = string.IsNullOrEmpty(live.Name) ? null : live.Name;
+        Api.Log("METOC mission at " + (double.IsNaN(lat) ? "unknown centre" : lat.ToString("0.00", CultureInfo.InvariantCulture) + ", " + lon.ToString("0.00", CultureInfo.InvariantCulture)) +
+                ": " + (scripted ? "timed weather in the mission" : "no timed weather in the mission") +
+                (live == null ? (liveEnabled ? "; no cached live weather covers it" : "") :
+                    "; live weather " + Path.GetFileName(live.Path) + " (" + live.SourceLine + ", " + (liveExact ? "exact hours" : "played from the start's time of day") + ")" +
+                    (liveApplies ? ", applied to the mission" : dcm ? ", forecast only (Dynamic Campaign Mod battle)" : ", forecast only (the mission's own timed weather stays)")));
+    }
+
+    private static MetocForecast Build(MetocState present, DateTime clock, double t)
+    {
+        if (LocalWeatherView.ForecastSampler(out var sampler, out double bLat, out double bLon, out string source))
+        {
+            lat = bLat; lon = bLon;
+            var f = Metoc.FromSampler(MetocKind.DcmModel, "Dynamic Campaign Mod weather" + (source == null ? "" : " (" + source + ")"), clock, sampler);
+            if (f.Steps.Count > 0) { f.Steps[0] = new MetocStep { LeadHours = 0, State = Merge(f.Steps[0].State, present) }; return f; }
+        }
+        if (live != null)
+        {
+            var f = Metoc.FromSampler(MetocKind.LiveCached, live.SourceLine, clock, lead =>
+                MetocLive.At(live, liveAnchor, start, clock.AddHours(lead), out var s, out _) ? (true, s) : (false, default));
+            if (f.Steps.Count > 1)
+            {
+                if (!liveApplies) f.Steps[0] = new MetocStep { LeadHours = 0, State = present };
+                return f;
+            }
+        }
+        return Metoc.FromScript(present, clock, t, Scripted());
+    }
+
+    private static MetocState Read(object env, object clouds) => new MetocState
+    {
+        SeaState = (int)getSea.Invoke(env, null), Wind = getWind.Invoke(clouds, null).ToString(),
+        Rain = (bool)getRain.Invoke(env, null), Snow = (bool)getSnow.Invoke(env, null), Thunder = (bool)getThunder.Invoke(env, null), Fog = (bool)getFog.Invoke(env, null),
+        Clouds = Canon(getCloudsCover.Invoke(env, null) as string),
+        WindKnots = double.NaN, GustKnots = double.NaN, WaveMetres = double.NaN, VisibilityKm = double.NaN,
+    };
+
+    // Environment.CloudsCoverage holds the cover lower-cased; the canonical name.
+    private static string Canon(string c)
+    {
+        int i = LocalWeatherPolicy.CloudIndex(c);
+        return i >= 0 ? LocalWeatherPolicy.CloudCovers[i] : c;
+    }
+
+    // As a trigger's Set Weather does it (Trigger.TryActionTrigger,
+    // 0.9.3-261216): sea state, clouds, wind, rain, lightning, snow, fog; the
+    // sky is redrawn when the clouds or the wind changed.
+    private static void Apply(object env, object clouds, MetocState was, MetocState to)
+    {
+        if (to.SeaState != was.SeaState) setSea.Invoke(env, new object[] { to.SeaState });
+        bool sky = false;
+        if (to.Clouds != null && LocalWeatherPolicy.CloudIndex(to.Clouds) >= 0 && !string.Equals(to.Clouds, was.Clouds, StringComparison.OrdinalIgnoreCase))
+        {
+            changeClouds.Invoke(env, new object[] { LocalWeatherPolicy.CloudCovers[LocalWeatherPolicy.CloudIndex(to.Clouds)] });
+            sky = true;
+        }
+        if (!string.Equals(to.Wind, was.Wind, StringComparison.Ordinal))
+        {
+            setWind.Invoke(clouds, new[] { Enum.Parse(windType, to.Wind) });
+            sky = true;
+        }
+        if (to.Rain != was.Rain) setRain.Invoke(env, new object[] { to.Rain });
+        if (to.Thunder != was.Thunder) setThunder.Invoke(env, new object[] { to.Thunder });
+        if (to.Snow != was.Snow) setSnow.Invoke(env, new object[] { to.Snow });
+        if (to.Fog != was.Fog) setFog.Invoke(env, new object[] { to.Fog });
+        if (sky && Exists(skyExists)) skyUpdate.Invoke(skyInstance.Invoke(null, null), null);
+    }
+
+    // The mission's pending timed weather: enabled, not completed triggers
+    // whose only condition is a time (Condition list or the legacy type).
+    private static IEnumerable<ScriptedWeather> Scripted()
+    {
+        if (!Exists(missionExists)) yield break;
+        var list = triggers.GetValue(missionInstance.Invoke(null, null)) as IList;
+        if (list == null) yield break;
+        foreach (object tr in list)
+        {
+            if (tr == null || (bool)tDisabled.GetValue(tr) || (bool)tCompleted.GetValue(tr)) continue;
+            double at = double.NaN;
+            var conditions = (tConditions.GetValue(tr) as IEnumerable)?.Cast<object>().ToList() ?? new List<object>();
+            if (conditions.Count == 1 && Equals(cType.GetValue(conditions[0]), timeType)) at = (double)cTime.GetValue(conditions[0]);
+            else if (conditions.Count == 0 && Equals(tType.GetValue(tr), timeType)) at = (float)tTime.GetValue(tr);
+            if (double.IsNaN(at) || at < 0) continue;
+            var w = new ScriptedWeather { AtSeconds = at, Name = tName?.GetValue(tr) as string };
+            (bool, T) Get<T>(FieldInfo f) { var v = f.GetValue(tr); return ((bool)v.GetType().GetField("Item1").GetValue(v), (T)v.GetType().GetField("Item2").GetValue(v)); }
+            var sea = Get<int>(tSea); if (sea.Item1) w.SeaState = sea.Item2;
+            var wind = Get<object>(tWind); if (wind.Item1) w.Wind = wind.Item2.ToString();
+            var rain = Get<bool>(tRain); if (rain.Item1) w.Rain = rain.Item2;
+            var thunder = Get<bool>(tThunder); if (thunder.Item1) w.Thunder = thunder.Item2;
+            var snow = Get<bool>(tSnow); if (snow.Item1) w.Snow = snow.Item2;
+            var fog = Get<bool>(tFog); if (fog.Item1) w.Fog = fog.Item2;
+            var cl = Get<string>(tClouds); if (cl.Item1) w.Clouds = cl.Item2;
+            if (w.Any) yield return w;
+        }
+    }
+}
+
+// MNO's weather for other mods: a stable, versioned surface reached by name
+// (Type.GetType("Sest.RuntimeFixes.MnoMetoc, SEST.RuntimeFixes")), so a mod
+// needs no reference to MNO and keeps working without it. JSON format
+// mno-metoc/1 (Metoc.Json): kind, source, issued (game clock), lat/lon, and
+// steps with lead_h, sea_state, wind_from, wind_kt, rain, snow, thunder, fog,
+// clouds and, when the source has them, wave_m, gust_kt, vis_km.
+public static class MnoMetoc
+{
+    public const int ApiVersion = 1;
+
+    private static string json;
+
+    // The last forecast issued in this battle, or null.
+    public static string ForecastJson() => json;
+
+    internal static void Reset() => json = null;
+
+    // Raised on the main thread with the JSON each time a new forecast is
+    // issued. A handler that throws is removed, with one log line.
+    public static event Action<string> ForecastIssued;
+
+    internal static void Publish(MetocForecast f)
+    {
+        json = Metoc.Json(f);
+        var handlers = ForecastIssued;
+        if (handlers == null) return;
+        foreach (Action<string> h in handlers.GetInvocationList())
+        {
+            try { h(json); }
+            catch (Exception e)
+            {
+                ForecastIssued -= h;
+                Api.LogFailure("METOC: a ForecastIssued handler from " + (h.Method.DeclaringType?.Assembly.GetName().Name ?? "?") + " threw and was removed", e);
+            }
+        }
+    }
+}

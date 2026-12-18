@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.0 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.1 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-216 Workshop items. The first group each supply a file a mission or
+215 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -14,7 +14,9 @@ the battle, or stops the mission loading.
 
 Subscribing is not ordering: check the Mod Manager against
 LOAD-ORDER.txt in this folder. Order decides which copy of a shared
-file the game reads, and Modern Naval Operations goes at the top.
+file the game reads. MNO Loader goes at the very top and Modern
+Naval Operations right below it (MNO Loader has no unit or campaign
+files, so this changes no shared file).
 
 The five Sensor View items its author removed from the Workshop in
 December 2026 are no longer listed; 1.0 was tested without them.
@@ -38,7 +40,6 @@ Workshop id   supplies                         mod
 3403993583    a unit a mission places          Armed Oil Rig with Helo MOD
 3502273861    a unit a mission places          ARRW (AGM-183)
 3432668460    a unit a mission places          Auxilliary Merchant Pack
-3774746803    a unit a mission places          AVIC HARBIN Z-21
 3652097318    a squadron a flight comes from   B-1B Lancer
 3480965706    a unit a mission places          B-2 Spirit
 3821992229    a unit a mission places          B-21 Raider
@@ -66,13 +67,13 @@ Workshop id   supplies                         mod
 3599752717    a unit a mission places          Euromod - Modern British Navy
 3444379330    a hull variant in use            Euromod - Modern Dutch navy
 3575847216    a unit a mission places          Euromod - Modern German Navy
+3807164392    a unit a mission places          Euromod - Modern Indian Navy
 3488139470    a unit a mission places          Euromod - Modern Italian Navy
 3695809489    a unit a mission places          Euromod - Modern Japanese Maritime Self Defence Force
 3642656500    a unit a mission places          Euromod - Modern Nordic Navy
 3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
 3731208477    a unit a mission places          Euromod - Modern Spanish Navy
 3812454152    a hull variant in use            Euromod-HD Hyundai Export Ships Mod
-3807164392    a unit a mission places          Euromod-India-Navy
 3789208859    a unit a mission places          Euromod-South Korea Navy
 3448845252    a unit a mission places          F-117 Nighthawk
 3636386513    a weapon a loadout hangs         F-15 EX Eagle II
