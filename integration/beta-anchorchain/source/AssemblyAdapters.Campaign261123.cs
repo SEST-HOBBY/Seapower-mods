@@ -35,7 +35,9 @@ public static partial class BetaAssemblyPolicy
         ExpectedAudit = Campaign261123Audit,
         // 1.0.5 reads Assembly.Location once more (the shared locations rule);
         // every other rewrite has the same count at the same checked sites.
-        AuditByHash = new() { [Campaign105Hash] = Campaign261123Audit.Replace("locations=4", "locations=5") },
+        // 1.0.6 keeps 1.0.5's sites and counts.
+        AuditByHash = new() { [Campaign105Hash] = Campaign261123Audit.Replace("locations=4", "locations=5"),
+            [Campaign106Hash] = Campaign261123Audit.Replace("locations=4", "locations=5") },
         AuditForNative = (native, audit) => LaunchTaskTakesPreparation(native) ? WithAuditRule(audit, "launch-task-arity", 1) : audit,
     };
 
