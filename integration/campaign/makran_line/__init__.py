@@ -156,6 +156,12 @@ BROWSE_DESC = {
 }
 
 ROOT = HERE.parents[2]
+
+# In-mission events, weather and the Situation screen's intelligence picture
+# (16 Dec 2026): events_intel.py.
+from .events_intel import apply as _apply_events, INTEL
+_apply_events(MISSIONS)
+
 CAMPAIGN = dict(
     SLUG="sest-makran-line", TITLE="Makran Line",
     DISPATCHES="Makran Line - Dispatches",
@@ -170,7 +176,7 @@ CAMPAIGN = dict(
     ROSTER_SOURCE="makran_line/tables.py",
     INFO_DESC=INFO_DESC, DISPATCH_DESC="", TASKFORCE=TASKFORCE,
     DIFFICULTIES=DIFFICULTIES, ROSTER=ROSTER, COMMANDER=COMMANDER,
-    EVENTS=EVENTS, MISSIONS=MISSIONS, EXCUSES={},
+    EVENTS=EVENTS, MISSIONS=MISSIONS, EXCUSES={}, INTEL=INTEL,
     REARM_RULES=(
         "- Rearm: free at every force allocation. The ships turn round at Karachi between "
         "missions.",

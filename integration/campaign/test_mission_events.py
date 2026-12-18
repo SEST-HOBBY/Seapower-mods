@@ -257,3 +257,78 @@ class NoEventsNoChange(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeatherAtTheStart(unittest.TestCase):
+    """precip= writes the stock [Environment] Weather= key (PLAN 02 Battle of
+    the South China Sea: Weather=Rain), which the game ignores under a clear
+    sky; the built pack is read as it stands."""
+
+    def test_the_built_pack_rains_where_asked_and_never_under_a_clear_sky(self):
+        pack = bp.ROOT / "integration" / "campaign" / "SEST_Campaign" / "campaigns"
+        if not pack.is_dir():
+            self.skipTest("pack not built")
+        import re
+        asked = {m["key"]: m["precip"] for spec in bp.campaign_specs()
+                 for m in spec["MISSIONS"] if m.get("precip")}
+        self.assertTrue(asked)
+        found = {}
+        for ini in pack.glob("*/missions/*.ini"):
+            env = re.search(r"^\[Environment\]\n(.*?)\n\n", ini.read_text(encoding="utf-8"),
+                            re.M | re.S).group(1)
+            weather = re.search(r"^Weather=(.*)$", env, re.M)
+            if weather:
+                self.assertNotIn("Clouds=Clear", env, ini.name)
+                self.assertIn(weather.group(1), ("Rain", "Thunderstorm,Rain", "Fog",
+                                                  "Rain,Fog", "Thunderstorm,Rain,Fog"), ini.name)
+                found[ini.stem.split(" - ", 1)[1]] = weather.group(1)
+        self.assertEqual(sorted(found), sorted(asked))
+
+
+class Like(unittest.TestCase):
+    """like(): a held unit copied from one the mission already places."""
+
+    def test_the_copy_keeps_the_unit_and_leaves_its_place_in_the_plan(self):
+        m = small_mission(units=[
+            U("red", "armed-merchantmen", "civ_fv_okean_armed", "raiders", name="Escort 21",
+              nation="Meridian", loadout="Bofors", variant="Variant4", weapons="Tight",
+              route=[(24.5, 66.4, 0)], telegraph=4, enter=12, spawn_if=("X", "IsTrue"),
+              attacks=[(10, "round", "escort", 1)], contact="why")])
+        twin = me.like(m, "raiders#1", "raiders_two", name="Escort 23", held="Third")
+        self.assertEqual(twin["station"], "raiders_two")
+        for k in ("mod", "type", "nation", "loadout", "variant", "weapons", "route",
+                  "telegraph"):
+            self.assertEqual(twin[k], m["units"][0][k], k)
+        for k in ("enter", "spawn_if", "attacks", "contact"):
+            self.assertNotIn(k, twin)
+        self.assertEqual((twin["name"], twin["held"]), ("Escort 23", "Third"))
+        self.assertEqual(m["units"][0]["station"], "raiders")    # the original is untouched
+
+    def test_a_unit_that_is_not_there_is_refused(self):
+        m = small_mission()
+        with self.assertRaises(SystemExit):
+            me.like(m, "nowhere#1", "x")
+        with self.assertRaises(SystemExit):
+            me.like(m, "escort#9", "x")
+
+
+class EveryCampaign(unittest.TestCase):
+    """The owner's ask of 16 Dec 2026 was for the campaigns, not one of them:
+    most of each campaign's core missions change under the player, and every
+    report says who is speaking."""
+
+    def test_each_campaign_has_events_and_every_report_names_its_sender(self):
+        import re
+        for spec in bp.campaign_specs():
+            core = [m for m in spec["MISSIONS"] if m["group"] == "core"]
+            self.assertGreaterEqual(sum(1 for m in core if m.get("events")),
+                                    len(core) * 3 // 4, spec["TITLE"])
+            for m in (m for m in spec["MISSIONS"] if m.get("events")):
+                for ev in m["events"]:
+                    if ev.get("intel"):
+                        self.assertRegex(ev["intel"], r"^[A-Z][A-Z0-9 ()'/.,-]+: \S",
+                                         f"{m['key']} {ev['name']}")
+                    if ev.get("chance") is not None:
+                        held = [u for u in m["units"] if u.get("held") == ev["name"]]
+                        self.assertTrue(held and all(u["side"] == "red" for u in held),
+                                        f"{m['key']} {ev['name']}")

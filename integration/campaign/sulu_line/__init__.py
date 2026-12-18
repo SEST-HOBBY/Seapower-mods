@@ -138,6 +138,12 @@ BROWSE_DESC = {
 }
 
 ROOT = HERE.parents[2]
+
+# In-mission events, weather and the Situation screen's intelligence picture
+# (16 Dec 2026): events_intel.py.
+from .events_intel import apply as _apply_events, INTEL
+_apply_events(MISSIONS)
+
 CAMPAIGN = dict(
     SLUG="sest-sulu-line", TITLE="Sulu Line",
     DISPATCHES="Sulu Line - Dispatches",
@@ -152,7 +158,7 @@ CAMPAIGN = dict(
     ROSTER_SOURCE="sulu_line/tables.py",
     INFO_DESC=INFO_DESC, DISPATCH_DESC="", TASKFORCE=TASKFORCE,
     DIFFICULTIES=DIFFICULTIES, ROSTER=ROSTER, COMMANDER=COMMANDER,
-    EVENTS=EVENTS, MISSIONS=MISSIONS, EXCUSES={},
+    EVENTS=EVENTS, MISSIONS=MISSIONS, EXCUSES={}, INTEL=INTEL,
     # An Open Allocation twin sells the supply ships only where the story
     # does (build_pack.open_allocation_ini): here they are the rearm, and a
     # twin that sold every one at every window was a different campaign, not

@@ -7837,8 +7837,12 @@ def recognition(mission, credited=True):
         for u in units:
             # recognise=False: a unit whose class is the puzzle (Red Line's
             # ALPHA and GOLF). A photo of her under "Expected opposition"
-            # answered it before the first contact.
-            if u["side"] != side or u.get("spawn_if") or u.get("recognise") is False:
+            # answered it before the first contact. A held unit
+            # (mission_events.py) is a group that may not sail on this play,
+            # or help that comes only if something goes wrong: the brief
+            # does not promise either, so its class is not shown either.
+            if (u["side"] != side or u.get("spawn_if") or u.get("held")
+                    or u.get("recognise") is False):
                 continue
             uid = u["type"].lower()
             hit = cat.get(uid) or prof.get(uid) or late.get(uid)
@@ -8181,7 +8185,10 @@ def protected_classes(mission):
     frigate locks the corvette. A hull an unlifted restraint also names
     stays protected. A class with one spared hull among others, or with
     hulls under both rules, keeps the plain label - the photo cannot say
-    which one."""
+    which one. Units that may not be there (spawn_if, held=) are not
+    counted: Under the Convergence's relief Poseidon is not in the orders'
+    restraint (a group held for an event is named only by events), and it
+    must not turn the barrier patrol's photo into "Expected opposition"."""
     by_station = collections.defaultdict(list)
     for u in mission["units"]:
         by_station[u["station"]].append(u)
@@ -8198,7 +8205,7 @@ def protected_classes(mission):
                         rule[id(u)] = label
     red = collections.defaultdict(list)
     for u in mission["units"]:
-        if u["side"] == "red" and not u.get("spawn_if"):
+        if u["side"] == "red" and not u.get("spawn_if") and not u.get("held"):
             red[u["type"].lower()].append(rule.get(id(u)))
     return {uid: marks[0] for uid, marks in red.items()
             if marks[0] and len(set(marks)) == 1}
@@ -8486,7 +8493,14 @@ def enemy_roster_ini(missions, placements, intel=None):
                     elif variant and placed_times[(uid, variant)] == 1:
                         section = "SurfacePersistent"
                     else:
-                        section, variant = "SurfaceReusable", None
+                        # The variants the missions place, not "Default": the
+                        # Situation window lists a roster candidate only when
+                        # its variant is not Default (DynamicUnitGeneration.
+                        # ReadTheaterSituation), so a Default row is never
+                        # shown - Southern Watch's Peykaaps were missing from
+                        # the list in the 16 Dec 2026 PC smoke test. A file
+                        # with no variants is still Default, and still unlisted.
+                        section = "SurfaceReusable"
                     picks[(label, section)][uid].add(variant or "Default")
                 elif utype == "Submarine":
                     picks[(label, "SubmarinesPersistent")][uid].add(
