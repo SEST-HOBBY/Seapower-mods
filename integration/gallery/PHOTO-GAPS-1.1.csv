@@ -1,0 +1,151 @@
+uses,unit_id,kind,type,in_game_name,picture_today,used_in
+103,civ_ms_sealift_pacific,vessels,,,none,Southern Reach; Southern Watch; Southern Watch - Dispatches; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+98,civ_ms_c8,vessels,"MV,Barge Carrier","Barge Carrier,Merchant",none,Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+96,civ_ms_roro_a,vessels,"MV,Roll-on Roll-off","RORO A,Merchant",none,Red Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-world-regions-2028
+63,civ_ms_freighter_a,vessels,"MS,General Cargo Ship","C4-class,Merchant",none found (new mod unit),Makran Line; Red Line; Southern Reach; Southern Watch; Sulu Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line; sest-world-regions-2028
+58,civ_fv_fishingboat_a,vessels,"FV,Fishing Vessel","Fishing Boat,F. Boat",game or mod render,Red Line; Southern Reach; Southern Watch; Sulu Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line; sest-world-regions-2028
+57,plan_j-15,aircraft,Fighter,"J-15,Flanker",game or mod render,Red Line; Southern Reach; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-world-regions-2028
+55,civ_ms_ritina,vessels,"MV,Tanker","Super Tanker,Merchant",game or mod render,Makran Line; Red Line; Southern Reach; Southern Watch; Southern Watch - Dispatches; Sulu Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line; sest-world-regions-2028
+52,civ_ms_bulk,vessels,"MV,Bulk Carrier","Bulk Carrier,Merchant",game or mod render,Makran Line; Southern Reach; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-southern-reach; sest-world-regions-2028
+37,civ_fv_okean,vessels,"FV,Fishing Vessel","Okean-class Trawler,Trawler",game or mod render,Southern Reach; Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-sulu-line; sest-world-regions-2028
+37,civ_fv_sterntrawler_a,vessels,"FV,Fishing Vessel","Stern Trawler A,Trawler",game or mod render,Red Line; Southern Reach; Southern Watch; Southern Watch - Dispatches; Sulu Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line; sest-world-regions-2028
+32,civ_fv_okean_armed,vessels,"FV,Fishing Vessel","Side Trawler (AM),Armed Trawler",game or mod render,Makran Line; Southern Watch; Sulu Line; sest-makran-line; sest-southern-watch; sest-sulu-line
+32,plan_ssn_type_093b,vessels,"SSN,Attack Submarine","Type 093B (Shang III),Type 093B",game or mod render,Red Line; Southern Reach; Southern Watch; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+30,civ_fv_fishingboat_b,vessels,"FV,Fishing Vessel","Small Side Trawler,Trawler",game or mod render,Red Line; Southern Watch; Sulu Line; Tasman Shield; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line
+26,wp_agi_okean,vessels,"AGI,Spy Ship","Okean-class,Okean",game or mod render,Southern Reach; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-world-regions-2028
+22,plan_ss_type_039b,vessels,"SS,Patrol Submarine","Type 039B,Type 039B",game or mod render,Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+21,civ_fv_sterntrawler_b,vessels,"FV,Fishing Vessel","Stern Trawler B,Trawler",game or mod render,Red Line; Southern Reach; Southern Watch - Dispatches; Sulu Line; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-southern-reach; sest-sulu-line; sest-world-regions-2028
+21,ita_ffg_fremm,vessels,"FFG,Guided Missile Frigate","Bergamini class (GP),Bergamini",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+21,jmsdf_ddg_kongo_bmd,vessels,"DDG,Destroyer","Kongō-class (BMD),Kongō",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+21,phl_fs_pohang,vessels,"FS,Corvette","Pohang-class,Pohang",game or mod render,Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+20,civ_fv_sterntrawler_c,vessels,"FV,Fishing Vessel","Stern Trawler C,Trawler",game or mod render,Red Line; Southern Reach; Southern Watch; Sulu Line; Tasman Shield; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line
+20,civ_ms_roro_b,vessels,"MV,Roll-on Roll-off","RORO B,Merchant",none,Red Line; Southern Watch; Southern Watch - Dispatches; Sulu Line; Tasman Shield; sest-red-line; sest-southern-reach; sest-southern-watch; sest-sulu-line
+20,jmsdf_dd_akizuki,vessels,"DD,Destroyer","Akizuki-class,Akizuki",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+20,mm_ddgh_durand_de_la_penne_02,vessels,"DDG,Destroyer","Luigi Durand de la Penne-class,Luigi Durand de la Penne",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+20,wp_ssbn_borei,vessels,,"Prj.955 ""Borei"",Borei",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+19,civ_fv_dhow,vessels,"FV,Fishing Vessel","Dhow Boat,Dhow",game or mod render,Makran Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-world-regions-2028
+19,civ_ms_encounter,vessels,"MS,Container Ship","Encounter-class,Merchant",game or mod render,Southern Reach; Southern Watch; Southern Watch - Dispatches; Tasman Shield; sest-southern-reach; sest-southern-watch
+19,civ_ms_roro_c,vessels,"MV,Roll-on Roll-off","RORO C,Merchant",game or mod render,Red Line; Southern Watch - Dispatches; Sulu Line; Tasman Shield; sest-red-line; sest-southern-reach; sest-sulu-line
+19,ita_fs_ppx,vessels,"OPV,Offshore Patrol Vessel","Vivaldi class,Vivaldi",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+19,jmsdf_cvm_kaga,vessels,"CVM,Aircraft Carrier","Izumo-class (CVM Refit),Izumo",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+19,ko_ffg-828,vessels,"FFG,Guided Missile Frigate","Chungnam Class,Chungnam",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+19,raaf_mq-28a,aircraft,Strike Fighter,"MQ-28A Ghost Bat (ATS-008),MQ-28A",none found (new mod unit),Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-world-regions-2028
+18,ae_ffg_bonifaz,vessels,"FFG,Frigate","Bonifaz-class,F111 Bonifaz",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+18,civ_ms_freighter_d,vessels,"MV,General Cargo Ship","Modern Freighter,Merchant",none found (new mod unit),Southern Reach; Southern Watch; Sulu Line; Tasman Shield; sest-southern-reach; sest-southern-watch; sest-sulu-line
+18,ir_aor_delvar,vessels,"AKL,Fleet Auxiliary","Delvar-class,Delvar",none,Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+17,civ_ms_kommunist,vessels,"MV,General Cargo Ship","Kommunist-class,Merchant",none found (new mod unit),Red Line; Southern Reach; Southern Watch - Dispatches; Tasman Shield; sest-red-line; sest-southern-reach
+16,ch_ss_thomson_mlu,vessels,"SS,Patrol Submarine","Thomson-class,Thomson",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+16,civ_fv_okean_surprise,vessels,"AGI,Spy Ship",Okean Covert-class Trawler,game or mod render,Red Line; Southern Watch; Sulu Line; sest-red-line; sest-southern-watch; sest-sulu-line
+16,civ_ms_ivan_franko,vessels,"MV,Liner","Ivan Franko-class,Liner",game or mod render,Red Line; Southern Reach; Tasman Shield; sest-red-line; sest-southern-reach
+16,plan_ss_type_039,vessels,"SS,Patrol Submarine","Type 039 (Song),Type 039",none,Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+15,plan_type_054b_p1,vessels,"FFG,Frigate","Type 054B Phase 1,Type 054B-1",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-world-regions-2028
+14,civ_ms_freighter_b,vessels,"MS,General Cargo Ship","Improved C4-class,Merchant",none found (new mod unit),Southern Watch; Sulu Line; Tasman Shield; sest-southern-reach; sest-southern-watch; sest-sulu-line
+14,ir_fab_boghammar,vessels,"FAB,Fast Attack Craft","Boghammar,Boghammar",game or mod render,Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+14,paf_zdk-03,aircraft,AEW&C,"ZDK-03,ZDK-03",game or mod render,Makran Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-world-regions-2028
+14,sov_mi26,aircraft,Transport Helicopter,"Mi-26,Mi-26",none found (new mod unit),Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+13,phl_pb_jose_andrada,vessels,"PB,Patrol Boat","Jose Andrada-class,Jose Andrada",game or mod render,Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+13,plan_ptg_type_021,vessels,"PTG,Missile Boat","Type 021 (Huangfeng),Huangfeng",game or mod render,Red Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-world-regions-2028
+13,plan_ss_romeo,vessels,"SS,Patrol Submarine","Type 033 (Romeo),Romeo",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+13,rfn_cvt_21631,vessels,"FS,Corvette",Project 21631 Buyan-m,game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+12,civ_ms_amra,vessels,"MV,General Cargo Ship","Amra-class,Merchant",none found (new mod unit),Southern Reach; Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+12,civ_ms_car_carrier_a,vessels,"MV,Vehicle Carrier","Car Carrier,Merchant",game or mod render,Southern Watch; Tasman Shield; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-southern-watch; sest-world-regions-2028
+12,plan_ap_qiongsha,vessels,"APA,Landing Ship","Qiongsha,Qiongsha",game or mod render,Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+12,ran_ms_super_p,vessels,,,none found (new mod unit),Red Line; Southern Watch; Sulu Line; sest-red-line; sest-southern-watch; sest-sulu-line
+11,civ_ms_andizhan,vessels,"MV,General Cargo Ship","Andizhan-class,Merchant",none found (new mod unit),Southern Reach; Southern Watch; Southern Watch - Dispatches; sest-southern-reach; sest-southern-watch
+11,rn_ssbn_vanguard,vessels,"SSBN,Ballistic Missile Submarine","Vanguard-class,Vanguard",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+11,wp_bdk_ropucha,vessels,"BDK,Landing Ship","Ropucha-class,Ropucha",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+10,jmsdf_ssn_unryu,vessels,"SSN,Attack Submarine","Unryū-class (Fictional),Unryū",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+10,plan_ssn_type_093a,vessels,"SSN,Attack Submarine","Type 093A (Shang II),Type 093A",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+10,pns_sh-3h,aircraft,ASW Helicopter,"SH-3H,SH-3H",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-world-regions-2028
+10,pns_ss_s-26p,vessels,Patrol Submarine,,none,Makran Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-makran-line; sest-world-regions-2028
+10,rn_ssn_astute,vessels,"SSN,Attack Submarine","Astute-class,Astute",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+10,tha_aor_chula,vessels,"AKL,Fleet Auxiliary","Chula-class,Chula",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+10,wp_ssbn_borei_a,vessels,,"Prj.955A ""Borei-II"",Borei-II",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+9,civ_fv_sidetrawler_armed,vessels,"FV,Fishing Vessel","Medium Seiner (AM),Armed Trawler",game or mod render,Makran Line; sest-makran-line
+9,fr_ssn_suffren,vessels,"SSN,Attack Submarine","Suffren-class,Suffren",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+9,ir_ptg_combattante_ii,vessels,"PTG,Missile Boat","La Combattante IIa,Combattante",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+9,irinavy_bell-212,aircraft,Utility Helicopter,"IRINAVYBell-212,Bell-212",game or mod render,Sulu Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-sulu-line; sest-world-regions-2028
+9,ran_ghost_shark_torpedo2_esm,vessels,"SS,Submarine","Ghost Shark - Bow + Towed + ESM (2020),Ghost Shark",none found (new mod unit),Southern Reach; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-reach; sest-world-regions-2028
+9,usn_asv_saronic_corsair_scout,vessels,"ASV,Autonomous Surface Vessel","Saronic Corsair Scout ASV,Corsair Scout ASV",none found (new mod unit),Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+9,usn_usv_k5_kraken,vessels,"USV,Unmanned Surface Vessel",,none found (new mod unit),Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+9,wp_pk_bykov,vessels,,"Prj.22160 ""Vasily Bykov"",Bykov",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+9,wp_ptg_komar,vessels,"PTG,Missile Boat","Komar-class,Komar",game or mod render,Red Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-world-regions-2028
+9,wp_ptg_tarantul_re,vessels,"PTG,Missile Boat","Tarantul RE-class,Tarantul RE",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,ch_ffg_adelaide_longhull,vessels,"FFG,Guided Missile Frigate","Capitán Prat-class,Capitán Prat",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,fgs_ptg_tiger,vessels,"PTG,Missile Boat","Type 148 Tiger-class,Type 148",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,fr_ssbn_triomphant,vessels,"SSBN,Ballistic Missile Submarine","Triomphant-class,Triomphant",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,ir_ptg_peykaap_2,vessels,"PTG,Missile Boat","Peykaap II-class,Peykaap II",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,ita_ffg_fremm_asw,vessels,"FFG,Guided Missile Frigate","Bergamini class (ASW),Bergamini",game or mod render,Southern Watch - Dispatches; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,jmsdf_ss_taigei,vessels,"SS,Patrol Submarine","Taigei-class,Taigei",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,knm_cb90,vessels,"FPC,Fast Patrol Craft","Combat Boat 90,CB90",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,knm_fs_sleipner,vessels,"FS,Corvette","Sleipner-class,Sleipner",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,knm_msc_sauda,vessels,"MSC,Minesweeper","Sauda-class,Sauda",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,knm_ptg_hauk,vessels,"PTG,Missile Boat","Hauk-class,Hauk",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,knm_ptg_snogg,vessels,"PTG,Missile Boat","Snøgg-class,Snøgg",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,plaaf_j-8f,aircraft,Fighter,"J-8F,J-8F",game or mod render,Southern Watch - Dispatches; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,plaaf_wz-7_r7,aircraft,UAV,"WZ-7 Soaring Dragon,WZ-7",none found (new mod unit),Red Line; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-red-line; sest-world-regions-2028
+8,plan_cvn_004,vessels,"CV,Aircraft Carrier","Type 004 Zhejiang-class,Zhejiang",game or mod render,Southern Watch - Dispatches; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,plan_ssn_type_093,vessels,"SSN,Attack Submarine","Type 093 (Shang I),Type 093",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,plan_ssn_type_095,vessels,"SSN,Attack Submarine","Type 095 (Sui),Type 095",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,ran_ms_antares,vessels,"AMI,Auxilliary Merchant Cruiser","Antares-class (Armed),Merchant",none found (new mod unit),Red Line; Southern Watch; sest-red-line; sest-southern-watch
+8,rfn_ddg_21956_early,vessels,"DDG,Destroyer",Project 21956 Reshitelny early,game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,rfn_ddg_21956_late,vessels,"DDG,Destroyer",Project 21956 Reshitelny late,game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,rfn_ddg_21956m,vessels,"DDG,Destroyer",Project 21956m Rezvy,game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,rnn_usv_12m,vessels,"USV,Unmanned Surface Vessel",,none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,tha_pt_hua_hin,vessels,"PB,Patrol Boat","Hua Hin-class,Hua Hin",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,usaf_b-21_raider,aircraft,Stealth Bomber,"B-21 Raider,B-21",none found (new mod unit),Southern Watch; sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-southern-watch; sest-world-regions-2028
+8,wp_bdk_alligator,vessels,"BDK,Landing Ship","Alligator-class,Alligator",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bdk_ivan_rogov,vessels,"BDK,Landing Ship","Ivan Rogov-class,Rogov",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bdk_ivan_rogov_90,vessels,"BDK,Landing Ship","Ivan Rogov-class (1990),Rogov",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_kanin,vessels,"BPK,Destroyer","Kanin-class,Kanin",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_kara,vessels,"BPK,Missile Cruiser","Kara-class,Kara",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_kashin,vessels,"BPK,Destroyer","Kashin-class,Kashin",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_kashin_mod,vessels,,"Prj.61M/MP ""Sderzhanny"",Sderzhanny",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_kresta2,vessels,"BPK,Missile Cruiser","Kresta II-class,Kresta 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_bpk_udaloy3,vessels,"BPK,Destroyer","Udaloy III-class (Fictional),Udaloy III",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_il-38n,aircraft,MPA,"Il-38N,Il-38N",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_kr_sverdlov,vessels,"KR,Light Cruiser","Sverdlov-class,Sverdlov",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_mpk_grisha3,vessels,"MPK,Frigate","Grisha III-class,Grisha 3",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_mpk_grisha4,vessels,"MPK,Frigate","Project 1124K,Albatros IV",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_mrk_nanuchka,vessels,"MRK,Missile Boat","Nanuchka-class,Nanuchka",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_mrk_nanuchka3_rsa,vessels,"MRK,Missile Boat","Nanuchka III-class,Nanuchka III",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ms_andizhan_armed,vessels,"MV,General Cargo Ship","Andizhan-class (armed),Merchant",none found (new mod unit),Southern Watch; sest-southern-watch
+8,wp_msc_t43k,vessels,"MSC,Minesweeper","T43K class,T43K",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pb_zhuk,vessels,"PB,Patrol Boat","Zhuk-class,Zhuk",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pb_zhuk_me,vessels,"PB,Patrol Boat","Zhuk ME-class,Zhuk ME",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pt_p4,vessels,"PT,Torpedo Boat","P4-class,P4",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pt_p6,vessels,"PT,Torpedo Boat","P6-class,P6",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pt_shershen,vessels,"PT,Torpedo Boat","Shershen-class,Shershen",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pt_stenka,vessels,,,game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_pt_turya,vessels,"PT,Torpedo Boat","Turya-class,Turya",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ptg_osa1,vessels,"PTG,Missile Boat","Osa-class,Osa",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ptg_osa2,vessels,"PTG,Missile Boat","Osa 2-class,Osa 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ptg_tarantul,vessels,"PTG,Missile Boat","Tarantul-class,Tarantul",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_rkr_kresta1,vessels,"RKR,Missile Cruiser","Kresta-class,Kresta",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_rkr_kynda,vessels,"RKR,Missile Cruiser","Kynda-class,Kynda",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_rkr_varyag_08,vessels,"TARKR,Missile Cruiser","Kirov II-class (2008—Fictional),Kirov II",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_rkr_varyag_12,vessels,"TARKR,Missile Cruiser","Kirov II-class (2012—Fictional),Kirov II",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_rkr_varyag_95,vessels,"TARKR,Missile Cruiser","Kirov II-class (1995—Fictional),Kirov II",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_skr_krivak1,vessels,"SKR,Frigate","Krivak I-class,Krivak 1",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_skr_krivak2,vessels,"SKR,Frigate","Krivak 2-class,Krivak 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_skr_krivak4,vessels,"SKR,Frigate","Project 11352,Project 11352",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_skr_petya2,vessels,"SKR,Frigate","Petya II-class,Petya 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ss_foxtrot,vessels,"SS,Patrol Submarine","Foxtrot-class,Foxtrot",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ss_lada,vessels,,"Prj.677 ""Lada"",Lada",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ss_romeo,vessels,"SS,Patrol Submarine","Romeo-class,Romeo",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ss_tango,vessels,"SS,Patrol Submarine","Tango-class,Tango",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssbn_delta3,vessels,"SSBN,Ballistic Missile Submarine","Delta III-class,Delta 3",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssbn_redoctober,vessels,,"Prj.941 ""Krasny Oktyabr"",Krasny Oktyabr",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssbn_typhoon,vessels,,"Prj.941 ""Akula"",Akula",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssbn_yankee,vessels,"SSBN,Ballistic Missile Submarine","Yankee-class,Yankee",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_belgorod,vessels,,"Prj.09852 ""Belgorod"",Belgorod",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_charlie1,vessels,"SSGN,Guided Missile Submarine","Charlie I-class,Charlie 1",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_charlie2,vessels,"SSGN,Guided Missile Submarine","Charlie II-class,Charlie 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_echo2,vessels,"SSGN,Guided Missile Submarine","Echo II-class,Echo 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_oscar1,vessels,"SSGN,Guided Missile Submarine","Oscar I-class,Oscar",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssgn_papa,vessels,,"Prj.661 ""Anchar"",Anchar",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssn_alfa,vessels,"SSN,Attack Submarine","Alfa-class,Alfa",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssn_mike,vessels,,"Prj.685 ""Plavnik"",Plavnik",none,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssn_november,vessels,"SSN,Attack Submarine","November-class,November",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssn_victor1,vessels,"SSN,Attack Submarine","Victor I-class,Victor 1",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028
+8,wp_ssn_victor2,vessels,"SSN,Attack Submarine","Victor II-class,Victor 2",game or mod render,sest-gco-northern-flank-2028; sest-gco-northern-sea-route-2028; sest-world-regions-2028

@@ -1,0 +1,2002 @@
+{
+ "AAI_RQ-7_Shadow": {
+  "fields": {
+   "ceiling ft": [
+    "15,000"
+   ],
+   "cruise speed kts": [
+    "70"
+   ],
+   "empty weight kg": [
+    "77"
+   ],
+   "empty weight lb": [
+    "186"
+   ],
+   "endurance": [
+    "6 h/ 9 h Increased Endurance (up to 4 hours at a range out to 50 km from the launch and recovery site)"
+   ],
+   "eng1 hp": [
+    "38"
+   ],
+   "eng1 kw": [
+    "28.5"
+   ],
+   "eng1 number": [
+    "1"
+   ],
+   "gross weight kg": [
+    "170"
+   ],
+   "gross weight lb": [
+    "375"
+   ],
+   "length ft": [
+    "11.2"
+   ],
+   "length m": [
+    "3.41"
+   ],
+   "max speed kts": [
+    "110"
+   ],
+   "range km": [
+    "109.5"
+   ],
+   "range miles": [
+    "68"
+   ],
+   "span ft": [
+    "14"
+   ],
+   "span m": [
+    "3.87"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=AAI_RQ-7_Shadow&oldid=1390468720",
+  "retrieved": "2026-12-17",
+  "revision": 1390468720,
+  "revision_time": "2026-12-09T14:20:00Z",
+  "title": "AAI RQ-7 Shadow"
+ },
+ "Akula-class_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|15.4|m|abbr=on}} for Akula I and Akula I Improved *{{convert|13.6|m|abbr=on}} for Akula II and Akula III"
+   ],
+   "complement": [
+    "73 for Akula I & Improved, 62 (31 officers) for Akula II & III"
+   ],
+   "displacement": [
+    "surfaced: *8,140 tons Akula I and Akula I Improved *8,450–8,470 tons Akula II and III *submerged: *12,770 tons Akula I and Akula I Improved *13,400–13,800 tons Akula II and III"
+   ],
+   "draught": [
+    "{{convert|9.7|m|abbr=on}}"
+   ],
+   "endurance": [
+    "100 days"
+   ],
+   "length": [
+    "{{convert|110.3|m|abbr=on}} for Akula I and Akula I Improved *{{convert|113.3|m|abbr=on}} for Akula II and Akula III"
+   ],
+   "speed": [
+    "{{convert|10|kn}} surfaced *{{convert|28|-|35|kn}} submerged"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Akula-class_submarine&oldid=1387658683",
+  "retrieved": "2026-12-17",
+  "revision": 1387658683,
+  "revision_time": "2026-11-25T00:46:00Z",
+  "title": "Akula-class submarine"
+ },
+ "Anzac-class_frigate": {
+  "fields": {
+   "beam": [
+    "{{convert|14.8|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "22 officers, 141 sailors and 16 government worker or air crew."
+   ],
+   "displacement": [
+    "{{convert|3,600|t|LT|lk=on|abbr=on}} full load displacement"
+   ],
+   "draught": [
+    "{{convert|4.35|m|ftin|abbr=on}} at full load"
+   ],
+   "length": [
+    "{{convert|109|m|ftin|abbr=on}} waterline length *{{convert|118|m|ftin|abbr=on}} length overall"
+   ],
+   "range": [
+    "{{cvt|6,000|nmi|lk=in}} at {{convert|18|kn}}"
+   ],
+   "speed": [
+    "{{convert|27|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Anzac-class_frigate&oldid=1391587689",
+  "retrieved": "2026-12-17",
+  "revision": 1391587689,
+  "revision_time": "2026-12-15T03:47:00Z",
+  "title": "Anzac-class frigate"
+ },
+ "Arafura-class_offshore_patrol_vessel": {
+  "fields": {
+   "beam": [
+    "13 metres (42.6 feet)"
+   ],
+   "complement": [
+    "40"
+   ],
+   "displacement": [
+    "1,640 tonnes (1807 tons)"
+   ],
+   "draught": [
+    "4 metres (13 feet)"
+   ],
+   "endurance": [
+    "21 days"
+   ],
+   "length": [
+    "80 metres (262.4 feet)"
+   ],
+   "range": [
+    "{{convert|4,000|nmi|km|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|22|kn}} (maximum)"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Arafura-class_patrol_vessel&oldid=1389676012",
+  "retrieved": "2026-12-17",
+  "revision": 1389676012,
+  "revision_time": "2026-12-05T01:32:00Z",
+  "title": "Arafura-class patrol vessel"
+ },
+ "Boeing_E-7_Wedgetail": {
+  "fields": {
+   "ceiling ft": [
+    "41000"
+   ],
+   "ceiling m": [
+    "12500"
+   ],
+   "cruise speed kmh": [
+    "853"
+   ],
+   "empty weight kg": [
+    "46606"
+   ],
+   "empty weight lb": [
+    "102750"
+   ],
+   "eng1 kn": [
+    "121"
+   ],
+   "eng1 lbf": [
+    "27300"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "length ft": [
+    "110"
+   ],
+   "length m": [
+    "33.6"
+   ],
+   "max takeoff weight kg": [
+    "77600"
+   ],
+   "max takeoff weight lb": [
+    "171000"
+   ],
+   "range km": [
+    "6500"
+   ],
+   "range nmi": [
+    "3500"
+   ],
+   "span ft": [
+    "117"
+   ],
+   "span m": [
+    "35.8"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_E-7_Wedgetail&oldid=1385874968",
+  "retrieved": "2026-12-17",
+  "revision": 1385874968,
+  "revision_time": "2026-11-15T19:02:00Z",
+  "title": "Boeing E-7 Wedgetail"
+ },
+ "Boeing_EA-18G_Growler": {
+  "fields": {
+   "ceiling ft": [
+    "50,000"
+   ],
+   "ceiling m": [
+    "15,000"
+   ],
+   "combat range km": [
+    "722"
+   ],
+   "combat range miles": [
+    "449"
+   ],
+   "combat range nmi": [
+    "390"
+   ],
+   "empty weight kg": [
+    "15,011"
+   ],
+   "empty weight lb": [
+    "33,094"
+   ],
+   "eng1 kn": [
+    "62.3"
+   ],
+   "eng1 kn-ab": [
+    "97.9"
+   ],
+   "eng1 lbf": [
+    "14,000"
+   ],
+   "eng1 lbf-ab": [
+    "22,000"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range km": [
+    "3,330"
+   ],
+   "ferry range miles": [
+    "2,070"
+   ],
+   "ferry range nmi": [
+    "1,800"
+   ],
+   "gross weight kg": [
+    "21,772"
+   ],
+   "gross weight lb": [
+    "48,000"
+   ],
+   "length ft": [
+    "60"
+   ],
+   "length m": [
+    "18.31"
+   ],
+   "max speed kmh": [
+    "1,900"
+   ],
+   "max speed mach": [
+    "1.8"
+   ],
+   "max speed mph": [
+    "1,190"
+   ],
+   "max speed note": [
+    "at 40,000 ft (12,190 m)"
+   ],
+   "max takeoff weight kg": [
+    "29,964"
+   ],
+   "max takeoff weight lb": [
+    "66,000"
+   ],
+   "range km": [
+    "2,346"
+   ],
+   "range nmi": [
+    "1,275"
+   ],
+   "span ft": [
+    "44"
+   ],
+   "span m": [
+    "13.62"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_EA-18G_Growler&oldid=1383225529",
+  "retrieved": "2026-12-17",
+  "revision": 1383225529,
+  "revision_time": "2026-11-01T17:10:00Z",
+  "title": "Boeing EA-18G Growler"
+ },
+ "Boeing_F-15EX_Eagle_II": {
+  "fields": {
+   "ceiling ft": [
+    "60000"
+   ],
+   "combat range nmi": [
+    "687"
+   ],
+   "empty weight lb": [
+    "35500"
+   ],
+   "eng1 lbf": [
+    "17155"
+   ],
+   "eng1 lbf-ab": [
+    "29500"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range nmi": [
+    "2100"
+   ],
+   "fuel capacity": [
+    "{{convert|13550|lb|kg|sigfig=3}} internal, {{convert|35500|lb|kg|sigfig=3}} with 3× 600-gal external tanks and CFTs"
+   ],
+   "g limits": [
+    "<big>+</big>9"
+   ],
+   "length ft": [
+    "63"
+   ],
+   "max speed mach": [
+    "2.5, {{convert|1650|mph|km/h|0|abbr=on}} at high altitude{{refn|Mach 2.0, {{cvt|1320|mph|km/h|0}} at high altitude with CFTs.|group=N}} **Mach 1.2, {{cvt|800|kn|mph km/h|0}} at low altitude{{refn|{{cvt|700|kn|mph km/h|0}} at low altitude with CFTs.|group=N}}"
+   ],
+   "max takeoff weight lb": [
+    "81000"
+   ],
+   "span ft": [
+    "42"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_F-15EX_Eagle_II&oldid=1391238903",
+  "retrieved": "2026-12-17",
+  "revision": 1391238903,
+  "revision_time": "2026-12-13T05:01:00Z",
+  "title": "Boeing F-15EX Eagle II"
+ },
+ "Boeing_F/A-18E/F_Super_Hornet": {
+  "fields": {
+   "ceiling ft": [
+    "52,300"
+   ],
+   "ceiling m": [
+    "15940"
+   ],
+   "climb rate ms": [
+    "228"
+   ],
+   "combat range nmi": [
+    "558"
+   ],
+   "cruise speed kts": [
+    "482"
+   ],
+   "empty weight kg": [
+    "14,552"
+   ],
+   "empty weight lb": [
+    "32,081"
+   ],
+   "eng1 kn": [
+    "62.3"
+   ],
+   "eng1 kn-ab": [
+    "97.9"
+   ],
+   "eng1 lbf": [
+    "13,000"
+   ],
+   "eng1 lbf-ab": [
+    "22,000"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range km": [
+    "3,330"
+   ],
+   "ferry range miles": [
+    "2,070"
+   ],
+   "ferry range nmi": [
+    "1,800"
+   ],
+   "gross weight kg": [
+    "21,320"
+   ],
+   "gross weight lb": [
+    "47,000"
+   ],
+   "length ft": [
+    "60"
+   ],
+   "length m": [
+    "18.31"
+   ],
+   "max speed mach": [
+    "1.8, {{convert|1030|knots|mph km/h|0|abbr=on}} clean at 40,000 ft **Mach 1.06, {{convert|700|knots|mph km/h|0|abbr=on}} at sea level **Mach 1.62, {{convert|932|knots|mph km/h|0|abbr=on}} at 36,000 ft, air-to-air loadout (2× AIM-120, 2× AIM-9, internal fuel only)"
+   ],
+   "max takeoff weight kg": [
+    "29,937"
+   ],
+   "max takeoff weight lb": [
+    "66,000"
+   ],
+   "range km": [
+    "2,346"
+   ],
+   "range nmi": [
+    "1,275"
+   ],
+   "span ft": [
+    "44"
+   ],
+   "span m": [
+    "13.62"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188",
+  "retrieved": "2026-12-17",
+  "revision": 1391775188,
+  "revision_time": "2026-12-15T23:48:00Z",
+  "title": "Boeing F/A-18E/F Super Hornet"
+ },
+ "Boeing_KC-46_Pegasus": {
+  "fields": {
+   "ceiling ft": [
+    "40,100"
+   ],
+   "ceiling m": [
+    "12,200"
+   ],
+   "cruise speed kmh": [
+    "851"
+   ],
+   "empty weight kg": [
+    "82,377"
+   ],
+   "empty weight lb": [
+    "181,610"
+   ],
+   "eng1 kn": [
+    "275.8"
+   ],
+   "eng1 lbf": [
+    "62,000"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "length ft": [
+    "165"
+   ],
+   "length m": [
+    "50.5"
+   ],
+   "max speed kmh": [
+    "914"
+   ],
+   "max speed mph": [
+    "570"
+   ],
+   "max takeoff weight kg": [
+    "188,240"
+   ],
+   "max takeoff weight lb": [
+    "415,000"
+   ],
+   "range km": [
+    "11,830"
+   ],
+   "range nmi": [
+    "6,385"
+   ],
+   "span ft": [
+    "157"
+   ],
+   "span m": [
+    "48.1"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_KC-46_Pegasus&oldid=1390387035",
+  "retrieved": "2026-12-17",
+  "revision": 1390387035,
+  "revision_time": "2026-12-09T05:09:00Z",
+  "title": "Boeing KC-46 Pegasus"
+ },
+ "Boeing_MQ-28_Ghost_Bat": {
+  "fields": {
+   "eng1 number": [
+    "1"
+   ],
+   "length m": [
+    "11.7"
+   ],
+   "max speed kmh": [
+    "1080"
+   ],
+   "max speed mach": [
+    "0.9"
+   ],
+   "range nmi": [
+    "2000"
+   ],
+   "span m": [
+    "7.3"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_MQ-28_Ghost_Bat&oldid=1391590787",
+  "retrieved": "2026-12-17",
+  "revision": 1391590787,
+  "revision_time": "2026-12-15T04:07:00Z",
+  "title": "Boeing MQ-28 Ghost Bat"
+ },
+ "Boeing_P-8_Poseidon": {
+  "fields": {
+   "ceiling ft": [
+    "41000"
+   ],
+   "combat range km": [
+    "2225"
+   ],
+   "combat range nmi": [
+    "1200"
+   ],
+   "cruise speed kmh": [
+    "815"
+   ],
+   "cruise speed kts": [
+    "440"
+   ],
+   "empty weight kg": [
+    "62730"
+   ],
+   "empty weight lb": [
+    "138300"
+   ],
+   "eng1 kn": [
+    "121"
+   ],
+   "eng1 lbf": [
+    "27300"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range km": [
+    "8300"
+   ],
+   "ferry range nmi": [
+    "4500"
+   ],
+   "length ft": [
+    "129"
+   ],
+   "length m": [
+    "39.47"
+   ],
+   "max speed kmh": [
+    "907"
+   ],
+   "max speed kts": [
+    "490"
+   ],
+   "max speed mph": [
+    "564"
+   ],
+   "max takeoff weight kg": [
+    "85820"
+   ],
+   "max takeoff weight lb": [
+    "189200"
+   ],
+   "span ft": [
+    "123"
+   ],
+   "span m": [
+    "37.64"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Boeing_P-8_Poseidon&oldid=1390762897",
+  "retrieved": "2026-12-17",
+  "revision": 1390762897,
+  "revision_time": "2026-12-10T21:06:00Z",
+  "title": "Boeing P-8 Poseidon"
+ },
+ "Chinese_aircraft_carrier_Fujian": {
+  "fields": {
+   "beam": [
+    "{{cvt|76|m|ftin}}"
+   ],
+   "displacement": [
+    "Full load: {{cvt|80,000-85,000|t|LT|lk=on}}"
+   ],
+   "length": [
+    "{{cvt|316|m|ftin}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Chinese_aircraft_carrier_Fujian&oldid=1385939210",
+  "retrieved": "2026-12-17",
+  "revision": 1385939210,
+  "revision_time": "2026-11-16T01:24:00Z",
+  "title": "Chinese aircraft carrier Fujian"
+ },
+ "Chinese_aircraft_carrier_Liaoning": {
+  "fields": {
+   "beam": [
+    "{{convert|74.4|m|ftin|abbr=on}} o/a * {{convert|35|m|ftin|abbr=on}} w/l"
+   ],
+   "complement": [
+    "1,960 crew * 626 air group * 40 flag staff"
+   ],
+   "displacement": [
+    "43,000 tons, light * 54,500 tons, normal * 60,900 tons, full load"
+   ],
+   "endurance": [
+    "45 days"
+   ],
+   "length": [
+    "{{convert|306.4 |m|ftin|abbr=on}} o/a * {{convert|270|m|ftin|abbr=on}} w/l"
+   ],
+   "range": [
+    "{{convert|3850|nmi|abbr=on|lk=in}} at 32 knots"
+   ],
+   "speed": [
+    "{{convert|32|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Chinese_aircraft_carrier_Liaoning&oldid=1390678419",
+  "retrieved": "2026-12-17",
+  "revision": 1390678419,
+  "revision_time": "2026-12-10T12:39:00Z",
+  "title": "Chinese aircraft carrier Liaoning"
+ },
+ "Collins-class_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|7.8|m|ft|abbr=on}}"
+   ],
+   "complement": [
+    "Originally 42 (plus up to 12 trainees) *Increased to 58 in 2009"
+   ],
+   "displacement": [
+    "{{convert|3100|t|LT}} (surfaced) *{{convert|3407|t|LT}} (submerged)"
+   ],
+   "draught": [
+    "{{convert|7|m|ft|abbr=on}} at waterline"
+   ],
+   "endurance": [
+    "70 days"
+   ],
+   "length": [
+    "{{convert|77.42|m|ft|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|11500|nmi}} at {{convert|10|kn}} surfaced *{{convert|9000|nmi|abbr=on}} at {{convert|10|kn|abbr=on}} periscope *{{convert|480|nmi|abbr=on}} at {{convert|4|kn|abbr=on}} submerged"
+   ],
+   "speed": [
+    "{{convert|10|kn}} surfaced and periscope depth *{{convert|20|kn|abbr=on}} submerged"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Collins-class_submarine&oldid=1387861258",
+  "retrieved": "2026-12-17",
+  "revision": 1387861258,
+  "revision_time": "2026-11-25T19:55:00Z",
+  "title": "Collins-class submarine"
+ },
+ "Gerald_R._Ford-class_aircraft_carrier": {
+  "fields": {
+   "beam": [
+    "{{convert|256|ft|abbr=on}} (flight deck) *{{convert|134|ft|abbr=on}} (waterline)"
+   ],
+   "complement": [
+    "508 officers *3,789 enlisted"
+   ],
+   "displacement": [
+    "{{G.R.Ford class CVN displacement}}"
+   ],
+   "draft": [
+    "{{convert|39|ft|abbr=on}}"
+   ],
+   "endurance": [
+    "50-year service life"
+   ],
+   "length": [
+    "{{convert|1092|ft|m|abbr=on}} – {{convert|1106|ft|m|abbr=on}}"
+   ],
+   "range": [
+    "Unlimited"
+   ],
+   "speed": [
+    "In excess of {{convert|30|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Gerald_R._Ford-class_aircraft_carrier&oldid=1390248877",
+  "retrieved": "2026-12-17",
+  "revision": 1390248877,
+  "revision_time": "2026-12-08T09:25:00Z",
+  "title": "Gerald R. Ford-class aircraft carrier"
+ },
+ "Harbin_Z-9": {
+  "fields": {
+   "ceiling m": [
+    "4,500"
+   ],
+   "cruise speed kmh": [
+    "260"
+   ],
+   "empty weight kg": [
+    "2,050"
+   ],
+   "endurance": [
+    "5 hours"
+   ],
+   "eng1 kw": [
+    "632"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range km": [
+    "1,000"
+   ],
+   "length m": [
+    "12.11"
+   ],
+   "max speed kmh": [
+    "305"
+   ],
+   "max takeoff weight kg": [
+    "4,100"
+   ],
+   "rot dia m": [
+    "11.94"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Harbin_Z-9&oldid=1378142839",
+  "retrieved": "2026-12-17",
+  "revision": 1378142839,
+  "revision_time": "2026-10-03T03:54:00Z",
+  "title": "Harbin Z-9"
+ },
+ "Hobart-class_destroyer": {
+  "fields": {
+   "beam": [
+    "{{convert|18.6|m}} maximum"
+   ],
+   "complement": [
+    "186 + 16 aircrew * Accommodation for 234"
+   ],
+   "displacement": [
+    "{{convert|7000|tonne|LT ST}} full load"
+   ],
+   "draught": [
+    "{{convert|5.17|m}}"
+   ],
+   "length": [
+    "{{convert|147.2|m}}"
+   ],
+   "range": [
+    "Over {{convert|5000|nmi}} at {{convert|18|kn}}"
+   ],
+   "speed": [
+    "Over {{convert|28|kn}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Hobart-class_destroyer&oldid=1390889195",
+  "retrieved": "2026-12-17",
+  "revision": 1390889195,
+  "revision_time": "2026-12-11T09:26:00Z",
+  "title": "Hobart-class destroyer"
+ },
+ "Ilyushin_Il-78": {
+  "fields": {
+   "ceiling m": [
+    "12,000"
+   ],
+   "empty weight kg": [
+    "72,000"
+   ],
+   "eng1 kn": [
+    "118"
+   ],
+   "eng1 number": [
+    "4"
+   ],
+   "length m": [
+    "46.59"
+   ],
+   "max speed kmh": [
+    "850"
+   ],
+   "max takeoff weight kg": [
+    "210,000"
+   ],
+   "range km": [
+    "7,300"
+   ],
+   "span m": [
+    "50.5"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Ilyushin_Il-78&oldid=1390672779",
+  "retrieved": "2026-12-17",
+  "revision": 1390672779,
+  "revision_time": "2026-12-10T11:55:00Z",
+  "title": "Ilyushin Il-78"
+ },
+ "Jacinto-class_patrol_vessel": {
+  "fields": {
+   "beam": [
+    "{{convert|32.8|ft|m|abbr=on}}"
+   ],
+   "complement": [
+    "31"
+   ],
+   "displacement": [
+    "712 tons full load *664 tons standard"
+   ],
+   "draft": [
+    "{{convert|8.9|ft|m|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|205.4|ft|m|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|2500|nmi|km|abbr=on}} at {{convert|17|kn|km/h}}"
+   ],
+   "speed": [
+    "{{convert|25|kn|km/h}} (sustained) *>{{convert|28|kn|km/h}} (max)"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Jacinto-class_patrol_vessel&oldid=1374882907",
+  "retrieved": "2026-12-17",
+  "revision": 1374882907,
+  "revision_time": "2026-09-14T16:41:00Z",
+  "title": "Jacinto-class patrol vessel"
+ },
+ "Jose_Rizal-class_frigate": {
+  "fields": {
+   "beam": [
+    "{{cvt|13.8|m|ftin}}"
+   ],
+   "complement": [
+    "Accommodation for 110 persons: * Crew: 65 * Non-organic: 25 * Additional personnel: 20"
+   ],
+   "displacement": [
+    "2,600 tons"
+   ],
+   "draft": [
+    "{{cvt|3.65|m|ftin}}"
+   ],
+   "endurance": [
+    "30 days"
+   ],
+   "length": [
+    "{{cvt|107.5|m|ftin}}"
+   ],
+   "range": [
+    "{{cvt|4500|nmi|lk=in}} at {{convert|15|kn|lk=in}}"
+   ],
+   "speed": [
+    "{{convert|25|kn|lk=in}} at 85% MCR"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Jose_Rizal-class_frigate&oldid=1374882103",
+  "retrieved": "2026-12-17",
+  "revision": 1374882103,
+  "revision_time": "2026-09-14T16:35:00Z",
+  "title": "Jose Rizal-class frigate"
+ },
+ "KAI_T-50_Golden_Eagle": {
+  "fields": {
+   "ceiling m": [
+    "14630"
+   ],
+   "climb rate ms": [
+    "198"
+   ],
+   "empty weight kg": [
+    "6470"
+   ],
+   "empty weight lb": [
+    "14285"
+   ],
+   "eng1 kn": [
+    "53.07"
+   ],
+   "eng1 kn-ab": [
+    "78.7"
+   ],
+   "eng1 number": [
+    "1"
+   ],
+   "fuel capacity": [
+    "{{convert|2655|L|gal|sp=us}} internal"
+   ],
+   "g limits": [
+    "<big>+</big>8 <big>−</big>3"
+   ],
+   "length ft": [
+    "43.1"
+   ],
+   "length m": [
+    "13.14"
+   ],
+   "max speed kmh": [
+    "1840"
+   ],
+   "max speed mach": [
+    "1.5"
+   ],
+   "max speed note": [
+    "at {{cvt|9150|m|-2}}"
+   ],
+   "max takeoff weight kg": [
+    "10722"
+   ],
+   "max takeoff weight lb": [
+    "23638"
+   ],
+   "range km": [
+    "1851"
+   ],
+   "span ft": [
+    "31"
+   ],
+   "span m": [
+    "9.45"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=KAI_T-50_Golden_Eagle&oldid=1391432197",
+  "retrieved": "2026-12-17",
+  "revision": 1391432197,
+  "revision_time": "2026-12-14T06:35:00Z",
+  "title": "KAI T-50 Golden Eagle"
+ },
+ "Kamov_Ka-31": {
+  "fields": {
+   "cruise speed kmh": [
+    "205"
+   ],
+   "endurance": [
+    "2 hours 30 minutes on-station loiter at {{cvt|3500|m}}"
+   ],
+   "eng1 kw": [
+    "1864"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "gross weight kg": [
+    "12500"
+   ],
+   "length m": [
+    "12.5"
+   ],
+   "max speed kmh": [
+    "250"
+   ],
+   "range km": [
+    "600"
+   ],
+   "rot dia m": [
+    "15.9"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Kamov_Ka-31&oldid=1347968195",
+  "retrieved": "2026-12-17",
+  "revision": 1347968195,
+  "revision_time": "2026-04-09T22:08:00Z",
+  "title": "Kamov Ka-31"
+ },
+ "Kilo-class_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|9.9|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "52"
+   ],
+   "displacement": [
+    "Surfaced: 2,325 (Project 877) – 2,350 (Project 636.3) tons *Submerged: 3,075 tons full load (Project 877); 3,950 tons full load (Project 636.3)"
+   ],
+   "draft": [
+    "{{convert|6.2|m|ftin|abbr=on}}"
+   ],
+   "endurance": [
+    "45 days"
+   ],
+   "length": [
+    "{{convert|72.6|m|ftin|abbr=on}} (Project 877); {{convert|73.8|m|ftin|abbr=on}} (Project 636.3)"
+   ],
+   "range": [
+    "With snorkel: {{convert|6000|–|7,500|nmi|abbr=on}} at {{convert|7|kn|abbr=on}} *Submerged: {{convert|400|nmi|abbr=on}} at {{convert|3|kn|abbr=on}} *Full run: {{convert|12.7|nmi|abbr=on}} at {{convert|21|kn|abbr=on}}"
+   ],
+   "speed": [
+    "Surfaced: {{convert|17|kn}} *Submerged: {{convert|20|kn}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Kilo-class_submarine&oldid=1387892924",
+  "retrieved": "2026-12-17",
+  "revision": 1387892924,
+  "revision_time": "2026-11-25T22:17:00Z",
+  "title": "Kilo-class submarine"
+ },
+ "Lockheed_Martin_F-35_Lightning_II": {
+  "fields": {
+   "ceiling ft": [
+    "50000"
+   ],
+   "combat range nmi": [
+    "669"
+   ],
+   "empty weight lb": [
+    "29300"
+   ],
+   "eng1 kn": [
+    "125"
+   ],
+   "eng1 kn-ab": [
+    "191"
+   ],
+   "eng1 lbf": [
+    "28000"
+   ],
+   "eng1 lbf-ab": [
+    "43000"
+   ],
+   "eng1 number": [
+    "1"
+   ],
+   "fuel capacity": [
+    "{{cvt|18250|lb|0}} internal"
+   ],
+   "g limits": [
+    "+9.0"
+   ],
+   "gross weight lb": [
+    "49540"
+   ],
+   "length ft": [
+    "51.4"
+   ],
+   "max speed mach": [
+    "1.6 at high altitude (1,228 mph / 1,976 km/h) **Mach 1.06, {{convert|700|knots|mph km/h|0}} at sea level"
+   ],
+   "max takeoff weight lb": [
+    "65918"
+   ],
+   "range nmi": [
+    "1500"
+   ],
+   "span ft": [
+    "35"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423",
+  "retrieved": "2026-12-17",
+  "revision": 1392031423,
+  "revision_time": "2026-12-17T09:10:00Z",
+  "title": "Lockheed Martin F-35 Lightning II"
+ },
+ "Maya-class_destroyer": {
+  "fields": {
+   "beam": [
+    "{{convert|21|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "300"
+   ],
+   "displacement": [
+    "8,200 tons standard *10,250 tons full load"
+   ],
+   "draft": [
+    "{{convert|6.4|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|170|m|ftin|abbr=on}}"
+   ],
+   "speed": [
+    "approx. {{convert|30|kn|km/h}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Maya-class_destroyer&oldid=1388957110",
+  "retrieved": "2026-12-17",
+  "revision": 1388957110,
+  "revision_time": "2026-12-01T02:42:00Z",
+  "title": "Maya-class destroyer"
+ },
+ "Mil_Mi-24": {
+  "fields": {
+   "ceiling m": [
+    "5750"
+   ],
+   "climb rate ms": [
+    "15"
+   ],
+   "cruise speed kmh": [
+    "270"
+   ],
+   "empty weight kg": [
+    "8500"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "eng1 shp": [
+    "2200"
+   ],
+   "length m": [
+    "17.5"
+   ],
+   "max speed kmh": [
+    "320"
+   ],
+   "max takeoff weight kg": [
+    "12000"
+   ],
+   "range km": [
+    "450"
+   ],
+   "rot dia m": [
+    "17.2"
+   ],
+   "span m": [
+    "6.5"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Mil_Mi-24&oldid=1391432404",
+  "retrieved": "2026-12-17",
+  "revision": 1391432404,
+  "revision_time": "2026-12-14T06:37:00Z",
+  "title": "Mil Mi-24"
+ },
+ "Mitsubishi_F-2": {
+  "fields": {
+   "ceiling m": [
+    "18000"
+   ],
+   "combat range km": [
+    "833"
+   ],
+   "empty weight kg": [
+    "9527"
+   ],
+   "eng1 lbf": [
+    "17000"
+   ],
+   "eng1 lbf-ab": [
+    "29500"
+   ],
+   "eng1 number": [
+    "1"
+   ],
+   "fuel capacity": [
+    "{{cvt|4637|L|USgal impgal}} maximum internal fuel {{cvt|4588|L|USgal impgal}} usable ::::F-2B {{cvt|3948|L|USgal impgal}} maximum internal fuel {{cvt|3903|L|USgal impgal}} usable * External Fuel capacity: {{cvt|5678|L|USgal impgal}} maximum – (1x {{cvt|1135.5|L|USgal impgal}} <big>+</big> 2x {{cvt|2271.25|L|USgal impgal}} drop-tanks)"
+   ],
+   "gross weight kg": [
+    "13459"
+   ],
+   "length m": [
+    "15.52"
+   ],
+   "max speed kmh": [
+    "2124"
+   ],
+   "max speed mach": [
+    "2.0 at high altitude, Mach 1.1 at low altitude"
+   ],
+   "max takeoff weight kg": [
+    "22100"
+   ],
+   "span m": [
+    "11.125"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Mitsubishi_F-2&oldid=1386540889",
+  "retrieved": "2026-12-17",
+  "revision": 1386540889,
+  "revision_time": "2026-11-19T02:32:00Z",
+  "title": "Mitsubishi F-2"
+ },
+ "Mogami-class_frigate": {
+  "fields": {
+   "beam": [
+    "{{convert|16.3|m|ftin|abbr=on}}"
+   ],
+   "displacement": [
+    "3,900 tons standard *5,500 tons full load"
+   ],
+   "draft": [
+    "~{{convert|4.5|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|132.5|m|ftin|abbr=on}}"
+   ],
+   "speed": [
+    "over {{convert|30|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Mogami-class_frigate&oldid=1389425921",
+  "retrieved": "2026-12-17",
+  "revision": 1389425921,
+  "revision_time": "2026-12-03T17:03:00Z",
+  "title": "Mogami-class frigate"
+ },
+ "Northrop_Grumman_MQ-4C_Triton": {
+  "fields": {
+   "ceiling ft": [
+    "56000"
+   ],
+   "ceiling m": [
+    "17000"
+   ],
+   "empty weight kg": [
+    "6781"
+   ],
+   "empty weight lb": [
+    "14945"
+   ],
+   "endurance": [
+    "30 hours"
+   ],
+   "eng1 kn": [
+    "28.9–39.7"
+   ],
+   "eng1 lbf": [
+    "6495–8917"
+   ],
+   "eng1 number": [
+    "1"
+   ],
+   "gross weight kg": [
+    "14630"
+   ],
+   "gross weight lb": [
+    "32250"
+   ],
+   "length ft": [
+    "47.6"
+   ],
+   "length m": [
+    "14.5"
+   ],
+   "max speed kmh": [
+    "575"
+   ],
+   "max speed kts": [
+    "320"
+   ],
+   "max speed mph": [
+    "357"
+   ],
+   "range km": [
+    "15200"
+   ],
+   "range miles": [
+    "9400"
+   ],
+   "range nmi": [
+    "8200"
+   ],
+   "span ft": [
+    "130.9"
+   ],
+   "span m": [
+    "39.9"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Northrop_Grumman_MQ-4C_Triton&oldid=1390472895",
+  "retrieved": "2026-12-17",
+  "revision": 1390472895,
+  "revision_time": "2026-12-09T14:37:00Z",
+  "title": "Northrop Grumman MQ-4C Triton"
+ },
+ "Pohang-class_corvette": {
+  "fields": {
+   "beam": [
+    "{{convert|10|m|ftin|abbr=on}}"
+   ],
+   "displacement": [
+    "950 t (empty) * 1,220 t (full)"
+   ],
+   "draft": [
+    "{{convert|2.9|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|88.3|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|4000|nmi|km|lk=in}}"
+   ],
+   "speed": [
+    "Maximum: {{convert|32|kn|km/h|lk=in}} * Cruising: {{convert|15|kn|km/h}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Pohang-class_corvette&oldid=1357183380",
+  "retrieved": "2026-12-17",
+  "revision": 1357183380,
+  "revision_time": "2026-06-01T05:34:00Z",
+  "title": "Pohang-class corvette"
+ },
+ "Shaanxi_KJ-500": {
+  "fields": {},
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Shaanxi_KJ-500&oldid=1388661774",
+  "retrieved": "2026-12-17",
+  "revision": 1388661774,
+  "revision_time": "2026-11-29T07:52:00Z",
+  "title": "Shaanxi KJ-500"
+ },
+ "Shaanxi_Y-9": {
+  "fields": {
+   "ceiling m": [
+    "10400"
+   ],
+   "cruise speed kmh": [
+    "560"
+   ],
+   "eng1 number": [
+    "4"
+   ],
+   "eng1 shp": [
+    "5,100"
+   ],
+   "ferry range km": [
+    "5700"
+   ],
+   "fuel capacity": [
+    "{{cvt|23000|kg|0}}"
+   ],
+   "length m": [
+    "36.065"
+   ],
+   "max speed kmh": [
+    "660"
+   ],
+   "max takeoff weight kg": [
+    "65000"
+   ],
+   "range km": [
+    "2200"
+   ],
+   "span m": [
+    "38"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Shaanxi_Y-9&oldid=1386441331",
+  "retrieved": "2026-12-17",
+  "revision": 1386441331,
+  "revision_time": "2026-11-18T15:41:00Z",
+  "title": "Shaanxi Y-9"
+ },
+ "Shenyang_J-15": {
+  "fields": {
+   "ceiling m": [
+    "18000"
+   ],
+   "climb rate ms": [
+    "246"
+   ],
+   "combat range km": [
+    "1270"
+   ],
+   "empty weight kg": [
+    "17500"
+   ],
+   "eng1 kn-ab": [
+    "122.6-135"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "fuel capacity": [
+    "{{convert|9800|kg|lb|abbr=on}} internal"
+   ],
+   "g limits": [
+    "+8 g"
+   ],
+   "gross weight kg": [
+    "27000"
+   ],
+   "length m": [
+    "22.28"
+   ],
+   "max speed kmh": [
+    "2300"
+   ],
+   "max speed mach": [
+    "2.17"
+   ],
+   "max takeoff weight kg": [
+    "33000"
+   ],
+   "range km": [
+    "3500"
+   ],
+   "span m": [
+    "14.70"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Shenyang_J-15&oldid=1390150889",
+  "retrieved": "2026-12-17",
+  "revision": 1390150889,
+  "revision_time": "2026-12-07T20:35:00Z",
+  "title": "Shenyang J-15"
+ },
+ "Shenyang_J-16": {
+  "fields": {
+   "ceiling m": [
+    "17300"
+   ],
+   "climb rate ms": [
+    "230"
+   ],
+   "empty weight kg": [
+    "18700"
+   ],
+   "eng1 kn-ab": [
+    "135"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "ferry range km": [
+    "4000"
+   ],
+   "g limits": [
+    "+9"
+   ],
+   "length m": [
+    "21.9"
+   ],
+   "max speed kmh": [
+    "2120"
+   ],
+   "max speed mach": [
+    "2"
+   ],
+   "max takeoff weight kg": [
+    "35000"
+   ],
+   "range km": [
+    "3000"
+   ],
+   "span m": [
+    "14.7"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649",
+  "retrieved": "2026-12-17",
+  "revision": 1389302649,
+  "revision_time": "2026-12-02T23:42:00Z",
+  "title": "Shenyang J-16"
+ },
+ "Sikorsky_S-76": {
+  "fields": {
+   "ceiling ft": [
+    "13,800"
+   ],
+   "cruise speed kmh": [
+    "287"
+   ],
+   "cruise speed kts": [
+    "155"
+   ],
+   "empty weight kg": [
+    "3,177"
+   ],
+   "empty weight lb": [
+    "7,005"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "eng1 shp": [
+    "922"
+   ],
+   "fuel capacity": [
+    "281 US gallons (1,064 liters), with 50 or 102 US gallons (189 or 386 liters) available in extra auxiliary tanks"
+   ],
+   "gross weight kg": [
+    "5,306"
+   ],
+   "gross weight lb": [
+    "11,700"
+   ],
+   "length ft": [
+    "52"
+   ],
+   "length m": [
+    "16"
+   ],
+   "max speed kmh": [
+    "287"
+   ],
+   "max speed kts": [
+    "155"
+   ],
+   "max speed mph": [
+    "178"
+   ],
+   "max speed note": [
+    "at maximum takeoff weight at sea level in standard atmospheric conditions"
+   ],
+   "range nmi": [
+    "411"
+   ],
+   "rot dia ft": [
+    "44"
+   ],
+   "rot dia m": [
+    "13.41"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Sikorsky_S-76&oldid=1391508118",
+  "retrieved": "2026-12-17",
+  "revision": 1391508118,
+  "revision_time": "2026-12-14T18:44:00Z",
+  "title": "Sikorsky S-76"
+ },
+ "Sikorsky_SH-60_Seahawk": {
+  "fields": {
+   "ceiling ft": [
+    "12000"
+   ],
+   "empty weight lb": [
+    "15200"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "eng1 shp": [
+    "1890"
+   ],
+   "gross weight lb": [
+    "17758"
+   ],
+   "length ft": [
+    "64"
+   ],
+   "max speed kts": [
+    "146"
+   ],
+   "max takeoff weight lb": [
+    "21884"
+   ],
+   "range nmi": [
+    "450"
+   ],
+   "rot dia ft": [
+    "53"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732",
+  "retrieved": "2026-12-17",
+  "revision": 1389438732,
+  "revision_time": "2026-12-03T18:47:00Z",
+  "title": "Sikorsky SH-60 Seahawk"
+ },
+ "Steregushchiy-class_corvette": {
+  "fields": {
+   "beam": [
+    "{{convert|13|m|ftin|abbr=on}} *{{convert|11.6|m|ftin|abbr=on}} (waterline)"
+   ],
+   "complement": [
+    "90"
+   ],
+   "displacement": [
+    "Standard: 1,800 tons *Full: 2,200 tons"
+   ],
+   "draught": [
+    "{{convert |3.7|m|ftin|abbr=on}}"
+   ],
+   "endurance": [
+    "15 days"
+   ],
+   "length": [
+    "{{convert|104.5|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|3800|nmi|abbr=on}} at {{convert|14|kn|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|27|kn}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Steregushchiy-class_corvette&oldid=1390701772",
+  "retrieved": "2026-12-17",
+  "revision": 1390701772,
+  "revision_time": "2026-12-10T15:22:00Z",
+  "title": "Steregushchiy-class corvette"
+ },
+ "Supply-class_replenishment_oiler": {
+  "fields": {
+   "beam": [
+    "{{convert|23.0|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "122"
+   ],
+   "displacement": [
+    "19,500 tonnes"
+   ],
+   "draught": [
+    "{{convert|8.0|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|173.9|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|6,000|nmi|lk=in|abbr=on}} at {{convert|13|kn}}"
+   ],
+   "speed": [
+    "{{convert|20|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Supply-class_replenishment_oiler&oldid=1380148760",
+  "retrieved": "2026-12-17",
+  "revision": 1380148760,
+  "revision_time": "2026-10-14T02:05:00Z",
+  "title": "Supply-class replenishment oiler"
+ },
+ "Tughril-class_frigate": {
+  "fields": {
+   "beam": [
+    "{{cvt|16|m|ftin}}"
+   ],
+   "complement": [
+    "165"
+   ],
+   "displacement": [
+    "{{cvt|4200|t|LT|lk=on}}"
+   ],
+   "length": [
+    "{{cvt|134|m|ftin}}"
+   ],
+   "range": [
+    "{{cvt|8025|nmi|lk=in}}"
+   ],
+   "speed": [
+    "{{convert|27|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Tughril-class_frigate&oldid=1375857340",
+  "retrieved": "2026-12-17",
+  "revision": 1375857340,
+  "revision_time": "2026-09-20T14:24:00Z",
+  "title": "Tughril-class frigate"
+ },
+ "Type_039A_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|8.4|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "36"
+   ],
+   "displacement": [
+    "{{convert|3600|t|LT|abbr=on}} (submerged)"
+   ],
+   "draft": [
+    "{{convert|6.7|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|77.6|m|ftin|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|20|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_039A%2FB%2FC_submarine&oldid=1390832832",
+  "retrieved": "2026-12-17",
+  "revision": 1390832832,
+  "revision_time": "2026-12-11T04:09:00Z",
+  "title": "Type 039A/B/C submarine"
+ },
+ "Type_052D_destroyer": {
+  "fields": {
+   "beam": [
+    "Type 052D: {{convert|17|m|ftin|abbr=on}} - {{convert|18|m|ftin|abbr=on}} *Type 052DL: {{convert|17.2|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "280"
+   ],
+   "displacement": [
+    "Type 052D: 7,500 tons (full load) *Type 052DL: 7,700 tons (full load)"
+   ],
+   "draught": [
+    "Type 052D: {{convert|6|m|ftin|abbr=on}} *Type 052DL: {{convert|6.2|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "Type 052D: {{convert|156|m|ftin|abbr=on}} - {{convert|157|m|ftin|abbr=on}} *Type 052DL: {{convert|162|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|4500|nmi|lk=in|abbr=on}} at {{convert|15|kn|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|30|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821",
+  "retrieved": "2026-12-17",
+  "revision": 1373995821,
+  "revision_time": "2026-09-09T04:45:00Z",
+  "title": "Type 052D destroyer"
+ },
+ "Type_054A_frigate": {
+  "fields": {
+   "beam": [
+    "{{convert|16|m|ft|abbr=on}}"
+   ],
+   "displacement": [
+    "3,963 tonnes (full)"
+   ],
+   "draught": [
+    "{{convert|5|m|ft|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|134|m|ft|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|3800|nmi|mi km}} estimated at {{convert|18|kn|abbr=on}}"
+   ],
+   "speed": [
+    "27 knots (50 km/h)"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801",
+  "retrieved": "2026-12-17",
+  "revision": 1371367801,
+  "revision_time": "2026-08-26T03:05:00Z",
+  "title": "Type 054A frigate"
+ },
+ "Type_055_destroyer": {
+  "fields": {
+   "beam": [
+    "{{convert|20|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "300+"
+   ],
+   "displacement": [
+    "{{cvt|11000|MT|LT|lk=on}} (standard) * {{cvt|12|–|13000|MT|LT}} (full load)"
+   ],
+   "draught": [
+    "{{convert|6.6|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|180|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|5000|nmi|km|abbr=on|lk=in}} at {{convert|12|kn|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|30|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_055_destroyer&oldid=1389984142",
+  "retrieved": "2026-12-17",
+  "revision": 1389984142,
+  "revision_time": "2026-12-06T21:39:00Z",
+  "title": "Type 055 destroyer"
+ },
+ "Type_056_corvette": {
+  "fields": {
+   "beam": [
+    "{{convert|11.14|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "78"
+   ],
+   "displacement": [
+    "1,500 tons"
+   ],
+   "draught": [
+    "{{convert|4|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|90|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|3500|nmi|abbr=on}} at {{convert|16|kn|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|25|kn}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_056_corvette&oldid=1390678603",
+  "retrieved": "2026-12-17",
+  "revision": 1390678603,
+  "revision_time": "2026-12-10T12:41:00Z",
+  "title": "Type 056 corvette"
+ },
+ "Type_071_amphibious_transport_dock": {
+  "fields": {
+   "beam": [
+    "{{convert|28|m|ftin|abbr=on}}"
+   ],
+   "displacement": [
+    "25,000 tons full load."
+   ],
+   "draft": [
+    "{{convert|7|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|210|m|ftin|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|10000|nmi|km|abbr=on|lk=in}} at {{convert|18|kn}}"
+   ],
+   "speed": [
+    "{{convert|25|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_071_amphibious_transport_dock&oldid=1383354612",
+  "retrieved": "2026-12-17",
+  "revision": 1383354612,
+  "revision_time": "2026-11-02T07:21:00Z",
+  "title": "Type 071 amphibious transport dock"
+ },
+ "Type_093_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|11|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "100"
+   ],
+   "displacement": [
+    "{{Indented plainlist| ;Type 093/A :6,675 tons (submerged) ;Type 093B :6,700-7,000 tons (submerged) }}"
+   ],
+   "draft": [
+    "{{convert|7.5|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{Indented plainlist| ;Type 093/A :{{convert|108.5|m|ftin|abbr=on}} ;Type 093B :{{convert|110|m|ftin|abbr=on}} }}"
+   ],
+   "range": [
+    "Unlimited"
+   ],
+   "speed": [
+    "{{Indented plainlist| ;Type 093 :{{convert|28|kn|lk=in}} ;Type 093A/B :{{convert|30|kn|lk=in}} }}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_093_submarine&oldid=1390942503",
+  "retrieved": "2026-12-17",
+  "revision": 1390942503,
+  "revision_time": "2026-12-11T15:41:00Z",
+  "title": "Type 093 submarine"
+ },
+ "Type_45_destroyer": {
+  "fields": {
+   "beam": [
+    "{{convert|21.2|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "191 (accommodation for up to 285)"
+   ],
+   "displacement": [
+    "7,350 to {{convert|8500|t|abbr=off}}"
+   ],
+   "draught": [
+    "{{convert|7.4|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|152.4|m|ft|abbr=on}}"
+   ],
+   "range": [
+    "In excess of {{convert|7000|nmi|lk=in|-3}} at {{convert|18|kn|abbr=on|lk=in}}"
+   ],
+   "speed": [
+    "In excess of {{convert|30|kn|abbr=on|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Type_45_destroyer&oldid=1390291789",
+  "retrieved": "2026-12-17",
+  "revision": 1390291789,
+  "revision_time": "2026-12-08T17:07:00Z",
+  "title": "Type 45 destroyer"
+ },
+ "Virginia-class_submarine": {
+  "fields": {
+   "beam": [
+    "{{convert|34|ft|m|0|abbr=on}}"
+   ],
+   "complement": [
+    "135 (15 officers; 120 enlisted)"
+   ],
+   "displacement": [
+    "Submerged: :*Block I–IV: {{convert|7900|MT|ST|sp=us|abbr=on}} :*Block V: {{convert|10200|MT|ST|sp=us|abbr=on}}"
+   ],
+   "endurance": [
+    "Only limited by food and maintenance requirements."
+   ],
+   "length": [
+    "{{convert|377|ft|m|0|abbr=on}} *{{convert|460|ft|m|0|abbr=on}} for Block V"
+   ],
+   "range": [
+    "Unlimited"
+   ],
+   "speed": [
+    "{{convert|25|kn|km/h mph}} or over"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Virginia-class_submarine&oldid=1389690002",
+  "retrieved": "2026-12-17",
+  "revision": 1389690002,
+  "revision_time": "2026-12-05T03:02:00Z",
+  "title": "Virginia-class submarine"
+ },
+ "Wasp-class_amphibious_assault_ship": {
+  "fields": {
+   "beam": [
+    "{{convert|31.8|m|abbr=on|disp=flip}}"
+   ],
+   "complement": [
+    "66 officers, 1,004 enlisted"
+   ],
+   "displacement": [
+    "{{convert|41150|MT|LT|abbr=on|disp=flip}} full load"
+   ],
+   "draft": [
+    "{{convert|8.1|m|abbr=on|disp=flip}}"
+   ],
+   "length": [
+    "{{convert|257|m|abbr=on|disp=flip}}"
+   ],
+   "range": [
+    "{{convert|9500|nmi}} at {{convert|18|kn|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|22|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Wasp-class_amphibious_assault_ship&oldid=1383497874",
+  "retrieved": "2026-12-17",
+  "revision": 1383497874,
+  "revision_time": "2026-11-03T00:44:00Z",
+  "title": "Wasp-class amphibious assault ship"
+ },
+ "Xian_JH-7": {
+  "fields": {
+   "ceiling m": [
+    "16000"
+   ],
+   "combat range km": [
+    "1760"
+   ],
+   "empty weight kg": [
+    "14500"
+   ],
+   "eng1 kn": [
+    "54.29"
+   ],
+   "eng1 kn-ab": [
+    "91.26"
+   ],
+   "eng1 number": [
+    "2"
+   ],
+   "length m": [
+    "22.32"
+   ],
+   "max speed kmh": [
+    "1808"
+   ],
+   "max speed mach": [
+    "1.52"
+   ],
+   "max takeoff weight kg": [
+    "28475"
+   ],
+   "span m": [
+    "12.8"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Xi%27an_JH-7&oldid=1385764062",
+  "retrieved": "2026-12-17",
+  "revision": 1385764062,
+  "revision_time": "2026-11-15T03:01:00Z",
+  "title": "Xi'an JH-7"
+ }
+}
