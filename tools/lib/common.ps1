@@ -17,6 +17,11 @@
 # Modern Naval Operations, 3849057685, is the permanent item since 1 Dec 2026
 # and comes first; 3812461539 is the retired SEST Integration Pack item.
 $SestOwnWorkshopIds = @('3849057685', '3812461539')
+# MNO Loader, MNO's own Required Item since 17 Dec 2026 (MNO 1.0). It holds
+# only the MNO Compat loader DLLs, no data files, and must sit directly ABOVE
+# MNO, or Keel reports three load-order warnings. It never stands in for
+# SEST_Integration, so it is not one of $SestOwnWorkshopIds.
+$MnoLoaderWorkshopId = '3857664985'
 # The local folder's Mod Manager token: position 1 of data\load-order.tokens.txt.
 $SestDistToken = 'SEST_Integration'
 # Sea Power's Steam app id; the Workshop content folder is workshop\content\<id>.

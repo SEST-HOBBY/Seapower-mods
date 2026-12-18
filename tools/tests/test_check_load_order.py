@@ -70,6 +70,16 @@ class LiveOrderTests(unittest.TestCase):
         self.assertIn("SEST_Integration listed but disabled", problems([("SEST_Integration", False), ("100", True)])[0])
         self.assertIn("neither SEST_Integration nor 3812461539 nor 3849057685 is listed", problems([("100", True), ("200", True)])[0])
 
+    def test_mno_loader_above_mno_is_the_published_order(self):
+        live = [("3857664985", True), ("3849057685", True), ("100", True), ("200", True), ("300", True)]
+        lines, broken = clo.live_check(TOKENS, live, RULES)
+        self.assertEqual(broken, [])
+        self.assertIn("SEST in the live order: 3849057685 at #2 (SEST's own Workshop item stands in for SEST_Integration)",
+                      lines)
+
+    def test_mno_loader_never_stands_in_for_the_data_pack(self):
+        self.assertIn("neither SEST_Integration nor", problems([("3857664985", True), ("100", True)])[0])
+
     def test_reordered_shared_entries_are_drift_not_breakage(self):
         live = [("SEST_Integration", True), ("300", True), ("100", True), ("200", True)]
         lines, broken = clo.live_check(TOKENS, live, RULES)
