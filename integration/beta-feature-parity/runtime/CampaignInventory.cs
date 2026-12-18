@@ -176,6 +176,16 @@ internal static class CampaignInventory
 		campaignTarget = Api.Method(type7, "SaveDebriefSnapshot", typeof(void), type9, type10);
 		active = true;
 		ledgers = new ConditionalWeakTable<object, InventoryLedger>();
+		// 1.10.1: a lost deck's stores as rounds (DeckStock). Bound on its
+		// own so a build without these members keeps the capture as before.
+		try
+		{
+			DeckStock.Bind(game, deck.FieldType, read);
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("flight deck stock stays unpriced (+ ?)", error);
+		}
 	}
 
 	internal static void Install(Assembly game)
@@ -194,6 +204,24 @@ internal static class CampaignInventory
 			throw;
 		}
 		Api.Log("combat inventory capture installed: raw remaining quantities in versioned SEST keys; hull, airframe and land costs remain separate");
+		if (DeckStock.Bound)
+		{
+			try
+			{
+				// An aircraft still aboard when its ship is lost is registered
+				// through RegisterNotLaunchedVehicle, not RegisterUnitStatus:
+				// it carries nothing of its own (its stores are the deck's),
+				// so it counts as captured with no rounds.
+				Type taskforce = Api.Type(game, "SeaPower.Taskforce");
+				MethodInfo target = Api.Method(taskforce, "RegisterNotLaunchedVehicle", typeof(void), typeof(bool), Api.Type(game, "SeaPower.VehicleTypeOnBoard"), typeof(int), typeof(string), typeof(bool), typeof(string), typeof(string));
+				Api.Postfix(target, typeof(CampaignInventory), "AfterNotLaunched", "io.github.sest-hobby.combat-inventories");
+				Api.Log("combat inventory: a lost ship's flight deck stock is priced as its air group's own rounds (estimate); aircraft lost aboard count with no stores of their own");
+			}
+			catch (Exception error)
+			{
+				Api.LogFailure("aircraft lost aboard stay + ? in stores", error);
+			}
+		}
 	}
 
 	private static string Kind(string type)
@@ -306,16 +334,28 @@ internal static class CampaignInventory
 			object value2 = deck.GetValue(value);
 			if (value2 != null)
 			{
-				if (Convert.ToDouble(deckAmmo.GetValue(value2), CultureInfo.InvariantCulture) != 0.0)
-				{
-					capture2.Incomplete = true;
-				}
-				foreach (DictionaryEntry item2 in (IDictionary)deckAccountable.GetValue(value2))
+				double points = Convert.ToDouble(deckAmmo.GetValue(value2), CultureInfo.InvariantCulture);
+				IDictionary categories = (IDictionary)deckAccountable.GetValue(value2);
+				bool stocked = points != 0.0;
+				foreach (DictionaryEntry item2 in categories)
 				{
 					if (Convert.ToInt64(item2.Value, CultureInfo.InvariantCulture) > 0)
 					{
-						capture2.Incomplete = true;
+						stocked = true;
 					}
+				}
+				bool priced = false;
+				try
+				{
+					priced = DeckStock.Capture(value2, points, categories, capture2.Ammo);
+				}
+				catch (Exception error)
+				{
+					Api.LogFailure("one flight deck stock unavailable", error);
+				}
+				if (stocked && !priced)
+				{
+					capture2.Incomplete = true;
 				}
 			}
 			__state = capture2;
@@ -323,6 +363,27 @@ internal static class CampaignInventory
 		catch (Exception error)
 		{
 			Api.LogFailure("one combat inventory capture unavailable", error);
+		}
+	}
+
+	internal static void AfterNotLaunched(object __instance, bool __0, object __1, int __2, bool __4)
+	{
+		if (!active || __0 || !__4 || __2 <= 0 || __instance == null || __1 == null)
+		{
+			return;
+		}
+		try
+		{
+			string text = Kind(DeckStock.VehicleKind(__1) ?? string.Empty);
+			if (text != null)
+			{
+				InventoryLedger inventoryLedger = Ledger(__instance);
+				inventoryLedger.Captured[text] = checked(InventoryLedger.Get(inventoryLedger.Captured, text) + __2);
+			}
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("one aircraft-aboard inventory record unavailable", error);
 		}
 	}
 
