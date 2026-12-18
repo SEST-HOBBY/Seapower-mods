@@ -979,3 +979,289 @@ plan_ss_type_039a	g24_subs_air_type_039g_song_class_class_photo_alt1	same_family
 ger_ssk_type_212a_batch1	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 15 Oct 2026
 ger_ssk_type_212a_batch1_upgraded	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 15 Oct 2026
 idn_ss_tjakra_71	g24_subs_air_whiskey_class_soviet_navy_boat_shown_cla	same_family	Wikimedia Commons, reviewed 15 Oct 2026
+
+# 17 Dec 2026 additions for MNO 1.1: units of the 1.0 collection that had no SEST or
+# real-photos-mod picture, paired with a photo the gallery already holds. Each photo
+# was checked as the 768x232 strip the game shows, and each pair against the unit's
+# in-game name and the photo's Commons title and description (one reviewer, Claude).
+# Units whose name says fictional are capped at same_family. Rejected on sight:
+# bergamini_modern (a JMSDF destroyer fills the frame), durand (the strip cuts the
+# hull), the Pohang-class photo (ship too small in haze), Preble's HELIOS thermal
+# image for ordinary Flight IIA/III units.
+adf_ah-64e	ah64e	same_type	[1.1] AH-64E Apache
+ae_cvl_dedalo	dedalo	same_type	[1.1] Dedalo
+ae_cvl_principe_asturias	principe	same_type	[1.1] Principe de Asturias
+ae_ffg_alvaro_bazan	bazan	same_type	[1.1] SPS Alvaro de Bazan (F101)
+ae_ffg_cristobal_colon	bazan	same_type	[1.1] SPS Alvaro de Bazan (F101)
+ae_lhd_juan_carlos	juan_carlos	same_type	[1.1] SPS Juan Carlos I (L61)
+ae_opv_meteoro	meteoro	same_type	[1.1] Meteoro (P41)
+ch_f-16	f16c	same_type	[1.1] F-16C airframe
+ch_f-16_mlu	f16c	same_family	[1.1] F-16C photo for an F-16AM (MLU)
+ch_ffg_karel_doorman	karel_doorman	same_type	[1.1] Karel Doorman class, HNLMS Van Speijk; Chile's Almirante Riveros class are ex-Dutch Karel Doormans
+ch_ffg_type23	type23	same_type	[1.1] Type 23 class, HMS Richmond; Chile's Almirante Cochrane class are ex-RN Type 23s
+ch_ffg_type23_pida	type23	same_type	[1.1] Type 23 class, HMS Richmond; Chile's Almirante Cochrane class are ex-RN Type 23s
+ch_kc135	kc135	same_family	[1.1] KC-135R photo for a KC-135E
+fr_cvn_charles-de-gaulle_late	charles_de_gaulle	same_type	[1.1] FS Charles de Gaulle (R91), 2019
+ger_ffg_f123_1994	brandenburg	same_type	[1.1] FGS Brandenburg (F215)
+ger_ffg_f123_2007	brandenburg	same_type	[1.1] FGS Brandenburg (F215)
+ger_ffg_f123_2015_essm	brandenburg	same_type	[1.1] FGS Brandenburg (F215)
+ger_ffg_f123_2025_mlu	brandenburg	same_type	[1.1] FGS Brandenburg (F215)
+ger_ffg_f123_2030_mlu_high	brandenburg	same_family	[1.1] FGS Brandenburg (F215); the unit is a fictional variant
+ger_ffg_f124	sachsen	same_type	[1.1] FGS Sachsen (F219)
+ger_fsg_k130_batch1_early	braunschweig	same_type	[1.1] FGS Braunschweig (F260)
+ger_fsg_k130_batch1_late	braunschweig	same_type	[1.1] FGS Braunschweig (F260)
+ger_fsg_k130_batch2	braunschweig	same_type	[1.1] FGS Braunschweig (F260)
+ger_fsg_k130_batch2_late	braunschweig	same_type	[1.1] FGS Braunschweig (F260)
+hdms_iver_huitfeldt	huitfeldt	same_type	[1.1] HDMS Iver Huitfeldt (F361)
+hdms_iver_huitfeldt_mlu	huitfeldt	same_type	[1.1] HDMS Iver Huitfeldt (F361)
+ir_ffg_alvand	alvand	same_type	[1.1] Alvand class
+ir_ffg_alvand_95	alvand	same_type	[1.1] Alvand class
+ita_ddg_orizzonte	doria_modern	same_type	[1.1] ITS Andrea Doria (D553)
+ita_ddg_orizzonte_18	doria_modern	same_type	[1.1] ITS Andrea Doria (D553)
+ita_ffg_ppa	ppa	same_type	[1.1] ITS Paolo Thaon di Revel (P430)
+ita_ffg_ppa_evo	ppa	same_family	[1.1] ITS Paolo Thaon di Revel (P430) photo for the PPA EVO design
+jmsdf_dd_asahi	asahi	same_type	[1.1] JS Asahi (DD-119)
+jmsdf_ddg_atago	atago	same_type	[1.1] JS Atago (DDG-177)
+jmsdf_ddg_maya	maya	same_type	[1.1] JS Maya (DDG-179)
+jmsdf_ddh_hyuuga	g24_ships_js_hy_ga_ddh_181	same_type	[1.1] JS Hyuga (DDH-181)
+jmsdf_ffg_mogami	mogami	same_type	[1.1] JS Mogami (FFM-1)
+jmsdf_ffg_mogami_improved	mogami	same_family	[1.1] Mogami (FFM-1) photo for the upgraded Mogami design
+js_ffg_mogami	mogami	same_type	[1.1] JS Mogami (FFM-1)
+js_ffg_mogami_improved	mogami	same_family	[1.1] Mogami (FFM-1) photo for the upgraded Mogami design
+knm_cor_skjold	skjold	same_type	[1.1] KNM Storm, Skjold class
+ko_ddg-991	sejong	same_type	[1.1] ROKS Sejong the Great (DDG 991)
+ko_ddg-995	jeongjo	same_type	[1.1] ROKS Jeongjo the Great (DDG 995), 2026
+ko_ddh-971	gwanggaeto	same_type	[1.1] ROKS Gwanggaeto the Great (DDH 971)
+ko_ddh-975_kvls	chungmugong	same_type	[1.1] ROKS Chungmugong Yi Sun-sin (DDH 975)
+ko_lph-6111	dokdo	same_type	[1.1] ROKS Dokdo (LPH 6111)
+ko_lph-6112	dokdo	same_type	[1.1] ROKS Dokdo (LPH 6111)
+ko_pkg-711	yoon	same_type	[1.1] ROKS Yoon Youngha, Gumdoksuri class
+ko_pkg-711_scl	yoon	same_type	[1.1] ROKS Yoon Youngha, Gumdoksuri class
+plan_956e_2000	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+plan_956e_2019	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+plan_956em_2005	sovremenny	same_family	[1.1] Sovremenny photo for the PLAN's modernised 956EM
+plan_956em_2026	sovremenny	same_family	[1.1] Sovremenny photo for the PLAN's modernised 956EM
+plan_cv_fujian	type003	same_type	[1.1] Fujian (Type 003)
+plan_cv_fujian_rsa	type003	same_type	[1.1] Fujian (Type 003)
+plan_cv_type_003	type003	same_type	[1.1] Fujian (Type 003)
+plan_ddg_luda_typ_051	type051	same_type	[1.1] Type 051 Luda
+plan_ddg_type956e	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+plan_ddg_type956e_early	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+plan_ddg_type_055_late_rsa	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
+plan_ddg_type_055_rsa	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
+plan_ffg_type_054a_late_rsa	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_ffg_type_054a_rsa	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_051b_1997	type051b	same_type	[1.1] Shenzhen (167), Type 051B, 2003
+plan_type_051b_2017	type051b	same_family	[1.1] Shenzhen (167) in 2003, before her refit
+plan_type_051c	type051c	same_type	[1.1] Type 051C
+plan_type_052_2004	type052	same_type	[1.1] Type 052
+plan_type_052_2011	type052	same_type	[1.1] Type 052
+plan_type_052b_2004	type052b	same_type	[1.1] Type 052B
+plan_type_052b_2019	type052b	same_type	[1.1] Type 052B
+plan_type_052c	type052c	same_type	[1.1] Type 052C
+plan_type_053h3_p1	type053h3	same_type	[1.1] Type 053H3
+plan_type_053h3_p2	type053h3	same_type	[1.1] Type 053H3
+plan_type_054a_p1	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_054a_p2	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_054a_p3	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_054a_p4	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_054a_p5	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
+plan_type_055_2020	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
+plan_type_055_2026	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
+plan_type_056a	type056a	same_family	[1.1] Type 056 photo for the Type 056A (towed sonar not shown)
+pns_type_054a_p	type054a	same_family	[1.1] PLAN Type 054A photo for Pakistan's Type 054A/P
+raaf_ap-3c	p3c	same_type	[1.1] P-3C Orion airframe
+raaf_e-7a	e7_raaf	same_type	[1.1] RAAF E-7A Wedgetail
+raaf_ea-18g	ea18g	same_type	[1.1] EA-18G Growler
+raaf_ea-18g_2026	ea18g	same_type	[1.1] EA-18G Growler
+raaf_f-35a_blk4	f35a_raaf	same_type	[1.1] F-35A (RAAF No 75 Squadron)
+raaf_fa-18a	fa18c	same_family	[1.1] F/A-18C photo for the RAAF F/A-18A
+raaf_fa-18a_2011	fa18c	same_family	[1.1] F/A-18C photo for the RAAF F/A-18A
+raaf_fa-18f	fa18f	same_type	[1.1] F/A-18F Super Hornet
+raaf_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
+ran_ddg_hobart_alt_early	hobart	same_type	[1.1] HMAS Hobart (DDG 39), 2022
+ran_ddg_hobart_alt_late	hobart	same_type	[1.1] HMAS Hobart (DDG 39), 2022
+ran_ffg_adelaide_ffg_upgrade	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_type	[1.1] HMAS Sydney (FFG 03) after the FFG upgrade, 2009
+ran_ffg_adelaide_upgrade	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_type	[1.1] HMAS Sydney (FFG 03) after the FFG upgrade, 2009
+ran_ffg_mogami_yarra	mogami	same_family	[1.1] Mogami (FFM-1) photo for the upgraded Mogami design
+rfn_aor_pashin	pashin	same_type	[1.1] Akademik Pashin
+rfn_cvt_20380_3-6	steregushchiy	same_type	[1.1] Steregushchiy (Project 20380)
+rfn_cvt_20380_531	steregushchiy	same_type	[1.1] Steregushchiy (Project 20380)
+rfn_cvt_20380_550	steregushchiy	same_type	[1.1] Steregushchiy (Project 20380)
+rfn_cvt_20380_7-12	steregushchiy	same_type	[1.1] Steregushchiy (Project 20380)
+rfn_cvt_20385	gremyashchiy	same_type	[1.1] Gremyashchiy (Project 20385), 2025
+rfn_ffg_22350_1-4	gorshkov	same_type	[1.1] Admiral Gorshkov (Project 22350)
+rfn_ffg_22350_5-8	gorshkov	same_type	[1.1] Admiral Gorshkov (Project 22350)
+rn_ddg_type45	type45	same_type	[1.1] HMS Daring (D32)
+rn_ddg_type45_22	type45	same_type	[1.1] HMS Daring (D32)
+rn_ddg_type45_26	type45	same_type	[1.1] HMS Daring (D32)
+rn_ff_type23	type23	same_type	[1.1] HMS Richmond (F239)
+rn_ff_type23_early	type23	same_type	[1.1] HMS Richmond (F239)
+rn_ff_type23_mlu	type23	same_type	[1.1] HMS Richmond (F239)
+rn_lph_ocean	ocean	same_type	[1.1] HMS Ocean (L12), 2006
+rn_lph_ocean_09	ocean	same_type	[1.1] HMS Ocean (L12), 2006
+rn_lph_ocean_asw	ocean	same_type	[1.1] HMS Ocean (L12), 2006
+rn_lph_ocean_asw_00	ocean	same_type	[1.1] HMS Ocean (L12), 2006
+rn_lph_ocean_asw_13	ocean	same_type	[1.1] HMS Ocean (L12), 2006
+rn_opv_river_batch2	river	same_type	[1.1] HMS Tamar (P233)
+rn_type23	type23	same_type	[1.1] HMS Richmond (F239)
+rnn_ddg_zeven	zeven	same_type	[1.1] HNLMS De Zeven Provincien (F802)
+rnn_ddg_zeven_mlu	zeven	same_type	[1.1] HNLMS De Zeven Provincien (F802)
+rnn_ffg_karel	karel_doorman	same_type	[1.1] HNLMS Van Speijk (F828), Karel Doorman class
+rnn_ffg_karel_eol	karel_doorman	same_type	[1.1] HNLMS Van Speijk (F828), Karel Doorman class
+rnn_ffg_karel_mlu	karel_doorman	same_type	[1.1] HNLMS Van Speijk (F828), Karel Doorman class
+rok_f35a	f35a_raaf	same_type	[1.1] F-35A (RAAF No 75 Squadron)
+ru_cv_kuznetsov	kuznetsov	same_type	[1.1] Admiral Kuznetsov, 1991
+swe_fsg_visby_v5	visby	same_type	[1.1] HSwMS Visby (K31)
+swe_fsg_visby_v6	visby	same_type	[1.1] HSwMS Visby (K31)
+usaf_b-52h_419_flts	b52h	same_type	[1.1] B-52H
+usaf_e-3c	e3	same_type	[1.1] E-3 Sentry
+usaf_f-16c_blk40	f16c	same_type	[1.1] F-16C
+usaf_kc-10	kc10	same_type	[1.1] KC-10A Extender
+usmc_ah-1z	ah1z	same_type	[1.1] AH-1Z Viper
+usmc_av_8b	harrier_av8b	same_family	[1.1] AV-8B Harrier II Plus photo for a day-attack AV-8B
+usmc_av_8b_plus	harrier_av8b	same_type	[1.1] AV-8B Harrier II Plus
+usmc_ch-53d	ch53e	same_family	[1.1] CH-53E photo
+usmc_ch-53k	ch53e	same_family	[1.1] CH-53E photo
+usn_ae_kilauea	kilauea	same_type	[1.1] Kilauea class
+usn_aoe_sacramento	sacramento	same_type	[1.1] Sacramento class
+usn_bb_iowa_vls_refit	iowa	same_family	[1.1] Iowa class photo for a VLS refit
+usn_cg_bunker_hill_vls_2004	g24_ships_tomahawk_launch_operation_desert_strike_	same_type	[1.1] VLS Ticonderoga, USS Shiloh (CG 67)
+usn_cg_bunker_hill_vls_2014	g24_ships_tomahawk_launch_operation_desert_strike_	same_type	[1.1] VLS Ticonderoga, USS Shiloh (CG 67)
+usn_cg_bunker_hill_vls_2024	g24_ships_tomahawk_launch_operation_desert_strike_	same_type	[1.1] VLS Ticonderoga, USS Shiloh (CG 67)
+usn_cg_bunker_hill_vls_2024_late	g24_ships_tomahawk_launch_operation_desert_strike_	same_type	[1.1] VLS Ticonderoga, USS Shiloh (CG 67)
+usn_cg_ticonderoga_vls_2027	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	[1.1] VLS Ticonderoga photo (CG 67) for the CG 47 VLS refit
+usn_cgn_california	california_cgn	same_type	[1.1] California class
+usn_cgn_california_alt	california_cgn	same_family	[1.1] California class; the unit is a fictional variant
+usn_cgn_virginia	virginia_cgn	same_type	[1.1] Virginia class cruiser
+usn_cgn_virginia_vls_refit	virginia_cgn	same_family	[1.1] Virginia class cruiser photo for a VLS refit
+usn_cvn_ford	ford	same_type	[1.1] USS Gerald R. Ford (CVN 78), 2017
+usn_cvn_ford_easr	ford	same_type	[1.1] USS Gerald R. Ford (CVN 78), 2017
+usn_cvn_ford_jsf	ford	same_type	[1.1] USS Gerald R. Ford (CVN 78), 2017
+usn_cvn_ford_legacy	ford	same_type	[1.1] USS Gerald R. Ford (CVN 78), 2017
+usn_cvn_gerald_r_ford	ford	same_type	[1.1] USS Gerald R. Ford (CVN 78), 2017
+usn_cvn_nimitz_2025	nimitz	same_type	[1.1] USS Nimitz (CVN 68), 2003
+usn_cvn_nimitz_alt	nimitz	same_family	[1.1] USS Nimitz (CVN 68), 2003; the unit is a fictional variant
+usn_dd_spruance_1994	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
+usn_dd_spruance_2003	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
+usn_dd_spruance_abl	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
+usn_dd_spruance_mk71	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
+usn_dd_spruance_ram_lamps-3	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
+usn_dd_spruance_vls	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
+usn_ddg_arleigh_burke_flight1_1991	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight1_1997	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight1_2003	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight1_2013	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight1_2016	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight1_2025	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_burke_flight2_1998	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_burke_flight2_2003	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_burke_flight2_2013	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_burke_flight2_2016	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_burke_flight2_2025	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_burke_flight2a_2000	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight2a_2003	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight2a_2013	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight2a_2019	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight2a_2026	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight2a_2030	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_burke_flight3_2023	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
+usn_ddg_arleigh_burke_flight3_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
+usn_ddg_arleigh_burke_flight3_2030	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
+usn_ddg_arleigh_burke_flight3_helios	g24_ships_uss_preble_ddg_88_flight_iia_with_helios	same_family	[1.1] USS Preble (DDG 88) firing HELIOS, the laser this unit carries
+usn_ddg_arleigh_flt1_051_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_flt1_052_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_flt1_064_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_arleigh_flt2_075_2027	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_arleigh_flt2a_079_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_080_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_081_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_084_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_085_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_088_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_089_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_091_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_092_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_097_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_098_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_099_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_100_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_108_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_113_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt2a_117_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f1_051	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_051_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_051_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_052	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_052_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_052_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_054	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_054_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_054_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_062_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f1_064_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
+usn_ddg_burke_f2_072_early	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
+usn_ddg_burke_f2a_079_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_080_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_081_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_085_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_089_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_091_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_097_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f2a_099_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_fa-18e_blk3	fa18e	same_type	[1.1] F/A-18E Super Hornet
+usn_fa-18f_blk3c	fa18f	same_family	[1.1] F/A-18F photo for a Block III with conformal fuel tanks
+usn_ffg_ohp_longhull_sh60b	perry	same_family	[1.1] USS Oliver Hazard Perry (FFG 7), short hull, 1977
+usn_ffg_oliver_hazard_perry_longhull	perry	same_family	[1.1] USS Oliver Hazard Perry (FFG 7), short hull, 1977
+usn_ffg_oliver_hazard_perry_mlu	perry	same_family	[1.1] USS Oliver Hazard Perry (FFG 7), short hull, 1977
+usn_ffg_oliver_hazard_perry_vls_refit	perry	same_family	[1.1] USS Oliver Hazard Perry (FFG 7), short hull, 1977
+usn_hh-60h	sh60f	same_family	[1.1] SH-60F photo; the HH-60H is its rescue/strike sibling
+usn_lcs_freedom_suw_early	freedom	same_type	[1.1] USS Freedom (LCS 1)
+usn_lcs_freedom_suw_late	freedom	same_type	[1.1] USS Freedom (LCS 1)
+usn_lha_tarawa_refit	tarawa	same_type	[1.1] USS Tarawa (LHA 1), 1979
+usn_lha_tarawa_y2k	tarawa	same_type	[1.1] USS Tarawa (LHA 1), 1979
+usn_lhd_wasp	wasp	same_type	[1.1] USS Wasp (LHD 1), 2012
+usn_lhd_wasp_early	wasp	same_type	[1.1] USS Wasp (LHD 1), 2012
+usn_mh-60r_p2	mh60r	same_type	[1.1] MH-60R Seahawk
+usn_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
+usn_phm_pegasus	pegasus	same_type	[1.1] Pegasus class hydrofoil
+usn_phm_pegasus_rsa	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
+usn_phm_pegasus_rsa_early	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
+usn_sh-60b_late	sh60b	same_type	[1.1] SH-60B Seahawk
+usn_ssbn_james_madison	james_madison	same_type	[1.1] James Madison class SSBN
+usn_ssbn_james_madison_late	james_madison	same_type	[1.1] James Madison class SSBN
+usn_ssgn_virginia_blk5_ext	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
+usn_ssgn_virginia_blk5_vpm	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
+usn_ssn_seawolf_carter_2027	seawolf	same_family	[1.1] Seawolf photo for USS Jimmy Carter (lengthened hull not shown)
+usn_ssn_virginia	virginia_ssn	same_type	[1.1] USS Virginia (SSN 774)
+usn_ssn_virginia_blk2	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_blk3	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_blk4	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_blk5	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
+usn_ssn_virginia_block1	virginia_ssn	same_type	[1.1] USS Virginia (SSN 774)
+usn_ssn_virginia_block2	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_block3	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_block4	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_block5	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
+usn_ssn_virginia_seal	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_seal_2027	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_takr_algol	algol	same_type	[1.1] Algol class
+wp_bpk_udaloy_98	udaloy	same_type	[1.1] Admiral Panteleyev, Udaloy class
+wp_em_sovremenny	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+wp_em_sovremenny_98	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
+wp_em_sovremenny_vls	sovremenny	same_family	[1.1] Nastoychivyy (610), Sovremenny class; the unit is a fictional variant
+wp_rkr_kirov_improved	g24_ships_admiral_nakhimov_under_refit_as_kalinin__alt1	same_family	[1.1] Kirov-class Kalinin (later Admiral Nakhimov), 1991
+wp_rkr_slava	slava	same_type	[1.1] Moskva (ex-Slava), Project 1164
+wp_rkr_slava_16	slava	same_type	[1.1] Moskva (ex-Slava), Project 1164
+wp_rkr_slava_98	slava	same_type	[1.1] Moskva (ex-Slava), Project 1164
+wp_skr_admiral_gorshkov_alt_rsa	gorshkov	same_family	[1.1] Admiral Gorshkov (Project 22350) photo for a fictional or 22350M variant
+wp_skr_admiral_gorshkov_m_rsa	gorshkov	same_family	[1.1] Admiral Gorshkov (Project 22350) photo for a fictional or 22350M variant
+wp_skr_admiral_gorshkov_rsa	gorshkov	same_type	[1.1] Admiral Gorshkov (Project 22350)
+wp_skr_admiral_grigorovich_rsa	grigorovich	same_type	[1.1] Admiral Grigorovich (Project 11356R)
+wp_ssbn_delta4	delta4	same_type	[1.1] Delta IV class SSBN
+wp_ssgn_yasen_m	yasen	same_family	[1.1] Severodvinsk (K-560, Project 885) photo for a Project 885M boat
+wp_ssn_akula1_971	akula	same_type	[1.1] K-322 Kashalot, Akula class
+wp_ssn_akula1_971i	akula	same_type	[1.1] K-322 Kashalot, Akula class
+wp_ssn_akula2_971u	akula	same_type	[1.1] K-322 Kashalot, Akula class
+wp_ssn_akula3_971m	akula	same_type	[1.1] K-322 Kashalot, Akula class
+wp_vt_akademik_pashin	pashin	same_type	[1.1] Akademik Pashin

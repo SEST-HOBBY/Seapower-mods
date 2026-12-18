@@ -1,0 +1,442 @@
+unit_id	kind	article	query	type	search_results
+adf_ah-64e	aircraft		AH-64E ADF	ATTACK HELICOPTER	List of Australian Army aircraft | Australian Defence Force | Royal Netherlands Air and Space Force
+ae_ffg_alvaro_bazan	vessel		Alvaro de Bazan-class	FFG	Álvaro de Bazán-class frigate | Spanish frigate Álvaro de Bazán | Álvaro de Bazán, Marquis of Santa Cruz
+ae_ffg_bonifaz	vessel		Bonifaz-class	FFG	F110-class frigate | Spanish ship Juan Carlos I | Álvaro de Bazán-class frigate
+ae_ffg_cristobal_colon	vessel		Alvaro de Bazan-class	FFG	Álvaro de Bazán-class frigate | Spanish frigate Álvaro de Bazán | Álvaro de Bazán, Marquis of Santa Cruz
+ae_ffg_descubierta	vessel		F30 Descubierta-class	FS	
+ae_ffg_santa_maria_late	vessel	Santa_María-class_frigate	Santa María-class	FFG	Santa María-class frigate | F110-class frigate | Spanish frigate Santa María
+ae_lhd_juan_carlos	vessel	Spanish_ship_Juan_Carlos_I	Juan Carlos I-class L61	LHD	Spanish ship Juan Carlos I | List of amphibious warfare ships | List of active Spanish Navy ships
+ae_lpd_galicia	vessel		Galicia L50-class L50	LPD	Spanish Navy
+ae_msc_jucar	vessel		Jucar-class	MSC	Adjutant-class minesweeper | List of historic Spanish Navy ships | San Andrés
+ae_mso_guadalete	vessel		Guadalete-class	MSO	List of historic Spanish Navy ships | USS Dynamic (AM-432) | Aggressive-class minesweeper
+ae_opv_meteoro	vessel	Meteoro-class_patrol_vessel	Meteoro-class BAM	OPV	Meteoro-class patrol vessel | Spanish patrol vessel Audaz | Spanish patrol vessel Meteoro
+ae_ptg_lazaga	vessel	Lazaga-class_patrol_vessel	Lazaga-class	PFG	Lazaga-class patrol vessel | Fast attack craft | OTO Melara 76 mm
+ae_ssk_s80	vessel	S-80_Plus-class_submarine	S80-class	SSK	S-80 Plus-class submarine | Volvo S80 | S80
+am_tornado_ids	aircraft	Panavia_Tornado	Tornado IDS	ATTACK	Panavia Tornado | Panavia Tornado ADV | List of Panavia Tornado operators
+anl_ms_bulk	vessel		Medium Bulk Carrier	MV	Tanker (ship) | Cargo ship | Gas carrier
+ara_cl_belgrano	vessel	Brooklyn-class_cruiser	Brooklyn-class	CL	Brooklyn-class cruiser | Cleveland-class cruiser | USS Brooklyn (CL-40)
+aus_a330_mrtt	aircraft		KC-30A	TANKER	Airbus A330 MRTT | Royal Australian Air Force VIP aircraft | Convair 990 Coronado
+bel_a400m_tankers	aircraft	Airbus_A400M_Atlas	A-400M Atlas	TANKER	Airbus A400M Atlas | Boeing 747-400 | It Ends with Us (film)
+boeing_rc135	aircraft	Boeing_RC-135	RC-135V/W Rivet Joint	SIGINT/ELINT	Boeing RC-135 | Rivet joint | Boeing E-3 Sentry
+bra_f-5em	aircraft	Northrop_F-5	F-5EM	FIGHTER	Northrop F-5 | Kenya Air Force | Canoas Air Force Base
+bra_ffg_niteroi_2005	vessel	Niterói-class_frigate	Niterói-class	FF	Niterói-class frigate | Brazilian frigate Niterói | List of frigate classes in service
+bra_ffg_tamandare	vessel	Tamandaré-class_frigate	Tamandaré-class	FF	Tamandaré-class frigate | Brazilian frigate Tamandaré | Constellation-class frigate
+bra_lph_atlantico	vessel	Ocean_class	Ocean-class	LPH	Ocean class | Olympic-class ocean liner | Oceanic-class ocean liner
+bra_ss_riachuelo	vessel	Riachuelo-class_submarine	Riachuelo-class	SS	Riachuelo-class submarine | Scorpène-class submarine | Brazilian submarine Riachuelo (S40)
+bra_ss_tikuna	vessel	Brazilian_submarine_Tikuna	Tikuna-class	SS	Brazilian submarine Tikuna | Type 209 submarine | List of submarine classes
+bra_type22b12	vessel		Type 22 -class	FF	Clipper | ʻAlia | Pahi (ship)
+ch_e3d	aircraft	Boeing_E-3_Sentry	E-3D Sentry	AEW&C	Boeing E-3 Sentry | Boeing E-6 Mercury | No. 8 Squadron RAF
+ch_f-5e	aircraft	Northrop_F-5	F-5E Tigre III	FIGHTER	Northrop F-5 | Eurocopter Tiger | Dassault Mirage F1
+ch_ffg_adelaide_longhull	vessel	Chilean_ship_Capitán_Prat	Capitán Prat-class	FFG	Chilean ship Capitán Prat | Oliver Hazard Perry-class frigate | HMAS Newcastle
+ch_ffg_jacob_van_heemskerck	vessel	Chilean_ship_Capitán_Prat	Capitán Prat-class	FFG	Chilean ship Capitán Prat | Oliver Hazard Perry-class frigate | HMAS Newcastle
+ch_ffg_karel_doorman	vessel	Chilean_ship_Blanco_Encalada	Blanco Encalada-class	FFG	Chilean ironclad Blanco Encalada | Chilean ship Blanco Encalada | HNLMS Abraham van der Hulst (F832)
+ch_ffg_type22b2_barak	vessel	Chilean_frigate_Almirante_Williams	Almirante Williams-class	FF	Chilean frigate Almirante Williams | Chilean ship Almirante Williams | Chilean ship Almirante Riveros
+ch_ffg_type23	vessel	Chilean_ship_Cochrane	Almirante Cochrane-class	FFG	Chilean ship Cochrane | Type 23 frigate | HMS Norfolk (F230)
+ch_ffg_type23_pida	vessel	Chilean_ship_Cochrane	Almirante Cochrane-class	FFG	Chilean ship Cochrane | Type 23 frigate | HMS Norfolk (F230)
+ch_ss_scorpene	vessel	Chilean_submarine_O'Higgins	O´Higgins-class	SS	Chilean submarine O'Higgins | Scorpène-class submarine | List of submarine classes
+ch_ss_thomson_mlu	vessel	Chilean_submarine_Thomson_(SS-20)	Thomson-class	SS	Type 209 submarine | Chilean submarine Thomson (SS-20) | TR-1700-class submarine
+dk_mh-60r	aircraft	Sikorsky_SH-60_Seahawk	MH-60R Seahawk	ASW HELICOPTER	Sikorsky SH-60 Seahawk | List of military electronics of the United States: A–G | List of active United States naval aircraft
+dts_saab_ge	aircraft	GlobalEye	Saab GlobalEye	AEW&C	GlobalEye | Swedish Air Force | Saab 340 AEW&C
+eu_ef2000_fgr4_late	aircraft		Eurofighter Typhoon FGR.4	FIGHTER	McDonnell Douglas Phantom in UK service | RAF Coningsby | No. 1435 Flight RAF
+exp_rafale_c_l	aircraft	Dassault_Rafale	Rafale C	FIGHTER	Dassault Rafale | Renault Rafale | Escadron de Chasse 3/30 Lorraine
+fgs_ptg_tiger	vessel	Tiger-class_fast_attack_craft	Type 148 Tiger-class	PTG	Tiger-class fast attack craft | La Combattante IIa-class fast attack craft | Intrépida-class fast attack craft
+fr_as-565_sa	aircraft	Eurocopter_AS565_Panther	AS-565 SA	UTILITY HELICOPTER	Eurocopter AS565 Panther | Eurocopter AS365 Dauphin | Justinian I
+fr_as_332m	aircraft	Eurocopter_AS332_Super_Puma	AS332M Super Puma	MEDIUM LIFT HELICOPTER	Eurocopter AS332 Super Puma | 125 Squadron, Republic of Singapore Air Force | Rockhampton
+fr_atl2	aircraft	Breguet_1150_Atlantic	Breguet Atlantique 2	MARITIME PATROL	Breguet 1150 Atlantic | Breguet 14 | 1999 Pakistani Breguet 1150 Atlantic shootdown
+fr_cvn_charles-de-gaulle	vessel	French_aircraft_carrier_Charles_de_Gaulle	Charles de Gaulle	CVN	French aircraft carrier Charles de Gaulle | French aircraft carrier France Libre | COVID-19 pandemic on Charles de Gaulle
+fr_cvn_charles-de-gaulle_late	vessel	French_aircraft_carrier_Charles_de_Gaulle	Charles de Gaulle	CVN	French aircraft carrier Charles de Gaulle | French aircraft carrier France Libre | COVID-19 pandemic on Charles de Gaulle
+fr_ddg_horizon	vessel	Horizon-class_frigate	Horizon class	DDG	Horizon-class frigate | List of destroyer classes in service | PAAMS
+fr_ffg_aquitaine_asw	vessel	French_frigate_Aquitaine	Aquitaine-class	FFG	FREMM multipurpose frigate | French frigate Aquitaine | Project 17B-class frigate
+fr_ffg_aquitaine_modernized_aaw	vessel	French_frigate_Aquitaine	Aquitaine-class	FFG	FREMM multipurpose frigate | French frigate Aquitaine | Project 17B-class frigate
+fr_ffg_lafayette_modernized	vessel	La_Fayette-class_frigate	La Fayette-class	FFG	La Fayette-class frigate | French frigate La Fayette | Formidable-class frigate
+fr_ffg_lafayette_version_opv	vessel	La_Fayette-class_frigate	La Fayette-class version OPV	FFG	La Fayette-class frigate | List of frigate classes in service | List of frigate classes by country
+fr_ffg_lafayette_version_opv_modernized	vessel	La_Fayette-class_frigate	La Fayette-class version OPV	FFG	La Fayette-class frigate | List of frigate classes in service | List of frigate classes by country
+fr_lhd_mistral	vessel	Mistral-class_landing_helicopter_dock	Mistral class	LHD	Mistral-class landing helicopter dock | French ship Mistral (L9013) | Ivan Rogov-class amphibious assault ship
+fr_m2k-5f	aircraft	Dassault_Mirage_2000	Mirage 2000-5F	FIGHTER	Dassault Mirage 2000 | Advanced Mirage 2000 interceptor variants | S8000 Banderol
+fr_rafale_b_l	aircraft	Dassault_Rafale	Rafale B	FIGHTER	Dassault Rafale | Escadron de Chasse 1/7 Provence | French Air and Space Force
+fr_rafale_m	aircraft	Dassault_Rafale	Rafale M	FIGHTER	Dassault Rafale | INS Vikrant (2013) | HAL TEDBF
+fr_rafale_m_l	aircraft	Dassault_Rafale	Rafale M	FIGHTER	Dassault Rafale | INS Vikrant (2013) | HAL TEDBF
+fr_sa_342_gazelle	aircraft	Aérospatiale_Gazelle	SA-342 Gazelle	HELICOPTER	Aérospatiale Gazelle | Iran–Iraq War order of battle | Kibrit Air Base
+fr_sea_lynx	aircraft		Sea Lynx MK.2	ASW HELICOPTER	Westland Lynx | Sea Skua | List of aircraft of the Fleet Air Arm
+fr_ssbn_triomphant	vessel	Triomphant-class_submarine	Triomphant-class	SSBN	Triomphant-class submarine | French submarine Le Triomphant | L'Invincible-class submarine
+fr_ssn_suffren	vessel	Suffren-class_submarine	Suffren-class	SSN	Suffren-class submarine | French submarine Suffren | Rubis-class submarine
+ger_ffg_f123_2025_mlu	vessel		F123B Brandenburg-class	FFG	
+ger_ffg_f124	vessel	Sachsen-class_frigate	F124 Sachsen-class	FFG	Sachsen-class frigate | Brandenburg-class frigate | Type F127 frigate
+ger_ffg_f124_mlu	vessel	Sachsen-class_frigate	F124 Sachsen-class	FFG	Sachsen-class frigate | Brandenburg-class frigate | Type F127 frigate
+ger_ffg_f125_mlu	vessel	Baden-Württemberg-class_frigate	F125 Baden-Wuerttemberg-class	FFG	Baden-Württemberg-class frigate
+ger_fsg_k130_batch1_early	vessel	Braunschweig-class_corvette	K130 Braunschweig-class	FSG	Braunschweig-class corvette | German corvette Braunschweig | MEKO
+ger_fsg_k130_batch1_late	vessel	Braunschweig-class_corvette	K130 Braunschweig-class	FSG	Braunschweig-class corvette | German corvette Braunschweig | MEKO
+ger_fsg_k130_batch2	vessel	Braunschweig-class_corvette	K130 Braunschweig-class	FSG	Braunschweig-class corvette | German corvette Braunschweig | MEKO
+ger_fsg_k130_batch2_late	vessel	Braunschweig-class_corvette	K130 Braunschweig-class	FSG	Braunschweig-class corvette | German corvette Braunschweig | MEKO
+ger_ssk_type_212a_batch1	vessel	Type_212A_submarine	Type 212A-class	SSK	Type 212A submarine | Type 212CD submarine | Type 214 submarine
+gre_m2k-5_mk2_late	aircraft	Dassault_Mirage_2000	Mirage 2000-5 MK2	FIGHTER	Dassault Mirage 2000 | Radar Doppler Multitarget | DEFA cannon
+haf_f-16c-bl52plus	aircraft	General_Dynamics_F-16_Fighting_Falcon	F-16C + Greek	FIGHTER	General Dynamics F-16 Fighting Falcon | Lockheed Martin F-16V Viper | General Dynamics F-16 Fighting Falcon variants
+hdms_iver_huitfeldt	vessel	Iver_Huitfeldt-class_frigate	Iver Huitfeldt-class	FFG	Iver Huitfeldt-class frigate | Wicher-class frigate | Type 31 frigate
+hdms_iver_huitfeldt_mlu	vessel	Iver_Huitfeldt-class_frigate	Iver Huitfeldt-class	FFG	Iver Huitfeldt-class frigate | Wicher-class frigate | Type 31 frigate
+iaf_f-16c-barakii	aircraft	General_Dynamics_F-16_Fighting_Falcon_variants	F-16C Barak II	FIGHTER	General Dynamics F-16 Fighting Falcon variants | General Dynamics F-16 Fighting Falcon | Israeli Air Force
+idn_ff_vanspeijk	vessel	Ahmad_Yani-class_frigate	Ahmad Yani-class	FF	Ahmad Yani-class frigate | Van Speijk-class frigate | Type 12 frigate
+ins_d-66	vessel	Visakhapatnam-class_destroyer	Visakhapatnam Class	DDH	Visakhapatnam-class destroyer | Project 18-class destroyer | INS Visakhapatnam
+ins_f-33	vessel	Nilgiri-class_frigate_(2019)	Nilgiri Class	FFG	Nilgiri-class frigate (2019) | Nilgiri-class frigate (1972) | Project 17B-class frigate
+ins_ptg_hetz	vessel		Hetz-class	PTG	Sa'ar 4.5-class missile boat | List of ships of the Israeli Navy | INS Sufa (2003)
+ir_aor_delvar	vessel	Delvar-class_vessel	Delvar-class	AKL	Delvar-class vessel | Islamic Republic of Iran Navy | List of naval ship classes of Iran
+ir_fab_boghammar	vessel		Boghammar	FAB	Taregh-class speedboat | USS Missouri (BB-63) | Islamic Revolutionary Guard Corps Navy
+ir_ffg_alvand_95	vessel	Alvand-class_frigate	Alvand-class	FFG	Alvand-class frigate | IRIS Alvand | Moudge-class frigate
+ir_ptg_combattante_ii	vessel	La_Combattante_IIa-class_fast_attack_craft	La Combattante IIa	PTG	La Combattante IIa-class fast attack craft | La Combattante III-class fast attack craft | La Combattante II type fast attack craft
+ir_ptg_peykaap_2	vessel	Peykaap_II-class_missile_boat	Peykaap II-class	PTG	Peykaap II-class missile boat | Peykaap | Fast attack craft
+ir_ptg_peykaap_3	vessel	Peykaap_III-class_missile_boat	Peykaap III-class	PTG	Peykaap III-class missile boat | Peykaap | Fast attack craft
+iriaf_f-14a	aircraft	Grumman_F-14_Tomcat	F-14A IRIAF	FIGHTER	Grumman F-14 Tomcat | Islamic Republic of Iran Air Force | F-14 Tomcat operational history
+iriaf_f-4e	aircraft	McDonnell_Douglas_F-4_Phantom_II	F-4E	FIGHTER	McDonnell Douglas F-4 Phantom II | List of McDonnell Douglas F-4 Phantom II variants | McDonnell Douglas F-4 Phantom II non-U.S. operators
+irinavy_bell-212	aircraft		IRINAVYBell-212	UTILITY HELICOPTER	
+ita_ddg_orizzonte_18	vessel	Italian_destroyer_Andrea_Doria	Andrea Doria class	DDG	Horizon-class frigate | Italian destroyer Andrea Doria | Andrea Doria
+ita_ffg_fremm	vessel	Bergamini-class_frigate	Bergamini class	FFG	FREMM multipurpose frigate | Bergamini-class frigate | Italian frigate Carlo Bergamini (F 590)
+ita_ffg_fremm_asw	vessel	Bergamini-class_frigate	Bergamini class	FFG	FREMM multipurpose frigate | Bergamini-class frigate | Italian frigate Carlo Bergamini (F 590)
+ita_ffg_ppa	vessel	Thaon_di_Revel-class_patrol_vessel	Thaon di Revel class	FFG	Thaon di Revel-class patrol vessel | Frigate | Constellation-class frigate
+ita_fs_ppx	vessel		Vivaldi class	OPV	Italian destroyer Ugolino Vivaldi | Navigatori-class destroyer | Irene
+jasdf_ec-2	aircraft	Cessna_EC-2	EC-2	EW AIRCRAFT	List of EC numbers (EC 2) | Kawasaki C-2 | Cessna EC-2
+jasdf_f-35b	aircraft	Lockheed_Martin_F-35_Lightning_II	F-35B	FIGHTER	Lockheed Martin F-35 Lightning II | Shipborne rolling vertical landing | Lockheed Martin F-35 Lightning II procurement
+jmsdf_aoe_mashuu	vessel		Mashuu-class AOE	AOE	Stephen Harper
+jmsdf_cvm_kaga	vessel	Izumo-class_destroyer	Izumo-class	CVM	Izumo-class destroyer | JS Izumo | Light aircraft carrier
+jmsdf_dd_akizuki	vessel	Akizuki-class_destroyer_(1942)	Akizuki-class	DD	Akizuki-class destroyer (1942) | Akizuki-class destroyer (2010) | Asahi-class destroyer
+jmsdf_ddg_atago	vessel	Atago-class_destroyer	Atago-class	DDG	Atago-class destroyer | Maya-class destroyer | JS Atago
+jmsdf_ddg_kongo_bmd	vessel	Kongō-class_destroyer	Kongō-class	DDG	Kongō-class destroyer | Atago-class destroyer | JS Kongō
+jmsdf_ddh_hyuga	vessel		Hyūga-class	DDH	Hyūga-class helicopter destroyer | Japanese battleship Hyūga | JS Hyūga
+jmsdf_sh-60j	aircraft	Mitsubishi_H-60	SH-60J	ASW HELICOPTER	Mitsubishi H-60 | Sikorsky SH-60 Seahawk | Sikorsky MH-60 Jayhawk
+jmsdf_sh-60k	aircraft	Mitsubishi_H-60	SH-60K	ASW HELICOPTER	Mitsubishi H-60 | Sikorsky SH-60 Seahawk | Hyūga-class helicopter destroyer
+jmsdf_ss_taigei	vessel	Taigei-class_submarine	Taigei-class	SS	Taigei-class submarine | JS Taigei | Sōryū-class submarine
+jmsdf_ssn_unryu	vessel		Unryū-class	SSN	Unryū-class aircraft carrier | Japanese ship Unryū | Japanese aircraft carrier Unryū
+knm_cb90	vessel	CB90-class_fast_assault_craft	Combat Boat 90	FPC	CB90-class fast assault craft | List of active Swedish Navy ships | Dockstavarvet
+knm_cor_skjold	vessel	Skjold-class_corvette	Skjold Class	FS	Skjold-class corvette | Visby-class corvette | List of corvette classes in service
+knm_fs_sleipner	vessel	Sleipner-class_corvette	Sleipner-class	FS	Sleipner-class corvette | List of corvette classes | Sleipnir (disambiguation)
+knm_msc_sauda	vessel	Sauda-class_mine_countermeasures_vessel	Sauda-class	MSC	Sauda-class mine countermeasures vessel | List of minesweeper classes | Adjutant-class minesweeper
+knm_ptg_hauk	vessel	Hauk-class_patrol_boat	Hauk-class	PTG	Hauk-class patrol boat | Snøgg-class missile torpedo boat | Skjold-class corvette
+knm_ptg_snogg	vessel		Snøgg-class	PTG	Snøgg-class missile torpedo boat | HNoMS Snøgg | List of Royal Norwegian Navy ships
+ko_ddg-995	vessel	ROKS_Jeongjo_the_Great	Jeongjo the Great Class	DDG	ROKS Jeongjo the Great | Sejong the Great-class destroyer | KDDX-class destroyer
+ko_ddh-971	vessel	Gwanggaeto_the_Great-class_destroyer	Gwanggaeto the Great Class	DDH	Gwanggaeto the Great-class destroyer | Gwanggaeto the Great | ROKS Gwanggaeto the Great
+ko_ddh-975_kvls	vessel	Chungmugong_Yi_Sun-sin-class_destroyer	Chungmugong Yi Sun-sin Class	DDH	Chungmugong Yi Sun-sin-class destroyer | KDDX-class destroyer | Yi Sun-sin
+ko_ffg-811	vessel	Incheon-class_frigate	Incheon Class	FFG	Incheon-class frigate | Daegu-class frigate | Chungnam-class frigate
+ko_ffg-818	vessel	Daegu-class_frigate	Daegu Class	FFG	Daegu-class frigate | Incheon-class frigate | Chungnam-class frigate
+ko_ffg-828	vessel	Chungnam-class_frigate	Chungnam Class	FFG	Chungnam-class frigate | Istanbul-class frigate | Tamandaré-class frigate
+mm_av-8b_plus	aircraft	McDonnell_Douglas_AV-8B_Harrier_II	AV-8B+ Harrier II	FIGHTER	McDonnell Douglas AV-8B Harrier II | British Aerospace Harrier II | Hawker Siddeley Harrier
+mm_ddgh_durand_de_la_penne_02	vessel	Durand_de_la_Penne-class_destroyer	Luigi Durand de la Penne-class	DDG	Durand de la Penne-class destroyer | Italian destroyer Luigi Durand de la Penne | Luigi Durand de la Penne
+mv22b_osprey	aircraft	Bell–Boeing_V-22_Osprey	MV-22B Osprey	NAVAL TILTROTOR	Bell–Boeing V-22 Osprey | Accidents and incidents involving the V-22 Osprey | Marine Corps Air Station New River
+nl_nh90	aircraft	NHIndustries_NH90	NH-90 NL	HELICOPTER	NHIndustries NH90 | Operators of the NHIndustries NH-90 | Kees Verkerk
+otan_a330_mrtt	aircraft		KC-30M MRTT NATO	TANKER	List of equipment of the Indonesian Air Force | Humanitarian response to the 2023 Turkey–Syria earthquakes
+paf_j-10ce	aircraft	Chengdu_J-10	J-10CE	FIGHTER	Chengdu J-10 | List of equipment of the Pakistan Air Force | List of equipment of the Indonesian Air Force
+paf_jf-17_blk_ii	aircraft	CAC/PAC_JF-17_Thunder	JF-17 Thunder	FIGHTER	CAC/PAC JF-17 Thunder | Project Sabre II | No. 16 Squadron PAF
+paf_jf-17_blk_iii	aircraft	CAC/PAC_JF-17_Thunder	JF-17 Thunder	FIGHTER	CAC/PAC JF-17 Thunder | Project Sabre II | No. 16 Squadron PAF
+paf_zdk-03	aircraft		ZDK-03	AEW&C	Shaanxi Y-8 | No. 4 squadron PAF | List of active Pakistan Air Force aircraft
+phl_ff_hamilton	vessel	Del_Pilar-class_offshore_patrol_vessel	Del Pilar-class	FF	Del Pilar-class offshore patrol vessel | Gregorio del Pilar | Hamilton-class cutter
+phl_lpd_tarlac	vessel	Tarlac-class_landing_platform_dock	Tarlac-class	LPD	Tarlac-class landing platform dock | Makassar-class landing platform dock | BRP Tarlac (LD-601)
+phl_pb_jose_andrada	vessel	Jose_Andrada-class_patrol_craft	Jose Andrada-class	PB	Rajah Sulayman-class patrol vessel | Jose Andrada-class patrol craft | Jacinto-class patrol vessel
+pla_kj-600	aircraft	Xi'an_KJ-600	KJ-600	AEW&C	Xi'an KJ-600 | Xi'an KJ-3000 | Shenyang J-35
+plaaf_h-6j	aircraft	Xi'an_H-6	H-6J	BOMBER	Xi'an H-6 | 6J | List of active People's Liberation Army Air Force aircraft
+plaaf_h-6k_late	aircraft	Xi'an_H-6	H-6K	BOMBER	Xi'an H-6 | 8th Bomber Division | YJ-21
+plaaf_h-6n	aircraft	Xi'an_H-6	H-6N	BOMBER	Xi'an H-6 | List of active People's Liberation Army Air Force aircraft | Air-launched ballistic missile
+plaaf_j-10c	aircraft	Chengdu_J-10	J-10C	FIGHTER	Chengdu J-10 | Shenyang WS-10 | Chengdu J-20
+plaaf_j-11b	aircraft	Shenyang_J-11	J-11B	FIGHTER	Shenyang J-11 | Shenyang J-16 | Shenyang J-15
+plaaf_j-11bg	aircraft	Shenyang_J-11	J-11BG	FIGHTER	Shenyang J-11 | List of active People's Liberation Army Air Force aircraft | List of active People's Liberation Army aircraft
+plaaf_j-11bs	aircraft	Shenyang_J-11	J-11BS	FIGHTER	Shenyang J-11 | Shenyang J-16 | List of aircraft manufactured by China
+plaaf_j-16d	aircraft	Shenyang_J-16	J-16D	EW AIRCRAFT	Shenyang J-16 | Shenyang J-35 | Chengdu J-20
+plaaf_j-20a	aircraft	Chengdu_J-20	J-20A	FIGHTER	Chengdu J-20 | Shenyang J-35 | List of active People's Liberation Army Air Force aircraft
+plaaf_j-8f	aircraft	Shenyang_J-8	J-8F	FIGHTER	Shenyang J-8 | List of active People's Liberation Army Air Force aircraft | LMS Stanier Class 8F
+plaaf_j10c	aircraft	Chengdu_J-10	J-10C Vigorous Dragon		Chengdu J-10 | Al Battaar | List of active Pakistan Air Force aircraft
+plaaf_j36	aircraft	Chengdu_J-36	J-36 Tailless Fighter	FIGHTER	Chengdu J-36 | Shenyang J-50 | Sixth-generation fighter
+plaaf_su-27ubk	aircraft	Sukhoi_Su-27	Su-27UBK	FIGHTER	Sukhoi Su-27 | Shenyang J-11 | 1997 Irkutsk An-124 crash
+plaaf_wz-7_r7	aircraft	Guizhou_WZ-7_Soaring_Dragon	WZ-7 Soaring Dragon	UAV	Guizhou WZ-7 Soaring Dragon | People's Liberation Army Navy Air Force | Unmanned surveillance and reconnaissance aerial vehicle
+plaaf_y-20a	aircraft	Xi'an_Y-20	Y-20A	TRANSPORT	Xi'an Y-20 | Carbonate mineral | Chengdu J-20
+plaf_j16d	aircraft	Shenyang_J-16	J-16D	FIGHTER	Shenyang J-16 | Shenyang J-35 | Chengdu J-20
+plan_aor_type901	vessel	Type_901_fast_combat_support_ship	Type 901 Fuyu-class AOE	AOE	Type 901 fast combat support ship
+plan_aor_type903a	vessel	Type_903_replenishment_ship	Type 903A Fuchi-class AOR	AOR	Type 903 replenishment ship | Type 905 replenishment oiler | Type 631 tanker
+plan_ap_qiongsha	vessel	Qiongsha-class_cargo_ship	Qiongsha	APA	Type 076 landing helicopter dock | List of ships of the People's Liberation Army Navy | Qiongsha-class cargo ship
+plan_cvn_004	vessel		Type 004 Zhejiang-class	CV	Type 052D destroyer | List of ships of the People's Liberation Army Navy | Chinese hospital ship Daishan Dao
+plan_ddg_luda_typ_051d	vessel		Luda-class	DDG	Type 051 destroyer | Luda (disambiguation) | People's Liberation Army Navy Surface Force
+plan_ddg_luda_typ_051dt	vessel		Luda-class	DDG	Type 051 destroyer | Luda (disambiguation) | People's Liberation Army Navy Surface Force
+plan_ddg_type956e_early	vessel		Type 956E-class	DDG	Sovremenny-class destroyer | List of ships of the People's Liberation Army Navy | Type 052B destroyer
+plan_em_sovremenny	vessel	Chinese_destroyer_Hangzhou	Hangzhou-class	EM	Chinese destroyer Hangzhou | Arleigh Burke-class destroyer | Sovremenny-class destroyer
+plan_j-15d	aircraft	Shenyang_J-15	J-15D	FIGHTER	Shenyang J-15 | Shenyang J-35 | Chengdu J-20
+plan_j-35	aircraft	Shenyang_J-35	J-35	FIGHTER	Shenyang J-35 | Saab 35 Draken | J/35
+plan_j-50	aircraft	Shenyang_J-50	J-50	FIGHTER	Shenyang J-50 | 50 Cent | J-XX
+plan_ka-28	aircraft		Ka-28	ASW HELICOPTER	Kamov Ka-27 | Kamov Ka-50 | Kamov Ka-31
+plan_kj-600	aircraft	Xi'an_KJ-600	KJ-600	AEW&C	Xi'an KJ-600 | Xi'an KJ-3000 | Shenyang J-35
+plan_ptg_type037iie	vessel	Type_037_corvette	Type 037IIE-class	PTG	Type 037 corvette | Type 022 missile boat | Type 021 missile boat
+plan_ptg_type_021	vessel	Type_021_missile_boat	Type 021	PTG	Type 021 missile boat | Type 037 corvette | Type 024 missile boat
+plan_ss_romeo	vessel		Type 033	SS	Romeo-class submarine | Type 076 landing helicopter dock | Type 035 submarine
+plan_ss_type_039	vessel	Type_039_submarine	Type 039	SS	Type 039 submarine | Type 039A/B/C submarine | Type 035 submarine
+plan_ss_type_039a	vessel	Type_039A/B/C_submarine	Type 039A	SS	Type 039A/B/C submarine | Type 216 submarine | Type 214 submarine
+plan_ss_type_039b	vessel	Type_039A/B/C_submarine	Type 039B	SS	Type 039A/B/C submarine | Hangor-class submarine | Attack submarine
+plan_ssbn_type_094	vessel	Type_094_submarine	Type 094	SSBN	Type 094 submarine | Type 096 submarine | JL-3
+plan_ssbn_type_094a	vessel	Type_094_submarine	Type 094A	SSBN	Type 094 submarine | List of submarine classes in service | Ballistic missile submarine
+plan_ssn_type_093	vessel	Type_093_submarine	Type 093	SSN	Type 093 submarine | Type 095 submarine | Type 094 submarine
+plan_ssn_type_093a	vessel	Type_093_submarine	Type 093A	SSN	Type 093 submarine | List of ships of the People's Liberation Army Navy | List of equipment of the People's Liberation Army Navy
+plan_ssn_type_095	vessel	Type_095_submarine	Type 095	SSN	Type 095 submarine | Type 094 submarine | Type 093 submarine
+plan_type_052d_p1	vessel	Type_052D_destroyer	Type 052D	DDG	Type 052D destroyer | Type 055 destroyer | Chinese destroyer Xining (117)
+plan_type_052d_p2_1	vessel	Type_052D_destroyer	Type 052D	DDG	Type 052D destroyer | Type 055 destroyer | Chinese destroyer Xining (117)
+plan_type_052d_p4	vessel	Type_052D_destroyer	Type 052D	DDG	Type 052D destroyer | Type 055 destroyer | Chinese destroyer Xining (117)
+plan_type_054_p2	vessel	Type_054_frigate	Type 054	FFG	Type 054 frigate | Type 054A frigate | Type 054B frigate
+plan_type_054a_p3	vessel	Type_054A_frigate	Type 054A	FFG	Type 054A frigate | Type 054B frigate | Tughril-class frigate
+plan_type_054a_p4	vessel	Type_054A_frigate	Type 054A	FFG	Type 054A frigate | Type 054B frigate | Tughril-class frigate
+plan_type_054b_p1	vessel	Type_054B_frigate	Type 054B	FFG	Type 054B frigate | Type 053H2G frigate | Type 054A frigate
+plan_type_055_2020	vessel	Type_055_destroyer	Type 055	DDG	Type 055 destroyer | Type 83 destroyer | Chinese destroyer Nanchang (101)
+plan_y-8fq	aircraft	Shaanxi_Y-8	Y-8FQ	MARITIME PATROL	Shaanxi Y-8 | Aviation Industry Corporation of China
+plan_z-18f	aircraft	Changhe_Z-18	Z-18F	HELICOPTER	Changhe Z-18 | Xi'an Y-20 | Fluorodeoxyglucose (18F)
+plan_z-20f	aircraft	Harbin_Z-20	Z-20F	ASW HELICOPTER	Harbin Z-20 | Shenyang J-35 | J-XX
+plan_z-9ce	aircraft		Z-9CE	UTILITY HELICOPTER	
+pn_ffg-06	vessel	Miguel_Malvar-class_frigate	Miguel Malvar Class	FFG	Miguel Malvar-class frigate | Chungnam-class frigate | BRP Miguel Malvar
+pns_ffg_oliver_hazard_perry_longhull	vessel		O.H. Perry-class frigate	FRIGATE	Type 22 frigate | FREMM multipurpose frigate | List of frigates of the United States Navy
+pns_sh-3h	aircraft	Sikorsky_SH-3_Sea_King	SH-3H	ASW HELICOPTER	Sikorsky SH-3 Sea King | 1989 United States Navy order of battle | Helicopter Anti-Submarine Squadron 9
+raaf_ea-18g_2026	aircraft	Boeing_EA-18G_Growler	EA-18G RAAF	EW AIRCRAFT	Boeing EA-18G Growler | No. 6 Squadron RAAF | Boeing F/A-18E/F Super Hornet
+raaf_fa-18f	aircraft	Boeing_F/A-18E/F_Super_Hornet	F/A-18F RAAF	FIGHTER	Boeing F/A-18E/F Super Hornet | Boeing EA-18G Growler | McDonnell Douglas F/A-18 Hornet
+raaf_p8	aircraft	Boeing_P-8_Poseidon	P-8A RAAF	MARITIME PATROL	Boeing P-8 Poseidon | No. 92 Wing RAAF | No. 292 Squadron RAAF
+raf_ef2000_fgr4_late	aircraft		Eurofighter Typhoon FGR.4 RAF	FIGHTER	No. 2 Squadron RAF | RAF Mount Pleasant | RAF Coningsby
+ran_ghost_shark_torpedo2_esm	vessel		Ghost Shark - Bow + Towed + ESM	SS	Collins-class submarine
+ran_lsd_choules	vessel	HMAS_Choules	HMAS Choules LSD	LSD	HMAS Choules | Bay-class landing ship | List of amphibious warfare ships
+ran_ms_antares	vessel	USS_Antares_(AG-10)	Antares-class	AMI	Antares (rocket) | Antares | SS Antares
+rfn_aor_pashin	vessel	Project_23130_replenishment_oiler	Project 23130 Akademik Pashin	VT	Project 23130 replenishment oiler | Russian replenishment oiler Academic Pashin | List of active Russian Navy ships
+rfn_cvt_20380_3-6	vessel		Project 20380	FS	Steregushchiy-class corvette | Gremyashchiy-class corvette | Russian corvette Merkury
+rfn_cvt_20380_531	vessel		Project 20380 Soobrazitelnyy	FS	Steregushchiy-class corvette | List of active Russian Navy ships | List of ships of Russia by project number
+rfn_cvt_20380_550	vessel	Steregushchiy-class_corvette	Project 20380 Steregushchiy	FS	Steregushchiy-class corvette | Russian corvette Merkury | Russian corvette Stoikiy
+rfn_cvt_20385	vessel	Gremyashchiy-class_corvette	Project 20385 Gremyashchiy	FS	Gremyashchiy-class corvette | Russian corvette Gremyashchiy | Steregushchiy-class corvette
+rfn_cvt_21631	vessel	Buyan-M-class_corvette	Project 21631 Buyan-m	FS	Buyan-M-class corvette | Buyan-class corvette | Russian corvette Naro-Fominsk
+rfn_ddg_21956_early	vessel		Project 21956 Reshitelny	DDG	
+rfn_ddg_21956_late	vessel		Project 21956 Reshitelny	DDG	
+rfn_ddg_21956m	vessel		Project 21956m Rezvy	DDG	
+rfn_ffg_11356	vessel	Admiral_Grigorovich-class_frigate	Project 11356R Admiral Grigorovich	FFG	Admiral Grigorovich-class frigate | Krivak-class frigate | Russian Navy
+rfn_ffg_22350_1-4	vessel	Admiral_Gorshkov-class_frigate	Project 22350 Admiral Gorshkov	FFG	Admiral Gorshkov-class frigate | Russian frigate Admiral Gorshkov | Russian frigate Admiral Golovko
+rfn_ffg_22350_5-8	vessel	Admiral_Gorshkov-class_frigate	Project 22350 Admiral Gorshkov	FFG	Admiral Gorshkov-class frigate | Russian frigate Admiral Gorshkov | Russian frigate Admiral Golovko
+rn_aor_tide	vessel		Tide-class AOR	AOR	Replenishment oiler | Supply-class replenishment oiler | Joint support ship
+rn_ddg_type45_26	vessel	Type_45_destroyer	Type 45 class	DDG	Type 45 destroyer | Type 83 destroyer | Type 42 destroyer
+rn_ff_type23	vessel	Type_23_frigate	Type 23 class	FFG	Type 23 frigate | Type 21 frigate | Type 31 frigate
+rn_ff_type23_mlu	vessel	Type_23_frigate	Type 23 class	FFG	Type 23 frigate | Type 21 frigate | Type 31 frigate
+rn_merlin_hm2	aircraft		Merlin HM.2	ASW HELICOPTER	AgustaWestland AW101 | Queen Elizabeth-class aircraft carrier | List of aircraft (Mb–Mi)
+rn_opv_river_batch2	vessel	River-class_patrol_vessel	River-class	OPV	River-class patrol vessel | Amazonas-class offshore patrol vessel | Archer-class patrol vessel
+rn_ssbn_vanguard	vessel	Vanguard-class_submarine	Vanguard-class	SSBN	Vanguard-class submarine | HMS Vanguard (S28) | Dreadnought-class submarine
+rn_ssn_astute	vessel	Astute-class_submarine	Astute-class	SSN	Astute-class submarine | HMS Astute (S119) | SSN-AUKUS-class submarine
+rn_type23_refit	vessel	Type_23_frigate	Type 23 Duke-class	FFG	Type 23 frigate | HMS Argyll (F231) | HMS Iron Duke (F234)
+rn_wildcat	aircraft	AgustaWestland_AW159_Wildcat	AW159 Wildcat HMA2	HELICOPTER	AgustaWestland AW159 Wildcat | RNAS Yeovilton | List of active United Kingdom military aircraft
+rnn_mcm_city	vessel	City_class	City-class	MCM	City class | City-class ironclad | Halifax-class frigate
+rnzaf_p8	aircraft	Boeing_P-8_Poseidon	P-8A RNZAF	MARITIME PATROL	Boeing P-8 Poseidon | No. 5 Squadron RNZAF | List of aircraft of the Royal New Zealand Air Force and Royal New Zealand Navy
+rok_f35a	aircraft	Lockheed_Martin_F-35_Lightning_II	rok_F35A	FIGHTER	Lockheed Martin F-35 Lightning II
+rok_mk99_a	aircraft		Sea Lynx MK.99A	ASW HELICOPTER	Westland Lynx | Republic of Korea Navy | USS Lassen (DDG-82)
+ru_cv_kuznetsov	vessel	Kuznetsov-class_aircraft_carrier	1143.5 Kuznetsov	TAVKR	Kuznetsov-class aircraft carrier | Russian aircraft carrier Admiral Kuznetsov | Soviet aircraft carrier Ulyanovsk
+s-70b-2_seahawk	aircraft	Sikorsky_S-70	S-70B-2	HELICOPTER	Sikorsky SH-60 Seahawk | Sikorsky S-70 | Eurocopter AS350 Écureuil
+se_jas-39	aircraft	Saab_JAS_39_Gripen	JAS-39 Gripen	FIGHTER	Saab JAS 39 Gripen | List of Saab JAS 39 Gripen potential operators and failed bids | Accidents and incidents involving the JAS 39 Gripen
+sov_mi26	aircraft	Mil_Mi-26	Mi-26	TRANSPORT HELICOPTER	Mil Mi-26 | Mil Mi-6 | 2002 Khankala Mi-26 crash
+sp_a330_mrtt	aircraft	Airbus_A330_MRTT	A330 MRTT	TANKER	Airbus A330 MRTT | Airbus A330 | Airbus A330neo
+spa_ab212	aircraft		AB-212 ASW	ASW HELICOPTER	Bell UH-1N Twin Huey | List of active Italian military aircraft | List of maritime patrol aircraft
+spa_av-8b_plus	aircraft	McDonnell_Douglas_AV-8B_Harrier_II	AV-8B+	FIGHTER	McDonnell Douglas AV-8B Harrier II | Harrier jump jet | British Aerospace Harrier II
+spa_ef2000	aircraft	Typhoon_Champi	C.16 Typhoon	FIGHTER	Typhoon Champi | Eurofighter Typhoon variants | 2026 Pacific typhoon season
+swe_fsg_visby_v5	vessel	Visby-class_corvette	Visby-class	FSG	Visby-class corvette | Baynunah-class corvette | Skjold-class corvette
+swe_fsg_visby_v6	vessel	Visby-class_corvette	Visby-class	FSG	Visby-class corvette | Baynunah-class corvette | Skjold-class corvette
+tha_aor_chula	vessel		Chula-class	AKL	Chula Vista, California | MV Illahee | Songtham
+tha_f-16c	aircraft	General_Dynamics_F-16_Fighting_Falcon_variants	F-16AM	FIGHTER	General Dynamics F-16 Fighting Falcon variants | General Dynamics F-16 Fighting Falcon | List of equipment of the Indonesian Air Force
+tha_ffg_naresuan	vessel	Naresuan-class_frigate	Naresuan-class	FFG	Naresuan-class frigate | HTMS Naresuan | Type 053 frigate
+tha_pt_hua_hin	vessel		Hua Hin-class	PB	State Railway of Thailand | USS Hemminger | List of equipment of the Royal Thai Navy
+tha_s-70b-7_seahawk	aircraft	Sikorsky_S-70	S-70B-7	HELICOPTER	Sikorsky SH-60 Seahawk | Sikorsky S-70 | List of equipment of the Royal Thai Navy
+tuaf_f-16c	aircraft	General_Dynamics_F-16_Fighting_Falcon	F-16C Turkish	FIGHTER	General Dynamics F-16 Fighting Falcon | Lockheed Martin F-16V Viper | General Dynamics F-16 Fighting Falcon variants
+tw_m2k-5ei	aircraft	Dassault_Mirage_2000	Mirage 2000-5EI	FIGHTER	Dassault Mirage 2000 | Advanced Mirage 2000 interceptor variants | R.550 Magic
+uae_m2k-9	aircraft	Dassault_Mirage_2000	Mirage 2000-9	FIGHTER	Dassault Mirage 2000 | Advanced Mirage 2000 interceptor variants | Dassault Mirage 4000
+uk_a330_mrtt	aircraft	Airbus_A330_MRTT	A330 MRTT Voyager	TANKER	Airbus A330 MRTT | List of Airbus A330 operators | Voyager
+usa_a-10c	aircraft	10C	A-10C	ATTACK	10C | Fairchild Republic A-10 Thunderbolt II | Chengdu J-10
+usa_ah-64d	aircraft	Boeing_AH-64_Apache	AH-64D	ATTACK HELICOPTER	Boeing AH-64 Apache | Jane's AH-64D Longbow | Bell AH-1 Cobra
+usa_ah-64e	aircraft	Boeing_AH-64_Apache	AH-64E	ATTACK HELICOPTER	Boeing AH-64 Apache | Bell AH-1Z Viper | AgustaWestland Apache
+usa_mv75_army	aircraft	Bell_MV-75_Cheyenne_II	MV-75 Cheyenne II Army	UTILITY TILTROTOR	Bell MV-75 Cheyenne II | Tiltrotor | Anduril Industries
+usaf_a-10c_plus	aircraft	Chengdu_J-10	A-10C+ SEST	ATTACK	Chengdu J-10 | Fairchild Republic A-10 Thunderbolt II | Chengdu J-20
+usaf_ac-130j	aircraft	Lockheed_AC-130	AC-130J	GUNSHIP	Lockheed AC-130 | Lockheed Martin C-130J Super Hercules | AGM-190 Black Arrow
+usaf_b-1b_dts	aircraft	Rockwell_B-1_Lancer	B-1B	STRATEGIC BOMBER	Rockwell B-1 Lancer | H-1B visa | 1B
+usaf_b-21_raider	aircraft	Northrop_Grumman_B-21_Raider	B-21 Raider	STEALTH BOMBER	Northrop Grumman B-21 Raider | Northrop B-2 Spirit | GBU-57A/B MOP
+usaf_b-2_spirit	aircraft	Northrop_B-2_Spirit	B-2 Spirit	STRATEGIC BOMBER	Northrop B-2 Spirit | 2008 Andersen Air Force Base B-2 crash | GBU-57A/B MOP
+usaf_b-52g	aircraft	Boeing_B-52_Stratofortress	B-52G	BOMBER	Boeing B-52 Stratofortress | List of accidents and incidents involving the Boeing B-52 Stratofortress | Operation Senior Surprise
+usaf_b-52o	aircraft		B-52O Stratofortress	BOMBER	
+usaf_e-3g	aircraft	Boeing_E-3_Sentry	E-3G	AEW&C	Boeing E-3 Sentry | 3G | List of active United States Air Force aircraft
+usaf_f-117	aircraft	Lockheed_F-117_Nighthawk	F-117	BOMBER	Lockheed F-117 Nighthawk | 1999 F-117A shootdown | Area 51
+usaf_f-16cm-bl52d	aircraft	General_Dynamics_F-16_Fighting_Falcon	F-16CM /52	FIGHTER	General Dynamics F-16 Fighting Falcon | 85th Test and Evaluation Squadron | Spangdahlem Air Base
+usaf_f-22	aircraft	Lockheed_Martin_F-22_Raptor	F-22A	FIGHTER	Lockheed Martin F-22 Raptor | List of active United States Air Force aircraft | 8th Fighter Squadron
+usaf_f-22_s6	aircraft	Lockheed_Martin_F-22_Raptor	F-22A	FIGHTER	Lockheed Martin F-22 Raptor | List of active United States Air Force aircraft | 8th Fighter Squadron
+usaf_kc-10a_extender	aircraft	McDonnell_Douglas_KC-10_Extender	KC-10A Extender	TANKER	McDonnell Douglas KC-10 Extender | Poltava Museum of Long-Range and Strategic Aviation | Al Dhafra Air Base
+usaf_mq-9_er	aircraft	General_Atomics_MQ-9_Reaper	MQ-9ER	UAV	General Atomics MQ-9 Reaper | General Atomics MQ-1 Predator | List of aviation shootdowns and accidents during the 2026 Iran war
+usaf_mq-9a	aircraft	General_Atomics_MQ-9_Reaper	MQ-9	UAV	General Atomics MQ-9 Reaper | List of aviation shootdowns and accidents during the 2026 Iran war | General Atomics MQ-20 Avenger
+usaf_rq-180	aircraft	Northrop_Grumman_RQ-180	RQ-180 White Bat		Northrop Grumman RQ-180 | Northrop Grumman RQ-4 Global Hawk | General Atomics MQ-1 Predator
+usaf_stratotanker	aircraft	Boeing_KC-135_Stratotanker	KC-135A	TANKER	Boeing KC-135 Stratotanker | Boeing RC-135 | Boeing EC-135
+usaf_u-2_1960	aircraft	Lockheed_U-2	U-2	RECON	Lockheed U-2 | U.2 | 1960 U-2 incident
+usaf_yf-23_black_widow_ii	aircraft	Northrop_YF-23	YF-23 Black Widow II	YF-23	Northrop YF-23 | Gray Ghost | Black Widow
+usmc_ch53_standalone	aircraft	Sikorsky_CH-53_Sea_Stallion	CH-53E US Marine Corps	NAVAL HELICOPTER	Sikorsky CH-53 Sea Stallion | Sikorsky CH-53E Super Stallion | 2005 Al-Anbar CH-53E crash
+usmc_kc-130j	aircraft	Lockheed_Martin_KC-130	KC-130J	TANKER	Lockheed Martin KC-130 | Lockheed Martin C-130J Super Hercules | Rick Ross
+usmc_vh-3d	aircraft	Marine_One	VH-3D Marine One	HELICOPTER	Marine One | Sikorsky VH-92 Patriot | Sikorsky SH-3 Sea King
+usn_asv_saronic_corsair_scout	vessel		Saronic Corsair Scout ASV	ASV	Unmanned surface vehicle
+usn_cg_bunker_hill_vls_2024	vessel	Ticonderoga-class_cruiser	Ticonderoga-class	CG	Ticonderoga-class cruiser | USS Ticonderoga (CG-47) | Virginia-class cruiser
+usn_cv_kitty_hawk	vessel	Kitty_Hawk-class_aircraft_carrier	Kitty Hawk-class	CV	Kitty Hawk-class aircraft carrier | USS Kitty Hawk (CV-63) | USS John F. Kennedy (CV-67)
+usn_cvn_ford	vessel	Gerald_R._Ford-class_aircraft_carrier	Gerald Ford-class	CVN	Gerald R. Ford-class aircraft carrier | USS Gerald R. Ford | List of aircraft carrier classes of the United States Navy
+usn_cvn_ford_jsf	vessel	Gerald_R._Ford-class_aircraft_carrier	Gerald Ford-class	CVN	Gerald R. Ford-class aircraft carrier | USS Gerald R. Ford | List of aircraft carrier classes of the United States Navy
+usn_cvn_nimitz	vessel	Nimitz-class_aircraft_carrier	Nimitz-class	CVN	Nimitz-class aircraft carrier | Gerald R. Ford-class aircraft carrier | USS Nimitz
+usn_cvn_nimitz_2000s	vessel	Nimitz-class_aircraft_carrier	Nimitz-class	CVN	Nimitz-class aircraft carrier | Gerald R. Ford-class aircraft carrier | USS Nimitz
+usn_cvn_nimitz_2025	vessel	Nimitz-class_aircraft_carrier	Nimitz-class	CVN	Nimitz-class aircraft carrier | Gerald R. Ford-class aircraft carrier | USS Nimitz
+usn_ddg-1000_cps	vessel	Zumwalt-class_destroyer	Zumwalt-class	DDG	Zumwalt-class destroyer | USS Zumwalt | DDG(X)
+usn_ddg_arleigh_flt1_054_2027	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke -class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_arleigh_flt2_072_2027	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke -class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_arleigh_flt2a_119_2027	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke -class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_arleigh_flt3_2027	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke -class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f1_051_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f1_054_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f1_062_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2_075_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_079_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_080_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_084_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_089_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_091_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_099_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_100_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_108_late	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_113	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f2a_117	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_ddg_burke_f3_125	vessel	Arleigh_Burke-class_destroyer	Arleigh Burke-class	DDG	Arleigh Burke-class destroyer | List of Arleigh Burke-class destroyers | USS Arleigh Burke
+usn_e-2d	aircraft	Grumman_E-2_Hawkeye	E-2D	AEW&C	Grumman E-2 Hawkeye | Boeing E-7 Wedgetail | Boeing E-3 Sentry
+usn_ea-18g_2020	aircraft	Boeing_EA-18G_Growler	EA-18G	EW AIRCRAFT	Boeing EA-18G Growler | Grumman EA-6B Prowler | AN/ALQ-218
+usn_f-35c	aircraft	Lockheed_Martin_F-35_Lightning_II	F-35C	FIGHTER	Lockheed Martin F-35 Lightning II | F/A-XX program | McDonnell Douglas F/A-18 Hornet
+usn_fa-18a	aircraft	McDonnell_Douglas_F/A-18_Hornet	F/A-18A	FIGHTER	McDonnell Douglas F/A-18 Hornet | Boeing F/A-18E/F Super Hornet | McDonnell Douglas F/A-18 Hornet in Australian service
+usn_fa-18e_blk3	aircraft	Boeing_F/A-18E/F_Super_Hornet	F/A-18E	FIGHTER	Boeing F/A-18E/F Super Hornet | McDonnell Douglas F/A-18 Hornet | F/A-XX program
+usn_fa-18f_blk3c	aircraft	Boeing_F/A-18E/F_Super_Hornet	F/A-18F	FIGHTER	Boeing F/A-18E/F Super Hornet | McDonnell Douglas F/A-18 Hornet | Boeing EA-18G Growler
+usn_forpostr705	aircraft		Forpost-R UAV	SMALL RECONNAISSANCE FIXED-WING UAV	IAI Searcher | Gerbera (drone) | List of active Russian military aircraft
+usn_fury_escort	aircraft		Anduril FQ-44 Escort	ANDURIL FQ-44	Lockheed Martin Vectis
+usn_fury_ew	aircraft		Anduril FQ-44 EW	ANDURIL FQ-44	Bayraktar Kızılelma | Loyal wingman drone | Aerial manned-unmanned teaming
+usn_hh-60h	aircraft	Sikorsky_SH-60_Seahawk	HH-60H	UTILITY HELICOPTER	Sikorsky SH-60 Seahawk | Sikorsky HH-60 Pave Hawk | Sikorsky MH-60 Jayhawk
+usn_lcs_freedom_suw_late	vessel	Freedom-class_littoral_combat_ship	Freedom-class SUW	LCS	Freedom-class littoral combat ship | Independence-class littoral combat ship | Littoral combat ship
+usn_mq-28n	aircraft		MQ-28N Sea Bat	STRIKE FIGHTER	
+usn_mugin5705	aircraft		Mugin5	SMALL RECONNAISSANCE FIXED-WING UAV	List of aviation shootdowns and accidents during the Russo-Ukrainian war | 2022 Mutiny Bay DHC-3 crash | Red Tails
+usn_ssbn_ohio	vessel	Ohio-class_submarine	Ohio-class	SSBN	Ohio-class submarine | Columbia-class submarine | Virginia-class submarine
+usn_ssgn_ohio_2027	vessel	Ohio-class_submarine	Ohio SSGN	SSGN	USS Ohio (SSGN-726) | USS Michigan (SSGN-727) | USS Florida (SSGN-728)
+usn_ssn_los_angeles_flt3_2026	vessel	Los_Angeles-class_submarine	Los Angeles-class	SSN	Los Angeles-class submarine | Skipjack-class submarine | Virginia-class submarine
+usn_ssn_seawolf	vessel	Seawolf-class_submarine	Seawolf-class	SSN	Seawolf-class submarine | USS Seawolf (SSN-21) | Virginia-class submarine
+usn_ssn_seawolf_2027	vessel	Seawolf-class_submarine	Seawolf SSN	SSN	Seawolf-class submarine | USS Seawolf (SSN-21) | USS Seawolf (SSN-575)
+usn_ssn_seawolf_carter	vessel	Seawolf-class_submarine	Seawolf-class	SSN	Seawolf-class submarine | USS Seawolf (SSN-21) | Virginia-class submarine
+usn_ssn_virginia	vessel	Virginia-class_submarine	Virginia-class	SSN	Virginia-class submarine | Columbia-class submarine | Ohio-class submarine
+usn_ssn_virginia_block3	vessel	Virginia-class_submarine	Virginia Class	SSN	Virginia-class submarine | Columbia-class submarine | Ohio-class submarine
+usn_ssn_virginia_block4	vessel	Virginia-class_submarine	Virginia Class	SSN	Virginia-class submarine | Columbia-class submarine | Ohio-class submarine
+usn_take_lewis_clark	vessel	Lewis_and_Clark-class_dry_cargo_ship	Lewis and Clark-class T-AKE	T-AKE	Lewis and Clark-class dry cargo ship | USNS Lewis and Clark | Lewis
+usn_takr_algol	vessel	Algol-class_vehicle_cargo_ship	Algol-class	T-AKR	Algol-class vehicle cargo ship | SS Algol | SS Capella
+usn_tao_kaiser	vessel	Henry_J._Kaiser-class_replenishment_oiler	Henry J. Kaiser-class T-AO	T-AO	Henry J. Kaiser-class replenishment oiler | John Lewis-class replenishment oiler | USNS Henry J. Kaiser
+usn_taoe_supply	vessel	USNS_Supply	Supply-class T-AOE	T-AOE	Replenishment oiler | USNS Supply | USNS Rainier (T-AOE-7)
+wp_a-50u	aircraft	Beriev_A-50	Beriev A-50U	AEW&C	Beriev A-50 | Beriev | Beriev A-100
+wp_agi_okean	vessel	Okean-class_patrol_ship	Okean-class	AGI	Okean-class patrol ship | Steregushchiy-class corvette | Gremyashchiy-class corvette
+wp_bdk_alligator	vessel		Alligator-class	BDK	Tapir-class landing ship | Russian landing ship Orsk | Russian landing ship Nikolai Filchenkov
+wp_bdk_ivan_rogov	vessel	Ivan_Rogov-class_amphibious_assault_ship	Ivan Rogov-class	BDK	Ivan Rogov-class amphibious assault ship | Ivan Rogov-class landing ship | Dock landing ship
+wp_bdk_ivan_rogov_90	vessel	Ivan_Rogov-class_amphibious_assault_ship	Ivan Rogov-class	BDK	Ivan Rogov-class amphibious assault ship | Ivan Rogov-class landing ship | Dock landing ship
+wp_bdk_ropucha	vessel	Ropucha-class_landing_ship	Ropucha-class	BDK	Ropucha-class landing ship | Russian landing ship Olenegorsky Gornyak | Russian landing ship Novocherkassk
+wp_bpk_kanin	vessel	Kanin-class_destroyer	Kanin-class	BPK	Kanin-class destroyer | Soviet destroyer Gnevny (1958) | Soviet destroyer Boyky (1959)
+wp_bpk_kara	vessel	Kara-class_cruiser	Kara-class	BPK	Kara-class cruiser | Udaloy-class destroyer | Project 23560 Lider-class destroyer
+wp_bpk_karal	vessel	Kara-class_cruiser	Kara-class	BPK	Kara-class cruiser | Udaloy-class destroyer | Project 23560 Lider-class destroyer
+wp_bpk_kashin	vessel	Kashin-class_destroyer	Kashin-class	BPK	Kashin-class destroyer | Mod Kashin-class destroyer | Rajput-class destroyer
+wp_bpk_kashin_mod	vessel		Project 61M/MP Sderzhanny		Kashin-class destroyer
+wp_bpk_kresta2	vessel	Kresta_II-class_cruiser	Kresta II-class	BPK	Kresta II-class cruiser | Udaloy-class destroyer | Kresta I-class cruiser
+wp_bpk_udaloy	vessel	Udaloy-class_destroyer	Udaloy-class	BPK	Udaloy-class destroyer | Russian destroyer Udaloy | Sovremenny-class destroyer
+wp_bpk_udaloy3	vessel	Udaloy-class_destroyer	Udaloy III-class	BPK	Udaloy-class destroyer | Russian destroyer Udaloy | List of destroyer classes in service
+wp_bpk_udaloy_98	vessel	Udaloy-class_destroyer	Udaloy-class	BPK	Udaloy-class destroyer | Russian destroyer Udaloy | Sovremenny-class destroyer
+wp_em_sovremenny	vessel		Sovremennyy-class	EM	Sovremenny-class destroyer | List of equipment in the Russian Navy | Russian battlecruiser Kirov
+wp_em_sovremenny_98	vessel		Sovremennyy-class	EM	Sovremenny-class destroyer | List of equipment in the Russian Navy | Russian battlecruiser Kirov
+wp_em_sovremenny_vls	vessel		Sovremennyy-class	EM	Sovremenny-class destroyer | List of equipment in the Russian Navy | Russian battlecruiser Kirov
+wp_il-38n	aircraft	Ilyushin_Il-38	Il-38N	MPA	Ilyushin Il-38 | Russian Naval Aviation | List of Russian military bases
+wp_ka-27rdl	aircraft		Ka-27RLD	AEW HELICOPTER	52nd Rocket Division | Aviation industry of Russia | 11th Air and Air Defence Forces Army
+wp_kr_sverdlov	vessel	Sverdlov-class_cruiser	Sverdlov-class	KR	Sverdlov-class cruiser | Soviet cruiser Sverdlov | Soviet cruiser Mikhail Kutuzov
+wp_mi-24v	aircraft	Mil_Mi-24	Mi-24V	ATTACK HELICOPTER	List of Mil Mi-24 variants | Mil Mi-24 | Belarusian Air Force
+wp_mi-8ew	aircraft		Mi-8EW	HELICOPTER	Electronic-warfare aircraft | Shenyang J-35 | Xi'an Y-20
+wp_mi-8tv	aircraft	Mil_Mi-8	Mi-8TV	HELICOPTER	Mil Mi-8 | Cenepa War | Kazakh Air Defense Forces
+wp_mig-23a	aircraft	Mikoyan-Gurevich_MiG-23	MiG-23A Flogger	FIGHTER	Mikoyan-Gurevich MiG-23 | R-60 (missile) | R-23 (missile)
+wp_mig-29a	aircraft		MIG-29A_912	FIGHTER	Iraqi Air Force
+wp_mig-29k	aircraft	Kh-29	MIG-29K 931	FIGHTER	Kh-29 | R-60 (missile)
+wp_mig-29k_941	aircraft		MIG-29K 941	FIGHTER	
+wp_mig-31bm	aircraft	Mikoyan_MiG-31	MiG-31BM	INTERCEPTOR	Mikoyan MiG-31 | Zaslon | R-37 (missile)
+wp_mig-35	aircraft	Mikoyan_MiG-35	MiG-35D	FIGHTER	Mikoyan MiG-35 | Mikoyan MiG-29 | KAB-500S-E
+wp_mpk_grisha3	vessel	Grisha-class_corvette	Grisha III-class	MPK	Grisha-class corvette | Nanuchka-class corvette | Parchim-class corvette
+wp_mpk_grisha4	vessel		Project 1124K	MPK	List of ships of Russia by project number | Grisha-class corvette | List of ships of the Soviet Navy
+wp_mpk_grisha_mu	vessel		Project 1124 MU Albatros		Grisha-class corvette | List of Russo-Ukrainian war military equipment
+wp_mrk_nanuchka	vessel	Nanuchka-class_corvette	Nanuchka-class	MRK	Nanuchka-class corvette | Durg-class corvette | Corvette
+wp_mrk_nanuchka3_rsa	vessel	Nanuchka-class_corvette	Nanuchka III-class	MRK	Nanuchka-class corvette | Grisha-class corvette | Russian corvette Rassvyet
+wp_ms_andizhan_armed	vessel		Andizhan-class	MV	Mukha-class corvette | Dog meat
+wp_msc_t43k	vessel	T43-class_minesweeper	T43K class	MSC	T43-class minesweeper | List of minesweeper classes | Fugas-class minesweeper
+wp_pb_don	vessel		Don-class	PB	Don-class submarine tender | List of cruise ships | Explorer-class surveillance ship
+wp_pb_zhuk	vessel	Zhuk-class_patrol_boat	Zhuk-class	PB	Zhuk-class patrol boat | List of active Russian Navy ships | Steregushchiy-class corvette
+wp_pb_zhuk_me	vessel		Zhuk ME-class	PB	Steregushchiy-class corvette | Sovremenny-class destroyer | List of ship losses during the Russo-Ukrainian war
+wp_pk_bykov	vessel	Project_22160_patrol_ship	Project 22160 Vasily Bykov		Project 22160 patrol ship | Russian patrol ship Vasily Bykov | Russian Navy
+wp_pkr_moskva	vessel	Moskva-class_helicopter_carrier	Moskva-class	PKR	Russian cruiser Moskva | Moskva-class helicopter carrier | Sinking of the Moskva
+wp_projekt61m	vessel		Projekt 01090-Class	BPK	North Coast railway line, Queensland
+wp_provorny	vessel		Projekt 61E-class	BPK	Kashin-class destroyer | Soviet destroyer Provorny (1962) | Ship Characteristics Board
+wp_pt_p4	vessel		P4-class	PT	List of Algerian ships | Mercedes-Benz G-Class | Tarlac-class landing platform dock
+wp_pt_p6	vessel		P6-class	PT	Rover P6 | SS United States | HMS Ark Royal (R09)
+wp_pt_shershen	vessel	Shershen-class_torpedo_boat	Shershen-class	PT	Shershen-class torpedo boat | Steregushchiy-class corvette | Krivak-class frigate
+wp_pt_turya	vessel	Turya-class_torpedo_boat	Turya-class	PT	Turya-class torpedo boat | Steregushchiy-class corvette | Matka-class missile boat
+wp_ptg_komar	vessel	Komar-class_missile_boat	Komar-class	PTG	Komar-class missile boat | Osa-class missile boat | Missile boat
+wp_ptg_osa1	vessel		Osa-class	PTG	Osa-class missile boat | Kirov-class battlecruiser | Kiev-class aircraft carrier
+wp_ptg_osa2	vessel		Osa 2-class	PTG	Osa-class missile boat | Kiev-class aircraft carrier | Kara-class cruiser
+wp_ptg_tarantul	vessel	Tarantul-class_corvette	Tarantul-class	PTG	Tarantul-class corvette | Osa-class missile boat | P-15 Termit
+wp_ptg_tarantul_r60	vessel		Projekt 12411 Molniya	PTG	Bibliography of Russian and Soviet science: Space programs
+wp_ptg_tarantul_r71	vessel		Projekt 12417 Molniya	PTG	Tarantul-class corvette | Pauk-class corvette | List of ships of the Soviet Navy
+wp_ptg_tarantul_re	vessel	Tarantul-class_corvette	Tarantul RE-class	PTG	Tarantul-class corvette | Osa-class missile boat | Matka-class missile boat
+wp_rkr_admiral_nakhimov_refit	vessel	Kirov-class_cruiser	Kirov-class	TARKR	Kirov-class cruiser | Kirov-class battlecruiser | Soviet cruiser Kirov
+wp_rkr_kirov_improved	vessel	Kirov-class_cruiser	Kirov-class	TARKR	Kirov-class cruiser | Kirov-class battlecruiser | Soviet cruiser Kirov
+wp_rkr_kresta1	vessel	Kresta_II-class_cruiser	Kresta-class	RKR	Kresta II-class cruiser | Kresta I-class cruiser | Kara-class cruiser
+wp_rkr_kynda	vessel	Kynda-class_cruiser	Kynda-class	RKR	Kynda-class cruiser | Kirov-class battlecruiser | Moskva-class helicopter carrier
+wp_rkr_slava_16	vessel	Slava-class_cruiser	Slava-class	RKR	Slava-class cruiser | Russian cruiser Moskva | Russian cruiser Marshal Ustinov
+wp_rkr_varyag_08	vessel	Kirov-class_cruiser	Kirov II-class	TARKR	Kirov-class cruiser | Kirov-class battlecruiser | Soviet cruiser Kirov
+wp_rkr_varyag_12	vessel	Kirov-class_cruiser	Kirov II-class	TARKR	Kirov-class cruiser | Kirov-class battlecruiser | Soviet cruiser Kirov
+wp_rkr_varyag_95	vessel	Kirov-class_cruiser	Kirov II-class	TARKR	Kirov-class cruiser | Kirov-class battlecruiser | Soviet cruiser Kirov
+wp_skr_admiral_gorshkov_alt_rsa	vessel	Admiral_Gorshkov-class_frigate	Admiral Gorshkov-class	FFG	Admiral Gorshkov-class frigate | Russian frigate Admiral Gorshkov | Russian frigate Admiral Golovko
+wp_skr_admiral_gorshkov_m_rsa	vessel	Admiral_Gorshkov-class_frigate	Admiral Gorshkov-class	FFG	Admiral Gorshkov-class frigate | Russian frigate Admiral Gorshkov | Russian frigate Admiral Golovko
+wp_skr_admiral_gorshkov_rsa	vessel	Admiral_Gorshkov-class_frigate	Admiral Gorshkov-class	FFG	Admiral Gorshkov-class frigate | Russian frigate Admiral Gorshkov | Russian frigate Admiral Golovko
+wp_skr_admiral_grigorovich_rsa	vessel	Admiral_Grigorovich-class_frigate	Admiral Grigorovich-class	FFG	Admiral Grigorovich-class frigate | Russian frigate Admiral Grigorovich | Russian frigate Admiral Makarov
+wp_skr_krivak1	vessel	Krivak-class_frigate	Krivak I-class	SKR	Krivak-class frigate | Talwar-class frigate | Neustrashimy-class frigate
+wp_skr_krivak2	vessel	Krivak-class_frigate	Krivak 2-class	SKR	Krivak-class frigate | Talwar-class frigate | Neustrashimy-class frigate
+wp_skr_krivak4	vessel		Project 11352	SKR	List of ships of Russia by project number | Krivak-class frigate | Rip Kirby
+wp_skr_petya2	vessel	Petya-class_frigate	Petya II-class	SKR	Petya-class frigate | Mirka-class frigate | Koni-class frigate
+wp_ss_foxtrot	vessel	Foxtrot-class_submarine	Foxtrot-class	SS	Foxtrot-class submarine | Soviet submarine B-427 | Submarine U-475 Black Widow
+wp_ss_improved_kilo	vessel	Kilo-class_submarine	Improved Kilo-class	SS	Kilo-class submarine | Russian submarine Rostov-na-Donu | Amur-class submarine
+wp_ss_kilo	vessel	Kilo-class_submarine	Kilo-class	SS	Kilo-class submarine | Russian submarine Rostov-na-Donu | Amur-class submarine
+wp_ss_lada	vessel		Project 677 Lada		Lada-class submarine | List of active Russian Navy ships | Russian submarine Sankt Peterburg
+wp_ss_romeo	vessel	Romeo-class_submarine	Romeo-class	SS	Romeo-class submarine | Sinpo-class submarine | North Korean submarine Hero Kim Kun Ok
+wp_ss_tango	vessel	Tango-class_submarine	Tango-class	SS	Tango-class submarine | Columbia-class submarine | Soviet submarine B-515
+wp_ssbn_borei	vessel	Borei-class_submarine	Project 955 Borei		Borei-class submarine | Sevmash | RSM-56 Bulava
+wp_ssbn_borei_a	vessel	Borei-class_submarine	Project 955A Borei-II		Borei-class submarine | List of active Russian Navy ships | RSM-56 Bulava
+wp_ssbn_delta3	vessel	Delta-class_submarine	Delta III-class	SSBN	Delta-class submarine | Delta III-class submarine | Borei-class submarine
+wp_ssbn_delta4	vessel		Project 667BDRM Delfin		Delta-class submarine | List of active Russian Navy ships | List of ships of Russia by project number
+wp_ssbn_redoctober	vessel		Project 941 Krasny Oktyabr		
+wp_ssbn_typhoon	vessel	Akula-class_submarine	Project 941 Akula		Typhoon-class submarine | Akula-class submarine | Russian submarine Severstal
+wp_ssbn_yankee	vessel	Yankee-class_submarine	Yankee-class	SSBN	Yankee-class submarine | Delta-class submarine | Yasen-class submarine
+wp_ssgn_belgorod	vessel	Russian_submarine_Belgorod	Project 09852 Belgorod		Russian submarine Belgorod | Oscar-class submarine | Russia and weapons of mass destruction
+wp_ssgn_charlie1	vessel	Charlie-class_submarine	Charlie I-class	SSGN	Charlie-class submarine | Oscar-class submarine | Russian submarine Nerpa (K-152)
+wp_ssgn_charlie2	vessel	Charlie-class_submarine	Charlie II-class	SSGN	Charlie-class submarine | List of Soviet and Russian submarine classes | Oscar-class submarine
+wp_ssgn_echo2	vessel	Echo-class_submarine	Echo II-class	SSGN	Echo-class submarine | Echo II | Soviet submarine K-131
+wp_ssgn_oscar1	vessel	Oscar-class_submarine	Oscar I-class	SSGN	Oscar-class submarine | Yasen-class submarine | Oscar I
+wp_ssgn_oscar2	vessel		Project 949A Antey		List of ships of the Soviet Navy | Gennady Lyachin | Russian submarine Murmansk
+wp_ssgn_papa	vessel		Project 661 Anchar		Soviet submarine K-222 | List of ships of Russia by project number | VM reactor
+wp_ssgn_yasen	vessel	Yasen-class_submarine	Project 885 Yasen		Yasen-class submarine | Russian submarine Perm | Russian submarine Severodvinsk
+wp_ssgn_yasen_m	vessel	Yasen-class_submarine	Project 885M Yasen-M		Yasen-class submarine | Russian submarine Perm | Russian submarine Ulyanovsk
+wp_ssn_akula1_971	vessel	Shchuka-class_submarine	Project 971 Shchuka-B		Akula-class submarine | Shchuka-class submarine | Typhoon-class submarine
+wp_ssn_akula1_971i	vessel	Shchuka-class_submarine	Project 971 Shchuka-B		Akula-class submarine | Shchuka-class submarine | Typhoon-class submarine
+wp_ssn_akula2_971u	vessel		Project 971U Shchuka-B		Akula-class submarine | List of ships of Russia by project number | Russian submarine Akula (K-284)
+wp_ssn_akula3_971m	vessel		Project 971M Shchuka-B		Akula-class submarine
+wp_ssn_alfa	vessel	Alfa-class_submarine	Alfa-class	SSN	Alfa-class submarine | Sierra-class submarine | Soviet submarine K-64
+wp_ssn_mike	vessel		Project 685 Plavnik		Soviet submarine K-278 Komsomolets | List of ships of Russia by project number | List of ships of the Soviet Navy
+wp_ssn_november	vessel	November-class_submarine	November-class	SSN	November-class submarine | Yasen-class submarine | Astute-class submarine
+wp_ssn_sierra1	vessel		Project 945 Barrakuda		List of ships of Russia by project number | List of ships of the Soviet Navy | Sierra-class submarine
+wp_ssn_sierra2	vessel		Project 945A Kondor		List of ships of Russia by project number | Sierra-class submarine | List of ships of the Soviet Navy
+wp_ssn_victor1	vessel	Victor-class_submarine	Victor I-class	SSN	Victor-class submarine | Sierra-class submarine | Victor I
+wp_ssn_victor2	vessel	Victor-class_submarine	Victor II-class	SSN	Victor-class submarine | List of Soviet and Russian submarine classes | Sierra-class submarine
+wp_ssn_victor3	vessel	Victor-class_submarine	Victor III-class	SSN	Victor-class submarine | Soviet submarine K-324 | List of Soviet and Russian submarine classes
+wp_ssn_victor3_imp	vessel		Project 671RTMK Shchuka		Victor-class submarine | Russian submarine Daniil Moskovsky
+wp_su-24m2	aircraft	Sukhoi_Su-24	Su-24M2	BOMBER	Sukhoi Su-24 | SVP-24 | STC Orlan-10
+wp_su-24mp	aircraft	Sukhoi_Su-24	Su-24MP	EW AIRCRAFT	Sukhoi Su-24 | 1st Air and Air Defence Forces Command | Yakovlev Yak-28
+wp_su-25sm3	aircraft	Sukhoi_Su-25	Su-25SM3	ATTACK	Sukhoi Su-25 | SVP-24 | Yakovlev Yak-130
+wp_su-57	aircraft	Sukhoi_Su-57	SU-57	FIGHTER	Sukhoi Su-57 | SU-57 (disambiguation) | Sukhoi Su-47
+wp_takr_baku	vessel	Soviet_aircraft_carrier_Baku	Baku-class	TAVKR	Kiev-class aircraft carrier | Soviet aircraft carrier Baku | List of aircraft carriers
+wp_takr_kiev	vessel	Kiev-class_aircraft_carrier	Kiev-class	TAVKR	Kiev-class aircraft carrier | Soviet aircraft carrier Kiev | Soviet aircraft carrier Baku
+wp_tavkr_leningrad_98	vessel	Project_1153_Orel	Orel II-class	TAVKR	List of aircraft carriers | Soviet aircraft carrier Ulyanovsk | Project 1153 Orel
+wp_tavkr_ulyanovsk	vessel	Soviet_aircraft_carrier_Ulyanovsk	Ulyanovsk-class	TAVKR	Soviet aircraft carrier Ulyanovsk | List of aircraft carriers | Kuznetsov-class aircraft carrier
+wp_tu-160	aircraft	Tupolev_Tu-160	TU-160	STRATEGIC BOMBER	Tupolev Tu-160 | Tupolev Tu-144 | Kh-101
+wp_tu-16n	aircraft	Tupolev_Tu-16	Tu-16N	TANKER	Tupolev Tu-16 | Bila Tserkva Air Base | Soviet Naval Aviation
+wp_tu-22m2	aircraft	Tupolev_Tu-22M	TU-22M2	BOMBER	Tupolev Tu-22M | Belaya air base | Kuznetsov NK-22
+wp_tu-95ma	aircraft	Tupolev_Tu-95	Tu-95MA	BOMBER	Tupolev Tu-95 | Kh-101 | Tupolev Tu-160
+wp_tu-95ms	aircraft	Tupolev_Tu-95	Tu-95MS	BOMBER	Tupolev Tu-95 | Tupolev Tu-160 | Kh-101
+wp_tu-95rt	aircraft	Tupolev_Tu-95	Tu-95RT	RECON	Tupolev Tu-95 | Tupolev Tu-142 | List of military aircraft of the Soviet Union and the CIS
+wp_tu95ms	aircraft	Tupolev_Tu-95	Tu-95MS	BOMBER	Tupolev Tu-95 | Tupolev Tu-160 | Kh-101
+wp_vt_akademik_pashin	vessel	Project_23130_replenishment_oiler	Project 23130 Akademik Pashin		Project 23130 replenishment oiler | Russian replenishment oiler Academic Pashin | List of active Russian Navy ships
+wp_vt_boris_chilikin	vessel	Boris_Chilikin-class_fleet_oiler	Boris Chilikin-class	VT	Boris Chilikin-class fleet oiler | Replenishment oiler | List of active Russian Navy ships
+wp_vt_kazbek	vessel		Kazbek-class	VT	Rodina-class motorship | Qizbech Tughuzhuqo | List of river cruise ships
