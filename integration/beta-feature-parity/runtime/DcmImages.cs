@@ -11,11 +11,13 @@ internal static class DcmImages
     internal static readonly string[] ReviewedHashes = {
         "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25", // 1.0.4 (played 2026-11-28)
         "c6b7b7b112b7547baf9498688c41cdb102aa1008a3d0c2ee8421062ebd4ae30c", // 1.0.5 (reviewed 2026-12-15)
+        "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e", // 1.0.6 (reviewed 2026-12-18)
     };
 
     internal static readonly string[] ReviewedVersions = {
         "1.0.4",
         "1.0.5",
+        "1.0.6",
     };
 
     internal static bool IsReviewed(string sha256) =>

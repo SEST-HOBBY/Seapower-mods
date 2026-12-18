@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.1 - the load order it was tested with
+MODERN NAVAL OPERATIONS 1.1.1 - the load order it was tested with
 
-217 entries, top of the list first. The game reads the Mod
+221 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
 end of this file has the same list ready to paste into the game's
 settings as a Mod Profile, which sets the whole order in one go.
@@ -237,13 +237,17 @@ named here.
  215. 3796706214    Real photos of airplanes and helicopters
  216. 3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
  217. 3855256787    ADM-160-N MALD-N
+ 218. 3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+ 219. 3851166726    Boeing MQ-25A Stingray Carrier UAV
+ 220. 3854411880    Ka-52K Katran (alt-history 1985)
+ 221. 3850035178    Cruise Ships & Liners
 
 
 PASTE-IN VERSION FOR USERSETTINGS.INI
 
 The Mod Manager's Mod Profiles can set the whole list above in
 one go. The lines at the end of this file are that list as a
-profile named MNO 1.1. To add it:
+profile named MNO 1.1.1. To add it:
 
 1. Let Steam finish downloading, start Sea Power once to the main
    menu, then quit.
@@ -251,10 +255,10 @@ profile named MNO 1.1. To add it:
    usersettings.ini there with Notepad:
    %USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power
 3. Go to the very end of usersettings.ini, start a new line, and
-   paste everything from [LoadOrderProfile_MNO 1.1] to the last
+   paste everything from [LoadOrderProfile_MNO 1.1.1] to the last
    line of this file. Change nothing else. Save and close.
 4. Start the game and open the Mod Manager. Under Mod Profiles,
-   press Load next to MNO 1.1: MNO Loader and Modern Naval
+   press Load next to MNO 1.1.1: MNO Loader and Modern Naval
    Operations move to the top and the list falls into this order.
 5. Press Accept, then Restart in Keel's box. The game saves the
    list and starts again with it.
@@ -276,14 +280,14 @@ the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
 
 The same steps are pinned on MNO's Steam page as the discussion
-"Paste-in load order for MNO 1.1".
+"Paste-in load order for MNO 1.1.1".
 
 Pasted it twice, or an older MNO profile is in the file? The game
 reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
-[LoadOrderProfile_MNO 1.1]
-NumberOfModFiles=217
+[LoadOrderProfile_MNO 1.1.1]
+NumberOfModFiles=221
 Mod1Directory=3857664985
 Mod2Directory=3849057685
 Mod3Directory=3380210757
@@ -501,3 +505,7 @@ Mod214Directory=3842721832
 Mod215Directory=3796706214
 Mod216Directory=3855033344
 Mod217Directory=3855256787
+Mod218Directory=3856830765
+Mod219Directory=3851166726
+Mod220Directory=3854411880
+Mod221Directory=3850035178
