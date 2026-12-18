@@ -1,0 +1,13 @@
+{
+  "dataset": "NSIDC-G02135",
+  "version": "4.0",
+  "source_url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/shapefiles/shp_extent/",
+  "accessed": "YYYY-MM-DD",
+  "citation": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50. Monthly 15 percent extent polylines, 2016-2025, northern hemisphere. Replace with southern hemisphere when appropriate; record access date.",
+  "sha256": "REPLACE_WITH_BUILDER_INPUT_SHA256_FROM_ICE_CHECK",
+  "rights": {
+    "status": "pending",
+    "terms_url": "https://nsidc.org/data/g02135/versions/4",
+    "notice": "Dataset requires citation. Review dataset-specific conditions and NSIDC distribution policy before authorising release. Do not assume free access alone grants redistribution rights."
+  }
+}
