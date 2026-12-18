@@ -139,6 +139,19 @@ def code_of(m):
     return m.get("code", "SW" + m["num"])
 
 
+# Where the player's own start picture already classifies the target area,
+# a ForwardRecon credit is earned on the first tick and is no reconnaissance.
+# These are the sites whose placed targets lie within RECON_STANDOFF_NM of a
+# blue unit present at the start (the column, a strip, a parked aircraft or
+# the UAV field team itself); D8's ridge is 3 NM from the convoy and its tent
+# village 0.5 NM from the strip, which is how 1.0 to 1.1 credited it within
+# seconds (owner's playtest, 18 Dec 2026). The UAVs still come; only the
+# credit is left out. test_playtest_revision recomputes the distances from
+# the placed mission and fails if this set drifts from them.
+RECON_STANDOFF_NM = 12.0
+NO_RECON_CREDIT = {"SW03", "SWD3", "SWD5", "SWD6", "SWD8", "SL02", "SL06"}
+
+
 def add_uav(m, code, U, S):
     base, target = UAV_SITES[code]
     at = m["stations"][target]["at"]
@@ -156,8 +169,14 @@ def add_uav(m, code, U, S):
                          (centre[0] + .04, centre[1] + .04, 3000)], loop=True))
     # Optional credit for fresh reconnaissance; any surviving sensor can do
     # the job if Moth is lost. Main task and failure rules stay unchanged.
-    m["objectives"].append(("ForwardRecon", "Obtain a current classification of the land target area", "5,0,None"))
-    m.setdefault("resolve", {})["ForwardRecon"] = ("classify", target, 1)
+    # The credit is only offered where the start picture cannot already earn
+    # it: a classification the player's own column or strip makes on the
+    # first tick is no reconnaissance. D8's ridge sits 3 NM from the convoy
+    # and its tent village 0.5 NM from the strip, so 1.0 to 1.1 credited
+    # "ForwardRecon" within seconds (owner's playtest, 18 Dec 2026).
+    if code not in NO_RECON_CREDIT:
+        m["objectives"].append(("ForwardRecon", "Obtain a current classification of the land target area", "5,0,None"))
+        m.setdefault("resolve", {})["ForwardRecon"] = ("classify", target, 1)
     location = ("The field team is on friendly Yapen, south of hostile Biak, with a portable launcher and recovery lane; no friendly airfield has been established inside the enclave. "
                 if code == "SWO10" else "The field team uses a portable launcher and local recovery lane. ")
     m["brief"] += ("\\n\\nFORWARD RECON: MOTH 11, a small RQ-7 reconnaissance UAV, joins over the local approach at minute ten, allowing time for initial air-defence suppression. " + location + "Two reserve UAVs are with the team from the start. They are unarmed and have finite fuel. Use their sensors to classify the military installations and update strike aimpoints. The small airframes are vulnerable; no scripted reveal grants a target solution. Keep a recovery margin and reposition the initial track as needed.")
