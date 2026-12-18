@@ -56,6 +56,10 @@ Global Command Operations recon order
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
+Running with [CT] UNREP (AGM-114, Workshop 3817593145)
+- While [CT] UNREP is enabled in the Mod Manager, the stock replenishment ships MNO gives a supply system (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) load without MNO's supply block, so [CT] UNREP is their only supply system. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
+- sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips lists the ships handed over. A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
+
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.
 - Destroyed launch-snapshot hull rows missing from the native debrief.
