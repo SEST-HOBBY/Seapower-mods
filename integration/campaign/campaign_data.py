@@ -206,6 +206,11 @@ EXCUSES = {
         "library", "one `#!extend` per aircraft it reviews: loadout lists another mod's "
         "patch hid, altitude presets, F-15E/EX flight data and added loadouts on "
         "aircraft other mods ship; no unit or round of its own"),
+    "SEST_Stat_Fixes": (
+        "library", "one `#!extend` per unit or round whose published figures the "
+        "18 Dec 2026 stat audit sourced (mass, fuel, thrust, ceiling, span, "
+        "displacement, weapon range, speed and warhead); it places nothing and "
+        "adds no unit, round or loadout"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "
