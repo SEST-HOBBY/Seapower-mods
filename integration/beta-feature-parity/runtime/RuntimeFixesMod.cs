@@ -232,7 +232,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (while each is still the reviewed picture), adds SEST's own, and
 			// gives the traits and navies it names new words; DCM's own campaigns
 			// and files are untouched (WorldCommanders.cs). Binds DCM on its own,
-			// never throws and logs one line either way.
+			// never throws and logs one line either way. Another campaign mod's
+			// portraits the manifest lists under "external" (Pacific 2027) are
+			// added only with their own switch at 1 (WorldCommandersPacific2027,
+			// off when absent) and while that mod is loaded, read in place.
+			WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");
 			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
