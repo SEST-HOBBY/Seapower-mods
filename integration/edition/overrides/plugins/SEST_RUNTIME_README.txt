@@ -1,4 +1,4 @@
-SEST Runtime 1.9.0 (Modern Naval Operations 1.1 candidate)
+SEST Runtime 1.8.0 (Modern Naval Operations 1.0)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -51,18 +51,6 @@ Task Force campaign Situation screen
 - Entries clear as the campaign goes on: a recon task met, a satellite pass or intelligence report in a mission, your own sensors classifying the unit, a unit fielded or destroyed.
 - Reviewed game builds only. On any other build, or with sest_runtime.ini [Runtime] CampaignIntel=0, the screen shows the roster as written: the unknown ships and boats stay unknown.
 
-Weather forecast (METOC)
-- Each mission gets a weather forecast for its area: now, then +1, +3, +6, +12 and +24 hours. It appears as a "METOC FORECAST" entry in the game's Intel screen (with the usual new-intel alert) and again whenever the outlook changes in substance (two sea states, rain, snow, thunder or fog starting or stopping, the wind shifting two points) or six game hours have passed.
-- The forecast always names its source: in a Global Command Operations or other Dynamic Campaign Mod battle, the campaign's own weather model at the battle; in a mission with timed weather of its own, the mission's timetable; with cached real-world data for the area, that data and when it was retrieved. A mission with none of these gets no Intel entry (sest_runtime.ini MetocIntel=all adds a "no change" one).
-- Real-world weather: tools/fetch_live_weather.py (in the source) saves an Open-Meteo forecast, or historical reanalysis for a date range, into LocalLow\Triassic Games\Sea Power\SEST\live-weather. The game never goes online. A mission whose map centre lies in a saved area, and which has no timed weather of its own, then plays that weather hour by hour (from the same date and hour when the file covers the mission's date, otherwise from the same time of day). LiveWeather=force applies it to missions with timed weather too; LiveWeather=0 ignores the folder. Dynamic Campaign Mod battles always keep the campaign's weather.
-- Other mods can read the same forecast without referencing MNO: Sest.RuntimeFixes.MnoMetoc (ForecastJson(), the ForecastIssued event; JSON format mno-metoc/1).
-- Metoc=0 turns all of this off.
-
-Tacview
-- When the game's own Tacview option is on, its recording (Sea Power_Data\Logs\*.acmi and the real-time stream) also carries the mission title, briefing, the recorder (MNO and runtime version) and the weather at the start, and marks each weather change as a bookmark and each forecast as a message. Nothing else in the recording changes. TacviewMetadata=0 leaves it as the game writes it.
-
-Compatibility report
-- 20 seconds into the first mission of a session, LocalLow\Triassic Games\Sea Power\SEST\patch-census.txt lists every game method a mod patches, by mod, and marks those two or more mods share where one can replace the method or two rewrite it. One log line sums it up. Please attach it to compatibility reports. PatchCensus=0 skips it.
 Global Command Operations recon order
 - Dynamic Campaign Mod's Admiralty offers a cable-tap order from the second day of the war: a submarine holds a 30 NM ring at an enemy cable for 24 hours, then for seven days a daily "Cable tap" report covers the enemy's groups at sea, bases, commanders and intentions.
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.

@@ -15113,5 +15113,168 @@
         }
       }
     ]
+  },
+  "enemyDistractions": [
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Taiwan north-west coast",
+      "target": "home_twn_hsinchu",
+      "from": [
+        "chn_zhejiang_ningbo_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Okinawa",
+      "target": "jpn_okinawa_naha",
+      "from": [
+        "chn_zhejiang_ningbo_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "feint",
+      "name": "Luzon",
+      "target": "home_phl_subic",
+      "from": [
+        "home_chn_zhanjiang",
+        "chn_hainan_yulin_naval_base"
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "East of Taiwan",
+      "point": [
+        23.8,
+        122.6
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Miyako Strait",
+      "point": [
+        24.9,
+        125.8
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Gulf of Aden",
+      "point": [
+        12.3,
+        45.5
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Off western Norway",
+      "point": [
+        61.5,
+        2.5
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "South of Crete",
+      "point": [
+        34.4,
+        25.2
+      ]
+    },
+    {
+      "side": "red",
+      "kind": "demonstration",
+      "name": "Central Gulf",
+      "point": [
+        26.6,
+        52.6
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "feint",
+      "name": "Woody Island",
+      "target": "home_chn_woody_island",
+      "from": [
+        "home_phl_subic"
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "feint",
+      "name": "Mischief Reef",
+      "target": "home_chn_mischief",
+      "from": [
+        "home_phl_subic"
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Taiwan Strait transit",
+      "point": [
+        24.3,
+        119.7
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Paracels transit",
+      "point": [
+        16.2,
+        111.6
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Off Vladivostok",
+      "point": [
+        41.9,
+        132.3
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Barents Sea",
+      "point": [
+        71.0,
+        36.0
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Southern Baltic",
+      "point": [
+        55.3,
+        18.3
+      ]
+    },
+    {
+      "side": "blue",
+      "kind": "demonstration",
+      "name": "Hormuz transit",
+      "point": [
+        26.4,
+        56.6
+      ]
+    }
+  ],
+  "cableTap": {
+    "name": "Hainan-Paracels",
+    "sea": "South China Sea",
+    "story": "The fibre from Hainan to Woody Island carries the Southern Theater Navy's traffic between Yulin and its Paracels garrison. A tap on it, laid unseen, reads that traffic for a week.",
+    "lat": 17.55,
+    "lon": 110.95
   }
 }

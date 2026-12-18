@@ -26,7 +26,7 @@ game runs. Nothing of Dynamic Campaign Mod is copied or shipped here:
 DynamicCampaignMod.dll stays its author's and comes from its own
 Workshop item.
 
-The 874 encyclopedia pictures in ui/profiles/ are real
+The 1151 encyclopedia pictures in ui/profiles/ are real
 photographs from the SEST gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.
