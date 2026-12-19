@@ -4030,6 +4030,11 @@ RU_AIRCRAFT = {
                              "carriers alike, as wp_su-33 on the fictional Varyag", None),
     "wp_mig-31bm": (ALL_SOVIET, "the MiG-31BM, the upgrade approved after state tests in "
                                 "2008 (ServiceDate 2012)", None),
+    "civ_il96_aeroflot": (ALL_SOVIET, "the Il-96-300 in Aeroflot service (its own ServiceDate "
+                                      "1992); the type entered airline service after 1991", None),
+    "civ_il96_rossiya_pu": (ALL_SOVIET, "the Il-96-300PU of the Rossiya special flight detachment, "
+                                        "the Russian president's aircraft (its own ServiceDate 1996)",
+                            None),
     "wp_mig-31k": (ALL_SOVIET, "the MiG-31K, the Kinzhal carrier (ServiceDate 2017)", None),
     "wp_mig-35": (ALL_SOVIET, "the MiG-35, in Russian service from June 2019", None),
     "wp_mig-29k_941": (ALL_SOVIET, "the MiG-29K/KR, product 9.41, first flown in 2007 and "
