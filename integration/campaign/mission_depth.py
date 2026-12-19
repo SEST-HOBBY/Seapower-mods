@@ -210,7 +210,8 @@ EXTRA_CONTACTS = {
     "SW05": ("red_air", "small-medium-uav-series", "usn_Mugin5705", "Meridian Mugin spotter", 12, "A small Mugin reconnaissance UAV joins the strike axis after twelve minutes; it is a scout, not another bomber."),
     "SR07": ("red_sub", "russian-navy-21", "rfn_cvt_20380_7-12", "Russian corvette 312", 18, "A light Russian corvette joins the outer approach after eighteen minutes. Keep surface cover while searching the underwater datum."),
     "TS03": ("red_sub", "modern-plan-systems", "plan_z-9c", "Hunter 52", 15, "A Z-9C submarine-search helicopter joins after fifteen minutes, adding an active sensor to the merchant and submarine puzzle."),
-    "SL04": ("raiders", "armed-merchantmen", "civ_fv_okean_armed", "Meridian Tender 9", 22, "An armed trawler joins the threat approach after twenty-two minutes, separate from the three fast craft. Keep the charter protected during transfers."),
+    # SL04's armed trawler (Meridian Tender 9, minute 22) gave way on 19 Dec
+    # 2026 to the waves of the counterattack (sulu_line/events_intel.py).
 }
 
 
