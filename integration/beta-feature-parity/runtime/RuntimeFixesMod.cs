@@ -385,11 +385,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
-			// UNREP handoff (MNO 1.2 ships UnrepHandoff=0 until it has run in
-			// game with [CT] UNREP ticked): while AGM-114's [CT] UNREP (3817593145)
-			// is enabled, a ship it fits out as a supplier loads with its supply
-			// sections only; MNO's extra supply keys are left out (UnrepHandoff.cs).
-			// UnrepHandoff=0 keeps MNO's.
+			// UNREP handoff (on in MNO 1.2, where [CT] UNREP is a Required Item):
+			// while AGM-114's [CT] UNREP (3817593145) is running, a ship it fits
+			// out as a supplier loads with its supply sections only; MNO's extra
+			// supply keys are left out (UnrepHandoff.cs). UnrepHandoff=0 keeps MNO's.
 			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path, fullName);
 			// 1.11, default on (owner, 19 Dec 2026): the game's ini writer
 			// rewrote a key containing the old value, losing scenario high
