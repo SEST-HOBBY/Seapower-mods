@@ -37,10 +37,16 @@ static class MissionWeatherTests
         Outlook();
         Saves();
         SouthernWatch05();
+        Index();
+        StoryEvents();
+        Sight();
+        Radar();
         Cost();
         Console.WriteLine("Mission weather: " + checks + " checks passed (fronts cross the centre at the trigger's minute and move with the flow, bands, " +
                           "per-point timetables, seeds, shower/thunder/fog cover against the day's weather, the opening weather kept, outlook words, " +
-                          "save round trip on the original timeline, Southern Watch 01 and 05, cost); no Unity, no PC gameplay claim.");
+                          "save round trip on the original timeline, Southern Watch 01 and 05, the cell index against every cell, story events " +
+                          "and later fronts, lines of sight through rain, fog and storm cloud, radar rain fade and clutter by band (ITU-R P.838-3), " +
+                          "cost); no Unity, no PC gameplay claim.");
     }
 
     // 1. Fronts and bands.
@@ -221,7 +227,113 @@ static class MissionWeatherTests
         Check(f.ArrivalsAt(30 * Math.Sin(rad), 30 * Math.Cos(rad))[0].AtSeconds > 1800 + 3600, "it arrives there more than an hour later");
     }
 
-    // 7. Cost: a sample is cheap enough for every 2 s, with hundreds of cells.
+
+    // 7. The cell index finds exactly what a look at every cell finds.
+    static void Index()
+    {
+        var s = SW01(31, new MissionWeatherRegime { Rain = 0.45, Thunder = 0.2, Fog = 0.1, Source = "test" });
+        s.Baseline = W(1, "SE", "Overcast");
+        var f = new MissionWeatherField(s);
+        f.Prepare(7 * 3600);
+        int covered = 0, mismatched = 0;
+        for (int i = 0; i < 4000; i++)
+        {
+            double e = (i % 80 - 40) * 2.7, n = (i / 80 - 25) * 2.9, t = i * 6.1;
+            var p = f.Probe(e, n, t, s.Baseline);
+            bool any = f.Cells.Any(c => f.Covers(c, e, n, t, out _));
+            if (any) covered++;
+            if (any != p.InCell) mismatched++;
+        }
+        Check(mismatched == 0 && covered > 200, "the index finds a cell exactly where one covers the point (" + covered + " of 4000 covered, " + mismatched + " differ)");
+        Check(f.PreparedUntil >= 7 * 3600, "cells prepared to hour 7");
+    }
+
+    // 8. Story events (a Set Weather trigger that is not time-only) hold
+    // everywhere at once and win over fronts that crossed the centre before
+    // them; a timed trigger enabled later becomes a front.
+    static void StoryEvents()
+    {
+        var f = new MissionWeatherField(SW01(7));
+        var b = f.Spec.Baseline;
+        double rad = f.TowardDeg * Math.PI / 180, de = 40 * Math.Sin(rad), dn = 40 * Math.Cos(rad), lag = 40 / f.SpeedKn * 3600;
+        // The squall (minute 18) has crossed the centre but not reached 40 nm downwind when a story event ends the rain at minute 25.
+        Check(f.AddInstant(new ScriptedWeather { AtSeconds = 1500, Name = "Story Clear", Rain = false, SeaState = 1 }), "a story event taken in");
+        Check(!f.At(0, 0, 1501, b, out _).Rain && f.At(0, 0, 1501, b, out _).SeaState == 1, "the story event clears the centre at once");
+        Check(!f.At(de, dn, 1080 + lag + 60, b, out _).Rain && f.At(de, dn, 1080 + lag + 60, b, out _).SeaState == 1, "the squall that crossed the centre before it no longer brings rain downwind");
+        Check(f.At(0, 0, 1499, b, out _).Rain, "before the event the squall still rains on the centre");
+        var left = f.ArrivalsAt(de, dn);
+        Check(left.Count == 1 && left[0].Name == "Event SquallClears" && left[0].Id == "Event SquallClears@2040", "the timetable downwind drops the overruled squall and keeps the later clearing, under its own key");
+        Check(!f.AddInstant(new ScriptedWeather { AtSeconds = 1600, Clouds = "Overcast" }), "a story event that only sets clouds stays the game's (whole map)");
+        Check(f.AddFront(new ScriptedWeather { AtSeconds = 3000, Name = "Late Front", Fog = true }) && f.Fronts.Count == 3 && f.Fronts[2].AtSeconds == 3000, "a timed trigger enabled later becomes a front in time order");
+        Check(f.At(0, 0, 3001, b, out _).Fog && !f.At(de, dn, 3001, b, out _).Fog, "it crosses the centre at its minute and moves on");
+        var save = MissionWeatherSave.Write(f, 1700);
+        var d = save.ToDictionary(k => k.Key, k => k.Value);
+        var back = MissionWeatherSave.Read(k => d.TryGetValue(k, out var v) ? v : "", out double offset, out string error);
+        Check(back != null && back.Instants.Count == 1 && back.Changes.Count == 3 && offset == 1700, "story events and the late front saved: " + error);
+        var g = new MissionWeatherField(back);
+        Check(!g.At(de, dn, 1080 + lag + 60, b, out _).Rain && g.At(0, 0, 3001, b, out _).Fog, "and rebuilt the same after a load");
+        d.Remove("Instants");
+        Check(MissionWeatherSave.Read(k => d.TryGetValue(k, out var v) ? v : "", out _, out _)?.Instants.Count == 0, "a section without story events reads with none");
+    }
+
+    // 9. Lines of sight: rain, fog and storm cloud between two points.
+    static void Sight()
+    {
+        var s = SW01(5);
+        s.Changes.Clear();
+        s.Baseline = W(3, "W", "Broken");
+        var f = new MissionWeatherField(s);
+        var b = s.Baseline;
+        var clear = f.Optical(-20, 0, 15, 20, 0, 15, 600, b);
+        Check(!clear.Rain && !clear.Fog && clear.CloudFactor == 1 && clear.Samples == 21, "no cells, no fronts: a clear line (21 samples over 40 nm)");
+        // A thunderstorm cell placed by hand across the middle of the line.
+        var g = new MissionWeatherField(new MissionWeatherSpec { CentreLat = 0, CentreLon = 0, Baseline = b, Seed = 5, ShowerCover = 0, FogCover = 0, TowardDeg = 90, SpeedKn = 12 });
+        g.Cells.Add(new MissionCell { Kind = MissionCellKind.Thunder, BornSeconds = 0, LifeSeconds = 7200, EastNm = 0, NorthNm = 10, RadiusNm = 6, SpeedFactor = 1 });
+        g.Rebuild();
+        var through = g.Optical(-30, 10, 15, 30, 10, 15, 1800, b);
+        Check(through.Rain && through.HeavyRain && through.CloudFactor == 1, "a ship behind the storm from another ship: rain and heavy rain on the line, no cloud at sea level");
+        var beside = g.Optical(-30, -10, 15, 30, -10, 15, 1800, b);
+        Check(!beside.Rain, "20 nm to the side the line is clear");
+        var air = g.Optical(-30, 10, 6000, 30, 10, 6000, 1800, b);
+        Check(!air.Rain && air.CloudFactor == 0.001, "two aircraft at 6,000 m with the storm between them: thunderstorm cloud (x0.001)");
+        var over = g.Optical(-30, 10, 13000, 30, 10, 13000, 1800, b);
+        Check(over.CloudFactor == 1, "above its 12,000 m top the line is clear");
+        var inside = g.Optical(6, 10, 3000, 30, 10, 3000, 1800, b);
+        Check(inside.CloudFactor == 0.001, "an aircraft inside the storm's cloud is in it");
+        g.Cells[0] = new MissionCell { Kind = MissionCellKind.Shower, BornSeconds = 0, LifeSeconds = 7200, EastNm = 0, NorthNm = 10, RadiusNm = 6, SpeedFactor = 1 };
+        g.Rebuild();
+        Check(g.Optical(-30, 10, 3000, 30, 10, 3000, 1800, b).CloudFactor == 0.25 && !g.Optical(-30, 10, 15, 30, 10, 15, 1800, b).HeavyRain, "a shower: x0.25 cloud, rain but not heavy");
+    }
+
+    // 10. Radar: ITU-R P.838-3 rain fade by band, clutter, sea clutter.
+    static void Radar()
+    {
+        Check(Math.Abs(ZoneSensorRules.RainDbPerKm(10, 10) - 0.01217 * Math.Pow(10, 1.2571)) < 1e-9, "10 GHz, 10 mm/h: k R^alpha from the table (" + ZoneSensorRules.RainDbPerKm(10, 10).ToString("0.000") + " dB/km)");
+        Check(ZoneSensorRules.RainDbPerKm(3, 10) < 0.003 && ZoneSensorRules.RainDbPerKm(35, 10) > 2.5, "S band hardly fades in 10 mm/h, Ka band loses over 2.5 dB/km");
+        Check(ZoneSensorRules.RainDbPerKm(0.4, 50) == 0 && ZoneSensorRules.RainDbPerKm(double.NaN, 50) == 0 && ZoneSensorRules.RainDbPerKm(10, 0) == 0, "UHF, unknown and dry: no fade");
+        double prev = 0; bool rising = true;
+        foreach (double fq in new[] { 1.0, 2, 3, 5, 8, 9.4, 10, 15, 20, 35, 40 }) { double y = ZoneSensorRules.RainDbPerKm(fq, 20); rising &= y >= prev * 0.99; prev = y; }
+        Check(rising, "fade grows with frequency across the table (20 mm/h)");
+        Check(Math.Abs(ZoneSensorRules.GHz(0.0319) - 9.40) < 0.01, "a 3.19 cm wavelength is 9.4 GHz");
+        Check(ZoneSensorRules.FadeFactor(40) == 0.1 && ZoneSensorRules.FadeFactor(0) == 1, "40 dB two-way: a tenth of the range");
+        Check(ZoneSensorRules.ClutterFactor(3, 40) > 0.9 && ZoneSensorRules.ClutterFactor(10, 40) < 0.7 && ZoneSensorRules.ClutterFactor(35, 1000) == ZoneSensorRules.ClutterFloor, "rain clutter: S band hardly, X band a third, never under 0.3");
+        Check(Math.Abs(ZoneSensorRules.SeaClutterCorrection(5, 2) - 0.9 / 0.75) < 1e-9 && Math.Abs(ZoneSensorRules.SeaClutterCorrection(5, 1) - 1 / 0.75) < 1e-9 && ZoneSensorRules.SeaClutterCorrection(12, 12) == 1, "sea clutter from the target sea state (5 on the map: x1.2 at 2, x1.33 at 1)");
+        // Through a thunderstorm cell at X band vs S band.
+        var b = W(3, "W", "Broken");
+        var g = new MissionWeatherField(new MissionWeatherSpec { CentreLat = 0, CentreLon = 0, Baseline = b, Seed = 5, ShowerCover = 0, FogCover = 0, TowardDeg = 90, SpeedKn = 12 });
+        g.Cells.Add(new MissionCell { Kind = MissionCellKind.Thunder, BornSeconds = 0, LifeSeconds = 7200, EastNm = -6, NorthNm = 0, RadiusNm = 7, SpeedFactor = 1 });
+        g.Rebuild();
+        double x = g.RadarLossDb(-30, 0, 20, 30, 0, 20, 1800, b, 9.4, out double rainAtTarget);
+        double sb = g.RadarLossDb(-30, 0, 20, 30, 0, 20, 1800, b, 3.0, out _);
+        Check(x > 15 && sb < 1.5 && rainAtTarget == 0, "through the storm: X band " + x.ToString("0.0") + " dB two-way, S band " + sb.ToString("0.00") + " dB; the target beyond is dry");
+        double xf = ZoneSensorRules.RadarFactor(9.4, x, 0);
+        Check(xf < 0.4, "an X band radar sees a ship behind the storm at under 40 % of its range (" + (xf * 100).ToString("0") + " %)");
+        g.RadarLossDb(-30, 0, 20, 0, 0, 20, 1800, b, 9.4, out double inRain);
+        Check(inRain > 25, "a ship inside the storm's core sits in heavy rain (" + inRain.ToString("0") + " mm/h)");
+        Check(g.RadarLossDb(-30, 0, 9000, 30, 0, 9000, 1800, b, 9.4, out _) == 0, "two aircraft above the liquid rain (5,000 m): no fade");
+    }
+
+    // 11. Cost: a sample is cheap enough for every 2 s, with hundreds of cells.
     static void Cost()
     {
         var s = SW01(31, new MissionWeatherRegime { Rain = 0.45, Thunder = 0.2, Fog = 0.1, Source = "test" });
@@ -234,5 +346,12 @@ static class MissionWeatherTests
         double per = sw.Elapsed.TotalMilliseconds / 2000;
         Console.WriteLine("cost: " + f.Cells.Count + " cells; field built in " + build.ToString("0.0", CultureInfo.InvariantCulture) + " ms; " + (per * 1000).ToString("0", CultureInfo.InvariantCulture) + " us a sample");
         Check(f.Cells.Count < 4100 && per < 2.0, "a sample under 2 ms (" + per.ToString("0.000") + " ms with " + f.Cells.Count + " cells)");
+        f.Prepare(6 * 3600);
+        sw.Restart();
+        int lines = 20000;
+        for (int i = 0; i < lines; i++) f.Optical((i % 40 - 20) * 3, (i / 400 - 25) * 3, 15, (i % 40 - 20) * 3 + 25, (i / 400 - 25) * 3 + 10, 3000, (i % 600) * 30, s.Baseline);
+        double sight = sw.Elapsed.TotalMilliseconds * 1000 / lines;
+        Console.WriteLine("cost: a 27 nm line of sight (15 samples) " + sight.ToString("0.0", CultureInfo.InvariantCulture) + " us");
+        Check(sight < 50, "a line of sight under 50 us (" + sight.ToString("0.0") + " us)");
     }
 }
