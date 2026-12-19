@@ -280,16 +280,19 @@ internal static class MetocService
         if (t < 5 || now < nextIntel) return;
 
         // A timetable change drawing near: its warning, once a forecast has gone out.
-        if (issued != null && forecast.Kind == MetocKind.MissionScript)
+        // (Moving mission weather: the fronts as they reach the view, from the
+        // weather the fronts give there, not a passing shower's.)
+        bool model = forecast.Kind == MetocKind.MissionModel;
+        if (issued != null && Metoc.Timetabled(forecast.Kind))
         {
-            var due = Metoc.DueWarning(present, t, Script(), warned, out var before, out var after);
+            var due = Metoc.DueWarning(model ? modelFronts : present, t, model ? modelChanges : Script(), warned, out var before, out var after);
             if (due != null)
             {
                 warned.Add(due.Key);
                 nextIntel = now + 10;
-                string warning = Metoc.WarningText(clock, before, after, place);
+                string warning = Metoc.WarningText(clock, before, after, place, forecast.Kind);
                 Api.Log("METOC warning (" + (due.Name ?? "timed trigger") + " in " + Metoc.Minutes((due.AtSeconds - t) / 60) + "): " + warning);
-                Intel(clock, warning, MetocKind.MissionScript);
+                Intel(clock, warning, forecast.Kind);
                 TacviewBridge.Message(warning);
                 return;
             }
@@ -298,7 +301,7 @@ internal static class MetocService
         if (!Metoc.Significant(issued, forecast)) return;
         issued = forecast;
         nextIntel = now + 10;
-        if (forecast.Kind == MetocKind.MissionScript) Metoc.MarkCovered(t, Script(), warned);
+        if (Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
         string text = Metoc.IntelText(forecast, place);
         Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
         Intel(clock, text, forecast.Kind);
@@ -358,6 +361,10 @@ internal static class MetocService
                     (liveApplies ? ", applied to the mission" : dcm ? ", forecast only (Dynamic Campaign Mod battle)" : ", forecast only (the mission's own timed weather stays)")));
     }
 
+    // The last moving-weather forecast's arrivals and front weather at the view.
+    private static List<ScriptedWeather> modelChanges = new List<ScriptedWeather>();
+    private static MetocState modelFronts;
+
     private static MetocForecast Build(MetocState present, DateTime clock, double t, Func<List<ScriptedWeather>> script)
     {
         if (LocalWeatherView.ForecastSampler(out var sampler, out double bLat, out double bLon, out string source))
@@ -365,6 +372,14 @@ internal static class MetocService
             lat = bLat; lon = bLon;
             var f = Metoc.FromSampler(MetocKind.DcmModel, "Dynamic Campaign Mod weather" + (source == null ? "" : " (" + source + ")"), clock, sampler);
             if (f.Steps.Count > 0) { f.Steps[0] = new MetocStep { LeadHours = 0, State = Merge(f.Steps[0].State, present) }; return f; }
+        }
+        // Moving mission weather (MissionWeather.cs): its fronts where the player looks.
+        if (MissionWeather.Forecast(out var arrivals, out var fronts, out string outlook, out string where))
+        {
+            modelChanges = arrivals;
+            modelFronts = MetocState.Of(fronts);
+            modelFronts.Clouds = present.Clouds;
+            return Metoc.FromModel(present, modelFronts, clock, t, arrivals, outlook, where);
         }
         if (live != null)
         {
@@ -440,17 +455,26 @@ internal static class MetocService
             if (conditions.Count == 1 && Equals(cType.GetValue(conditions[0]), timeType)) at = (double)cTime.GetValue(conditions[0]);
             else if (conditions.Count == 0 && Equals(tType.GetValue(tr), timeType)) at = (float)tTime.GetValue(tr);
             if (double.IsNaN(at) || at < 0) continue;
-            var w = new ScriptedWeather { AtSeconds = at, Name = tName?.GetValue(tr) as string };
-            (bool, T) Get<T>(FieldInfo f) { var v = f.GetValue(tr); return ((bool)v.GetType().GetField("Item1").GetValue(v), (T)v.GetType().GetField("Item2").GetValue(v)); }
-            var sea = Get<int>(tSea); if (sea.Item1) w.SeaState = sea.Item2;
-            var wind = Get<object>(tWind); if (wind.Item1) w.Wind = wind.Item2.ToString();
-            var rain = Get<bool>(tRain); if (rain.Item1) w.Rain = rain.Item2;
-            var thunder = Get<bool>(tThunder); if (thunder.Item1) w.Thunder = thunder.Item2;
-            var snow = Get<bool>(tSnow); if (snow.Item1) w.Snow = snow.Item2;
-            var fog = Get<bool>(tFog); if (fog.Item1) w.Fog = fog.Item2;
-            var cl = Get<string>(tClouds); if (cl.Item1) w.Clouds = cl.Item2;
+            var w = WeatherOf(tr);
+            w.AtSeconds = at;
             if (w.Any) yield return new KeyValuePair<object, ScriptedWeather>(tr, w);
         }
+    }
+
+    // What a trigger's Set Weather actions set (switched on), with its name;
+    // AtSeconds 0. Needs Bind.
+    internal static ScriptedWeather WeatherOf(object tr)
+    {
+        var w = new ScriptedWeather { Name = tName?.GetValue(tr) as string };
+        (bool, T) Get<T>(FieldInfo f) { var v = f.GetValue(tr); return ((bool)v.GetType().GetField("Item1").GetValue(v), (T)v.GetType().GetField("Item2").GetValue(v)); }
+        var sea = Get<int>(tSea); if (sea.Item1) w.SeaState = sea.Item2;
+        var wind = Get<object>(tWind); if (wind.Item1) w.Wind = wind.Item2.ToString();
+        var rain = Get<bool>(tRain); if (rain.Item1) w.Rain = rain.Item2;
+        var thunder = Get<bool>(tThunder); if (thunder.Item1) w.Thunder = thunder.Item2;
+        var snow = Get<bool>(tSnow); if (snow.Item1) w.Snow = snow.Item2;
+        var fog = Get<bool>(tFog); if (fog.Item1) w.Fog = fog.Item2;
+        var cl = Get<string>(tClouds); if (cl.Item1) w.Clouds = cl.Item2;
+        return w;
     }
 
     // A trigger's Set Weather switches for sea state, wind, rain, thunder,

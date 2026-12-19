@@ -41,12 +41,13 @@ static class MissionWeatherTests
         StoryEvents();
         Sight();
         Radar();
+        FrameAndIni();
         Cost();
         Console.WriteLine("Mission weather: " + checks + " checks passed (fronts cross the centre at the trigger's minute and move with the flow, bands, " +
                           "per-point timetables, seeds, shower/thunder/fog cover against the day's weather, the opening weather kept, outlook words, " +
                           "save round trip on the original timeline, Southern Watch 01 and 05, the cell index against every cell, story events " +
                           "and later fronts, lines of sight through rain, fog and storm cloud, radar rain fade and clutter by band (ITU-R P.838-3), " +
-                          "cost); no Unity, no PC gameplay claim.");
+                          "the game's tile frame and [Environment] weather, cost); no Unity, no PC gameplay claim.");
     }
 
     // 1. Fronts and bands.
@@ -333,7 +334,38 @@ static class MissionWeatherTests
         Check(g.RadarLossDb(-30, 0, 9000, 30, 0, 9000, 1800, b, 9.4, out _) == 0, "two aircraft above the liquid rain (5,000 m): no fade");
     }
 
-    // 11. Cost: a sample is cheap enough for every 2 s, with hundreds of cells.
+    // 11. The game's tile frame (equirectangular 0.2-degree tiles of 330.71396
+    // Unity units) and a mission's [Environment] weather as the game reads it.
+    static void FrameAndIni()
+    {
+        // Map centre at 10S 132.4E: tile x = (132.4 + 180 - 0.00833) / 0.2, y = (89.99167 + 10) / 0.2.
+        double tx = (132.4 + 180 - 0.008333333767950535) / 0.2, ty = (89.99166666623205 + 10.0) / 0.2;
+        // The floating origin on the tile the centre is in: its local position.
+        double tileX = tx, tileY = ty;
+        double localX = 330.71396 * (tx - Math.Floor(tileX) - 0.5), localZ = -330.71396 * (ty - Math.Floor(tileY) - 0.5);
+        MissionWeatherFrame.Centre(localX, localZ, tileX, tileY, out double cx, out double cy);
+        Check(Math.Abs(cx - tx) < 1e-9 && Math.Abs(cy - ty) < 1e-9, "the centre's global tile from its local position");
+        MissionWeatherFrame.Offset(localX + 330.71396, 10, localZ + 2 * 330.71396, tileX, tileY, cx, cy, out double e, out double n, out double h);
+        Check(Math.Abs(e - 12) < 1e-6 && Math.Abs(n - 24) < 1e-6 && Math.Abs(h - 672.000656) < 1e-6, "one tile east, two north (+z): 12 nm E, 24 nm N; 10 units up is 672 m");
+        // The origin moves three tiles east: the same place has new local coordinates, the same offset.
+        MissionWeatherFrame.Offset(localX + 330.71396 - 3 * 330.71396, 10, localZ + 2 * 330.71396, tileX + 3, tileY, cx, cy, out double e2, out double n2, out _);
+        Check(Math.Abs(e2 - e) < 1e-6 && Math.Abs(n2 - n) < 1e-6, "the frame survives a floating-origin shift");
+        Check(Math.Abs(12 * 0.036285132 * 330.71396 / 12 - 12) < 0.001, "12 nm a tile is the game's own 0.036285132 nm a unit");
+        MissionWeatherFrame.Offset(0, 0, 0, 0.5, 400, 1799.5, 400, out double across, out _, out _);
+        Check(Math.Abs(across - 12) < 1e-6, "across 180 degrees the shorter way (12 nm, not 21,588)");
+
+        string Ini(Dictionary<string, string> d, string k) => d.TryGetValue(k, out var v) ? v : "";
+        var sw05 = new Dictionary<string, string> { ["SeaState"] = "4", ["WindDirection"] = "se", ["Clouds"] = "overcast", ["Weather"] = "Rain, Thunderstorm" };
+        var b = MissionWeatherSave.Baseline(k => Ini(sw05, k));
+        Check(b.SeaState == 4 && b.Wind == "SE" && b.Clouds == "Overcast" && b.Rain && b.Lightning && !b.Fog && !b.Snow, "[Environment] read as the game reads it: " + b);
+        var none = MissionWeatherSave.Baseline(k => "");
+        Check(none.SeaState == 4 && none.Wind == "N" && none.Clouds == "Clear" && !none.Rain, "missing keys: the game's defaults (sea state 4, N, clear)");
+        var fogless = MissionWeatherSave.Baseline(k => Ini(new Dictionary<string, string> { ["Weather"] = "Fog", ["FogAmount"] = "0" }, k));
+        Check(!fogless.Fog, "Fog with FogAmount 0 is no fog");
+        Check(!MissionWeatherSave.Baseline(k => Ini(new Dictionary<string, string> { ["Weather"] = "rain" }, k)).Rain, "Weather tokens are case-sensitive in the game (rain is not Rain)");
+    }
+
+    // 12. Cost: a sample is cheap enough for every 2 s, with hundreds of cells.
     static void Cost()
     {
         var s = SW01(31, new MissionWeatherRegime { Rain = 0.45, Thunder = 0.2, Fog = 0.1, Source = "test" });
