@@ -5,7 +5,7 @@
 # and Group Manager (pop-out bridge, Contacts surface, Formation UI, compass,
 # Strike F8 window), Contact Log, Combat Cost Tracker and Identify Expanded;
 # and MNO's METOC, Tacview additions, patch census, mission end choice,
-# UNREP handoff and ini save fix against the game.
+# UNREP handoff, ini save fix and loadout merge against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
 # or data/author-images.json (tools/sync_game_builds.py writes both into the
 # plugins), and the features run on it.
@@ -91,6 +91,7 @@ t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
 t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
+t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
@@ -151,6 +152,7 @@ run deck-stock-costs mono "$out/DeckStockTests.exe"
 run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.

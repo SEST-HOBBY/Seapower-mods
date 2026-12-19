@@ -10,3 +10,5 @@
 3835631007  # Gripen: no MNO copy
 3840865933  # Shandong: no MNO copy
 3847479552  # DCM Expanded Ground Forces: DCM add-on
+3853598658  # MQ-9B LoyalEye (Swedish AF): owner keeps it (19 Dec 2026)
+3849094699  # DCM Construction Extension - Hot War (Unborn): DCM add-on, owner keeps it (19 Dec 2026)
