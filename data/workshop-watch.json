@@ -7593,7 +7593,7 @@
    "unit": "civ_fv_okean_armed",
    "supplier": "3485917612",
    "mno_copy": false,
-   "uses": 17,
+   "uses": 14,
    "examples": [
     "campaigns/sest-makran-line/enemy_theater_roster.ini",
     "campaigns/sest-makran-line/missions/Makran Line 01 - The Fuel Road.ini"
