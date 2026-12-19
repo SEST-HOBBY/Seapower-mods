@@ -1,0 +1,14 @@
+{
+ "_comment": "Workshop items MNO once required or shipped beside and no longer uses. tools/workshop_watch.py subscriptions lists a subscribed one as RETIRED (safe to unsubscribe). Add a row when a release drops a Required Item; never list an item MNO still needs.",
+ "items": [
+  {"id": "3812461539", "title": "SEST Integration Pack (old MNO item)", "since": "1.0", "why": "replaced by MNO 3849057685 and MNO Loader 3857664985"},
+  {"id": "3822119548", "title": "Sensor View", "since": "1.0", "why": "no longer required; R.A.T.S. Sensor Views 3833019654 covers it"},
+  {"id": "3838468198", "title": "Sensor View (second item)", "since": "1.0", "why": "no longer required"},
+  {"id": "3838469336", "title": "Sensor View - ExtendedGuidance support", "since": "1.0", "why": "no longer required"},
+  {"id": "3838471268", "title": "Sensor View - Euromod support", "since": "1.0", "why": "no longer required"},
+  {"id": "3838472767", "title": "Sensor View - Colour-blind palette", "since": "1.0", "why": "no longer required"},
+  {"id": "3774746803", "title": "AVIC HARBIN Z-21", "since": "1.1", "why": "left the Workshop; MNO's missions no longer name it"},
+  {"id": "3499239964", "title": "[DEPRECATED] E-7A Wedgetail (Pog Frog)", "since": "1.2", "why": "deprecated by its author; MNO flies Modern RAN's raaf_e-7a (3820759806)"},
+  {"id": "3403661005", "title": "[DEPRECATED] S-70B-2 Seahawk (Pog Frog)", "since": "1.2", "why": "deprecated by its author; MNO's Seahawk draws RADF's ran_S-70B-2_Seahawk (3455404959)"}
+ ]
+}
