@@ -204,6 +204,16 @@ static class PreparerTests
         Console.WriteLine("pass 1: " + rows.Count + " DLLs in " + time.ElapsedMilliseconds + " ms; " + Count(rows));
         Check((bool)type.GetProperty("BuildMatches").GetValue(preparer), "the captured game build " + nativeSha.Substring(0, 8) + " is one MNO reviewed (data/game-builds.json)");
         Check((int)type.GetProperty("CacheWrites").GetValue(preparer) > 0, "pass 1 wrote cache images");
+        // 5-. 1.2 timing file (PassTiming.cs): header, then one line per Prepare
+        // in Keel's order with the decision Keel got; diagnostics only.
+        var timing = File.ReadAllLines(Path.Combine(cacheRoot, "mno-timing.txt"));
+        var called = dlls.Where(d => rows[d].Called).ToArray();
+        Check(timing.Length == 3 + called.Length && timing[0] == "format=1" && timing[1].StartsWith("begin-pass-ms=", StringComparison.Ordinal)
+            && long.TryParse(timing[1].Substring("begin-pass-ms=".Length), out _) && timing[2] == "native=" + nativeSha.Substring(0, 8),
+            "mno-timing.txt: format, BeginPass ms, game build, then one line per Prepare (" + (timing.Length - 3) + " for " + called.Length + ")");
+        Check(timing.Length == 3 + called.Length && called.Select((dll, i) => timing[3 + i].Split('\t')).Zip(called, (f, dll) => f.Length == 4 && long.TryParse(f[0], out long ms) && ms >= 0
+            && f[1] == rows[dll].Decision && f[2] == new FileInfo(dll).Directory.Name && f[3] == Path.GetFileName(dll)).All(ok => ok),
+            "each timing line: ms, the decision Keel got, folder and file, in Keel's order");
 
         // 5a. Every DLL starts, or not, as under the fork, except where the
         // fork's own gates held an author's DLL that MNO, under Keel, lets
