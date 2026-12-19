@@ -75,7 +75,7 @@ internal static class WorldSideChoice
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.UI.Start.StartScreen", false) != null);
+        var a = DcmAttach.Find("DynamicCampaignMod.UI.Start.StartScreen");
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;

@@ -16,8 +16,11 @@ using System.Text;
 // stands for a picture the author has changed since the review). A pack
 // folder holds the shipped GCO campaign.json, that manifest, SEST's shipped
 // photographs and one test picture. Every check runs DCM's own CampaignDefinition.Load, CommanderBook
-// lookups and PlayerCommander.PortraitPath.
-//   mono WorldCommandersTests.exe <flat refs> SEST.RuntimeFixes.dll DynamicCampaignMod.dll <mods-source/3813157776> <GCO campaign.json> <gco_commanders/manifest.json> <another pack's campaign.json>
+// lookups and PlayerCommander.PortraitPath. With a stand-in assembly named
+// DynamicCampaignMod.Fork (Pacific 2027's), a Workshop folder 3820272150 with
+// a portraits manifest in that fork's format checks the external source: its
+// naval faces are read in place while it is loaded and its switch is on.
+//   mono WorldCommandersTests.exe <flat refs> SEST.RuntimeFixes.dll DynamicCampaignMod.dll <mods-source/3813157776> <GCO campaign.json> <gco_commanders/manifest.json> <another pack's campaign.json> [<DynamicCampaignMod.Fork.dll stand-in>]
 static class WorldCommandersTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -74,13 +77,14 @@ static class WorldCommandersTests
         log = new StringWriter();
         Console.SetOut(log);
         string dir = Path.Combine(Path.GetFullPath(Path.GetTempPath()), "SEST-WorldCommanders-" + Guid.NewGuid().ToString("N"));
-        try { Run(rt, game, Path.GetFullPath(args[2]), Path.GetFullPath(args[3]), Path.GetFullPath(args[4]), Path.GetFullPath(args[5]), Path.GetFullPath(args[6]), dir); }
+        string fork = args.Length > 7 ? Path.GetFullPath(args[7]) : null;
+        try { Run(rt, game, Path.GetFullPath(args[2]), Path.GetFullPath(args[3]), Path.GetFullPath(args[4]), Path.GetFullPath(args[5]), Path.GetFullPath(args[6]), fork, dir); }
         finally { try { Directory.Delete(dir, true); } catch { } Console.SetOut(console); }
         if (Environment.GetEnvironmentVariable("SEST_COMMANDERS_LOG") == "1") Console.Write(log.ToString());
         Console.WriteLine("World commanders: " + checks + " checks passed against Dynamic Campaign Mod " + version + "; stand-in pictures, no Unity, no PC gameplay claim.");
     }
 
-    static void Run(Assembly rt, Assembly game, string image, string data, string gco, string shipped, string other, string dir)
+    static void Run(Assembly rt, Assembly game, string image, string data, string gco, string shipped, string other, string fork, string dir)
     {
         var hook = rt.GetType("Sest.RuntimeFixes.WorldCommanders", true);
         string root = Path.Combine(dir, "content", "3813157776");
@@ -149,8 +153,12 @@ static class WorldCommandersTests
         // Switched off: one line, nothing bound.
         Call(hook, "Start", new[] { typeof(Assembly), typeof(bool), typeof(string) }, game, false, pack);
         Check(Lines("commanders: switched off (WorldCommanders=0)") == 1 && !(bool)Get(hook, "waiting"), "WorldCommanders=0 logs one line and does not wait for Dynamic Campaign Mod");
-        // On before DCM is loaded: waits, then binds as the image loads.
+        // On before DCM is loaded: waits, then binds as the image loads. The
+        // Pacific 2027 source's switch is 1 here ([Runtime] as RuntimeFixesMod reads it).
+        Set(hook, "Option", (Func<string, string>)(option => option == "WorldCommandersPacific2027" ? "1" : "0"));
         Call(hook, "Start", new[] { typeof(Assembly), typeof(bool), typeof(string) }, game, true, pack);
+        Check(Lines("commanders: Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Workshop 3820272150) portraits on (WorldCommandersPacific2027=1)") == 1,
+              "The shipped manifest's Pacific 2027 source reads its switch at start and says so in one line");
         Check(Lines("commanders: Dynamic Campaign Mod is not loaded") == 1 && (bool)Get(hook, "waiting"), "Without Dynamic Campaign Mod the feature logs one line and waits");
         var dcm = Assembly.LoadFrom(Path.Combine(root, "DynamicCampaignMod.dll"));
         version = dcm.GetName().Version.ToString(3);
@@ -235,6 +243,67 @@ static class WorldCommandersTests
         // A campaign of another pack keeps DCM's book.
         object otherBook = Get(Call(definition, "Load", new[] { typeof(string) }, other), "commanders");
         Check(ReferenceEquals(otherBook, dcmBook) && Files(otherBook).Count == 86, "A campaign of another pack keeps Dynamic Campaign Mod's own book");
+
+        // Pacific 2027's portraits (manifest "external"), read in place.
+        Check(Lines("Pacific 2027 - Dynamic Campaign is not loaded, so none of its portraits") == 1 && files.All(f => !f.StartsWith("ext_")),
+              "While Pacific 2027 is not loaded GCO adds none of its portraits and says so once");
+        if (fork == null) version += "; no Pacific 2027 stand-in given, its loaded case not run";
+        else
+        {
+            string p27 = Path.Combine(dir, "content", "3820272150"), there = Path.Combine(p27, "portraits");
+            Copy(fork, Path.Combine(p27, "DynamicCampaignMod.Fork.dll"));
+            Directory.CreateDirectory(there);
+            File.WriteAllText(Path.Combine(there, "manifest.json"), "{ \"_about\": \"stand-in in the fork's format\", \"portraits\": [\n" +
+                " { \"navy\": \"usn\", \"file\": \"usn27_01.png\", \"from\": 2000, \"role\": \"flag\" },\n" +
+                " { \"navy\": \"usn\", \"file\": \"usn27_02.png\", \"from\": 2000, \"role\": \"aviator\" },\n" +
+                " { \"navy\": \"usn\", \"file\": \"usn27_03.png\", \"from\": 2000, \"role\": \"any\", \"sex\": \"f\" },\n" +
+                " { \"navy\": \"plaaf\", \"file\": \"plaaf27_01.png\", \"from\": 2000, \"role\": \"flag\" },\n" +
+                " { \"navy\": \"plan\", \"file\": \"plan27_01.png\", \"from\": 2000, \"role\": \"surface\" },\n" +
+                " { \"navy\": \"jmsdf\", \"file\": \"jmsdf27_01.png\", \"from\": 2000, \"role\": \"carrier\" },\n" +
+                " { \"navy\": \"rokn\", \"file\": \"../rokn27_01.png\", \"from\": 2000, \"role\": \"flag\" },\n" +
+                " { \"navy\": \"ran\", \"file\": \"ran27_01.png\" }\n] }\n");
+            foreach (string f in new[] { "usn27_01.png", "usn27_02.png", "usn27_03.png", "plaaf27_01.png", "plan27_01.png", "ran27_01.png" })
+                File.WriteAllBytes(Path.Combine(there, f), Encoding.UTF8.GetBytes("Pacific 2027 stand-in " + f));
+            File.WriteAllBytes(Path.Combine(p27, "rokn27_01.png"), Encoding.UTF8.GetBytes("outside its portraits folder"));
+            var forkImage = Assembly.LoadFrom(Path.Combine(p27, "DynamicCampaignMod.Fork.dll"));
+            Check(forkImage.GetName().Name == "DynamicCampaignMod.Fork", "The stand-in carries Pacific 2027's assembly name");
+            object withFork = Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders");
+            var withFiles = Files(withFork);
+            var ext = withFiles.Where(f => f.StartsWith("ext_")).OrderBy(f => f, StringComparer.Ordinal).ToList();
+            Check(ext.SequenceEqual(new[] { "ext_pacific_2027_plan27_01.png", "ext_pacific_2027_ran27_01.png", "ext_pacific_2027_usn27_01.png" }),
+                  "Pacific 2027's naval flag, surface and untagged faces are added; an aviator, a face tagged f, an air force's, a missing file and a path outside its folder are not (" + string.Join(", ", ext) + ")");
+            Check(withFiles.Count == 69 + ownCount + 3, "GCO's book is DCM's kept portraits, SEST's and Pacific 2027's three (" + withFiles.Count + ")");
+            Check(Lines("3 of Pacific 2027 - Dynamic Campaign's 8 portraits added from " + there + " (plan 1, ran 1, usn 1)") == 1,
+                  "One line says how many of Pacific 2027's were added, from where and for which navies");
+            object usn27 = Items(withFork, "portraits").Single(p => (string)Get(p, "file") == "ext_pacific_2027_usn27_01.png");
+            Check((string)Get(usn27, "navy") == "usn" && (int?)Get(usn27, "from") == 2000 && Get(usn27, "to") == null && Get(usn27, "rank") == null,
+                  "The entry keeps Pacific 2027's navy and years, with no rank (a promotion keeps the face)");
+            Check((string)Call(withFork, "PortraitFile", new[] { entry }, usn27) == Path.Combine(there, "usn27_01.png"),
+                  "CommanderBook.PortraitFile finds Pacific 2027's picture in Pacific 2027's own folder");
+            Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:ext_pacific_2027_usn27_01.png", pictures, mineFolder) == Path.Combine(there, "usn27_01.png"),
+                  "The player's own choice of a Pacific 2027 picture resolves to Pacific 2027's folder");
+            Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:ext_pacific_2027_usn27_02.png", pictures, mineFolder) != Path.Combine(there, "usn27_02.png"),
+                  "A Pacific 2027 picture that was not added is not resolved to its folder");
+            var plan = new HashSet<string>();
+            for (int id = 0; id < 400; id++)
+                plan.Add((string)Get(Call(withFork, "Portrait", new[] { typeof(string), typeof(string), typeof(int), typeof(int), typeof(string) }, "plan", "rear_admiral", 2028, id, null), "file"));
+            Check(plan.Contains("ext_pacific_2027_plan27_01.png") && plan.Count > 1, "DCM's Portrait lookup gives PLA Navy commanders Pacific 2027's face among the others");
+            Check(Files(dcmBook).Count == 86 && Files(dcmBook).All(f => !f.StartsWith("ext_")), "DCM's cached book still has its own 86 only");
+            // Its switch off: nothing, even while loaded.
+            object source = ((IList)Get(Get(hook, "manifest"), "External"))[0];
+            Set(source, "On", false);
+            var offFiles = Files(Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders"));
+            Check(offFiles.All(f => !f.StartsWith("ext_")) && offFiles.Count == 69 + ownCount, "With its switch off Pacific 2027 adds nothing, even while loaded");
+            Set(source, "On", true);
+            // Loaded, but its portraits folder is not there: nothing, one line.
+            Directory.Move(there, there + "-moved");
+            var goneFiles = Files(Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders"));
+            Check(goneFiles.All(f => !f.StartsWith("ext_")) && Lines("Pacific 2027 - Dynamic Campaign is loaded but its portraits/manifest.json was not found") == 1,
+                  "Loaded without its portraits folder, Pacific 2027 adds nothing and says so once");
+            Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:ext_pacific_2027_usn27_01.png", pictures, mineFolder) != Path.Combine(there, "usn27_01.png"),
+                  "A Pacific 2027 picture no longer on disk is left to DCM");
+            Directory.Move(there + "-moved", there);
+        }
 
         // No picture left at all for a navy without fallback marks: all of its own stay.
         object manifest = Get(hook, "manifest");

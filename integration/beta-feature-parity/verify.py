@@ -97,7 +97,8 @@ run('world-commanders', [a.mono, out / 'WorldCommandersTests.exe', flat, runtime
     root / 'mods-source/3813157776',
     root / 'integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json',
     root / 'integration/world-sandbox/SEST_World_Campaign/gco_commanders/manifest.json',
-    root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/campaign.json'])
+    root / 'integration/test-campaigns/Test_Campaigns/dynamic_campaigns/sest-test-hormuz-weather/campaign.json',
+    out / 'p2027/DynamicCampaignMod.Fork.dll'])
 run('gco-commanders-builder', [sys.executable, '-m', 'unittest', 'discover', '-s', root / 'tools/tests', '-p', 'test_gco_commanders.py'])
 # DCM's own MissionWriter.Write for GCO battles, with the pack's built
 # gco_briefing folder; the other campaign is one the hook must leave alone.
