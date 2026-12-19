@@ -87,6 +87,7 @@ INDEX = ROOT / "data" / "workshop-watch.json"
 STEAM_TITLES = ROOT / "data" / "workshop-steam-titles.json"
 # Items MNO once required or shipped beside and no longer uses.
 RETIRED = ROOT / "data" / "workshop-retired.json"
+KEEP = ROOT / "data" / "workshop-keep.txt"  # extras kept on purpose on the owner's PC
 FINGERPRINTS = ROOT / "data" / "mod-fingerprints.json"
 DIST = ROOT / "integration" / "dist" / "SEST_Integration"
 OVERRIDES = ROOT / "integration" / "edition" / "overrides"
@@ -855,7 +856,8 @@ def cmd_subscriptions(args):
         except Exception as exc:  # no route to api.steampowered.com: keep local titles
             print(f"(online titles unavailable: {exc.__class__.__name__})")
     rep = subscription_report(index, subscribed, installed, folders, load_order,
-                              load_retired(args.retired), read_keep(args.keep), titles)
+                              load_retired(args.retired),
+                              read_keep(args.keep or ([str(KEEP)] if KEEP.is_file() else [])), titles)
     if not us:
         print("(no usersettings.ini given or found: OFF/EXTRA ON cannot be told apart)")
     if args.json:
@@ -889,7 +891,8 @@ def main(argv=None):
     p.add_argument("--acf", help="appworkshop_1286220.acf (default: under --steam)")
     p.add_argument("--workshop", help="content/1286220 folder (default: under --steam)")
     p.add_argument("--usersettings", help="the game's usersettings.ini (default: LocalLow on Windows)")
-    p.add_argument("--keep", action="append", help="ids kept on purpose: id, comma list, or a file of ids")
+    p.add_argument("--keep", action="append", help="ids kept on purpose: id, comma list, or a file of ids "
+                   "(default data/workshop-keep.txt)")
     p.add_argument("--retired", help="retired list (default data/workshop-retired.json)")
     p.add_argument("--index", help="index file (default data/workshop-watch.json)")
     p.add_argument("--online", action="store_true", help="fetch current Steam titles (api.steampowered.com)")
