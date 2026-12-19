@@ -81,6 +81,7 @@ Loadouts from several mods (Runtime 1.12.0)
 Choosing your commander in Global Command Operations (Runtime 1.13.0)
 - On the career start pages of Global Command Operations and its two regional campaigns, picking another face draws a new random name, as Dynamic Campaign Mod already does when you pick another navy. Once you have typed in the name box, your name stays whatever face you pick. Other campaigns' start pages are unchanged.
 - The commander picker shows Dynamic Campaign Mod's painted portraits only: the real photographs of MNO 1.1 are gone. Portraits that don't suit a 2028 flag officer stay hidden.
+- With Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Workshop 3820272150) loaded, the picker also shows 58 of its painted naval commanders' portraits for the eight navies GCO shares with it (US, PLA, JMSDF, Russian, RAN, ROK, ROC and Philippine navies), read from that mod's own folder with its author's agreement. Nothing of Pacific 2027 is copied into MNO; without it, nothing changes. sest_runtime.ini [Runtime] WorldCommandersPacific2027=0 turns them off.
 - sest_runtime.ini [Runtime] WorldCommanderName=0 keeps Dynamic Campaign Mod's own rule (a new face keeps the name).
 
 Weather forecasts in campaign missions (Runtime 1.13.0)
