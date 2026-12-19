@@ -174,7 +174,9 @@ class CompatibilityBuild(unittest.TestCase):
         # 28 Oct 2026: + usaf_b-21_raider. 13 Nov 2026: + the three #!copy fits of the Kraken K5,
         # which carry the K5's own reviewed estimate now that the inventory reads #!copy.
         # 17 Dec 2026: - pla_hj-10a_air_z21 (the Z-21 left the Workshop).
-        self.assertEqual(count, 118)
+        # 19 Dec 2026: + 157 sourced prices for MNO 1.2's new Required Items (cruise ships,
+        # airliners, Ka-52K, Akizuki, Taigei, Soryu, Hai Kun).
+        self.assertEqual(count, 275)
 
     def test_refuted_and_unshipped_research_carries_no_price(self):
         for item in self.research["items"]:

@@ -2917,6 +2917,168 @@
       "target": "usn_cal_105mm_howitzer",
       "source": "usn_cal_105mm",
       "basis": "105 mm howitzer round (game 0.9.0): the same calibre as the author's usn_cal_105mm per-round model estimate"
+    },
+    {
+      "target": "ka52k_kh-31a",
+      "source": "ru_kh-31ad",
+      "basis": "Kh-31A anti-ship missile: catalog Kh-31AD pair (same missile family)",
+      "category": "ASM"
+    },
+    {
+      "target": "ka52k_kh-31p",
+      "source": "ru_kh-31pd",
+      "basis": "Kh-31P anti-radiation missile: catalog Kh-31PD pair (same family)",
+      "category": "ARM"
+    },
+    {
+      "target": "kh35_kh-35",
+      "source": "rfn_kh35u",
+      "basis": "Kh-35 (air-launched, Ka-52K): catalog Kh-35U pair",
+      "category": "ASM"
+    },
+    {
+      "target": "ka52k_9m120_ataka",
+      "source": "wp_9m114",
+      "basis": "9M120 Ataka: successor of the 9M114 Shturm on the same launcher family; catalog 9M114 pair as comparator, a lower bound",
+      "category": "ATGM"
+    },
+    {
+      "target": "ka52k_9m127_vikhr",
+      "source": "wp_9m114",
+      "basis": "9M127 Vikhr-1: helicopter ATGM of the same class; catalog 9M114 pair as comparator, a lower bound",
+      "category": "ATGM"
+    },
+    {
+      "target": "ka52k_9m39_igla-v",
+      "source": "wp_9m39",
+      "basis": "Igla-V: air-launched 9M39 Igla; catalog 9M39 pair (same missile)",
+      "category": "SAM"
+    },
+    {
+      "target": "usn_rgm-111e",
+      "source": "dts_agm-183a",
+      "basis": "Fictional RGM-111E hypersonic waverider (2030): no real price; catalog AGM-183A ARRW hypersonic pair as comparator",
+      "category": "ASM"
+    },
+    {
+      "target": "usn_ugm-111e",
+      "source": "dts_agm-183a",
+      "basis": "Fictional UGM-111E hypersonic waverider (2030): no real price; catalog AGM-183A ARRW hypersonic pair as comparator",
+      "category": "ASM"
+    },
+    {
+      "target": "usn_rim-111e-a",
+      "source": "dts_agm-183a",
+      "basis": "Fictional RIM-111E-A hypersonic waverider (2030): no real price; catalog AGM-183A ARRW hypersonic pair as comparator",
+      "category": "SAM"
+    },
+    {
+      "target": "mr_gripen_brimstone",
+      "source": "eu_brimstone_l",
+      "basis": "Brimstone on Gripen: catalog Brimstone pair",
+      "category": "ATGM"
+    },
+    {
+      "target": "mr_gripen_gbu39",
+      "source": "usn_gbu-39",
+      "basis": "GBU-39 SDB on Gripen: catalog GBU-39 pair",
+      "category": "Bomb"
+    },
+    {
+      "target": "mr_gripen_kepd350",
+      "source": "eu_kepd_350",
+      "basis": "KEPD 350 Taurus on Gripen: catalog KEPD 350 pair",
+      "category": "ASM"
+    },
+    {
+      "target": "mr_gripen_rb15f",
+      "source": "swe_rbs15f_lqs",
+      "basis": "RBS 15F: catalog RBS 15F pair",
+      "category": "ASM"
+    },
+    {
+      "target": "mr_gripen_rb74",
+      "source": "usn_aim-9l",
+      "basis": "Rb 74 = AIM-9L Sidewinder: catalog AIM-9L pair",
+      "category": "AAM"
+    },
+    {
+      "target": "mr_gripen_rb75",
+      "source": "usn_agm-65b",
+      "basis": "Rb 75 = AGM-65A/B Maverick: catalog AGM-65B pair",
+      "category": "ASM"
+    },
+    {
+      "target": "mr_gripen_rb98",
+      "source": "eu_iris-t",
+      "basis": "Rb 98 = IRIS-T: catalog IRIS-T pair",
+      "category": "AAM"
+    },
+    {
+      "target": "mr_gripen_rb99",
+      "source": "eu_aim-120b",
+      "basis": "Rb 99 = AIM-120 AMRAAM (A/B): catalog AIM-120B pair",
+      "category": "AAM"
+    },
+    {
+      "target": "mr_gripen_27x145",
+      "source": "eu_cal_27mm",
+      "basis": "Mauser BK-27 27 x 145 mm round: catalog 27 mm pair",
+      "category": "Gun"
+    },
+    {
+      "target": "roc_tc-2n",
+      "source": "eu_aim-120b",
+      "basis": "TC-2N (Sky Sword II naval): active-radar missile of the AMRAAM class; catalog AIM-120B pair as comparator",
+      "category": "SAM"
+    },
+    {
+      "target": "jmsdf_type07_vlasroc",
+      "source": "usn_rum-139c",
+      "basis": "Type 07 vertical-launch ASROC: Japan's VL-ASROC; catalog RUM-139C pair as comparator",
+      "category": "ASW"
+    },
+    {
+      "target": "jmsdf_ffm_type07_asroc_proxy",
+      "source": "usn_rum-139c",
+      "basis": "Type 07 VL-ASROC (FFM): catalog RUM-139C pair as comparator",
+      "category": "ASW"
+    },
+    {
+      "target": "jmsdf_rim_66m_1",
+      "source": "usn_rim-66m-2",
+      "basis": "RIM-66M SM-2MR Block III: catalog RIM-66M-2 pair",
+      "category": "SAM"
+    },
+    {
+      "target": "jmsdf_ugm-84l",
+      "source": "usn_rgm-84l",
+      "basis": "UGM-84L Harpoon Block II (submarine): catalog RGM-84L Block II pair",
+      "category": "ASM"
+    },
+    {
+      "target": "jmsdf_type25_ssm",
+      "source": "usn_rgm-84l",
+      "basis": "JMSDF ship-launched anti-ship missile: catalog RGM-84L Harpoon Block II pair as comparator",
+      "category": "ASM"
+    },
+    {
+      "target": "jmsdf_ffm_type17_proxy",
+      "source": "usn_rgm-84l",
+      "basis": "Type 17 ship-to-ship missile (FFM): catalog RGM-84L Harpoon Block II pair as comparator",
+      "category": "ASM"
+    },
+    {
+      "target": "jmsdf_type23_sam",
+      "source": "usn_rim-162d",
+      "basis": "JMSDF Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
+      "category": "SAM"
+    },
+    {
+      "target": "jmsdf_ffm_type23_sam_proxy",
+      "source": "usn_rim-162d",
+      "basis": "JMSDF Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
+      "category": "SAM"
     }
   ],
   "aircraft": [
@@ -3333,6 +3495,2983 @@
       "target": "usn_s-2e",
       "source": "ran_s2",
       "basis": "Same type: S-2E Tracker, added to the game in 0.9.0; the tracker author's catalog prices the S-2E under the id ran_s2 (author Tracker model estimate, reference year 1954)"
+    },
+    {
+      "target": "mr_gripen_jas39a",
+      "source": "se_jas-39",
+      "basis": "JAS 39A Gripen: catalog JAS 39 pair"
+    },
+    {
+      "target": "mr_gripen_jas39c",
+      "source": "se_jas-39",
+      "basis": "JAS 39C Gripen: catalog JAS 39 pair"
+    },
+    {
+      "target": "roc_md500",
+      "source": "iaf_md500",
+      "basis": "ROC Army/Navy MD 500 Defender: catalog MD 500 pair"
+    },
+    {
+      "target": "swe_loyaleye",
+      "source": "usaf_mq-9a",
+      "basis": "MQ-9B (Swedish LoyalEye): MQ-9 family; catalog MQ-9A pair as comparator, a lower bound for the certifiable MQ-9B"
+    },
+    {
+      "target": "usaf_mc-130j_rd",
+      "source": "usmc_kc-130j",
+      "basis": "MC-130J (Rapid Dragon carrier): C-130J airframe; catalog KC-130J pair as comparator"
+    },
+    {
+      "target": "wp_ka-52k",
+      "category": "Aircraft",
+      "basis": "Ka-52 unit cost USD 16M as of 2023 (Ka-52K naval version priced as the Ka-52)",
+      "estimate": {
+        "historical": "16000000",
+        "historical_year": "2023",
+        "historical_method": "published price",
+        "current": "17559567",
+        "current_year": "2023",
+        "current_method": "CPI conversion",
+        "note": "Historical: 16,000,000 USD (2023). Current: x 334.4 / 304.7 (policy CPI anchors, 2023) = 17.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Kamov Ka-50 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Kamov_Ka-50"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "wp_ka-52k_1991",
+      "category": "Aircraft",
+      "basis": "Ka-52 unit cost USD 16M as of 2023 (Ka-52K naval version priced as the Ka-52)",
+      "estimate": {
+        "historical": "16000000",
+        "historical_year": "2023",
+        "historical_method": "published price",
+        "current": "17559567",
+        "current_year": "2023",
+        "current_method": "CPI conversion",
+        "note": "Historical: 16,000,000 USD (2023). Current: x 334.4 / 304.7 (policy CPI anchors, 2023) = 17.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Kamov Ka-50 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Kamov_Ka-50"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "wp_ka-52k_2010",
+      "category": "Aircraft",
+      "basis": "Ka-52 unit cost USD 16M as of 2023 (Ka-52K naval version priced as the Ka-52)",
+      "estimate": {
+        "historical": "16000000",
+        "historical_year": "2023",
+        "historical_method": "published price",
+        "current": "17559567",
+        "current_year": "2023",
+        "current_method": "CPI conversion",
+        "note": "Historical: 16,000,000 USD (2023). Current: x 334.4 / 304.7 (policy CPI anchors, 2023) = 17.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Kamov Ka-50 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Kamov_Ka-50"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_200",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_air_china",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_air_france",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_ana",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_british_airways",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_china_eastern",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_china_southern",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_delta",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_easyjet",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_iberia",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_jetstar",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_lufthansa",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_sichuan",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_spring",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a320_united",
+      "category": "Aircraft",
+      "basis": "Airbus A320: 2018 list price USD 101.0M (list, before discounts)",
+      "estimate": {
+        "historical": "101000000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "135054383",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 101,000,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 135.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A320 family (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A320_family"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_air_china",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_air_france",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_air_greenland",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_air_transat",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_china_eastern",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_china_southern",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_emirates",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_etihad",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_eva_air",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_hainan",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_hawaiian",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_klm",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_korean_air",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_northwest",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_turkish",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_fab_2901",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_frarf",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_raaf_a39007",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_rcaf_330002",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_spain_t2401",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_tctur",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a330_200_zz336",
+      "category": "Aircraft",
+      "basis": "Airbus A330-200: 2018 list price USD 238.5M (list, before discounts)",
+      "estimate": {
+        "historical": "238500000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "318915547",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 238,500,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 318.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A330 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A330"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_cathay_pacific",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_china_eastern",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_etihad",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_hainan_airlines",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_iberia",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_lufthansa",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_mahan_air",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_qatar",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_south_african",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_thai_airways",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a340_600_virgin_atlantic",
+      "category": "Aircraft",
+      "basis": "Airbus A340-600: 2011 unit cost USD 275.4M (list)",
+      "estimate": {
+        "historical": "275400000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "415061114",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 275,400,000 USD (2011). Current: x 334.4 / 221.9 (policy CPI anchors, 2011) = 415.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A340 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A340"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_air_france",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_asiana",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_british_airways",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_china_southern",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_emirates",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_etihad",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_korean_air",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_lufthansa",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_malaysia",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_qantas",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_qatar",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_singapore",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_a380_800_thai",
+      "category": "Aircraft",
+      "basis": "Airbus A380-800: 2018 unit cost USD 445.6M (list)",
+      "estimate": {
+        "historical": "445600000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "595843890",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 445,600,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 595.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Airbus A380 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Airbus_A380"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8f_atlas_air",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8f_cargolux",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8f_ups",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_air_china",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_korean_air",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_lufthansa",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_egypt_government",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_qatar_government",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_8i_uae_government",
+      "category": "Aircraft",
+      "basis": "Boeing 747-8: 2019 list price USD 418.4M (747-8I; 747-8F 419.2M)",
+      "estimate": {
+        "historical": "418400000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "549885867",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 418,400,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 549.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 747-8 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_747-8"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_air_china",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_air_france",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_american",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_ana",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_cathay",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_china_eastern",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_china_southern",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_emirates",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_jal",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_qatar",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_singapore",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_india",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300er_indonesia",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_alitalia",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_american",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_china_airlines",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_china_eastern",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_delta",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_eva_air",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_finnair",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_garuda",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_jal",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_klm",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_korean_air",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_swissair",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_thai",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_md11_varig",
+      "category": "Aircraft",
+      "basis": "MD-11: 1999 unit cost USD 132-147.5M, low end used",
+      "estimate": {
+        "historical": "132000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "262664683",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 132,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 262.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, McDonnell Douglas MD-11 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_vc-25a",
+      "category": "Aircraft",
+      "basis": "VC-25A: about USD 325M each (delivered 1990)",
+      "estimate": {
+        "historical": "325000000",
+        "historical_year": "1990",
+        "historical_method": "published price",
+        "current": "831522571",
+        "current_year": "1990",
+        "current_method": "CPI conversion",
+        "note": "Historical: 325,000,000 USD (1990). Current: x 334.4 / 130.7 (policy CPI anchors, 1990) = 831.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing VC-25 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_VC-25"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_air_china",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_american",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_ana",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_china_eastern",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_china_southern",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_delta",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_hainan_airlines",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_jal",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_klm",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_qantas",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_ryanair",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_southwest",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_united",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b737_800_xiamen_air",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_737800_3701",
+      "category": "Aircraft",
+      "basis": "Boeing 737-800: a new aircraft valued at USD 48.3M in early 2017 (market value, not list price; Wikipedia flags the source as possibly unreliable)",
+      "estimate": {
+        "historical": "48300000",
+        "historical_year": "2017",
+        "historical_method": "documented replacement estimate",
+        "current": "65731402",
+        "current_year": "2017",
+        "current_method": "CPI conversion",
+        "note": "Historical: 48,300,000 USD (2017). Current: x 334.4 / 245.7 (policy CPI anchors, 2017) = 65.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 737 Next Generation (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "vessel": [
@@ -4279,6 +7418,1050 @@
       "target": "usn_cg_steelfin",
       "source": "usn_cg_ticonderogavls",
       "basis": "The Steelfin mod's cruiser, which it defines as a #!copy of the stock Bunker Hill with Steelfin in its Mk 41 cells: valued as that ship is, at the author's Ticonderoga VLS estimate (price year 1983); the missile load is priced by the round"
+    },
+    {
+      "target": "roc_ddg_keelung",
+      "source": "usn_ddg_kidd",
+      "basis": "Keelung class = the four ex-USN Kidd-class destroyers transferred to Taiwan (2005-06): same ships, catalog Kidd pair",
+      "category": "DDG"
+    },
+    {
+      "target": "roc_ffg_chiyang",
+      "source": "usn_ff_knox",
+      "basis": "Chi Yang class = ex-USN Knox-class frigates leased/sold to Taiwan: same ships, catalog Knox pair",
+      "category": "FFG"
+    },
+    {
+      "target": "roc_ffg_cheng_kung",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Cheng Kung class: Oliver Hazard Perry design built under licence in Taiwan; catalog Perry pair as comparator, not a ROC contract price",
+      "category": "FFG"
+    },
+    {
+      "target": "roc_ffg_kangding_1996",
+      "source": "fr_ffg_lafayette_modernized",
+      "basis": "Kang Ding class: La Fayette-class derivative built in France for Taiwan; catalog La Fayette pair as comparator, not the 1991 contract price",
+      "category": "FFG"
+    },
+    {
+      "target": "roc_ffg_kangding_2026",
+      "source": "fr_ffg_lafayette_modernized",
+      "basis": "Kang Ding class (upgraded): La Fayette-class derivative; catalog modernized La Fayette pair as comparator, not a ROC contract price",
+      "category": "FFG"
+    },
+    {
+      "target": "roc_dd_yang3",
+      "source": "usn_dd_gearing_fram2",
+      "basis": "ROC Yang-class destroyer: ex-USN Gearing FRAM; catalog Gearing FRAM II pair (same hull family)",
+      "category": "DD"
+    },
+    {
+      "target": "roc_ssk_hai_lung",
+      "source": "rnn_ssk_zwaardvis",
+      "basis": "Hai Lung class: built in the Netherlands on the Zwaardvis design (improved); catalog Zwaardvis pair as comparator",
+      "category": "SSK"
+    },
+    {
+      "target": "jmsdf_mogami",
+      "source": "js_ffg_mogami",
+      "basis": "Same Mogami-class frigate (30FFM) as the catalog js_ffg_mogami entry",
+      "category": "FFG"
+    },
+    {
+      "target": "jmsdf_new_ffm",
+      "source": "js_ffg_mogami",
+      "basis": "New FFM (upgraded Mogami, 06FFM): catalog Mogami pair as comparator, a lower bound for the larger ship",
+      "category": "FFG"
+    },
+    {
+      "target": "plan_cv17_shandong",
+      "source": "plan_cv_liaoning",
+      "basis": "Shandong (Type 002): China's first domestically built carrier, developed from Liaoning's Kuznetsov-type design; no price published, catalog Liaoning pair as comparator",
+      "category": "CV"
+    },
+    {
+      "target": "plan_cv17_shandong_ly1",
+      "source": "plan_cv_liaoning",
+      "basis": "Shandong (Type 002) with LY-1 laser refit: no price published; catalog Liaoning pair as comparator",
+      "category": "CV"
+    },
+    {
+      "target": "usn_ssn_los_angeles_111e",
+      "source": "usn_ssn_los_angeles_flight3",
+      "basis": "Fictional 2030 refit of a Los Angeles Flight III with RGM/UGM-111E: hull priced as the catalog Flight III; the rounds are priced separately",
+      "category": "SSN"
+    },
+    {
+      "target": "jmsdf_kongo_1991",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kongo_modern",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kongo_tomahawk",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kongo_combat_test",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kongo_visual_test",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kirishima_1991",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kirishima_modern",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_kirishima_tomahawk",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_myoko_1991",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_myoko_modern",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_myoko_tomahawk",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_chokai_1991",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_chokai_modern",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_chokai_tomahawk",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the Atago class is the enlarged Kongo design, same Aegis role); comparator, not a Kongo budget figure",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_murasame",
+      "source": "jmsdf_dd_asahi",
+      "basis": "JMSDF general-purpose destroyer (Murasame/Takanami, 4,550-4,650 t): catalog Asahi pair (later DD of the same role) as comparator",
+      "category": "DD"
+    },
+    {
+      "target": "jmsdf_murasame_essm",
+      "source": "jmsdf_dd_asahi",
+      "basis": "JMSDF general-purpose destroyer (Murasame/Takanami, 4,550-4,650 t): catalog Asahi pair (later DD of the same role) as comparator",
+      "category": "DD"
+    },
+    {
+      "target": "jmsdf_takanami",
+      "source": "jmsdf_dd_asahi",
+      "basis": "JMSDF general-purpose destroyer (Murasame/Takanami, 4,550-4,650 t): catalog Asahi pair (later DD of the same role) as comparator",
+      "category": "DD"
+    },
+    {
+      "target": "jmsdf_takanami_essm",
+      "source": "jmsdf_dd_asahi",
+      "basis": "JMSDF general-purpose destroyer (Murasame/Takanami, 4,550-4,650 t): catalog Asahi pair (later DD of the same role) as comparator",
+      "category": "DD"
+    },
+    {
+      "target": "jmsdf_akizuki",
+      "category": "DD",
+      "basis": "Akizuki class (2010): DD115 budget JPY 84.4bn at the 2007 average 117.75 JPY/USD",
+      "estimate": {
+        "historical": "716800000",
+        "historical_year": "2007",
+        "historical_method": "published price",
+        "current": "1173092155",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "Historical: 716,800,000 USD (2007). Current: x 334.4 / 204.3 (policy CPI anchors, 2007) = 1,173.1M, rounded; 84.4bn / 117.75 = 716.8M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Akizuki-class destroyer (2010) (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Akizuki-class_destroyer_(2010)"
+        },
+        {
+          "title": "GlobalSecurity.org, DD115 19DD Akizuki 5000 ton destroyer",
+          "url": "http://www.globalsecurity.org/military/world/japan/19dd.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "js_ss_taigei",
+      "category": "SSK",
+      "basis": "Taigei class: JPY 69.7bn per boat (AUSA, Nov 2019, FY2018 boat) at the 2018 average 110.4 JPY/USD",
+      "estimate": {
+        "historical": "631300000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "844156750",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 631,300,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 844.2M, rounded; 69.7bn / 110.4 = 631.3M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Taigei-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Taigei-class_submarine"
+        },
+        {
+          "title": "AUSA, DSEI Japan 2019: KHI Building Second 3,000-Tonne Submarine for JMSDF (18 Nov 2019)",
+          "url": "https://www.ausa.org/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_taigei",
+      "category": "SSK",
+      "basis": "Taigei class: JPY 69.7bn per boat (AUSA, Nov 2019, FY2018 boat) at the 2018 average 110.4 JPY/USD",
+      "estimate": {
+        "historical": "631300000",
+        "historical_year": "2018",
+        "historical_method": "published price",
+        "current": "844156750",
+        "current_year": "2018",
+        "current_method": "CPI conversion",
+        "note": "Historical: 631,300,000 USD (2018). Current: x 334.4 / 250.1 (policy CPI anchors, 2018) = 844.2M, rounded; 69.7bn / 110.4 = 631.3M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Taigei-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Taigei-class_submarine"
+        },
+        {
+          "title": "AUSA, DSEI Japan 2019: KHI Building Second 3,000-Tonne Submarine for JMSDF (18 Nov 2019)",
+          "url": "https://www.ausa.org/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_ssk_hai_kun",
+      "category": "SSK",
+      "basis": "Hai Kun class: the seven follow-on boats estimated at about USD 8.74bn in 2024 (The Diplomat), per boat",
+      "estimate": {
+        "historical": "1249000000",
+        "historical_year": "2024",
+        "historical_method": "documented replacement estimate",
+        "current": "1331417278",
+        "current_year": "2024",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,249,000,000 USD (2024). Current: x 334.4 / 313.7 (policy CPI anchors, 2024) = 1,331.4M, rounded; 8.74bn / 7 = 1,249M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Hai Kun-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Hai_Kun-class_submarine"
+        },
+        {
+          "title": "The Diplomat, KMT-DPP clash over Taiwan submarine budget (Dec 2024)",
+          "url": "https://thediplomat.com/2024/12/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_oasis_of_the_seas",
+      "category": "Merchant",
+      "basis": "Oasis of the Seas: USD 1.4bn build cost (2006 order)",
+      "estimate": {
+        "historical": "1400000000",
+        "historical_year": "2006",
+        "historical_method": "published price",
+        "current": "2343847001",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,400,000,000 USD (2006). Current: x 334.4 / 199.7 (policy CPI anchors, 2006) = 2,343.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Oasis of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Oasis_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_allure_of_the_seas",
+      "category": "Merchant",
+      "basis": "Allure of the Seas: USD 1.2bn build cost (2006 order)",
+      "estimate": {
+        "historical": "1200000000",
+        "historical_year": "2006",
+        "historical_method": "published price",
+        "current": "2009011715",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,200,000,000 USD (2006). Current: x 334.4 / 199.7 (policy CPI anchors, 2006) = 2,009.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Allure of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Allure_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_harmony_of_the_seas",
+      "category": "Merchant",
+      "basis": "Harmony of the Seas: USD 1.35bn build cost",
+      "estimate": {
+        "historical": "1350000000",
+        "historical_year": "2015",
+        "historical_method": "published price",
+        "current": "1904810127",
+        "current_year": "2015",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,350,000,000 USD (2015). Current: x 334.4 / 237.0 (policy CPI anchors, 2015) = 1,904.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Harmony of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Harmony_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_symphony_of_the_seas",
+      "category": "Merchant",
+      "basis": "Symphony of the Seas: USD 1.35bn build cost",
+      "estimate": {
+        "historical": "1350000000",
+        "historical_year": "2016",
+        "historical_method": "published price",
+        "current": "1870401061",
+        "current_year": "2016",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,350,000,000 USD (2016). Current: x 334.4 / 241.4 (policy CPI anchors, 2016) = 1,870.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Symphony of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Symphony_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_wonder_of_the_seas",
+      "category": "Merchant",
+      "basis": "Wonder of the Seas: Oasis-class sister; Wikipedia gives GBP 1bn, priced at sister Symphony's USD 1.35bn",
+      "estimate": {
+        "historical": "1350000000",
+        "historical_year": "2016",
+        "historical_method": "published price",
+        "current": "1870401061",
+        "current_year": "2016",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,350,000,000 USD (2016). Current: x 334.4 / 241.4 (policy CPI anchors, 2016) = 1,870.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Symphony of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Symphony_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_voyager_of_the_seas",
+      "category": "Merchant",
+      "basis": "Voyager of the Seas: USD 650M build cost",
+      "estimate": {
+        "historical": "650000000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "1293424576",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 650,000,000 USD (1999). Current: x 334.4 / 168.0 (policy CPI anchors, 1999) = 1,293.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Voyager of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Voyager_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_explorer_of_the_seas",
+      "category": "Merchant",
+      "basis": "Explorer of the Seas: Voyager-class sister, priced at Voyager's USD 650M",
+      "estimate": {
+        "historical": "650000000",
+        "historical_year": "2000",
+        "historical_method": "published price",
+        "current": "1262253194",
+        "current_year": "2000",
+        "current_method": "CPI conversion",
+        "note": "Historical: 650,000,000 USD (2000). Current: x 334.4 / 172.2 (policy CPI anchors, 2000) = 1,262.3M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Voyager of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Voyager_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_adventure_of_the_seas",
+      "category": "Merchant",
+      "basis": "Adventure of the Seas: USD 500M order (24 Apr 1997)",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "1046635368",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 1,046.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Adventure of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Adventure_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_navigator_of_the_seas",
+      "category": "Merchant",
+      "basis": "Navigator of the Seas: Voyager-class sister of Mariner, priced at Mariner's USD 650M",
+      "estimate": {
+        "historical": "650000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "1168790665",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 650,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 1,168.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Mariner of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Mariner_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_mariner_of_the_seas",
+      "category": "Merchant",
+      "basis": "Mariner of the Seas: USD 650M build cost",
+      "estimate": {
+        "historical": "650000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "1168790665",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 650,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 1,168.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Mariner of the Seas (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Mariner_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_carnival_conquest",
+      "category": "Merchant",
+      "basis": "Carnival Conquest: USD 500M build cost",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "2002",
+        "historical_method": "published price",
+        "current": "921821590",
+        "current_year": "2002",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (2002). Current: x 334.4 / 181.4 (policy CPI anchors, 2002) = 921.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Carnival Conquest (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Carnival_Conquest"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_carnival_glory",
+      "category": "Merchant",
+      "basis": "Carnival Glory: USD 500M build cost",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "899069742",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 899.1M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Carnival Glory (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Carnival_Glory"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_carnival_valor",
+      "category": "Merchant",
+      "basis": "Carnival Valor: USD 500M build cost",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "2004",
+        "historical_method": "published price",
+        "current": "877413938",
+        "current_year": "2004",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (2004). Current: x 334.4 / 190.6 (policy CPI anchors, 2004) = 877.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Carnival Valor (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Carnival_Valor"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_carnival_liberty",
+      "category": "Merchant",
+      "basis": "Carnival Liberty: USD 500M build cost",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "2005",
+        "historical_method": "published price",
+        "current": "856776838",
+        "current_year": "2005",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (2005). Current: x 334.4 / 195.2 (policy CPI anchors, 2005) = 856.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Carnival Liberty (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Carnival_Liberty"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_carnival_freedom",
+      "category": "Merchant",
+      "basis": "Carnival Freedom: Conquest-class sister, priced at the class's USD 500M",
+      "estimate": {
+        "historical": "500000000",
+        "historical_year": "2007",
+        "historical_method": "published price",
+        "current": "818284148",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "Historical: 500,000,000 USD (2007). Current: x 334.4 / 204.3 (policy CPI anchors, 2007) = 818.3M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Carnival Liberty (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Carnival_Liberty"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_disney_wish",
+      "category": "Merchant",
+      "basis": "Disney Wish: about USD 1.1bn",
+      "estimate": {
+        "historical": "1100000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "1256713358",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,100,000,000 USD (2022). Current: x 334.4 / 292.7 (policy CPI anchors, 2022) = 1,256.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Disney Wish (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Disney_Wish"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_majestic_princess",
+      "category": "Merchant",
+      "basis": "Majestic Princess: EUR 600M Fincantieri order (30 Jul 2014) at the 2014 average 1.3285 USD/EUR",
+      "estimate": {
+        "historical": "797100000",
+        "historical_year": "2014",
+        "historical_method": "published price",
+        "current": "1142913301",
+        "current_year": "2014",
+        "current_method": "CPI conversion",
+        "note": "Historical: 797,100,000 USD (2014). Current: x 334.4 / 233.2 (policy CPI anchors, 2014) = 1,142.9M, rounded; 600M x 1.3285 = 797.1M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Majestic Princess (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Majestic_Princess"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_royal_princess",
+      "category": "Merchant",
+      "basis": "Royal Princess: Royal-class sister of Majestic Princess: EUR 600M Fincantieri order (30 Jul 2014) at the 2014 average 1.3285 USD/EUR",
+      "estimate": {
+        "historical": "797100000",
+        "historical_year": "2014",
+        "historical_method": "published price",
+        "current": "1142913301",
+        "current_year": "2014",
+        "current_method": "CPI conversion",
+        "note": "Historical: 797,100,000 USD (2014). Current: x 334.4 / 233.2 (policy CPI anchors, 2014) = 1,142.9M, rounded; 600M x 1.3285 = 797.1M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Majestic Princess (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Majestic_Princess"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_regal_princess",
+      "category": "Merchant",
+      "basis": "Regal Princess: Royal-class sister of Majestic Princess: EUR 600M Fincantieri order (30 Jul 2014) at the 2014 average 1.3285 USD/EUR",
+      "estimate": {
+        "historical": "797100000",
+        "historical_year": "2014",
+        "historical_method": "published price",
+        "current": "1142913301",
+        "current_year": "2014",
+        "current_method": "CPI conversion",
+        "note": "Historical: 797,100,000 USD (2014). Current: x 334.4 / 233.2 (policy CPI anchors, 2014) = 1,142.9M, rounded; 600M x 1.3285 = 797.1M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Majestic Princess (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Majestic_Princess"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_seabourn_odyssey",
+      "category": "Merchant",
+      "basis": "Seabourn Odyssey: Odyssey class, USD 250M (lead ship Seabourn Odyssey)",
+      "estimate": {
+        "historical": "250000000",
+        "historical_year": "2009",
+        "historical_method": "published price",
+        "current": "391550747",
+        "current_year": "2009",
+        "current_method": "CPI conversion",
+        "note": "Historical: 250,000,000 USD (2009). Current: x 334.4 / 213.5 (policy CPI anchors, 2009) = 391.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Seabourn Odyssey (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Seabourn_Odyssey"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_seabourn_sojourn",
+      "category": "Merchant",
+      "basis": "Seabourn Sojourn: Odyssey class, USD 250M (lead ship Seabourn Odyssey)",
+      "estimate": {
+        "historical": "250000000",
+        "historical_year": "2009",
+        "historical_method": "published price",
+        "current": "391550747",
+        "current_year": "2009",
+        "current_method": "CPI conversion",
+        "note": "Historical: 250,000,000 USD (2009). Current: x 334.4 / 213.5 (policy CPI anchors, 2009) = 391.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Seabourn Odyssey (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Seabourn_Odyssey"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_ms_seabourn_quest",
+      "category": "Merchant",
+      "basis": "Seabourn Quest: Odyssey class, USD 250M (lead ship Seabourn Odyssey)",
+      "estimate": {
+        "historical": "250000000",
+        "historical_year": "2009",
+        "historical_method": "published price",
+        "current": "391550747",
+        "current_year": "2009",
+        "current_method": "CPI conversion",
+        "note": "Historical: 250,000,000 USD (2009). Current: x 334.4 / 213.5 (policy CPI anchors, 2009) = 391.6M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Seabourn Odyssey (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Seabourn_Odyssey"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "js_ss_soryu",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "js_ss_soryu_aip",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_soryu",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_soryu_2018",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_sekiryu",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_sekiryu_2018",
+      "category": "SSK",
+      "basis": "Soryu class: the sixth boat (Kokuryu) estimated at USD 540M (2013)",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "js_ss_soryu_lithium",
+      "category": "SSK",
+      "basis": "Soryu class lithium-ion boat (Oryu, Toryu): class figure USD 540M for the sixth boat (2013); the lithium-ion boats cost more, so a lower bound",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "comparable recent purchase",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ss_jsm_oryu",
+      "category": "SSK",
+      "basis": "Soryu class lithium-ion boat (Oryu, Toryu): class figure USD 540M for the sixth boat (2013); the lithium-ion boats cost more, so a lower bound",
+      "estimate": {
+        "historical": "540000000",
+        "historical_year": "2013",
+        "historical_method": "comparable recent purchase",
+        "current": "787029289",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Historical: 540,000,000 USD (2013). Current: x 334.4 / 229.4 (policy CPI anchors, 2013) = 787.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Sōryū-class submarine (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Sōryū-class_submarine"
+        },
+        {
+          "title": "Japan Daily Press, Japan launches newest submarine Kokuryu amid party atmosphere (4 Nov 2013)",
+          "url": "https://web.archive.org/web/20131108125409/http://japandailypress.com/japan-launches-newest-submarine-kokuryu-amid-party-atmosphere-0438960/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "land": [
