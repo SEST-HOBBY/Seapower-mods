@@ -312,9 +312,9 @@ class Like(unittest.TestCase):
             me.like(m, "escort#9", "x")
 
 
-class DesertStormTools(unittest.TestCase):
-    """The stock keys MNO's Desert Storm-style missions use (19 Dec 2026),
-    each written key for key as a Triassic mission writes it."""
+class PacingTools(unittest.TestCase):
+    """The stock keys MNO's paced missions use (19 Dec 2026), each written
+    key for key as a Triassic mission writes it."""
 
     def number_of(self, triggers, name):
         """The [TriggerN] a trigger name was written as, from the file order."""
@@ -482,6 +482,153 @@ class DesertStormTools(unittest.TestCase):
         m = mission([me.E("Relief", me.start(), release="relief", intel="x")])
         with self.assertRaisesRegex(SystemExit, "nothing is released at the start"):
             me.check(m, QUIET)
+
+
+class RevealToTheEnemy(unittest.TestCase):
+    """A satellite pass or a seabed array gives the player's ships away: the
+    same stock reveal, to Taskforce2 (Trigger.cs reads any taskforce)."""
+
+    def test_a_bare_contact_goes_to_the_enemy_plot_for_a_while(self):
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x"),
+                     me.E("Pass", me.minute(20),
+                          reveal=dict(units="escort", level="", seconds=180, to="red"),
+                          intel="WARD: Satellite pass overhead now.")])
+        triggers, _placed = built(m)
+        lines = triggers["Event Pass"]
+        self.assertIn("Action_UnitRevealToTaskforce=Taskforce2", lines)
+        self.assertIn("Action_UnitRevealTime=180", lines)
+        self.assertIn("Action_Units=Taskforce1Vessel1", lines)
+
+    def test_the_default_is_still_the_player_plot(self):
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x"),
+                     me.E("Seen", me.minute(20), reveal=dict(units="spoiler"))])
+        triggers, _placed = built(m)
+        self.assertIn("Action_UnitRevealToTaskforce=Taskforce1|Classify", triggers["Event Seen"])
+        self.assertIn("Action_UnitRevealTime=-1", triggers["Event Seen"])
+
+    def test_the_enemy_is_shown_only_the_player_side(self):
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x"),
+                     me.E("Pass", me.minute(20), reveal=dict(units="spoiler", to="red"))])
+        with self.assertRaisesRegex(SystemExit, "not its own units"):
+            me.check(m, QUIET)
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x"),
+                     me.E("Pass", me.minute(20), reveal=dict(units="escort", to="green"))])
+        with self.assertRaisesRegex(SystemExit, "to=blue|red"):
+            me.check(m, QUIET)
+
+
+class ByDifficulty(unittest.TestCase):
+    """difficulty= writes the stock SpawnDifficulty: an extra enemy only a
+    harder campaign meets (Pacific Strike Task Force 03's third HY-1)."""
+
+    PRESETS = ["Supported", "Standard", "Veteran"]
+
+    def units(self, **extra):
+        return mission([])["units"] + [
+            U("red", "x", "ran_ms_super_p", "trawler2", **extra)]
+
+    def with_pair(self, events=(), **extra):
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x"), *events],
+                    units=self.units(**extra))
+        m["stations"]["trawler2"] = S(-4.20, 128.70, "Second spoiler")
+        return m
+
+    def test_a_veteran_only_boat_is_checked_and_keyed_where_stock_puts_it(self):
+        m = self.with_pair(difficulty=("Veteran",))
+        me.check(m, QUIET)
+        self.assertEqual(me.check_difficulty(m, self.PRESETS), {"trawler2": ("Veteran",)})
+        # Where the stock files put it: straight after VariantReference.
+        self.assertEqual(bp.BLOCK_ORDER.index("SpawnDifficulty"),
+                         bp.BLOCK_ORDER.index("VariantReference") + 1)
+
+    def test_names_come_in_the_campaign_order_and_must_be_its_presets(self):
+        m = self.with_pair(difficulty=("Veteran", "Standard"))
+        me.check(m, QUIET)
+        self.assertEqual(me.check_difficulty(m, self.PRESETS)["trawler2"], ("Standard", "Veteran"))
+        for bad, why in ((("Hard",), "presets of"), (tuple(self.PRESETS), "every play"),
+                         ((), "presets of")):
+            m = self.with_pair(difficulty=bad)
+            with self.assertRaisesRegex(SystemExit, why):
+                me.check_difficulty(m, self.PRESETS)
+
+    def test_only_enemy_extras_and_never_with_another_spawn_rule(self):
+        m = mission([me.E("Relief", me.minute(30), release="relief", intel="x")],
+                    units=mission([])["units"] + [
+                        U("blue", "x", "ran_anzac", "trawler2", difficulty=("Veteran",))])
+        with self.assertRaisesRegex(SystemExit, "only enemy units"):
+            me.check_difficulty(m, self.PRESETS)
+        m = self.with_pair(difficulty=("Veteran",), spawn_if=("X", "IsFalse"))
+        with self.assertRaisesRegex(SystemExit, "cannot combine"):
+            me.check_difficulty(m, self.PRESETS)
+        # A timed entry is fine: the switch-on moves only what exists.
+        m = self.with_pair(difficulty=("Veteran",), enter=20)
+        self.assertIn("trawler2", me.check_difficulty(m, self.PRESETS))
+
+    def test_a_station_is_one_difficulty_whole(self):
+        m = self.with_pair(difficulty=("Veteran",))
+        m["units"].append(U("red", "x", "ran_ms_super_p", "trawler2"))
+        with self.assertRaisesRegex(SystemExit, "by difficulty whole"):
+            me.check_difficulty(m, self.PRESETS)
+
+    def test_the_mission_is_whole_without_it(self):
+        m = self.with_pair(difficulty=("Veteran",))
+        m["resolve"] = dict(m["resolve"], Spoiler=("destroy", "trawler2", 1))
+        with self.assertRaisesRegex(SystemExit, "named outside events"):
+            me.check_difficulty(m, self.PRESETS)
+        m = self.with_pair([me.E("Gone", me.destroyed("trawler2"), intel="WARD: x")],
+                           difficulty=("Veteran",))
+        with self.assertRaisesRegex(SystemExit, "detected or classified"):
+            me.check_difficulty(m, self.PRESETS)
+        # An action may name it (on an easier play it moves nothing).
+        m = self.with_pair([me.E("Lit", me.minute(20),
+                                 reveal=dict(units="trawler2"))], difficulty=("Veteran",))
+        self.assertIn("trawler2", me.check_difficulty(m, self.PRESETS))
+
+    def test_found_on_the_plot_is_the_one_way_to_announce_it(self):
+        m = self.with_pair([me.E("SecondBoat", me.detected("trawler2"),
+                                 intel="WARD: A second boat on the scope.")],
+                           difficulty=("Standard", "Veteran"))
+        me.check(m, QUIET)
+        self.assertIn("trawler2", me.check_difficulty(m, self.PRESETS))
+
+
+class Counterattack(unittest.TestCase):
+    """The "counterattack" role (19 Dec 2026) is a campaign's mid-point peak:
+    up to ten red combat units, no more than six from the first minute, the
+    rest arriving as the mission unfolds. A peak only reads as one if there is
+    one of it, after the player has learned the campaign and before its
+    ending."""
+
+    def test_one_per_campaign_never_first_or_last(self):
+        for spec in bp.campaign_specs():
+            core = [m for m in spec["MISSIONS"] if m["group"] == "core"]
+            peaks = [i for i, m in enumerate(core) if m.get("role") == "counterattack"]
+            self.assertLessEqual(len(peaks), 1, spec["TITLE"])
+            for i in peaks:
+                self.assertNotIn(i, (0, len(core) - 1),
+                                 f"{spec['TITLE']}: {core[i]['key']}")
+            for m in spec["MISSIONS"]:
+                if m["group"] != "core":
+                    self.assertNotEqual(m.get("role"), "counterattack", m["key"])
+
+    def test_the_first_minute_is_capped(self):
+        boat = "ir_ptg_peykaap_3"
+        self.assertTrue(bp.is_combat(boat))
+
+        def placed(present, held):
+            rows = [(f"Taskforce2Vessel{i + 1}", {"Type": boat}, 0, 0)
+                    for i in range(present)]
+            rows += [(f"Taskforce2Vessel{present + i + 1}",
+                      {"Type": boat, "Disabled": "True"}, 0, 0)
+                     for i in range(held)]
+            return {"Taskforce2Vessel": rows}
+
+        m = {"key": "TEST", "role": "counterattack"}
+        self.assertEqual(bp.check_pacing(m, placed(6, 4)), 10)
+        with self.assertRaisesRegex(SystemExit, "arrives in waves"):
+            bp.check_pacing(m, placed(7, 3))
+        with self.assertRaisesRegex(SystemExit, "at most 10"):
+            bp.check_pacing(m, placed(6, 5))
 
 
 class EveryCampaign(unittest.TestCase):
