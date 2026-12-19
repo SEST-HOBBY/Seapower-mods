@@ -70,7 +70,21 @@ internal sealed class MetocForecast
     internal DateTime Issued;      // game clock
     internal double Lat = double.NaN, Lon = double.NaN;
     internal readonly List<MetocStep> Steps = new List<MetocStep>();
+    // A mission timetable's pending changes, each as a forecast window
+    // (Metoc.Window); the Intel entry gives these instead of the steps.
+    internal readonly List<MetocWindow> Windows = new List<MetocWindow>();
     internal MetocState Now => Steps.Count > 0 ? Steps[0].State : default;
+}
+
+// One timed change as a forecaster would give it: a window on the game clock
+// that holds the change's real time somewhere inside it (not at its centre,
+// so the window does not give the minute away), narrower as it draws near.
+internal struct MetocWindow
+{
+    internal DateTime From, To;    // game clock, on five-minute marks
+    internal double LeadHours;     // the real lead (issue rules, log and tests; never shown)
+    internal string Key;           // the change's ScriptedWeather.Key
+    internal MetocState Before, After;
 }
 
 // One timed weather change from a mission: what its trigger sets (null: not set).
@@ -83,6 +97,8 @@ internal sealed class ScriptedWeather
     internal bool? Rain, Snow, Thunder, Fog;
     internal string Clouds;
     internal bool Any => SeaState.HasValue || Wind != null || Rain.HasValue || Snow.HasValue || Thunder.HasValue || Fog.HasValue || Clouds != null;
+    // Stable for one change in one mission (the warning list and the window's seed).
+    internal string Key => (Name ?? "") + "@" + AtSeconds.ToString("0.###", CultureInfo.InvariantCulture);
 
     internal MetocState ApplyTo(MetocState s)
     {
@@ -100,7 +116,9 @@ internal sealed class ScriptedWeather
 internal static class Metoc
 {
     // Forecast leads, hours. The Intel entry and the public API both use these.
-    internal static readonly double[] Leads = { 0, 1, 3, 6, 12, 24 };
+    // MNO's own campaign missions run 45 to 90 minutes, so the first hour has
+    // quarter-hour steps (a squall at minute 30 reads "+30 min", not "+1 h").
+    internal static readonly double[] Leads = { 0, 0.25, 0.5, 0.75, 1, 2, 3, 6, 12, 24 };
     internal static readonly string[] Points = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
 
     // ---- builders -------------------------------------------------------------
@@ -121,8 +139,104 @@ internal static class Metoc
                 if (c.AtSeconds <= until) s = c.ApplyTo(s);
             f.Steps.Add(new MetocStep { LeadHours = lead, State = s });
         }
+        // The same changes as windows, out to the last lead; a change that
+        // alters nothing the player would read (it sets what already holds)
+        // gets none.
+        double horizon = elapsedSeconds + leads[leads.Length - 1] * 3600;
+        var before = now;
+        foreach (var c in pending.Where(c => c.AtSeconds <= horizon))
+        {
+            var after = c.ApplyTo(before);
+            if (Change(before, after).Length > 0)
+            {
+                var w = Window(clock, (c.AtSeconds - elapsedSeconds) / 3600, before, after, Seed(c.Key));
+                w.Key = c.Key;
+                f.Windows.Add(w);
+            }
+            before = after;
+        }
         if (pending.Count == 0) f.Kind = MetocKind.Persistence;
         return f;
+    }
+
+    // ---- forecast windows and warnings (mission timetable) --------------------
+
+    // A window's width, minutes: half the lead, at least 10 and at most 60,
+    // on five-minute steps (a change 30 minutes off gets a 15-minute window).
+    internal static int WindowMinutes(double leadHours)
+    {
+        double m = Math.Round(leadHours * 60 / 2 / 5) * 5;
+        return (int)Math.Max(10, Math.Min(60, m));
+    }
+
+    // 0.25..0.75 from a change's key (FNV-1a, the same in every runtime and
+    // every play): where the real time falls inside its window.
+    internal static double Seed(string key)
+    {
+        uint h = 2166136261;
+        foreach (char ch in key ?? "") { h ^= ch; h *= 16777619; }
+        return 0.25 + (h % 1001) / 1000.0 * 0.5;
+    }
+
+    private static DateTime Floor5(DateTime t) => new DateTime(t.Year, t.Month, t.Day, t.Hour, t.Minute / 5 * 5, 0, t.Kind);
+    private static DateTime Ceil5(DateTime t) { var f = Floor5(t); return f == t ? f : f.AddMinutes(5); }
+
+    // The window for a change `leadHours` after `clock`: `seed` of the width
+    // before the real time, the rest after, out to five-minute marks; never
+    // starting before the present.
+    internal static MetocWindow Window(DateTime clock, double leadHours, MetocState before, MetocState after, double seed)
+    {
+        double width = WindowMinutes(leadHours);
+        var at = clock.AddHours(leadHours);
+        var from = Floor5(at.AddMinutes(-seed * width));
+        var to = Ceil5(at.AddMinutes((1 - seed) * width));
+        if (from < clock) from = Floor5(clock);
+        if (to <= at) to = Ceil5(at.AddMinutes(1));
+        return new MetocWindow { From = from, To = to, LeadHours = leadHours, Before = before, After = after };
+    }
+
+    // Minutes before a change that its warning goes out: 8 to 14, from the
+    // same key, so "within 15 min" always holds.
+    internal static double WarningMinutes(string key) => 8 + (Seed(key) - 0.25) * 12;
+
+    // The next pending change whose warning is due at `elapsedSeconds` and has
+    // not gone out (`warned` holds keys); null when none is. Changes that set
+    // nothing new from `now` are skipped (and marked, so they are not asked again).
+    internal static ScriptedWeather DueWarning(MetocState now, double elapsedSeconds, IEnumerable<ScriptedWeather> changes, ISet<string> warned, out MetocState before, out MetocState after)
+    {
+        before = after = now;
+        var s = now;
+        foreach (var c in changes.Where(c => c != null && c.Any && c.AtSeconds > elapsedSeconds).OrderBy(c => c.AtSeconds))
+        {
+            var next = c.ApplyTo(s);
+            bool due = c.AtSeconds - elapsedSeconds <= WarningMinutes(c.Key) * 60;
+            if (!due) return null;
+            if (!warned.Contains(c.Key))
+            {
+                if (Change(s, next).Length == 0) { warned.Add(c.Key); s = next; continue; }
+                before = s; after = next;
+                return c;
+            }
+            s = next;
+        }
+        return null;
+    }
+
+    // Marks every change whose warning time has already come at the first
+    // forecast: that forecast gives them, so no warning follows straight after.
+    internal static void MarkCovered(double elapsedSeconds, IEnumerable<ScriptedWeather> changes, ISet<string> warned)
+    {
+        foreach (var c in changes.Where(c => c != null && c.Any && c.AtSeconds > elapsedSeconds))
+            if (c.AtSeconds - elapsedSeconds <= WarningMinutes(c.Key) * 60) warned.Add(c.Key);
+    }
+
+    // "METOC WARNING 1422 (mission timetable): within 15 min: thunder begins, rain begins."
+    internal static string WarningText(DateTime clock, MetocState before, MetocState after, string place = null)
+    {
+        var sb = new StringBuilder("METOC WARNING ").Append(clock.ToString("HHmm", CultureInfo.InvariantCulture));
+        if (!string.IsNullOrEmpty(place)) sb.Append(" ").Append(place);
+        sb.Append(" (").Append(KindWord(MetocKind.MissionScript)).Append("): expected within 15 min: ").Append(Change(before, after)).Append(".");
+        return sb.ToString();
     }
 
     // A model or a series sampled at each lead (sample returns false where it has no value).
@@ -151,6 +265,7 @@ internal static class Metoc
         if (last == null || last.Steps.Count == 0 || last.Kind != next.Kind) return true;
         if ((next.Issued - last.Issued).TotalHours >= routineHours) return true;
         double shift = (next.Issued - last.Issued).TotalHours;
+        if (next.Kind == MetocKind.MissionScript) return ScriptSignificant(last, next, shift);
         foreach (var step in next.Steps.Where(s => s.LeadHours <= 12))
         {
             // the last forecast's view of the same moment
@@ -162,6 +277,23 @@ internal static class Metoc
             if (PointsApart(s.Wind, then.Wind) >= 2) return true;
         }
         return false;
+    }
+
+    // Two timetable forecasts: a new entry only when the timetable itself
+    // changed (a change the last one did not give, as when a trigger is
+    // enabled), or the present is not what the last one said it would be by
+    // now (weather set by something other than a timed trigger). A change
+    // arriving as forecast is not news: the next warning covers what is left.
+    private static bool ScriptSignificant(MetocForecast last, MetocForecast next, double shift)
+    {
+        var keys = new HashSet<string>(last.Windows.Select(w => w.Key ?? ""), StringComparer.Ordinal);
+        if (next.Windows.Any(w => !keys.Contains(w.Key ?? ""))) return true;
+        var expected = last.Now;
+        foreach (var w in last.Windows)
+            if (w.LeadHours <= shift + 1e-9) expected = w.After;
+        var s = next.Now;
+        return Math.Abs(s.SeaState - expected.SeaState) >= 2 || s.Rain != expected.Rain || s.Snow != expected.Snow || s.Thunder != expected.Thunder ||
+               s.Fog != expected.Fog || PointsApart(s.Wind, expected.Wind) >= 2;
     }
 
     // The state a forecast gives at a lead (step function: the last step at or before it).
@@ -248,7 +380,23 @@ internal static class Metoc
         return string.Join(", ", parts);
     }
 
-    internal static string Lead(double h) => h < 1 ? N(h * 60) + " min" : N(h) + " h";
+    // "45 min", "1 h 10 min", "3 h".
+    internal static string Minutes(double m)
+    {
+        int r = (int)Math.Round(m);
+        if (r < 60) return N(r) + " min";
+        return N(r / 60) + " h" + (r % 60 == 0 ? "" : " " + N(r % 60) + " min");
+    }
+
+    // "within 15 min", "in 25 to 40 min", "in 50 min to 1 h 20 min".
+    internal static string Span(double fromMin, double toMin)
+    {
+        if (fromMin < 1) return "within " + Minutes(toMin);
+        if (Math.Round(toMin) < 60) return "in " + N(Math.Round(fromMin)) + " to " + Minutes(toMin);
+        return "in " + Minutes(fromMin) + " to " + Minutes(toMin);
+    }
+
+    internal static string Lead(double h) => h < 1 - 1e-9 ? N(Math.Round(h * 60)) + " min" : N(h, "0.#") + " h";
 
     // The Intel entry: a headline, the present, then only the leads where
     // something changes ("No significant change" when nothing does).
@@ -259,6 +407,19 @@ internal static class Metoc
         if (!string.IsNullOrEmpty(place)) sb.Append(" ").Append(place);
         sb.Append(" (").Append(KindWord(f.Kind)).Append(")");
         sb.Append(": now ").Append(Describe(f.Now)).Append(".");
+        if (f.Kind == MetocKind.MissionScript)
+        {
+            // A timetable is given as a forecaster would: each change in a
+            // window on the clock, "expected", never the exact minute.
+            foreach (var w in f.Windows)
+            {
+                double a = Math.Max(0, (w.From - f.Issued).TotalMinutes), b = (w.To - f.Issued).TotalMinutes;
+                sb.Append(" Expected ").Append(w.From.ToString("HHmm", CultureInfo.InvariantCulture)).Append("-").Append(w.To.ToString("HHmm", CultureInfo.InvariantCulture))
+                  .Append(" (").Append(Span(a, b)).Append("): ").Append(Change(w.Before, w.After)).Append(".");
+            }
+            if (f.Windows.Count == 0) sb.Append(" No change expected.");
+            return sb.ToString();
+        }
         var last = f.Now;
         bool any = false;
         foreach (var step in f.Steps.Skip(1))
