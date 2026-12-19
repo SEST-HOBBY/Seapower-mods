@@ -107,7 +107,7 @@ public static partial class BetaAssemblyPolicy
         // which loads it from its own folder; it is checked with the loader.
         string entry = CompanionEntry(source, name);
         if (entry != null && (anchorChain || bepInEx))
-            return MnoDecision.Make(MnoDecision.KeepOut, "started by " + entry + ", which loads it from this folder itself; it is checked with " + entry);
+            return MnoDecision.Make(MnoDecision.Skip, CompanionSkipReason(entry));
         string dependency = HeldDependency(module, source, pass.Native, new HashSet<string>(StringComparer.OrdinalIgnoreCase));
         if (dependency != null)
             return MnoDecision.Make(MnoDecision.KeepOut, "depends on " + dependency + ". Data retained");
@@ -172,9 +172,9 @@ public static partial class BetaAssemblyPolicy
             // Keel offers them, and never beside a copy already loaded.
             string duplicate = null;
             if (!pass.Gate.Admit(source, source, message => duplicate = message))
-                return MnoDecision.Make(MnoDecision.KeepOut, WithoutLogPrefix(duplicate));
+                return DuplicateDecision(duplicate, betweenItems: true);
             string elsewhere = DuplicateGate.LoadedElsewhere(source, source, pass.LoadedNames);
-            if (elsewhere != null) return MnoDecision.Make(MnoDecision.KeepOut, WithoutLogPrefix(elsewhere));
+            if (elsewhere != null) return DuplicateDecision(elsewhere, betweenItems: false);
 
             MnoDecision decision;
             if (adapt) {
@@ -261,6 +261,39 @@ public static partial class BetaAssemblyPolicy
     // inside public types.
     private static bool IsExportedType(TypeDefinition type) =>
         type.DeclaringType == null ? type.IsPublic : type.IsNestedPublic && IsExportedType(type.DeclaringType);
+
+    // Keel files KeepOut under NOT STARTED and Skip under SKIPPED. A plugin
+    // whose code runs anyway is not a stop, so it is Skip, the category Keel
+    // itself uses for "Another copy runs":
+    //  - a companion of a pinned nested loader: the entry loads it from its
+    //    own folder after MNO checks it with the entry (19 Dec 2026, Keel-log:
+    //    "[UAV Workshop] Started ..." for all five). Keel would otherwise
+    //    start it a second time. If the entry is held, the entry's own row
+    //    says NOT STARTED and why, so nothing is hidden.
+    //  - a later copy of an assembly name that already loads: bundled
+    //    libraries such as R.A.T.S. Rigging come in every item that uses
+    //    them, and the copy that loads serves all of them. The R16 gate's
+    //    advice to untick one item is dropped: it would remove that item's
+    //    units and data.
+    // An unreadable name stays KeepOut: that copy is the problem.
+    internal static string CompanionSkipReason(string entry) =>
+        "runs through " + entry + ", which loads it from this folder itself after MNO checks it with " + entry
+        + "; Keel does not start it a second time. If it did not run, " + entry + "'s own line says why";
+
+    private const string DuplicatePrefix = "SKIPPED duplicate before CLR load: ";
+    private static readonly string[] UntickAdvice = { "; untick one of the two items.", ". Untick one of the two items." };
+
+    internal static MnoDecision DuplicateDecision(string message, bool betweenItems)
+    {
+        if (message == null || !message.StartsWith(DuplicatePrefix, StringComparison.Ordinal))
+            return MnoDecision.Make(MnoDecision.KeepOut, WithoutLogPrefix(message));
+        string reason = message.Substring(DuplicatePrefix.Length);
+        foreach (string advice in UntickAdvice)
+            if (reason.EndsWith(advice, StringComparison.Ordinal)) { reason = reason.Substring(0, reason.Length - advice.Length); break; }
+        reason = "another copy runs: " + reason.TrimEnd('.');
+        if (betweenItems) reason += ". Keep both items ticked: the copy that loads serves both";
+        return MnoDecision.Make(MnoDecision.Skip, reason);
+    }
 
     private static string Short(string hash) => String.IsNullOrEmpty(hash) ? "(none)" : hash.Length > 8 ? hash.Substring(0, 8) : hash;
 
