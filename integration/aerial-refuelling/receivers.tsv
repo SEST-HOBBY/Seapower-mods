@@ -1,0 +1,108 @@
+unit	systems	source	note
+usaf_b-52g	Boom	https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress	B-52: boom receptacle above the cockpit
+usaf_b-52h_419_flts	Boom	https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress	B-52: boom receptacle above the cockpit
+usaf_b-52o	Boom	https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress	B-52: boom receptacle above the cockpit
+usaf_b-2_spirit	Boom	https://en.wikipedia.org/wiki/Northrop_B-2_Spirit	B-2: boom receptacle
+usaf_f-117	Boom	https://en.wikipedia.org/wiki/Lockheed_F-117_Nighthawk	F-117: boom receptacle behind the cockpit
+usaf_f-16a	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+iaf_netz	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+haf_f-16c-bl50	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+haf_f-16c-bl52plus	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+iaf_f-16c-barakii	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+pol_f-16c-bl52plus	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+tuaf_f-16c	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+ch_f-16	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+ch_f-16_mlu	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+rok_kf16	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+usaf_f-16cm-bl52d	Boom	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon	F-16: boom receptacle on the spine
+usaf_f_15c_2040c	Boom	https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle	F-15: boom receptacle in the left wing root
+usaf_f-15e_se	Boom	https://en.wikipedia.org/wiki/Boeing_F-15SE_Silent_Eagle	F-15 family: boom receptacle in the left wing root
+usaf_rc_135	Boom	https://en.wikipedia.org/wiki/Boeing_RC-135	RC-135: boom receptacle
+usaf_e-3g	Boom	https://en.wikipedia.org/wiki/Boeing_E-3_Sentry	E-3: boom receptacle above the cockpit
+nato_e-3a	Boom	https://en.wikipedia.org/wiki/Boeing_E-3_Sentry	E-3: boom receptacle above the cockpit
+ch_e3d	Boom,ProbeAndDrogue	https://en.wikipedia.org/wiki/Boeing_E-3_Sentry	E-3D (ex-RAF): boom receptacle and a probe
+usn_p_8a	Boom	https://en.wikipedia.org/wiki/Boeing_P-8_Poseidon	P-8A: boom receptacle above the cockpit
+usn_p8	Boom	https://en.wikipedia.org/wiki/Boeing_P-8_Poseidon	P-8A: boom receptacle above the cockpit
+usn_p8_2027	Boom	https://en.wikipedia.org/wiki/Boeing_P-8_Poseidon	P-8A: boom receptacle above the cockpit
+usn_p-8a	Boom	https://en.wikipedia.org/wiki/Boeing_P-8_Poseidon	P-8A: boom receptacle above the cockpit
+usa_a-10a	Boom	https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II	A-10: boom receptacle in the nose
+usa_a-10c	Boom	https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II	A-10: boom receptacle in the nose
+usaf_a-10c_plus	Boom	https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II	A-10: boom receptacle in the nose
+ace_f-2a	Boom	https://en.wikipedia.org/wiki/Mitsubishi_F-2	F-2: boom receptacle, as on the F-16
+raaf_f-4e	Boom	https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II	F-4E: boom receptacle behind the cockpit
+raaf_f-4e_79	Boom	https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II	F-4E: boom receptacle behind the cockpit
+usaf_kc-10a_extender	Boom	https://en.wikipedia.org/wiki/McDonnell_Douglas_KC-10_Extender	KC-10A: boom receptacle above the cockpit
+usaf_kc-46a_boom	Boom	https://en.wikipedia.org/wiki/Boeing_KC-46_Pegasus	KC-46A: boom receptacle above the cockpit
+usaf_kc-46a_warp	Boom	https://en.wikipedia.org/wiki/Boeing_KC-46_Pegasus	KC-46A: boom receptacle above the cockpit
+usaf_ac-130j	Boom	https://www.919sow.afrc.af.mil/About-us/Fact-Sheets/Article/2626866/	AC-130J: UARRSI boom receptacle
+rok_f35a	Boom	https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II	the F-35A takes fuel by boom (the B and C carry probes); this file said drogue
+rok_kf21	Boom	https://www.shephardmedia.com/news/air-warfare/korean-kf-21-boramae-fighter-achieves-aerial-refuelling-milestone/	KF-21: refuelled from the KC-330's boom into its receptacle in 2024; this file said drogue
+usmc_kc-130j	None	https://en.wikipedia.org/wiki/Lockheed_Martin_KC-130	a KC-130 has no boom receptacle; this file listed one
+usmc_kc-130t	None	https://en.wikipedia.org/wiki/Lockheed_Martin_KC-130	a KC-130 has no boom receptacle; this file listed one
+usaf_stratotanker	None	https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker	the KC-135A has no receptacle (only a few later KC-135R(RT) do); this file listed one
+ch_kc135	None	https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker	the KC-135E has no receptacle; this file listed one
+wp_tu-95ms	ProbeAndDrogue	https://en.wikipedia.org/wiki/Tupolev_Tu-95	Tu-95: probe in the nose
+wp_tu95ms	ProbeAndDrogue	https://en.wikipedia.org/wiki/Tupolev_Tu-95	Tu-95: probe in the nose
+wp_tu95k	ProbeAndDrogue	https://en.wikipedia.org/wiki/Tupolev_Tu-95	Tu-95: probe in the nose
+wp_tu-95_bearg	ProbeAndDrogue	https://en.wikipedia.org/wiki/Tupolev_Tu-95	Tu-95: probe in the nose
+wp_tu-160	ProbeAndDrogue	https://en.wikipedia.org/wiki/Tupolev_Tu-160	Tu-160: retractable probe in the nose
+wp_su_30m	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-30	Su-30: retractable probe
+wp_su_30sm	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-30	Su-30: retractable probe
+wp_su-30sm2	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-30	Su-30: retractable probe
+wp_su_30mkk	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-30MKK	Su-30MKK: retractable probe
+wp_su_35s	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-35	Su-35: retractable probe
+wp_su-33	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-33	Su-33: retractable probe
+yns_su-33	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-33	Su-33: retractable probe
+wp_su-57	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-57	Su-57: retractable probe
+wp_su-24m2	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-24	Su-24M: retractable probe
+wp_su-24sm3	ProbeAndDrogue	https://en.wikipedia.org/wiki/Sukhoi_Su-24	Su-24M: retractable probe
+wp_mig-31k	ProbeAndDrogue	https://en.wikipedia.org/wiki/Mikoyan_MiG-31	MiG-31B and later: retractable probe
+wp_mig-35	ProbeAndDrogue	https://en.wikipedia.org/wiki/Mikoyan_MiG-35	MiG-35: retractable probe
+wp_a_50	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a_50u	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50b	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50g	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50u	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50ub	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+wp_a-50ubr	ProbeAndDrogue	https://en.wikipedia.org/wiki/Beriev_A-50	A-50: probe above the nose
+plan_j-15	ProbeAndDrogue	https://en.wikipedia.org/wiki/Shenyang_J-15	J-15: retractable probe
+plan_j-15a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Shenyang_J-15	J-15: retractable probe
+plan_j-15d	ProbeAndDrogue	https://en.wikipedia.org/wiki/Shenyang_J-15	J-15: retractable probe
+plaf_j16a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Shenyang_J-16	J-16: retractable probe
+plaf_j16d	ProbeAndDrogue	https://en.wikipedia.org/wiki/Shenyang_J-16	J-16: retractable probe
+plaaf_j-20a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Chengdu_J-20	J-20: retractable probe beside the cockpit
+usn_s-3b	ProbeAndDrogue	https://en.wikipedia.org/wiki/Lockheed_S-3_Viking	S-3: retractable probe
+usn_es-3a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Lockheed_ES-3_Shadow	ES-3A: S-3 airframe with its probe
+fr_super-etendard	ProbeAndDrogue	https://en.wikipedia.org/wiki/Dassault-Breguet_Super_%C3%89tendard	Super Etendard: retractable probe
+fr_super_etendard_modernise	ProbeAndDrogue	https://en.wikipedia.org/wiki/Dassault-Breguet_Super_%C3%89tendard	Super Etendard: retractable probe
+fr_etendard_ivm	ProbeAndDrogue	https://en.wikipedia.org/wiki/Dassault_%C3%89tendard_IV	Etendard IV: probe
+fr_etendard_ivp	ProbeAndDrogue	https://en.wikipedia.org/wiki/Dassault_%C3%89tendard_IV	Etendard IV: probe
+fr_etendard_ivpm	ProbeAndDrogue	https://en.wikipedia.org/wiki/Dassault_%C3%89tendard_IV	Etendard IV: probe
+am_tornado_ids	ProbeAndDrogue	https://en.wikipedia.org/wiki/Panavia_Tornado	Tornado: retractable probe
+am_tornado_ids_95	ProbeAndDrogue	https://en.wikipedia.org/wiki/Panavia_Tornado	Tornado: retractable probe
+am_tornado_ecr	ProbeAndDrogue	https://en.wikipedia.org/wiki/Panavia_Tornado	Tornado: retractable probe
+am_tornado_adv	ProbeAndDrogue	https://en.wikipedia.org/wiki/Panavia_Tornado_ADV	Tornado ADV: retractable probe
+usn_f-8a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8b	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8c	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8d	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8e	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8h	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8j	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8k	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_f-8l	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_rf-8a	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+usn_rf-8g	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+fr_f-8efn	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+fr_f-8efn_early	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+fr_f-8p	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+ph_f-8h	ProbeAndDrogue	https://en.wikipedia.org/wiki/Vought_F-8_Crusader	F-8: probe under a fairing on the fuselage side
+rn_sea_vixen	ProbeAndDrogue	https://en.wikipedia.org/wiki/de_Havilland_Sea_Vixen	Sea Vixen: probe on the wing
+rn_buccaneer_s1	ProbeAndDrogue	https://en.wikipedia.org/wiki/Blackburn_Buccaneer	Buccaneer: probe in front of the cockpit
+bra_a4m	ProbeAndDrogue	https://en.wikipedia.org/wiki/McDonnell_Douglas_A-4_Skyhawk	A-4: probe on the right side of the nose
+bra_f-5em	ProbeAndDrogue	https://en.wikipedia.org/wiki/Northrop_F-5	F-5EM: fixed probe
+usaf_b-21_raider	Boom	https://www.airandspaceforces.com/air-force-drops-first-images-of-b-21-aerial-refueling-testing/	B-21: boom receptacle; a KC-135 refuelled it in the 2026 flight tests
+raaf_f-35a	Boom	https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II	the F-35A takes fuel by boom (the B and C carry probes); this SEST fork had no refuelling section
+plaaf_j10c	ProbeAndDrogue	https://globaltimes.cn/page/202211/1280060.shtml	J-10C: fixed probe; refuelled by a YY-20 in the November 2022 drills
+plaaf_j-10a	ProbeAndDrogue	https://www.airforce-technology.com/projects/j-10/	J-10: fixed refuelling probe on the forward fuselage

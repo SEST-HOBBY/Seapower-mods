@@ -112,7 +112,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (156): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (157): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -232,6 +232,7 @@ shared file wins for the mods above.
   3628247436    Sea Venom - Aquilon
   3551676319    SEJJIL (Iran Ballistic Missiles)
   (local)       SEST A-10C+
+  (local)       SEST Aerial Refuelling
   (local)       SEST Combat Cost Compatibility
   (local)       SEST F-16CM JATM
   (local)       SEST Gallery

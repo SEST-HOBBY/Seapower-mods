@@ -28,7 +28,7 @@ air wing and escorts until The Gateway's imagery. Everything else is found
 by the player's own sensors.
 """
 from campaign_data import U, S
-from mission_events import E, minute, destroyed, classified, like
+from mission_events import E, minute, area, destroyed, classified, detected, like
 
 RAIN = ("SR02", "SR03", "SR04", "SR06", "SR07", "SR10", "SR11")
 SAT_CARRIER = "SRSatCarrierGroup"
@@ -119,7 +119,16 @@ def broken_supply_line(m):
 
 
 def beneath_the_south(m):
+    """SR07: Ghost Shark sowed a short line of passive buoys across VICTOR's
+    first leg on her way south, and a boat crossing it is a cue, not a fix
+    (design note: the listening line studied in Pacific 2027, built as
+    MNO's own with MNO's own vehicle); a lull between fronts."""
     m["events"] = [
+        E("BuoyLine", area("red_sub", (-57.76, 152.20), 3.0, side="red"),
+          reveal=dict(units="red_sub", level="", seconds=90),
+          intel="GHOST SHARK GS-02: Our buoy line on the tender's approach has a submarine "
+                "crossing it, north-westbound. The bearing is on your plot for ninety seconds. "
+                "A cue, not a fix: the Poseidon's field has to do the rest."),
         E("Lull", minute(40), weather=dict(rain=False, sea=5),
           intel=HOBART + "A lull between fronts. Rain easing and sea state five for about "
                 "twenty minutes: the best sonar conditions you will get today."),
@@ -259,7 +268,36 @@ def southern_convoy(m):
 
 
 def approaches(m):
+    """TS11: the Type 052D has commanded the group since October, and the
+    group fights through her: sink her and the strike in the air loses its
+    direction and turns back for the carrier (design note: a force that
+    dies with its command node, the pattern studied in Desert Storm, done
+    here with a withdrawal rather than removing units). The group's
+    commander commits a second strike early on some plays, and the 052D's
+    classification tells the player he is the kind who does (the enemy
+    commander's temperament studied in Pacific 2027). On Veteran a fourth
+    pair joins the first strike. Showers over the approaches."""
+    strike_pair(m, "red_air_two", (-40.55, 152.75), 65, "SecondStrike")
+    m["stations"]["red_air_vet"] = S(-40.66, 152.60, "Strike flight, second section", 300,
+                                     25000)
+    for n in (67, 68):
+        m["units"].append(like(m, "red_air#1", "red_air_vet", name=f"Flying Shark {n}",
+                               difficulty=("Veteran",), enter=10))
     m["events"] = [
+        E("CommanderNamed", classified("red_cv#2"),
+          intel="DIO (CANBERRA): The Type 052D is the flagship that has carried the group's "
+                "commander since October. His record off the east coast: he does not wait "
+                "for the first strike to come home before he sends the next."),
+        E("SecondStrike", minute(30), release="red_air_two", chance=0.5,
+          intel="WEDGETAIL 05: A second J-15 pair off Liaoning, low, on the first flight's "
+                "track. He has not waited."),
+        E("FlagshipLost", destroyed("red_cv#2"),
+          retreat=dict(units=["red_air", "red_air_vet"], to=[(-40.40, 152.30, 20000)]),
+          intel="WEDGETAIL 05: The 052D is gone and the J-15s in the air have broken off, "
+                "turning back for Liaoning. Nobody is directing the strike now."),
+        E("VeteranSection", detected("red_air_vet"),
+          intel="WEDGETAIL 05: Two more J-15s with the first flight, a second section. "
+                "Liaoning has put up six, not four."),
         E("Showers", minute(40), weather=dict(rain=True, clouds="Broken_3"),
           intel=MELBOURNE + "Showers are moving up from the south over the approaches. Rain "
                 "for the rest of the movement."),

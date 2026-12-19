@@ -44,7 +44,8 @@ MISSION = dict(
             "a helicopter or an FA-50 from wherever the guns let it. The battery has kept "
             "under cover with its radar off since it fired yesterday; expect it up within "
             "about five minutes, and then it will fire at what its radar finds, the convoy "
-            "included. Every round you fire comes back only from a "
+            "included. That radar lays the guns and gives the launchers their track; "
+            "without it the battery is blind. Every round you fire comes back only from a "
             "supply ship, and this is the last window that sells them."
         )),
     forces=(

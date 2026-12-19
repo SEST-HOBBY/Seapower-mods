@@ -20,12 +20,12 @@ INTEL - the campaign's opening: the Meridian network is arming the Sulu
 coast (its Peykaap missile boats are known by class) and Chinese ships are
 pushing on the shoals (the Qiongsha-class transports by class). The rest is
 found: the network's shore kit when The Drone Yard is struck, its
-Panama-flagged and Russian-flagged hulls and the smugglers' craft when the
+Panama-flagged hulls and the smugglers' craft when the
 Night Market's narco-sub and The Okean are taken, and the PLAN group in the
 Balabac Strait by the player's own sensors.
 """
 from campaign_data import U, S
-from mission_events import E, minute, area, destroyed, classified, like
+from mission_events import E, minute, area, destroyed, classified, detected, like
 
 PAGASA = "PAGASA (PUERTO PRINCESA): "
 
@@ -123,15 +123,57 @@ def the_okean(m):
 
 
 def service_at_sea(m):
-    """SL04: a fourth boat on some plays, and a squall through the
-    rendezvous."""
+    """SL04: the campaign's peak - Meridian throws what it has left at the
+    rendezvous, in waves from the south-east, and pulls at the screen with
+    decoys from the west (design note: the counterattack-on-the-convoy
+    pacing studied in Desert Storm and the difficulty-scaled raid studied in
+    Pacific 2027, rebuilt as MNO's own; see the Claude Doc "Desert
+    Storm-style missions for MNO").
+
+    The waves: the morning's three boats (placed); a fourth on some plays
+    (chance); two from Meridian's reserve, sailed once the first attack has
+    lost two boats (a response, so a player who stays alongside and fights
+    meets it during the hold); and on Veteran two more boats far out to the
+    south-east from the first minute, the slowest wave, announced only when
+    the player's sensors find them. The decoys are two smugglers' fast boats
+    running in from the Palawan side at forty knots: unknown, fast and
+    closing from the quarter nobody is watching, until someone puts a class
+    on them. Then they break off, and the report says where the attack
+    really is. A squall crosses the rendezvous mid-morning."""
     m["stations"]["raiders_two"] = S(8.0, 119.5, "Fourth Meridian boat", 320)
     m["units"].append(like(m, "raiders#1", "raiders_two", name="Meridian Escort 20",
                            held="FourthBoat"))
+    # The reserve: two more of the same hulls, 50 NM south-east.
+    m["stations"]["reserve"] = S(8.05, 119.70, "Meridian reserve", 320)
+    for n, aim in ((23, (8.78, 119.24, 0)), (24, (8.72, 119.28, 0))):
+        m["units"].append(like(m, "raiders#1", "reserve", name=f"Meridian Escort {n}",
+                               held="Reserve", route=[aim]))
+    # Veteran only: two more, far out from the first minute.
+    m["stations"]["far_wave"] = S(7.75, 120.05, "Meridian far wave", 315)
+    for n, aim in ((25, (8.76, 119.22, 0)), (26, (8.69, 119.26, 0))):
+        m["units"].append(like(m, "raiders#1", "far_wave", name=f"Meridian Escort {n}",
+                               difficulty=("Veteran",), route=[aim]))
+    # The decoys: smugglers' boats, unarmed, from the west.
+    m["stations"]["decoys"] = S(8.90, 118.62, "Fast contacts west", 100)
+    for n in (1, 2):
+        m["units"].append(U("red", "red-storm-arsenal", "_narco_speedboat", "decoys",
+                            name=f"Fast boat {n}", nation="Panama", weapons="Hold",
+                            held="Decoys", route=[(8.74, 119.04, 0)], telegraph=5))
     m["events"] = [
+        E("Decoys", minute(15), release="decoys"),
+        E("DecoysNamed", classified("decoys"),
+          retreat=dict(units="decoys", to=[(8.95, 118.45), (9.10, 118.20)], speed=5),
+          intel="NAVFORWEST: The fast contacts to the west are smugglers' speedboats, unarmed. "
+                "They were sent to pull your screen. The attack is from the south-east."),
         E("FourthBoat", minute(25), release="raiders_two", chance=0.35,
           intel="NAVFORWEST: A fourth fast craft is coming north out of the Cagayan de Tawi-"
                 "Tawi side, behind the others. Same hull. She was not in the morning count."),
+        E("Reserve", destroyed("raiders", 2), release="reserve",
+          intel="NAVFORWEST: Cagayancillo has sailed its reserve. Two more fast craft, same "
+                "hull, fifty miles south-east of the rendezvous and coming at it."),
+        E("FarWave", detected("far_wave"),
+          intel="NAVFORWEST: Two more fast craft far out to the south-east, on the same "
+                "track as the others. Meridian is putting everything it has into this."),
         E("Squall", minute(50), weather=dict(rain=True, clouds="Broken_2", sea=3),
           intel=PAGASA + "A squall is moving over the rendezvous from the south-west. Rain and "
                 "sea state three; keep the stores lines short."),
@@ -169,13 +211,34 @@ def drone_yard(m):
 
 
 def aborlan_battery(m):
-    """SL06: a Meridian boat on some plays, and the late-morning storm over
-    Palawan."""
+    """SL06: the radar is the battery's eyes - destroy it and the guns and
+    launchers go blind (design note: a site that dies with its radar, the
+    pattern studied in Desert Storm, done here with the stock sensor switch
+    instead of removing units, so the launchers are still there to be
+    destroyed and the objective still counts them). The battery's picture
+    is also the Meridian boats' long-range track, so a dead radar shortens
+    their reach to their own radar horizon. On Veteran two more boats come
+    up from the south-east from the first minute; a Meridian boat on some
+    plays, and the late-morning storm over Palawan."""
     m["stations"]["raider"] = S(8.35, 118.75, "Meridian boat", 340)
     m["units"].append(U("red", "red-storm-arsenal", "ir_ptg_peykaap_3", "raider",
                         name="Meridian Escort 22", nation="Panama", held="RaiderBoat",
                         route=[(8.95, 118.55, 0)], telegraph=4))
+    m["stations"]["pair"] = S(8.05, 119.05, "Meridian pair", 330)
+    for n, aim in ((27, (8.95, 118.64, 0)), (28, (8.92, 118.68, 0))):
+        m["units"].append(U("red", "red-storm-arsenal", "ir_ptg_peykaap_3", "pair",
+                            name=f"Meridian Escort {n}", nation="Panama",
+                            difficulty=("Veteran",), route=[aim], telegraph=3))
     m["events"] = [
+        E("RadarDown", destroyed("battery#3"),
+          sensors=dict(units=["battery#1", "battery#2", "battery#4", "battery#5"], on=False),
+          intel="NAVFORWEST: The battery's fire-control radar is off the air. With it went "
+                "the guns' laying and the launchers' track: the battery is blind. It still has "
+                "its missiles. Finish it."),
+        E("PairSeen", detected("pair"),
+          intel="NAVFORWEST: Two fast craft coming up from the south-east for the anchorage, "
+                "Peykaap hulls. If the battery's radar is still up they will have its track "
+                "on the convoy."),
         E("RaiderBoat", minute(25), release="raider", chance=0.35,
           intel="NAVFORWEST: A fast craft is running north out of the open Sulu Sea towards the "
                 "convoy anchorage. Same hull as the boats on the island road."),
@@ -230,5 +293,4 @@ INTEL = dict(prefix="SL", rows=[
     ("Panama", "ir_ptg_peykaap_3", "class", []),
     ("Meridian Maritime Group", "*", "hidden", [("class", "SLYardStruck")]),
     ("Pirates", "*", "hidden", [("class", "SLNarcoTaken")]),
-    ("Russia", "*", "hidden", [("class", "SLOkeanTaken")]),
 ])

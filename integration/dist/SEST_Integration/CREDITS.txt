@@ -39,6 +39,15 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
 map data (naturalearthdata.com, public domain).
 
+Commander portraits from Pacific 2027 - Dynamic Campaign by
+TofuFallingFromSky (workshop 3820272150), with its author's
+agreement: while that mod is loaded, Global Command Operations'
+commander picker also shows its portraits for 8 navies, read from
+that mod's own portraits folder. None of its files are copied or
+shipped here; the portraits stay its author's.
+WorldCommandersPacific2027=0 under [Runtime] in
+plugins/sest_runtime.ini turns them off.
+
 SEST's campaign ribbon strips are drawn by code: no AI imagery,
 nothing traced. Real-award strips represent the published
 designs; they are game awards, not real honours. Other award

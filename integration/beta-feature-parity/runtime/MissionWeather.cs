@@ -16,7 +16,7 @@ namespace Sest.RuntimeFixes;
 // (MNO's own campaigns, the game's and other mods' missions and scenarios):
 // the game binding of MissionWeatherRules.cs (the field) and the provider
 // ZoneSensors.cs reads (each sensor check sees the weather where it happens).
-// Owner choice 19 Dec 2026 ("Moving zoned weather", after 1.2), with the
+// Owner choice 19 Dec 2026 ("Moving zoned weather"; in 1.2 at the owner's word, 07:30 UTC), with the
 // focus "different weather on different portions of the map ... hiding
 // behind a storm or flying through thicker cloud / rain".
 //

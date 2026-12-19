@@ -9,19 +9,17 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.12.0";
+	internal const string Version = "1.13.0";
 
 	public void TriggerEntryPoint()
 	{
+		// 1.13: one line with the start's time and its longest steps
+		// (StartupClock.cs), whatever way the start ends (finally below).
+		StartupClock.Begin();
 		try
 		{
 			Assembly assembly = Api.FindType("SeaPower.ObjectBase").Assembly;
-			string text;
-			using (FileStream inputStream = File.OpenRead(assembly.Location))
-			{
-				using SHA256 sHA = SHA256.Create();
-				text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
-			}
+			string text = Api.FileSha256Hex(assembly.Location);
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
@@ -238,6 +236,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// off when absent) and while that mod is loaded, read in place.
 			WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");
 			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
+			// Default on: WorldCommanderName=0 in [Runtime] keeps DCM's picker
+			// rule (a new face keeps the name). On, in GCO's campaigns a new
+			// face draws a new name while the name box still holds the drawn
+			// one, as DCM already does for a new navy (WorldCommanderName.cs).
+			WorldCommanderName.Start(assembly, Policy.TextOption(lines, "WorldCommanderName", "1") == "1");
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
 			// briefing. On, a Global Command Operations battle opens with a
@@ -354,7 +357,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
 					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
 			}
-			// After 1.2, default on: MissionWeather=0 in [Runtime] keeps every
+			// 1.2, default on: MissionWeather=0 in [Runtime] keeps every
 			// mission's one map-wide weather. On, in missions that are not
 			// Dynamic Campaign Mod battles, the mission's timed weather moves
 			// across the map as fronts, showers, thunderstorms and fog banks
@@ -417,6 +420,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
 			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
 			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
+			// campaign's task force planner and in battle): R.A.T.S. Topographic
+			// Map also draws on the planning maps (campaign Task Force map, DCM's
+			// campaign map, Instant Action setup) through its own mission session
+			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
+			// it to battles.
+			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
@@ -446,6 +456,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 		catch (Exception error8)
 		{
 			Api.LogFailure("inactive", error8);
+		}
+		finally
+		{
+			string took = StartupClock.End();
+			if (took != null)
+			{
+				Api.Log(took);
+			}
 		}
 	}
 }
