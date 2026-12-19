@@ -6,9 +6,8 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (56): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (55): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
-  3499239964    a unit a mission places          [DEPRECATED] E-7A Wedgetail
   3459682829    a model a unit draws             A-10C
   3416372890    a weapon a loadout hangs         Apex Predators MIG-29A & F-16A
   3432668460    a unit a mission places          Auxilliary Merchant Pack
@@ -20,7 +19,7 @@ across every campaign in the pack.
   3630495619    a model a unit draws             Euromod - Cold War Spanish Navy
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
   3695809489    a unit a mission places          Euromod - Modern Japanese Maritime Self Defence Force
-  3820759806    a hull variant in use            Euromod - Modern Royal Australian Navy Mod
+  3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
   3731208477    a model a unit draws             Euromod - Modern Spanish Navy
   3755769170    a unit a mission places          F-2A 'Viper Zero'
   3607989779    a weapon a loadout hangs         F-35C Lightning II Alt. Loadouts
@@ -82,7 +81,7 @@ there is nothing more to subscribe to.
   (local)       a unit a mission places          SEST Growler NGJ + MALICE
   (local)       a unit a mission places          SEST JMSDF Mogami
   (local)       a unit a mission places          SEST RAAF F-35A JATM
-  (local)       a squadron a flight comes from   SEST RAAF Wedgetail
+  (local)       a unit a mission places          SEST RAAF Wedgetail
   (local)       a unit a mission places          SEST RAN Fleet
   (local)       a unit a mission places          SEST Replenishment At Sea
 
@@ -91,14 +90,14 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (186): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (187): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
   3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
   3781062859    <<E-3G>>
   3673908868    <<Tu-16N>>
-  3403661005    [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles
+  3817593145    [CT] UNREP
   3414146266    A-10A Thunderbolt II
   3855256787    ADM-160-N MALD-N
   3425450153    AH-64 Apache
@@ -125,6 +124,7 @@ shared file wins for the mods above.
   3628201887    Clemenceau-class Aircraft Carrier
   3807187341    Combat Cost Tracker
   3819427362    Contact Log
+  3839698527    Controls & Settings
   3806686336    Coordinated Strike Tool
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor

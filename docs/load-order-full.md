@@ -2,7 +2,7 @@
 
 Generated from `data/mod-catalog.json` by `tools/generate_load_order.py` — 224 active subscriptions plus the SEST Integration Pack (27 packs consolidated). Top of the Mod Manager = highest priority: the higher-listed mod wins file conflicts.
 
-This is a tier grouping, NOT the load order. The canonical Mod Manager order is `data/load-order.tokens.txt` (225 entries: SEST_Integration plus the 224 Workshop mods); the pack ships it as LOAD-ORDER.txt and SETUP writes it. Where the numbering below differs, the canonical order wins (for example, its last four are **Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor**, **Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)**, **Ka-52K Katran (alt-history 1985)** and **Cruise Ships & Liners**).
+This is a tier grouping, NOT the load order. The canonical Mod Manager order is `data/load-order.tokens.txt` (225 entries: SEST_Integration plus the 224 Workshop mods); the pack ships it as LOAD-ORDER.txt and SETUP writes it. Where the numbering below differs, the canonical order wins (for example, its last four are **Ka-52K Katran (alt-history 1985)**, **Cruise Ships & Liners**, **Controls & Settings** and **[CT] UNREP**).
 
 Tier 0 is the SEST block and must stay unbroken at the top. Tiers 1–3 are ordered deliberately (position changes behavior). Tiers 4–6 are listed alphabetically here — within them, order only matters between mods flagged in the conflict watchlist (`docs/conflicts-and-load-order.md`).
 
@@ -102,31 +102,31 @@ Tier 0 is the SEST block and must stay unbroken at the top. Tiers 1–3 are orde
 74. 3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
 75. <<E-3G>>
 76. <<Tu-16N>>
-77. [DEPRECATED] E-7A Wedgetail — *KEEP — the only source of E7A_Wedgetail, which the campaigns place; SEST RAAF Wedgetail and SEST RAAF Bases depend on it*
-78. [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles — *KEEP — the only source of S-70B-2_Seahawk, which the campaigns place; SEST RAN Fleet and SEST RAAF Bases depend on it*
-79. A-10A Thunderbolt II
-80. A-10C
-81. ADM-160-N MALD-N
-82. AH-64 Apache
-83. Anduril FQ-44 Fury US Navy Carrier Wingmen
-84. Apex Predators MIG-29A & F-16A
-85. Armed Oil Rig with Helo MOD
-86. ARRW (AGM-183)
-87. B-1B Lancer
-88. B-2 Spirit
-89. B-21 Raider
-90. B-52H Stratofortress
-91. Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
-92. Boeing MQ-28A & MQ-28N Ghost Bat
-93. Boeing P-8 Poseidon
-94. Bréguet Br.1050 Alizé — *canonical order puts it below The Royal Navy and RADF, above Aquilon*
-95. Buildings and Targets for Missions
-96. BUK-M3
-97. CH-53E Standalone v0.1.0
-98. ChengDu J-10C Vigorous Dragon
-99. Chinese UAV Collection — Fictional
-100. Civil Aircraft Mod (Airbus Family)
-101. Civilian AS350 Ecureuil/AStar MOD
+77. [CT] UNREP
+78. A-10A Thunderbolt II
+79. A-10C
+80. ADM-160-N MALD-N
+81. AH-64 Apache
+82. Anduril FQ-44 Fury US Navy Carrier Wingmen
+83. Apex Predators MIG-29A & F-16A
+84. Armed Oil Rig with Helo MOD
+85. ARRW (AGM-183)
+86. B-1B Lancer
+87. B-2 Spirit
+88. B-21 Raider
+89. B-52H Stratofortress
+90. Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
+91. Boeing MQ-28A & MQ-28N Ghost Bat
+92. Boeing P-8 Poseidon
+93. Bréguet Br.1050 Alizé — *canonical order puts it below The Royal Navy and RADF, above Aquilon*
+94. Buildings and Targets for Missions
+95. BUK-M3
+96. CH-53E Standalone v0.1.0
+97. ChengDu J-10C Vigorous Dragon
+98. Chinese UAV Collection — Fictional
+99. Civil Aircraft Mod (Airbus Family)
+100. Civilian AS350 Ecureuil/AStar MOD
+101. Controls & Settings
 102. Cruise Ships & Liners
 103. David's Sling
 104. Dynamic Campaign Mod

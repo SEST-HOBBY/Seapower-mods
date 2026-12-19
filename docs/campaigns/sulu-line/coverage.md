@@ -106,14 +106,15 @@ Left in the load order because removing one changes which file wins for the mods
 | `clemenceau-class-carrier` | Clemenceau-class Aircraft Carrier |
 | `combat-cost-tracker` | Combat Cost Tracker |
 | `contact-log` | Contact Log |
+| `controls-and-settings` | Controls & Settings |
 | `coordinated-strike-tool` | Coordinated Strike Tool |
 | `cruise-ships-liners` | Cruise Ships & Liners |
+| `ct-unrep` | [CT] UNREP |
 | `custom-loadout-editor` | Custom Loadout Editor |
 | `davids-sling` | David's Sling |
 | `dingtools-weapon-pack` | Dingtools Weapon Pack |
 | `dynamic-campaign-mod` | Dynamic Campaign Mod |
 | `e-3g` | <<E-3G>> |
-| `e-7a-wedgetail` | [DEPRECATED] E-7A Wedgetail |
 | `ec-2-stand-off-jammer` | EC-2 Stand Off Jammer |
 | `emad-iran-bm` | EMAD |
 | `etendard-family` | Etendard Family Jets |
@@ -222,7 +223,6 @@ Left in the load order because removing one changes which file wins for the mods
 | `s-300pmu2` | S-300PMU2 |
 | `s-350-vityaz` | S-350 Vityaz |
 | `s-500` | S-500 |
-| `s-70b-2-seahawk` | [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles |
 | `sa-21-s400` | SA-21/S-400 SAM |
 | `saab-aewc-pack` | SAAB AEW&C PACK |
 | `saronic-corsair-asv` | Saronic Corsair ASV |

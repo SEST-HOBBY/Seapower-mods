@@ -127,7 +127,7 @@ MISSION = dict(
           slot="CAP"),
         U("blue", "p-8-poseidon", "usn_p8", "kiwi", squadron="Squadron6",
           name="Kiwi 05", alt=8000, loadout="ASW"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         U("blue", "merchants-expanded", "civ_ms_mairangi_bay", "convoy",
           name="MV Coral Pioneer"),

@@ -79,6 +79,66 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "SEST_Allied_Fixes"
 
+# Workshop items MNO no longer requires whose files this pack still builds
+# from: the last export of each, kept beside this script with its provenance
+# (retired-upstream/<id>/README.txt). 3403661005, Pog Frog's deprecated
+# S-70B-2, left the Required Items in MNO 1.2 (owner, 19 Dec 2026: "Swap both
+# in 1.2"): MNO keeps its S-70B-2_Seahawk unit, now on Royal Australian
+# Defence Forces' copy of the same model (SEAHAWK_MODEL below).
+RETIRED_UPSTREAM = {"3403661005": Path(__file__).resolve().parent / "retired-upstream" / "3403661005"}
+
+
+def upstream(mod, *rel):
+    """A donor file: mods-source/<mod>/..., or the kept copy of a retired item."""
+    base = RETIRED_UPSTREAM.get(mod, ROOT / "mods-source" / mod)
+    return base.joinpath(*rel)
+
+
+# The S-70B-2_Seahawk's model. 3403661005 drew Jason Simpson's S-70B-2 from
+# its own aircraft/S-70B-2_Seahawk/; Royal Australian Defence Forces
+# (3455404959, a Required Item) ships the same S-70B-2_Seahawk.obj and .obj_d
+# (identical bytes on the owner's PC, 19 Dec 2026) in aircraft/
+# ran_S-70B-2_Seahawk/, with the same material file names, its RAN texture in
+# place of the SH-2F one. The unit's folder keys (nine, all of them
+# ResourcesFolder, ResourcesMeshFolder or ResourcesMaterialFolder) move there.
+SEAHAWK_MODEL = ("aircraft/S-70B-2_Seahawk/", "aircraft/ran_S-70B-2_Seahawk/", "3455404959")
+# Its Hellfire's model: the shared one US Naval Aviation (3737267013) and
+# three other Required Items ship, which their own AGM-114B/K rounds draw.
+HELLFIRE_MODEL = {"ResourcesFolder": "assets/models/ammunition/agm-114/",
+                  "ResourcesRoot": "agm-114.obj",
+                  "ResourcesMesh": "agm-114b",
+                  "ResourcesMaterial": "agm-114b_mat.ini"}
+HELLFIRE_MODEL_MOD = "3737267013"
+
+
+def repoint_seahawk(text):
+    """The S-70B-2_Seahawk with its model in Royal Australian Defence Forces' folder."""
+    old, new, mod = SEAHAWK_MODEL
+    folder = ROOT / "mods-source" / mod / new
+    for name in sorted(set(re.findall(r"^Material=(S-70B-2_Seahawk_[\w-]+\.ini)", text, re.M))):
+        if not (folder / name).is_file():
+            sys.exit(f"S-70B-2_Seahawk: {mod} no longer ships {new}{name} - re-check SEAHAWK_MODEL")
+    n = len(re.findall(rf"^Resources\w*Folder={re.escape(old)}", text, re.M))
+    if n < 3 or text.count(old) != n:
+        sys.exit(f"S-70B-2_Seahawk: {text.count(old)} mentions of {old}, {n} of them folder keys - "
+                 "re-check SEAHAWK_MODEL")
+    return text.replace(old, new)
+
+
+def hellfire_round():
+    """3403661005's agm-114 round, its model the shared Hellfire."""
+    text = upstream("3403661005", "ammunition", "agm-114.ini").read_text(encoding="utf-8-sig")
+    mat = ROOT / "mods-source" / HELLFIRE_MODEL_MOD / HELLFIRE_MODEL["ResourcesFolder"] / HELLFIRE_MODEL["ResourcesMaterial"]
+    if not mat.is_file():
+        sys.exit(f"agm-114: {HELLFIRE_MODEL_MOD} no longer ships {mat.relative_to(ROOT)} - re-check HELLFIRE_MODEL")
+    for key, value in HELLFIRE_MODEL.items():
+        text, k = re.subn(rf"^{key}=[^\n]*$", f"{key}={value}", text, count=1, flags=re.M)
+        if k != 1:
+            sys.exit(f"agm-114: no {key}= line - the kept copy changed")
+    return ("# SEST Allied Fixes: Pog Frog's AGM-114 from the retired S-70B-2 item (3403661005,\n"
+            "# retired-upstream/), the round MNO's S-70B-2_Seahawk carries. Only the model keys\n"
+            f"# differ: the shared Hellfire model {HELLFIRE_MODEL_MOD} and other Required Items ship.\n" + text)
+
 sys.path.insert(0, str(ROOT / "integration"))
 from common.a10c import fix_squadron_count, register_ir_head  # noqa: E402
 from common.ras import make_reloadable  # noqa: E402
@@ -783,8 +843,22 @@ def main():
         "220-knot terminal speed target. This is an experimental game profile. "
         "Eligible against aircraft, drones, ships and land targets. Its slow "
         "cruise is intended for surface targets and slow aircraft. Same "
-        "airframe and warhead as the APKWS II.\n",
+        "airframe and warhead as the APKWS II.\n"
+        "agm-114=AGM-114,Hellfire,Land Attack,"
+        "Laser-guided air-to-surface missile carried by helicopters against "
+        "small craft, vehicles and buildings.\n",
         encoding="utf-8")
+    (OUT / "ammunition" / "agm-114.ini").write_text(hellfire_round(), encoding="utf-8")
+    (lang / "aircraft_names.ini").write_text(
+        "# The S-70B-2_Seahawk's names, as the retired item (3403661005) gave them.\n"
+        "[S-70B-2_Seahawk]\n"
+        "Type=Helicopter\n"
+        "Default=S-70B-2,S-70B-2\n"
+        "Squadron1=S-70B-2 'Tiger',S-70B-2\n"
+        "Callsigns=Squadron1,Tiger 72\n",
+        encoding="utf-8")
+    print("  agm-114 (the S-70B-2's Hellfire, from the retired item, shared Hellfire model) "
+          "and the S-70B-2_Seahawk's names")
     (lang / "loadout_names.ini").write_text(
         "[LoadoutNames]\nSEST_REDBACK=SEST Redback Strike (AGR-30 guided rockets)\n",
         encoding="utf-8")
@@ -903,7 +977,7 @@ def main():
         ("3820759806", "raaf_fa-18a_2011.ini", "CAS", [("usn_lau-10a", "pod", 2)]),
     ]
     for mod, fname, donor, pylons, *opts in ROLLOUT:
-        csrc = ROOT / "mods-source" / mod / "aircraft" / fname
+        csrc = upstream(mod, "aircraft", fname)
         cdst = OUT / "aircraft" / fname
         if not csrc.exists():
             if cdst.exists():
@@ -941,6 +1015,9 @@ def main():
         if fname in NIGHT_VISION:
             ct = set_night_vision(ct, fname, NIGHT_VISION[fname])
             extra += ", FLIR night vision explicit"
+        if fname == "S-70B-2_Seahawk.ini":
+            ct = repoint_seahawk(ct)
+            extra += f", model from {SEAHAWK_MODEL[2]} {SEAHAWK_MODEL[1]}"
         if fname == "usa_a-10c.ini":
             # Two defects in the standard aircraft, repaired here because
             # this pack already ships the file. They are bugs, not the

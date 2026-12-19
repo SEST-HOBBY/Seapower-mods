@@ -188,3 +188,196 @@ class CommittedIndex(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ACF = '''"AppWorkshop"
+{
+	"appid"		"1286220"
+	"WorkshopItemsInstalled"
+	{
+		"%(loader)s"	{ "size" "1" }
+		"%(mno)s"	{ "size" "1" }
+		"1001"	{ "size" "1" }
+		"1003"	{ "size" "1" }
+		"2001"	{ "size" "1" }
+		"2002"	{ "size" "1" }
+		"2003"	{ "size" "1" }
+		"9001"	{ "size" "1" }
+	}
+	"WorkshopItemDetails"
+	{
+		"%(loader)s"	{ "subscribedby" "1" }
+		"%(mno)s"	{ "subscribedby" "1" }
+		"1001"	{ "subscribedby" "1" }
+		"1003"	{ "subscribedby" "1" }
+		"2001"	{ "subscribedby" "1" }
+		"2002"	{ "subscribedby" "1" }
+		"2003"	{ "subscribedby" "1" }
+		"2004"	{ "subscribedby" "1" }
+		"9001"	{ "subscribedby" "1" }
+		"9002"	{ "manifest" "5" }
+	}
+}
+''' % {"loader": ww.MNO_LOADER, "mno": ww.MNO_ITEM}
+
+USERSETTINGS = """[General]
+Foo=1
+[LoadOrder]
+Mod2Directory=%(mno)s,True,%(mno)s
+Mod1Directory=%(loader)s,True,%(loader)s
+Mod3Directory=1001,True,1001
+Mod4Directory=1003,False,1003
+Mod5Directory=2001,True,2001
+Mod6Directory=1002,False,1002
+Mod7Directory=SEST_Integration,False,0
+NumberOfModFiles=7
+[AutoGen]
+Mod9Directory=7777,True,7777
+""" % {"loader": ww.MNO_LOADER, "mno": ww.MNO_ITEM}
+
+
+class Subscriptions(unittest.TestCase):
+    """A PC with every kind of item the report sorts (invented ids).
+
+    1001 required, ticked; 1002 required, not subscribed (MISSING); 1003
+    required, unticked (OFF); 2001 extra, ticked (EXTRA ON); 2002 extra, off;
+    2003 extra kept on purpose; 2004 subscribed, not downloaded; 9001 retired
+    and still subscribed; 9002 retired, unsubscribed, folder left behind;
+    _old a non-Workshop folder; SEST_Integration a local load-order entry."""
+
+    def setUp(self):
+        self.subscribed, self.installed = ww.read_subscriptions(ACF)
+        self.load_order = ww.read_load_order(USERSETTINGS)
+        folders = {k: "" for k in self.installed}
+        folders.update({"9002": "", "_old": ""})
+        retired = {"9001": {"id": "9001", "why": "replaced", "since": "1.2"},
+                   "9002": {"id": "9002", "title": "Old pack", "why": "replaced by MNO", "since": "1.0"}}
+        self.rep = ww.subscription_report(fixture_index(), self.subscribed, self.installed, folders,
+                                          self.load_order, retired, {"2003": "study"}, {"2001": "Extra jet"})
+
+    def ids(self, key):
+        return [r["id"] for r in self.rep[key]]
+
+    def test_vdf_reads_subscribers_only(self):
+        self.assertIn("2004", self.subscribed)
+        self.assertNotIn("9002", self.subscribed)  # entry without subscribedby
+        self.assertEqual(len(self.installed), 8)
+
+    def test_load_order_is_sorted_and_only_from_its_section(self):
+        self.assertEqual(self.load_order[0], (ww.MNO_LOADER, True))
+        self.assertEqual(self.load_order[1], (ww.MNO_ITEM, True))
+        self.assertNotIn(("7777", True), self.load_order)
+        self.assertEqual(len(self.load_order), 7)
+
+    def test_categories(self):
+        self.assertEqual(self.ids("missing"), ["1002"])
+        self.assertEqual(self.ids("off"), ["1003"])
+        self.assertEqual(self.ids("extra_on"), ["2001"])
+        self.assertEqual(self.ids("extra_off"), ["2002", "2004"])
+        self.assertEqual(self.ids("kept"), ["2003"])
+        self.assertEqual(self.ids("retired"), ["9001"])
+        self.assertEqual(self.ids("leftover"), ["9002", "_old"])
+        self.assertEqual(self.ids("not_on_disk"), ["2004"])
+        self.assertEqual(self.ids("stale_load_order"), ["1002", "SEST_Integration"])
+        self.assertEqual(self.rep["ok"], 3)  # Loader, MNO, 1001
+
+    def test_titles_and_links(self):
+        extra = self.rep["extra_on"][0]
+        self.assertEqual(extra["title"], "Extra jet")
+        self.assertTrue(extra["url"].endswith("?id=2001"))
+        self.assertEqual(self.rep["leftover"][0]["title"], "Old pack")
+        self.assertEqual(self.rep["leftover"][1]["url"], "")
+
+    def test_exit_code(self):
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(ww.print_subscriptions(self.rep), 1)
+            clean = dict(self.rep, missing=[], off=[])
+            self.assertEqual(ww.print_subscriptions(clean), 0)
+
+    def test_keep_accepts_ids_lists_and_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "keep.txt"
+            f.write_text("# study\n3820272150  # Pacific 2027\n\n3855294021\n", encoding="utf-8")
+            keep = ww.read_keep(["111,222", str(f)])
+        self.assertEqual(sorted(keep), ["111", "222", "3820272150", "3855294021"])
+        self.assertEqual(keep["3820272150"], "Pacific 2027")
+
+
+ITEM_PAGE = """<div class="workshopItemTitle">Big campaign</div>
+<div class="requiredItemsContainer" id="RequiredItems">
+  <a href="https://steamcommunity.com/workshop/filedetails/?id=2002" target="_blank" data-subscribed="0">
+    <div class="requiredItem">
+      Needed sub &amp; more		</div>
+  </a>
+  <a href="https://steamcommunity.com/workshop/filedetails/?id=5555" target="_blank" data-subscribed="0">
+    <div class="requiredItem">Absent pack</div>
+  </a>
+</div>
+<!-- created by -->
+<a href="https://steamcommunity.com/workshop/filedetails/?id=7777"><div class="requiredItem">not a requirement</div></a>
+"""
+
+
+class OtherModsRequirements(unittest.TestCase):
+    """Another subscribed mod's Steam Required Items outrank "extra" and
+    "retired": the 19 Dec 2026 mix-up (Pacific 2027 needs its Extras and the
+    JMSDF packs, which only overlapped with MNO) cannot recur."""
+
+    def report(self, requires):
+        subscribed, installed = ww.read_subscriptions(ACF)
+        folders = {k: "" for k in installed}
+        retired = {"9001": {"id": "9001", "why": "replaced", "since": "1.2"}}
+        return ww.subscription_report(fixture_index(), subscribed, installed, folders,
+                                      ww.read_load_order(USERSETTINGS), retired, {"2003": "study"},
+                                      {"2001": "Extra jet", "2003": "Big campaign"}, requires)
+
+    def test_parse_required_items(self):
+        self.assertEqual(ww.parse_required_items(ITEM_PAGE),
+                         [("2002", "Needed sub & more"), ("5555", "Absent pack")])
+        self.assertEqual(ww.parse_required_items('<div class="workshopItemTitle">x</div>'), [])
+        self.assertIsNone(ww.parse_required_items("<html>Sign in</html>"))
+
+    def test_fetch_failure_is_unknown_not_empty(self):
+        def boom(url):
+            raise OSError("no route")
+        self.assertEqual(ww.fetch_requirements(["2003"], fetch=boom, pause=0), {"2003": None})
+        self.assertEqual(ww.fetch_requirements(["2003"], fetch=lambda u: ITEM_PAGE, pause=0)["2003"][0][0],
+                         "2002")
+
+    def test_needed_items_are_never_removable(self):
+        rep = self.report({"2003": ww.parse_required_items(ITEM_PAGE),
+                           "2001": [("9001", "Retired thing")], "2002": []})
+        ids = lambda key: [r["id"] for r in rep[key]]
+        self.assertEqual(ids("needed"), ["2002", "9001"])
+        self.assertNotIn("2002", ids("extra_off"))
+        self.assertEqual(ids("retired"), [])
+        self.assertIn("required by Big campaign", rep["needed"][0]["why"])
+        self.assertIn("MNO itself no longer uses it", rep["needed"][1]["why"])
+        self.assertEqual(ids("missing_for_others"), ["5555"])
+        self.assertEqual(rep["missing_for_others"][0]["title"], "Absent pack")
+        self.assertTrue(rep["requirements_checked"])
+
+    def test_unchecked_says_so(self):
+        import contextlib
+        import io
+        for requires, words in ((None, "NOT checked"), ({"2003": None}, "Could not read")):
+            rep = self.report(requires)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                ww.print_subscriptions(rep)
+            self.assertIn(words, out.getvalue())
+            self.assertNotIn("safe to unsubscribe", out.getvalue())
+
+
+class RetiredList(unittest.TestCase):
+    def test_retired_items_are_not_required(self):
+        index = ww.load_index()
+        required = {r["id"] for r in index["required"]} | set(index["loaders"]) | {ww.MNO_ITEM}
+        retired = ww.load_retired()
+        self.assertTrue(retired)
+        self.assertEqual(sorted(set(retired) & required), [],
+                         "data/workshop-retired.json lists an item MNO still requires")
+        for wid, r in retired.items():
+            self.assertTrue(wid.isdigit() and r.get("why") and r.get("since"), wid)

@@ -92,5 +92,20 @@
     "search_pattern_expert": { "name": "ISR planner" },
     "torpedo_expert": { "name": "Undersea warfare specialist" },
     "ground_pounder": { "name": "Interdiction planner" }
-  }
+  },
+  "external": [
+    {
+      "id": "pacific-2027",
+      "title": "Pacific 2027 - Dynamic Campaign",
+      "author": "TofuFallingFromSky",
+      "workshop": "3820272150",
+      "assembly": "DynamicCampaignMod.Fork",
+      "folder": "portraits",
+      "switch": "WorldCommandersPacific2027",
+      "navies": ["usn", "plan", "jmsdf", "soviet", "ran", "rokn", "rocn", "philippine"],
+      "skipRoles": ["aviator", "airbase_staff", "ground"],
+      "skipSex": ["f"],
+      "why": "Player Spectre via the owner, 18 Dec 2026: Pacific 2027's commander portraits in GCO for more variety. Read in place from Pacific 2027's own portraits folder (its manifest is DCM's format plus role and sex), only while its DynamicCampaignMod.Fork assembly is loaded and WorldCommandersPacific2027=1; nothing of it is copied into MNO. Off until TofuFallingFromSky agrees (permissions/drafts-1.0/50-pacific-2027.txt). Only the eight navies that DCM's book has (its air forces, armies, rocket force and KPA navy are not DCM navies). Left out: aviator, airbase_staff and ground faces (flight kit and army or air force dress; owner, 16 Dec 2026: flight suits do not look like commanders) and faces tagged f, because DCM 1.0.5 names its commanders from men's first names only and would give them a man's name."
+    }
+  ]
 }

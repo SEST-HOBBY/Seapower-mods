@@ -1,40 +1,63 @@
-SEST GALLERY
+MNO GALLERY
 
-A photo gallery of the units in the SEST collection: 517 real photographs,
-88 flags and 12 loading-screen backgrounds, indexed against the original 190 Workshop
-mods and Modern Naval Operations.
+The photo gallery of Modern Naval Operations (MNO): the real photographs MNO
+uses for its units, with their credits, the units each one pictures in the
+game, and an index of the units and weapons in the collection.
 
 HOW TO OPEN IT
 1. In Sea Power's Mod Manager, select Modern Naval Operations and press
-   Open Folder (or browse to the pack's Workshop folder).
+   Open Folder (or browse to MNO's Workshop folder, 3849057685).
 2. Open the Gallery folder.
 3. Double-click gallery.html. It opens in your web browser and works offline.
 
+WHAT THE NUMBERS MEAN
+The top of gallery.html counts what this folder holds when the page opens,
+so its numbers always match the installed version:
+- Real photographs: the photographs in images/, each counted once and
+  credited in PHOTO_CREDITS.txt.
+- Units shown by a photo of their own type: units whose encyclopedia
+  picture is a photograph of that ship, aircraft or vehicle itself, or of
+  its exact variant.
+- Units shown by a photo of a related class: units that have no photograph
+  of their own yet, so their picture shows a sister ship or a related
+  variant and says "Class photo". A photograph can picture several units
+  (every ship of a class, every variant of an aircraft), so these units
+  share photographs; the line under the numbers says how many, and which
+  photograph is shared most.
+- Unit and weapon records: the entries in the unit index (see below).
+The Encyclopedia tab lists every one of those units and shows its picture as
+the game draws it.
+
 IN THE GAME
-The same photos appear in the game itself, in two places:
-- the encyclopedia: 601 units show one of these photos as their picture,
-  with the credit on the picture. Where a unit has no exact photo, a photo
-  of the same class is used and the picture says "Class photo".
-- every SEST mission briefing: a RECOGNITION section at the end of the
+The same photographs appear in the game in two places:
+- the encyclopedia: each unit in the Encyclopedia tab shows its photograph,
+  with the credit on the picture (MNO's ui/profiles folder);
+- every MNO mission briefing: a RECOGNITION section at the end of the
   briefing text shows the classes of your own forces and the expected
   opposition, with credits.
-The full collection, with the unit index, lives in this gallery.
 
 WHAT IS IN IT
-gallery.html          Photos, unit index, collection and systems.
+gallery.html          Photographs, encyclopedia pictures, unit index,
+                      collection and systems.
 visual_overhaul.html  Flags and loading-screen backgrounds.
-PHOTO_CREDITS.txt     Creator, licence, source and changes for every photo.
+PHOTO_CREDITS.txt     Creator, licence, source and changes for every photograph.
 VISUAL_CREDITS.txt    The same for the flags and backgrounds.
-data/                 The indexes as spreadsheets (CSV).
+encyclopedia.js       The units with an encyclopedia photo, and the photograph
+                      each one shows.
+data/                 The unit index as spreadsheets (CSV).
+
+THE UNIT INDEX
+The Unit index, Collection and Systems tabs and the spreadsheets in data/
+were compiled on 5 October 2026 against the 190 Workshop mods the collection
+had then, plus MNO. Mods added to the collection since are not indexed yet;
+the Encyclopedia tab and the counts at the top are current.
 
 ABOUT THE PHOTOS
-Only real photographs are used. No AI imagery. Each photo keeps its own
+Only real photographs are used. No AI imagery. Each photograph keeps its own
 licence (public domain, CC0, CC BY, CC BY-SA or OGL); the credits files give
 the creator, licence and source page for each one, and they must stay with
-the photos if you pass them on. 22 photos were supplied by the SEST author in
-October 2026; their credits are as the author recorded them, and a photo
-marked "Credit to be added" has not been credited yet.
+the photographs if you pass them on. Photographs supplied by the MNO author
+carry the credit the author recorded.
 
-Not every unit has an exact photo. Many use a photo of the same family, an
-earlier variant or a related system, and each one says which. Units with no
-photo yet are listed as photo gaps.
+Not every unit has a photograph yet. Many use a photograph of the same
+class, an earlier variant or a related system, and each one says which.

@@ -39,6 +39,8 @@ internal static class PatchCensus
     internal sealed class Entry
     {
         internal string Method, Kind, Owner, Assembly;
+        // Where the patch method's assembly was loaded from ("" for one loaded from bytes).
+        internal string Location = "";
         internal int Priority;
         internal bool Skips;
     }
@@ -110,12 +112,19 @@ internal static class PatchCensus
                         Owner = t.GetField("owner")?.GetValue(p) as string ?? "?",
                         Priority = t.GetField("priority")?.GetValue(p) is int pr ? pr : 400,
                         Assembly = pm?.DeclaringType?.Assembly.GetName().Name ?? "?",
+                        Location = LocationOf(pm?.DeclaringType?.Assembly),
                         Skips = kind == "Prefixes" && pm != null && pm.ReturnType == typeof(bool),
                     });
                 }
             }
         }
         return list;
+    }
+
+    private static string LocationOf(Assembly assembly)
+    {
+        try { return assembly?.Location ?? ""; }
+        catch (NotSupportedException) { return ""; }
     }
 
     internal static bool Ours(Entry e) => e.Owner.StartsWith("io.github.sest-hobby", StringComparison.Ordinal) || e.Assembly.StartsWith("SEST.", StringComparison.Ordinal);
