@@ -95,9 +95,7 @@ internal static class DcmAttach
         {
             string path = BetaAssemblyPolicy.OriginalLocation(a);
             if (!string.IsNullOrEmpty(path) && File.Exists(path))
-                using (var hash = SHA256.Create())
-                using (var stream = File.OpenRead(path))
-                    sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+                sha = Api.FileSha256Hex(path);
         }
         catch { sha = ""; }
         shas[a] = sha;
@@ -132,15 +130,11 @@ internal static class DcmAttach
     // Null when the loaded DCM image is a reviewed one (data/dcm-images.json).
     internal static string Refusal(Assembly a, string feature)
     {
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            return DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), feature);
+        return DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), feature);
     }
 
     internal static string Version(Assembly a)
     {
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            return DcmImages.Name(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant());
+        return DcmImages.Name(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)));
     }
 }

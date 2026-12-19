@@ -119,10 +119,7 @@ internal static class WorldCableTap
     {
         try
         {
-            string sha;
-            using (var hash = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            string sha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
             if (DcmImages.Refusal(sha, "the cable tap") is string refused)
             {
                 Api.Log("cable tap not installed: " + refused + "; " + Retained);
