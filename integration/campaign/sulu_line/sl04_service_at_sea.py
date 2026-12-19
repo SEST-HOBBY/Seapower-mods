@@ -50,14 +50,16 @@ MISSION = dict(
             "ship north with her to the withdrawal box, twenty miles up.\\n\\nMeridian has "
             "her movement. Three fast attack craft sailed from Cagayancillo at 0500, and the "
             "drone that found "
-            "her at first light is due back on station within about five minutes. A ship "
+            "her at first light is due back on station within about five minutes. Naval Forces "
+            "West does not think those three are all Meridian has at Cagayancillo. A ship "
             "alongside and slowed down is the easiest "
-            "target in the Sulu Sea; keep a screen out while the others replenish."
+            "target in the Sulu Sea; keep a screen out while the others replenish, and "
+            "put a class on anything fast before you turn the screen to meet it."
         )),
     forces=(
         "Your task group, its aircraft and any supply ships you own. The charter: MV Sulu "
         "Provider, a working supply ship. Opposing: three Meridian fast attack craft and a "
-        "spotter drone. Neutral: an inter-island freighter."
+        "spotter drone, with more boats at Cagayancillo. Neutral: an inter-island freighter."
     ),
     special=(
         "The service window: the lead ship within three miles of Sulu Provider at the "
@@ -160,5 +162,5 @@ MISSION = dict(
                     "RAN frigate and her MH-60R released from the Arafura. Nothing is rearmed "
                     "here: the rearm is the charter at the rendezvous."
                 )),
-    role="logistics",
+    role="counterattack",
 )
