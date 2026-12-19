@@ -4,7 +4,8 @@
 3820272150  # Pacific 2027 - Dynamic Campaign (own campaign)
 3855294021  # Pacific 2027 Extras: required by Pacific 2027 (carries MALD-N, FAMM/MACE, Rapid Dragon)
 3814016483  # JMSDF Destroyer Custom Model Pack: required by Pacific 2027
-3833955155  # Modern JMSDF Submarines: required by Pacific 2027
+3833955155  # Modern JMSDF Submarines: required by Pacific 2027 (its jmsdf_ss_jsm_* subs; MNO's Euromod ids differ)
+3849836588  # FAMM and MACE Loadouts: owner keeps it (19 Dec 2026)
 3584490776  # Republic of China (Taiwan) Navy: required by Pacific 2027
 3835631007  # Gripen: no MNO copy
 3840865933  # Shandong: no MNO copy
