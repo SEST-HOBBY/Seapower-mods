@@ -296,7 +296,7 @@ to; the repository also builds each of them on its own.
 (local)       library                          SEST Name Fixes
 (local)       unit                             SEST RAAF Bases
 (local)       unit                             SEST RAAF F-35A JATM
-(local)       squadron                         SEST RAAF Wedgetail
+(local)       unit                             SEST RAAF Wedgetail
 (local)       unit                             SEST Rafale F5
 (local)       unit                             SEST RAN Fleet
 (local)       squadron                         SEST Raptor Squadrons
