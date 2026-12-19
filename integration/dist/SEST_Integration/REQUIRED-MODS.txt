@@ -242,13 +242,15 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (22):
+In the collection for other campaigns and scenarios (26):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
 
+3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
+3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
@@ -256,7 +258,9 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3591820675    other campaigns                  F-8 Crusader
 3412480633    other campaigns                  Ground Upgrade: IFV
 3410473695    other campaigns                  Ground Upgrade: MBT
+3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
 3556629790    other campaigns                  ICBM silos
+3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3759042728    other campaigns                  Mare Nostrum '28
 3840530663    other campaigns                  Mil Mi-6 Hook
 3779799226    other campaigns                  Operation STEADFAST LANTERN

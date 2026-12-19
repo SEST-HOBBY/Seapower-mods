@@ -9,11 +9,11 @@ using Mono.Cecil.Cil;
 
 static partial class BetaApiTests
 {
-    // Dynamic Campaign Mod 1.0.4 (b816459d) and 1.0.5 (c6b7b7b1, 15 Dec 2026
-    // capture) on 0.9.3-261130 and later: the private image names none of the
+    // Dynamic Campaign Mod 1.0.4 (b816459d), 1.0.5 (c6b7b7b1, 15 Dec 2026
+    // capture) and 1.0.6 (b0d6664b, 18 Dec 2026) on 0.9.3-261130 and later: the private image names none of the
     // six members 261123 removed, every bridge sits at its inspected site, and
     // the image loads. 1.0.5 reads Assembly.Location once more; the adapter's
-    // own per-image audit says so (locations=5).
+    // own per-image audit says so (locations=5), as for 1.0.6.
     static void R6_Campaign261123(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3813157776", "DynamicCampaignMod.dll");
@@ -21,8 +21,9 @@ static partial class BetaApiTests
         string hash; using (var sha = System.Security.Cryptography.SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(original)).Replace("-", "").ToLowerInvariant();
         const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Static;
         var inspected = (string[])typeof(BetaAssemblyPolicy).GetField("CampaignHashes", Hidden).GetValue(null);
-        string version = hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign105Hash", Hidden).GetValue(null) ? "1.0.5" : "1.0.4";
-        Check(inspected.Contains(hash) && inspected.Length == 2, "Campaign fixture is an inspected Dynamic Campaign Mod image (" + version + ", " + hash.Substring(0, 8) + ")");
+        string version = hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign106Hash", Hidden).GetValue(null) ? "1.0.6" :
+            hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign105Hash", Hidden).GetValue(null) ? "1.0.5" : "1.0.4";
+        Check(inspected.Contains(hash) && inspected.Length == 3, "Campaign fixture is an inspected Dynamic Campaign Mod image (" + version + ", " + hash.Substring(0, 8) + ")");
         var messages = new List<string>();
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, messages.Add);
         Check(prepared != null && prepared != source && File.Exists(prepared), "Dynamic Campaign Mod " + version + " is admitted through its 261123 adapter");
@@ -30,7 +31,7 @@ static partial class BetaApiTests
         var adapted = messages.Where(m => m.Contains("ADAPTED DynamicCampaignMod")).ToList();
         string audit = InspectedCampaignAudit(source, context.Native);
         string common = (string)typeof(BetaAssemblyPolicy).GetField("Campaign261123Audit", Hidden).GetValue(null);
-        string own = version == "1.0.5" ? common.Replace("locations=4", "locations=5") : common;
+        string own = version != "1.0.4" ? common.Replace("locations=4", "locations=5") : common;
         bool arity;
         using (var game = ModuleDefinition.ReadModule(context.Native))
             arity = (bool)typeof(BetaAssemblyPolicy).GetMethod("LaunchTaskTakesPreparation", Hidden).Invoke(null, new object[] { game });

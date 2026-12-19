@@ -354,6 +354,22 @@ EXCUSES = {
         "their rounds are nuclear-scale (Power 10000) and no SEST campaign puts "
         "nuclear weapons in a magazine"),
     # The B-21 Raider (28 Oct 2026 export), in the order on the owner's decision.
+    # Four subscriptions of 18 Dec 2026, Required Items from MNO 1.1.1 on the
+    # owner's decision; no authored mission places them yet.
+    "mq-25a-stingray": (
+        "external", "the MQ-25A tanker and EW drone (ServiceDate 2021) joins the Ford, "
+        "Ford EASR and Nimitz 2025 air groups through its own `#!extend` of their "
+        "[AirGroup], which the game applies in play; no authored mission names it"),
+    "ka-52k-katran-1985": (
+        "external", "an alt-history Soviet Ka-52K (1985, 1991) and its 2010 fit, with "
+        "`#!extend` deck patches on Moskva, Kirov and Slava; no authored mission names it"),
+    "hypersonic-waverider-suite": (
+        "external", "fictional RGM-111E, UGM-111E and RIM-111E-A rounds on two fictional "
+        "refits, Bunker Hill 111E and Los Angeles 111E (ServiceDate 2028-2048), with its "
+        "own proving-ground mission; the authored missions field real fits only"),
+    "cruise-ships-liners": (
+        "external", "civilian cruise ships and liners (`civ_ms_` ids) for the mission "
+        "editor, and neutral shipping names; no authored mission places one"),
 }
 
 EVENTS = [

@@ -67,6 +67,15 @@ public static partial class BetaAssemblyPolicy
         ["f23da8a0ccdbd5ecee1bff0de066a40c61468db44a2efceea8ea5af5096c7734"] = new() { WorkshopId = "3843495110",
             File = "EchidnaRadarPower.dll", Guid = "ran.echidna.radarpower", Name = "Echidna ECM mast power", Version = "0.2.26",
             TypeName = "Ran.Echidna.EchidnaRadarPower", KeelStarterMarker = true },
+        // MQ-25A Stingray 1.3.1 (18 Dec 2026): animation, drogue, wheel and
+        // RAT controller. Reviewed and run as published: it patches the
+        // model hierarchy and the loadout list, and the one member the beta
+        // lacks (SupplySystem._activeAerialRefuelReceiver) it looks up and
+        // null-checks itself. PC 18 Dec, 0.9.3-261216b: running under Keel.
+        ["271d738208dc56275963d216588c2641c6ffa831e7ff2f0600e421e98b78c342"] = new() { WorkshopId = "3851166726",
+            File = "MQ25StingrayPlugin.dll", Guid = "com.polarstar.mq25stingray",
+            Name = "MQ-25 Stingray Animation, Drogue, Wheel & RAT Controller", Version = "1.3.1",
+            TypeName = "MQ25StingrayPlugin.MQ25StingrayBepInPlugin" },
     };
 
     // The fork's pins first (they were reviewed first), then MNO's own.

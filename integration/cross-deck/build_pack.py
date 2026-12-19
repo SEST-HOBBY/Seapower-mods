@@ -241,6 +241,15 @@ def winning_file(relpath):
     return _INDEX.get(relpath.lower())
 
 
+def standard_build_decks():
+    """The game's own hulls with a [FlightDeck] on Steam's standard build
+    (data/standard-build-flight-decks.txt). MNO supports the latest standard
+    build and the latest public beta, so a game hull is extended only when
+    both give it a deck."""
+    lines = read(ROOT / "data" / "standard-build-flight-decks.txt").splitlines()
+    return {l.strip() for l in lines if l.strip() and not l.lstrip().startswith("#")}
+
+
 def owner_of(path):
     """The mod token (or SEST pack) a winning file belongs to."""
     parts = Path(path).parts
@@ -351,6 +360,12 @@ def plan():
             continue
         if not current or CATEGORY_TOKENS & set(current):
             continue                  # takes everything already, or has no deck
+        if owner_of(f) == "_vanilla" and uid not in standard_build_decks():
+            # The game's own hull has no flight deck on the standard build
+            # (Coontz and Austin got one with 261216): a stub would give it a
+            # [FlightDeck] with no [AirGroup], and the standard build's unit
+            # loader stops on that (data/standard-build-flight-decks.txt).
+            continue
         n = nation("vessels", uid)
         allied = n in ALLIES
         if not allied and uid not in CAMPAIGN_DECK_TYPES:
