@@ -11,7 +11,7 @@
         "vice_admiral": "Vice Admiral", "vice_admiralShort": "VADM"
       },
       "eraRanks": [ { "from": 1982, "to": 1985, "ranks": { "flag1": "Commodore", "flag1Short": "Cdre" } } ],
-      "first": ["James", "Robert", "William", "Richard", "Thomas", "Charles", "Donald", "Gary", "Ronald", "Kenneth", "Paul", "Dennis", "Lawrence", "Walter", "Eugene", "Harold", "Frank", "Raymond", "Carl", "Douglas", "Edward", "Stephen", "Michael", "Joseph", "Patricia", "Gerald", "Roger", "Allen"],
+      "first": ["James", "Robert", "William", "Richard", "Thomas", "Charles", "Donald", "Gary", "Ronald", "Kenneth", "Paul", "Dennis", "Lawrence", "Walter", "Eugene", "Harold", "Frank", "Raymond", "Carl", "Douglas", "Edward", "Stephen", "Michael", "Joseph", "Patrick", "Gerald", "Roger", "Allen"],
       "last": ["Harlan", "Whitcomb", "Dorsey", "Kessler", "McAllister", "Brandt", "Okafor", "Thornbury", "Delgado", "Pruitt", "Vance", "Lindqvist", "Haskell", "Corrigan", "Stroud", "Mercer", "Fairbanks", "Pellegrino", "Ashby", "Quinlan", "Rourke", "Templeton", "Garrity", "Holloway", "Sandoval", "Wexler", "Brennan", "Calloway", "Duquette", "Ellery", "Faulkner", "Gentry"]
     },
     {

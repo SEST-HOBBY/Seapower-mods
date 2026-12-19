@@ -15239,6 +15239,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usmc_ch-53e": {
+   "unit": "usmc_ch-53e",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usmc_ch-53k": {
    "unit": "usmc_ch-53k",
    "supplier": "3737267013",
@@ -18876,8 +18886,8 @@
  },
  "stats": {
   "required_items": 219,
-  "units_named": 2906,
-  "units_from_required_items": 1818,
+  "units_named": 2907,
+  "units_from_required_items": 1819,
   "names_that_are_not_units": 195,
   "suppliers": 183
  },

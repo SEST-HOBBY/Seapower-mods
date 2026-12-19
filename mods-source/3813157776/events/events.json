@@ -1,0 +1,3975 @@
+{
+  "_about": "DCM decision events (1.0.6). One rule for every campaign. Read by src/Core/Data/EventBook.cs, fired by src/Core/Sim/Events/CampaignEvents.cs; the format is in docs/EVENTS.md. Each text may hold {placeholders} that the event's trigger fills (docs/EVENTS.md lists them per trigger).",
+  "pacing": {
+    "perDay": 3,
+    "hoursApart": 8,
+    "checkHours": 1
+  },
+  "senders": {
+    "_about": "(1.0.6, look D) Who signs a decision's memorandum (src/Core/Sim/Events/EventSenders.cs). The same filled FROM line for the same side is the same person all war, kept in the save. An event whose FROM opens with {commander} (a commander under the player) or is {superior} is signed by that commander. Any other: a person made up from the side's navy's names (navies.json; an allied navy where its adjective or name opens the line) and a portrait of that navy no commander shows. His rank and the role under his name come from the first kind below whose 'match' words are in the FROM line's first part (before its first comma; '=word': the whole part); '{part}' in a role is that first part. 'civilian': no rank, no portrait. 'ranks': [full, short] by navy id, '*' any other; a navy's own rank of that key in navies.json comes first.",
+    "ranks": {
+      "lieutenant_commander": { "*": [ "Lieutenant Commander", "Lt Cdr" ], "soviet": [ "Kapitan 3-go ranga", "Kap. 3-go r." ], "jmsdf": [ "Lieutenant Commander (Sansa)", "Lt Cdr" ] },
+      "commander": { "*": [ "Commander", "Cdr" ], "soviet": [ "Kapitan 2-go ranga", "Kap. 2-go r." ], "jmsdf": [ "Commander (Nisa)", "Cdr" ] },
+      "captain": { "*": [ "Captain", "Capt." ] },
+      "flag1": { "*": [ "Rear Admiral", "RADM" ] },
+      "admiral": { "*": [ "Admiral", "Adm." ] },
+      "major": { "*": [ "Major", "Maj." ], "jmsdf": [ "Major (Sansa)", "Maj." ], "rn": [ "Squadron Leader", "Sqn Ldr" ], "ran": [ "Squadron Leader", "Sqn Ldr" ] },
+      "army_major": { "*": [ "Major", "Maj." ], "jmsdf": [ "Major (Sansa)", "Maj." ] },
+      "lieutenant_colonel": { "*": [ "Lieutenant Colonel", "Lt Col" ], "soviet": [ "Podpolkovnik", "Podpolk." ], "jmsdf": [ "Lieutenant Colonel (Nisa)", "Lt Col" ], "rn": [ "Wing Commander", "Wg Cdr" ], "ran": [ "Wing Commander", "Wg Cdr" ] },
+      "colonel": { "*": [ "Colonel", "Col." ], "soviet": [ "Polkovnik", "Polk." ], "jmsdf": [ "Colonel (Issa)", "Col." ], "rn": [ "Group Captain", "Gp Capt" ], "ran": [ "Group Captain", "Gp Capt" ] },
+      "chief_petty_officer": { "*": [ "Chief Petty Officer", "CPO" ], "soviet": [ "Michman", "Michman" ] }
+    },
+    "kinds": [
+      { "id": "merchant master", "match": [ "fish factory ship", "master of" ], "civilian": true, "role": "Master" },
+      { "id": "politburo", "match": [ "politburo" ], "civilian": true, "role": "Member of the Politburo" },
+      { "id": "mayor", "match": [ "mayor" ], "civilian": true, "role": "Mayor" },
+      { "id": "party", "match": [ "party committee" ], "civilian": true, "role": "First Secretary, {part}" },
+      { "id": "minister", "match": [ "secretary of defense", "secretary of state" ], "civilian": true, "role": "{part}" },
+      { "id": "embassy", "match": [ "embassy" ], "civilian": true, "role": "Counsellor, {part}" },
+      { "id": "diplomat", "match": [ "state department", "foreign office", "foreign ministry" ], "civilian": true, "role": "{part}" },
+      { "id": "ministry", "match": [ "ministry", "department of", "defense agency" ], "civilian": true, "role": "{part}" },
+      { "id": "shipyard", "match": [ "shipyard" ], "civilian": true, "role": "Shipyard Director" },
+      { "id": "harbour master", "match": [ "harbour master" ], "civilian": true, "role": "Harbour Master" },
+      { "id": "chief of naval operations", "match": [ "chief of naval operations" ], "rank": "admiral", "role": "Chief of Naval Operations" },
+      { "id": "chief of the naval staff", "match": [ "chief of the naval staff", "chief of the maritime staff", "first sea lord" ], "rank": "admiral", "role": "{part}" },
+      { "id": "naval intelligence director", "match": [ "director of naval intelligence" ], "rank": "flag1", "role": "Director of Naval Intelligence" },
+      { "id": "chief of staff", "match": [ "chief of staff" ], "rank": "captain", "role": "Chief of Staff" },
+      { "id": "operations", "match": [ "operations officer" ], "rank": "captain", "role": "Operations Officer" },
+      { "id": "intelligence", "match": [ "intelligence" ], "rank": "captain", "role": "Intelligence Officer" },
+      { "id": "personnel", "match": [ "personnel office" ], "rank": "captain", "role": "Personnel Officer" },
+      { "id": "legal", "match": [ "legal officer" ], "rank": "captain", "role": "Fleet Legal Officer" },
+      { "id": "logistics", "match": [ "logistics", "rear services" ], "rank": "captain", "role": "Logistics Officer" },
+      { "id": "sea systems", "match": [ "systems command" ], "rank": "captain", "role": "Project Officer" },
+      { "id": "signals", "match": [ "signals officer" ], "rank": "commander", "role": "Signals Officer" },
+      { "id": "staff", "match": [ "staff" ], "rank": "captain", "role": "Staff Officer" },
+      { "id": "fleet headquarters", "match": [ "cinc", "cno " ], "rank": "captain", "role": "Staff Officer, {part}" },
+      { "id": "ship's captain", "match": [ "captain of" ], "rank": "commander", "role": "Commanding Officer" },
+      { "id": "press", "match": [ "press office", "public affairs", "office of information" ], "rank": "commander", "role": "Public Affairs Officer" },
+      { "id": "political", "match": [ "political department", "political directorate" ], "rank": "commander", "role": "Political Officer" },
+      { "id": "weather", "match": [ "weather office" ], "rank": "commander", "role": "Fleet Weather Officer" },
+      { "id": "shipping control", "match": [ "shipping control" ], "rank": "commander", "role": "Naval Control of Shipping Officer" },
+      { "id": "army liaison", "match": [ "army liaison" ], "rank": "army_major", "role": "Army Liaison Officer" },
+      { "id": "squadron", "match": [ "=commander" ], "rank": "commander", "role": "Squadron Commander" },
+      { "id": "commander", "match": [ "commander" ], "rank": "commander", "role": "{part}" },
+      { "id": "yard", "match": [ "repair yard" ], "rank": "lieutenant_commander", "role": "Yard Officer" },
+      { "id": "listening post", "match": [ "listening post" ], "rank": "lieutenant_commander", "role": "Officer in Charge, {part}" },
+      { "id": "tower", "match": [ "=tower" ], "rank": "lieutenant_commander", "role": "Air Traffic Control Officer" },
+      { "id": "corpsman", "match": [ "corpsman" ], "rank": "chief_petty_officer", "role": "Hospital Corpsman" },
+      { "id": "officer", "match": [ "officer", "engineer", "doctor", "surgeon" ], "rank": "lieutenant_commander", "role": "{part}" }
+    ],
+    "fallback": { "id": "other", "rank": "lieutenant_commander", "role": "{part}" }
+  },
+  "names": {
+    "hometown.Soviet": [ "Riga", "Odessa", "Kiev", "Minsk", "Kazan", "Tallinn", "Sverdlovsk", "Murmansk", "Gorky", "Vladivostok" ],
+    "hometown.China": [ "Qingdao", "Dalian", "Wuhan", "Nanjing", "Chengdu", "Fuzhou" ],
+    "hometown.US": [ "Toledo", "Fresno", "Albany", "Mobile", "Tacoma", "Duluth" ],
+    "hometown.UK": [ "Leeds", "Plymouth", "Dundee", "Swansea", "Hull" ],
+    "hometown.Japan": [ "Sendai", "Kure", "Hakodate", "Nagasaki", "Niigata" ],
+    "hometown.South_Korea": [ "Busan", "Daegu", "Gwangju", "Incheon" ],
+    "hometown.Germany": [ "Kiel", "Bremen", "Hanover", "Lübeck" ],
+    "hometown.Netherlands": [ "Den Helder", "Utrecht", "Groningen" ],
+    "hometown.Norway": [ "Bergen", "Tromsø", "Stavanger" ],
+    "hometown.Canada": [ "Halifax", "Winnipeg", "Hamilton" ],
+    "hometown.Australia": [ "Perth", "Geelong", "Hobart" ],
+    "freighter.Ireland": [ "Kilmore Star", "Irish Larch", "Wicklow Bay" ],
+    "freighter.Sweden": [ "Nordic Wave", "Göta Trader", "Vänern" ],
+    "freighter.Spain": [ "Ciudad de Vigo", "Monte Urbasa", "Castillo de Olite" ],
+    "freighter.Finland": [ "Finnmaid", "Saimaa Star", "Kotka" ],
+    "freighter.India": [ "State of Orissa", "Jalagopal", "Vishva Mangal" ],
+    "freighter.Thailand": [ "Thai Ocean", "Siam Star", "Chao Phraya" ],
+    "freighter": [ "Golden Pearl", "Star of Lima", "Monrovia Trader", "Aegean Hope", "Pacific Venture", "Santa Lucia", "Eastern Glory", "Cape Delta", "Ocean Liberty", "Marathon" ],
+    "trawler": [ "Northern Star", "Sea Harvest", "Good Hope", "Silver Spray" ],
+    "trawler.Japan": [ "Shinyo Maru No. 8", "Fukuyoshi Maru", "Kaiyo Maru No. 3", "Daiei Maru" ],
+    "trawler.South_Korea": [ "Dong Hae 21", "Sam Yang 7", "Kum Kang 3" ],
+    "trawler.Norway": [ "Nordstjerna", "Havbris", "Lofotfisk", "Senjaværing" ],
+    "trawler.Denmark": [ "Nordlýsið", "Sjúrðarberg", "Havørn" ],
+    "trawler.Iceland": [ "Sigurður", "Hrafn Sveinbjarnarson", "Ögri" ],
+    "trawler.UK": [ "Ross Kelly", "Northern Reward", "Boston Lincoln" ],
+    "trawler.US": [ "Lady Ann", "Sea Harvest", "Gloucester Pride" ],
+    "trawler.Canada": [ "Cape Ballard", "Atlantic Pride" ],
+    "trawler.Soviet": [ "Zarya", "Rybak Kamchatki", "Mys Lopatka" ],
+    "trawler.RoC": [ "Sheng Fa 6", "Jin Yuan 12" ],
+    "trawler.Philippines": [ "Santo Niño", "Mabuhay 3" ],
+    "trawler.Australia": [ "Southern Cross", "Coral Venture" ],
+    "trawler.China": [ "Lu Rong Yu 6012", "Zhe Dai Yu 108", "Min Shi Yu 21" ],
+    "trawler.DDR": [ "Rügen", "Stralsund", "Junge Welt" ],
+    "trawler.Poland": [ "Kaszuby", "Hel 14", "Łeba" ],
+    "trawler.Germany": [ "Cuxhaven", "Bremerhaven", "Kiel 7" ],
+    "trawler.Netherlands": [ "Urk 12", "Scheveningen 3", "Johanna" ],
+    "trawler.Turkey": [ "Karadeniz 4", "Sinop Yıldızı" ],
+    "trawler.Greece": [ "Agios Nikolaos", "Panagia" ],
+    "trawler.Bulgaria": [ "Burgas", "Kaliakra" ],
+    "factoryShip": [ "Ocean Provider", "Northern Harvester", "Atlantic Mariner" ],
+    "factoryShip.Soviet": [ "Zapolyarye", "Rybak Murmana", "Severnaya Zvezda", "Pioner Kamchatki" ],
+    "factoryShip.China": [ "Hai Feng 3", "Dong Hai 12" ],
+    "factoryShip.Japan": [ "Nisshin Maru No. 2", "Kyokuyo Maru No. 5" ],
+    "factoryShip.US": [ "Pacific Harvester", "Arctic Provider" ],
+    "factoryShip.Norway": [ "Nordtrål", "Polarfangst" ],
+    "factoryShip.UK": [ "Junella", "Cordella" ],
+    "factoryShip.Poland": [ "Gemini", "Kopernik" ],
+    "factoryShip.DDR": [ "Junge Welt", "Junge Garde" ],
+    "flag": [ "Panamanian", "Liberian", "Greek", "Cypriot", "Maltese", "Swedish" ],
+    "pilot": [ "Captain Hollis", "Captain Brennan", "Captain Ward" ],
+    "pilot.US": [ "Captain Mike Hollis", "Lieutenant Dan Mercer", "Captain Ray Delgado" ],
+    "pilot.UK": [ "Flight Lieutenant Ian Cowie", "Flight Lieutenant Tom Ashby" ],
+    "pilot.Soviet": [ "Captain Zhuravlev", "Major Kostin", "Captain Belov" ],
+    "pilot.China": [ "Captain Li Weiguo", "Captain Zhang Jun" ],
+    "pilot.Japan": [ "Captain Takeda", "First Lieutenant Mori" ],
+    "pilot.Norway": [ "Captain Lars Haugen", "Lieutenant Erik Dahl" ],
+    "tanker": [ "Esso Pioneer", "Gulf Trader", "Texaco Ohio", "Atlantic Hope", "Mobil Star", "Chevron Pacific" ],
+    "tanker.Japan": [ "Nisshin Maru", "Idemitsu Maru", "Tokyo Maru", "Showa Maru" ],
+    "tanker.UK": [ "British Tamar", "British Esk", "Shell Eburna" ],
+    "tanker.Soviet": [ "Pechora", "Lena", "Dikson", "Sakhalin", "Vologda", "Irtysh" ],
+    "tanker.China": [ "Daqing 41", "Daqing 58", "Shengli 7" ],
+    "neutralFlag": [ "Sweden", "Finland", "Switzerland", "Ireland", "Austria", "Yugoslavia", "India", "Brazil", "Argentina", "Panama", "Liberia", "Mexico" ]
+  },
+  "events": [
+    {
+      "id": "a_rush_repair",
+      "picture": "port and supply",
+      "title": "A rush repair",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "from": "Repair yard, {base}",
+      "subject": "How fast should we repair {ship}?",
+      "place": "{ship} in {base}",
+      "body": [
+        "{ship} is in {base} with {damage} % damage. Repairing her the normal way takes {repairTime}. The yard can speed it up: if every crew works on her tonight, she gets a full day of repairs done at once. But then the yard is worn out and can't repair any ship for 2 days. Or we pay the yard workers overtime: same quick repair, no break afterwards. That costs {cost} points."
+      ],
+      "choices": [
+        {
+          "text": "Normal repairs",
+          "lines": [ { "text": "{ship}: fully repaired in {repairTime}", "tone": "plain" } ],
+          "effects": []
+        },
+        {
+          "text": "Rush job tonight",
+          "lines": [
+            { "text": "{ship}: 1 day of repairs done tonight (damage {damage} % → {damageAfter} %), so she can sail tomorrow", "tone": "good" },
+            { "text": "{base}: no repairs or refits on any ship for 2 days, {ship}'s too (if she stays, she is whole in {rushTime} instead of {days})", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "repairDay", "target": "{shipId}" },
+            { "op": "stopRepairs", "target": "{baseId}", "hours": "48", "what": "the yard's crews rest after a rush job" }
+          ]
+        },
+        {
+          "text": "Pay overtime",
+          "lines": [
+            { "text": "{ship}: 1 day of repairs done tonight (damage {damage} % → {damageAfter} %), fully repaired in {overtimeTime}", "tone": "good" },
+            { "text": "Points −{cost}", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "repairDay", "target": "{shipId}" },
+            { "op": "points", "amount": "-{cost}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who_answers_for_the_loss",
+      "picture": "burning ship",
+      "title": "Who answers for the loss",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{chief}",
+      "subject": "The loss of {ships}",
+      "place": "{ships} lost",
+      "body": [
+        "We lost {ships} {when}, {place}. {commander} commanded the group and came through unhurt. {capital} wants to know who answers for it. We can stand by him, relieve him today, or hold an inquiry and let it decide. Standing by him costs us at home, and relieving him throws away what he has learned."
+      ],
+      "choices": [
+        {
+          "text": "Stand by him",
+          "lines": [
+            { "text": "War will −3", "tone": "bad" },
+            { "text": "{name} keeps {group}", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "standing by {commander} after the loss of {ships}" }
+          ]
+        },
+        {
+          "text": "Relieve him",
+          "lines": [
+            { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick the group's new commander from 3 officers, each Green or Seasoned", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Hold an inquiry",
+          "lines": [
+            { "text": "1 in 2 chance: he is cleared: no change.", "tone": "plain" },
+            { "text": "1 in 2 chance: he is found at fault: he is relieved as above, and War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The inquiry clears {name}." }
+              ],
+              "else": [
+                { "op": "note", "what": "The inquiry finds {name} at fault; he is relieved." },
+                { "op": "relieveCommander", "target": "{nodeId}" },
+                { "op": "warWill", "amount": "-3", "what": "the inquiry into the loss of {ships}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "careless_enemy_radio",
+      "picture": "navy/enemy",
+      "title": "Careless enemy radio",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_submarine", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 5,
+      "from": "Radio listening post, {listeningPost}",
+      "subject": "The {enemyAdj} {groupKind} is talking too much",
+      "place": "{enemyGroup}",
+      "body": [
+        "{WhenSent} a radio operator with {enemyGroup} sent a long message without putting it into code. From it we know {known}. We can use it to find the group right now. Or we can stay quiet and keep listening. They will probably slip up again, and that could tell us what they plan to do next."
+      ],
+      "choices": [
+        {
+          "text": "Find them now",
+          "lines": [ { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "careless radio" }
+          ]
+        },
+        {
+          "text": "Keep listening",
+          "lines": [
+            { "text": "1 intelligence report on what the enemy plans next (like any report, it can be wrong)", "tone": "good" },
+            { "text": "{enemyGroup} stays off the map", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "what": "SIGINT" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ahead_of_schedule",
+      "picture": "port and supply",
+      "title": "Ahead of schedule",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 3,
+      "from": "Shipyard, {yard}",
+      "subject": "{Item} {is} ahead of schedule",
+      "place": "{yard}",
+      "body": [
+        "Good news from the yard. Work on {item} is going faster than planned, and {she} {is} due in {days}. We can put the extra workers on {her} and finish {her} a day early.{orSpread}"
+      ],
+      "choices": [
+        {
+          "text": "Finish {itemShort} first",
+          "lines": [ { "text": "{Item} for {for}: arrives 1 day early (in {daysAfter} instead of {daysShort})", "tone": "good" } ],
+          "effects": [
+            { "op": "hastenOrder", "target": "{orderId}", "amount": "1" }
+          ]
+        },
+        {
+          "text": "Help every order",
+          "showIf": "{others}",
+          "lines": [ { "text": "Every other ship and aircraft on order: arrives half a day early", "tone": "good" } ],
+          "effects": [
+            { "op": "hastenOrders", "amount": "0.5", "other": "{orderId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_suspicious_neutral_freighter",
+      "picture": "port and supply",
+      "title": "A suspicious neutral freighter",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 3,
+      "gapDays": 15,
+      "maxPerWar": 3,
+      "from": "Captain of {ship}",
+      "subject": "A neutral freighter heading for {enemyPort}",
+      "place": "{ship} in the {sea}",
+      "body": [
+        "{ship} has found a freighter under a neutral flag in the {sea}, heading for {enemyPort}. She sits low in the water and won't answer our signals. An agent says she is carrying missiles and spare parts for the {enemyNavy}, but her papers say farm machinery. The agent has been wrong before. If we stop her and find nothing, her government will make a lot of noise."
+      ],
+      "choices": [
+        {
+          "id": "board",
+          "text": "Board and search her",
+          "lines": [
+            { "text": "1 in 2 chance: weapons found and seized: War will +3, and her papers give us 1 intelligence report on an enemy port (it can be wrong)", "tone": "good" },
+            { "text": "1 in 2 chance: only farm machinery: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "mark", "what": "weapons_found" },
+                { "op": "note", "what": "Weapons are found aboard {freighter} and seized." },
+                { "op": "warWill", "amount": "3", "what": "{enemyAdj} weapons seized from a neutral freighter" },
+                { "op": "intelReport", "kind": "port", "what": "HUMINT" }
+              ],
+              "else": [
+                { "op": "note", "what": "{freighter} carries only farm machinery." },
+                { "op": "warWill", "amount": "-3", "what": "a neutral freighter stopped for nothing" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Let her go",
+          "lines": [ { "text": "The enemy's merchant shipping: +2 % of what he needs (her load)", "tone": "bad" } ],
+          "effects": [
+            { "op": "shipping", "target": "enemy", "amount": "2" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typhoon_heading_for_the_yard",
+      "picture": "port and supply",
+      "title": "Typhoon heading for the yard",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Repair yard, {port}",
+      "subject": "{storm}: stop work or keep going?",
+      "place": "{ship} in {port}",
+      "body": [
+        "{storm} will pass close to {port} {when}. {ship} is in the yard with {damage} % damage, about {days} more of work. I would like to stop now and tie everything down: the cranes, the scaffolding and the ships. Then nothing gets hurt, but no ship here gets repaired for a day. If we keep working, the wind may wreck a crane, and then the yard is out of action for 4 days."
+      ],
+      "choices": [
+        {
+          "text": "Stop and tie down",
+          "lines": [ { "text": "{port}: no repairs on any ship for 1 day", "tone": "bad" } ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{portId}", "hours": "24", "what": "the yard tied down for {storm}" }
+          ]
+        },
+        {
+          "text": "Keep working",
+          "lines": [
+            { "text": "2 in 3 chance: nothing happens.", "tone": "plain" },
+            { "text": "1 in 3 chance: a crane is wrecked: {port}: no repairs on any ship for 4 days", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "{storm} passes; the yard is unhurt." }
+              ],
+              "else": [
+                { "op": "note", "what": "{storm} wrecks a crane at {port}." },
+                { "op": "stopRepairs", "target": "{portId}", "hours": "96", "what": "a crane wrecked by {storm}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_pilot_asks_for_asylum",
+      "picture": "air/enemy",
+      "title": "A pilot asks for asylum",
+      "kind": "good news",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 5,
+      "maxPerWar": 1,
+      "from": "Station commander, {field}",
+      "subject": "{AnNationAdj} pilot has landed here and asks for asylum",
+      "place": "{field}",
+      "body": [
+        "At dawn {anNationAdj} {aircraft} came in low and landed at {field} with almost no fuel left. The pilot, a captain from the fighter squadron at {enemyField}, asked for asylum as soon as he climbed down. He says {pilotSays}, and many of his comrades know it. He can tell us exactly what stands on his airfield today. Intelligence would like weeks with him to learn what his commanders plan. Or we put him in front of the cameras in {capital} tonight."
+      ],
+      "choices": [
+        {
+          "text": "Ask him about {enemyField}",
+          "lines": [ { "text": "{enemyField}: every aircraft and unit there shown on your map as it is today", "tone": "good" } ],
+          "effects": [
+            { "op": "lookAtBase", "target": "{enemyFieldId}" }
+          ]
+        },
+        {
+          "text": "Hand him to intelligence",
+          "lines": [ { "text": "1 intelligence report on what the enemy plans next, graded B (usually right, but it can still be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "grade": "B", "what": "HUMINT" }
+          ]
+        },
+        {
+          "text": "Put him on television",
+          "lines": [ { "text": "War will +5", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "5", "what": "{anNationAdj} pilot asks for asylum" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "something_in_the_trawlers_net",
+      "picture": "submarine/enemy",
+      "title": "Something in the trawler's net",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_submarine", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Harbour master, {port}",
+      "subject": "Something dragged a trawler backwards",
+      "place": "{port}",
+      "body": [
+        "The {trawlerAdj} trawler {trawler} came into {port} this morning with her net torn to pieces. {where}, something big and silent caught the net and dragged her backwards for twenty minutes before the cable snapped. In what was left of the net was a piece of steel wire with {letters} letters on it. Only a submarine does that, and none of ours is there. We can send the patrol planes to the spot now. We can send the wire to the experts in {capital}. Or we give the story to the newspapers."
+      ],
+      "choices": [
+        {
+          "text": "Send the patrol planes",
+          "lines": [ { "text": "A submarine, type unknown, shown on your map where she is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "fixGroup", "target": "{subId}", "what": "a trawler's torn net" }
+          ]
+        },
+        {
+          "text": "Send the wire to {capital}",
+          "lines": [
+            { "text": "{rewardLine}", "tone": "good" },
+            { "text": "The submarine stays off the map", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "4", "what": "the wire from {trawler}'s net" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        },
+        {
+          "text": "Tell the newspapers",
+          "lines": [
+            { "text": "War will +3", "tone": "good" },
+            { "text": "The submarine stays off the map", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "an enemy submarine in a trawler's net" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_missile_that_didnt_go_off",
+      "picture": "navy",
+      "title": "A missile that didn't go off",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "maxPerWar": 2,
+      "from": "Captain of {ship}",
+      "subject": "An unexploded missile in our engine room",
+      "place": "{ship}",
+      "body": [
+        "The {weapon} that hit us {when} did not go off. It is lying in the after engine room, and the warhead may still be live. Our bomb-disposal officer thinks he can take the fuse out here at sea. Then the whole missile goes home to the experts, {firstOne} they have ever had in one piece. If he gets it wrong, the warhead explodes. The safe way is to flood the engine room and leave it under water until we reach {base}. But the sea water will ruin more of our machinery."
+      ],
+      "choices": [
+        {
+          "text": "Take the fuse out",
+          "lines": [
+            { "text": "3 in 4 chance: it works, and the missile goes home to the experts: Promotion points +6", "tone": "good" },
+            { "text": "1 in 4 chance: the warhead explodes: {ship}: damage {damage} % → {damageBoom} %", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "The fuse is out; the {weapon} goes home to the experts." },
+                { "op": "promotionPoints", "amount": "6", "what": "an unexploded {weapon} made safe aboard {ship}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The warhead explodes aboard {ship}." },
+                { "op": "damageShip", "target": "{shipId}", "amount": "25" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Flood the engine room",
+          "lines": [ { "text": "{ship}: damage {damage} % → {damageFlood} %", "tone": "bad" } ],
+          "effects": [
+            { "op": "damageShip", "target": "{shipId}", "amount": "10" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_freighter_is_ours_now",
+      "picture": "port and supply",
+      "title": "The freighter is ours now",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "from": "Prize officer, {port}",
+      "subject": "What to do with the freighter {ship} seized",
+      "place": "{freighter} in {port}",
+      "body": [
+        "The freighter {freighter}, which {ship} stopped in the {sea}, is now tied up in {port} with a prize crew aboard. Under the old rules of war at sea, she and her cargo are ours. We can paint her grey and put her on our own supply runs. A prize court can sell her and the cargo, and the money goes to the fleet. Or we open her holds to the world's press: {enemyAdj} missiles in crates marked \"farm machinery\" would be front-page news everywhere."
+      ],
+      "choices": [
+        {
+          "text": "Put her to work",
+          "lines": [ { "text": "Our merchant shipping: +2 % (one more ship)", "tone": "good" } ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "2" }
+          ]
+        },
+        {
+          "text": "Sell her and the cargo",
+          "lines": [ { "text": "{prizeLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "points", "amount": "{prizePoints}" },
+            { "op": "promotionPoints", "amount": "{prizePromotion}", "what": "the prize money for {freighter}" }
+          ]
+        },
+        {
+          "text": "Show the cargo to the press",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "{enemyAdj} missiles found aboard {freighter}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "an_agent_caught_at_the_radar_station",
+      "picture": "infantry",
+      "title": "An agent caught at the radar station",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 3,
+      "gapDays": 14,
+      "maxPerWar": 2,
+      "from": "Base security officer, {base}",
+      "subject": "{AnEnemyAdj} agent caught at the radar station",
+      "place": "{base}",
+      "body": [
+        "Last night a guard dog found a man hiding in the bushes below the radar station at {base}. He had explosives, a radio and a map of the base. He says he is {anEnemyAdj} officer who slipped through {front} {slipped}, and he will talk if we treat him well. The police want to put him on trial in {city}, in front of the press. Our intelligence officer has a bolder idea: let him go, follow him, and catch everyone he meets."
+      ],
+      "choices": [
+        {
+          "text": "Question him",
+          "lines": [ { "text": "1 intelligence report on what the enemy plans next, graded B (usually right, but it can still be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "grade": "B", "what": "Interrogation" }
+          ]
+        },
+        {
+          "text": "Put him on trial",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "{anEnemyAdj} agent on trial" }
+          ]
+        },
+        {
+          "text": "Let him go and follow him",
+          "lines": [
+            { "text": "1 in 2 chance: his whole network is caught: 2 intelligence reports on what the enemy plans next, graded B", "tone": "good" },
+            { "text": "1 in 2 chance: the team loses him in the dark, and he finishes his job: {base}: radar out for 48 hours (the base sees no aircraft coming)", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The agent's whole network is caught." },
+                { "op": "intelReport", "kind": "intention", "grade": "B", "amount": "2", "what": "HUMINT" }
+              ],
+              "else": [
+                { "op": "note", "what": "The team loses the agent; the radar at {base} is blown up." },
+                { "op": "radarOut", "target": "{baseId}", "hours": "48", "what": "an agent blew up the radar" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_enemy_asks_for_a_truce",
+      "picture": "burning ship/enemy",
+      "title": "The enemy asks for a truce to save his sailors",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 3,
+      "from": "{staff}",
+      "subject": "{EnemyCountry} asks for a truce to save {saveWhom}",
+      "place": "{enemyShip} sunk",
+      "body": [
+        "{When} our ships sank {enemyShip} {place}. {inWater} Through {neutral}, {enemyCountry} asks for six hours of truce so that an unarmed rescue ship can pick them up. If we agree, the world will see that {ourAdj} sailors keep the laws of the sea. We could also agree and quietly follow the rescue ship back to the warships that will meet her. Or we refuse, and our ships pick up the survivors as prisoners."
+      ],
+      "choices": [
+        {
+          "text": "Agree to the truce",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "a truce to save the enemy's sailors" }
+          ]
+        },
+        {
+          "text": "Agree, and follow the rescue ship",
+          "showIf": "{canFollow}",
+          "lines": [
+            { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" },
+            { "text": "1 in 3 chance the {enemyPlural} see our ship following: War will −5", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "following the rescue ship" },
+            {
+              "op": "chance",
+              "chance": 0.3333,
+              "then": [
+                { "op": "note", "what": "The {enemyPlural} see our ship following the rescue ship." },
+                { "op": "warWill", "amount": "-5", "what": "a truce used to follow the rescue ship" }
+              ],
+              "else": []
+            }
+          ]
+        },
+        {
+          "text": "Take them prisoner",
+          "lines": [ { "text": "1 intelligence report from the prisoners, graded B or C (it can be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "grade": "BC", "what": "Interrogation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protesters_at_the_gate",
+      "picture": "protests",
+      "title": "Protesters at the gate",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "playerNations": [ "US" ],
+      "maxPerWar": 2,
+      "from": "Liaison officer, {port}",
+      "subject": "3,000 protesters outside the gate at {port}",
+      "place": "{ship} in {port}",
+      "body": [
+        "About 3,000 people have stood outside the gate at {port} since the nuclear {shipKind} {ship} came in {cameIn}. {crowdFrom} never wanted nuclear-powered ships in their ports, war or no war. The yard workers can't get in, and {nationAdj} television is filming everything. We can wait for the crowd to go home. The {nationAdj} police can clear the gate. Or we invite the mayor aboard to meet the crew, and hope it looks good on camera."
+      ],
+      "choices": [
+        {
+          "text": "Wait them out",
+          "lines": [ { "text": "{port}: no repairs or refits on any ship for 1 day", "tone": "bad" } ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{portId}", "hours": "24", "what": "protesters block the gate" }
+          ]
+        },
+        {
+          "text": "Ask the police to clear the gate",
+          "lines": [ { "text": "War will −3", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "police clear protesters at {port}" }
+          ]
+        },
+        {
+          "text": "Invite the mayor aboard",
+          "lines": [
+            { "text": "1 in 2 chance: the visit looks good on television: War will +3", "tone": "good" },
+            { "text": "1 in 2 chance: he walks out in front of the cameras: War will −5", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The mayor's visit looks good on television." },
+                { "op": "warWill", "amount": "3", "what": "the mayor's visit aboard {ship}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The mayor walks out in front of the cameras." },
+                { "op": "warWill", "amount": "-5", "what": "the mayor walks out of {ship}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swap_the_crews",
+      "picture": "navy",
+      "title": "Swap the crews?",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 3,
+      "from": "Fleet personnel office, {port}",
+      "subject": "Swap the crews of {oldShip} and {newShip}?",
+      "place": "{newShip} and {oldShip} in {port}",
+      "body": [
+        "The new {type} {newShip} came into {port} {when}. Her crew are fresh from training school and have never been in a fight. Her sister ship {oldShip} is in the yard with {daysText} of repairs to go, and her crew have fought {oldBattlesWords} together. The ships are the same class, so the two crews could change places tonight. {newShip} would sail at once with men who have seen action. The new men would learn their trade in the yard and take {oldShip} to sea when she is ready."
+      ],
+      "choices": [
+        {
+          "text": "Swap the crews",
+          "lines": [
+            { "text": "{newShip}: crew {newCrewAfter} ({oldBattlesWords}), ready to sail now", "tone": "good" },
+            { "text": "{oldShip}: crew {oldCrewAfter} ({newBattlesWords}) when she leaves the yard in {daysText}", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "swapCrews", "target": "{newId}", "other": "{oldId}" }
+          ]
+        },
+        {
+          "text": "Leave them as they are",
+          "lines": [ { "text": "No change: {newShip} keeps her {newCrewNow} crew, {oldShip} her {oldCrewNow} crew", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "an_offer_to_swap_prisoners",
+      "picture": "politics",
+      "title": "An offer to swap prisoners",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 3,
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Fleet legal officer, {legal}",
+      "subject": "The {enemyPlural} offer to swap prisoners",
+      "body": [
+        "Our ships picked up {prisoner} {when}. Through the Red Cross in Geneva, {enemyCapital} now offers to swap {him} for {ourCrew} that they are holding. Our people would be home within days, and the papers would cover it. But {knows}, and our intelligence officers want to question {him} first. We can't do both, because {enemyCapital} wants {him} back now."
+      ],
+      "choices": [
+        {
+          "text": "Swap {him}",
+          "lines": [ { "text": "War will +3 ({ourCrew} come home)", "tone": "good" } ],
+          "effects": [
+            { "op": "swapPrisoners", "target": "{prisonerId}", "other": "{ourCrewId}" },
+            { "op": "warWill", "amount": "3", "what": "a prisoner swap brings {ourCrew} home" }
+          ]
+        },
+        {
+          "text": "Keep {him} for questioning",
+          "lines": [ { "text": "1 intelligence report on what the enemy plans next, graded B or C (it can be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "grade": "BC", "what": "Interrogation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dysentery_after_the_raid",
+      "picture": "fire and ruins",
+      "title": "Dysentery after the raid",
+      "kind": "bad news",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Base medical officer, {base}",
+      "subject": "Dysentery in the base after the raid",
+      "place": "{base}",
+      "body": [
+        "{Raid} {enemyAdj} raid broke the main water pipe at {base}, and the crews have been drinking from the old storage tanks. Since this morning {count} sailors have been down with dysentery, most of them from {ships}{inFor}. The base doctor wants the yard closed for two days while the pipes and tanks are cleaned. A tanker could bring clean water by sea, but she would be taken off the supply runs. Or we boil what we have, keep working, and hope it doesn't spread."
+      ],
+      "choices": [
+        {
+          "text": "Close the yard for two days",
+          "lines": [ { "text": "{base}: no repairs or refits on any ship for 2 days (ships in port can still sail)", "tone": "bad" } ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{baseId}", "hours": "48", "what": "the yard closed for dysentery" }
+          ]
+        },
+        {
+          "text": "Bring water by tanker",
+          "lines": [ { "text": "Our merchant shipping −2 % (one ship taken off the supply runs)", "tone": "bad" } ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "-2" }
+          ]
+        },
+        {
+          "text": "Boil it and keep working",
+          "lines": [
+            { "text": "2 in 3 chance: it passes, and nothing changes.", "tone": "plain" },
+            { "text": "1 in 3 chance: it spreads through the base: {base}: no repairs or refits on any ship for 4 days", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The dysentery at {base} passes." }
+              ],
+              "else": [
+                { "op": "note", "what": "The dysentery spreads through {base}." },
+                { "op": "stopRepairs", "target": "{baseId}", "hours": "96", "what": "dysentery spreads through the base" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot_down_by_our_own_ship",
+      "picture": "air",
+      "title": "Shot down by our own ship",
+      "kind": "bad news",
+      "posts": [ "captain_task_force", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 14,
+      "maxPerWar": 2,
+      "from": "{fromWho}, {field}",
+      "subject": "{ship} shot down one of our {aircraft}s",
+      "place": "{squadron} over the {sea}",
+      "onFire": [
+        { "op": "loseAircraft", "target": "{flightId}", "amount": "1", "what": "Shot down by our own fire" }
+      ],
+      "body": [
+        "{count} {aircraft}s of {squadron} were flying home over the {sea} {after} after the {enemyAdj} air attack on {group}. {ship} took them for more {enemyAdj} bombers and fired. One {aircraft} went down. Both crewmen ejected and were picked up. The pilots say they were inside their agreed corridor. {ship} says they were outside it and didn't answer her radio call. {asks} wants to know who is to blame. We could also say the {enemyPlural} shot it down."
+      ],
+      "choices": [
+        {
+          "text": "Blame the pilots",
+          "lines": [ { "text": "{squadron}: {leftWords} can't fly for 12 hours while the crews are retrained on the safe corridors", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundFlight", "target": "{flightId}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Blame {ship}",
+          "lines": [ { "text": "War will −3 ({blameWhy})", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "{ship} shot down one of our {aircraft}s" }
+          ]
+        },
+        {
+          "text": "Say the {enemyPlural} shot it down",
+          "lines": [
+            { "text": "2 in 3 chance: nothing more.", "tone": "plain" },
+            { "text": "1 in 3 chance: the crewmen tell the press the truth: War will −5", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The story holds." }
+              ],
+              "else": [
+                { "op": "note", "what": "The crewmen tell the press the truth." },
+                { "op": "warWill", "amount": "-5", "what": "a cover-up after {ship} shot down one of our jets" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_bad_batch_of_weapons",
+      "picture": "navy",
+      "title": "A bad batch of weapons",
+      "kind": "bad news",
+      "posts": [ "captain_task_force", "captain_submarine", "captain_air_base", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Ordnance officer, {base}",
+      "subject": "The {weapons} from {base} are faulty",
+      "place": "{base}",
+      "body": [
+        "{shooter} fired {fired} {weapons}{atTarget} {place} {when}. Not one of them hit, and {theTarget} never even used a decoy. We have now tested the same batch here at {base} and found {fault}. {aboardLine} We can scrap the whole batch. We can fly in a fresh batch from the factory, at a high price. Or we test a sample and hope the rest are good."
+      ],
+      "choices": [
+        {
+          "text": "Scrap the whole batch",
+          "lines": [ { "text": "{scrapLine}", "tone": "bad" } ],
+          "effects": [
+            { "op": "unloadAmmo", "target": "{shooterId}", "unit": "{ammo}", "amount": "{left}" },
+            { "op": "storeLoss", "target": "{baseId}", "unit": "{ammo}", "amount": "{stock}" }
+          ]
+        },
+        {
+          "text": "Fly in a fresh batch",
+          "showIf": "{canBuy}",
+          "lines": [ { "text": "Points −{cost}; no {ammoKind} lost", "tone": "bad" } ],
+          "effects": [
+            { "op": "points", "amount": "-{cost}" }
+          ]
+        },
+        {
+          "text": "Test a sample",
+          "lines": [
+            { "text": "{base}: {tested} {weaponPlural} used up in the tests", "tone": "bad" },
+            { "text": "1 in 2 chance: the rest pass, and nothing more happens.", "tone": "plain" },
+            { "text": "1 in 2 chance: they fail: as \"Scrap the whole batch\"", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "storeLoss", "target": "{baseId}", "unit": "{ammo}", "amount": "{tested}" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The rest of the {weaponPlural} pass the tests." }
+              ],
+              "else": [
+                { "op": "note", "what": "The {weaponPlural} fail the tests; the batch is scrapped." },
+                { "op": "unloadAmmo", "target": "{shooterId}", "unit": "{ammo}", "amount": "{left}" },
+                { "op": "storeLoss", "target": "{baseId}", "unit": "{ammo}", "amount": "{stockAfter}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_tanker_is_lost",
+      "picture": "port and supply",
+      "title": "The tanker is lost",
+      "kind": "bad news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "{tanker} is sunk: {group} is short of fuel",
+      "place": "{group}",
+      "body": [
+        "The tanker {tanker} was sunk {when}, {place}. {onlyLine} {lowLine}, and {base} is {miles} miles away. We can take a merchant tanker off the supply runs and send her out to the group: our merchant tankers have fuelled warships at sea many times before.{orShare}"
+      ],
+      "choices": [
+        {
+          "text": "Send a merchant tanker",
+          "lines": [
+            { "text": "Our merchant shipping −2 % (one tanker taken off the supply runs)", "tone": "bad" },
+            { "text": "{group}: every ship refuelled to {refuel} %", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "-2" },
+            { "op": "refuelGroup", "target": "{groupId}", "amount": "{refuel}" }
+          ]
+        },
+        {
+          "text": "The other ships share their fuel",
+          "showIf": "{canShare}",
+          "lines": [
+            { "text": "{shareGive}", "tone": "bad" },
+            { "text": "{shareTake}", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "shareFuel", "target": "{groupId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who_gets_the_credit",
+      "picture": "navy",
+      "title": "Who gets the credit",
+      "kind": "good news",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Your chief of staff",
+      "subject": "Who gets the credit for {whose} win?",
+      "place": "{group}",
+      "body": [
+        "{commander} and {group} {deed} {place} {when} and lost no ship. He fought that battle almost on his own. Tonight you send the battle report to the fleet. If you name him, the credit is his and he gains experience. If you report it as a win for the whole task group, the credit is yours. You can also share it."
+      ],
+      "choices": [
+        {
+          "id": "name",
+          "text": "Name {name}",
+          "lines": [ { "text": "{name}: +2 experience ({xpLine})", "tone": "good" } ],
+          "effects": [
+            { "op": "commanderXp", "target": "{nodeId}", "amount": "2" }
+          ]
+        },
+        {
+          "id": "credit",
+          "text": "Take the credit",
+          "lines": [ { "text": "{takeLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "5", "what": "the credit for {group}'s win" },
+            { "op": "renown", "amount": "{takeRenown}" }
+          ]
+        },
+        {
+          "id": "share",
+          "text": "Share it",
+          "lines": [
+            { "text": "{name}: +1 experience", "tone": "good" },
+            { "text": "{shareLine}", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "commanderXp", "target": "{nodeId}", "amount": "1" },
+            { "op": "promotionPoints", "amount": "2", "what": "a share of the credit for {group}'s win" },
+            { "op": "renown", "amount": "{shareRenown}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_press_wants_a_hero",
+      "picture": "politics",
+      "title": "The press wants a hero",
+      "kind": "good news",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Public affairs office, {office}",
+      "subject": "The press wants {commander}",
+      "place": "{group}",
+      "body": [
+        "Reporters are asking to talk to {commander}. {When} his {group} sank {enemyShip} and lost no ships. We can hold one big press day now, and he will be in every paper tomorrow. Or we make him the Navy's face for the rest of the war. He talks to the press after every win, and that helps a little each time."
+      ],
+      "choices": [
+        {
+          "text": "One big press day",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "{commander} in every paper" }
+          ]
+        },
+        {
+          "text": "Make him the Navy's face",
+          "lines": [ { "text": "{name} gets the trait \"{trait}\": every battle his group wins with a carrier or another big ship in it gives War will +1", "tone": "good" } ],
+          "effects": [
+            { "op": "giveTrait", "target": "{personId}", "trait": "media_personality" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_captain_who_chases_too_far",
+      "picture": "navy",
+      "title": "A captain who chases too far",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Your chief of staff",
+      "subject": "{commander} went too far again",
+      "place": "{group}",
+      "body": [
+        "{commander} took {group} after {enemyWhat} {when} and followed it too far, right into range of their missiles. {ship} {hit}. It's not the first time he has done this. He is an experienced captain, and anyone we put in his place will know less. But if he stays, he will do it again."
+      ],
+      "choices": [
+        {
+          "text": "Relieve him",
+          "lines": [ { "text": "{name} goes to the reserve; you pick his successor from 3 officers, each Green or Seasoned", "tone": "plain" } ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Keep him",
+          "lines": [ { "text": "No change: {name} keeps {group}, still {grade} and still {flaw}", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "the_fleet_wants_one_of_your_captains",
+      "picture": "navy",
+      "title": "The fleet wants one of your captains",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral" ],
+      "from": "{staff}",
+      "subject": "We would like {commander} for the staff",
+      "place": "{group}",
+      "body": [
+        "{commander} of {group} is now one of the most experienced commanders in the fleet. The staff wants him for a post ashore. If you let him go, the staff will remember the favour. If you keep him, he stays with his group, but the staff won't be pleased."
+      ],
+      "choices": [
+        {
+          "text": "Let him go",
+          "lines": [
+            { "text": "Promotion points +6", "tone": "good" },
+            { "text": "{name} leaves {group}; you pick his replacement from 3 officers, each Green or Seasoned", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "6", "what": "{commander} given to the staff" },
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Keep him",
+          "lines": [ { "text": "Promotion points −2", "tone": "bad" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "-2", "what": "{commander} kept from the staff" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_day_for_exercises",
+      "picture": "navy",
+      "title": "A day for exercises",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral" ],
+      "fromDay": 3,
+      "from": "Your operations officer",
+      "subject": "A chance to train at {port}",
+      "place": "{port}",
+      "body": [
+        "{groupA} and {groupB} have both been sitting in {port} for {sat} with nothing to do. We could run a day of exercises just outside the harbour, both groups together. Their captains would learn a lot from it. But the fuel, the practice targets and the exercise torpedoes cost money."
+      ],
+      "choices": [
+        {
+          "text": "Hold the exercises",
+          "lines": [
+            { "text": "{commanderA} ({groupA}): +1 experience", "tone": "good" },
+            { "text": "{commanderB} ({groupB}): +1 experience", "tone": "good" },
+            { "text": "Points −{cost}", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "commanderXp", "target": "{nodeA}", "amount": "1" },
+            { "op": "commanderXp", "target": "{nodeB}", "amount": "1" },
+            { "op": "points", "amount": "-{cost}" }
+          ]
+        },
+        {
+          "text": "Let the crews rest",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "fuel_from_a_fishing_fleet",
+      "picture": "port and supply",
+      "title": "Fuel from a fishing fleet",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Captain of the fish factory ship {motherShip}",
+      "subject": "We have fuel to spare, and forty trawlers",
+      "place": "{group}",
+      "body": [
+        "{salute}, our fishing fleet is working the banks {where}, {miles} miles from your {group}. We know your ships are down to {fuel} % fuel and far from any base. We can pump you all the fuel you need tonight. Or I can send my forty trawlers out in a long line across the sea. The {enemyPlural} ignore fishermen, but fishermen see everything, and they would find {enemyGroup} for you. We can't do both: the trawlers need that fuel to search."
+      ],
+      "choices": [
+        {
+          "text": "Take the fuel",
+          "lines": [ { "text": "{group}: every ship refuelled to {refuel} %", "tone": "good" } ],
+          "effects": [
+            { "op": "refuelGroup", "target": "{groupId}", "amount": "{refuel}" }
+          ]
+        },
+        {
+          "text": "Send out the trawlers",
+          "lines": [ { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "our fishing fleet" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_captain_is_sick_at_sea",
+      "picture": "navy",
+      "title": "The captain is sick at sea",
+      "kind": "gamble",
+      "posts": [ "commodore", "rear_admiral" ],
+      "fromDay": 3,
+      "maxPerWar": 2,
+      "from": "Ship's doctor, {doctorShip}",
+      "subject": "{commander} needs an operation",
+      "place": "{group}",
+      "body": [
+        "{commander}, who leads {group}, has acute appendicitis. I am the ship's doctor, and I can operate here at sea. I have done it twice before, but never in a sea this rough. If it goes well, he is back on the bridge in a few days. If it goes wrong, he could die. The safe way is a helicopter from {heloFrom} to the hospital in {hospital}. But then he leaves his group, and someone else has to take it over."
+      ],
+      "choices": [
+        {
+          "text": "Fly him to hospital",
+          "lines": [ { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick {group}'s new commander from 3 officers, each Green or Seasoned", "tone": "plain" } ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Operate on board",
+          "lines": [
+            { "text": "4 in 5 chance: the operation goes well, and {name} keeps his group.", "tone": "plain" },
+            { "text": "1 in 5 chance: he dies; you pick the group's new commander from 3 officers, each Green or Seasoned", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.8,
+              "then": [
+                { "op": "note", "what": "The operation goes well: {name} keeps {group}." }
+              ],
+              "else": [
+                { "op": "commanderDies", "target": "{nodeId}", "what": "died at sea after an operation on board" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_japanese_offer_their_harpoons",
+      "picture": "port and supply",
+      "title": "The {allyPlural} offer their {weapons}",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{allyAdj} liaison officer, {port}",
+      "subject": "The {allyPlural} offer us their {weapons}",
+      "place": "{group} in {port}",
+      "body": [
+        "{group} has been stuck in {port} for {stuck}, because the base has run out of {nick} {kinds}. {short}. The {allyAdj} {allyKind} {allyShip} is in port too, {loaded}. Her captain heard about our problem and offers us {count} of hers, as a gift between navies. {sail} But {allyShip} would have {count} {kindsCount} fewer until her own supply ship arrives."
+      ],
+      "choices": [
+        {
+          "text": "Accept the gift",
+          "lines": [
+            { "text": "{port}: +{count} {weaponsCount} in store, loaded onto {group} within a few hours", "tone": "good" },
+            { "text": "{allyShip} ({allyGroup}): {count} {weaponsCount} fewer on board", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "giftAmmo", "target": "{allyShipId}", "port": "{portId}", "unit": "{ammo}", "amount": "{count}" }
+          ]
+        },
+        {
+          "text": "Thank him and wait",
+          "lines": [ { "text": "No change: {group} waits for our own supply ship", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "an_enemy_frigate_raises_a_white_flag",
+      "picture": "navy/enemy",
+      "title": "An enemy frigate raises a white flag",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "maxPerWar": 1,
+      "playerNations": [ "US" ],
+      "from": "Captain of {ourShip}",
+      "subject": "{AnEnemy} wants to surrender",
+      "place": "{enemyShip}",
+      "body": [
+        "The {enemyAdj} {enemyKind} {enemyShip}, which we damaged in {whose} fight, is flying a white flag {miles} miles from us. Her radio operator says some of the crew have locked their officers below and want to give themselves up. We could take her into {port}. That would be huge news, but {enemyAdj} aircraft may try to sink her on the way. It is safer to take the crew off and sink her here. It might also be a trap, and we can stay away."
+      ],
+      "choices": [
+        {
+          "text": "Escort her to {port}",
+          "lines": [
+            { "text": "{enemyShip} is out of the war", "tone": "good" },
+            { "text": "2 in 3 chance: she reaches {port}: War will +5", "tone": "good" },
+            { "text": "1 in 3 chance: {enemyAdj} aircraft sink her on the way: no war will change", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "surrender", "target": "{enemyShipId}", "what": "Surrendered" },
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "warWill", "amount": "5", "what": "the {enemyAdj} {enemyKind} {enemyShip} brought into {port}" }
+              ],
+              "else": [
+                { "op": "note", "what": "{EnemyAdj} aircraft sank {enemyShip} on the way to {port}." }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Take the crew off and sink her",
+          "lines": [
+            { "text": "{enemyShip} is out of the war; War will +3", "tone": "good" },
+            { "text": "Her crew gives us 1 intelligence report on what the enemy plans next (it can be wrong)", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "surrender", "target": "{enemyShipId}", "what": "Surrendered" },
+            { "op": "warWill", "amount": "3", "what": "the {enemyAdj} {enemyKind} {enemyShip} surrendered" },
+            { "op": "intelReport", "kind": "intention", "what": "{enemyShip}'s crew" }
+          ]
+        },
+        {
+          "text": "Stay away",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "the_captain_you_passed_over",
+      "picture": "navy",
+      "title": "The captain you passed over",
+      "kind": "trade-off",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "maxPerWar": 2,
+      "from": "{commander}, {group}",
+      "subject": "Request for transfer",
+      "place": "{group}",
+      "body": [
+        "Sir, {group} {deed} {place} {when} and lost no ship. That is our second win in {days}. The first one went into the fleet report as a win for the whole task group, with no word about my squadron. My officers noticed. With respect, I ask to be moved to another command, where my work will be seen. If you name me in today's report, I will withdraw this request."
+      ],
+      "choices": [
+        {
+          "text": "Name him this time",
+          "lines": [ { "text": "{name}: +2 experience ({xpLine}); he stays with {group}", "tone": "good" } ],
+          "effects": [
+            { "op": "commanderXp", "target": "{nodeId}", "amount": "2" }
+          ]
+        },
+        {
+          "text": "Let him go",
+          "lines": [
+            { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick {group}'s new commander from 3 officers, each Green or Seasoned", "tone": "plain" },
+            { "text": "{takeLine}", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" },
+            { "op": "promotionPoints", "amount": "5", "what": "the credit for {group}'s wins" },
+            { "op": "renown", "amount": "{takeRenown}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_captain_who_cant_go_on",
+      "picture": "burning ship",
+      "title": "A captain who can't go on",
+      "kind": "bad news",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "maxPerWar": 2,
+      "from": "Ship's doctor, {flagship}",
+      "subject": "{commander} should not stay in command",
+      "place": "{group}",
+      "body": [
+        "{commander} has hardly slept since {lostShip} went down {place} {ago}, taking most of her crew with her. He sits alone in his cabin and won't eat. Yesterday he gave two orders that made no sense, and his officers quietly put them right. I am the doctor on {flagship}, and I believe he needs rest ashore. He is still the most experienced captain in {group}, and he begs to stay. If he stays, he will be slow to act for the rest of the war. If he goes, a new man takes over the group."
+      ],
+      "choices": [
+        {
+          "text": "Send him ashore",
+          "lines": [ { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick {group}'s new commander from 3 officers, each Green or Seasoned", "tone": "plain" } ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Let him stay",
+          "lines": [ { "text": "{name} gets the flaw \"{flaw}\" for the rest of the war: his group reacts an hour late, and chases an enemy only once it has known about it for an hour", "tone": "bad" } ],
+          "effects": [
+            { "op": "giveTrait", "target": "{personId}", "trait": "hesitant" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_code_books_may_be_in_enemy_hands",
+      "picture": "burning ship",
+      "title": "The code books may be in enemy hands",
+      "kind": "bad news",
+      "posts": [ "commodore", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 14,
+      "maxPerWar": 2,
+      "from": "Signals officer, {staff}",
+      "subject": "{ship}'s code books may be in {diversAdj} hands",
+      "place": "{ship} sunk",
+      "body": [
+        "The {shipKind} {ship} was sunk {when} {miles} miles off {enemyBase}, in only {depth} metres of water. Her surviving radio officer says the code books were in a weighted bag, but in the fire nobody saw it go over the side. If {diversAdj} divers find them, {theEnemy} can read the signals we send to our submarines until the codes change. We can fly new code books to every ship and base tonight, at a high price.{orBomb} Or we wait for the regular change in 5 days."
+      ],
+      "choices": [
+        {
+          "text": "New code books tonight",
+          "lines": [ { "text": "Points −{cost}", "tone": "bad" } ],
+          "effects": [
+            { "op": "points", "amount": "-{cost}" }
+          ]
+        },
+        {
+          "text": "Bomb the wreck",
+          "showIf": "{canBomb}",
+          "lines": [ { "text": "{squadron}: {bombCount} {aircraft} can't fly other missions for 12 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundAircraft", "target": "{squadronId}", "amount": "{bombCount}", "unit": "{unit}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Wait for the regular change",
+          "lines": [
+            { "text": "1 in 2 chance: the books went down with her, and nothing changes.", "tone": "plain" },
+            { "text": "1 in 2 chance: {enemyHave} them: every submarine of ours at sea in the {sea} is shown on the enemy's map where it is now (a fresh sighting for them)", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The code books went down with {ship}." }
+              ],
+              "else": [
+                { "op": "enemySightsSubs", "target": "{seaKey}", "what": "{ship}'s code books" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_dock_workers_stop_work",
+      "picture": "protests",
+      "title": "The dock workers stop work",
+      "kind": "trade-off",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "playerNations": [ "US" ],
+      "fromDay": 5,
+      "gapDays": 25,
+      "maxPerWar": 2,
+      "from": "Base commander, {base}",
+      "subject": "The dock workers stop at midnight",
+      "place": "{base}",
+      "body": [
+        "The {workers} dock workers at {base} will stop work at midnight. They want extra pay for working in a war zone. {inYard} We can pay them, put our own sailors on the cranes, or let the yard stand idle. The union says it will go to the newspapers if sailors take their jobs."
+      ],
+      "choices": [
+        {
+          "text": "Pay them",
+          "lines": [ { "text": "Points −50", "tone": "bad" } ],
+          "effects": [
+            { "op": "points", "amount": "-50" }
+          ]
+        },
+        {
+          "text": "Sailors on the cranes",
+          "lines": [
+            { "text": "War will −3", "tone": "bad" },
+            { "text": "Repairs go on as normal", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "sailors take the striking dock workers' jobs at {base}" }
+          ]
+        },
+        {
+          "text": "Let them strike",
+          "lines": [ { "text": "{base}: no repairs or refits on any ship for 4 days", "tone": "bad" } ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{baseId}", "days": "4", "what": "the dock workers are on strike" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swimmers_in_the_harbour",
+      "picture": "submarine/enemy",
+      "title": "Swimmers in the harbour",
+      "kind": "gamble",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "Harbour guard commander, {base}",
+      "subject": "Foreign swimmers in the harbour?",
+      "place": "{ship} in {base}",
+      "body": [
+        "Just after midnight, a sentry saw bubbles and a dark shape in the water beside {theShip}, which is in for repairs. An enemy submarine was reported {seenWhere} {seenWhen}. If enemy frogmen got in, they may have cut cables on shore or fixed something to a hull. We can stop all work and send our divers to check every hull and every cable. Or we throw grenades into the water, as the rules say, and carry on as normal."
+      ],
+      "choices": [
+        {
+          "text": "Check everything",
+          "lines": [
+            { "text": "{base}: no repairs or refits on any ship for 1 day", "tone": "bad" },
+            { "text": "Whatever the swimmers did is found in time", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{baseId}", "hours": "24", "what": "divers check every hull and cable" }
+          ]
+        },
+        {
+          "text": "Grenades, and carry on",
+          "lines": [
+            { "text": "2 in 3 chance: it was a seal, and nothing happens.", "tone": "plain" },
+            { "text": "1 in 3 chance: the swimmers cut the radar cables: {base}: radar out for 48 hours (the base sees no aircraft coming)", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "It was a seal." }
+              ],
+              "else": [
+                { "op": "note", "what": "The swimmers cut the radar cables at {base}." },
+                { "op": "radarOut", "target": "{baseId}", "hours": "48", "what": "enemy swimmers cut the radar cables" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_prisoner_asks_to_stay",
+      "picture": "navy/enemy",
+      "title": "A prisoner asks to stay",
+      "kind": "good news",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 5,
+      "maxPerWar": 2,
+      "from": "Base commander, {base}",
+      "subject": "{AnEnemyAdj} sailor asks to stay",
+      "place": "{base}",
+      "body": [
+        "{Rescuer} brought {sailors} into {base} today, {survivors} of {enemyShip}, sunk {sunkWhen}. {oneOfThem}, a young signalman from {hometown}, says he will not go home after the war. He asks to stay in {stayIn} and offers to tell us everything he knows. He stood his watches on the bridge, so he heard a lot. We can question him here and pass what he says to intelligence. Or we send him to {capital}, where the Navy would very much like to meet him."
+      ],
+      "choices": [
+        {
+          "text": "Question him here",
+          "lines": [ { "text": "1 intelligence report, graded as a prisoner's report (B or C: more reliable than most, but it can still be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "grade": "BC", "what": "Interrogation" }
+          ]
+        },
+        {
+          "text": "Send him to {capital}",
+          "lines": [ { "text": "{rewardLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "4", "what": "a prisoner who asked to stay sent to {capital}" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decoys_in_the_harbour",
+      "picture": "port and supply",
+      "title": "Decoys in the harbour",
+      "kind": "trade-off",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Base engineer, {base}",
+      "subject": "How to fool the next raid",
+      "place": "{ship} in {base}",
+      "body": [
+        "{Raid} raid on {base} hit {ship} at her pier. The {enemyAdj} missiles find ships by radar. My men can build decoys: metal radar reflectors on rafts, anchored around the harbour. On a radar screen they look like ships, so the next raids will hit far fewer real ones. Building them costs money. Or we move the ships out to anchor all over the bay, where they are harder to hit, but then the yard can't work on them."
+      ],
+      "choices": [
+        {
+          "text": "Build the decoys",
+          "lines": [
+            { "text": "Points −{cost}", "tone": "bad" },
+            { "text": "For 3 days, raids on {base} hit ships in port half as often", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-{cost}" },
+            { "op": "raidShield", "target": "{baseId}", "amount": "0.5", "days": "3", "what": "decoys in the harbour" }
+          ]
+        },
+        {
+          "text": "Spread the ships around the bay",
+          "lines": [
+            { "text": "For 3 days, raids on {base} hit ships in port half as often", "tone": "good" },
+            { "text": "{base}: no repairs or refits on any ship for those 3 days", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "raidShield", "target": "{baseId}", "amount": "0.5", "days": "3", "what": "ships spread around the bay" },
+            { "op": "stopRepairs", "target": "{baseId}", "days": "3", "what": "the ships are spread around the bay" }
+          ]
+        },
+        {
+          "text": "Leave things as they are",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "a_captain_wants_revenge",
+      "picture": "navy",
+      "title": "A captain wants revenge",
+      "kind": "trade-off",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 3,
+      "from": "{commander}, {group}",
+      "subject": "Let us go after them",
+      "place": "{group}",
+      "body": [
+        "The {lostKind} {lostShip} went down {when} {where}, and many of her crew with her. Every man in my squadron knew someone on board. My officers ask me to go after the {enemyPlural} who did it, and so do I. Give us the lead in the next fight, and we will not hold back. If you keep us out of it, I will obey. But {capital} will hear of it, and it will complain to {complainTo}."
+      ],
+      "choices": [
+        {
+          "text": "Let him lead",
+          "lines": [ { "text": "{name} gets the trait \"Aggressive\": for the rest of the war, whenever his group is left to him, it fights one stance bolder than you set (Defend as Hold, Hold as Attack)", "tone": "plain" } ],
+          "effects": [
+            { "op": "addTrait", "target": "{nodeId}", "trait": "aggressive" }
+          ]
+        },
+        {
+          "text": "Keep him back",
+          "lines": [ { "text": "{penaltyLine}", "tone": "bad" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "-2", "what": "{capital} complains: {commander} kept out of the fight" },
+            { "op": "renown", "amount": "{renownLoss}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_man_of_habit",
+      "picture": "navy/enemy",
+      "title": "A man of habit",
+      "kind": "good news",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "Intelligence section, {staff}",
+      "subject": "The {enemyAdj} {rank} who always sails at midnight",
+      "place": "{enemyGroup} in {enemyPort}",
+      "body": [
+        "We have been studying {enemyCommander} of the {enemyAdj} {enemyGroup}. He is a man of habit. He has never stayed in {enemyPort} longer than three days, and he always sails just after midnight. His ships have now been in {enemyPort} for {days}. If we watch the harbour mouth from tomorrow night, we will see them leave. Or we send our study to {capital}, where the {chiefStaff} is building a file on every {enemyAdj} captain."
+      ],
+      "choices": [
+        {
+          "text": "Watch for him",
+          "lines": [ { "text": "{enemyGroup}: shown on your map as a fresh sighting the moment it sails, if it sails in the next 3 days", "tone": "good" } ],
+          "effects": [
+            { "op": "watchSailing", "target": "{enemyGroupId}", "days": "3", "what": "the watch on {enemyPort}'s harbour mouth" }
+          ]
+        },
+        {
+          "text": "Send the study to {capital}",
+          "lines": [ { "text": "{rewardLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "4", "what": "the study of {enemyCommander} sent to {capital}" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "an_airliner_off_course",
+      "picture": "air",
+      "title": "An airliner off course",
+      "kind": "gamble",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 1,
+      "from": "Air defence commander, {base}",
+      "subject": "An airliner is flying toward the base",
+      "place": "{base}",
+      "body": [
+        "A civil airliner on the {airway} route has left its course and is flying straight toward {base}. It does not answer our radio calls. After {raid} raid, my missile crews are tired and nervous, and on radar an airliner looks a lot like a bomber. We can send two fighters to meet it and lead it away, but then they can't fly anything else for 6 hours. Or we keep calling it on the radio and trust the missile crews to hold their fire."
+      ],
+      "choices": [
+        {
+          "text": "Send two fighters",
+          "lines": [ { "text": "{squadron}: 2 {aircraftPlural} can't fly other missions for 6 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundAircraft", "target": "{squadronId}", "amount": "2", "unit": "{aircraftIni}", "hours": "6" }
+          ]
+        },
+        {
+          "text": "Keep calling it",
+          "lines": [
+            { "text": "3 in 4 chance: it turns away.", "tone": "plain" },
+            { "text": "1 in 4 chance: a missile crew fires, and the airliner is shot down: War will −8", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "The airliner turns away." }
+              ],
+              "else": [
+                { "op": "note", "what": "A missile crew at {base} fires, and the airliner is shot down." },
+                { "op": "warWill", "amount": "-8", "what": "an airliner shot down by our missile crews at {base}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mines_in_the_channel",
+      "picture": "port and supply",
+      "title": "Mines in the channel",
+      "kind": "bad news",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Port commander, {base}",
+      "subject": "A mine in the harbour channel",
+      "place": "{base}",
+      "body": [
+        "At dawn a fishing boat blew up in the outer channel of {base}, and two men died. Our divers found pieces of {anEnemyAdj} mine. {AnEnemyAdj} submarine was reported {seenWhere} {seenWhen}, and it may have laid more. {ships} are inside the harbour. Our harbour boats can sweep the whole channel, but no ship can leave for a day while they work. Or we keep the port open and hope there was only one mine."
+      ],
+      "choices": [
+        {
+          "text": "Sweep the channel",
+          "lines": [ { "text": "{base}: no ship of ours can sail from it for 24 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "closePort", "target": "{baseId}", "hours": "24", "what": "the channel is being swept for mines" }
+          ]
+        },
+        {
+          "text": "Keep the port open",
+          "lines": [
+            { "text": "3 in 4 chance: there was only one mine.", "tone": "plain" },
+            { "text": "1 in 4 chance: {ship} hits a second mine as she moves to her berth: damage {damage} % → {damageAfter} %", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "There was only one mine." }
+              ],
+              "else": [
+                { "op": "note", "what": "{ship} hits a second mine as she moves to her berth." },
+                { "op": "damageShip", "target": "{shipId}", "amount": "30" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "we_sank_a_neutral_freighter",
+      "picture": "politics",
+      "title": "We sank a neutral freighter",
+      "kind": "bad news",
+      "posts": [ "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{liaison}, {hq}",
+      "subject": "{flagCapital} protests the loss of the {freighter}",
+      "place": "{freighter} sunk",
+      "body": [
+        "In {fightWhen} fight {place}, {group} sank the {flagAdj} freighter {freighter} by mistake. {dead} of her crew died. {flagCapital} is furious and wants an apology and money for the families. We can pay, and the bill goes to your command.{blameSentence} Or we can say {anEnemyAdj} submarine sank her. But her survivors are in {port}, and they may tell the newspapers what they saw."
+      ],
+      "choices": [
+        {
+          "text": "Pay the families",
+          "lines": [ { "text": "Points −40", "tone": "bad" } ],
+          "effects": [
+            { "op": "points", "amount": "-40" }
+          ]
+        },
+        {
+          "text": "Blame {name}",
+          "showIf": "{canBlame}",
+          "lines": [ { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick {group}'s new commander from 3 officers, each Green or Seasoned", "tone": "plain" } ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "Blame the {enemyPlural}",
+          "lines": [
+            { "text": "1 in 2 chance: {flagCapital} believes it, and nothing more happens.", "tone": "plain" },
+            { "text": "1 in 2 chance: the survivors are believed: War will −5; {penaltyLine}", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "{flagCapital} believes it." }
+              ],
+              "else": [
+                { "op": "note", "what": "The {freighter}'s survivors are believed." },
+                { "op": "warWill", "amount": "-5", "what": "the truth about the {freighter} comes out" },
+                { "op": "promotionPoints", "amount": "-4", "what": "the {freighter}: the blame put on the {enemyPlural} is not believed" },
+                { "op": "renown", "amount": "{renownLoss}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "egypt_wants_its_weapons",
+      "picture": "politics",
+      "title": "Egypt wants its weapons",
+      "kind": "trade-off",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "fromDay": 18,
+      "playerNations": [ "Soviet" ],
+      "from": "{chief}",
+      "subject": "{country} threatens to close {base}",
+      "place": "{base}",
+      "body": [
+        "{country} has sent us a note. Last year we promised them missiles and aircraft, and they still haven't arrived. {countryCapital} says it lent {base} to our ships because of that promise, and it wants the first shipment to sail this week. If we refuse, {country} will close the {base} yard to us. It is our main repair base in the Mediterranean."
+      ],
+      "choices": [
+        {
+          "text": "Send the weapons",
+          "lines": [ { "text": "Points −60", "tone": "bad" } ],
+          "effects": [ { "op": "points", "amount": "-60" } ]
+        },
+        {
+          "text": "Refuse",
+          "lines": [
+            { "text": "{base}: no repairs or refits on any ship for 4 days", "tone": "bad" },
+            { "text": "War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "stopRepairs", "target": "{baseId}", "days": "4", "what": "the {countryAdj} government has closed the yard to us" },
+            { "op": "warWill", "amount": "-3", "what": "{country} closes the yard at {base}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_city_pays_for_a_new_ship",
+      "picture": "politics",
+      "title": "A city pays for a new ship",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{sender}, {city}",
+      "subject": "{city} collects money for a new ship",
+      "place": "{city}",
+      "body": [
+        "When the news came that the {shipKind} {ship} had been sunk, {collects}. In three days they have raised a large sum, and {senderLower} asks how the fleet wants to use it. The money can go to the shipyard, so the ships we are building are finished sooner. It can go into the fleet's funds. Or we hold a big meeting at the yard, shown on television across the country."
+      ],
+      "choices": [
+        {
+          "text": "Speed up the shipyard",
+          "showIf": "{orders}",
+          "lines": [ { "text": "Every ship and aircraft on order: arrives 1 day early", "tone": "good" } ],
+          "effects": [ { "op": "hastenOrders", "amount": "1" } ]
+        },
+        {
+          "text": "Into the fleet's funds",
+          "lines": [ { "text": "Points +50", "tone": "good" } ],
+          "effects": [ { "op": "points", "amount": "50" } ]
+        },
+        {
+          "text": "A meeting on television",
+          "lines": [ { "text": "War will +4", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "4", "what": "{city}'s collection for a new ship on television" } ]
+        }
+      ]
+    },
+    {
+      "id": "the_vote_on_the_war_budget",
+      "picture": "politics",
+      "title": "The vote on the war budget",
+      "kind": "trade-off",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "from": "{from}",
+      "subject": "{VoteBody} votes on the war budget this week",
+      "body": [
+        "Our war will is down to {will}, and {capital} is nervous. This week {voteBody} votes on cutting the money for the war. {government} sees three ways to win the vote. We can give new shipbuilding contracts to the {places} that matter, paid out of the Navy's budget. We can bring one Army division home from {frontPlace}{harvest}: {voters} would love it, but the front gets weaker. Or you can speak to {voteBody} yourself. A good speech could turn the vote, and a bad one would make things worse."
+      ],
+      "choices": [
+        {
+          "text": "New contracts at home",
+          "lines": [
+            { "text": "Points −60", "tone": "bad" },
+            { "text": "War will +5", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-60" },
+            { "op": "warWill", "amount": "5", "what": "new shipbuilding contracts at home win the vote on the war budget" }
+          ]
+        },
+        {
+          "text": "Bring a division home",
+          "lines": [
+            { "text": "{front}: our divisions fight at 95 % strength (attack and defence) for 5 days", "tone": "bad" },
+            { "text": "War will +5", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "amount": "0.95", "days": "5", "what": "a division brought home" },
+            { "op": "warWill", "amount": "5", "what": "a division brought home from {frontPlace} wins the vote on the war budget" }
+          ]
+        },
+        {
+          "text": "Speak to {voteBody} yourself",
+          "lines": [
+            { "text": "1 in 2 chance: it goes well: War will +5", "tone": "good" },
+            { "text": "1 in 2 chance: it goes badly: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [ { "op": "warWill", "amount": "5", "what": "your speech to {voteBody} wins the vote on the war budget" } ],
+              "else": [ { "op": "warWill", "amount": "-3", "what": "your speech to {voteBody} goes badly" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evacuation_by_sea",
+      "picture": "port and supply",
+      "title": "Evacuation by sea",
+      "kind": "trade-off",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "Ships needed to bring people out of {port}",
+      "place": "{port}",
+      "body": [
+        "{city} has fallen. Thousands of people have fled {direction} to {port}, which we still hold{government}. {askers} us for ships to carry everyone across to {safe}. We can take merchant ships off the supply runs for it. Or one destroyer can bring out only the government and the national bank's gold. If we send nothing, the pictures from {port} will be in every newspaper."
+      ],
+      "choices": [
+        {
+          "text": "Send the merchant ships",
+          "lines": [
+            { "text": "War will +4", "tone": "good" },
+            { "text": "Our merchant shipping −2 % (one ship taken off the supply runs)", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "4", "what": "our merchant ships bring the people out of {port}" },
+            { "op": "shipping", "target": "ours", "amount": "-2" }
+          ]
+        },
+        {
+          "text": "Only the government and the gold",
+          "lines": [ { "text": "War will +2", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "2", "what": "a destroyer brings the government and the gold out of {port}" } ]
+        },
+        {
+          "text": "We have nothing to spare",
+          "lines": [ { "text": "War will −3", "tone": "bad" } ],
+          "effects": [ { "op": "warWill", "amount": "-3", "what": "the people left behind at {port}" } ]
+        }
+      ]
+    },
+    {
+      "id": "a_warship_built_for_another_navy",
+      "picture": "port and supply",
+      "title": "A warship built for another navy",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "fromDay": 5,
+      "from": "{from}",
+      "subject": "{AKind} built for {buyer} is ready",
+      "place": "{yard}",
+      "body": [
+        "The yard at {yard} has {aClass} ready for the {buyerNavy}. Her {buyerAdj} crew has not arrived yet. Our own {class} on order there still needs {days}. We could take {buyer}'s ship now and give {buyer} ours when it is finished. {buyerCapital} will want something for the wait. We can pay them, or simply take the ship and let them protest. Or we keep our word and wait for our own ship."
+      ],
+      "choices": [
+        {
+          "text": "Take her and pay {buyer}",
+          "lines": [
+            { "text": "Our {class}: arrives in 1 day instead of {daysShort}", "tone": "good" },
+            { "text": "Points −40", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "hastenOrder", "target": "{orderId}", "amount": "{hasten}" },
+            { "op": "points", "amount": "-40" }
+          ]
+        },
+        {
+          "text": "Just take her",
+          "lines": [
+            { "text": "Our {class}: arrives in 1 day instead of {daysShort}", "tone": "good" },
+            { "text": "War will −3 ({buyer} protests at the United Nations)", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "hastenOrder", "target": "{orderId}", "amount": "{hasten}" },
+            { "op": "warWill", "amount": "-3", "what": "{buyer} protests at the United Nations over its {class}" }
+          ]
+        },
+        {
+          "text": "Keep our word",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "an_enemy_admiral_in_our_hands",
+      "picture": "navy/enemy",
+      "title": "An enemy admiral in our hands",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 3,
+      "from": "Director of Naval Intelligence, {capital}",
+      "subject": "We have captured {enemyCommander}",
+      "body": [
+        "{enemyCommander} commanded the {group}. His flagship, {flagship}, went down, and {rescuer} pulled him out of the sea. {first} Intelligence wants to question him, and the newspapers want his picture.{trade}"
+      ],
+      "choices": [
+        {
+          "text": "Question him",
+          "lines": [ { "text": "2 intelligence reports: one on what the enemy plans next, one on the officer who takes over the {group} (they can be wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "what": "Prisoner interrogation" },
+            { "op": "dossierOn", "target": "{groupId}", "what": "Prisoner interrogation" }
+          ]
+        },
+        {
+          "text": "Show him to the press",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "3", "what": "{enemyCommander} shown to the press" } ]
+        },
+        {
+          "text": "Trade him for {ourCommander}",
+          "showIf": "{ourPersonId}",
+          "lines": [ { "text": "{ourCommander} comes home and goes to the reserve with his experience and traits, ready to command a group again", "tone": "good" } ],
+          "effects": [
+            { "op": "freeCommander", "target": "{ourPersonId}" },
+            { "op": "releaseCommander", "target": "{enemyPersonId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "an_ally_calls_up_its_reserves",
+      "picture": "infantry",
+      "title": "An ally calls up its reserves",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "{Country} calls up its reserves",
+      "place": "{place}",
+      "body": [
+        "{enemyAdj} troops {came} {place} {when}. It is {firstTime} that an enemy army has set foot in {country}, and the country is angry rather than afraid. {capital} has called up its reserves and asked its factories to work around the clock. {office} asks where we want the extra effort. It can go to the {front} at once, or to the yards building {countrys} new ships."
+      ],
+      "choices": [
+        {
+          "text": "Reservists to the front",
+          "lines": [ { "text": "{front}: the enemy attacks and defends at 95 % strength for 4 days", "tone": "good" } ],
+          "effects": [ { "op": "frontStrength", "target": "{frontId}", "other": "enemy", "amount": "0.95", "days": "4", "what": "{country}'s reservists" } ]
+        },
+        {
+          "text": "Factories on the ships",
+          "showIf": "{orders}",
+          "lines": [ { "text": "Every ship on order for {country}: arrives 1 day early", "tone": "good" } ],
+          "effects": [ { "op": "hastenNation", "target": "{nation}", "amount": "1" } ]
+        },
+        {
+          "text": "Factories on the ships",
+          "showIf": "{noOrders}",
+          "lines": [ { "text": "Points +40", "tone": "good" } ],
+          "effects": [ { "op": "points", "amount": "40" } ]
+        }
+      ]
+    },
+    {
+      "id": "a_film_about_the_battle",
+      "picture": "navy",
+      "title": "A film about the battle",
+      "kind": "good news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "from": "{from}",
+      "subject": "{studioShort} wants to film on {ship}",
+      "place": "{ship} in {port}",
+      "body": [
+        "{studio} wants to make a film about the sinking of {enemyShip}, and the Navy's press office likes the idea. They ask for {ship} herself: two days of filming in {port}, with {crew}. The first pictures would be on the evening news at home next week. But she could not sail during those two days. The studio would also take interviews with her crew instead."
+      ],
+      "choices": [
+        {
+          "text": "Lend them {ship}",
+          "lines": [
+            { "text": "War will +4", "tone": "good" },
+            { "text": "{ship}: stays in {port} for 2 days and cannot sail", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "4", "what": "a film about the sinking of {enemyShip}" },
+            { "op": "holdShip", "target": "{shipId}", "days": "2", "what": "filming in {port}" }
+          ]
+        },
+        {
+          "text": "Interviews only",
+          "lines": [ { "text": "War will +2", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "2", "what": "{ship}'s crew on the evening news" } ]
+        },
+        {
+          "text": "Not in wartime",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "the_chess_match_in_reykjavik",
+      "picture": "politics",
+      "title": "The chess match in Reykjavik",
+      "kind": "gamble",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "playerNations": [ "Soviet" ],
+      "from": "Ministry of Foreign Affairs, {capital}",
+      "subject": "Our chess champion is stuck in Reykjavik",
+      "place": "Reykjavik",
+      "body": [
+        "The world chess championship in Reykjavik was about to begin when the war broke out. Our world champion and his team are still in Iceland, behind NATO lines, and they are safe. Iceland offers to let the match go ahead under its protection, and the whole world would watch. If our champion wins, it is a great story for the Soviet people. If he loses to the American, NATO's newspapers will make the most of it. Or Sweden can quietly fly the team home."
+      ],
+      "choices": [
+        {
+          "text": "Fly them home",
+          "lines": [ { "text": "War will +2", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "2", "what": "our chess team flown home from Reykjavik" } ]
+        },
+        {
+          "text": "Let him play",
+          "lines": [
+            { "text": "1 in 2 chance: our champion wins: War will +5", "tone": "good" },
+            { "text": "1 in 2 chance: he loses: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [ { "op": "warWill", "amount": "5", "what": "our champion wins the chess match in Reykjavik" } ],
+              "else": [ { "op": "warWill", "amount": "-3", "what": "our champion loses the chess match in Reykjavik" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_chess_match_in_reykjavik_nato",
+      "picture": "politics",
+      "title": "The chess match in Reykjavik",
+      "kind": "gamble",
+      "posts": [ "admiral", "theatre_commander" ],
+      "trigger": "the_chess_match_in_reykjavik",
+      "maxPerWar": 1,
+      "playerNations": [ "US" ],
+      "from": "State Department, {capital}",
+      "subject": "The Soviet chess champion is in our hands in Reykjavik",
+      "place": "Reykjavik",
+      "body": [
+        "The world chess championship in Reykjavik was about to begin when the war broke out. The Soviet world champion and his team are still in Iceland, in our hands, and they are safe. Iceland offers to let the match go ahead under its protection, and the whole world would watch. If the American challenger wins, it is a great story for the American people. If he loses to the Soviet champion, Moscow's newspapers will make the most of it. Or we can send the Soviet team home through Stockholm."
+      ],
+      "choices": [
+        {
+          "text": "Send the Soviet team home through Stockholm",
+          "lines": [ { "text": "War will +2", "tone": "good" } ],
+          "effects": [ { "op": "warWill", "amount": "2", "what": "the Soviet chess team sent home through Stockholm" } ]
+        },
+        {
+          "text": "Let him play",
+          "lines": [
+            { "text": "1 in 2 chance: the American challenger wins: War will +5", "tone": "good" },
+            { "text": "1 in 2 chance: he loses: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [ { "op": "warWill", "amount": "5", "what": "the American challenger wins the chess match in Reykjavik" } ],
+              "else": [ { "op": "warWill", "amount": "-3", "what": "the American challenger loses the chess match in Reykjavik" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_arab_states_cut_our_oil",
+      "picture": "politics",
+      "title": "The Arab states cut our oil",
+      "kind": "trade-off",
+      "posts": [ "admiral", "theatre_commander" ],
+      "maxPerWar": 1,
+      "playerNations": [ "US" ],
+      "from": "State Department, {capital}",
+      "subject": "The Arab states cut our oil",
+      "body": [
+        "Since {since}, the Arab oil states say they will sell less oil to every NATO country. Our fuel depots will feel it this week. We can pay a much higher price for oil from elsewhere. We can ration fuel, so the depots send out less for two days. Or we can ask Iran, which has not joined the cut, to sell us more. The Shah may agree, or he may not want to anger his neighbours."
+      ],
+      "choices": [
+        {
+          "text": "Pay the higher price",
+          "lines": [ { "text": "Points −60", "tone": "bad" } ],
+          "effects": [ { "op": "points", "amount": "-60" } ]
+        },
+        {
+          "text": "Ration fuel",
+          "lines": [ { "text": "{depots}: {sends} out 25 % less supply for 48 hours", "tone": "bad" } ],
+          "effects": [ { "op": "cutDepots", "target": "{depotIds}", "hours": "48" } ]
+        },
+        {
+          "text": "Ask Iran",
+          "lines": [
+            { "text": "Points −30", "tone": "bad" },
+            { "text": "1 in 2 chance: Iran sells, and nothing more happens", "tone": "good" },
+            { "text": "1 in 2 chance: Iran says no: {depots} {sends} out 25 % less supply for 48 hours", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-30" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [ { "op": "note", "what": "Iran sells us the oil." } ],
+              "else": [ { "op": "cutDepots", "target": "{depotIds}", "hours": "48" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bombs_on_our_own_troops",
+      "picture": "air",
+      "title": "Bombs on our own troops",
+      "kind": "bad news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "Our {ours} bombed {anAllyAdj} division",
+      "place": "Near {town}",
+      "body": [
+        "{When} {planes} of {squadron} bombed what {they} took for {anEnemyAdj} column near {town}. It was the {division} moving up to the line. {Killed} {allyAdj} soldiers were killed, and the division has stopped to bury its dead. {allyCapital} is shocked and wants to know what we will do. We can ground the squadron while an inquiry finds out what went wrong. We can apologise to {allyCapital} in public. Or we keep it quiet and hope the story stays inside the army."
+      ],
+      "choices": [
+        {
+          "text": "Ground {squadron} for an inquiry",
+          "lines": [
+            { "text": "{front}: our divisions fight at 95 % strength (attack and defence) for 1 day", "tone": "bad" },
+            { "text": "{squadron}: its {aircraftPlural} can't fly for 24 hours, so it gives the {front} no air support tomorrow", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "amount": "0.95", "days": "1", "what": "our bombs on the {division}" },
+            { "op": "groundAircraft", "target": "{squadronId}", "unit": "{unit}", "amount": "{typeCount}", "hours": "24" }
+          ]
+        },
+        {
+          "text": "Apologise to {allyCapital}",
+          "lines": [
+            { "text": "{front}: our divisions fight at 95 % strength (attack and defence) for 1 day", "tone": "bad" },
+            { "text": "War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "amount": "0.95", "days": "1", "what": "our bombs on the {division}" },
+            { "op": "warWill", "amount": "-3", "what": "our apology to {allyCapital} for bombing the {division}" }
+          ]
+        },
+        {
+          "text": "Keep it quiet",
+          "lines": [
+            { "text": "{front}: our divisions fight at 95 % strength (attack and defence) for 1 day", "tone": "bad" },
+            { "text": "1 in 2 chance: the story stays inside the army", "tone": "plain" },
+            { "text": "1 in 2 chance: the {allyAdj} newspapers print it: War will −6", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "amount": "0.95", "days": "1", "what": "our bombs on the {division}" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [ { "op": "note", "what": "The story stays inside the army." } ],
+              "else": [ { "op": "warWill", "amount": "-6", "what": "the {allyAdj} newspapers print that we bombed the {division}" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire_at_the_shipyard",
+      "picture": "fire and ruins",
+      "title": "Fire at the shipyard",
+      "kind": "bad news",
+      "posts": [ "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "Shipyard director, {yard}",
+      "subject": "The raid burnt out our new {class}",
+      "place": "{yard}",
+      "body": [
+        "{Raid} {enemyAdj} {raidKind} raid on {yard} set fire to the quay where new ships are finished. Our new {class}, due to join the fleet in {days}, was tied up there. Nobody was killed, but the fire burnt out her cables and her radar room, and the repairs add 3 days.{orBorrow} Or my men can work double night shifts, if the fleet pays them."
+      ],
+      "choices": [
+        {
+          "text": "Accept the delay",
+          "lines": [ { "text": "Our {class} at {yard}: arrives 3 days later (in {daysLater} instead of {daysShort})", "tone": "bad" } ],
+          "effects": [ { "op": "delayOrder", "target": "{orderId}", "amount": "3" } ]
+        },
+        {
+          "text": "Borrow electricians",
+          "showIf": "{others}",
+          "lines": [ { "text": "Our {class}: arrives 1 day later; every other ship on order: arrives 1 day later", "tone": "bad" } ],
+          "effects": [
+            { "op": "delayOrder", "target": "{orderId}", "amount": "1" },
+            { "op": "delayShips", "other": "{orderId}", "amount": "1" }
+          ]
+        },
+        {
+          "text": "Pay for night shifts",
+          "lines": [
+            { "text": "Points −40", "tone": "bad" },
+            { "text": "Our {class}: arrives 1 day later", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-40" },
+            { "op": "delayOrder", "target": "{orderId}", "amount": "1" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_damaged_enemy_ship_calls_for_help",
+      "picture": "burning ship/enemy",
+      "title": "A damaged enemy ship calls for help",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral" ],
+      "from": "Radio officer, {ship}",
+      "subject": "A damaged {enemyAdj} ship is calling for help",
+      "place": "{ship}",
+      "body": [
+        "We can hear the {enemyAdj} {enemyKind} {enemyShip} on an open radio channel. She is the ship we hit {when}, and she is asking for a tug. She is giving her position without code, so now we know where the whole {enemyGroup} is. We can put them on the map now. Or we keep listening: her captain keeps talking to his admiral, and we would learn how that admiral fights."
+      ],
+      "choices": [
+        {
+          "text": "Mark them now",
+          "lines": [ { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "radio, {enemyShip}" }
+          ]
+        },
+        {
+          "text": "Keep listening",
+          "lines": [
+            { "text": "1 intelligence report on the commander of the {enemyGroup}: who he is and how he fights (it can be wrong)", "tone": "good" },
+            { "text": "{enemyGroup} stays off the map", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "intelReport", "kind": "dossier", "target": "{enemyGroupId}", "what": "SIGINT" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "your_first_officer_is_wanted",
+      "picture": "navy",
+      "title": "Your first officer is wanted",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine" ],
+      "from": "{superior}",
+      "subject": "I need your first officer",
+      "place": "{ship}",
+      "body": [
+        "Your first officer on {ship} has done very well in {battles} battles. I have a {vessel} without a captain, and I want him for it. If you let him go, {ship} gets a new first officer and will be a little less sharp for a few days while he learns the {vessel}. If you want to keep him, say so and I will look elsewhere. But I will remember that you said no."
+      ],
+      "choices": [
+        {
+          "text": "Let him go",
+          "lines": [
+            { "text": "Promotion points +4", "tone": "good" },
+            { "text": "{ship}: her crew fights one step less skilled for 3 days", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "4", "what": "Gave {ship}'s first officer up for a command" },
+            { "op": "crewDown", "target": "{shipId}", "days": "3", "what": "a new first officer" }
+          ]
+        },
+        {
+          "text": "Keep him",
+          "lines": [ { "text": "Promotion points −2", "tone": "bad" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "-2", "what": "Kept {ship}'s first officer from a command" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_reporter_asks_to_come_aboard",
+      "picture": "politics",
+      "title": "A reporter asks to come aboard",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "captain_submarine", "captain_air_base", "commodore", "rear_admiral" ],
+      "fromDay": 3,
+      "from": "Fleet press office, {pressOffice}",
+      "subject": "A reporter asks to come aboard",
+      "place": "{pressOffice}",
+      "body": [
+        "A reporter from the fleet newspaper {paper} wants to spend a few days {aboard} after your win {when}. A story about your {ours} would be read all over the country. But he is young and keen, and he may print more than he should. If he does, the fleet staff will blame you. You can {takeHimLow}, give him a short interview in port, or say no."
+      ],
+      "choices": [
+        {
+          "text": "{takeHim}",
+          "lines": [
+            { "text": "2 in 3 chance: the story goes down well at home: War will +3; Promotion points +5", "tone": "good" },
+            { "text": "1 in 3 chance: he prints something he shouldn't: Promotion points −5", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The story goes down well at home." },
+                { "op": "warWill", "amount": "3", "what": "a story from the fleet in {paper}" },
+                { "op": "promotionPoints", "amount": "5", "what": "A good story in {paper}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The reporter prints something he shouldn't." },
+                { "op": "promotionPoints", "amount": "-5", "what": "A reporter printed more than he should" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "An interview in port",
+          "lines": [ { "text": "Promotion points +2", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "2", "what": "An interview in {paper}" }
+          ]
+        },
+        {
+          "text": "Say no",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "papers_from_a_sunk_freighter",
+      "picture": "port and supply",
+      "title": "Papers from a sunk freighter",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral" ],
+      "from": "Captain of {ship}",
+      "subject": "We picked up {aEnemy} ship's papers",
+      "place": "{port}",
+      "body": [
+        "In the wreckage of the {enemyAdj} freighter we sank {when}, we found a bag with her papers. They include her orders for {port} and a list of the ships she was to supply there. If the list is up to date, it tells us what is in {port} today. It may also be weeks old. We can send it to intelligence, or put it in our battle report as a prize."
+      ],
+      "choices": [
+        {
+          "text": "Send it to intelligence",
+          "lines": [
+            { "text": "2 in 3 chance: the list is current: every ship in {port} shown on your map as it is today", "tone": "good" },
+            { "text": "1 in 3 chance: the list is old and tells us nothing", "tone": "plain" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The list is current." },
+                { "op": "lookAtBase", "target": "{portId}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The list is weeks old and tells us nothing." }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Put it in the report",
+          "lines": [ { "text": "Promotion points +3", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "3", "what": "A sunk freighter's papers taken as a prize" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "did_we_sink_that_submarine",
+      "picture": "submarine/enemy",
+      "title": "Did we sink that submarine?",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "captain_submarine", "commodore", "rear_admiral" ],
+      "from": "Captain of {ship}",
+      "subject": "Did we sink that submarine?",
+      "place": "{ship}",
+      "body": [
+        "{ship} attacked {aEnemy} submarine {when} and heard two explosions. Then the contact was gone. There is no oil or wreckage on the surface, so we can't prove she sank. You decide what goes in the report. The fleet staff checks every claim, and a claim that doesn't hold up looks bad."
+      ],
+      "choices": [
+        {
+          "text": "Report a kill",
+          "lines": [
+            { "text": "1 in 2 chance the staff accepts it: Promotion points +6", "tone": "good" },
+            { "text": "1 in 2 chance they don't: Promotion points −4", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The staff accepts the kill." },
+                { "op": "promotionPoints", "amount": "6", "what": "A submarine kill accepted" }
+              ],
+              "else": [
+                { "op": "note", "what": "The staff doesn't accept the kill." },
+                { "op": "promotionPoints", "amount": "-4", "what": "A submarine kill that didn't hold up" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Report \"possibly damaged\"",
+          "lines": [ { "text": "Promotion points +2", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "2", "what": "A submarine possibly damaged" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_freighter_captains_story",
+      "picture": "navy/enemy",
+      "title": "A freighter captain's story",
+      "kind": "gamble",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "from": "Captain of {ship}",
+      "subject": "A freighter captain says he saw {enemyAdj} warships",
+      "place": "{ship}",
+      "body": [
+        "We stopped {aFlag} freighter this morning. Her captain says he left {enemyPort} two days ago and saw {enemyAdj} warships in the harbour. He will tell us everything he saw, but only for money. He may be telling the truth, or just saying what we want to hear."
+      ],
+      "choices": [
+        {
+          "text": "Pay him",
+          "lines": [
+            { "text": "Points −{cost}", "tone": "bad" },
+            { "text": "2 in 3 chance he is honest: every ship in {enemyPort} shown on your map as it is today", "tone": "good" },
+            { "text": "1 in 3 chance he made it up: nothing", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-{cost}" },
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "He is honest." },
+                { "op": "lookAtBase", "target": "{enemyPortId}" }
+              ],
+              "else": [
+                { "op": "note", "what": "He made it up." }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Let him go",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "allied_fighters_offer_cover",
+      "picture": "air",
+      "title": "Allied fighters offer cover",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "from": "{allyAdj} liaison officer, {allyField}",
+      "subject": "{allyAdj} fighters offer to cover {group}",
+      "place": "{group}",
+      "body": [
+        "The {allyUnit} at {allyField} {has} {allyAircraft} ready and nothing planned for today. Their commander offers them to us. They can fly over {group} for the next 12 hours and keep {enemyAdj} bombers off you. Or they can make one photo run over {enemyPort} and show us what is in the harbour."
+      ],
+      "choices": [
+        {
+          "text": "Cover {group}",
+          "lines": [ { "text": "Fighters over {group} for 12 hours; your own request for air cover is not used up", "tone": "good" } ],
+          "effects": [
+            { "op": "airCover", "target": "{groupId}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Photograph {enemyPort}",
+          "lines": [ { "text": "{enemyPort}: every ship in the harbour shown on your map as it is today", "tone": "good" } ],
+          "effects": [
+            { "op": "lookAtBase", "target": "{enemyPortId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photos_from_the_raid",
+      "picture": "air",
+      "title": "Photos from the raid",
+      "kind": "good news",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Photo officer, {field}",
+      "subject": "Raid photos: only one film can be printed tonight",
+      "place": "{target}",
+      "body": [
+        "The {aircraft} are back from the raid on {target}, and both camera films came out well. The first film shows our hits on {target} clearly, and the fleet would see what a good job the {unitWord} did. On the way home, one crew kept the camera running over {second}, so the second film shows the whole harbour there. The lab can print only one film tonight, and by tomorrow the {second} pictures will be out of date."
+      ],
+      "choices": [
+        {
+          "text": "Print the {target} film",
+          "lines": [ { "text": "{rewardLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "4", "what": "Raid photos of {target}" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        },
+        {
+          "text": "Print the {second} film",
+          "lines": [ { "text": "{second}: every ship in the harbour shown on your map as it is today", "tone": "good" } ],
+          "effects": [
+            { "op": "lookAtBase", "target": "{secondId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soft_patches_on_the_runway",
+      "picture": "air",
+      "title": "Soft patches on the runway",
+      "kind": "trade-off",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Base engineer, {field}",
+      "subject": "Runway repairs after the raid",
+      "place": "{field}",
+      "body": [
+        "{Raid} raid left two craters near the end of the main runway. We filled them in the dark, and the runway is open. The fighters can use it as it is, but the patches won't hold the weight of the big planes. We can close the runway for 12 hours and fix it properly. Or we keep it open for the fighters and fix it bit by bit, and the big planes stay on the ground for a day and a half."
+      ],
+      "choices": [
+        {
+          "text": "Close it and fix it",
+          "lines": [ { "text": "{field}: runway closed for 12 hours; no aircraft can take off or land", "tone": "bad" } ],
+          "effects": [
+            { "op": "closeRunway", "target": "{fieldId}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Fighters only",
+          "lines": [ { "text": "{heavy}: grounded for 36 hours; {fightersKeep}", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{heavyIds}", "hours": "36" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_pilots_are_worn_out",
+      "picture": "air",
+      "title": "The pilots are worn out",
+      "kind": "trade-off",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 5,
+      "maxPerWar": 3,
+      "from": "Flight surgeon, {field}",
+      "subject": "{squadron}'s pilots need rest",
+      "place": "{field}",
+      "body": [
+        "{squadron} {has} flown {missions} missions since yesterday. The pilots are tired and starting to make mistakes, and one nearly landed short last night. I want them to rest. The whole squadron can stand down for 12 hours, or I take the two most tired pilots off flying for a day and a half. You can also keep everyone flying, but then I can't promise there won't be an accident."
+      ],
+      "choices": [
+        {
+          "text": "Rest the whole squadron",
+          "lines": [ { "text": "{squadron}: all {count} {aircraft} grounded for 12 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{squadronId}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Rest two pilots",
+          "lines": [ { "text": "{squadron}: 2 {aircraft} grounded for 36 hours; {othersFly}", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{squadronId}", "amount": "2", "hours": "36" }
+          ]
+        },
+        {
+          "text": "Keep flying",
+          "lines": [
+            { "text": "3 in 4 chance: nothing happens.", "tone": "plain" },
+            { "text": "1 in 4 chance: a tired pilot damages his {aircraftOne} on landing: that aircraft is in repair for 48 hours", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "{squadron} flies on without an accident." }
+              ],
+              "else": [
+                { "op": "note", "what": "A tired pilot of {squadron} damages his {aircraftOne} on landing." },
+                { "op": "groundSquadrons", "target": "{squadronId}", "amount": "1", "hours": "48" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spare_parts_nobody_ordered",
+      "picture": "airlift",
+      "title": "Spare parts nobody ordered",
+      "kind": "good news",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 5,
+      "maxPerWar": 3,
+      "from": "Chief engineer, {field}",
+      "subject": "A crate of {aircraftOne} parts has turned up",
+      "place": "{field}",
+      "body": [
+        "A supply plane dropped off a crate of {aircraftOne} parts at {field} today. Nobody here ordered it, but it's ours now. Two of {squadron}'s {aircraft} are waiting for exactly these parts. With them, they fly tonight instead of in {hours} hours. {buyerLine}"
+      ],
+      "choices": [
+        {
+          "text": "Fix our own {aircraft}",
+          "lines": [ { "text": "{squadron}: 2 {aircraft} ready now, {hours} hours early", "tone": "good" } ],
+          "effects": [
+            { "op": "readyAircraft", "target": "{squadronId}", "amount": "2", "unit": "{type}" }
+          ]
+        },
+        {
+          "text": "{sellText}",
+          "showIf": "{sell}",
+          "lines": [ { "text": "Points +{price}", "tone": "good" } ],
+          "effects": [
+            { "op": "points", "amount": "{price}" }
+          ]
+        },
+        {
+          "text": "Fix the {secondSquadron}'s {aircraft}",
+          "showIf": "{second}",
+          "lines": [ { "text": "{secondSquadron} at {secondField}: {secondCount} {secondAircraft} ready now", "tone": "good" } ],
+          "effects": [
+            { "op": "readyAircraft", "target": "{secondId}", "amount": "{secondCount}", "unit": "{type}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_army_asks_for_our_missile_crews",
+      "picture": "infantry",
+      "title": "The army asks for our missile crews",
+      "kind": "trade-off",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Army liaison officer, {base}",
+      "subject": "The army wants our missile crews",
+      "place": "{base}",
+      "body": [
+        "The {front} is now {miles} miles from {base}. The army is holding, but enemy planes are hitting its lines hard. The army commander asks to borrow our anti-aircraft missile crews at {base} for two days. With them, his line will be harder to break. Without them, {base} has no missile defence for those two days."
+      ],
+      "choices": [
+        {
+          "text": "Send the crews",
+          "lines": [
+            { "text": "{Front}: the enemy attacks and defends at 95 % strength for 2 days", "tone": "good" },
+            { "text": "{base}: anti-aircraft missiles silent for 2 days", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "frontFactor", "target": "{frontId}", "other": "{enemySide}", "amount": "0.95", "days": "2" },
+            { "op": "samsOut", "target": "{baseId}", "days": "2", "what": "its missile crews lent to the army" }
+          ]
+        },
+        {
+          "text": "Keep them at {base}",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "typhoon_heading_for_the_field",
+      "picture": "air",
+      "title": "Typhoon heading for the field",
+      "kind": "gamble",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Base commander, {field}",
+      "subject": "{storm} will hit {field} {when}",
+      "place": "{field}",
+      "body": [
+        "{storm} will pass over {field} {when} and close the field for about a day, whatever we do. Our hangars can't hold every aircraft. We can fly them all to {other} tonight and bring them back after the storm. That keeps them safe, but they lose half a day flying back and being checked. Or we tie them down here and hope the hangars hold."
+      ],
+      "choices": [
+        {
+          "text": "Fly them out",
+          "lines": [ { "text": "Every squadron at {field}: no missions for 12 hours after the storm has passed", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{squadronIds}", "hours": "{groundHours}" }
+          ]
+        },
+        {
+          "text": "Tie them down",
+          "lines": [
+            { "text": "2 in 3 chance: no damage.", "tone": "plain" },
+            { "text": "1 in 3 chance: a hangar roof gives way: {hit} {hitAircraft} of the {squadron} in repair for 48 hours", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "{storm} passes; the hangars at {field} hold." }
+              ],
+              "else": [
+                { "op": "note", "what": "A hangar roof at {field} gives way." },
+                { "op": "groundSquadrons", "target": "{squadronId}", "amount": "{hit}", "unit": "{type}", "hours": "48" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine_fire_on_landing",
+      "picture": "air",
+      "title": "Engine fire on landing",
+      "kind": "gamble",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 3,
+      "gapDays": 20,
+      "from": "Commander, {squadron}, {field}",
+      "subject": "A fuel line fault in our {aircraft}",
+      "place": "{field}",
+      "body": [
+        "One of our {aircraft} caught fire on landing at {field} today. The pilot got out, and the damage is light. The mechanics found a cracked fuel line, and they think {allCount} {aircraft} here may have the same fault. Checking them takes a day, and they can't fly until it's done. If we skip the check, we may lose one."
+      ],
+      "choices": [
+        {
+          "text": "Check them all",
+          "lines": [ { "text": "{field}: {allCount} {aircraft} grounded for 24 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{squadronIds}", "unit": "{type}", "hours": "24" }
+          ]
+        },
+        {
+          "text": "Keep flying",
+          "lines": [
+            { "text": "3 in 4 chance: nothing happens.", "tone": "plain" },
+            { "text": "1 in 4 chance: another fire: one {aircraftOne} is lost, and {othersGrounded} for 48 hours", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "No more fires at {field}." }
+              ],
+              "else": [
+                { "op": "note", "what": "Another {aircraftOne} catches fire at {field}." },
+                { "op": "loseParked", "target": "{squadronId}", "unit": "{type}", "amount": "1", "what": "Engine fire on landing" },
+                { "op": "groundSquadrons", "target": "{squadronIds}", "unit": "{type}", "hours": "48" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire_near_the_weapons_store",
+      "picture": "fire and ruins",
+      "title": "Fire near the weapons store",
+      "kind": "gamble",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 4,
+      "maxPerWar": 1,
+      "from": "Base commander, {base}",
+      "subject": "Fire near the weapons store at {base}",
+      "place": "{base}",
+      "body": [
+        "A fire broke out near the weapons store at {base} this evening, and it is spreading toward the main store. We can flood the nearest magazines now. That stops the fire, but it ruins the weapons inside. Or we send the fire crews in to stop it before it reaches the store. If they fail, the whole store burns."
+      ],
+      "choices": [
+        {
+          "text": "Flood the magazines",
+          "lines": [ { "text": "{base}: 10 % of every weapon in store is lost", "tone": "bad" } ],
+          "effects": [
+            { "op": "storeShare", "target": "{baseId}", "amount": "10" }
+          ]
+        },
+        {
+          "text": "Fight the fire",
+          "lines": [
+            { "text": "2 in 3 chance: the fire is stopped and nothing is lost.", "tone": "plain" },
+            { "text": "1 in 3 chance: the store burns: {base} loses 30 % of every weapon in store", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The fire is stopped before it reaches the store." }
+              ],
+              "else": [
+                { "op": "note", "what": "The store at {base} burns." },
+                { "op": "storeShare", "target": "{baseId}", "amount": "30" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our_fishermen_saw_them",
+      "picture": "navy/enemy",
+      "title": "Our fishermen saw them",
+      "kind": "good news",
+      "posts": [ "captain_task_force" ],
+      "gapDays": 4,
+      "maxPerWar": 3,
+      "from": "Captain of {ship}",
+      "subject": "{ANation} trawler has seen {seen}",
+      "place": "{ship}",
+      "body": [
+        "The skipper of the {nationAdj} trawler {trawler} called us on the radio an hour ago. He saw {count} {enemyAdj} {warships} {miles} miles {compass} of us{heading}. That must be the {enemyGroup}.{grudge} We can put them on the map now. Or we can ask him to follow them until dark and tell us where they go. That puts his boat and his crew in danger."
+      ],
+      "choices": [
+        {
+          "text": "Mark them now",
+          "lines": [ { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "fishing boat {trawler}" }
+          ]
+        },
+        {
+          "text": "Ask him to follow them",
+          "lines": [
+            { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting; 1 intelligence report on what the enemy plans next (it can be wrong)", "tone": "good" },
+            { "text": "1 in 3 chance: the {enemyPlural} see what he is doing and sink the trawler: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "fishing boat {trawler}" },
+            { "op": "intelReport", "kind": "intention", "what": "fishing boat {trawler}" },
+            {
+              "op": "chance",
+              "chance": 0.3333,
+              "then": [
+                { "op": "note", "what": "The {enemyPlural} sink the trawler {trawler}." },
+                { "op": "warWill", "amount": "-3", "what": "the trawler {trawler} sunk" }
+              ],
+              "else": [
+                { "op": "note", "what": "{trawler} follows them until dark and gets home." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trouble_ashore",
+      "picture": "protests",
+      "title": "Trouble ashore",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine" ],
+      "gapDays": 6,
+      "maxPerWar": 2,
+      "from": "{sender}, {ship}",
+      "subject": "{Count} of our sailors are in {aHost} police station",
+      "place": "{port}",
+      "body": [
+        "Last night {count} sailors from the {ship} got into a fight in a café in {port}. Tables were broken and {aHost} waiter was hurt. The police are holding our men, and the port commander is angry. We can pay for the damage and say sorry, but the bill goes to the fleet with your name on it. We can demand our men back, and the {host} newspapers will make a big story of it. Or we sail without them and leave them to {aHost} court."
+      ],
+      "choices": [
+        {
+          "text": "Pay and say sorry",
+          "lines": [ { "text": "Promotion points −2", "tone": "bad" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "-2", "what": "A bill for {ship}'s sailors ashore in {port}" }
+          ]
+        },
+        {
+          "text": "Demand them back",
+          "lines": [ { "text": "War will −3", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "our sailors in the {host} papers" }
+          ]
+        },
+        {
+          "text": "Sail without them",
+          "lines": [ { "text": "{ship}: her crew fights one step less skilled until she has spent 24 hours in a port of her own nation, where new men join", "tone": "bad" } ],
+          "effects": [
+            { "op": "crewDown", "target": "{shipId}", "until": "ownPort", "what": "sailors left ashore in {port}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_sound_nobody_has_heard_before",
+      "picture": "submarine/enemy",
+      "title": "A sound nobody has heard before",
+      "kind": "good news",
+      "posts": [ "captain_task_force", "captain_submarine" ],
+      "maxPerWar": 3,
+      "from": "Sonar officer, {ship}",
+      "subject": "We recorded a new {enemyAdj} submarine",
+      "place": "{ship}",
+      "body": [
+        "The {enemyAdj} submarine we fought {when} was quieter than any we have met. Intelligence says she is {aClass}, a new class{detail}. We have the whole fight on tape. If we send the tape to {listening}, they will learn her sound and can find her again. Or we put it in our patrol report: the first recording of a new {enemyAdj} class will be noticed in {capital}."
+      ],
+      "choices": [
+        {
+          "text": "Send the tape to {listeningShort}",
+          "lines": [ { "text": "The {class}: shown on your map where she is now, as a fresh sighting", "tone": "good" } ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "{listeningShort}" }
+          ]
+        },
+        {
+          "text": "Put it in your report",
+          "lines": [ { "text": "Promotion points +5", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "5", "what": "The first recording of the {class}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hide_under_the_tanker",
+      "picture": "submarine",
+      "title": "Hide under the tanker",
+      "kind": "gamble",
+      "posts": [ "captain_submarine" ],
+      "gapDays": 4,
+      "maxPerWar": 3,
+      "from": "First officer, {boat}",
+      "subject": "The {hunterAdj} plane has found us",
+      "place": "{boat}",
+      "body": [
+        "{aHunter} has been dropping sonobuoys around us for an hour. They know roughly where we are. A big {flag} tanker is passing 3 miles away, heading {heading}{through}. If we get under her, the noise of her propellers will hide ours, and the plane may lose us. But if her lookouts see our periscope, her owners will tell the world that we hid under a neutral ship. Or we go deep, run slowly, and hope."
+      ],
+      "choices": [
+        {
+          "text": "Hide under the tanker",
+          "lines": [
+            { "text": "2 in 3 chance: the {hunter} loses us: {boat} is taken off the enemy's map", "tone": "good" },
+            { "text": "1 in 3 chance: the tanker's crew sees us: War will −3, and the enemy keeps us on its map", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "note", "what": "The {hunter} loses {boat}." },
+                { "op": "loseContact", "target": "{groupId}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The tanker's crew sees {boat}'s periscope." },
+                { "op": "warWill", "amount": "-3", "what": "a submarine hid under a neutral tanker" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Go deep and run slowly",
+          "lines": [
+            { "text": "1 in 3 chance: the {hunter} loses us: {boat} is taken off the enemy's map", "tone": "good" },
+            { "text": "2 in 3 chance: no change", "tone": "plain" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.3333,
+              "then": [
+                { "op": "note", "what": "The {hunter} loses {boat}." },
+                { "op": "loseContact", "target": "{groupId}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The {hunter} keeps {boat}." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no_mail_for_two_weeks",
+      "picture": "navy",
+      "title": "No mail for two weeks",
+      "kind": "trade-off",
+      "posts": [ "captain_task_force", "captain_submarine" ],
+      "maxPerWar": 2,
+      "from": "{sender}, {ship}",
+      "subject": "The crew is worn out",
+      "place": "{ship}",
+      "body": [
+        "We have been at sea for {days} days, and nobody has had a letter since we left {home}. The fresh food ran out a week ago. There have been two fights in the crew's mess, and one young sailor hasn't slept for days. The men are starting to make mistakes.{mailLine} {orTheCook} can open the captain's emergency stores: steak and ice cream for everyone. Or we just carry on."
+      ],
+      "choices": [
+        {
+          "text": "Mail and food by air tonight",
+          "showIf": "{plane}",
+          "lines": [ { "text": "{squadron} at {field}: its {plane} can't fly other missions for 12 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundAircraft", "target": "{squadronId}", "amount": "1", "hours": "12", "unit": "{planeIni}" }
+          ]
+        },
+        {
+          "text": "Steak and ice cream",
+          "lines": [
+            { "text": "1 in 2 chance: it's enough: no change.", "tone": "plain" },
+            { "text": "1 in 2 chance: it isn't: the same as \"Carry on\"", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "Steak and ice cream do it." }
+              ],
+              "else": [
+                { "op": "note", "what": "It isn't enough." },
+                { "op": "crewDown", "target": "{shipId}", "until": "port", "what": "two weeks without mail" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Carry on",
+          "lines": [ { "text": "{ship}: her crew fights one step less skilled until she has spent 24 hours in port", "tone": "bad" } ],
+          "effects": [
+            { "op": "crewDown", "target": "{shipId}", "until": "port", "what": "two weeks without mail" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our_first_ace",
+      "picture": "air",
+      "title": "Our first ace",
+      "kind": "good news",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "maxPerWar": 2,
+      "from": "Commander, {squadron}",
+      "subject": "{capital} wants our best pilot",
+      "place": "{field}",
+      "body": [
+        "{pilot} shot down his fifth {enemyAdj} aircraft {when}{aKill}{inSea}. He is the {aceOrdinal} ace of this war. {honour} That will lift spirits all over the country. But his {aircraftOne} will stand empty until he is back. Or we keep him here and pin a medal on him at the airfield."
+      ],
+      "choices": [
+        {
+          "text": "Send him to {capital}",
+          "lines": [
+            { "text": "War will +3", "tone": "good" },
+            { "text": "{squadron}: 1 {aircraftOne} grounded for 3 days", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "our first ace honoured in {capital}" },
+            { "op": "groundAircraft", "target": "{squadronId}", "amount": "1", "days": "3", "unit": "{type}" }
+          ]
+        },
+        {
+          "text": "A medal at the airfield",
+          "lines": [ { "text": "{rewardLine}", "tone": "good" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "3", "what": "A medal for {pilot}" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog_over_the_field",
+      "picture": "air",
+      "title": "Fog over the field",
+      "kind": "gamble",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 3,
+      "maxPerWar": 4,
+      "from": "Tower, {field}",
+      "subject": "Sea fog is closing in on {field}",
+      "place": "{field}",
+      "body": [
+        "Sea fog is rolling in{fogFrom}, and in an hour we won't see the end of the runway. {Count} {aircraft} of the {squadron} {onWay} home from patrol and will land in {eta}. {theyHave} enough fuel to reach {other} instead. Or our radar controllers can talk {them} down here in the fog. They are good at it, but if a pilot misjudges it, he runs off the runway."
+      ],
+      "choices": [
+        {
+          "text": "Send {them} to {other}",
+          "lines": [ { "text": "{count} {aircraft} of the {squadron} {lands} at {other} and {stays} there until you fly {them} home", "tone": "plain" } ],
+          "effects": [
+            { "op": "divertFlight", "target": "{flightId}", "other": "{otherId}" }
+          ]
+        },
+        {
+          "text": "Talk {them} down here",
+          "lines": [
+            { "text": "3 in 4 chance: {land}.", "tone": "plain" },
+            { "text": "1 in 4 chance: one {aircraftOne} runs off the runway and is lost; the crew gets out unhurt", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "The controllers talk {them} down safely." }
+              ],
+              "else": [
+                { "op": "note", "what": "One {aircraftOne} runs off the runway at {field}." },
+                { "op": "loseAircraft", "target": "{flightId}", "amount": "1", "what": "Ran off the runway in fog" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bombs_on_the_town",
+      "picture": "fire and ruins",
+      "title": "Bombs on the town",
+      "kind": "trade-off",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 5,
+      "maxPerWar": 2,
+      "from": "Duty officer, {field}",
+      "subject": "The raid hit the town as well",
+      "place": "{townPlace}",
+      "body": [
+        "Some of {raid} {enemyAdj} bombs missed the airfield and fell on {theTown}. Houses are down, and people are trapped under them. The town has only a few firemen. If we send every man who can be spared, the field can't fly for 12 hours, but the town will never forget it. We can send only our trucks, food and doctors, which costs us stores. Or we keep everyone at work on the field."
+      ],
+      "choices": [
+        {
+          "text": "Send everyone",
+          "lines": [
+            { "text": "{field}: no take-offs or landings for 12 hours", "tone": "bad" },
+            { "text": "War will +3", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "closeRunway", "target": "{fieldId}", "hours": "12" },
+            { "op": "warWill", "amount": "3", "what": "our airmen help {theTown}" }
+          ]
+        },
+        {
+          "text": "Send trucks, food and doctors",
+          "lines": [
+            { "text": "Points −{cost}", "tone": "bad" },
+            { "text": "War will +3", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-{cost}" },
+            { "op": "warWill", "amount": "3", "what": "our airmen help {theTown}" }
+          ]
+        },
+        {
+          "text": "Keep everyone at work",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "we_ran_down_a_trawler",
+      "picture": "navy",
+      "title": "We ran down a trawler",
+      "kind": "bad news",
+      "posts": [ "captain_task_force", "commodore", "rear_admiral" ],
+      "gapDays": 14,
+      "maxPerWar": 1,
+      "from": "Captain of {ship}",
+      "subject": "We ran down {aNation} trawler in the fog",
+      "place": "{ship}",
+      "body": [
+        "In thick fog an hour ago, {ship} ran down the {home} trawler {trawler} {where}. The trawler sank in minutes. We have picked up nine of her crew, but three men are still in the water. {ship}'s bow is dented, but she can steam and fight. {nationAdj} rescue planes can't fly in this fog. If the whole group stays to search until dawn, it burns fuel we need. {ship} can search alone. Or we sail on, and the {nationAdj} newspapers will say {aOurs} warship ran down a trawler and left her men to drown."
+      ],
+      "choices": [
+        {
+          "text": "The whole group searches until dawn",
+          "lines": [ { "text": "{group}: every ship −5 % fuel", "tone": "bad" } ],
+          "effects": [
+            { "op": "burnFuel", "target": "{groupId}", "amount": "5" }
+          ]
+        },
+        {
+          "text": "{ship} searches alone",
+          "lines": [
+            { "text": "{ship}: −8 % fuel", "tone": "bad" },
+            { "text": "1 in 2 chance: she finds all three men: nothing more.", "tone": "plain" },
+            { "text": "1 in 2 chance: she doesn't: War will −3", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "burnFuel", "target": "{groupId}", "other": "{shipId}", "amount": "8" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "{ship} finds all three men." }
+              ],
+              "else": [
+                { "op": "note", "what": "{ship} doesn't find them." },
+                { "op": "warWill", "amount": "-3", "what": "fishermen left in the water" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Sail on",
+          "lines": [ { "text": "War will −3", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "a trawler run down and her men left to drown" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a_trail_of_oil",
+      "picture": "submarine",
+      "title": "A trail of oil",
+      "kind": "bad news",
+      "posts": [ "captain_submarine" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "Chief engineer, {boat}",
+      "subject": "We are leaving a trail of oil",
+      "place": "{boat}",
+      "body": [
+        "{Raid} attack by the {enemyAdj} {attackers} split one of our outer fuel tanks. We are now leaving a thin trail of diesel oil on the surface behind us. In daylight, a patrol plane from {enemyField} could follow it straight to us. The tank still holds a fifth of our fuel. We can pump it dry now and lose that fuel for good. Or we can move it into the inner tanks slowly, a few tons an hour, and keep leaking until morning."
+      ],
+      "choices": [
+        {
+          "text": "Pump the tank dry",
+          "lines": [ { "text": "{boat}: fuel {fuel} % → {fuelPump} %", "tone": "bad" } ],
+          "effects": [
+            { "op": "burnFuel", "target": "{groupId}", "other": "{boatId}", "amount": "20" }
+          ]
+        },
+        {
+          "text": "Move the fuel slowly",
+          "lines": [
+            { "text": "{boat}: fuel {fuel} % → {fuelSlow} % (what leaks out by morning)", "tone": "bad" },
+            { "text": "1 in 2 chance: a patrol plane finds the trail: {boat} is shown on the enemy's map where she is now (a fresh sighting for them)", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "burnFuel", "target": "{groupId}", "other": "{boatId}", "amount": "4" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "A patrol plane finds {boat}'s trail." },
+                { "op": "enemySighting", "target": "{groupId}", "what": "patrol aircraft" }
+              ],
+              "else": [
+                { "op": "note", "what": "No plane finds the trail." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rainwater_in_the_jet_fuel",
+      "picture": "air",
+      "title": "Rainwater in the jet fuel",
+      "kind": "bad news",
+      "posts": [ "captain_air_base", "rear_admiral", "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "Fuels officer, {field}",
+      "subject": "Rainwater in our jet fuel",
+      "place": "{field}",
+      "body": [
+        "{Raid} raid split two of the fuel tanks at {field}, and rain has been running into them ever since. Water in jet fuel can stop an engine dead on take-off. We don't know yet how much of our fuel is spoiled. We can drain the damaged tanks and lose about a third of our jet fuel. We can filter and test every load by hand, but nothing flies until that is set up. Or we keep flying and test as we go."
+      ],
+      "choices": [
+        {
+          "text": "Drain the damaged tanks",
+          "lines": [ { "text": "{field}: 30 % of its jet fuel in store lost", "tone": "bad" } ],
+          "effects": [
+            { "op": "jetFuelLoss", "target": "{fieldId}", "amount": "30" }
+          ]
+        },
+        {
+          "text": "Filter every load",
+          "lines": [ { "text": "{squadrons} at {field}: no missions for 12 hours", "tone": "bad" } ],
+          "effects": [
+            { "op": "groundSquadrons", "target": "{squadronIds}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Keep flying",
+          "lines": [
+            { "text": "3 in 4 chance: nothing happens.", "tone": "plain" },
+            { "text": "1 in 4 chance: an engine stops on take-off: one {aircraftOne} of the {squadron} is lost; the crew ejects safely", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.75,
+              "then": [
+                { "op": "note", "what": "Every load tests clean." }
+              ],
+              "else": [
+                { "op": "note", "what": "An engine stops on take-off at {field}." },
+                { "op": "loseParked", "target": "{squadronId}", "unit": "{type}", "amount": "1", "what": "Engine stopped on take-off" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_enemy_sank_a_neutral_ship",
+      "picture": "politics",
+      "title": "The enemy sank a neutral ship",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "{flag} is furious with {enemyCapital}",
+      "place": "{where}",
+      "body": [
+        "{enemyAdj} forces {sank} {where} {when}. {flag} is furious. We can tell the whole world about it and make the most of it. Or we talk to {flagCapital} quietly. {flagAdj} shipping lines are ready to carry cargo for us, as long as we don't make a show of it."
+      ],
+      "choices": [
+        {
+          "text": "Tell the world",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "the world hears how {enemyAdj} forces sank a neutral ship" }
+          ]
+        },
+        {
+          "text": "Talk quietly to {flag}",
+          "lines": [ { "text": "Our merchant shipping: +2 % (one more ship)", "tone": "good" } ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "2" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two_clear_days",
+      "picture": "armour",
+      "title": "Two clear days",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "Clear skies over the {front}",
+      "place": "{front}",
+      "body": [
+        "After {badSpell} of rain and low cloud, the sky over the {front} clears tomorrow. That gives us two good flying days. Our aircraft can help the army and hit the {enemyAdj} lines. Or they can use the clear sky to photograph the enemy's harbour at {enemyPort}."
+      ],
+      "choices": [
+        {
+          "text": "Help the army",
+          "lines": [ { "text": "{Front}: the enemy fights at 95 % strength (attack and defence) for 2 days", "tone": "good" } ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "other": "enemy", "amount": "0.95", "days": "2" }
+          ]
+        },
+        {
+          "text": "Photograph {enemyPort}",
+          "lines": [ { "text": "{enemyPort}: every ship in the harbour shown on your map as it is today", "tone": "good" } ],
+          "effects": [
+            { "op": "lookAtBase", "target": "{enemyPortId}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_minister_wants_to_visit",
+      "picture": "politics",
+      "title": "The minister wants to visit",
+      "kind": "trade-off",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "{Visitor} wants to visit {base}",
+      "place": "{base}",
+      "body": [
+        "After the bad news of the last few days, {visitor} wants to visit the fleet at {base} tomorrow. A visit with speeches and a parade would lift spirits at home. But the yard would stop for 2 days while the ships are cleaned up and the docks cleared. {ships} {shipsAre} in the yard right now. We can also ask {visitorShort} to come later."
+      ],
+      "choices": [
+        {
+          "text": "Welcome him",
+          "lines": [
+            { "text": "War will +3", "tone": "good" },
+            { "text": "{base}: no repairs or refits on any ship for 2 days", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "{visitor} visits the fleet at {base}" },
+            { "op": "stopRepairs", "target": "{baseId}", "hours": "48", "what": "the yard cleared for {visitor}'s visit" }
+          ]
+        },
+        {
+          "text": "Ask him to come later",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "divers_on_the_wreck",
+      "picture": "navy/enemy",
+      "title": "Divers on the wreck",
+      "kind": "gamble",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Salvage officer, {base}",
+      "subject": "The {enemyAdj} {kind} lies in shallow water",
+      "place": "{enemyShip}",
+      "body": [
+        "{EnemyShip} sank {when} in shallow water, {offBase}. Our divers think they can reach her radio room. If her code books are still there, we could read {enemyAdj} naval signals for a few days. The salvage ship costs money, and the divers may come back with nothing."
+      ],
+      "choices": [
+        {
+          "text": "Send the divers",
+          "lines": [
+            { "text": "Points −20", "tone": "bad" },
+            { "text": "1 in 2 chance: the code books are found: for 3 days we read the enemy's naval signals (every landing he is preparing is known for certain, and 1 reliable intelligence report a day)", "tone": "good" },
+            { "text": "1 in 2 chance: nothing usable is found", "tone": "plain" }
+          ],
+          "effects": [
+            { "op": "points", "amount": "-20" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "note", "what": "The divers bring up the code books from {enemyShip}." },
+                { "op": "readSignals", "days": "3", "what": "Enemy code books" }
+              ],
+              "else": [
+                { "op": "note", "what": "The divers find nothing usable in {enemyShip}." }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Leave her",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "the_tanker_we_gave_up_for_lost",
+      "picture": "port and supply",
+      "title": "The tanker we gave up for lost",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Port commander, {port}",
+      "subject": "The tanker {ship} is back",
+      "place": "{port}",
+      "body": [
+        "The tanker {ship}, reported sunk {ago}, has limped into {port}. She was hit, but her cargo of fuel is still on board. We can patch her up and put her back on the supply runs. Or {buyer} will buy her cargo and pay the fleet for it."
+      ],
+      "choices": [
+        {
+          "text": "Put her back to work",
+          "lines": [ { "text": "Our merchant shipping: +2 % (one more ship)", "tone": "good" } ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "2" }
+          ]
+        },
+        {
+          "text": "Sell the cargo",
+          "lines": [ { "text": "Points +24", "tone": "good" } ],
+          "effects": [
+            { "op": "points", "amount": "24" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuel_for_the_navy_or_the_army",
+      "picture": "port and supply",
+      "title": "Fuel for the navy or the army",
+      "kind": "trade-off",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "fromDay": 5,
+      "from": "{from}",
+      "subject": "Not enough fuel for both",
+      "place": "{front}",
+      "body": [
+        "{tankers} The bases are asking for {strain} % of what the shipping lanes can bring. The army wants fuel for the {front}. If the navy keeps it, our divisions there fight weaker for 3 days. If the army gets it, the navy loses one tanker load."
+      ],
+      "choices": [
+        {
+          "text": "Navy keeps it",
+          "lines": [ { "text": "{Front}: our divisions fight at 95 % strength (attack and defence) for 3 days", "tone": "bad" } ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "amount": "0.95", "days": "3" }
+          ]
+        },
+        {
+          "text": "Army gets it",
+          "lines": [ { "text": "Our merchant shipping: −2 % (one tanker load)", "tone": "bad" } ],
+          "effects": [
+            { "op": "shipping", "target": "ours", "amount": "-2" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "an_ally_asks_for_fighters",
+      "picture": "air",
+      "title": "An ally asks for fighters",
+      "kind": "trade-off",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "{Ally} asks for fighters over its ports",
+      "place": "{base}",
+      "body": [
+        "The enemy has taken {base}. {AllyGovernment} says its people are losing heart with their coast open to attack. It asks us to promise in public that we will defend its ports, and to keep fighters ready over them. {nearest} of {squadron} at {field}. If we hold {them} for {ally}, {they} can't fly for the fleet for 48 hours."
+      ],
+      "choices": [
+        {
+          "text": "Say yes",
+          "lines": [
+            { "text": "War will +3", "tone": "good" },
+            { "text": "{heldLine}", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "a promise to defend {ally}'s ports" },
+            { "op": "groundAircraft", "target": "{squadronId}", "unit": "{unit}", "amount": "{count}", "hours": "48" }
+          ]
+        },
+        {
+          "text": "Say no",
+          "lines": [ { "text": "War will −3", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-3", "what": "{ally} left without fighters" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typhoon_across_the_supply_route",
+      "picture": "port and supply",
+      "title": "Typhoon across the supply route",
+      "kind": "gamble",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "Shipping control, {depot}",
+      "subject": "{storm} on the {lane} route",
+      "place": "{depot}",
+      "body": [
+        "{storm} should cross the {lane} route within 48 hours, with very rough seas. The next merchant ships for that route are loaded and ready to leave. We can keep them in port until the storm has passed, but then everything behind them runs a day late. Or we send them on time and hope they get through."
+      ],
+      "choices": [
+        {
+          "text": "Wait in port",
+          "lines": [ { "text": "{depot} depot: sends out 25 % less supply for 24 hours; no ship lost", "tone": "bad" } ],
+          "effects": [
+            { "op": "depotCut", "target": "{depotId}", "hours": "24" }
+          ]
+        },
+        {
+          "text": "Sail on time",
+          "lines": [
+            { "text": "2 in 3 chance: they get through.", "tone": "plain" },
+            { "text": "1 in 3 chance: one merchant ship sinks: our merchant shipping −2 %", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.3333,
+              "then": [
+                { "op": "note", "what": "One merchant ship sinks in {storm}." },
+                { "op": "shipping", "target": "ours", "amount": "-2" }
+              ],
+              "else": [
+                { "op": "note", "what": "The merchant ships get through {storm}." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use_the_secret_or_keep_it",
+      "picture": "landing/enemy",
+      "title": "Use the secret or keep it",
+      "kind": "trade-off",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "The {tap} tap: the {enemyAdj} landing group has sailed",
+      "place": "{base}",
+      "body": [
+        "The tap on the {tap} cable tells us that the {enemyAdj} landing group {sailed}, heading for {base}. We know exactly where it is. If we put it on the map and strike it, the {enemyPlural} may work out how we knew. Then they change their codes, and the tap goes dead {daysEarly} early.{orPatrol} Or we keep the secret, let {base} get ready, and keep listening."
+      ],
+      "choices": [
+        {
+          "text": "Put it on the map now",
+          "lines": [
+            { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" },
+            { "text": "1 in 2 chance the {enemyPlural} work out how we knew: the {tap} tap goes dead now, {daysEarly} early", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "the {tap} tap" },
+            {
+              "op": "chance",
+              "chance": 0.5,
+              "then": [
+                { "op": "endTap", "what": "the enemy has found the tap" }
+              ],
+              "else": [
+                { "op": "note", "what": "The {enemyPlural} don't work out how we knew: the {tap} tap stays live." }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Let a patrol plane find it",
+          "showIf": "{canPatrol}",
+          "lines": [
+            { "text": "{squadron} at {field}: its {aircraft} can't fly other missions for 12 hours", "tone": "bad" },
+            { "text": "{enemyGroup}: shown on your map where it is now, as a fresh sighting", "tone": "good" },
+            { "text": "1 in 6 chance the tap goes dead now", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "groundAircraft", "target": "{squadronId}", "unit": "{unit}", "amount": "1", "hours": "12" },
+            { "op": "sightGroup", "target": "{enemyGroupId}", "what": "a patrol plane from {field}" },
+            {
+              "op": "chance",
+              "chance": 0.1667,
+              "then": [
+                { "op": "endTap", "what": "the enemy has found the tap" }
+              ],
+              "else": []
+            }
+          ]
+        },
+        {
+          "text": "Keep the secret",
+          "lines": [ { "text": "No change: the tap stays live for {daysLeft}", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "a_storm_over_their_carrier",
+      "picture": "carrier/enemy",
+      "title": "A storm over their carrier",
+      "kind": "gamble",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 3,
+      "from": "{from}",
+      "subject": "{Storm} is over the {enemyAdj} carrier",
+      "place": "{field}",
+      "body": [
+        "{Storm} is passing over the {enemyAdj} carrier group {where}. The sea there is so rough that {carrier} can't launch or land a single aircraft for at least {hours}. If we knew exactly where she is, our bombers could reach her while her fighters are stuck on deck. The {aircraft} at {field} can fly into the storm to find her. But the winds are very strong, and we may lose the aircraft and its crew."
+      ],
+      "choices": [
+        {
+          "text": "Send the {aircraft}",
+          "lines": [
+            { "text": "2 in 3 chance: {enemyGroup} shown on your map where it is now, as a fresh sighting", "tone": "good" },
+            { "text": "1 in 3 chance: the {aircraft} is lost in the storm: {lossLine}", "tone": "bad" }
+          ],
+          "effects": [
+            {
+              "op": "chance",
+              "chance": 0.6667,
+              "then": [
+                { "op": "sightGroup", "target": "{enemyGroupId}", "what": "the {aircraft} from {field}" }
+              ],
+              "else": [
+                { "op": "note", "what": "The {aircraft} is lost in {storm}." },
+                { "op": "loseAirframe", "target": "{squadronId}", "unit": "{unit}", "amount": "1", "what": "Lost in {storm}" }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Wait for the storm to pass",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "an_old_hand_asks_for_a_ship",
+      "picture": "navy",
+      "title": "An old hand asks for a ship",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "A retired {rankLower} asks for {ship}'s group",
+      "place": "{group}",
+      "body": [
+        "{officer}, retired, has written to us. {pastLine} He has heard that {group} lost its {rankLower} with {ship}, and he asks for that post. He would be the most experienced {rankLower} in your fleet. But he has been ashore for {ashore} and does things the old way: he learns new tricks slowly, and he won't chase an enemy out of his own area. You can add him to the officers you choose from."
+      ],
+      "choices": [
+        {
+          "text": "Add him to the list",
+          "lines": [ { "text": "{officerLast} joins the officers you can pick from for {group}. He is a Veteran (12 experience) with the flaw Old guard: he gains experience 25 % slower and never chases an enemy past his area's border", "tone": "good" } ],
+          "effects": [
+            { "op": "addOfficer", "target": "{nodeId}", "amount": "12", "trait": "old_guard" }
+          ]
+        },
+        {
+          "text": "Thank him and say no",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "a_parade_for_the_holiday",
+      "picture": "navy",
+      "title": "A parade for the holiday",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "from": "{from}",
+      "subject": "{holiday}: a parade in {base}?",
+      "place": "{base}",
+      "body": [
+        "{holidayLine} Every year the fleet parades in {base}, and the whole country watches on television. This year {ships} are in port and could lead it. A full parade would lift spirits everywhere, but the yard stops for a day while the ships are dressed and the crews rehearse.{orFly} Or we skip the parade and keep working."
+      ],
+      "choices": [
+        {
+          "text": "A full parade in the bay",
+          "lines": [
+            { "text": "War will +{paradeWill}", "tone": "good" },
+            { "text": "{base}: no repairs or refits on any ship for 1 day", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "{paradeWill}", "what": "the {holiday} parade at {base}" },
+            { "op": "stopRepairs", "target": "{baseId}", "hours": "24", "what": "the {holiday} parade" }
+          ]
+        },
+        {
+          "text": "A fly-past only",
+          "showIf": "{canFly}",
+          "lines": [
+            { "text": "War will +3", "tone": "good" },
+            { "text": "{squadron} at {field}: no missions for 12 hours", "tone": "bad" }
+          ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "the {holiday} fly-past over {base}" },
+            { "op": "groundAircraft", "target": "{squadronId}", "amount": "{flyCount}", "hours": "12" }
+          ]
+        },
+        {
+          "text": "Keep working",
+          "lines": [ { "text": "No change", "tone": "plain" } ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "the_army_found_their_signal_log",
+      "picture": "infantry",
+      "title": "The army found their signal log",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 3,
+      "from": "{from}",
+      "subject": "The {cityAdj} signal log found in {city}",
+      "place": "{city}",
+      "body": [
+        "Our troops took {city} {when}. In the {cityAdj} naval headquarters by the harbour, they found the signal log of the last two weeks and the code tables. Nobody had burned them. The army wants them, because they show where the enemy keeps its reserves on the {front}. Fleet intelligence wants them flown to {hq} tonight, because they show the enemy's plans at sea. There is time to copy part of them overnight, but then each side gets only half."
+      ],
+      "choices": [
+        {
+          "text": "Fly it to the fleet",
+          "lines": [ { "text": "1 intelligence report on what the enemy plans next, top grade (like the cable tap's reports: very seldom wrong)", "tone": "good" } ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "grade": "top", "what": "Captured signal log" }
+          ]
+        },
+        {
+          "text": "Leave it to the army",
+          "lines": [ { "text": "{Front}: the enemy fights at 95 % strength (attack and defence) for 2 days", "tone": "good" } ],
+          "effects": [
+            { "op": "frontStrength", "target": "{frontId}", "other": "enemy", "amount": "0.95", "days": "2" }
+          ]
+        },
+        {
+          "text": "Copy it overnight",
+          "lines": [
+            { "text": "1 intelligence report on what the enemy plans next, normal grade (it can be wrong)", "tone": "good" },
+            { "text": "{Front}: the enemy fights at 95 % strength (attack and defence) for 1 day", "tone": "good" }
+          ],
+          "effects": [
+            { "op": "intelReport", "kind": "intention", "what": "Captured signal log" },
+            { "op": "frontStrength", "target": "{frontId}", "other": "enemy", "amount": "0.95", "days": "1" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_city_she_is_named_after",
+      "picture": "navy",
+      "title": "The city she is named after",
+      "kind": "good news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 10,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "The city of {city} wants to honour its {shipKind}",
+      "place": "{ship}",
+      "body": [
+        "The {shipKind} {ship} helped sink {enemyShip} {place} {when}. The city of {city} has been her patron since she was built, and the whole city is proud of her. {sender} {wants} to honour her crew. {senderIt} can hold a rally in the main square, broadcast on the radio across the country. Or the city's factories and fish plants can work extra shifts for the fleet and send parts and food to {base}."
+      ],
+      "choices": [
+        {
+          "text": "A rally on the radio",
+          "lines": [ { "text": "War will +3", "tone": "good" } ],
+          "effects": [
+            { "op": "warWill", "amount": "3", "what": "{city} honours the crew of {ship}" }
+          ]
+        },
+        {
+          "text": "Extra shifts for the fleet",
+          "lines": [ { "text": "Points +30", "tone": "good" } ],
+          "effects": [
+            { "op": "points", "amount": "30" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "an_ally_calls_its_ships_home",
+      "picture": "navy",
+      "title": "An ally calls its ships home",
+      "kind": "bad news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "{allyCapital} orders {who} home",
+      "place": "{group}",
+      "body": [
+        "{city} fell to the {enemyAdj} army {when}, and {allyCapital} is frightened. The {allyAdj} government has ordered {whoFull} home to guard its coast. {whoIs} {where} with our ships, {miles} miles from {home}, and {allyCapital} asks us to release {her}. If we say no, the {allyAdj} press will say that {ourCountry} has left {allyCountry} alone. We could offer {allyCountry} {ourAdj} weapons for its army instead, paid out of our own funds, and ask to keep {her}."
+      ],
+      "choices": [
+        {
+          "text": "Let {herOrThem} go home",
+          "lines": [ { "text": "{group}: sails for {home} now and stays there for 3 days before it takes your orders again", "tone": "bad" } ],
+          "effects": [
+            { "op": "sendHome", "target": "{groupId}", "port": "{homeId}", "days": "3", "what": "{allyCapital} orders {who} home" }
+          ]
+        },
+        {
+          "text": "Offer weapons instead",
+          "lines": [ { "text": "Points −50; {who} stays under your orders", "tone": "bad" } ],
+          "effects": [
+            { "op": "points", "amount": "-50" }
+          ]
+        },
+        {
+          "text": "Say no",
+          "lines": [ { "text": "War will −5 ({allyCapital} says in public that {ourCountry} has left {allyCountry} alone)", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-5", "what": "{allyCapital} says {ourCountry} has left {allyCountry} alone" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_minister_blames_the_navy",
+      "picture": "politics",
+      "title": "The minister blames the navy",
+      "kind": "bad news",
+      "posts": [ "vice_admiral", "admiral", "theatre_commander" ],
+      "gapDays": 7,
+      "maxPerWar": 2,
+      "from": "{from}",
+      "subject": "{Minister} blames the {navy} for {base}",
+      "place": "{base}",
+      "body": [
+        "{base} fell to {enemyAdj} marines {when}. Their landing ships came through {route}{passed}. Tonight {minister} said on television that the {navy} let them through. {capital} wants this settled quickly. You can take the blame for the fleet, and the Navy will remember it.{orRelieve} {orAnswer}"
+      ],
+      "choices": [
+        {
+          "text": "Take the blame",
+          "lines": [ { "text": "{blameLine}", "tone": "bad" } ],
+          "effects": [
+            { "op": "promotionPoints", "amount": "{promotion}", "what": "the blame for {base}" },
+            { "op": "renown", "amount": "{renown}" }
+          ]
+        },
+        {
+          "text": "Relieve {name}",
+          "showIf": "{canRelieve}",
+          "lines": [ { "text": "{name} goes to the reserve (he keeps his experience and traits); you pick {group}'s new commander from 3 officers, each Green or Seasoned", "tone": "bad" } ],
+          "effects": [
+            { "op": "relieveCommander", "target": "{nodeId}" }
+          ]
+        },
+        {
+          "text": "{answerText}",
+          "lines": [ { "text": "{answerLine}", "tone": "bad" } ],
+          "effects": [
+            { "op": "warWill", "amount": "-4", "what": "a public quarrel over {base}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

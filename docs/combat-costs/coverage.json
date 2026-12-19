@@ -8958,6 +8958,10 @@
         "AircraftCosts": "85000000",
         "CurrentYearCost": "85000000"
       },
+      "usmc_ch-53e": {
+        "AircraftCosts": "85000000",
+        "CurrentYearCost": "85000000"
+      },
       "usmc_ch-53k": {
         "AircraftCosts": "85000000",
         "CurrentYearCost": "85000000"
@@ -19011,6 +19015,47 @@
     {
       "kind": "aircraft",
       "target": "usmc_ch-53d",
+      "origin": "completion",
+      "source": null,
+      "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "85000000",
+        "CurrentYearCost": "85000000"
+      },
+      "completion": {
+        "model": "heavy_helo",
+        "historical": "85000000",
+        "current": "85000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "42500000",
+        "current_high": "170000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "usmc_ch-53e",
       "origin": "completion",
       "source": null,
       "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
@@ -105534,9 +105579,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 818,
-      "historical_known": 818,
-      "current_known": 818,
+      "eligible": 819,
+      "historical_known": 819,
+      "current_known": 819,
       "sest_eligible": 39,
       "sest_historical_known": 39,
       "sest_current_known": 39,
@@ -224147,6 +224192,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "usmc_ch-53e",
+        "owner": "3737267013",
+        "path": "mods-source/3737267013/aircraft/usmc_ch-53e.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "85000000",
+        "current": "85000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+          "current": "heavy-lift helicopter/tiltrotor fitted replacement proxy"
+        },
+        "completion": {
+          "model": "heavy_helo",
+          "historical": "85000000",
+          "current": "85000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "heavy-lift helicopter/tiltrotor fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "42500000",
+          "current_high": "170000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "42500000",
+        "current_high": "170000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "usmc_ch-53k",
         "owner": "3737267013",
         "path": "mods-source/3737267013/aircraft/usmc_ch-53k.ini",
@@ -249993,7 +250076,7 @@
     "filled_fields": {
       "weapon": 2266,
       "vessel": 424,
-      "aircraft": 402,
+      "aircraft": 404,
       "land": 1041
     },
     "known_fields_preserved": 5481,
@@ -250086,7 +250169,7 @@
       "SSGN": 9,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 816,
+      "Aircraft": 817,
       "Installation": 42,
       "AAA": 18,
       "Radar": 67,

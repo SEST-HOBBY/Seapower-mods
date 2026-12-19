@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2381 | 2381 | 2381 |
 | vessel | 1074 | 1074 | 1074 |
-| aircraft | 818 | 818 | 818 |
+| aircraft | 819 | 819 | 819 |
 | land | 534 | 534 | 534 |
 
-Preserved 5481 pre-existing usable price fields. Filled 4133 missing fields. No acquisition-point field was used as USD.
+Preserved 5481 pre-existing usable price fields. Filled 4135 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4087,6 +4087,7 @@ Preserved 5481 pre-existing usable price fields. Filled 4133 missing fields. No 
 | `usmc_av_8b_plus` | Aircraft | 22400000 | 55000000 | historical: catalog comparator estimate (design/family/role catalog comparator mm_av-8b_plus; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator mm_av-8b_plus; donor reference-year series retained; not a class-specific quote) | counted |
 | `usmc_ch-46e` | Aircraft | 1600000 | 16900000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usmc_ch-53d` | Aircraft | 85000000 | 85000000 | historical: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy); current: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy) | counted |
+| `usmc_ch-53e` | Aircraft | 85000000 | 85000000 | historical: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy); current: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy) | counted |
 | `usmc_ch-53k` | Aircraft | 85000000 | 85000000 | historical: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy); current: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy) | counted |
 | `usmc_ch53_standalone` | Aircraft | 85000000 | 85000000 | historical: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy); current: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy) | counted |
 | `usmc_f-35b` | Aircraft | 150000000 | 150000000 | historical: rough model (stealth combat-aircraft replacement proxy, excluding ammunition); current: rough model (stealth combat-aircraft replacement proxy, excluding ammunition) | counted |

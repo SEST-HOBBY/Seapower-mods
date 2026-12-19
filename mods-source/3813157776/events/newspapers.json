@@ -1,0 +1,475 @@
+{
+  "_about": "DCM front pages (1.0.6). The papers are the sides' own invented newspapers, matched by the name a campaign.json side gives in \"newspaper\". Read by src/Core/Data/EventBook.cs; the format is in docs/EVENTS.md.",
+  "newsPacing": {
+    "perDay": 1,
+    "goodGapDays": 3
+  },
+  "papers": [
+    {
+      "name": "The Pacific Service Courier",
+      "motto": "Daily for the Armed Services in the Pacific",
+      "voice": "wire",
+      "dateLine": "{weekday}, {month} {day}, {year} | Vol. 41, No. {n} | 25 Cents",
+      "dateFormat": "MMMM d",
+      "hqCity": "WASHINGTON",
+      "words": {
+        "ourForces": "U.S. and allied forces",
+        "enemyForces": "Communist forces",
+        "navy": "U.S. Navy",
+        "chief": "Chief of Naval Operations, Washington",
+        "neutral": "the Red Cross",
+        "logistics": "Fleet logistics office"
+      }
+    },
+    {
+      "name": "North Atlantic Service Journal",
+      "motto": "From Norfolk to the North Cape",
+      "voice": "wire",
+      "dateLine": "{weekday}, {month} {day}, {year} | Vol. 28, No. {n} | 10 Cents",
+      "dateFormat": "MMMM d",
+      "hqCity": "WASHINGTON",
+      "words": {
+        "ourForces": "Allied forces",
+        "enemyForces": "Communist forces",
+        "navy": "U.S. Navy",
+        "chief": "Chief of Naval Operations, Washington",
+        "neutral": "the Swedish embassy",
+        "logistics": "Fleet logistics office"
+      }
+    },
+    {
+      "name": "Okeansky Dozor",
+      "gloss": "Ocean Patrol",
+      "motto": "For our Soviet Motherland!",
+      "subline": "Daily newspaper of the Red Banner Pacific Fleet",
+      "mastheadColour": "#A3231B",
+      "voice": "communique",
+      "dateLine": "{weekday}, {day} {month} {year} · No. {n} ({total}) · Price 3 kopeks",
+      "dateFormat": "d MMMM",
+      "hqCity": "MOSCOW",
+      "totalStart": 14900,
+      "words": {
+        "fleet": "Red Banner Pacific Fleet",
+        "fleet.sea_of_japan": "Red Banner Pacific Fleet",
+        "fleet.sea_of_okhotsk": "Red Banner Pacific Fleet",
+        "fleet.japan_pacific": "Red Banner Pacific Fleet",
+        "fleet.north_pacific": "Red Banner Pacific Fleet",
+        "Slogan": "In the 40th anniversary year of the Great Victory",
+        "chief": "Main Naval Staff, Moscow",
+        "neutral": "the Red Cross",
+        "logistics": "Rear services, Pacific Fleet"
+      }
+    },
+    {
+      "name": "Severny Vympel",
+      "gloss": "Northern Pennant",
+      "motto": "For our Soviet Motherland!",
+      "subline": "Daily newspaper of the Red Banner Northern Fleet",
+      "mastheadColour": "#A3231B",
+      "voice": "communique",
+      "dateLine": "{weekday}, {day} {month} {year} · No. {n} ({total}) · Price 3 kopeks",
+      "dateFormat": "d MMMM",
+      "hqCity": "MOSCOW",
+      "totalStart": 10600,
+      "words": {
+        "fleet": "Red Banner Northern Fleet",
+        "fleet.norwegian_barents": "Red Banner Northern Fleet",
+        "fleet.baltic_sea": "Twice Red Banner Baltic Fleet",
+        "fleet.black_sea": "Red Banner Black Sea Fleet",
+        "Slogan": "In the year of the 50th anniversary of the formation of the USSR",
+        "chief": "Main Naval Staff, Moscow",
+        "neutral": "the Swedish embassy",
+        "logistics": "Rear services, Northern Fleet"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "war_breaks_out",
+      "title": "War breaks out",
+      "news": "always",
+      "maxPerWar": 1,
+      "pictures": [ "navy/ours", "carrier/ours", "air/ours" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "WAR BREAKS OUT",
+          "deck": "Pentagon confirms fighting with Soviet forces",
+          "standfirst": "Ships and aircraft are in action, officials say; few details are released.",
+          "fileCaption": "{ourForces} on alert, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — The United States and its allies were at war with the Soviet Union today after fighting broke out at sea and in the air following weeks of rising tension, the Pentagon said.",
+            "A Defense Department spokesman said {ourForces} had been placed on full alert and that ships of the {navy} had put to sea. He gave no account of the first engagements and said casualty figures were not immediately known.",
+            "\"Our forces are engaged and are responding,\" the spokesman said.",
+            "In Moscow, the official press accused the West of provocation. There was no other word from the Soviet government. Allied governments were reported meeting in emergency session, and all military leave was canceled.",
+            "See WAR on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "REBUFF TO THE AGGRESSOR",
+          "deck": "Statement of the Soviet Government",
+          "standfirst": "The Armed Forces of the USSR have been ordered to repel the attack.",
+          "fileCaption": "The defenders of the Motherland at their battle stations. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. The Soviet Government states: Today the armed forces of the imperialist powers committed an act of aggression against the Soviet Union and its allies. The provocation was carried out in disregard of the repeated peace proposals of the Soviet Government.",
+            "By order of the Supreme High Command, the Armed Forces of the USSR are delivering a decisive rebuff to the aggressor. The sailors of the {fleet} have put to sea and taken up their battle stations.",
+            "The Soviet people, closely rallied around the Communist Party and the Soviet Government, stand behind their Armed Forces. {Slogan}, the defenders of the Motherland will fulfil their military duty with honour. Responsibility for the consequences rests wholly with the aggressor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_capital_ship_sunk",
+      "title": "An enemy capital ship is sunk",
+      "news": "good",
+      "maxPerWar": 2,
+      "weight": 20,
+      "pictures": [ "navy/enemy" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "{ENEMYADJ} {KINDSHORT} SUNK",
+          "deck": "{class}-class ship goes down in {sea}, officials say",
+          "standfirst": "The report is not independently confirmed; there is no word from the {enemyAdj} side.",
+          "photo": "{photo}",
+          "caption": "{A} {enemyAdj} {kind} of the {class} class, shown in a file photograph.",
+          "fileCaption": "{A} {enemyAdj} warship, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — {ourForces} sank {a} {enemyAdj} {kind} of the {class} class in the {sea}, {navy} officials said today, the {dayOrdinal} day of the war.",
+            "The officials said the ship was hit during an engagement at sea and was seen to go down. The report could not be independently confirmed, and there was no immediate comment from the {enemyAdj} side.",
+            "A spokesman declined to discuss allied losses, saying they would be announced after next of kin had been notified.",
+            "Ships of the {class} class are among the largest in the {enemyNavy}. The vessel is the {sunkOrdinal} major enemy warship reported sunk since the fighting began.",
+            "See SINKING on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "A CRUSHING BLOW",
+          "deck": "Aggressor's {kind} sent to the bottom",
+          "standfirst": "{Sailors} have destroyed a major enemy warship.",
+          "photo": "{photo}",
+          "caption": "An enemy {kind} of the {class} class. Archive photograph.",
+          "fileCaption": "Warships of the aggressor. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting, {sailors} destroyed in the {sea} an enemy {kind}, a ship of the {class} class.",
+            "Struck by the precise blows of our forces, the enemy ship sank. This is the {sunkOrdinal} major warship the aggressor has lost since he began his provocation. His other losses in the battle are being established.",
+            "The crews of our ships, submarines and naval aircraft acted with courage and high skill, fulfilling their military duty to the Motherland.",
+            "The imperialist fleets are learning that aggression does not go unpunished. The fleet continues to carry out its combat tasks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our_capital_ship_lost",
+      "title": "A capital ship of ours is lost",
+      "news": "bad",
+      "weight": 20,
+      "pictures": [ "navy/ours", "burning ship/ours" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "{KINDSHORT} {SHIP} LOST",
+          "deck": "Ships and aircraft search for survivors",
+          "standfirst": "The {shipNavy} confirms the sinking; casualty figures are not yet known.",
+          "photo": "{photo}",
+          "caption": "The {ship}, shown in a file photograph.",
+          "classPhoto": "{classPhoto}",
+          "classCaption": "A ship of the {ship}'s class, shown in a file photograph.",
+          "fileCaption": "{shipNavy} ships in action, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — The {classKind} {shipFull} was sunk in action with {enemyForces} in the {sea}, the {shipNavy} announced today, the {dayOrdinal} day of the war. No casualty figures were given.",
+            "A brief statement said the {ship} went down after being hit in an enemy attack. It said ships and aircraft were searching the area for survivors and that no names would be released until next of kin had been notified.",
+            "\"The loss of the {ship} is a heavy one. The fleet remains at sea and in action,\" a Navy spokesman said.",
+            "The {ship} is the {lostOrdinal} major allied warship announced lost since the fighting began.",
+            "See {SHIP} on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "FEAT OF THE {SHIP}",
+          "deck": "Eternal glory to the heroes of the fleet",
+          "standfirst": "The ship was lost in battle; her crew did their duty to the end.",
+          "photo": "{photo}",
+          "caption": "The {kind} {ship}. Archive photograph.",
+          "classPhoto": "{classPhoto}",
+          "classCaption": "A {kind} of the same class as the {ship}. Archive photograph.",
+          "fileCaption": "Ships of the {fleet} in battle. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting the {kind} {ship} of the {fleet} was lost in battle with the forces of the aggressor in the {sea}.",
+            "The ship's company met the enemy as Soviet sailors should. They fought their ship to the end, fulfilling their military duty to the Motherland.",
+            "Ships and aircraft of the fleet are carrying out the rescue of the crew. The families of the sailors are surrounded by the care of the Party and the Soviet government.",
+            "The loss of the {ship} does not weaken the fleet's resolve. The sailors of the {fleet} have vowed to avenge their comrades. The fleet continues to carry out its combat tasks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our_base_falls",
+      "title": "A key base of ours falls",
+      "news": "bad",
+      "weight": 50,
+      "pictures": [ "fire and ruins/ours", "armour/enemy" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "{BASE} FALLS",
+          "deck": "Enemy troops hold base, Pentagon says",
+          "standfirst": "There is no word on the defenders, and casualties are not known.",
+          "fileCaption": "The fighting ashore, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — {base}, a principal base of {ourForces} in the {sea}, fell to {enemyForces} today, the Pentagon announced.",
+            "A brief statement, issued on the {dayOrdinal} day of the war, said contact with the base had been lost and that enemy troops were in control of it. There was no word on the fate of the defenders, and casualty figures were not immediately known.",
+            "\"We have lost a base. We have not lost the means to take it back,\" a Defense Department spokesman said.",
+            "{base} had supported ships and aircraft operating in the area. It is the {basesLostOrdinal} principal allied base reported lost since the fighting began.",
+            "See {BASE} on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "STUBBORN FIGHTING FOR {BASE}",
+          "deck": "Our troops have left the base",
+          "standfirst": "The defenders fulfilled their duty to the end; the struggle continues.",
+          "fileCaption": "Stubborn battles ashore. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting, after stubborn battles with the forces of the aggressor, our troops left {base}.",
+            "The defenders of {base} fought steadfastly and fulfilled their military duty to the Motherland. The enemy's losses are being established.",
+            "The temporary success of the aggressor changes nothing in the balance of forces. The fleet retains its fighting strength and continues to carry out its combat tasks in the {sea}.",
+            "What the enemy has seized will not remain in his hands. {Slogan}, the sailors of the {fleet} have vowed to return to {base}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landing_takes_base",
+      "title": "Our landing takes an enemy base",
+      "news": "good",
+      "weight": 50,
+      "pictures": [ "landing/ours", "infantry/ours" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "ALLIES TAKE {BASE}",
+          "deck": "Landing force goes ashore, secures base",
+          "standfirst": "The Pentagon says organized resistance has ended and the base is held.",
+          "fileCaption": "Allied troops in action, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — {ourForces} landed from the sea and captured the {enemyAdj}-held base at {base} today, the Pentagon said.",
+            "A Defense Department spokesman said the troops went ashore supported by ships and aircraft and that organized resistance had ended. Casualty figures for the landing force were not released. The spokesman would not say how many troops took part or which units were involved.",
+            "\"They are ashore, and they are staying,\" he said.",
+            "There was no immediate comment from the {enemyAdj} side, and the number of prisoners taken was not known. {base} is the {basesTakenOrdinal} enemy-held base reported captured since the fighting began.",
+            "See LANDING on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "VICTORY AT {BASE}",
+          "deck": "Base taken from the aggressor by landing from the sea",
+          "standfirst": "A landing force of the {fleet} has taken the base from the enemy.",
+          "fileCaption": "The landing force in action. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting, a landing force put ashore by the ships of the {fleet} took the base at {base} from the aggressor.",
+            "The landing was carried out in close co-operation between the ships, naval aviation and the landing force. The resistance of the enemy garrison has been broken and the base is in our hands. The aggressor's losses in men and equipment are being counted.",
+            "The Military Council of the fleet has thanked the ships' companies and the landing force, who fulfilled their military duty with courage and skill.",
+            "{Slogan}, the sailors and landing troops of the {fleet} are adding to the fighting glory of the Soviet Navy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capital_city_falls",
+      "title": "A capital city falls",
+      "news": "bad",
+      "weight": 8,
+      "pictures": [ "armour/enemy", "infantry/enemy", "fire and ruins/ours" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "{CITY} FALLS",
+          "deck": "Enemy troops enter capital",
+          "standfirst": "Allied officials confirm the loss and say the fighting continues.",
+          "fileCaption": "The war on land, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — {city} fell to {enemyForces} today, allied officials announced, the {dayOrdinal} day of the war.",
+            "A communique said allied troops had left the city and that fighting continued nearby. It gave no figures for casualties or prisoners on either side. The fate of the civilian population was not immediately known.",
+            "\"This is a hard day, and no one here will pretend otherwise. The fight goes on,\" a Defense Department spokesman said.",
+            "{navy} officials said operations at sea were not affected. {city} is the {citiesLostOrdinal} allied capital reported lost since the fighting began.",
+            "See {CITY} on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "THE BATTLE FOR {CITY}",
+          "deck": "Our troops fight on new lines",
+          "standfirst": "After stubborn battles our troops have left the city of {city}.",
+          "fileCaption": "Battles on land. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting, after stubborn and bloody battles, our troops left the city of {city}.",
+            "The units which defended the city are continuing the battle on new lines. The aggressor, disregarding his losses, is throwing fresh forces into the fighting.",
+            "The Soviet Armed Forces and the armies of the fraternal countries possess everything necessary to halt the enemy and to throw him back. The working people of the Soviet Union answer this news with redoubled labour for the front.",
+            "The sailors of the {fleet} pledge new blows against the aggressor at sea in support of their comrades in arms on land."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capital_city_taken",
+      "title": "A capital city falls",
+      "news": "good",
+      "weight": 8,
+      "pictures": [ "armour/ours", "infantry/ours", "fire and ruins/ours" ],
+      "versions": [
+        {
+          "voice": "wire",
+          "headline": "ALLIED TROOPS ENTER {CITY}",
+          "deck": "Enemy capital taken after advance on land",
+          "standfirst": "Allied officials say organized resistance in the city has ended.",
+          "fileCaption": "The war on land, shown in a file photograph.",
+          "body": [
+            "{HQCITY}, {date} — {ourForces} entered {city} today and took control of the capital, allied officials announced.",
+            "A communique said organized resistance in the city had ended. It gave no figures for casualties on either side and did not identify the units that took part. There was no immediate comment from the {enemyAdj} side.",
+            "\"It is a long step forward. It is not the end of the war,\" a Defense Department spokesman said.",
+            "Officials cautioned that fighting continued elsewhere, and {navy} officials said the fleet's task of keeping the sea lanes open was unchanged. {city} is the {citiesTakenOrdinal} enemy capital reported taken since the fighting began.",
+            "See {CITY} on page 2."
+          ]
+        },
+        {
+          "voice": "communique",
+          "headline": "THE BANNER OVER {CITY}",
+          "deck": "The enemy capital in our hands",
+          "standfirst": "Troops of the Soviet Army and the fraternal armies have taken the city of {city}.",
+          "fileCaption": "The offensive on land. Archive photograph.",
+          "body": [
+            "{HQCITY}, {date}. From the Ministry of Defence of the USSR: On the {dayOrdinal} day of the fighting, troops of the Soviet Army and of the fraternal armies, developing their offensive, took the city of {city}.",
+            "The resistance of the enemy in the city has been broken. The aggressor's losses in men and equipment are being counted. The fall of {city} is a heavy defeat for the aggressor.",
+            "The sailors of the {fleet} greet their comrades in arms on land. By their blows against the aggressor's fleet and his sea communications they are bringing nearer the hour of victory.",
+            "The Soviet Armed Forces are fulfilling their duty to the Motherland with honour. The offensive continues."
+          ]
+        }
+      ]
+    }
+  ],
+  "_aboutWords": "(1.0.6, E9) The words a front page takes from the ship or navy it is about (Data/NewsWords.cs): a navy's press name and its ships' prefix by nation (not listed: '<adjective> Navy', no prefix); a ship kind's words by the game's type code, the first that matches ('own': the Soviet communique's word for a ship of its own side); the game's own campaign art as photos, by unit file ('ship': the one ship it shows).",
+  "navies": {
+    "US": { "name": "U.S. Navy", "prefix": "USS" },
+    "UK": { "name": "Royal Navy", "prefix": "HMS" },
+    "Japan": { "name": "Japanese Maritime Self-Defense Force", "prefix": "JDS" },
+    "Australia": { "name": "Royal Australian Navy", "prefix": "HMAS" },
+    "Canada": { "name": "Canadian Navy", "prefix": "HMCS" },
+    "Germany": { "name": "West German Navy" },
+    "South_Korea": { "name": "South Korean Navy" },
+    "Soviet": { "name": "Soviet Navy" },
+    "China": { "name": "Chinese Navy" }
+  },
+  "shipKinds": [
+    { "types": ["TAVKR"], "kind": "aircraft carrier", "short": "CARRIER", "own": "heavy aircraft-carrying cruiser" },
+    { "types": ["PKR"], "kind": "helicopter carrier", "short": "CARRIER", "own": "anti-submarine cruiser" },
+    { "types": ["TARKR"], "kind": "battle cruiser", "short": "CRUISER", "own": "nuclear-powered missile cruiser" },
+    { "types": ["CV*"], "kind": "aircraft carrier", "short": "CARRIER" },
+    { "types": ["BB*"], "kind": "battleship", "short": "BATTLESHIP" },
+    { "types": ["*"], "kind": "cruiser", "short": "CRUISER" }
+  ],
+  "photos": [
+    { "units": ["wp_takr_kiev"], "file": "campaigns/pacific-strike-task-force/missions/10 Vengeance at Luzon_briefing/10_kiev.png" },
+    { "units": ["wp_rkr_kirov"], "file": "campaigns/pacific-strike-task-force/missions/05 Strike on the Monster_briefing/05_kirov.png" },
+    { "units": ["usn_cvn_enterprise"], "ship": "Enterprise", "file": "campaigns/strike-group-molniya-campaign/missions/05 Shadow of the Enterprise_briefing/05_enterprise.png" }
+  ],
+  "_aboutPictures": "(1.0.6, look D) The game's own black-and-white news photos (StreamingAssets/original/<pictureFolder>), sorted by subject and side for the decisions' \"picture\" and the front pages' \"pictures\" (src/Core/Sim/Events/EventPictures.cs). A side is its war's first nation's: the Soviet Union and the Warsaw Pact 'pact', China 'plan', every other 'nato' (the game's 'us' files count as nato); 'any' goes with every side. A group with no file for a side gives that side's 'navy' pictures. Left out on purpose: politics 4 and politics 5 (real leaders' faces) and the game's ui/artwork paintings.",
+  "pictureFolder": "ui/photos",
+  "pictureGroups": {
+    "navy": {
+      "nato": [ "naval nato 1.jpg", "naval nato 2.jpg", "naval nato 3.jpg", "naval nato 4.jpg", "naval us 1.jpg", "naval us 2.jpg", "naval us 3.jpg" ],
+      "pact": [ "naval pact 1.jpg", "naval pact 2.jpg", "naval pact 3.jpg", "naval pact 4.jpg", "naval pact 6.jpg" ],
+      "plan": [ "naval plan 1.jpg", "naval plan 2.jpg", "naval plan 3.jpg", "naval plan 4.jpg", "naval plan 5.jpg", "naval plan 6.jpg", "naval plan 7.jpg" ]
+    },
+    "carrier": {
+      "nato": [ "naval nato carrier 1.jpg", "naval nato carrier 2.jpg", "naval nato carrier 3.jpg", "naval nato carrier 4.jpg" ],
+      "pact": [ "naval pact carrier 1.jpg", "naval pact carrier 2.jpg" ]
+    },
+    "submarine": {
+      "nato": [ "naval nato sub 1.jpg", "naval nato sub 2.jpg", "naval nato sub 3.jpg", "naval nato sub 4.jpg" ],
+      "pact": [ "naval pact sub 1.jpg", "naval pact sub 2.jpg" ],
+      "plan": [ "naval plan sub 1.jpg", "naval plan sub 2.jpg" ],
+      "any": [ "naval sub.jpg" ]
+    },
+    "air": {
+      "nato": [ "air nato 1.jpg", "air nato 2.jpg", "air nato 3.jpg", "air nato 4.jpg", "air nato 5.jpg", "air nato 6.jpg", "nato air 7.jpg" ],
+      "pact": [ "air pact 1.jpg" ],
+      "plan": [ "air plan 1.jpg", "air plan 2.jpg", "air plan 3.jpg", "air plan 4.jpg", "air plan 5.jpg", "air plan 6.jpg" ]
+    },
+    "airlift": {
+      "nato": [ "air nato drop 1.jpg", "air nato drop 2.jpg", "air us drop 1.jpg", "air us drop 2.jpg", "air us drop 3.jpg", "air us drop 4.jpg" ],
+      "pact": [ "air pact drop 1.jpg", "air pact drop 2.jpg" ],
+      "plan": [ "air plan 2.jpg", "air plan 5.jpg" ]
+    },
+    "landing": {
+      "nato": [ "landing us 1.jpg", "landing us 2.jpg", "landing us 3.jpg", "armor us 1.jpg" ],
+      "pact": [ "infantry pact 1.jpg" ],
+      "plan": [ "landing plan 1.jpg", "landing plan 2.jpg" ]
+    },
+    "infantry": {
+      "nato": [ "infantry nato 1.jpg", "infantry nato 2.jpg", "infantry nato 3.jpg", "infantry nato 4.jpg", "infantry nato 5.jpg", "infantry nato 6.jpg", "infantry us 1.jpg" ],
+      "pact": [ "infantry pact 1.jpg", "infantry pact 2.jpg", "infantry pact 3.jpg", "infantry pact 4.jpg", "infantry pact 5.jpg" ],
+      "plan": [ "infantry plan 1.jpg", "infantry plan 2.jpg" ]
+    },
+    "armour": {
+      "nato": [ "armor nato 1.jpg", "armor nato 2.jpg", "armor nato 3.jpg", "armor nato 4.jpg", "armor nato 5.jpg", "armor nato 6.jpg", "armor us 1.jpg" ],
+      "pact": [ "armor pact 1.jpg" ],
+      "plan": [ "armor plan 1.jpg", "armor plan 2.jpg", "armor plan 3.jpg", "armor plan 4.jpg", "armor plan 5.jpg", "armor plan 6.jpg", "armor plan 7.jpg", "ground pla 1.jpg", "ground pla 2.jpg" ]
+    },
+    "port and supply": {
+      "plan": [ "convoy plan 1.jpg", "convoy plan 2.jpg", "convoy plan 3.jpg", "ship resupply plan 1.jpg", "ship resupply plan 2.jpg" ],
+      "any": [ "cargo 1.jpg", "cargo 2.jpg", "base 1.jpg" ]
+    },
+    "fire and ruins": {
+      "any": [ "explosions 1.jpg", "explosions 2.jpg", "explosions 3.jpg", "fire 1.jpg", "smoke 1.jpg", "ruins 1.jpg" ]
+    },
+    "politics": {
+      "any": [ "politics 1.jpg", "politics 2.jpg", "politics 3.jpg" ]
+    },
+    "protests": {
+      "any": [ "protests 1.jpg", "protests 2.jpg", "riot 1.jpg", "riot 2.jpg" ]
+    },
+    "burning ship": {
+      "pact": [ "naval pact 5.jpg" ],
+      "nato": [ "naval engagement 1.jpg" ]
+    }
+  },
+  "_aboutPressNames": "(1.0.6, E9) The names the front pages print where the data's own name is not one a paper would use: bases by base id, seas by sea region id (read after 'the', no article), cities by key city name. Not listed: the data's own name (a sea's 'X and the Y' cut to 'X').",
+  "pressNames": {
+    "bases": {
+      "keflavik": "Keflavik",
+      "sydney": "Sydney",
+      "stirling": "Stirling",
+      "lajes": "Lajes",
+      "sigonella": "Sigonella",
+      "bodo": "Bodø",
+      "misawa": "Misawa",
+      "andersen": "Andersen",
+      "kadena": "Kadena",
+      "clark": "Clark",
+      "knevichi": "Knevichi",
+      "yelizovo": "Yelizovo"
+    },
+    "seas": {
+      "giuk_gap": "waters off Iceland",
+      "baltic_sea": "Baltic",
+      "norwegian_barents": "Norwegian Sea",
+      "channel_approaches": "Channel approaches",
+      "canadian_atlantic": "waters off Canada",
+      "labrador_sea": "Labrador Sea",
+      "marmara": "Sea of Marmara",
+      "japan_pacific": "Pacific off Japan",
+      "yellow_sea": "Yellow Sea",
+      "northern_south_china_sea": "northern South China Sea",
+      "malacca_strait": "Malacca Strait and Andaman Sea",
+      "indonesian_seas": "Indonesian archipelago",
+      "timor_arafura": "Timor Sea",
+      "coral_tasman": "waters off eastern Australia",
+      "indian_ocean": "Indian Ocean"
+    },
+    "cities": {
+      "Beijing": "Peking"
+    }
+  }
+}
