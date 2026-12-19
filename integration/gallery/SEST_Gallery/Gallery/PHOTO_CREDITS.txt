@@ -1,4 +1,4 @@
-SEST PHOTO CREDITS — 190-MOD EXPORT UPDATE
+MNO GALLERY PHOTO CREDITS
 
 f35a_raaf — F-35A — RAAF
 Creator: U.S. Air Force photo by Senior Airman J. Michael Peña
@@ -7,7 +7,7 @@ Source: https://commons.wikimedia.org/wiki/File:No_75_Squadron_F-35A_at_RAAF_Bas
 Original: https://upload.wikimedia.org/wikipedia/commons/9/98/No_75_Squadron_F-35A_at_RAAF_Base_Tindal_in_July_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
 Credit: https://www.dvidshub.net/image/7932228/ts23-kicks-off-raaf-tindal
 Changes: Compilation changes: Wikimedia thumbnail resize where applicable; downloaded bytes preserved. Existing source edits and overlays are retained. No additional crop, recolour or AI alteration was applied.
-Reference limits: RAAF F-35A photographed at Tindal. Base airframe reference; the photo does not establish the SEST JATM fit.
+Reference limits: RAAF F-35A photographed at Tindal. Base airframe reference; the photo does not establish the MNO JATM fit.
 
 f35c — F-35C Lightning II
 Creator: Dane Wiedmann
@@ -16,7 +16,7 @@ Source: https://commons.wikimedia.org/wiki/File:F-35C_with_AGM-158Cs_at_NAS_Patu
 Original: https://upload.wikimedia.org/wikipedia/commons/d/d9/F-35C_with_AGM-158Cs_at_NAS_Patuxent_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
 Credit: https://www.dvidshub.net/image/8659361/agm-158-flight-testing-begins-f-35c
 Changes: Compilation changes: Wikimedia thumbnail resize where applicable; downloaded bytes preserved. Existing source edits and overlays are retained. No additional crop, recolour or AI alteration was applied.
-Reference limits: F-35C during LRASM integration testing. This is a test configuration; it does not establish the SEST JATM configuration.
+Reference limits: F-35C during LRASM integration testing. This is a test configuration; it does not establish the MNO JATM configuration.
 
 f15ex — F-15EX Eagle II
 Creator: Ethan Wagner
@@ -71,14 +71,14 @@ Credit: This image was released by the United States Air Force with the  ID   12
      
 photo essay  http://www.defense.gov/photoessays/photoessayss.aspx?id=2638
 Changes: Compilation changes: Wikimedia thumbnail resize where applicable; downloaded bytes preserved. Existing source edits and overlays are retained. No additional crop, recolour or AI alteration was applied.
-Reference limits: USAF F-16 photograph. Exact block and SEST JATM fit are not established by the photo.
+Reference limits: USAF F-16 photograph. Exact block and MNO JATM fit are not established by the photo.
 
 f16a — F-16C Fighting Falcon (93rd Fighter Squadron)
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: ROCAF F-16A. Correct airframe family, different operator and livery from USAF or Israeli mod variants.
 
 f22 — F-22A Raptor
@@ -127,7 +127,7 @@ Credit: This image was released by the United States Navy with the  ID   080710-
   Bahaso Jambi    ∙  
   Deutsch    ∙    Deutsch (Sie-Form)    ∙    English    ∙    español    ∙    euskara    ∙    فارسی    ∙    français    ∙    italiano    ∙    日本語    ∙    한국어    ∙    македонски    ∙    മലയാളം    ∙    Plattdüütsch    ∙    Nederlands    ∙    polski    ∙    پښتو    ∙    português    ∙    русский    ∙    slovenščina    ∙    svenska    ∙    Türkçe    ∙    українська    ∙    简体中文    ∙    繁體中文    ∙    +/−
 Changes: Compilation changes: Wikimedia thumbnail resize where applicable; downloaded bytes preserved. Existing source edits and overlays are retained. No additional crop, recolour or AI alteration was applied.
-Reference limits: F/A-18F airframe reference. Do not treat this as visual proof of Block III or the SEST changes.
+Reference limits: F/A-18F airframe reference. Do not treat this as visual proof of Block III or MNO's changes.
 
 fa18c — F/A-18C Hornet
 Creator: U.S. Navy photo by Photographer's Mate 3rd Class Jonathan Chandler
@@ -544,8 +544,8 @@ c130j — KC-130J Hercules
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Airframe reference. Match the operator, subtype and visible equipment before assigning to a unit.
 
 a320 — Airbus A320
@@ -789,8 +789,8 @@ caracal — H225M / EC725 Caracal
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Airframe reference. Match the operator, subtype and visible equipment before assigning to a unit.
 
 cougar — AS532 Cougar
@@ -914,16 +914,16 @@ j11 — J-11B
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: J-11 family photograph. It does not establish J-11BG/BGH/BS or any specific radar/avionics upgrade.
 
 j15 — J-15 carrier fighter
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: J-15 base airframe reference. J-15T catapult and J-15D/DT electronic-warfare variants have visible differences.
 
 j16 — J-16
@@ -1020,8 +1020,8 @@ kj2000 — KJ-2000
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Airframe reference. Match the operator, subtype and visible equipment before assigning to a unit.
 
 y20 — Y-20 transport
@@ -1388,8 +1388,8 @@ shahed136 — Shahed-136
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Shahed-136 on a public display. Static photograph; do not treat it as proof of a particular Geran-2 variant.
 
 ec2 — Kawasaki RC-2 — related reference
@@ -1405,8 +1405,8 @@ b52g — B-52G Stratofortress
 Creator: U.S. Air Force
 Licence: Public domain
 Source: https://www.af.mil/News/Photos/igphoto/2000595089/
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Airframe reference. Match the operator, subtype and visible equipment before assigning to a unit.
 
 a10a — A-10A Thunderbolt II
@@ -1438,8 +1438,8 @@ s3b — S-3B Viking
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Airframe reference. Match the operator, subtype and visible equipment before assigning to a unit.
 
 es3a — ES-3A Shadow
@@ -1489,8 +1489,8 @@ j35 — J-35 naval fighter
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Photographic frame of naval J-35 on Fujian. Verify the exact test/production configuration; source image quality is limited.
 
 kj600 — KJ-600 AEW&C
@@ -3075,8 +3075,8 @@ hq7 — HQ-7 / FM-90 land launcher
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Existing source identifies a naval HHQ-7 launcher. Do not assign it as a photograph of the land HQ-7/HQ-7B vehicle.
 
 hq11 — HQ-11 air-defence system
@@ -3110,16 +3110,16 @@ df21 — DF-21 ballistic missile system
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Photographed equipment is a family reference. Check the caption, date, operator and visible configuration before assigning it to a mod variant.
 
 df26 — DF-26 ballistic missile system
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Photographed equipment is a family reference. Check the caption, date, operator and visible configuration before assigning it to a mod variant.
 
 cj10 — CJ-10 cruise missile system
@@ -3153,8 +3153,8 @@ mpq65 — AN/MPQ-65 Patriot radar
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Photographed equipment is a family reference. Check the caption, date, operator and visible configuration before assigning it to a mod variant.
 
 thaad — THAAD missile defence system
@@ -3179,8 +3179,8 @@ hmmwv — HMMWV — vehicle reference
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Historical Defender II prototype on an HMMWV chassis. Chassis and mounted-system context only; not the mod’s specific launcher.
 
 adats — ADATS system
@@ -3232,8 +3232,8 @@ scud — Scud missile system
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Photographed equipment is a family reference. Check the caption, date, operator and visible configuration before assigning it to a mod variant.
 
 tunguska — Tunguska air-defence system
@@ -3312,16 +3312,16 @@ fob — Forward operating base — reference
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Representative real-world subject only. This photo does not establish the exact mod asset, operator, armament or layout.
 
 drydock — Floating dry dock — reference
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Representative real-world subject only. This photo does not establish the exact mod asset, operator, armament or layout.
 
 liberty — Statue of Liberty
@@ -3337,8 +3337,8 @@ east_sale — RAAF Base East Sale
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: RAAF East Sale gate guardian and entrance sign; no aerial view or base layout is shown.
 
 williamtown — RAAF Base Williamtown
@@ -4340,8 +4340,8 @@ oto127 — OTO 127 mm naval gun
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: Baden-Württemberg firing its 127 mm gun; whole-ship firing context rather than a close weapon-identification photograph.
 
 bofors57 — Bofors 57 mm gun
@@ -4477,8 +4477,8 @@ sewip — SEWIP electronic warfare system
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
 Reference limits: USS Pinckney with SEWIP Block III equipment visible; ship-installation context, not an isolated system image.
 
 96l6 — 96L6 radar
@@ -5106,9 +5106,9 @@ alconbury — RAF Alconbury
 Creator: Credit to be added
 Licence: Not recorded
 Source: not recorded
-Supplied by: the SEST author (October 2026)
-Changes: As supplied by the SEST author; no edits.
-Reference limits: Supplied by the SEST author; not mapped to a unit.
+Supplied by: the MNO author (October 2026)
+Changes: As supplied by the MNO author; no edits.
+Reference limits: Supplied by the MNO author; not mapped to a unit.
 
 a10_base — A-10 Airbase
 Creator: Chrissy Cuttita
