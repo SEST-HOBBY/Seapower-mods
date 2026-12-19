@@ -3,6 +3,15 @@
 // 0.9.3-261130. The private-field accessors live in their own nested class
 // so that a failed lookup can fail only these bridges, never the type
 // initializer every other bridge shares.
+//
+// No field may be typed with a game type that an older build lacks: Keel's
+// game version check reads field types as class-load needs and keeps the
+// whole DLL out when one is missing. AircraftPerfData came with 261123, so on
+// the standard branch (0.9.3-261116) a FieldRef<..., AircraftPerfData> field
+// kept MNO Compat, and with it every SEST plugin, from starting. The accessor
+// is therefore held as a plain Delegate and cast where it is used; method
+// bodies that name the type only give Keel's warning, and nothing calls these
+// bridges on a build MNO Loader does not adapt.
 using HarmonyLib;
 using SeaPower;
 
@@ -12,8 +21,11 @@ public static partial class BetaCompatibilityCalls
 {
     private static class FixedWingFields
     {
-        internal static readonly AccessTools.FieldRef<FixedWingFlightPhysics, AircraftPerfData> Perf =
+        private static readonly System.Delegate PerfAccessor =
             AccessTools.FieldRefAccess<FixedWingFlightPhysics, AircraftPerfData>("_perf");
+
+        internal static ref AircraftPerfData Perf(FixedWingFlightPhysics physics)
+            => ref ((AccessTools.FieldRef<FixedWingFlightPhysics, AircraftPerfData>)PerfAccessor)(physics);
         internal static readonly AccessTools.FieldRef<FixedWingFlightPhysics, float> Thrust =
             AccessTools.FieldRefAccess<FixedWingFlightPhysics, float>("_physThrust");
         // MotionController.Position is protected; the native step reads it from inside.
