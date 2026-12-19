@@ -22,7 +22,12 @@ namespace Sest.RuntimeFixes;
 // later read sees the merged list; each file is worked out once per modifier
 // registry (the game rebuilds that registry when the Mod Manager list
 // changes, and the result is dropped with it). Aircraft already read before
-// this plugin started are swept once at start. Binds on its own and fails
+// this plugin started are swept once at start: the postfix goes in first, so
+// every read after that is merged, and the sweep works the files the game
+// cached before on several threads (as the game's IniPreloader reads them)
+// and is finished before Start returns, so before the Mod Manager, the
+// encyclopedia, a scenario load or the DCM/GCO start can show or use a list
+// (1.13: it took ~3.3 s on one thread on the 19 Dec PC run). Binds on its own and fails
 // closed with one log line; LoadoutMerge=0 in [Runtime] keeps the game's
 // first-list-wins rule.
 internal static class LoadoutMerge
@@ -115,7 +120,11 @@ internal static class LoadoutMerge
 		}
 		try
 		{
-			Work(__instance);
+			string note = Work(__instance);
+			if (note != null)
+			{
+				Api.Log(note);
+			}
 		}
 		catch (Exception error)
 		{
@@ -124,7 +133,12 @@ internal static class LoadoutMerge
 		}
 	}
 
-	// Aircraft the game had read before the postfix existed.
+	// Aircraft the game had read before the postfix existed. Each file is
+	// worked once on the sweep's threads (Work on another handler's dictionary
+	// each time; the game reads these files on several threads itself); a
+	// second handler for a file already worked then gets the known result
+	// written back here, in order. The log lines come out in the cache's order
+	// after the threads are done. Returns only when every file is done.
 	private static int Sweep()
 	{
 		if (!(handlerCache?.GetValue(null) is IDictionary handlers))
@@ -132,11 +146,53 @@ internal static class LoadoutMerge
 			return 0;
 		}
 		int before = merged;
-		foreach (object handler in handlers.Values.Cast<object>().ToList())
+		List<object> all = handlers.Values.Cast<object>().ToList();
+		var aircraft = new List<object>();
+		var keys = new List<string>();
+		foreach (object handler in all)
 		{
 			try
 			{
-				Work(handler);
+				string path = getFilePath.Invoke(handler, null) as string;
+				if (LoadoutMergeRules.IsAircraftFile(path))
+				{
+					aircraft.Add(handler);
+					keys.Add(Key(path));
+				}
+			}
+			catch (Exception error)
+			{
+				Api.LogFailure("loadout merge skipped a file", error);
+			}
+		}
+		List<int> firsts = LoadoutMergeRules.FirstOfEach(keys);
+		var first = firsts.Select(i => aircraft[i]).ToList();
+		string[] notes = LoadoutMergeRules.RunInOrder(first, Work, LoadoutMergeRules.Workers(Environment.ProcessorCount), out Exception[] errors);
+		for (int i = 0; i < first.Count; i++)
+		{
+			if (errors[i] != null)
+			{
+				Api.LogFailure("loadout merge skipped a file", errors[i]);
+			}
+			else if (notes[i] != null)
+			{
+				Api.Log(notes[i]);
+			}
+		}
+		var done = new HashSet<int>(firsts);
+		for (int i = 0; i < aircraft.Count; i++)
+		{
+			if (done.Contains(i))
+			{
+				continue;
+			}
+			try
+			{
+				string note = Work(aircraft[i]);
+				if (note != null)
+				{
+					Api.Log(note);
+				}
 			}
 			catch (Exception error)
 			{
@@ -146,18 +202,25 @@ internal static class LoadoutMerge
 		return merged - before;
 	}
 
-	private static void Work(object handler)
+	private static string Key(string path)
+	{
+		return Path.GetFullPath(path).Replace('\\', '/').ToLowerInvariant();
+	}
+
+	// The merge for one handler. Returns the log line (null when there is
+	// nothing to say) so the sweep's threads can hand theirs back in order.
+	private static string Work(object handler)
 	{
 		string path = getFilePath.Invoke(handler, null) as string;
 		if (!LoadoutMergeRules.IsAircraftFile(path))
 		{
-			return;
+			return null;
 		}
 		if (!(getData.Invoke(handler, null) is Dictionary<string, Dictionary<string, string>> data))
 		{
-			return;
+			return null;
 		}
-		string key = Path.GetFullPath(path).Replace('\\', '/').ToLowerInvariant();
+		string key = Key(path);
 		if (Results.TryGetValue(key, out string known))
 		{
 			// Same file read again (cache hit or a reload): write the known
@@ -166,20 +229,23 @@ internal static class LoadoutMerge
 			{
 				LoadoutMergeRules.Apply(data, new string[1] { known }, out _, out _);
 			}
-			return;
+			return null;
 		}
 		string result = LoadoutMergeRules.Apply(data, Lists(handler, path), out List<string> added, out int refused);
-		Results[key] = result ?? string.Empty;
+		// First result for a file stands: a read that re-entered here through
+		// get_Data has already stored the merged list for this file.
+		Results.TryAdd(key, result ?? string.Empty);
 		if (result != null)
 		{
 			System.Threading.Interlocked.Increment(ref merged);
-			Api.Log("loadout merge " + Path.GetFileNameWithoutExtension(path) + ": +" + string.Join(", ", added) + " from other mods' lists"
-				+ ((refused > 0) ? (" (" + refused + " list(s) written for another version of this aircraft left out)") : string.Empty));
+			return "loadout merge " + Path.GetFileNameWithoutExtension(path) + ": +" + string.Join(", ", added) + " from other mods' lists"
+				+ ((refused > 0) ? (" (" + refused + " list(s) written for another version of this aircraft left out)") : string.Empty);
 		}
-		else if (refused > 0)
+		if (refused > 0)
 		{
-			Api.Log("loadout merge " + Path.GetFileNameWithoutExtension(path) + ": game's list kept; " + refused + " list(s) written for another version of this aircraft left out");
+			return "loadout merge " + Path.GetFileNameWithoutExtension(path) + ": game's list kept; " + refused + " list(s) written for another version of this aircraft left out";
 		}
+		return null;
 	}
 
 	// Every list on this aircraft other than the game's own result: its
