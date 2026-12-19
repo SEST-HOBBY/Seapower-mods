@@ -75,6 +75,15 @@ t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
+# A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
+printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
+csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
+t DcmForkTests "$here/DcmForkTests.cs"
+# Stand-in for Pacific 2027's assembly (DynamicCampaignMod.Fork, its own
+# namespace): world-commanders reads its portraits in place while it is loaded.
+printf 'namespace DynamicCampaignModFork { public static class StandIn {} }\n' > "$out/generated/Pacific2027StandIn.cs"
+mkdir -p "$out/p2027"
+csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dll" "${refargs[@]}" "$out/generated/Pacific2027StandIn.cs"
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
@@ -118,7 +127,8 @@ run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.
     "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json" \
     "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
-    "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json"
+    "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json" \
+    "$out/p2027/DynamicCampaignMod.Fork.dll"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
 run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -130,6 +140,7 @@ run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$fla
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
