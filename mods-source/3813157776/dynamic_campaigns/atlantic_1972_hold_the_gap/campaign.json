@@ -10,10 +10,10 @@
   "cableTap": {"name": "Barents", "sea": "Barents Sea", "lat": 70.5, "lon": 37.0, "story": "The Northern Fleet's traffic runs along a cable on the floor of the Barents. A tap can be laid on it."},
   "view": {"lat": 62.0, "lon": -8.0, "pixelsPerDegree": 22.0},
   "sides": [
-    {"id": "blue", "name": "NATO and its allies", "newspaper": "Stars and Stripes", "nations": ["US", "UK", "Canada", "Norway", "Denmark", "Germany", "Netherlands", "France", "Portugal", "Italy", "Greece", "Turkey", "Iceland"], "hq": "CINCLANTFLT NORFOLK", "command": "CNO WASHINGTON DC", "merchantPool": 0.65, "color": "#4A90E2", "startingPoints": 400},
-    {"id": "red", "name": "Soviet Union / Warsaw Pact", "newspaper": "Krasnaya Zvezda", "nations": ["Soviet", "DDR", "Poland", "Bulgaria", "Romania", "Egypt", "Syria"], "hq": "NORTHERN FLEET SEVEROMORSK", "command": "MAIN NAVAL STAFF MOSCOW", "merchantPool": 0.65, "color": "#E24A4A", "startingPoints": 400, "aiOnly": true}
+    {"id": "blue", "name": "NATO and its allies", "newspaper": "North Atlantic Service Journal", "nations": ["US", "UK", "Canada", "Norway", "Denmark", "Germany", "Netherlands", "France", "Portugal", "Italy", "Greece", "Turkey", "Iceland"], "hq": "CINCLANTFLT NORFOLK", "command": "CNO WASHINGTON DC", "merchantPool": 0.65, "color": "#4A90E2", "startingPoints": 400},
+    {"id": "red", "name": "Soviet Union / Warsaw Pact", "newspaper": "Severny Vympel", "nations": ["Soviet", "DDR", "Poland", "Bulgaria", "Romania", "Egypt", "Syria"], "hq": "NORTHERN FLEET SEVEROMORSK", "command": "MAIN NAVAL STAFF MOSCOW", "merchantPool": 0.65, "color": "#E24A4A", "startingPoints": 400, "aiOnly": true}
   ],
-  "warWill": {"start": 1000, "starts": {"blue": 800, "red": 950}, "keyBase": 50, "majorBase": 20, "minorBase": 6, "keyRetaken": 25, "majorRetaken": 10, "minorRetaken": 3,
+  "warWill": {"start": 1000, "most": 1000, "starts": {"blue": 800, "red": 950}, "keyBase": 50, "majorBase": 20, "minorBase": 6, "keyRetaken": 25, "majorRetaken": 10, "minorRetaken": 3,
               "carrier": 20, "capitalShip": 8, "warship": 0.5, "nuclearSubmarine": 1, "submarine": 0.5, "aircraftPerPoint": 10,
               "convoy": 3, "convoyLostShare": 0.5, "operation": 5, "operationHandedFailed": 1, "aiLanding": 15, "lanePerDay": 3, "airliner": 8,
               "wearinessPerDay": 2, "behindBy": 15, "behindFactor": 1.5, "messageAt": 3,

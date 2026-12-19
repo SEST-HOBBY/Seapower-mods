@@ -1,7 +1,7 @@
 GLOBAL COMMAND OPERATIONS - BATTLE BRIEFING PHOTO CREDITS
 
 Every photograph a generated battle's briefing can show, with its creator
-and licence. Each is a real photograph from the SEST Gallery (see
+and licence. Each is a real photograph from the MNO Gallery (see
 Gallery/PHOTO_CREDITS.txt for the full record under the same id), cropped
 to 900x320 and stored as JPEG in banners.bin. No picture of a ship, an
 aircraft or a person in this folder is drawn or generated.
@@ -27,10 +27,40 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:RAAF_KC-30A_130201-O-ZZ999-001_(8453629455).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+a330_t24_spain - A330 MRTT (Spanish Air and Space Force)
+Creator: Andrzej Otrębski
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AGDN_452-01_1.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 a400m - A400M Atlas
 Creator: Julian Herzog ( Website )
 Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:Airbus_A400M_EC-404_MSN004_ILA_Berlin_2016_02.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+a400m_faf - A400M (French Air and Space Force)
+Creator: Alexandre Prevot from Nancy, France
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AAirbus_A400M_Atlas_%2849605017227%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+a400m_luftwaffe - A400M (Luftwaffe)
+Creator: Falcon® Photography
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AA400M_Luftwaffe_54%2B28_at_RIAT_2019.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+a400m_spain - A400M (Spanish Air and Space Force)
+Creator: Bene Riobó
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AT.23-01_A400M_Ej%C3%A9rcito_del_Aire_LEN.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+a400m_turkey - A400M (Turkish Air Force)
+Creator: CeeGee
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AAirbus_A400M_Atlas_Turkish_Air_Force_Teknofest2023_%285%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 a4k - A-4K Skyhawk — RNZAF
@@ -43,6 +73,12 @@ a50 - A-50 AEW&C
 Creator: Alexxx1979
 Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
 Source: https://commons.wikimedia.org/wiki/File:Taganrog_Beriev_Aircraft_Company_Beriev_A-50_IMG_1883_1725.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+a50u_mainstay - A-50U Mainstay
+Creator: Oleg V. Belyakov - AirTeamImages
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3ABeriev_A-50U%2C_Russia_-_Air_Force_AN1576175.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 ab212 - AB212 naval helicopter
@@ -93,10 +129,22 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:SMF12-G-233945-Apache_AH_64E_ground_to_air_shoot_in_the_Arizona_desert_(14223273448).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+akizuki_2010 - Akizuki-class destroyer (2010)
+Creator: Japan Maritime Self-Defense Force (海上自衛隊)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3ADD-115_Akizuki.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 akula - Akula class submarine
 Creator: US Navy
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Akula_class_submarine.JPG#Licensing
 Source: https://commons.wikimedia.org/wiki/File:Akula_class_submarine.JPG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+alfa_class - Alfa-class submarine
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AA_starboard_beam_view_of_a_Soviet_Alfa_Class_nuclear-powered_attack_submarine_underway_-_DPLA_-_d3a02a1da0fbe287b3dc1596f5fa3df3.jpeg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 algol - Algol class cargo ship
@@ -109,6 +157,12 @@ alize - Bréguet Alizé
 Creator: Steve Knight from Halstead, United Kingdom
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:Aeronavale_5_Breguet_Alize_Nimes_060689_(49210275787).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+alligator_class - Alligator-class landing ship
+Creator: National Museum of the U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3A428-GX-KN_22781_%2826528901040%29_%28cropped%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 alouette3 - Alouette III
@@ -171,6 +225,12 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:French_Navy_Atlantique_2_No._4_(6282989532).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+atlas_raf - Atlas C1 (RAF)
+Creator: Tony Hisgett from Birmingham, UK
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ARAF_Airbus_A400M_Atlas_ZM414_2_%2853782333679%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 b1b - B-1B Lancer
 Creator: U.S. Air Force photo by Master Sgt. Lance Cheung
 Licence: Public domain
@@ -213,12 +273,6 @@ Licence: Public domain - https://commons.wikimedia.org/wiki/File:USS_Benjamin_Fr
 Source: https://commons.wikimedia.org/wiki/File:USS_Benjamin_Franklin_1_sep_1985.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-bergamini_modern - Carlo Bergamini class FREMM
-Creator: Japan Maritime Self-Defense Force (海上自衛隊)
-Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
-Source: https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E4%B8%8A%E8%87%AA%E8%A1%9B%E9%9A%8A%E6%B4%BE%E9%81%A3%E6%B5%B7%E8%B3%8A%E5%AF%BE%E5%87%A6%E8%A1%8C%E5%8B%95%E7%AC%AC44%E6%AC%A1%E6%B0%B4%E4%B8%8A%E9%83%A8%E9%9A%8A%E3%81%AE%E8%AD%B7%E8%A1%9B%E8%89%A6%E3%80%8C%E3%81%BE%E3%81%8D%E3%81%AA%E3%81%BF%E3%80%8D%E3%81%A8%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E6%B5%B7%E8%BB%8D%E3%83%95%E3%83%AA%E3%82%B2%E3%83%BC%E3%83%88%E3%80%8CCARLO_BERGAMINI%E3%80%8D%E3%81%A8%E3%81%AE%E6%97%A5%E4%BC%8APASSEX%E3%81%AE%E6%A7%98%E5%AD%90%E3%80%82.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 brandenburg - Brandenburg class frigate
 Creator: Avalikarvamus at English Wikipedia
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Fregatte_Brandenburg_F215.jpg#Licensing
@@ -253,6 +307,12 @@ cb90 - Combat Boat 90
 Creator: A1C Josie Kemp
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Combat_Boat_90.jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:Combat_Boat_90.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+cc330_rcaf - CC-330 Husky (RCAF)
+Creator: DemieK07
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3ARCAF_-_Airbus_CC-330_330003_-_Sofia.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 centaur_cv - HMS Centaur aircraft carrier
@@ -297,10 +357,22 @@ Licence: Public domain - https://commons.wikimedia.org/wiki/File:ROKS_Chungmugon
 Source: https://commons.wikimedia.org/wiki/File:ROKS_Chungmugong_Yi_Sun-sin_(DDH-975)_sails_off_the_coast_of_Hawaii_during_RIMPAC_2024_on_22_July_2024_-_1.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+cochrane_ff05 - Almirante Cochrane (FF-05), Chilean Navy
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Analice Baker
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3A260623-N-DP708-1008_Chilean_Navy_frigate_CNS_Almirante_Cochrane_%28FF-05%29_Arrives_at_Pearl_Harbor-Hickam_for_RIMPAC_2026_%282%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 collins - Collins class submarine
 Creator: U.S. Navy photo by Mass Communication Specialist 1st Class Leonard Adams
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:HMAS_Collins_rises_to_the_surface_during_exercise_La_Perouse_in_2019.jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Collins_rises_to_the_surface_during_exercise_La_Perouse_in_2019.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+conrado_yap_ps39 - Pohang-class corvette (Philippine Navy)
+Creator: Philippine Navy
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABRP_Conrado_Yap_%28PS-39%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 daring_au - Daring class — HMAS Vampire
@@ -309,10 +381,160 @@ Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Vampire_display_at_the_Australian_National_Maritime_Museum,_Sydney,_Australia_(Ank_Kumar)_03.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+ddg100_kidd - USS Kidd (DDG-100)
+Creator: U.S. Navy photo by Mass Communication Specialist 3rd Class Crishanda K. McCall
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_110518-N-OI955-090_The_Arleigh_Burke-class_guided-missile_destroyer_USS_Kidd_%28DDG_100%29_is_underway_in_the_Pacific_Ocean.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg102_sampson - USS Sampson (DDG-102)
+Creator: U.S. Navy photo by Mass Communication Specialist 1st Class David Mercil
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_091120-N-8421M-001_The_guided-missile_destroyer_USS_Sampson_%28DDG_102%29_is_underway_in_the_Gulf_of_Oman_during_a_routine_deployment_to_the_U.S._5th_Fleet_area_of_responsibility.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg108_wayneemeyer - USS Wayne E. Meyer (DDG-108)
+Creator: U.S. Navy photo by Mass Communication Specialist 3rd Class Kenneth Abbate
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_120214-N-OY799-496_The_Arleigh_Burke-class_guided-missile_destroyer_USS_Wayne_E._Meyer_%28DDG_108%29%2C_transits_the_Pacific_Ocean_during_a_photo.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg113_johnfinn - USS John Finn (DDG-113)
+Creator: U.S. Navy photo by Mass Communication Specialist Randi Brown
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_John_Finn_%28DDG-113%29_arrives_at_Pearl_Harbor_on_10_July_2017.JPG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg125_jackhlucas - USS Jack H. Lucas (DDG-125)
+Creator: Petty Officer 2nd Class Mikal Chapman
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_Jack_H_Lucas_%28DDG-125%29_arrives_at_Naval_Base_San_Diego_for_the_first_time_-_2.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg52_barry - USS Barry (DDG-52)
+Creator: U.S. Navy photo by Photographer’s Mate Airman Philip V. Morrill
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_050402-N-6363M-034_Waves_crash_over_the_bow_of_the_Arleigh-Burke-class_guided_missile_destroyer_USS_Barry_%28DDG_52%29_as_she_plows_through_heavy_seas_while_underway_in_the_Mediterranean_Sea.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg54_curtiswilbur - USS Curtis Wilbur (DDG-54)
+Creator: U.S. Navy photo by Photographer's Mate Airman Stephen W. Rowe
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_050827-N-6106R-064_The_guided_missile_destroyer_USS_Curtis_Wilbur_%28DDG_54%29_steams_through_heavy_seas_preparing_to_participate_in_a_replenishment_at_sea_%28RAS%29_with_the_Military_Sealift_Command_%28MSC%29_underway_replenishmen.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg62_fitzgerald - USS Fitzgerald (DDG-62)
+Creator: U.S. Navy photo by Photographer’s Mate 3rd Class Bo J. Flannigan
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_050623-N-5781F-279_The_guided_missile_destroyer_USS_Fitzgerald_%28DDG_62%29%2C_foreground%2C_and_the_guided_missile_destroyer_USS_John_Paul_Jones_%28DDG_53%29_underway_in_formation_in_preparation_to_fire_the_ship%27s_MK-45_5-inch_lig.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg64_carney - USS Carney (DDG-64)
+Creator: U.S. Navy photo by Petty Officer 3rd Class T. Logan Keown
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_Carney_%28DDG_64%29_gets_underway_during_SB19_%285549835%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg72_mahan - USS Mahan (DDG-72)
+Creator: U.S. Navy photo by Mass Communication Specialist Seaman Vincent J. Street
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_070528-N-5459S-004_Guided-missile_destroyer_USS_Mahan_%28DDG_72%29_approaches_guided-missile_cruiser_USS_Normandy_%28CG_60%29_during_a_Sail_Pass_in_the_Baltic_Sea.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg73_decatur - USS Decatur (DDG-73)
+Creator: U.S. Navy photo by Mass Communication Specialist First Class Ryan A. LeCompte
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3A260722-N-JF950-1004_Partner_Navies_Sail_in_Formation_for_RIMPAC_26.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg75_donaldcook - USS Donald Cook (DDG-75)
+Creator: U.S. Navy photo by Chief Journalist Alan J. Baribeau.
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_030321-N-6141B-003_The_guided_missile_destroyer_USS_Donald_Cook_%28DDG_75%29_underway.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg79_oscaraustin - USS Oscar Austin (DDG-79)
+Creator: Mass Communication Specialist 2nd Class Ryan U. Kledzik/U.S. Navy
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_Oscar_Austin_transits_the_Atlantic_ocean._%2838232731882%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg80_roosevelt - USS Roosevelt (DDG-80)
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Jason R. Zalasky
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_080906-N-1082Z-067_The_guided-missile_destroyer_USS_Roosevelt_%28DDG_80%29_transits_the_Atlantic_Ocean.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg81_winstonschurchill - USS Winston S. Churchill (DDG-81)
+Creator: U.S. Navy Photo by Photographer's Mate 2nd Class Shane McCoy.
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3A010822-N-6967M-503_DDG_81_At_Sea.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg84_bulkeley - USS Bulkeley (DDG-84)
+Creator: U.S. Navy photo by Mass Communication Specialist 3rd Class Coleman Thompson
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_080705-N-2735T-128_The_guided-missile_destroyer_USS_Bulkeley_%28DDG_84%29%2C_a_member_of_the_Nassau_Strike_Group_%28NASSG%29%2C_transits_the_Atlantic_Ocean.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg85_mccampbell - USS McCampbell (DDG-85)
+Creator: U.S. Navy photo by Mass Communication Specialist 3rd Class Adam K. Thomas
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_100526-N-6720T-035_The_guided-missile_destroyer_USS_McCampbell_%28DDG_85%29_transits_the_western_Pacific_Ocean_during_combat_system_ship_qualification_trials_with_the_aircraft_carrier_USS_George_Washington_%28CVN_73%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg88_preble - USS Preble (DDG-88)
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Ron Reeves
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_070604-N-0684R-161_Guided-missile_destroyer_USS_Preble_%28DDG_88%29_transits_the_Persian_Gulf_while_conducting_interaction_patrols_%28IPATS%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg89_mustin - USS Mustin (DDG-89)
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Bryan Reckard
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_090816-N-2638R-002_he_Arleigh_Burke-class_guided-missile_destroyer_USS_Mustin_%28DDG_89%29_transits_the_western_Pacific_Ocean.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg91_pinckney - USS Pinckney (DDG-91)
+Creator: U.S. Navy photo by Photographer's Mate 3rd Class Timothy F. Sosa
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_050526-N-1577S-110_The_guided_missile_destroyer_USS_Pinckney_%28DDG_91%29_underway_in_the_Pacific_Ocean.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg92_momsen - USS Momsen (DDG-92)
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class James R. Evans
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_080905-N-7981E-288_The_Arleigh_Burke-class_guided-missile_destroyer_USS_Momsen_%28DDG_92%29_transits_the_Indian_Ocean_with_the_Abraham_Lincoln_Strike_Group.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg97_halsey - USS Halsey (DDG-97)
+Creator: Official Navy Page from United States of America MC2 James R. Evans/U.S. Navy
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_Halsey_%28DDG_97%29_is_underway_with_the_Ticonderoga-class_guided-missile_cruiser_USS_Bunker_Hill_%28CG_52%29_ExMalabar_2012.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg98_forrestsherman - USS Forrest Sherman (DDG-98)
+Creator: U.S. Navy photo by Mr. Paul Farley
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_070725-N-0780F-002_Arleigh_Burke-class_guided-missile_destroyer_Forrest_Sherman_%28DDG_98%29_arrives_in_Greece_for_the_first_port_visit_of_her_maiden_deployment.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ddg99_farragut - USS Farragut (DDG-99)
+Creator: MC2 Aaron Chase
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AThe_guided_missile_destroyer_USS_Farragut_%28DDG_99%29_approaches_the_fleet_replenishment_oiler_USNS_Big_Horn_%28T-AO_198%29%2C_not_pictured%2C_for_a_replenishment_at_sea_in_the_Atlantic_Ocean_March_26%2C_2013_130326-N-YF306-304.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 dedalo - Dedalo carrier
 Creator: Lieutenant Commander John R. Leenhouts, U.S. Navy
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Spanish_aircraft_carrier_D%C3%A9dalo_(R01)_underway_in_the_Mediterranean_Sea,_1_June_1988_(6430233).jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:Spanish_aircraft_carrier_D%C3%A9dalo_(R01)_underway_in_the_Mediterranean_Sea,_1_June_1988_(6430233).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+delta3_class - Delta III-class submarine
+Creator: The original uploader was Victor12 at English Wikipedia .
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASubmarine_Delta_III_class.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 delta4 - Delta IV class submarine
@@ -333,10 +555,10 @@ Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:Italian_destroyer_Andrea_Doria.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-durand - Luigi Durand de la Penne class
-Creator: Julian Lupyan
-Licence: CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
-Source: https://commons.wikimedia.org/wiki/File:Luigi_Durand_de_la_Penne_in_the_Port_of_Limassol,_2024.jpg
+durand_class - Durand de la Penne-class destroyer
+Creator: PH1(NAO) JIM HAMPSHIRE, USN
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ALuigi_Durand_de_la_Penne_%28D_560%29%2C_underway_at_sea_during_Operation_ENDURING_FREEDOM_-_DN-SD-05-02437.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 e2c - E-2C Hawkeye
@@ -381,10 +603,28 @@ Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:Kawasaki_RC-2.png
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+echo2_class - Echo II-class submarine
+Creator: employed US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASubmarine_Echo_II_class.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 edar - EDA-R landing craft
 Creator: Marinha do Brasil
 Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
 Source: https://commons.wikimedia.org/wiki/File:Engin_de_D%C3%A9barquement_AmphibieRapide_(EDA-R)_da_Fran%C3%A7a_-_Opera%C3%A7%C3%A3o_Fortaleza_2022_(52793023012).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ef18_spain - EF-18A Hornet (Spanish Air and Space Force)
+Creator: Contando Estrelas from Vigo, España / Spain
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AEF-18%2B_%283738396856%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ef2000_spain - Eurofighter Typhoon C.16 (Spanish Air and Space Force)
+Creator: Ejército del Aire Ministerio de Defensa España
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AEurofighter_Typhoon_C.16-35_14-02_DACT_2017_%2832064529133%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 enterprise - USS Enterprise CVN-65
@@ -441,6 +681,24 @@ Licence: CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
 Source: https://commons.wikimedia.org/wiki/File:20181208_Mitsubishi_F-15J_touch-and-go_Naha_Air_Show_2018-7.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+f16_chile - F-16 (Chilean Air Force)
+Creator: Hippocamelus
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3AF-16_C_Fighting_Falcon%2C_Chilean_Air_Force_%28FACh%29.JPG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+f16_hellenic - F-16C Block 52+ (Hellenic Air Force)
+Creator: Jakub Hałun
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AF-16_Fighting_Falcon%2C_Hellenic_Air_Force_%28626%29%2C_Radom_Air_Show%2C_20230826_1349_9123.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+f16_poland - F-16C Block 52+ (Polish Air Force)
+Creator: Gerard van der Schaaf
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3APolish_air_force_F-16_Take_off_%2826917785987%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 f16c - F-16C Fighting Falcon
 Creator: Master Sgt. Benjamin Bloker
 Licence: Public domain
@@ -481,6 +739,24 @@ f8_crusader - F-8 Crusader
 Creator: Anidaat
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:Fairford_1987_F-8E_Crusader_French_Navy_display_02.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+f8e_crusader - F-8E Crusader
+Creator: U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AF-8E_Crusader_of_VF-191_in_flight_1968.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+f8h_paf - F-8H Crusader (Philippine Air Force)
+Creator: U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AF-8H_Crusader_of_the_Philippine_Air_Force_in_flight_c1978.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+f8j_crusader - F-8J Crusader
+Creator: U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AF-8J_Crusader_of_VF-24_in_flight_in_1975.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 fa18c - F/A-18C Hornet
@@ -531,6 +807,12 @@ Licence: Public domain - https://commons.wikimedia.org/wiki/File:USS_Forrestal_(
 Source: https://commons.wikimedia.org/wiki/File:USS_Forrestal_(CVA-59)_underway_at_sea_in_1957.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+foxtrot_class - Foxtrot-class submarine
+Creator: Unknown, US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AA_starboard_view_of_a_Soviet-built_Cuban_Foxtrot_Class_patrol_submarine_underway.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 freedom - Freedom class
 Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Michael C. Barton
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:US_Navy_100407-N-8878B-053_The_littoral_combat_ship_USS_Freedom_(LCS_1)_is_underway_in_the_Pacific_Ocean.jpg#Licensing
@@ -541,6 +823,12 @@ fremantle_pb - Fremantle class patrol boat
 Creator: Rae Allen from Brisbane, Australia
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Cessnock.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+fremm_bergamini - Bergamini-class frigate (FREMM, Italy)
+Creator: Cdr. Fernando Estrella
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AItalian_frigate_Alpino_%28F594%29_underway_in_the_Ionian_Sea%2C_9_May_2023_%28230509-N-NU642-0004%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 fury - YFQ-44 test aircraft / Fury reference
@@ -1119,6 +1407,12 @@ Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:F361_Iver_Huitfeldt_(ship,_2010)_at_Naval_Base_Kors%C3%B8r.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+il38 - Ilyushin Il-38
+Creator: Boevaya mashina
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3AIlyushin_Il-38N_RF-75308_Army-2022.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 il76 - Il-76 transport
 Creator: Igor Dvurekov
 Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
@@ -1257,10 +1551,22 @@ Licence: CC BY-SA 1.0 - https://creativecommons.org/licenses/by-sa/1.0
 Source: https://commons.wikimedia.org/wiki/File:Ka-31-2007.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+kaga_ddh184 - JS Kaga (DDH-184)
+Creator: Japan Maritime Self-Defense Force (海上自衛隊)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AJS_Kaga%EF%BC%88DDH-184%EF%BC%89conducted_a_replenishment_at_sea_with_USS_Shoup%EF%BC%88DDG-86%EF%BC%89-01.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 kaiser - Henry J. Kaiser class
 Creator: U.S. Navy photo by Mass Communication Specialist 3rd Class Stephen M. Votaw
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:US_Navy_110419-N-GW695-072_The_Military_Sealift_Command_fleet_replenishment_oiler_USNS_Henry_J._Kaiser_(T-AO_187)_transits_the_Gulf_of_Aden.jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:US_Navy_110419-N-GW695-072_The_Military_Sealift_Command_fleet_replenishment_oiler_USNS_Henry_J._Kaiser_(T-AO_187)_transits_the_Gulf_of_Aden.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+kanin_class - Kanin-class destroyer
+Creator: Camera Operator: SSGT GLENN LINDSEY
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AGnevnyy1983.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 karel_doorman - Karel Doorman class frigate
@@ -1291,6 +1597,12 @@ kc135 - KC-135 Stratotanker
 Creator: U.S. Air Force photo by Airman 1st Class Katie Mullikin
 Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Exercise-_Aw-R-Go,_KC-135%27s_Take_Off_(8411588).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+kc30_fab - KC-30 (Brazilian Air Force)
+Creator: MarcelX42
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AHannover_Airport_For%C3%A7a_A%C3%A9rea_Brasileira_Brazilian_Air_Force_Airbus_KC-30_FAB2901_%28DSC04933%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 kc46 - KC-46A Pegasus
@@ -1341,10 +1653,40 @@ Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Sideview_of_INS_Kolkata_(D63).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+kongo_class - Kongo-class destroyer (JMSDF)
+Creator: James E. Foehl, U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AJS_Kong%C5%8D_transits_Pearl_Harbor%2C_-14_Dec._2007_a.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+kresta1_class - Kresta I-class cruiser
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AA_port_view_of_a_Soviet_Kresta_I_class_guided_missile_cruiser_off_the_coast_of_Naples_-_DPLA_-_d103e079beaaf8fdb50235b07f7ecd42.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+krivak1_class - Krivak I-class frigate
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AA_starboard_beam_view_of_a_Soviet_Krivak_I_Class_frigate_underway_while_shadowing_NATO_forces_participating_in_Exercise_NORTHERN_WEDDING_%2786_-_DPLA_-_d0be60906b958cf4812063b2f9c5f791.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+krivak2_class - Krivak II-class frigate
+Creator: PH2 PAUL A. VISE, USN
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AKrivak_II_class_frigate%2C_aerial_port_view.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 kuznetsov - Admiral Kuznetsov carrier
 Creator: PH2 Jerry Ireland
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:Aircraft_carrier_%22Admiral_Kuznetsov%22_in_1991.jpeg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:Aircraft_carrier_%22Admiral_Kuznetsov%22_in_1991.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+kynda_class - Kynda-class cruiser
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AAn_aerial_port_bow_view_of_a_Soviet_Kynda_class_guided_missile_cruiser_underway_-_DPLA_-_0bebd6fd456163514db703dc472be5a0.jpeg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 lafayette - La Fayette class frigate
@@ -1369,6 +1711,18 @@ lynx_ah7 - Lynx AH7
 Creator: Julian Herzog ( Website )
 Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:British_Army_Westland_WG-13_Lynx_AH7_ZX616_Royal_International_Air_Tattoo_2024_01.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+lynx_hma8 - Lynx HMA.8 (Royal Navy)
+Creator: Sam Wise
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ARoyal_Navy_Lynx_HMA8_%2828167968780%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+lynx_mk88a - Sea Lynx Mk88A (German Navy)
+Creator: André Gerwing
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AWestland_Super_Lynx_Mk88A_%28cn_397%2C_83%2B26%29_2023-07-01_Andre_Gerwing_Collection_ID_017299.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 maestrale - Maestrale class frigate
@@ -1419,6 +1773,12 @@ Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:3368_Czech_Republic_Air_Force_Mil_Mi-24V_Hind_E_ILA_Berlin_2016_03.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+mi26 - Mil Mi-26
+Creator: aeroprints.com
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3A88_Blue_-_RF-_Mil_Mi-26_Russian_Air_Force_%288019183197%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 mi8 - Mi-8 family
 Creator: Irish Defence Forces from Ireland
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
@@ -1435,6 +1795,12 @@ mig29k - MiG-29K carrier fighter
 Creator: Anna Zvereva from Tallinn, Estonia
 Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
 Source: https://commons.wikimedia.org/wiki/File:Russian_Navy,_31,_Mig-29K_(21256678130).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+mig29m2 - MiG-29M2
+Creator: Anna Zvereva from Tallinn, Estonia
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ARussian_Air_Force%2C_747%2C_Mikoyan-Gurevich_MiG-29M2_%2849580575023%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 mig31 - MiG-31 interceptor
@@ -1509,6 +1875,24 @@ Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:MQ-9_Reaper_at_flight.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+mrtt_mmf - A330 MRTT (NATO Multinational MRTT Fleet)
+Creator: Defensie Nederlands
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AA330_MRTT_-_Medevac_-_Multinational_MRTT_Fleet_%281%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+mrtt_rsaf_sa - A330 MRTT (Royal Saudi Air Force)
+Creator: Steve Lynes from Sandshurst, United Kingdom
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AEGVN_-_Airbus_A330-203_MRTT_-_Royal_Saudi_Air_Force_-_2401_%2840199441093%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+mrtt_uae - A330 MRTT (UAE Air Force)
+Creator: Jonathan Palombo
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AUnited_Arab_Emirates_Airbus_A330_MRTT_taking_off_at_Manchester_Airport_%282%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 mv22 - MV-22B Osprey
 Creator: Acroterion
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
@@ -1531,6 +1915,18 @@ nh90 - NH90 naval family
 Creator: Steve Lynes from Sandshurst, United Kingdom
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:EGWC_-_NH_Industries_NH90_NFH_-_Royal_Netherlands_Air_Force_-_N-325_(41861645975).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+nh90_france - NH90 Caïman (French Army)
+Creator: Ibex73
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3ANH90_at_Paris_Air_Show_2019_%2816%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+nh90_germany - NH90 (German Army)
+Creator: Julian Herzog
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3A78%2B31_German_Army_NHIndustries_NH90_TTH_ILA_Berlin_2016_11.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 nh90_tth - NH90 TTH
@@ -1587,6 +1983,18 @@ Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:Royal_Air_Force_Boeing_Poseidon_MRA1_P-8A_ZP803_Royal_International_Air_Tattoo_2025_01.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+p8a_raaf - P-8A Poseidon (RAAF)
+Creator: Robert Myers ( CC-BY-SA 3.0 AU )
+Licence: CC BY-SA 3.0 au - https://creativecommons.org/licenses/by-sa/3.0/au/deed.en
+Source: https://commons.wikimedia.org/wiki/File%3ARAAF_%28A47-001%29_Boeing_P-8A_Poseidon_aerial_display_at_the_RAAF_Base_Richmond_Air_Show_2025_%281%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+p8a_rnzaf - P-8A Poseidon (RNZAF)
+Creator: U.S. Air Force photo by Senior Airman James Johnson
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ANew_Zealand_integrates_with_U_S_forces_in_Japan_to_enhance_Indo-Pacific_security_%289402225%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 panther - AS365 / AS565 naval family
 Creator: Communication Specialist 3rd Class Michael H. Lehman
 Licence: Public domain
@@ -1617,6 +2025,12 @@ Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:HMAS_Perth_(D38)_and_HMAS_Brisbane_(D41).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+petya_class - Petya-class frigate
+Creator: Camera Operator: PH2 D. BEECH
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASKRpr159A%28DN-ST-84-01630%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 peykaap3 - Peykaap III-class
 Creator: Fars Media Corporation
 Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
@@ -1627,6 +2041,12 @@ ppa - Thaon di Revel class
 Creator: HaukweKwor
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:Paolo_Thaon_di_Revel_P430.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ppa_revel - Thaon di Revel-class patrol vessel
+Creator: Hunini
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AFrancesco_Morosini_%28P-431%29_right_front_view_at_JMSDF_Yokosuka_Naval_Base_June_27%2C_2023_04.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 principe - Principe de Asturias carrier
@@ -1669,6 +2089,12 @@ river - River class Batch 2
 Creator: Royal Navy
 Licence: OGL v1.0 - http://NationalArchives.gov.uk/doc/open-government-licence/version/1/
 Source: https://commons.wikimedia.org/wiki/File:HMS_Tamar_(P233)_anchored_at_sea.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ropucha_class - Ropucha-class landing ship
+Creator: Jeff Viano, U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ARussian_Ropucha_II_Class_landing_craft.JPEG
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 rq7 - RQ-7 Shadow
@@ -1737,10 +2163,16 @@ Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
 Source: https://commons.wikimedia.org/wiki/File:De_Havilland_Sea_Vixen_TMAM.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-seaking - Sea King naval family
-Creator: NASA
-Licence: Public domain
-Source: https://commons.wikimedia.org/wiki/File:SH-3_Sea_King_of_HC-1_recovers_Apollo_17_astronauts_off_USS_Ticonderoga_(CVS-14),_19_December_1972_(Ap17-S72-55974).jpg
+seaking_has6 - Sea King HAS.6 (Royal Navy)
+Creator: U.S. Navy photo by Photographer's Mate 1st Class (AW/SW) Kevin H. Tierney
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASea_King_HAS6_taking_off_from_HMS_Illustrious_%28R06%29_2002.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+seaking_hc4 - Sea King HC.4 (Royal Navy)
+Creator: User:Lmgaylard
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3AZA298_%27Ex%27_%27Merlin_Strike_II%27.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 seawolf - Seawolf class submarine
@@ -1761,10 +2193,28 @@ Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:A_New_Zealand_SH-2G(I)_lands_onboard_HMS_Prince_of_Wales,_2025.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+sh3d_italy - SH-3D Sea King (Italian Navy)
+Creator: Bahnfrend
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AMM_Agusta_Sikorsky_SH-3D_Sea_King_6-20_Volandia_2024_%2801%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+sh3h_usn - SH-3H Sea King (US Navy)
+Creator: Robert Bunge, USN
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASH-3H_Sea_King_HS-11_in_flight_in_1982.JPEG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 sh60b - SH-60B Seahawk
 Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Justin Smelley
 Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:US_Navy_110828-N-VE260-735_An_SH-60B_Sea_Hawk_helicopter_lands_at_Naval_Support_Facility_Kamiseya_during_the_Yokohama_Comprehensive_Disaster_Drill.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+sh60b_spain - SH-60B Seahawk (Spanish Navy)
+Creator: Joaquín Aldeguer "quinocho"
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ASH-60B_ArmEsp_FAC09.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 sh60f - SH-60F Seahawk
@@ -1797,6 +2247,12 @@ Licence: Public domain - https://commons.wikimedia.org/wiki/File:Project_1164_Mo
 Source: https://commons.wikimedia.org/wiki/File:Project_1164_Moskva_2012_G2.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+soryu_class - Soryu-class submarine
+Creator: Christy Hagen, U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AJS_Hakuryu_%28SS-503%29_arrives_at_Joint_Base_Pearl_Harbor-Hickam_for_a_scheduled_port_visit%2C_-6_Feb._2013_%28YP255-023%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 sovremenny - Sovremenny class destroyer
 Creator: U.S. Navy photo by Cmdr. Jamie Morrison
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:US_Navy_050606-N-5258M-011_Russian_destroyer_RFS_Nastoychivyy_(DD_610)_is_currently_underway_participating_in_Baltic_Operations_(BALTOPS)_2005.jpg#Licensing
@@ -1807,6 +2263,36 @@ spruance - Spruance class
 Creator: U.S. Navy photo by Photographer's Mate 2nd Class Michael Sandberg
 Licence: Public domain - https://commons.wikimedia.org/wiki/File:USS_Spruance_(DD-963)_underway_in_the_Atlantic_Ocean_on_11_June_2004_(6655386).jpg#Licensing
 Source: https://commons.wikimedia.org/wiki/File:USS_Spruance_(DD-963)_underway_in_the_Atlantic_Ocean_on_11_June_2004_(6655386).jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+spruance_abl - Spruance class with armoured box launchers
+Creator: US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_Merrill_DD-976.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ssn23_carter - USS Jimmy Carter (SSN-23)
+Creator: U.S. Navy photo by Photographer's Mate 2nd Class Elizabeth Williams
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_050812-N-1550W-019_The_Sea_Wolf-class_attack_submarine_USS_Jimmy_Carter_%28SSN_23%29_departs_Naval_Submarine_Base_Kings_Bay_for_a_one-night_underway_that_included_an_embark_by_former_President_Jimmy_Carter_and_his_wife_Rosa.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ssn778_newhampshire - USS New Hampshire (SSN-778), Virginia class Block II
+Creator: Official U.S. Navy Page from United States of America
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_New_Hampshire_returns_to_homeport._%288960409765%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ssn784_northdakota - USS North Dakota (SSN-784), Virginia class Block III
+Creator: U.S. Navy Photo/Released
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUSS_North_Dakota_%28SSN-784%29_at_sea_in_August_2014.JPG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+ssn792_vermont - USS Vermont (SSN-792), Virginia class Block IV
+Creator: John Narewski
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3A201224-N-UM744-002.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 steregushchiy - Project 20380 corvette
@@ -1887,6 +2373,12 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File:KUH-1_Surion_in_Alaska_(12201684294).jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+sverdlov_class - Sverdlov-class cruiser
+Creator: U.S. Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASoviet_cruiser_Sverdlov_in_1974.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 t28_ph - T-28 Trojan — Philippines
 Creator: Aeroprints.com
 Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
@@ -1897,6 +2389,18 @@ t50_thai - T-50TH — Royal Thai Air Force
 Creator: Sorasak5492
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:T-50TH_preparing_to_return_to_the_air_base.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+taizhou_138 - Taizhou (138), PLA Navy Type 956EM
+Creator: Japan Ministry of Defense (日本防衛省·統合幕僚監部)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3APLANS_Taizhou_%28DDG-138%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+tango_class - Tango-class submarine
+Creator: Thomas Dahlstrøm Nielsen
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AB-515_%28submarine%2C_1976%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 tanker - Oil tanker — civilian reference
@@ -2085,6 +2589,12 @@ Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:30%2B68_German_Air_Force_Eurofighter_Typhoon_EF2000_ILA_Berlin_2016_06.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+typhoon_class - Typhoon-class submarine
+Creator: Robert Lawson Collection
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ASoviet_Typhoon_class_submarine.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 u2 - U-2 Dragon Lady
 Creator: Julian Herzog ( Website )
 Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
@@ -2113,6 +2623,12 @@ v280 - V-280 Valor demonstrator
 Creator: Danazar
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:Bell_V-280_Valor_takeoff_demo,_2019_Alliance_Air_Show,_Fort_Worth,_TX.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+vanguard_class - Vanguard-class submarine
+Creator: Photo: CPOA(Phot) Tam McDonald/MOD
+Licence: OGL v1.0 - http://NationalArchives.gov.uk/doc/open-government-licence/version/1/
+Source: https://commons.wikimedia.org/wiki/File%3AVanguard_at_Faslane_02.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 vh3d - VH-3D Marine One

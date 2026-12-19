@@ -54,6 +54,8 @@ internal static class WorldClimate
 
     internal static bool Diagnostics;
     private static bool waiting, bound, installed, stopped;
+    // Bound to DCM and not stopped: Build works (MissionWeather.cs uses it).
+    internal static bool Ready => bound && !stopped;
     private static double nextBind;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     private static readonly object gate = new object();
@@ -112,7 +114,7 @@ internal static class WorldClimate
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.Game.Session.CampaignSession", false) != null);
+        var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
@@ -147,10 +149,8 @@ internal static class WorldClimate
     {
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "world climate") is string refused)
-                    throw new InvalidOperationException(refused);
+            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "world climate") is string refused)
+                throw new InvalidOperationException(refused);
             const string sim = "DynamicCampaignMod.Core.Sim.";
             theatreType = a.GetType(sim + "WeatherTheatre", true);
             regionType = a.GetType(sim + "ClimateRegion", true);

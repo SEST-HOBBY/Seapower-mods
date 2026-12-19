@@ -17,7 +17,7 @@
   ],
 
   "warWill": {
-    "start": 60, "starts": { "blue": 60, "red": 60 },
+    "start": 60, "most": 1000, "starts": { "blue": 60, "red": 60 },
     "keyBase": 25, "majorBase": 12, "minorBase": 2,
     "keyRetaken": 12, "majorRetaken": 6, "minorRetaken": 1,
     "carrier": 10, "capitalShip": 5, "warship": 1, "nuclearSubmarine": 2, "submarine": 1,

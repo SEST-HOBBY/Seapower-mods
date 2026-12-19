@@ -87,7 +87,7 @@ internal static class WorldCableTap
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(MarkerType, false) != null);
+        var a = DcmAttach.Find(MarkerType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
@@ -119,10 +119,7 @@ internal static class WorldCableTap
     {
         try
         {
-            string sha;
-            using (var hash = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            string sha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
             if (DcmImages.Refusal(sha, "the cable tap") is string refused)
             {
                 Api.Log("cable tap not installed: " + refused + "; " + Retained);

@@ -143,6 +143,34 @@ class GcoCommanders(unittest.TestCase):
             self.assertIn("https://commons.wikimedia.org/wiki/File:Test.jpg", readme)
             self.assertIn("cropped and scaled to 384 x 480", readme)
 
+    def test_external_source_is_checked(self):
+        spec = source()
+        self.assertEqual([x["id"] for x in spec["external"]], ["pacific-2027"])
+        x = spec["external"][0]
+        self.assertEqual((x["workshop"], x["assembly"], x["author"]), ("3820272150", "DynamicCampaignMod.Fork", "TofuFallingFromSky"))
+        navies = {n["id"] for n in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"]}
+        self.assertLessEqual(set(x["navies"]), navies)
+        self.assertIn('"external": [', build.manifest_text(spec))
+        readme = " ".join(build.readme_text(spec).split())
+        self.assertIn("Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Steam Workshop 3820272150)", readme)
+        self.assertIn("None of its files are in this pack", readme)
+        bad = copy.deepcopy(spec)
+        bad["external"].append(dict(x, navies=["usn", "plaaf"], folder="../portraits", switch="Pacific2027", workshop="abc", skipRoles=["pilot"], extra=1))
+        problems = "\n".join(build.check(bad))
+        for expected in ("external pacific-2027 is listed twice", "navies must be DCM navy ids (['plaaf'])", "folder is not one folder name",
+                         "switch is not a [Runtime] name", "workshop is not a Workshop item id", "skipRoles has a role", "unknown keys ['extra']"):
+            self.assertIn(expected, problems)
+
+    def test_pacific_2027_portraits_are_on_since_its_author_agreed(self):
+        # Off when the line is absent (RuntimeFixesMod's fallback "0"). MNO 1.2
+        # ships it on: TofuFallingFromSky agreed (owner's card, 19 Dec 2026;
+        # request /mnt/project-files/mno/permissions/drafts-1.0/50-pacific-2027.txt).
+        mod = (RUNTIME / "RuntimeFixesMod.cs").read_text(encoding="utf-8")
+        self.assertIn('WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");', mod)
+        for ini in ("integration/runtime-fixes/sest_runtime.ini", "integration/campaign/SEST_Campaign/plugins/sest_runtime.ini",
+                    "integration/dist/SEST_Integration/plugins/sest_runtime.ini"):
+            self.assertRegex((ROOT / ini).read_text(encoding="utf-8"), r"(?m)^WorldCommandersPacific2027=1\r?$", ini)
+
     def test_runtime_is_wired(self):
         mod = (RUNTIME / "RuntimeFixesMod.cs").read_text(encoding="utf-8")
         self.assertRegex(mod, r'WorldCommanders\.Start\(assembly, Policy\.TextOption\(lines, "WorldCommanders", "1"\) == "1", fullName\);')

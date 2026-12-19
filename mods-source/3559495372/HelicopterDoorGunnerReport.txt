@@ -1,0 +1,10 @@
+Helicopter Door Gunner + AC-130 1.2.0
+UTC: 2026-12-19T03:10:31.9599455Z
+
+Enable=True: Helicopter Door Gunner + AC-130 1.2.0 loading.
+Gunship: 手操炮射界补丁没装上（这个方法里找到 0 处）
+盘旋火力覆盖: 挂上了 AttackingState.MouseAction（勾着等圆心时，右键空地 = 定圆心）
+盘旋火力覆盖: 挂上了 UnitSelectedState.MouseDown（勾着等靶点时，右键单位 = 拿它当靶点）
+盘旋坡度: 挂上了 FixedWingFlightPhysics.CalculateQuaternionInput（缺 CoordinatedWorldYawRate，转弯率仍按原版 MaxRollForHeading 缩放）
+GunshipStation: 已挂 AC-130 炮手位罗盘隐藏
+Harmony patches applied OK.

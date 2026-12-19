@@ -83,7 +83,7 @@ It always returns these six keys:
 | `Path` | string | the cache image, for `Use` only, else null |
 | `Audit` | string | the rewrite audit, for `Use` only, else null |
 | `Reason` | string | why, for `KeepOut` and `Skip` (and some `Unchanged`), else null |
-| `LoadFirst` | string[] | cache images to load before this DLL (the adapted 965e6049 companions); empty otherwise |
+| `LoadFirst` | string[] | cache images to load before this DLL (the adapted companions of 965e6049 and of Custom Loadout Editor's LoadoutSelector e2ea6a7f); empty otherwise |
 | `Warn` | string[] | warnings (library findings); empty otherwise |
 
 An exception inside one DLL's check becomes `KeepOut` with the reason, never a thrown call.
@@ -97,15 +97,15 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 5. A native PE library: `Unchanged`.
 6. Unreadable image: `KeepOut`.
 7. ExtendedGuidance and SensorView.ExtendedGuidance (the SEST profile): `Skip`.
-8. One of the five 965e6049 companions with a plugin entry, beside its entry: `KeepOut`, "started by UAVWorkshopEntry.dll". All five carry `[BepInPlugin]` in the capture.
+8. A companion of a nested loader with a plugin attribute, beside its entry: `Skip`, "runs through <entry>, which loads it from this folder itself". Keel files `Skip` under SKIPPED, not NOT STARTED: the entry runs its code (19 Dec 2026 Keel log: "[UAV Workshop] Started ..." for all five 965e6049 companions). If the entry itself does not run, its own row says why. A companion of MNO's own nested loader (`KeelNestedLoaderCompanions`, Custom Loadout Editor) counts only as the image MNO reviewed with its entry.
 9. A held library beside it in the same folder: `KeepOut`.
 10. A library (no `[ACPlugin]` and no `[BepInPlugin]` type): `Unchanged`; native-field and missing-member findings become warnings.
 11. A DLL from which Keel would start a BepInEx entry: `KeepOut` unless its hash is a reviewed pin, and the pin's own metadata check (file name, Workshop folder, GUID, name, version, type, dependencies) passes. Keel starts a BepInEx entry (a non-abstract `[BepInPlugin]` class that derives from `BaseUnityPlugin`) unless the DLL also has an exported Anchor Chain entry: a public, non-abstract `[ACPlugin]` class that implements `IAnchorChainMod` and is not itself the BepInEx entry. So an Anchor Chain plugin with a BepInEx backup entry is not affected, but a DLL whose `[ACPlugin]` class is internal, does not implement `IAnchorChainMod`, or is the same class as the `[BepInPlugin]` one, goes through the allow-list.
 12. The native-field check (less any fields the adapter re-encodes): `KeepOut` on a finding.
 13. Adapted hashes: `KeepOut` when Keel did not grant the claim; otherwise the rewrite, or the cached image when its record still matches.
 14. The missing-member check on the image that would load: `KeepOut` on a finding.
-15. For entry 965e6049: every companion checked by hash and by the same rules; adapted ones become `LoadFirst` cache images.
-16. The duplicate gate, then names already loaded: `KeepOut` for a later copy.
+15. For entry 965e6049: every companion checked by hash and by the same rules; adapted ones become `LoadFirst` cache images. For MNO's own nested loader (LoadoutSelector e2ea6a7f), the same check runs only when the entry is adapted; if the companion is not the reviewed image or fails a check, the entry is `Unchanged` and says why, so the author's own files load as published. A companion of MNO's own nested loader is never adapted on its own.
+16. The duplicate gate, then names already loaded: `Skip` for a later copy of a name that loads ("another copy runs: ..."; bundled libraries such as R.A.T.S. Rigging come in every item that uses them, and the copy that loads serves all of them, so both items stay ticked). A copy whose name cannot be read stays `KeepOut`.
 17. `Use` with the cache path, or `Unchanged`.
 
 ### The cache
@@ -118,10 +118,13 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 
 The first folder under `CacheRoot` is always the claimed source hash, so Keel can tell which claim a `Use` or `LoadFirst` path belongs to. Each written image is read back and checked again (native fields, game members, references) before it replaces the old one. `mno-cache.txt` is written last and names the source hash, the game build, the SHA-256 of MNO.Preparer.dll and MNO.Compat.dll, the image's SHA-256 and the audit. A later pass or session reuses the image without rewriting it only when all of those still match.
 
+From 1.2 each pass also rewrites `<CacheRoot>/mno-timing.txt` (PassTiming.cs): `begin-pass-ms`, the game build, then one line per Prepare in Keel's order with its milliseconds, the decision, the folder and the file. It is diagnostics for load-time work only: no decision, report line or cached image depends on it, and a failed write is ignored.
+
 ### MNO.Compat
 
 - `AnchorChain.BetaCompatibilityCalls`: the bridges, unchanged.
 - `MNO.Compat.Paths.OriginalLocation(Assembly)`: Keel's `SeaPowerKeel.Keel.SourceOf(Assembly)` when Keel is loaded and returns a path, else `assembly.Location`. A null assembly throws as `Location` did.
+- `MNO.Compat.Paths.LoadPreparedOrFile(string)`: for an adapted entry that loads a companion by path with `Assembly.LoadFile` (Custom Loadout Editor's LoadoutSelector). Keel loads MNO's checked companion first (`LoadFirst`, with `Assembly.LoadFrom`) from `<CacheRoot>/<SHA-256 of the original>/<name>.dll`; this returns that already loaded copy when its folder is the SHA-256 of exactly the file asked for and its assembly name matches, and otherwise loads the file with `Assembly.LoadFile`, with the same exceptions.
 - `MNO.Compat.CompatPlugin`: `[BepInPlugin("io.github.sest-hobby.mno-compat", "MNO Compat", "1.0.0")]`, which does nothing, so the SEST mods can depend on it.
 
 ## Changes in behaviour from R16
@@ -129,6 +132,7 @@ The first folder under `CacheRoot` is always the claimed source hash, so Keel ca
 - Only the claimed DLLs are held outright on another game build. Every other DLL is still checked against the build that is installed.
 - The 3 R.A.T.S. Keel holds and the "Anchor Chain 3380210757 must be ticked" rule are gone.
 - Duplicate decisions are made before anything loads. If the admitted copy then fails to load, a later copy does not get a turn that session.
+- Plugins whose code runs anyway (nested-loader companions, later copies of a bundled library) are `Skip`, not `KeepOut`, so Keel lists them as skipped instead of not started; R16's advice to untick one of two items with the same library is gone (it would remove that item's units and data).
 - `LoadFirst` lists only the adapted companions. R16 also preloaded the unadapted companions that came before the last adapted one; now UAVWorkshopEntry loads those itself, by name, as it always did for the ones after.
 - Pins start in Keel's plan order, not after the Anchor Chain plugins.
 
@@ -144,7 +148,13 @@ Images first seen after R16 are reviewed for Keel only, in `src/Preparer/KeelRev
 | ADM-160-N MALD-N decoy 2.4.5 (3855256787, 73198a9f) | Reviewed, runs as published. Its `SensorUtils.CheckVisualIdentification` lookup is null-checked; on 0.9.3 its `CheckClassificationOrIdentification` prefix handles the visual reveal. |
 | Echidna Data Eggs 0.2.26 and ECM mast power 0.2.26 (3843495110, 144c9b58, f23da8a0) | Reviewed, run as published. The opt-in free-purchase experiment is gated to another game build and stays off. |
 
-A later upload of any of them has a new hash and loads as published, with MNO's "not reviewed" note, until it is reviewed again. `tests/KeelReviewTests.cs` checks all four against the authors' images when the references folder has `workshop/keel-review/<Workshop id>/<file>` (taken from a PC capture; the repository never holds author DLLs).
+19 Dec 2026, on 0.9.3-261216 / 261216b (adc9a567), from the PC's Workshop files and Keel log of that day (`src/Preparer/KeelReview.Clm.cs`):
+
+| Image | Decision |
+|---|---|
+| Custom Loadout Editor u8.25 (3606134711): LoadoutSelector e2ea6a7f and LoadoutManagerBeta 694e86cf | Adapted together (an MNO Required Item; Keel showed it with errors and none of its patches applied). LoadoutSelector picks LoadoutManagerBeta on beta builds and loads it by path; its `PatchAll` throws because the `FlightDeck.LoadStateFromFile` transpiler takes local 10 (an int on 261216) as the save key and copies the instruction three after the `PendingLaunchTask` constructor (an `ldfld` on 261216) as the task. Mono rejects the method (`InvalidProgramException ... IL_08fb: ldfld`) and the editor removes all its own patches. LoadoutManagerBeta (`launch-task-arity=1, locations=1, pending-task-key=1, pending-task-load=1`): the key prefix becomes `"ldloc.s <K> ("`, with K read from the installed game build's own IL (the string local passed to `doesKeyExist`, 16 on 261216), the task becomes `new CodeInstruction(OpCodes.Ldloc_S, list[i + 1].operand)` (the local the game stores the new task in), and `LoadoutUI.LaunchAircraft` gets the game's default for 261216's new `missionPreparation` argument. LoadoutSelector (`companion-load=1, locations=2`) loads it through `MNO.Compat.Paths.LoadPreparedOrFile`. LoadoutManagerBeta is `Skip` (it runs through LoadoutSelector); LoadoutManager and LoadoutManager0_8_7 (other game versions) load as published. If either reviewed file changes, both load as published. |
+
+A later upload of any of them has a new hash and loads as published, with MNO's "not reviewed" note, until it is reviewed again. `tests/KeelReviewTests.cs` checks all of them against the authors' images when the references folder has `workshop/keel-review/<Workshop id>/<file>` (taken from a PC capture; the repository never holds author DLLs).
 
 ## Build
 
@@ -187,7 +197,7 @@ The script builds the Keel flavour twice (the two must be byte-identical) and th
 - has the fork flavour's types, fields, attributes and IL in every method body, plus the shim, which calls only `MNO.Compat.Paths.OriginalLocation`, at every site where R16 calls the fork
 - is one public Anchor Chain entry that Keel finds, with R16's `[ACPlugin]` and the one `[ACDependency]` on MNO Compat, which MNO Compat 1.0.0 meets
 
-The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. `tests/KeelReviewTests.cs` checks MNO's Keel-only review (above) when the author images are in the references folder, and is reported as not run otherwise. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
+The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. `tests/KeelReviewTests.cs` checks MNO's Keel-only review (above) when the author images are in the references folder, and is reported as not run otherwise. With Custom Loadout Editor's images there, `tests/ClmTranspilerProbe.cs` runs the editor's own transpiler on the instructions HarmonyX reads from the captured `FlightDeck.LoadStateFromFile`: the published image must produce the patch the PC rejected (key local 10, an int; task a copied `ldfld`), MNO's image the intended one (key local 16, the string `doesKeyExist` checks; task the local just stored), with nothing else changed. Compiling the patched method needs Unity's runtime, so that last step is checked by shape. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
 
 ## Licence
 

@@ -130,12 +130,9 @@ internal static class WorldOperations
     {
         if (session != null || Now < nextBind) return;
         nextBind = Now + 2;
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.Game.Session.CampaignSession", false) != null);
+        var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return;
-        string campaignSha;
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            campaignSha = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        string campaignSha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
         if (DcmImages.Refusal(campaignSha, "World Operations") is string refused)
             throw new InvalidOperationException(refused);
         session = a.GetType("DynamicCampaignMod.Game.Session.CampaignSession", true);

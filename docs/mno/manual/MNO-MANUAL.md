@@ -174,7 +174,7 @@ MNO has two layers:
 | Bases | 196 |
 | Force groups | 343 |
 | Patrol routes | 59 |
-| Recruitment (shipyard) entries | 1,689 |
+| Recruitment (shipyard) entries | 1,733 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
@@ -605,6 +605,8 @@ Most auxiliaries serve two ships at once. The Akademik Pashin serves one.
 - Submarines can be resupplied too.
 - Some rounds still cannot be reloaded: sealed deck tubes on Cold War hulls, some Italian and French hulls, and SS-N-19 Granit by design.
 - Aircraft rearm from their deck or airbase as normal. This feature does not touch them.
+
+**With [CT] UNREP.** From 1.2, AGM-114's [CT] UNREP (Workshop 3817593145) and its Controls & Settings library (3839698527) are Required Items. [CT] UNREP takes over the stock supply ships it fits out (Sacramento, Kilauea, T2, Boris Chilikin, Kazbek, Delvar): while [CT] UNREP is ticked, those six load with [CT] UNREP's supply settings only, and MNO's automatic transfer is left off them. This only happens while [CT] UNREP is actually running: version 0.2.20 runs on game 0.9.3-261116, not on the 261216 beta, and there MNO keeps its own supply on those ships. MNO's eight modern supply ships, which [CT] UNREP does not fit out itself, carry MNO's own [CT] UNREP fittings (fuel, water, food and ammunition pools from each class's published capacities), so with [CT] UNREP running they supply through it too; they carry no cargo hold for carrier aircraft weapons, so carrier air groups rearm from Sacramento and Kilauea. The reloadable launchers stay as above. `UnrepHandoff=0` in `plugins/sest_runtime.ini` keeps MNO's supply on those ships even while [CT] UNREP runs.
 
 **In GCO,** supply is also strategic: see 4.1. **In Sulu Line,** there is no free rearm: see 4.4.
 

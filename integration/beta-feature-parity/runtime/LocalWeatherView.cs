@@ -66,6 +66,9 @@ internal static class LocalWeatherView
 
     private static bool bound, installed, stopped;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
+    // Every game member is bound and the feature has not stopped: GameWeather,
+    // ViewPoint and TriggerChannels work (MissionWeather.cs uses them).
+    internal static bool Ready => bound && !stopped;
 
     // Sea Power 0.9.3 Build 261130 (Seapower-Scripts d3efd98f).
     private static Type envType, cloudsType, skyType, renderType, sceneType, objectType, geoType, windType;
@@ -510,7 +513,7 @@ internal static class LocalWeatherView
     // The fog top for an aircraft view: the cloud layer's end height in
     // metres; NaN under clear sky or when it cannot be read (ForView then
     // uses 300 m). Never throws.
-    private static double FogTopMetres(object clouds, object env)
+    internal static double FogTopMetres(object clouds, object env)
     {
         try
         {

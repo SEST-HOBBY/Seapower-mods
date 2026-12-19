@@ -30,6 +30,87 @@ untouched by this pack and keep working below.
 thing in gameplay terms: how close, how slow, how long a Tomahawk takes to come across, and
 what each auxiliary is actually for.
 
+## With [CT] UNREP: MNO hands the stock ships over
+
+AGM-114's **[CT] UNREP** ([Workshop 3817593145](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145),
+needs Controls & Settings and Keel) is a code mod with its own inventories, queues, transfer
+menus, animated hoses and helicopter VERTREP. It fits out the game's seven stock replenishment
+ships itself, through the game's own `#!extend` unit files: an `[UNREP]` section, ammunition
+pools, and on some hulls native `[SupplySystemN]` cargo holds that leave out the automatic
+transfer keys (`AmmoLoadSpeed`, `SupplyRange`), so the game never hands rounds over by itself.
+Six of those ships (Sacramento, Kilauea, T2, Boris Chilikin, Kazbek, Delvar; not the Leaf,
+which this pack leaves alone) also carry this pack's `[SupplySystem1]` block. The game reads
+`#!extend` files first and keeps the first value of each key, so [CT] UNREP's values win, but
+this pack's extra keys still join in: automatic transfer would run beside [CT] UNREP's own.
+
+So while [CT] UNREP is ticked in the Mod Manager, SEST Runtime Fixes takes those extra keys
+back out as each ship loads (`integration/beta-feature-parity/runtime/UnrepHandoff.cs`, a
+prefix on `ObjectBaseLoader.LoadSupplySystems`). For a ship [CT] UNREP's files make a
+supplier, it compares the supply keys this pack's own unit file writes with the ones [CT]
+UNREP's files write, and removes from the loaded ini only the keys that come from this pack
+alone (a whole section when none of it is [CT] UNREP's). [CT] UNREP's sections and values are
+never changed. Against [CT] UNREP 0.2.20 that leaves every one of the six with exactly [CT]
+UNREP's supply sections (PC test 19 Dec 2026: Sacramento and Kazbek as planned). The eight
+new modern supply ships are handed over the same way through this pack's own fittings (below).
+Nothing else changes: the merchant and allied suppliers and the 2,217 reloadable launchers
+stay as this pack makes them.
+MNO 1.2 makes [CT] UNREP and Controls & Settings Required Items and ships `UnrepHandoff=1`
+(it acts only while [CT] UNREP's code is running); `UnrepHandoff=0` keeps this pack's keys
+on those ships; `UnrepHandoffShips` limits the
+handoff to the unit ids listed (blank = every ship [CT] UNREP fits as a supplier). A mission
+file that gives a unit its own supply system (`SupplySystem1_SystemName`) still gets it.
+
+Ticked is not enough: [CT] UNREP 0.2.20 is built for 0.9.3-261116 and refuses to start on the
+261216 beta (Keel: Seapower-Scripts module ID mismatch), while the game still merges its
+`#!extend` files. Its cargo holds then move nothing, so the handoff waits until it sees
+[CT] UNREP's code running (a Harmony patch whose assembly was loaded from [CT] UNREP's
+Workshop folder) and leaves this pack's keys in place until then.
+
+Detection is the Mod Manager's own list (`usersettings.ini` `[LoadOrder]`, Workshop id
+3817593145) and the folders it names, so it does not depend on [CT] UNREP's assembly or class
+names, and nothing of [CT] UNREP's is copied or shipped. `UnrepHandoffTests` (in
+`run-review-tests.sh`) checks the rules against synthetic stand-in files, this pack's data and
+vanilla, and the game's ini reader and load path.
+
+### [CT] UNREP fittings for the eight modern ships
+
+[CT] UNREP fits out the stock ships only, so on its own it would leave this pack's eight
+modern supply ships with nothing for it to pump. The pack therefore ships its own fitting for
+each, `vessels_overwrite/<unit>_UNREP_SEST.ini`: an `#!extend` file in [CT] UNREP's format
+(`[UNREP]` cargo fuel, aviation fuel, water, food and spares in kilograms, starting full;
+`[UNREPAmmoPools]` in the game's AmmoPoints). These are MNO's own figures (MIT), written from
+scratch by `integration/common/unrep_fittings.py`; no file, value or comment of [CT] UNREP's
+is used, only its section and key names, which is what [CT] UNREP reads (AGM-114, 19 Dec
+2026: [CT] UNREP reads additional ini data added to a ship). AGM-114 is free to fold them
+into [CT] UNREP.
+
+- Stores come from each class's published capacities (each file names its source and says
+  where a split between ship fuel and aviation fuel is assumed): Supply class (diesel and JP-5
+  by the gallon, chill and freeze stowage), Lewis and Clark (fuel cargo), Henry J. Kaiser
+  (180,000 bbl, split assumed 3:1), Tide (19,000 m3 split assumed 4:1, 1,400 m3 water), Type
+  903 (10,500 t fuel, 250 t water), Project 23130 (fuel, jet fuel, water, dry cargo). Mashu and
+  Type 901 publish no cargo figures, so theirs are marked estimates (share of displacement;
+  Supply-class loads scaled by displacement).
+- Ammunition pools spread this pack's own allowance for the ship (its supply block's
+  `AmmoCapacity`) by the size gate it already has: no gate or a heavy gate supports the whole
+  fleet, a 5,000-point gate stops at Tomahawk class, a 2,000-point oiler carries guns, point
+  and area defence, Harpoon-class missiles and light torpedoes only. MNO's balance, not
+  historical loads.
+- Left out on purpose: cargo holds (`[SupplySystemN]`) for carrier aviation stores. A hold in
+  an always-on file would replace this pack's working supply system for players without
+  [CT] UNREP, so the fittings carry pools only; carrier air groups rearm from the stock
+  Sacramento and Kilauea, which [CT] UNREP fits itself. No hose rigging either (model
+  geometry): [CT] UNREP still transfers from an unrigged supplier, without the animation.
+
+The game ignores `[UNREP]` and `[UNREPAmmoPools]`, so without [CT] UNREP the fittings change
+nothing and the ships keep this pack's supply system. With [CT] UNREP's code running, the
+handoff counts a `*_UNREP_SEST.ini` file under MNO's own folder as [CT] UNREP's side
+(`UnrepHandoffRules.UnrepSide`), so the eight drop this pack's supply sections like the stock
+ships. `tools/check_pack_fidelity.py` re-renders each fitting and requires the shipped bytes;
+`tools/tests/test_unrep_fittings.py` pins the published figures; `UnrepHandoffTests` checks
+the built files and that the handoff leaves each clone no supply section of this pack's. Not
+yet run in game: that needs [CT] UNREP running, which 0.2.20 does on 261116 only.
+
 ## Why RE-power's ships still can't pass an anti-ship missile
 
 RE-power's own description says it: *"Most guns and AA missiles can be replenished without

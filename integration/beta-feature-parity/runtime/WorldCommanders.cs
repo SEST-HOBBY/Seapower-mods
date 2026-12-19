@@ -38,6 +38,14 @@ namespace Sest.RuntimeFixes;
 // manifest lists one. Hash-locked to the reviewed DCM images
 // (data/dcm-images.json); on any other image, or any fault, GCO keeps DCM's
 // book exactly as DCM gives it, with one log line.
+// Another campaign mod's portraits (manifest "external"; player Spectre via
+// the owner, 18 Dec 2026: Pacific 2027's commander portraits in GCO for more
+// variety) are read in place from that mod's own folder, only while its
+// assembly is loaded and its [Runtime] switch is 1 (off when the line is
+// absent): nothing of theirs is copied into this pack. Only the navies the
+// manifest names, and none of the roles or the sex it skips, are added; each
+// gets a name ext_<id>_<file>.png that the same two postfixes resolve to the
+// picture in that mod's folder.
 internal static class WorldCommanders
 {
     private const string HarmonyId = "io.github.sest-hobby.world-commanders";
@@ -51,6 +59,14 @@ internal static class WorldCommanders
     internal const string OwnPrefix = "mno_";
     private const string Retained = "Global Command Operations keeps Dynamic Campaign Mod's commander book as DCM gives it";
     private static readonly Regex OwnName = new Regex("^mno_[a-z0-9_]+\\.png$", RegexOptions.CultureInvariant);
+    internal const string OutsidePrefix = "ext_";
+    private static readonly Regex OutsideName = new Regex("^ext_[a-z0-9_]+\\.png$", RegexOptions.CultureInvariant);
+    private static readonly Regex OutsideFile = new Regex("^[A-Za-z0-9_\\-]+\\.png$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+    // [Runtime] options by name (RuntimeFixesMod sets it before Start; "0"
+    // when the line is absent), read once at Start for each external source.
+    internal static Func<string, string> Option = _ => "0";
+    // ext_* names given to another mod's pictures, and where each picture is.
+    private static readonly Dictionary<string, string> outside = new Dictionary<string, string>(StringComparer.Ordinal);
 
     private static bool waiting, stopped, installed;
     private static double nextBind;
@@ -67,10 +83,17 @@ internal static class WorldCommanders
     internal sealed class Hidden { internal string File, Sha256; internal bool Fallback; }
     internal sealed class Own { internal string Navy, Rank, File; internal int? From, To; }
     internal sealed class Words { internal string Name, Text, EnemyText; }
+    internal sealed class Outside
+    {
+        internal string Id, Title, Author, Workshop, Assembly, Folder, Switch;
+        internal HashSet<string> Navies, SkipRoles, SkipSex;
+        internal bool On;
+    }
     internal sealed class Manifest
     {
         internal readonly List<Hidden> Hide = new List<Hidden>();
         internal readonly List<Own> Portraits = new List<Own>();
+        internal readonly List<Outside> External = new List<Outside>();
         internal readonly Dictionary<string, Words> Traits = new Dictionary<string, Words>(StringComparer.Ordinal);
         internal readonly Dictionary<string, Words> Navies = new Dictionary<string, Words>(StringComparer.Ordinal);
     }
@@ -95,6 +118,14 @@ internal static class WorldCommanders
                 return;
             }
             manifest = Parse(File.ReadAllText(file));
+            foreach (var x in manifest.External)
+            {
+                string value = null;
+                try { value = Option(x.Switch); } catch { }
+                x.On = value == "1";
+                Api.Log("commanders: " + x.Title + " (" + x.Author + ", Workshop " + x.Workshop + ") portraits " +
+                    (x.On ? "on (" + x.Switch + "=1): added from that mod's own folder while it is loaded" : "off (" + x.Switch + "=0 or absent)"));
+            }
             if (TryBind()) return;
             waiting = true;
             Api.Log("commanders: Dynamic Campaign Mod is not loaded; nothing installed, and it is installed when the mod loads");
@@ -123,7 +154,7 @@ internal static class WorldCommanders
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(DefinitionType, false) != null);
+        var a = DcmAttach.Find(DefinitionType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
@@ -137,7 +168,7 @@ internal static class WorldCommanders
         if (!installed)
         {
             Api.Postfix(fromText, typeof(WorldCommanders), nameof(AfterFromText), HarmonyId);
-            bool own = manifest.Portraits.Count > 0;
+            bool own = manifest.Portraits.Count > 0 || manifest.External.Any(x => x.On);
             if (own)
             {
                 Api.Postfix(portraitFile, typeof(WorldCommanders), nameof(AfterPortraitFile), HarmonyId + ".file");
@@ -146,7 +177,7 @@ internal static class WorldCommanders
             installed = true;
             Api.Log("commanders: installed on Dynamic Campaign Mod CampaignDefinition.FromText; this pack's campaigns leave out " + manifest.Hide.Count +
                 " of DCM's portraits, add " + manifest.Portraits.Count + " of SEST's and reword " + manifest.Traits.Count + " traits and " + manifest.Navies.Count +
-                " navies; DCM's own campaigns are untouched" + (own ? "" : " (no SEST portraits listed, so DCM's portrait lookups are not hooked)"));
+                " navies; DCM's own campaigns are untouched" + (own ? "" : " (no SEST or other mod's portraits, so DCM's portrait lookups are not hooked)"));
         }
         return true;
     }
@@ -161,10 +192,7 @@ internal static class WorldCommanders
     // Null when every member is as captured on a reviewed image, else why not.
     internal static string Bind(Assembly a)
     {
-        string image = BetaAssemblyPolicy.OriginalLocation(a), sha;
-        using (var hash = SHA256.Create())
-        using (var stream = File.OpenRead(image))
-            sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
         if (DcmImages.Refusal(sha, "GCO's commander look") is string refused) return refused;
         const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         var def = a.GetType(DefinitionType, false);
@@ -300,29 +328,106 @@ internal static class WorldCommanders
             entryFrom.SetValue(e, o.From); entryTo.SetValue(e, o.To);
             own.Add(e);
         }
+        var others = new List<object>();
+        foreach (var x in manifest.External.Where(x => x.On)) others.AddRange(OutsideEntries(x, pictures, report));
+        var added = own.Concat(others).ToList();
         var kept = new List<string>();
         foreach (var g in source.GroupBy(p => entryNavy.GetValue(p) as string ?? ""))
         {
             string navy = g.Key;
             if (g.Any(p => !hide.Contains(p))) continue;
-            if (own.Any(e => entryNavy.GetValue(e) == null || entryNavy.GetValue(e) as string == navy)) continue;
+            if (added.Any(e => entryNavy.GetValue(e) == null || entryNavy.GetValue(e) as string == navy)) continue;
             var back = g.Where(p => manifest.Hide.Any(h => h.Fallback && string.Equals(h.File, entryFile.GetValue(p) as string, StringComparison.OrdinalIgnoreCase))).ToList();
             foreach (var p in back.Count > 0 ? back : g.ToList()) hide.Remove(p);
             kept.Add(navy == "" ? "(any navy)" : navy);
         }
         var portraits = (IList)Activator.CreateInstance(bookPortraits.FieldType);
         foreach (var p in source.Where(p => !hide.Contains(p))) portraits.Add(p);
-        foreach (var e in own) portraits.Add(e);
+        foreach (var e in added) portraits.Add(e);
         bookPortraits.SetValue(made, portraits);
-        report.Add(hide.Count + " of DCM's " + source.Count + " portraits left out");
+        report.Insert(0, hide.Count + " of DCM's " + source.Count + " portraits left out");
         if (changed > 0) report.Add(changed + " listed picture(s) differ from the reviewed one and are shown");
         if (kept.Count > 0) report.Add("kept the last picture(s) of " + string.Join(", ", kept));
-        report.Add(own.Count + " of SEST's added");
+        report.Insert(1, own.Count + " of SEST's added");
         report.Add(worded + " traits and " + named + " navies reworded");
         var missing = manifest.Traits.Keys.Where(k => !known.Contains(k)).ToList();
         if (missing.Count > 0) report.Add("not in DCM's book, so not reworded: " + string.Join(", ", missing));
         return made;
     }
+
+    // Another mod's portraits, read in place: the entries of its own
+    // portraits/manifest.json (DCM's format: navy, rank, file, from, to; a
+    // fork may add role and sex) for the navies named, less the roles and sex
+    // skipped, whose picture is on disk. None while its assembly is not
+    // loaded. One report item either way.
+    private static readonly Dictionary<string, KeyValuePair<string, List<Dictionary<string, object>>>> outsideLists =
+        new Dictionary<string, KeyValuePair<string, List<Dictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase);
+    private static List<object> OutsideEntries(Outside x, string dcmPictures, List<string> report)
+    {
+        var made = new List<object>();
+        string folder = OutsideFolder(x, dcmPictures, out bool loaded);
+        if (!loaded) { report.Add(x.Title + " is not loaded, so none of its portraits"); return made; }
+        if (folder == null) { report.Add(x.Title + " is loaded but its " + x.Folder + "/manifest.json was not found, so none of its portraits"); return made; }
+        string file = Path.Combine(folder, "manifest.json");
+        var info = new FileInfo(file);
+        string stamp = info.Length + ":" + info.LastWriteTimeUtc.Ticks;
+        if (!(outsideLists.TryGetValue(file, out var cached) && cached.Key == stamp))
+        {
+            var root = StormSidecar.ParseJson(File.ReadAllText(file)) as Dictionary<string, object>;
+            var list = (root != null && root.TryGetValue("portraits", out var pl) ? pl as List<object> : null)?.OfType<Dictionary<string, object>>().ToList();
+            if (list == null) { report.Add(x.Title + "'s " + x.Folder + "/manifest.json has no portraits list, so none of its portraits"); return made; }
+            outsideLists[file] = cached = new KeyValuePair<string, List<Dictionary<string, object>>>(stamp, list);
+        }
+        string S(Dictionary<string, object> o, string k) => o.TryGetValue(k, out var v) ? v as string : null;
+        int? Y(Dictionary<string, object> o, string k) => o.TryGetValue(k, out var v) && v is double n ? (int?)(int)n : null;
+        string slug = Slug(x.Id);
+        var navies = new SortedDictionary<string, int>(StringComparer.Ordinal);
+        foreach (var p in cached.Value)
+        {
+            string navy = S(p, "navy"), name = S(p, "file"), role = S(p, "role"), sex = S(p, "sex");
+            if (navy == null || !x.Navies.Contains(navy) || name == null || !OutsideFile.IsMatch(name)) continue;
+            if (role != null && x.SkipRoles.Contains(role)) continue;
+            if (sex != null && x.SkipSex.Contains(sex)) continue;
+            string path = Path.Combine(folder, name);
+            if (!File.Exists(path)) continue;
+            string key = OutsidePrefix + slug + "_" + Slug(Path.GetFileNameWithoutExtension(name)) + ".png";
+            if (outside.TryGetValue(key, out var known) && !string.Equals(known, path, StringComparison.OrdinalIgnoreCase)) continue;
+            outside[key] = path;
+            object e = Activator.CreateInstance(entryType);
+            entryNavy.SetValue(e, navy); entryRank.SetValue(e, S(p, "rank")); entryFile.SetValue(e, key);
+            entryFrom.SetValue(e, Y(p, "from")); entryTo.SetValue(e, Y(p, "to"));
+            made.Add(e);
+            navies[navy] = navies.TryGetValue(navy, out int n) ? n + 1 : 1;
+        }
+        report.Add(made.Count + " of " + x.Title + "'s " + cached.Value.Count + " portraits added from " + folder +
+            (navies.Count > 0 ? " (" + string.Join(", ", navies.Select(kv => kv.Key + " " + kv.Value)) + ")" : ""));
+        return made;
+    }
+
+    // The folder of another mod's portraits: beside its loaded assembly, else
+    // in the Workshop folder named by its item id beside DCM's own.
+    private static string OutsideFolder(Outside x, string dcmPictures, out bool loaded)
+    {
+        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(asm => { try { return asm.GetName().Name == x.Assembly; } catch { return false; } });
+        loaded = a != null;
+        if (a == null) return null;
+        var tried = new List<string>();
+        try
+        {
+            string image = BetaAssemblyPolicy.OriginalLocation(a);
+            if (!string.IsNullOrEmpty(image)) tried.Add(Path.Combine(Path.GetDirectoryName(image), x.Folder));
+        }
+        catch { }
+        try
+        {
+            if (!string.IsNullOrEmpty(dcmPictures) && !string.IsNullOrEmpty(x.Workshop))
+                tried.Add(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(dcmPictures).TrimEnd('/', '\\'))), x.Workshop, x.Folder));
+        }
+        catch { }
+        return tried.FirstOrDefault(f => File.Exists(Path.Combine(f, "manifest.json")));
+    }
+
+    private static string Slug(string text) => Regex.Replace((text ?? "").ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
 
     // Harmony postfix on CommanderBook.PortraitFile(entry): SEST's mno_*
     // pictures are in this pack's folder, not the book's.
@@ -352,7 +457,9 @@ internal static class WorldCommanders
 
     internal static string Mine(string file)
     {
-        if (file == null || ownFolder == null || !OwnName.IsMatch(file)) return null;
+        if (file == null) return null;
+        if (OutsideName.IsMatch(file)) return outside.TryGetValue(file, out var there) && File.Exists(there) ? there : null;
+        if (ownFolder == null || !OwnName.IsMatch(file)) return null;
         string path = Path.Combine(ownFolder, file);
         return File.Exists(path) ? path : null;
     }
@@ -421,6 +528,24 @@ internal static class WorldCommanders
         }
         WordsOf("traits", m.Traits);
         WordsOf("navies", m.Navies);
+        HashSet<string> Set(Dictionary<string, object> o, string k) =>
+            new HashSet<string>((o.TryGetValue(k, out var v) ? v as List<object> : null)?.OfType<string>() ?? Enumerable.Empty<string>(), StringComparer.Ordinal);
+        if (root.TryGetValue("external", out var xl) && xl is List<object> xll)
+            foreach (var x in xll.OfType<Dictionary<string, object>>())
+            {
+                var o = new Outside
+                {
+                    Id = S(x, "id"), Title = S(x, "title"), Author = S(x, "author"), Workshop = S(x, "workshop"),
+                    Assembly = S(x, "assembly"), Folder = S(x, "folder"), Switch = S(x, "switch"),
+                    Navies = Set(x, "navies"), SkipRoles = Set(x, "skipRoles"), SkipSex = Set(x, "skipSex"),
+                };
+                if (o.Id == null || !Regex.IsMatch(o.Id, "^[a-z0-9][a-z0-9-]*$") || string.IsNullOrEmpty(o.Title) || string.IsNullOrEmpty(o.Author)
+                    || o.Workshop == null || !Regex.IsMatch(o.Workshop, "^[0-9]+$") || string.IsNullOrEmpty(o.Assembly)
+                    || o.Folder == null || !Regex.IsMatch(o.Folder, "^[A-Za-z0-9_-]+$") || o.Switch == null || !Regex.IsMatch(o.Switch, "^WorldCommanders[A-Za-z0-9]+$")
+                    || o.Navies.Count == 0)
+                    throw new InvalidDataException("manifest.json: an external portrait source needs id, title, author, workshop, assembly, folder, switch and navies");
+                m.External.Add(o);
+            }
         return m;
     }
 }

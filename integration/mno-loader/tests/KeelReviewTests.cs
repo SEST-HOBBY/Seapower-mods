@@ -43,6 +43,43 @@ static class KeelReviewTests
         ("3843495110/EchidnaRadarPower.dll", "f23da8a0ccdbd5ecee1bff0de066a40c61468db44a2efceea8ea5af5096c7734", "Unchanged", null),
     };
 
+    const string ClmSelector = "e2ea6a7f81d218f0da82139070e9d0ea402093b9185eca2e5ea6b7dafa751b76";
+    const string ClmBeta = "694e86cfd3818f9b3496a9215aa2afa2d2ae387d41625031195dc8a3042e8bc5";
+    // In Keel's order within the folder (by file name).
+    static readonly (string File, string Sha)[] Clm = {
+        ("LoadoutManager.dll", "4b33fd669740b2c9a56c90366d81f64cf896a8b0a97da9c9a12a907c45a38ddc"),
+        ("LoadoutManager0_8_7.dll", "96b7bd3042ffa50730a0a577fbae280a0cf9fc6a7d64ef9a06e2305f1d2ac728"),
+        ("LoadoutManagerBeta.dll", ClmBeta),
+        ("LoadoutSelector.dll", ClmSelector),
+    };
+
+    // Same IL, operand by operand (as text), for "what did the adapter
+    // change". The shared pass widens every short branch, so a branch and
+    // its short form count as the same, and targets are compared by index.
+    static bool SameBody(MethodDefinition a, MethodDefinition b)
+    {
+        if (b == null || !b.HasBody) return false;
+        var x = a.Body.Instructions; var y = b.Body.Instructions;
+        if (x.Count != y.Count) return false;
+        for (int i = 0; i < x.Count; i++)
+            if (Op(x[i]) != Op(y[i]) || Text(x, x[i].Operand) != Text(y, y[i].Operand)) return false;
+        return true;
+    }
+
+    static string Op(Instruction i) =>
+        i.OpCode.FlowControl == FlowControl.Branch || i.OpCode.FlowControl == FlowControl.Cond_Branch
+            ? (i.OpCode.Name.EndsWith(".s", StringComparison.Ordinal) ? i.OpCode.Name.Substring(0, i.OpCode.Name.Length - 2) : i.OpCode.Name)
+            : i.OpCode.Name;
+
+    static string Text(Mono.Collections.Generic.Collection<Instruction> code, object operand) => operand switch {
+        Instruction target => "#" + code.IndexOf(target),
+        Instruction[] targets => String.Join(",", targets.Select(t => "#" + code.IndexOf(t))),
+        MemberReference member => member.FullName,
+        VariableDefinition local => "V" + local.Index,
+        ParameterDefinition parameter => "A" + parameter.Index,
+        _ => operand?.ToString(),
+    };
+
     static int Main(string[] args)
     {
         string build = Path.GetFullPath(args[0]), refs = Path.GetFullPath(args[1]), scratch = Path.GetFullPath(args[2]);
@@ -150,6 +187,142 @@ static class KeelReviewTests
                 "it keeps its assembly name and version");
         }
 
+        // Custom Loadout Editor (3606134711, u8.25 of 12 Dec 2026, read from the
+        // PC on 19 Dec): LoadoutSelector loads LoadoutManagerBeta by path.
+        // MNO fixes both together: the entry is Use with the fixed companion
+        // as its one load-first image; the companion itself is Skipped (it
+        // runs through the entry); the other two builds load as published.
+        string clm = Path.Combine(images, "3606134711");
+        if (!Directory.Exists(clm)) {
+            Console.WriteLine("NOT RUN Custom Loadout Editor checks: no workshop/keel-review/3606134711 images in the references folder");
+            goto AfterClm;
+        }
+        foreach (var x in Clm) Check(File.Exists(Path.Combine(clm, x.File)) && Sha(Path.Combine(clm, x.File)) == x.Sha,
+            "captured Custom Loadout Editor image " + x.File + " is " + x.Sha.Substring(0, 8));
+        Check(claims.Contains(ClmSelector) && claims.Contains(ClmBeta) && !claims.Contains(Clm[0].Sha) && !claims.Contains(Clm[1].Sha),
+            "MNO claims LoadoutSelector and LoadoutManagerBeta, not the other two builds");
+        // Keel's plan order is alphabetical by file within a folder: the
+        // companion comes before its entry.
+        var clmAnswers = new Dictionary<string, IReadOnlyDictionary<string, object>>(StringComparer.Ordinal);
+        foreach (var x in Clm) clmAnswers[x.File] = Ask(Path.Combine(clm, x.File), x.Sha);
+        var beta = clmAnswers["LoadoutManagerBeta.dll"];
+        Check((string)beta["Decision"] == "Skip" && ((string)beta["Reason"]).StartsWith("runs through LoadoutSelector.dll, which loads it", StringComparison.Ordinal),
+            "LoadoutManagerBeta is Skipped: it runs through LoadoutSelector.dll: " + Show(beta));
+        foreach (string other in new[] { "LoadoutManager.dll", "LoadoutManager0_8_7.dll" })
+            Check((string)clmAnswers[other]["Decision"] == "Unchanged" && ((string[])clmAnswers[other]["LoadFirst"]).Length == 0,
+                other + " (not taken on 0.9.3 beta builds) loads as published: " + Show(clmAnswers[other]));
+        var selector = clmAnswers["LoadoutSelector.dll"];
+        var firsts = (string[])selector["LoadFirst"];
+        Check((string)selector["Decision"] == "Use" && (string)selector["Audit"] == "companion-load=1, locations=2",
+            "LoadoutSelector is Use with audit companion-load=1, locations=2: " + Show(selector));
+        Check(!((string[])selector["Warn"]).Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal)), "LoadoutSelector names no missing game member: " + Show(selector));
+        string fixedBeta = firsts.Length == 1 ? firsts[0] : null;
+        Check(fixedBeta != null && File.Exists(fixedBeta) && Path.GetFileName(fixedBeta) == "LoadoutManagerBeta.dll" &&
+            Path.GetFileName(Path.GetDirectoryName(fixedBeta)) == ClmBeta && Path.GetDirectoryName(Path.GetDirectoryName(fixedBeta)) == cache,
+            "its one load-first image is the fixed LoadoutManagerBeta in <cache>/<694e86cf...>/ (" + String.Join(", ", firsts) + ")");
+        string fixedSelector = selector["Path"] as string;
+        if (fixedBeta != null && File.Exists(fixedBeta) && fixedSelector != null && File.Exists(fixedSelector)) {
+            using var resolver = new DefaultAssemblyResolver();
+            foreach (string folder in new[] { managed, core, mod, clm }) resolver.AddSearchDirectory(folder);
+            var read = new ReaderParameters { AssemblyResolver = resolver };
+            using var game = ModuleDefinition.ReadModule(native, read);
+            using var betaOriginal = ModuleDefinition.ReadModule(Path.Combine(clm, "LoadoutManagerBeta.dll"), read);
+            using var betaFixed = ModuleDefinition.ReadModule(fixedBeta, read);
+            using var selectorOriginal = ModuleDefinition.ReadModule(Path.Combine(clm, "LoadoutSelector.dll"), read);
+            using var selectorFixed = ModuleDefinition.ReadModule(fixedSelector, read);
+            // The transpiler: key prefix and task load.
+            var transpiler = betaFixed.GetType("LoadoutManager.SaveLoadPendingTasks").Methods.Single(m => m.Name == "LoadStateFromFile");
+            var code = transpiler.Body.Instructions.ToList();
+            Check(code.Count(i => i.OpCode == OpCodes.Ldstr && Equals(i.Operand, "ldloc.s 16 (")) == 1 && !code.Any(i => Equals(i.Operand, "ldloc.s 10")),
+                "the transpiler looks for \"ldloc.s 16 (\", the save key's local in 261216's FlightDeck.LoadStateFromFile");
+            int copy = code.FindIndex(i => i.OpCode == OpCodes.Newobj && i.Operand is MethodReference c && c.DeclaringType.FullName == "HarmonyLib.CodeInstruction" &&
+                c.Parameters.Select(q => q.ParameterType.FullName).SequenceEqual(new[] { "System.Reflection.Emit.OpCode", "System.Object" }) &&
+                code.IndexOf(i) >= 7 && code[code.IndexOf(i) - 1].OpCode == OpCodes.Ldfld);
+            Check(copy >= 7 && code[copy - 7].OpCode == OpCodes.Ldsfld && ((FieldReference)code[copy - 7].Operand).Name == "Ldloc_S" &&
+                code[copy - 6].OpCode == OpCodes.Ldloc_0 && code[copy - 4].OpCode == OpCodes.Ldc_I4_1 && code[copy - 3].OpCode == OpCodes.Add &&
+                ((MethodReference)code[copy - 2].Operand).Name == "get_Item" && ((FieldReference)code[copy - 1].Operand).Name == "operand",
+                "the task is new CodeInstruction(OpCodes.Ldloc_S, list[i + 1].operand), the local the game stores the new task in");
+            Check(!code.Any(i => i.OpCode == OpCodes.Ldc_I4_3 && i.Previous?.OpCode == OpCodes.Ldloc_S && i.Previous.Previous?.OpCode == OpCodes.Ldloc_0 &&
+                i.Next?.OpCode == OpCodes.Add), "the transpiler no longer reads list[i + 3]");
+            var changed = betaOriginal.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)
+                .Where(m => !SameBody(m, betaFixed.GetType(m.DeclaringType.FullName)?.Methods.SingleOrDefault(n => n.FullName == m.FullName))).Select(m => m.FullName).ToList();
+            Check(changed.Count == 3 && changed.Any(n => n.Contains("SaveLoadPendingTasks::LoadStateFromFile")) && changed.Any(n => n.Contains("LoadoutUI::LaunchAircraft")),
+                "only the transpiler, LaunchAircraft and the one Location read changed in LoadoutManagerBeta (" + String.Join("; ", changed) + ")");
+            var launch = betaFixed.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody).SelectMany(m => m.Body.Instructions)
+                .Where(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "SeaPower.FlightDeck" && r.Name == "createLaunchTask").ToList();
+            Check(launch.Count == 1 && ((MethodReference)launch[0].Operand).Parameters.Count == 8 &&
+                (launch[0].Previous.OpCode == OpCodes.Ldc_I4_0 || (launch[0].Previous.OpCode == OpCodes.Ldc_I4 && Equals(launch[0].Previous.Operand, 0))),
+                "LaunchAircraft calls the 8-argument createLaunchTask with missionPreparation false, the game's default");
+            var loads = selectorFixed.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody).SelectMany(m => m.Body.Instructions)
+                .Where(i => i.Operand is MethodReference r && (r.Name == "LoadFile" || r.Name == "LoadPreparedOrFile")).Select(i => ((MethodReference)i.Operand).FullName).ToList();
+            Check(loads.Count == 1 && loads[0] == "System.Reflection.Assembly MNO.Compat.Paths::LoadPreparedOrFile(System.String)",
+                "LoadoutSelector loads its companion through MNO.Compat.Paths.LoadPreparedOrFile (" + String.Join("; ", loads) + ")");
+            foreach (var (original, written, label) in new[] { (betaOriginal, betaFixed, "LoadoutManagerBeta"), (selectorOriginal, selectorFixed, "LoadoutSelector") }) {
+                var missing = new List<string>();
+                foreach (var r in written.GetMemberReferences()) {
+                    if (r.DeclaringType?.Scope?.Name != "Seapower-Scripts" && r.DeclaringType?.Scope?.Name != "Seapower-Scripts.dll") continue;
+                    var t = r.DeclaringType.Resolve();
+                    if (t == null || (r is MethodReference mr && mr.Resolve() == null) || (r is FieldReference fr && fr.Resolve() == null)) missing.Add(r.FullName);
+                }
+                Check(missing.Count == 0, "the fixed " + label + " names no missing game member (" + String.Join("; ", missing.Take(4)) + ")");
+                var names = written.AssemblyReferences.Select(a => a.Name).ToList();
+                var added = names.Except(original.AssemblyReferences.Select(a => a.Name)).ToList();
+                Check(added.SequenceEqual(new[] { "MNO.Compat" }) && !names.Contains("MNO.Preparer"),
+                    "the fixed " + label + "'s only new reference is MNO.Compat (" + String.Join(", ", added) + ")");
+                Check(written.Assembly.Name.Name == original.Assembly.Name.Name && written.Assembly.Name.Version == original.Assembly.Name.Version,
+                    "the fixed " + label + " keeps its assembly name and version");
+            }
+        }
+        // In the game: Keel loads the load-first image with Assembly.LoadFrom
+        // before the entry starts; the entry then asks for its Workshop
+        // companion by path and gets that already loaded, checked copy. Any
+        // other file loads as Assembly.LoadFile would load it.
+        if (fixedBeta != null && File.Exists(fixedBeta)) {
+            var paths = Assembly.LoadFrom(Path.Combine(mod, "MNO.Compat.dll")).GetType("MNO.Compat.Paths", true);
+            var bridge = paths.GetMethod("LoadPreparedOrFile");
+            var first = Assembly.LoadFrom(fixedBeta);
+            var got = (Assembly)bridge.Invoke(null, new object[] { Path.Combine(clm, "LoadoutManagerBeta.dll") });
+            Check(ReferenceEquals(got, first), "LoadPreparedOrFile(<Workshop>/LoadoutManagerBeta.dll) returns the checked copy Keel loaded first (" + got?.Location + ")");
+            var other = (Assembly)bridge.Invoke(null, new object[] { Path.Combine(clm, "LoadoutManager.dll") });
+            Check(other != null && !ReferenceEquals(other, first) && Path.GetFullPath(other.Location) == Path.GetFullPath(Path.Combine(clm, "LoadoutManager.dll")),
+                "any other file loads from its own path, as Assembly.LoadFile does (" + other?.Location + ")");
+            Exception missingError = null;
+            try { bridge.Invoke(null, new object[] { Path.Combine(clm, "NoSuchFile.dll") }); }
+            catch (TargetInvocationException e) { missingError = e.InnerException; }
+            Check(missingError is FileNotFoundException, "a missing file throws FileNotFoundException, as Assembly.LoadFile does (" + missingError?.GetType().Name + ")");
+        }
+
+        // The author changes one of the two: both load as published.
+        string clmUpload = Path.Combine(scratch, "workshop", "3606134711");
+        Directory.CreateDirectory(clmUpload);
+        foreach (var x in Clm) File.Copy(Path.Combine(clm, x.File), Path.Combine(clmUpload, x.File));
+        string newBeta = Path.Combine(clmUpload, "LoadoutManagerBeta.dll");
+        File.Delete(newBeta);
+        using (var module = ModuleDefinition.ReadModule(Path.Combine(clm, "LoadoutManagerBeta.dll"))) { module.Mvid = Guid.NewGuid(); module.Write(newBeta); }
+        begin.Invoke(preparer, new object[] { new Dictionary<string, object> {
+            ["GameManagedPath"] = managed, ["NativeModuleSha256"] = nativeSha, ["CacheRoot"] = cache, ["ContractVersion"] = 1,
+            ["LoadedAssemblyNames"] = new[] { "BepInEx", "0Harmony", "Mono.Cecil", "Seapower-Scripts", "UnityEngine.CoreModule", "SeaPowerKeel" },
+        } });
+        var newBetaAnswer = Ask(newBeta, Sha(newBeta));
+        var oldSelector = Ask(Path.Combine(clmUpload, "LoadoutSelector.dll"), ClmSelector);
+        Check((string)newBetaAnswer["Decision"] == "Unchanged", "a new LoadoutManagerBeta upload loads as published: " + Show(newBetaAnswer));
+        Check((string)oldSelector["Decision"] == "Unchanged" && ((string[])oldSelector["LoadFirst"]).Length == 0 &&
+            ((string)oldSelector["Reason"]).Contains("only together with the companion it reviewed") && ((string)oldSelector["Reason"]).Contains("LoadoutManagerBeta"),
+            "and the reviewed LoadoutSelector beside it loads as published too, saying why: " + Show(oldSelector));
+        // The fixed companion alone (no entry beside it), at a new Keel start:
+        // loads as published.
+        begin.Invoke(preparer, new object[] { new Dictionary<string, object> {
+            ["GameManagedPath"] = managed, ["NativeModuleSha256"] = nativeSha, ["CacheRoot"] = cache, ["ContractVersion"] = 1,
+            ["LoadedAssemblyNames"] = new[] { "BepInEx", "0Harmony", "Mono.Cecil", "Seapower-Scripts", "UnityEngine.CoreModule", "SeaPowerKeel" },
+        } });
+        string lone = Path.Combine(scratch, "workshop", "lone-beta");
+        Directory.CreateDirectory(lone);
+        File.Copy(Path.Combine(clm, "LoadoutManagerBeta.dll"), Path.Combine(lone, "LoadoutManagerBeta.dll"));
+        var loneAnswer = Ask(Path.Combine(lone, "LoadoutManagerBeta.dll"), ClmBeta);
+        Check((string)loneAnswer["Decision"] == "Unchanged" && loneAnswer["Path"] == null,
+            "LoadoutManagerBeta without its LoadoutSelector is not adapted on its own: " + Show(loneAnswer));
+
+    AfterClm:
         // A new upload changes the hash: it loads as published, with MNO's notes.
         string upload = Path.Combine(scratch, "workshop", "3855033344", "MQ28LoyalWingmanAI.dll");
         Directory.CreateDirectory(Path.GetDirectoryName(upload));

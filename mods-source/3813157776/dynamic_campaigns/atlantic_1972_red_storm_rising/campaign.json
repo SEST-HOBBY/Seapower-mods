@@ -13,7 +13,7 @@
     {
       "id": "red",
       "name": "Soviet Union / Warsaw Pact",
-      "newspaper": "Krasnaya Zvezda",
+      "newspaper": "Severny Vympel",
       "nations": ["Soviet", "DDR", "Poland", "Bulgaria", "Romania", "Egypt", "Syria"],
       "hq": "NORTHERN FLEET SEVEROMORSK",
       "command": "MAIN NAVAL STAFF MOSCOW",
@@ -24,7 +24,7 @@
     {
       "id": "blue",
       "name": "NATO and its allies",
-      "newspaper": "Stars and Stripes",
+      "newspaper": "North Atlantic Service Journal",
       "nations": ["US", "UK", "Canada", "Norway", "Denmark", "Germany", "Netherlands", "France", "Portugal", "Italy", "Greece", "Turkey", "Iceland"],
       "hq": "CINCLANTFLT NORFOLK",
       "command": "CNO WASHINGTON DC",
@@ -36,6 +36,7 @@
   ],
   "warWill": {
     "start": 1000,
+    "most": 1000,
     "starts": {"red": 1000, "blue": 1000},
     "keyBase": 50,
     "majorBase": 20,

@@ -291,7 +291,7 @@ def credits_text(staged):
     profiles = sum(1 for rel in staged if rel.startswith("ui/profiles/"))
     if profiles:
         L += ["", f"The {profiles} encyclopedia pictures in ui/profiles/ are real",
-              "photographs from the SEST gallery. Each carries its photographer",
+              "photographs from the MNO Gallery. Each carries its photographer",
               "and licence on the picture; the full credits, with sources, are",
               "in Gallery/PHOTO_CREDITS.txt."]
     # The photographs and charts the runtime puts on a generated battle's
@@ -299,11 +299,25 @@ def credits_text(staged):
     if "gco_briefing/GCO-BRIEFING-CREDITS.txt" in staged:
         L += ["", "The photographs a Global Command Operations battle briefing",
               "shows (gco_briefing/banners.bin) are real photographs from the",
-              "SEST gallery, cropped; each is shown with its creator and",
+              "MNO Gallery, cropped; each is shown with its creator and",
               "licence, and all are listed with their sources in",
               "gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them",
               "(gco_briefing/charts.bin) are drawn by SEST from Natural Earth",
               "map data (naturalearthdata.com, public domain)."]
+    # Another campaign mod's commander portraits GCO's picker reads in place
+    # (gco_commanders/manifest.json "external"): credited to their author,
+    # nothing of theirs is shipped.
+    if "gco_commanders/manifest.json" in staged:
+        import json as _json
+        for x in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig")).get("external", []):
+            L += [""] + textwrap.wrap(
+                f"Commander portraits from {x['title']} by {x['author']} (workshop "
+                f"{x['workshop']}), with its author's agreement: while that mod is "
+                f"loaded, Global Command Operations' commander picker also shows its "
+                f"portraits for {len(x['navies'])} navies, read from that mod's own "
+                f"{x['folder']} folder. None of its files are copied or shipped here; "
+                f"the portraits stay its author's. {x['switch']}=0 under [Runtime] in "
+                f"plugins/sest_runtime.ini turns them off.", 66)
     # Read off what is staged, like the rest of this file: a campaign that
     # ships ribbon art ships its SOURCES.txt beside it.
     ribbon_notes = sorted(rel for rel in staged if rel.startswith("campaigns/")

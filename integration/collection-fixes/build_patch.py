@@ -1000,13 +1000,16 @@ def main():
     # Tigers), and the mod's one squadron is named "S-70B-2 'Tiger'" - but
     # both its [Default] and [Squadron1] say Nation=US, so every one on an RAN
     # deck showed the US flag. One delta per section: Nation=Australia.
-    t = read("3403661005", "aircraft/S-70B-2_Seahawk_squadrons.ini").replace("\r\n", "\n")
+    # The donor was 3403661005's own file until MNO 1.2 retired that item;
+    # Royal Australian Defence Forces ships the same file, byte for byte,
+    # beside its copy of the model (aircraft/ran_S-70B-2_Seahawk/).
+    t = read("3455404959", "aircraft/ran_S-70B-2_Seahawk/S-70B-2_Seahawk_squadrons.ini").replace("\r\n", "\n")
     if "NumberOfSquadrons=1" not in t:
         sys.exit("S-70B-2_Seahawk_squadrons: donor no longer one squadron - rebase")
     t = edit(t, r"^Nation=US$", "Nation=Australia", 2, "S-70B-2_Seahawk_squadrons")
     write("aircraft/S-70B-2_Seahawk_squadrons.ini", t,
-          "SEST Collection Fixes - base: 3403661005's squadron table for the\n"
-          "RAN's S-70B-2. One delta: Nation=US -> Australia in [Default] and\n"
+          "SEST Collection Fixes - base: the S-70B-2's squadron table (3403661005's,\n"
+          "as 3455404959 ships it). One delta: Nation=US -> Australia in [Default] and\n"
           "[Squadron1], 816 Squadron's 'Tiger'.")
     built.append("S-70B-2_Seahawk_squadrons")
 
@@ -1300,9 +1303,9 @@ STALE_VANILLA_SENSORS = {
     # carries the game's own section as it stood until then, key for key, so
     # until 0.9.0 it changed nothing and since 0.9.0 it holds every aircraft
     # that mounts the set at the old range. (The deprecated Wedgetail mod's
-    # older copy of the whole file names it too, below the PLAN mod; that copy
-    # is a larger matter, in docs/campaigns/southern-watch/build-notes.md.)
-    "AN/ASQ-81V2": (("3417801942", "3499239964"),
+    # older copy of the whole file named it too, below the PLAN mod, until
+    # MNO 1.2 retired that item; docs/campaigns/southern-watch/build-notes.md.)
+    "AN/ASQ-81V2": (("3417801942",),
                     "Sea Power 0.9.0 cut this MAD's MaxDetectionRange from 1.0 to 0.5 nm.\n"
                     "The Chinese Navy (PLAN) mod restates the section as the game had it\n"
                     "before, so the Sea Kings, the MV-75 and the other aircraft that\n"
@@ -1370,6 +1373,35 @@ def restore_vanilla_sensor_sections():
 # those fixes (found 16 Dec 2026). A newest build with no export stops the
 # build rather than restoring an older build's text.
 STALE_SENSOR_COPY = "3499239964"
+# MNO 1.2 retired the item (owner, 19 Dec 2026: the E-7A is now Modern RAN's).
+# Its old text is not gone with it: the KC-135 item's copy (STALE_VANILLA_COPIES),
+# P-750 Meteorit-A and the French helicopter package carry the same pre-0.9.0
+# sections word for word, and RADF (STALE_COMBAT_COPIES) its Type 293Q, all
+# lower in the load order, so 25 sensors would fall back to old values. The
+# item's game sections are kept as build input (STALE_SENSOR_REFERENCE) and
+# stand in its old slot, just below STALE_SENSOR_SLOT_BELOW, so this restore
+# writes what it wrote while the item was loaded.
+STALE_SENSOR_REFERENCE = (Path(__file__).resolve().parent / "retired-upstream" / STALE_SENSOR_COPY
+                          / "systems" / "sensors.ini")
+STALE_SENSOR_SLOT_BELOW = "3808882954"
+
+
+def stale_sensor_definitions():
+    """system_definitions("sensors.ini"), with the retired copy in its old slot
+    when its item is no longer exported."""
+    defs = system_definitions("sensors.ini")
+    if (MODS / STALE_SENSOR_COPY / "systems" / "sensors.ini").is_file():
+        return defs
+    rank = load_rank()
+    if STALE_SENSOR_SLOT_BELOW not in rank:
+        sys.exit(f"{STALE_SENSOR_SLOT_BELOW} left the load order: re-decide STALE_SENSOR_SLOT_BELOW")
+    slot = rank[STALE_SENSOR_SLOT_BELOW] + 0.5
+    defs = {k: list(v) for k, v in defs.items()}
+    for name, header, body in ini_sections(read_file(STALE_SENSOR_REFERENCE).replace("\r", "")):
+        defs.setdefault(name, []).append((slot, STALE_SENSOR_COPY, header, body))
+    for v in defs.values():
+        v.sort(key=lambda t: t[0])
+    return defs
 
 
 def game_reference():
@@ -1395,7 +1427,7 @@ def restore_stale_sensor_copy():
         sys.exit(f"{game_file}: only {len(game)} sections - not the game's sensors.ini")
     held = set(STALE_VANILLA_SENSORS) | set(BROKEN_RADAR_KEYS) | set(MISSING_SENSORS)
     restored, blocks, sources = [], [], {}
-    for name, cands in sorted(system_definitions("sensors.ini").items()):
+    for name, cands in sorted(stale_sensor_definitions().items()):
         if name in held or name not in game:
             continue
         loaded = [c for c in cands if c[0] < 10**5]          # in the load order, or vanilla
@@ -1431,7 +1463,10 @@ def restore_stale_sensor_copy():
         sys.exit(f"sensors.ini would define these twice: {clash}")
     path.write_text(prior + ("\n" if prior else "")
                     + f"# Game sensor sections the deprecated E-7A item's pre-0.9.0 copy ({STALE_SENSOR_COPY}) "
-                      "would otherwise hold.\n\n" + "\n".join(blocks), encoding="utf-8")
+                      + ("would otherwise hold.\n\n" if (MODS / STALE_SENSOR_COPY).is_dir() else
+                         "held until MNO 1.2 retired it, kept at these values so the\n# same old text "
+                         "other mods lower in the load order carry does not take them back.\n\n")
+                    + "\n".join(blocks), encoding="utf-8")
     return restored, sources
 
 # Sensor types that units mount but NO mod defines, so the sensor is inert.
@@ -1441,6 +1476,12 @@ def restore_stale_sensor_copy():
 #
 #   new type          donor                       who mounts it (mission units)
 MISSING_SENSORS = {
+    "SPQ-9B": ("3499239964", "SPQ-9B",
+               "US Navy X-band search radar of the Flight IIA and III Burkes. "
+               "Euromod - Modern US Navy's Burkes (13 hulls) mount it under this "
+               "name and no mod MNO requires defines it: until MNO 1.2 the "
+               "deprecated E-7A item's sensors.ini did. Carried over unchanged "
+               "from that copy (retired-upstream/3499239964)."),
     "Side_Globe": ("_vanilla/original", "Gurzuf",
                    "Soviet shipboard noise jammer, NATO's Side Globe. Donor is "
                    "vanilla's own Side Globe, which 0.8.3 (1 Oct 2026) added "
@@ -1605,7 +1646,9 @@ def build_missing_sensors():
             if re.search(rf"^\[{re.escape(name)}\]", read_file(f), re.M):
                 sys.exit(f"{name} is now defined by {f.parts[-3]} - drop it from "
                          "MISSING_SENSORS rather than shadowing upstream")
-        src = read_file(MODS / donor_mod / "systems" / "sensors.ini")
+        src = read_file(STALE_SENSOR_REFERENCE if donor_mod == STALE_SENSOR_COPY
+                        and not (MODS / donor_mod).is_dir()
+                        else MODS / donor_mod / "systems" / "sensors.ini")
         # 0.8.3 writes "[Gurzuf] # Side Globes": a header may carry a comment.
         m = re.search(rf"^\[{re.escape(donor_sec)}\][^\n]*\n(.*?)(?=^\[|\Z)", src, re.S | re.M)
         if not m:
@@ -3119,6 +3162,17 @@ _KH55 = dict(
     why="The Tu-95 mod drew its four Kh-55 variants as the stock Tomahawk. The TU-160 mod's "
         "Kh-55 model is the missile's own, with its folded-wing carriage part for the first "
         "2 s. The Tu-95MS of Southern Watch 08's Russian air group carries them.")
+
+# Rounds another mod #!aliases, checked by hand. The game reads an #!alias
+# base as shipped: an #!extend on the base path (the model stub) does not
+# reach the alias, so the alias keeps the base author's model and keys.
+#   (round, alias file under mods-source) -> why that is acceptable
+ALIAS_READERS_DECIDED = {
+    ("usn_rum-139c", "3814016483/ammunition/jmsdf_ffm_type07_asroc_proxy.ini"):
+        "JMSDF Fleet's Type 07 ASROC proxy (a Required Item from MNO 1.2) keeps "
+        "Euromod's RUM-139C as shipped, RUR-5 model included; no SEST mission fires it",
+}
+
 MISSILE_MODELS = {
     # Fired at the player: the combat history counts ir_nasir.
     "ir_nasir": dict(
@@ -3392,14 +3446,16 @@ def layer_index():
     order, then the game's own files. Paths match without regard to case, as
     the game's layer index does (OrdinalIgnoreCase)."""
     rank = load_rank()
-    # SEST Stat Fixes builds after every pack and only sets published figures
-    # (mass, range, speed, warhead...), never a model or effect key, and it
-    # refuses a key another SEST stub sets. Reading its previous build here
-    # would make this pack's guards depend on whether that output is on disk
-    # (build_all --from-scratch deletes it first, a plain run does not).
+    # SEST Stat Fixes and SEST Aerial Refuelling build after every pack and
+    # only set published figures (mass, range, speed, warhead...) or refuelling
+    # data, never a model or effect key this pack guards, and they refuse a key
+    # another SEST stub sets. Reading their previous build here would make this
+    # pack's guards depend on whether that output is on disk (build_all
+    # --from-scratch deletes it first, a plain run does not).
+    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling"}
     layers = [(rank.get("SEST_Integration", -1), "SEST_Integration", p)
               for p in sorted((ROOT / "integration").glob("*/SEST_*"))
-              if p.is_dir() and p.parent.name != "dist" and p.name != "SEST_Stat_Fixes"]
+              if p.is_dir() and p.parent.name != "dist" and p.name not in late]
     layers += [(r, t, MODS / t) for t, r in rank.items()
                if t != "SEST_Integration" and (MODS / t).is_dir()]
     layers.append((len(rank), "_vanilla/original", MODS / "_vanilla" / "original"))
@@ -3531,7 +3587,9 @@ def missile_stub(uid, spec):
         sys.exit(f"{uid}: {mod}'s file is an alias/extend itself - extend its base instead")
     aimed = [(kw, p) for kw, t, p in header_targets().get(rel, [])
              if not (t == "SEST_Integration" and p.parent.name == "ammunition_overwrite"
-                     and p.name.lower() == name.lower())]
+                     and p.name.lower() == name.lower())
+             and not (kw == "alias" and (uid, p.relative_to(MODS).as_posix().lower())
+                      in ALIAS_READERS_DECIDED)]
     if aimed:
         sys.exit(f"{uid}: " + "; ".join(f"{p.relative_to(ROOT).as_posix()} #!{kw}s it"
                                         for kw, p in aimed)
@@ -3972,6 +4030,11 @@ RU_AIRCRAFT = {
                              "carriers alike, as wp_su-33 on the fictional Varyag", None),
     "wp_mig-31bm": (ALL_SOVIET, "the MiG-31BM, the upgrade approved after state tests in "
                                 "2008 (ServiceDate 2012)", None),
+    "civ_il96_aeroflot": (ALL_SOVIET, "the Il-96-300 in Aeroflot service (its own ServiceDate "
+                                      "1992); the type entered airline service after 1991", None),
+    "civ_il96_rossiya_pu": (ALL_SOVIET, "the Il-96-300PU of the Rossiya special flight detachment, "
+                                        "the Russian president's aircraft (its own ServiceDate 1996)",
+                            None),
     "wp_mig-31k": (ALL_SOVIET, "the MiG-31K, the Kinzhal carrier (ServiceDate 2017)", None),
     "wp_mig-35": (ALL_SOVIET, "the MiG-35, in Russian service from June 2019", None),
     "wp_mig-29k_941": (ALL_SOVIET, "the MiG-29K/KR, product 9.41, first flown in 2007 and "

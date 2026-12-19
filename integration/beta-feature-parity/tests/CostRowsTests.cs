@@ -93,6 +93,16 @@ static class CostRowsTests
         Check(texts[3].Trim() == "nothing ×2 @ ? = ? | no reference-year price" && kinds[3] == "Item", "An unpriced round shows ? and its note: " + texts[3].Trim());
         Check(before == (string)ledgerType.GetMethod("Serialize", All).Invoke(ledger, null), "Building rows leaves the saved quantity record unchanged");
         Check(Enum.GetNames(runtime.GetType("Sest.RuntimeFixes.CostLineKind", true)).Contains("Item"), "Item row kind exists for the native typography");
+        // 1.10.1: a lost deck's stock is recorded as "deck/<round>"; the price
+        // lookup reads the name after the last '/', and the row says it is
+        // deck stock.
+        object deckLedger = Activator.CreateInstance(ledgerType, true);
+        var deckAmmo = (Dictionary<string, long>)ledgerType.GetField("Ammo", All).GetValue(deckLedger);
+        deckAmmo["deck/usn_agm-114l"] = 2; deckAmmo["usn_agm-114l"] = 1;
+        var deckRows = ((IList)runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true).GetMethod("Items", All).Invoke(null, new object[] { "Enemy stores", deckLedger, reference }))
+            .Cast<object>().Select(r => Get<string>(r, "Text").Trim()).ToList();
+        Check(deckRows.Count == 3 && deckRows[1] == "usn_agm-114l (deck stock, est.) ×2 @ $100,000 = $200,000 | weaponcosts.ini [usn_agm-114l]", "A deck stock row prices the round itself and says it is deck stock: " + string.Join(" / ", deckRows));
+        Check(deckRows[2] == "usn_agm-114l ×1 @ $100,000 = $100,000 | weaponcosts.ini [usn_agm-114l]", "The same round carried aboard stays its own row: " + string.Join(" / ", deckRows));
         Console.WriteLine("Cost row and SEST catalog fallback checks passed: " + checks + " assertions on in-memory catalogs; no game execution.");
     }
 }

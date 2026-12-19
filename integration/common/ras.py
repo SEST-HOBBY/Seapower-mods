@@ -1025,7 +1025,10 @@ AIRGROUP_FIXES = {"usn_mh-60r_26": ("usn_mh-60r", "Squadron1")}
 # in their air group, deck parking and hangar props. Every whole-token use in
 # the copies this pack ships is repointed; the replenishment build stops when
 # the old id comes back or the new one goes (validate()).
-UNIT_RENAMES = {"usmc_ch-53e": "usmc_ch-53d"}
+# 19 Dec 2026: US Naval Aviation (v147) ships usmc_ch-53e again beside the
+# CH-53D, and Modern US Navy's Wasp and Tarawa decks now carry the CH-53E
+# themselves, so the repoint is gone and the decks are the authors' own.
+UNIT_RENAMES = {}
 _AIRGROUP_LINE = re.compile(r"^([A-Za-z0-9_.()'-]+)=(Squadron\d+),(\d+)[ \t]*$", re.M)
 
 

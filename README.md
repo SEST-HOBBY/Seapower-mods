@@ -75,7 +75,9 @@ The 27 packs, as `local_packs` lists them: `SEST_A10C_Plus`, `SEST_ADF_Persisten
 aircraft), `SEST_Gallery`, `SEST_Name_Fixes`, `SEST_World_Campaign` (the Dynamic Campaign
 Mod's world campaign), `SEST_Modern_Aircraft` (the modern aircraft review: hidden
 loadouts restored, altitude presets, F-15E/EX flight data, new loadouts), `SEST_Combat_Costs` (documented USD catalog compatibility),
-`SEST_Stat_Fixes` (sourced unit and weapon figures from the 18 Dec 2026 stat audit, one `#!extend` each)
+`SEST_Stat_Fixes` (sourced unit and weapon figures from the 18 Dec 2026 stat audit, one `#!extend` each),
+`SEST_Aerial_Refuelling` (tankers that give fuel from where their models put the hose or boom, at published
+rates, with booms that move, and every aircraft that carries a probe or receptacle able to receive; one `#!extend` each)
 and `SEST_Campaign` (the five campaigns; from a window their story names - Weapons Free
 and Tasman Crossing in the two RAN campaigns, the first in Red Line - every force
 allocation offers the whole roster with the allied fleet - carriers, amphibious and supply

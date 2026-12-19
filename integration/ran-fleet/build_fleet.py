@@ -580,7 +580,12 @@ def main():
             problems.append(f"{ship_id}: patch mode must write the donor's own id, "
                             f"got {donor}")
     for helo in HELOS.split(","):
-        if not list(MODS.glob(f"*/aircraft/{helo}.ini")):
+        # A Required Item's, or one a SEST pack defines: S-70B-2_Seahawk is
+        # SEST Allied Fixes' since MNO 1.2 retired the deprecated item that
+        # shipped it (3403661005).
+        if not (list(MODS.glob(f"*/aircraft/{helo}.ini"))
+                or [p for p in ROOT.glob(f"integration/*/SEST_*/aircraft/{helo}.ini")
+                    if "dist" not in p.parts]):
             problems.append(f"helo not found in any mod: {helo}")
     for mod, round_ in REFRESH_ROUNDS.items():
         if not (MODS / mod / "ammunition" / f"{round_}.ini").exists():

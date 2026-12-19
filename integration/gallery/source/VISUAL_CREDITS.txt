@@ -1,4 +1,4 @@
-SEST VISUAL OVERHAUL — SOURCES AND MODIFICATIONS
+MNO GALLERY VISUALS — SOURCES AND MODIFICATIONS
 No AI imagery is included. Each source keeps its own licence.
 
 visuals/flags/source/australia.svg
@@ -720,6 +720,13 @@ Licence: Public domain https://commons.wikimedia.org/wiki/File:French_Caesar_sel
 Changes: Conventional Lanczos resize and dark letterboxing. No cropping, recolouring, generative fill, AI enhancement or AI imagery.
 Photographic source fitted to widescreen canvas.
 
+visuals/flags/png/meridian.png
+Meridian Maritime Group (fictional company flag, MNO campaigns)
+Creator: MNO, drawn in Pillow for this collection (a navy field, a gold meridian, a white sea lane and a four-point star)
+Source: integration/common/flags.py
+Licence: CC0 - an MNO original with no real-world flag as its source
+Changes: None. No generative AI.
+
 STEAM ARTWORK (visuals/steam/)
 Made for the SEST Steam pages from the photos below: cropped, darkened, text added. No AI imagery.
 
@@ -838,11 +845,4 @@ Used in: Global Maritime Operations 2028 (world campaign card)
 World campaign chart (the world campaign card's inset)
 Creator: SEST, drawn by integration/gallery/steam_art/world_map.py from the campaign's own file (every base and patrol, by coalition) over the global-land-mask 1 km land grid (NOAA GLOBE elevation data, public domain)
 Licence: CC0 - a SEST original
-Changes: None. No generative AI.
-
-visuals/flags/png/meridian.png
-Meridian Maritime Group (fictional company flag, SEST campaigns)
-Creator: SEST, drawn in Pillow for this collection (a navy field, a gold meridian, a white sea lane and a four-point star)
-Source: integration/common/flags.py
-Licence: CC0 - a SEST original with no real-world flag as its source
 Changes: None. No generative AI.

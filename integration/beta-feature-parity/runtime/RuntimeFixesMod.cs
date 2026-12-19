@@ -9,19 +9,17 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.9.0";
+	internal const string Version = "1.14.0";
 
 	public void TriggerEntryPoint()
 	{
+		// 1.13: one line with the start's time and its longest steps
+		// (StartupClock.cs), whatever way the start ends (finally below).
+		StartupClock.Begin();
 		try
 		{
 			Assembly assembly = Api.FindType("SeaPower.ObjectBase").Assembly;
-			string text;
-			using (FileStream inputStream = File.OpenRead(assembly.Location))
-			{
-				using SHA256 sHA = SHA256.Create();
-				text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
-			}
+			string text = Api.FileSha256Hex(assembly.Location);
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
@@ -232,8 +230,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (while each is still the reviewed picture), adds SEST's own, and
 			// gives the traits and navies it names new words; DCM's own campaigns
 			// and files are untouched (WorldCommanders.cs). Binds DCM on its own,
-			// never throws and logs one line either way.
+			// never throws and logs one line either way. Another campaign mod's
+			// portraits the manifest lists under "external" (Pacific 2027) are
+			// added only with their own switch at 1 (WorldCommandersPacific2027,
+			// off when absent) and while that mod is loaded, read in place.
+			WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");
 			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
+			// Default on: WorldCommanderName=0 in [Runtime] keeps DCM's picker
+			// rule (a new face keeps the name). On, in GCO's campaigns a new
+			// face draws a new name while the name box still holds the drawn
+			// one, as DCM already does for a new navy (WorldCommanderName.cs).
+			WorldCommanderName.Start(assembly, Policy.TextOption(lines, "WorldCommanderName", "1") == "1");
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
 			// briefing. On, a Global Command Operations battle opens with a
@@ -350,6 +357,23 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
 					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
 			}
+			// 1.2, default on: MissionWeather=0 in [Runtime] keeps every
+			// mission's one map-wide weather. On, in missions that are not
+			// Dynamic Campaign Mod battles, the mission's timed weather moves
+			// across the map as fronts, showers, thunderstorms and fog banks
+			// drift with the wind (the day's weather from DCM's model with MNO's
+			// world climate), the weather follows the view, METOC forecasts the
+			// fronts where you look, and visual, IR and radar checks see the
+			// weather along each line (a ship behind a squall, an aircraft in a
+			// storm's cloud). MissionWeatherMapLayer=0 leaves out the tactical
+			// map's "Mission weather" layer (showers, storms, fog banks, fronts).
+			// MissionWeatherDiagnostics=1 logs the view, the sensors and the map
+			// every 30 s (MissionWeather.cs, ZoneSensors.cs, MissionWeatherMap.cs).
+			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
+			{
+				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1");
+			}
 			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
 			// own Tacview recording exactly as it writes it. On (only when the
 			// player has Tacview turned on in the game's options), the .acmi file
@@ -370,6 +394,39 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				PatchCensus.Start(assembly, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
 					"AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST"));
 			}
+			// 1.10, default on (owner, 18 Dec 2026): MissionEndChoice=0 in
+			// [Runtime] keeps the game's own mission ending. On, a mission whose
+			// objectives are decided stays open: its closing message is the
+			// game's Outro message (Continue playing / Exit mission), the result
+			// stays as it was, kills and losses keep counting toward the score,
+			// a friendly, neutral or civilian unit destroyed by the player's
+			// forces after that point loses the mission, a time limit still ends
+			// it, and the pause menu's Exit reads End Mission (MissionEndChoice.cs,
+			// MissionEndRules.cs). Every mission, DCM battles included; binds the
+			// game on its own and fails closed with one log line.
+			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// UNREP handoff (on in MNO 1.2, where [CT] UNREP is a Required Item):
+			// while AGM-114's [CT] UNREP (3817593145) is running, a ship it fits
+			// out as a supplier loads with its supply sections only; MNO's extra
+			// supply keys are left out (UnrepHandoff.cs). UnrepHandoff=0 keeps MNO's.
+			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path, fullName);
+			// 1.11, default on (owner, 19 Dec 2026): the game's ini writer
+			// rewrote a key containing the old value, losing scenario high
+			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
+			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
+			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
+			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
+			// loadouts"): an aircraft offers every load any ticked mod lists
+			// for it, not only the highest mod's list (LoadoutMerge.cs,
+			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
+			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
+			// campaign's task force planner and in battle): R.A.T.S. Topographic
+			// Map also draws on the planning maps (campaign Task Force map, DCM's
+			// campaign map, Instant Action setup) through its own mission session
+			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
+			// it to battles.
+			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
@@ -399,6 +456,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 		catch (Exception error8)
 		{
 			Api.LogFailure("inactive", error8);
+		}
+		finally
+		{
+			string took = StartupClock.End();
+			if (took != null)
+			{
+				Api.Log(took);
+			}
 		}
 	}
 }

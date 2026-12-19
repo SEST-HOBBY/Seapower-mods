@@ -504,7 +504,7 @@ class StaleE7ASensors(unittest.TestCase):
     def setUpClass(cls):
         cls.build = builder()
         cls.game = read(cls.build.GAME_REFERENCE / "systems" / "sensors.ini")
-        cls.e7a = read(ROOT / "mods-source/3499239964/systems/sensors.ini")
+        cls.e7a = read(cls.build.STALE_SENSOR_REFERENCE)
         cls.rsa = read(ROOT / "mods-source/3413868677/systems/sensors.ini")
         cls.built = read(FIXES / "systems" / "sensors.ini")
 
@@ -631,9 +631,9 @@ class RussianRegistration(unittest.TestCase):
         self.assertEqual(sorted(self.air),
                          sorted(uid + self.b.RU_AIR_STUB_SUFFIX for uid in self.b.RU_AIRCRAFT))
         self.assertEqual((len(self.b.RU_REREGISTER), len(self.b.RU_BY_SECTION), len(self.b.RU_AIRCRAFT)),
-                         (16, 11, 35))
+                         (16, 11, 37))
         self.assertEqual(len(self.stubs), 27)
-        self.assertEqual(len(self.air), 35)
+        self.assertEqual(len(self.air), 37)
 
     def test_the_lists_are_apart_and_the_pashin_is_in_none(self):
         hulls = [self.b.RU_REREGISTER, self.b.RU_BY_SECTION, self.b.RU_LEFT_SOVIET]

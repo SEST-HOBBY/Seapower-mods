@@ -84,7 +84,7 @@ internal static class WorldRussianNavy
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(BookType, false) != null);
+        var a = DcmAttach.Find(BookType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
@@ -103,10 +103,7 @@ internal static class WorldRussianNavy
     // Returns the one line that says what was done.
     internal static string Apply(Assembly a)
     {
-        string image = BetaAssemblyPolicy.OriginalLocation(a), sha;
-        using (var hash = SHA256.Create())
-        using (var stream = File.OpenRead(image))
-            sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
         if (DcmImages.Refusal(sha, "the Russian navy") is string refused)
             return "not hooked: " + refused + "; " + Retained;
         var book = a.GetType(BookType, false);

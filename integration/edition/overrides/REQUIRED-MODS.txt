@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.1.1 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.2 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-219 Workshop items. The first group each supply a file a mission or
+227 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -20,6 +20,11 @@ files, so this changes no shared file).
 
 The five Sensor View items its author removed from the Workshop in
 December 2026 are no longer listed; 1.0 was tested without them.
+Pog Frog's two [DEPRECATED] items (E-7A Wedgetail 3499239964,
+S-70B-2 Seahawk 3403661005) left in 1.2: MNO's E-7A now flies on
+Modern RAN's raaf_e-7a and its Seahawk draws RADF's model.
+ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) left
+in 1.2 too: THE REDFOR MOD ships every file they had.
 
 Workshop id   supplies                         mod
 
@@ -27,8 +32,6 @@ Workshop id   supplies                         mod
 3587091564    a unit a mission places          3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
 3781062859    a unit a mission places          <<E-3G>>
 3673908868    a unit a mission places          <<Tu-16N>>
-3499239964    a unit a mission places          [DEPRECATED] E-7A Wedgetail
-3403661005    a model a unit draws             [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles
 3414146266    a unit a mission places          A-10A Thunderbolt II
 3459682829    a weapon a loadout hangs         A-10C
 3855256787    a weapon a loadout hangs         ADM-160-N MALD-N
@@ -83,6 +86,7 @@ Workshop id   supplies                         mod
 3755769170    a unit a mission places          F-2A 'Viper Zero'
 3607989779    a weapon a loadout hangs         F-35C Lightning II Alt. Loadouts
 3430135740    a unit a mission places          F/A-18 Murder Hornet with AIM-174B
+3849836588    a weapon a loadout hangs         FAMM and MACE Loadouts
 3673703427    a unit a mission places          Fattah-1
 3672497668    a unit a mission places          Fattah-2
 3373960386    a unit a mission places          Flight Deck Ops
@@ -213,31 +217,37 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (21), and left in the order
+Also enabled while this was built (17), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
+[CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2.
+UNREP (and TRAM's reloads through it) runs on the game's default
+branch; on the beta branch (0.9.3-261216b) Keel
+reports that it failed to start, and MNO keeps its own replenishment
+there until UNREP is updated for that build.
 
+3851022357    library                          [CT] TRAM
+3817593145    library                          [CT] UNREP
 3774105087    library                          Automatic SAR
 3768036424    library                          Better TacMap
 3807187341    library                          Combat Cost Tracker
 3819427362    library                          Contact Log
+3839698527    library                          Controls & Settings
 3806686336    library                          Coordinated Strike Tool
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded
-3569219326    shadowed                         ISKANDER-K
 3432592449    shadowed                         Nimitz Expanded
 3843688859    library                          R.A.T.S. Rigging
 3833019654    library                          R.A.T.S. Sensor Views
 3796706214    library                          Real photos of airplanes and helicopters
 3826396311    library                          Sea Power Pop-Out Windows
 3826122523    library                          Sea Power Topographic Map
-3636213685    shadowed                         wp_sattelite_center
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (26):
+In the collection for other campaigns and scenarios (34):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt because 1.0 was tested with them enabled. The
@@ -245,6 +255,8 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
+3858095188    other campaigns                  Civil Airliners - VIP & State Transports
+3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
@@ -256,12 +268,18 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3410473695    other campaigns                  Ground Upgrade: MBT
 3856830765    other campaigns                  Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)
 3556629790    other campaigns                  ICBM silos
+3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3759042728    other campaigns                  Mare Nostrum '28
 3840530663    other campaigns                  Mil Mi-6 Hook
+3833955155    other campaigns                  Modern JMSDF Submarines
+3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
+3853598658    other campaigns                  MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
 3779799226    other campaigns                  Operation STEADFAST LANTERN
+3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
 3731931836    other campaigns                  Prithvi TBM (大地弹道导弹)
 3832576339    other campaigns                  RBS 15 KA - Swedish Coastal Missile Battery
+3835631007    other campaigns                  Saab JAS 39 Gripen - JAS 39A and JAS 39C
 3628247436    other campaigns                  Sea Venom - Aquilon
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3829171147    other campaigns                  Swedish Army Air Defence (Tridon Mk2)
@@ -279,6 +297,7 @@ to; the repository also builds each of them on its own.
 
 (local)       unit                             SEST A-10C+
 (local)       unit                             SEST ADF Persistent ISR
+(local)       library                          SEST Aerial Refuelling
 (local)       unit                             SEST Allied Fixes
 (local)       unit                             SEST B-52 ARRW
 (local)       unit                             SEST Collection Fixes
@@ -295,7 +314,7 @@ to; the repository also builds each of them on its own.
 (local)       library                          SEST Name Fixes
 (local)       unit                             SEST RAAF Bases
 (local)       unit                             SEST RAAF F-35A JATM
-(local)       squadron                         SEST RAAF Wedgetail
+(local)       unit                             SEST RAAF Wedgetail
 (local)       unit                             SEST Rafale F5
 (local)       unit                             SEST RAN Fleet
 (local)       squadron                         SEST Raptor Squadrons

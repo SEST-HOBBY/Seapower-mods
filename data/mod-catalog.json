@@ -1,8 +1,8 @@
 {
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
-    "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item.",
-    "count": 237,
+    "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing.",
+    "count": 249,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -340,6 +340,41 @@
         "SEST_Modern_Aircraft",
         "SEST_Combat_Costs"
       ]
+    },
+    {
+      "folder": "SEST_Aerial_Refuelling",
+      "source": "integration/aerial-refuelling",
+      "builder": "build_pack.py",
+      "title": "SEST Aerial Refuelling",
+      "build_after": [
+        "SEST_A10C_Plus",
+        "SEST_ADF_Persistent_ISR",
+        "SEST_Allied_Fixes",
+        "SEST_B52_ARRW",
+        "SEST_Collection_Fixes",
+        "SEST_F-15EX_Revamp",
+        "SEST_F-35C_JATM",
+        "SEST_F16CM_JATM",
+        "SEST_Growler_NGJ_MALICE",
+        "SEST_Intercept_Model",
+        "SEST_JMSDF_Mogami",
+        "SEST_RAAF_Bases",
+        "SEST_RAAF_F-35A_JATM",
+        "SEST_RAAF_Wedgetail",
+        "SEST_RAN_Fleet",
+        "SEST_Rafale_F5",
+        "SEST_Raptor_Squadrons",
+        "SEST_Replenishment",
+        "SEST_TacMap_Colors",
+        "SEST_Cross_Deck",
+        "SEST_Campaign",
+        "SEST_Gallery",
+        "SEST_Name_Fixes",
+        "SEST_World_Campaign",
+        "SEST_Modern_Aircraft",
+        "SEST_Combat_Costs",
+        "SEST_Stat_Fixes"
+      ]
     }
   ],
   "mods": [
@@ -350,8 +385,8 @@
       "author": "Pog Frog",
       "faction": "australia",
       "type": "fixed-wing",
-      "status": "deprecated",
-      "notes": "RAAF AEW&C, Boeing 737 NG with MESA radar. Marked deprecated by its author, but KEEP: it is the only source of E7A_Wedgetail, which missions in three of the five campaigns place (Southern Watch from Steel Highway on, Southern Reach/Tasman Shield, Red Line), the Southern Watch and Southern Reach rosters sell, and SEST RAAF Wedgetail patches. It stays in the load order and in the published collection on purpose - do not unsubscribe it. 13 Nov 2026: its systems/sensors.ini reads as a copy of the game's whole file older than the August 2026 export, the oldest in this repository (44 of its sections are that export's text, 197 match no export here, and it lacks keys the game has added, SignalProcessing and MaxConvergenceZones among them). It is the winning definition of 220 of the game's sensor sections that differ from the game's current text, [Eyes], [Optics], SPS-49, SPG-62, SQS-53 and MGK-355 among them; 24 of the 58 sections 0.9.0 changed are held by it. This predates 0.9.0 and was left for a round of its own on 3 Oct; restoring the game's sections, as SEST does for weapons.ini, is an open decision for the owner."
+      "status": "unsubscribed",
+      "notes": "RETIRED FROM MNO IN 1.2 (owner, 19 Dec 2026: \"Swap both in 1.2\"): out of data/load-order.tokens.txt, so out of LOAD-ORDER.txt, every REQUIRED-MODS.txt and the Required Items. MNO's E7A_Wedgetail, which its missions place, is now Euromod - Modern Royal Australian Navy's raaf_e-7a by #!alias (integration/raaf-wedgetail: the upgraded model, its MESA radar and AEW loadout, MNO's five squadrons in Modern RAN's RAAF/RAF/TAF/ROKAF liveries). Its pre-0.9.0 sensors.ini is kept as build input (integration/collection-fixes/retired-upstream/3499239964) so SEST Collection Fixes still holds the game's sections other mods' identical old copies would take back, and so its [SPQ-9B], which Euromod - Modern US Navy's Burkes mount and nothing else defines, ships in SEST Collection Fixes. Previously: RAAF AEW&C, Boeing 737 NG with MESA radar. Marked deprecated by its author, but KEEP: it is the only source of E7A_Wedgetail, which missions in three of the five campaigns place (Southern Watch from Steel Highway on, Southern Reach/Tasman Shield, Red Line), the Southern Watch and Southern Reach rosters sell, and SEST RAAF Wedgetail patches. It stays in the load order and in the published collection on purpose - do not unsubscribe it. 13 Nov 2026: its systems/sensors.ini reads as a copy of the game's whole file older than the August 2026 export, the oldest in this repository (44 of its sections are that export's text, 197 match no export here, and it lacks keys the game has added, SignalProcessing and MaxConvergenceZones among them). It is the winning definition of 220 of the game's sensor sections that differ from the game's current text, [Eyes], [Optics], SPS-49, SPG-62, SQS-53 and MGK-355 among them; 24 of the 58 sections 0.9.0 changed are held by it. This predates 0.9.0 and was left for a round of its own on 3 Oct; restoring the game's sections, as SEST does for weapons.ini, is an open decision for the owner."
     },
     {
       "id": "raaf-f-35a",
@@ -443,8 +478,8 @@
       "author": "Pog Frog",
       "faction": "australia",
       "type": "rotary",
-      "status": "deprecated",
-      "notes": "RAN ASW/ASST Seahawk. Marked deprecated by its author, but KEEP: it is the only source of S-70B-2_Seahawk, which the campaigns place (Before the Lifeline). SEST RAN Fleet's decks and air groups and SEST Collection Fixes' squadron table build on it. It stays in the load order and in the published collection on purpose - do not unsubscribe it. (Its description body still says 'currently WIP'.)"
+      "status": "unsubscribed",
+      "notes": "RETIRED FROM MNO IN 1.2 (owner, 19 Dec 2026: \"Swap both in 1.2\"): out of data/load-order.tokens.txt, so out of LOAD-ORDER.txt, every REQUIRED-MODS.txt and the Required Items. MNO keeps the S-70B-2_Seahawk unit (SEST Allied Fixes builds it from this item's last export, kept in integration/allied-fixes/retired-upstream/3403661005 with credit) on Royal Australian Defence Forces' copy of the same model (aircraft/ran_S-70B-2_Seahawk/, identical .obj, RAN texture); its agm-114 round ships in SEST Allied Fixes on the shared Hellfire model; the squadron table is read from RADF's identical copy. Its stale whole-file Oliver Hazard Perry and Spruance overrides are gone, so the game's current ships load. Previously: RAN ASW/ASST Seahawk. Marked deprecated by its author, but KEEP: it is the only source of S-70B-2_Seahawk, which the campaigns place (Before the Lifeline). SEST RAN Fleet's decks and air groups and SEST Collection Fixes' squadron table build on it. It stays in the load order and in the published collection on purpose - do not unsubscribe it. (Its description body still says 'currently WIP'.)"
     },
     {
       "id": "b-52g-agm-86",
@@ -2448,9 +2483,9 @@
       "author": "SKIBIDI_RIZZLER123",
       "faction": "russia",
       "type": "land",
-      "status": "active",
+      "status": "unsubscribed",
       "load_order": "Directly below THE REDFOR MOD, above wp_sattelite_center: REDFOR ships fuller versions of this mod's land_units/wp_iskander.ini and ammunition/wp_r-500.ini, and they must keep winning (the player's GULF ATTACK places wp_iskander). Below REDFOR this mod changes nothing in game.",
-      "notes": "Workshop 3569219326, by SKIBIDI RIZZLER (ApproximateVersion 0.7.7). The standalone, earlier release of THE REDFOR MOD's Iskander-K: wp_iskander, a kitbashed HEMTT holding two wp_r-500 (9M728) cruise missiles, fired through the vanilla SA-N-9 system; Nation=Soviet. wp_r-500: 270 nm, terrain following, installations only (it cannot target ships), conventional Power 64 (the vanilla Tomahawk's), with an r-500ecm jammer. REDFOR's copies add a launcher with raise/lower animation, a reload magazine, a 3M14 mesh and decoys. Every file and key it ships is REDFOR's, an identical copy, or SEST Name Fixes', so it is subscribed but inert. Catalogued 13 Oct 2026 from the export.",
+      "notes": "RETIRED FROM MNO IN 1.2 (owner, 19 Dec 2026: asked for removal candidates, 'Remove.'): out of data/load-order.tokens.txt, so out of LOAD-ORDER.txt, every REQUIRED-MODS.txt and the Required Items. It loaded nothing: THE REDFOR MOD (3732654992), a Required Item above it, ships every file it has, fuller or byte-identical, so nothing changes in game. Workshop 3569219326, by SKIBIDI RIZZLER (ApproximateVersion 0.7.7). The standalone, earlier release of THE REDFOR MOD's Iskander-K: wp_iskander, a kitbashed HEMTT holding two wp_r-500 (9M728) cruise missiles, fired through the vanilla SA-N-9 system; Nation=Soviet. wp_r-500: 270 nm, terrain following, installations only (it cannot target ships), conventional Power 64 (the vanilla Tomahawk's), with an r-500ecm jammer. REDFOR's copies add a launcher with raise/lower animation, a reload magazine, a 3M14 mesh and decoys. Every file and key it ships is REDFOR's, an identical copy, or SEST Name Fixes', so it is subscribed but inert. Catalogued 13 Oct 2026 from the export.",
       "overlaps": [
         "the-redfor-mod (same unit and round ids: wp_iskander, wp_r-500)",
         "iskander-m and iskander-tbm (the 9K720 ballistic Iskanders; this is the cruise-missile Iskander-K)"
@@ -2496,9 +2531,9 @@
       "author": "SKIBIDI_RIZZLER123",
       "faction": "russia",
       "type": "land",
-      "status": "active",
+      "status": "unsubscribed",
       "load_order": "Directly below ISKANDER-K, above French Air Force: below THE REDFOR MOD, whose byte-identical copies win; nothing it ships loads.",
-      "notes": "Workshop 3636213685, by SKIBIDI RIZZLER (ApproximateVersion 0.6.3). One installation, wp_sattelite_center. THE REDFOR MOD ships both of its files byte-identical; the only difference is the display name (the raw id here, SATCOM in REDFOR). Placed directly below REDFOR it is fully shadowed, so nothing it ships loads, and it could be unsubscribed without changing the install."
+      "notes": "RETIRED FROM MNO IN 1.2 (owner, 19 Dec 2026: asked for removal candidates, 'Remove.'): out of data/load-order.tokens.txt, so out of LOAD-ORDER.txt, every REQUIRED-MODS.txt and the Required Items. It loaded nothing: THE REDFOR MOD (3732654992), a Required Item above it, ships every file it has, fuller or byte-identical, so nothing changes in game. Workshop 3636213685, by SKIBIDI RIZZLER (ApproximateVersion 0.6.3). One installation, wp_sattelite_center. THE REDFOR MOD ships both of its files byte-identical; the only difference is the display name (the raw id here, SATCOM in REDFOR). Placed directly below REDFOR it is fully shadowed, so nothing it ships loads, and it could be unsubscribed without changing the install."
     },
     {
       "id": "clemenceau-class-carrier",
@@ -3361,6 +3396,177 @@
       "status": "active",
       "requires": [],
       "notes": "25 modern civilian ships: 22 cruise ships (Oasis, Voyager, Conquest, Royal, Odyssey, Wish classes) and 3 liners (Midnatsol class, F. Diamond), 753 MB. Added as a Required Item in MNO 1.1.1 at the owner's request (18 Dec 2026). Candidate for GCO civilian traffic later; not placed yet. Placement (repo): Bottom of the list (row 221 in 1.1.1). No whole-file collision. Its _info.ini says ExactVersion=0.9.3-261116, so on the public beta the game lists it as not declared compatible; it loads when the player presses Ignore."
+    },
+    {
+      "id": "controls-and-settings",
+      "workshop_id": "3839698527",
+      "title": "Controls & Settings",
+      "author": "AGM-114 (R.A.T.S., github.com/SEARATS/sp-controls)",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-keel (a Keel mod: Controls.dll 0.4.0)"
+      ],
+      "load_order": "Bottom of the list, directly above [CT] UNREP (row 220 in 1.2); Keel itself starts it before UNREP because UNREP's [Keel] Requires names it. No game data, so no file can collide.",
+      "notes": "A library for mod authors: in-game windows, tabs, tables, sliders and settings pages in the game's own UI. Code only (Controls.dll, README, CHANGELOG). Added as a Required Item in MNO 1.2 with [CT] UNREP at the owner's request (19 Dec 2026), because UNREP needs it. _info.ini declares [Compatibility] ExactVersion=0.9.3-261116, so on the beta (0.9.3-261216b) the game names it at start (Ignore carries on); it starts fine there under Keel (PC, 19 Dec 2026). No licence file in the Workshop item; nothing of it is copied into MNO."
+    },
+    {
+      "id": "ct-unrep",
+      "workshop_id": "3817593145",
+      "title": "[CT] UNREP",
+      "author": "AGM-114 ([CT])",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "controls-and-settings ([Keel] Requires=3839698527)",
+        "rats-keel (a Keel mod: UNREP.dll 0.2.20 with YamlDotNet)"
+      ],
+      "load_order": "Bottom of the list, directly below Controls & Settings (row 221 in 1.2), as tested on the PC 19 Dec 2026. No whole-file collision with MNO: its ship fittings are #!extend patches (unit_extensions) that add [UNREP] and [UNREPAmmoPools] sections, and native [SupplySystemN] holds on Sacramento, Kilauea and Boris Chilikin.",
+      "notes": "Underway replenishment by AGM-114: ship inventories, reserves and consumption, alongside UNREP and helicopter VERTREP, transfer queues and menus. Fits the 7 stock replenishment ships through #!extend vessels/<ship>.ini. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card), with Controls & Settings. MNO Runtime's UnrepHandoff hands the ships UNREP fits over to it (MNO keeps UNREP's keys and drops its own extra supply keys there) only while UNREP's code is running; MNO 1.2 also gives MNO's own 8 supply ships UNREP fittings (SEST_Replenishment/vessels_overwrite/*_UNREP_SEST.ini, UNREP's documented ini keys, nothing of UNREP copied), so they hand over the same way. _info.ini declares ExactVersion=0.9.3-261116: on the default branch it runs; on the beta 0.9.3-261216b UNREP 0.2.20 fails to start (Keel: 'failed to start', Seapower-Scripts module ID), its data files still load and MNO keeps its own supply (PC, 19 Dec 2026). R.A.T.S. Source License 1.0 (no reuse in other mods or products): nothing of it is copied into MNO; its files are not in mods-source."
+    },
+    {
+      "id": "roc-navy-modern",
+      "workshop_id": "3584490776",
+      "title": "Modern Republic of China (Taiwan) Navy",
+      "author": "DerEkLeE",
+      "faction": "taiwan",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. It must stay below French Navy (3567256221): both ship animations/animations_fr_ffg_lafayette.ini, and French Navy's copy is the one its Lafayettes need.",
+      "notes": "Eight ROC Navy hulls (Yang III, Keelung, Cheng Kung, Chi Yang, Kang Ding 1996 and 2026, Hai Kun, Hai Lung) and the MD 500 helicopter. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). Pacific 2027 requires it. Same-named files lose to the mods above: two French rounds (fr_cal_100mm, fr_mu90_ship), the Lafayette animation file (so the Kang Ding's hangar doors don't animate; cosmetic, the author's naming) and 20 US hull material files, 17 of them byte-identical. No MNO mission places it yet."
+    },
+    {
+      "id": "jmsdf-fleet",
+      "workshop_id": "3814016483",
+      "title": "JMSDF Destroyer Custom Model Pack (JMSDF Fleet)",
+      "author": "knee_mortar",
+      "faction": "japan",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "euromod-jmsdf (3695809489)",
+        "us-naval-aviation (3737267013)",
+        "anchor-chain (3380210757)"
+      ],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. No whole-file collision.",
+      "notes": "JMSDF destroyers in several fits (Kongo, Kirishima, Myoko and Chokai 1991, modern and Tomahawk; Akizuki, Murasame, Takanami, Mogami, new FFM) and the SH-60J, v1.4.3. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). Pacific 2027 requires it. Its own missions folder holds one mission. No MNO mission places it yet."
+    },
+    {
+      "id": "jmsdf-submarines",
+      "workshop_id": "3833955155",
+      "title": "Modern JMSDF Submarines",
+      "author": "TofuFallingFromSky",
+      "faction": "japan",
+      "type": "submarine",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "rats-keel (3835527459)"
+      ],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. No whole-file collision.",
+      "notes": "Oyashio, Soryu, Oryu, Sekiryu and Taigei submarines (with 2018 fits). Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). Pacific 2027 requires it. No MNO mission places it yet."
+    },
+    {
+      "id": "saab-gripen-a-c",
+      "workshop_id": "3835631007",
+      "title": "Saab JAS 39 Gripen - JAS 39A and JAS 39C",
+      "author": "mrresident",
+      "faction": "europe",
+      "type": "fixed-wing",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)"
+      ],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. Its ammunition/mr_gripen_meteor.ini loses to Euromod Main's, which aliases it to mbda_meteor.",
+      "notes": "JAS 39A and JAS 39C (mr_gripen_jas39a, mr_gripen_jas39c) with squadrons; a separate mod from JAS-39 Gripen (3520352434, se_jas-39), no shared unit ids. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
+    },
+    {
+      "id": "plan-shandong",
+      "workshop_id": "3840865933",
+      "title": "PLAN Type 001A Aircraft Carrier Shandong",
+      "author": "Meltemi",
+      "faction": "china",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "plan-liaoning (3774859959)",
+        "anchor-chain (3380210757)",
+        "modern-plan-systems (3775128499)"
+      ],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. Its ammunition/plan_cal_30mm.ini loses to the PLAN mods above.",
+      "notes": "CV-17 Shandong (two fits) with the Z-18Y, Z-9D and Z-20J deck helicopters. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
+    },
+    {
+      "id": "saab-loyaleye",
+      "workshop_id": "3853598658",
+      "title": "MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)",
+      "author": "mrresident",
+      "faction": "europe",
+      "type": "uav",
+      "status": "active",
+      "requires": [],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. No whole-file collision.",
+      "notes": "An MQ-9B with Saab LoyalEye radar and processing pods in Swedish Air Force markings; model CC BY 4.0 (TVHowell, credited in its CREDITS.txt). Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
+    },
+    {
+      "id": "famm-mace-loadouts",
+      "workshop_id": "3849836588",
+      "title": "FAMM and MACE Loadouts",
+      "author": "Berrecy",
+      "faction": "usa",
+      "type": "weapons",
+      "status": "active",
+      "requires": [
+        "f-16c-modern (3758320372)",
+        "us-naval-aviation (3737267013)",
+        "ac-130-pack (3559495372)"
+      ],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. It must stay below U.S. Navy 2027 Capabilities (3606774881) and F-35C Alt. Loadouts (3607989779): both ship same-named patches/aircraft files that replace FAMM's Super Hornet and F-35C patches with lists that already hold its loads.",
+      "notes": "AGM-188A/189A (FAMM) and AHM Blackbeard (MACE) rounds, container launchers, a C-17A and MC-130J rapid-dragon fit, and #!extend loadout patches for the F-16, Super Hornet and F-35C. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). MNO Runtime's LoadoutMerge (same-airframe rule) adds its F-16 loads to MNO's list; the Super Hornet ones stay out because MNO flies U.S. Navy 2027's jet. Pacific 2027 Extras' readme says to untick it; with MNO either works."
+    },
+    {
+      "id": "ct-tram",
+      "workshop_id": "3851022357",
+      "title": "[CT] TRAM",
+      "author": "AGM-114 ([CT])",
+      "faction": "utility",
+      "type": "patch",
+      "status": "active",
+      "requires": [
+        "ct-unrep (3817593145, [Keel] Requires; UNREP 0.2.15 or later)"
+      ],
+      "load_order": "Bottom of the list, directly above Controls & Settings and [CT] UNREP: its [SupplySystem2] on Sacramento and Kilauea (196 cargo categories) only takes effect above UNREP's own [SupplySystem2] (Aviation Ordnance Hold, 3 categories), because the top extend wins key by key.",
+      "notes": "Hypothetical at-sea reloads by AGM-114: 152 #!extend patches (unit_extensions/<hull>_tram.ini) that set ReloadableWithoutMagazine=True and add TRAM magazines to shipboard launchers (VLS Tomahawks, canister Harpoons), cargo holds on Sacramento and Kilauea, [UNREP] HypotheticalReloads on Bunker Hill. Data only, v0.1.0, ExactVersion=0.9.3-261116. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026: 'bring in now'). Checked against MNO 19 Dec: every touched weapon system has the same Type and SystemName in MNO's files, so no numbering clash with MNO's 2,432 RAS reload flags; it adds nothing MNO's handoff removes. Needs UNREP's code, which runs on 261116 and fails to start on the 261216 beta. Its licence terms are UNREP's family: nothing of it is copied into MNO and it is not in mods-source."
+    },
+    {
+      "id": "civil-airliners-mega-pack",
+      "workshop_id": "3858093696",
+      "title": "Civil Airliners Mega Pack",
+      "author": "MayaVT",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. No whole-file collision; its flag table and names are #!extend patches.",
+      "notes": "132 airliners and freighters across 13 types (747-200/400/8I/8F, 777-300ER, 757, 737-800, A380, A340-600, A330-200, A320, MD-11, Il-96) in airline liveries, own models; Nation= is each airline's country. 1.6 GB. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, owner subscribed it 07:08 UTC; content only, so Required under the agreed rule). Its #!extend of ui/Default/Settings_UI_General.ini adds Luxembourg and Brunei flags and, since extends win over the base, replaces the flag pictures of UAE, Bahrain and Oman (cosmetic). ExactVersion=0.9.3-261116. No MNO mission places it."
+    },
+    {
+      "id": "civil-airliners-vip",
+      "workshop_id": "3858095188",
+      "title": "Civil Airliners - VIP & State Transports",
+      "author": "MayaVT",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [
+        "civil-airliners-mega-pack (3858093696: shared models, animations and flags)"
+      ],
+      "load_order": "Directly above Civil Airliners Mega Pack. No shared file with it or any other mod.",
+      "notes": "22 government and royal transports (A330-200, 737-800, 747-400, 747-8I, 777-300ER, Il-96-300, VC-25A), 403 MB, one countermeasure launcher of its own in systems/weapons. Added as a Required Item in MNO 1.2 (owner subscribed it 19 Dec 2026 07:08 UTC; content only). ExactVersion=0.9.3-261116. No MNO mission places it."
     }
   ]
 }

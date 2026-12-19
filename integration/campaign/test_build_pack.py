@@ -2857,14 +2857,23 @@ class MakranLineTaskGroup(unittest.TestCase):
                         self.assertIn("\nNation=Meridian", block, code)
                 self.assertNotRegex(text, r"(?m)^Nation=(Russia|Soviet|Iran|India|China)$", code)
 
-    def test_the_trail_is_the_only_variable_and_hangor_writes_it(self):
-        # (e)
+    def test_the_trail_and_the_red_line_are_the_only_variables(self):
+        # (e) Hangor writes the trail. The red line (19 Dec 2026) is the
+        # second: a merchant or dhow hit in Gwadar's roads (an MK02 event)
+        # puts one more boat out of the creeks at Port Qasim, and fleet
+        # intelligence says so at the start. Both are read in MK04 only.
         self.assertEqual(self.m["MK03"]["declares"], ["MK03MotherNamed"])
         self.assertEqual(self.m["MK03"]["victory"]["after"]["sets"], "MK03MotherNamed")
         reads = [r["variable"] for m in self.m.values() for r in m.get("reveal_if", [])]
-        self.assertEqual(reads, ["MK03MotherNamed"])
+        self.assertEqual(reads, ["MK03MotherNamed", "MKRoadsRedLine"])
         self.assertEqual(self.m["MK04"]["reveal_if"][0]["units"], ["mother"])
         self.assertEqual([c for c, m in self.m.items() if m.get("declares")], ["MK03"])
+        sets = {(c, ev["sets"]) for c, m in self.m.items()
+                for ev in m.get("events", []) if ev.get("sets")}
+        self.assertEqual(sets, {("MK02", "MKRoadsRedLine")})
+        gated = {(c, u["spawn_if"][0]) for c, m in self.m.items()
+                 for u in m["units"] if u.get("spawn_if")}
+        self.assertEqual(gated, {("MK04", "MKRoadsRedLine")})
 
     def test_the_commander_is_a_pakistan_navy_commodore(self):
         # (f) ten ranks, Commander/Captain/Commodore at OF-4/5/6 on levels
@@ -5824,11 +5833,15 @@ class AlliedReserve(unittest.TestCase):
         # Nov 2026 the RNZAF P-8A, which both campaigns' rows launch and
         # recover, and since the 15 Dec 2026 capture the B-52H: its author
         # re-roled it Bomber (was HeavyBomber), the SEST B-52 ARRW file built
-        # on it followed, and the strike rows take a Bomber. A change here is
-        # a change in what the player can buy, so it is counted, not derived.
+        # on it followed, and the strike rows take a Bomber; since MNO 1.2 (19
+        # Dec 2026) the E-3G: the E-7A now flies on Modern RAN's raaf_e-7a,
+        # whose only loadout is AEW (Pog Frog's retired copy had none), so the
+        # Recon rows take AEW and the E-3G's AEW fit qualifies too. A change
+        # here is a change in what the player can buy, so it is counted, not
+        # derived.
         ships = sum(1 for e in self.af.ALLIED if not self.md.is_aircraft(e)) - 2
-        self.assertEqual(counts, {"sest-southern-watch": (ships, 21),
-                                  "sest-southern-reach": (ships, 12),
+        self.assertEqual(counts, {"sest-southern-watch": (ships, 22),
+                                  "sest-southern-reach": (ships, 13),
                                   "sest-red-line": (2, 0)})
         for slug in ("sest-southern-watch", "sest-southern-reach"):
             self.assertIn("dts_b-52h", self.built_roster(slug), slug)

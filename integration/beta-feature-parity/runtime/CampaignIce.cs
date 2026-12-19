@@ -165,7 +165,7 @@ internal static class CampaignIce
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.Game.Session.CampaignSession", false) != null);
+        var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
@@ -236,10 +236,8 @@ internal static class CampaignIce
     {
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "campaign ice") is string refused)
-                    throw new InvalidOperationException(refused);
+            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "campaign ice") is string refused)
+                throw new InvalidOperationException(refused);
             dcm = a;
             const string ns = "DynamicCampaignMod.";
             Type T(string n) => a.GetType(ns + n, true);

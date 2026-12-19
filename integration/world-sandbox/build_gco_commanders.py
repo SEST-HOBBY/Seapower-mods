@@ -13,7 +13,10 @@ gco_commanders/commanders.json beside this script (its _about says why):
     its credit, licence, file page, the original's SHA-256 and the crop
     (make_gco_portrait.py makes the picture and the entry);
   * new names and texts for DCM's traits and new names for its navies, the
-    same three fields DCM's own campaign "wording" changes.
+    same three fields DCM's own campaign "wording" changes;
+  * other campaign mods whose portraits the runtime may add, read in place
+    from that mod's own folder while it is loaded and its [Runtime] switch is
+    1 (external: Pacific 2027). Nothing of theirs is copied into the pack.
 
 This checks every entry against DCM's book as taken in (mods-source/
 3813157776, the image data/dcm-images.json reviews) and writes
@@ -45,6 +48,9 @@ RANKS = {"captain", "flag1", "rear_admiral", "vice_admiral"}
 SIZE = (384, 480)
 OWN = re.compile(r"^mno_[a-z0-9_]+\.png$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+# Roles a DCM fork may tag its portraits with (Pacific 2027's Fork/Portraits.cs).
+ROLES = {"flag", "surface", "submariner", "carrier", "aviator", "airbase_staff", "ground", "any"}
+EXTERNAL_KEYS = {"id", "title", "author", "workshop", "assembly", "folder", "switch", "navies", "skipRoles", "skipSex", "why"}
 # Free licences that allow a cropped, scaled copy in a free mod, with the
 # deed the read-me points to. Nothing NonCommercial (the pack is free, but a
 # Workshop item is not a licence-checked NC use) and nothing NoDerivatives (a
@@ -147,6 +153,29 @@ def check(spec):
             problems.append(f"{f} is not beside commanders.json")
         elif png_size(picture.read_bytes()) != SIZE:
             problems.append(f"{f} is not a {SIZE[0]} x {SIZE[1]} PNG")
+    ids = set()
+    for x in spec.get("external", []):
+        name = x.get("id", "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+            problems.append(f"external {name!r}: id is not lower-case letters, digits and hyphens")
+        if name in ids:
+            problems.append(f"external {name} is listed twice")
+        ids.add(name)
+        if set(x) - EXTERNAL_KEYS:
+            problems.append(f"external {name}: unknown keys {sorted(set(x) - EXTERNAL_KEYS)}")
+        for k in ("title", "author", "assembly", "why"):
+            if not str(x.get(k, "")).strip():
+                problems.append(f"external {name}: no {k}")
+        if not re.fullmatch(r"[0-9]+", str(x.get("workshop", ""))):
+            problems.append(f"external {name}: workshop is not a Workshop item id")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", str(x.get("folder", ""))):
+            problems.append(f"external {name}: folder is not one folder name inside that mod")
+        if not re.fullmatch(r"WorldCommanders[A-Za-z0-9]+", str(x.get("switch", ""))):
+            problems.append(f"external {name}: switch is not a [Runtime] name WorldCommanders<Name>")
+        if not x.get("navies") or any(n not in navies for n in x.get("navies", [])):
+            problems.append(f"external {name}: navies must be DCM navy ids ({[n for n in x.get('navies', []) if n not in navies]})")
+        if any(r not in ROLES for r in x.get("skipRoles", [])):
+            problems.append(f"external {name}: skipRoles has a role a fork does not tag")
     for navy, words in spec.get("navies", {}).items():
         if navy not in navies:
             problems.append(f"navies: {navy} is not a DCM navy id")
@@ -166,6 +195,8 @@ def check(spec):
 
 def manifest_text(spec):
     out = {k: spec[k] for k in ("_about", "format", "reviewed", "dcmImage", "dcmPortraits", "portraits", "navies", "traits")}
+    if spec.get("external"):
+        out["external"] = spec["external"]
     return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
 
 
@@ -208,6 +239,13 @@ def readme_text(spec):
                 "campaign and say nothing about the person pictured.", 72)
     else:
         lines += ["", "SEST has not added portraits of its own yet."]
+    for x in spec.get("external", []):
+        lines += [""] + textwrap.wrap(
+            f"{x['title']} ({x['author']}, Steam Workshop {x['workshop']}): when that mod is loaded "
+            f"and {x['switch']}=1 is under [Runtime], GCO also shows its portraits for "
+            f"{', '.join(x['navies'])}, read from that mod's own {x['folder']} folder. None of its "
+            f"files are in this pack; the portraits are its author's, shown with their agreement. "
+            f"MNO ships {x['switch']}=1; {x['switch']}=0 turns them off.", 72)
     return "\n".join(lines) + "\n"
 
 

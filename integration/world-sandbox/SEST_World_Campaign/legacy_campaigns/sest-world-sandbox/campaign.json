@@ -6705,6 +6705,8 @@
     "plan_type_055_2026": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
     "plan_lha_type1143e": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
     "plan_cv16_liaoning": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
+    "plan_cv17_shandong": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
+    "plan_cv17_shandong_ly1": "chn_zhejiang_ningbo_naval_base, chn_hainan_yulin_naval_base, home_chn_qingdao, home_chn_zhanjiang",
     "plan_cv_fujian": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
     "plan_cv_fujian_rsa": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
     "plan_cv_liaoning": "chn_zhejiang_ningbo_naval_base, home_chn_zhanjiang",
@@ -7317,6 +7319,8 @@
     "mm_s-2f_tracker": 89,
     "mm_sh-3": 39,
     "mm_sh-3_91": 39,
+    "mr_gripen_jas39a": 46,
+    "mr_gripen_jas39c": 46,
     "msdvd_tu-214_AEW": 242,
     "msdvd_tu-214r": 242,
     "msdvd_tu-214r_F": 39,
@@ -7423,15 +7427,18 @@
     "plan_z-18j": 39,
     "plan_z-18ja": 242,
     "plan_z-18y": 23,
+    "plan_z-18y_pg": 40,
     "plan_z-20f": 39,
     "plan_z-8j": 23,
     "plan_z-9c": 39,
     "plan_z-9ce": 39,
     "plan_z-9d": 39,
+    "plan_z-9d_pg": 40,
     "plan_z-9f": 39,
     "plan_z-9f_(2020)": 39,
     "planaf_j-15": 46,
     "planaf_z-20j": 39,
+    "planaf_z-20j_pg": 40,
     "pns_sh-3h": 39,
     "pol_a330_mrtt": 242,
     "profile_": 46,
@@ -7527,6 +7534,8 @@
     "rnzaf_a-4k": 78,
     "rnzaf_p8": 89,
     "rnzn_sh-2gi": 39,
+    "roc_737800_3701": 2,
+    "roc_md500": 25,
     "rok_f15k": 46,
     "rok_f35a": 46,
     "rok_f4e": 46,
@@ -7576,6 +7585,7 @@
     "spa_sh-60bv1": 39,
     "spa_sh-60bv1_block1": 39,
     "sv22_2024_osprey": 39,
+    "swe_loyaleye": 242,
     "tha_ab212": 39,
     "tha_S-70B-7_Seahawk": 39,
     "thai_a330_mrtt": 242,
@@ -7609,6 +7619,7 @@
     "usaf_b-52o": 172,
     "usaf_c-130": 23,
     "usaf_c-141b": 23,
+    "usaf_c-17a_rd": 25,
     "usaf_e-3a": 242,
     "usaf_e-3c": 242,
     "usaf_e-3g": 242,
@@ -7636,12 +7647,14 @@
     "usaf_kc-10a_extender": 2,
     "usaf_kc-46a_boom": 2,
     "usaf_kc-46a_warp": 2,
+    "usaf_mc-130j_rd": 25,
     "usaf_mq-9_er": 242,
     "usaf_rc_135": 242,
     "usaf_rq-180": 40,
     "usaf_u-2": 78,
     "usaf_u-2_1960": 78,
     "usaf_vc-137c": 2,
+    "usaf_vc-25a": 2,
     "usaf_yf-23_black_widow_ii": 46,
     "usmc_ah-1t": 25,
     "usmc_ah-1w": 39,
@@ -7654,6 +7667,7 @@
     "usmc_av_8b_plus": 78,
     "usmc_ch-46e": 23,
     "usmc_ch-53d": 39,
+    "usmc_ch-53e": 23,
     "usmc_ch-53k": 23,
     "usmc_ch53_standalone": 39,
     "usmc_f-35b": 46,
@@ -7966,6 +7980,7 @@
     "ita_lhd_trieste": 617,
     "ita_lhd_trieste_saam16": 617,
     "ita_lhd_trieste_saam32": 617,
+    "jmsdf_akizuki": 192,
     "jmsdf_aoe_mashu": 149,
     "jmsdf_cg_asev": 314,
     "jmsdf_cv_shokaku_late": 1047,
@@ -7987,8 +8002,23 @@
     "jmsdf_ddh_izumo": 477,
     "jmsdf_ffg_mogami": 167,
     "jmsdf_ffg_mogami_improved": 181,
+    "jmsdf_kongo_1991": 241,
+    "jmsdf_kongo_modern": 241,
+    "jmsdf_kongo_tomahawk": 241,
     "jmsdf_lst_osumi": 314,
+    "jmsdf_mogami": 132,
+    "jmsdf_murasame": 147,
+    "jmsdf_murasame_essm": 147,
+    "jmsdf_new_ffm": 154,
     "jmsdf_ss_asashio": 88,
+    "jmsdf_ss_jsm_oryu": 139,
+    "jmsdf_ss_jsm_oyashio": 123,
+    "jmsdf_ss_jsm_oyashio_2018": 123,
+    "jmsdf_ss_jsm_sekiryu": 139,
+    "jmsdf_ss_jsm_sekiryu_2018": 139,
+    "jmsdf_ss_jsm_soryu": 139,
+    "jmsdf_ss_jsm_soryu_2018": 139,
+    "jmsdf_ss_jsm_taigei": 139,
     "jmsdf_ss_oryu": 139,
     "jmsdf_ss_oyashio": 123,
     "jmsdf_ss_soryu": 139,
@@ -7997,7 +8027,13 @@
     "jmsdf_ss_uzushio_late": 125,
     "jmsdf_ss_yushio": 108,
     "jmsdf_ssn_zuiho": 123,
+    "jmsdf_takanami": 149,
+    "jmsdf_takanami_essm": 149,
     "js_ffg_mogami_improved": 181,
+    "js_ss_oyashio": 104,
+    "js_ss_soryu_aip": 109,
+    "js_ss_soryu_lithium": 109,
+    "js_ss_taigei": 111,
     "knm_ffg_oslo": 87,
     "knm_fs_sleipner": 45,
     "knm_msc_sauda": 26,
@@ -8061,6 +8097,8 @@
     "plan_cg_type045_early": 167,
     "plan_cg_type045_late": 167,
     "plan_cg_type1164e": 291,
+    "plan_cv17_shandong": 840,
+    "plan_cv17_shandong_ly1": 840,
     "plan_cv_fujian": 1064,
     "plan_cv_fujian_rsa": 1064,
     "plan_cv_liaoning": 1021,
@@ -8234,6 +8272,14 @@
     "rnzn_ff_leander_batch3": 117,
     "rnzn_ff_leander_batch3refit": 117,
     "rnzn_ff_rothesay": 99,
+    "roc_dd_yang3": 124,
+    "roc_ddg_keelung": 243,
+    "roc_ffg_cheng_kung": 137,
+    "roc_ffg_chiyang": 137,
+    "roc_ffg_kangding_1996": 130,
+    "roc_ffg_kangding_2026": 130,
+    "roc_ssk_hai_kun": 98,
+    "roc_ssk_hai_lung": 102,
     "rocn_ss_hai_shih": 96,
     "ru_cv_varyag": 910,
     "swe_fsg_visby_v5": 39,
@@ -10382,6 +10428,13 @@
       "aircraft": true
     },
     {
+      "unit": "usaf_c-17a_rd",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usaf_f-117",
       "side": "blue",
       "nation": "US",
@@ -10543,6 +10596,13 @@
       "aircraft": true
     },
     {
+      "unit": "usaf_mc-130j_rd",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usaf_rq-180",
       "side": "blue",
       "nation": "US",
@@ -10572,6 +10632,13 @@
     },
     {
       "unit": "usaf_vc-137c",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usaf_vc-25a",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -10656,6 +10723,13 @@
     },
     {
       "unit": "usmc_ch-53d",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usmc_ch-53e",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -12114,6 +12188,36 @@
       "tier": 0
     },
     {
+      "unit": "js_ss_oyashio",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 0
+    },
+    {
+      "unit": "js_ss_soryu_aip",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 0
+    },
+    {
+      "unit": "js_ss_soryu_lithium",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 0
+    },
+    {
+      "unit": "js_ss_taigei",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 0
+    },
+    {
+      "unit": "jmsdf_akizuki",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
       "unit": "jmsdf_aoe_mashu",
       "side": "blue",
       "nation": "Japan",
@@ -12198,6 +12302,96 @@
       "tier": 1
     },
     {
+      "unit": "jmsdf_kongo_1991",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_kongo_modern",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_kongo_tomahawk",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_mogami",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_murasame",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_murasame_essm",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_new_ffm",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_oryu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_oyashio",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_oyashio_2018",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_sekiryu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_sekiryu_2018",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_soryu",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_soryu_2018",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_ss_jsm_taigei",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
       "unit": "jmsdf_ss_oryu",
       "side": "blue",
       "nation": "Japan",
@@ -12241,6 +12435,18 @@
     },
     {
       "unit": "jmsdf_ssn_zuiho",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_takanami",
+      "side": "blue",
+      "nation": "Japan",
+      "tier": 1
+    },
+    {
+      "unit": "jmsdf_takanami_essm",
       "side": "blue",
       "nation": "Japan",
       "tier": 1
@@ -15069,6 +15275,20 @@
       "tier": 0
     },
     {
+      "unit": "mr_gripen_jas39a",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_gripen_jas39c",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "se_jas-39",
       "side": "blue",
       "nation": "Sweden",
@@ -15077,6 +15297,13 @@
     },
     {
       "unit": "dts_saab_ge",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_loyaleye",
       "side": "blue",
       "nation": "Sweden",
       "tier": 1,
@@ -15680,10 +15907,72 @@
       "aircraft": true
     },
     {
+      "unit": "roc_ssk_hai_kun",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
+      "unit": "roc_ssk_hai_lung",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
       "unit": "rocn_ss_hai_shih",
       "side": "blue",
       "nation": "RoC",
       "tier": 0
+    },
+    {
+      "unit": "roc_dd_yang3",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ddg_keelung",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ffg_cheng_kung",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ffg_chiyang",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ffg_kangding_1996",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ffg_kangding_2026",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_737800_3701",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_md500",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
     },
     {
       "unit": "tw_m2k-5di",
@@ -16846,6 +17135,20 @@
       "days": 20
     },
     {
+      "unit": "plan_cv17_shandong",
+      "side": "red",
+      "nation": "China",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "plan_cv17_shandong_ly1",
+      "side": "red",
+      "nation": "China",
+      "tier": 4,
+      "days": 20
+    },
+    {
       "unit": "plan_cv_fujian",
       "side": "red",
       "nation": "China",
@@ -17420,6 +17723,13 @@
       "aircraft": true
     },
     {
+      "unit": "plan_z-18y_pg",
+      "side": "red",
+      "nation": "China",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "plan_z-20f",
       "side": "red",
       "nation": "China",
@@ -17448,6 +17758,13 @@
       "aircraft": true
     },
     {
+      "unit": "plan_z-9d_pg",
+      "side": "red",
+      "nation": "China",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "plan_z-9f",
       "side": "red",
       "nation": "China",
@@ -17470,6 +17787,13 @@
     },
     {
       "unit": "planaf_z-20j",
+      "side": "red",
+      "nation": "China",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "planaf_z-20j_pg",
       "side": "red",
       "nation": "China",
       "tier": 0,

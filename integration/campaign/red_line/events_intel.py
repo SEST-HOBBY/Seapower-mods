@@ -21,7 +21,7 @@ New Zealand detachments and the Panama-flagged hostile shooters are
 unknown until the player's sensors classify them.
 """
 from campaign_data import S
-from mission_events import E, minute, like
+from mission_events import E, minute, area, detected, like
 
 RAIN = ("RL02", "RL05")
 MET = "GROUP METEOROLOGIST: "
@@ -56,14 +56,40 @@ def datum(m):
 
 
 def routes_they_can_see(m):
-    """RL02: a second hostile craft on some plays; the rain eases."""
+    """RL02: a satellite pass the group is warned of puts the tanker on the
+    hostile craft's plot for six minutes, and on some plays a second craft
+    uses it to fire (design note: the satellite window studied in Pacific
+    2027 - a warning, then a timed pass in which the player's ships are
+    seen and a held strike may launch - built as MNO's own with the stock
+    reveal to Taskforce2 and a countdown); on Veteran a third craft east of
+    the route fires into the same pass; the rain eases."""
     m["stations"]["raider_two"] = S(-0.1, 135.8, "Second hostile craft", 200)
-    m["units"].append(like(m, "raider#1", "raider_two", held="SecondCraft"))
+    m["units"].append(like(m, "raider#1", "raider_two", held="SecondCraft",
+                           route=[(-0.40, 135.86, 0)],
+                           attacks=[(28, "wp_ss-n-2", "tanker", 1)]))
+    # Veteran only: a third craft east of the route from the first minute,
+    # firing into the same pass.
+    m["stations"]["raider_east"] = S(-0.30, 136.35, "Hostile craft east", 240)
+    m["units"].append(like(m, "raider#1", "raider_east", difficulty=("Veteran",),
+                           route=[(-0.45, 136.10, 0)],
+                           attacks=[(27, "wp_ss-n-2", "tanker", 1)]))
     m["events"] = [
-        E("SecondCraft", minute(15), release="raider_two", chance=0.35,
-          intel="GROUP STAFF: A second fast craft is shadowing from the north-west, behind the "
-                "first. Same hull. She has not closed; the tanker's route is known to more "
-                "than one boat."),
+        E("PassWarning", minute(17),
+          timer=dict(show="Pass", to="Pass", label="Satellite pass"),
+          intel="GROUP STAFF: A commercial imaging satellite crosses the approaches at 2334 "
+                "for six minutes. Meridian buys those pictures by the hour: while it is "
+                "overhead, assume the hostile craft can see HAI YANG 7."),
+        E("Pass", minute(24),
+          reveal=dict(units="tanker", level="Classify", seconds=360, to="red"),
+          timer=dict(hide="Pass"),
+          intel="GROUP STAFF: The satellite is overhead. For the next six minutes the tanker is "
+                "on their plot whatever the screen does."),
+        E("SecondCraft", minute(25), release="raider_two", chance=0.5,
+          intel="GROUP STAFF: A second fast craft is coming in from the north-west, behind the "
+                "first. Same hull. She has the tanker's position from the pass."),
+        E("EastCraft", detected("raider_east"),
+          intel="GROUP STAFF: A third fast craft east of the route, closing on the lane. Same "
+                "hull. The staff's count was low."),
         E("RainEases", minute(32), weather=dict(rain=False),
           intel=MET + "The rain has eased. Cloud stays broken."),
     ]
@@ -90,10 +116,24 @@ def the_order_to_withdraw(m):
 
 
 def under_the_convergence(m):
-    """RL05: a front through the passage; the barrier patrol hands over."""
+    """RL05: a seabed listening line along the barrier with one gap, and the
+    American boat comes down through that gap (design note: the listening
+    line studied in Pacific 2027, turned round so the player is the one
+    heard, built as MNO's own): a node crossed puts a bare contact - no
+    class - on the coalition's plot for three minutes, and the Poseidon
+    above it will come and look. A front through the passage; the barrier
+    patrol hands over."""
     m["stations"]["barrier_relief"] = S(-46.6, 139.5, "Relief barrier patrol", 180, 15000)
     m["units"].append(like(m, "red_air#1", "barrier_relief", held="PatrolRelieved"))
     m["events"] = [
+        E("NodeNorth", area("boat", (-47.215, 139.88), 2.0),
+          reveal=dict(units="boat", level="", seconds=180, to="red"),
+          intel="BOAT CONTROL: We are over the northern nodes of the seabed line. They will "
+                "have a contact, not a class. Expect the Poseidon to come and look."),
+        E("NodeSouth", area("boat", (-47.40, 139.88), 2.5),
+          reveal=dict(units="boat", level="", seconds=180, to="red"),
+          intel="BOAT CONTROL: We are over the southern nodes of the seabed line. They will "
+                "have a contact, not a class. Expect the Poseidon to come and look."),
         E("Front", minute(28), weather=dict(sea=6),
           intel=MET + "The front is through. Sea state six; the noise on the surface will "
                 "cover you, and it will cover anything else down there too."),

@@ -88,7 +88,7 @@ MISSION = dict(
         U("neutral","p-8-poseidon","usn_p8","red_air",squadron="Squadron3",nation="Australia",loadout="ASW",weapons="Hold",
           route=[(1.90,126.60,15000),(0.90,127.05,15000)],loop=True,telegraph=3),
         U("neutral","SEST_ADF_Persistent_ISR","raaf_mq-4c_triton","triton",nation="Australia",weapons="Hold"),
-        U("neutral","e-7a-wedgetail","E7A_Wedgetail","wedgetail",squadron="Squadron1",nation="Australia",weapons="Hold",
+        U("neutral","euromod-ran","E7A_Wedgetail","wedgetail",squadron="Squadron1",nation="Australia",weapons="Hold",
           route=[(-0.45,126.55,30000),(-0.10,127.25,30000)],loop=True,telegraph=3),
         U("neutral","_vanilla","civ_ms_roro_b","ferry",name="KM Tidore Express (Ternate-Bitung ferry)",nation="Indonesia",route=[(1.30,125.60,0)],telegraph=3),
         U("neutral","_vanilla","civ_fv_fishingboat_a","fishing",name="Tuna boat Mina Sejahtera",route=[(1.40,126.90,0)],telegraph=2),

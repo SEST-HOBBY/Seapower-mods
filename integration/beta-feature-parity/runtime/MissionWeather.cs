@@ -1,0 +1,673 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using SeaPower;
+using UnityEngine;
+using Environment = SeaPower.Environment;
+
+namespace Sest.RuntimeFixes;
+
+// Moving, zoned weather in missions that are not Dynamic Campaign Mod battles
+// (MNO's own campaigns, the game's and other mods' missions and scenarios):
+// the game binding of MissionWeatherRules.cs (the field) and the provider
+// ZoneSensors.cs reads (each sensor check sees the weather where it happens).
+// Owner choice 19 Dec 2026 ("Moving zoned weather"; in 1.2 at the owner's word, 07:30 UTC), with the
+// focus "different weather on different portions of the map ... hiding
+// behind a storm or flying through thicker cloud / rain".
+//
+// One mission at a time, from GameMain.Update every 2 s real time:
+// - Starts once the mission runs (its clock past 0, not a tool mission, a
+//   tutorial or a Dynamic Campaign Mod battle) and METOC has made its live
+//   weather choice: when a cached live file plays in the mission
+//   (MetocService.Decided), the mission keeps that hour-by-hour weather.
+// - The field: the baseline is the mission's own [Environment]; every
+//   enabled time-only Set Weather trigger becomes a front (its weather
+//   switches are turned off, so the trigger's other actions and its Set
+//   Clouds still run, and the front brings its weather to each place in
+//   turn); the day's weather comes from Dynamic Campaign Mod's weather model
+//   with MNO's world climate (GCO's sest-climate.json) around the map centre,
+//   computed off the main thread (fronts only until it is there, and with no
+//   DCM or world climate). A new seed each play.
+// - The view: the weather where the player looks (the unit the camera
+//   follows, else the free camera) reaches the game's one weather through
+//   LocalWeatherController, as in GCO battles (LocalWeatherView.cs): rain,
+//   thunder, snow and fog from fronts and cells, wind and sea state from the
+//   fronts only (a cell's extra sea state is for sensors: on the one global
+//   sea it would slow every ship and close every deck in the mission).
+//   Clouds stay the game's (a trigger's Set Clouds still changes the sky).
+// - Sensors: ZoneSensors.Provider while the field runs.
+// - Story events: a Set Weather trigger that is not time-only (or a timed
+//   one enabled later than the start, which becomes a front) still changes
+//   the weather over the whole map at once (MissionWeatherField.AddInstant).
+// - Saves: the file gets the weather the game would hold without zones (the
+//   mission's own, every front that crossed the centre, every story event),
+//   the triggers' own weather switches, and, in a saved game, a
+//   [SEST_MissionWeather] section (MissionWeatherSave) that a load continues
+//   on the same timeline and seed. A "save as mission" writes no section.
+// - Ends with the mission, a DCM battle, or a stop: the triggers get their
+//   switches back and the game the mission's own weather.
+// MissionWeather=0 under [Runtime] leaves all of it out;
+// MissionWeatherDiagnostics=1 logs the view and the sensors every 30 s.
+internal static class MissionWeather
+{
+    private const string HarmonyId = "io.github.sest-hobby.mission-weather";
+    private const string Off = "missions keep the game's one weather";
+    internal const double TickSeconds = 2;
+
+    private static bool installed, stopped, diagnostics;
+    private static string pack;
+    private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
+    private static FieldInfo saveTypeField;
+    private static MethodInfo longLatToLocal;
+
+    // One mission.
+    private static object mission;                 // its IniHandler
+    private static bool quiet;                     // this mission stays off (logged once)
+    private static MissionWeatherField field;
+    private static double offset;                  // field time = mission elapsed + offset
+    private static LocalWeatherController controller;
+    private static GameWeather weather;
+    private static readonly Dictionary<object, bool[]> handed = new Dictionary<object, bool[]>(new SameObject());
+    private static double nextTick, nextScan, nextReport;
+    private static Task<MissionWeatherRegime> regime;
+    private static Zones zones;
+    private static double centreLat, centreLon;
+
+    private sealed class SameObject : IEqualityComparer<object>
+    {
+        public new bool Equals(object a, object b) => ReferenceEquals(a, b);
+        public int GetHashCode(object o) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(o);
+    }
+
+    internal static void Start(Assembly game, bool diag, string packFolder, bool mapLayer = true)
+    {
+        if (installed || stopped) return;
+        diagnostics = diag;
+        pack = packFolder;
+        try
+        {
+            foreach (var h in Plan(game)) h.Apply(HarmonyId);
+            installed = true;
+            ZoneSensors.Install();
+            if (mapLayer) MissionWeatherMap.Install(game, diagnostics);
+            Api.Log("mission weather installed: in missions that are not Dynamic Campaign Mod battles, timed weather moves across the map as fronts, " +
+                    "showers, thunderstorms and fog banks drift with the wind, the weather follows the view, and " +
+                    (ZoneSensors.Live ? "sensors see the weather where they look" : "sensors read the one weather (zoned sensors not installed)") +
+                    (diagnostics ? "; diagnostics on" : ""));
+        }
+        catch (Exception ex)
+        {
+            try { new HarmonyLib.Harmony(HarmonyId).UnpatchSelf(); } catch { }
+            Stop("mission weather not installed; " + Off, ex);
+        }
+    }
+
+    // Binds what the feature reads and every game method it hooks; nothing is
+    // patched here. The review test reads the same plan.
+    internal static HookPlan[] Plan(Assembly game)
+    {
+        if (!MetocService.Bind(game)) throw new MissingMemberException("METOC members");
+        saveTypeField = typeof(SaveLoadManager).GetField("_saveType", Api.All);
+        if (saveTypeField == null || !saveTypeField.FieldType.IsEnum) throw new MissingFieldException("SaveLoadManager._saveType");
+        longLatToLocal = Api.Method(typeof(Utils), "longLatToLocal", typeof(Vector2), typeof(GeoPosition), typeof(Vector2));
+        var writeMission = typeof(SaveLoadManager).GetMethod("WriteMissionToFile", Api.All, null,
+            new[] { typeof(SaveLoadManager.SaveType), typeof(string), typeof(bool), typeof(string) }, null) ?? throw new MissingMethodException("SaveLoadManager.WriteMissionToFile");
+        var writeTriggers = Api.Method(typeof(SaveLoadManager), "WriteTriggers", typeof(void), typeof(IniHandler));
+        var tryAction = Api.Method(typeof(Trigger), "TryActionTrigger", typeof(bool));
+        Api.Method(typeof(IniHandler), "writeValue", typeof(void), typeof(string), typeof(string), typeof(string));
+        Api.Method(typeof(Utils), "worldPositionFromUnityToLongLat", typeof(GeoPosition), typeof(Vector3), typeof(Vector2));
+        var update = Api.Method(typeof(GameMain), "Update", typeof(void));
+        var w = typeof(MissionWeather);
+        return new[]
+        {
+            new HookPlan(update, w, null, nameof(Tick), null, null),
+            new HookPlan(writeMission, w, nameof(BeforeSave), null, nameof(AfterSave), null),
+            new HookPlan(writeTriggers, w, nameof(BeforeTriggers), nameof(AfterTriggers), null, null),
+            new HookPlan(tryAction, w, null, nameof(AfterTrigger), null, null),
+        };
+    }
+
+    private static void Stop(string label, Exception ex)
+    {
+        bool first = !stopped;
+        stopped = true;
+        try { End("the feature stopped"); } catch { }
+        if (first) Api.LogFailure(label, ex);
+    }
+
+    private static string N(double v, string f = "0.0") => v.ToString(f, CultureInfo.InvariantCulture);
+
+    // ---- the game's weather (the setters a trigger uses) ----------------------
+
+    private sealed class GameWeather : IViewWeatherTarget
+    {
+        internal readonly Environment Env;
+        internal readonly CloudsManager Clouds;
+        internal GameWeather(Environment env, CloudsManager clouds) { Env = env; Clouds = clouds; }
+
+        public ViewWeather Read() => new ViewWeather
+        {
+            SeaState = Env.SeaState, Rain = Env.IsRaining, Lightning = Env.IsLightning, Snow = Env.IsSnowing, Fog = Env.IsFog,
+            Wind = Clouds.CurrentWindDirection.ToString(),
+        };
+
+        private static CloudsManager.WindDirection Wind(string name) => (CloudsManager.WindDirection)Enum.Parse(typeof(CloudsManager.WindDirection), name);
+
+        public void Apply(ViewWeather w, IList<ViewChannel> changed)
+        {
+            if (changed.Contains(ViewChannel.Sea)) Env.setSeaState(w.SeaState);
+            if (changed.Contains(ViewChannel.Wind)) Clouds.CurrentWindDirection = Wind(w.Wind);
+            if (changed.Contains(ViewChannel.Rain)) Env.IsRaining = w.Rain;
+            if (changed.Contains(ViewChannel.Lightning)) Env.IsLightning = w.Lightning;
+            if (changed.Contains(ViewChannel.Snow)) Env.IsSnowing = w.Snow;
+            if (changed.Contains(ViewChannel.Fog)) Env.IsFog = w.Fog;
+            if (changed.Contains(ViewChannel.Wind) && Singleton<DynamicSky>.InstanceExists()) Singleton<DynamicSky>.Instance.ForceUpdate();
+        }
+
+        public void WriteFields(ViewWeather w)
+        {
+            Env.SeaState = w.SeaState;
+            Env.IsRaining = w.Rain;
+            Env.IsLightning = w.Lightning;
+            Env.IsSnowing = w.Snow;
+            Env.IsFog = w.Fog;
+            Clouds.CurrentWindDirection = Wind(w.Wind);
+        }
+    }
+
+    // ---- where things are: Unity world positions in the field's frame ---------
+
+    // MissionWeatherFrame does the arithmetic. The map centre's global tile
+    // coordinate comes from the game's own geo -> local conversion
+    // (Utils.longLatToLocal, equirectangular or Lambert), refreshed each tick;
+    // each position is converted with the centre tile at that moment, so the
+    // frame survives the floating origin's shifts.
+    private static volatile double[] centreTile;   // x, y
+
+    private static void RefreshFrame()
+    {
+        var tile = Globals._currentCenterTile;
+        var geo = new GeoPosition { _latitude = centreLat, _longitude = centreLon };
+        var local = (Vector2)longLatToLocal.Invoke(null, new object[] { geo, tile });
+        MissionWeatherFrame.Centre(local.x, local.y, tile.x, tile.y, out double cx, out double cy);
+        centreTile = new[] { cx, cy };
+    }
+
+    // nm east and north of the map centre, metres above the sea.
+    internal static bool ToField(Vector3 pos, out double eastNm, out double northNm, out double heightM)
+    {
+        eastNm = northNm = heightM = 0;
+        var c = centreTile;
+        if (c == null) return false;
+        var tile = Globals._currentCenterTile;
+        MissionWeatherFrame.Offset(pos.x, pos.y, pos.z, tile.x, tile.y, c[0], c[1], out eastNm, out northNm, out heightM);
+        return true;
+    }
+
+    private static double FieldTime() => GameTime.missionElapsedTime + offset;
+
+    // ---- the provider ZoneSensors reads ---------------------------------------
+
+    private sealed class Zones : IZoneWeather
+    {
+        internal MissionWeatherField Field;
+        internal ViewWeather Baseline;
+
+        private bool Ready(out double t)
+        {
+            t = FieldTime();
+            return t >= 0 && t <= Field.PreparedUntil;
+        }
+
+        public bool Line(Vector3 a, Vector3 b, out OpticalPath path)
+        {
+            path = default;
+            if (!Ready(out double t) || !ToField(a, out double e1, out double n1, out double h1) || !ToField(b, out double e2, out double n2, out double h2)) return false;
+            path = Field.Optical(e1, n1, h1, e2, n2, h2, t, Baseline);
+            return true;
+        }
+
+        public bool Point(Vector3 a, out ZonePoint point)
+        {
+            point = default;
+            if (!Ready(out double t) || !ToField(a, out double e, out double n, out _)) return false;
+            point = Field.Probe(e, n, t, Baseline);
+            return true;
+        }
+
+        public bool Radar(Vector3 a, Vector3 b, double freqGHz, out double lossDb, out double targetRainMmH, out int targetSeaState)
+        {
+            lossDb = targetRainMmH = 0; targetSeaState = 0;
+            if (!Ready(out double t) || !ToField(a, out double e1, out double n1, out double h1) || !ToField(b, out double e2, out double n2, out double h2)) return false;
+            lossDb = Field.RadarLossDb(e1, n1, h1, e2, n2, h2, t, Baseline, freqGHz, out targetRainMmH);
+            targetSeaState = Field.Probe(e2, n2, t, Baseline).Weather.SeaState;
+            return true;
+        }
+
+        public bool Map(out ViewWeather weather)
+        {
+            weather = default;
+            if (!Ready(out double t)) return false;
+            weather = Field.Probe(0, 0, t, Baseline, false).Weather;
+            return true;
+        }
+    }
+
+    // ---- the tick ---------------------------------------------------------------
+
+    internal static void Tick()
+    {
+        if (!installed || stopped) return;
+        double now = Now;
+        if (now < nextTick) return;
+        nextTick = now + TickSeconds;
+        try { Step(now); }
+        catch (Exception ex) { Stop("mission weather stopped; " + Off, ex); }
+    }
+
+    private static bool DcmBattle()
+    {
+        try { return WorldStorms.BattleEngagement() != null; }
+        catch { return false; }
+    }
+
+    private static void Step(double now)
+    {
+        if (!MetocService.Mission(out object ini, out DateTime clock, out double t)) { End("no mission"); mission = null; return; }
+        if (!ReferenceEquals(ini, mission))
+        {
+            End("another mission started");
+            mission = ini;
+            quiet = false;
+        }
+        if (quiet) return;
+        if (Globals._toolMission != Globals.ToolMissionKind.None || Globals._inTutorial) { Quiet("a tool mission or a tutorial"); return; }
+        if (DcmBattle()) { Quiet("a Dynamic Campaign Mod battle (its weather follows the view from DCM's own model)"); return; }
+        if (!Singleton<Environment>.InstanceExists() || !Singleton<CloudsManager>.InstanceExists()) return;
+        var env = Singleton<Environment>.Instance;
+        var clouds = Singleton<CloudsManager>.Instance;
+        if (field == null)
+        {
+            if (t <= 0) return;   // the clock has not started (an editor's scene, a briefing)
+            if (!MetocService.Decided(ini, out bool live)) return;
+            if (live) { Quiet("cached live weather plays in it (METOC), hour by hour over the whole map"); return; }
+            Begin(ini, clock, t, env, clouds);
+            if (field == null) return;
+        }
+        else if (!ReferenceEquals(env, weather.Env) || !ReferenceEquals(clouds, weather.Clouds)) { End("the mission's scene was replaced"); return; }
+
+        double ft = t + offset;
+        field.Prepare(ft + 3600);
+        RefreshFrame();
+        AdoptRegime(ft);
+        if (now >= nextScan) { nextScan = now + 10; ScanLateFronts(); }
+
+        // The view.
+        var rp = Singleton<RenderPosition>.InstanceExists() ? Singleton<RenderPosition>.Instance : null;
+        if (rp == null) return;
+        Vector3 pos;
+        string from;
+        ViewKind kind = ViewKind.Surface;
+        double height = double.NaN;
+        var unit = rp.getSelectedObject();
+        if (rp.IsCameraAttachedToTarget && unit != null)
+        {
+            pos = unit.transform.position;
+            string name = null;
+            try { name = unit.getUIDAndName(); } catch { }
+            from = "unit " + (string.IsNullOrEmpty(name) ? "(unnamed)" : name);
+            double h = unit.getHeightInMeters();
+            kind = LocalWeatherPolicy.KindOf(unit.IsAirUnit, h);
+            if (kind == ViewKind.Air) { height = h; from += " at " + N(h, "0") + " m"; }
+        }
+        else { pos = rp.getUnityPosition(); from = "camera"; }
+        if (!ToField(pos, out double e, out double n, out _)) return;
+        var target = field.At(e, n, ft, zones.Baseline, out string why);
+        var fronts = field.At(e, n, ft, zones.Baseline, false, out _);
+        target.SeaState = fronts.SeaState;   // a cell's extra sea state stays with the sensors
+        target.Clouds = null;
+        var held = new List<string>();
+        var options = LocalWeatherView.Options;
+        if (options.Aircraft && kind == ViewKind.Air)
+            target = LocalWeatherPolicy.ForView(target, controller.Applied, kind, height, FogTop(env, clouds), options.AirSeaMaxM, held);
+        var before = controller.Applied;
+        var d = controller.Tick(now, target);
+        d.Held.AddRange(held);
+        if (controller.External != null && diagnostics) Api.Log("mission weather: " + controller.External);
+        string where = from + " " + N(e, "+0.0;-0.0") + " nm E, " + N(n, "+0.0;-0.0") + " nm N of the map centre (" + why + ")";
+        if (d.Changed.Count > 0)
+            Api.Log("mission weather: applied " + string.Join(", ", d.Changed.Select(c => LocalWeatherView.Change(c, before, d.Applied))) + " at view " + where);
+        double report = diagnostics ? 30 : 300;
+        if (now >= nextReport)
+        {
+            if (nextReport > 0 && (diagnostics || ZoneSensors.Live))
+                Api.Log("mission weather: view " + where + ", now " + d.Applied + "; sensors: " + ZoneSensors.Report() + (diagnostics ? "; " + field.Summary() : ""));
+            nextReport = now + report;
+        }
+    }
+
+    private static double FogTop(Environment env, CloudsManager clouds)
+    {
+        try
+        {
+            if (string.Equals((env.CloudsCoverage ?? "").Trim(), "clear", StringComparison.OrdinalIgnoreCase)) return double.NaN;
+            var p = clouds.getCloudParameters();
+            return p == null ? double.NaN : p._cloudLayerBlendEndHeight * LocalWeatherView.CloudUnitToMetres;
+        }
+        catch { return double.NaN; }
+    }
+
+    private static void Quiet(string why)
+    {
+        End(why);
+        quiet = true;
+        Api.Log("mission weather: this mission keeps the game's one weather: " + why);
+    }
+
+    private static string Iv(object ini, string section, string key) => MetocService.IniValue(ini, section, key);
+
+    private static void Begin(object ini, DateTime clock, double t, Environment env, CloudsManager clouds)
+    {
+        centreLat = double.TryParse(Iv(ini, "Environment", "MapCenterLatitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var a) ? a : double.NaN;
+        centreLon = double.TryParse(Iv(ini, "Environment", "MapCenterLongitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var o) ? o : double.NaN;
+        if (double.IsNaN(centreLat) || double.IsNaN(centreLon)) { Quiet("no map centre in its [Environment]"); return; }
+
+        MissionWeatherSpec spec = null;
+        string resumed = null;
+        bool saved = string.Equals(Iv(ini, "File", "SaveFile").Trim(), "true", StringComparison.OrdinalIgnoreCase);
+        offset = 0;
+        if (saved)
+        {
+            spec = MissionWeatherSave.Read(k => Iv(ini, MissionWeatherSave.Section, k), out double off, out string error);
+            if (spec != null) { offset = off; resumed = "continued from the save (seed " + spec.Seed.ToString(CultureInfo.InvariantCulture) + ", " + N(off / 60, "0") + " min in)"; }
+            else if (!string.IsNullOrEmpty(Iv(ini, MissionWeatherSave.Section, "Format"))) Api.Log("mission weather: the save's " + MissionWeatherSave.Section + " does not read (" + error + "); a new weather from the save's own");
+        }
+        var timed = MetocService.TimedWeather(true).ToList();
+        if (spec == null)
+        {
+            spec = new MissionWeatherSpec
+            {
+                CentreLat = centreLat, CentreLon = centreLon,
+                Baseline = MissionWeatherSave.Baseline(k => Iv(ini, "Environment", k)),
+                Seed = unchecked(System.Environment.TickCount * 31 + Guid.NewGuid().GetHashCode()),
+            };
+            // A saved game's timed triggers are rebased on its restarted
+            // clock; fired ones keep no time (TimedWeather skips them).
+            foreach (var p in timed) if (p.Value.Any && !(saved && p.Value.AtSeconds <= 0)) spec.Changes.Add(p.Value);
+        }
+        foreach (var p in timed) Hand(p.Key);
+
+        field = new MissionWeatherField(spec);
+        zones = new Zones { Field = field, Baseline = spec.Baseline };
+        weather = new GameWeather(env, clouds);
+        controller = new LocalWeatherController(weather);
+        nextScan = nextReport = 0;
+        RefreshFrame();
+        regime = null;
+        if (!spec.Regime.Known && double.IsNaN(spec.ShowerCover)) regime = DayRegime(centreLat, centreLon, clock.AddSeconds(-t), spec.Seed);
+        ZoneSensors.Provider = ZoneSensors.Live ? zones : null;
+        Api.Log("mission weather: mission at " + N(centreLat, "0.00") + ", " + N(centreLon, "0.00") + " " + (resumed ?? "started") + ": baseline " + spec.Baseline + "; " +
+                field.Fronts.Count + " timed weather change" + (field.Fronts.Count == 1 ? "" : "s") + " moving as fronts (" + handed.Count + " trigger" + (handed.Count == 1 ? "" : "s") +
+                " handed over); " + field.Summary() + (regime != null ? "; the day's weather from Dynamic Campaign Mod's model is being worked out" : ""));
+    }
+
+    // A timed trigger's weather switches off (its front carries the weather); remembered to give back.
+    private static void Hand(object trigger)
+    {
+        if (handed.ContainsKey(trigger)) return;
+        var on = MetocService.WeatherSwitches(trigger);
+        if (!on.Any(x => x)) return;
+        handed[trigger] = on;
+        MetocService.SetWeatherSwitches(trigger, new bool[on.Length]);
+    }
+
+    private static void GiveBack()
+    {
+        foreach (var p in handed)
+            try { MetocService.SetWeatherSwitches(p.Key, p.Value); } catch { }
+    }
+
+    private static void TakeAgain()
+    {
+        foreach (var p in handed)
+            MetocService.SetWeatherSwitches(p.Key, new bool[p.Value.Length]);
+    }
+
+    // A timed trigger enabled since the start: a front from its own time.
+    private static void ScanLateFronts()
+    {
+        foreach (var p in MetocService.TimedWeather(false))
+        {
+            if (handed.ContainsKey(p.Key)) continue;
+            var c = p.Value;
+            c.AtSeconds += offset;
+            bool front = field.AddFront(c);
+            Hand(p.Key);
+            Api.Log("mission weather: timed trigger " + (c.Name ?? "(unnamed)") + " enabled after the start: " + (front ? "a front crossing the centre at " + N(c.AtSeconds / 60, "0") + " min" : "it sets clouds only (the whole sky, as the game does)"));
+        }
+    }
+
+    // ---- the day's weather (off the main thread) -------------------------------
+
+    private static Task<MissionWeatherRegime> DayRegime(double lat, double lon, DateTime start, int seed)
+    {
+        if (!WorldClimate.Ready || string.IsNullOrEmpty(pack)) return null;
+        string file = Path.Combine(pack, "dynamic_campaigns", "sest-world-regions-2028", ClimateSidecar.FileName);
+        if (!File.Exists(file)) return null;
+        var dcm = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
+        if (dcm == null) return null;
+        return System.Threading.Tasks.Task.Run(() =>
+        {
+            var spec = ClimateSidecar.Parse(File.ReadAllText(file), out string error) ?? throw new InvalidDataException(ClimateSidecar.FileName + ": " + error);
+            object theatre = WorldClimate.Build(spec, lon, out _);
+            var modelType = dcm.GetType("DynamicCampaignMod.Core.Sim.WeatherModel", true);
+            var boundsType = dcm.GetType("DynamicCampaignMod.Core.Data.GeoBounds", true);
+            var pointType = dcm.GetType("DynamicCampaignMod.Core.Geo.GeoPoint", true);
+            var bounds = Activator.CreateInstance(boundsType);
+            boundsType.GetField("latMin").SetValue(bounds, Math.Max(-89, lat - 20));
+            boundsType.GetField("latMax").SetValue(bounds, Math.Min(89, lat + 20));
+            boundsType.GetField("lonMin").SetValue(bounds, lon - 30);
+            boundsType.GetField("lonMax").SetValue(bounds, lon + 30);
+            var ctor = modelType.GetConstructor(new[] { theatre.GetType(), typeof(int), boundsType }) ?? throw new MissingMethodException("WeatherModel(WeatherTheatre, int, GeoBounds)");
+            object model = ctor.Invoke(new[] { theatre, (object)seed, bounds });
+            var at = modelType.GetMethod("At", new[] { pointType, typeof(DateTime) }) ?? throw new MissingMethodException("WeatherModel.At(GeoPoint, DateTime)");
+            var point = pointType.GetConstructor(new[] { typeof(double), typeof(double) }) ?? throw new MissingMethodException("GeoPoint(double, double)");
+            var sampleType = at.ReturnType;
+            FieldInfo F(string name) => sampleType.GetField(name) ?? throw new MissingFieldException("WeatherSample." + name);
+            var rainChance = F("RainChance"); var fogChance = F("FogChance"); var thunder = F("Thunderstorm");
+            double rain = 0, fog = 0; int storms = 0, n = 0;
+            for (int h = 0; h <= 3; h++)
+                for (double dLat = -2; dLat <= 2.001; dLat += 0.5)
+                    for (double dLon = -2; dLon <= 2.001; dLon += 0.5)
+                    {
+                        object s = at.Invoke(model, new[] { point.Invoke(new object[] { lat + dLat, lon + dLon }), (object)DateTime.SpecifyKind(start.AddHours(h), DateTimeKind.Utc) });
+                        rain += (double)rainChance.GetValue(s); fog += (double)fogChance.GetValue(s);
+                        if ((bool)thunder.GetValue(s)) storms++;
+                        n++;
+                    }
+            return new MissionWeatherRegime { Rain = rain / n, Fog = fog / n, Thunder = (double)storms / n, Source = "Dynamic Campaign Mod weather with MNO's world climate" };
+        });
+    }
+
+    // The day's weather arrived: the same field, now with its cells.
+    private static void AdoptRegime(double ft)
+    {
+        var r = regime;
+        if (r == null || !r.IsCompleted) return;
+        regime = null;
+        if (r.IsFaulted || r.IsCanceled)
+        {
+            Api.LogFailure("mission weather: the day's weather from Dynamic Campaign Mod's model failed; fronts only", (Exception)r.Exception?.InnerException ?? new TaskCanceledException());
+            return;
+        }
+        var spec = field.Spec;
+        spec.Regime = r.Result;
+        var rebuilt = new MissionWeatherField(spec);
+        foreach (var f in field.Fronts)
+            if (!rebuilt.Fronts.Any(x => ReferenceEquals(x.Change, f.Change))) rebuilt.AddFront(f.Change);
+        foreach (var i in field.Instants)
+            if (!rebuilt.Instants.Contains(i)) rebuilt.AddInstant(i);
+        rebuilt.Prepare(ft + 3600);
+        field = rebuilt;
+        zones.Field = rebuilt;
+        Api.Log("mission weather: the day's weather around the map centre: rain " + N(r.Result.Rain * 100, "0") + " %, thunder " + N(r.Result.Thunder * 100, "0") + " %, fog " + N(r.Result.Fog * 100, "0") + " % (" + r.Result.Source + "); " + rebuilt.Summary());
+    }
+
+    // ---- end -------------------------------------------------------------------
+
+    private static void End(string why)
+    {
+        ZoneSensors.Provider = null;
+        regime = null;
+        if (handed.Count > 0) GiveBack();
+        handed.Clear();
+        var c = controller;
+        var f = field;
+        var w = weather;
+        controller = null; field = null; weather = null; zones = null; centreTile = null;
+        if (c == null || f == null || w == null) return;
+        bool live = Singleton<Environment>.InstanceExists() && ReferenceEquals(Singleton<Environment>.Instance, w.Env) &&
+                    Singleton<CloudsManager>.InstanceExists() && ReferenceEquals(Singleton<CloudsManager>.Instance, w.Clouds);
+        if (!live) { Api.Log("mission weather: closed (" + why + "); its scene is gone"); return; }
+        var own = f.At(0, 0, FieldTime(), f.Spec.Baseline, false, out _);
+        own.Clouds = null;
+        c.Baseline = own;
+        var put = c.Restore();
+        Api.Log("mission weather: closed (" + why + "): the mission's own weather back (" + own + ")" + (put.Count == 0 ? "" : ", " + string.Join(", ", put) + " put back"));
+    }
+
+    // ---- saves -----------------------------------------------------------------
+
+    // Prefix and finalizer on SaveLoadManager.WriteMissionToFile: the file
+    // gets the weather the game would hold without zones; the screen keeps the view's.
+    internal static void BeforeSave(ref bool __state)
+    {
+        __state = false;
+        try
+        {
+            if (controller == null || field == null || !Singleton<Environment>.InstanceExists() || !ReferenceEquals(Singleton<Environment>.Instance, weather.Env)) return;
+            controller.Reconcile();
+            var own = field.At(0, 0, FieldTime(), field.Spec.Baseline, false, out _);
+            own.Clouds = null;
+            __state = true;
+            weather.WriteFields(own);
+        }
+        catch (Exception ex) { Api.LogFailure("mission weather: save", ex); }
+    }
+
+    internal static Exception AfterSave(bool __state, Exception __exception)
+    {
+        if (__state)
+        {
+            try { weather?.WriteFields(controller.Applied); }
+            catch (Exception ex) { Api.LogFailure("mission weather: view weather after the save", ex); }
+        }
+        return __exception;
+    }
+
+    // Prefix and postfix on SaveLoadManager.WriteTriggers(IniHandler): the
+    // triggers' own weather switches go into the file; a saved game gets the section.
+    internal static void BeforeTriggers()
+    {
+        try { if (handed.Count > 0) GiveBack(); }
+        catch (Exception ex) { Api.LogFailure("mission weather: triggers' weather for the save", ex); }
+    }
+
+    internal static void AfterTriggers(IniHandler ini)
+    {
+        try
+        {
+            if (handed.Count > 0) TakeAgain();
+            if (field == null || ini == null) return;
+            if (!Equals(saveTypeField.GetValue(null), SaveLoadManager.SaveType.InGame)) return;
+            double ft = FieldTime();
+            foreach (var kv in MissionWeatherSave.Write(field, ft)) ini.writeValue(MissionWeatherSave.Section, kv.Key, kv.Value);
+            Api.Log("mission weather: save: " + MissionWeatherSave.Section + " written (seed " + field.Spec.Seed.ToString(CultureInfo.InvariantCulture) + ", " + N(ft / 60, "0") + " min on its timeline)");
+        }
+        catch (Exception ex) { Api.LogFailure("mission weather: save section", ex); }
+    }
+
+    // ---- story events ------------------------------------------------------------
+
+    // Postfix on Trigger.TryActionTrigger: a trigger that is not handed over
+    // and set weather changed the whole map, as the game does; the field takes
+    // it as a whole-map change from now.
+    internal static void AfterTrigger(Trigger __instance, bool __result)
+    {
+        try
+        {
+            if (!__result || __instance == null || field == null || handed.ContainsKey(__instance)) return;
+            var c = MetocService.WeatherOf(__instance);
+            if (!c.Any) return;
+            c.AtSeconds = FieldTime();
+            if (field.AddInstant(c))
+                Api.Log("mission weather: trigger " + (c.Name ?? "(unnamed)") + " set weather over the whole map (" + MissionWeatherSave.Sets(c) + "), as the mission's author wrote it");
+        }
+        catch (Exception ex) { Stop("mission weather stopped; " + Off, ex); }
+    }
+
+    // ---- the map layer (MissionWeatherMap.cs; main thread) --------------------------
+
+    // The field as it stands; false when none runs.
+    internal static bool MapState(out MissionWeatherField f, out double t, out ViewWeather baseline)
+    {
+        f = field; t = FieldTime(); baseline = zones?.Baseline ?? default;
+        return f != null && zones != null && centreTile != null && t >= 0;
+    }
+
+    // A field point (nm east and north of the map centre) as geo, through the
+    // game's own conversion (equirectangular or Lambert, as the battle runs).
+    internal static bool FieldToGeo(double eastNm, double northNm, out double lat, out double lon)
+    {
+        lat = lon = double.NaN;
+        var c = centreTile;
+        if (c == null) return false;
+        var tile = Globals._currentCenterTile;
+        MissionWeatherFrame.Local(eastNm, northNm, tile.x, tile.y, c[0], c[1], out double x, out double z);
+        var g = Utils.worldPositionFromUnityToLongLat(new Vector3((float)x, 0f, (float)z), tile);
+        lat = g._latitude; lon = g._longitude;
+        return !double.IsNaN(lat) && !double.IsNaN(lon);
+    }
+
+    internal static bool GeoToField(double lat, double lon, out double eastNm, out double northNm)
+    {
+        eastNm = northNm = 0;
+        if (centreTile == null) return false;
+        var tile = Globals._currentCenterTile;
+        var local = (Vector2)longLatToLocal.Invoke(null, new object[] { new GeoPosition { _latitude = lat, _longitude = lon }, tile });
+        return ToField(new Vector3(local.x, 0f, local.y), out eastNm, out northNm, out _);
+    }
+
+    // ---- METOC ---------------------------------------------------------------------
+
+    // The fronts as they will reach the view, for METOC's forecast; false when
+    // no field runs. arrivals are on the mission clock (elapsed seconds).
+    internal static bool Forecast(out List<ScriptedWeather> arrivals, out ViewWeather fronts, out string outlook, out string where)
+    {
+        arrivals = null; fronts = default; outlook = null; where = null;
+        if (field == null || zones == null || !Singleton<RenderPosition>.InstanceExists()) return false;
+        var rp = Singleton<RenderPosition>.Instance;
+        var unit = rp.getSelectedObject();
+        Vector3 pos;
+        if (rp.IsCameraAttachedToTarget && unit != null)
+        {
+            pos = unit.transform.position;
+            string name = null;
+            try { name = unit.getUIDAndName(); } catch { }
+            where = string.IsNullOrEmpty(name) ? "the unit in view" : name;
+        }
+        else { pos = rp.getUnityPosition(); where = "the camera's position"; }
+        if (!ToField(pos, out double e, out double n, out _)) return false;
+        double ft = FieldTime();
+        arrivals = field.ArrivalsAt(e, n);
+        foreach (var a in arrivals) a.AtSeconds -= offset;
+        fronts = field.At(e, n, ft, zones.Baseline, false, out _);
+        outlook = field.Outlook();
+        return true;
+    }
+}
