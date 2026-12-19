@@ -25,6 +25,10 @@ namespace Sest.RuntimeFixes;
 // becomes an entry in the game's Intel screen (EventLog.InsertIntelligence,
 // as a mission's Intel action makes one), once the clock has run 5 s, and at
 // most one per 10 real seconds; the same text goes to the log and to Tacview.
+// A mission timetable's changes are given as forecast windows on the clock
+// (Metoc.Window), and each gets a "within 15 min" warning 8 to 14 minutes
+// before it (Metoc.DueWarning), unless the forecast that gave it was issued
+// inside that time already.
 // Weather changes go to Tacview as bookmarks (TacviewBridge.cs).
 //
 // Live weather in the mission: with a cached file for the area and
@@ -68,6 +72,8 @@ internal static class MetocService
     private static double nextTick, nextIntel;
     private static List<LiveWeatherFile> files;
     private static readonly HashSet<string> reported = new HashSet<string>();
+    // This mission's timetable changes whose warning has gone out (ScriptedWeather.Key).
+    private static readonly HashSet<string> warned = new HashSet<string>(StringComparer.Ordinal);
     private static string folder;
 
     internal static MetocForecast Last => issued;
@@ -241,7 +247,11 @@ internal static class MetocService
         if (!ReferenceEquals(ini, mission)) Begin(ini, clock, t);
 
         var present = Read(env, clouds);
-        var forecast = Build(present, clock, t);
+        // The timetable is read only when a forecast or a warning needs it
+        // (not in a DCM battle or under live weather).
+        List<ScriptedWeather> script = null;
+        List<ScriptedWeather> Script() => script ??= Scripted().ToList();
+        var forecast = Build(present, clock, t, Script);
         if (forecast == null) return;
         forecast.Lat = lat; forecast.Lon = lon;
 
@@ -262,15 +272,39 @@ internal static class MetocService
             marked = present;
         }
 
-        if (t < 5 || now < nextIntel || !Metoc.Significant(issued, forecast)) return;
+        if (t < 5 || now < nextIntel) return;
+
+        // A timetable change drawing near: its warning, once a forecast has gone out.
+        if (issued != null && forecast.Kind == MetocKind.MissionScript)
+        {
+            var due = Metoc.DueWarning(present, t, Script(), warned, out var before, out var after);
+            if (due != null)
+            {
+                warned.Add(due.Key);
+                nextIntel = now + 10;
+                string warning = Metoc.WarningText(clock, before, after, place);
+                Api.Log("METOC warning (" + (due.Name ?? "timed trigger") + " in " + Metoc.Minutes((due.AtSeconds - t) / 60) + "): " + warning);
+                Intel(clock, warning, MetocKind.MissionScript);
+                TacviewBridge.Message(warning);
+                return;
+            }
+        }
+
+        if (!Metoc.Significant(issued, forecast)) return;
         issued = forecast;
         nextIntel = now + 10;
+        if (forecast.Kind == MetocKind.MissionScript) Metoc.MarkCovered(t, Script(), warned);
         string text = Metoc.IntelText(forecast, place);
         Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
-        if (ToIntel(intelMode, forecast.Kind) && Exists(logExists))
-            insertIntel.Invoke(logInstance.Invoke(null, null), new[] { intelCtor.Invoke(new object[] { clock, text }) });
+        Intel(clock, text, forecast.Kind);
         TacviewBridge.Message(text);
         MnoMetoc.Publish(forecast);
+    }
+
+    private static void Intel(DateTime clock, string text, MetocKind kind)
+    {
+        if (ToIntel(intelMode, kind) && Exists(logExists))
+            insertIntel.Invoke(logInstance.Invoke(null, null), new[] { intelCtor.Invoke(new object[] { clock, text }) });
     }
 
     // The measured numbers of a source, on the weather the game holds.
@@ -290,6 +324,7 @@ internal static class MetocService
     {
         mission = ini;
         issued = null; marked = null; liveIndex = -1; nextIntel = 0;
+        warned.Clear();
         MnoMetoc.Reset();
         start = clock.AddSeconds(-t);
         lat = double.TryParse(Text(ini, "Environment", "MapCenterLatitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var a) ? a : double.NaN;
@@ -318,7 +353,7 @@ internal static class MetocService
                     (liveApplies ? ", applied to the mission" : dcm ? ", forecast only (Dynamic Campaign Mod battle)" : ", forecast only (the mission's own timed weather stays)")));
     }
 
-    private static MetocForecast Build(MetocState present, DateTime clock, double t)
+    private static MetocForecast Build(MetocState present, DateTime clock, double t, Func<List<ScriptedWeather>> script)
     {
         if (LocalWeatherView.ForecastSampler(out var sampler, out double bLat, out double bLon, out string source))
         {
@@ -336,7 +371,7 @@ internal static class MetocService
                 return f;
             }
         }
-        return Metoc.FromScript(present, clock, t, Scripted());
+        return Metoc.FromScript(present, clock, t, script());
     }
 
     private static MetocState Read(object env, object clouds) => new MetocState
