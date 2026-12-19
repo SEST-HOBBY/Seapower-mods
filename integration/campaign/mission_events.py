@@ -33,17 +33,21 @@ key it reads):
   retreat   a broken group runs for home (formation disbanded, flank speed,
             a route out: the shape Dynamic Campaign Mod's battles write)
   reveal    units go on the player's plot for a while
-            (Action_UnitRevealToTaskforce, Action_UnitRevealTime)
+            (Action_UnitRevealToTaskforce, Action_UnitRevealTime), or with
+            to="red" on the enemy's: a satellite pass or a seabed array
+            that gives the player's ships away. level='' is a bare contact
+            (the game's "Comms" detection, no class), Classify a class
   weather   sea state, rain, thunderstorm, cloud, fog (Action_SetSeaState,
             SetRain, SetThunderstorm, SetClouds, SetFog: Hormuz's Trigger7)
   sets      a campaign variable, so a later mission or the Situation screen
             can follow what happened (Action_VariableSet)
   intel     the command-net line that tells the player (Action_Taskforce1_Intel)
 
-Desert Storm-style tools (owner, 19 Dec 2026: "use that type of mods design
-in terms of mission to deepen mno campaign"; design notes in the Claude Doc
-"Desert Storm-style missions for MNO"). Each is a key the game's own loader
-reads (SceneCreator, 0.9.3-261216b) and Triassic's missions already write:
+Pacing tools (19 Dec 2026, for missions that unfold as they are played; the
+design notes are in the Claude Doc "Desert Storm-style missions for MNO",
+which studied how other campaigns pace a mission - nothing here is taken from
+another mod). Each is a key the game's own loader reads (SceneCreator,
+0.9.3-261216b) and Triassic's missions already write:
 
   start     when=start(): the stock OnMissionStart condition (Pacific Strike
             Task Force 08 Defense of North Borneo switches a ship's systems
@@ -72,6 +76,24 @@ reads (SceneCreator, 0.9.3-261216b) and Triassic's missions already write:
             Hormuz's repeated air strike does)
   stops     switches named events off (Action_DisableTriggers), so a repeat
             ends when, say, its launcher is destroyed
+
+Units by difficulty (a unit key, not an event): difficulty=("Veteran",)
+writes SpawnDifficulty=Veteran, the key Pacific Strike Task Force 03, 05 and
+10 put on the launchers and SAMs that only a harder campaign meets
+(SceneCreator.CheckCampaignSpawnDifficulty: the unit is placed only when the
+campaign's TaskForceDifficultyPreset is one of the listed names). With no
+preset - a campaign mission played from the Scenarios menu - such a unit is
+never placed, so difficulty units are only ever EXTRA enemy: the mission is
+whole without them. Checked at build time (check_difficulty):
+- red units only, names from the campaign's presets, never all of them;
+- a station is all one difficulty (one formation, one answer);
+- not combined with held=, slot=, join=, spawn_if= or the anchor (enter= is
+  fine: its timed switch-on, like any action, moves only the units that
+  exist - SceneCreator fills Action_Units from the units it placed);
+- named by no result, and in an event's when= only by a detected or
+  classified tripwire that names difficulty stations alone (the stock
+  condition fails for good when none of its units exists, so a pair that
+  did not sail is never announced). Event actions may name it.
 
 A trigger has ONE Action_Units list, so an event that moves more than one
 set of units writes its first unit action on the event's own trigger and
@@ -244,8 +266,15 @@ def check(mission, quiet_min):
                 _fail(mission, f"{name}: retreat=dict(units=..., to=[(lat, lon), ...])")
         if ev.get("reveal"):
             r = ev["reveal"]
-            if not _list(r.get("units")) or r.get("level", "Classify") not in ("", "Classify", "Identify"):
-                _fail(mission, f"{name}: reveal=dict(units=..., level=''|Classify|Identify, seconds=)")
+            if (not isinstance(r, dict) or set(r) - {"units", "level", "seconds", "to"}
+                    or not _list(r.get("units"))
+                    or r.get("level", "Classify") not in ("", "Classify", "Identify")
+                    or r.get("to", "blue") not in ("blue", "red")):
+                _fail(mission, f"{name}: reveal=dict(units=..., level=''|Classify|Identify, "
+                               "seconds=, to=blue|red)")
+            if r.get("to", "blue") == "red" and _station_sides(mission, r["units"]) - {"blue"}:
+                _fail(mission, f"{name}: a reveal to the enemy shows the player's side "
+                               "to it, not its own units")
         if ev.get("sets") and not str(ev["sets"]).isidentifier():
             _fail(mission, f"{name}: sets names a campaign variable")
         if ev.get("sets") and ev["sets"] not in mission.get("declares", []):
@@ -322,7 +351,7 @@ def _station_sides(mission, spec):
 
 
 def _check_tools(mission, name, ev):
-    """The Desert Storm-style keys, one event at a time."""
+    """The pacing keys, one event at a time."""
     kind = ev["when"]["kind"]
     if kind == "start" and (ev.get("release") or ev.get("chance") is not None):
         _fail(mission, f"{name}: nothing is released at the start; place it, or hold it "
@@ -419,6 +448,75 @@ def _check_links(mission, by_name):
         tm = ev.get("timer") or {}
         if tm.get("hide") and tm["hide"] not in shown:
             _fail(mission, f"{name}: hides timer {tm['hide']!r}, which no event shows")
+
+
+def check_difficulty(mission, presets):
+    """Units placed only on some of the campaign's difficulty presets
+    (difficulty=, SpawnDifficulty). See the module docstring for the rules.
+    Returns {station: (preset, ...)}."""
+    presets = list(presets)
+    anchor = (mission.get("anchor") or "").partition("#")[0]
+    by_station = {}
+    for u in mission["units"]:
+        if u.get("difficulty") is None:
+            continue
+        where = f"{u['type']} at {u['station']}"
+        d = u["difficulty"]
+        names = [d] if isinstance(d, str) else list(d) if isinstance(d, (tuple, list)) else None
+        if (not names or len(set(names)) != len(names)
+                or any(n not in presets for n in names)):
+            raise SystemExit(f"{mission['key']}: {where}: difficulty names presets of "
+                             f"the campaign {presets}, not {d!r}")
+        if len(names) == len(presets):
+            raise SystemExit(f"{mission['key']}: {where}: on every difficulty is on every "
+                             "play - drop difficulty=")
+        if u["side"] != "red":
+            raise SystemExit(f"{mission['key']}: {where}: only enemy units come by "
+                             "difficulty; the player's help either comes or is not written")
+        if (u.get("held") is not None or u.get("slot") or u.get("join") or u.get("spawn_if")
+                or u["station"] == anchor):
+            raise SystemExit(f"{mission['key']}: {where}: difficulty= cannot combine with "
+                             "held=, slot=, join=, spawn_if= or the anchor")
+        names = tuple(sorted(names, key=presets.index))
+        if by_station.setdefault(u["station"], names) != names:
+            raise SystemExit(f"{mission['key']}: station {u['station']!r} mixes difficulties; "
+                             "a formation is there or it is not")
+        u["difficulty"] = names
+    for st in by_station:
+        loose = [u["type"] for u in mission["units"]
+                 if u["station"] == st and u.get("difficulty") is None]
+        if loose:
+            raise SystemExit(f"{mission['key']}: station {st!r} is placed by difficulty "
+                             f"whole (not by difficulty: {loose})")
+    if not by_station:
+        return by_station
+
+    def named(spec):
+        return {r.partition("#")[0] for r in _list(spec)} & set(by_station)
+
+    for ev in mission.get("events", []):
+        when = ev["when"]
+        hit = named(when.get("units"))
+        if hit:
+            rest = {r.partition("#")[0] for r in _list(when["units"])} - set(by_station)
+            if when["kind"] not in ("detected", "classified") or rest:
+                _fail(mission, f"{ev['name']}: names {sorted(hit)}, which is there only on "
+                               "some difficulties; only a detected or classified tripwire on "
+                               "difficulty stations alone may name it")
+        # An action may name it: SceneCreator fills Action_Units only with
+        # the units that exist, so on an easier play the line moves nothing.
+    rest = {k: v for k, v in mission.items()
+            if k not in ("units", "stations", "events", "brief", "forces", "intent",
+                         "intro", "win", "lose") and not k.startswith("_")}
+    text = repr(rest)
+    for st in by_station:
+        for quote in ("'", '"'):
+            if f"{quote}{st}{quote}" in text or f"{quote}{st}#" in text:
+                raise SystemExit(f"{mission['key']}: station {st!r} is there only on some "
+                                 "difficulties and is named outside events; the mission must "
+                                 "be whole without it")
+    mission["_difficulty_stations"] = by_station
+    return by_station
 
 
 def joins_from(ev):
@@ -597,7 +695,8 @@ def render(mission, members, centre, trigger, refs, area_condition,
         if ev.get("reveal"):
             r = ev["reveal"]
             level = r.get("level", "Classify")
-            blocks.append(("revealed", ["Action_UnitRevealToTaskforce=Taskforce1"
+            to = SIDES[r.get("to", "blue")]
+            blocks.append(("revealed", [f"Action_UnitRevealToTaskforce={to}"
                                         + (f"|{level}" if level else ""),
                                         f"Action_UnitRevealTime={r.get('seconds', -1)}",
                                         f"Action_Units={','.join(tags(r['units']))}"], None))
