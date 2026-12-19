@@ -105,7 +105,7 @@ public static partial class BetaAssemblyPolicy
         bool bepInEx = Types(module.Types).Any(t => HasAttribute(t, BepInPluginAttribute));
         // A companion of a pinned nested loader is started by that loader,
         // which loads it from its own folder; it is checked with the loader.
-        string entry = CompanionEntry(source, name);
+        string entry = CompanionEntry(source, name, hash);
         if (entry != null && (anchorChain || bepInEx))
             return MnoDecision.Make(MnoDecision.Skip, CompanionSkipReason(entry));
         string dependency = HeldDependency(module, source, pass.Native, new HashSet<string>(StringComparer.OrdinalIgnoreCase));
@@ -129,7 +129,10 @@ public static partial class BetaAssemblyPolicy
         }
         var bad = InvalidNativeFields(module, pass.Native);
         if (adapter != null) bad.RemoveAll(finding => adapter.AcceptedNativeFields.Contains(finding));
-        bool adapt = IsAdaptedHash(hash);
+        // A companion of MNO's own nested loaders is adapted only as its
+        // entry's load-first image (above it is Skipped when that entry is in
+        // its folder); on its own it loads as published.
+        bool adapt = IsAdaptedHash(hash) && !KeelCompanionOnly(hash);
         // An image MNO adapts must come out clean. Any other DLL is the
         // author's and Keel's call: MNO says what it found and lets it start.
         if (bad.Count != 0 && adapt && pass.BuildMatches)
@@ -167,6 +170,16 @@ public static partial class BetaAssemblyPolicy
             if (NestedLoaderCompanions.TryGetValue(hash, out var listed)) {
                 string refusal = CheckCompanions(pass, source, listed, companions);
                 if (refusal != null) return MnoDecision.Make(MnoDecision.KeepOut, "companion " + refusal + ". Data retained");
+            }
+            // MNO's own nested loaders (KeelReview.Clm.cs) are fixed only
+            // together with the companion MNO reviewed. If the author changed
+            // it, or MNO's check of it does not pass, the entry and its
+            // companions load as published (the author may have fixed them).
+            if (adapt && KeelNestedLoaderCompanions.TryGetValue(hash, out var own)) {
+                string refusal = CheckCompanions(pass, source, own, companions);
+                if (refusal != null)
+                    return WithNotes(MnoDecision.Make(MnoDecision.Unchanged, "MNO fixes this mod only together with the companion it reviewed, and companion "
+                        + refusal + "; it loads as published"), notes);
             }
             // One assembly name loads once, from its first copy in the order
             // Keel offers them, and never beside a copy already loaded.
@@ -266,7 +279,8 @@ public static partial class BetaAssemblyPolicy
     // whose code runs anyway is not a stop, so it is Skip, the category Keel
     // itself uses for "Another copy runs":
     //  - a companion of a pinned nested loader: the entry loads it from its
-    //    own folder after MNO checks it with the entry (19 Dec 2026, Keel-log:
+    //    own folder, checked by MNO with the entry when MNO adapts the entry
+    //    (19 Dec 2026, Keel-log:
     //    "[UAV Workshop] Started ..." for all five). Keel would otherwise
     //    start it a second time. If the entry is held, the entry's own row
     //    says NOT STARTED and why, so nothing is hidden.
@@ -277,8 +291,8 @@ public static partial class BetaAssemblyPolicy
     //    units and data.
     // An unreadable name stays KeepOut: that copy is the problem.
     internal static string CompanionSkipReason(string entry) =>
-        "runs through " + entry + ", which loads it from this folder itself after MNO checks it with " + entry
-        + "; Keel does not start it a second time. If it did not run, " + entry + "'s own line says why";
+        "runs through " + entry + ", which loads it from this folder itself; Keel does not start it a second time. "
+        + "If it did not run, " + entry + "'s own line says why";
 
     private const string DuplicatePrefix = "SKIPPED duplicate before CLR load: ";
     private static readonly string[] UntickAdvice = { "; untick one of the two items.", ". Untick one of the two items." };
@@ -335,11 +349,15 @@ public static partial class BetaAssemblyPolicy
         return decision;
     }
 
-    // The entry file that starts this companion, when it sits in the same folder.
-    private static string CompanionEntry(string source, string name)
+    // The entry file that starts this companion, when it sits in the same
+    // folder. A companion of MNO's own nested loaders counts only as the
+    // image MNO reviewed with its entry.
+    private static string CompanionEntry(string source, string name, string hash)
     {
         string folder = Path.GetDirectoryName(source);
-        foreach (var pair in NestedLoaderCompanions) {
+        var own = KeelNestedLoaderCompanions.Select(pair => new KeyValuePair<string, (string Name, string Hash)[]>(pair.Key,
+            pair.Value.Where(c => c.Hash == hash).ToArray()));
+        foreach (var pair in NestedLoaderCompanions.Concat(own)) {
             if (!pair.Value.Any(c => c.Name == name)) continue;
             foreach (string candidate in Directory.GetFiles(folder, "*.dll").OrderBy(p => p, StringComparer.Ordinal)) {
                 try { if (Hash(candidate) == pair.Key) return Path.GetFileName(candidate); }
