@@ -38,11 +38,30 @@ It works in three places, and each one needs only what it has:
            the Workshop's "last updated" browse pages until they pass --since.
            Exit code 1 when an item is gone, hidden or banned.
 
+  subscriptions (the PC, read-only) compares what this Steam account is
+           subscribed to (steamapps/workshop/appworkshop_1286220.acf), what is
+           on disk and what the game's Mod Manager has ticked (usersettings.ini
+           [LoadOrder]) with MNO's Required Items, and sorts every item into
+             MISSING     a Required Item this account is not subscribed to,
+             OFF         a Required Item that is subscribed but not ticked,
+             RETIRED     an item MNO no longer uses (data/workshop-retired.json),
+                         safe to unsubscribe,
+             EXTRA ON    an item outside MNO that loads with it (ticked),
+             EXTRA OFF   an item outside MNO, downloaded but not ticked,
+             KEPT        an extra the owner keeps on purpose (--keep),
+             LEFTOVER    a folder Steam no longer manages (unsubscribed but
+                         still on disk, or not a Workshop id),
+             NOT ON DISK a subscription Steam has not downloaded.
+           It prints the Workshop links to act on and changes nothing: Steam
+           unsubscribes, and Mod Manager ticks. Exit code 1 on MISSING or OFF.
+
     python3 tools/workshop_watch.py index
     python3 tools/workshop_watch.py index --check          # is the index current?
     python3 tools/workshop_watch.py check --workshop "C:/Program Files (x86)/Steam/steamapps/workshop/content/1286220"
     python3 tools/workshop_watch.py online --since 2026-12-18
     python3 tools/workshop_watch.py online --source community
+    python3 tools/workshop_watch.py subscriptions --steam "C:/Program Files (x86)/Steam" \
+        --usersettings "%USERPROFILE%/AppData/LocalLow/Triassic Games/Sea Power/usersettings.ini"
 
 Only the standard library is used, so the same file runs on the owner's PC,
 in a GitHub Actions runner and here. Nothing is ever written outside the
@@ -66,6 +85,8 @@ INDEX = ROOT / "data" / "workshop-watch.json"
 # Steam's own titles as last seen (MNO's REQUIRED-MODS.txt uses curated names,
 # so a title change is only news against what Steam said before).
 STEAM_TITLES = ROOT / "data" / "workshop-steam-titles.json"
+# Items MNO once required or shipped beside and no longer uses.
+RETIRED = ROOT / "data" / "workshop-retired.json"
 FINGERPRINTS = ROOT / "data" / "mod-fingerprints.json"
 DIST = ROOT / "integration" / "dist" / "SEST_Integration"
 OVERRIDES = ROOT / "integration" / "edition" / "overrides"
@@ -609,6 +630,239 @@ def cmd_online(args):
     return 1 if gone else 0
 
 
+# -------------------------------------------------------------- subscriptions
+
+ITEM_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id="
+LOAD_ORDER_ROW = re.compile(r"^Mod(\d+)Directory=([^,\r\n]+),(True|False)", re.M | re.I)
+INFO_NAME = re.compile(r"^\s*(?:Name|Title|ModName)\s*=\s*(.+?)\s*$", re.M | re.I)
+
+
+def parse_vdf(text):
+    """Steam's KeyValues text (appworkshop_*.acf) as nested dicts.
+
+    Only what .acf files use: quoted keys, quoted values, braces, // comments.
+    """
+    tokens = re.findall(r'"((?:[^"\\]|\\.)*)"|([{}])', re.sub(r"//[^\n]*", "", text))
+    root, stack, key = {}, [], None
+    cur = root
+    for quoted, brace in tokens:
+        if brace == "{":
+            if key is None:
+                raise ValueError("vdf: '{' without a key")
+            child = {}
+            cur[key] = child
+            stack.append(cur)
+            cur, key = child, None
+        elif brace == "}":
+            if not stack:
+                raise ValueError("vdf: unbalanced '}'")
+            cur, key = stack.pop(), None
+        elif key is None:
+            key = quoted
+        else:
+            cur[key] = quoted
+            key = None
+    if stack:
+        raise ValueError("vdf: unclosed '{'")
+    return root
+
+
+def read_subscriptions(acf_text):
+    """({id: details}, {id: installed}) from appworkshop_1286220.acf.
+
+    An item counts as subscribed when its WorkshopItemDetails entry names a
+    subscriber (Steam drops the entry when the last local account
+    unsubscribes; the folder can stay behind)."""
+    app = parse_vdf(acf_text).get("AppWorkshop", {})
+    details = {k: v for k, v in app.get("WorkshopItemDetails", {}).items() if isinstance(v, dict)}
+    installed = {k: v for k, v in app.get("WorkshopItemsInstalled", {}).items() if isinstance(v, dict)}
+    subscribed = {k: v for k, v in details.items() if v.get("subscribedby")}
+    return subscribed, installed
+
+
+def read_load_order(usersettings_text):
+    """[(id, ticked)] from usersettings.ini [LoadOrder], in Mod Manager order."""
+    m = re.search(r"^\[LoadOrder\]\s*$(.*?)(?=^\[|\Z)", usersettings_text, re.M | re.S)
+    if not m:
+        return []
+    rows = sorted(((int(n), wid.strip(), on.lower() == "true")
+                   for n, wid, on in LOAD_ORDER_ROW.findall(m.group(1))))
+    return [(wid, on) for _, wid, on in rows]
+
+
+def load_retired(path=None):
+    path = Path(path) if path else RETIRED
+    if not path.is_file():
+        return {}
+    return {str(r["id"]): r for r in json.loads(path.read_text(encoding="utf-8"))["items"]}
+
+
+def read_keep(values):
+    """Ids from --keep: each value is an id, a comma list, or a file of ids (# comments)."""
+    out = {}
+    for v in values or []:
+        p = Path(v)
+        lines = p.read_text(encoding="utf-8-sig").splitlines() if p.is_file() else v.split(",")
+        for line in lines:
+            line = line.split("#", 1)
+            wid = line[0].strip()
+            if wid.isdigit():
+                out[wid] = line[1].strip() if len(line) > 1 else ""
+    return out
+
+
+def _folder_title(d):
+    info = d / "_info.ini"
+    if info.is_file():
+        m = INFO_NAME.search(info.read_text(encoding="utf-8-sig", errors="replace"))
+        if m:
+            return m.group(1).strip().strip('"')
+    return ""
+
+
+def subscription_report(index, subscribed, installed, folders, load_order,
+                        retired=None, keep=None, titles=None):
+    """Sort every item into the categories the docstring lists. Pure: no I/O.
+
+    folders: {name: title-or-""} of the entries in content/1286220.
+    titles: {id: title} from any source (Steam titles, the index, _info.ini).
+    """
+    retired, keep, titles = retired or {}, keep or {}, dict(titles or {})
+    for r in index["required"]:
+        titles.setdefault(r["id"], r.get("title", ""))
+    for k, v in index["loaders"].items():
+        titles.setdefault(k, v)
+    titles.setdefault(MNO_ITEM, "Modern Naval Operations (MNO)")
+    required = [MNO_LOADER, MNO_ITEM] + [r["id"] for r in index["required"]]
+    required += [k for k in index["loaders"] if k not in required]
+    req_set = set(required)
+    ticked = {wid: on for wid, on in load_order}
+
+    def row(wid, **extra):
+        t = titles.get(wid) or folders.get(wid) or retired.get(wid, {}).get("title", "")
+        return dict({"id": wid, "title": t, "url": ITEM_URL + wid if wid.isdigit() else ""}, **extra)
+
+    rep = {k: [] for k in ("missing", "off", "retired", "extra_on", "extra_off", "kept",
+                           "leftover", "not_on_disk", "stale_load_order")}
+    rep["ok"] = 0
+    for wid in required:
+        if wid not in subscribed:
+            rep["missing"].append(row(wid, on_disk=wid in folders))
+        elif not ticked.get(wid):
+            rep["off"].append(row(wid, in_load_order=wid in ticked))
+        else:
+            rep["ok"] += 1
+    for wid in sorted(subscribed, key=int):
+        if wid in req_set:
+            continue
+        if wid in retired:
+            rep["retired"].append(row(wid, why=retired[wid].get("why", ""),
+                                      since=retired[wid].get("since", ""), ticked=bool(ticked.get(wid))))
+        elif wid in keep:
+            rep["kept"].append(row(wid, note=keep[wid], ticked=bool(ticked.get(wid))))
+        elif ticked.get(wid):
+            rep["extra_on"].append(row(wid))
+        else:
+            rep["extra_off"].append(row(wid))
+    for name in sorted(folders):
+        if name not in subscribed:
+            why = "not a Workshop id" if not name.isdigit() else "no longer subscribed"
+            if name in retired:
+                why += "; " + retired[name].get("why", "")
+            rep["leftover"].append(row(name, why=why))
+    for wid in sorted(subscribed, key=int):
+        if wid not in folders:
+            rep["not_on_disk"].append(row(wid))
+    for wid, on in load_order:
+        if not wid.isdigit():
+            # A local folder in StreamingAssets, not a Workshop item.
+            rep["stale_load_order"].append(row(wid, ticked=on, why="local folder entry, not a Workshop item"))
+        elif wid not in subscribed:
+            rep["stale_load_order"].append(row(wid, ticked=on, why="no subscription"))
+    rep["counts"] = {"subscribed": len(subscribed), "installed": len(installed),
+                     "folders": len(folders), "required": len(required),
+                     "load_order": len(load_order), "ticked": sum(1 for _, on in load_order if on)}
+    return rep
+
+
+def print_subscriptions(rep):
+    c = rep["counts"]
+    print(f"Subscribed {c['subscribed']}, folders on disk {c['folders']}, "
+          f"Mod Manager {c['ticked']} ticked of {c['load_order']}, MNO needs {c['required']}")
+    print(f"Required Items subscribed and ticked: {rep['ok']} of {c['required']}")
+    labels = (("missing", "MISSING", "subscribe (MNO needs it)"),
+              ("off", "OFF", "tick it in Mod Manager (MNO needs it)"),
+              ("retired", "RETIRED", "MNO no longer uses it: safe to unsubscribe"),
+              ("extra_on", "EXTRA ON", "not part of MNO but loads with it"),
+              ("extra_off", "EXTRA OFF", "not part of MNO, downloaded, not ticked"),
+              ("kept", "KEPT", "kept on purpose"),
+              ("leftover", "LEFTOVER", "folder Steam no longer manages"),
+              ("not_on_disk", "NOT ON DISK", "subscribed, not downloaded yet"),
+              ("stale_load_order", "STALE", "Mod Manager entry with no Workshop subscription"))
+    for key, tag, what in labels:
+        rows = rep[key]
+        if not rows:
+            continue
+        print(f"\n{tag} ({len(rows)}): {what}")
+        for r in rows:
+            note = r.get("why") or r.get("note") or ""
+            if r.get("since"):
+                note += f" (since MNO {r['since']})"
+            if r.get("ticked"):
+                note += " [ticked]"
+            print(f"  {r['id']:<12} {r['title'][:60]:<60} {note}".rstrip())
+            if r["url"] and key in ("missing", "retired", "extra_on", "extra_off"):
+                print(f"  {'':<12} {r['url']}")
+    bad = bool(rep["missing"] or rep["off"])
+    print("\nRESULT   " + ("ACTION NEEDED: MNO is missing Required Items" if bad else
+                          "every Required Item is subscribed and ticked"))
+    return 1 if bad else 0
+
+
+def _default_usersettings():
+    import os
+    base = os.environ.get("USERPROFILE")
+    if not base:
+        return None
+    p = Path(base) / "AppData" / "LocalLow" / "Triassic Games" / "Sea Power" / "usersettings.ini"
+    return p if p.is_file() else None
+
+
+def cmd_subscriptions(args):
+    index = load_index(args.index)
+    steam = Path(args.steam) if args.steam else None
+    acf = Path(args.acf) if args.acf else steam / "steamapps" / "workshop" / f"appworkshop_{APP_ID}.acf"
+    content = Path(args.workshop) if args.workshop else steam / "steamapps" / "workshop" / "content" / APP_ID
+    subscribed, installed = read_subscriptions(acf.read_text(encoding="utf-8", errors="replace"))
+    folders = {}
+    if content.is_dir():
+        for d in content.iterdir():
+            if d.is_dir():
+                folders[d.name] = _folder_title(d)
+    us = Path(args.usersettings) if args.usersettings else _default_usersettings()
+    load_order = read_load_order(us.read_text(encoding="utf-8-sig", errors="replace")) if us else []
+    titles = {}
+    if STEAM_TITLES.is_file():
+        titles.update(json.loads(STEAM_TITLES.read_text(encoding="utf-8")).get("titles", {}))
+    for wid, t in folders.items():
+        if t:
+            titles.setdefault(wid, t)
+    if args.online:
+        try:
+            for wid, d in api_details(sorted(set(subscribed) | set(folders))).items():
+                if d.get("title"):
+                    titles[wid] = d["title"]
+        except Exception as exc:  # no route to api.steampowered.com: keep local titles
+            print(f"(online titles unavailable: {exc.__class__.__name__})")
+    rep = subscription_report(index, subscribed, installed, folders, load_order,
+                              load_retired(args.retired), read_keep(args.keep), titles)
+    if not us:
+        print("(no usersettings.ini given or found: OFF/EXTRA ON cannot be told apart)")
+    if args.json:
+        Path(args.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return print_subscriptions(rep)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -630,7 +884,20 @@ def main(argv=None):
     p.add_argument("--write-titles", action="store_true",
                    help="save the Steam titles seen now to data/workshop-steam-titles.json")
     p.set_defaults(func=cmd_online)
+    p = sub.add_parser("subscriptions", help="sort this PC's Workshop subscriptions against MNO (read-only)")
+    p.add_argument("--steam", help="Steam folder, e.g. 'C:/Program Files (x86)/Steam'")
+    p.add_argument("--acf", help="appworkshop_1286220.acf (default: under --steam)")
+    p.add_argument("--workshop", help="content/1286220 folder (default: under --steam)")
+    p.add_argument("--usersettings", help="the game's usersettings.ini (default: LocalLow on Windows)")
+    p.add_argument("--keep", action="append", help="ids kept on purpose: id, comma list, or a file of ids")
+    p.add_argument("--retired", help="retired list (default data/workshop-retired.json)")
+    p.add_argument("--index", help="index file (default data/workshop-watch.json)")
+    p.add_argument("--online", action="store_true", help="fetch current Steam titles (api.steampowered.com)")
+    p.add_argument("--json", help="also write the report as JSON")
+    p.set_defaults(func=cmd_subscriptions)
     args = ap.parse_args(argv)
+    if args.cmd == "subscriptions" and not args.steam and not (args.acf and args.workshop):
+        ap.error("subscriptions needs --steam, or both --acf and --workshop")
     return args.func(args)
 
 
