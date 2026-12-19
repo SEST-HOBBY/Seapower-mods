@@ -13,15 +13,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 
 	public void TriggerEntryPoint()
 	{
+		// 1.13: one line with the start's time and its longest steps
+		// (StartupClock.cs), whatever way the start ends (finally below).
+		StartupClock.Begin();
 		try
 		{
 			Assembly assembly = Api.FindType("SeaPower.ObjectBase").Assembly;
-			string text;
-			using (FileStream inputStream = File.OpenRead(assembly.Location))
-			{
-				using SHA256 sHA = SHA256.Create();
-				text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
-			}
+			string text = Api.FileSha256Hex(assembly.Location);
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
@@ -434,6 +432,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 		catch (Exception error8)
 		{
 			Api.LogFailure("inactive", error8);
+		}
+		finally
+		{
+			string took = StartupClock.End();
+			if (took != null)
+			{
+				Api.Log(took);
+			}
 		}
 	}
 }
