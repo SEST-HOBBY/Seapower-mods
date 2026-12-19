@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
+using System.Security.Cryptography;
 
 namespace Sest.RuntimeFixes;
 
@@ -41,17 +44,78 @@ internal static class Api
 		return method;
 	}
 
+	// UnityEngine.Debug.Log, looked up once: every feature logs at start, and
+	// looking it up searched every loaded assembly each time.
+	private static MethodInfo debugLog;
+
 	internal static void Log(string message)
 	{
+		StartupClock.Mark(message);
 		message = "[SEST Runtime] " + message;
 		try
 		{
-			Method(FindType("UnityEngine.Debug"), "Log", typeof(void), typeof(object)).Invoke(null, new object[1] { message });
+			MethodInfo log = debugLog;
+			if (log == null)
+			{
+				log = Method(FindType("UnityEngine.Debug"), "Log", typeof(void), typeof(object));
+				debugLog = log;
+			}
+			log.Invoke(null, new object[1] { message });
 		}
 		catch
 		{
 			Console.WriteLine(message);
 		}
+	}
+
+	private sealed class HashedFile
+	{
+		internal long Length;
+		internal long WriteTicks;
+		internal byte[] Hash;
+	}
+
+	private static readonly Dictionary<string, HashedFile> fileHashes = new Dictionary<string, HashedFile>(StringComparer.OrdinalIgnoreCase);
+
+	// SHA-256 of a file, read once per session. About fifteen features check
+	// the same 12.5 MB Dynamic Campaign Mod DLL (and the game's own DLL) at
+	// start; each used to read and hash it again. The cache is keyed on the
+	// full path and re-reads the file when its size or write time changed, so
+	// a file swapped while the game runs is hashed afresh. A missing file
+	// throws like File.OpenRead did. Callers get their own copy of the bytes.
+	internal static byte[] FileSha256(string path)
+	{
+		string full = Path.GetFullPath(path);
+		FileInfo info = new FileInfo(full);
+		if (!info.Exists)
+		{
+			throw new FileNotFoundException("Could not find file '" + full + "'", full);
+		}
+		long length = info.Length;
+		long ticks = info.LastWriteTimeUtc.Ticks;
+		lock (fileHashes)
+		{
+			if (fileHashes.TryGetValue(full, out HashedFile known) && known.Length == length && known.WriteTicks == ticks)
+			{
+				return (byte[])known.Hash.Clone();
+			}
+		}
+		byte[] hash;
+		using (SHA256 sha = SHA256.Create())
+		using (FileStream stream = File.OpenRead(full))
+		{
+			hash = sha.ComputeHash(stream);
+		}
+		lock (fileHashes)
+		{
+			fileHashes[full] = new HashedFile { Length = length, WriteTicks = ticks, Hash = hash };
+		}
+		return (byte[])hash.Clone();
+	}
+
+	internal static string FileSha256Hex(string path)
+	{
+		return BitConverter.ToString(FileSha256(path)).Replace("-", "").ToLowerInvariant();
 	}
 
 	internal static void LogFailure(string label, Exception error)

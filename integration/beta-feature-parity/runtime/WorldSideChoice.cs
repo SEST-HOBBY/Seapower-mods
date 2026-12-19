@@ -87,10 +87,8 @@ internal static class WorldSideChoice
     // Hash-locked; every member is checked before anything is patched.
     internal static void Bind(Assembly a)
     {
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "the GCO side choice") is string refused)
-                throw new InvalidOperationException(refused);
+        if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "the GCO side choice") is string refused)
+            throw new InvalidOperationException(refused);
         var definition = a.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         var side = a.GetType("DynamicCampaignMod.Core.Data.SideDefinition", true);
         show = a.GetType("DynamicCampaignMod.UI.Start.StartScreen", true).GetMethod("Show", Api.All, null, new[] { definition }, null);

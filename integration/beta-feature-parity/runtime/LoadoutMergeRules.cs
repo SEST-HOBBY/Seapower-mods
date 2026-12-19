@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Sest.RuntimeFixes;
 
@@ -253,5 +254,60 @@ internal static class LoadoutMergeRules
 		int before = path.LastIndexOf('/', slash - 1);
 		string folder = path.Substring(before + 1, slash - before - 1);
 		return string.Equals(folder, "aircraft", StringComparison.OrdinalIgnoreCase);
+	}
+
+	// The start sweep (LoadoutMerge.Sweep) works each aircraft file once, on
+	// several threads, the way the game's own IniPreloader reads its inis
+	// (Parallel.ForEach over IniHandler.open). Both helpers are pure so the
+	// tests can hold them; neither returns before every item is done.
+
+	// Threads for the sweep: one fewer than the machine has (the game's own
+	// threads keep running), at least 1, at most 8.
+	internal static int Workers(int processors)
+	{
+		return Math.Max(1, Math.Min(8, processors - 1));
+	}
+
+	// Index of the first item for each key, in item order; null keys are left
+	// out. A key seen again is a second handler for the same file: the sweep
+	// gives it the first one's result afterwards, on its own thread.
+	internal static List<int> FirstOfEach(IReadOnlyList<string> keys)
+	{
+		var seen = new HashSet<string>(StringComparer.Ordinal);
+		var firsts = new List<int>();
+		for (int i = 0; i < keys.Count; i++)
+		{
+			if (keys[i] != null && seen.Add(keys[i]))
+			{
+				firsts.Add(i);
+			}
+		}
+		return firsts;
+	}
+
+	// work(item) for every item on up to `workers` threads; results and errors
+	// come back in item order (one item failing does not stop the others), so
+	// the log reads the same whatever thread finished first. Returns after
+	// the last item.
+	internal static string[] RunInOrder<T>(IReadOnlyList<T> items, Func<T, string> work, int workers, out Exception[] errors)
+	{
+		var results = new string[items.Count];
+		var failed = new Exception[items.Count];
+		if (items.Count > 0)
+		{
+			Parallel.For(0, items.Count, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, workers) }, i =>
+			{
+				try
+				{
+					results[i] = work(items[i]);
+				}
+				catch (Exception error)
+				{
+					failed[i] = error;
+				}
+			});
+		}
+		errors = failed;
+		return results;
 	}
 }
