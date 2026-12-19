@@ -400,6 +400,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
 			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
 			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
+			// campaign's task force planner and in battle): R.A.T.S. Topographic
+			// Map also draws on the planning maps (campaign Task Force map, DCM's
+			// campaign map, Instant Action setup) through its own mission session
+			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
+			// it to battles.
+			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
