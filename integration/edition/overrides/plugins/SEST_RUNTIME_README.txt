@@ -1,4 +1,4 @@
-SEST Runtime 1.8.0 (Modern Naval Operations 1.0)
+SEST Runtime 1.10.2 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -12,6 +12,7 @@ F11: CUMULATIVE COMBAT COSTS
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.
 - Drag the native title bar to move the window; use its edges to resize. Placement is saved outside the game/mod files, separately for the mission and campaign.
 - F11 or the window's close control closes it. The old currency/economy/year selector buttons are removed.
+- Stores lost with a ship that carries aircraft (Runtime 1.10.1): the game keeps a flight deck's stores as a pool of ammunition points and a count per supply category (AirTorpedo, Harpoon and others), not as named weapons. When the ship is lost, MNO now costs that stock as the weapons its own air group loads: a category count as those rounds, exactly as many; the points pool as the air group's loadout mix, rounded to whole rounds, which is an estimate. These rows read "(deck stock, est.)". Weapons already on an aircraft being readied are costed as that loadout. An aircraft still aboard when its ship is lost counts with no stores of its own, since its stores are the deck's. "+ ?" stays only where the air group loads nothing that could stand for the stock.
 - With Pop-Out Windows enabled (2.0.1 and 2.1.0 reviewed), use the native title-bar pop-out control to float the window in a desktop window of its own, which can sit on any monitor. Use its return control to bring it back. The existing pop-out configuration and remembered windows are retained.
 
 Group Manager (versions on MNO's reviewed list)
@@ -46,6 +47,14 @@ Preparation and native sensor correction
 - Mission reset/unload clears the preparation cache. Replaced native plotting records can be initialized again.
 - The native towed-system active-sonar retraction uses a checked sonar link. An incomplete sonar link waits locally and retries, rather than aborting the global fixed update. Mechanical retraction and valid sonar behavior remain native. A diagnostic names any affected unit.
 
+Ending a mission when you choose (Runtime 1.10)
+- When a mission's objectives are decided, the mission no longer closes by itself. Its closing message becomes the game's own end-of-mission message: the objectives with their status, Continue playing and Exit mission. Where the mission has no closing message, MNO shows one ("Mission accomplished", "Mission failed" or "Mission end reached").
+- Continue playing keeps the mission running. What you sink, shoot down, rescue or lose from then on still counts toward the score and grade in the debrief.
+- The win or loss stays as it was when the mission reached its end: a later event in the mission cannot turn a victory into a defeat or a defeat into a victory, and its message is left out. Objectives already completed, failed or cancelled at that point stay so; objectives still open can still be decided. One exception: if your forces destroy a friendly, neutral or civilian unit after that point, the mission is lost, and a message says so.
+- A time limit is still the end: a mission that ends because its time ran out closes as the game closes it.
+- End the mission when you are ready with Exit mission in that message (it stays in the event log's alerts) or with End Mission in the pause menu (Esc; the game's Exit, renamed when the game is in English). Both open the debrief, where Back returns to the mission.
+- Every mission: MNO's campaigns and scenarios, the game's own, other authors' and Dynamic Campaign Mod battles. sest_runtime.ini [Runtime] MissionEndChoice=0 restores the game's automatic ending. If a game update changes the code this relies on, missions end as the game ends them and the log says why.
+
 Task Force campaign Situation screen
 - A campaign that ships sest_intel.ini (the MNO campaigns do) starts its Situation screen with what intelligence knows on the first day: some enemy ships, boats and squadrons show as "Unknown combatant", some by class only.
 - Entries clear as the campaign goes on: a recon task met, a satellite pass or intelligence report in a mission, your own sensors classifying the unit, a unit fielded or destroyed.
@@ -56,7 +65,7 @@ Global Command Operations recon order
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
-Running with [CT] UNREP (AGM-114, Workshop 3817593145)
+Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
 - While [CT] UNREP is enabled in the Mod Manager, the stock replenishment ships MNO gives a supply system (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) load without MNO's supply block, so [CT] UNREP is their only supply system. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
 - sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips lists the ships handed over. A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 

@@ -25,6 +25,17 @@ class Probe {
     Console.WriteLine("FAIL "+entry+" "+e.GetType().Name+": "+e.Message);fails++;
    }
   }
+  // 1.10.1: CampaignInventory.Bind binds the flight deck stock reader on its
+  // own and swallows a failure, so check it bound, and that the aircraft-aboard
+  // hook target exists, on this game build.
+  try {
+   var deck=rt.GetType("Sest.RuntimeFixes.DeckStock",true);
+   if(!(bool)deck.GetProperty("Bound",BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public).GetValue(null)) throw new Exception("DeckStock not bound after CampaignInventory.Bind");
+   var vt=game.GetType("SeaPower.VehicleTypeOnBoard",true);
+   var notLaunched=game.GetType("SeaPower.Taskforce",true).GetMethod("RegisterNotLaunchedVehicle",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,null,new[]{typeof(bool),vt,typeof(int),typeof(string),typeof(bool),typeof(string),typeof(string)},null);
+   if(notLaunched==null||notLaunched.ReturnType!=typeof(void)) throw new Exception("Taskforce.RegisterNotLaunchedVehicle(bool,VehicleTypeOnBoard,int,string,bool,string,string) missing");
+   Console.WriteLine("PASS DeckStock.Bind and RegisterNotLaunchedVehicle");
+  } catch(Exception e) { while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL DeckStock "+e.GetType().Name+": "+e.Message);fails++; }
   var tracker=Assembly.LoadFrom(Path.Combine(args[2],"3807187341/CombatCosts.dll"));
   Assembly.LoadFrom(Path.Combine(args[0],"UnityEngine.InputLegacyModule.dll"));
   try {
