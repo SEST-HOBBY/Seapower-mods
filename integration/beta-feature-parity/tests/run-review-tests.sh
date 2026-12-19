@@ -65,6 +65,7 @@ t WorldClimateTests "$here/WorldClimateTests.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
 t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
 t WorldCommandersTests "$here/WorldCommandersTests.cs"
+t WorldCommanderNameTests "$here/WorldCommanderNameTests.cs"
 t WorldBattleBriefingTests "$here/WorldBattleBriefingTests.cs"
 t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
@@ -132,6 +133,7 @@ run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json" \
     "$out/p2027/DynamicCampaignMod.Fork.dll"
+run world-commander-name mono "$out/WorldCommanderNameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
 run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
