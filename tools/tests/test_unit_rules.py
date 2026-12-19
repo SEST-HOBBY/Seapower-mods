@@ -150,6 +150,30 @@ class RuleLimits(unittest.TestCase):
                          "vessels_overwrite/fr_ffg_flor_al_UnitRules_SEST.ini")
 
 
+DECKS = {"id": "test-decks", "kind": "merge_list", "summary": "test", "files": "vessels/*.ini",
+         "skip_files": "*_variants.ini", "scope": {"game_units": True},
+         "section": "FlightDeck", "key": "AircraftSupported"}
+
+
+class DeckLists(unittest.TestCase):
+    def test_an_authors_later_types_come_through_beside_a_patch(self):
+        t = Tree([
+            ("mno", {"vessels_overwrite/d_CrossDeck.ini": "#!extend vessels/d.ini\n[FlightDeck]\nAircraftSupported=usn_mh-60r, ran_mh-60r\n",
+                     "vessels_overwrite/open_CrossDeck.ini": "#!extend vessels/open.ini\n[General]\nX=1\n"}),
+            ("author", {"vessels/d.ini": "[FlightDeck]\nAircraftSupported=usn_mh-60r,jmsdf_sh-60l // new in v2\n",
+                        "vessels/open.ini": "[FlightDeck]\nNumberOfElevators=1\n"}),
+        ])
+        try:
+            hits, _left = U.reach([DECKS], t.layers)
+            h = hits["test-decks"]
+            self.assertEqual(h["vessels/d.ini"], {"FlightDeck": {"AircraftSupported": "usn_mh-60r,ran_mh-60r,jmsdf_sh-60l"}},
+                             "the patch's list first, in its order, then the author's new type")
+            self.assertNotIn("vessels/open.ini", h, "a deck with no list takes anything: left alone")
+            self.assertEqual(U.reach([dict(DECKS)], t.layers)[0]["test-decks"].keys(), h.keys())
+        finally:
+            t.close()
+
+
 class RuntimeData(unittest.TestCase):
     def test_runtime_rules_match_the_rule_file(self):
         """MNO Runtime's compiled rules (UnitRulesData.g.cs) say what rules.json says."""
@@ -196,6 +220,13 @@ class ReloadParity(unittest.TestCase):
         for rel in self.PRE_1990:
             if rel in self.flagged:
                 self.assertTrue(self.left["reload-at-sea"].get(rel, "").startswith("out of service"), rel)
+
+    def test_deck_lists_need_no_change_today(self):
+        """MNO's cross-deck lists already hold every type the authors list, so
+        the deck rule is a no-op on today's mods: it only acts after an update."""
+        rule = next(r for r in U.load_rules() if r["id"] == "deck-lists-add-up")
+        hits, _left = U.reach([rule], self.shipped)
+        self.assertEqual(dict(hits["deck-lists-add-up"]), {})
 
     def test_rule_reaches_more_than_the_copies(self):
         self.assertGreater(len(set(self.hits) - set(self.flagged)), 50,

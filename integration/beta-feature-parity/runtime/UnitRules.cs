@@ -22,6 +22,13 @@ namespace Sest.RuntimeFixes;
 // from a mod MNO has never seen, or one an author renamed or rebuilt since
 // MNO's last build, gets the same treatment with no MNO update.
 //
+// A list rule (deck-lists-add-up) works like the loadout merge: the game keeps
+// the highest patch's list whole, so SEST Cross-Deck's deck lists froze each
+// author's list at MNO's build; the rule keeps the game's list and appends
+// every type another list on the same hull names (patches, the winning file's
+// own list, prepends, read through the game's GetModifierFilePaths), so an
+// author's later additions come through.
+//
 // Scope per unit is worked out once per modifier registry (dropped with it
 // when the Mod Manager list changes): the game's own files are left alone
 // unless the rule says otherwise, and the service years come from the unit's
@@ -41,6 +48,12 @@ internal static class UnitRules
 
 	private static FieldInfo handlerCache;
 
+	private static MethodInfo modifierFilePaths;
+
+	// Full path (lowercase) + list rule id -> merged list, or "" when the unit
+	// needs no change: the files are read once per modifier registry.
+	private static readonly ConcurrentDictionary<string, string> Lists = new ConcurrentDictionary<string, string>();
+
 	private static UnitRule[] rules = Array.Empty<UnitRule>();
 
 	// Full path (lowercase) + rule id -> null when in scope, else why not.
@@ -57,6 +70,12 @@ internal static class UnitRules
 		getData = Api.Method(ini, "get_Data", typeof(Dictionary<string, Dictionary<string, string>>));
 		getFilePath = Api.Method(ini, "getFilePath", typeof(string));
 		handlerCache = ini.GetField("_cacheWithoutExtension", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+		Type list = typeof(IReadOnlyList<string>).MakeByRefType();
+		modifierFilePaths = Api.Method(ini, "GetModifierFilePaths", typeof(void), typeof(string), list, list);
+		if (!modifierFilePaths.IsStatic)
+		{
+			throw new MissingMethodException("SeaPower.IniHandler", "static GetModifierFilePaths");
+		}
 	}
 
 	internal static void Start(Assembly game, bool enabled)
@@ -89,6 +108,7 @@ internal static class UnitRules
 	private static void Reset()
 	{
 		Scope.Clear();
+		Lists.Clear();
 	}
 
 	// Everything outside the rules' folders leaves at the first test, without
@@ -165,6 +185,15 @@ internal static class UnitRules
 			{
 				continue;
 			}
+			if (rule.IsList)
+			{
+				if (MergeList(path, key, data, rule))
+				{
+					sections++;
+					ids.Add(rule.Id);
+				}
+				continue;
+			}
 			List<string> changed = UnitRulesRules.Apply(data, rule);
 			if (changed.Count > 0)
 			{
@@ -184,6 +213,52 @@ internal static class UnitRules
 		else if (n == MaxUnitLines + 1)
 		{
 			Api.Log("unit rules: more units changed; not logged one by one");
+		}
+	}
+
+	// A list rule: every list the unit's files name, merged once per registry;
+	// a cached or reread file gets the known result written back.
+	private static bool MergeList(string path, string key, Dictionary<string, Dictionary<string, string>> data, UnitRule rule)
+	{
+		if (Lists.TryGetValue(key, out string known))
+		{
+			if (known.Length > 0)
+			{
+				UnitRulesRules.MergeList(data, rule, new string[1] { known }, out _);
+			}
+			return false;
+		}
+		object[] args = new object[3] { path, null, null };
+		modifierFilePaths.Invoke(null, args);
+		IEnumerable<string> extend = (args[1] as IReadOnlyList<string>) ?? Array.Empty<string>();
+		IEnumerable<string> prepend = (args[2] as IReadOnlyList<string>) ?? Array.Empty<string>();
+		List<string> lists = UnitRulesRules.ListsFor(extend.Select(Read), Read(path), prepend.Select(Read), rule.ListSection, rule.ListKey);
+		string merged = UnitRulesRules.MergeList(data, rule, lists, out List<string> added);
+		Lists[key] = merged ?? string.Empty;
+		if (merged != null)
+		{
+			Api.Log("unit rules " + Path.GetFileNameWithoutExtension(path) + ": " + rule.Id + " +" + string.Join(", ", added));
+		}
+		return merged != null;
+	}
+
+	private static string[] Read(string file)
+	{
+		if (string.IsNullOrEmpty(file))
+		{
+			return null;
+		}
+		try
+		{
+			return File.Exists(file) ? File.ReadAllLines(file) : null;
+		}
+		catch (IOException)
+		{
+			return null;
+		}
+		catch (UnauthorizedAccessException)
+		{
+			return null;
 		}
 	}
 

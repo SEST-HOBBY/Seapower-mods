@@ -300,6 +300,56 @@ def evaluate(rule, merged):
     return out
 
 
+def own_lists(layers, rel, section, key):
+    """Every value the unit's own files set for [section] key, in the game's
+    order: patches (top first), the winning file's own (an alias file's own,
+    never its target's), prepends."""
+    hit = layers.whole(rel)
+    if not hit:
+        return []
+    files = layers.patches_on(rel) + [hit[1]] + list(layers._prepends.get(rel.lower(), ()))
+    out = []
+    for f in files:
+        for sec, kv in layers._p(f).items():
+            if sec.lower() != section.lower():
+                continue
+            for k, v in kv.items():
+                if k.lower() == key.lower():
+                    out.append(v)
+                    break
+            break
+    return out
+
+
+def names(value):
+    out = []
+    for part in strip_comment(value or "").split(","):
+        n = part.strip()
+        if n and n.lower() not in {x.lower() for x in out}:
+            out.append(n)
+    return out
+
+
+def merge_list(rule, layers, rel, merged):
+    """{section: {key: merged list}} when other lists on the unit name types
+    the game's list (the first one) lacks; MNO Runtime does the same."""
+    sec = next((s for s in merged if s.lower() == rule["section"].lower()), None)
+    if sec is None:
+        return {}
+    key = next((k for k in merged[sec] if k.lower() == rule["key"].lower()), None)
+    if key is None or not merged[sec][key].strip():
+        return {}
+    current = names(merged[sec][key])
+    have = {n.lower() for n in current}
+    added = []
+    for value in own_lists(layers, rel, rule["section"], rule["key"]):
+        for n in names(value):
+            if n.lower() not in have:
+                have.add(n.lower())
+                added.append(n)
+    return {sec: {key: ",".join(current + added)}} if added else {}
+
+
 def reach(rules, layers):
     """{rule id: {rel: {section: {key: value}}}} plus {rule id: {rel: reason}} for units left alone."""
     hits, left = {}, {}
@@ -308,7 +358,10 @@ def reach(rules, layers):
         for rel in layers.units(rule["files"]):
             ok, why = in_scope(rule, layers, rel)
             merged = layers.merged(rel)
-            change = evaluate(rule, merged) if merged else {}
+            if rule.get("kind") == "merge_list":
+                change = merge_list(rule, layers, rel, merged) if merged else {}
+            else:
+                change = evaluate(rule, merged) if merged else {}
             if not change:
                 continue
             if ok:
@@ -373,6 +426,13 @@ def csharp(rules, source=RULES_FILE):
         scope = rule.get("scope", {})
         if not scope.get("mno_units", True):
             raise SystemExit(f"{rule['id']}: MNO Runtime cannot tell MNO's own units apart; drop mno_units=false")
+        if rule.get("kind") == "merge_list":
+            rows.append(
+                "\t\t\tUnitRule.MergeList(" + _cs(rule["id"]) + ", " + _cs(rule["summary"]) + ", " + _cs(m.group(1)) + ", "
+                + _cs(n.group(1) if n else "") + ", " + str(int(scope.get("in_service_from") or 0)) + ", "
+                + ("true" if scope.get("game_units", False) else "false") + ", "
+                + _cs(rule["section"]) + ", " + _cs(rule["key"]) + ")")
+            continue
         when = rule.get("when", {})
         pairs = [x for kv in rule["set"].items() for x in kv]
         rows.append(
@@ -425,6 +485,8 @@ def main(argv=None):
         n = 0
         by_rel = OrderedDict()
         for rule in rules:
+            if rule.get("kind") == "merge_list":
+                continue    # a patch could only freeze the list again: load time only
             for rel, change in hits[rule["id"]].items():
                 by_rel.setdefault(rel, []).append((rule, change))
         for rel, items in by_rel.items():

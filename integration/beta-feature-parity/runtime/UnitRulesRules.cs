@@ -55,6 +55,40 @@ internal sealed class UnitRule
 
 	internal readonly KeyValuePair<string, string>[] Set;
 
+	// A list rule ("merge_list"): the [ListSection] ListKey value is every
+	// name any list on the unit names (UnitRulesRules.MergeList); Set is empty.
+	internal readonly string ListSection;
+
+	internal readonly string ListKey;
+
+	internal bool IsList => ListKey != null;
+
+	internal static UnitRule MergeList(string id, string summary, string folder, string skipSuffix, int inServiceFrom, bool gameUnits, string section, string key)
+	{
+		return new UnitRule(id, summary, folder, skipSuffix, inServiceFrom, gameUnits, section, key);
+	}
+
+	private UnitRule(string id, string summary, string folder, string skipSuffix, int inServiceFrom, bool gameUnits, string section, string key)
+	{
+		if (string.IsNullOrEmpty(section) || string.IsNullOrEmpty(key))
+		{
+			throw new ArgumentException("a list rule names its section and key");
+		}
+		Id = id;
+		Summary = summary;
+		Folder = folder;
+		SkipSuffix = skipSuffix ?? string.Empty;
+		InServiceFrom = inServiceFrom;
+		GameUnits = gameUnits;
+		Sections = Array.Empty<Regex>();
+		SkipSections = Array.Empty<Regex>();
+		Has = Array.Empty<Regex>();
+		Lacks = Array.Empty<Regex>();
+		Set = Array.Empty<KeyValuePair<string, string>>();
+		ListSection = section;
+		ListKey = key;
+	}
+
 	internal UnitRule(string id, string summary, string folder, string skipSuffix, int inServiceFrom, bool gameUnits,
 		string[] sections, string[] skipSections, string[] has, string[] lacks, string[] set)
 	{
@@ -183,7 +217,7 @@ internal static class UnitRulesRules
 	internal static List<string> Apply(Dictionary<string, Dictionary<string, string>> data, UnitRule rule)
 	{
 		var changed = new List<string>();
-		if (data == null || rule == null)
+		if (data == null || rule == null || rule.IsList)
 		{
 			return changed;
 		}
@@ -217,5 +251,102 @@ internal static class UnitRulesRules
 			}
 		}
 		return changed;
+	}
+
+	// The value one file itself sets for [section] key, first occurrence, as
+	// the game reads a line; null when the file sets none. "#!" lines are the
+	// game's directives, not keys.
+	internal static string OwnValue(IEnumerable<string> lines, string section, string key)
+	{
+		if (lines == null)
+		{
+			return null;
+		}
+		bool inSection = false;
+		foreach (string raw in lines)
+		{
+			if (raw == null || raw.TrimStart().StartsWith("#!", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			string line = LoadoutMergeRules.StripComment(raw);
+			if (string.IsNullOrEmpty(line) || line.StartsWith(";", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			if (line.StartsWith("[", StringComparison.Ordinal))
+			{
+				int close = line.IndexOf(']');
+				inSection = close > 0 && string.Equals(line.Substring(1, close - 1).Trim(), section, StringComparison.OrdinalIgnoreCase);
+				continue;
+			}
+			int eq = line.IndexOf('=');
+			if (inSection && eq > 0 && string.Equals(line.Substring(0, eq).Trim(), key, StringComparison.OrdinalIgnoreCase))
+			{
+				return line.Substring(eq + 1).Trim();
+			}
+		}
+		return null;
+	}
+
+	// Every list on the unit in the game's order: its #!extend files (top of
+	// the Mod Manager first), the winning file's own (an #!alias file's own,
+	// never its target's, as the game reads it), then its #!prepend files.
+	internal static List<string> ListsFor(IEnumerable<IEnumerable<string>> extend, IEnumerable<string> baseLines, IEnumerable<IEnumerable<string>> prepend, string section, string key)
+	{
+		var lists = new List<string>();
+		foreach (IEnumerable<string> file in (extend ?? Enumerable.Empty<IEnumerable<string>>()).Concat(new IEnumerable<string>[1] { baseLines }).Concat(prepend ?? Enumerable.Empty<IEnumerable<string>>()))
+		{
+			string value = OwnValue(file, section, key);
+			if (value != null)
+			{
+				lists.Add(value);
+			}
+		}
+		return lists;
+	}
+
+	// The game keeps the first list it meets (the highest patch). This keeps
+	// that list as it is, in its order, and appends every name another list on
+	// the same unit names that it lacks, once, ignoring case: so an author's
+	// later additions come through beside a patch written before them. A unit
+	// with no list (a deck that takes anything) is left alone, and removals are
+	// not kept: a name a lower list drops stays when another list names it.
+	// Returns the new value, or null when nothing changes.
+	internal static string MergeList(IDictionary<string, Dictionary<string, string>> data, UnitRule rule, IEnumerable<string> lists, out List<string> added)
+	{
+		added = new List<string>();
+		if (data == null || rule == null || !rule.IsList)
+		{
+			return null;
+		}
+		string sectionName = data.Keys.FirstOrDefault(k => string.Equals(k, rule.ListSection, StringComparison.OrdinalIgnoreCase));
+		if (sectionName == null || !(data[sectionName] is Dictionary<string, string> kv))
+		{
+			return null;
+		}
+		string keyName = kv.Keys.FirstOrDefault(k => string.Equals(k, rule.ListKey, StringComparison.OrdinalIgnoreCase));
+		if (keyName == null || string.IsNullOrWhiteSpace(kv[keyName]))
+		{
+			return null;
+		}
+		List<string> names = LoadoutMergeRules.Names(kv[keyName]);
+		foreach (string other in lists ?? Enumerable.Empty<string>())
+		{
+			foreach (string name in LoadoutMergeRules.Names(other))
+			{
+				if (!names.Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)))
+				{
+					names.Add(name);
+					added.Add(name);
+				}
+			}
+		}
+		if (added.Count == 0)
+		{
+			return null;
+		}
+		kv[keyName] = string.Join(",", names);
+		return kv[keyName];
 	}
 }

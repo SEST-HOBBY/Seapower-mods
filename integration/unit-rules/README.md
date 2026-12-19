@@ -53,6 +53,15 @@ service before 1990 (Dédalo and Dédalo late, Pizarro, Descubierta, Makut
 Rajakumarn), which the rule leaves to their era. 123 hulls MNO never copied
 are reached too (French Navy, Modern RAN, RADF and others).
 
+`deck-lists-add-up` (load time only): a flight deck takes every aircraft type
+any ticked mod's list for that hull names. The game keeps the highest patch's
+`AircraftSupported` whole, so SEST Cross-Deck's lists froze each author's list
+at MNO's build; this keeps the game's list and appends what another list on
+the hull adds, so an author's later types come through. A deck with no list
+(takes anything) stays open. No change on today's mods (MNO's lists are
+current); it acts only after an author's update. A build-time patch could only
+freeze the list again, so `patches` writes none for it.
+
 ## Commands
 
     python3 integration/unit-rules/unit_rules.py reach            # what each rule reaches, by mod
@@ -65,9 +74,8 @@ are reached too (French Navy, Modern RAN, RADF and others).
 - SEST Replenishment's 305 flag-only hull copies give way to these patches,
   so authors' updates to those hulls come through (the pack is being changed
   by the UNREP work for 1.2, so not before).
-- Cross-Deck writes each deck's full `AircraftSupported` list, which freezes
-  the author's list at MNO's build; a list rule that adds MNO's types to
-  whatever the author ships replaces it.
+- Cross-Deck's families are fixed aircraft ids; matching a family by what an
+  aircraft is (its airframe) would follow renamed and new ids.
 - The Workshop watch follows renamed units by fingerprint.
 
 GSCO (owner's 30 Nov directive): the rule file is versioned, deterministic

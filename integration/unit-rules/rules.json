@@ -13,6 +13,17 @@
    "when": {"has": ["Ammunition\\d*"], "lacks": ["AssociatedMagazine", "ReloadableWithoutMagazine"]},
    "set": {"ReloadableWithoutMagazine": "True"},
    "why": "Replaces SEST Replenishment's 305 flag-only hull copies and reaches hulls from mods MNO never copied. The game's own units keep the developers' calibration; hulls out of service before 1990 keep their era's limits."
+  },
+  {
+   "id": "deck-lists-add-up",
+   "kind": "merge_list",
+   "summary": "a flight deck takes every aircraft type any ticked mod's list for that hull names, so an author's later additions come through beside MNO's cross-deck list",
+   "files": "vessels/*.ini",
+   "skip_files": "*_variants.ini",
+   "scope": {"game_units": true},
+   "section": "FlightDeck",
+   "key": "AircraftSupported",
+   "why": "SEST Cross-Deck writes each deck's whole AircraftSupported list (one key: the highest patch's list is the whole list), which froze the author's list at MNO's build. Load time only: a build-time patch could only freeze it again. A deck with no list (takes anything) is left alone."
   }
  ]
 }

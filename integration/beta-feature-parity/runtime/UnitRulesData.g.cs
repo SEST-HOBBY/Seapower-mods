@@ -10,7 +10,7 @@ internal static class UnitRulesData
 {
 	internal const string Format = "mno-unit-rules/1";
 
-	internal const string RulesSha256 = "27810efaedad82f3b4ff827f4fd59f74c922cf6e540317a88f5e67b50496d53f";
+	internal const string RulesSha256 = "db985d622b5822ad3b95255ffc8a57f1f6b72e808be93355a4ddb6792e5f3da7";
 
 	internal static UnitRule[] Rules()
 	{
@@ -19,7 +19,8 @@ internal static class UnitRulesData
 			new UnitRule("reload-at-sea", "a launcher with ammunition, no magazine and no reload setting of its own can be reloaded alongside a supply ship", "vessels", "_variants", 1990, false,
 				new string[] { "WeaponSystem\\d+([A-Za-z]\\w*)?" }, new string[] { "WeaponSystems" },
 				new string[] { "Ammunition\\d*" }, new string[] { "AssociatedMagazine", "ReloadableWithoutMagazine" },
-				new string[] { "ReloadableWithoutMagazine", "True" })
+				new string[] { "ReloadableWithoutMagazine", "True" }),
+			UnitRule.MergeList("deck-lists-add-up", "a flight deck takes every aircraft type any ticked mod's list for that hull names, so an author's later additions come through beside MNO's cross-deck list", "vessels", "_variants", 0, true, "FlightDeck", "AircraftSupported")
 		};
 	}
 }
