@@ -24,7 +24,7 @@ bel_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atla
 bel_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
 boeing_rc135	rc135	same_family	RC-135V Rivet Joint with original TF33 engines, not the modern re-engined CFM56 configuration. / Legacy TF33-engined RC-135V, not the modern re-engined RC-135V/W with larger CFM56 nacelles.
 boeing_rc135_early	rc135	same_type	RC-135V Rivet Joint with original TF33 engines and cheek fairings: the legacy configuration. / Legacy TF33-engined RC-135V Rivet Joint with hog nose and cheek fairings.
-br_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
+br_a330_mrtt	kc30_fab	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 bra_cv_sao_paulo	sao_paulo	same_type	NAe Sao Paulo (A12) broadside in the foreground, with USS Ronald Reagan behind. / NAe São Paulo (A12), ex-Clemenceau-class carrier, in full side view in the foreground, with USS Ronald Reagan in the background.
 bra_ss_riachuelo	riachuelo	same_type	Brazilian submarine Riachuelo (S40) surfaced off Rio de Janeiro. / Brazilian submarine Riachuelo (S40) surfaced off Rio de Janeiro.
 bra_ss_tikuna	tupi	same_family	Brazilian Tupi-class submarine S30 surfaced; Tikuna is the enlarged derivative. / Brazilian Tupi-class S30 (Type 209/1400) surfaced; Tikuna is a modified, slightly enlarged derivative that looks broadly the same.
@@ -37,7 +37,7 @@ brd_spaa_gepard1a2	gepard	same_type	Bundeswehr Gepard SPAAG; the sub-variant can
 bre_m2kb	mirage2000d	same_family	Pair of French Air Force Mirage 2000D two-seat strike jets; related to the Brazilian 2000B trainer. / Pair of French Mirage 2000D two-seat strike jets. Related to the 2000B trainer but a different variant.
 bre_m2kc_rdi	mirage2000c	same_family	Head-on Ukrainian Mirage 2000-5F under camo netting; 2000C looks broadly the same. / Head-on view of a Ukrainian single-seat Mirage 2000-5F with blue/yellow drop tanks; same Mirage 2000 family, but not the 2000C flown by Brazil.
 bw_ec_665_had-e	tiger	same_family	Australian Tiger ARH with roof sight and chin gun; German Tigers (UHT) have a mast sight and no gun. / Australian Tiger ARH in Australian camouflage and markings; same Tiger family, but a different variant and operator from the German Tiger (UHT has a mast-mounted sight).
-ca_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe as CC-330, different operator. / A330 MRTT tanker seen head-on; same airframe as the CC-330 Husky.
+ca_a330_mrtt	cc330_rcaf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 canberra_bomber	canberra_bomber	same_type	Complete Canberra bomber on static display. / Complete RAAF Canberra B.20 bomber on static display.
 ch_apc_m113	m113	same_type	Museum M113 APC, front view with the engine access hatch open. / M113 APC in a museum with engine access hatch open and info board in front.
 ch_e3d	e3	same_family	USAF E-3 Sentry with TF33 engines; E-3D has larger CFM56 engines but looks broadly the same. / USAF E-3 Sentry with narrow TF33 engines, seen from above; same AWACS family, but the E-3D has larger CFM56 nacelles and RAF markings.
@@ -85,7 +85,7 @@ civ_ms_super_p	container	wrong_subject	A modern cellular container ship, while S
 civ_ms_yuniy_partizan	freighter	same_family	Modern small coaster with its bridge aft; broadly like the small Romanian Yuniy Partizan coastal cargo ships, but not that class. / Small aft-bridge coaster of similar size and layout to the 89 m Romanian-built Yuniy Partizan coastal freighter, but a modern ship of a different class.
 co_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; same airframe as the KC-330.
 de_nh90	nh90	same_family	Dutch NH90 NFH (325) parked; German naval NH90 (Sea Lion/Sea Tiger) differs in fit. / Dutch NH90 NFH naval helicopter; German naval NH90 differs only in fit.
-de_sea_lynx_mk88	lynx	same_family	Royal Navy Lynx HAS.3 in a museum; the Mk88A is the later Super Lynx standard. / Royal Navy Lynx HAS.3 museum exhibit with the early nose; the Mk88A has the Super Lynx chin radar.
+de_sea_lynx_mk88	lynx_mk88a	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 dk_mh-60r	mh60r	same_type	US Navy MH-60R Seahawk hovering over the sea; same type as the Danish unit, different operator. / US Navy MH-60R Seahawk; Danish MH-60R is the same type with a different operator.
 dts_saab_ge	globaleye	same_type	Saab GlobalEye with Erieye ER radar beam on a Global 6000 airframe, side view. / Saab GlobalEye with its Erieye ER radar on top, landing.
 eaf_m2kbm	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Egyptian 2000BM trainer. / Pair of French Mirage 2000D two-seaters, not the Egyptian 2000BM trainer, though it looks broadly the same.
@@ -101,11 +101,11 @@ exp_rafale_m	rafale_m	same_type	French Navy Rafale M '37' on approach with gear 
 exp_rafale_m_l	rafale_m	same_type	French Navy Rafale M '37' on approach with gear down; the late export fit is not visibly distinct. / French Navy Rafale M (37) on approach. A later standard looks the same airframe at a glance.
 fap_m2kdp	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Peruvian 2000DP trainer. / Pair of French Mirage 2000D two-seaters, not the Peruvian 2000DP trainer, though it looks broadly the same.
 fap_m2kp	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the single-seat Mirage 2000P looks broadly the same. / Qatari two-seat Mirage 2000-5, not the single-seat 2000P.
-fi_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering over troops and vehicles. / German Army NH90 TTH in camouflage hovering over troops; same type, different operator.
+fi_nh90_tth	nh90_finland	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 fr_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe as Phénix, different operator. / A330 MRTT tanker seen head-on; same airframe as the Phénix.
-fr_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-fr_a400m_sf	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the SF role. / Airbus A400M Atlas airframe head-on; the special-forces role is a fit difference only.
-fr_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+fr_a400m_airdroop-para	a400m_faf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+fr_a400m_sf	a400m_faf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+fr_a400m_tankers	a400m_faf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 fr_afv_jaguar	jaguar	same_type	EBRC Jaguar 6x6 in camouflage, rear quarter view on a Paris street. / French EBRC Jaguar 6x6 with CTA40 turret, rear-quarter view in Paris.
 fr_apc_griffon	griffon	same_type	VBMR Griffon 6x6 APC with a remote weapon station, clear front-quarter view. / French VBMR Griffon 6x6 APC with remote weapon station.
 fr_apc_serval	serval	same_type	Nexter VBMR-L Serval with remote weapon station on a Paris street. / Clear front three-quarter view of a Nexter VBMR-L Serval with a remote weapon station.
@@ -116,7 +116,7 @@ fr_apc_vab_top+milan	vab	same_family	French VAB 4x4 APC with a protected roof MG
 fr_apc_vab_ultima	vab	same_family	Standard pre-Ultima VAB 4x4 APC, without the Ultima upgrade's extra armour and fit. / Older baseline VAB VTT, not the up-armoured Ultima configuration.
 fr_apc_vab_ultima+milan	vab	same_family	Standard pre-Ultima VAB 4x4 APC, without the Ultima upgrade's extra armour and fit. / Older baseline VAB, not the up-armoured Ultima, and no MILAN.
 fr_apc_vab_ultima+minimi	vab	same_family	Standard pre-Ultima VAB 4x4 APC, without the Ultima upgrade's extra armour and fit. / Older baseline VAB with a ring-mount MG, not the Ultima upgrade.
-fr_aquilon_202	g24_subs_air_french_naval_aviation_set_exact_or_class_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
+fr_aquilon_202	g24_subs_air_french_naval_aviation_set_exact_or_class_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 fr_arv_amx10	amx10	same_type	French AMX-10 RC 6x6 armoured car with 105mm gun coming off a ramp into water. / French AMX-10 RC 6x6 with 105mm gun, seen from the rear quarter.
 fr_arv_amx10_shielding	amx10	same_family	Standard AMX-10 RC without the heavy add-on armour kit; usable as a class photo. / Standard AMX-10 RC without the add-on armour of the heavily armoured version.
 fr_as-565_sa	panther	same_family	Royal Saudi Navy AS565 Panther (Dauphin naval) with a nose radome, landing on a ship deck. / Royal Saudi Navy AS365/AS565 Dauphin/Panther with nose radome, landing on a ship deck; the subtype is unresolved and no weapons are fitted.
@@ -158,8 +158,8 @@ fr_mbt_leclerc	leclerc	same_family	Baseline French Leclerc MBT partly draped in 
 fr_mlrs_m270	m270	wrong_subject	A wheeled resupply truck crane loading an MLRS rocket pod onto a trailer; the M270 launcher itself is not visibly shown. / HEMTT resupply truck and trailer craning an MLRS rocket pod; the tracked M270 launcher is not shown.
 fr_mq-9a	mq9	same_type	MQ-9 Reaper UAV in flight over desert (early USAF airframe). / MQ-9 Reaper in flight with V-tail, ventral fin and pusher prop (USAF airframe).
 fr_nh90	nh90	same_type	Dutch NH90 NFH (325) parked; same naval NH90 airframe as the French Caiman Marine. / Dutch NH90 NFH naval helicopter; same type as French NH90 Caiman Marine.
-fr_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering over troops and vehicles. / German Army NH90 TTH; same type as the French Caiman TTH.
-fr_nh90_tth_special_forces	nh90_tth	same_type	German Army NH90 TTH hovering; special forces fit differs only in equipment. / German Army NH90 TTH; the special-forces fit differs only in equipment.
+fr_nh90_tth	nh90_france	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+fr_nh90_tth_special_forces	nh90_france	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 fr_rafale_b	rafale_b	same_type	French Air Force two-seat Rafale B on approach with gear down. / French Air Force two-seat Rafale B on approach.
 fr_rafale_b_l_nuclear	rafale_b	same_type	French Air Force two-seat Rafale B on approach, airframe only (no nuclear store shown). / Two-seat Rafale B airframe with no nuclear loadout shown; only the fit differs.
 fr_rafale_c	rafale_c	same_type	Single-seat French Rafale C in display livery climbing on afterburner. / French single-seat Rafale C in solo display livery, seen from below and behind in afterburner.
@@ -185,10 +185,10 @@ fr_vbl_m2	vbl	same_family	White Panhard VBL in a museum, rear three-quarter view
 fr_vbl_milan	vbl	same_family	White Panhard VBL in a museum, rear view, no MILAN fitted; same vehicle type. / Rear view of an unarmed Panhard VBL with no MILAN launcher fitted, so the anti-tank fit is not shown.
 fr_vbl_recon	vbl	same_type	White Panhard VBL in a museum, rear three-quarter view. / Rear three-quarter view of a Panhard VBL light armoured car in a museum (white paint, no weapon).
 fr_vl-mica_tel	mica	wrong_subject	Air-launched MICA missile on a Mirage wing rail, not the VL-MICA ground TEL vehicle. / An air-launched MICA missile on a Mirage wing rail, not the VL-MICA ground TEL vehicle.
-ger_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-ger_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+ger_a400m_airdroop-para	a400m_luftwaffe	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ger_a400m_tankers	a400m_luftwaffe	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 ger_nh90	nh90	same_family	Dutch NH90 NFH (325) parked; German naval NH90 (Sea Lion/Sea Tiger) differs in fit. / Dutch NH90 NFH naval helicopter; German naval NH90 differs only in fit.
-ger_nh90_tth	nh90_tth	same_type	German Army (HEER) NH90 TTH hovering over troops and vehicles. / German Army (HEER) NH90 TTH, operator matches.
+ger_nh90_tth	nh90_germany	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 ger_sea_lynx_mk88	lynx	same_family	Royal Navy Lynx HAS.3 in a museum; the Mk88A is the later Super Lynx standard. / Royal Navy Lynx HAS.3 exhibit; the Mk88A Super Lynx has a different chin-radar nose.
 gre_m2k-5_bg	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Greek 2000-5BG two-seater. / French Mirage 2000D two-seaters, not the Greek 2000-5BG, though it is a related two-seat Mirage 2000.
 gre_m2k-5_mk2	mirage2000c	same_family	Head-on single-seat Mirage 2000-5 (5F sub-variant) under camo netting. / Ukrainian Mirage 2000-5F with Ukrainian flag-painted tanks; a related -5 airframe, but not the Greek 2000-5 Mk2 export subtype.
@@ -196,8 +196,8 @@ gre_m2k-5_mk2_late	mirage2000c	same_family	Head-on single-seat Mirage 2000-5 (5F
 gre_m2kbg	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Greek 2000BG trainer. / French Mirage 2000D two-seaters, not the Greek 2000BG trainer, though it looks broadly the same.
 gre_m2keg	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the single-seat Mirage 2000EG looks broadly the same. / Qatari two-seat Mirage 2000-5, not the single-seat 2000EG.
 gre_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering over troops and vehicles. / German Army NH90 TTH; same type, different operator.
-haf_f-16c-bl50	f16c	same_type	Underside view of a USAF F-16C carrying AMRAAMs, Sidewinders and tanks; the block cannot be seen, but it is the same airframe. / USAF F-16C with AMRAAMs, AIM-9X and bombs over Nevada; Greek Block 50 is the same type.
-haf_f-16c-bl52plus	f16c	same_type	Underside view of a USAF F-16C; conformal tanks are not visible from this angle, otherwise the same type. / USAF F-16C without conformal tanks; Block 52+ differs only in fit, same airframe type.
+haf_f-16c-bl50	f16_hellenic	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+haf_f-16c-bl52plus	f16_hellenic	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 iaf_m2kh	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight, related to but not a 2000H. / Qatari two-seat Mirage 2000-5 (QA92) in flight; same airframe family, but a different variant and seating from the single-seat Indian Mirage 2000H.
 iaf_m2ki	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the Mirage 2000I is the single-seat -5 Mk2 standard. / Qatari two-seat Mirage 2000-5, not the Indian 2000I upgrade.
 iaf_m2kth	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Indian 2000TH trainer. / French Mirage 2000D two-seaters, not the Indian 2000TH trainer, though it looks broadly the same.
@@ -225,8 +225,8 @@ jp_f-2a_late	f2a	same_family	JASDF two-seat F-2B (23-8108, tandem canopy) on lan
 kaz_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
 kaz_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
 ko_mbt_k2	k2	same_type	Polish-operated K2 Black Panther tank in camouflage at a ceremony. / A K2 Black Panther tank in Polish service and camouflage.
-mal_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-mal_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+mal_a400m_airdroop-para	a400m_rmaf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+mal_a400m_tankers	a400m_rmaf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 mm_ab212	ab212	same_type	Grey naval AB-212 with cabin-roof radome banking low over the sea; small in frame but clearly identifiable. / Grey naval AB 212ASW (two-blade rotor, cabin-roof radome) banking low over the sea; seen from below and behind.
 mm_ab212_91	ab212	same_type	Grey naval AB-212 with cabin-roof radome banking low over the sea; small in frame but clearly identifiable. / Grey naval AB 212ASW (two-blade rotor, cabin-roof radome) banking low over the sea; seen from below and behind.
 mm_br1150	atl2	same_family	French Navy Atlantique 2 on the ground, a modernised derivative that looks broadly like the Br.1150 Atlantic. / French Navy Atlantique 2 with nose FLIR and wingtip ESM pods, a modernized derivative of the Br.1150.
@@ -235,8 +235,8 @@ mm_ffg_maestrale	maestrale	same_type	Italian frigate Maestrale (F570) under way,
 mm_lha_garibaldi	garibaldi_cv	same_type	Aerial monochrome photo of Giuseppe Garibaldi (551) underway with helicopters on deck. / Monochrome aerial view of Giuseppe Garibaldi (551) underway with SH-3 helicopters on deck.
 mm_lha_garibaldi_91	garibaldi_cv	same_type	Aerial monochrome photo of Giuseppe Garibaldi (551) underway with helicopters on deck. / Monochrome aerial view of Giuseppe Garibaldi (551) underway with SH-3 helicopters on deck.
 mm_lha_garibaldi_94	garibaldi_cv	same_type	Aerial monochrome photo of Giuseppe Garibaldi (551) underway with helicopters on deck. / Monochrome aerial view of Giuseppe Garibaldi (551) underway with SH-3 helicopters on deck.
-mm_sh-3	seaking	same_family	US Navy SH-3 Sea King; the Agusta-built Italian ASH-3D is a closely related licence variant. / US Navy SH-3 Sea King rescue helicopter, not an Italian Agusta ASH-3D.
-mm_sh-3_91	seaking	same_family	US Navy SH-3 Sea King; the Agusta-built Italian ASH-3D is a closely related licence variant. / US Navy SH-3 Sea King rescue helicopter, not an Italian Agusta ASH-3D.
+mm_sh-3	sh3d_italy	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+mm_sh-3_91	sh3d_italy	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 mm_ss_sauro	sauro	same_type	Museum boat Nazario Sauro in Genoa; partial view of sail and deck only, with a date stamp and harbour clutter. / Museum submarine Nazario Sauro at Genoa with only the sail and upper casing above water and a date stamp; the hull profile is not visible.
 msdvd_tu-214r	tu214r	same_type	Tu-214R RA-64511 in flight showing side-looking radar and sensor fairings. / Tu-214R RA-64511 in flight showing its side-looking radar fairings.
 nato_e-3a	e3	same_type	USAF E-3 Sentry AWACS in flight; same airframe as the NATO E-3A, only the operator differs. / USAF E-3 Sentry AWACS in flight from above; same airframe as NATO E-3A, different operator.
@@ -244,13 +244,13 @@ nl_nh90	nh90	same_type	Royal Netherlands Navy NH90 NFH (325) parked, full side v
 nl_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering over troops and vehicles. / German Army NH90 TTH; matches the unit's TTH label (the real Dutch fleet is NFH).
 nl_sea_lynx	lynx	same_type	Royal Navy early naval Lynx in a museum, the same basic airframe as the Dutch SH-14B. / Royal Navy Lynx HAS.3 exhibit; the Dutch SH-14B is the same early naval Lynx form.
 nv_headquarters	fob	same_family	Modern military base camp of prefab huts in a valley; the unit's in-game name is a generic 'Army Headquarters' installation also used in SEST's modern Banda missions, so this works as a labelled generic base reference, not a Vietnamese HQ.
-otan_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; same airframe as the NATO fleet aircraft.
+otan_a330_mrtt	mrtt_mmf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 paf_j-10ce	j10ce_paf	same_type	J-10CE export fighter shown statically at the Zhuhai airshow with weapons, crowd in the foreground. / J-10CE export fighter on static display at Zhuhai with weapons; no PAF markings but same type.
 paf_j-7pg	j7	same_family	Early-model J-7 (M603) on outdoor display; lacks the F-7PG double-delta wing. / Preserved early Chinese J-7 with a plain delta wing, not the double-delta F-7PG.
 paf_jf-17_blk_i	jf17	same_type	PAF JF-17 Thunder 09-112 in flight, an early airframe without a refuelling probe. / PAF JF-17 09-112, an early-production Block I with no refuelling probe, in flight.
 paf_jf-17_blk_ii	jf17	same_family	PAF JF-17 Thunder 09-112 in flight; Block II differs only slightly, such as the refuelling probe. / PAF JF-17 09-112, an early Block I airframe; looks broadly like Block II but is not one.
 paf_jf-17_blk_iii	jf17	same_family	Early-block PAF JF-17 in flight; Block III has a new radome, AESA radar and avionics but looks broadly the same. / PAF JF-17 09-112, an early Block I airframe; Block III avionics and nose changes are not shown.
-ph_f-8h	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8H. / French F-8E(FN) Crusader standing in for a Philippine F-8H.
+ph_f-8h	f8h_paf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 phl_lpd_tarlac	tarlac	same_type	BRP Tarlac (601), Tarlac-class LPD, full hull at anchor. / BRP Tarlac (601) LPD underway at sea, full hull visible.
 phl_pt_jacinto	jacinto	same_type	BRP Emilio Jacinto (35), a Jacinto-class patrol vessel, full hull view in harbour. / BRP Emilio Jacinto (PS-35), ex-Peacock-class patrol vessel, close to quay.
 phl_t28	t28_ph	same_type	Philippine Air Force T-28 Trojan (645) on outdoor static display. / Philippine Air Force T-28 Trojan (tail 645) on outdoor static display, full side view.
@@ -365,8 +365,8 @@ plan_z-9f	z9	same_family	PLAN naval Z-9C/D-type helicopter; the Z-9F has a new A
 plan_z-9f_(2020)	z9	same_family	PLAN naval Z-9C/D-type helicopter; it is a family reference for the later Z-9F with its AESA radar. / Naval Z-9 with nose radome; usable as a family photo, but it does not show the 2025 Z-9F fit.
 planaf_z-20j	z20	same_family	Army Z-20 utility helicopter (LH982236) at take-off; a related land-based variant, not the naval Z-20J. / Land-based PLA Army Z-20 (LH-registered) in flight; the naval Z-20J differs in configuration but looks broadly the same.
 pn_ffg-06	miguel_malvar	same_type	BRP Miguel Malvar (FFG-06) dockside, seen from above; Philippine Navy watermark in a corner. / Modern BRP Miguel Malvar (FFG-06) frigate dockside, aerial view.
-pol_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
-pol_f-16c-bl52plus	f16c	same_type	Underside view of a USAF F-16C; conformal tanks are not visible from this angle, otherwise the same type. / USAF F-16C without conformal tanks; Polish Block 52+ differs only in fit, same airframe type.
+pol_a330_mrtt	mrtt_mmf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+pol_f-16c-bl52plus	f16_poland	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 qeaf_m2k-5dda	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Qatari 2000-5DDA two-seater. / French Mirage 2000D two-seaters, not the Qatari 2000-5DDA, though it is a related two-seat Mirage 2000.
 qeaf_m2k-5dda_late	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Qatari 2000-5DDA two-seater. / French Mirage 2000D two-seaters, not the Qatari 2000-5DDA, though it is a related two-seat Mirage 2000.
 qeaf_m2k-5eda	mirage2000c	same_family	Head-on single-seat Mirage 2000-5 (5F sub-variant) under camo netting. / Ukrainian Mirage 2000-5F head-on; a related -5 airframe, but not the Qatari 2000-5EDA export subtype.
@@ -434,11 +434,11 @@ rn_sea_gannet	gannet	same_type	Museum ASW-type Gannet (AS.6, converted AS.4) fro
 rn_sea_gannet_aew	gannet	wrong_subject	Shows an ASW-type Gannet; the AEW.3 has a very different fuselage with a large ventral radome. / AS-series Gannet without the large ventral radome and revised cockpit/fin of the AEW.3.
 rn_sea_gannet_aew_7	gannet	wrong_subject	Shows an ASW-type Gannet, not an AEW radome-equipped variant. / AS-series Gannet, not the radome-equipped AEW airframe this unit represents.
 rn_sea_gannet_ecm	gannet	same_type	Museum Gannet AS.6/ECM.6-type airframe, front view with wings folded. / Gannet AS.6 museum display with folded wings.
-rn_sea_king_has6	seaking	same_family	US Navy SH-3 Sea King (HC-1) over an Apollo capsule; it lacks the HAS.6's dorsal radome. / US Navy SH-3 Sea King (HC-1) recovering an Apollo capsule; it lacks the HAS.6 dorsal radar radome, so it is a family photo only.
-rn_sea_king_hc4	seaking	same_family	US Navy SH-3 Sea King with sponsons, while the HC.4 commando variant has fixed gear and no sponsons. / US Navy SH-3 with float sponsons; the HC.4 Commando has no sponsons and fixed gear, so it is family-level only.
+rn_sea_king_has6	seaking_has6	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+rn_sea_king_hc4	seaking_hc4	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 rn_sea_lynx	lynx	same_type	Royal Navy naval Lynx HAS.2/3 in a museum, dark blue scheme. / Royal Navy Lynx HAS.3 museum exhibit, a close sub-variant of the HAS.2.
 rn_sea_lynx_has3	lynx	same_type	Royal Navy Lynx HAS.3 on museum display. / Royal Navy Lynx HAS.3 on museum display.
-rn_sea_lynx_mk8	lynx	same_family	Royal Navy Lynx HAS.3 in a museum; the HMA.8 adds a chin radar and nose turret. / Royal Navy Lynx HAS.3 with no Sea Owl turret or chin radar of the HMA.8.
+rn_sea_lynx_mk8	lynx_hma8	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 rn_sea_vixen	sea_vixen	same_type	Preserved RN Sea Vixen 131 on static display, close nose view with rocket pods. / Royal Navy Sea Vixen FAW.2 '131' on static display, nose-on with rocket pods.
 rn_swiftsure_class_ssn	swiftsure	same_type	Swiftsure-class SSN (HMS Superb) surfaced, low bow-quarter view; the fin and forward hull are visible through bow spray. / Surfaced RN SSN (captioned HMS Superb) with planeless sail, consistent with Swiftsure class; stern not visible.
 rn_type22b12	type22	same_family	HMS Cumberland (F85), a Type 22 Batch 3 with a 4.5in gun, not a Batch 1 Exocet-bow ship. / HMS Cumberland F85, a Type 22 Batch 3 with 4.5in bow gun and long hull, not the short-hull Exocet-armed Batch 1.
@@ -450,26 +450,26 @@ rok_mk99	lynx	same_family	Royal Navy Lynx HAS.3 in a museum; the ROK Mk.99 is a 
 rok_mk99_a	lynx	same_family	Royal Navy Lynx HAS.3 in a museum; the ROK Mk.99A is a Super Lynx derivative. / Royal Navy Lynx HAS.3 exhibit; the Korean Mk.99A Super Lynx has a different nose and radar.
 rok_t-50_tha	t50_thai	same_type	Royal Thai Air Force T-50TH (40107) on the apron with canopy open and ground crew in front. / Royal Thai Air Force T-50TH (40107) on the apron with canopy open and crew around it.
 rok_uh60	uh60	same_family	US Army UH-60 Black Hawk medevac (red cross) parked, front three-quarter view. / Close front view of a US Army HH-60M medevac Black Hawk with red crosses and nose FLIR, so a different variant and operator from the ROK UH-60P.
-rs_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
+rs_a330_mrtt	mrtt_rsaf_sa	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 rw_c340	c340	same_type	Civil Cessna 340 twin taxiing; correct airframe but unarmed civil configuration. / Civil Cessna 340 pressurized twin taxiing; same airframe as the armed mod unit, minus the weapons fit.
 rw_sh-2f	sh2g	same_family	SH-2G Super Seasprite (T700 engines); the SH-2F is the earlier T58-powered version and looks broadly the same. / Shows the T700-engined SH-2G, not the T58-engined SH-2F; looks broadly the same.
 rw_sh-3h	seaking	same_family	US Navy SH-3 Sea King helicopter in flight, clearly visible. / US Navy HC-1 SH-3 rescue Sea King; same airframe family as the SH-3H, but a different role fit.
 s2	s2_tracker	same_type	S-2 Tracker landing on a carrier deck, head-on view. / Clear S-2 Tracker landing on a carrier deck.
-sing_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
-sp_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
+sing_a330_mrtt	mrtt_rsaf_sg	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+sp_a330_mrtt	a330_t24_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 sp_ec_665_had-e	tiger	same_family	Australian Tiger ARH, visually very close to the Spanish HAD-E (roof sight, chin gun). / Australian Tiger ARH with Australian markings; same Tiger family, not the Spanish HAD-E variant.
 sp_nh90_mspt	nh90_tth	same_type	German Army NH90 TTH hovering; the Spanish HT-29 is the same TTH airframe. / German Army NH90 TTH; same basic TTH airframe as the Spanish HT-29 MSPT.
 sp_nh90_tth	nh90_tth	same_type	German Army NH90 TTH hovering; the Spanish HT-29 Caiman is the same TTH airframe. / German Army NH90 TTH; same type as the Spanish HT-29 Caiman.
-spa_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-spa_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+spa_a400m_airdroop-para	a400m_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+spa_a400m_tankers	a400m_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 spa_ab212	ab212	same_type	Grey naval AB-212 (Bell 212) with a cabin-roof radome, banking over the Basque coast; matches a Spanish Navy AB-212 ASW. / Grey naval AB-212 with the roof-mounted ASW radar dome, banking low over the sea off a cliff coast.
-spa_ef2000	typhoon	same_type	German Eurofighter Typhoon in special livery; same airframe, not Spanish markings. / Eurofighter Typhoon in German special livery; same airframe as Spanish C.16.
-spa_f-18a	fa18c	same_family	VFA-195 US Navy F/A-18C launching from a carrier; the A model looks broadly the same. / USN single-seat F/A-18C (VFA-192 markings) on a carrier catapult; the A model looks very similar.
+spa_ef2000	ef2000_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+spa_f-18a	ef18_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 spa_f104g	f104	same_type	Dutch F-104G Starfighter (D-8030) displayed on a grass mound. / Dutch F-104G (D-8030) displayed on a grass mound; same type, different operator.
-spa_sh-60b	sh60b	same_type	USN SH-60B (714) with MAD bird at a Japanese rescue drill; same airframe, US markings. / US Navy SH-60B Seahawk (714) with MAD bird landing at a Japanese disaster drill; same type as Spanish SH-60B.
-spa_sh-60b_block1	sh60b	same_type	USN SH-60B (714) with MAD bird at a Japanese rescue drill; same airframe, US markings. / US Navy SH-60B Seahawk landing; same airframe as Spanish SH-60B Block I.
-spa_sh-60bv1	sh60b	same_type	USN SH-60B (714) with MAD bird at a Japanese rescue drill; same airframe, US markings. / US Navy SH-60B Seahawk landing; same airframe as Spanish SH-60B.
-spa_sh-60bv1_block1	sh60b	same_type	USN SH-60B (714) with MAD bird at a Japanese rescue drill; same airframe, US markings. / US Navy SH-60B Seahawk landing; same airframe as Spanish SH-60B Block I.
+spa_sh-60b	sh60b_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+spa_sh-60b_block1	sh60b_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+spa_sh-60bv1	sh60b_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+spa_sh-60bv1_block1	sh60b_spain	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 swe_spaa_ito_90m	crotale	wrong_subject	Old monochrome photo of an original Crotale P4R acquisition-radar vehicle; it is not the Crotale NG launcher vehicle that ITO 90M uses. / Archival photo of an original Crotale acquisition-radar vehicle (P4R); ITO 90M is the Finnish Crotale NG on a Sisu XA-180, a different vehicle and system generati
 tha_cvl_chakri_naruebet	chakri	same_type	HTMS Chakri Naruebet (911) in the foreground, with USS Kitty Hawk behind. / HTMS Chakri Naruebet (911) in the foreground, with USS Kitty Hawk behind.
 tha_ff_053ht	chao_phraya	same_type	HTMS Chao Phraya (455) moored, full broadside, the twin-100mm-gun Type 053HT lead ship. / HTMS Chao Phraya (455), Type 053HT frigate, broadside alongside.
@@ -477,19 +477,19 @@ tha_ff_053ht_h	chao_phraya	same_family	Shows 455 Chao Phraya, the gun-armed sub-
 tha_ffg_naresuan	naresuan	same_type	HTMS Naresuan (421) full broadside in Hong Kong harbour. / HTMS Naresuan (421) broadside in Hong Kong harbour.
 thai_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
 tuaf_f-16c	f16c	same_type	Underside view of a USAF F-16C carrying air-to-air missiles; same type, different operator. / USAF F-16C loaded with air-to-air missiles and bombs; Turkish F-16C is the same type.
-tur_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-tur_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+tur_a400m_airdroop-para	a400m_turkey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+tur_a400m_tankers	a400m_turkey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 tw_m2k-5di	mirage2000d	same_family	Pair of French Mirage 2000D two-seaters; related to the Taiwanese 2000-5DI two-seater. / French Mirage 2000D two-seaters, not the Taiwanese 2000-5DI, though it is a related two-seat Mirage 2000.
 tw_m2k-5ei	mirage2000c	same_family	Head-on single-seat Mirage 2000-5 (5F sub-variant) under camo netting. / Ukrainian Mirage 2000-5F head-on; a related -5 airframe, but not the Taiwanese 2000-5EI export subtype.
-uae_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe, different operator. / A330 MRTT tanker seen head-on; the operator differs but the airframe is the same.
+uae_a330_mrtt	mrtt_uae	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 uae_m2k-9	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the single-seat 2000-9 is a close derivative. / Qatari two-seat Mirage 2000-5; the 2000-9 is a close derivative but a single-seater.
 uae_m2k-9_dad	mirage2000	same_type	Qatari two-seat Mirage 2000-5 in flight, matching the two-seat 2000-9D configuration. / Qatari two-seat Mirage 2000-5; the two-seat 2000-9D derived from it looks the same.
 uae_m2k_dad	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the DAD is an earlier two-seat Mirage 2000. / Qatari two-seat Mirage 2000-5, a later standard than the original UAE 2000 DAD two-seater.
 uae_m2k_ead	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the single-seat EAD looks broadly the same. / Qatari two-seat Mirage 2000-5, not the single-seat original-standard 2000EAD.
 uae_m2k_rad	mirage2000	same_family	Qatari two-seat Mirage 2000-5 in flight; the single-seat recce RAD looks broadly the same. / Qatari two-seat Mirage 2000-5, not the single-seat reconnaissance 2000RAD.
 uk_a330_mrtt	a330_mrtt	same_type	Grey A330 MRTT tanker head-on (RAAF KC-30A); same airframe as Voyager, different operator. / A330 MRTT tanker seen head-on with underwing pods; same airframe as the Voyager.
-uk_a400m_airdroop-para	a400m	same_type	Head-on view of a grey Airbus A400M Atlas on the ramp. / Airbus A400M Atlas head-on on the apron.
-uk_a400m_tankers	a400m	same_type	Head-on view of an A400M Atlas; same airframe as the tanker role. / Airbus A400M Atlas airframe head-on; the tanker role is a fit difference only.
+uk_a400m_airdroop-para	atlas_raf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+uk_a400m_tankers	atlas_raf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 uk_ifv_fv510	warrior	same_type	British Warrior FV510 IFV with Rarden-armed turret and bolt-on side armour, front-quarter view. / British Warrior IFV with bolted appliqué side armour; same vehicle type, only fit differs.
 uk_ifv_fv510ua	warrior	same_type	British Warrior FV510 fitted with add-on armour, consistent with an up-armoured fit. / Warrior IFV fitted with add-on appliqué armour, matching the up-armoured fit.
 uk_mbt_fv4030_4	challenger1	same_type	Desert-tan Challenger 1 (Gulf fit with rear fuel drums) seen from the rear at a show, lower hull hidden by camo-net hedge. / Desert-tan Challenger 1 seen from the rear at a show; a camo-net hedge hides the lower hull.
@@ -569,39 +569,39 @@ usn_dd_spruance	spruance	same_type	USS Spruance (DD-963) under way, full broadsi
 usn_dd_spruance_vls_lamps-3	spruance	same_type	USS Spruance (DD-963) under way, full broadside view. / USS Spruance (DD-963) under way, the class lead ship.
 usn_ddg-1000	zumwalt	same_type	USS Zumwalt (DDG-1000) at speed during a turn, aerial view. / USS Zumwalt (DDG-1000) underway, original gun-armed configuration.
 usn_ddg-1000_cps	zumwalt	same_family	USS Zumwalt in her original fit with both AGS gun houses forward, before the CPS missile conversion; the hull is broadly the same. / Shows DDG-1000 with original AGS gun houses forward, not the CPS missile-module conversion.
-usn_ddg_arleigh_flt1_062_2027	arleigh_burke	same_type	USS Arleigh Burke (DDG-51), the Flight I lead ship; same flight as DDG-62. / USS Arleigh Burke DDG-51, a Flight I ship like DDG-62; only the 2027 fit details differ.
-usn_ddg_arleigh_flt3_2027	arleigh_burke	same_family	DDG-51 Flight I, not the Flight III SPY-6 and hangar configuration; same class. / DDG-51 Flight I, not the hangar-equipped SPY-6 Flight III.
-usn_ddg_burke_f2_072	arleigh_burke	same_family	USS Arleigh Burke (DDG-51), the Flight I lead ship; Flight II looks almost identical. / USS Arleigh Burke DDG-51 (Flight I), almost identical to Flight II but an earlier hull.
-usn_ddg_burke_f2_072_late	arleigh_burke	same_family	DDG-51, a Flight I hull without a hangar; a close match for this Flight II unit. / DDG-51 Flight I, an earlier hull broadly matching Flight II.
-usn_ddg_burke_f2_075_late	arleigh_burke	same_family	DDG-51, a Flight I hull with Phalanx rather than SeaRAM; same class, earlier flight. / DDG-51 Flight I without SeaRAM, an earlier hull of the Flight II design.
-usn_ddg_burke_f2a_079	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class silhouette. / DDG-51 Flight I with no helicopter hangars, visibly different from Flight IIA.
-usn_ddg_burke_f2a_079_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SeaRAM; same class. / DDG-51 Flight I with no hangars or SeaRAM, a different flight from IIA.
-usn_ddg_burke_f2a_080	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_080_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SeaRAM; same class. / DDG-51 Flight I with no hangars or SeaRAM, a different flight from IIA.
-usn_ddg_burke_f2a_081	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_081_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_084_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SeaRAM; same class. / DDG-51 Flight I with no hangars or SeaRAM, a different flight from IIA.
-usn_ddg_burke_f2a_085	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_085_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_088_laser	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or the laser fit; same class. / DDG-51 Flight I with no hangars or laser fit, a different flight from IIA.
-usn_ddg_burke_f2a_089	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_089_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_091	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_091_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_091_sewip	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SEWIP; same class. / DDG-51 Flight I with no hangars or SEWIP, a different flight from IIA.
-usn_ddg_burke_f2a_097	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_097_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_097_sewip	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SEWIP; same class. / DDG-51 Flight I with no hangars or SEWIP, a different flight from IIA.
-usn_ddg_burke_f2a_099	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_099_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_100_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_108	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_108_late	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f2a_113	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
+usn_ddg_arleigh_flt1_062_2027	ddg62_fitzgerald	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt3_2027	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2_072	ddg72_mahan	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2_072_late	ddg72_mahan	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2_075_late	ddg75_donaldcook	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_079	ddg79_oscaraustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_079_late	ddg79_oscaraustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_080	ddg80_roosevelt	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_080_late	ddg80_roosevelt	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_081	ddg81_winstonschurchill	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_081_late	ddg81_winstonschurchill	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_084_late	ddg84_bulkeley	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_085	ddg85_mccampbell	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_085_late	ddg85_mccampbell	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_088_laser	ddg88_preble	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_089	ddg89_mustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_089_late	ddg89_mustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_091	ddg91_pinckney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_091_late	ddg91_pinckney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_091_sewip	ddg91_pinckney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_097	ddg97_halsey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_097_late	ddg97_halsey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_097_sewip	ddg97_halsey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_099	ddg99_farragut	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_099_late	ddg99_farragut	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_100_late	ddg100_kidd	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_108	ddg108_wayneemeyer	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_108_late	ddg108_wayneemeyer	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_113	ddg113_johnfinn	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ddg_burke_f2a_117	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars or SeaRAM; same class. / DDG-51 Flight I with no hangars or SeaRAM, a different flight from IIA.
 usn_ddg_burke_f2a_119	arleigh_burke	same_family	DDG-51 Flight I without the Flight IIA hangars; same class. / DDG-51 Flight I with no hangars, a different flight from IIA.
-usn_ddg_burke_f3_125	arleigh_burke	same_family	DDG-51 Flight I with SPY-1 arrays, not the Flight III SPY-6 arrays and hangars; same class. / DDG-51 Flight I with SPY-1 arrays and no hangars, not the SPY-6 Flight III.
-usn_ddg_burke_f3_concept	arleigh_burke	same_family	DDG-51 Flight I; Flight III concept features are not shown; same class. / DDG-51 Flight I, not the Flight III configuration.
+usn_ddg_burke_f3_125	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f3_concept	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_e-2d	e2d	same_type	US Navy E-2D Advanced Hawkeye in flight. / USN E-2D Advanced Hawkeye in flight.
 usn_e_2c_group2_plus	e2c	same_type	Two USN E-2C Hawkeyes (CVW-5) in flight over Mt Fuji. / Two VAW-115 E-2C Hawkeyes in flight over Mount Fuji.
 usn_ea-6b_late	ea6b	same_type	USN EA-6B Prowler 500 being directed on a carrier deck in front of the island. / USN EA-6B Prowler '500' taxiing on a carrier deck.
@@ -612,15 +612,15 @@ usn_ep-3e_late	ep3e	same_type	US Navy EP-3E Aries II in flight; a late sub-varia
 usn_es-3a	es3a	same_type	ES-3A Shadow from below, showing its dorsal fairing and underside antenna array. / US Navy ES-3A Shadow from below with dorsal fairing and underside antenna array.
 usn_f-14b	f14b	same_type	F-14 Tomcat underside view with wings swept, carrying Phoenix and Sparrow missiles; A/B not distinguishable at a glance. / F-14 Tomcat seen from below with missiles loaded; the source caption says F-14B of VF-211 in 1989, but the variant cannot be confirmed by eye.
 usn_f-14e	f14d	same_family	VF-101 F-14 Tomcat (labelled F-14D) taking off; the Super Tomcat 21 was an unbuilt derivative of this airframe. / Shows a standard F-14D Tomcat (VF-101), not the notional F-14E Super Tomcat 21.
-usn_f-8a	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8A. / French F-8E(FN), a later sub-variant than the early F-8A.
-usn_f-8b	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8B. / French F-8E(FN), a later sub-variant than the F-8B.
-usn_f-8c	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8C. / French F-8E(FN) Crusader, related but different variant from the F-8C.
-usn_f-8d	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8D. / French F-8E(FN) Crusader, related but different variant from the F-8D.
-usn_f-8e	f8_crusader	same_family	French F-8E(FN) Crusader in flight; French-modified derivative of the F-8E in French markings. / French F-8E(FN) derivative (modified wing/tail) rather than a USN F-8E.
-usn_f-8h	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8H. / French F-8E(FN) Crusader, related but different variant from the F-8H.
-usn_f-8j	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8J. / French F-8E(FN) Crusader, related but different variant from the F-8J.
-usn_f-8k	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8K. / French F-8E(FN) Crusader, related but different variant from the F-8K.
-usn_f-8l	f8_crusader	same_family	French F-8E(FN) Crusader in flight; related Crusader variant, not an F-8L. / French F-8E(FN) Crusader, related but different variant from the F-8L.
+usn_f-8a	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8b	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8c	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8d	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8e	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8h	f8j_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8j	f8j_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8k	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_f-8l	f8e_crusader	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_f_14d	f14d	same_type	VF-101 'Grim Reapers' F-14 Tomcat in a low pass, side view, labelled F-14D. / F-14D Tomcat of VF-101 with twin chin sensor pod, taking off.
 usn_f_35c	f35c	same_type	US Navy F-35C in flight carrying external test stores, including LRASM. / US Navy F-35C banking in flight with external stores and test markings.
 usn_fa-18a+	fa18c	same_family	US Navy F/A-18C launching from a carrier; the A+ is a near-identical earlier legacy Hornet. / USN F/A-18C on a carrier catapult, a close relative of the upgraded F/A-18A+.
@@ -646,16 +646,16 @@ usn_p-3d	p3c	same_family	P-3 Orion seen from behind releasing flares; P-3C rathe
 usn_p-8a	p8a	same_type	RAF Poseidon MRA1 (ZP803) in flight; the same P-8A airframe in a different operator's markings. / RAF Poseidon MRA1 (P-8A airframe, ZP803) in flight; operator differs but type is identical.
 usn_p8_2027	p8a	same_type	RAF Poseidon MRA1 ZP803 in flight; same P-8A airframe, and future fit changes are not visible. / RAF Poseidon MRA1 ZP803 (a P-8A airframe) in flight; the 2027 fit is not visible but it is the same airframe.
 usn_p_8a	p8a	same_type	RAF Poseidon MRA1 ZP803 in flight; same P-8A airframe, different operator. / RAF Poseidon MRA1 ZP803 (a P-8A airframe) in flight.
-rnzaf_p8	p8a	same_type	RAF Poseidon MRA1 ZP803 in flight; the same P-8A airframe as No. 5 Squadron RNZAF flies, different operator. Added 25 Oct 2026 when it replaced usn_p_8a in O2 Southern Cross (the row usn_p_8a carries).
+rnzaf_p8	p8a_rnzaf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_rf-8a	f8_crusader	same_family	French F-8E(FN) fighter Crusader; recon RF-8A has a camera nose not shown. / French F-8E(FN) fighter, not the camera-nosed RF-8A reconnaissance variant.
 usn_rf-8g	f8_crusader	same_family	French F-8E(FN) fighter Crusader; recon RF-8G has a camera nose not shown. / French F-8E(FN) fighter, not the camera-nosed RF-8G reconnaissance variant.
 usn_rq7705	rq7	same_type	RQ-7 Shadow UAV on its launcher, being handled by US Army soldiers; fuselage and payload are clear, but people cover part of it and the wings run out of frame. / US Army soldiers handling an RQ-7 Shadow UAV on its launcher; fuselage and EO turret clearly visible.
 usn_s-3b	s3b	same_type	US Navy S-3B Viking about to land on a carrier deck, gear down. / US Navy S-3B Viking landing on a carrier deck.
 usn_sh-2g	sh2g	same_type	RNZN SH-2G(I) Super Seasprite landing on a carrier deck with UK F-35Bs behind; the operator differs but the airframe is the same. / SH-2G Super Seasprite with orange MAD bird hovering over a carrier deck with F-35Bs.
-usn_sh-3j	seaking	same_family	US Navy HC-1 SH-3 Sea King hovering over an Apollo capsule recovery, with a carrier behind. / US Navy HC-1 SH-3 Sea King in rescue configuration recovering an Apollo capsule; not a specific later ASW sub-variant.
+usn_sh-3j	sh3h_usn	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_sh-60b	sh60b	same_type	USN SH-60B Seahawk (714) landing, with rescue crews in the foreground. / US Navy SH-60B Seahawk (714) with MAD bird landing among rescue personnel.
 usn_sh-60f	sh60f	same_type	US Navy carrier-based Seahawk landing on a carrier flight deck, seen from the rear quarter. / USN carrier-based SH-60F-style Seahawk landing on a carrier deck.
-usn_sh_3h	seaking	same_family	US Navy SH-3 Sea King in flight during an Apollo recovery; rescue fit rather than ASW. / US Navy HC-1 SH-3 in rescue role (likely SH-3A/G), not the SH-3H ASW fit.
+usn_sh_3h	sh3h_usn	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ssbn_franklin_late	ben_franklin	same_type	Aerial view of a surfaced Franklin/Lafayette-type SSBN with sail planes, running at speed; the Trident C4 refit cannot be seen from outside. / Surfaced SSBN with a sail and sail planes underway at speed, matching the Benjamin Franklin/Lafayette hull form.
 usn_ssbn_george_washington	george_washington	same_type	USS George Washington (SSBN-598) running surfaced, showing the sail and the missile compartment aft. / USS George Washington (SSBN-598) running surfaced.
 usn_ssbn_ohio	ohio	same_family	Surfaced Ohio-class boat carrying two dry deck shelters, so it is the SSGN conversion of the same hull, not an SSBN fit. / Aerial view of an Ohio-class boat fitted with twin dry deck shelters, i.e. SSGN conversion rather than SSBN fit.
@@ -663,8 +663,8 @@ usn_ssgn_ohio	ohio	same_type	Surfaced Ohio-class SSGN carrying twin dry deck she
 usn_ssgn_ohio_2027	ohio	same_type	Surfaced Ohio-class SSGN carrying twin dry deck shelters, seen from the air. / Aerial view of an Ohio-class SSGN with twin dry deck shelters behind the sail.
 usn_ssn_seawolf	seawolf	same_type	Sail and bow wave of USS Seawolf (SSN-21) on the surface. / USS Seawolf (SSN-21) underway on the surface, sail clearly visible.
 usn_ssn_seawolf_2027	seawolf	same_type	Sail and bow wave of USS Seawolf (SSN-21) on the surface. / USS Seawolf (SSN-21), the lead boat of the class, underway on the surface.
-usn_ssn_seawolf_carter	seawolf	same_family	Sail and bow wave of USS Seawolf (SSN-21), not the lengthened Jimmy Carter. / The sail of USS Seawolf (SSN-21), not the lengthened Jimmy Carter (SSN-23).
-usn_ssn_seawolf_carter_rsa	seawolf	same_family	Sail and bow wave of USS Seawolf (SSN-21), not the lengthened Jimmy Carter. / The sail of USS Seawolf (SSN-21), not Jimmy Carter (SSN-23), whose extended multi-mission hull section is not shown.
+usn_ssn_seawolf_carter	ssn23_carter	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ssn_seawolf_carter_rsa	ssn23_carter	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ssn_seawolf_rsa	seawolf	same_type	Sail and bow wave of USS Seawolf (SSN-21) on the surface. / USS Seawolf (SSN-21) underway on the surface, sail clearly visible.
 wp_1l269_kra	krasukha	wrong_subject	KamAZ-mounted Krasukha-4-type EW vehicle with dish antennas, not the BAZ-chassis 1L269 Krasukha-2. / The photo shows a Krasukha-4 (1RL257) on a KamAZ-6350 chassis, not the visibly different BAZ-mounted Krasukha-2 (1L269).
 wp_91n6_bigbird	bigbird	same_family	64N6E2 Big Bird radar on a twin-cab MAZ 8x8 chassis, the predecessor of the 91N6, which has a similar array on a different chassis. / S-300 64N6E-series Big Bird radar on a MAZ-7410 tractor-trailer, not the S-400 91N6 itself.
@@ -673,7 +673,7 @@ wp_96l6e	96l6	same_type	Full 96L6-type radar truck with raised planar array; mat
 wp_a-50	a50	same_type	Parked (stored) Beriev A-50 Il-76-based AEW&C with rotodome and red-star tail, clearly visible. / Weathered, stored Beriev A-50 (Il-76 airframe with rotodome) parked in a grass field.
 wp_a-50b	a50	same_type	A-50 airframe; only paint scheme differs from this unit. / A-50 airframe in standard grey; paint scheme difference only.
 wp_a-50g	a50	same_type	A-50 airframe; only paint scheme differs from this unit. / A-50 airframe in standard grey; paint scheme difference only.
-wp_a-50u	a50	same_family	Beriev A-50 airframe; A-50U is an avionics upgrade externally near-identical to the pictured A-50. / Derelict, unupgraded Beriev A-50 in storage; same airframe family, but not an A-50U.
+wp_a-50u	a50u_mainstay	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 wp_a-50ub	a50	same_type	A-50 airframe; A-50U paint variant is externally near-identical. / A-50 airframe in standard grey; A-50U paint variant differs only in livery.
 wp_a-50ubr	a50	same_type	A-50 airframe; A-50U paint variant is externally near-identical. / A-50 airframe in standard grey; A-50U paint variant differs only in livery.
 wp_a_50	a50	same_type	Complete A-50 (Il-76 with rotodome) parked on grass, clearly visible. / Weathered Russian A-50 (Il-76 with rotodome) parked in a field, complete airframe.
@@ -702,9 +702,9 @@ wp_mig-29a	mig29	same_family	MiG-29SMT with dorsal hump on static display; broad
 wp_mig-29k	mig29k	same_family	Russian Navy production MiG-29K (9.41) '31' at an airshow, canopy covered; a later derivative of the 1980s 9.31 MiG-29K. / Modern Russian Navy MiG-29K/KR (blue 31) at MAKS. This unit is the 1980s 9.31 MiG-29K, an earlier related design.
 wp_mig-29k_941	mig29k	same_type	Russian Navy production MiG-29K (9.41) '31' at an airshow, canopy covered by a tarp. / Modern Russian Navy MiG-29K (9.41 family, blue 31) on static display with its canopy covered.
 wp_mig-29k_947	mig29k	same_family	Russian Navy MiG-29K-family jet '31' with its canopy covered, so it cannot be confirmed as the two-seat 9.47 KUB. / Russian Navy MiG-29K with its canopy covered. The unit's squadrons are the two-seat MiG-29KUB (9.47), and the photo does not show the two-seat cockpit.
-wp_mig-29m2_967	mig29	same_family	Single-seat MiG-29SMT; MiG-29M2 is a two-seat redesigned variant of the same family. / Single-seat MiG-29SMT; related Fulcrum, but the MiG-29M2 is a two-seat new-generation variant with a different canopy and spine.
-wp_mig-29m_915	mig29	same_family	MiG-29SMT; MiG-29M differs in spine/intake details but looks broadly the same. / MiG-29SMT with the humped spine; related Fulcrum, but not the original 9.15 MiG-29M airframe.
-wp_mig-29m_961	mig29	same_family	MiG-29SMT; MiG-29M differs in spine/intake details but looks broadly the same. / MiG-29SMT; related Fulcrum, but not the new-generation 9.61 MiG-29M.
+wp_mig-29m2_967	mig29m2	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_mig-29m_915	mig29m2	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_mig-29m_961	mig29m2	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 wp_mig-29smt_918	mig29	same_type	MiG-29SMT with dorsal hump, number 25, on static display. / Russian MiG-29SMT (RF-90858, blue 25) with the enlarged dorsal spine, on static display.
 wp_mig-31	mig31	same_type	Underside view of a Russian MiG-31 interceptor in afterburner. / Russian MiG-31 (blue 99) seen from below with afterburners lit.
 wp_mig-31bm	mig31	same_type	Underside view of a Russian MiG-31 in afterburner; the BM upgrade cannot be seen from outside, same airframe. / Russian MiG-31 (blue 99) from below; BM upgrade not visually distinct but same airframe.
@@ -781,8 +781,8 @@ usn_tao_kaiser	kaiser	same_type	Stern-quarter view of USNS Henry J. Kaiser (T-AO
 usn_take_lewis_clark	lewis_clark	same_type	Lewis and Clark-class T-AKE dry cargo/ammunition ship at anchor, with a small patrol boat in the foreground. / Lewis and Clark-class T-AKE dry cargo and ammunition ship at anchor, with a small patrol boat in the foreground.
 jmsdf_aoe_mashuu	mashu	same_type	Full broadside of JS Mashu (AOE-425) alongside a pier, replenishment rigs visible. / JS Mashu (AOE-425), a Mashu-class replenishment ship moored broadside with its replenishment kingposts visible.
 usn_ssn_virginia_2027	virginia_ssn	same_type	Virginia-class attack submarine on the surface with crew on deck; sail fillet and hull clearly visible. / Virginia-class attack submarine surfaced with 'PROJ' trial markings, sail and crew on deck.
-usn_ddg_arleigh_flt1_054_2027	arleigh_burke	same_type	USS Arleigh Burke (DDG-51), a Flight I destroyer, under way. / USS Arleigh Burke (DDG 51), the Flight I lead ship, under way.
-usn_ddg_arleigh_flt2_072_2027	arleigh_burke	same_family	Shows Flight I DDG-51, which looks virtually the same as Flight II; sub-variant difference only. / USS Arleigh Burke (DDG 51), a Flight I ship with no hangar; it looks nearly the same as Flight II but is a different flight.
+usn_ddg_arleigh_flt1_054_2027	ddg54_curtiswilbur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2_072_2027	ddg72_mahan	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ddg_arleigh_flt2A_119_2027	arleigh_burke	same_family	Shows Flight I DDG-51, which lacks the Flight IIA's aft helicopter hangars; same class, earlier flight. / USS Arleigh Burke (DDG 51), a Flight I ship visibly without the Flight IIA helicopter hangars; same class family, different flight.
 rn_type23_refit	type23	same_type	Type 23 frigate HMS Richmond (F239) alongside, full broadside. / HMS Richmond (F239), a Type 23 frigate alongside in post-refit configuration with an Artisan radar on the mainmast.
 plan_em_sovremenny	sovremenny	same_type	Russian Project 956 Sovremenny destroyer, pennant 610 (Nastoychivy), under way; same class, but Russian rather than Chinese. / Russian Project 956 Sovremenny-class destroyer Nastoychivy (610) under way; same hull class as the Hangzhou class, different operator.
@@ -791,7 +791,7 @@ plan_ddg_luda_typ_051dt	type051	same_family	Early Type 051 Luda in original fit 
 ran_ffg_adelaide_shorthull	adelaide	same_type	Head-on view of Adelaide-class frigate HMAS Sydney (FFG 03); the class is clear but the hull length (short or long) cannot be seen. / Bow-on photo of HMAS Sydney (FFG 03), an Adelaide-class frigate and one of the original short-hull ships; the bow view hides the hull length, so it reads as the same class.
 plan_cv16_liaoning	kuznetsov	same_family	Russian carrier Admiral Kuznetsov (113), Liaoning's sister ship with the same hull and ski-jump; the island and weapons differ. / Russian carrier Admiral Kuznetsov (hull 113) at sea in 1991; it is Liaoning's sister ship, but the Chinese ship's rebuilt island and sensors differ visibly, so this is a class photo only.
 E7A_Wedgetail	e7_raaf	same_type	RAAF E-7A Wedgetail taxiing, seen from the front, with the MESA radar fin clearly visible. / RAAF E-7A Wedgetail with its MESA radar fin, taxiing head-on.
-S-70B-2_Seahawk	g24_subs_air_s_70b_2_seahawk_ran	same_type	Wikimedia Commons, reviewed 15 Oct 2026
+S-70B-2_Seahawk	g24_subs_air_s_70b_2_seahawk_ran	same_type	Wikimedia Commons, reviewed 24 Nov 2026
 raaf_f-35a	f35a_raaf	same_type	RAAF F-35A taxiing past a hardened shelter, seen from the front. / RAAF F-35A taxiing head-on in front of a shelter at Tindal.
 wp_ss-26_tel	iskander	same_type	Iskander-M 9P78-1 8x8 launcher (SS-26 TEL) seen from above at a parade, missiles enclosed. / Clear overhead view of a 9P78-1 Iskander-M 8x8 launcher with its missile bay closed, which is the SS-26 TEL.
 airbase_rnzaf_ohakea	ohakea	same_type	Aerial view of a military airfield with crossing runways and a hangar area in farmland beside a braided river, matching Ohakea (the reference note's C-17 description is out of date). / Clear high-altitude aerial view of the Ohakea runways, taxiways and base facilities among Manawatu farmland, with the Rangitikei River in view (a Commons photo titled RNZAF Base Ohakea from the air).
@@ -836,149 +836,149 @@ wp_ssgn_yasen	yasen	same_type	Wikimedia Commons, reviewed 15 Oct 2026
 plan_ss_type_039c	yuan_family	same_family	Wikimedia Commons, reviewed 15 Oct 2026
 ran_mh-60r	mh60r	same_type	US Navy MH-60R Seahawk; the RAN MH-60R is the same type with a different operator, as dk_mh-60r (SEST, 20 Oct 2026: Southern Watch and Southern Reach moved to the Euromod RAN airframe).
 sest_uav_forward	rq7	same_family	RQ-7 Shadow on its launcher with its handlers; the unit is the RQ-7 field detachment that launches and recovers it (SEST, 20 Oct 2026).
-wp_2s19	g24_land_weapons_2s19_msta_s_2s19m2_shown_class_photo	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_2s43	g24_land_weapons_2s43_malva	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_bal	g24_land_weapons_3k60_bal_coastal_missile_system	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_3k60	g24_land_weapons_3k60_bal_coastal_missile_system	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-adf_bofors	g24_land_weapons_bofors_40_mm_aa_gun_preserved_example_cl	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-kr_k9	g24_land_weapons_k9_thunder	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-adf_mbt_leopard1	g24_land_weapons_leopard_as1_class_photo_for_the_dozer_va	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-adf_mbt_leopard1_dozer	g24_land_weapons_leopard_as1_class_photo_for_the_dozer_va_family	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-de_pzh2000	g24_land_weapons_pzh_2000_museum_exhibit	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_newa_fcr	g24_land_weapons_s_125_newa_fire_control_radar_polish_ser	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ru_vityaz-lr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ru_vityaz-mr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ru_vityaz-sr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_mbt_t-72b-1989	g24_land_weapons_t_72b_mod_1989	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-US_Los_Alamos	g24_land_weapons_uss_los_alamos_afdb_7_floating_dry_dock	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_rkr_admiral_nakhimov_refit	g24_ships_admiral_nakhimov_under_refit_as_kalinin__alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-hdms_tug_alsin	g24_ships_alsin_y345_arvak_class_tug	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_cgh_andrea_doria	g24_ships_andrea_doria_vittorio_veneto_audace_alpi	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-mm_cgh_vittorio_veneto	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_cgh_vittorio_veneto_91	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_cgh_vittorio_veneto_69	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ddg_audace_88	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ddg_audace	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ff_alpino	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ff_alpino_85	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_phm_sparviero	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt4	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rnn_mcm_city	g24_ships_bns_oostende_m940_city_class_belgian_nrp	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ger_ffg_f123_2012_MVP	g24_ships_brandenburg_f215_sachsen_f219_class_phot	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ger_ffg_f124_ASMD	g24_ships_brandenburg_f215_sachsen_f219_class_phot_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ger_ffg_f124_MLU	g24_ships_brandenburg_f215_sachsen_f219_class_phot_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-pn_ffg-150	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-pn_ffg-150_2	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-phl_ff_hamilton	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_60_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_60_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_70_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_70_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_80_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_80_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_90_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fra_cv_clemenceau_90_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ae_lpd_galicia	g24_ships_descubierta_f31_1991_galicia_l51_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_pb_don	g24_ships_don_class_submarine_tender_class_photo_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-_narco_speedboat	g24_ships_go_fast_smuggling_boat_type_photo	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_pb_attack	g24_ships_hmas_advance_p83_attack_class_preserved_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ran_melbourne	g24_ships_hmas_melbourne_r21_1967	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ran_ffg_adelaide	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_ffg_adelaide_93	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_lsh_tobruk	g24_ships_hmas_tobruk_l50_leaving_fort_hill_wharf_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-type_21+ACSL_lynx	g24_ships_hms_amazon_f169_type_21_1986	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-rn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rnzn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ins_d-66	g24_ships_ins_visakhapatnam_d66	same_type	Wikimedia Commons, reviewed 15 Oct 2026
+wp_2s19	g24_land_weapons_2s19_msta_s_2s19m2_shown_class_photo	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_2s43	g24_land_weapons_2s43_malva	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_bal	g24_land_weapons_3k60_bal_coastal_missile_system	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_3k60	g24_land_weapons_3k60_bal_coastal_missile_system	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+adf_bofors	g24_land_weapons_bofors_40_mm_aa_gun_preserved_example_cl	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+kr_k9	g24_land_weapons_k9_thunder	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+adf_mbt_leopard1	g24_land_weapons_leopard_as1_class_photo_for_the_dozer_va	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+adf_mbt_leopard1_dozer	g24_land_weapons_leopard_as1_class_photo_for_the_dozer_va_family	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+de_pzh2000	g24_land_weapons_pzh_2000_museum_exhibit	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_newa_fcr	g24_land_weapons_s_125_newa_fire_control_radar_polish_ser	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ru_vityaz-lr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ru_vityaz-mr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ru_vityaz-sr_tel	g24_land_weapons_s_350e_vityaz_at_maks_2013_vehicle_to_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_mbt_t-72b-1989	g24_land_weapons_t_72b_mod_1989	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+US_Los_Alamos	g24_land_weapons_uss_los_alamos_afdb_7_floating_dry_dock	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_rkr_admiral_nakhimov_refit	g24_ships_admiral_nakhimov_under_refit_as_kalinin__alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+hdms_tug_alsin	g24_ships_alsin_y345_arvak_class_tug	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_cgh_andrea_doria	g24_ships_andrea_doria_vittorio_veneto_audace_alpi	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+mm_cgh_vittorio_veneto	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_cgh_vittorio_veneto_91	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_cgh_vittorio_veneto_69	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ddg_audace_88	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ddg_audace	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ff_alpino	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ff_alpino_85	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_phm_sparviero	g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt4	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rnn_mcm_city	g24_ships_bns_oostende_m940_city_class_belgian_nrp	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ger_ffg_f123_2012_MVP	g24_ships_brandenburg_f215_sachsen_f219_class_phot	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ger_ffg_f124_ASMD	g24_ships_brandenburg_f215_sachsen_f219_class_phot_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ger_ffg_f124_MLU	g24_ships_brandenburg_f215_sachsen_f219_class_phot_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+pn_ffg-150	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+pn_ffg-150_2	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+phl_ff_hamilton	g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_60_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_60_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_70_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_70_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_80_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_80_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_90_low	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fra_cv_clemenceau_90_deck_parkings	g24_ships_clemenceau_r98_1981_class_photo_for_othe	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ae_lpd_galicia	g24_ships_descubierta_f31_1991_galicia_l51_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_pb_don	g24_ships_don_class_submarine_tender_class_photo_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+_narco_speedboat	g24_ships_go_fast_smuggling_boat_type_photo	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_pb_attack	g24_ships_hmas_advance_p83_attack_class_preserved_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ran_melbourne	g24_ships_hmas_melbourne_r21_1967	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ran_ffg_adelaide	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_ffg_adelaide_93	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_lsh_tobruk	g24_ships_hmas_tobruk_l50_leaving_fort_hill_wharf_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+type_21+ACSL_lynx	g24_ships_hms_amazon_f169_type_21_1986	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+rn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rnzn_ff_rothesay	g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ins_d-66	g24_ships_ins_visakhapatnam_d66	same_type	Wikimedia Commons, reviewed 24 Nov 2026
 ins_ddg_visakhapatnam	g24_ships_ins_visakhapatnam_d66	same_type	Wikimedia Commons, reviewed 15 Oct 2026 (renamed from ins_d-66 by the 17 Dec 2026 Indian Navy update)
-jmsdf_ddh_hyuga	g24_ships_js_hy_ga_ddh_181	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_bpk_karaL	g24_ships_kara_class_cruiser_class_photo	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_rkr_slavaLU	g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_rkr_slavaLV	g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-bra_lph_Atlantico	g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-bra_ffg_tamandare	g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar__alt2	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-pns_ffg_oliver_hazard_perry_longhull	g24_ships_pns_alamgir_f260_ex_uss_mcinerney	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ko_ff-951	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ko_ffg-818	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt2	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ko_pcc-756	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt4	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ko_pkm-329	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt5	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-idn_dd_skory	g24_ships_sverdlov_skoryy_riga_class_class_photos__alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-idn_ff_riga	g24_ships_sverdlov_skoryy_riga_class_class_photos__alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-usn_cg_ticonderogaVLS_early	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-usn_cg_ticonderogaVLS	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ptg_type037IIE	g24_ships_type_037ii_missile_boat_nanhai_772_hong_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ddg_type_052C_rsa	g24_ships_type_052c_destroyer_class_photo	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ddg_type_052D_rsa	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_052d_p1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_052d_p2_1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_052d_p2_2	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_052d_p3	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_052d_p4	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ffg_type_054_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ffg_type_054_late_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_054_p1	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_type_054_p2	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ddg_arleigh_burke_flight2a_HELIOS	g24_ships_uss_preble_ddg_88_flight_iia_with_helios	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ch_ss_scorpene	g24_subs_air_chilean_type_209_thomson_ss_20_chilean_s_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-pla_spy_balloon	g24_subs_air_chinese_high_altitude_balloon_3_feb_2023	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-usmc_f-35b	g24_subs_air_f_35b_usmc_class_photo_for_jasdf	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-bra_p-3am	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-bra_a4m	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-bra_f-5em	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-bra_uh15	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt3	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ch_f-5e	g24_subs_air_fach_kc_135e_f_5e_tigre_iii_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ForpostR705	g24_subs_air_forpost_pre_localisation_class_photo_ka_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_ka_27PL	g24_subs_air_forpost_pre_localisation_class_photo_ka__alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-fr_etendard_IVM	g24_subs_air_french_naval_aviation_set_exact_or_class	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-fr_as_332B	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_as_332F	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_as_332M	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_as_532L	g24_subs_air_french_naval_aviation_set_exact_or_class_alt4	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_as_532L2	g24_subs_air_french_naval_aviation_set_exact_or_class_alt4	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_vsr700	g24_subs_air_french_naval_aviation_set_exact_or_class_alt6	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-fr_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-Mirage_III	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-paf_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-spa_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-civ_as-350	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_as350	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_as350_recon	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ae_ssk_galerna	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ae_ssk_galerna_mod	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-pns_ss_hashmat	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-iaf_f-16c-barakII	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-se_jas-39	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-rok_f-50_ph	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt2	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-jgsdf_mv22b_osprey	g24_subs_air_jgsdf_v_22b_with_usmc_vmm_262_mv_22b_two	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-wp_ss_kilo_877v	g24_subs_air_kilo_class_class_photo_b_871_alrosa_not_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ss_longobardo	g24_subs_air_longobardo_s524_toti_class_enrico_toti_s	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-mm_ss_toti	g24_subs_air_longobardo_s524_toti_class_enrico_toti_s_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ssn_los_angeles_flt2_90	g24_subs_air_los_angeles_class_flight_ii_uss_newport_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ssn_los_angeles_flight2	g24_subs_air_los_angeles_class_flight_ii_uss_newport_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ssn_los_angeles_flt3_90	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ssn_los_angeles_flight3	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-usn_ssn_los_angeles_flt3_2026	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_ss_oberon1968	g24_subs_air_oberon_class_hmas_onslow_shown_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-rn_oberon_class	g24_subs_air_oberon_class_hmas_onslow_shown_class_pho	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-wp_ssgn_oscar2	g24_subs_air_oscar_class_ssgn_class_photo_oscar_i_ii_	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-raaf_f-4e	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-raaf_winjeel	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ran_h34	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_h34_sar	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ran_westlandseaking	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt3	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-rnzn_sh-2gi	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt4	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-fr_ssn_rubis	g24_subs_air_rubis_class_meraude_s604_triomphant_clas	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-ran_S-70B-2_Seahawk	g24_subs_air_s_70b_2_seahawk_ran	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rn_sea_harrier	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r_	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rn_harrier_gr3	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt1	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rn_nimrod_r1	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt2	same_type	Wikimedia Commons, reviewed 15 Oct 2026
-rn_wessex	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt3	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-spa_f-18m	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-spa_f1c	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-spa_f1e	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_ss_type_039a	g24_subs_air_type_039g_song_class_class_photo_alt1	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ger_ssk_type_212a_batch1	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-ger_ssk_type_212a_batch1_upgraded	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-idn_ss_tjakra_71	g24_subs_air_whiskey_class_soviet_navy_boat_shown_cla	same_family	Wikimedia Commons, reviewed 15 Oct 2026
+jmsdf_ddh_hyuga	g24_ships_js_hy_ga_ddh_181	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_bpk_karaL	g24_ships_kara_class_cruiser_class_photo	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_rkr_slavaLU	g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_rkr_slavaLV	g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+bra_lph_Atlantico	g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+bra_ffg_tamandare	g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar__alt2	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+pns_ffg_oliver_hazard_perry_longhull	g24_ships_pns_alamgir_f260_ex_uss_mcinerney	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ko_ff-951	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ko_ffg-818	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt2	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ko_pcc-756	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt4	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ko_pkm-329	g24_ships_rokn_ulsan_daegu_pohang_chamsuri_classes_alt5	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+idn_dd_skory	g24_ships_sverdlov_skoryy_riga_class_class_photos__alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+idn_ff_riga	g24_ships_sverdlov_skoryy_riga_class_class_photos__alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+usn_cg_ticonderogaVLS_early	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+usn_cg_ticonderogaVLS	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ptg_type037IIE	g24_ships_type_037ii_missile_boat_nanhai_772_hong_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ddg_type_052C_rsa	g24_ships_type_052c_destroyer_class_photo	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ddg_type_052D_rsa	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_052d_p1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_052d_p2_1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_052d_p2_2	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_052d_p3	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_052d_p4	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ffg_type_054_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ffg_type_054_late_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_054_p1	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_054_p2	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ddg_arleigh_burke_flight2a_HELIOS	g24_ships_uss_preble_ddg_88_flight_iia_with_helios	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ch_ss_scorpene	g24_subs_air_chilean_type_209_thomson_ss_20_chilean_s_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+pla_spy_balloon	g24_subs_air_chinese_high_altitude_balloon_3_feb_2023	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+usmc_f-35b	g24_subs_air_f_35b_usmc_class_photo_for_jasdf	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+bra_p-3am	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+bra_a4m	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+bra_f-5em	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+bra_uh15	g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt3	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ch_f-5e	g24_subs_air_fach_kc_135e_f_5e_tigre_iii_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ForpostR705	g24_subs_air_forpost_pre_localisation_class_photo_ka_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_ka_27PL	g24_subs_air_forpost_pre_localisation_class_photo_ka__alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+fr_etendard_IVM	g24_subs_air_french_naval_aviation_set_exact_or_class	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+fr_as_332B	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_as_332F	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_as_332M	g24_subs_air_french_naval_aviation_set_exact_or_class_alt3	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_as_532L	g24_subs_air_french_naval_aviation_set_exact_or_class_alt4	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_as_532L2	g24_subs_air_french_naval_aviation_set_exact_or_class_alt4	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_vsr700	g24_subs_air_french_naval_aviation_set_exact_or_class_alt6	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+fr_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+Mirage_III	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+paf_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+spa_mirage_iii	g24_subs_air_french_naval_aviation_set_exact_or_class_alt7	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+civ_as-350	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_as350	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_as350_recon	g24_subs_air_french_naval_aviation_set_exact_or_class_alt8	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ae_ssk_galerna	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ae_ssk_galerna_mod	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+pns_ss_hashmat	g24_subs_air_galerna_s_71_early_late_fit_to_be_confir	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+iaf_f-16c-barakII	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+se_jas-39	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+rok_f-50_ph	g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt2	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+jgsdf_mv22b_osprey	g24_subs_air_jgsdf_v_22b_with_usmc_vmm_262_mv_22b_two	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+wp_ss_kilo_877v	g24_subs_air_kilo_class_class_photo_b_871_alrosa_not_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ss_longobardo	g24_subs_air_longobardo_s524_toti_class_enrico_toti_s	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+mm_ss_toti	g24_subs_air_longobardo_s524_toti_class_enrico_toti_s_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ssn_los_angeles_flt2_90	g24_subs_air_los_angeles_class_flight_ii_uss_newport_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ssn_los_angeles_flight2	g24_subs_air_los_angeles_class_flight_ii_uss_newport_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ssn_los_angeles_flt3_90	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ssn_los_angeles_flight3	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+usn_ssn_los_angeles_flt3_2026	g24_subs_air_los_angeles_class_flight_iii_688i_uss_co	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_ss_oberon1968	g24_subs_air_oberon_class_hmas_onslow_shown_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+rn_oberon_class	g24_subs_air_oberon_class_hmas_onslow_shown_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+wp_ssgn_oscar2	g24_subs_air_oscar_class_ssgn_class_photo_oscar_i_ii_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+raaf_f-4e	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+raaf_winjeel	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ran_h34	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_h34_sar	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ran_westlandseaking	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt3	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+rnzn_sh-2gi	g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt4	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+fr_ssn_rubis	g24_subs_air_rubis_class_meraude_s604_triomphant_clas	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+ran_S-70B-2_Seahawk	g24_subs_air_s_70b_2_seahawk_ran	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rn_sea_harrier	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rn_harrier_gr3	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rn_nimrod_r1	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt2	same_type	Wikimedia Commons, reviewed 24 Nov 2026
+rn_wessex	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt3	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+spa_f-18m	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+spa_f1c	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+spa_f1e	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ss_type_039a	g24_subs_air_type_039g_song_class_class_photo_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ger_ssk_type_212a_batch1	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+ger_ssk_type_212a_batch1_upgraded	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+idn_ss_tjakra_71	g24_subs_air_whiskey_class_soviet_navy_boat_shown_cla	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 
 # 17 Dec 2026 additions for MNO 1.1: units of the 1.0 collection that had no SEST or
 # real-photos-mod picture, paired with a photo the gallery already holds. Each photo
@@ -995,11 +995,11 @@ ae_ffg_alvaro_bazan	bazan	same_type	[1.1] SPS Alvaro de Bazan (F101)
 ae_ffg_cristobal_colon	bazan	same_type	[1.1] SPS Alvaro de Bazan (F101)
 ae_lhd_juan_carlos	juan_carlos	same_type	[1.1] SPS Juan Carlos I (L61)
 ae_opv_meteoro	meteoro	same_type	[1.1] Meteoro (P41)
-ch_f-16	f16c	same_type	[1.1] F-16C airframe
-ch_f-16_mlu	f16c	same_family	[1.1] F-16C photo for an F-16AM (MLU)
+ch_f-16	f16_chile	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ch_f-16_mlu	f16_chile	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 ch_ffg_karel_doorman	karel_doorman	same_type	[1.1] Karel Doorman class, HNLMS Van Speijk; Chile's Almirante Riveros class are ex-Dutch Karel Doormans
-ch_ffg_type23	type23	same_type	[1.1] Type 23 class, HMS Richmond; Chile's Almirante Cochrane class are ex-RN Type 23s
-ch_ffg_type23_pida	type23	same_type	[1.1] Type 23 class, HMS Richmond; Chile's Almirante Cochrane class are ex-RN Type 23s
+ch_ffg_type23	cochrane_ff05	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ch_ffg_type23_pida	cochrane_ff05	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 ch_kc135	kc135	same_family	[1.1] KC-135R photo for a KC-135E
 fr_cvn_charles-de-gaulle_late	charles_de_gaulle	same_type	[1.1] FS Charles de Gaulle (R91), 2019
 ger_ffg_f123_1994	brandenburg	same_type	[1.1] FGS Brandenburg (F215)
@@ -1039,8 +1039,8 @@ ko_pkg-711	yoon	same_type	[1.1] ROKS Yoon Youngha, Gumdoksuri class
 ko_pkg-711_scl	yoon	same_type	[1.1] ROKS Yoon Youngha, Gumdoksuri class
 plan_956e_2000	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
 plan_956e_2019	sovremenny	same_type	[1.1] Nastoychivyy (610), Sovremenny class
-plan_956em_2005	sovremenny	same_family	[1.1] Sovremenny photo for the PLAN's modernised 956EM
-plan_956em_2026	sovremenny	same_family	[1.1] Sovremenny photo for the PLAN's modernised 956EM
+plan_956em_2005	taizhou_138	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+plan_956em_2026	taizhou_138	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 plan_cv_fujian	type003	same_type	[1.1] Fujian (Type 003)
 plan_cv_fujian_rsa	type003	same_type	[1.1] Fujian (Type 003)
 plan_cv_type_003	type003	same_type	[1.1] Fujian (Type 003)
@@ -1078,7 +1078,7 @@ raaf_f-35a_blk4	f35a_raaf	same_type	[1.1] F-35A (RAAF No 75 Squadron)
 raaf_fa-18a	fa18c	same_family	[1.1] F/A-18C photo for the RAAF F/A-18A
 raaf_fa-18a_2011	fa18c	same_family	[1.1] F/A-18C photo for the RAAF F/A-18A
 raaf_fa-18f	fa18f	same_type	[1.1] F/A-18F Super Hornet
-raaf_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
+raaf_p8	p8a_raaf	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 ran_ddg_hobart_alt_early	hobart	same_type	[1.1] HMAS Hobart (DDG 39), 2022
 ran_ddg_hobart_alt_late	hobart	same_type	[1.1] HMAS Hobart (DDG 39), 2022
 ran_ffg_adelaide_ffg_upgrade	g24_ships_hmas_sydney_ffg_03_adelaide_class_after_	same_type	[1.1] HMAS Sydney (FFG 03) after the FFG upgrade, 2009
@@ -1144,7 +1144,7 @@ usn_cvn_nimitz_2025	nimitz	same_type	[1.1] USS Nimitz (CVN 68), 2003
 usn_cvn_nimitz_alt	nimitz	same_family	[1.1] USS Nimitz (CVN 68), 2003; the unit is a fictional variant
 usn_dd_spruance_1994	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
 usn_dd_spruance_2003	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
-usn_dd_spruance_abl	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
+usn_dd_spruance_abl	spruance_abl	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_dd_spruance_mk71	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
 usn_dd_spruance_ram_lamps-3	spruance	same_family	[1.1] USS Spruance (DD 963), 2004
 usn_dd_spruance_vls	spruance	same_type	[1.1] USS Spruance (DD 963), 2004, with VLS
@@ -1154,61 +1154,61 @@ usn_ddg_arleigh_burke_flight1_2003	arleigh_burke	same_type	[1.1] USS Arleigh Bur
 usn_ddg_arleigh_burke_flight1_2013	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
 usn_ddg_arleigh_burke_flight1_2016	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
 usn_ddg_arleigh_burke_flight1_2025	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_arleigh_burke_flight2_1998	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_burke_flight2_2003	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_burke_flight2_2013	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_burke_flight2_2016	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_burke_flight2_2025	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_burke_flight2a_2000	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight2a_2003	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight2a_2013	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight2a_2019	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight2a_2026	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight2a_2030	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_burke_flight3_2023	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
-usn_ddg_arleigh_burke_flight3_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
-usn_ddg_arleigh_burke_flight3_2030	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight III unit
+usn_ddg_arleigh_burke_flight2_1998	ddg73_decatur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2_2003	ddg73_decatur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2_2013	ddg73_decatur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2_2016	ddg73_decatur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2_2025	ddg73_decatur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2000	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2003	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2013	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2019	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2026	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight2a_2030	ddg102_sampson	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight3_2023	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight3_2027	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_burke_flight3_2030	ddg125_jackhlucas	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ddg_arleigh_burke_flight3_helios	g24_ships_uss_preble_ddg_88_flight_iia_with_helios	same_family	[1.1] USS Preble (DDG 88) firing HELIOS, the laser this unit carries
 usn_ddg_arleigh_flt1_051_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_arleigh_flt1_052_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_arleigh_flt1_064_2027	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_arleigh_flt2_075_2027	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_arleigh_flt2a_079_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_080_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_081_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_084_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_085_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_088_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_089_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_091_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_092_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_097_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_098_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_099_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_100_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_108_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_arleigh_flt2a_113_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_arleigh_flt1_052_2027	ddg52_barry	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt1_064_2027	ddg64_carney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2_075_2027	ddg75_donaldcook	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_079_2027	ddg79_oscaraustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_080_2027	ddg80_roosevelt	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_081_2027	ddg81_winstonschurchill	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_084_2027	ddg84_bulkeley	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_085_2027	ddg85_mccampbell	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_088_2027	ddg88_preble	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_089_2027	ddg89_mustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_091_2027	ddg91_pinckney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_092_2027	ddg92_momsen	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_097_2027	ddg97_halsey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_098_2027	ddg98_forrestsherman	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_099_2027	ddg99_farragut	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_100_2027	ddg100_kidd	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_108_2027	ddg108_wayneemeyer	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_arleigh_flt2a_113_2027	ddg113_johnfinn	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ddg_arleigh_flt2a_117_2027	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
 usn_ddg_burke_f1_051	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
 usn_ddg_burke_f1_051_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
 usn_ddg_burke_f1_051_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_052	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_052_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_052_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_054	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_054_early	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_054_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_062_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f1_064_late	arleigh_burke	same_type	[1.1] USS Arleigh Burke (DDG 51), Flight I, 2003
-usn_ddg_burke_f2_072_early	arleigh_burke	same_family	[1.1] Flight II keeps the Flight I hull and superstructure; photo is DDG 51
-usn_ddg_burke_f2a_079_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_080_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_081_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_085_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_089_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_091_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_097_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
-usn_ddg_burke_f2a_099_early	arleigh_burke	same_family	[1.1] Flight I photo (DDG 51) for a Flight IIA unit, as the 5 Oct review paired the other Flight IIA units
+usn_ddg_burke_f1_052	ddg52_barry	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_052_early	ddg52_barry	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_052_late	ddg52_barry	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_054	ddg54_curtiswilbur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_054_early	ddg54_curtiswilbur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_054_late	ddg54_curtiswilbur	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_062_late	ddg62_fitzgerald	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f1_064_late	ddg64_carney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2_072_early	ddg72_mahan	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_079_early	ddg79_oscaraustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_080_early	ddg80_roosevelt	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_081_early	ddg81_winstonschurchill	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_085_early	ddg85_mccampbell	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_089_early	ddg89_mustin	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_091_early	ddg91_pinckney	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_097_early	ddg97_halsey	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ddg_burke_f2a_099_early	ddg99_farragut	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_fa-18e_blk3	fa18e	same_type	[1.1] F/A-18E Super Hornet
 usn_fa-18f_blk3c	fa18f	same_family	[1.1] F/A-18F photo for a Block III with conformal fuel tanks
 usn_ffg_ohp_longhull_sh60b	perry	same_family	[1.1] USS Oliver Hazard Perry (FFG 7), short hull, 1977
@@ -1232,16 +1232,16 @@ usn_ssbn_james_madison	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssbn_james_madison_late	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssgn_virginia_blk5_ext	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
 usn_ssgn_virginia_blk5_vpm	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
-usn_ssn_seawolf_carter_2027	seawolf	same_family	[1.1] Seawolf photo for USS Jimmy Carter (lengthened hull not shown)
+usn_ssn_seawolf_carter_2027	ssn23_carter	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ssn_virginia	virginia_ssn	same_type	[1.1] USS Virginia (SSN 774)
-usn_ssn_virginia_blk2	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
-usn_ssn_virginia_blk3	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
-usn_ssn_virginia_blk4	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_blk2	ssn778_newhampshire	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ssn_virginia_blk3	ssn784_northdakota	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ssn_virginia_blk4	ssn792_vermont	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ssn_virginia_blk5	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
 usn_ssn_virginia_block1	virginia_ssn	same_type	[1.1] USS Virginia (SSN 774)
-usn_ssn_virginia_block2	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
-usn_ssn_virginia_block3	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
-usn_ssn_virginia_block4	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
+usn_ssn_virginia_block2	ssn778_newhampshire	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ssn_virginia_block3	ssn784_northdakota	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+usn_ssn_virginia_block4	ssn792_vermont	same_type	Wikimedia Commons, reviewed 19 Dec 2026
 usn_ssn_virginia_block5	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
 usn_ssn_virginia_seal	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
 usn_ssn_virginia_seal_2027	virginia_ssn	same_type	[1.1] Virginia class, USS Virginia (SSN 774)
@@ -1265,3 +1265,46 @@ wp_ssn_akula1_971i	akula	same_type	[1.1] K-322 Kashalot, Akula class
 wp_ssn_akula2_971u	akula	same_type	[1.1] K-322 Kashalot, Akula class
 wp_ssn_akula3_971m	akula	same_type	[1.1] K-322 Kashalot, Akula class
 wp_vt_akademik_pashin	pashin	same_type	[1.1] Akademik Pashin
+# 19 Dec 2026 additions for MNO 1.2: Cold War Soviet units that showed the game's render,
+# paired with a gallery photo of their own class and fit (checked as the 768x232 strip).
+wp_bpk_kara	g24_ships_kara_class_cruiser_class_photo	same_type	[1.2] Kara class (Project 1134B), pennant 539, original fit
+wp_bpk_kashin	kashin	same_type	[1.2] Kashin class, archival aerial view
+wp_mrk_nanuchka3_rsa	nanuchka	same_type	[1.2] Nanuchka III Geyzer (555), Bremerhaven 2006
+wp_ssbn_redoctober	typhoon_class	same_family	[1.2] fictional Typhoon variant: the Typhoon class photo, labelled Class photo
+jmsdf_dd_akizuki	akizuki_2010	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ssn_alfa	alfa_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bdk_alligator	alligator_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+phl_fs_pohang	conrado_yap_ps39	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ssbn_delta3	delta3_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+mm_ddgh_durand_de_la_penne	durand_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+mm_ddgh_durand_de_la_penne_02	durand_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ssgn_echo2	echo2_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ss_foxtrot	foxtrot_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ita_ffg_fremm	fremm_bergamini	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ita_ffg_fremm_asw	fremm_bergamini	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_il-38n	il38	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bdk_ivan_rogov	ivanrogov_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bdk_ivan_rogov_90	ivanrogov_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+jmsdf_cvm_kaga	kaga_ddh184	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bpk_kanin	kanin_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+jmsdf_ddg_kongo	kongo_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+jmsdf_ddg_kongo_bmd	kongo_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_rkr_kresta1	kresta1_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bpk_kresta2	kresta2_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_skr_krivak1	krivak1_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_skr_krivak2	krivak2_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_rkr_kynda	kynda_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+sov_mi26	mi26	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_agi_okean	okean_agi	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_agi_okean_mod	okean_agi	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ssgn_oscar1	oscar_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_skr_petya2	petya_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_skr_petya3	petya_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+ita_fs_ppx	ppa_revel	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_bdk_ropucha	ropucha_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+jmsdf_ss_soryu	soryu_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+jmsdf_ssn_unryu	soryu_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_kr_sverdlov	sverdlov_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ss_tango	tango_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+wp_ssbn_typhoon	typhoon_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026
+rn_ssbn_vanguard	vanguard_class	same_type	Wikimedia Commons, reviewed 19 Dec 2026

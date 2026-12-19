@@ -59,7 +59,7 @@ def main():
             g = gallery[key[2:]]
             src = GALLERY / g["file"]
             who, lic, page, label = g["creator"], g["license"], g["source_page"], g["label"]
-            changes = "fitted to 1920x1080 with dark letterboxing (SEST Gallery)"
+            changes = "fitted to 1920x1080 with dark letterboxing (MNO Gallery)"
         else:
             src = MEDIA / "game_ready" / "loading" / "1080p" / f"{key}.jpg"
             if not src.is_file():

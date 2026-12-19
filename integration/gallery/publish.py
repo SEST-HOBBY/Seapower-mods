@@ -92,8 +92,27 @@ def _walk(v):
     return v
 
 
+def recount(cat):
+    """The summary's counts, from the records themselves: the gallery
+    tools that add photos and the edition's omissions both change them."""
+    s = cat["summary"]
+    tally = lambda xs: dict(sorted(__import__("collections").Counter(xs).items(), key=lambda kv: -kv[1]))
+    assets, entries, systems = cat["assets"], cat["entries"], cat["systems"]
+    s["photo_assets"] = len(assets)
+    s["unique_photo_hashes"] = len({a.get("sha256") for a in assets})
+    s["photos_by_category"] = tally(a["category"] for a in assets)
+    s["licences"] = tally(a.get("license", "") for a in assets)
+    s["physical_definitions_indexed"] = len(entries)
+    s["definitions_by_category"] = tally(e["category"] for e in entries)
+    s["definitions_with_candidate_photo"] = sum(1 for e in entries if e.get("asset_id"))
+    s["mapping_statuses"] = tally(e["mapping_status"] for e in entries)
+    s["system_records_indexed"] = len(systems)
+    s["systems_with_component_reference"] = sum(1 for x in systems if x.get("asset_id"))
+    return cat
+
+
 def publish_catalogue(cat):
-    cat = _walk(cat)
+    cat = recount(_walk(cat))
     s = cat["summary"]
     for k in ("repository_url", "repository_commit"):
         s.pop(k, None)
