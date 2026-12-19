@@ -91,7 +91,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (186): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (187): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -234,6 +234,7 @@ shared file wins for the mods above.
   3838471268    Sensor View - Euromod support
   3838469336    Sensor View - ExtendedGuidance support
   (local)       SEST A-10C+
+  (local)       SEST Aerial Refuelling
   (local)       SEST B-52 ARRW
   (local)       SEST Combat Cost Compatibility
   (local)       SEST Cross-Deck
