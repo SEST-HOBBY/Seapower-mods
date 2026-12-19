@@ -44,14 +44,23 @@ It works in three places, and each one needs only what it has:
            [LoadOrder]) with MNO's Required Items, and sorts every item into
              MISSING     a Required Item this account is not subscribed to,
              OFF         a Required Item that is subscribed but not ticked,
-             RETIRED     an item MNO no longer uses (data/workshop-retired.json),
-                         safe to unsubscribe,
+             MISSING FOR OTHER MODS  not subscribed, but another subscribed
+                         mod lists it among its Steam Required Items,
+             NEEDED BY OTHER MODS    outside MNO (or retired by MNO), but
+                         another subscribed mod requires it: keep it,
+             RETIRED     an item MNO no longer uses (data/workshop-retired.json)
+                         and no other subscribed mod requires: safe to
+                         unsubscribe,
              EXTRA ON    an item outside MNO that loads with it (ticked),
              EXTRA OFF   an item outside MNO, downloaded but not ticked,
              KEPT        an extra the owner keeps on purpose (--keep),
              LEFTOVER    a folder Steam no longer manages (unsubscribed but
                          still on disk, or not a Workshop id),
              NOT ON DISK a subscription Steam has not downloaded.
+           Every subscribed item outside MNO has its Required Items read
+           from its Steam page (steamcommunity.com), so an item another mod
+           needs is never called removable; with --offline, or a page that
+           cannot be read, the report says nothing was checked.
            It prints the Workshop links to act on and changes nothing: Steam
            unsubscribes, and Mod Manager ticks. Exit code 1 on MISSING or OFF.
 
@@ -721,12 +730,49 @@ def _folder_title(d):
     return ""
 
 
+def parse_required_items(page):
+    """[(id, title)] from a Workshop item page's "Required items" panel.
+
+    [] when the item requires nothing; None when the page is not an item
+    page (an error or sign-in page), so the caller cannot mistake a failed
+    fetch for "requires nothing".
+    """
+    if 'class="workshopItemTitle"' not in page:
+        return None
+    i = page.find('id="RequiredItems"')
+    if i < 0:
+        return []
+    end = page.find("<!-- created by -->", i)
+    seg = page[i:end if end > 0 else i + 40000]
+    return [(m.group(1), html.unescape(" ".join(m.group(2).split())))
+            for m in re.finditer(r'filedetails/\?id=(\d+)"[^>]*>\s*<div class="requiredItem">\s*(.*?)\s*</div>',
+                                 seg, re.S)]
+
+
+def fetch_requirements(ids, fetch=_get, pause=1.0):
+    """{id: [(id, title)] or None} for each Workshop id, read from its item page."""
+    import time
+    out = {}
+    for n, wid in enumerate(ids):
+        if n and pause:
+            time.sleep(pause)
+        try:
+            out[wid] = parse_required_items(fetch(ITEM_URL + wid))
+        except Exception:  # offline, blocked or a Steam error: unknown, never "requires nothing"
+            out[wid] = None
+    return out
+
+
 def subscription_report(index, subscribed, installed, folders, load_order,
-                        retired=None, keep=None, titles=None):
+                        retired=None, keep=None, titles=None, requires=None):
     """Sort every item into the categories the docstring lists. Pure: no I/O.
 
     folders: {name: title-or-""} of the entries in content/1286220.
     titles: {id: title} from any source (Steam titles, the index, _info.ini).
+    requires: {id: [(id, title)] or None} - the Steam Required Items of the
+    subscribed items that are not MNO's (None: that page could not be read).
+    An item another subscribed mod requires is never listed as removable,
+    even when MNO has retired it; requires=None means nothing was checked.
     """
     retired, keep, titles = retired or {}, keep or {}, dict(titles or {})
     for r in index["required"]:
@@ -753,18 +799,43 @@ def subscription_report(index, subscribed, installed, folders, load_order,
             rep["off"].append(row(wid, in_load_order=wid in ticked))
         else:
             rep["ok"] += 1
+    needed_by = {}
+    for owner, reqs in (requires or {}).items():
+        if owner in subscribed and owner not in req_set:
+            for rid, rtitle in reqs or []:
+                titles.setdefault(rid, rtitle)
+                if rid != owner:
+                    needed_by.setdefault(rid, []).append(owner)
+
+    def needers(wid):
+        return ", ".join(titles.get(o) or folders.get(o) or o for o in needed_by.get(wid, []))
+
+    rep["needed"], rep["missing_for_others"] = [], []
+    rep["requirements_checked"] = requires is not None
+    rep["requirements_unread"] = sorted((w for w, r in (requires or {}).items() if r is None), key=int)
     for wid in sorted(subscribed, key=int):
         if wid in req_set:
             continue
-        if wid in retired:
+        if wid in needed_by and wid not in keep:
+            why = "required by " + needers(wid)
+            if wid in retired:
+                why += f"; MNO itself no longer uses it ({retired[wid].get('why', '')})"
+            rep["needed"].append(row(wid, why=why, ticked=bool(ticked.get(wid))))
+        elif wid in retired:
             rep["retired"].append(row(wid, why=retired[wid].get("why", ""),
                                       since=retired[wid].get("since", ""), ticked=bool(ticked.get(wid))))
         elif wid in keep:
-            rep["kept"].append(row(wid, note=keep[wid], ticked=bool(ticked.get(wid))))
+            note = keep[wid]
+            if wid in needed_by and "required by" not in note:
+                note = (note + "; " if note else "") + "required by " + needers(wid)
+            rep["kept"].append(row(wid, note=note, ticked=bool(ticked.get(wid))))
         elif ticked.get(wid):
             rep["extra_on"].append(row(wid))
         else:
             rep["extra_off"].append(row(wid))
+    for rid in sorted(needed_by, key=int):
+        if rid not in subscribed:
+            rep["missing_for_others"].append(row(rid, why="needed by " + needers(rid)))
     for name in sorted(folders):
         if name not in subscribed:
             why = "not a Workshop id" if not name.isdigit() else "no longer subscribed"
@@ -791,9 +862,15 @@ def print_subscriptions(rep):
     print(f"Subscribed {c['subscribed']}, folders on disk {c['folders']}, "
           f"Mod Manager {c['ticked']} ticked of {c['load_order']}, MNO needs {c['required']}")
     print(f"Required Items subscribed and ticked: {rep['ok']} of {c['required']}")
+    checked = rep.get("requirements_checked") and not rep.get("requirements_unread")
     labels = (("missing", "MISSING", "subscribe (MNO needs it)"),
               ("off", "OFF", "tick it in Mod Manager (MNO needs it)"),
-              ("retired", "RETIRED", "MNO no longer uses it: safe to unsubscribe"),
+              ("missing_for_others", "MISSING FOR OTHER MODS",
+               "not subscribed, but another mod you have lists it as a Required Item"),
+              ("needed", "NEEDED BY OTHER MODS", "not part of MNO, but another mod you have requires it: keep it"),
+              ("retired", "RETIRED", "MNO no longer uses it and no other mod you have requires it: "
+                                     "safe to unsubscribe" if checked else
+                                     "MNO no longer uses it (other mods' needs NOT checked)"),
               ("extra_on", "EXTRA ON", "not part of MNO but loads with it"),
               ("extra_off", "EXTRA OFF", "not part of MNO, downloaded, not ticked"),
               ("kept", "KEPT", "kept on purpose"),
@@ -812,8 +889,14 @@ def print_subscriptions(rep):
             if r.get("ticked"):
                 note += " [ticked]"
             print(f"  {r['id']:<12} {r['title'][:60]:<60} {note}".rstrip())
-            if r["url"] and key in ("missing", "retired", "extra_on", "extra_off"):
+            if r["url"] and key in ("missing", "missing_for_others", "retired", "extra_on", "extra_off"):
                 print(f"  {'':<12} {r['url']}")
+    if not rep.get("requirements_checked"):
+        print("\nOther mods' Required Items were NOT checked (--offline): an EXTRA or RETIRED item may "
+              "still be needed by another mod you have. Check before unsubscribing anything.")
+    elif rep.get("requirements_unread"):
+        print("\nCould not read the Steam page of " + ", ".join(rep["requirements_unread"]) +
+              ": what those mods require is unknown. Check before unsubscribing anything.")
     bad = bool(rep["missing"] or rep["off"])
     print("\nRESULT   " + ("ACTION NEEDED: MNO is missing Required Items" if bad else
                           "every Required Item is subscribed and ticked"))
@@ -855,9 +938,16 @@ def cmd_subscriptions(args):
                     titles[wid] = d["title"]
         except Exception as exc:  # no route to api.steampowered.com: keep local titles
             print(f"(online titles unavailable: {exc.__class__.__name__})")
+    requires = None
+    if not args.offline:
+        mno = {MNO_LOADER, MNO_ITEM} | {r["id"] for r in index["required"]} | set(index["loaders"])
+        others = sorted((w for w in subscribed if w not in mno), key=int)
+        print(f"(reading the Required Items of {len(others)} other subscribed mod(s) from Steam)")
+        requires = fetch_requirements(others)
     rep = subscription_report(index, subscribed, installed, folders, load_order,
                               load_retired(args.retired),
-                              read_keep(args.keep or ([str(KEEP)] if KEEP.is_file() else [])), titles)
+                              read_keep(args.keep or ([str(KEEP)] if KEEP.is_file() else [])), titles,
+                              requires)
     if not us:
         print("(no usersettings.ini given or found: OFF/EXTRA ON cannot be told apart)")
     if args.json:
@@ -896,6 +986,9 @@ def main(argv=None):
     p.add_argument("--retired", help="retired list (default data/workshop-retired.json)")
     p.add_argument("--index", help="index file (default data/workshop-watch.json)")
     p.add_argument("--online", action="store_true", help="fetch current Steam titles (api.steampowered.com)")
+    p.add_argument("--offline", action="store_true",
+                   help="skip reading other mods' Required Items from steamcommunity.com (then nothing "
+                        "is reported as safe to unsubscribe)")
     p.add_argument("--json", help="also write the report as JSON")
     p.set_defaults(func=cmd_subscriptions)
     args = ap.parse_args(argv)
