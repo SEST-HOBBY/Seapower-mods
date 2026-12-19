@@ -1,0 +1,19 @@
+[h1]MNO Loader[/h1]
+MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
+
+[h2]What you need[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459]Keel - Sea Power Mod Loader[/url] 0.9.0 or later.
+[*]Sea Power 0.9.3, the Default Public Version (261116) or the stable Public Beta (261216). MNO 1.2 was reviewed and tested on both; on the Default Public Version MNO Loader adapts nothing and the authors' mods run as they wrote them.
+[/list]
+
+[h2]First start[/h2]
+The first time the game starts with MNO Loader, Keel asks whether to trust MNO.Preparer.dll. Choose [b]Trust[/b]. MNO Loader never trusts itself, and Keel asks again only if the file changes. At the main menu, Keel's panel and BepInEx\Keel-report.txt list what MNO Loader adapted and what it held, with a reason for each.
+
+[h2]Good to know[/h2]
+[list]
+[*]MNO Loader changes nothing on disk. Keel keeps the adapted copies in its own cache, and the authors' files stay as they made them.
+[*]On a game build MNO has not reviewed, it adapts and holds nothing. Mods it would have adapted may then log errors until MNO Loader is updated for that build.
+[*]To play without it, switch MNO Loader off in the Mod Manager.
+[/list]
+MNO Loader's code is MIT-licensed, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files it builds on keep their own MIT notice (LICENSE-beta-anchorchain.md).

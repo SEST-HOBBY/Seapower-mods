@@ -1,0 +1,5 @@
+1.2
+- Custom Loadout Editor works on the stable Public Beta (0.9.3-261216). Its loadout patch was written for an older game build and switched itself off on the beta; MNO Loader now adapts it to the beta's code, so custom loadouts launch again and saves with a pending custom launch load.
+- Mods that run anyway are reported as Skipped instead of Not started: the Chinese UAV Collection's companion plugins and the extra copies of R.A.T.S. Rigging bundled in other mods.
+- MNO Loader writes how long each check took to BepInEx\cache\Keel-prepared\io.github.sest-hobby.mno-loader\mno-timing.txt, for a faster start in a later update. It changes no decision.
+- MNO.Compat.dll and MNO.Preparer.dll changed, so Keel asks you to Trust MNO Loader again. Choose Trust.

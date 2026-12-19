@@ -1,23 +1,15 @@
-[b]Modern Naval Operations | R16[/b]
-
-The SEST Integration Pack now appears as Modern Naval Operations. Its world campaign is [b]Global Command Operations (GCO)[/b]. The renamed campaign uses the same world ID and folder as Global Maritime Operations 2028.
-
-[list]
-[*]The campaign menu, opening brief and F11 world information use the GCO name. The five authored Task Force campaigns keep their own entries.
-[*]GCO brings together eight command stages, fleet recruitment, Admiralty assignments, finite fuel and ammunition, campaign expenditure and per-save service ribbons.
-[*]GCO’s first page now has a COMMAND: BLUE / RED choice. GCO has 18 fleets and 15 Career starts across both sides, and its map runs from 79°S on the Antarctic coast to 89°N.
-[*]GCO now reaches the Arctic Ocean: its map ran to 81°N and now runs to 89°N. North of about 85°N the sea is heavy pack ice all year, and most of it is from 83°N: submarines can cross under it between the Atlantic and the Pacific, and surface ships there move very slowly.
-[*]R16 moves SEST’s code features to Sea Power 0.9.3 Build 261123 public beta and runs Bungalow’s Dynamic Campaign Mod 1.0.4 on that build through an adapter that SEST applies to a private copy on your PC. Dynamic Campaign Mod stays a required item; nothing of it is shipped here.
-[*]Seasonal ice on the strategic map and in polar engagements, plus named-storm and local-weather support for campaigns with authored storms. The ice edge follows NSIDC’s measured monthly edge for 2016-2025 from the Greenland Sea east to the Beaufort Sea, and all round Antarctica.
-[*]Refreshed the Workshop load order and compatibility for Dynamic Campaign Mod 1.0.4, Group Manager, Identify Expanded, Topographic Map, Pop-Out Windows, the AEP update and the Be-12.
-[*]Updated compatibility with Royal Australian Defence Forces v0.8.1, Italian Navy mod and Euromod - Main Pack. Cross-deck compatibility now reads the ship’s flight-deck list separately from its embarked air group.
-[*]Updated compatibility with the 28 November author updates to U.S. Navy 2027 Capabilities, F-35C Lightning II Alt. Loadouts, Sukhoi Su-27, 1143.5 Kuznetsov and Euromod - Main Pack. U.S. Navy 2027’s rebuilt P-8A loads as its author ships it.
-[*]Follows Anchor Chain 1.3.0 and the 28 November updates to Flight Deck Ops, Euromod - Modern US Navy, Lockheed AC-130, US Naval Aviation and Euromod - Anchorchain Expansion Pack. The Virginia and Los Angeles submarines use Euromod’s renamed combat systems.
-[*]MV-22 Deck Operations works again on 0.9.3: its launch-point wait, ready-up times and Wasp recovery route were switched off by a changed game function. SETUP also clears the “not compatible” label on Coordinated Strike Tool.
-[*]The MV-22’s own mechanics plugin (hover flight, cruise climb, dipping sonar, rear-ramp stores and transport loadouts) starts again on 0.9.3. One changed game function had made the plugin switch all of itself off at startup.
-[*]GCO’s Career page now shows Dynamic Campaign Mod’s own navies, officer portraits, strengths and flaws instead of “This navy has no portraits yet”. They are read from Dynamic Campaign Mod’s own folder; nothing of it is copied.
-[*]Fixed two radars the game could not read (the DRUA-33 and the S-500’s 96L6), named the Liaoning’s Ka-28 and merged doubled encyclopedia categories.
-[*]Every photo on a mission briefing now names its photographer or source and its licence. Photos whose credit is not yet recorded (the J-15, the Type 056 corvette and the KJ-500 among them) are off the briefings until it is; they stay in the Gallery. Six missions have a new banner photo.
-[*]Battles that GCO generates now open like the hand-built missions: a real photo of one of your ships or aircraft, with its photographer and licence, above the order, and a chart of the area with your groups and the reported enemy beside it. Photo credits are in gco_briefing/GCO-BRIEFING-CREDITS.txt.
-[/list]
-R16 code features target Sea Power 0.9.3 Build 261123 public beta. Returning subscribers can refresh the collection and run SETUP from the existing item with the game closed.
+1.2
+- Weather differs across the map in missions: fronts, showers, thunderstorms and fog banks move with the wind, shown on the tactical map's Mission weather layer. On the stable Public Beta, sensors see the weather along each line of sight (hide behind a squall, radar fades in heavy rain); on the Default Public Version they read the weather at the camera. MissionWeather=0 in sest_runtime.ini turns it off.
+- Campaign forecasts step at 15, 30 and 45 minutes, show a timed change as a window on the clock and give a METOC warning about 10 minutes before it.
+- Ten missions unfold with reinforcement waves, Veteran-only forces, decoys, satellite passes and red lines (Sulu Line 04/06, Makran Line 02/04, Red Line 02/05, Southern Watch 06/O3, Southern Reach 07, Tasman Shield 11).
+- You choose when a mission ends: Continue playing after the objectives are met (a friendly or civilian loss then means defeat); End Mission is in the pause menu.
+- Air-to-air refuelling corrected on 168 aircraft, with moving booms and real receivers; the Long Way Home tanker is now a RAAF KC-30A.
+- New Required Items: [CT] UNREP, Controls & Settings, [CT] TRAM, Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Gripen, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts, Civil Airliners Mega Pack, VIP & State Transports. Leaving: Pog Frog's E-7A and S-70B-2 (MNO now uses Modern RAN's and RADF's models), ISKANDER-K and wp_sattelite_center (THE REDFOR MOD carries their files). Pacific 2027, its Extras and two DCM add-ons are optional.
+- Where UNREP runs (Default Public Version) it takes over MNO's eight modern supply ships and the stock ones it fits out, and TRAM adds at-sea reloads. On the beta MNO keeps its own replenishment.
+- MNO Loader is updated: choose Trust once more. Custom Loadout Editor works on the beta.
+- Loadouts from several mods add up on the same aircraft (LoadoutMerge=0 restores the game's rule).
+- Beta: R.A.T.S. Topographic Map also draws on campaign and Instant Action maps.
+- GCO commander picker: Pacific 2027's painted portraits (with TofuFallingFromSky's agreement), a new face draws a new name, the real photographs are gone. DCM's own campaigns keep MNO's features with Pacific 2027 ticked.
+- Combat costs price the new Required Items, Japanese carriers are fixed, and a lost carrier no longer shows "+ ?". Scenario high scores are kept.
+- MNO Gallery: 96 new credited Wikimedia Commons photographs.
+- LOAD-ORDER.txt ends with the "MNO 1.2" Mod Profile (229 entries) from the pinned discussion.
