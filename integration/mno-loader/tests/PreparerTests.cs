@@ -215,8 +215,8 @@ static class PreparerTests
             if (!claims.ContainsKey(hash)) continue;
             var row = rows[dll];
             if (mnoHolds.Contains(hash)) Check(row.Decision == "KeepOut", "hold " + Rel(dll) + " is KeepOut: " + row);
-            else if (companionHashes.Contains(hash)) Check(row.Decision == "KeepOut" && row.Reason.Contains("started by UAVWorkshopEntry.dll"),
-                "adapted companion " + Rel(dll) + " is kept out as its own plugin entry (its entry loads it): " + row);
+            else if (companionHashes.Contains(hash)) Check(row.Decision == "Skip" && row.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal),
+                "adapted companion " + Rel(dll) + " is Skip as its own plugin entry (its entry loads it): " + row);
             else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
             else if (entries.Contains(hash)) Check(row.Decision == "Unchanged" && row.LoadFirst.Length == 1, "entry " + Rel(dll) + " is Unchanged with one LoadFirst: " + row);
             else Check(row.Decision == "Unchanged", "pin " + Rel(dll) + " is Unchanged: " + row);
@@ -303,19 +303,27 @@ static class PreparerTests
         // Two Sensor View copies on the 2 Dec capture; none from 15 Dec (unsubscribed).
         var sensor = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SensorView.dll").ToList();
         if (sensor.Count == 0) Console.WriteLine("no SensorView.dll copies in this capture; the byte-identical copy check has nothing to check");
-        else Check(sensor.Count == 2 && sensor[0].Decision == "Unchanged" && sensor[1].Decision == "KeepOut" && sensor[1].Reason.Contains("byte-identical"),
-            "the second Sensor View copy is kept out as byte-identical: " + String.Join(" | ", sensor));
+        else Check(sensor.Count == 2 && sensor[0].Decision == "Unchanged" && sensor[1].Decision == "Skip" && sensor[1].Reason.Contains("byte-identical"),
+            "the second Sensor View copy is Skip as byte-identical: " + String.Join(" | ", sensor));
         var rigging = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SeaPowerRigging.dll").ToList();
-        Check(rigging.Count == 4 && rigging[0].Decision == "Unchanged" && rigging.Skip(1).All(r => r.Decision == "KeepOut"),
-            "one SeaPowerRigging loads, the 3 later copies are kept out");
+        Check(rigging.Count == 4 && rigging[0].Decision == "Unchanged" && rigging.Skip(1).All(r => r.Decision == "Skip"
+            && r.Reason.StartsWith("another copy runs: ", StringComparison.Ordinal) && !r.Reason.Contains("ntick")
+            && r.Reason.EndsWith("Keep both items ticked: the copy that loads serves both", StringComparison.Ordinal)),
+            "one SeaPowerRigging loads; the 3 later copies are Skip (another copy runs), with no advice to untick an item: " + String.Join(" | ", rigging.Skip(1).Select(r => r.Reason)));
         var guidance = rows.Values.Single(r => Path.GetFileName(r.Dll) == "ExtendedGuidance.dll");
         Check(guidance.Decision == "Skip", "ExtendedGuidance is Skip (SEST profile): " + guidance);
         var loadout = rows.Values.Single(r => Path.GetFileName(r.Dll) == "LoadoutManager0_8_7.dll");
         Check(loadout.Decision == "Unchanged" && loadout.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) && w.Contains("game member")),
             "an unclaimed DLL naming a missing game member starts under Keel, with MNO's note in Keel's report: " + loadout + " " + String.Join(" | ", loadout.Warn));
         var companions = rows.Values.Where(r => Path.GetDirectoryName(r.Dll).EndsWith("3836566168", StringComparison.Ordinal) && Path.GetFileName(r.Dll) != "UAVWorkshopEntry.dll").ToList();
-        Check(companions.Count == 5 && companions.All(r => r.Decision == "KeepOut" && r.Reason.StartsWith("started by UAVWorkshopEntry.dll", StringComparison.Ordinal)),
-            "the five UAV companions carry [BepInPlugin] and are kept out as entries (UAVWorkshopEntry starts them)");
+        Check(companions.Count == 5 && companions.All(r => r.Decision == "Skip" && r.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal)),
+            "the five UAV companions carry [BepInPlugin] and are Skip as entries (UAVWorkshopEntry starts them; Keel reports SKIPPED, not NOT STARTED)");
+        // 5e. What Keel's report headline counts as NOT STARTED is only MNO's
+        // real holds and refusals: no companion or duplicate copy among them.
+        foreach (var row in rows.Values.Where(r => r.Decision == "KeepOut"))
+            Check(!row.Reason.StartsWith("runs through ", StringComparison.Ordinal) && !row.Reason.StartsWith("another copy runs", StringComparison.Ordinal)
+                && !row.Reason.Contains("byte-identical") && !row.Reason.Contains("is a second "),
+                "a NOT STARTED row is a real hold or refusal: " + Rel(row.Dll) + " " + row.Reason);
 
         // 6. Pass 2, a new session on the same cache: every image is reused.
         var stamps = images.ToDictionary(i => i.Image, i => (File.GetLastWriteTimeUtc(i.Image), Sha(i.Image)));
@@ -356,7 +364,8 @@ static class PreparerTests
         var seeded = Activator.CreateInstance(type);
         begin.Invoke(seeded, new object[] { Pass(Path.Combine(scratch, "cache-seeded"), nativeSha, new[] { contact.Dll }, new[] { "ContactLog" }) });
         var seededAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(contact.Dll, shaOf[contact.Dll], claims, nativeSha) }));
-        Check(seededAnswer["Decision"] as string == "KeepOut" && ((string)seededAnswer["Reason"]).Contains("already loaded"),
+        Check(seededAnswer["Decision"] as string == "Skip" && ((string)seededAnswer["Reason"]).StartsWith("another copy runs: ", StringComparison.Ordinal)
+            && ((string)seededAnswer["Reason"]).Contains("already loaded") && !((string)seededAnswer["Reason"]).Contains("Keep both items"),
             "a name in LoadedAssemblyNames keeps a later copy out: " + seededAnswer["Reason"]);
         string reupload = Path.Combine(scratch, "mods", "3843495110", "EchidnaRadarPower.dll");
         Directory.CreateDirectory(Path.GetDirectoryName(reupload));
