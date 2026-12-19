@@ -1,4 +1,4 @@
-SEST Runtime 1.13.0 (Modern Naval Operations)
+SEST Runtime 1.14.0 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -90,6 +90,12 @@ Weather forecasts in campaign missions (Runtime 1.13.0)
 Topographic Map on the planning maps (Runtime 1.13.0)
 - R.A.T.S. Topographic Map drew only in battles, so the campaign's Task Force map, Dynamic Campaign Mod's campaign map (GCO) and the Instant Action setup showed plain terrain. MNO now runs it there too, with the same on/off, look, menu, legend and cursor height as in battle; a change made there carries into the battle and back. Dynamic Campaign Mod's fog of war, weather and fleet areas stay drawn above the topographic colours. Topographic Map's and DCM's files are untouched.
 - sest_runtime.ini [Runtime] TopoCampaignMap=0 keeps Topographic Map to battles, as it ships.
+
+Weather that differs across the map (Runtime 1.14.0)
+- In missions (not Dynamic Campaign Mod battles), the mission's timed weather now crosses the map as a front moving with the wind, with showers, thunderstorms and fog banks drifting across the sea. The weather you see and feel is the weather where the camera is, and a change arrives about when the Intel forecast said.
+- Sensors see the weather along each line of sight: visual and infrared detection drop through rain, cloud and fog between two units, and radar fades in heavy rain, so a ship can hide behind a squall and find it again when the storm moves on.
+- The tactical map's Layers menu has a "Mission weather" layer: shower and thunderstorm cells, fog banks and the front, with where the front will be in an hour; hover a cell for its readout. Saves keep the storms where they were.
+- sest_runtime.ini [Runtime] MissionWeather=0 brings back the game's one map-wide weather; MissionWeatherMapLayer=0 leaves out the map layer.
 
 Faster start (Runtime 1.13.0)
 - SEST Runtime's own start takes about half as long: Dynamic Campaign Mod's file is checked once per session instead of once per GCO feature, and the loadout merge reads the aircraft already loaded in parallel, still finishing before the game goes on. Player.log gives the time ("start took").
