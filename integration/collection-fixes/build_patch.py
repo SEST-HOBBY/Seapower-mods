@@ -3999,6 +3999,12 @@ RU_AIRCRAFT = {
     "wp_ka-27rdl": (ALL_SOVIET, "the Ka-31 under its prototypes' name (the Ka-29RLD first flew "
                                 "in 1987): it entered Russian Navy service in 1995 (Wikipedia, "
                                 "Kamov Ka-31), the Su-33's case", None),
+    "wp_ka-31": (ALL_SOVIET, "the Ka-31 in the Kuznetsov mod's file (ServiceDate 1995): it "
+                             "entered Russian Navy service in 1995 (Wikipedia, Kamov Ka-31), "
+                             "the Su-33's case", None),
+    "wp_ka-52k_2010": (ALL_SOVIET, "the author's Ka-52K in its 2010 fit (its own ServiceDate), a "
+                                   "post-1991 Russian type: the real Ka-52K first flew in 2015 "
+                                   "(Wikipedia, Kamov Ka-50)", None),
     "usn_ForpostR705": (ALL_SOVIET, "the Forpost-R, the Russian-built Forpost (its own text: a "
                                     "Russian tactical reconnaissance UAV)", None),
     "usn_orlan10705": (ALL_SOVIET, "the Orlan-10, the Special Technology Center's UAV for the "
@@ -4008,6 +4014,10 @@ RU_AIRCRAFT = {
 # squadron Soviet, with the reason; the game's own aircraft are left as the
 # game ships them (no stub touches a stock id).
 RU_AIRCRAFT_LEFT_SOVIET = {
+    "wp_ka-52k": ("the author's alt-history Soviet Ka-52K of 1985 (its own ServiceDate): no "
+                  "such helicopter existed, so it is fictional and stays Soviet"),
+    "wp_ka-52k_1991": ("the author's alt-history Soviet Ka-52K of 1991 (its own ServiceDate): "
+                       "fictional, so it stays Soviet"),
     "wp_tu-22m2b": "the Tu-22M2, a Cold War type (ServiceDate 1976)",
     "civ_il-76t": "the Il-76T freighter, a Cold War type (1970s)",
     "civ_il-76td": "the Il-76TD freighter, a Cold War type (1982)",

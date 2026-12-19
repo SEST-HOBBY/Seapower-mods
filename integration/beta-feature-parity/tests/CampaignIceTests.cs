@@ -477,7 +477,8 @@ static class CampaignIceTests
         bool ok = (bool)Call(ci, "Bind", new[] { typeof(Assembly), typeof(Assembly) }, dcm, game);
         Check(ok, "CampaignIce.Bind binds the reviewed Dynamic Campaign Mod: " + LastLines(3));
         Check(Lines("campaign ice bind: Logistics.SpeedOf(TaskForce, IUnitCatalog) : Double ok") == 1 && Lines("campaign ice bind: MapPerf.HideWeather : Boolean ok") == 1 &&
-              Lines("campaign ice bind: FleetViewModel.Line(TaskForce, Int64) : String ok") == 1 && Lines("campaign ice bind: movement delegates compiled ok") == 1,
+              Lines("campaign ice bind: FleetViewModel.Line(TaskForce, Int64) : String ok") + Lines("campaign ice bind: FleetViewModel.Line(TaskForce, String) : String ok") == 1 &&
+              Lines("campaign ice bind: movement delegates compiled ok") == 1,
               "the full-speed source, the weather toggle, the fleet line and the compiled delegates bind");
         Check(Lines("campaign ice bind: ") >= 64 && Lines(" MISSING") == 0 && Lines("all members of the reviewed Dynamic Campaign Mod bound") == 1,
               Lines("campaign ice bind: ") + " members bound, none missing");
@@ -799,6 +800,7 @@ static class CampaignIceTests
             Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) },
                  movement.GetMethod("SpeedText", All, null, new[] { moverType }, null), ci, "AfterSpeedText", "sest.test.campaign-ice-speed");
             Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) },
+                 T(dcm, "UI.Strategy.FleetViewModel").GetMethod("Line", All, null, new[] { tfType, typeof(string) }, null) ??
                  T(dcm, "UI.Strategy.FleetViewModel").GetMethod("Line", All, null, new[] { tfType, typeof(long) }, null), ci, "AfterFleetLine", "sest.test.campaign-ice-speed");
         }
         catch (Exception e) { error = e.GetType().Name + ": " + e.Message; }

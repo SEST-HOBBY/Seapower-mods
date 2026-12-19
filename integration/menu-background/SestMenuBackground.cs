@@ -57,15 +57,19 @@
 // 0): see TileGuard below. It is the only part that patches game code, and
 // it does so through the HarmonyX BepInEx has already loaded.
 //
-// Since 17 Dec 2026 (1.3.1) the DLL asks Keel to start it before the game's
-// first load screen (Keel.BlockingStart, Keel 0.9.0 and later: "a mod that
-// replaces the load-screen pictures must run before the first one shows").
-// Without it Keel starts the plugin with the other mods once the game's
-// start-up load screen is done, about two minutes in on a 218-mod install,
-// so that whole screen and the first seconds of the menu showed the game's
-// own pictures and film. The start itself takes about 12 ms. The pack's own
-// Workshop folder (3849057685) now counts as SEST's, like SEST_Integration,
-// so its photographs are no longer painted over with other SEST photographs.
+// 1.3.1 (17 Dec 2026) asked Keel to start it before the game's first load
+// screen (Keel.BlockingStart). 1.3.2 (MNO 1.1.1) takes that back: Keel 0.9.0
+// runs its compat packs while the game waits for a blocking start, and it
+// cannot show its Trust question then, so a new MNO Loader (or a player who
+// never trusted one) was never asked and MNO Loader did not run. Keel again
+// starts the plugin with the other mods once the start-up load screen is
+// done (about two minutes in on a 218-mod install): that screen and the
+// first seconds of the menu show the game's own pictures and film, as in
+// 1.0. A StartEarly start would not help: Keel would then run the compat
+// packs during the splash, before the game can show a message box. Since
+// 1.3.1 the pack's own Workshop folder (3849057685) counts as SEST's, like
+// SEST_Integration, so its photographs are not painted over with other SEST
+// photographs.
 //
 // Built by build_plugin.py against Unity's public API and Anchor Chain's
 // two public types (stubs/AnchorChain.cs).
@@ -78,16 +82,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
-// Keel reads this before the game's first frame; loaders that do not know it
-// ignore it and start the plugin as before.
-[assembly: AssemblyMetadata("Keel.BlockingStart", "true")]
-
 namespace Sest.MenuBackground
 {
     // Anchor Chain creates this with Activator.CreateInstance, which a Unity
     // component cannot be, so the entry point builds the component itself on
     // a GameObject that survives scene changes.
-    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.3.1")]
+    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.3.2")]
     public class MenuBackgroundMod : IAnchorChainMod
     {
         public void TriggerEntryPoint()
