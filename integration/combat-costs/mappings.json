@@ -3079,6 +3079,30 @@
       "source": "usn_rim-162d",
       "basis": "JMSDF Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
       "category": "SAM"
+    },
+    {
+      "target": "jmsdf_type17_ssm2",
+      "source": "usn_rgm-84l",
+      "basis": "Type 17 ship-to-ship missile: catalog RGM-84L Harpoon Block II pair as comparator",
+      "category": "ASM"
+    },
+    {
+      "target": "jmsdf_type23_asam",
+      "source": "usn_rim-162d",
+      "basis": "Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
+      "category": "SAM"
+    },
+    {
+      "target": "adf_nasams_aim9x",
+      "source": "usn_aim-9x",
+      "basis": "NASAMS AIM-9X: same missile, catalog AIM-9X pair",
+      "category": "SAM"
+    },
+    {
+      "target": "adf_nasams_aim120c7",
+      "source": "usaf_aim-120c7",
+      "basis": "NASAMS AIM-120C-7: same missile, catalog AIM-120C-7 pair",
+      "category": "SAM"
     }
   ],
   "aircraft": [
@@ -8462,6 +8486,108 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "jmsdf_ddh_izumo",
+      "category": "DDH",
+      "basis": "Izumo class: JPY 113.9bn (USD 1.5bn) set aside in the FY2010 budget for the first ship",
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "published price",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_cvm_kaga",
+      "category": "DDH",
+      "basis": "Kaga (Izumo class, carrier conversion): class first-unit budget JPY 113.9bn (USD 1.5bn, FY2010); the F-35B conversion is not included",
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "published price",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ddh_hyuuga",
+      "category": "DDH",
+      "basis": "Hyuga class: no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga",
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "comparable recent purchase",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "jmsdf_ddh_ise",
+      "category": "DDH",
+      "basis": "Ise (Hyuga class): no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga class",
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "comparable recent purchase",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "rn_cv_invincible_refit_late",
+      "source": "rn_cv_invincible_refit",
+      "basis": "Same Invincible-class carrier, later refit state: catalog Invincible refit pair",
+      "category": "CV"
     }
   ],
   "land": [
