@@ -87,7 +87,7 @@ internal static class WorldCableTap
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(MarkerType, false) != null);
+        var a = DcmAttach.Find(MarkerType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;

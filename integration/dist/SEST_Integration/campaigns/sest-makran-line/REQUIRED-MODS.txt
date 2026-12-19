@@ -48,8 +48,7 @@ shared file wins for the mods above.
   3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
   3781062859    <<E-3G>>
   3673908868    <<Tu-16N>>
-  3499239964    [DEPRECATED] E-7A Wedgetail
-  3403661005    [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles
+  3817593145    [CT] UNREP
   3414146266    A-10A Thunderbolt II
   3459682829    A-10C
   3855256787    ADM-160-N MALD-N
@@ -83,6 +82,7 @@ shared file wins for the mods above.
   3628201887    Clemenceau-class Aircraft Carrier
   3807187341    Combat Cost Tracker
   3819427362    Contact Log
+  3839698527    Controls & Settings
   3806686336    Coordinated Strike Tool
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor

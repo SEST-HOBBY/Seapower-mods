@@ -149,7 +149,7 @@ WHOLE = OPENING + AIR
 # SEST's Royal Navy one, service_awards.UK_RANKS, letter for letter - and
 # are marked unverified in RIBBONS.txt and the campaign's docs. The game ships rank insignia for
 # three navies only, so every image field is empty. The navy emblem is the
-# flag of Pakistan from the SEST gallery's flag set (public domain), which
+# flag of Pakistan from the MNO Gallery's flag set (public domain), which
 # build_pack.py writes (SEST_EMBLEMS). Level 7 is Commodore, the rank a task
 # group of this size is given: Task Force 88's first commander, at its
 # inauguration at Gwadar on 13 Dec 2016, was a Commodore (the bible's

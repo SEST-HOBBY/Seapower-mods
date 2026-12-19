@@ -699,6 +699,37 @@ campaign "<campaign folder>: N of DCM's 86 portraits left out; ...".
 `PortraitFile` and `PortraitPath` with the shipped GCO campaign and manifest
 (stand-in pictures); `tools/tests/test_gco_commanders.py` checks the data.
 
+### Another campaign mod's portraits (`external`)
+
+Player Spectre via the owner, 18 Dec 2026: Pacific 2027's commander portraits
+in GCO, for more variety. Pacific 2027 - Dynamic Campaign (TofuFallingFromSky,
+Workshop 3820272150) is a DCM fork with its own assembly
+(`DynamicCampaignMod.Fork`, namespace `DynamicCampaignModFork`) and a
+`portraits/manifest.json` in DCM's format plus `role` and `sex`: 133 painted
+faces, 384 x 480. The manifest's `external` entry names it; the runtime reads
+it in place from that mod's own folder (beside its loaded assembly, else the
+Workshop folder of that id beside DCM's), only while its assembly is loaded
+and `WorldCommandersPacific2027=1` is under `[Runtime]`. Off when the line is
+absent, and no shipped `sest_runtime.ini` turns it on until TofuFallingFromSky
+agrees (permission draft 50). Nothing of Pacific 2027 is copied into MNO.
+
+Only the navies DCM's book has are added (usn, plan, jmsdf, soviet, ran,
+rokn, rocn, philippine; its air forces, armies, rocket force and KPA navy are
+not DCM navies), less the `aviator`, `airbase_staff` and `ground` faces
+(flight kit, army and air force dress) and faces tagged `sex: f`, since DCM
+1.0.5 names its commanders from men's first names only. On Pacific 2027 1.0
+that is 58 of its 133: US 7, PLAN 19, JMSDF 8, Russian 5, RAN 3, ROKN 6,
+ROCN 6, Philippine 4. Each entry is named `ext_pacific_2027_<file>.png`; the
+same two postfixes answer those names with the picture in Pacific 2027's
+folder (and nothing once it is gone). Lines: "<title> (...) portraits on
+(...=1)" or "off" at start; per campaign "N of <title>'s M portraits added
+from <folder> (navy n, ...)", "<title> is not loaded, so none of its
+portraits" or "... is loaded but its portraits/manifest.json was not found".
+The test loads a stand-in assembly named `DynamicCampaignMod.Fork` beside a
+fork-format manifest (an aviator, a face tagged f, an air force, a missing
+file and a `../` path are left out; switch off adds nothing; folder gone adds
+nothing).
+
 ## Photo card and chart for GCO's generated battles (`runtime/WorldBattleBriefing.cs`)
 
 Owner, 29 Nov 2026: every battle GCO generates should open like the hand-built

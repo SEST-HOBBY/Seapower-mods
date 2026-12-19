@@ -5833,11 +5833,15 @@ class AlliedReserve(unittest.TestCase):
         # Nov 2026 the RNZAF P-8A, which both campaigns' rows launch and
         # recover, and since the 15 Dec 2026 capture the B-52H: its author
         # re-roled it Bomber (was HeavyBomber), the SEST B-52 ARRW file built
-        # on it followed, and the strike rows take a Bomber. A change here is
-        # a change in what the player can buy, so it is counted, not derived.
+        # on it followed, and the strike rows take a Bomber; since MNO 1.2 (19
+        # Dec 2026) the E-3G: the E-7A now flies on Modern RAN's raaf_e-7a,
+        # whose only loadout is AEW (Pog Frog's retired copy had none), so the
+        # Recon rows take AEW and the E-3G's AEW fit qualifies too. A change
+        # here is a change in what the player can buy, so it is counted, not
+        # derived.
         ships = sum(1 for e in self.af.ALLIED if not self.md.is_aircraft(e)) - 2
-        self.assertEqual(counts, {"sest-southern-watch": (ships, 21),
-                                  "sest-southern-reach": (ships, 12),
+        self.assertEqual(counts, {"sest-southern-watch": (ships, 22),
+                                  "sest-southern-reach": (ships, 13),
                                   "sest-red-line": (2, 0)})
         for slug in ("sest-southern-watch", "sest-southern-reach"):
             self.assertIn("dts_b-52h", self.built_roster(slug), slug)

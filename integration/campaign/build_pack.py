@@ -2090,6 +2090,11 @@ def resolve(spec, year=None):
             credit[token] = (how, detail)
 
     note(owner(f"{kind_dir}/{uid}.ini"), "unit", uid)
+    if alias_target(path):
+        # An #!alias unit is the base file's unit: since MNO 1.2 SEST RAAF
+        # Wedgetail's E7A_Wedgetail is Euromod - Modern RAN's raaf_e-7a.
+        for token in chain_owners(f"{kind_dir}/{uid}.ini"):
+            note(token, "unit", uid)
 
     pool = variants(uid, kind_dir)
     if pool:
@@ -7708,7 +7713,7 @@ def event_page(event):
 # PNG in the mission's _briefing folder by its file stem
 # (Source="{Binding Assets[<stem>]}"), and the stock Sub Duel briefing puts an
 # <Image> inside BriefingText_en.xml the same way. So the real photographs in
-# the SEST gallery (integration/gallery/source) can reach the game here, and
+# the MNO Gallery (integration/gallery/source) can reach the game here, and
 # only here: no unit file has an image key, and the encyclopedia is a 3D
 # model viewer.
 #
@@ -10369,7 +10374,7 @@ def load_order_text():
 # the game's Unity data, not a file a mod can stand in for, so the pack ships
 # a small Anchor Chain plugin (integration/menu-background/, built by its
 # build_plugin.py) that points the menu's looping VideoPlayer at
-# plugins/sest_menu.mp4 - cut from eleven SEST Gallery photographs by
+# plugins/sest_menu.mp4 - cut from eleven MNO Gallery photographs by
 # tools/make_menu_film.py. Anchor Chain, which SETUP installs, loads every DLL
 # in a mod folder it knows, so the folder's name is free; a player without it
 # simply keeps the stock menu. The DLL and the film are committed (compiler
@@ -10425,7 +10430,7 @@ pictures and maps stay as their authors made them.
 
   SEST.MenuBackground.dll  the plugin. Anchor Chain (installed by SETUP)
                            starts it when the game starts.
-  sest_menu.mp4            the film: eleven SEST Gallery photographs,
+  sest_menu.mp4            the film: eleven MNO Gallery photographs,
                            no text, darkened, looping, no sound.
   sest_menu.ini            Enabled=0 turns it all off; Backdrops=0 puts
                            the game's backdrops back;
