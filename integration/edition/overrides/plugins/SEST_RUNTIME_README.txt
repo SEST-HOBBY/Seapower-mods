@@ -1,4 +1,4 @@
-SEST Runtime 1.10.1 (Modern Naval Operations)
+SEST Runtime 1.10.2 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -64,6 +64,10 @@ Global Command Operations recon order
 - Dynamic Campaign Mod's Admiralty offers a cable-tap order from the second day of the war: a submarine holds a 30 NM ring at an enemy cable for 24 hours, then for seven days a daily "Cable tap" report covers the enemy's groups at sea, bases, commanders and intentions.
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
+
+Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
+- While [CT] UNREP is enabled in the Mod Manager, the stock replenishment ships MNO gives a supply system (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) load without MNO's supply block, so [CT] UNREP is their only supply system. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
+- sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips lists the ships handed over. A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.

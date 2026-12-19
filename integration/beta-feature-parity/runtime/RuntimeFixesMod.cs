@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.10.1";
+	internal const string Version = "1.10.2";
 
 	public void TriggerEntryPoint()
 	{
@@ -385,6 +385,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
+			// is enabled, the stock replenishment ships load without MNO's supply
+			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
+			// UnrepHandoff=0 keeps MNO's; force skips it without [CT] UNREP too.
+			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
