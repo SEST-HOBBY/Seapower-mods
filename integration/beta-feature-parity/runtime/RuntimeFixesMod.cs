@@ -400,6 +400,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
 			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
 			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
+			// first"): MNO's unit rules (integration/unit-rules/rules.json)
+			// reach every unit as the game reads it, including mods MNO has
+			// never seen, and only add keys a unit leaves unset (UnitRules.cs,
+			// UnitRulesRules.cs). UnitRules=0 leaves the build-time patches only.
+			UnitRules.Start(assembly, Policy.TextOption(lines, "UnitRules", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
