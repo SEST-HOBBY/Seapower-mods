@@ -54,8 +54,9 @@ UNREP's supply sections (PC test 19 Dec 2026: Sacramento and Kazbek as planned).
 new modern supply ships are handed over the same way through this pack's own fittings (below).
 Nothing else changes: the merchant and allied suppliers and the 2,217 reloadable launchers
 stay as this pack makes them.
-MNO 1.2 ships `UnrepHandoff=0` (this pack's keys stay) until the handoff has run in game
-with [CT] UNREP's code running; `UnrepHandoff=1` turns it on; `UnrepHandoffShips` limits the
+MNO 1.2 makes [CT] UNREP and Controls & Settings Required Items and ships `UnrepHandoff=1`
+(it acts only while [CT] UNREP's code is running); `UnrepHandoff=0` keeps this pack's keys
+on those ships; `UnrepHandoffShips` limits the
 handoff to the unit ids listed (blank = every ship [CT] UNREP fits as a supplier). A mission
 file that gives a unit its own supply system (`SupplySystem1_SystemName`) still gets it.
 
@@ -79,8 +80,9 @@ each, `vessels_overwrite/<unit>_UNREP_SEST.ini`: an `#!extend` file in [CT] UNRE
 (`[UNREP]` cargo fuel, aviation fuel, water, food and spares in kilograms, starting full;
 `[UNREPAmmoPools]` in the game's AmmoPoints). These are MNO's own figures (MIT), written from
 scratch by `integration/common/unrep_fittings.py`; no file, value or comment of [CT] UNREP's
-is used, only its section and key names, which is what [CT] UNREP reads. AGM-114 is free to
-fold them into [CT] UNREP.
+is used, only its section and key names, which is what [CT] UNREP reads (AGM-114, 19 Dec
+2026: [CT] UNREP reads additional ini data added to a ship). AGM-114 is free to fold them
+into [CT] UNREP.
 
 - Stores come from each class's published capacities (each file names its source and says
   where a split between ship fuel and aviation fuel is assumed): Supply class (diesel and JP-5

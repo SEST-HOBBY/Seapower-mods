@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-217 Workshop items. The first group each supply a file a mission or
+219 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -214,15 +214,21 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (21), and left in the order
+Also enabled while this was built (23), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
+[CT] UNREP and Controls & Settings joined in 1.2. UNREP runs on
+the game's default branch; on the beta branch (0.9.3-261216b) Keel
+reports that it failed to start, and MNO keeps its own replenishment
+there until UNREP is updated for that build.
 
+3817593145    library                          [CT] UNREP
 3774105087    library                          Automatic SAR
 3768036424    library                          Better TacMap
 3807187341    library                          Combat Cost Tracker
 3819427362    library                          Contact Log
+3839698527    library                          Controls & Settings
 3806686336    library                          Coordinated Strike Tool
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
@@ -296,7 +302,7 @@ to; the repository also builds each of them on its own.
 (local)       library                          SEST Name Fixes
 (local)       unit                             SEST RAAF Bases
 (local)       unit                             SEST RAAF F-35A JATM
-(local)       squadron                         SEST RAAF Wedgetail
+(local)       unit                             SEST RAAF Wedgetail
 (local)       unit                             SEST Rafale F5
 (local)       unit                             SEST RAN Fleet
 (local)       squadron                         SEST Raptor Squadrons

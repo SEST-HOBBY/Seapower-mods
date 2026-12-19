@@ -885,6 +885,11 @@
    "title": "The Royal Navy"
   },
   {
+   "id": "3817593145",
+   "supplies": "library",
+   "title": "[CT] UNREP"
+  },
+  {
    "id": "3774105087",
    "supplies": "library",
    "title": "Automatic SAR"
@@ -903,6 +908,11 @@
    "id": "3819427362",
    "supplies": "library",
    "title": "Contact Log"
+  },
+  {
+   "id": "3839698527",
+   "supplies": "library",
+   "title": "Controls & Settings"
   },
   {
    "id": "3806686336",
@@ -18817,7 +18827,7 @@
   }
  },
  "stats": {
-  "required_items": 217,
+  "required_items": 219,
   "units_named": 2805,
   "units_from_required_items": 1813,
   "names_that_are_not_units": 195,
@@ -18999,10 +19009,12 @@
   "3784474738": "Euromod - Anchorchain Expansion Pack",
   "3835527459": "R.A.T.S. Keel",
   "3491248180": "The Royal Navy",
+  "3817593145": "[CT] UNREP",
   "3774105087": "Automatic SAR",
   "3768036424": "Better TacMap",
   "3807187341": "Combat Cost Tracker",
   "3819427362": "Contact Log",
+  "3839698527": "Controls & Settings",
   "3806686336": "Coordinated Strike Tool",
   "3813157776": "Dynamic Campaign Mod",
   "3818251045": "Group Manager",

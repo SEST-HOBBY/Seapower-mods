@@ -150,7 +150,7 @@ HULLS = ["pn_ffg-150", "pn_ffg-06", "phl_ff_hamilton", "phl_fs_pohang", "phl_h-7
 # it: the player is "the task group commander" on every page. The ladder is
 # the Philippine Navy's officer ranks with their NATO grades; the game ships
 # rank insignia for three navies only, so every image field is empty. The
-# navy emblem is the Philippine flag from the SEST gallery's flag set,
+# navy emblem is the Philippine flag from the MNO Gallery's flag set,
 # written by build_pack.py (SEST_EMBLEMS). Level 7 is Commodore, the rank a
 # task group of this size is given.
 COMMANDER = """[CommanderSettings]

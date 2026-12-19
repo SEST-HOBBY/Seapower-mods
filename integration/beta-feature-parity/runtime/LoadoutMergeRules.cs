@@ -20,7 +20,7 @@ namespace Sest.RuntimeFixes;
 // The merge keeps the game's list exactly as it is, in its order, and appends
 // every name another list on the same aircraft offers (patches top first, then
 // the whole file, then prepends) that the game's list lacks, once, ignoring
-// case. Removals are not kept: a load a lower list leaves out stays when
+// case. An #!alias file offers its own list, never its target's (ListsFor). Removals are not kept: a load a lower list leaves out stays when
 // another list offers it.
 //
 // A list is taken only when it was written for this airframe: every name in it
@@ -111,28 +111,36 @@ internal static class LoadoutMergeRules
 		return null;
 	}
 
-	// "#!alias <path>" before the first section: the file the game reads in
-	// its place (as that file ships, without its own patches).
-	internal static string AliasTarget(IEnumerable<string> lines)
+	// The lists on one aircraft besides the game's result, in the game's
+	// order: each #!extend file's own list (top of the Mod Manager first), the
+	// file's own list, then each #!prepend file's. An "#!alias" file counts
+	// with its OWN list only: the game reads the alias file's keys over its
+	// target's, so a list the alias file sets is the list the game uses (the
+	// Spanish, Danish and German stand-ins narrow their parent's loads that
+	// way), and with none set the target's list is already the game's result.
+	// The target's list is never added (19 Dec 2026 PC run: reading it gave
+	// 12 aliased aircraft their parent aircraft's loads).
+	internal static List<string> ListsFor(IEnumerable<IEnumerable<string>> extend, IEnumerable<string> baseLines, IEnumerable<IEnumerable<string>> prepend)
 	{
-		if (lines == null)
+		List<string> lists = new List<string>();
+		void Take(IEnumerable<string> lines)
 		{
-			return null;
-		}
-		foreach (string raw in lines)
-		{
-			string line = raw?.Trim() ?? string.Empty;
-			if (line.StartsWith("[", StringComparison.Ordinal))
+			string own = OwnList(lines);
+			if (!string.IsNullOrWhiteSpace(own))
 			{
-				return null;
-			}
-			if (line.StartsWith("#!alias", StringComparison.OrdinalIgnoreCase))
-			{
-				string target = line.Substring(7).Trim().Replace('\\', '/');
-				return (target.Length > 0) ? target : null;
+				lists.Add(own);
 			}
 		}
-		return null;
+		foreach (IEnumerable<string> file in extend ?? Enumerable.Empty<IEnumerable<string>>())
+		{
+			Take(file);
+		}
+		Take(baseLines);
+		foreach (IEnumerable<string> file in prepend ?? Enumerable.Empty<IEnumerable<string>>())
+		{
+			Take(file);
+		}
+		return lists;
 	}
 
 	// Loads the aircraft has a section for, from its merged section names.
