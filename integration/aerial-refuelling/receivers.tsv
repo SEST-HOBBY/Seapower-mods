@@ -102,3 +102,7 @@ rn_sea_vixen	ProbeAndDrogue	https://en.wikipedia.org/wiki/de_Havilland_Sea_Vixen
 rn_buccaneer_s1	ProbeAndDrogue	https://en.wikipedia.org/wiki/Blackburn_Buccaneer	Buccaneer: probe in front of the cockpit
 bra_a4m	ProbeAndDrogue	https://en.wikipedia.org/wiki/McDonnell_Douglas_A-4_Skyhawk	A-4: probe on the right side of the nose
 bra_f-5em	ProbeAndDrogue	https://en.wikipedia.org/wiki/Northrop_F-5	F-5EM: fixed probe
+usaf_b-21_raider	Boom	https://www.airandspaceforces.com/air-force-drops-first-images-of-b-21-aerial-refueling-testing/	B-21: boom receptacle; a KC-135 refuelled it in the 2026 flight tests
+raaf_f-35a	Boom	https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II	the F-35A takes fuel by boom (the B and C carry probes); this SEST fork had no refuelling section
+plaaf_j10c	ProbeAndDrogue	https://globaltimes.cn/page/202211/1280060.shtml	J-10C: fixed probe; refuelled by a YY-20 in the November 2022 drills
+plaaf_j-10a	ProbeAndDrogue	https://www.airforce-technology.com/projects/j-10/	J-10: fixed refuelling probe on the forward fuselage
