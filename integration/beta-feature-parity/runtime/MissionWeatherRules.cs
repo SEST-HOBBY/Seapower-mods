@@ -104,6 +104,34 @@ internal struct MissionCell
     }
 }
 
+// The game's world as the field's frame (MissionWeather.ToField): tiles of
+// 330.71396 Unity units (12 nm, 0.2 degree); a position's global tile
+// coordinate is pos / 330.71396 + floor(centre tile) + 0.5 with y = -z
+// (Utils.worldPositionFromUnityToLongLat*); the map centre's global tile
+// coordinate is (cx, cy). East and north in nm, height in metres.
+internal static class MissionWeatherFrame
+{
+    internal const double TileUnits = 330.71396, TileNm = 12.0, MetresPerUnit = 67.2000656;
+
+    internal static void Offset(double posX, double posY, double posZ, double tileX, double tileY, double cx, double cy, out double eastNm, out double northNm, out double heightM)
+    {
+        double dx = posX / TileUnits + Math.Floor(tileX) + 0.5 - cx;
+        double dy = -posZ / TileUnits + Math.Floor(tileY) + 0.5 - cy;
+        if (dx > 900) dx -= 1800; else if (dx < -900) dx += 1800;   // 0.2-degree tiles across 180
+        eastNm = dx * TileNm;
+        northNm = -dy * TileNm;
+        heightM = posY * MetresPerUnit;
+    }
+
+    // The map centre's global tile coordinate from its local position (x, z)
+    // under a centre tile (Utils.longLatToLocal's result).
+    internal static void Centre(double localX, double localZ, double tileX, double tileY, out double cx, out double cy)
+    {
+        cx = localX / TileUnits + Math.Floor(tileX) + 0.5;
+        cy = -localZ / TileUnits + Math.Floor(tileY) + 0.5;
+    }
+}
+
 // The weather at one point, for sensors as well as the view.
 internal struct ZonePoint
 {
@@ -648,6 +676,32 @@ internal sealed class MissionWeatherField
 // reload adds Offset to the new clock.
 internal static class MissionWeatherSave
 {
+    // A mission's own [Environment] weather as the game reads it
+    // (SceneCreator, 0.9.3-261216): SeaState (default 4), WindDirection (N,
+    // any case), Clouds (Clear), Weather (a comma list of Rain, Snow, Fog,
+    // Thunderstorm, case as written), FogAmount (fog needs more than 0;
+    // default 2 when Weather has Fog). value(key) gives "" for a missing key.
+    internal static ViewWeather Baseline(Func<string, string> value)
+    {
+        int sea = int.TryParse(value("SeaState"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int ss) ? ss : 4;
+        string windText = (value("WindDirection") ?? "").Trim();
+        string wind = LocalWeatherPolicy.WindPoints.FirstOrDefault(w => string.Equals(w, windText, StringComparison.OrdinalIgnoreCase)) ?? "N";
+        string clouds = (value("Clouds") ?? "").Trim();
+        int ci = LocalWeatherPolicy.CloudIndex(clouds.Length == 0 ? "Clear" : clouds);
+        var b = new ViewWeather { SeaState = sea, Wind = wind, Clouds = ci >= 0 ? LocalWeatherPolicy.CloudCovers[ci] : (clouds.Length == 0 ? "Clear" : clouds) };
+        foreach (var token in (value("Weather") ?? "").Split(','))
+            switch (token.Trim())
+            {
+                case "Rain": b.Rain = true; break;
+                case "Snow": b.Snow = true; break;
+                case "Fog": b.Fog = true; break;
+                case "Thunderstorm": b.Lightning = true; break;
+            }
+        string amount = value("FogAmount");
+        if (b.Fog && !string.IsNullOrEmpty(amount) && int.TryParse(amount, NumberStyles.Integer, CultureInfo.InvariantCulture, out int fa) && fa <= 0) b.Fog = false;
+        return b;
+    }
+
     internal const string Section = "SEST_MissionWeather";
     internal const int Format = 1;
 
