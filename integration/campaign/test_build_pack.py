@@ -2857,14 +2857,23 @@ class MakranLineTaskGroup(unittest.TestCase):
                         self.assertIn("\nNation=Meridian", block, code)
                 self.assertNotRegex(text, r"(?m)^Nation=(Russia|Soviet|Iran|India|China)$", code)
 
-    def test_the_trail_is_the_only_variable_and_hangor_writes_it(self):
-        # (e)
+    def test_the_trail_and_the_red_line_are_the_only_variables(self):
+        # (e) Hangor writes the trail. The red line (19 Dec 2026) is the
+        # second: a merchant or dhow hit in Gwadar's roads (an MK02 event)
+        # puts one more boat out of the creeks at Port Qasim, and fleet
+        # intelligence says so at the start. Both are read in MK04 only.
         self.assertEqual(self.m["MK03"]["declares"], ["MK03MotherNamed"])
         self.assertEqual(self.m["MK03"]["victory"]["after"]["sets"], "MK03MotherNamed")
         reads = [r["variable"] for m in self.m.values() for r in m.get("reveal_if", [])]
-        self.assertEqual(reads, ["MK03MotherNamed"])
+        self.assertEqual(reads, ["MK03MotherNamed", "MKRoadsRedLine"])
         self.assertEqual(self.m["MK04"]["reveal_if"][0]["units"], ["mother"])
         self.assertEqual([c for c, m in self.m.items() if m.get("declares")], ["MK03"])
+        sets = {(c, ev["sets"]) for c, m in self.m.items()
+                for ev in m.get("events", []) if ev.get("sets")}
+        self.assertEqual(sets, {("MK02", "MKRoadsRedLine")})
+        gated = {(c, u["spawn_if"][0]) for c, m in self.m.items()
+                 for u in m["units"] if u.get("spawn_if")}
+        self.assertEqual(gated, {("MK04", "MKRoadsRedLine")})
 
     def test_the_commander_is_a_pakistan_navy_commodore(self):
         # (f) ten ranks, Commander/Captain/Commodore at OF-4/5/6 on levels

@@ -244,6 +244,12 @@ def expression_problems(rel, tag, keys, blocks):
     return out
 
 
+# The spoken cues stock missions play for the player (Breakthrough, Carriers
+# at War); a name the game has no clip for plays nothing.
+PLAYER_VOICE_CUES = ("NewIntelReceived", "NewTaskReceived", "ObjectiveComplete",
+                     "MissionComplete", "MissionFail")
+
+
 def is_trigger(ref, blocks):
     """A reference to a [TriggerN] section this mission has."""
     ref = ref.strip()
@@ -315,6 +321,24 @@ def trigger_integrity(path, text, blocks):
                 if value not in language:
                     problems.append(f"{rel}: [{tag}] {key}={value} has no "
                                     "[Language_en] entry")
+            elif key == "Action_TargetUnits":
+                for unit in value.split(","):
+                    unit = unit.strip()
+                    if unit and unit not in sections:
+                        problems.append(f"{rel}: [{tag}] {key} names {unit}, "
+                                        "which is not a section in this mission")
+            elif key == "Action_MissionTimerSourceTrigger":
+                if value.strip() and not is_trigger(value, blocks):
+                    problems.append(f"{rel}: [{tag}] {key} names {value}, "
+                                    "which is not a trigger in this mission")
+            elif key == "Action_MissionTimerLabel":
+                if value not in language:
+                    problems.append(f"{rel}: [{tag}] {key}={value} has no "
+                                    "[Language_en] entry")
+            elif key.endswith("_VoiceMessage"):
+                if value not in PLAYER_VOICE_CUES:
+                    problems.append(f"{rel}: [{tag}] {key}={value} is not one of the "
+                                    f"game's cues {PLAYER_VOICE_CUES}")
             elif key in ("Action_EnableTriggers", "Action_DisableTriggers",
                          "Action_ReactivateTriggers"):
                 for ref in value.split(","):

@@ -2151,7 +2151,7 @@ def resolve(spec, year=None):
 
 # --- rendering ---------------------------------------------------------------
 
-BLOCK_ORDER = ("Type", "VariantReference", "SpawnByVariableAND",
+BLOCK_ORDER = ("Type", "VariantReference", "SpawnDifficulty", "SpawnByVariableAND",
                "SquadronReference", "Disabled", "JoinTaskForce", "LoadoutVariant",
                "TaskForceModeAnchor", "TaskForceModeReplacedUnitIndex",
                "TaskForceModeIgnoreUnit", "Nation", "UnlimitedFuel", "WeaponStatus",
@@ -2717,6 +2717,14 @@ def place(mission, snapper):
     # In-mission events first: a held= naming no event, or a held group a
     # victory counts, stops the build before anything is placed.
     mission_events.check(mission, OPENING_QUIET_MIN)
+    # The presets come from the campaign set_campaign() chose; a caller that
+    # places one mission without choosing (the tests) gets Southern Watch's,
+    # which carry the same three names as every other campaign's.
+    presets = globals().get("DIFFICULTIES")
+    if presets is None:
+        import campaign_data
+        presets = campaign_data.DIFFICULTIES
+    mission_events.check_difficulty(mission, [d[0] for d in presets])
     centre = mission["centre"]
     # Where this mission's aircraft can come down. `UnlimitedFuel` is the
     # game's own answer to having nowhere: "Use this option when an airbase is
@@ -3011,6 +3019,11 @@ def place(mission, snapper):
         if spec.get("spawn_if"):
             var, state = spec["spawn_if"]
             keys["SpawnByVariableAND"] = f"{var},{state}"
+        # SpawnDifficulty: an extra enemy only a harder campaign meets, the
+        # key Pacific Strike Task Force 03 puts on its third HY-1 launcher
+        # and SA-7s (mission_events.check_difficulty has the rules).
+        if spec.get("difficulty"):
+            keys["SpawnDifficulty"] = ",".join(spec["difficulty"])
         if spec.get("join"):
             # The native grant of a unit the player did not buy: JoinTaskForce
             # with a CampaignTag naming type, fit and mission - `04 Sunda
@@ -4661,6 +4674,16 @@ ROLE_BUDGET = {
     "strike":    dict(max_combat=8, standoff=6, contact=0),
     "logistics": dict(max_combat=6, standoff=5, contact=0),
     "fleet":     dict(min_combat=8, standoff=15, contact=0),
+    # The campaign's mid-point peak (19 Dec 2026): the enemy puts what it has
+    # left into one blow at the player's most exposed moment, the way the
+    # best-paced campaigns studied for MNO (design notes in the Claude Doc
+    # "Desert Storm-style missions for MNO") peak in the middle and end on a
+    # smaller, sharper task. Up to ten red combat units, but no more than an
+    # escort's six from the first minute: the rest arrive as the mission
+    # unfolds - held for an event, a chance group, or only on a harder
+    # difficulty. One per campaign at most, never its first or last core
+    # mission (test_mission_events.Counterattack).
+    "counterattack": dict(max_combat=10, at_start=6, standoff=5, contact=0),
     "exercise":  dict(max_combat=99),
 }
 
@@ -5416,6 +5439,18 @@ def check_pacing(mission, placed):
             f"{budget['max_combat']} red combat units and has {n} "
             f"({', '.join(sorted(set(fighting)))}). Either cut the opposition "
             "or change the mission's role.")
+    if "at_start" in budget:
+        # Present from the first minute: not switched off for an event or a
+        # timed entry. A difficulty unit counts - on Veteran it is there.
+        first = [keys["Type"] for family, entries in placed.items()
+                 if family.startswith("Taskforce2") for _t, keys, _n, _x in entries
+                 if str(keys.get("Disabled")) != "True" and is_combat(keys["Type"])]
+        if len(first) > budget["at_start"]:
+            raise SystemExit(
+                f"{mission['key']}: a {role} mission arrives in waves; at most "
+                f"{budget['at_start']} of its red combat units may be there from the "
+                f"first minute, and {len(first)} are ({', '.join(sorted(set(first)))}). "
+                "Hold the rest for events or a chance.")
     if "min_combat" in budget and n < budget["min_combat"]:
         raise SystemExit(
             f"{mission['key']}: a {role} mission needs at least "
@@ -5835,6 +5870,13 @@ def deployment_areas(mission, placed, members):
     for lift in mission.get("lift", []):
         if isinstance(lift, dict) and lift.get("at") and lift.get("radius") is not None:
             out.append(area(lift["at"], lift["radius"], tags(lift.get("units"))))
+    # An event's tripwire circle (mission_events.py) fires when a unit it
+    # counts is inside: a box that let the player start there would spring
+    # it at the first second (Under the Convergence's listening nodes).
+    for ev in mission.get("events", []):
+        w = ev.get("when") or {}
+        if w.get("kind") == "area" and w.get("side", "blue") == "blue":
+            out.append(area(w["at"], w["radius"], tags(w["units"])))
     # A turn_back's challenge circles complete it when one of the warships
     # gets there, so boxes are held back from them as from any goal.
     for tb in mission.get("turn_back", []):
@@ -7506,8 +7548,11 @@ def render(mission, placed, members):
     # In-mission events (mission_events.py): reinforcements, tripwires,
     # chance groups, side changes, withdrawals and weather fronts, each one
     # stock trigger. Written before the slot check below, which covers them.
+    keys_by_tag = {tag: keys for entries in placed.values() for tag, keys, *_ in entries}
     mission_events.render(mission, members, centre, trigger, refs, area_condition,
-                          destroyed_condition, trigger_marks)
+                          destroyed_condition, trigger_marks,
+                          stores=lambda tag: scripted_stores(keys_by_tag[tag]["Type"],
+                                                             keys_by_tag[tag]))
     # The campaign's intelligence picture (campaign_intel.py): the player's
     # sensors classifying an entry the Situation screen does not know yet.
     if mission.get("_intel") and mission["group"] != "dispatch":
@@ -7860,7 +7905,7 @@ def recognition(mission, credited=True):
             # or help that comes only if something goes wrong: the brief
             # does not promise either, so its class is not shown either.
             if (u["side"] != side or u.get("spawn_if") or u.get("held")
-                    or u.get("recognise") is False):
+                    or u.get("difficulty") or u.get("recognise") is False):
                 continue
             uid = u["type"].lower()
             hit = cat.get(uid) or prof.get(uid) or late.get(uid)
@@ -8223,7 +8268,8 @@ def protected_classes(mission):
                         rule[id(u)] = label
     red = collections.defaultdict(list)
     for u in mission["units"]:
-        if u["side"] == "red" and not u.get("spawn_if") and not u.get("held"):
+        if (u["side"] == "red" and not u.get("spawn_if") and not u.get("held")
+                and not u.get("difficulty")):
             red[u["type"].lower()].append(rule.get(id(u)))
     return {uid: marks[0] for uid, marks in red.items()
             if marks[0] and len(set(marks)) == 1}
