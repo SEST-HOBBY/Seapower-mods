@@ -162,7 +162,7 @@ SOUTH_HULLS = ["plan_type_054a_p5", "plan_type_054b_p1", "plan_type_056a", "plan
 # The game ships rank insignia and navy emblems for the United States,
 # Japan and Australia only (Pacific Strike's commander_settings.ini), so the
 # image field of every rank is empty. The navy emblem is the PLAN naval
-# ensign (public domain, from the SEST gallery's flag set), which
+# ensign (public domain, from the MNO Gallery's flag set), which
 # build_pack.py writes to the path below - SEST_EMBLEMS there. How the
 # commander screen draws an empty insignia is on the test card. Level 8 is
 # Rear Admiral, the rank a two-carrier group is given.

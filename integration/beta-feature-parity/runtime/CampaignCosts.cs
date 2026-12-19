@@ -702,7 +702,7 @@ internal static class CampaignCosts
 				continue;
 			}
 			decimal total = ((!combatPrice.Amount.HasValue) ? (-1m) : (combatPrice.Amount.Value * (decimal)item.Value));
-			string text = "      " + item.Key + " ×" + item.Value.ToString("N0", CultureInfo.InvariantCulture) + " @ " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(combatPrice.Amount.Value)) + " = " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(total)) + " | " + (combatPrice.Source ?? "no price");
+			string text = "      " + DeckStockRules.Display(item.Key) + " ×" + item.Value.ToString("N0", CultureInfo.InvariantCulture) + " @ " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(combatPrice.Amount.Value)) + " = " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(total)) + " | " + (combatPrice.Source ?? "no price");
 			rows.Add(new KeyValuePair<decimal, string>(total, text));
 		}
 		List<CostReportLine> list = new List<CostReportLine>();

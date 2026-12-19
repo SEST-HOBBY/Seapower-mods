@@ -8,7 +8,10 @@ Its decisions come from GPT's own records in gpt-20261130/:
 
   omit       every path content-audit.json omits (the retired Greene F-35A
              component, the two AIM-424 overrides, 21 photos without recorded
-             source and their 24 profiles, the legacy SETUP/beta-support files);
+             source, the legacy SETUP/beta-support files) under the names the
+             published Gallery gives them, and the encyclopedia pictures that
+             show one of those 21 photos (read from Gallery/encyclopedia.js;
+             GPT listed 24 on 30 Nov 2026);
   override   every portable file GPT edited (instruction texts, Gallery data,
              RAAF native mission substitutions) ships as overrides/<path>.
              overrides/BASIS.json records the canonical bytes each one was
@@ -27,6 +30,7 @@ local-content-plan.json, edition-audit.json. Never uploads or installs.
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -34,7 +38,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'integration' / 'gallery'))
 import mno_local_recipes as recipes  # noqa: E402
+import publish  # noqa: E402
 
 GPT = HERE / 'gpt-20261130'
 OVERRIDES = HERE / 'overrides'
@@ -56,6 +62,39 @@ def tree(root):
     return {p.relative_to(root).as_posix(): p for p in root.rglob('*') if p.is_file()}
 
 
+def shipped_name(p):
+    """A path content-audit names, as the published Gallery names it: the
+    author's photos were *_sest.* and are *_author.* since December 2026."""
+    if p.startswith('Gallery/'):
+        out = publish.publish_path(p[len('Gallery/'):])
+        return 'Gallery/' + out if out else p
+    return p
+
+
+def gallery_omissions(canon, omit):
+    """The encyclopedia pictures (ui/profiles/<unit>.png) to leave out: those
+    whose photograph the edition omits, read from Gallery/encyclopedia.js,
+    instead of the 24 GPT listed on 30 Nov 2026: a unit that has since
+    got a credited photograph keeps its picture, and a new picture of an
+    omitted photograph is left out too. Returns (paths, restored)."""
+    if 'Gallery/encyclopedia.js' not in canon:
+        return {p for p in omit if p.startswith('ui/profiles/')}, []
+    enc = publish.read_catalogue(canon['Gallery/encyclopedia.js'].read_text(encoding='utf-8'), 'ENCYCLOPEDIA')
+    cat = publish.read_catalogue(canon['Gallery/catalogue.js'].read_text(encoding='utf-8'))
+    gone_files = {p[len('Gallery/'):] for p in omit if p.startswith('Gallery/images/')}
+    gone = {a['asset_id'] for a in cat['assets'] if a['file'] in gone_files}
+    by_lower = {p.lower(): p for p in canon if p.startswith('ui/profiles/')}
+    drop = set()
+    for u in enc['units']:
+        path = by_lower.get(f"ui/profiles/{u['unit_id']}.png".lower())
+        if path and u['asset_id'] in gone:
+            drop.add(path)
+    listed = {p for p in omit if p.startswith('ui/profiles/')}
+    pictured = {by_lower.get(f"ui/profiles/{u['unit_id']}.png".lower()) for u in enc['units']}
+    restored = sorted(p for p in listed - drop if p in pictured)
+    return drop | (listed - pictured), restored
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--canonical', type=Path, default=ROOT / 'integration/dist/SEST_Integration')
@@ -74,7 +113,10 @@ def main():
     basis = json.loads((OVERRIDES / 'BASIS.json').read_text(encoding='utf-8'))
     canon = tree(a.canonical)
     decided = {f['path']: f for f in audit['files']}
-    omit = {p for p, f in decided.items() if f['action'] == 'omit'}
+    omit = {shipped_name(p) for p, f in decided.items() if f['action'] == 'omit'}
+    profiles, restored = gallery_omissions(canon, omit)
+    omit = {p for p in omit if not p.startswith('ui/profiles/')} | profiles
+    decided = {shipped_name(p): f for p, f in decided.items()}
     edited = {p for p, f in decided.items() if f.get('changed') and not p.endswith('.dll')}
     old_recipes = {RENAMES.get(r['path'], r['path']) for r in old_plan['recipes']}
 
@@ -103,6 +145,27 @@ def main():
     for p in sorted(edited - set(canon)):            # GPT's additions (DISTRIBUTION-SCOPE.txt)
         if (OVERRIDES / p).is_file():
             final[p] = (OVERRIDES / p).read_bytes()
+    # The Gallery as shipped: no SEST name left in its text, and every unit
+    # its Encyclopedia tab lists with a shipped photograph has its picture.
+    for p, b in final.items():
+        if p.startswith('Gallery/') and p.rsplit('.', 1)[-1].lower() in ('txt', 'html', 'js', 'csv'):
+            left = publish.leftovers(b.decode('utf-8-sig', errors='replace'))
+            if left:
+                problems.append(f'{p}: SEST left in the shipped Gallery: {left[:3]}')
+    if 'Gallery/encyclopedia.js' in final:
+        enc = publish.read_catalogue(final['Gallery/encyclopedia.js'].decode('utf-8'), 'ENCYCLOPEDIA')
+        shipped = {a['asset_id'] for a in publish.read_catalogue(final['Gallery/catalogue.js'].decode('utf-8'))['assets']}
+        have = {p.lower() for p in final if p.startswith('ui/profiles/')}
+        lost = [u['unit_id'] for u in enc['units'] if u['asset_id'] in shipped
+                and f"ui/profiles/{u['unit_id']}.png".lower() not in have]
+        if lost:
+            problems.append(f'{len(lost)} encyclopedia picture(s) listed in Gallery/encyclopedia.js are missing: {lost[:5]}')
+    # CREDITS.txt states how many encyclopedia pictures ship: it must be the
+    # edition's own count, not the canonical pack's.
+    pictures = sum(1 for p in final if p.startswith('ui/profiles/') and p.lower().endswith('.png'))
+    said = re.search(rb'The (\d+) encyclopedia pictures', final.get('CREDITS.txt', b''))
+    if said and int(said.group(1)) != pictures:
+        problems.append(f'CREDITS.txt says {int(said.group(1))} encyclopedia pictures; the edition ships {pictures}')
     if problems:
         print('\n'.join('PROBLEM ' + x for x in problems))
         return 1
@@ -154,7 +217,8 @@ def main():
     plan_path.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     report = {'canonical': len(canon), 'omitted': len(omit & set(canon)), 'overrides': len(edited & set(final)),
               'final': len(files), 'portable': len(portable), 'local_recipes': len(local),
-              'new_recipe_candidates': new_paths, 'status': status, 'missing_overrides': missing}
+              'new_recipe_candidates': new_paths, 'status': status, 'missing_overrides': missing,
+              'encyclopedia_pictures_omitted': len(profiles), 'encyclopedia_pictures_restored': restored}
     (a.output / 'edition-audit.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(report))
     return 0

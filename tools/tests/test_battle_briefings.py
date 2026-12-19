@@ -133,8 +133,12 @@ class Photos(Built):
                 self.assertIn(category, filed[unit], f"{unit} -> {asset_id}")
             if unit in flies:
                 self.assertEqual(flies[unit], self.m["banners"][asset_id]["kind"] == "aircraft", f"{unit} -> {asset_id}")
+        # Since 19 Dec 2026 the gallery holds a real Typhoon-class submarine
+        # photo: the SSBNs may show it, never the Eurofighter.
         for unit in ("wp_ssbn_typhoon", "wp_ssbn_redoctober"):
-            self.assertNotIn(unit, self.m["units"])
+            if unit in self.m["units"]:
+                self.assertNotEqual(self.m["units"][unit], "typhoon", unit)
+                self.assertEqual(self.assets[self.m["units"][unit]]["category"], "Submarines", unit)
         self.assertEqual(self.m["units"]["raf_ef2000_fgr4"], "typhoon")
 
     def test_credits_file_and_gallery_cover_every_banner(self):

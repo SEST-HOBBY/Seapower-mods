@@ -126,6 +126,32 @@ class CommonsPhotos(unittest.TestCase):
         self.cp.apply()
         self.assertIn("wp_ss-27_tel\tother\tsame_type", self.cp.PROFILES.read_text(encoding="utf-8"))
 
+    def test_a_same_ship_photo_replaces_a_sister_ship_picture(self):
+        with self.cp.PROFILES.open("a", encoding="utf-8") as f:
+            f.write("wp_ss-27_tel\tother\tsame_type\tearlier\n")
+        self.write_review(verdict="same_ship")
+        self.cp.intake(self.kit, self.review)
+        self.cp.apply()
+        text = self.cp.PROFILES.read_text(encoding="utf-8")
+        # written as same_type: the encyclopedia calls it the unit's own type
+        self.assertIn("wp_ss-27_tel\ttopolm\tsame_type", text)
+        self.assertNotIn("wp_ss-27_tel\tother", text)
+        a = next(x for x in self.cp.load_catalogue()["assets"] if x["asset_id"] == "topolm")
+        self.assertEqual(a["reference_type"], "exact_ship_photo")
+
+    def test_a_same_ship_picture_is_kept_against_a_same_type_photo(self):
+        self.write_review(verdict="same_ship")
+        self.cp.intake(self.kit, self.review)
+        self.cp.apply()
+        with self.cp.SHEET.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        rows.append(dict(rows[0], asset_id="topolm2", file="topolm2.jpg", verdict="same_type",
+                         reference_type="exact_class_photo"))
+        shutil.copyfile(self.cp.STORE / "topolm.jpg", self.cp.STORE / "topolm2.jpg")
+        self.cp.write_sheet(rows)
+        self.cp.apply()
+        self.assertIn("wp_ss-27_tel\ttopolm\tsame_type", self.cp.PROFILES.read_text(encoding="utf-8"))
+
     def test_the_builder_notices_an_unapplied_sheet(self):
         self.write_review()
         self.cp.intake(self.kit, self.review)

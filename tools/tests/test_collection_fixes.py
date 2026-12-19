@@ -504,7 +504,7 @@ class StaleE7ASensors(unittest.TestCase):
     def setUpClass(cls):
         cls.build = builder()
         cls.game = read(cls.build.GAME_REFERENCE / "systems" / "sensors.ini")
-        cls.e7a = read(ROOT / "mods-source/3499239964/systems/sensors.ini")
+        cls.e7a = read(cls.build.STALE_SENSOR_REFERENCE)
         cls.rsa = read(ROOT / "mods-source/3413868677/systems/sensors.ini")
         cls.built = read(FIXES / "systems" / "sensors.ini")
 

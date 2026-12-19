@@ -258,6 +258,14 @@ EXCUSES = {
     "rats-keel": (
         "library", "R.A.T.S. Keel, a mod loader: code only. SEST holds it by design, as a "
         "takeover loader beside SEST's own; there is nothing to place"),
+    # Required Items from MNO 1.2 on the owner's decision (19 Dec 2026).
+    "controls-and-settings": (
+        "library", "Controls & Settings: a UI and settings library for mod authors, code "
+        "only; [CT] UNREP runs on it and there is nothing to place"),
+    "ct-unrep": (
+        "library", "[CT] UNREP: underway and vertical replenishment run in code, with "
+        "`#!extend` fittings on the stock replenishment ships; it acts in every mission "
+        "and no mission may depend on it"),
     "rats-sensor-views": (
         "library", "R.A.T.S. Sensor Views: sensor board, radar scope and sonar display "
         "windows, code only; it works in every mission and no mission may depend on it"),
@@ -867,7 +875,7 @@ MISSIONS.append(dict(
           variant="Variant2", name="HMAS Eyre"),
         U("blue", "SEST_RAN_Fleet", "ran_aor_supply", "escort",
           name="HMAS Supply"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "air",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "air",
           name="Wedgetail 01", alt=32000, weapons="Hold"),
         U("blue", "kc-46a", "usaf_kc-46a_boom", "tanker", name="Texaco 51",
           alt=26000, weapons="Hold",
@@ -1472,7 +1480,7 @@ MISSIONS.append(dict(
         U("blue", "SEST_RAAF_F-35A_JATM", "raaf_f-35a", "cap",
           squadron="Squadron3"),
         U("blue", "SEST_RAAF_F-35A_JATM", "raaf_f-35a", "cap", squadron="Squadron3"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew",
           weapons="Hold"),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_tindal", "tindal",
           name="RAAF Base Tindal", nation="australia", weapons="Hold"),
@@ -1630,7 +1638,7 @@ MISSIONS.append(dict(
         # S-500 (3496055699): the 40N6 launcher, flagged Russian.
         U("red", "s-500", "wp_S-500_40n6_tel", "red_sam", name="S-500 battery (Biak)",
           nation="Russia"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 02",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 02",
           weapons="Hold"),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_darwin", "home",
           name="RAAF Base Darwin", nation="australia", weapons="Hold"),
@@ -2390,7 +2398,7 @@ MISSIONS.append(dict(
         # (Before the Lifeline, 1988), and the helicopter over this convoy is
         # the player's own MH-60R on the Ship's Flight row.
         U("blue", "p-8-poseidon", "usn_p8", "air", squadron="Squadron3", alt=18000, weapons="Tight"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 03",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 03",
           weapons="Hold"),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_darwin", "darwin",
           name="RAAF Base Darwin", nation="australia", weapons="Hold"),
@@ -4463,7 +4471,7 @@ MISSIONS.append(dict(
           loadout="AirToAir", alt=30000),
         U("blue", "SEST_F-15EX_Revamp", "usaf_f-15ex_SEII", "eagles", name="Eagle II 22",
           loadout="AirToAir", alt=30000),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "wedgetail", name="Wedgetail 04",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "wedgetail", name="Wedgetail 04",
           alt=32000, weapons="Hold",
           route=[(-5.20, 136.00, 32000), (-5.00, 137.20, 32000)], loop=True),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_tindal", "tindal",
@@ -4584,7 +4592,7 @@ MISSIONS.append(dict(
           loadout="AirToAirIntercept", alt=40000),
         U("blue", "f-22", "usaf_f-22_s6", "raptors", name="Raptor 32",
           loadout="AirToAirIntercept", alt=40000),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "wedgetail", name="Wedgetail 02",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "wedgetail", name="Wedgetail 02",
           alt=32000, weapons="Hold",
           route=[(-11.00, 129.80, 32000), (-10.60, 130.60, 32000)], loop=True),
         U("blue", "french-air-force", "aus_a330_mrtt", "tanker", name="Dragon 41",
@@ -5366,12 +5374,14 @@ GROWLER_CONVENTIONAL = "SEST_SEAD120D/SEST_SEAD88C/SEST_SEAD88E"
 CAP = ("CAP|Combat Air Patrol|Fighter|2|"
        "AirToAir/AirToAirStealth/MurderHornetCAP/MurderHornetInterceptor/"
        + GROWLER_CONVENTIONAL)
-# `Recon` and `AEW` are stock fit names carried by the P-3C and E-2C. Nothing
-# in this roster defines either: the P-8 offers only ASW and AntiShip, and the
-# Wedgetail and Triton declare no AvailableLoadouts line at all. They still
-# match the role filter, and whatever the engine gives a fitless airframe is
-# its default - not a preset invented here to make a checker pass.
-RECON = "Recon|Maritime Patrol|MPA/ASW/ESM/AEW|1|ASW/AntiShip"
+# `Recon` and `AEW` are stock fit names carried by the P-3C and E-2C. The P-8
+# offers only ASW and AntiShip, and the Triton declares no AvailableLoadouts
+# line at all: it still matches the role filter, and whatever the engine gives
+# a fitless airframe is its default - not a preset invented here to make a
+# checker pass. The Wedgetail flies AEW: since MNO 1.2, E7A_Wedgetail is
+# Euromod - Modern RAN's raaf_e-7a, whose one fit it is (the retired Pog Frog
+# item declared none).
+RECON = "Recon|Maritime Patrol|MPA/ASW/ESM/AEW|1|ASW/AntiShip/AEW"
 # No helicopter declares a `Helicopter` role, which is very likely why the one
 # stock helicopter tasking row is commented out in the shipped campaign. `SAR`
 # is the only token the MH-60R declares that no other roster aircraft shares,

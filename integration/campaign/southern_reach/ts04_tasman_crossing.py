@@ -112,7 +112,7 @@ MISSION = dict(
           slot="CAP"),
         U("blue", "SEST_RAAF_F-35A_JATM", "raaf_f-35a", "cap", squadron="Squadron1",
           slot="CAP"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         U("blue", "merchants-expanded", "civ_ms_mairangi_bay", "group_a",
           name="MV Coral Pioneer"),

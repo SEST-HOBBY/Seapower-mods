@@ -130,7 +130,7 @@ internal static class WorldOperations
     {
         if (session != null || Now < nextBind) return;
         nextBind = Now + 2;
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("DynamicCampaignMod.Game.Session.CampaignSession", false) != null);
+        var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return;
         string campaignSha;
         using (var sha = SHA256.Create())

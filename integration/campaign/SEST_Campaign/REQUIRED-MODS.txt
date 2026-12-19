@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-173 mods. Each supplies a file a mission names directly - by
+171 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -27,8 +27,6 @@ Workshop id   supplies                         mod
 3587091564    a unit a mission places          3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
 3781062859    a unit a mission places          <<E-3G>>
 3673908868    a unit a mission places          <<Tu-16N>>
-3499239964    a unit a mission places          [DEPRECATED] E-7A Wedgetail
-3403661005    a model a unit draws             [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles
 3414146266    a unit a mission places          A-10A Thunderbolt II
 3459682829    a weapon a loadout hangs         A-10C
 3855256787    a weapon a loadout hangs         ADM-160-N MALD-N
@@ -213,15 +211,17 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (21), and left in the order
+Also enabled while this was built (23), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
 
+3817593145    library                          [CT] UNREP
 3774105087    library                          Automatic SAR
 3768036424    library                          Better TacMap
 3807187341    library                          Combat Cost Tracker
 3819427362    library                          Contact Log
+3839698527    library                          Controls & Settings
 3806686336    library                          Coordinated Strike Tool
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
@@ -300,7 +300,7 @@ to; the repository also builds each of them on its own.
 (local)       library                          SEST Name Fixes
 (local)       unit                             SEST RAAF Bases
 (local)       unit                             SEST RAAF F-35A JATM
-(local)       squadron                         SEST RAAF Wedgetail
+(local)       unit                             SEST RAAF Wedgetail
 (local)       unit                             SEST Rafale F5
 (local)       unit                             SEST RAN Fleet
 (local)       squadron                         SEST Raptor Squadrons
