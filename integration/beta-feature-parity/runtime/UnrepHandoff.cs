@@ -38,6 +38,15 @@ namespace Sest.RuntimeFixes;
 // [CT] UNREP only receives on. A supply system a mission gives a unit
 // (SupplySystem1_SystemName) is the mission author's, as before.
 //
+// Ticked is not enough: [CT] UNREP 0.2.20 is built for 0.9.3-261116 and
+// refuses to start on 261216b (Keel: Seapower-Scripts module ID mismatch),
+// while the game still merges its #!extend files. Without its code the cargo
+// holds it writes move nothing, so MNO's keys are what keep those ships
+// supplying. The prefix therefore hands a ship over only while [CT] UNREP's
+// code runs, which it takes from Harmony: a patch whose method comes from an
+// assembly loaded out of [CT] UNREP's Workshop folder (checked again at most
+// every 30 seconds until one is found, once per session after that).
+//
 // UnrepHandoff=0 in [Runtime] keeps MNO's sections always. UnrepHandoffShips
 // limits it to the listed unit ids (blank: every ship [CT] UNREP supplies).
 //
@@ -80,6 +89,14 @@ internal static class UnrepHandoff
 
 	private static readonly HashSet<string> logged = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+	// [CT] UNREP's code seen running (a Harmony patch from its folder); until
+	// then the next look is due at nextLook.
+	private static bool running;
+
+	private static DateTime nextLook = DateTime.MinValue;
+
+	private static bool waitLogged;
+
 	private sealed class Files
 	{
 		internal Dictionary<string, HashSet<string>> Mno;
@@ -113,6 +130,9 @@ internal static class UnrepHandoff
 			ships = UnrepHandoffRules.ParseShips(shipsOption);
 			files.Clear();
 			logged.Clear();
+			running = false;
+			nextLook = DateTime.MinValue;
+			waitLogged = false;
 			Api.Hooks(LoaderMethod(game), typeof(UnrepHandoff), "BeforeLoadSupply", null, HarmonyId);
 			active = true;
 			Api.Log("UNREP handoff on: " + decision.Reason + (ships.Count == 0 ? "" : " (only " + string.Join(", ", ships) + ")"));
@@ -215,6 +235,15 @@ internal static class UnrepHandoff
 			{
 				return true;
 			}
+			if (!UnrepRunning())
+			{
+				if (!waitLogged)
+				{
+					waitLogged = true;
+					Api.Log("UNREP handoff waiting: [CT] UNREP is enabled but its code is not running in this game (no patch from its folder), so " + unit + " and the other ships it fits out keep MNO's supply keys");
+				}
+				return true;
+			}
 			Dictionary<string, List<string>> merged = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 			foreach (string section in ini.getNamesOfAllSections())
 			{
@@ -242,6 +271,37 @@ internal static class UnrepHandoff
 			Api.LogFailure("UNREP handoff off for this session", error);
 			return true;
 		}
+	}
+
+	private static bool UnrepRunning()
+	{
+		if (running)
+		{
+			return true;
+		}
+		DateTime now = DateTime.UtcNow;
+		if (now < nextLook)
+		{
+			return false;
+		}
+		nextLook = now.AddSeconds(30);
+		running = UnrepCodeRunning(unrepFolders);
+		return running;
+	}
+
+	// True when a Harmony patch in the game comes from an assembly loaded out
+	// of one of these folders (Keel and Anchor Chain load a mod's DLL from its
+	// Workshop folder).
+	internal static bool UnrepCodeRunning(IList<string> folders)
+	{
+		foreach (PatchCensus.Entry entry in PatchCensus.Collect())
+		{
+			if (UnrepHandoffRules.InFolderNamed(entry.Location, folders))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// MNO's own keys and [CT] UNREP's for a unit file, or null when the file is
