@@ -3435,14 +3435,16 @@ def layer_index():
     order, then the game's own files. Paths match without regard to case, as
     the game's layer index does (OrdinalIgnoreCase)."""
     rank = load_rank()
-    # SEST Stat Fixes builds after every pack and only sets published figures
-    # (mass, range, speed, warhead...), never a model or effect key, and it
-    # refuses a key another SEST stub sets. Reading its previous build here
-    # would make this pack's guards depend on whether that output is on disk
-    # (build_all --from-scratch deletes it first, a plain run does not).
+    # SEST Stat Fixes and SEST Aerial Refuelling build after every pack and
+    # only set published figures (mass, range, speed, warhead...) or refuelling
+    # data, never a model or effect key this pack guards, and they refuse a key
+    # another SEST stub sets. Reading their previous build here would make this
+    # pack's guards depend on whether that output is on disk (build_all
+    # --from-scratch deletes it first, a plain run does not).
+    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling"}
     layers = [(rank.get("SEST_Integration", -1), "SEST_Integration", p)
               for p in sorted((ROOT / "integration").glob("*/SEST_*"))
-              if p.is_dir() and p.parent.name != "dist" and p.name != "SEST_Stat_Fixes"]
+              if p.is_dir() and p.parent.name != "dist" and p.name not in late]
     layers += [(r, t, MODS / t) for t, r in rank.items()
                if t != "SEST_Integration" and (MODS / t).is_dir()]
     layers.append((len(rank), "_vanilla/original", MODS / "_vanilla" / "original"))
