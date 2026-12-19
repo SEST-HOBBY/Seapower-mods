@@ -182,3 +182,10 @@ SEST's own portraits in this folder:
 The photographs show real officers, used only as likenesses. A
 commander's name, rank, career, strengths and flaws in the game are made
 up by the campaign and say nothing about the person pictured.
+
+Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Steam Workshop
+3820272150): when that mod is loaded and WorldCommandersPacific2027=1 is
+under [Runtime], GCO also shows its portraits for usn, plan, jmsdf,
+soviet, ran, rokn, rocn, philippine, read from that mod's own portraits
+folder. None of its files are in this pack; the portraits are its
+author's. Off when the line is absent.

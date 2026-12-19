@@ -109,7 +109,7 @@ MISSION = dict(
           weapons="Tight", slot="CAP"),
         U("blue", "SEST_RAAF_F-35A_JATM", "raaf_f-35a", "cap", squadron="Squadron1",
           weapons="Tight", slot="CAP"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         U("red", "liaoning-type-001", "plan_cv16_liaoning", "network", name="Liaoning", variant="Variant3",
           weapons="Tight", route=[(-39.60, 152.90, 0)], telegraph=3),

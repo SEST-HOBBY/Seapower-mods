@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.10.2";
+	internal const string Version = "1.12.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -232,7 +232,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (while each is still the reviewed picture), adds SEST's own, and
 			// gives the traits and navies it names new words; DCM's own campaigns
 			// and files are untouched (WorldCommanders.cs). Binds DCM on its own,
-			// never throws and logs one line either way.
+			// never throws and logs one line either way. Another campaign mod's
+			// portraits the manifest lists under "external" (Pacific 2027) are
+			// added only with their own switch at 1 (WorldCommandersPacific2027,
+			// off when absent) and while that mod is loaded, read in place.
+			WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");
 			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
@@ -381,11 +385,22 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
-			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
+			// UNREP handoff (MNO 1.2 ships UnrepHandoff=0 until it has run in
+			// game with [CT] UNREP ticked): while AGM-114's [CT] UNREP (3817593145)
 			// is enabled, a ship it fits out as a supplier loads with its supply
 			// sections only; MNO's extra supply keys are left out (UnrepHandoff.cs).
 			// UnrepHandoff=0 keeps MNO's.
 			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path, fullName);
+			// 1.11, default on (owner, 19 Dec 2026): the game's ini writer
+			// rewrote a key containing the old value, losing scenario high
+			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
+			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
+			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
+			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
+			// loadouts"): an aircraft offers every load any ticked mod lists
+			// for it, not only the highest mod's list (LoadoutMerge.cs,
+			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
+			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

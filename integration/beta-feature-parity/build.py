@@ -142,6 +142,11 @@ def main():
     compile('WorldCommanderBookTests.exe', [HERE / 'tests/WorldCommanderBookTests.cs'])
     compile('WorldRussianNavyTests.exe', [HERE / 'tests/WorldRussianNavyTests.cs'])
     compile('WorldCommandersTests.exe', [HERE / 'tests/WorldCommandersTests.cs'])
+    # Stand-in for Pacific 2027's assembly (DynamicCampaignMod.Fork): the
+    # world-commanders test reads its portraits in place while it is loaded.
+    (generated / 'Pacific2027StandIn.cs').write_text('namespace DynamicCampaignModFork { public static class StandIn {} }\n')
+    (out / 'p2027').mkdir(exist_ok=True)
+    compile('p2027/DynamicCampaignMod.Fork.dll', [generated / 'Pacific2027StandIn.cs'], False)
     compile('WorldBattleBriefingTests.exe', [HERE / 'tests/WorldBattleBriefingTests.cs'])
     compile('LocalWeatherTests.exe', [HERE / 'tests/LocalWeatherTests.cs', HERE / 'runtime/LocalWeatherPolicy.cs', HERE / 'runtime/StormMapGeometry.cs'])
     compile('SeaIceTests.exe', [HERE / 'tests/SeaIceTests.cs', HERE / 'tests/SeaIceGolden.g.cs', HERE / 'runtime/SeaIceModel.cs',

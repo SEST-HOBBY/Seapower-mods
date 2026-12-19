@@ -30,16 +30,6 @@
    "title": "<<Tu-16N>>"
   },
   {
-   "id": "3499239964",
-   "supplies": "a unit a mission places",
-   "title": "[DEPRECATED] E-7A Wedgetail"
-  },
-  {
-   "id": "3403661005",
-   "supplies": "a model a unit draws",
-   "title": "[DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles"
-  },
-  {
    "id": "3414146266",
    "supplies": "a unit a mission places",
    "title": "A-10A Thunderbolt II"
@@ -4271,16 +4261,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "ammunition/agm-114": {
-   "unit": "agm-114",
-   "supplier": "3403661005",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft/S-70B-2_Seahawk.ini",
-    "ammunition_overwrite/agm-114_SEST_stat.ini"
-   ]
-  },
   "ammunition/am_slyflash": {
    "unit": "am_slyflash",
    "supplier": "3629144864",
@@ -7836,16 +7816,6 @@
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 08 - The Open Door.ini"
-   ]
-  },
-  "aircraft/e7a_wedgetail": {
-   "unit": "E7A_Wedgetail",
-   "supplier": "3499239964",
-   "mno_copy": false,
-   "uses": 33,
-   "examples": [
-    "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact.ini",
-    "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route.ini"
    ]
   },
   "aircraft/eaf_m2kbm": {
@@ -13987,16 +13957,6 @@
     "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini"
    ]
   },
-  "aircraft/s-70b-2_seahawk": {
-   "unit": "S-70B-2_Seahawk",
-   "supplier": "3403661005",
-   "mno_copy": true,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/se_jas-39": {
    "unit": "se_jas-39",
    "supplier": "3520352434",
@@ -14765,10 +14725,10 @@
    "unit": "usaf_e-3g",
    "supplier": "3781062859",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 6,
    "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/player_task_force_roster.ini"
    ]
   },
   "aircraft/usaf_f-117": {
@@ -15474,15 +15434,6 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "vessels/usn_dd_spruance": {
-   "unit": "usn_dd_spruance",
-   "supplier": "3403661005",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "vessels_overwrite/usn_dd_spruance_CrossDeck_SEST.ini"
    ]
   },
   "vessels/usn_dd_spruance_1994": {
@@ -16750,15 +16701,6 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "vessels/usn_ffg_oliver_hazard_perry": {
-   "unit": "usn_ffg_oliver_hazard_perry",
-   "supplier": "3403661005",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "vessels_overwrite/usn_ffg_oliver_hazard_perry_CrossDeck_SEST.ini"
    ]
   },
   "vessels/usn_ffg_oliver_hazard_perry_mlu": {
@@ -18875,19 +18817,17 @@
   }
  },
  "stats": {
-  "required_items": 219,
-  "units_named": 2800,
-  "units_from_required_items": 1818,
+  "required_items": 217,
+  "units_named": 2799,
+  "units_from_required_items": 1813,
   "names_that_are_not_units": 195,
-  "suppliers": 185
+  "suppliers": 183
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
   "3587091564": "3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)",
   "3781062859": "<<E-3G>>",
   "3673908868": "<<Tu-16N>>",
-  "3499239964": "[DEPRECATED] E-7A Wedgetail",
-  "3403661005": "[DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles",
   "3414146266": "A-10A Thunderbolt II",
   "3459682829": "A-10C",
   "3855256787": "ADM-160-N MALD-N",
