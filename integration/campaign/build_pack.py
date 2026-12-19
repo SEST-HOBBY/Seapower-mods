@@ -7501,8 +7501,11 @@ def render(mission, placed, members):
     # In-mission events (mission_events.py): reinforcements, tripwires,
     # chance groups, side changes, withdrawals and weather fronts, each one
     # stock trigger. Written before the slot check below, which covers them.
+    keys_by_tag = {tag: keys for entries in placed.values() for tag, keys, *_ in entries}
     mission_events.render(mission, members, centre, trigger, refs, area_condition,
-                          destroyed_condition, trigger_marks)
+                          destroyed_condition, trigger_marks,
+                          stores=lambda tag: scripted_stores(keys_by_tag[tag]["Type"],
+                                                             keys_by_tag[tag]))
     # The campaign's intelligence picture (campaign_intel.py): the player's
     # sensors classifying an entry the Situation screen does not know yet.
     if mission.get("_intel") and mission["group"] != "dispatch":

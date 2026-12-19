@@ -40,6 +40,39 @@ key it reads):
             can follow what happened (Action_VariableSet)
   intel     the command-net line that tells the player (Action_Taskforce1_Intel)
 
+Desert Storm-style tools (owner, 19 Dec 2026: "use that type of mods design
+in terms of mission to deepen mno campaign"; design notes in the Claude Doc
+"Desert Storm-style missions for MNO"). Each is a key the game's own loader
+reads (SceneCreator, 0.9.3-261216b) and Triassic's missions already write:
+
+  start     when=start(): the stock OnMissionStart condition (Pacific Strike
+            Task Force 08 Defense of North Borneo switches a ship's systems
+            off this way)
+  sensors   named units' sensors off and barred from switching on, or allowed
+            and switched on (Action_EnableDisableSensorSystems=Disable|Enable:
+            Hunt for Belgrano, North Borneo). Radar bait is a SAM site shut
+            down at start and switched on by a tripwire
+  launch    named shooters fire at named targets (Action_Units are the
+            shooters, Action_TargetUnits the targets, Action_AttackAmmunition,
+            Action_AttackSalvo: Hunt for Belgrano Trigger6). The game fires
+            only at a target its side already holds a contact on, and only a
+            round the shooter carries that fits the target
+  voice     the game's own spoken cue for the player (Action_Taskforce1_
+            VoiceMessage: Breakthrough); the player's nation's voice, English
+            where that nation has none
+  timer     an on-screen countdown to a minute event's time, or its removal
+            (Action_MissionTimer: Carriers at War - Britain (1982))
+  after     this event waits for another: shipped Disabled=True, then the
+            other event enables AND reactivates it, so a minute here counts
+            from the moment the other fired (Condition.Reactivate restarts a
+            Time condition at now + Condition_Time; enabling alone does not -
+            Carriers at War's "thirty minutes after the carrier loss")
+  repeat    a minute event fires again every that many minutes (Repeatable=
+            True: the game reactivates its conditions after each firing, as
+            Hormuz's repeated air strike does)
+  stops     switches named events off (Action_DisableTriggers), so a repeat
+            ends when, say, its launcher is destroyed
+
 A trigger has ONE Action_Units list, so an event that moves more than one
 set of units writes its first unit action on the event's own trigger and
 each further one on a trigger of its own, shipped Disabled=True and enabled
@@ -67,11 +100,20 @@ import math
 
 CLOUDS = ("Clear", "Scattered", "Scattered_1", "Scattered_2", "Broken",
           "Broken_2", "Broken_3", "Overcast")
-WHEN_KINDS = ("minute", "area", "destroyed", "classified", "detected")
-UNIT_ACTIONS = ("release", "transfer", "retreat", "reveal")
+WHEN_KINDS = ("minute", "area", "destroyed", "classified", "detected", "start")
+UNIT_ACTIONS = ("release", "transfer", "retreat", "reveal", "sensors", "launch")
+OTHER_ACTIONS = ("weather", "sets", "intel", "voice", "timer", "stops")
 KEYS = {"name", "when", "not_before", "release", "chance", "transfer", "retreat",
-        "reveal", "weather", "sets", "intel"}
+        "reveal", "weather", "sets", "intel", "sensors", "launch", "voice", "timer",
+        "after", "repeat", "stops"}
 SIDES = {"blue": "Taskforce1", "red": "Taskforce2", "neutral": "Neutral"}
+# The player's cues stock missions play (Breakthrough, Carriers at War); the
+# clips are the game's own, so nothing new is recorded or shipped.
+VOICES = ("NewIntelReceived", "NewTaskReceived", "ObjectiveComplete",
+          "MissionComplete", "MissionFail")
+# What a repeating event may do each time: fire, show, switch, tell. A side
+# change, a release or a withdrawal happens once.
+REPEATABLE = {"launch", "reveal", "sensors", "intel", "voice"}
 
 
 def E(name, when, **kw):
@@ -98,6 +140,11 @@ def classified(units, by="blue", min_units=1):
 
 def detected(units, by="blue", min_units=1):
     return dict(kind="detected", units=units, by=by, min_units=min_units)
+
+
+def start():
+    """The moment the mission starts (stock OnMissionStart)."""
+    return dict(kind="start")
 
 
 def like(mission, ref, station, **kw):
@@ -146,6 +193,9 @@ def check(mission, quiet_min):
             m = when.get("minute")
             if isinstance(m, bool) or not isinstance(m, (int, float)) or not 0 < m < mission["minutes"]:
                 _fail(mission, f"{name}: minute {m!r} is outside the {mission['minutes']}-minute plan")
+        elif when["kind"] == "start":
+            if set(when) - {"kind"}:
+                _fail(mission, f"{name}: start() takes nothing")
         elif not _list(when.get("units")):
             _fail(mission, f"{name}: when names no units")
         if when["kind"] == "area":
@@ -161,8 +211,9 @@ def check(mission, quiet_min):
         if nb is not None and (isinstance(nb, bool) or not isinstance(nb, (int, float))
                                or not 0 <= nb < mission["minutes"]):
             _fail(mission, f"{name}: not_before {nb!r} is outside the plan")
-        if not any(ev.get(k) for k in UNIT_ACTIONS + ("weather", "sets", "intel")):
+        if not any(ev.get(k) for k in UNIT_ACTIONS + OTHER_ACTIONS):
             _fail(mission, f"{name} does nothing")
+        _check_tools(mission, name, ev)
         chance = ev.get("chance")
         if chance is not None:
             if isinstance(chance, bool) or not isinstance(chance, (int, float)) or not 0 < chance < 1:
@@ -200,6 +251,8 @@ def check(mission, quiet_min):
         if ev.get("sets") and ev["sets"] not in mission.get("declares", []):
             mission.setdefault("declares", []).append(ev["sets"])
         by_name[name] = ev
+
+    _check_links(mission, by_name)
 
     # Held stations and the events that release them.
     anchor = (mission.get("anchor") or "").partition("#")[0]
@@ -256,6 +309,118 @@ def check(mission, quiet_min):
     return by_name
 
 
+def _station_sides(mission, spec):
+    """The sides of the units a station ref (or list of refs) names."""
+    sides = set()
+    for ref in _list(spec):
+        st = ref.partition("#")[0]
+        here = {u["side"] for u in mission["units"] if u["station"] == st}
+        if not here:
+            _fail(mission, f"names station {st!r}, which places nothing")
+        sides |= here
+    return sides
+
+
+def _check_tools(mission, name, ev):
+    """The Desert Storm-style keys, one event at a time."""
+    kind = ev["when"]["kind"]
+    if kind == "start" and (ev.get("release") or ev.get("chance") is not None):
+        _fail(mission, f"{name}: nothing is released at the start; place it, or hold it "
+                       "for a later event")
+    if ev.get("sensors") is not None:
+        sn = ev["sensors"]
+        if (not isinstance(sn, dict) or set(sn) - {"units", "on"} or not _list(sn.get("units"))
+                or not isinstance(sn.get("on"), bool)):
+            _fail(mission, f"{name}: sensors=dict(units=..., on=True|False)")
+    if ev.get("launch") is not None:
+        ln = ev["launch"]
+        if (not isinstance(ln, dict) or set(ln) - {"shooters", "targets", "ammunition", "salvo"}
+                or not _list(ln.get("shooters")) or not _list(ln.get("targets"))):
+            _fail(mission, f"{name}: launch=dict(shooters=..., targets=..., "
+                           "ammunition=..., salvo=n)")
+        salvo = ln.get("salvo", 1)
+        if isinstance(salvo, bool) or not isinstance(salvo, int) or not 1 <= salvo <= 8:
+            _fail(mission, f"{name}: salvo is 1-8 rounds per shooter and target")
+        ammo = ln.get("ammunition")
+        if ammo is not None and (not isinstance(ammo, str) or not ammo.strip()):
+            _fail(mission, f"{name}: ammunition names a round file, or is left out")
+        shooters = _station_sides(mission, ln["shooters"])
+        targets = _station_sides(mission, ln["targets"])
+        if len(shooters) != 1 or shooters & targets or "neutral" in shooters | targets:
+            _fail(mission, f"{name}: a launch is one side's shooters at the other side's "
+                           f"units (shooters {sorted(shooters)}, targets {sorted(targets)})")
+    if ev.get("voice") is not None and ev["voice"] not in VOICES:
+        _fail(mission, f"{name}: voice is one of the game's cues {VOICES}")
+    if ev.get("timer") is not None:
+        tm = ev["timer"]
+        shown = isinstance(tm, dict) and set(tm) == {"show", "to", "label"}
+        hidden = isinstance(tm, dict) and set(tm) == {"hide"}
+        if not (shown or hidden):
+            _fail(mission, f"{name}: timer=dict(show=id, to=<minute event>, label=text) "
+                           "or dict(hide=id)")
+        tid = tm.get("show") or tm.get("hide")
+        if not isinstance(tid, str) or not tid.isidentifier():
+            _fail(mission, f"{name}: a timer id is an identifier, not {tid!r}")
+        if shown and (not isinstance(tm["label"], str) or not tm["label"].strip()
+                      or len(tm["label"]) > 40):
+            _fail(mission, f"{name}: a timer label is short words on the screen (1-40)")
+    if ev.get("repeat") is not None:
+        if ev["repeat"] is not True:
+            _fail(mission, f"{name}: repeat=True or left out")
+        if kind != "minute":
+            _fail(mission, f"{name}: only a minute event repeats (every that many minutes)")
+        if ev["when"]["minute"] < 2:
+            _fail(mission, f"{name}: a repeat under two minutes is a stream, not an event")
+        once = {k for k in KEYS - {"name", "when", "repeat", "after"} if ev.get(k)} - REPEATABLE
+        if once:
+            _fail(mission, f"{name}: {sorted(once)} happen once; a repeat may only "
+                           f"{sorted(REPEATABLE)}")
+    if ev.get("after") is not None:
+        if ev.get("release") or ev.get("chance") is not None:
+            _fail(mission, f"{name}: a follow-on event releases nothing; hold the group for "
+                           "a tripwire of its own")
+        if ev.get("not_before") is not None:
+            _fail(mission, f"{name}: a follow-on event's time counts from the event it "
+                           "follows, so not_before means nothing")
+    if ev.get("stops") is not None and (not _list(ev["stops"])
+                                        or not all(isinstance(x, str) for x in _list(ev["stops"]))):
+        _fail(mission, f"{name}: stops names events")
+
+
+def _check_links(mission, by_name):
+    """after=, stops= and timer to= name events of this mission; a chain of
+    afters ends in an event that is not waiting itself."""
+    for name, ev in by_name.items():
+        parent = ev.get("after")
+        if parent is not None:
+            if parent not in by_name or parent == name:
+                _fail(mission, f"{name}: after={parent!r} names no other event")
+            seen, at = {name}, parent
+            while at is not None:
+                if at in seen:
+                    _fail(mission, f"{name}: after= goes round in a circle")
+                seen.add(at)
+                at = by_name[at].get("after")
+        for other in _list(ev.get("stops")):
+            if other not in by_name or other == name:
+                _fail(mission, f"{name}: stops {other!r}, which is no other event")
+        tm = ev.get("timer") or {}
+        if tm.get("show"):
+            to = by_name.get(tm["to"])
+            if to is None or to["when"]["kind"] != "minute":
+                _fail(mission, f"{name}: a timer counts down to a minute event; "
+                               f"{tm['to']!r} is not one")
+    shown = {}
+    for name, ev in by_name.items():
+        tm = ev.get("timer") or {}
+        if tm.get("show"):
+            shown.setdefault(tm["show"], name)
+    for name, ev in by_name.items():
+        tm = ev.get("timer") or {}
+        if tm.get("hide") and tm["hide"] not in shown:
+            _fail(mission, f"{name}: hides timer {tm['hide']!r}, which no event shows")
+
+
 def joins_from(ev):
     """The earliest minute an event's units can be in the mission."""
     return ev["when"]["minute"] if ev["when"]["kind"] == "minute" else ev["not_before"]
@@ -300,6 +465,8 @@ def language(mission, ini_text):
     for ev in mission.get("events", []):
         if ev.get("intel"):
             out.append(f"Event{ev['name']}Intel={ini_text(ev['intel'])}")
+        if (ev.get("timer") or {}).get("show"):
+            out.append(f"Event{ev['name']}TimerLabel={ini_text(ev['timer']['label'])}")
     return out
 
 
@@ -328,11 +495,16 @@ def _retreat_points(mission, name, units, to):
 
 
 def render(mission, members, centre, trigger, refs, area_condition,
-           destroyed_condition, trigger_marks):
+           destroyed_condition, trigger_marks, stores=None):
     """Write each event as triggers through build_pack's trigger(); the
     other callables are build_pack's own, passed in rather than imported
-    (build_pack runs as __main__)."""
+    (build_pack runs as __main__). `stores(tag)` is the set of rounds a
+    placed unit carries, for a launch's ammunition."""
     held_tags = mission.get("_held", {})
+    waiting = {}
+    for ev in mission.get("events", []):
+        if ev.get("after"):
+            waiting.setdefault(ev["after"], []).append(f"Event {ev['name']}")
     for ev in mission.get("events", []):
         name = ev["name"]
         when = ev["when"]
@@ -342,7 +514,9 @@ def render(mission, members, centre, trigger, refs, area_condition,
 
         cond, expr = [], "<Condition1>"
         k = when["kind"]
-        if k == "minute":
+        if k == "start":
+            cond = ["Condition_Condition1_Type=OnMissionStart"]
+        elif k == "minute":
             cond = ["Condition_Condition1_Type=Time",
                     f"Condition_Condition1_Time={round(when['minute'] * 60)}"]
         elif k == "area":
@@ -362,9 +536,28 @@ def render(mission, members, centre, trigger, refs, area_condition,
                      f"Condition_Condition2_Time={round(ev['not_before'] * 60)}"]
             expr += " AND <Condition2>"
         main = cond + [f"ConditionsCompleted={expr}"]
+        if ev.get("after"):
+            main.insert(0, "Disabled=True")
+        if ev.get("repeat"):
+            main.insert(0, "Repeatable=True")
         chance = ev.get("chance")
         if ev.get("intel") and chance is None:
             main.append(f"Action_Taskforce1_Intel=Event{name}Intel")
+        if ev.get("voice") and chance is None:
+            main.append(f"Action_Taskforce1_VoiceMessage={ev['voice']}")
+        tm = ev.get("timer") or {}
+        if tm.get("show"):
+            main += ["Action_MissionTimer=Show", f"Action_MissionTimerId={tm['show']}",
+                     "Action_MissionTimerSide=Taskforce1", "Action_MissionTimerCountUp=False",
+                     "Action_MissionTimerSourceTrigger=" + trigger_marks(f"Event {tm['to']}"),
+                     "Action_MissionTimerSourceCondition=Condition1",
+                     f"Action_MissionTimerLabel=Event{name}TimerLabel"]
+        elif tm.get("hide"):
+            main += ["Action_MissionTimer=Hide", f"Action_MissionTimerId={tm['hide']}",
+                     "Action_MissionTimerSide=Taskforce1"]
+        if ev.get("stops"):
+            main.append("Action_DisableTriggers=" + trigger_marks(
+                *(f"Event {n}" for n in _list(ev["stops"]))))
         w = ev.get("weather") or {}
         if "sea" in w:
             main.append(f"Action_SetSeaState={w['sea']}")
@@ -408,6 +601,26 @@ def render(mission, members, centre, trigger, refs, area_condition,
                                         + (f"|{level}" if level else ""),
                                         f"Action_UnitRevealTime={r.get('seconds', -1)}",
                                         f"Action_Units={','.join(tags(r['units']))}"], None))
+        if ev.get("sensors"):
+            sn = ev["sensors"]
+            blocks.append(("sensors", [
+                f"Action_EnableDisableSensorSystems={'Enable' if sn['on'] else 'Disable'}",
+                f"Action_Units={','.join(tags(sn['units']))}"], None))
+        if ev.get("launch"):
+            ln = ev["launch"]
+            shooters = tags(ln["shooters"])
+            ammo = ln.get("ammunition")
+            if ammo and stores is not None:
+                short = [t for t in shooters if ammo not in stores(t)]
+                if short:
+                    raise SystemExit(f"{mission['key']}: event {name} fires {ammo!r} from "
+                                     f"{short}, which do not carry it")
+            lines = [f"Action_Units={','.join(shooters)}",
+                     f"Action_TargetUnits={','.join(tags(ln['targets']))}"]
+            if ammo:
+                lines.append(f"Action_AttackAmmunition={ammo}")
+            lines.append(f"Action_AttackSalvo={ln.get('salvo', 1)}")
+            blocks.append(("fires", lines, None))
 
         follow = []
         if blocks:
@@ -419,14 +632,23 @@ def render(mission, members, centre, trigger, refs, area_condition,
             follow.append(f"Event {name}, {label}")
         if chance is not None:
             released = tags(ev["release"])
-            trigger(f"Event {name} found", [
-                "Disabled=True",
-                "Condition_Type=UnitDetected", "Condition_Taskforce=Taskforce1",
-                f"Condition_Units={','.join(released)}", "Condition_MinimumUnits=1",
-                f"Action_Taskforce1_Intel=Event{name}Intel"])
+            found = ["Disabled=True",
+                     "Condition_Type=UnitDetected", "Condition_Taskforce=Taskforce1",
+                     f"Condition_Units={','.join(released)}", "Condition_MinimumUnits=1",
+                     f"Action_Taskforce1_Intel=Event{name}Intel"]
+            if ev.get("voice"):
+                found.append(f"Action_Taskforce1_VoiceMessage={ev['voice']}")
+            trigger(f"Event {name} found", found)
             follow.append(f"Event {name} found")
-        if follow:
+        later = waiting.get(name, [])
+        if follow or later:
             # Marks, resolved to Trigger{n} once every trigger is written.
-            main.append("Action_EnableTriggers=" + trigger_marks(*follow))
+            main.append("Action_EnableTriggers=" + trigger_marks(*follow, *later))
+        # A follow-up of a repeat has to run again each time, and a follow-on
+        # event counts its minute from now: both are reactivated, which
+        # restarts a Time condition at now + Condition_Time.
+        again = (follow if ev.get("repeat") else []) + later
+        if again:
+            main.append("Action_ReactivateTriggers=" + trigger_marks(*again))
 
 
