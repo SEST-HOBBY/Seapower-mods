@@ -10,7 +10,8 @@
 4. Run a fresh scenario and new GCO save before changing an existing campaign. Check command selection, battle preparation, mission end/continue, debrief, persistence after save/reload, and the world map.
 5. On the beta, test planning-map topography, F11 campaign totals, local weather effects and UI Follow-up. These are not acceptance requirements on default 261116.
 6. Test optional integrations separately, with disposable saves. The next update's AAR/KC-10, Reefwatch and DCM extensions are not part of the accepted standard 1.2 profile. Do not combine them before independent checks.
-7. Report the exact profile, mission or campaign, action, actual result and expected result. Capture Player.log and BepInEx/Keel-report.txt from the same completed session; record screenshots when useful.
+7. To test Pacific 2027 commander portraits without enabling Extras, use the [isolated GCO portrait test](mno/PACIFIC-2027-PORTRAITS.md). Do not launch the author's full campaign without all its Required Items.
+8. Report the exact profile, mission or campaign, action, actual result and expected result. Capture Player.log and BepInEx/Keel-report.txt from the same completed session; record screenshots when useful.
 
 For installation and troubleshooting use the [current player manual](mno/manual/MNO-MANUAL.md). For campaign-specific objectives and historical checks, use the detailed test cards below.
 

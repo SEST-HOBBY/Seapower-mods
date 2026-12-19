@@ -61,6 +61,10 @@ The collection provides the original creators' units and tools. Bungalow's Dynam
 
 Leave the order as loaded. **Sort** and **Move dependencies** can place other mods above MNO and undo fixes. The red dependency markers beside MNO and Loader are expected.
 
+### Optional Pacific 2027 commander portraits in GCO
+
+Subscribe to the main [Pacific 2027 campaign (3820272150)](https://steamcommunity.com/sharedfiles/filedetails/?id=3820272150) if you want its commander portraits. Steam lists Pacific 2027 Extras (3855294021) among the author's full-campaign Required Items and may download it too. For an isolated **GCO portrait test only**, enable the main campaign at the bottom of the standard MNO profile and leave Extras disabled. The main campaign assembly must actually load; this combination is not gameplay-accepted. Follow the author's required items when playing the full Pacific 2027 campaign. See [portrait-only testing and full-campaign requirements](../PACIFIC-2027-PORTRAITS.md) for the exact distinction.
+
 ### Updating
 
 From 1.1.1, subscribe to the collection again for the new items, load the 1.2 profile and renew Keel's trust when prompted. The four items removed from the profile are listed in `REQUIRED-MODS.txt`. Keep any that other profiles need.

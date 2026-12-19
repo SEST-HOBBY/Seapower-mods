@@ -35,7 +35,7 @@ back what it cannot do.
 
 **Release branch:** `feature/mno-r16` (the repository default). The public Steam release remains **1.2**. The next compatibility update is in development; do not treat unreleased branch changes as published features.
 
-**Optional integration review (20 Dec 2026):** the candidate AAR Keel adapter, True Squadron KC-10A, Reefwatch and both DCM extensions passed initial offline checks. They are not new Required Items and are not yet accepted for public gameplay. Pacific 2027 commander portraits are already implemented in 1.2 when its campaign assembly is loaded; Extras is not a portrait-file dependency. Ghost Shark XXL remains experimental and requires a verified matching XL/bridge version.
+**Optional integration review (20 Dec 2026):** the candidate AAR Keel adapter, True Squadron KC-10A, Reefwatch and both DCM extensions passed initial offline checks. They are not new Required Items and are not yet accepted for public gameplay. Pacific 2027 commander portraits are already implemented in 1.2 when its campaign assembly is loaded; Extras is an upstream Required Item for playing the full Pacific 2027 campaign, but not a portrait-file dependency in MNO. See [Pacific 2027: portrait-only testing vs. the full campaign](docs/mno/PACIFIC-2027-PORTRAITS.md). Ghost Shark XXL remains experimental and requires a verified matching XL/bridge version.
 
 ## Build and developer reference
 

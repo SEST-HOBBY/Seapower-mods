@@ -11,7 +11,7 @@
 | Aircraft and naval operations | Aircraft loadout merging, native aerial refuelling data for 168 aircraft, cross-deck operations, replenishment and interoperability fixes. |
 | Interface | Gallery and encyclopedia, mission-end choice, preparation and debrief fixes; selected beta-only UI Follow-up features. |
 | Beta-only features | Local weather effects on sensor lines of sight, planning-map topography, F11 cumulative campaign totals and UI Follow-up. |
-| Pacific 2027 portraits | Optional import from the enabled Pacific 2027 campaign mod; read in place from the author's folder. |
+| Pacific 2027 portraits | Optional import from the enabled Pacific 2027 campaign mod; read in place from the author's folder. Extras is not used by the portrait reader; it is a full-campaign Required Item. [Setup distinction](mno/PACIFIC-2027-PORTRAITS.md). |
 | RAN Ghost Shark XL and Echidna | Existing integrations; not the experimental XXL package. |
 
 **Next update (unreleased):** AAR Keel, True Squadron KC-10A, Reefwatch, DCM Expanded Ground Forces and DCM Construction Extension are under optional compatibility review; offline checks are not gameplay acceptance. Pacific 2027 Extras substitution and Ghost Shark XXL require separate review.
