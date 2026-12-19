@@ -18886,9 +18886,9 @@
  },
  "stats": {
   "required_items": 219,
-  "units_named": 2907,
+  "units_named": 2960,
   "units_from_required_items": 1819,
-  "names_that_are_not_units": 195,
+  "names_that_are_not_units": 248,
   "suppliers": 183
  },
  "titles": {
