@@ -140,10 +140,11 @@ static class PreparerTests
         Check(adapters.Count == 13, "the fork has 13 ImageAdapters (found " + adapters.Count + ")");
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
         adapted.Add(identifyHash); adapted.Add(strikeHash);
-        // Four adapters cover two images each: Dynamic Campaign Mod 1.0.4 and
-        // 1.0.5, and the 15 Dec 2026 Missile Control, Test Range, Enhanced
-        // Decoy and Multi-Stage Chaff images beside their earlier ones.
-        Check(adapted.Count == 20, "20 adapted hashes (13 ImageAdapters on 18 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
+        // The Dynamic Campaign Mod adapter covers three images (1.0.4, 1.0.5
+        // and 1.0.6 of 18 Dec 2026); others cover the 15 Dec 2026 Missile
+        // Control, Test Range, Enhanced Decoy and Multi-Stage Chaff images
+        // beside their earlier ones.
+        Check(adapted.Count == 21, "21 adapted hashes (13 ImageAdapters on 19 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
         var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
         var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
         var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
@@ -167,8 +168,8 @@ static class PreparerTests
         var keelOnlyAdapted = mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)))
             .SelectMany(a => (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
         var keelPins = ((IDictionary)mnoPolicy.GetField("KeelReviewedBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
-        Check(keelOnlyAdapted.Count == 1 && keelPins.Count == 4 && keelOnlyAdapted.All(keelPins.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains),
-            "the Keel-only review: 1 adapted image (MQ-28 Ghost Bat 2.0.3), 4 reviewed BepInEx images, none in the fork's tables");
+        Check(keelOnlyAdapted.Count == 1 && keelPins.Count == 5 && keelOnlyAdapted.All(keelPins.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains),
+            "the Keel-only review: 1 adapted image (MQ-28 Ghost Bat 2.0.3), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, and "
             + keelPins.Count + " Keel-reviewed images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");

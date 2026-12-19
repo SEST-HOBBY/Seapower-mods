@@ -261,7 +261,11 @@ static class WorldRestationTests
         var nodeOf = new Func<object, object>(g => Call(tree, "NodeOf", new[] { typeof(int) }, (int)Get(g, "Id")));
         Check(nodeOf(mine) != null && nodeOf(nearSurface) != null && Call(tree, "NodeOfBase", new[] { typeof(string) }, "med_sigonella_nas_sigonella") != null,
               "DCM's CommandTree.Sync gives every group and field of ours a node");
-        string why = (string)Call(T("Core.Sim.Career"), "SetPlayerNode", new[] { stateType, nodeOf(mine).GetType(), typeof(bool) }, state, nodeOf(mine), false);
+        // 1.0.6 adds a fourth, optional parameter (CommandNode kept = null).
+        var nodeType = nodeOf(mine).GetType();
+        string why = T("Core.Sim.Career").GetMethod("SetPlayerNode", All, null, new[] { stateType, nodeType, typeof(bool), nodeType }, null) is MethodInfo setNode4
+            ? (string)setNode4.Invoke(null, new[] { state, nodeOf(mine), false, null })
+            : (string)Call(T("Core.Sim.Career"), "SetPlayerNode", new[] { stateType, nodeType, typeof(bool) }, state, nodeOf(mine), false);
         Check(why == null && ReferenceEquals(Get(tree, "PlayerNode"), nodeOf(mine)), "The officer commands TF Hatteras (" + why + ")");
         Func<string> refusal = () => (string)Call(hook, "Refusal", new[] { typeof(object) }, state);
         Check(refusal() == null, "A task force post may fly out: " + refusal());

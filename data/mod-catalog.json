@@ -2,7 +2,7 @@
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
     "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item.",
-    "count": 233,
+    "count": 237,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -3315,6 +3315,52 @@
       ],
       "load_order": "Directly below MQ-28 Ghost Bat, and so below U.S. Navy 2027 (3606774881): its patches repeat the Super Hornets' AvailableLoadouts with US Naval Aviation's loadout names, which the U.S. Navy 2027 airframe the collection flies does not have, so U.S. Navy 2027's list must win, and SEST Modern Aircraft's stub above both sets the list the game uses. Its own round (usn_adm-160n), decoy aircraft (usn_adm-160n_uav) and sensors (MALDN_*) are its own; its language_en files merge key by key.",
       "notes": "The US Navy's networked Miniature Air-Launched Decoy: a store (usn_adm-160n) that its plugin, ADM160N_Decoy.dll 2.4.5 (73198a9f), replaces about two seconds after release with a decoy aircraft (usn_adm-160n_uav) whose Signature Augmentation System copies a chosen aircraft's radar cross-section and radar for enemy radar, ESM and identification. MNO Loader reviewed the plugin under Keel (integration/mno-loader/src/Preparer/KeelReview.cs): it runs as published. Its own two loadouts (DecoyMALDN, SEADMALDN) name US Naval Aviation's Super Hornet stations, not the U.S. Navy 2027 airframe the collection flies, so they stay hidden; SEST Modern Aircraft adds MNO_*_MALDN fits on that airframe instead, the MALD-N on the stations its MH_SEAD2 hangs the ADM-160B (F/A-18E, E Block III, F, F Block III, F Block IIIC). Registered 17 Dec 2026 on the owner's request to bring it into 1.0 ('1.1 addons in 1.0 please'). 3D model: CGTrader royalty-free model per its description. Permission ask: not drafted yet; not in the permissions tracker."
+    },
+    {
+      "id": "mq-25a-stingray",
+      "workshop_id": "3851166726",
+      "title": "Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)",
+      "author": "Not identified in the export",
+      "faction": "usa",
+      "type": "uav",
+      "status": "active",
+      "requires": [],
+      "notes": "Code: MQ25StingrayPlugin.dll, a BepInEx plugin (com.polarstar.mq25stingray 1.3.1, 271d7382) that Keel runs: animation, drogue, wheel and RAT controller (postfix on ObjectBaseLoader.BuildModelHierarchy, prefix on ObjectInformationViewModel.UpdateLoadoutsForEntry). Boeing MQ-25A Stingray (usn_mq-25a) with 4 USN squadrons and Tanker, Standoff EW and Advanced SEAD (2x AGM-88G) loadouts, plus one trials mission. Added as a Required Item in MNO 1.1.1 at the owner's request (18 Dec 2026). Its own patch puts six on the Ford, Ford EASR and Nimitz 2025 carriers, so GCO's US carriers fly them in battle (GCO airWings is empty: carriers use their ship file's [AirGroup]). Stat review against published figures still to do. No licence file. Placement (repo): Bottom of the list (row 219 in 1.1.1). No whole-file collision with MNO or any Required Item; its systems/sensors.ini adds 3 sections of its own; vessels_overwrite/usn_cvn_mq25_airwing_OVWR.ini is an #!extend that adds usn_mq-25a=Squadron1,6 to usn_cvn_ford, usn_cvn_ford_easr and usn_cvn_nimitz_2025, which lands on MNO's copies of those carriers wherever it sits."
+    },
+    {
+      "id": "ka-52k-katran-1985",
+      "workshop_id": "3854411880",
+      "title": "Ka-52K Katran (alt-history 1985)",
+      "author": "Not identified in the export",
+      "faction": "russia",
+      "type": "rotary",
+      "status": "active",
+      "requires": [],
+      "notes": "Alt-history: a Soviet Navy Ka-52K in service from 1985 (wp_ka-52k, wp_ka-52k_1991, wp_ka-52k_2010) with year-gated loadouts. Models by pukamakara (RenderHub) and the Kh-31 via misaka's MIG-29 Family mod, both with permission and credit; not for commercial use (so never in GSCO). Added as a Required Item in MNO 1.1.1 at the owner's request (18 Dec 2026). Alt-history: keep it out of MNO's historical missions; stat review still to do. Placement (repo): Bottom of the list (row 220 in 1.1.1). No whole-file collision; its rounds are its own (ka52k_*, kh35_kh-35). patches/ships/ka52k_wp_pkr_moskva, _rkr_kirov and _rkr_slava are #!extend files that rewrite those game hulls' [FlightDeck] AircraftSupported with the three Ka-52K versions added; all three hulls have a flight deck on 0.9.3-261116 (data/standard-build-flight-decks.txt), so the 261116 'Loading Unit Metadata' hang cannot come from them."
+    },
+    {
+      "id": "hypersonic-waverider-suite",
+      "workshop_id": "3856830765",
+      "title": "Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor",
+      "author": "Not identified in the export",
+      "faction": "usa",
+      "type": "weapons",
+      "status": "active",
+      "requires": [
+        "euromod-anchorchain-expansion (stated: 'Requires Euromod - Anchorchain Expansion Pack')"
+      ],
+      "notes": "Its ammunition_overwrite/CJH_*_OVWR.ini files extend the rounds of CaptinJoeHenry's Near Future USN, which is not a Required Item of MNO, so those three extends find no target. Fictional 2030 hypersonic rounds (RGM-111E, UGM-111E, RIM-111E-A) on two new hulls of its own, usn_cg_bunker_hill_111e and usn_ssn_los_angeles_111e (ServiceDate 2028-2048), and one proving-ground mission. Added as a Required Item in MNO 1.1.1 at the owner's request (18 Dec 2026). Fictional: keep its hulls out of GCO's buy catalogue and MNO's missions unless the owner decides otherwise. Placement (repo): Bottom of the list (row 218 in 1.1.1). No whole-file collision; its sensors.ini adds one section of its own."
+    },
+    {
+      "id": "cruise-ships-liners",
+      "workshop_id": "3850035178",
+      "title": "Cruise Ships & Liners",
+      "author": "Not identified in the export",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "notes": "25 modern civilian ships: 22 cruise ships (Oasis, Voyager, Conquest, Royal, Odyssey, Wish classes) and 3 liners (Midnatsol class, F. Diamond), 753 MB. Added as a Required Item in MNO 1.1.1 at the owner's request (18 Dec 2026). Candidate for GCO civilian traffic later; not placed yet. Placement (repo): Bottom of the list (row 221 in 1.1.1). No whole-file collision. Its _info.ini says ExactVersion=0.9.3-261116, so on the public beta the game lists it as not declared compatible; it loads when the player presses Ignore."
     }
   ]
 }

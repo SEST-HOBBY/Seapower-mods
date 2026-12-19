@@ -1,6 +1,6 @@
 SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE - the load order this was built against
 
-221 entries, top of the list first. The Mod Manager's own
+225 entries, top of the list first. The Mod Manager's own
 order is what the game uses; this is a copy to check yours against,
 not something the game reads.
 
@@ -241,4 +241,8 @@ bottom as you had them.
  219. 3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
  220. 3842721832    Marine Fauna Expansion
  221. 3796706214    Real photos of airplanes and helicopters
+ 222. 3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+ 223. 3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
+ 224. 3854411880    Ka-52K Katran (alt-history 1985)
+ 225. 3850035178    Cruise Ships & Liners
 
