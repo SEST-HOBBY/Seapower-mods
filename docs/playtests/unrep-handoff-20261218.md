@@ -105,3 +105,16 @@ PC state after: game closed; backup 50 restored (four plugin files,
 all 23 backed-up files match; Workshop 3849057685 = 5,601 files OK against
 `edition-1.1.1-postbake-PC.sha256`, nothing extra. Player.log, Keel-log and
 Keel-report kept in `backup/50-before-unrep-rework-test/after-test/`.
+
+## Fittings for the eight modern ships (19 Dec, not run in game)
+
+After the test, the pack gained MNO's own [CT] UNREP fittings for its eight
+modern supply ships (`vessels_overwrite/<unit>_UNREP_SEST.ini`, written by
+`integration/common/unrep_fittings.py` from published capacities and MNO's own
+ammunition allowances; see `integration/replenishment/README.md`). The handoff
+counts them as [CT] UNREP's side (`UnrepHandoffRules.UnrepSide`), so with
+[CT] UNREP's code running each clone loses MNO's whole supply section. Checked
+in the review tests on 261216 and 261130 against the built files; not run in
+game. What a game run on 261116 with [CT] UNREP running should show: one
+`UNREP handoff:` line per clone naming `[SupplySystem1]`, and [CT] UNREP's
+transfer menu offering each clone's fuel and pools.

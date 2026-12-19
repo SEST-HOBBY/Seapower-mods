@@ -26,6 +26,13 @@ static class UnrepHandoffTests
 
     const string ShippedHandoff = "0";
     static readonly string[] StockSuppliers = { "usn_aoe_sacramento", "usn_ae_kilauea", "usn_ao_t2", "wp_vt_boris_chilikin", "wp_vt_kazbek", "ir_aor_delvar" };
+    // MNO's eight modern supply ships (common/ras.py CLONES), which carry MNO's
+    // own fittings in [CT] UNREP's format (common/unrep_fittings.py).
+    static readonly string[] MnoClones = { "usn_taoe_supply", "usn_take_lewis_clark", "usn_tao_kaiser", "jmsdf_aoe_mashuu", "rn_aor_tide", "plan_aor_type901", "plan_aor_type903a", "rfn_aor_pashin" };
+    // [CT] UNREP 0.2.20's pool and store names (its format, nothing else).
+    static readonly string[] UnrepPools = { "Area-defense missiles", "Point-defense missiles", "Anti-ship missiles", "Heavy anti-ship missiles", "Land-attack missiles",
+        "Lightweight torpedoes", "Heavyweight torpedoes", "ASW rockets and depth charges", "Naval gun ammunition", "Autocannon and CIWS", "Countermeasures" };
+    static readonly string[] UnrepStores = { "CargoFuel", "AviationFuel", "Water", "Food", "SpareParts" };
 
     static void Main(string[] args)
     {
@@ -38,13 +45,14 @@ static class UnrepHandoffTests
         Reader();
         Plans();
         Data();
+        Fittings();
         string parity = ReaderParity(game);
         NativePath(game.Location);
         Binding(rt, game);
         Prefix(rt, game);
         Off(rt, game);
         string running = Running(rt);
-        Console.WriteLine("UNREP handoff: " + checks + " checks passed (rules, reader, plans on stand-in supplier files, MNO's data, " + parity
+        Console.WriteLine("UNREP handoff: " + checks + " checks passed (rules, reader, plans on stand-in supplier files, MNO's data, MNO's " + MnoClones.Length + " fittings, " + parity
             + ", the game's merge order and unit load path on Seapower-Scripts " + Sha(game.Location).Substring(0, 8) + ", binding, prefix, " + running + "); no Unity, no [CT] UNREP files, no PC gameplay claim.");
     }
 
@@ -102,6 +110,15 @@ static class UnrepHandoffTests
         Check(!UnrepHandoffRules.UnderRoot(mno + @"0\vessels\x.ini", mno), "a sibling folder whose name starts the same");
         Check(!UnrepHandoffRules.UnderRoot(@"C:\Program Files (x86)\Steam\steamapps\common\Sea Power\Sea Power_Data\StreamingAssets\original\vessels\usn_aoe_sacramento.ini", mno), "vanilla's file");
         Check(!UnrepHandoffRules.UnderRoot("x.ini", ""), "no pack folder");
+
+        // [CT] UNREP's side: its own files, and MNO's fittings in its format.
+        string fitting = mno + @"\vessels_overwrite\usn_taoe_supply" + UnrepHandoffRules.MnoFittingSuffix;
+        Check(UnrepHandoffRules.MnoFittingSuffix == "_UNREP_SEST.ini", "the name common/unrep_fittings.py writes (SUFFIX)");
+        Check(UnrepHandoffRules.UnrepSide(unrepFile, new[] { id }, mno), "[CT] UNREP's own file");
+        Check(UnrepHandoffRules.UnrepSide(fitting, new[] { id }, mno) && UnrepHandoffRules.UnrepSide(fitting.ToLowerInvariant().Replace('\\', '/'), new string[0], mno), "MNO's fitting under MNO's folder, any case and separator");
+        Check(!UnrepHandoffRules.UnrepSide(@"C:\workshop\content\1286220\3600000000\vessels_overwrite\usn_taoe_supply_UNREP_SEST.ini", new[] { id }, mno), "a file of that name in another mod is not MNO's fitting");
+        Check(!UnrepHandoffRules.UnrepSide(mno + @"\vessels_overwrite\usn_tao_kaiser_SEST_stat.ini", new[] { id }, mno) && !UnrepHandoffRules.UnrepSide(mno + @"\vessels\usn_taoe_supply.ini", new[] { id }, mno), "MNO's other files are not");
+        Check(!UnrepHandoffRules.UnrepSide(mno + @"\vessels_overwrite\_UNREP_SEST.ini", new[] { id }, mno) && !UnrepHandoffRules.UnrepSide(null, new[] { id }, mno) && !UnrepHandoffRules.UnrepSide(fitting, null, ""), "no unit in the name, no path, no MNO folder");
 
         Check(UnrepHandoffRules.IsSupplySection("SupplySystems") && UnrepHandoffRules.IsSupplySection("supplysystem1") && UnrepHandoffRules.IsSupplySection("SupplySystem12"), "supply sections");
         Check(!UnrepHandoffRules.IsSupplySection("SupplySystemBuddy") && !UnrepHandoffRules.IsSupplySection("SupplySystem") && !UnrepHandoffRules.IsSupplySection("UNREP") && !UnrepHandoffRules.IsSupplySection(null), "other sections");
@@ -237,6 +254,50 @@ static class UnrepHandoffTests
         }
     }
 
+    // MNO's own fittings for its eight modern supply ships, as built: only
+    // [CT] UNREP's section, store and pool names, start full, no supply
+    // section, read the same on both builds, and with them the handoff leaves
+    // the clone no MNO supply section at all.
+    static void Fittings()
+    {
+        string dist = Path.GetFullPath("integration/dist/SEST_Integration");
+        string suffix = UnrepHandoffRules.MnoFittingSuffix;
+        var shipped = Directory.GetFiles(dist, "*" + suffix, SearchOption.AllDirectories).Select(f => Path.GetRelativePath(dist, f).Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).ToList();
+        Check(shipped.SequenceEqual(MnoClones.Select(u => "vessels_overwrite/" + u + suffix).OrderBy(f => f, StringComparer.Ordinal)), "one fitting per modern supply ship, in vessels_overwrite, and no other file of that name");
+        var extendsOf = Directory.GetFiles(dist, "*.ini", SearchOption.AllDirectories)
+            .Select(f => (file: f, first: File.ReadLines(f).FirstOrDefault()?.Trim() ?? "")).Where(x => x.first.StartsWith("#!extend ")).ToList();
+        foreach (string unit in MnoClones)
+        {
+            string fit = Path.Combine(dist, "vessels_overwrite", unit + suffix);
+            string[] lines = File.ReadAllLines(fit);
+            Check(lines[0] == "#!extend vessels/" + unit + ".ini", unit + ": the fitting extends the clone");
+            Check(!lines.Any(l => l.TrimStart().StartsWith(";")) && !lines.Skip(1).Any(l => l.StartsWith("#!")), unit + ": comments are # lines, no other directive");
+            var on261216 = UnrepHandoffRules.OwnKeys(lines, new[] { "//", "#" });
+            var on261130 = UnrepHandoffRules.OwnKeys(lines);
+            Check(on261216 != null && on261216.Count == 2 && on261216.ContainsKey("UNREP") && on261216.ContainsKey("UNREPAmmoPools"), unit + ": only [UNREP] and [UNREPAmmoPools], which the game ignores");
+            Check(on261130.Count == on261216.Count && on261216.All(x => on261130[x.Key].SetEquals(x.Value)), unit + ": read the same on 261130 and 261216");
+            var values = lines.Select(l => l.Split('=')).Where(kv => kv.Length == 2).ToDictionary(kv => kv[0].Trim(), kv => kv[1].Trim(), StringComparer.OrdinalIgnoreCase);
+            Check(values.Values.All(v => long.TryParse(v, out long n) && n > 0), unit + ": every value a positive whole number (kg or AmmoPoints)");
+            Check(on261216["UNREP"].All(k => UnrepStores.Any(st => k == st + "CapacityKg" || k == st + "Kg")) && on261216["UNREP"].Contains("CargoFuelCapacityKg"), unit + ": [CT] UNREP's store keys only, with cargo fuel");
+            Check(UnrepStores.All(st => !values.ContainsKey(st + "CapacityKg") || values[st + "Kg"] == values[st + "CapacityKg"]), unit + ": stores start full");
+            Check(on261216["UNREPAmmoPools"].All(UnrepPools.Contains) && on261216["UNREPAmmoPools"].Count >= 8, unit + ": [CT] UNREP's pool names only");
+            Check(UnrepHandoffRules.IsSupplier(on261216), unit + ": the fitting makes the clone a [CT] UNREP supplier");
+            Check(UnrepHandoffRules.UnrepSide(fit, new string[0], dist) && !UnrepHandoffRules.UnrepSide(fit, new string[0], Path.GetFullPath("mods-source")), unit + ": counted as [CT] UNREP's side under MNO's folder only");
+
+            var mk = UnrepHandoffRules.OwnKeys(File.ReadAllLines(Path.Combine(dist, "vessels", unit + ".ini")));
+            Check(mk != null && mk.ContainsKey("SupplySystem1") && mk["SupplySystem1"].Contains("AmmoLoadSpeed") && mk["SupplySystem1"].Contains("AmmoCapacity"), unit + ": MNO's own file gives it the game's automatic supply");
+            var others = extendsOf.Where(x => x.first == "#!extend vessels/" + unit + ".ini" && !x.file.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                .Select(x => UnrepHandoffRules.OwnKeys(File.ReadAllLines(x.file))).ToList();
+            Check(others.All(o => o != null && !o.Keys.Any(UnrepHandoffRules.IsSupplySection)), unit + ": no other MNO #!extend file writes a supply section");
+            var merged = Merge(new[] { on261216 }.Concat(others).Concat(new[] { mk }).ToArray());
+            var plan = UnrepHandoffRules.Plan(mk, on261216, merged);
+            Check(plan.Count > 0 && plan.All(r => r.Key == null), unit + ": while [CT] UNREP runs, MNO's supply sections go whole");
+            Apply(plan, merged);
+            Check(!merged.Keys.Any(UnrepHandoffRules.IsSupplySection) && merged.ContainsKey("UNREP") && merged.ContainsKey("UNREPAmmoPools") && merged.ContainsKey("General"),
+                unit + ": the clone is left with the fitting and MNO's other sections, no supply section");
+        }
+    }
+
     // The reader against the game's own IniHandler.ReadOwnKeys on every MNO
     // unit file with a supply section and the stock suppliers' vanilla files.
     static string ReaderParity(Assembly game)
@@ -248,7 +309,8 @@ static class UnrepHandoffTests
         }
         var paths = Directory.GetFiles("integration/dist/SEST_Integration/vessels", "*.ini")
             .Where(f => File.ReadLines(f).Any(l => l.Trim().StartsWith("[SupplySystem", StringComparison.OrdinalIgnoreCase)))
-            .Concat(StockSuppliers.Select(s => "mods-source/_vanilla/original/vessels/" + s + ".ini")).ToList();
+            .Concat(StockSuppliers.Select(s => "mods-source/_vanilla/original/vessels/" + s + ".ini"))
+            .Concat(MnoClones.Select(u => "integration/dist/SEST_Integration/vessels_overwrite/" + u + UnrepHandoffRules.MnoFittingSuffix)).ToList();
         int compared = 0;
         foreach (string path in paths)
         {
