@@ -1548,7 +1548,7 @@ MISSIONS.append(dict(
         )),
     forces="Two F-22 on station, one EA-18G, two returning F/A-18F, a returning "
            "B-21, a Wedgetail "
-           "orbiting to the south, one KC-135, HMAS Arunta "
+           "orbiting to the south, one RAAF KC-30A, HMAS Arunta "
            "on picket near the track. Opposing: two MiG-31BM, one A-50U, one Il-78, "
            "and an S-500 battery at the enclave field.",
     objectives=[
@@ -1599,7 +1599,7 @@ MISSIONS.append(dict(
         "red_sam": S(-1.17, 136.08, "Enclave air defence"),
     },
     units=[
-        U("blue", "kc-135", "usaf_stratotanker", "tanker", name="Texaco 41",
+        U("blue", "french-air-force", "aus_a330_mrtt", "tanker", name="Texaco 41",
           weapons="Hold"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 11"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 12"),
@@ -5215,7 +5215,7 @@ DOCUMENTS = [
                  ("SUBJ:", "TOMORROW'S FLYING PROGRAMME - WHAT IT COSTS")],
          body=[
              "1. YOU HAVE ONE TANKER IN THE NORTH. NOT ONE TANKER TYPE. ONE "
-             "TANKER: TEXACO 41, THE USAF KC-135. EVERY SORTIE PAST DARWIN'S "
+             "TANKER: TEXACO 41, THE RAAF KC-30A. EVERY SORTIE PAST DARWIN'S "
              "UNREFUELLED RADIUS TOMORROW IS PLANNED "
              "AROUND IT BEING WHERE IT SAYS IT WILL BE, WHEN IT SAYS.", "",
              "2. TOMORROW'S PACKAGE OVER THE ENCLAVE - TWO SUPER HORNETS AND "
@@ -5404,7 +5404,7 @@ STRIKE_FORD = STRIKE + "/SEAD"
 # There is no tanker row. `ui.ini` localises exactly six air-tasking roles -
 # AirTaskingRole_SuCAP, _CAP, _Recon, _HeloRecon, _Attack and _AEW, lines
 # 3032-3037 - and Tanker is not among them. A seventh label would be a role
-# token invented here. The KC-46 and the KC-135 stay authored mission assets,
+# token invented here. The KC-46 and the KC-30A stay authored mission assets,
 # which is what they already were; they are not sold as a taskable flight.
 
 # The native build brief's service table, adopted as written. Purchases open
