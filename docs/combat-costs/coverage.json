@@ -1,6 +1,16 @@
 {
   "extensions": {
     "weapon": {
+      "adf_nasams_aim120c7": {
+        "WeaponCosts": "835000",
+        "CurrentYearCost": "1380000",
+        "Category": "SAM"
+      },
+      "adf_nasams_aim9x": {
+        "WeaponCosts": "295000",
+        "CurrentYearCost": "535000",
+        "Category": "SAM"
+      },
       "agm-114": {
         "WeaponCosts": "24000",
         "CurrentYearCost": "70000",
@@ -190,6 +200,16 @@
         "WeaponCosts": "445000",
         "CurrentYearCost": "1030000",
         "Category": "ASW"
+      },
+      "jmsdf_type17_ssm2": {
+        "WeaponCosts": "965000",
+        "CurrentYearCost": "1830000",
+        "Category": "ASM"
+      },
+      "jmsdf_type23_asam": {
+        "WeaponCosts": "730000",
+        "CurrentYearCost": "1290000",
+        "Category": "SAM"
       },
       "jmsdf_type23_sam": {
         "WeaponCosts": "730000",
@@ -1100,16 +1120,6 @@
         "WeaponCosts": "25000",
         "CurrentYearCost": "25000",
         "Category": "Pod"
-      },
-      "adf_nasams_aim120c7": {
-        "WeaponCosts": "835000",
-        "CurrentYearCost": "1380000",
-        "Category": "Ballistic"
-      },
-      "adf_nasams_aim9x": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
       },
       "air_drop": {
         "WeaponCosts": "0",
@@ -2069,20 +2079,10 @@
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
-      "jmsdf_type17_ssm2": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
       "jmsdf_type18": {
         "WeaponCosts": "3241627",
         "CurrentYearCost": "4000000",
         "Category": "Torpedo"
-      },
-      "jmsdf_type23_asam": {
-        "WeaponCosts": "4690490",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
       },
       "jmsdf_type54": {
         "WeaponCosts": "420096",
@@ -6994,9 +6994,29 @@
         "CurrentYearCost": "1904000000",
         "Category": "DDG"
       },
+      "jmsdf_cvm_kaga": {
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
+      },
       "jmsdf_ddh_hyuga": {
         "VesselCosts": "920000000",
         "CurrentYearCost": "1629000000",
+        "Category": "DDH"
+      },
+      "jmsdf_ddh_hyuuga": {
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
+      },
+      "jmsdf_ddh_ise": {
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
+      },
+      "jmsdf_ddh_izumo": {
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
         "Category": "DDH"
       },
       "jmsdf_kirishima_1991": {
@@ -7283,6 +7303,11 @@
         "VesselCosts": "179000000",
         "CurrentYearCost": "261000000",
         "Category": "AO"
+      },
+      "rn_cv_invincible_refit_late": {
+        "VesselCosts": "441000000",
+        "CurrentYearCost": "1793000000",
+        "Category": "CV"
       },
       "rn_cvs_invincible": {
         "VesselCosts": "441000000",
@@ -7768,11 +7793,6 @@
         "CurrentYearCost": "2000000000",
         "Category": "DDG"
       },
-      "jmsdf_cvm_kaga": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
-      },
       "jmsdf_dd_akizuki": {
         "VesselCosts": "2000000000",
         "CurrentYearCost": "2000000000",
@@ -7802,21 +7822,6 @@
         "VesselCosts": "81000000",
         "CurrentYearCost": "608000000",
         "Category": "DDG"
-      },
-      "jmsdf_ddh_hyuuga": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
-      },
-      "jmsdf_ddh_ise": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
-      },
-      "jmsdf_ddh_izumo": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
       },
       "jmsdf_ffg_mogami": {
         "VesselCosts": "700000000",
@@ -8062,11 +8067,6 @@
         "VesselCosts": "5000000",
         "CurrentYearCost": "5000000",
         "Category": "UUV"
-      },
-      "rn_cv_invincible_refit_late": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
       },
       "rn_ddg_sheffield_batch3": {
         "VesselCosts": "2000000000",
@@ -52524,42 +52524,31 @@
     {
       "kind": "vessel",
       "target": "jmsdf_cvm_kaga",
-      "origin": "completion",
       "source": null,
-      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "origin": "estimate",
+      "basis": "Kaga (Izumo class, carrier conversion): class first-unit budget JPY 113.9bn (USD 1.5bn, FY2010); the F-35B conversion is not included",
       "fields": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
       },
-      "completion": {
-        "model": "merchant",
-        "historical": "75000000",
-        "current": "75000000",
-        "category": "Merchant",
-        "source": null,
-        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "37500000",
-        "current_high": "150000000",
-        "disposition": "counted"
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "published price",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
       },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
       "sources": [
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
         },
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
@@ -52849,126 +52838,93 @@
     {
       "kind": "vessel",
       "target": "jmsdf_ddh_hyuuga",
-      "origin": "completion",
       "source": null,
-      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "origin": "estimate",
+      "basis": "Hyuga class: no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga",
       "fields": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
       },
-      "completion": {
-        "model": "merchant",
-        "historical": "75000000",
-        "current": "75000000",
-        "category": "Merchant",
-        "source": null,
-        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "37500000",
-        "current_high": "150000000",
-        "disposition": "counted"
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "comparable recent purchase",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
       },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
       "sources": [
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
         },
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
     {
       "kind": "vessel",
       "target": "jmsdf_ddh_ise",
-      "origin": "completion",
       "source": null,
-      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "origin": "estimate",
+      "basis": "Ise (Hyuga class): no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga class",
       "fields": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
       },
-      "completion": {
-        "model": "merchant",
-        "historical": "75000000",
-        "current": "75000000",
-        "category": "Merchant",
-        "source": null,
-        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "37500000",
-        "current_high": "150000000",
-        "disposition": "counted"
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "comparable recent purchase",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
       },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
       "sources": [
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
         },
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
     {
       "kind": "vessel",
       "target": "jmsdf_ddh_izumo",
-      "origin": "completion",
       "source": null,
-      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "origin": "estimate",
+      "basis": "Izumo class: JPY 113.9bn (USD 1.5bn) set aside in the FY2010 budget for the first ship",
       "fields": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
+        "VesselCosts": "1500000000",
+        "CurrentYearCost": "2299862448",
+        "Category": "DDH"
       },
-      "completion": {
-        "model": "merchant",
-        "historical": "75000000",
-        "current": "75000000",
-        "category": "Merchant",
-        "source": null,
-        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "37500000",
-        "current_high": "150000000",
-        "disposition": "counted"
+      "estimate": {
+        "historical": "1500000000",
+        "historical_year": "2010",
+        "historical_method": "published price",
+        "current": "2299862448",
+        "current_year": "2010",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,500,000,000 USD (2010). Current: x 334.4 / 218.1 (policy CPI anchors, 2010) = 2,299.9M, rounded"
       },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
       "sources": [
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "Wikipedia, Izumo-class destroyer (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Izumo-class_destroyer"
         },
         {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
@@ -56223,44 +56179,14 @@
     {
       "kind": "vessel",
       "target": "rn_cv_invincible_refit_late",
-      "origin": "completion",
-      "source": null,
-      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "source": "rn_cv_invincible_refit",
+      "origin": "mapping",
+      "basis": "Same Invincible-class carrier, later refit state: catalog Invincible refit pair",
       "fields": {
-        "VesselCosts": "75000000",
-        "CurrentYearCost": "75000000",
-        "Category": "Merchant"
-      },
-      "completion": {
-        "model": "merchant",
-        "historical": "75000000",
-        "current": "75000000",
-        "category": "Merchant",
-        "source": null,
-        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "37500000",
-        "current_high": "150000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "VesselCosts": "441000000",
+        "CurrentYearCost": "1793000000",
+        "Category": "CV"
+      }
     },
     {
       "kind": "vessel",
@@ -61607,86 +61533,26 @@
     {
       "kind": "weapon",
       "target": "adf_nasams_aim120c7",
-      "origin": "completion",
-      "source": "usn_aim-120c7",
-      "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
+      "source": "usaf_aim-120c7",
+      "origin": "mapping",
+      "basis": "NASAMS AIM-120C-7: same missile, catalog AIM-120C-7 pair",
       "fields": {
         "WeaponCosts": "835000",
         "CurrentYearCost": "1380000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "835000",
-        "current": "1380000",
-        "category": "Ballistic",
-        "source": "usn_aim-120c7",
-        "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
-        "source_id": "tracker",
-        "historical_year": null,
-        "historical_basis": "donor reference year",
-        "confidence": "catalog comparator estimate",
-        "current_low": "690000",
-        "current_high": "2760000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "catalog comparator estimate",
-        "current": "catalog comparator estimate"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
-          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "Category": "SAM"
+      }
     },
     {
       "kind": "weapon",
       "target": "adf_nasams_aim9x",
-      "origin": "completion",
-      "source": null,
-      "basis": "tactical ballistic missile complete-round proxy",
+      "source": "usn_aim-9x",
+      "origin": "mapping",
+      "basis": "NASAMS AIM-9X: same missile, catalog AIM-9X pair",
       "fields": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "5000000",
-        "current": "5000000",
-        "category": "Ballistic",
-        "source": null,
-        "basis": "tactical ballistic missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "295000",
+        "CurrentYearCost": "535000",
+        "Category": "SAM"
+      }
     },
     {
       "kind": "weapon",
@@ -70523,44 +70389,14 @@
     {
       "kind": "weapon",
       "target": "jmsdf_type17_ssm2",
-      "origin": "completion",
-      "source": null,
-      "basis": "tactical ballistic missile complete-round proxy",
+      "source": "usn_rgm-84l",
+      "origin": "mapping",
+      "basis": "Type 17 ship-to-ship missile: catalog RGM-84L Harpoon Block II pair as comparator",
       "fields": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "5000000",
-        "current": "5000000",
-        "category": "Ballistic",
-        "source": null,
-        "basis": "tactical ballistic missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "965000",
+        "CurrentYearCost": "1830000",
+        "Category": "ASM"
+      }
     },
     {
       "kind": "weapon",
@@ -70607,44 +70443,14 @@
     {
       "kind": "weapon",
       "target": "jmsdf_type23_asam",
-      "origin": "completion",
-      "source": null,
-      "basis": "tactical ballistic missile complete-round proxy",
+      "source": "usn_rim-162d",
+      "origin": "mapping",
+      "basis": "Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
       "fields": {
-        "WeaponCosts": "4690490",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "4690490",
-        "current": "5000000",
-        "category": "Ballistic",
-        "source": null,
-        "basis": "tactical ballistic missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2024,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "730000",
+        "CurrentYearCost": "1290000",
+        "Category": "SAM"
+      }
     },
     {
       "kind": "weapon",
@@ -114654,76 +114460,48 @@
         "id": "adf_nasams_aim120c7",
         "owner": "3820759806",
         "path": "mods-source/3820759806/ammunition/adf_nasams_aim120c7.ini",
-        "category": "Ballistic",
+        "category": "SAM",
         "type": "Missile",
         "historical": "835000",
         "current": "1380000",
         "field_methods": {
-          "historical": "catalog comparator estimate",
-          "current": "catalog comparator estimate"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote"
+          "historical": "reviewed catalog mapping: usaf_aim-120c7",
+          "current": "reviewed catalog mapping: usaf_aim-120c7"
         },
-        "completion": {
-          "model": "ballistic",
-          "historical": "835000",
-          "current": "1380000",
-          "category": "Ballistic",
-          "source": "usn_aim-120c7",
-          "basis": "design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote",
-          "source_id": "tracker",
-          "historical_year": null,
-          "historical_basis": "donor reference year",
-          "confidence": "catalog comparator estimate",
-          "current_low": "690000",
-          "current_high": "2760000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "donor reference year",
+        "historical_basis": "reviewed catalog mapping: usaf_aim-120c7; original reference-year basis retained",
         "historical_reference_year": null,
-        "current_low": "690000",
-        "current_high": "2760000"
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
         "id": "adf_nasams_aim9x",
         "owner": "3820759806",
         "path": "mods-source/3820759806/ammunition/adf_nasams_aim9x.ini",
-        "category": "Ballistic",
+        "category": "SAM",
         "type": "Missile",
-        "historical": "5000000",
-        "current": "5000000",
+        "historical": "295000",
+        "current": "535000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "tactical ballistic missile complete-round proxy",
-          "current": "tactical ballistic missile complete-round proxy"
+          "historical": "reviewed catalog mapping: usn_aim-9x",
+          "current": "reviewed catalog mapping: usn_aim-9x"
         },
-        "completion": {
-          "model": "ballistic",
-          "historical": "5000000",
-          "current": "5000000",
-          "category": "Ballistic",
-          "source": null,
-          "basis": "tactical ballistic missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "2500000",
-        "current_high": "10000000"
+        "historical_basis": "reviewed catalog mapping: usn_aim-9x; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -127450,38 +127228,24 @@
         "id": "jmsdf_type17_ssm2",
         "owner": "3695809489",
         "path": "mods-source/3695809489/ammunition/jmsdf_type17_ssm2.ini",
-        "category": "Ballistic",
+        "category": "ASM",
         "type": "Missile",
-        "historical": "5000000",
-        "current": "5000000",
+        "historical": "965000",
+        "current": "1830000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "tactical ballistic missile complete-round proxy",
-          "current": "tactical ballistic missile complete-round proxy"
+          "historical": "reviewed catalog mapping: usn_rgm-84l",
+          "current": "reviewed catalog mapping: usn_rgm-84l"
         },
-        "completion": {
-          "model": "ballistic",
-          "historical": "5000000",
-          "current": "5000000",
-          "category": "Ballistic",
-          "source": null,
-          "basis": "tactical ballistic missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "2500000",
-        "current_high": "10000000"
+        "historical_basis": "reviewed catalog mapping: usn_rgm-84l; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -127526,38 +127290,24 @@
         "id": "jmsdf_type23_asam",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/ammunition/jmsdf_type23_asam.ini",
-        "category": "Ballistic",
+        "category": "SAM",
         "type": "Missile",
-        "historical": "4690490",
-        "current": "5000000",
+        "historical": "730000",
+        "current": "1290000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "tactical ballistic missile complete-round proxy",
-          "current": "tactical ballistic missile complete-round proxy"
+          "historical": "reviewed catalog mapping: usn_rim-162d",
+          "current": "reviewed catalog mapping: usn_rim-162d"
         },
-        "completion": {
-          "model": "ballistic",
-          "historical": "4690490",
-          "current": "5000000",
-          "category": "Ballistic",
-          "source": null,
-          "basis": "tactical ballistic missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2024,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 2024,
-        "current_low": "2500000",
-        "current_high": "10000000"
+        "historical_basis": "reviewed catalog mapping: usn_rim-162d; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -196310,38 +196060,24 @@
         "id": "jmsdf_cvm_kaga",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/jmsdf_cvm_kaga.ini",
-        "category": "Merchant",
+        "category": "DDH",
         "type": "Vessel",
-        "historical": "75000000",
-        "current": "75000000",
+        "historical": "1500000000",
+        "current": "2299862448",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+          "historical": "SEST checked research: Kaga (Izumo class, carrier conversion): class first-unit budget JPY 113.9bn (USD 1.5bn, FY2010); the F-35B conversion is not included",
+          "current": "SEST checked research: Kaga (Izumo class, carrier conversion): class first-unit budget JPY 113.9bn (USD 1.5bn, FY2010); the F-35B conversion is not included"
         },
-        "completion": {
-          "model": "merchant",
-          "historical": "75000000",
-          "current": "75000000",
-          "category": "Merchant",
-          "source": null,
-          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "37500000",
-          "current_high": "150000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "37500000",
-        "current_high": "150000000"
+        "historical_basis": "SEST checked research: Kaga (Izumo class, carrier conversion): class first-unit budget JPY 113.9bn (USD 1.5bn, FY2010); the F-35B conversion is not included; original reference-year basis retained",
+        "historical_reference_year": "2010",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
@@ -196840,114 +196576,72 @@
         "id": "jmsdf_ddh_hyuuga",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/jmsdf_ddh_hyuuga.ini",
-        "category": "Merchant",
+        "category": "DDH",
         "type": "Vessel",
-        "historical": "75000000",
-        "current": "75000000",
+        "historical": "1500000000",
+        "current": "2299862448",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+          "historical": "SEST checked research: Hyuga class: no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga",
+          "current": "SEST checked research: Hyuga class: no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga"
         },
-        "completion": {
-          "model": "merchant",
-          "historical": "75000000",
-          "current": "75000000",
-          "category": "Merchant",
-          "source": null,
-          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "37500000",
-          "current_high": "150000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "37500000",
-        "current_high": "150000000"
+        "historical_basis": "SEST checked research: Hyuga class: no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga; original reference-year basis retained",
+        "historical_reference_year": "2010",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
         "id": "jmsdf_ddh_ise",
         "owner": "3802216383",
         "path": "mods-source/3802216383/vessels/jmsdf_ddh_ise.ini",
-        "category": "Merchant",
+        "category": "DDH",
         "type": "Vessel",
-        "historical": "75000000",
-        "current": "75000000",
+        "historical": "1500000000",
+        "current": "2299862448",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+          "historical": "SEST checked research: Ise (Hyuga class): no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga class",
+          "current": "SEST checked research: Ise (Hyuga class): no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga class"
         },
-        "completion": {
-          "model": "merchant",
-          "historical": "75000000",
-          "current": "75000000",
-          "category": "Merchant",
-          "source": null,
-          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "37500000",
-          "current_high": "150000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "37500000",
-        "current_high": "150000000"
+        "historical_basis": "SEST checked research: Ise (Hyuga class): no build price read; comparable Izumo-class first unit USD 1.5bn (FY2010), an upper bound for the smaller Hyuga class; original reference-year basis retained",
+        "historical_reference_year": "2010",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
         "id": "jmsdf_ddh_izumo",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/vessels/jmsdf_ddh_izumo.ini",
-        "category": "Merchant",
+        "category": "DDH",
         "type": "Vessel",
-        "historical": "75000000",
-        "current": "75000000",
+        "historical": "1500000000",
+        "current": "2299862448",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+          "historical": "SEST checked research: Izumo class: JPY 113.9bn (USD 1.5bn) set aside in the FY2010 budget for the first ship",
+          "current": "SEST checked research: Izumo class: JPY 113.9bn (USD 1.5bn) set aside in the FY2010 budget for the first ship"
         },
-        "completion": {
-          "model": "merchant",
-          "historical": "75000000",
-          "current": "75000000",
-          "category": "Merchant",
-          "source": null,
-          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "37500000",
-          "current_high": "150000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "37500000",
-        "current_high": "150000000"
+        "historical_basis": "SEST checked research: Izumo class: JPY 113.9bn (USD 1.5bn) set aside in the FY2010 budget for the first ship; original reference-year basis retained",
+        "historical_reference_year": "2010",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
@@ -205054,38 +204748,24 @@
         "id": "rn_cv_invincible_refit_late",
         "owner": "3491248180",
         "path": "mods-source/3491248180/vessels/rn_cv_invincible_refit_late.ini",
-        "category": "Merchant",
+        "category": "CV",
         "type": "Vessel",
-        "historical": "75000000",
-        "current": "75000000",
+        "historical": "441000000",
+        "current": "1793000000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+          "historical": "reviewed catalog mapping: rn_cv_invincible_refit",
+          "current": "reviewed catalog mapping: rn_cv_invincible_refit"
         },
-        "completion": {
-          "model": "merchant",
-          "historical": "75000000",
-          "current": "75000000",
-          "category": "Merchant",
-          "source": null,
-          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "37500000",
-          "current_high": "150000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "37500000",
-        "current_high": "150000000"
+        "historical_basis": "reviewed catalog mapping: rn_cv_invincible_refit; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
@@ -266047,20 +265727,21 @@
       }
     ],
     "filled_fields": {
-      "weapon": 2298,
-      "vessel": 384,
+      "weapon": 2290,
+      "vessel": 374,
       "aircraft": 498,
       "land": 1045
     },
-    "known_fields_preserved": 5957,
+    "known_fields_preserved": 5975,
     "category_counts": {
-      "Ballistic": 27,
+      "Ballistic": 23,
       "Decoy": 72,
       "Gun": 231,
-      "ASM": 442,
+      "ASM": 443,
       "AAM": 271,
       "Rocket": 32,
       "Pod": 239,
+      "SAM": 321,
       "ATGM": 42,
       "Ignore": 35,
       "Torpedo": 240,
@@ -266069,7 +265750,6 @@
       "Bomb": 125,
       "ARM": 43,
       "ASW": 67,
-      "SAM": 318,
       "Sonobuoy": 76,
       "ICBM": 5,
       "SS": 55,
@@ -266077,7 +265757,7 @@
       "AO": 14,
       "CVL": 20,
       "DD": 32,
-      "Merchant": 95,
+      "Merchant": 90,
       "PTG": 22,
       "FFG": 127,
       "FS": 17,
@@ -266096,7 +265776,7 @@
       "AGI": 6,
       "CL": 3,
       "DDG": 224,
-      "CV": 29,
+      "CV": 30,
       "FF": 45,
       "LPH": 7,
       "FAC": 37,
@@ -266110,7 +265790,7 @@
       "FAB": 1,
       "PF": 1,
       "AOE": 3,
-      "DDH": 5,
+      "DDH": 9,
       "FPC": 1,
       "PG": 1,
       "CG": 21,

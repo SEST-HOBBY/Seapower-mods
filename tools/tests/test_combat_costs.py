@@ -175,8 +175,8 @@ class CompatibilityBuild(unittest.TestCase):
         # which carry the K5's own reviewed estimate now that the inventory reads #!copy.
         # 17 Dec 2026: - pla_hj-10a_air_z21 (the Z-21 left the Workshop).
         # 19 Dec 2026: + 157 sourced prices for MNO 1.2's new Required Items (cruise ships,
-        # airliners, Ka-52K, Akizuki, Taigei, Soryu, Hai Kun).
-        self.assertEqual(count, 275)
+        # airliners, Ka-52K, Akizuki, Taigei, Soryu, Hai Kun) and 4 for Izumo, Kaga, Hyuga, Ise.
+        self.assertEqual(count, 279)
 
     def test_refuted_and_unshipped_research_carries_no_price(self):
         for item in self.research["items"]:
