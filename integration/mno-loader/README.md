@@ -118,6 +118,8 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 
 The first folder under `CacheRoot` is always the claimed source hash, so Keel can tell which claim a `Use` or `LoadFirst` path belongs to. Each written image is read back and checked again (native fields, game members, references) before it replaces the old one. `mno-cache.txt` is written last and names the source hash, the game build, the SHA-256 of MNO.Preparer.dll and MNO.Compat.dll, the image's SHA-256 and the audit. A later pass or session reuses the image without rewriting it only when all of those still match.
 
+From 1.2 each pass also rewrites `<CacheRoot>/mno-timing.txt` (PassTiming.cs): `begin-pass-ms`, the game build, then one line per Prepare in Keel's order with its milliseconds, the decision, the folder and the file. It is diagnostics for load-time work only: no decision, report line or cached image depends on it, and a failed write is ignored.
+
 ### MNO.Compat
 
 - `AnchorChain.BetaCompatibilityCalls`: the bridges, unchanged.
