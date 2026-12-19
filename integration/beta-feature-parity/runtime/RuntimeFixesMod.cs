@@ -357,6 +357,23 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
 					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
 			}
+			// 1.2, default on: MissionWeather=0 in [Runtime] keeps every
+			// mission's one map-wide weather. On, in missions that are not
+			// Dynamic Campaign Mod battles, the mission's timed weather moves
+			// across the map as fronts, showers, thunderstorms and fog banks
+			// drift with the wind (the day's weather from DCM's model with MNO's
+			// world climate), the weather follows the view, METOC forecasts the
+			// fronts where you look, and visual, IR and radar checks see the
+			// weather along each line (a ship behind a squall, an aircraft in a
+			// storm's cloud). MissionWeatherMapLayer=0 leaves out the tactical
+			// map's "Mission weather" layer (showers, storms, fog banks, fronts).
+			// MissionWeatherDiagnostics=1 logs the view, the sensors and the map
+			// every 30 s (MissionWeather.cs, ZoneSensors.cs, MissionWeatherMap.cs).
+			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
+			{
+				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1");
+			}
 			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
 			// own Tacview recording exactly as it writes it. On (only when the
 			// player has Tacview turned on in the game's options), the .acmi file

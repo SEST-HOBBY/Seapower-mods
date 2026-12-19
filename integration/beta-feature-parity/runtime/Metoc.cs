@@ -23,7 +23,7 @@ namespace Sest.RuntimeFixes;
 //                   beforehand by tools/fetch_live_weather.py into a
 //                   cache file (the game itself never goes online);
 //   persistence     none of the above: the present weather, held.
-internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached }
+internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached, MissionModel }
 
 // The weather at one time, in the game's own terms (Environment's sea state
 // 0-12, CloudsManager's eight wind points, the four weather flags, a cloud
@@ -73,6 +73,8 @@ internal sealed class MetocForecast
     // A mission timetable's pending changes, each as a forecast window
     // (Metoc.Window); the Intel entry gives these instead of the steps.
     internal readonly List<MetocWindow> Windows = new List<MetocWindow>();
+    // MissionModel: the showers and fog banks about, in words ("" when none).
+    internal string Outlook = "";
     internal MetocState Now => Steps.Count > 0 ? Steps[0].State : default;
 }
 
@@ -96,9 +98,12 @@ internal sealed class ScriptedWeather
     internal string Wind;
     internal bool? Rain, Snow, Thunder, Fog;
     internal string Clouds;
+    // Set when the change is forecast at a moving time (a front's arrival
+    // where the player looks): its key stays the same wherever it is forecast.
+    internal string Id;
     internal bool Any => SeaState.HasValue || Wind != null || Rain.HasValue || Snow.HasValue || Thunder.HasValue || Fog.HasValue || Clouds != null;
     // Stable for one change in one mission (the warning list and the window's seed).
-    internal string Key => (Name ?? "") + "@" + AtSeconds.ToString("0.###", CultureInfo.InvariantCulture);
+    internal string Key => Id ?? (Name ?? "") + "@" + AtSeconds.ToString("0.###", CultureInfo.InvariantCulture);
 
     internal MetocState ApplyTo(MetocState s)
     {
@@ -158,6 +163,25 @@ internal static class Metoc
         if (pending.Count == 0) f.Kind = MetocKind.Persistence;
         return f;
     }
+
+    // Moving mission weather (MissionWeather.cs): the fronts as they will
+    // reach the point the player looks at, given as a timetable is (windows,
+    // warnings), with the showers and fog banks about in words. `fronts` is
+    // the weather the fronts alone give there now (a passing shower is not
+    // what a front changes); `present` is what the game holds.
+    internal static MetocForecast FromModel(MetocState present, MetocState fronts, DateTime clock, double elapsedSeconds, IEnumerable<ScriptedWeather> arrivals,
+        string outlook, string where, double[] leads = null)
+    {
+        var f = FromScript(fronts, clock, elapsedSeconds, arrivals, leads);
+        f.Kind = MetocKind.MissionModel;
+        f.Source = where ?? "";
+        f.Outlook = outlook ?? "";
+        if (f.Steps.Count > 0) f.Steps[0] = new MetocStep { LeadHours = 0, State = present };
+        return f;
+    }
+
+    // Kinds given as windows on the clock with warnings (a timetable).
+    internal static bool Timetabled(MetocKind k) => k == MetocKind.MissionScript || k == MetocKind.MissionModel;
 
     // ---- forecast windows and warnings (mission timetable) --------------------
 
@@ -231,11 +255,11 @@ internal static class Metoc
     }
 
     // "METOC WARNING 1422 (mission timetable): within 15 min: thunder begins, rain begins."
-    internal static string WarningText(DateTime clock, MetocState before, MetocState after, string place = null)
+    internal static string WarningText(DateTime clock, MetocState before, MetocState after, string place = null, MetocKind kind = MetocKind.MissionScript)
     {
         var sb = new StringBuilder("METOC WARNING ").Append(clock.ToString("HHmm", CultureInfo.InvariantCulture));
         if (!string.IsNullOrEmpty(place)) sb.Append(" ").Append(place);
-        sb.Append(" (").Append(KindWord(MetocKind.MissionScript)).Append("): expected within 15 min: ").Append(Change(before, after)).Append(".");
+        sb.Append(" (").Append(KindWord(kind)).Append("): expected within 15 min: ").Append(Change(before, after)).Append(".");
         return sb.ToString();
     }
 
@@ -266,6 +290,7 @@ internal static class Metoc
         if ((next.Issued - last.Issued).TotalHours >= routineHours) return true;
         double shift = (next.Issued - last.Issued).TotalHours;
         if (next.Kind == MetocKind.MissionScript) return ScriptSignificant(last, next, shift);
+        if (next.Kind == MetocKind.MissionModel) return ModelSignificant(last, next);
         foreach (var step in next.Steps.Where(s => s.LeadHours <= 12))
         {
             // the last forecast's view of the same moment
@@ -296,6 +321,22 @@ internal static class Metoc
                s.Fog != expected.Fog || PointsApart(s.Wind, expected.Wind) >= 2;
     }
 
+    // Two moving-weather forecasts: a new entry only for a front the last one
+    // did not give, or one whose arrival moved by more than an hour (the
+    // player now looks at a place far up or down the flow). Showers and fog
+    // banks passing over are the outlook's, never news on their own.
+    private static bool ModelSignificant(MetocForecast last, MetocForecast next)
+    {
+        var then = new Dictionary<string, MetocWindow>(StringComparer.Ordinal);
+        foreach (var w in last.Windows) then[w.Key ?? ""] = w;
+        foreach (var w in next.Windows)
+        {
+            if (!then.TryGetValue(w.Key ?? "", out var was)) return true;
+            if (Math.Abs((w.From - was.From).TotalMinutes) > 60 && Math.Abs((w.To - was.To).TotalMinutes) > 60) return true;
+        }
+        return false;
+    }
+
     // The state a forecast gives at a lead (step function: the last step at or before it).
     internal static bool TryAt(MetocForecast f, double lead, out MetocState state)
     {
@@ -321,6 +362,7 @@ internal static class Metoc
     {
         MetocKind.DcmModel => "campaign weather model",
         MetocKind.MissionScript => "mission timetable",
+        MetocKind.MissionModel => "mission weather",
         MetocKind.LiveCached => "real-world data",
         _ => "persistence",
     };
@@ -329,6 +371,7 @@ internal static class Metoc
     {
         MetocKind.DcmModel => "dcm-model",
         MetocKind.MissionScript => "mission-script",
+        MetocKind.MissionModel => "mission-model",
         MetocKind.LiveCached => "live-cached",
         _ => "persistence",
     };
@@ -407,7 +450,7 @@ internal static class Metoc
         if (!string.IsNullOrEmpty(place)) sb.Append(" ").Append(place);
         sb.Append(" (").Append(KindWord(f.Kind)).Append(")");
         sb.Append(": now ").Append(Describe(f.Now)).Append(".");
-        if (f.Kind == MetocKind.MissionScript)
+        if (Timetabled(f.Kind))
         {
             // A timetable is given as a forecaster would: each change in a
             // window on the clock, "expected", never the exact minute.
@@ -417,7 +460,11 @@ internal static class Metoc
                 sb.Append(" Expected ").Append(w.From.ToString("HHmm", CultureInfo.InvariantCulture)).Append("-").Append(w.To.ToString("HHmm", CultureInfo.InvariantCulture))
                   .Append(" (").Append(Span(a, b)).Append("): ").Append(Change(w.Before, w.After)).Append(".");
             }
-            if (f.Windows.Count == 0) sb.Append(" No change expected.");
+            bool outlook = f.Kind == MetocKind.MissionModel && !string.IsNullOrEmpty(f.Outlook);
+            if (f.Windows.Count == 0 && !outlook) sb.Append(f.Kind == MetocKind.MissionModel ? " No front expected." : " No change expected.");
+            if (outlook) sb.Append(" ").Append(f.Outlook);
+            // Moving weather reaches each place at its own time: say where these are for.
+            if (f.Kind == MetocKind.MissionModel && f.Windows.Count > 0 && !string.IsNullOrEmpty(f.Source)) sb.Append(" Times for ").Append(f.Source).Append(".");
             return sb.ToString();
         }
         var last = f.Now;
