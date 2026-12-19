@@ -1,8 +1,8 @@
 # Mod tiers — every active mod by tier
 
-Generated from `data/mod-catalog.json` by `tools/generate_load_order.py` — 224 active subscriptions plus the SEST Integration Pack (27 packs consolidated). Top of the Mod Manager = highest priority: the higher-listed mod wins file conflicts.
+Generated from `data/mod-catalog.json` by `tools/generate_load_order.py` — 232 active subscriptions plus the SEST Integration Pack (28 packs consolidated). Top of the Mod Manager = highest priority: the higher-listed mod wins file conflicts.
 
-This is a tier grouping, NOT the load order. The canonical Mod Manager order is `data/load-order.tokens.txt` (225 entries: SEST_Integration plus the 224 Workshop mods); the pack ships it as LOAD-ORDER.txt and SETUP writes it. Where the numbering below differs, the canonical order wins (for example, its last four are **Ka-52K Katran (alt-history 1985)**, **Cruise Ships & Liners**, **Controls & Settings** and **[CT] UNREP**).
+This is a tier grouping, NOT the load order. The canonical Mod Manager order is `data/load-order.tokens.txt` (233 entries: SEST_Integration plus the 232 Workshop mods); the pack ships it as LOAD-ORDER.txt and SETUP writes it. Where the numbering below differs, the canonical order wins (for example, its last four are **Civil Airliners Mega Pack**, **[CT] TRAM**, **Controls & Settings** and **[CT] UNREP**).
 
 Tier 0 is the SEST block and must stay unbroken at the top. Tiers 1–3 are ordered deliberately (position changes behavior). Tiers 4–6 are listed alphabetically here — within them, order only matters between mods flagged in the conflict watchlist (`docs/conflicts-and-load-order.md`).
 
@@ -71,190 +71,198 @@ Tier 0 is the SEST block and must stay unbroken at the top. Tiers 1–3 are orde
 46. Euromod-South Korea Navy
 47. Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)
 48. Italian Navy Mod
-49. JMSDF Hyūga Class — Hyūga & Ise
-50. Kirov-class (Pyotr Velikiy Upgrade)
-51. Merchants Expanded
-52. Modern US Navy
-53. Mogami-class Frigate
-54. Moloti's Armed Merchantmen — *beside Merchants Expanded; no collision with anything, position free*
-55. Nimitz Expanded
-56. Philippines: The Luzon Line — *canonical order puts it below RADF and below KC-135 ([MK22])*
-57. PLAN Submarines
-58. PLAN Type 001 Aircraft Carrier Liaoning
-59. PLAN Type 071 Amphibious Transport Dock
-60. Project 2498 Zyetseth Class Assault Vessel
-61. RAN / Echidna SRT-01
-62. RAN Ghost Shark XL-AUV
-63. RE-power: the resupply mod — *canonical order puts it last, below the Luzon Line and the Siam Shield, with which it shares no files*
-64. Royal Australian Defence Forces — *canonical order puts it in the bottom block above The Royal Navy: it loses every duplicate*
-65. Royal Navy Type 23 'Duke Class' Frigate [OLD] — *verified additive — position free*
-66. Russian Navy 21
-67. Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-68. Saronic Corsair ASV
-69. Thailand: The Siam Shield — *canonical order puts it below the Luzon Line (same author), which keeps the 11 rounds and textures both ship*
-70. The Royal Navy — *canonical order puts it in the bottom block below RADF; SEST Collection Fixes restores the game files it ships stale*
-71. Type 003 Fujian / Type 004 CVN Aircraft Carriers
-72. United States Naval Aviation
-73. Virginia-, Seawolf-, and Ohio-class Submarines
+49. JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
+50. JMSDF Hyūga Class — Hyūga & Ise
+51. Kirov-class (Pyotr Velikiy Upgrade)
+52. Merchants Expanded
+53. Modern JMSDF Submarines
+54. Modern Republic of China (Taiwan) Navy
+55. Modern US Navy
+56. Mogami-class Frigate
+57. Moloti's Armed Merchantmen — *beside Merchants Expanded; no collision with anything, position free*
+58. Nimitz Expanded
+59. Philippines: The Luzon Line — *canonical order puts it below RADF and below KC-135 ([MK22])*
+60. PLAN Submarines
+61. PLAN Type 001 Aircraft Carrier Liaoning
+62. PLAN Type 001A Aircraft Carrier Shandong
+63. PLAN Type 071 Amphibious Transport Dock
+64. Project 2498 Zyetseth Class Assault Vessel
+65. RAN / Echidna SRT-01
+66. RAN Ghost Shark XL-AUV
+67. RE-power: the resupply mod — *canonical order puts it last, below the Luzon Line and the Siam Shield, with which it shares no files*
+68. Royal Australian Defence Forces — *canonical order puts it in the bottom block above The Royal Navy: it loses every duplicate*
+69. Royal Navy Type 23 'Duke Class' Frigate [OLD] — *verified additive — position free*
+70. Russian Navy 21
+71. Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
+72. Saronic Corsair ASV
+73. Thailand: The Siam Shield — *canonical order puts it below the Luzon Line (same author), which keeps the 11 rounds and textures both ship*
+74. The Royal Navy — *canonical order puts it in the bottom block below RADF; SEST Collection Fixes restores the game files it ships stale*
+75. Type 003 Fujian / Type 004 CVN Aircraft Carriers
+76. United States Naval Aviation
+77. Virginia-, Seawolf-, and Ohio-class Submarines
 
 ## Tier 5 — aircraft, helicopters, UAVs, land units, weapons, civilian
 
-74. 3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
-75. <<E-3G>>
-76. <<Tu-16N>>
-77. [CT] UNREP
-78. A-10A Thunderbolt II
-79. A-10C
-80. ADM-160-N MALD-N
-81. AH-64 Apache
-82. Anduril FQ-44 Fury US Navy Carrier Wingmen
-83. Apex Predators MIG-29A & F-16A
-84. Armed Oil Rig with Helo MOD
-85. ARRW (AGM-183)
-86. B-1B Lancer
-87. B-2 Spirit
-88. B-21 Raider
-89. B-52H Stratofortress
-90. Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
-91. Boeing MQ-28A & MQ-28N Ghost Bat
-92. Boeing P-8 Poseidon
-93. Bréguet Br.1050 Alizé — *canonical order puts it below The Royal Navy and RADF, above Aquilon*
-94. Buildings and Targets for Missions
-95. BUK-M3
-96. CH-53E Standalone v0.1.0
-97. ChengDu J-10C Vigorous Dragon
-98. Chinese UAV Collection — Fictional
-99. Civil Aircraft Mod (Airbus Family)
-100. Civilian AS350 Ecureuil/AStar MOD
-101. Controls & Settings
-102. Cruise Ships & Liners
-103. David's Sling
-104. Dynamic Campaign Mod
-105. EC-2 Stand Off Jammer
-106. EMAD
-107. Etendard Family Jets — *canonical order puts it below French Air Force, whose Magic 2 the Mirage 2000s keep*
-108. Eurofighter Typhoon
-109. Euromod - Anchorchain Expansion Pack
-110. F-117 Nighthawk
-111. F-15 EX Eagle II
-112. F-15E StrikeEagle
-113. F-15J Peace Eagle
-114. F-16C Fighting Falcon (modern)
-115. F-22 Raptor
-116. F-2A 'Viper Zero'
-117. F-8 Crusader — *canonical order puts it below French Air Force and the Etendards: its Magic 2 is an outlier*
-118. Fattah-1
-119. Fattah-2
-120. French Air Force — *canonical order puts it in the bottom block, below THE REDFOR MOD and above the Etendard, F-8 and Gripen packs: its 12 shared rounds are identical or older copies of the MQ-9 Reaper's, the French Navy pack's and the Soviet AEW&C pack's, and it loses every one; the Rafale and Mirage 2000 families load from it alone*
-121. French Army Vehicles
-122. French Helicopter Package
-123. General Atomics MQ-9 Reaper
-124. Ground Upgrade: IFV — *below KC-135 so the game's [TOW_M2] holds*
-125. Ground Upgrade: MBT
-126. Humpback Whale
-127. Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
-128. ICBM silos
-129. IL-78 TANKER
-130. Iran Bell-212
-131. Iran UAV Shahed 238
-132. Iskander TBM
-133. ISKANDER-M — *above THE REDFOR MOD (ss-26 mesh)*
-134. J-20 (歼-20 威龙)
-135. J-36 Tailless Fighter
-136. JAS-39 Gripen — *canonical order puts it below French Air Force ([Damoncles]) and above Ultimate Missile Workshop (its AIM-120C-7)*
-137. Ka-27RLD
-138. Ka-52K Katran (alt-history 1985)
-139. KC-135 STRATOTANKER
-140. KC-46A Pegasus - Strategic Tanker
-141. Lockheed AC-130 Pack
-142. Mare Nostrum '28
-143. Marine Fauna Expansion
-144. McDonnell Douglas KC-10A Extender - Strategic Tanker
-145. MH-60R Seahawk — *keep subscribed: ADO Nimitz 2000s draws its deck Seahawks from this mod's usn_sh-60b model folder. The MH-60R squadron table is SEST Collection Fixes' now (United States Naval Aviation's, written for the model that loads, plus 816 Squadron RAN), so its position above US Naval Aviation no longer decides it; unit file stays with U.S. Navy 2027*
-146. Mi-8 T/TV
-147. Mi-8EW
-148. MIG-29 Family — *watchlist: MiG-29/R-series overlap*
-149. MiG-31 Foxhound
-150. MiG-35 Fulcrum-F (米格-35 支点-F)
-151. Mil Mi-24 Hind
-152. Mil Mi-26 Halo
-153. Mil Mi-6 Hook
-154. MORE SU-24M VARIANTS
-155. MV-75 Cheyenne II — *beside the MV-22B; no collision with anything, position free*
-156. NATO E-3A Sentry
-157. NATO Ground Enhancement Series 2: Artillery
-158. Pakistani Pack — *canonical order puts it below Red Storm Arsenal, whose [KLC-7] the SEST-fielded KJ-600 uses*
-159. Pickup truck extension
-160. PLA & PLAN & PLAAF AEP — *Anchorchain expansion — below the loader, with the Euromod one*
-161. PLA Shenyang J-11BS
-162. PLA Sukhoi Su-27UBK
-163. PLAAF Aircraft Pack — *canonical order puts it in the bottom block, below the Gripen and above Ultimate Missile Workshop and Red Storm Arsenal: 56 shared files all lost to the specialist PLAAF mods above it, so only its H-6 family, J-7s, J-10A and 39 rounds load; SEST Collection Fixes restores the English loading tips its language_en folder overwrites*
-164. Prithvi TBM (大地弹道导弹)
-165. R.A.T.S. Keel
-166. R.A.T.S. Rigging
-167. R.A.T.S. Sensor Views
-168. RBS 15 KA - Swedish Coastal Missile Battery
-169. RC-135V/W Rivet Joint — *above Red Storm Arsenal, whose RC-135W is a different file (usaf_rc_135) — no collision; its sensors.ini merges*
-170. Real photos of airplanes and helicopters
-171. Rebuilt J-16 / J-16D — *duplicate platform with Shenyang J-16A — different unit ids, both load*
-172. Road Mobile ICBMs (Topol-M, DF-41)
-173. Royal Navy Westland Lynx HAS.3 Kitbash [OLD] — *verified additive — position free*
-174. RQ-180 White Bat Airframe
-175. Russian Ground Enhancement Series 1: Artillery
-176. S-300PMU2 — *above S-400, S-500 and THE REDFOR MOD*
-177. S-350 Vityaz — *below S-500; loses its 2 shared files to Euromod*
-178. S-500 — *below S-400 SAM (the Flap Lid SEST places)*
-179. SA-21/S-400 SAM — *watchlist: land air-defense overlap*
-180. SAAB AEW&C PACK
-181. SCUD-B
-182. Sea Lynx
-183. Sea Venom - Aquilon — *canonical order puts it below The Royal Navy and RADF (shared rack ids)*
-184. SEJJIL (Iran Ballistic Missiles)
-185. Sensor View
-186. Sensor View (second item)
-187. Sensor View - Colour-blind palette
-188. Sensor View - Euromod support
-189. Sensor View - ExtendedGuidance support
-190. Shahed-136 Kamikaze Drone (Geran-2)
-191. Shenyang J-16A (歼-16A 潜龙)
-192. Shenyang J-50 (沈阳航空工业 歼-50)
-193. Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
-194. Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
-195. Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
-196. SOVIET/RUSSIAN MODERN RADARS
-197. Steelfin
-198. Su-25 Frogfoot
-199. Su-30SM2
-200. SU-57 Felon (重刑犯)
-201. Sukhoi Flanker Family (苏霍伊侧卫家族)
-202. Swedish Army Air Defence (Tridon Mk2)
-203. Swedish Army Air Defence - Giraffe 4A
-204. Swedish Army Radar UndE 23 (Giraffe AMB)
-205. Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
-206. The Second Northern War
-207. TU-160 Blackjack
-208. Tu-214R Family (图-214R家族)
-209. Tu-95K-22 Bear G MOD — *watchlist: see Tu-95 row*
-210. Tu-95MS (X-101) — *watchlist: order vs the other Tu-95 mods decides shared files*
-211. Type 12 SSM-ER Anti-Ship Missile System
-212. U-2 "Dragon Lady"
-213. V-22 Osprey / SV-22 2024 ASW prototype
-214. VH-3D Marine One MOD
-215. XIAN JH-7A (歼轰-7A 飞豹)
-216. Y-20 / KJ-3000
-217. YF-23 Black Widow II
+78. 3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
+79. <<E-3G>>
+80. <<Tu-16N>>
+81. [CT] TRAM
+82. [CT] UNREP
+83. A-10A Thunderbolt II
+84. A-10C
+85. ADM-160-N MALD-N
+86. AH-64 Apache
+87. Anduril FQ-44 Fury US Navy Carrier Wingmen
+88. Apex Predators MIG-29A & F-16A
+89. Armed Oil Rig with Helo MOD
+90. ARRW (AGM-183)
+91. B-1B Lancer
+92. B-2 Spirit
+93. B-21 Raider
+94. B-52H Stratofortress
+95. Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
+96. Boeing MQ-28A & MQ-28N Ghost Bat
+97. Boeing P-8 Poseidon
+98. Bréguet Br.1050 Alizé — *canonical order puts it below The Royal Navy and RADF, above Aquilon*
+99. Buildings and Targets for Missions
+100. BUK-M3
+101. CH-53E Standalone v0.1.0
+102. ChengDu J-10C Vigorous Dragon
+103. Chinese UAV Collection — Fictional
+104. Civil Aircraft Mod (Airbus Family)
+105. Civil Airliners - VIP & State Transports
+106. Civil Airliners Mega Pack
+107. Civilian AS350 Ecureuil/AStar MOD
+108. Controls & Settings
+109. Cruise Ships & Liners
+110. David's Sling
+111. Dynamic Campaign Mod
+112. EC-2 Stand Off Jammer
+113. EMAD
+114. Etendard Family Jets — *canonical order puts it below French Air Force, whose Magic 2 the Mirage 2000s keep*
+115. Eurofighter Typhoon
+116. Euromod - Anchorchain Expansion Pack
+117. F-117 Nighthawk
+118. F-15 EX Eagle II
+119. F-15E StrikeEagle
+120. F-15J Peace Eagle
+121. F-16C Fighting Falcon (modern)
+122. F-22 Raptor
+123. F-2A 'Viper Zero'
+124. F-8 Crusader — *canonical order puts it below French Air Force and the Etendards: its Magic 2 is an outlier*
+125. FAMM and MACE Loadouts
+126. Fattah-1
+127. Fattah-2
+128. French Air Force — *canonical order puts it in the bottom block, below THE REDFOR MOD and above the Etendard, F-8 and Gripen packs: its 12 shared rounds are identical or older copies of the MQ-9 Reaper's, the French Navy pack's and the Soviet AEW&C pack's, and it loses every one; the Rafale and Mirage 2000 families load from it alone*
+129. French Army Vehicles
+130. French Helicopter Package
+131. General Atomics MQ-9 Reaper
+132. Ground Upgrade: IFV — *below KC-135 so the game's [TOW_M2] holds*
+133. Ground Upgrade: MBT
+134. Humpback Whale
+135. Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+136. ICBM silos
+137. IL-78 TANKER
+138. Iran Bell-212
+139. Iran UAV Shahed 238
+140. Iskander TBM
+141. ISKANDER-M — *above THE REDFOR MOD (ss-26 mesh)*
+142. J-20 (歼-20 威龙)
+143. J-36 Tailless Fighter
+144. JAS-39 Gripen — *canonical order puts it below French Air Force ([Damoncles]) and above Ultimate Missile Workshop (its AIM-120C-7)*
+145. Ka-27RLD
+146. Ka-52K Katran (alt-history 1985)
+147. KC-135 STRATOTANKER
+148. KC-46A Pegasus - Strategic Tanker
+149. Lockheed AC-130 Pack
+150. Mare Nostrum '28
+151. Marine Fauna Expansion
+152. McDonnell Douglas KC-10A Extender - Strategic Tanker
+153. MH-60R Seahawk — *keep subscribed: ADO Nimitz 2000s draws its deck Seahawks from this mod's usn_sh-60b model folder. The MH-60R squadron table is SEST Collection Fixes' now (United States Naval Aviation's, written for the model that loads, plus 816 Squadron RAN), so its position above US Naval Aviation no longer decides it; unit file stays with U.S. Navy 2027*
+154. Mi-8 T/TV
+155. Mi-8EW
+156. MIG-29 Family — *watchlist: MiG-29/R-series overlap*
+157. MiG-31 Foxhound
+158. MiG-35 Fulcrum-F (米格-35 支点-F)
+159. Mil Mi-24 Hind
+160. Mil Mi-26 Halo
+161. Mil Mi-6 Hook
+162. MORE SU-24M VARIANTS
+163. MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
+164. MV-75 Cheyenne II — *beside the MV-22B; no collision with anything, position free*
+165. NATO E-3A Sentry
+166. NATO Ground Enhancement Series 2: Artillery
+167. Pakistani Pack — *canonical order puts it below Red Storm Arsenal, whose [KLC-7] the SEST-fielded KJ-600 uses*
+168. Pickup truck extension
+169. PLA & PLAN & PLAAF AEP — *Anchorchain expansion — below the loader, with the Euromod one*
+170. PLA Shenyang J-11BS
+171. PLA Sukhoi Su-27UBK
+172. PLAAF Aircraft Pack — *canonical order puts it in the bottom block, below the Gripen and above Ultimate Missile Workshop and Red Storm Arsenal: 56 shared files all lost to the specialist PLAAF mods above it, so only its H-6 family, J-7s, J-10A and 39 rounds load; SEST Collection Fixes restores the English loading tips its language_en folder overwrites*
+173. Prithvi TBM (大地弹道导弹)
+174. R.A.T.S. Keel
+175. R.A.T.S. Rigging
+176. R.A.T.S. Sensor Views
+177. RBS 15 KA - Swedish Coastal Missile Battery
+178. RC-135V/W Rivet Joint — *above Red Storm Arsenal, whose RC-135W is a different file (usaf_rc_135) — no collision; its sensors.ini merges*
+179. Real photos of airplanes and helicopters
+180. Rebuilt J-16 / J-16D — *duplicate platform with Shenyang J-16A — different unit ids, both load*
+181. Road Mobile ICBMs (Topol-M, DF-41)
+182. Royal Navy Westland Lynx HAS.3 Kitbash [OLD] — *verified additive — position free*
+183. RQ-180 White Bat Airframe
+184. Russian Ground Enhancement Series 1: Artillery
+185. S-300PMU2 — *above S-400, S-500 and THE REDFOR MOD*
+186. S-350 Vityaz — *below S-500; loses its 2 shared files to Euromod*
+187. S-500 — *below S-400 SAM (the Flap Lid SEST places)*
+188. SA-21/S-400 SAM — *watchlist: land air-defense overlap*
+189. SAAB AEW&C PACK
+190. Saab JAS 39 Gripen - JAS 39A and JAS 39C
+191. SCUD-B
+192. Sea Lynx
+193. Sea Venom - Aquilon — *canonical order puts it below The Royal Navy and RADF (shared rack ids)*
+194. SEJJIL (Iran Ballistic Missiles)
+195. Sensor View
+196. Sensor View (second item)
+197. Sensor View - Colour-blind palette
+198. Sensor View - Euromod support
+199. Sensor View - ExtendedGuidance support
+200. Shahed-136 Kamikaze Drone (Geran-2)
+201. Shenyang J-16A (歼-16A 潜龙)
+202. Shenyang J-50 (沈阳航空工业 歼-50)
+203. Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
+204. Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
+205. Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
+206. SOVIET/RUSSIAN MODERN RADARS
+207. Steelfin
+208. Su-25 Frogfoot
+209. Su-30SM2
+210. SU-57 Felon (重刑犯)
+211. Sukhoi Flanker Family (苏霍伊侧卫家族)
+212. Swedish Army Air Defence (Tridon Mk2)
+213. Swedish Army Air Defence - Giraffe 4A
+214. Swedish Army Radar UndE 23 (Giraffe AMB)
+215. Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
+216. The Second Northern War
+217. TU-160 Blackjack
+218. Tu-214R Family (图-214R家族)
+219. Tu-95K-22 Bear G MOD — *watchlist: see Tu-95 row*
+220. Tu-95MS (X-101) — *watchlist: order vs the other Tu-95 mods decides shared files*
+221. Type 12 SSM-ER Anti-Ship Missile System
+222. U-2 "Dragon Lady"
+223. V-22 Osprey / SV-22 2024 ASW prototype
+224. VH-3D Marine One MOD
+225. XIAN JH-7A (歼轰-7A 飞豹)
+226. Y-20 / KJ-3000
+227. YF-23 Black Widow II
 
 ## Tier 6 — airbases last
 
-218. Modern Chinese Airbase (Large)
-219. Modern Russian Airbase (Large)
-220. Modern US Airbase
+228. Modern Chinese Airbase (Large)
+229. Modern Russian Airbase (Large)
+230. Modern US Airbase
 
 ## Tier 7 — bulk arsenals, below everything they duplicate
 
-221. **THE REDFOR MOD** — consolidation pack below the specialists it copied (S-300PMU2, ISKANDER-M, Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file
-222. **ISKANDER-K** — below THE REDFOR MOD, whose fuller wp_iskander and wp_r-500 win
-223. **wp_sattelite_center** — below THE REDFOR MOD, whose byte-identical copies win
-224. **Ultimate Missile Workshop** — below everything it duplicates, on the player's call: its author's 'above all' would take 91 rounds and break the Gripen's AIM-120C-7
-225. **Red Storm Arsenal** — near the bottom - 638 unique files kept, 13 duplicated ones all lose; only the Pakistani Pack, the two Commonwealth packs, the Cold War rocket carriers, Chile, the Luzon Line, the Siam Shield and RE-power sit below it
+231. **THE REDFOR MOD** — consolidation pack below the specialists it copied (S-300PMU2, ISKANDER-M, Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file
+232. **Ultimate Missile Workshop** — below everything it duplicates, on the player's call: its author's 'above all' would take 91 rounds and break the Gripen's AIM-120C-7
+233. **Red Storm Arsenal** — near the bottom - 638 unique files kept, 13 duplicated ones all lose; only the Pakistani Pack, the two Commonwealth packs, the Cold War rocket carriers, Chile, the Luzon Line, the Siam Shield and RE-power sit below it
 

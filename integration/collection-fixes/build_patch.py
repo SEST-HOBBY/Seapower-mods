@@ -3162,6 +3162,17 @@ _KH55 = dict(
     why="The Tu-95 mod drew its four Kh-55 variants as the stock Tomahawk. The TU-160 mod's "
         "Kh-55 model is the missile's own, with its folded-wing carriage part for the first "
         "2 s. The Tu-95MS of Southern Watch 08's Russian air group carries them.")
+
+# Rounds another mod #!aliases, checked by hand. The game reads an #!alias
+# base as shipped: an #!extend on the base path (the model stub) does not
+# reach the alias, so the alias keeps the base author's model and keys.
+#   (round, alias file under mods-source) -> why that is acceptable
+ALIAS_READERS_DECIDED = {
+    ("usn_rum-139c", "3814016483/ammunition/jmsdf_ffm_type07_asroc_proxy.ini"):
+        "JMSDF Fleet's Type 07 ASROC proxy (a Required Item from MNO 1.2) keeps "
+        "Euromod's RUM-139C as shipped, RUR-5 model included; no SEST mission fires it",
+}
+
 MISSILE_MODELS = {
     # Fired at the player: the combat history counts ir_nasir.
     "ir_nasir": dict(
@@ -3576,7 +3587,9 @@ def missile_stub(uid, spec):
         sys.exit(f"{uid}: {mod}'s file is an alias/extend itself - extend its base instead")
     aimed = [(kw, p) for kw, t, p in header_targets().get(rel, [])
              if not (t == "SEST_Integration" and p.parent.name == "ammunition_overwrite"
-                     and p.name.lower() == name.lower())]
+                     and p.name.lower() == name.lower())
+             and not (kw == "alias" and (uid, p.relative_to(MODS).as_posix().lower())
+                      in ALIAS_READERS_DECIDED)]
     if aimed:
         sys.exit(f"{uid}: " + "; ".join(f"{p.relative_to(ROOT).as_posix()} #!{kw}s it"
                                         for kw, p in aimed)

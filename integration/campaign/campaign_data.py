@@ -310,9 +310,6 @@ EXCUSES = {
         "external", "standalone NATO artillery (PzH 2000, K9) subscribed with the "
         "Second Northern War, which places neither; no SEST campaign fields "
         "it"),
-    "wp-sattelite-center": (
-        "shadowed", "both files it ships are byte-identical to THE REDFOR MOD's, which "
-        "sits directly above it, so nothing it contains loads"),
     "ultimate-missile-workshop": (
         "external", "a missile rebalance placed below every mod it duplicates on the "
         "player's call: its 95 contested rounds load from the mods that "
@@ -358,10 +355,6 @@ EXCUSES = {
     "prithvi-tbm": (
         "external", "Indian Prithvi II/III TELs kept for scenarios; no SEST mission "
         "places them, and the world campaign's India does not field them"),
-    "iskander-k": (
-        "shadowed", "every file it ships loses to THE REDFOR MOD directly above it "
-        "(fuller wp_iskander and wp_r-500) or is an identical copy, so nothing it "
-        "contains loads"),
     "icbm-silos": (
         "external", "US and Soviet ICBM silo fields kept for the mission editor; "
         "their rounds are nuclear-scale (Power 10000) and no SEST campaign puts "
@@ -383,6 +376,35 @@ EXCUSES = {
     "cruise-ships-liners": (
         "external", "civilian cruise ships and liners (`civ_ms_` ids) for the mission "
         "editor, and neutral shipping names; no authored mission places one"),
+    # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
+    # the kept unit mods and the two airliner packs; no authored mission places them yet.
+    "ct-tram": (
+        "library", "[CT] TRAM: `#!extend` reload patches on shipboard launchers and supply "
+        "ships, read by [CT] UNREP's code; it acts in every mission and no mission may depend on it"),
+    "roc-navy-modern": (
+        "external", "the Republic of China Navy (Taiwan), outside every SEST theatre; "
+        "no authored mission names it"),
+    "jmsdf-fleet": (
+        "external", "JMSDF destroyer fits for the mission editor and other campaigns "
+        "(Pacific 2027 needs it); SEST's JMSDF comes from Euromod's Modern JMSDF"),
+    "jmsdf-submarines": (
+        "external", "JMSDF submarines for the mission editor and other campaigns "
+        "(Pacific 2027 needs it); no authored mission names them"),
+    "saab-gripen-a-c": (
+        "external", "JAS 39A and 39C Gripens beside the JAS-39 Gripen mod SEST already "
+        "flies; no authored mission names them"),
+    "plan-shandong": (
+        "external", "the PLAN carrier Shandong and its deck helicopters; the authored "
+        "missions' PLAN carriers are Liaoning and Fujian fits"),
+    "saab-loyaleye": (
+        "external", "a Swedish MQ-9B LoyalEye surveillance drone, outside every SEST "
+        "theatre; no authored mission names it"),
+    "civil-airliners-mega-pack": (
+        "external", "civilian airliners and freighters (`civ_` ids) for the mission editor; "
+        "no authored mission places one"),
+    "civil-airliners-vip": (
+        "external", "government and royal transports on the Mega Pack's models, for the "
+        "mission editor; no authored mission places one"),
 }
 
 EVENTS = [
