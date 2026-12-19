@@ -1,12 +1,12 @@
-# Seapower-mods
+# Modern Naval Operations (MNO)
 
 The source of **Modern Naval Operations (MNO)**, a modernisation and integration mod for
 **Sea Power: Naval Combat in the Missile Age**: custom loadouts, upgrade variants,
 cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
-**215 Workshop mods** and shipped as one Workshop item.
+**227 Workshop mods** and shipped as one Workshop item.
 
-**Published: MNO 1.1** (18 Dec 2026), Steam Workshop item **3849057685** (public, 5,597
-files). Its Required Items are the 215 Workshop mods in
+**Published: MNO 1.2** (19 Dec 2026), Steam Workshop item **3849057685** (public, 5,878
+files, SEST Runtime 1.14.0). Its Required Items are the 227 Workshop mods in
 `integration/edition/overrides/REQUIRED-MODS.txt` plus **MNO Loader** (3857664985), whose
 own Required Item is **R.A.T.S. Keel** (3835527459). The collection *Modern Naval
 Operations | Required Mods* (3812390790) holds the same items plus MNO, for Subscribe to all.
@@ -19,9 +19,25 @@ has no data files and must sit above MNO, or Keel reports load-order warnings. S
 SETUP step is needed. The retired *SEST Integration Pack* item (3812461539) is never
 updated again.
 
-Built and tested on the Sea Power public beta 0.9.3 (build 261216) with Keel 0.9.0. Every
-SEST plugin is matched to one game build and switches itself off on any other, so on a
-different build the data and campaigns load while SEST's code does not.
+Built and tested on both current Sea Power builds with Keel 0.9.0: the default public
+version 0.9.3-261116 and the stable public beta 0.9.3-261216b. A few features need the
+beta's game code (weather along each line of sight, the topographic map on planning maps,
+F11 totals, UI Follow-up) and stay off on 261116. Every SEST plugin checks the game build
+it runs on, so on an unreviewed build the data and campaigns load while SEST's code holds
+back what it cannot do.
+
+## Downloads and current status
+
+- [Modern Naval Operations — Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
+- [MNO Loader — companion item](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)
+- [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790)
+- [Player manual](docs/mno/manual/MNO-MANUAL.md) · [Current feature overview](docs/FEATURES.md) · [Playtest guide](docs/play-test-guide.md) · [Load order and paste-in profile](integration/edition/overrides/LOAD-ORDER.txt)
+
+**Release branch:** `feature/mno-r16` (the repository default). The public Steam release remains **1.2**. The next compatibility update is in development; do not treat unreleased branch changes as published features.
+
+**Optional integration review (20 Dec 2026):** the candidate AAR Keel adapter, True Squadron KC-10A, Reefwatch and both DCM extensions passed initial offline checks. They are not new Required Items and are not yet accepted for public gameplay. Pacific 2027 commander portraits are already implemented in 1.2 when its campaign assembly is loaded; Extras is not a portrait-file dependency. Ghost Shark XXL remains experimental and requires a verified matching XL/bridge version.
+
+## Build and developer reference
 
 How a release is put together:
 
@@ -41,7 +57,7 @@ How a release is put together:
 * `docs/mno/` holds the 1.1 integration review, owner decisions, GPT's review notes and
   the permission records.
 
-**[docs/FEATURES.md](docs/FEATURES.md)** is the full feature list; **[docs/play-test-guide.md](docs/play-test-guide.md)** is how to test the five campaigns in the game. Combat Cost Tracker compatibility is documented in **[docs/combat-costs/README.md](docs/combat-costs/README.md)**. The private fleet, weapons and forward-UAV revision is documented in **[docs/playtest-20261020.md](docs/playtest-20261020.md)**.
+**[docs/FEATURES.md](docs/FEATURES.md)** describes current features and preserves the earlier detailed feature reference; **[docs/play-test-guide.md](docs/play-test-guide.md)** covers current release playtesting. Combat Cost Tracker compatibility is documented in **[docs/combat-costs/README.md](docs/combat-costs/README.md)**. The private fleet, weapons and forward-UAV revision is documented in **[docs/playtest-20261020.md](docs/playtest-20261020.md)**.
 
 Everything here is built around interoperability: a mod is known by three names — a
 catalog slug (`us-naval-aviation`), a Steam Workshop id (`3737267013`, which names its
@@ -50,6 +66,8 @@ shows — and `data/mod-catalog.json` is the table that joins them, including th
 `local_packs` registry of the 27 SEST source packs.
 
 ## Layout
+
+> Developer commands and older campaign notes below document the source tree and earlier builds. For installation of the current Workshop release, follow the player manual and load-order profile above; do not use legacy SETUP or sync instructions.
 
 | Path | Contents |
 |---|---|

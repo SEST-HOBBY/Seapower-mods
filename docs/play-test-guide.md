@@ -1,4 +1,25 @@
-# Play-test guide — all five campaigns
+# Modern Naval Operations — playtest guide
+
+**Current public release: MNO 1.2 (19 December 2026).** Use the Workshop version and current load order, rather than the old SEST installation/sync instructions.
+
+## Current setup and acceptance checklist
+
+1. Record the game build (0.9.3-261116 default or 261216b stable beta), MNO version, Keel report timestamp and enabled profile.
+2. Check the Mod Manager: MNO Loader first, Modern Naval Operations second, Keel enabled. Use the [current load-order profile](../integration/edition/overrides/LOAD-ORDER.txt). Keep the retired SEST pack and redundant loaders disabled. Trust the exact MNO Loader build if Keel prompts.
+3. After a complete restart, check Keel's report and the main menu. Verify the five Task Force campaigns and Global Command Operations are available.
+4. Run a fresh scenario and new GCO save before changing an existing campaign. Check command selection, battle preparation, mission end/continue, debrief, persistence after save/reload, and the world map.
+5. On the beta, test planning-map topography, F11 campaign totals, local weather effects and UI Follow-up. These are not acceptance requirements on default 261116.
+6. Test optional integrations separately, with disposable saves. The next update's AAR/KC-10, Reefwatch and DCM extensions are not part of the accepted standard 1.2 profile. Do not combine them before independent checks.
+7. Report the exact profile, mission or campaign, action, actual result and expected result. Capture Player.log and BepInEx/Keel-report.txt from the same completed session; record screenshots when useful.
+
+For installation and troubleshooting use the [current player manual](mno/manual/MNO-MANUAL.md). For campaign-specific objectives and historical checks, use the detailed test cards below.
+
+---
+
+## Historical campaign test cards
+
+The following checklist was written for earlier SEST builds. Its old installation, runtime versions, build numbers and statements about what had not been played at that time are retained as historical records, not current setup instructions or current acceptance results. Follow the current checklist above first.
+
 
 A plain checklist for testing the SEST campaigns in the game. It covers what
 matters most, in the order to test it. Each campaign also has a detailed test

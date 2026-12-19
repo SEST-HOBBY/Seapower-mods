@@ -1,4 +1,29 @@
-# SEST Integration Pack — feature list
+# Modern Naval Operations — features
+
+**Current public version: MNO 1.2, 19 December 2026.** The main Workshop item is [3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685), with [MNO Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985) and R.A.T.S. Keel 0.9.0. The retired SEST Integration Pack (3812461539) is not the current version.
+
+| Area | Current release |
+|---|---|
+| Workshop integration | 227 Workshop mods plus MNO Loader; load order contains 229 entries including MNO. |
+| Game builds | Sea Power 0.9.3-261116 (default) and 261216b (stable public beta); feature availability depends on the build and reviewed author plugin versions. |
+| Campaigns | Global Command Operations (GCO) persistent world campaign, plus Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line and Makran Line. |
+| GCO | Commander picker, campaign intelligence, battle preparation, seasonal sea ice, weather, ribbons and service awards. |
+| Aircraft and naval operations | Aircraft loadout merging, native aerial refuelling data for 168 aircraft, cross-deck operations, replenishment and interoperability fixes. |
+| Interface | Gallery and encyclopedia, mission-end choice, preparation and debrief fixes; selected beta-only UI Follow-up features. |
+| Beta-only features | Local weather effects on sensor lines of sight, planning-map topography, F11 cumulative campaign totals and UI Follow-up. |
+| Pacific 2027 portraits | Optional import from the enabled Pacific 2027 campaign mod; read in place from the author's folder. |
+| RAN Ghost Shark XL and Echidna | Existing integrations; not the experimental XXL package. |
+
+**Next update (unreleased):** AAR Keel, True Squadron KC-10A, Reefwatch, DCM Expanded Ground Forces and DCM Construction Extension are under optional compatibility review; offline checks are not gameplay acceptance. Pacific 2027 Extras substitution and Ghost Shark XXL require separate review.
+
+For current installation, use the [player manual](mno/manual/MNO-MANUAL.md) and [load order](../integration/edition/overrides/LOAD-ORDER.txt). No legacy SETUP step. See the [main repository page](../README.md) for release information.
+
+---
+
+## Historical detailed feature reference (October–November 2026)
+
+The original feature catalogue below is retained for campaign descriptions, implementation provenance and historical feature detail. Its version numbers, counts, dates, legacy Workshop item, beta restrictions and SETUP instructions do **not** describe the current 1.2 release. Use the current summary and manual above for installation and version support.
+
 
 **SEST Integration Pack - Modernised Campaigns** (Steam Workshop 3812461539) turns
 200 Workshop mods for *Sea Power: Naval Combat in the Missile Age* into one
