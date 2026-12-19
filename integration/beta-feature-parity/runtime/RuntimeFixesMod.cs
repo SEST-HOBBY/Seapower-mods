@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.11.0";
+	internal const string Version = "1.12.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -395,6 +395,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
 			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
 			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
+			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
+			// loadouts"): an aircraft offers every load any ticked mod lists
+			// for it, not only the highest mod's list (LoadoutMerge.cs,
+			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
+			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
