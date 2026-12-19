@@ -30,6 +30,30 @@ untouched by this pack and keep working below.
 thing in gameplay terms: how close, how slow, how long a Tomahawk takes to come across, and
 what each auxiliary is actually for.
 
+## With [CT] UNREP: MNO hands the stock ships over
+
+AGM-114's **[CT] UNREP** ([Workshop 3817593145](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145),
+needs Controls & Settings and Keel) is a code mod with its own inventories, queues, transfer
+menus, animated hoses and helicopter VERTREP. It fits out the game's seven stock replenishment
+ships itself. Six of those (Sacramento, Kilauea, T2, Boris Chilikin, Kazbek, Delvar; not the
+Leaf, which this pack leaves alone) carry this pack's `[SupplySystem1]` block, which would give
+a player running both mods two supply systems on one hull.
+
+So while [CT] UNREP is ticked in the Mod Manager, SEST Runtime Fixes skips this pack's block on
+those six as each one loads (`integration/beta-feature-parity/runtime/UnrepHandoff.cs`, a
+prefix on `ObjectBaseLoader.LoadSupplySystems`), and they come up as the game ships them: the
+hulls [CT] UNREP was built against. Nothing else changes: the eight new modern supply ships,
+the merchant and allied suppliers and the 2,217 reloadable launchers stay as this pack makes
+them. `UnrepHandoff=0` in `sest_runtime.ini` keeps this pack's block; `UnrepHandoff=force`
+skips it without [CT] UNREP too; `UnrepHandoffShips` is the list. A mission file that gives a
+unit its own supply system (`SupplySystem1_SystemName`) still gets it.
+
+Detection is the Mod Manager's own list (`usersettings.ini` `[LoadOrder]`, Workshop id
+3817593145), so it does not depend on [CT] UNREP's assembly or class names. The eight modern
+ships join the list only when [CT] UNREP has fittings for them and AGM-114 has agreed to how
+MNO uses their work. `UnrepHandoffTests` (in `run-review-tests.sh`) checks the rules, the list
+against this pack's data and vanilla, and the game's load path.
+
 ## Why RE-power's ships still can't pass an anti-ship missile
 
 RE-power's own description says it: *"Most guns and AA missiles can be replenished without
