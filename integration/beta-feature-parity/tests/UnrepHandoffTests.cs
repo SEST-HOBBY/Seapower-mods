@@ -43,8 +43,9 @@ static class UnrepHandoffTests
         Binding(rt, game);
         Prefix(rt, game);
         Off(rt, game);
+        string running = Running(rt);
         Console.WriteLine("UNREP handoff: " + checks + " checks passed (rules, reader, plans on stand-in supplier files, MNO's data, " + parity
-            + ", the game's merge order and unit load path on Seapower-Scripts " + Sha(game.Location).Substring(0, 8) + ", binding, prefix); no Unity, no [CT] UNREP files, no PC gameplay claim.");
+            + ", the game's merge order and unit load path on Seapower-Scripts " + Sha(game.Location).Substring(0, 8) + ", binding, prefix, " + running + "); no Unity, no [CT] UNREP files, no PC gameplay claim.");
     }
 
     static string Sha(string path)
@@ -399,4 +400,44 @@ static class UnrepHandoffTests
         }
         finally { Console.SetOut(console); File.Delete(settings); }
     }
+
+    // Ticked is not running: [CT] UNREP 0.2.20 does not start on 261216b
+    // (PC test 19 Dec 2026) while its data still loads. The prefix asks
+    // UnrepRunning before it plans anything, and UnrepCodeRunning finds a
+    // Harmony patch by the folder its assembly was loaded from.
+    static string Running(Assembly rt)
+    {
+        var handoff = rt.GetType("Sest.RuntimeFixes.UnrepHandoff", true);
+        var codeRunning = handoff.GetMethod("UnrepCodeRunning", All);
+        Check(codeRunning != null && handoff.GetMethod("UnrepRunning", All) != null, "the running check exists");
+        using (var module = ModuleDefinition.ReadModule(rt.Location))
+        {
+            var type = module.GetType("Sest.RuntimeFixes.UnrepHandoff");
+            var body = type.Methods.Single(m => m.Name == "BeforeLoadSupply").Body.Instructions;
+            int gate = body.ToList().FindIndex(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference m && m.Name == "UnrepRunning");
+            int plan = body.ToList().FindIndex(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference m && m.Name == "Plan");
+            int apply = body.ToList().FindIndex(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference m && m.Name == "Apply");
+            Check(gate >= 0 && plan > gate && apply > gate, "the prefix asks whether [CT] UNREP's code runs before it plans or removes anything");
+            var start = type.Methods.Single(m => m.Name == "Start").Body.Instructions;
+            Check(start.Any(i => i.OpCode == OpCodes.Stsfld && i.Operand is FieldReference f && f.Name == "running"), "Start clears what an earlier session saw");
+        }
+        string folder = Path.GetFileName(Path.GetDirectoryName(Path.GetFullPath(typeof(UnrepHandoffTests).Assembly.Location)));
+        Check(!(bool)codeRunning.Invoke(null, new object[] { new List<string> { "3817593145" } }), "no patch from [CT] UNREP's folder: not running");
+        try
+        {
+            var harmony = new HarmonyLib.Harmony("io.github.sest-hobby.unrep-handoff-test");
+            harmony.Patch(typeof(UnrepHandoffTests).GetMethod(nameof(Stand), All), prefix: new HarmonyLib.HarmonyMethod(typeof(UnrepHandoffTests).GetMethod(nameof(StandPrefix), All)));
+        }
+        catch (Exception error)
+        {
+            return "running check by IL (Harmony cannot patch here: " + error.GetType().Name + ")";
+        }
+        Check((bool)codeRunning.Invoke(null, new object[] { new List<string> { folder } }), "a patch from an assembly in the named folder: running");
+        Check(!(bool)codeRunning.Invoke(null, new object[] { new List<string> { "3817593145" } }), "a patch from another folder does not count");
+        return "running check";
+    }
+
+    static int Stand() => 1;
+
+    static bool StandPrefix() => true;
 }

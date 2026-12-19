@@ -61,3 +61,47 @@ transfer keys; the whole `[SupplySystem1]` on T2, Kazbek and Delvar, where
 and MNO's dist left all six with exactly [CT] UNREP's supply sections. The
 reworked code still needs its own PC run with [CT] UNREP really ticked; this
 note's binding and "no errors" results do not carry over to it.
+
+## PC test of the reworked switch (19 Dec, 02:17-02:35 UTC)
+
+Branch `claude/project-thread-gn6l2m` fd783da6 (MNO 1.2 runtime d9ed8bfd +
+the rework), Keel flavour: `SEST.RuntimeFixes.dll` 2889c20a,
+`SEST.ContactsFix.dll` 76ad798a, `SEST.IdentifyDataPaths.dll` 03bf11e4; MNO
+Loader rebuilt byte-exact (1d2065ca, 8e66b1f0), unchanged on the PC.
+`sest_runtime.ini` = the branch's copy with `UnrepHandoff=1`. Game 261216b,
+MNO 1.1.1 data from Workshop, the 1.1.1 profile plus Controls & Settings
+0.4.0 (3839698527) and [CT] UNREP 0.2.20 (3817593145) ticked
+(`Mod223`/`Mod224` in `[LoadOrder]`). Backup 50 taken first.
+
+1. Start: `UNREP handoff on: [CT] UNREP (3817593145) is enabled ...`.
+   Controls & Settings started. **[CT] UNREP did not**: Keel "UNREP
+   (crimean-tom.unrep) failed to start: InvalidOperationException: Assembly
+   'Seapower-Scripts' has module ID 7da4c45c-..., expected f8b0a944-...
+   Rebuild SP.Internals against this install." (in
+   `UNREP.SupplyTuning.Register` from `Plugin.TriggerEntryPoint`). 0.2.20 is
+   built for 261116 (`ExactVersion=0.9.3-261116`); the game still merged its
+   `#!extend` files.
+2. Encyclopedia, Sacramento-class: `UNREP handoff: usn_aoe_sacramento takes
+   [CT] UNREP's supply sections; MNO's left out: SupplySystem1.AmmoLoadSpeed,
+   SupplySystem1.SupplyRange, SupplySystem1.MaxTargets,
+   SupplySystem1.MaxOwnVelocity, SupplySystem1.MaxTargetVelocity,
+   SupplySystem1.TargetTypes, SupplySystem1.UpdateDelay` (= the dry run).
+3. Kazbek-class: `... wp_vt_kazbek takes [CT] UNREP's supply sections; MNO's
+   left out: [SupplySystem1]` (`RemoveSection` path).
+4. Project 23130 Akademik Pashin (MNO clone on the Kazbek hull): no handoff
+   line, as designed. No exception from the runtime; exit to the main menu
+   and out of the game.
+
+Finding: with [CT] UNREP ticked but not running, the switch left those ships
+with [CT] UNREP's cargo holds and no code to move them. Fixed after this test:
+the prefix now hands a ship over only once a Harmony patch from an assembly
+loaded out of [CT] UNREP's Workshop folder exists (`UnrepCodeRunning`, checked
+at most every 30 s until found); otherwise it logs `UNREP handoff waiting`
+once and MNO keeps its keys. Not yet run in game; a run with [CT] UNREP
+really running needs game 261116 (default branch).
+
+PC state after: game closed; backup 50 restored (four plugin files,
+`usersettings.ini`, `SEST/combat-history-v1.txt`, `SEST/patch-census.txt`),
+all 23 backed-up files match; Workshop 3849057685 = 5,601 files OK against
+`edition-1.1.1-postbake-PC.sha256`, nothing extra. Player.log, Keel-log and
+Keel-report kept in `backup/50-before-unrep-rework-test/after-test/`.
