@@ -2,13 +2,13 @@ TITLE: Paste-in load order for MNO 1.2
 
 [b]MNO 1.2 runs on both Sea Power versions[/b]: the Default Public Version (0.9.3-261116) and the Public Beta (0.9.3-261216).
 
-[b]New in 1.2:[/b] twelve Required Items join ([CT] UNREP, Controls & Settings, [CT] TRAM, Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Gripen, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts, Civil Airliners Mega Pack, VIP & State Transports) and four leave (Pog Frog's E-7A and S-70B-2, ISKANDER-K, wp_sattelite_center): unsubscribe those four unless another mod needs them. Pacific 2027, its Extras and the two DCM extensions are optional: tick them after loading the profile, with Pacific 2027 and its Extras at the bottom.
+[b]New in 1.2:[/b] 12 Required Items join and 4 leave (Pog Frog's E-7A and S-70B-2, ISKANDER-K, wp_sattelite_center). Press [b]Subscribe to all[/b] on the collection, and unsubscribe those four unless another mod needs them. Pacific 2027, its Extras and the two DCM extensions are optional: tick them after loading the profile, with Pacific 2027 and its Extras at the bottom.
 
 The block below is MNO 1.2's tested order (MNO Loader, MNO and its 227 Required Items) as a [b]Mod Profile[/b] named [b]MNO 1.2[/b].
 
 [olist]
 [*]Let Steam finish downloading, start Sea Power once to the main menu, then quit.
-[*]Open [b]%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini[/b] with Notepad, paste the whole block on a new line at the very end, save.
+[*]With the game closed, press [b]Windows key + R[/b], paste [b]%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power[/b] and press Enter. In the folder that opens, right-click [b]usersettings.ini[/b] (it may show as just "usersettings"), choose [b]Open with > Notepad[/b], paste the whole block below on a new line at the very end, then save (Ctrl+S).
 [*]In the game's [b]Mod Manager[/b], under [b]Mod Profiles[/b], press [b]Load[/b] next to MNO 1.2.
 [*]Tick any other mods you want (the profile switches off mods it does not list), press [b]Accept[/b], then [b]Restart[/b]. Keel asks once to trust the updated MNO Loader: choose [b]Trust[/b].
 [/olist]
