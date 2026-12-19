@@ -168,11 +168,23 @@ static class PreparerTests
         var keelOnlyAdapted = mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)))
             .SelectMany(a => (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
         var keelPins = ((IDictionary)mnoPolicy.GetField("KeelReviewedBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
-        Check(keelOnlyAdapted.Count == 1 && keelPins.Count == 5 && keelOnlyAdapted.All(keelPins.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains),
-            "the Keel-only review: 1 adapted image (MQ-28 Ghost Bat 2.0.3), 5 reviewed BepInEx images, none in the fork's tables");
+        // MNO's own nested loader (src/Preparer/KeelReview.Clm.cs): Custom
+        // Loadout Editor's LoadoutSelector and the LoadoutManagerBeta it loads.
+        var keelNested = (IDictionary)mnoPolicy.GetField("KeelNestedLoaderCompanions", any).GetValue(null);
+        var keelNestedHashes = new List<string>();
+        foreach (DictionaryEntry e in keelNested) {
+            keelNestedHashes.Add((string)e.Key);
+            foreach (object c in (Array)e.Value) keelNestedHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
+        }
+        Check(keelOnlyAdapted.Count == 3 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.All(h => keelPins.Contains(h) ^ keelNestedHashes.Contains(h)) && keelOnlyAdapted.Count(keelPins.Contains) == 1 &&
+            keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
+            !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
+            "the Keel-only review: 3 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta), "
+            + "5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
-        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, and "
-            + keelPins.Count + " Keel-reviewed images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
+            + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 
         // 4. The captured set in a stable order (folder, then path) and the fork's answers for it.
