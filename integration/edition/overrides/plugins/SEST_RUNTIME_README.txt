@@ -1,4 +1,4 @@
-SEST Runtime 1.10.2 (Modern Naval Operations)
+SEST Runtime 1.11.0 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -68,6 +68,10 @@ Global Command Operations recon order
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
 - While [CT] UNREP is enabled in the Mod Manager, the stock replenishment ships MNO gives a supply system (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) load without MNO's supply block, so [CT] UNREP is their only supply system. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
 - sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips lists the ships handed over. A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
+
+Scenario best scores (Runtime 1.11.0)
+- The game keeps each scenario's best score in its settings file, under a key named after the scenario. When the old score's digits also appear in the scenario's name (a 0 score and "Southern Watch 05", for example), the game's save also changed those digits inside the name, so the score was filed under a broken name and the best score was lost. MNO now changes only the value after the "=".
+- sest_runtime.ini [Runtime] IniSaveFix=0 restores the game's own save. If a game update changes that save, the fix stays off and the log says why.
 
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.

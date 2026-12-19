@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.10.2";
+	internal const string Version = "1.11.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -390,6 +390,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
 			// UnrepHandoff=0 keeps MNO's; force skips it without [CT] UNREP too.
 			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path);
+			// 1.11, default on (owner, 19 Dec 2026): the game's ini writer
+			// rewrote a key containing the old value, losing scenario high
+			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
+			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
+			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
