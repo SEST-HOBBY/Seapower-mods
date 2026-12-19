@@ -54,6 +54,8 @@ internal static class WorldClimate
 
     internal static bool Diagnostics;
     private static bool waiting, bound, installed, stopped;
+    // Bound to DCM and not stopped: Build works (MissionWeather.cs uses it).
+    internal static bool Ready => bound && !stopped;
     private static double nextBind;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     private static readonly object gate = new object();
