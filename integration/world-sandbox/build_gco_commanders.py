@@ -244,7 +244,8 @@ def readme_text(spec):
             f"{x['title']} ({x['author']}, Steam Workshop {x['workshop']}): when that mod is loaded "
             f"and {x['switch']}=1 is under [Runtime], GCO also shows its portraits for "
             f"{', '.join(x['navies'])}, read from that mod's own {x['folder']} folder. None of its "
-            f"files are in this pack; the portraits are its author's. Off when the line is absent.", 72)
+            f"files are in this pack; the portraits are its author's, shown with their agreement. "
+            f"MNO ships {x['switch']}=1; {x['switch']}=0 turns them off.", 72)
     return "\n".join(lines) + "\n"
 
 

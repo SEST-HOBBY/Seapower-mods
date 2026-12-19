@@ -22,4 +22,6 @@ Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Steam Workshop
 under [Runtime], GCO also shows its portraits for usn, plan, jmsdf,
 soviet, ran, rokn, rocn, philippine, read from that mod's own portraits
 folder. None of its files are in this pack; the portraits are its
-author's. Off when the line is absent.
+author's, shown with their agreement. MNO ships
+WorldCommandersPacific2027=1; WorldCommandersPacific2027=0 turns them
+off.
