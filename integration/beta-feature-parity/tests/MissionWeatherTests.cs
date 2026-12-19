@@ -42,12 +42,13 @@ static class MissionWeatherTests
         Sight();
         Radar();
         FrameAndIni();
+        Map();
         Cost();
         Console.WriteLine("Mission weather: " + checks + " checks passed (fronts cross the centre at the trigger's minute and move with the flow, bands, " +
                           "per-point timetables, seeds, shower/thunder/fog cover against the day's weather, the opening weather kept, outlook words, " +
                           "save round trip on the original timeline, Southern Watch 01 and 05, the cell index against every cell, story events " +
                           "and later fronts, lines of sight through rain, fog and storm cloud, radar rain fade and clutter by band (ITU-R P.838-3), " +
-                          "the game's tile frame and [Environment] weather, cost); no Unity, no PC gameplay claim.");
+                          "the game's tile frame and [Environment] weather, the tactical map's picture and readout, cost); no Unity, no PC gameplay claim.");
     }
 
     // 1. Fronts and bands.
@@ -353,6 +354,16 @@ static class MissionWeatherTests
         Check(Math.Abs(12 * 0.036285132 * 330.71396 / 12 - 12) < 0.001, "12 nm a tile is the game's own 0.036285132 nm a unit");
         MissionWeatherFrame.Offset(0, 0, 0, 0.5, 400, 1799.5, 400, out double across, out _, out _);
         Check(Math.Abs(across - 12) < 1e-6, "across 180 degrees the shorter way (12 nm, not 21,588)");
+        // Local is Offset's inverse (the map layer draws field points through it).
+        bool round = true;
+        foreach (var (pe, pn, ox) in new[] { (0.0, 0.0, 0.0), (37.5, -120.25, 0.0), (-250.0, 80.0, 3.0), (12.0, 24.0, -7.0) })
+        {
+            MissionWeatherFrame.Local(pe, pn, tileX + ox, tileY - ox, cx, cy, out double lx, out double lz);
+            MissionWeatherFrame.Offset(lx, 0, lz, tileX + ox, tileY - ox, cx, cy, out double re, out double rn, out _);
+            round &= Math.Abs(re - pe) < 1e-6 && Math.Abs(rn - pn) < 1e-6;
+        }
+        MissionWeatherFrame.Local(12, 0, 0.5, 400, 1799.5, 400, out double wrapX, out _);
+        Check(round && Math.Abs(wrapX) < 1e-6, "field points back to local positions (and across 180 degrees the shorter way)");
 
         string Ini(Dictionary<string, string> d, string k) => d.TryGetValue(k, out var v) ? v : "";
         var sw05 = new Dictionary<string, string> { ["SeaState"] = "4", ["WindDirection"] = "se", ["Clouds"] = "overcast", ["Weather"] = "Rain, Thunderstorm" };
@@ -363,6 +374,72 @@ static class MissionWeatherTests
         var fogless = MissionWeatherSave.Baseline(k => Ini(new Dictionary<string, string> { ["Weather"] = "Fog", ["FogAmount"] = "0" }, k));
         Check(!fogless.Fog, "Fog with FogAmount 0 is no fog");
         Check(!MissionWeatherSave.Baseline(k => Ini(new Dictionary<string, string> { ["Weather"] = "rain" }, k)).Rain, "Weather tokens are case-sensitive in the game (rain is not Rain)");
+    }
+
+    // 13. The tactical map's picture and readout (MissionWeatherMapRules).
+    static void Map()
+    {
+        var b = W(3, "W", "Broken");
+        MissionWeatherField Field()
+        {
+            var spec = new MissionWeatherSpec { CentreLat = 0, CentreLon = 0, Baseline = b, Seed = 5, ShowerCover = 0, FogCover = 0, TowardDeg = 90, SpeedKn = 12 };
+            spec.Changes.Add(new ScriptedWeather { AtSeconds = 1800, Name = "Event Squall", Rain = true, Thunder = true, SeaState = 5 });
+            var f = new MissionWeatherField(spec);
+            f.Cells.Add(new MissionCell { Kind = MissionCellKind.Thunder, BornSeconds = 0, LifeSeconds = 7200, EastNm = 0, NorthNm = 10, RadiusNm = 6, SpeedFactor = 1 });
+            f.Cells.Add(new MissionCell { Kind = MissionCellKind.Shower, BornSeconds = 0, LifeSeconds = 7200, EastNm = 20, NorthNm = -10, RadiusNm = 4, SpeedFactor = 1 });
+            f.Cells.Add(new MissionCell { Kind = MissionCellKind.Fog, BornSeconds = 0, LifeSeconds = 7200, EastNm = -20, NorthNm = -10, RadiusNm = 8, SpeedFactor = 0.3 });
+            f.Cells.Add(new MissionCell { Kind = MissionCellKind.Shower, BornSeconds = 0, LifeSeconds = 7200, EastNm = 300, NorthNm = 0, RadiusNm = 5, SpeedFactor = 1 });
+            f.Rebuild();
+            return f;
+        }
+        var g = Field();
+        var p = MissionWeatherMapRules.Picture(g, 1800, -40, -40, 40, 40);
+        Check(p.Thunderstorms == 1 && p.Showers == 1 && p.Fog == 1 && p.Fronts == 1 && p.LeftOut == 0, "in view: a thunderstorm, a shower, a fog bank and the squall line; the shower 300 nm off is not drawn");
+        var storm = p.Shapes.First(s => s.Kind == MapShapeKind.Thunder);
+        var core = p.Shapes.First(s => s.Kind == MapShapeKind.ThunderCore);
+        double Dist(double[] q, double e, double n) => Math.Sqrt((q[0] - e) * (q[0] - e) + (q[1] - n) * (q[1] - n));
+        Check(storm.Closed && storm.Points.Count == MissionWeatherMapRules.RingSegments && storm.Points.All(q => Math.Abs(Dist(q, 6, 10) - 6) < 1e-9), "the storm drawn where it has drifted (6 nm east in 30 min at 12 kn), at its 6 nm radius");
+        Check(core.Points.All(q => Math.Abs(Dist(q, 6, 10) - 3.6) < 1e-9), "its core (depth 0.4 and more) at 3.6 nm");
+        int Ix(MapShapeKind k) => p.Shapes.FindIndex(s => s.Kind == k);
+        Check(Ix(MapShapeKind.Fog) < Ix(MapShapeKind.Shower) && Ix(MapShapeKind.Shower) < Ix(MapShapeKind.Thunder) && Ix(MapShapeKind.Thunder) < Ix(MapShapeKind.ThunderCore), "fog under showers under thunderstorms, the core on top");
+        var front = p.Shapes.First(s => s.Kind == MapShapeKind.Front);
+        Check(front.Points.All(q => Math.Abs(q[0]) < 1e-9) && front.Points.Min(q => q[1]) <= -40 && front.Points.Max(q => q[1]) >= 40, "the squall line at the centre at minute 30, across the flow, through the whole view");
+        var pips = p.Shapes.Where(s => s.Kind == MapShapeKind.FrontPips).ToList();
+        Check(pips.Count == MissionWeatherMapRules.LineSamples / 2 && pips.All(q => q.Closed && q.Points.Count == 3 && q.Points[1][0] > 1 && Math.Abs(q.Points[0][0]) < 1e-9), "pips on its leading side, pointing east where it goes");
+        var ahead = p.Shapes.First(s => s.Kind == MapShapeKind.FrontAhead);
+        Check(ahead.Points.All(q => Math.Abs(q[0] - 12) < 1e-9), "where it will be in an hour: 12 nm on");
+        var label = p.Labels.First(l => l.Kind == MapShapeKind.Front);
+        Check(label.Text == "Front: thunderstorms, rain, sea state 5\nmoving E at 12 kn" && Math.Abs(label.EastNm) < 1e-9 && Math.Abs(label.NorthNm) < 1e-9, "its label where it crosses the view's middle: " + label.Text.Replace("\n", " / "));
+        Check(p.Labels.Any(l => l.Kind == MapShapeKind.FrontAhead && l.Text == "+1 h"), "the hour-ahead line says so");
+        var early = MissionWeatherMapRules.Picture(g, 1800 - 5 * 3600, -40, -40, 40, 40);
+        Check(early.Fronts == 0 && early.Shapes.Count(s => s.Kind == MapShapeKind.FrontAhead) == 1 && early.Thunderstorms == 0, "five hours before, the line is 60 nm off; its hour-ahead line (48 nm) shows; no cell is alive yet");
+        // A later whole-map change that undoes all the front sets: nothing left to draw.
+        g.AddInstant(new ScriptedWeather { AtSeconds = 2000, Name = "Event Calm", Rain = false, Thunder = false, SeaState = 3 });
+        Check(MissionWeatherMapRules.Picture(g, 2100, -40, -40, 40, 40).Fronts == 0, "a front a later trigger fully overrules is not drawn");
+
+        // The cap: thunderstorms first, nearest first.
+        var many = Field();
+        for (int i = 0; i < 500; i++)
+            many.Cells.Add(new MissionCell { Kind = MissionCellKind.Shower, BornSeconds = 0, LifeSeconds = 7200, EastNm = -30 + (i % 25) * 2.5, NorthNm = -30 + (i / 25) * 3, RadiusNm = 2, SpeedFactor = 1 });
+        many.Rebuild();
+        var capped = MissionWeatherMapRules.Picture(many, 1800, -40, -40, 40, 40);
+        Check(capped.Thunderstorms == 1 && capped.Showers + capped.Fog + capped.Thunderstorms == MissionWeatherMapRules.MaxRings && capped.LeftOut == 503 - MissionWeatherMapRules.MaxRings && capped.Fog == 0,
+              "at most " + MissionWeatherMapRules.MaxRings + " rings, the thunderstorm kept (" + capped.LeftOut + " left out)");
+
+        // The readout.
+        var h = Field();
+        string core1 = MissionWeatherMapRules.Hover(h, 1800, 6, 10, b);
+        Check(core1 != null && core1.StartsWith("Thunderstorm core\n", StringComparison.Ordinal) && core1.Contains("rain 55 mm/h, lightning, cloud to 12,000 m, sea state 4") &&
+              core1.Contains("Radar fade here, two-way: X band 6.9 dB a nm, S band 0.07 dB a nm") && core1.Contains("Visual and IR below 1,067 m: x0.3") && core1.Contains("Through its cloud (1,067 to 12,000 m): x0.001") &&
+              core1.Contains("Next front here in 30 min: thunderstorms, rain, sea state 5"), "under the storm's centre:\n" + core1);
+        Check(MissionWeatherMapRules.Hover(h, 1000, 30, -30, b) == null, "clear water ahead of the front: no readout");
+        string near = MissionWeatherMapRules.Hover(h, 1800, 2, -30, b);
+        Check(near != null && near.StartsWith("Front 2 nm away\n", StringComparison.Ordinal), "2 nm ahead of the squall line: " + near?.Replace("\n", " / "));
+        string behind = MissionWeatherMapRules.Hover(h, 1800 + 600, -30, -30, b);
+        Check(behind != null && behind.StartsWith("Rain\n", StringComparison.Ordinal) && behind.Contains("rain 12 mm/h, lightning") && behind.Contains("sea state 5"), "behind the line: its rain, thunder and sea: " + behind?.Replace("\n", " / "));
+        Console.WriteLine("map readout under a storm's core:\n  " + core1.Replace("\n", "\n  "));
+        Check(MissionWeatherMapRules.Brings(new ScriptedWeather { Rain = false, Fog = true, Wind = "SW" }) == "rain ends, fog, wind SW" && MissionWeatherMapRules.Brings(new ScriptedWeather { Clouds = "Overcast" }) == "",
+              "what a change brings in words; clouds alone draw nothing");
     }
 
     // 12. Cost: a sample is cheap enough for every 2 s, with hundreds of cells.
@@ -385,5 +462,13 @@ static class MissionWeatherTests
         double sight = sw.Elapsed.TotalMilliseconds * 1000 / lines;
         Console.WriteLine("cost: a 27 nm line of sight (15 samples) " + sight.ToString("0.0", CultureInfo.InvariantCulture) + " us");
         Check(sight < 50, "a line of sight under 50 us (" + sight.ToString("0.0") + " us)");
+        // The map's picture for a 200 nm view, every cell and both fronts.
+        sw.Restart();
+        MissionWeatherPicture pic = null;
+        for (int i = 0; i < 50; i++) pic = MissionWeatherMapRules.Picture(f, 1800 + i * 60, -100, -100, 100, 100);
+        double picture = sw.Elapsed.TotalMilliseconds / 50;
+        Console.WriteLine("cost: the map's picture for a 200 nm view (" + pic.Showers + " showers, " + pic.Thunderstorms + " thunderstorms, " + pic.Fog + " fog banks, " + pic.Points + " points) " +
+                          picture.ToString("0.00", CultureInfo.InvariantCulture) + " ms");
+        Check(picture < 20 && pic.Points < 20000, "a picture under 20 ms and 20,000 points (" + picture.ToString("0.00") + " ms, " + pic.Points + " points)");
     }
 }
