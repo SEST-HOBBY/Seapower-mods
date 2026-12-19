@@ -382,10 +382,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
 			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
-			// is enabled, the stock replenishment ships load without MNO's supply
-			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
-			// UnrepHandoff=0 keeps MNO's; force skips it without [CT] UNREP too.
-			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path);
+			// is enabled, a ship it fits out as a supplier loads with its supply
+			// sections only; MNO's extra supply keys are left out (UnrepHandoff.cs).
+			// UnrepHandoff=0 keeps MNO's.
+			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path, fullName);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
