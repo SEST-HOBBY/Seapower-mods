@@ -211,6 +211,11 @@ EXCUSES = {
         "18 Dec 2026 stat audit sourced (mass, fuel, thrust, ceiling, span, "
         "displacement, weapon range, speed and warhead); it places nothing and "
         "adds no unit, round or loadout"),
+    "SEST_Aerial_Refuelling": (
+        "library", "one `#!extend` per tanker or receiver whose air-to-air refuelling "
+        "data the 19 Dec 2026 audit sourced (systems, transfer rates, hose and boom "
+        "points, offload fuel, receiving systems); it places nothing and adds no "
+        "unit, round or loadout"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "
