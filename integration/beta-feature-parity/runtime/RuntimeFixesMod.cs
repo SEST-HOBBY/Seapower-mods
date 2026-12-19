@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.9.0";
+	internal const string Version = "1.10.2";
 
 	public void TriggerEntryPoint()
 	{
@@ -370,6 +370,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				PatchCensus.Start(assembly, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
 					"AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST"));
 			}
+			// 1.10, default on (owner, 18 Dec 2026): MissionEndChoice=0 in
+			// [Runtime] keeps the game's own mission ending. On, a mission whose
+			// objectives are decided stays open: its closing message is the
+			// game's Outro message (Continue playing / Exit mission), the result
+			// stays as it was, kills and losses keep counting toward the score,
+			// a friendly, neutral or civilian unit destroyed by the player's
+			// forces after that point loses the mission, a time limit still ends
+			// it, and the pause menu's Exit reads End Mission (MissionEndChoice.cs,
+			// MissionEndRules.cs). Every mission, DCM battles included; binds the
+			// game on its own and fails closed with one log line.
+			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
 			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
 			// is enabled, the stock replenishment ships load without MNO's supply
 			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
