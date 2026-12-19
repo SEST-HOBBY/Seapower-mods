@@ -11,9 +11,9 @@ using Sest.RuntimeFixes;
 // MNO), then the game: SeaPower.IniHandler.open(string, bool x5) with
 // applyModifiers last, get_Data, getFilePath, the static
 // GetModifierFilePaths(string, out, out), the _filePath field the postfix
-// takes, invalidateModifierRegistry and FileManager.GetFile(string, LayerKind)
-// exist on the assembly given with the shapes LoadoutMerge binds, and the
-// postfix's parameters match open's. Args: flat references, candidate
+// takes and invalidateModifierRegistry exist on the assembly given with the
+// shapes LoadoutMerge binds, the alias-target lookup is gone (an #!alias
+// file offers its own list only), and the postfix's parameters match open's. Args: flat references, candidate
 // SEST.RuntimeFixes.dll. No Unity: what the Mod Manager shows with the merge
 // on is the PC test's.
 static class LoadoutMergeTests
@@ -51,8 +51,19 @@ static class LoadoutMergeTests
         Check(LoadoutMergeRules.OwnList(new[] { "[General]", "AvailableLoadouts=X" }) == null, "a list outside [WeaponSystems] is not a loadout list");
         Check(LoadoutMergeRules.OwnList(new[] { "[weaponsystems]", "availableloadouts = A,B" }) == "A,B", "section and key ignore case");
         Check(LoadoutMergeRules.OwnList(null) == null, "no file");
-        Check(LoadoutMergeRules.AliasTarget(new[] { "#!alias aircraft\\raaf_e-7a.ini", "[General]" }) == "aircraft/raaf_e-7a.ini", "alias target, slashes normalised");
-        Check(LoadoutMergeRules.AliasTarget(new[] { "[General]", "#!alias aircraft/x.ini" }) == null, "an alias line after a section is not a directive");
+        // dk_mh-60r, 19 Dec 2026 PC run: an #!alias stand-in that sets its own
+        // narrower list. The game uses that list; the parent's (usn_mh-60r,
+        // with MNO's SEST_REDBACK etc.) must not be added to it.
+        string[] dk = { "#!alias aircraft/usn_mh-60r.ini", "[General]", "Name=MH-60R Seahawk", "[WeaponSystems]", "AvailableLoadouts=ASW,ASWLongRange,ASWPatrol,Anti-shipEarly" };
+        var dkLists = LoadoutMergeRules.ListsFor(Array.Empty<string[]>(), dk, Array.Empty<string[]>());
+        Check(dkLists.SequenceEqual(new[] { "ASW,ASWLongRange,ASWPatrol,Anti-shipEarly" }), "an alias file offers its own list only, not its target's");
+        var dkData = Aircraft("ASW,ASWLongRange,ASWPatrol,Anti-shipEarly", "ASW", "ASWLongRange", "ASWPatrol", "Anti-shipEarly", "SEST_REDBACK", "AntiShip");
+        Check(LoadoutMergeRules.Apply(dkData, dkLists, out var dkAdded, out var dkRefused) == null && dkAdded.Count == 0 && dkRefused == 0
+            && dkData["WeaponSystems"]["AvailableLoadouts"] == "ASW,ASWLongRange,ASWPatrol,Anti-shipEarly", "the alias keeps its own list though the parent's sections (SEST_REDBACK) are there");
+        var order = LoadoutMergeRules.ListsFor(new[] { new[] { "[WeaponSystems]", "AvailableLoadouts=P1" }, new[] { "[General]" }, new[] { "[WeaponSystems]", "AvailableLoadouts=P2" } },
+            new[] { "[WeaponSystems]", "AvailableLoadouts=Base" }, new[] { new[] { "[WeaponSystems]", "AvailableLoadouts=Pre" }, null });
+        Check(order.SequenceEqual(new[] { "P1", "P2", "Base", "Pre" }), "patches top first, then the file, then prepends; files without a list skipped: " + string.Join("|", order));
+        Check(LoadoutMergeRules.ListsFor(null, null, null).Count == 0, "nothing read, nothing offered");
         Check(LoadoutMergeRules.Names("A, b ,,B,C // D").SequenceEqual(new[] { "A", "b", "C" }), "names: trimmed, empties and case duplicates out, comment cut");
         var sections = LoadoutMergeRules.LoadoutsWithSections(new[] { "General", "WeaponSystems", "WeaponSystem1", "WeaponSystem1Strike", "WeaponSystem12StrikeERAM", "weaponsystem2aam" });
         Check(sections.SetEquals(new[] { "Strike", "StrikeERAM", "aam" }) && sections.Contains("AAM"), "loads with [WeaponSystem<N><name>] sections, ignoring case; the bare [WeaponSystem1] and [WeaponSystems] are not loads");
@@ -142,7 +153,7 @@ static class LoadoutMergeTests
         Check(ps.Length == 6 && ps[0].ParameterType == typeof(string) && ps.Skip(1).All(p => p.ParameterType == typeof(bool)) && ps[5].Name == "applyModifiers",
             "open(string path, bool useCaching, bool usePersistentPath, bool errorOnMissingFile, bool forceDisk, bool applyModifiers)");
         merge.GetMethod("Bind", All).Invoke(null, new object[] { game });
-        foreach (string name in new[] { "getData", "getFilePath", "modifierFilePaths", "aliasFiles", "handlerCache", "fileManager", "getFile" })
+        foreach (string name in new[] { "getData", "getFilePath", "modifierFilePaths", "handlerCache" })
             Check(merge.GetField(name, All).GetValue(null) != null, "bound: " + name);
         var ini = game.GetType("SeaPower.IniHandler", true);
         var field = ini.GetField("_filePath", All);
@@ -153,8 +164,8 @@ static class LoadoutMergeTests
         Check(mfp.IsStatic && mfp.GetParameters().Length == 3 && mfp.GetParameters()[1].IsOut && mfp.GetParameters()[2].IsOut, "GetModifierFilePaths(string, out extend, out prepend), static");
         var reset = ini.GetMethod("invalidateModifierRegistry", All);
         Check(reset != null && reset.IsStatic && reset.GetParameters().Length == 0, "IniHandler.invalidateModifierRegistry(): the merge's results are dropped with the registry");
-        var getFile = (MethodInfo)merge.GetField("getFile", All).GetValue(null);
-        Check(getFile.ReturnType == typeof(string) && getFile.GetParameters()[1].ParameterType.IsEnum, "FileManager.GetFile(string, LayerKind) resolves an alias");
+        foreach (string gone in new[] { "aliasFiles", "fileManager", "getFile" })
+            Check(merge.GetField(gone, All) == null, "no alias-target lookup any more: " + gone);
         // The postfix's parameters are ones Harmony can fill from open.
         var opened = merge.GetMethod("Opened", All);
         var names = opened.GetParameters().Select(p => p.Name).ToArray();
