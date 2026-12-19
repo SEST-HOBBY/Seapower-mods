@@ -120,6 +120,9 @@ if len(set(_codes)) != len(_codes):
 # A variable read is a promise an earlier mission wrote it. This campaign is
 # its own save, so every variable it reads is its own.
 _declared = {v for m in MISSIONS for v in m.get("declares", [])}
+# An event's sets= declares its variable too (mission_events adds it when the
+# mission is checked); on a second import the events are already authored.
+_declared |= {ev["sets"] for m in MISSIONS for ev in m.get("events", []) if ev.get("sets")}
 for _m in MISSIONS:
     _reads = [r["variable"] for r in _m.get("reveal_if", [])]
     _reads += [u["spawn_if"][0] for u in _m["units"] if u.get("spawn_if")]

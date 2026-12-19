@@ -144,10 +144,19 @@ def port_qasim(m):
 AUTHORED = {"MK01": fuel_road, "MK02": gwadar_roads, "MK03": hangor, "MK04": port_qasim}
 
 
+# The mission dicts live in the mkNN modules, which stay imported when the
+# package itself is imported again (the build tests do that): author each
+# dict once, or a second import would add every unit, reveal and event twice.
+_AUTHORED_DICTS = []
+
+
 def apply(missions):
     by = {m["code"]: m for m in missions if m["group"] != "dispatch"}
     for code, author in AUTHORED.items():
+        if any(done is by[code] for done in _AUTHORED_DICTS):
+            continue
         author(by[code])
+        _AUTHORED_DICTS.append(by[code])
 
 
 INTEL = dict(prefix="MK", rows=[
