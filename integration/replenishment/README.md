@@ -50,12 +50,18 @@ supplier, it compares the supply keys this pack's own unit file writes with the 
 UNREP's files write, and removes from the loaded ini only the keys that come from this pack
 alone (a whole section when none of it is [CT] UNREP's). [CT] UNREP's sections and values are
 never changed. Against [CT] UNREP 0.2.20 that leaves every one of the six with exactly [CT]
-UNREP's supply sections. Nothing else changes: the eight new modern supply ships, the merchant
+UNREP's supply sections (PC test 19 Dec 2026: Sacramento and Kazbek as planned). Nothing else changes: the eight new modern supply ships, the merchant
 and allied suppliers and the 2,217 reloadable launchers stay as this pack makes them.
 MNO 1.2 ships `UnrepHandoff=0` (this pack's keys stay) until the handoff has run in game
-with [CT] UNREP ticked; `UnrepHandoff=1` turns it on; `UnrepHandoffShips` limits the
+with [CT] UNREP's code running; `UnrepHandoff=1` turns it on; `UnrepHandoffShips` limits the
 handoff to the unit ids listed (blank = every ship [CT] UNREP fits as a supplier). A mission
 file that gives a unit its own supply system (`SupplySystem1_SystemName`) still gets it.
+
+Ticked is not enough: [CT] UNREP 0.2.20 is built for 0.9.3-261116 and refuses to start on the
+261216 beta (Keel: Seapower-Scripts module ID mismatch), while the game still merges its
+`#!extend` files. Its cargo holds then move nothing, so the handoff waits until it sees
+[CT] UNREP's code running (a Harmony patch whose assembly was loaded from [CT] UNREP's
+Workshop folder) and leaves this pack's keys in place until then.
 
 Detection is the Mod Manager's own list (`usersettings.ini` `[LoadOrder]`, Workshop id
 3817593145) and the folders it names, so it does not depend on [CT] UNREP's assembly or class
