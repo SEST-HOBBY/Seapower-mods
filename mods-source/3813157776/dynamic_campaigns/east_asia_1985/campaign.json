@@ -12,12 +12,12 @@
   "view": { "lat": 32.0, "lon": 138.0, "pixelsPerDegree": 22.0 },
 
   "sides": [
-    { "id": "blue", "name": "US / Japan / Australia", "newspaper": "The Pacific Stars and Stripes", "nations": ["US", "Japan", "Australia"], "hq": "CINCPACFLT", "command": "CNO WASHINGTON DC", "merchantPool": 0.6, "color": "#4A90E2", "startingPoints": 400 },
-    { "id": "red", "name": "Soviet Union / China", "newspaper": "Krasnaya Zvezda", "nations": ["Soviet", "China"], "hq": "COMPACFLT VLADIVOSTOK", "command": "MAIN NAVAL STAFF MOSCOW", "merchantPool": 0.6, "color": "#E24A4A", "startingPoints": 400, "aiOnly": true }
+    { "id": "blue", "name": "US / Japan / Australia", "newspaper": "The Pacific Service Courier", "nations": ["US", "Japan", "Australia"], "hq": "CINCPACFLT", "command": "CNO WASHINGTON DC", "merchantPool": 0.6, "color": "#4A90E2", "startingPoints": 400 },
+    { "id": "red", "name": "Soviet Union / China", "newspaper": "Okeansky Dozor", "nations": ["Soviet", "China"], "hq": "COMPACFLT VLADIVOSTOK", "command": "MAIN NAVAL STAFF MOSCOW", "merchantPool": 0.6, "color": "#E24A4A", "startingPoints": 400, "aiOnly": true }
   ],
 
   "warWill": {
-    "start": 1000, "starts": {"blue": 560, "red": 900},
+    "start": 1000, "most": 1000, "starts": {"blue": 560, "red": 900},
     "keyBase": 50, "majorBase": 20, "minorBase": 6,
     "keyRetaken": 25, "majorRetaken": 10, "minorRetaken": 3,
     "carrier": 20, "capitalShip": 8, "warship": 0.5, "nuclearSubmarine": 1, "submarine": 0.5,

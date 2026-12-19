@@ -8339,7 +8339,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 262,
-    "aircraft": 181
+    "aircraft": 182
    },
    "blue Australia": {
     "ships": 48,
@@ -9250,6 +9250,7 @@
   "usmc_av_8b_plus": "Role Bomber",
   "usmc_ch-46e": "Role Transport",
   "usmc_ch-53d": "Role ASW",
+  "usmc_ch-53e": "Role Transport",
   "usmc_ch-53k": "Role Transport",
   "usmc_ch53_standalone": "Role ASW",
   "usmc_f-35b": "Role Fighter",
@@ -10206,8 +10207,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1689,
-  "values": 1689,
+  "catalogue": 1690,
+  "values": 1690,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
