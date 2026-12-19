@@ -1,6 +1,6 @@
 MODERN NAVAL OPERATIONS 1.2 - the load order it was tested with
 
-219 entries, top of the list first. The game reads the Mod
+221 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
 end of this file has the same list ready to paste into the game's
 settings as a Mod Profile, which sets the whole order in one go.
@@ -239,6 +239,8 @@ named here.
  217. 3851166726    Boeing MQ-25A Stingray Carrier UAV
  218. 3854411880    Ka-52K Katran (alt-history 1985)
  219. 3850035178    Cruise Ships & Liners
+ 220. 3839698527    Controls & Settings
+ 221. 3817593145    [CT] UNREP
 
 
 PASTE-IN VERSION FOR USERSETTINGS.INI
@@ -285,7 +287,7 @@ reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
 [LoadOrderProfile_MNO 1.2]
-NumberOfModFiles=219
+NumberOfModFiles=221
 Mod1Directory=3857664985
 Mod2Directory=3849057685
 Mod3Directory=3380210757
@@ -505,3 +507,5 @@ Mod216Directory=3856830765
 Mod217Directory=3851166726
 Mod218Directory=3854411880
 Mod219Directory=3850035178
+Mod220Directory=3839698527
+Mod221Directory=3817593145

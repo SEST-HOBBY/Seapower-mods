@@ -24,7 +24,7 @@ static class UnrepHandoffTests
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
 
-    const string ShippedHandoff = "0";
+    const string ShippedHandoff = "1";
     static readonly string[] StockSuppliers = { "usn_aoe_sacramento", "usn_ae_kilauea", "usn_ao_t2", "wp_vt_boris_chilikin", "wp_vt_kazbek", "ir_aor_delvar" };
 
     static void Main(string[] args)

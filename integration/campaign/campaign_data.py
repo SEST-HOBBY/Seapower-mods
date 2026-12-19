@@ -253,6 +253,14 @@ EXCUSES = {
     "rats-keel": (
         "library", "R.A.T.S. Keel, a mod loader: code only. SEST holds it by design, as a "
         "takeover loader beside SEST's own; there is nothing to place"),
+    # Required Items from MNO 1.2 on the owner's decision (19 Dec 2026).
+    "controls-and-settings": (
+        "library", "Controls & Settings: a UI and settings library for mod authors, code "
+        "only; [CT] UNREP runs on it and there is nothing to place"),
+    "ct-unrep": (
+        "library", "[CT] UNREP: underway and vertical replenishment run in code, with "
+        "`#!extend` fittings on the stock replenishment ships; it acts in every mission "
+        "and no mission may depend on it"),
     "rats-sensor-views": (
         "library", "R.A.T.S. Sensor Views: sensor board, radar scope and sonar display "
         "windows, code only; it works in every mission and no mission may depend on it"),

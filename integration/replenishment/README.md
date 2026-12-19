@@ -52,8 +52,9 @@ alone (a whole section when none of it is [CT] UNREP's). [CT] UNREP's sections a
 never changed. Against [CT] UNREP 0.2.20 that leaves every one of the six with exactly [CT]
 UNREP's supply sections (PC test 19 Dec 2026: Sacramento and Kazbek as planned). Nothing else changes: the eight new modern supply ships, the merchant
 and allied suppliers and the 2,217 reloadable launchers stay as this pack makes them.
-MNO 1.2 ships `UnrepHandoff=0` (this pack's keys stay) until the handoff has run in game
-with [CT] UNREP's code running; `UnrepHandoff=1` turns it on; `UnrepHandoffShips` limits the
+MNO 1.2 makes [CT] UNREP and Controls & Settings Required Items and ships `UnrepHandoff=1`
+(it acts only while [CT] UNREP's code is running); `UnrepHandoff=0` keeps this pack's keys
+on those ships; `UnrepHandoffShips` limits the
 handoff to the unit ids listed (blank = every ship [CT] UNREP fits as a supplier). A mission
 file that gives a unit its own supply system (`SupplySystem1_SystemName`) still gets it.
 
