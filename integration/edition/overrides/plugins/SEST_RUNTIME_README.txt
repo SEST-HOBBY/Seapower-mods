@@ -1,4 +1,4 @@
-SEST Runtime 1.12.0 (Modern Naval Operations)
+SEST Runtime 1.13.0 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -66,7 +66,7 @@ Global Command Operations recon order
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
-- [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
+- [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry MNO's own fittings in its format and are handed over the same way; everything else MNO does for replenishment stays: the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
 - sest_runtime.ini [Runtime]: UnrepHandoff=1 (shipped); UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 
 Scenario best scores (Runtime 1.11.0)
@@ -78,6 +78,21 @@ Loadouts from several mods (Runtime 1.12.0)
 - A load another mod deliberately took off an aircraft comes back if any other ticked mod still lists it (Pacific 2027 takes nuclear loads off four bombers, for example). Player.log names every aircraft whose list grew, and every list left out ("loadout merge").
 - sest_runtime.ini [Runtime] LoadoutMerge=0 restores the game's rule (the highest mod's list only).
 
+Choosing your commander in Global Command Operations (Runtime 1.13.0)
+- On the career start pages of Global Command Operations and its two regional campaigns, picking another face draws a new random name, as Dynamic Campaign Mod already does when you pick another navy. Once you have typed in the name box, your name stays whatever face you pick. Other campaigns' start pages are unchanged.
+- The commander picker shows Dynamic Campaign Mod's painted portraits only: the real photographs of MNO 1.1 are gone. Portraits that don't suit a 2028 flag officer stay hidden.
+- sest_runtime.ini [Runtime] WorldCommanderName=0 keeps Dynamic Campaign Mod's own rule (a new face keeps the name).
+
+Weather forecasts in campaign missions (Runtime 1.13.0)
+- In a mission with timed weather changes (46 of MNO's 73 campaign missions), the Intel screen's METOC forecast now steps at 15, 30 and 45 minutes, then 1, 2, 3, 6, 12 and 24 hours, instead of jumping straight to 1 hour. A timed change is forecast as a window on the clock ("Expected 1435-1455 (in 25 to 45 min): thunder begins, rain begins"), not to the minute, and a "METOC WARNING" entry follows 8 to 14 minutes before it. A change that arrives as forecast issues no new entry. Dynamic Campaign Mod battles and live weather keep their behaviour, with the finer steps.
+
+Topographic Map on the planning maps (Runtime 1.13.0)
+- R.A.T.S. Topographic Map drew only in battles, so the campaign's Task Force map, Dynamic Campaign Mod's campaign map (GCO) and the Instant Action setup showed plain terrain. MNO now runs it there too, with the same on/off, look, menu, legend and cursor height as in battle; a change made there carries into the battle and back. Dynamic Campaign Mod's fog of war, weather and fleet areas stay drawn above the topographic colours. Topographic Map's and DCM's files are untouched.
+- sest_runtime.ini [Runtime] TopoCampaignMap=0 keeps Topographic Map to battles, as it ships.
+
+Faster start (Runtime 1.13.0)
+- SEST Runtime's own start takes about half as long: Dynamic Campaign Mod's file is checked once per session instead of once per GCO feature, and the loadout merge reads the aircraft already loaded in parallel, still finishing before the game goes on. Player.log gives the time ("start took").
+
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.
 - Destroyed launch-snapshot hull rows missing from the native debrief.
@@ -86,6 +101,6 @@ Other retained corrections
 - Native debrief times are unchanged.
 
 Mods made for a newer game version
-1.0 changes no author's _info.ini or compatibility declaration. The game names mods that declare a newer or older version at start; choose Ignore to play with them. This does not claim every REDFOR unit has been playtested.
+1.0 changes no author's _info.ini or compatibility declaration. The game names mods that declare a newer or older version at start; choose Ignore to play with them. [CT] UNREP and Controls & Settings, Required Items from 1.2, declare 0.9.3-261116, so the beta names them too. This does not claim every REDFOR unit has been playtested.
 
 Settings: plugins/sest_runtime.ini. Set an individual option to 0 and restart to disable that SEST correction. This plugin changes no key bindings; SEST UI Follow-up's Quick Load move is described in plugins/README.txt.

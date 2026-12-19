@@ -1120,8 +1120,9 @@
    "unit": "ace_f-2a",
    "supplier": "3755769170",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/ace_f-2a_SEST_aar.ini",
     "aircraft_overwrite/ace_f-2a_SEST_stat.ini"
    ]
   },
@@ -1545,6 +1546,56 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/am_tornado_adv": {
+   "unit": "am_tornado_adv",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/am_tornado_ecr": {
+   "unit": "am_tornado_ecr",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/am_tornado_ids": {
+   "unit": "am_tornado_ids",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/am_tornado_ids_95": {
+   "unit": "am_tornado_ids_95",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/aus_a330_mrtt": {
+   "unit": "aus_a330_mrtt",
+   "supplier": "3820759806",
+   "mno_copy": false,
+   "uses": 7,
+   "examples": [
+    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
+    "campaigns/sest-southern-watch/missions/Southern Watch O8 - Bomber Stream.ini"
+   ]
+  },
   "aircraft/aus_ec_665_had-e": {
    "unit": "aus_ec_665_had-e",
    "supplier": "3820759806",
@@ -1595,8 +1646,38 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/br_a330_mrtt": {
+   "unit": "br_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/bra_a4m": {
+   "unit": "bra_a4m",
+   "supplier": "3678767059",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/bra_ah15": {
    "unit": "bra_ah15",
+   "supplier": "3678767059",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/bra_f-5em": {
+   "unit": "bra_f-5em",
    "supplier": "3678767059",
    "mno_copy": false,
    "uses": 3,
@@ -1635,6 +1716,46 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/ca_a330_mrtt": {
+   "unit": "ca_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/ch_e3d": {
+   "unit": "ch_e3d",
+   "supplier": "3776730617",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/ch_f-16": {
+   "unit": "ch_f-16",
+   "supplier": "3776730617",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/ch_f-16_mlu": {
+   "unit": "ch_f-16_mlu",
+   "supplier": "3776730617",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/ch_kc135": {
    "unit": "ch_kc135",
    "supplier": "3776730617",
@@ -1652,6 +1773,16 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/civ_a380_SEST_review.ini"
+   ]
+  },
+  "aircraft/co_a330_mrtt": {
+   "unit": "co_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/de_sea_lynx_mk88": {
@@ -1734,6 +1865,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/fr_a330_mrtt": {
+   "unit": "fr_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/fr_a400m_airdroop-para": {
    "unit": "fr_a400m_airdroop-para",
    "supplier": "3758943352",
@@ -1782,6 +1923,66 @@
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
+   ]
+  },
+  "aircraft/fr_etendard_ivm": {
+   "unit": "fr_etendard_IVM",
+   "supplier": "3555361900",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_etendard_ivp": {
+   "unit": "fr_etendard_IVP",
+   "supplier": "3555361900",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_etendard_ivpm": {
+   "unit": "fr_etendard_IVPM",
+   "supplier": "3555361900",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_f-8efn": {
+   "unit": "fr_f-8efn",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_f-8efn_early": {
+   "unit": "fr_f-8efn_early",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_f-8p": {
+   "unit": "fr_f-8p",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/fr_mirage_iii": {
@@ -1884,6 +2085,26 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/fr_super-etendard": {
+   "unit": "fr_super-etendard",
+   "supplier": "3555361900",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_super_etendard_modernise": {
+   "unit": "fr_super_etendard_modernise",
+   "supplier": "3555361900",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/ger_a400m_airdroop-para": {
    "unit": "ger_a400m_airdroop-para",
    "supplier": "3758943352",
@@ -1963,6 +2184,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/iaf_f-16c-barakii": {
+   "unit": "iaf_f-16c-barakII",
+   "supplier": "3758320372",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/iaf_m2ki": {
    "unit": "iaf_m2ki",
    "supplier": "3758943352",
@@ -1983,6 +2214,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/iaf_netz": {
+   "unit": "iaf_netz",
+   "supplier": "3416372890",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/ind_a400m_airdroop-para": {
    "unit": "ind_a400m_airdroop-para",
    "supplier": "3758943352",
@@ -1996,6 +2237,16 @@
   "aircraft/ind_a400m_tankers": {
    "unit": "ind_a400m_tankers",
    "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/jasdf_f-15j_peaceeagle": {
+   "unit": "jasdf_f-15j_peaceeagle",
+   "supplier": "3434693420",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -2056,8 +2307,9 @@
    "unit": "kaz_a400m_tankers",
    "supplier": "3758943352",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/kaz_a400m_tankers_SEST_aar.ini",
     "aircraft_overwrite/kaz_a400m_tankers_SEST_review.ini"
    ]
   },
@@ -2074,8 +2326,9 @@
    "unit": "mal_a400m_tankers",
    "supplier": "3758943352",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/mal_a400m_tankers_SEST_aar.ini",
     "aircraft_overwrite/mal_a400m_tankers_SEST_review.ini"
    ]
   },
@@ -2148,6 +2401,16 @@
     "aircraft_overwrite/msdvd_tu-214r_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/nato_e-3a": {
+   "unit": "nato_e-3a",
+   "supplier": "3595014060",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/nl_sea_lynx": {
    "unit": "nl_sea_lynx",
    "supplier": "3455931957",
@@ -2161,6 +2424,16 @@
   "aircraft/nl_sea_lynx_d": {
    "unit": "nl_sea_lynx_D",
    "supplier": "3455931957",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/otan_a330_mrtt": {
+   "unit": "otan_a330_mrtt",
+   "supplier": "3758943352",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -2358,6 +2631,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/plaaf_j-20a": {
+   "unit": "plaaf_j-20a",
+   "supplier": "3591563716",
+   "mno_copy": true,
+   "uses": 8,
+   "examples": [
+    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
+    "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini"
+   ]
+  },
   "aircraft/plaaf_j10c": {
    "unit": "plaaf_j10c",
    "supplier": "3481228992",
@@ -2408,6 +2691,16 @@
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
    ]
   },
+  "aircraft/plaaf_y-20b": {
+   "unit": "plaaf_y-20b",
+   "supplier": "3782020901",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/plaaf_y-9dz": {
    "unit": "plaaf_y-9dz",
    "supplier": "3775128499",
@@ -2428,6 +2721,26 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/plaaf_yy-20a": {
+   "unit": "plaaf_yy-20a",
+   "supplier": "3782020901",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/plaf_j16a": {
+   "unit": "plaf_j16a",
+   "supplier": "3506979898",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/plaf_j16d": {
    "unit": "plaf_j16d",
    "supplier": "3506979898",
@@ -2436,6 +2749,16 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/plan_j-15": {
+   "unit": "plan_j-15",
+   "supplier": "3486502935",
+   "mno_copy": false,
+   "uses": 23,
+   "examples": [
+    "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture.ini",
+    "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North.ini"
    ]
   },
   "aircraft/plan_j-15a": {
@@ -2516,6 +2839,26 @@
    "examples": [
     "campaigns/sest-southern-reach/enemy_theater_roster.ini",
     "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy.ini"
+   ]
+  },
+  "aircraft/pol_a330_mrtt": {
+   "unit": "pol_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/pol_f-16c-bl52plus": {
+   "unit": "pol_f-16c-bl52plus",
+   "supplier": "3758320372",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/qeaf_m2k-5dda": {
@@ -2611,6 +2954,26 @@
   "aircraft/raaf_f-35a_blk4": {
    "unit": "raaf_f-35a_blk4",
    "supplier": "3820759806",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/raaf_f-4e": {
+   "unit": "raaf_f-4e",
+   "supplier": "3455404959",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/raaf_f-4e_79": {
+   "unit": "raaf_f-4e_79",
+   "supplier": "3455404959",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -2748,6 +3111,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/rn_buccaneer_s1": {
+   "unit": "rn_buccaneer_s1",
+   "supplier": "3491248180",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/rn_merlin_hm1": {
    "unit": "rn_merlin_hm1",
    "supplier": "3599752717",
@@ -2838,6 +3211,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/rn_sea_vixen": {
+   "unit": "rn_sea_vixen",
+   "supplier": "3491248180",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/rnzaf_p8": {
    "unit": "rnzaf_p8",
    "supplier": "3820759806",
@@ -2868,6 +3251,16 @@
     "campaigns/sest-sulu-line/missions/Sulu Line 04 - Service at Sea.ini"
    ]
   },
+  "aircraft/rok_f15k": {
+   "unit": "rok_f15k",
+   "supplier": "3789208859",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/rok_f35a": {
    "unit": "rok_f35a",
    "supplier": "3789208859",
@@ -2878,8 +3271,28 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/rok_f4e": {
+   "unit": "rok_f4e",
+   "supplier": "3789208859",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/rok_fa50": {
    "unit": "rok_fa50",
+   "supplier": "3789208859",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/rok_kf16": {
+   "unit": "rok_kf16",
    "supplier": "3789208859",
    "mno_copy": false,
    "uses": 3,
@@ -2908,6 +3321,25 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/rs_a330_mrtt": {
+   "unit": "rs_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/sing_a330_mrtt": {
+   "unit": "sing_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/sing_a330_mrtt_SEST_aar.ini"
+   ]
+  },
   "aircraft/sov_be12": {
    "unit": "sov_be12",
    "supplier": "3841609974",
@@ -2931,6 +3363,16 @@
   "aircraft/sov_mi6": {
    "unit": "sov_mi6",
    "supplier": "3840530663",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/sp_a330_mrtt": {
+   "unit": "sp_a330_mrtt",
+   "supplier": "3758943352",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -2998,6 +3440,36 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/spa_f-4c": {
+   "unit": "spa_f-4c",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/tha_f-16c": {
+   "unit": "tha_f-16c",
+   "supplier": "3711297532",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/thai_a330_mrtt": {
+   "unit": "thai_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/tuaf_f-16c": {
    "unit": "tuaf_f-16c",
    "supplier": "3758320372",
@@ -3048,6 +3520,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/uae_a330_mrtt": {
+   "unit": "uae_a330_mrtt",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/uae_m2k-9": {
    "unit": "uae_m2k-9",
    "supplier": "3758943352",
@@ -3060,6 +3542,16 @@
   },
   "aircraft/uae_m2k-9_dad": {
    "unit": "uae_m2k-9_dad",
+   "supplier": "3758943352",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/uk_a330_mrtt": {
+   "unit": "uk_a330_mrtt",
    "supplier": "3758943352",
    "mno_copy": false,
    "uses": 3,
@@ -3108,6 +3600,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usaf_ac-130j": {
+   "unit": "usaf_ac-130j",
+   "supplier": "3559495372",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usaf_b-1b_dts": {
    "unit": "usaf_b-1b_dts",
    "supplier": "3652097318",
@@ -3138,11 +3640,51 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usaf_b-52g": {
+   "unit": "usaf_b-52g",
+   "supplier": "3394781441",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usaf_b-52h_419_flts": {
    "unit": "usaf_b-52h_419_flts",
    "supplier": "3502273861",
    "mno_copy": true,
    "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_b-52o": {
+   "unit": "usaf_b-52o",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_e-3g": {
+   "unit": "usaf_e-3g",
+   "supplier": "3781062859",
+   "mno_copy": false,
+   "uses": 6,
+   "examples": [
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/player_task_force_roster.ini"
+   ]
+  },
+  "aircraft/usaf_f-117": {
+   "unit": "usaf_f-117",
+   "supplier": "3448845252",
+   "mno_copy": false,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -3168,6 +3710,26 @@
     "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini"
    ]
   },
+  "aircraft/usaf_f-16a": {
+   "unit": "usaf_f-16a",
+   "supplier": "3416372890",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f-16c_blk40": {
+   "unit": "usaf_f-16c_blk40",
+   "supplier": "3789208859",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usaf_f-16cm-bl52d": {
    "unit": "usaf_f-16cm-bl52d",
    "supplier": "3758320372",
@@ -3176,6 +3738,36 @@
    "examples": [
     "campaigns/sest-southern-watch/player_task_force_roster.ini",
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f-22": {
+   "unit": "usaf_f-22",
+   "supplier": "3418252667",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f-22_s5": {
+   "unit": "usaf_f-22_s5",
+   "supplier": "3418252667",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f-22_s6": {
+   "unit": "usaf_f-22_s6",
+   "supplier": "3418252667",
+   "mno_copy": false,
+   "uses": 9,
+   "examples": [
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini"
    ]
   },
   "aircraft/usaf_f-2a": {
@@ -3193,6 +3785,26 @@
    "supplier": "3755769170",
    "mno_copy": false,
    "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f_15c_2040c": {
+   "unit": "usaf_f_15c_2040c",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_kc-10a_extender": {
+   "unit": "usaf_kc-10a_extender",
+   "supplier": "3740293822",
+   "mno_copy": false,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -3252,10 +3864,10 @@
    "unit": "usaf_stratotanker",
    "supplier": "3722749887",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 3,
    "examples": [
-    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/usaf_u-2": {
@@ -3417,6 +4029,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usn_es-3a": {
+   "unit": "usn_es-3a",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_f-35c": {
    "unit": "usn_f-35c",
    "supplier": "3607989779",
@@ -3457,6 +4079,36 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usn_f-8c": {
+   "unit": "usn_f-8c",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_f-8d": {
+   "unit": "usn_f-8d",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_f-8e": {
+   "unit": "usn_f-8e",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_f-8h": {
    "unit": "usn_f-8h",
    "supplier": "3591820675",
@@ -3469,6 +4121,26 @@
   },
   "aircraft/usn_f-8j": {
    "unit": "usn_f-8j",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_f-8k": {
+   "unit": "usn_f-8k",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_f-8l": {
+   "unit": "usn_f-8l",
    "supplier": "3591820675",
    "mno_copy": false,
    "uses": 3,
@@ -3495,6 +4167,24 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_fa-18a+": {
+   "unit": "usn_fa-18a+",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usn_fa-18a+_SEST_aar.ini"
+   ]
+  },
+  "aircraft/usn_fa-18c(n)": {
+   "unit": "usn_fa-18c(n)",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usn_fa-18c(n)_SEST_aar.ini"
    ]
   },
   "aircraft/usn_fa-18e": {
@@ -3606,6 +4296,16 @@
     "aircraft_overwrite/usn_ForpostR705_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/usn_mq-25a": {
+   "unit": "usn_mq-25a",
+   "supplier": "3851166726",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_mugin5705": {
    "unit": "usn_Mugin5705",
    "supplier": "3601891050",
@@ -3625,6 +4325,16 @@
     "aircraft_overwrite/usn_orlan10705_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/usn_p-8a": {
+   "unit": "usn_p-8a",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_p8": {
    "unit": "usn_p8",
    "supplier": "3602046770",
@@ -3633,6 +4343,45 @@
    "examples": [
     "campaigns/sest-red-line/enemy_theater_roster.ini",
     "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact.ini"
+   ]
+  },
+  "aircraft/usn_p8_2027": {
+   "unit": "usn_p8_2027",
+   "supplier": "3606774881",
+   "mno_copy": false,
+   "uses": 5,
+   "examples": [
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/player_task_force_roster.ini"
+   ]
+  },
+  "aircraft/usn_p_8a": {
+   "unit": "usn_p_8a",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usn_p_8a_SEST_aar.ini"
+   ]
+  },
+  "aircraft/usn_rf-8a": {
+   "unit": "usn_rf-8a",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/usn_rf-8g": {
+   "unit": "usn_rf-8g",
+   "supplier": "3591820675",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/usn_rq7705": {
@@ -3655,6 +4404,56 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/usn_s-3b": {
+   "unit": "usn_s-3b",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_a-50": {
+   "unit": "wp_a-50",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_a-50b": {
+   "unit": "wp_a-50b",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_a-50g": {
+   "unit": "wp_a-50g",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_a-50u": {
+   "unit": "wp_a-50u",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 6,
+   "examples": [
+    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
+    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini"
+   ]
+  },
   "aircraft/wp_a-50u_squadrons": {
    "unit": "wp_a-50u_squadrons",
    "supplier": "3524112296",
@@ -3662,6 +4461,16 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_a-50u_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_a-50ub": {
+   "unit": "wp_a-50ub",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/wp_a-50ub_squadrons": {
@@ -3673,6 +4482,16 @@
     "aircraft_overwrite/wp_a-50ub_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/wp_a-50ubr": {
+   "unit": "wp_a-50ubr",
+   "supplier": "3524112296",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/wp_a-50ubr_squadrons": {
    "unit": "wp_a-50ubr_squadrons",
    "supplier": "3524112296",
@@ -3680,6 +4499,26 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_a-50ubr_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_a_50": {
+   "unit": "wp_a_50",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_a_50u": {
+   "unit": "wp_a_50u",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/wp_a_50u_squadrons": {
@@ -3708,6 +4547,16 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_il-38N_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_il-78": {
+   "unit": "wp_il-78",
+   "supplier": "3717610332",
+   "mno_copy": false,
+   "uses": 11,
+   "examples": [
+    "campaigns/sest-southern-reach/enemy_theater_roster.ini",
+    "campaigns/sest-southern-reach/missions/Southern Reach 04 - Macquarie Passage.ini"
    ]
   },
   "aircraft/wp_il_76md": {
@@ -3881,6 +4730,16 @@
     "aircraft_overwrite/wp_mig-31bm_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/wp_mig-31k": {
+   "unit": "wp_mig-31k",
+   "supplier": "3799742828",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/wp_mig-31k_squadrons": {
    "unit": "wp_mig-31k_squadrons",
    "supplier": "3799742828",
@@ -4004,6 +4863,16 @@
     "aircraft_overwrite/wp_su-30mkk_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/wp_su-30sm2": {
+   "unit": "wp_su-30sm2",
+   "supplier": "3762023575",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/wp_su-30sm2_squadrons": {
    "unit": "wp_su-30sm2_squadrons",
    "supplier": "3762023575",
@@ -4020,6 +4889,16 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_su-30sm_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_su-33": {
+   "unit": "wp_su-33",
+   "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/wp_su-33_squadrons": {
@@ -4183,6 +5062,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "aircraft/wp_tu-95_bearg": {
+   "unit": "wp_tu-95_bearg",
+   "supplier": "3411341227",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "aircraft/wp_tu-95ma": {
    "unit": "wp_tu-95ma",
    "supplier": "3587091564",
@@ -4191,6 +5080,45 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_tu-95ms": {
+   "unit": "wp_tu-95ms",
+   "supplier": "3395022688",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_tu95k": {
+   "unit": "wp_tu95k",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_tu95ms": {
+   "unit": "wp_tu95ms",
+   "supplier": "3715323261",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "aircraft/yns_su-33": {
+   "unit": "yns_su-33",
+   "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/yns_su-33_SEST_aar.ini"
    ]
   },
   "land_units/airfield_a-10": {
@@ -4223,46 +5151,6 @@
   },
   "aircraft/am_f104s": {
    "unit": "am_f104s",
-   "supplier": "3505420313",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/am_tornado_adv": {
-   "unit": "am_tornado_adv",
-   "supplier": "3505420313",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/am_tornado_ecr": {
-   "unit": "am_tornado_ecr",
-   "supplier": "3505420313",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/am_tornado_ids": {
-   "unit": "am_tornado_ids",
-   "supplier": "3505420313",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/am_tornado_ids_95": {
-   "unit": "am_tornado_ids_95",
    "supplier": "3505420313",
    "mno_copy": false,
    "uses": 3,
@@ -7151,16 +8039,6 @@
     "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route.ini"
    ]
   },
-  "aircraft/aus_a330_mrtt": {
-   "unit": "aus_a330_mrtt",
-   "supplier": "3820759806",
-   "mno_copy": false,
-   "uses": 5,
-   "examples": [
-    "campaigns/sest-southern-watch/missions/Southern Watch O8 - Bomber Stream.ini",
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
-   ]
-  },
   "aircraft/aus_mrh90_tth": {
    "unit": "aus_mrh90_tth",
    "supplier": "3820759806",
@@ -7191,26 +8069,6 @@
     "missions/Southern Reach/Southern Reach 07 - Beneath the South.ini"
    ]
   },
-  "aircraft/br_a330_mrtt": {
-   "unit": "br_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/bra_a4m": {
-   "unit": "bra_a4m",
-   "supplier": "3678767059",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/bra_ah11": {
    "unit": "bra_ah11",
    "supplier": "3678767059",
@@ -7233,16 +8091,6 @@
   },
   "vessels/bra_cv_sao_paulo": {
    "unit": "bra_cv_Sao_Paulo",
-   "supplier": "3678767059",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/bra_f-5em": {
-   "unit": "bra_f-5em",
    "supplier": "3678767059",
    "mno_copy": false,
    "uses": 3,
@@ -7402,46 +8250,6 @@
   "aircraft/bre_m2kc_rdi": {
    "unit": "bre_m2kc_rdi",
    "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/ca_a330_mrtt": {
-   "unit": "ca_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/ch_e3d": {
-   "unit": "ch_e3d",
-   "supplier": "3776730617",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/ch_f-16": {
-   "unit": "ch_f-16",
-   "supplier": "3776730617",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/ch_f-16_mlu": {
-   "unit": "ch_f-16_mlu",
-   "supplier": "3776730617",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -7769,16 +8577,6 @@
     "missions/Southern Watch/Southern Watch 03 - Rig Seventeen.ini"
    ]
   },
-  "aircraft/co_a330_mrtt": {
-   "unit": "co_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "land_units/coal_powerplant": {
    "unit": "Coal_PowerPlant",
    "supplier": "3600788156",
@@ -7876,16 +8674,6 @@
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini",
     "missions/Southern Watch/Southern Watch 09 - Southern Lifeline.ini"
-   ]
-  },
-  "aircraft/fr_a330_mrtt": {
-   "unit": "fr_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "land_units/fr_afv_jaguar": {
@@ -8264,66 +9052,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/fr_etendard_ivm": {
-   "unit": "fr_etendard_IVM",
-   "supplier": "3555361900",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_etendard_ivp": {
-   "unit": "fr_etendard_IVP",
-   "supplier": "3555361900",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_etendard_ivpm": {
-   "unit": "fr_etendard_IVPM",
-   "supplier": "3555361900",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_f-8efn": {
-   "unit": "fr_f-8efn",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_f-8efn_early": {
-   "unit": "fr_f-8efn_early",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_f-8p": {
-   "unit": "fr_f-8p",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "vessels/fr_ffg_aquitaine_asw": {
    "unit": "fr_ffg_aquitaine_asw",
    "supplier": "3567256221",
@@ -8607,29 +9335,9 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/fr_super-etendard": {
-   "unit": "fr_super-etendard",
-   "supplier": "3555361900",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/fr_super_etendard": {
    "unit": "fr_super_etendard",
    "supplier": "3373960386",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_super_etendard_modernise": {
-   "unit": "fr_super_etendard_modernise",
-   "supplier": "3555361900",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -8993,16 +9701,6 @@
     "vessels_overwrite/hdms_iver_huitfeldt_mlu_CrossDeck_SEST.ini"
    ]
   },
-  "aircraft/iaf_f-16c-barakii": {
-   "unit": "iaf_f-16c-barakII",
-   "supplier": "3758320372",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/iaf_m2kh": {
    "unit": "iaf_m2kh",
    "supplier": "3758943352",
@@ -9026,16 +9724,6 @@
   "aircraft/iaf_md500": {
    "unit": "iaf_md500",
    "supplier": "3373960386",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/iaf_netz": {
-   "unit": "iaf_netz",
-   "supplier": "3416372890",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -9496,16 +10184,6 @@
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch O9 - Viper Zero.ini",
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
-   ]
-  },
-  "aircraft/jasdf_f-15j_peaceeagle": {
-   "unit": "jasdf_f-15j_peaceeagle",
-   "supplier": "3434693420",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/jgsdf_mv-22b": {
@@ -10450,16 +11128,6 @@
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
    ]
   },
-  "aircraft/nato_e-3a": {
-   "unit": "nato_e-3a",
-   "supplier": "3595014060",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "land_units/nato_large_pvo_airbase1": {
    "unit": "nato_large_pvo_airbase1",
    "supplier": "3502273861",
@@ -10497,16 +11165,6 @@
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 03 - Rig Seventeen.ini",
     "missions/Southern Watch/Southern Watch 03 - Rig Seventeen.ini"
-   ]
-  },
-  "aircraft/otan_a330_mrtt": {
-   "unit": "otan_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/paf_j-7pg": {
@@ -10784,16 +11442,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/plaaf_j-20a": {
-   "unit": "plaaf_j-20a",
-   "supplier": "3591563716",
-   "mno_copy": true,
-   "uses": 8,
-   "examples": [
-    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
-    "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini"
-   ]
-  },
   "aircraft/plaaf_j-7e": {
    "unit": "plaaf_j-7e",
    "supplier": "3812111085",
@@ -11054,16 +11702,6 @@
     "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon.ini"
    ]
   },
-  "aircraft/plaaf_y-20b": {
-   "unit": "plaaf_y-20b",
-   "supplier": "3782020901",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/plaaf_y-20b_albm": {
    "unit": "plaaf_y-20b_albm",
    "supplier": "3782020901",
@@ -11089,26 +11727,6 @@
    "supplier": "3775128499",
    "mno_copy": false,
    "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/plaaf_yy-20a": {
-   "unit": "plaaf_yy-20a",
-   "supplier": "3782020901",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/plaf_j16a": {
-   "unit": "plaf_j16a",
-   "supplier": "3506979898",
-   "mno_copy": false,
-   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -11399,16 +12017,6 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/plan_j-15": {
-   "unit": "plan_j-15",
-   "supplier": "3486502935",
-   "mno_copy": false,
-   "uses": 23,
-   "examples": [
-    "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture.ini",
-    "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North.ini"
    ]
   },
   "aircraft/plan_j-15dt": {
@@ -12313,26 +12921,6 @@
     "vessels_overwrite/pns_type_054a_p_CrossDeck_SEST.ini"
    ]
   },
-  "aircraft/pol_a330_mrtt": {
-   "unit": "pol_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/pol_f-16c-bl52plus": {
-   "unit": "pol_f-16c-bl52plus",
-   "supplier": "3758320372",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/profile_": {
    "unit": "profile_",
    "supplier": "3812111085",
@@ -12366,26 +12954,6 @@
   "aircraft/raaf_e-7a": {
    "unit": "raaf_e-7a",
    "supplier": "3820759806",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/raaf_f-4e": {
-   "unit": "raaf_f-4e",
-   "supplier": "3455404959",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/raaf_f-4e_79": {
-   "unit": "raaf_f-4e_79",
-   "supplier": "3455404959",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -13197,16 +13765,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/rn_buccaneer_s1": {
-   "unit": "rn_buccaneer_s1",
-   "supplier": "3491248180",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/rn_buccaneer_s2": {
    "unit": "rn_buccaneer_s2",
    "supplier": "3491248180",
@@ -13532,16 +14090,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/rn_sea_vixen": {
-   "unit": "rn_sea_vixen",
-   "supplier": "3491248180",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "vessels/rn_ssbn_vanguard": {
    "unit": "rn_ssbn_vanguard",
    "supplier": "3599752717",
@@ -13809,38 +14357,8 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/rok_f15k": {
-   "unit": "rok_f15k",
-   "supplier": "3789208859",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/rok_f4e": {
-   "unit": "rok_f4e",
-   "supplier": "3789208859",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/rok_f5e": {
    "unit": "rok_f5e",
-   "supplier": "3789208859",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/rok_kf16": {
-   "unit": "rok_kf16",
    "supplier": "3789208859",
    "mno_copy": false,
    "uses": 3,
@@ -13902,16 +14420,6 @@
   "aircraft/rok_uh60": {
    "unit": "rok_uh60",
    "supplier": "3789208859",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/rs_a330_mrtt": {
-   "unit": "rs_a330_mrtt",
-   "supplier": "3758943352",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -14006,16 +14514,6 @@
     "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon.ini"
    ]
   },
-  "aircraft/sp_a330_mrtt": {
-   "unit": "sp_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/sp_nh90_mspt": {
    "unit": "sp_nh90_mspt",
    "supplier": "3567228449",
@@ -14089,16 +14587,6 @@
   "aircraft/spa_f-18m": {
    "unit": "spa_f-18m",
    "supplier": "3731208477",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/spa_f-4c": {
-   "unit": "spa_f-4c",
-   "supplier": "3630495619",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -14305,16 +14793,6 @@
     "vessels_overwrite/tha_cvl_chakri_naruebet_CrossDeck_SEST.ini"
    ]
   },
-  "aircraft/tha_f-16c": {
-   "unit": "tha_f-16c",
-   "supplier": "3711297532",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "vessels/tha_ff_053ht": {
    "unit": "tha_ff_053HT",
    "supplier": "3711297532",
@@ -14502,26 +14980,6 @@
     "missions/Southern Watch - Dispatches/Southern Watch D5 - Range Week.ini"
    ]
   },
-  "aircraft/thai_a330_mrtt": {
-   "unit": "thai_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/uae_a330_mrtt": {
-   "unit": "uae_a330_mrtt",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/uae_m2k_dad": {
    "unit": "uae_m2k_dad",
    "supplier": "3758943352",
@@ -14544,16 +15002,6 @@
   },
   "aircraft/uae_m2k_rad": {
    "unit": "uae_m2k_rad",
-   "supplier": "3758943352",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/uk_a330_mrtt": {
-   "unit": "uk_a330_mrtt",
    "supplier": "3758943352",
    "mno_copy": false,
    "uses": 3,
@@ -14701,116 +15149,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/usaf_ac-130j": {
-   "unit": "usaf_ac-130j",
-   "supplier": "3559495372",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_b-52g": {
-   "unit": "usaf_b-52g",
-   "supplier": "3394781441",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_b-52o": {
-   "unit": "usaf_b-52o",
-   "supplier": "3413868677",
-   "mno_copy": true,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_e-3g": {
-   "unit": "usaf_e-3g",
-   "supplier": "3781062859",
-   "mno_copy": false,
-   "uses": 6,
-   "examples": [
-    "campaigns/sest-southern-reach/player_task_force_roster.ini",
-    "campaigns/sest-southern-watch/player_task_force_roster.ini"
-   ]
-  },
-  "aircraft/usaf_f-117": {
-   "unit": "usaf_f-117",
-   "supplier": "3448845252",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_f-16a": {
-   "unit": "usaf_f-16a",
-   "supplier": "3416372890",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_f-16c_blk40": {
-   "unit": "usaf_f-16c_blk40",
-   "supplier": "3789208859",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_f-22": {
-   "unit": "usaf_f-22",
-   "supplier": "3418252667",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_f-22_s5": {
-   "unit": "usaf_f-22_s5",
-   "supplier": "3418252667",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_f-22_s6": {
-   "unit": "usaf_f-22_s6",
-   "supplier": "3418252667",
-   "mno_copy": false,
-   "uses": 9,
-   "examples": [
-    "campaigns/sest-southern-reach/player_task_force_roster.ini",
-    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini"
-   ]
-  },
-  "aircraft/usaf_f_15c_2040c": {
-   "unit": "usaf_f_15c_2040c",
-   "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/usaf_f_47": {
    "unit": "usaf_f_47",
    "supplier": "3413868677",
@@ -14826,16 +15164,6 @@
    "supplier": "3373960386",
    "mno_copy": false,
    "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_kc-10a_extender": {
-   "unit": "usaf_kc-10a_extender",
-   "supplier": "3740293822",
-   "mno_copy": false,
-   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -16593,16 +16921,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/usn_es-3a": {
-   "unit": "usn_es-3a",
-   "supplier": "3737267013",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/usn_f-14b": {
    "unit": "usn_f-14b",
    "supplier": "3737267013",
@@ -16616,56 +16934,6 @@
   "aircraft/usn_f-14e": {
    "unit": "usn_f-14e",
    "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_f-8c": {
-   "unit": "usn_f-8c",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_f-8d": {
-   "unit": "usn_f-8d",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_f-8e": {
-   "unit": "usn_f-8e",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_f-8k": {
-   "unit": "usn_f-8k",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_f-8l": {
-   "unit": "usn_f-8l",
-   "supplier": "3591820675",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -16912,16 +17180,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/usn_mq-25a": {
-   "unit": "usn_mq-25a",
-   "supplier": "3851166726",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/usn_mq-28n": {
    "unit": "usn_mq-28n",
    "supplier": "3855033344",
@@ -16952,26 +17210,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/usn_p-8a": {
-   "unit": "usn_p-8a",
-   "supplier": "3737267013",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_p8_2027": {
-   "unit": "usn_p8_2027",
-   "supplier": "3606774881",
-   "mno_copy": false,
-   "uses": 5,
-   "examples": [
-    "campaigns/sest-southern-reach/player_task_force_roster.ini",
-    "campaigns/sest-southern-watch/player_task_force_roster.ini"
-   ]
-  },
   "vessels/usn_phm_pegasus_rsa": {
    "unit": "usn_phm_pegasus_rsa",
    "supplier": "3413868677",
@@ -16986,36 +17224,6 @@
    "unit": "usn_phm_pegasus_rsa_early",
    "supplier": "3413868677",
    "mno_copy": true,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_rf-8a": {
-   "unit": "usn_rf-8a",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_rf-8g": {
-   "unit": "usn_rf-8g",
-   "supplier": "3591820675",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_s-3b": {
-   "unit": "usn_s-3b",
-   "supplier": "3413868677",
-   "mno_copy": false,
    "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
@@ -17558,86 +17766,6 @@
     "missions/Southern Watch/Southern Watch O7 - Second Ring.ini"
    ]
   },
-  "aircraft/wp_a-50": {
-   "unit": "wp_a-50",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a-50b": {
-   "unit": "wp_a-50b",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a-50g": {
-   "unit": "wp_a-50g",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a-50u": {
-   "unit": "wp_a-50u",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 6,
-   "examples": [
-    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
-    "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini"
-   ]
-  },
-  "aircraft/wp_a-50ub": {
-   "unit": "wp_a-50ub",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a-50ubr": {
-   "unit": "wp_a-50ubr",
-   "supplier": "3524112296",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a_50": {
-   "unit": "wp_a_50",
-   "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_a_50u": {
-   "unit": "wp_a_50u",
-   "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "land_units/wp_airbase_modern": {
    "unit": "wp_airbase_modern",
    "supplier": "3629269283",
@@ -17796,16 +17924,6 @@
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_il-78": {
-   "unit": "wp_il-78",
-   "supplier": "3717610332",
-   "mno_copy": false,
-   "uses": 11,
-   "examples": [
-    "campaigns/sest-southern-reach/enemy_theater_roster.ini",
-    "campaigns/sest-southern-reach/missions/Southern Reach 04 - Macquarie Passage.ini"
    ]
   },
   "land_units/wp_iskander_m": {
@@ -17976,16 +18094,6 @@
    "examples": [
     "campaigns/sest-southern-watch/enemy_theater_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini"
-   ]
-  },
-  "aircraft/wp_mig-31k": {
-   "unit": "wp_mig-31k",
-   "supplier": "3799742828",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
   "aircraft/wp_mig_23am_98": {
@@ -18615,26 +18723,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/wp_su-30sm2": {
-   "unit": "wp_su-30sm2",
-   "supplier": "3762023575",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_su-33": {
-   "unit": "wp_su-33",
-   "supplier": "3438479626",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "aircraft/wp_su_27p": {
    "unit": "wp_su_27p",
    "supplier": "3413868677",
@@ -18745,46 +18833,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "aircraft/wp_tu-95_bearg": {
-   "unit": "wp_tu-95_bearg",
-   "supplier": "3411341227",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_tu-95ms": {
-   "unit": "wp_tu-95ms",
-   "supplier": "3395022688",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_tu95k": {
-   "unit": "wp_tu95k",
-   "supplier": "3732654992",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_tu95ms": {
-   "unit": "wp_tu95ms",
-   "supplier": "3715323261",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "vessels/wp_vt_akademik_pashin": {
    "unit": "wp_vt_akademik_pashin",
    "supplier": "3732654992",
@@ -18828,8 +18876,8 @@
  },
  "stats": {
   "required_items": 219,
-  "units_named": 2805,
-  "units_from_required_items": 1813,
+  "units_named": 2906,
+  "units_from_required_items": 1818,
   "names_that_are_not_units": 195,
   "suppliers": 183
  },
