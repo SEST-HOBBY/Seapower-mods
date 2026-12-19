@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build the SEST Gallery pack: the offline photo gallery, shipped as files.
+"""Build the MNO Gallery pack: the offline photo gallery, shipped as files.
 
 The gallery is a set of web pages (gallery.html, visual_overhaul.html) with
 the real photographs, flags and loading backgrounds they show, plus the
 credits that have to travel with them. It is copied into the pack under
 Gallery/ so a subscriber can open it from the pack's folder. The game does
-not read Gallery/.
+not read Gallery/. The copy goes through publish.py, which turns the
+developer copy in source/ into what players see (MNO's name in place of the
+pack's build token, no retired SEST artwork); a "SEST" left anywhere but in
+a game identifier stops the build.
 
 It also writes encyclopedia PROFILE PICTURES: the game shows
 ui/profiles/<unit id>.png as a unit's picture, found by file name (the
@@ -22,6 +25,17 @@ PNG, the 3.3:1 strip the collection's aircraft and ship profiles use (most
 are 512 wide): the photo trimmed of sky and sea, centred over a darkened,
 blurred copy of itself, with its credit.
 
+Pictures go only to units the game can load: a unit that no mod in the
+load order (nor the base game) ships as <kind>/<id>.ini any more - an author
+moved it to a Backup/ or Retired/ folder, or the mod left the collection -
+gets none, so the count of pictures is the count of units that show one.
+
+Gallery/encyclopedia.js lists those units with the photo each one shows,
+its name and the mod whose unit file the game loads: gallery.html's
+Encyclopedia tab and its counts come from it. A copy of the gallery that
+leaves a photo out (the edition, build_edition.py) leaves out the units
+pictured with it as well, and the page counts only units whose photo it has.
+
 source/ is the player-facing part of the gallery handoff, aligned to the
 build's load order by tools/align_gallery.py. The developer files (quality
 report, source records, handoff notes, tools) stay out of the pack.
@@ -29,6 +43,8 @@ report, source records, handoff notes, tools) stay out of the pack.
     python3 integration/gallery/build_patch.py
 """
 import hashlib
+import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -36,10 +52,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "source"
 OUT = HERE / "SEST_Gallery"
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import publish  # noqa: E402
 
 INFO = """[Language_en]
-Name=SEST Gallery
-Description=An offline photo gallery of the collection's units: open Gallery/gallery.html in a web browser. The same photos appear in the SEST mission briefings.
+Name=MNO Gallery
+Description=An offline photo gallery of the units in Modern Naval Operations: open Gallery/gallery.html in a web browser. The same photos are the units' encyclopedia pictures and appear in MNO mission briefings.
 
 [Compatibility]
 ApproximateVersion=0.9.3
@@ -56,22 +75,33 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     target = OUT / "Gallery"
-    shutil.copytree(SOURCE, target)
+    (OUT / "_info.ini").parent.mkdir(parents=True)
     (OUT / "_info.ini").write_text(INFO, encoding="utf-8")
 
-    src = {p.relative_to(SOURCE): p for p in SOURCE.rglob("*") if p.is_file()}
-    bad = [rel for rel, p in src.items() if digest(p) != digest(target / rel)]
-    if bad:
-        sys.exit(f"{len(bad)} gallery files differ after the copy, e.g. {bad[0]}")
+    src = {p.relative_to(SOURCE).as_posix(): p for p in SOURCE.rglob("*") if p.is_file()}
+    shipped, left = {}, []
+    for rel, p in sorted(src.items()):
+        r = publish.publish_file(rel, p.read_bytes())
+        if r is None:
+            continue
+        out, data = r
+        if out in shipped:
+            sys.exit(f"{rel} and {shipped[out]} would both ship as {out}")
+        shipped[out] = rel
+        (target / out).parent.mkdir(parents=True, exist_ok=True)
+        (target / out).write_bytes(data)
+        if out.rsplit(".", 1)[-1] in ("txt", "html", "js", "csv"):
+            left += [f"{out}: ...{s}..." for s in publish.leftovers(data.decode("utf-8-sig"))]
+    if left:
+        sys.exit(f"{len(left)} SEST mention(s) publish.py does not rewrite, e.g.\n  " + "\n  ".join(left[:10]))
 
     # Every file a page points at must be in the pack.
-    import json
-    import re
     text = (SOURCE / "catalogue.js").read_text(encoding="utf-8")
     cat = json.loads(re.match(r"window\.CATALOGUE=(.*);\s*$", text, re.S).group(1))
     wanted = {a["file"] for a in cat["assets"]}
     wanted |= {e["image_file"] for e in cat["entries"] + cat["systems"] if e.get("image_file")}
-    missing = sorted(f for f in wanted if not (target / f).is_file())
+    missing = sorted(f for f in wanted if publish.publish_path(f) is None
+                     or not (target / publish.publish_path(f)).is_file())
     if missing:
         sys.exit(f"{len(missing)} photos the gallery shows are missing, e.g. {missing[0]}")
 
@@ -96,10 +126,12 @@ def main():
         sys.exit(f"commons-photos.csv is not applied ({', '.join(late[:5])}) - run "
                  "python3 integration/gallery/commons_photos.py apply, then rebuild")
 
-    profiles = write_profiles(cat)
-
-    print(f"built {OUT.name}: {len(src)} files, {len(cat['assets'])} photos, "
-          f"{profiles} profile pictures")
+    profiles, gone = write_profiles(cat)
+    write_encyclopedia(cat, profiles)
+    if gone:
+        print(f"no picture for {len(gone)} unit(s) no mod in the order ships: {', '.join(gone)}")
+    print(f"built {OUT.name}: {len(shipped) + 1} gallery files, {len(cat['assets'])} photos, "
+          f"{len(profiles)} profile pictures")
 
 
 PROFILES = HERE / "profiles.tsv"
@@ -112,7 +144,7 @@ CREDIT_NAMES = {"hobart": "Japan Maritime Self-Defense Force", "type003": "China
 def credit_line(asset, family):
     import re
     if asset.get("origin") == "sest_author_supplied" and asset.get("creator") == "Credit to be added":
-        who = "supplied by the SEST author"
+        who = "supplied by the MNO author"
     else:
         who = CREDIT_NAMES.get(asset["asset_id"]) or re.sub(r"https?://\S+", "", asset.get("creator") or "")
         who = re.sub(r"[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]+", "", who)
@@ -165,9 +197,13 @@ def profile_png(path, credit):
 
 
 def write_profiles(cat):
-    """ui/profiles/<unit id>.png for the reviewed pairs in profiles.tsv."""
+    """ui/profiles/<unit id>.png for the reviewed pairs in profiles.tsv.
+
+    Returns ([(unit id, photo id, verdict)] written, [unit ids skipped
+    because no mod in the order ships them])."""
     if not PROFILES.is_file():
-        return 0
+        return [], []
+    units = loaded_units()
     order = [l.strip() for l in (HERE.parents[1] / "data" / "load-order.tokens.txt")
              .read_text().splitlines() if l.strip().isdigit()]
     rank = {tok: i for i, tok in enumerate(order)}
@@ -188,7 +224,7 @@ def write_profiles(cat):
     real_photo = {uid for uid, mod in winner.items() if mod == REAL_PHOTOS}
     assets = {a["asset_id"]: a for a in cat["assets"]}
     out = OUT / "ui" / "profiles"
-    n = 0
+    written, gone = [], []
     for line in PROFILES.read_text(encoding="utf-8").splitlines():
         if line.startswith("#") or line.startswith("unit_id\t") or not line.strip():
             continue
@@ -200,11 +236,115 @@ def write_profiles(cat):
         a = assets.get(aid)
         if not a:
             sys.exit(f"profiles.tsv: {uid} names photo {aid}, which the gallery does not have")
+        if uid.lower() not in units:
+            gone.append(uid)      # the game has no such unit: the picture would never show
+            continue
         out.mkdir(parents=True, exist_ok=True)
         (out / f"{uid}.png").write_bytes(
             profile_png(SOURCE / a["file"], credit_line(a, verdict == "same_family")))
-        n += 1
-    return n
+        written.append((uid, aid, verdict))
+    return written, gone
+
+
+UNIT_KINDS = ("aircraft", "vessels", "submarines", "land_units")
+NAMES = {"aircraft": "aircraft_names.ini", "vessels": "vessel_names.ini",
+         "submarines": "vessel_names.ini", "land_units": "land_units_names.ini"}
+CATEGORY = {"Aircraft": "Aircraft & helicopters", "Helicopter": "Aircraft & helicopters",
+            "Vessel": "Ships", "Submarine": "Submarines", "LandUnit": "Land units"}
+
+
+def providers():
+    """[(token, mod title, folder)] in the order the game resolves a unit
+    file: MNO's own packs, the Workshop mods of data/load-order.tokens.txt,
+    then the base game."""
+    order = [l.strip() for l in (ROOT / "data" / "load-order.tokens.txt").read_text().splitlines()
+             if l.strip() and not l.lstrip().startswith("#")]
+    out = []
+    for tok in order:
+        if tok == "SEST_Integration":
+            out += [("MNO", "Modern Naval Operations", d) for d in sorted(ROOT.glob("integration/*/SEST_*"))
+                    if d.is_dir() and d.parent.name != "dist" and d != OUT]
+        elif tok.isdigit():
+            d = ROOT / "mods-source" / tok
+            out.append((tok, mod_title(d) or tok, d))
+    out.append(("vanilla", "Sea Power (base game)", ROOT / "mods-source" / "_vanilla" / "original"))
+    return out
+
+
+def mod_title(folder):
+    info = folder / "_info.ini"
+    if info.is_file():
+        m = re.search(r"^\[Language_en\][^\[]*?^Name=([^\r\n]+)$",
+                      info.read_text(encoding="utf-8-sig", errors="replace"), re.M | re.S)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def loaded_units():
+    """{unit id (lower case): (kind, token, title, path)}: the copy of each
+    unit file the game loads. Only <kind>/<id>.ini counts; files an author
+    keeps in a subfolder (Backup/, Retired/) are not loaded."""
+    units = {}
+    for tok, title, d in providers():
+        for kind in UNIT_KINDS:
+            if not (d / kind).is_dir():
+                continue
+            for p in (d / kind).glob("*.ini"):
+                uid = p.stem.lower()
+                if uid.endswith(("_squadrons", "_variants")):
+                    continue
+                units.setdefault(uid, (kind, tok, title, p))
+    return units
+
+
+def unit_names():
+    """{unit id (lower case): display name}, first provider in the order that
+    names the unit (the Default= line the encyclopedia shows)."""
+    names = {}
+    for _tok, _title, d in providers():
+        for f in sorted(set(NAMES.values())):
+            p = d / "language_en" / f
+            if not p.is_file():
+                continue
+            text = p.read_text(encoding="utf-8-sig", errors="replace")
+            for m in re.finditer(r"^\[([^\]\r\n]+)\]([^\[]*)", text, re.M):
+                d2 = re.search(r"^Default\s*=\s*([^,\r\n]+)", m.group(2), re.M)
+                if d2:
+                    names.setdefault(m.group(1).strip().lower(), d2.group(1).strip())
+    return names
+
+
+def write_encyclopedia(cat, written):
+    """Gallery/encyclopedia.js: the units the encyclopedia shows a gallery
+    photo for (the pictures write_profiles wrote), for the Encyclopedia tab."""
+    units, names = loaded_units(), unit_names()
+    indexed = {}
+    for e in cat["entries"]:
+        if e.get("is_winning_copy"):
+            indexed.setdefault(e["unit_id"].lower(), e)
+    rows = []
+    for uid, aid, verdict in written:
+        kind, tok, title, path = units[uid.lower()]
+        e = indexed.get(uid.lower())
+        utype = re.search(r"^\s*UnitType\s*=\s*(\w+)", path.read_text(encoding="utf-8-sig", errors="replace"), re.M)
+        category = (e or {}).get("category") or CATEGORY.get(utype.group(1) if utype else "", "Land units")
+        rows.append({"unit_id": uid, "label": names.get(uid.lower()) or (e or {}).get("label") or uid,
+                     "category": category, "asset_id": aid,
+                     "match": "exact" if verdict == "same_type" else "class",
+                     "mod_id": tok, "mod": title})
+    order = {"Ships": 0, "Submarines": 1, "Aircraft & helicopters": 2, "Land units": 3}
+    rows.sort(key=lambda r: (order.get(r["category"], 4), r["label"].lower(), r["unit_id"]))
+    data = {"note": "Units whose encyclopedia picture (ui/profiles/<unit_id>.png) is a gallery "
+                    "photograph. match: exact = the unit's own type, class = a photo of its class "
+                    "or family. mod: the mod whose unit file the game loads.",
+            "units": rows}
+    text = publish.publish_text("window.ENCYCLOPEDIA=" + json.dumps(data, ensure_ascii=False,
+                                                                     separators=(",", ":")) + ";\n")
+    left = publish.leftovers(text)
+    if left:
+        sys.exit(f"encyclopedia.js: SEST left in {left[:3]}")
+    (OUT / "Gallery" / "encyclopedia.js").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

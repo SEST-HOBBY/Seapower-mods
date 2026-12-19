@@ -113,8 +113,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "MENU_CREDITS.txt").write_text(
         "SEST MENU FILM - photo credits for sest_menu.mp4\n\n"
-        "The film behind the main menu: eleven SEST Gallery photographs, cut with\n"
-        "no text, darkened, as a loop. Every photograph is from the SEST Gallery\n"
+        "The film behind the main menu: eleven MNO Gallery photographs, cut with\n"
+        "no text, darkened, as a loop. Every photograph is from the MNO Gallery\n"
         "(Gallery/PHOTO_CREDITS.txt in the pack). Use does not imply endorsement by the\n"
         "photographers or any armed service.\n\n" + "\n".join(credits), encoding="utf-8")
     target = OUT / "sest_menu.mp4"

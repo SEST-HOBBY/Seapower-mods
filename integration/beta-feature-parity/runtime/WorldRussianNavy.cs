@@ -84,7 +84,7 @@ internal static class WorldRussianNavy
 
     private static bool TryBind()
     {
-        var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType(BookType, false) != null);
+        var a = DcmAttach.Find(BookType);
         if (a == null) return false;
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;

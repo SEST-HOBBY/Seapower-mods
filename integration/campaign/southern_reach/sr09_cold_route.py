@@ -101,7 +101,7 @@ MISSION = dict(
           slot="HeloRecon"),
         U("blue", "p-8-poseidon", "usn_p8", "mpa", squadron="Squadron3", alt=12000,
           loadout="ASW", slot="Recon"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         U("blue", "p-8-poseidon", "usn_p8", "kiwi", squadron="Squadron6",
           name="Kiwi 05", alt=10000, weapons="Tight", loadout="ASW"),
