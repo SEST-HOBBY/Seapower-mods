@@ -75,7 +75,7 @@ internal static class UnrepHandoffRules
 			return new Decision(active: false, "off (UnrepHandoff=0): MNO's supply ships keep their own supply system");
 		}
 		return unrepEnabled
-			? new Decision(active: true, "[CT] UNREP (" + UnrepWorkshopId + ") is enabled: on the ships it fits out as suppliers, its supply sections replace MNO's")
+			? new Decision(active: true, "[CT] UNREP (" + UnrepWorkshopId + ") is enabled: on the ships it fits out as suppliers, its supply sections replace MNO's while its code runs")
 			: new Decision(active: false, "[CT] UNREP is not enabled: MNO's supply ships keep their own supply system");
 	}
 
