@@ -84,7 +84,7 @@ internal static class MissionWeather
         public int GetHashCode(object o) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(o);
     }
 
-    internal static void Start(Assembly game, bool diag, string packFolder)
+    internal static void Start(Assembly game, bool diag, string packFolder, bool mapLayer = true)
     {
         if (installed || stopped) return;
         diagnostics = diag;
@@ -94,6 +94,7 @@ internal static class MissionWeather
             foreach (var h in Plan(game)) h.Apply(HarmonyId);
             installed = true;
             ZoneSensors.Install();
+            if (mapLayer) MissionWeatherMap.Install(game, diagnostics);
             Api.Log("mission weather installed: in missions that are not Dynamic Campaign Mod battles, timed weather moves across the map as fronts, " +
                     "showers, thunderstorms and fog banks drift with the wind, the weather follows the view, and " +
                     (ZoneSensors.Live ? "sensors see the weather where they look" : "sensors read the one weather (zoned sensors not installed)") +
@@ -119,6 +120,7 @@ internal static class MissionWeather
         var writeTriggers = Api.Method(typeof(SaveLoadManager), "WriteTriggers", typeof(void), typeof(IniHandler));
         var tryAction = Api.Method(typeof(Trigger), "TryActionTrigger", typeof(bool));
         Api.Method(typeof(IniHandler), "writeValue", typeof(void), typeof(string), typeof(string), typeof(string));
+        Api.Method(typeof(Utils), "worldPositionFromUnityToLongLat", typeof(GeoPosition), typeof(Vector3), typeof(Vector2));
         var update = Api.Method(typeof(GameMain), "Update", typeof(void));
         var w = typeof(MissionWeather);
         return new[]
@@ -607,6 +609,38 @@ internal static class MissionWeather
                 Api.Log("mission weather: trigger " + (c.Name ?? "(unnamed)") + " set weather over the whole map (" + MissionWeatherSave.Sets(c) + "), as the mission's author wrote it");
         }
         catch (Exception ex) { Stop("mission weather stopped; " + Off, ex); }
+    }
+
+    // ---- the map layer (MissionWeatherMap.cs; main thread) --------------------------
+
+    // The field as it stands; false when none runs.
+    internal static bool MapState(out MissionWeatherField f, out double t, out ViewWeather baseline)
+    {
+        f = field; t = FieldTime(); baseline = zones?.Baseline ?? default;
+        return f != null && zones != null && centreTile != null && t >= 0;
+    }
+
+    // A field point (nm east and north of the map centre) as geo, through the
+    // game's own conversion (equirectangular or Lambert, as the battle runs).
+    internal static bool FieldToGeo(double eastNm, double northNm, out double lat, out double lon)
+    {
+        lat = lon = double.NaN;
+        var c = centreTile;
+        if (c == null) return false;
+        var tile = Globals._currentCenterTile;
+        MissionWeatherFrame.Local(eastNm, northNm, tile.x, tile.y, c[0], c[1], out double x, out double z);
+        var g = Utils.worldPositionFromUnityToLongLat(new Vector3((float)x, 0f, (float)z), tile);
+        lat = g._latitude; lon = g._longitude;
+        return !double.IsNaN(lat) && !double.IsNaN(lon);
+    }
+
+    internal static bool GeoToField(double lat, double lon, out double eastNm, out double northNm)
+    {
+        eastNm = northNm = 0;
+        if (centreTile == null) return false;
+        var tile = Globals._currentCenterTile;
+        var local = (Vector2)longLatToLocal.Invoke(null, new object[] { new GeoPosition { _latitude = lat, _longitude = lon }, tile });
+        return ToField(new Vector3(local.x, 0f, local.y), out eastNm, out northNm, out _);
     }
 
     // ---- METOC ---------------------------------------------------------------------

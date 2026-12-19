@@ -6,18 +6,19 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 
-// Moving zoned weather's game binding (runtime/MissionWeather.cs and
-// runtime/ZoneSensors.cs) against the captured Seapower-Scripts, under Mono,
-// no Unity. Both features install from a plan (HookPlan[]); this test reads
-// the same plans:
+// Moving zoned weather's game binding (runtime/MissionWeather.cs,
+// runtime/ZoneSensors.cs and runtime/MissionWeatherMap.cs) against the
+// captured Seapower-Scripts, under Mono, no Unity. All three install from a
+// plan (HookPlan[]); this test reads the same plans:
 //  - every target resolves on the game and still reads the weather the
 //    transpilers swap;
 //  - every callback's parameters match its target (names, types, ref), so
 //    Harmony binds them in the game;
 //  - every hook whose class can load outside Unity is applied with the real
 //    Harmony (visual range, crew blinding, crew vision, radar echoes, fire
-//    control ranges); the five that need Unity's runtime to compile (ObjectBase,
-//    GameMain, SaveLoadManager, Trigger) are checked by signature only;
+//    control ranges); the seven that need Unity's or Noesis's runtime to
+//    compile (ObjectBase, GameMain twice, SaveLoadManager, Trigger, the map's
+//    RenderedLayer) are checked by signature only;
 //  - the transpiled bodies hold no Environment.IsRaining, IsSnowing or IsFog
 //    read (each became ZoneSensors' own, one for one).
 // Nothing here runs a game method (that needs Unity).
@@ -28,12 +29,13 @@ static class ZoneSensorTests
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
 
-    // Hooks whose declaring class or body needs Unity's own runtime before the
-    // JIT can compile the patched method (static constructors, internal calls).
+    // Hooks whose declaring class or body needs Unity's or Noesis's native
+    // runtime before the JIT can compile the patched method (static
+    // constructors, internal calls, the Noesis library).
     static readonly string[] NeedsUnity =
     {
         "SeaPower.ObjectBase.CrewVisionBlocksAmmo", "SeaPower.GameMain.Update", "SeaPower.SaveLoadManager.WriteMissionToFile",
-        "SeaPower.SaveLoadManager.WriteTriggers", "SeaPower.Trigger.TryActionTrigger",
+        "SeaPower.SaveLoadManager.WriteTriggers", "SeaPower.Trigger.TryActionTrigger", "MapControl.RenderedLayer.OnRender",
     };
 
     static string Name(MethodBase m) => m.DeclaringType.FullName + "." + m.Name;
@@ -111,17 +113,20 @@ static class ZoneSensorTests
 
             var weatherPlan = ((Array)mw.GetMethod("Plan", All).Invoke(null, new object[] { game })).Cast<object>().ToList();
             var sensorPlan = ((Array)zs.GetMethod("Plan", All).Invoke(null, null)).Cast<object>().ToList();
-            Check(weatherPlan.Count == 4 && sensorPlan.Count == 6, "mission weather hooks 4 game methods, zoned sensors 6 (" + weatherPlan.Count + ", " + sensorPlan.Count + ")");
-            var names = weatherPlan.Concat(sensorPlan).Select(h => Name((MethodBase)F(h, "Target"))).ToList();
+            var mapPlan = ((Array)rt.GetType("Sest.RuntimeFixes.MissionWeatherMap", true).GetMethod("Plan", All).Invoke(null, new object[] { game })).Cast<object>().ToList();
+            Check(weatherPlan.Count == 4 && sensorPlan.Count == 6 && mapPlan.Count == 2, "mission weather hooks 4 game methods, zoned sensors 6, the map layer 2 (" + weatherPlan.Count + ", " + sensorPlan.Count + ", " + mapPlan.Count + ")");
+            var all = weatherPlan.Concat(sensorPlan).Concat(mapPlan).ToList();
+            var names = all.Select(h => Name((MethodBase)F(h, "Target"))).ToList();
             Check(names.SequenceEqual(new[]
             {
                 "SeaPower.GameMain.Update", "SeaPower.SaveLoadManager.WriteMissionToFile", "SeaPower.SaveLoadManager.WriteTriggers", "SeaPower.Trigger.TryActionTrigger",
                 "SeaPower.SensorUtils.ModifyVisualIdentificationRangeByEnvironmentalConditions", "SeaPower.SensorUtils.IsBlindingConditions", "SeaPower.SensorUtils.CrewCanSeeTargets",
                 "SeaPower.ObjectBase.CrewVisionBlocksAmmo", "SeaPower.RadarCalculator.createRadarEcho", "SeaPower.RadarCalculator.GetFCRDetectionRange",
+                "MapControl.RenderedLayer.OnRender", "SeaPower.GameMain.Update",
             }), "the hooked methods: " + string.Join(", ", names));
 
             var harmony = new Harmony("sest.review.zoned-weather");
-            foreach (var h in weatherPlan.Concat(sensorPlan))
+            foreach (var h in all)
             {
                 var target = (MethodBase)F(h, "Target");
                 var owner = (Type)F(h, "Owner");
@@ -148,7 +153,7 @@ static class ZoneSensorTests
                     signatureOnly++;
                 }
             }
-            Check(applied == 5 && signatureOnly == 5, "5 hooks applied with real Harmony, 5 by signature only (" + applied + ", " + signatureOnly + ")");
+            Check(applied == 5 && signatureOnly == 7, "5 hooks applied with real Harmony, 7 by signature only (" + applied + ", " + signatureOnly + ")");
 
             // The arguments the radar callbacks read are still where the game keeps them.
             var echo = (MethodBase)F(sensorPlan[4], "Target");
@@ -200,7 +205,7 @@ static class ZoneSensorTests
             throw;
         }
         finally { Console.SetOut(console); }
-        Console.WriteLine("Zoned weather binding: " + checks + " checks passed (10 hooks resolve on Seapower-Scripts and every callback matches its target; " + applied +
+        Console.WriteLine("Zoned weather binding: " + checks + " checks passed (12 hooks resolve on Seapower-Scripts and every callback matches its target; " + applied +
                           " applied with real Harmony; the visual and blinding transpilers replace every rain, snow and fog read one for one); no Unity, no PC gameplay claim.");
     }
 }

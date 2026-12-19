@@ -123,6 +123,17 @@ internal static class MissionWeatherFrame
         heightM = posY * MetresPerUnit;
     }
 
+    // Offset's inverse: the local Unity position (x, z) under the centre tile
+    // of a field point (nm east and north of the map centre).
+    internal static void Local(double eastNm, double northNm, double tileX, double tileY, double cx, double cy, out double localX, out double localZ)
+    {
+        double gx = cx + eastNm / TileNm, gy = cy - northNm / TileNm;
+        double dx = gx - Math.Floor(tileX) - 0.5;
+        if (dx > 900) dx -= 1800; else if (dx < -900) dx += 1800;
+        localX = dx * TileUnits;
+        localZ = -(gy - Math.Floor(tileY) - 0.5) * TileUnits;
+    }
+
     // The map centre's global tile coordinate from its local position (x, z)
     // under a centre tile (Utils.longLatToLocal's result).
     internal static void Centre(double localX, double localZ, double tileX, double tileY, out double cx, out double cy)
