@@ -104,6 +104,70 @@ class Findings(unittest.TestCase):
         self.assertNotIn("plan_z-21", {b["unit"] for b in f["broken"]})
 
 
+class RenamesByContent(unittest.TestCase):
+    """A unit renamed upstream is found by what its file says, not its name:
+    the owner should not have to report renames (19 Dec 2026)."""
+
+    HULL = ("[General]\nUnitType=Vessel\nLength=163.0   // m\nBeam=17.4\n"
+            "[WeaponSystem1]\nSystemName=BrahMos_VLS\nAmmunition=ind_brahmos\n"
+            "[WeaponSystem2]\nSystemName=Barak8_VLS\nAmmunition=ind_barak8\n"
+            "[Sensors]\nRadar1=ind_mf-star\nSonar1=ind_humsa\n")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.ws, self.mods = root / "ws", root / "mods"
+        write(self.mods / "1001/vessels/ins_d63.ini", self.HULL)
+        # v2 renamed the file and fixed one value; a sister ship shares less.
+        write(self.ws / "1001/vessels/ins_ddg_kolkata.ini", self.HULL.replace("Beam=17.4", "Beam=17.40 // fixed"))
+        write(self.ws / "1001/vessels/ins_ddg_visakhapatnam.ini",
+              self.HULL.replace("163.0", "164.0").replace("ind_humsa", "ind_humsa_ng").replace("Barak8_VLS", "Barak8ER_VLS"))
+        write(self.ws / "1001/vessels/ins_d66.ini", "[General]\nUnitType=Vessel\n")
+        self.index = fixture_index()
+        ww._LINE_CACHE.clear()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_rename_found_by_content(self):
+        f = ww.check_workshop(self.index, self.ws, mods=self.mods)
+        b = {x["unit"]: x for x in f["broken"]}["ins_d63"]
+        self.assertEqual(b["renamed_to"]["unit"], "ins_ddg_kolkata")
+        self.assertEqual(b["renamed_to"]["item"], "1001")
+        self.assertEqual(b["renamed_to"]["alias"], "vessels/ins_d63.ini = #!alias vessels/ins_ddg_kolkata.ini")
+        self.assertGreaterEqual(b["renamed_to"]["shared"], ww.RENAME_MIN_SHARED)
+        self.assertEqual(ww.print_check(f, self.index), 1, "still action needed: MNO must ship the alias")
+
+    def test_a_sister_ship_is_not_a_rename(self):
+        (self.ws / "1001/vessels/ins_ddg_kolkata.ini").unlink()
+        f = ww.check_workshop(self.index, self.ws, mods=self.mods)
+        b = {x["unit"]: x for x in f["broken"]}["ins_d63"]
+        self.assertNotIn("renamed_to", b, "a class sister shares too little to call it a rename")
+
+    def test_moved_to_another_item_and_renamed(self):
+        (self.ws / "1001/vessels/ins_ddg_kolkata.ini").rename(self.ws / "1001/vessels/x.txt")
+        write(self.ws / "1003/vessels/kolkata_2027.ini", self.HULL)
+        f = ww.check_workshop(self.index, self.ws, mods=self.mods)
+        b = {x["unit"]: x for x in f["broken"]}["ins_d63"]
+        self.assertEqual((b["renamed_to"]["item"], b["renamed_to"]["unit"]), ("1003", "kolkata_2027"))
+
+    def test_a_sibling_the_item_already_had_is_not_a_rename(self):
+        # Hull-number twins are often byte-for-byte the same data.
+        write(self.mods / "1001/vessels/ins_d64.ini", self.HULL)
+        write(self.ws / "1001/vessels/ins_d64.ini", self.HULL)
+        (self.ws / "1001/vessels/ins_ddg_kolkata.ini").unlink()
+        f = ww.check_workshop(self.index, self.ws, mods=self.mods)
+        b = {x["unit"]: x for x in f["broken"]}["ins_d63"]
+        self.assertNotIn("renamed_to", b, "ins_d64 was there at capture: a twin, not the renamed ins_d63")
+
+    def test_names_mno_already_uses_are_not_candidates(self):
+        write(self.ws / "1001/vessels/ins_d66.ini", self.HULL)
+        (self.ws / "1001/vessels/ins_ddg_kolkata.ini").unlink()
+        f = ww.check_workshop(self.index, self.ws, mods=self.mods)
+        b = {x["unit"]: x for x in f["broken"]}["ins_d63"]
+        self.assertNotIn("renamed_to", b, "ins_d66 is a unit MNO names already, not a new name")
+
+
 class SameHashAsTheExport(unittest.TestCase):
     def test_fingerprint_matches_fingerprint_mods(self):
         self.assertEqual(ww.FP_EXTS, fingerprint_mods.EXTS)

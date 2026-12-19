@@ -23,7 +23,10 @@ It works in three places, and each one needs only what it has:
              MISSING   a Required Item whose folder is gone,
              BROKEN    a unit a campaign names that no installed item defines
                        any more (with the nearest name the supplier now has,
-                       which is how a rename shows),
+                       and, when the unit was captured in mods-source, the
+                       installed unit whose file says most of the same thing:
+                       a rename found by content, not by name, with the
+                       #!alias stub that would let MNO follow it),
              MOVED     a unit that is still defined, but by another item,
              UPDATED   an item whose text files changed since the capture
                        (data/mod-fingerprints.json; the same hash as
@@ -404,8 +407,70 @@ def load_index(path=None):
     return data
 
 
-def check_workshop(index, workshop, fingerprints=None, game=None):
-    """The offline report: a dict of finding lists. Reads <workshop> only."""
+# A rename found by content: the share of a unit file's lines (section names
+# and key=value pairs, comments and spacing dropped) that the candidate file
+# has too. An author who renames a unit keeps its data. Sister ships often
+# share all of it (242 of 597 units in six big mods have a sibling at 80% or
+# more, many at 100%: hull-number variants), so only NEW names count: a unit
+# the item did not have when mods-source was captured, and no unit MNO names.
+RENAME_MIN_SHARED = 0.8
+_LINE_CACHE = {}
+
+
+def content_lines(path):
+    """The set of a unit file's meaningful lines, normalised; cached by path."""
+    key = str(path)
+    if key not in _LINE_CACHE:
+        out = set()
+        section = ""
+        try:
+            text = Path(path).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            text = ""
+        for raw in text.splitlines():
+            line = raw.split("//", 1)[0].split("#", 1)[0].strip()
+            if not line or line.startswith(";"):
+                continue
+            if line.startswith("["):
+                section = line.lower()
+                out.add(section)
+            elif "=" in line:
+                k, v = line.split("=", 1)
+                out.add(f"{section}{k.strip().lower()}={' '.join(v.split()).lower()}")
+        _LINE_CACHE[key] = frozenset(out)
+    return _LINE_CACHE[key]
+
+
+def shared(a, b):
+    """Jaccard share of two line sets (0..1)."""
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def find_renamed(kind, unit, captured, installed, named, mods=MODS):
+    """(item, unit, share) of the installed unit most like the captured file,
+    or None. `installed` = {item: (folder, unit index)}. Candidates are new
+    names only: not in the item's captured folder in <mods>, not named by MNO.
+    Ties go to the closer name."""
+    old = content_lines(captured)
+    best = None
+    for item, (base, idx) in installed.items():
+        before = unit_index(Path(mods) / item) if mods else {}
+        for key, rel in idx.items():
+            if not key.startswith(kind + "/") or key in named or key in before:
+                continue
+            score = shared(old, content_lines(base / rel))
+            name = key.split("/", 1)[1]
+            rank = (score, difflib.SequenceMatcher(None, unit.lower(), name).ratio())
+            if score >= RENAME_MIN_SHARED and (best is None or rank > best[3]):
+                best = (item, name, score, rank)
+    return best[:3] if best else None
+
+
+def check_workshop(index, workshop, fingerprints=None, game=None, mods=MODS):
+    """The offline report: a dict of finding lists. Reads <workshop> and, for
+    a broken unit, its captured file in <mods> (mods-source)."""
     workshop = Path(workshop)
     findings = {"missing": [], "broken": [], "moved": [], "copies": [], "updated": [], "ok_items": 0}
     present = {}
@@ -443,13 +508,24 @@ def check_workshop(index, workshop, fingerprints=None, game=None):
             # MNO's own copy still defines the unit; the author no longer does.
             findings["copies"].append(row)
             continue
+        kind = key.split("/", 1)[0]
         if sup in present:
-            kind = key.split("/", 1)[0]
             names = [k.split("/", 1)[1] for k in indexes[sup] if k.startswith(kind + "/")]
             row["nearest"] = difflib.get_close_matches(u["unit"].lower(), names, n=3, cutoff=0.6)
         else:
             row["nearest"] = []
             row["supplier_missing"] = True
+        captured_idx = unit_index(Path(mods) / sup) if mods else {}
+        if key in captured_idx:
+            # The supplier's own folder first: an author renames in place.
+            pools = [{sup: (present[sup], indexes[sup])}] if sup in present else []
+            pools.append({w: (present[w], indexes[w]) for w in present if w != sup})
+            for pool in pools:
+                hit = find_renamed(kind, u["unit"], Path(mods) / sup / captured_idx[key], pool, index["units"], mods)
+                if hit:
+                    row["renamed_to"] = {"item": hit[0], "unit": hit[1], "shared": round(hit[2], 3),
+                                         "alias": f"{kind}/{u['unit']}.ini = #!alias {kind}/{hit[1]}.ini"}
+                    break
         findings["broken"].append(row)
     findings["ok_items"] = len(present)
     return findings
@@ -465,6 +541,10 @@ def print_check(findings, index):
             "nearest now: " + ", ".join(b["nearest"]) if b["nearest"] else "no similar name in the item")
         print(f"BROKEN   {b['kind']}/{b['unit']}  (was in {b['supplier']} {b['supplier_title']}; "
               f"{why}) used by {b['uses']} file(s), e.g. {b['examples'][0]}")
+        r = b.get("renamed_to")
+        if r:
+            print(f"         RENAMED? {b['kind']}/{r['unit']} in {r['item']} has {round(r['shared'] * 100)}% of the "
+                  f"captured file's lines; MNO can follow it with {r['alias']}")
     for m in findings["moved"]:
         print(f"MOVED    {m['kind']}/{m['unit']}  (was in {m['supplier']}, now in {', '.join(m['now_in'])})")
     for c in findings["copies"]:
