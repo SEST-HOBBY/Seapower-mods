@@ -161,15 +161,15 @@ class GcoCommanders(unittest.TestCase):
                          "switch is not a [Runtime] name", "workshop is not a Workshop item id", "skipRoles has a role", "unknown keys ['extra']"):
             self.assertIn(expected, problems)
 
-    def test_pacific_2027_portraits_stay_off_until_its_author_agrees(self):
-        # Off when the line is absent (RuntimeFixesMod's fallback "0"); no
-        # shipped ini turns it on before TofuFallingFromSky's answer
-        # (/mnt/project-files/mno/permissions/drafts-1.0/50-pacific-2027.txt).
+    def test_pacific_2027_portraits_are_on_since_its_author_agreed(self):
+        # Off when the line is absent (RuntimeFixesMod's fallback "0"). MNO 1.2
+        # ships it on: TofuFallingFromSky agreed (owner's card, 19 Dec 2026;
+        # request /mnt/project-files/mno/permissions/drafts-1.0/50-pacific-2027.txt).
         mod = (RUNTIME / "RuntimeFixesMod.cs").read_text(encoding="utf-8")
         self.assertIn('WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");', mod)
         for ini in ("integration/runtime-fixes/sest_runtime.ini", "integration/campaign/SEST_Campaign/plugins/sest_runtime.ini",
                     "integration/dist/SEST_Integration/plugins/sest_runtime.ini"):
-            self.assertNotRegex((ROOT / ini).read_text(encoding="utf-8"), r"(?m)^\s*WorldCommandersPacific2027\s*=\s*1", ini)
+            self.assertRegex((ROOT / ini).read_text(encoding="utf-8"), r"(?m)^WorldCommandersPacific2027=1\r?$", ini)
 
     def test_runtime_is_wired(self):
         mod = (RUNTIME / "RuntimeFixesMod.cs").read_text(encoding="utf-8")

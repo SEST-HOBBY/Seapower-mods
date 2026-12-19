@@ -286,6 +286,7 @@ to; the repository also builds each of them on its own.
 
 (local)       unit                             SEST A-10C+
 (local)       unit                             SEST ADF Persistent ISR
+(local)       library                          SEST Aerial Refuelling
 (local)       unit                             SEST Allied Fixes
 (local)       unit                             SEST B-52 ARRW
 (local)       unit                             SEST Collection Fixes

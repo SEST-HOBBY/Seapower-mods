@@ -149,10 +149,8 @@ internal static class WorldClimate
     {
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "world climate") is string refused)
-                    throw new InvalidOperationException(refused);
+            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "world climate") is string refused)
+                throw new InvalidOperationException(refused);
             const string sim = "DynamicCampaignMod.Core.Sim.";
             theatreType = a.GetType(sim + "WeatherTheatre", true);
             regionType = a.GetType(sim + "ClimateRegion", true);

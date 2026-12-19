@@ -24,8 +24,10 @@ requires byte equality:
              [General] header on alias files, AmmoPoints/SupplyCategory
              restorations
   clones     the donor, plus the supply block, the refit's renamed systems
-             and rounds, and the reload lines; _variants files are generated
-             from scratch and only counted
+             and rounds, and the reload lines; _variants files and the
+             [CT] UNREP fittings (vessels_overwrite/*_UNREP_SEST.ini, MNO's
+             own data from common/unrep_fittings.py) are generated from
+             scratch, so they are re-rendered and compared whole
 
     python3 tools/check_pack_fidelity.py
 
@@ -46,6 +48,7 @@ import build_patch as builder  # noqa: E402
 from common.ras import (CLONES, RESTORE_ROUNDS, SUPPLIERS,  # noqa: E402
                         apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix,
                         render_supply_block)
+from common import unrep_fittings  # noqa: E402
 
 # The emitted supply block is not matched by pattern, it is RE-RENDERED from
 # the tuning table and removed literally. A regex that ran "to the next line
@@ -172,7 +175,11 @@ def main():
     # scratch (a fresh [Default] and one [VariantN] per named ship), so there
     # is no upstream to diff it against, only the generator.
     variants = {f"{c}_variants" for c in CLONES}
-    problems, checked, clone_files = [], 0, 0
+    # The [CT] UNREP fittings have no upstream either, but unlike _variants
+    # they are a pure function of the table, so each is re-rendered and must
+    # match byte for byte: a hand edit to a shipped fitting fails here.
+    fittings = {unrep_fittings.path(c): c for c in CLONES}
+    problems, checked, clone_files, fitting_files = [], 0, 0, 0
 
     for f in sorted(PACK.rglob("*.ini")):
         rel = f.relative_to(PACK).as_posix()
@@ -180,6 +187,12 @@ def main():
             continue
         if Path(rel).stem in variants:
             clone_files += 1
+            continue
+        if rel in fittings:
+            fitting_files += 1
+            unit = fittings[rel]
+            if f.read_bytes() != unrep_fittings.render(unit, CLONES[unit]).encode("utf-8"):
+                problems.append(f"{rel}: differs from common/unrep_fittings.render({unit!r})")
             continue
         src = upstream_for(rel)
         if src is None or not Path(src).exists():
@@ -221,9 +234,13 @@ def main():
     if clone_files != len(CLONES):
         problems.append(f"{clone_files} clone _variants file(s) shipped, expected "
                         f"{len(CLONES)}")
+    if fitting_files != len(CLONES):
+        problems.append(f"{fitting_files} [CT] UNREP fitting(s) shipped, expected "
+                        f"{len(CLONES)}")
 
     print(f"checked {checked} shipped files against their load-order-winning upstream "
-          f"({clone_files} generated _variants file(s) have none by design)")
+          f"({clone_files} generated _variants file(s) have none by design; "
+          f"{fitting_files} [CT] UNREP fitting(s) re-rendered and matched)")
     if problems:
         print(f"\n{len(problems)} FIDELITY problem(s):")
         for p in problems:

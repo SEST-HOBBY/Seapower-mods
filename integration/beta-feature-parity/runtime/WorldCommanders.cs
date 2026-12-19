@@ -192,10 +192,7 @@ internal static class WorldCommanders
     // Null when every member is as captured on a reviewed image, else why not.
     internal static string Bind(Assembly a)
     {
-        string image = BetaAssemblyPolicy.OriginalLocation(a), sha;
-        using (var hash = SHA256.Create())
-        using (var stream = File.OpenRead(image))
-            sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
         if (DcmImages.Refusal(sha, "GCO's commander look") is string refused) return refused;
         const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         var def = a.GetType(DefinitionType, false);
