@@ -142,6 +142,37 @@ static class LoadoutMergeTests
         Check(!LoadoutMergeRules.IsAircraftFile("C:/m/3849057685/aircraft_overwrite/usn_fa-18e_SEST_review.ini"), "a patch folder is not the aircraft folder");
         Check(!LoadoutMergeRules.IsAircraftFile("C:/m/x/vessels/usn_cvn.ini") && !LoadoutMergeRules.IsAircraftFile("C:/m/x/aircraft/readme.txt")
             && !LoadoutMergeRules.IsAircraftFile(null) && !LoadoutMergeRules.IsAircraftFile("aircraft.ini"), "anything else is not");
+        Sweep();
+    }
+
+    // 1.13 start sweep: the files the game cached before the plugin started
+    // are worked on several threads, once per file, results back in order,
+    // and nothing returns before the last one is done.
+    static void Sweep()
+    {
+        Check(LoadoutMergeRules.Workers(1) == 1 && LoadoutMergeRules.Workers(2) == 1 && LoadoutMergeRules.Workers(4) == 3 && LoadoutMergeRules.Workers(32) == 8,
+            "sweep threads: one fewer than the machine has, 1 to 8");
+        Check(LoadoutMergeRules.FirstOfEach(new[] { "a", null, "b", "a", "c", "b" }).SequenceEqual(new[] { 0, 2, 4 }),
+            "each file once: a second handler for the same file waits for the first one's result");
+        var items = Enumerable.Range(0, 300).ToList();
+        int running = 0, most = 0, done = 0;
+        string[] notes = LoadoutMergeRules.RunInOrder(items, i =>
+        {
+            int now = System.Threading.Interlocked.Increment(ref running);
+            int seen;
+            while (now > (seen = most) && System.Threading.Interlocked.CompareExchange(ref most, now, seen) != seen) { }
+            System.Threading.Thread.Sleep(i % 3);
+            System.Threading.Interlocked.Decrement(ref running);
+            System.Threading.Interlocked.Increment(ref done);
+            if (i == 7) throw new InvalidDataException("bad file");
+            return i % 5 == 0 ? null : "line " + i;
+        }, 4, out Exception[] errors);
+        Check(done == 300 && running == 0, "the sweep returns only after every file is done (no deferral)");
+        Check(most >= 1 && most <= 4, "no more threads than asked for (" + most + " at once)");
+        Check(notes.Length == 300 && Enumerable.Range(0, 300).All(i => i == 7 ? notes[i] == null : notes[i] == (i % 5 == 0 ? null : "line " + i)),
+            "log lines come back in the cache's order whatever thread finished first");
+        Check(errors[7] is InvalidDataException && errors.Count(e => e != null) == 1, "one bad file is reported and the others still merge");
+        Check(LoadoutMergeRules.RunInOrder(new List<int>(), i => "x", 3, out Exception[] none).Length == 0 && none.Length == 0, "nothing cached, nothing to do");
     }
 
     static void Native(Assembly rt, Assembly game)
@@ -171,8 +202,36 @@ static class LoadoutMergeTests
         var names = opened.GetParameters().Select(p => p.Name).ToArray();
         Check(names.SequenceEqual(new[] { "__instance", "applyModifiers", "____filePath" }), "postfix (object __instance, bool applyModifiers, string ____filePath)");
         Check(opened.GetParameters()[1].ParameterType == typeof(bool) && ps.Any(p => p.Name == "applyModifiers"), "applyModifiers matches open's parameter by name");
+        // The integrator's condition for 1.2: the open() postfix goes in before
+        // the start sweep, and the sweep runs inside Start and returns its count
+        // when done (nothing left running after Start).
+        var start = merge.GetMethod("Start", All);
+        var calls = Calls(start);
+        int postfix = calls.FindIndex(m => m.Name == "Postfix"), sweep = calls.FindIndex(m => m.Name == "Sweep");
+        Check(postfix >= 0 && sweep > postfix && calls.Count(m => m.Name == "Postfix") == 2 && calls.FindLastIndex(m => m.Name == "Postfix") < sweep,
+            "Start puts both postfixes in before the sweep, and calls the sweep itself");
+        Check(merge.GetMethod("Sweep", All).ReturnType == typeof(int) && merge.GetMethod("Work", All).ReturnType == typeof(string),
+            "the sweep returns its count when every file is done; Work hands its log line back to the sweep");
+        Check(!merge.GetFields(All).Any(f => typeof(System.Threading.Tasks.Task).IsAssignableFrom(f.FieldType) || f.FieldType == typeof(System.Threading.Thread)),
+            "no task or thread is kept past Start");
         var resetHook = merge.GetMethod("Reset", All);
         Check(resetHook != null && resetHook.IsStatic && resetHook.GetParameters().Length == 0, "Reset postfix takes nothing");
+    }
+
+    // The methods a method body calls, in IL order.
+    static List<MethodBase> Calls(MethodInfo method)
+    {
+        byte[] il = method.GetMethodBody().GetILAsByteArray();
+        var found = new List<MethodBase>();
+        for (int i = 0; i + 4 < il.Length; i++)
+        {
+            if (il[i] != 0x28 && il[i] != 0x6F) continue; // call, callvirt
+            int token = BitConverter.ToInt32(il, i + 1);
+            if ((token >> 24) != 0x06 && (token >> 24) != 0x0A && (token >> 24) != 0x2B) continue;
+            try { found.Add(method.Module.ResolveMethod(token)); i += 4; }
+            catch { }
+        }
+        return found;
     }
 
     static void Main(string[] args)
