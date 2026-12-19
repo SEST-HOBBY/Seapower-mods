@@ -119,7 +119,7 @@ MISSION = dict(
           name="Relief 21 (NZ relief detachment charter)",
           alt=35000, weapons="Hold",
           route=[(-34.60, 152.10, 35000), (-33.85, 151.55, 20000)], telegraph=3),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 06",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 06",
           alt=32000, weapons="Hold"),
         # MQ-28A Ghost Bat (3855033344): the RAAF's loyal wingman, close
         # escort for the Wedgetail out of Williamtown. Weapons Tight: they

@@ -135,7 +135,7 @@ MISSION = dict(
           squadron="Squadron8", slot="Attack"),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "attack",
           squadron="Squadron8", slot="Attack"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         # A USAF KC-46A on the Enhanced Air Cooperation rotation, looping a
         # track for Edinburgh's F-35As out of the destroyer's reach.

@@ -147,7 +147,7 @@ MISSION = dict(
         # Conventional fit: 2029 flies no AIM-260.
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_ea-18g", "attack",
           squadron="Squadron6", slot="Attack", loadout="SEST_SEAD120D"),
-        U("blue", "e-7a-wedgetail", "E7A_Wedgetail", "aew", name="Wedgetail 05",
+        U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
         # A USAF KC-46A on the Enhanced Air Cooperation rotation, looping a
         # track for Williamtown's F-35As on their 400 NM run south. Not the

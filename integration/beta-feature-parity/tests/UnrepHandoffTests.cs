@@ -24,6 +24,7 @@ static class UnrepHandoffTests
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
 
+    const string ShippedHandoff = "0";
     static readonly string[] StockSuppliers = { "usn_aoe_sacramento", "usn_ae_kilauea", "usn_ao_t2", "wp_vt_boris_chilikin", "wp_vt_kazbek", "ir_aor_delvar" };
 
     static void Main(string[] args)
@@ -227,7 +228,10 @@ static class UnrepHandoffTests
         foreach (string ini in new[] { "integration/runtime-fixes/sest_runtime.ini", "integration/campaign/SEST_Campaign/plugins/sest_runtime.ini", dist + "/plugins/sest_runtime.ini" })
         {
             var lines = File.ReadAllLines(ini).Select(l => l.Trim()).ToList();
-            Check(lines.Contains("UnrepHandoff=1"), ini + ": UnrepHandoff=1");
+            // MNO 1.2 ships 0 until the handoff has run in game with [CT] UNREP
+            // ticked; flip to 1 here and in the three copies after that test.
+            Check(lines.Contains("UnrepHandoff=" + ShippedHandoff), ini + ": UnrepHandoff=" + ShippedHandoff + " (shipped value)");
+            Check(lines.Count(l => l.StartsWith("UnrepHandoff=")) == 1, ini + ": one UnrepHandoff line");
             Check(lines.Contains("UnrepHandoffShips="), ini + ": UnrepHandoffShips blank (every ship [CT] UNREP supplies)");
         }
     }

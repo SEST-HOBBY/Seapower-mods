@@ -1,4 +1,4 @@
-SEST Runtime 1.10.2 (Modern Naval Operations)
+SEST Runtime 1.12.0 (Modern Naval Operations)
 
 Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
 
@@ -66,8 +66,17 @@ Global Command Operations recon order
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
-- While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
-- sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
+- Off in MNO 1.2 (UnrepHandoff=0) until it has been run in game with [CT] UNREP ticked. With UnrepHandoff=1: while [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
+- sest_runtime.ini [Runtime]: UnrepHandoff=0 (shipped) keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
+
+Scenario best scores (Runtime 1.11.0)
+- The game keeps each scenario's best score in its settings file, under a key named after the scenario. When the old score's digits also appear in the scenario's name (a 0 score and "Southern Watch 05", for example), the game's save also changed those digits inside the name, so the score was filed under a broken name and the best score was lost. MNO now changes only the value after the "=".
+- sest_runtime.ini [Runtime] IniSaveFix=0 restores the game's own save. If a game update changes that save, the fix stays off and the log says why.
+
+Loadouts from several mods (Runtime 1.12.0)
+- The game takes an aircraft's whole loadout list from the highest mod in the Mod Manager that sets it, so a mod lower in the list that adds loads (FAMM and MACE, Pacific 2027 Extras, Pacific 2027's unit changes) hid MNO's loads, or MNO's list hid theirs. MNO now offers every load any ticked mod lists for that aircraft: the game's list first, then the others' new loads. A mod's list is used only when it was written for this airframe, that is when every load it names is defined on the aircraft in play. A list written for another mod's version of the jet (the ADM-160-N MALD-N, FAMM and Pacific 2027 lists for US Naval Aviation's Super Hornets, while MNO flies U.S. Navy 2027's) is left out whole, because its loads name that jet's stations. Nothing appears empty when a mod is not ticked.
+- A load another mod deliberately took off an aircraft comes back if any other ticked mod still lists it (Pacific 2027 takes nuclear loads off four bombers, for example). Player.log names every aircraft whose list grew, and every list left out ("loadout merge").
+- sest_runtime.ini [Runtime] LoadoutMerge=0 restores the game's rule (the highest mod's list only).
 
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.

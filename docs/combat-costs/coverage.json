@@ -105519,9 +105519,9 @@
       "eligible": 2381,
       "historical_known": 2381,
       "current_known": 2381,
-      "sest_eligible": 155,
-      "sest_historical_known": 155,
-      "sest_current_known": 155,
+      "sest_eligible": 156,
+      "sest_historical_known": 156,
+      "sest_current_known": 156,
       "unknown": []
     },
     "vessel": {
@@ -105537,9 +105537,9 @@
       "eligible": 818,
       "historical_known": 818,
       "current_known": 818,
-      "sest_eligible": 38,
-      "sest_historical_known": 38,
-      "sest_current_known": 38,
+      "sest_eligible": 39,
+      "sest_historical_known": 39,
+      "sest_current_known": 39,
       "unknown": []
     },
     "land": {
@@ -106132,8 +106132,8 @@
       {
         "kind": "weapon",
         "id": "agm-114",
-        "owner": "3403661005",
-        "path": "mods-source/3403661005/ammunition/agm-114.ini",
+        "owner": "SEST_Allied_Fixes",
+        "path": "integration/allied-fixes/SEST_Allied_Fixes/ammunition/agm-114.ini",
         "category": "ATGM",
         "type": "Missile",
         "historical": "24000",
@@ -198314,8 +198314,8 @@
       {
         "kind": "vessel",
         "id": "usn_dd_spruance",
-        "owner": "3403661005",
-        "path": "mods-source/3403661005/vessels/usn_dd_spruance.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/vessels/usn_dd_spruance.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "139000000",
@@ -201754,8 +201754,8 @@
       {
         "kind": "vessel",
         "id": "usn_ffg_oliver_hazard_perry",
-        "owner": "3403661005",
-        "path": "mods-source/3403661005/vessels/usn_ffg_oliver_hazard_perry.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/vessels/usn_ffg_oliver_hazard_perry.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "172000000",
@@ -209208,8 +209208,8 @@
       {
         "kind": "aircraft",
         "id": "E7A_Wedgetail",
-        "owner": "3499239964",
-        "path": "mods-source/3499239964/aircraft/E7A_Wedgetail.ini",
+        "owner": "SEST_RAAF_Wedgetail",
+        "path": "integration/raaf-wedgetail/SEST_RAAF_Wedgetail/aircraft/E7A_Wedgetail.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "250000000",
