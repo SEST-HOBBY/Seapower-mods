@@ -41,6 +41,45 @@ public static class Paths
     // True when Keel's SourceOf was found in this process (for logs and tests).
     public static bool KeelSourceAvailable => SourceOf() != null;
 
+    // MNO Loader's cache folder name under Keel's cache root (MNO.Loader.Preparer.Id).
+    public const string CacheFolderName = "io.github.sest-hobby.mno-loader";
+
+    // For an adapted image that loads a companion DLL by path with
+    // Assembly.LoadFile (Custom Loadout Editor's LoadoutSelector). MNO checks
+    // and adapts that companion, and Keel loads the checked copy first
+    // (LoadFirst) from MNO's cache, <cache>\<SHA-256 of the original>\<name>.dll.
+    // This returns that copy when it is the companion of exactly this file:
+    // same SHA-256 folder and same assembly name. Otherwise it loads the file
+    // as the author's code did, with the same exceptions.
+    public static Assembly LoadPreparedOrFile(string path)
+    {
+        string sha, name;
+        try {
+            string full = System.IO.Path.GetFullPath(path);
+            name = AssemblyName.GetAssemblyName(full).Name;
+            using var stream = System.IO.File.OpenRead(full);
+            using var hasher = System.Security.Cryptography.SHA256.Create();
+            sha = BitConverter.ToString(hasher.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        }
+        catch (Exception) {
+            return Assembly.LoadFile(path);
+        }
+        foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies()) {
+            string location;
+            try {
+                if (loaded.IsDynamic) continue;
+                location = loaded.Location;
+                if (String.IsNullOrEmpty(location) || !String.Equals(loaded.GetName().Name, name, StringComparison.Ordinal)) continue;
+            }
+            catch (Exception) { continue; }
+            var folder = new System.IO.FileInfo(location).Directory;
+            if (folder != null && String.Equals(folder.Name, sha, StringComparison.OrdinalIgnoreCase)
+                && String.Equals(folder.Parent?.Name, CacheFolderName, StringComparison.OrdinalIgnoreCase))
+                return loaded;
+        }
+        return Assembly.LoadFile(path);
+    }
+
     private static MethodInfo SourceOf()
     {
         MethodInfo found = sourceOf;
