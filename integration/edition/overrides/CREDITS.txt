@@ -27,14 +27,14 @@ SEST's runtime hooks it while the game runs. Nothing of Dynamic
 Campaign Mod is copied or shipped here: DynamicCampaignMod.dll stays
 its author's and comes from its own Workshop item.
 
-The 1127 encyclopedia pictures in ui/profiles/ are real
-photographs from the SEST gallery. Each carries its photographer
+The 1141 encyclopedia pictures in ui/profiles/ are real
+photographs from the MNO Gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.
 
 The photographs a Global Command Operations battle briefing
 shows (gco_briefing/banners.bin) are real photographs from the
-SEST gallery, cropped; each is shown with its creator and
+MNO Gallery, cropped; each is shown with its creator and
 licence, and all are listed with their sources in
 gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
@@ -101,14 +101,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-575 of the unit files here are another author's file with
+574 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 575 below
+every file of its kind in the collection, and the 574 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -118,9 +118,6 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/ru_cv_kuznetsov.ini
       100%  vessels/ru_cv_varyag.ini
       100%  vessels/yns_cv_kuznetsov.ini
-
-  [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles  (workshop 3403661005)
-       99%  aircraft/S-70B-2_Seahawk.ini
 
   A-10A Thunderbolt II  (workshop 3414146266)
        99%  aircraft/usa_a-10a.ini

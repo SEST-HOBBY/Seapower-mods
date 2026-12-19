@@ -1,6 +1,6 @@
 SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE - the load order this was built against
 
-223 entries, top of the list first. The Mod Manager's own
+225 entries, top of the list first. The Mod Manager's own
 order is what the game uses; this is a copy to check yours against,
 not something the game reads.
 
@@ -243,4 +243,6 @@ bottom as you had them.
  221. 3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
  222. 3854411880    Ka-52K Katran (alt-history 1985)
  223. 3850035178    Cruise Ships & Liners
+ 224. 3839698527    Controls & Settings
+ 225. 3817593145    [CT] UNREP
 

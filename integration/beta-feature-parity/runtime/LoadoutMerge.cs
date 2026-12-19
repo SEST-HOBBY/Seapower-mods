@@ -16,7 +16,8 @@ namespace Sest.RuntimeFixes;
 // that another list on the same aircraft offers and the aircraft has sections
 // for. The lists come from the files themselves: the #!extend and #!prepend
 // files the game's own IniHandler.GetModifierFilePaths names for that file,
-// and the winning file (or the file its #!alias names). The game's merged
+// and the winning file itself (an #!alias file's own list, never its
+// target's: LoadoutMergeRules.ListsFor). The game's merged
 // data is changed in place, the same dictionary the game caches, so every
 // later read sees the merged list; each file is worked out once per modifier
 // registry (the game rebuilds that registry when the Mod Manager list
@@ -34,15 +35,7 @@ internal static class LoadoutMerge
 
 	private static MethodInfo modifierFilePaths;
 
-	private static FieldInfo aliasFiles;
-
 	private static FieldInfo handlerCache;
-
-	private static PropertyInfo fileManager;
-
-	private static MethodInfo getFile;
-
-	private static object allLayers;
 
 	// Full path (lowercase) -> merged list, or "" when the file needs no change.
 	private static readonly ConcurrentDictionary<string, string> Results = new ConcurrentDictionary<string, string>();
@@ -79,18 +72,7 @@ internal static class LoadoutMerge
 		{
 			throw new MissingMethodException("SeaPower.IniHandler", "static GetModifierFilePaths");
 		}
-		aliasFiles = ini.GetField("aliasFiles", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 		handlerCache = ini.GetField("_cacheWithoutExtension", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-		Type manager = Api.Type(game, "SeaPower.FileManager");
-		fileManager = Api.Type(game, "SeaPower.Singleton`1").MakeGenericType(manager).GetProperty("Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-		Type kind = Api.Type(game, "SeaPower.LayerKind");
-		getFile = manager.GetMethod("GetFile", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[2]
-		{
-			typeof(string),
-			kind
-		}, null);
-		// GetFile's own default: every layer kind (0x1F).
-		allLayers = Enum.ToObject(kind, 31);
 	}
 
 	internal static void Start(Assembly game, bool enabled)
@@ -202,52 +184,15 @@ internal static class LoadoutMerge
 
 	// Every list on this aircraft other than the game's own result: its
 	// #!extend files (the game's order, top of the Mod Manager first), the
-	// winning file or what its #!alias names, then its #!prepend files.
+	// winning file's own list (for an #!alias file, its own, not its
+	// target's), then its #!prepend files.
 	private static IEnumerable<string> Lists(object handler, string path)
 	{
 		object[] args = new object[3] { path, null, null };
 		modifierFilePaths.Invoke(null, args);
 		IEnumerable<string> extend = (args[1] as IReadOnlyList<string>) ?? Array.Empty<string>();
 		IEnumerable<string> prepend = (args[2] as IReadOnlyList<string>) ?? Array.Empty<string>();
-		List<string> lists = new List<string>();
-		foreach (string file in extend)
-		{
-			lists.Add(LoadoutMergeRules.OwnList(Read(file)));
-		}
-		string[] own = Read(path);
-		string alias = LoadoutMergeRules.AliasTarget(own);
-		if (alias == null)
-		{
-			lists.Add(LoadoutMergeRules.OwnList(own));
-		}
-		else
-		{
-			lists.Add(LoadoutMergeRules.OwnList(Read(Resolve(alias, handler))));
-		}
-		foreach (string file in prepend)
-		{
-			lists.Add(LoadoutMergeRules.OwnList(Read(file)));
-		}
-		return lists.Where((string l) => !string.IsNullOrEmpty(l));
-	}
-
-	private static string Resolve(string alias, object handler)
-	{
-		object manager = fileManager?.GetValue(null, null);
-		if (manager != null && getFile != null)
-		{
-			string full = getFile.Invoke(manager, new object[2] { alias, allLayers }) as string;
-			if (!string.IsNullOrEmpty(full))
-			{
-				return full;
-			}
-		}
-		// The game records what it aliased on the handler too.
-		if (aliasFiles?.GetValue(handler) is List<string> seen && seen.Count > 0 && File.Exists(seen[0]))
-		{
-			return seen[0];
-		}
-		return null;
+		return LoadoutMergeRules.ListsFor(extend.Select(Read), Read(path), prepend.Select(Read));
 	}
 
 	private static string[] Read(string file)
