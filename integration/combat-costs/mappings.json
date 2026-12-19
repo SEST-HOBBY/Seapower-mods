@@ -6496,6 +6496,1162 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "usaf_c-17a_rd",
+      "category": "Aircraft",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_kc-10a_extender",
+      "category": "Aircraft",
+      "basis": "KC-10A Extender: USAF fact sheet unit cost USD 88.4M (FY1998 constant dollars)",
+      "estimate": {
+        "historical": "88400000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "180359732",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 88,400,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 180.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, KC-10 Extender (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104520/kc-10-extender/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_kc-10",
+      "category": "Aircraft",
+      "basis": "KC-10A Extender: USAF fact sheet unit cost USD 88.4M (FY1998 constant dollars)",
+      "estimate": {
+        "historical": "88400000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "180359732",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 88,400,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 180.4M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, KC-10 Extender (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104520/kc-10-extender/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_e-3c",
+      "category": "Aircraft",
+      "basis": "E-3 Sentry: USAF fact sheet unit cost USD 270M (FY1998 constant dollars), the family figure",
+      "estimate": {
+        "historical": "270000000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "550872483",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 270,000,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 550.9M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, E-3 Sentry (AWACS) (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104504/e-3-sentry-awacs/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_kc-46a_boom",
+      "category": "Aircraft",
+      "basis": "KC-46A Pegasus: Lot 7 award USD 2,124,531,149 for 15 aircraft (Jan 2021), per aircraft",
+      "estimate": {
+        "historical": "141635410",
+        "historical_year": "2021",
+        "historical_method": "published price",
+        "current": "174770779",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Historical: 141,635,410 USD (2021). Current: x 334.4 / 271.0 (policy CPI anchors, 2021) = 174.8M, rounded; 2,124,531,149 / 15 = 141.6M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Boeing awarded contract for 15 more KC-46A tankers (Jan 2021): USD 2.1bn",
+          "url": "https://www.boeing.com/company/about-bca/washington/boeing-awarded-contract-for-15-more-kc-46a-tankers"
+        },
+        {
+          "title": "UPI, Boeing nabs $2.1B deal for 15 KC-46A tankers (21 Jan 2021): USD 2,124,531,149 contract modification",
+          "url": "https://www.upi.com/Defense-News/2021/01/21/Boeing-nabs-21B-deal-for-15-KC-46A-tankers/8041611258862/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usaf_kc-46a_warp",
+      "category": "Aircraft",
+      "basis": "KC-46A Pegasus: Lot 7 award USD 2,124,531,149 for 15 aircraft (Jan 2021), per aircraft",
+      "estimate": {
+        "historical": "141635410",
+        "historical_year": "2021",
+        "historical_method": "published price",
+        "current": "174770779",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Historical: 141,635,410 USD (2021). Current: x 334.4 / 271.0 (policy CPI anchors, 2021) = 174.8M, rounded; 2,124,531,149 / 15 = 141.6M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Boeing awarded contract for 15 more KC-46A tankers (Jan 2021): USD 2.1bn",
+          "url": "https://www.boeing.com/company/about-bca/washington/boeing-awarded-contract-for-15-more-kc-46a-tankers"
+        },
+        {
+          "title": "UPI, Boeing nabs $2.1B deal for 15 KC-46A tankers (21 Jan 2021): USD 2,124,531,149 contract modification",
+          "url": "https://www.upi.com/Defense-News/2021/01/21/Boeing-nabs-21B-deal-for-15-KC-46A-tankers/8041611258862/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usn_mq-25a",
+      "category": "Aircraft",
+      "basis": "MQ-25A Stingray: FY2026 flyaway unit cost USD 166M in the Navy budget justification (Aviation Week; the higher USD 181.6M figure is discretionary-only)",
+      "estimate": {
+        "historical": "166000000",
+        "historical_year": "2026",
+        "historical_method": "published price",
+        "current": "166000000",
+        "current_year": "2026",
+        "current_method": "CPI conversion",
+        "note": "Historical: 166,000,000 USD (2026). Current: x 334.4 / 334.4 (policy CPI anchors, 2026) = 166.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Aviation Week, MQ-25 first flight imminent, Navy costs rise (budget justification flyaway unit cost)",
+          "url": "https://www.aviationweek.com/defense/aircraft-propulsion/mq-25-first-flight-imminent-navy-costs-rise"
+        },
+        {
+          "title": "CRS IF12972, MQ-25 Stingray: Background and Issues for Congress",
+          "url": "https://www.everycrsreport.com/reports/IF12972.html"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_air_china",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_ana",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_b2472_vip",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_bahrain_royal",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_brunei_royal",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_cathay_pacific",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_china_airlines",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_japan_government",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_korea_presidential",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_korean_air",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_lufthansa",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_malaysia_airlines",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_northwest_bowling",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_oman_royal",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_qantas",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_saudi_royal",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft; VIP/state fit-out not included, so a lower bound",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_singapore_airlines",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_thai_airways",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_united_battleship",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_unpainted",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b747_400_virgin_atlantic",
+      "category": "Aircraft",
+      "basis": "Boeing 747-400: two 1997 orders, Qantas 3 for USD 475M and Lufthansa 5 for USD 825M, averaged per aircraft",
+      "estimate": {
+        "historical": "162500000",
+        "historical_year": "1997",
+        "historical_method": "published price",
+        "current": "340156495",
+        "current_year": "1997",
+        "current_method": "CPI conversion",
+        "note": "Historical: 162,500,000 USD (1997). Current: x 334.4 / 159.8 (policy CPI anchors, 1997) = 340.2M, rounded; (475M + 825M) / 8 = 162.5M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Qantas Orders Three Boeing 747-400s (23 Oct 1997): about USD 475M",
+          "url": "https://boeing.mediaroom.com/1997-10-23-Qantas-Orders-Three-Boeing-747-400s"
+        },
+        {
+          "title": "Boeing, Boeing Confirms Lufthansa Order For Five 747-400s (23 Dec 1997): USD 825M",
+          "url": "https://boeing.mediaroom.com/1997-12-23-Boeing-Confirms-Lufthansa-Order-For-Five-747-400s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_air_china",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_american",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_ba_negus",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_china_southwest",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_continental",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_delta",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_eastern",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_finnair",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_icelandair",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_northwest",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_shanghai",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_southern",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_united",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b757_xiamen",
+      "category": "Aircraft",
+      "basis": "Boeing 757-200: five for about USD 410M at list prices (Shanghai Airlines, Sep 2003), per aircraft; list, before discounts",
+      "estimate": {
+        "historical": "82000000",
+        "historical_year": "2003",
+        "historical_method": "published price",
+        "current": "147447438",
+        "current_year": "2003",
+        "current_method": "CPI conversion",
+        "note": "Historical: 82,000,000 USD (2003). Current: x 334.4 / 186.0 (policy CPI anchors, 2003) = 147.4M, rounded; 410M / 5 = 82M"
+      },
+      "sources": [
+        {
+          "title": "Boeing, Shanghai Airlines Places Order for Boeing 757-200s (10 Sep 2003): five for about USD 410M at list prices",
+          "url": "https://boeing.mediaroom.com/2003-09-10-Shanghai-Airlines-Places-Order-for-Boeing-757-200s"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "vessel": [
@@ -6631,8 +7787,27 @@
     },
     {
       "target": "ran_aor_supply",
-      "basis": "Modern Supply-class AOR is not the catalog old HMAS Supply; retain unknown USD values and classify as AO",
-      "category": "AO"
+      "category": "AO",
+      "basis": "Supply class (Cantabria design, Navantia): EUR 210M per ship (EUR 420M for two, 2016) at the 2016 average 1.1069 USD/EUR; the in-game hull is a Teide stand-in",
+      "estimate": {
+        "historical": "232449000",
+        "historical_year": "2016",
+        "historical_method": "published price",
+        "current": "322053968",
+        "current_year": "2016",
+        "current_method": "CPI conversion",
+        "note": "Historical: 232,449,000 USD (2016). Current: x 334.4 / 241.4 (policy CPI anchors, 2016) = 322.1M, rounded; 210M x 1.1069 = 232.4M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Supply-class replenishment oiler (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Supply-class_replenishment_oiler"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     },
     {
       "target": "ran_lsd_choules",
@@ -8588,6 +9763,106 @@
       "source": "rn_cv_invincible_refit",
       "basis": "Same Invincible-class carrier, later refit state: catalog Invincible refit pair",
       "category": "CV"
+    },
+    {
+      "target": "phl_lpd_tarlac",
+      "category": "LPD",
+      "basis": "Tarlac class: PT PAL contract of USD 92M for two ships (June 2014, Janes), per ship",
+      "estimate": {
+        "historical": "46000000",
+        "historical_year": "2014",
+        "historical_method": "published price",
+        "current": "65956607",
+        "current_year": "2014",
+        "current_method": "CPI conversion",
+        "note": "Historical: 46,000,000 USD (2014). Current: x 334.4 / 233.2 (policy CPI anchors, 2014) = 66.0M, rounded; 92M / 2 = 46M"
+      },
+      "sources": [
+        {
+          "title": "Janes, Indo Defence 2022: PT PAL lays out challenges faced in follow-on contract for Philippine Navy (7 Nov 2022)",
+          "url": "https://www.janes.com/defence-intelligence-insights/defence-news/sea/indo-defence-2022-pt-pal-lays-out-challenges-faced-in-follow-on-contract-for-philippine-navy"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usn_lha_tarawa_y2k",
+      "source": "usn_lha_tarawa_refit",
+      "basis": "Tarawa-class LHA, 2000-era fit: catalog Tarawa refit pair (same ships)",
+      "category": "LHA"
+    },
+    {
+      "target": "wp_skr_krivak4",
+      "source": "wp_skr_krivak2",
+      "basis": "Krivak IV (Project 1135.6 family): catalog Krivak II pair as comparator, a lower bound for the later design",
+      "category": "FFG"
+    },
+    {
+      "target": "plan_956e_2000",
+      "source": "plan_ddg_type956e",
+      "basis": "PLAN Project 956E/EM Sovremenny: catalog PLAN Type 956E pair (same ships)",
+      "category": "DDG"
+    },
+    {
+      "target": "plan_956e_2019",
+      "source": "plan_ddg_type956e",
+      "basis": "PLAN Project 956E/EM Sovremenny: catalog PLAN Type 956E pair (same ships)",
+      "category": "DDG"
+    },
+    {
+      "target": "plan_956em_2005",
+      "source": "plan_ddg_type956e",
+      "basis": "PLAN Project 956E/EM Sovremenny: catalog PLAN Type 956E pair (same ships)",
+      "category": "DDG"
+    },
+    {
+      "target": "plan_956em_2026",
+      "source": "plan_ddg_type956e",
+      "basis": "PLAN Project 956E/EM Sovremenny: catalog PLAN Type 956E pair (same ships)",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_ddg_kongo",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the enlarged Kongo design, same Aegis role); comparator",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_ddg_kongo_bmd",
+      "source": "jmsdf_ddg_atago",
+      "basis": "Kongo-class Aegis destroyer: catalog Atago pair (the enlarged Kongo design, same Aegis role); comparator",
+      "category": "DDG"
+    },
+    {
+      "target": "jmsdf_dd_akizuki",
+      "category": "DD",
+      "basis": "Akizuki class (2010): DD115 budget JPY 84.4bn at the 2007 average 117.75 JPY/USD",
+      "estimate": {
+        "historical": "716800000",
+        "historical_year": "2007",
+        "historical_method": "published price",
+        "current": "1173092155",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "Historical: 716,800,000 USD (2007). Current: x 334.4 / 204.3 (policy CPI anchors, 2007) = 1,173.1M, rounded; 84.4bn / 117.75 = 716.8M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Akizuki-class destroyer (2010) (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Akizuki-class_destroyer_(2010)"
+        },
+        {
+          "title": "GlobalSecurity.org, DD115 19DD Akizuki 5000 ton destroyer",
+          "url": "http://www.globalsecurity.org/military/world/japan/19dd.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "land": [
