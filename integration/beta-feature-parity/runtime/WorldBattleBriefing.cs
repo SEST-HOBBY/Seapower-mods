@@ -153,10 +153,8 @@ internal static class WorldBattleBriefing
     // before anything is patched. Returns why not, or null when bound.
     internal static string Bind(Assembly a)
     {
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (DcmImages.Refusal(Hex(sha.ComputeHash(stream)), "the battle briefing") is string refused)
-                return refused;
+        if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "the battle briefing") is string refused)
+            return refused;
         Type T(string name) => a.GetType(name, false);
         Type plan = T("DynamicCampaignMod.Core.State.BattlePlan"), eng = T("DynamicCampaignMod.Core.State.Engagement"), unit = T("DynamicCampaignMod.Core.State.BattleUnit"),
              brief = T("DynamicCampaignMod.Core.Sim.Briefing"), geo = T("DynamicCampaignMod.Core.Geo.GeoPoint"), est = T("DynamicCampaignMod.Core.State.EnemyEstimate"),

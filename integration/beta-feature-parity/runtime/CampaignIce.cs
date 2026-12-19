@@ -236,10 +236,8 @@ internal static class CampaignIce
     {
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "campaign ice") is string refused)
-                    throw new InvalidOperationException(refused);
+            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "campaign ice") is string refused)
+                throw new InvalidOperationException(refused);
             dcm = a;
             const string ns = "DynamicCampaignMod.";
             Type T(string n) => a.GetType(ns + n, true);

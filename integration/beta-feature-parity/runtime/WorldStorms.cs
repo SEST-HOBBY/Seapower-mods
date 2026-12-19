@@ -207,10 +207,8 @@ internal static partial class WorldStorms
     {
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "world storms") is string refused)
-                    throw new InvalidOperationException(refused);
+            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "world storms") is string refused)
+                throw new InvalidOperationException(refused);
             const string sim = "DynamicCampaignMod.Core.Sim.";
             dcm = a;
             modelType = a.GetType(sim + "WeatherModel", true);
