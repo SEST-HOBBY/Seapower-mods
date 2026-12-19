@@ -385,11 +385,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
-			// UNREP handoff, default on: while AGM-114's [CT] UNREP (3817593145)
-			// is enabled, the stock replenishment ships load without MNO's supply
-			// block, so [CT] UNREP is their only supply system (UnrepHandoff.cs).
-			// UnrepHandoff=0 keeps MNO's; force skips it without [CT] UNREP too.
-			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path);
+			// UNREP handoff (MNO 1.2 ships UnrepHandoff=0 until it has run in
+			// game with [CT] UNREP ticked): while AGM-114's [CT] UNREP (3817593145)
+			// is enabled, a ship it fits out as a supplier loads with its supply
+			// sections only; MNO's extra supply keys are left out (UnrepHandoff.cs).
+			// UnrepHandoff=0 keeps MNO's.
+			UnrepHandoff.Start(assembly, Policy.TextOption(lines, "UnrepHandoff", "1"), Policy.TextOption(lines, "UnrepHandoffShips", ""), path, fullName);
 			// 1.11, default on (owner, 19 Dec 2026): the game's ini writer
 			// rewrote a key containing the old value, losing scenario high
 			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
