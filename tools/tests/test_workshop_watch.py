@@ -305,6 +305,72 @@ class Subscriptions(unittest.TestCase):
         self.assertEqual(keep["3820272150"], "Pacific 2027")
 
 
+ITEM_PAGE = """<div class="workshopItemTitle">Big campaign</div>
+<div class="requiredItemsContainer" id="RequiredItems">
+  <a href="https://steamcommunity.com/workshop/filedetails/?id=2002" target="_blank" data-subscribed="0">
+    <div class="requiredItem">
+      Needed sub &amp; more		</div>
+  </a>
+  <a href="https://steamcommunity.com/workshop/filedetails/?id=5555" target="_blank" data-subscribed="0">
+    <div class="requiredItem">Absent pack</div>
+  </a>
+</div>
+<!-- created by -->
+<a href="https://steamcommunity.com/workshop/filedetails/?id=7777"><div class="requiredItem">not a requirement</div></a>
+"""
+
+
+class OtherModsRequirements(unittest.TestCase):
+    """Another subscribed mod's Steam Required Items outrank "extra" and
+    "retired": the 19 Dec 2026 mix-up (Pacific 2027 needs its Extras and the
+    JMSDF packs, which only overlapped with MNO) cannot recur."""
+
+    def report(self, requires):
+        subscribed, installed = ww.read_subscriptions(ACF)
+        folders = {k: "" for k in installed}
+        retired = {"9001": {"id": "9001", "why": "replaced", "since": "1.2"}}
+        return ww.subscription_report(fixture_index(), subscribed, installed, folders,
+                                      ww.read_load_order(USERSETTINGS), retired, {"2003": "study"},
+                                      {"2001": "Extra jet", "2003": "Big campaign"}, requires)
+
+    def test_parse_required_items(self):
+        self.assertEqual(ww.parse_required_items(ITEM_PAGE),
+                         [("2002", "Needed sub & more"), ("5555", "Absent pack")])
+        self.assertEqual(ww.parse_required_items('<div class="workshopItemTitle">x</div>'), [])
+        self.assertIsNone(ww.parse_required_items("<html>Sign in</html>"))
+
+    def test_fetch_failure_is_unknown_not_empty(self):
+        def boom(url):
+            raise OSError("no route")
+        self.assertEqual(ww.fetch_requirements(["2003"], fetch=boom, pause=0), {"2003": None})
+        self.assertEqual(ww.fetch_requirements(["2003"], fetch=lambda u: ITEM_PAGE, pause=0)["2003"][0][0],
+                         "2002")
+
+    def test_needed_items_are_never_removable(self):
+        rep = self.report({"2003": ww.parse_required_items(ITEM_PAGE),
+                           "2001": [("9001", "Retired thing")], "2002": []})
+        ids = lambda key: [r["id"] for r in rep[key]]
+        self.assertEqual(ids("needed"), ["2002", "9001"])
+        self.assertNotIn("2002", ids("extra_off"))
+        self.assertEqual(ids("retired"), [])
+        self.assertIn("required by Big campaign", rep["needed"][0]["why"])
+        self.assertIn("MNO itself no longer uses it", rep["needed"][1]["why"])
+        self.assertEqual(ids("missing_for_others"), ["5555"])
+        self.assertEqual(rep["missing_for_others"][0]["title"], "Absent pack")
+        self.assertTrue(rep["requirements_checked"])
+
+    def test_unchecked_says_so(self):
+        import contextlib
+        import io
+        for requires, words in ((None, "NOT checked"), ({"2003": None}, "Could not read")):
+            rep = self.report(requires)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                ww.print_subscriptions(rep)
+            self.assertIn(words, out.getvalue())
+            self.assertNotIn("safe to unsubscribe", out.getvalue())
+
+
 class RetiredList(unittest.TestCase):
     def test_retired_items_are_not_required(self):
         index = ww.load_index()
