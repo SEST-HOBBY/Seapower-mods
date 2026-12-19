@@ -171,34 +171,6 @@
       ]
     },
     {
-      "target": "usaf_kc-10a_extender",
-      "kind": "aircraft",
-      "decision": "refuted",
-      "candidate": "USD 88.4m (fiscal 1998 constant dollars, USAF fact sheet) / USD 165m (KC-46A Lot 12 replacement: USD 2.47bn for 15)",
-      "why": "Refuted: no cited page could be read (403 policy denial). With both pages read, these values would be acceptable. Re-checked: KC-10A: the USD 88.4m (FY1998 constant dollars) fact-sheet figure could not be read this run; the catalog's civ_dc-10 (USD 20M/15M, a used-airliner model estimate) excludes the tanker conversion and is not used. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "usaf_kc-10a_extender English description (mod 3740293822)",
-          "url": "file:mods-source/3740293822/language_en/aircraft_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "usaf_kc-46a_boom",
-      "kind": "aircraft",
-      "decision": "refuted",
-      "candidate": "USD 147m (2016 Lots 1-2: USD 2.8bn for 19, including spares) / USD 164.7m (Lot 12)",
-      "why": "Refuted: no cited page could be read (403 policy denial), and the 2016 figure includes spare parts, which the catalog excludes. Re-checked: KC-46A: no lot contract or budget exhibit could be read this run (earlier candidates were refuted as unread, and the 2016 figure includes spares); the catalog has no 767 family. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "usaf_kc-46a_boom English description (mod 3744475027)",
-          "url": "file:mods-source/3744475027/language_en/aircraft_names.ini"
-        }
-      ]
-    },
-    {
       "target": "usaf_rq-180",
       "kind": "aircraft",
       "decision": "refuted",
@@ -340,24 +312,6 @@
       ]
     },
     {
-      "target": "phl_lpd_tarlac",
-      "kind": "vessel",
-      "decision": "left unknown",
-      "candidate": "USD 92m or USD 86.98m for two (USD 43-46m each) in the 2014 deal; USD 100.9m for two in the 2022 follow-on",
-      "why": "navalnews.com was blocked by the network policy, and search excerpts disagree on the 2014 contract value. Re-checked: PT PAL Tarlac-class LPD. There is no Makassar or Tarlac catalog entry, and the 2014 and 2022 contract values could not be read. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "PHL names (Workshop 3752415457)",
-          "url": "mods-source/3752415457/language_en/vessel_names.ini"
-        },
-        {
-          "title": "PHL names (Workshop 3752415457)",
-          "url": "file:mods-source/3752415457/language_en/vessel_names.ini (line 106)"
-        }
-      ]
-    },
-    {
       "target": "phl_pb_jose_andrada",
       "kind": "vessel",
       "decision": "left unknown",
@@ -426,32 +380,6 @@
         {
           "title": "SEST cost list row",
           "url": "file:docs/combat-costs/cost-list.csv (line 219)"
-        }
-      ]
-    },
-    {
-      "target": "ran_aor_supply",
-      "kind": "vessel",
-      "decision": "left unknown",
-      "candidate": "A$640m for two (A$320m each, 2016 then-year AUD); Janes gives USD 432m for two (USD 216m each)",
-      "why": "Both pages were blocked by the network policy (CONNECT 403), so neither figure was read. The 2016 AUD price also needs a named 2016 exchange rate, and the ships entered service in 2021. No catalog entry: the catalog's Supply is the old HMAS Supply. Re-checked: The modern Cantabria-derived HMAS Supply and Stalwart (2021). The catalog's ran_oa_supply is the old Tide-class HMAS Supply, and the Teide oiler is a model stand-in only. The 2016 contract figures could not be read. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Combat Cost Tracker vesselcosts.ini [ran_oa_supply]",
-          "url": "mods-source/3807187341/systems/vesselcosts.ini (lines 4486-4488)"
-        },
-        {
-          "title": "SEST RAN Fleet names",
-          "url": "mods-source/_vanilla/SEST_RAN_Fleet/language_en (vessel names)"
-        },
-        {
-          "title": "SEST RAN Fleet names",
-          "url": "file:mods-source/_vanilla/SEST_RAN_Fleet/language_en/vessel_names.ini (line 40)"
-        },
-        {
-          "title": "Tracker catalog vesselcosts.ini [ran_oa_supply] (not the same ship)",
-          "url": "file:mods-source/3807187341/systems/vesselcosts.ini (lines 4486-4491)"
         }
       ]
     },

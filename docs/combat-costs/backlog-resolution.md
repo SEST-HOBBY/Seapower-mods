@@ -102,7 +102,7 @@
 | `oil_pump` | land | 5000000 | 5000000 | rough model | rough model |
 | `phl_ff_hamilton` | vessel | 700000000 | 700000000 | rough model | rough model |
 | `phl_h-76` | aircraft | 30000000 | 30000000 | rough model | rough model |
-| `phl_lpd_tarlac` | vessel | 1200000000 | 1200000000 | rough model | rough model |
+| `phl_lpd_tarlac` | vessel | 46000000 | 65956607 | existing usable value preserved | existing usable value preserved |
 | `phl_pb_jose_andrada` | vessel | 50000000 | 50000000 | rough model | rough model |
 | `phl_pt_jacinto` | vessel | 50000000 | 50000000 | rough model | rough model |
 | `pla_9k331` | land | 24100000 | 41300000 | existing usable value preserved | existing usable value preserved |
@@ -167,7 +167,7 @@
 | `plan_yu-7c_ship` | weapon | 875374 | 1500000 | rough model | rough model |
 | `raaf_f-35_gun_pod` | weapon | 200000 | 200000 | rough model | rough model |
 | `raaf_mq-4c_triton` | aircraft | 150000000 | 150000000 | rough model | rough model |
-| `ran_aor_supply` | vessel | 600000000 | 600000000 | rough model | rough model |
+| `ran_aor_supply` | vessel | 232449000 | 322053968 | existing usable value preserved | existing usable value preserved |
 | `ran_ffh_anzac` | vessel | 700000000 | 700000000 | rough model | rough model |
 | `ran_lsd_choules` | vessel | 400000000 | 400000000 | rough model | rough model |
 | `ran_opv_arafura` | vessel | 150000000 | 150000000 | rough model | rough model |
@@ -224,8 +224,8 @@
 | `usaf_anasq-213` | weapon | 5000 | 5000 | rough model | rough model |
 | `usaf_cbu-24` | weapon | 272 | 2664 | rough model | rough model |
 | `usaf_gbu-54_double` | weapon | 5000 | 5000 | rough model | rough model |
-| `usaf_kc-10a_extender` | aircraft | 150000000 | 150000000 | rough model | rough model |
-| `usaf_kc-46a_boom` | aircraft | 150000000 | 150000000 | rough model | rough model |
+| `usaf_kc-10a_extender` | aircraft | 88400000 | 180359732 | existing usable value preserved | existing usable value preserved |
+| `usaf_kc-46a_boom` | aircraft | 141635410 | 174770779 | existing usable value preserved | existing usable value preserved |
 | `usaf_litening` | weapon | 3000000 | 3000000 | rough model | rough model |
 | `usaf_m117` | weapon | 620 | 5600 | existing usable value preserved | existing usable value preserved |
 | `usaf_pave_spike` | weapon | 3000000 | 3000000 | rough model | rough model |
@@ -297,7 +297,7 @@
 | `usn_ssq_62e` | weapon | 1290 | 1990 | existing usable value preserved | existing usable value preserved |
 | `usn_ssq_77c` | weapon | 980 | 1990 | existing usable value preserved | existing usable value preserved |
 | `usn_steelfin_air` | weapon | 2340000 | 2340000 | existing usable value preserved | existing usable value preserved |
-| `usn_take_lewis_clark` | vessel | 1200000000 | 1200000000 | rough model | rough model |
+| `usn_take_lewis_clark` | vessel | 600000000 | 600000000 | rough model | rough model |
 | `usn_tank_1200_f-18` | weapon | 25000 | 25000 | rough model | rough model |
 | `usn_tank_267_f-14` | weapon | 25000 | 25000 | rough model | rough model |
 | `usn_tank_60gal_sh-2` | weapon | 25000 | 25000 | rough model | rough model |
