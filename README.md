@@ -3,10 +3,10 @@
 The source of **Modern Naval Operations (MNO)**, a modernisation and integration mod for
 **Sea Power: Naval Combat in the Missile Age**: custom loadouts, upgrade variants,
 cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
-**215 Workshop mods** and shipped as one Workshop item.
+**227 Workshop mods** and shipped as one Workshop item.
 
-**Published: MNO 1.1** (18 Dec 2026), Steam Workshop item **3849057685** (public, 5,597
-files). Its Required Items are the 215 Workshop mods in
+**Published: MNO 1.2** (19 Dec 2026), Steam Workshop item **3849057685** (public, 5,878
+files, SEST Runtime 1.14.0). Its Required Items are the 227 Workshop mods in
 `integration/edition/overrides/REQUIRED-MODS.txt` plus **MNO Loader** (3857664985), whose
 own Required Item is **R.A.T.S. Keel** (3835527459). The collection *Modern Naval
 Operations | Required Mods* (3812390790) holds the same items plus MNO, for Subscribe to all.
@@ -19,9 +19,12 @@ has no data files and must sit above MNO, or Keel reports load-order warnings. S
 SETUP step is needed. The retired *SEST Integration Pack* item (3812461539) is never
 updated again.
 
-Built and tested on the Sea Power public beta 0.9.3 (build 261216) with Keel 0.9.0. Every
-SEST plugin is matched to one game build and switches itself off on any other, so on a
-different build the data and campaigns load while SEST's code does not.
+Built and tested on both current Sea Power builds with Keel 0.9.0: the default public
+version 0.9.3-261116 and the stable public beta 0.9.3-261216b. A few features need the
+beta's game code (weather along each line of sight, the topographic map on planning maps,
+F11 totals, UI Follow-up) and stay off on 261116. Every SEST plugin checks the game build
+it runs on, so on an unreviewed build the data and campaigns load while SEST's code holds
+back what it cannot do.
 
 How a release is put together:
 
