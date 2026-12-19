@@ -334,7 +334,7 @@ files on 24 September 2026. Range is the airframe's; radius 40% of it.
 | `ran_aor_supply` | Vessel | `SEST_RAN_Fleet` | Variant1 Supply, 2 Stalwart; `loadout` Default; a working supplier (0.5 nmi, 12 kn, nothing dearer than 8000 points: passes NSM, Tomahawk, SM-6, torpedoes) |
 | `usn_mh-60r` | Helicopter | `us-navy-2027` | range 520; fits ASW, ASWLongRange, ASWPatrol, Anti-shipLate; a Seahawk on an Australian side, or with its own `nation=` Australian, flies Squadron20 (816 Squadron RAN) unless told otherwise; on any other side it keeps the file's default |
 | `usn_p8` | Aircraft | `p-8-poseidon` | range 2,700; fits ASW, AntiShip; Squadron3 RAAF, Squadron6 RNZAF |
-| `E7A_Wedgetail` | Aircraft | `e-7a-wedgetail` | range 2,700; no fits; Squadron1 |
+| `E7A_Wedgetail` | Aircraft | `euromod-ran` (raaf_e-7a by #!alias since MNO 1.2) | fit AEW; Squadron1 |
 | `raaf_mq-4c_triton` | Aircraft | `SEST_ADF_Persistent_ISR` | range 9,430; unarmed, `weapons="Hold"` |
 | `raaf_f-35a` | Aircraft | `SEST_RAAF_F-35A_JATM` | range 1,367; Squadron1/2; fits AirToAir, AirToAirStealth, AntiShip, StrikeLongRangeStealth |
 | `usn_fa-18f_blk3` | Aircraft | `SEST_Growler_NGJ_MALICE` | Squadron8; MurderHornetCAP, MurderHornetAntiShip, MH_LRASM |

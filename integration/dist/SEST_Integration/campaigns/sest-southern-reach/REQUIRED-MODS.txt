@@ -6,10 +6,9 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (76): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (75): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
-  3781062859    a model a unit draws             <<E-3G>>
-  3499239964    a unit a mission places          [DEPRECATED] E-7A Wedgetail
+  3781062859    a unit the player can buy        <<E-3G>>
   3459682829    a model a unit draws             A-10C
   3855256787    a weapon a loadout hangs         ADM-160-N MALD-N
   3432668460    a unit a mission places          Auxilliary Merchant Pack
@@ -32,7 +31,7 @@ across every campaign in the pack.
   3488139470    a unit the player can buy        Euromod - Modern Italian Navy
   3695809489    a unit the player can buy        Euromod - Modern Japanese Maritime Self Defence Force
   3642656500    a hull variant in use            Euromod - Modern Nordic Navy
-  3820759806    a hull variant in use            Euromod - Modern Royal Australian Navy Mod
+  3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
   3731208477    a hull variant in use            Euromod - Modern Spanish Navy
   3789208859    a hull variant in use            Euromod-South Korea Navy
   3636386513    a weapon a loadout hangs         F-15 EX Eagle II
@@ -104,7 +103,7 @@ there is nothing more to subscribe to.
   (local)       a unit the player can buy        SEST JMSDF Mogami
   (local)       a unit a mission places          SEST RAAF Bases
   (local)       a unit a mission places          SEST RAAF F-35A JATM
-  (local)       a squadron a flight comes from   SEST RAAF Wedgetail
+  (local)       a unit a mission places          SEST RAAF Wedgetail
   (local)       a unit a mission places          SEST RAN Fleet
   (local)       a squadron a flight comes from   SEST Raptor Squadrons
   (local)       a unit a mission places          SEST Replenishment At Sea
@@ -114,13 +113,12 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (160): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (159): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
   3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
   3673908868    <<Tu-16N>>
-  3403661005    [DEPRECATED] S-70B-2 Seahawk with AGM-114 'Hellfire' Missiles
   3414146266    A-10A Thunderbolt II
   3425450153    AH-64 Apache
   3461091581    Air Deck Operations Upgrade - Nimitz (2000s)

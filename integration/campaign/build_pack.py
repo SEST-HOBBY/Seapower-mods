@@ -2090,6 +2090,11 @@ def resolve(spec, year=None):
             credit[token] = (how, detail)
 
     note(owner(f"{kind_dir}/{uid}.ini"), "unit", uid)
+    if alias_target(path):
+        # An #!alias unit is the base file's unit: since MNO 1.2 SEST RAAF
+        # Wedgetail's E7A_Wedgetail is Euromod - Modern RAN's raaf_e-7a.
+        for token in chain_owners(f"{kind_dir}/{uid}.ini"):
+            note(token, "unit", uid)
 
     pool = variants(uid, kind_dir)
     if pool:
