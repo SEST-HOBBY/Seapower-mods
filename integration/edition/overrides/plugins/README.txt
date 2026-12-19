@@ -9,7 +9,7 @@ pictures and maps stay as their authors made them.
   SEST.MenuBackground.dll  the plugin. Keel starts it when the game
                            starts; see SEST-PROFILES.txt at the top of
                            this item.
-  sest_menu.mp4            the film: eleven SEST Gallery photographs,
+  sest_menu.mp4            the film: eleven MNO Gallery photographs,
                            no text, darkened, looping, no sound.
   sest_menu.ini            Enabled=0 turns it all off; Backdrops=0 puts
                            the game's backdrops back;

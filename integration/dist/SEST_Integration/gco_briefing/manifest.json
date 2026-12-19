@@ -3,7 +3,7 @@
  "campaign": "sest.world_sandbox_2028.regional",
  "note": "Read by SEST.RuntimeFixes (WorldBattleBriefing). Written by integration/world-sandbox/build_battle_briefings.py.",
  "inputs": {
-  "banners": "725d325b74dbb8ff134115df5ff2a78f5685904aa929a3a93e2319f2379e9af7",
+  "banners": "25441d4443a9b7938f83468ca41b1d70272cd767e3c90ef69228c70329a42a09",
   "charts": "35addf9ad6604523a49af33358e0d6c6158b942e4217f1589e89a5268ea51b5f"
  },
  "bannerFile": "banners.bin",
@@ -42,15 +42,65 @@
    "size": 37278,
    "sha256": "7e8227196d4b51b274d5777b1f0b04eae7a40274537045e8ea99d09cfa58a8fb"
   },
+  "a330_t24_spain": {
+   "label": "A330 MRTT (Spanish Air and Space Force)",
+   "creator": "Andrzej Otr\u0119bski",
+   "licence": "CC BY-SA 4.0",
+   "credit": "A330 MRTT (Spanish Air and Space Force). Photo: Andrzej Otr\u0119bski \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 122146,
+   "size": 15255,
+   "sha256": "7df2d16235c19546c636f9a87982068893082d6017d0cb4628077aaabc5f572e"
+  },
   "a400m": {
    "label": "A400M Atlas",
    "creator": "Julian Herzog ( Website )",
    "licence": "CC BY 4.0",
    "credit": "A400M Atlas. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 122146,
+   "at": 137401,
    "size": 47364,
    "sha256": "e67ca97ce61bb43c01c25274ea1f130e89678830fefd23a623df233beba06829"
+  },
+  "a400m_faf": {
+   "label": "A400M (French Air and Space Force)",
+   "creator": "Alexandre Prevot from Nancy, France",
+   "licence": "CC BY-SA 2.0",
+   "credit": "A400M (French Air and Space Force). Photo: Alexandre Prevot from Nancy, France \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 184765,
+   "size": 14204,
+   "sha256": "3f0714c2337fb3907068cf6bda1738cf882e53bd743d10c2b19f72a87b88d001"
+  },
+  "a400m_luftwaffe": {
+   "label": "A400M (Luftwaffe)",
+   "creator": "Falcon\u00ae Photography",
+   "licence": "CC BY-SA 2.0",
+   "credit": "A400M (Luftwaffe). Photo: Falcon\u00ae Photography \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 198969,
+   "size": 45874,
+   "sha256": "48a2ef7181fdfaccf457ca0b5ff8e083d3324f289268fd9a688caa16a07f9389"
+  },
+  "a400m_spain": {
+   "label": "A400M (Spanish Air and Space Force)",
+   "creator": "Bene Riob\u00f3",
+   "licence": "CC BY-SA 4.0",
+   "credit": "A400M (Spanish Air and Space Force). Photo: Bene Riob\u00f3 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 244843,
+   "size": 30493,
+   "sha256": "7331036f4256f5085f7dabd95d05e1b7a242e25fac275cede6f92bb6a9024a16"
+  },
+  "a400m_turkey": {
+   "label": "A400M (Turkish Air Force)",
+   "creator": "CeeGee",
+   "licence": "CC BY-SA 4.0",
+   "credit": "A400M (Turkish Air Force). Photo: CeeGee \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 275336,
+   "size": 43183,
+   "sha256": "55d75a4dea6470e6c528805107d06e031b158267058f458003c1deb155aa2edf"
   },
   "a4k": {
    "label": "A-4K Skyhawk \u2014 RNZAF",
@@ -58,7 +108,7 @@
    "licence": "Public domain",
    "credit": "A-4K Skyhawk \u2014 RNZAF. Photo: MSgt. David N. Craft, USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 169510,
+   "at": 318519,
    "size": 27180,
    "sha256": "c70cf661fac90ff53cbfc5546acbd4da35bb0537126b4d9e609ad00f778a503e"
   },
@@ -68,9 +118,19 @@
    "licence": "CC BY-SA 3.0",
    "credit": "A-50 AEW&C. Photo: Alexxx1979 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 196690,
+   "at": 345699,
    "size": 53896,
    "sha256": "d24b40086523da73dcb5b8a9cc0ba260567bd18f1a0547e56c89c83d7e62a00e"
+  },
+  "a50u_mainstay": {
+   "label": "A-50U Mainstay",
+   "creator": "Oleg V. Belyakov - AirTeamImages",
+   "licence": "CC BY-SA 3.0",
+   "credit": "A-50U Mainstay. Photo: Oleg V. Belyakov - AirTeamImages \u00b7 CC BY-SA 3.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 399595,
+   "size": 37053,
+   "sha256": "07d0f0041db586e6cfb890b9c07cdf42c8b6672c49a710de5bf5482f4a152685"
   },
   "ab212": {
    "label": "AB212 naval helicopter",
@@ -78,7 +138,7 @@
    "licence": "CC BY 2.0",
    "credit": "AB212 naval helicopter. Photo: David \u00c1lvarez L\u00f3pez from Gij\u00f3n, Espa\u00f1a \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 250586,
+   "at": 436648,
    "size": 53902,
    "sha256": "52a978fcdcf4e41e4bdd940ca5ed4aac35ba648f9b04169814b17a17fe468337"
   },
@@ -88,7 +148,7 @@
    "licence": "Public domain",
    "credit": "AC-130H Spectre. Photo: U.S. Air Force photo/Senior Airman Julianne Showalter \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 304488,
+   "at": 490550,
    "size": 55943,
    "sha256": "5305c566dfab1c01d11c84acb3b85d0eeb4be3410df3dbb74308061ccf47efcc"
   },
@@ -98,7 +158,7 @@
    "licence": "Public domain",
    "credit": "AC-130J Ghostrider. Photo: Christine Cuttita \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 360431,
+   "at": 546493,
    "size": 68003,
    "sha256": "9c0a4dec14ed063c43a8f34761f71d21b1279676d192c046046f19c61334e07e"
   },
@@ -108,7 +168,7 @@
    "licence": "Public domain",
    "credit": "Adelaide class frigate. Photo: Chad R. Erdmann, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 428434,
+   "at": 614496,
    "size": 43885,
    "sha256": "29a18d83ad05503b73e03176a7f27ccda577ab64a19a9141764bbe5d260d5ef0"
   },
@@ -118,7 +178,7 @@
    "licence": "Public domain",
    "credit": "AH-1W Super Cobra. Photo: Communication Specialist Seaman Mark Hays \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 472319,
+   "at": 658381,
    "size": 29465,
    "sha256": "a15959de6453349a2e0a8ce9106dd26dbe29cbd8e8ae533c1728fe103ce2259f"
   },
@@ -128,7 +188,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "AH-1Z Viper. Photo: Acroterion \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 501784,
+   "at": 687846,
    "size": 41650,
    "sha256": "06480c94cc3c0404e7948713b2ae00476e2939860cc2c67e52355e84597b8020"
   },
@@ -138,7 +198,7 @@
    "licence": "Public domain",
    "credit": "AH-64D Apache Longbow. Photo: Alf van Beem \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 543434,
+   "at": 729496,
    "size": 38846,
    "sha256": "a61c8597345eb9be9ec92f87d064fd3218fab59b3893fc9c2c2fee984642bea2"
   },
@@ -148,9 +208,19 @@
    "licence": "CC BY 2.0",
    "credit": "AH-64E Apache. Photo: Pacific Aviation Museum \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 582280,
+   "at": 768342,
    "size": 91040,
    "sha256": "f306afad32f0541386e5267a6b72afcb0d08a9f9f9befb92be3fe390de3eaff2"
+  },
+  "akizuki_2010": {
+   "label": "Akizuki-class destroyer (2010)",
+   "creator": "Japan Maritime Self-Defense Force",
+   "licence": "CC BY 4.0",
+   "credit": "Akizuki-class destroyer (2010). Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
+   "kind": "ship",
+   "at": 859382,
+   "size": 57572,
+   "sha256": "3b611c9b62dc9424de9dd9a8183bf482b5a0e29d325414dbd0093e721211d6d5"
   },
   "akula": {
    "label": "Akula class submarine",
@@ -158,9 +228,19 @@
    "licence": "Public domain",
    "credit": "Akula class submarine. Photo: US Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 673320,
+   "at": 916954,
    "size": 90309,
    "sha256": "1972f570b1e272f1cd8284b4053bcd6f8118dafa4a00e4d90e2d5bab71807412"
+  },
+  "alfa_class": {
+   "label": "Alfa-class submarine",
+   "creator": "Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994",
+   "licence": "Public domain",
+   "credit": "Alfa-class submarine. Photo: Department of Defense. American Forces Information Service. Defense... \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 1007263,
+   "size": 72959,
+   "sha256": "a28523830398149a8be7d699db80b7498f212f336c2b75e3739917a66f86d2f7"
   },
   "algol": {
    "label": "Algol class cargo ship",
@@ -168,7 +248,7 @@
    "licence": "Public domain",
    "credit": "Algol class cargo ship. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 763629,
+   "at": 1080222,
    "size": 58000,
    "sha256": "767d26fb6ce255236fe4c315da87c86fa6952f7565f5839ea775c8df29d18240"
   },
@@ -178,9 +258,19 @@
    "licence": "CC BY 2.0",
    "credit": "Br\u00e9guet Aliz\u00e9. Photo: Steve Knight from Halstead, United Kingdom \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 821629,
+   "at": 1138222,
    "size": 59734,
    "sha256": "98604921221cd3a0f8f7bbca232b272934b09938de40cf32a1dcab1f1572a2b1"
+  },
+  "alligator_class": {
+   "label": "Alligator-class landing ship",
+   "creator": "National Museum of the U.S. Navy",
+   "licence": "Public domain",
+   "credit": "Alligator-class landing ship. Photo: National Museum of the U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 1197956,
+   "size": 73957,
+   "sha256": "67044f964bd21419b1cabff78395d253b644f8255816d77b1ca4be1c34307061"
   },
   "alouette3": {
    "label": "Alouette III",
@@ -188,7 +278,7 @@
    "licence": "CC0",
    "credit": "Alouette III. Photo: Jim van de Burgt from Wijk bij Duurstede, Netherlands \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 881363,
+   "at": 1271913,
    "size": 43752,
    "sha256": "9abb0b47fff0b82c75bc0839f1dd6f398e6f71976c01cec66824ad859ecacc20"
   },
@@ -198,7 +288,7 @@
    "licence": "Public domain",
    "credit": "Alvand class frigate. Photo: PH1 Alex Hicks \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 925115,
+   "at": 1315665,
    "size": 37451,
    "sha256": "69a27e706b7b1bbee3be9e23bbec72d97bba63e1771f563900a3ecb060764ed2"
   },
@@ -208,7 +298,7 @@
    "licence": "Public domain",
    "credit": "USS America CV-66. Photo: PH2 Robert Bunge, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 962566,
+   "at": 1353116,
    "size": 52976,
    "sha256": "1152cb23f10ea94ff40b1918b5e90f1b710f879cbd81953a26d9139041db7494"
   },
@@ -218,7 +308,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Anzac class. Photo: Calistemon \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1015542,
+   "at": 1406092,
    "size": 71875,
    "sha256": "a974a850db3f14d73be7e9d91ccf1e3d1c0d64a20b303f2973c367f5841adba0"
   },
@@ -228,7 +318,7 @@
    "licence": "CC BY 2.0",
    "credit": "Aquitaine class FREMM. Photo: Richard Tanguy \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1087417,
+   "at": 1477967,
    "size": 38725,
    "sha256": "8583a91f645e177e80959acb53579528c02b041dc69a59e1cffee3a8ca5bbc7a"
   },
@@ -238,7 +328,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Arafura-class OPV (stand-in). Photo: VolgaDnper1488 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1126142,
+   "at": 1516692,
    "size": 85212,
    "sha256": "2c44049f17463606ede10e7d44b2096f7e52d9169e82aac157cb18b7ae50842f"
   },
@@ -248,7 +338,7 @@
    "licence": "Public domain",
    "credit": "Arleigh Burke class. Photo: U.S. Navy photo by Journalist 2nd Class Patrick Reilly \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 1211354,
+   "at": 1601904,
    "size": 50382,
    "sha256": "0eb769bbf1180a974a0cf42d3307796650bc95ec776cdd3197acf20eb8e0905f"
   },
@@ -258,7 +348,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Asahi class destroyer. Photo: Hunini \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1261736,
+   "at": 1652286,
    "size": 59265,
    "sha256": "621a9c4a78dfe440f4ec3c0e850a11d2dfcf1e1a1f9a25af7bedf1d534a996c8"
   },
@@ -268,7 +358,7 @@
    "licence": "CC BY 4.0",
    "credit": "Atago class destroyer. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1321001,
+   "at": 1711551,
    "size": 27605,
    "sha256": "27cb75120df8307315fc81ca8f0fdb2115f56c4a9f59bdaee864f69a48e4ee68"
   },
@@ -278,9 +368,19 @@
    "licence": "CC BY 2.0",
    "credit": "Atlantique 2. Photo: Jerry Gunner from Lincoln, UK \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1348606,
+   "at": 1739156,
    "size": 50655,
    "sha256": "556d7449c25241cbd5c3388763c8319c6b8cc93df3addfae16de83517357be2c"
+  },
+  "atlas_raf": {
+   "label": "Atlas C1 (RAF)",
+   "creator": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC BY 2.0",
+   "credit": "Atlas C1 (RAF). Photo: Tony Hisgett from Birmingham, UK \u00b7 CC BY 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 1789811,
+   "size": 21462,
+   "sha256": "0fab4565075252e2bd036c42333407a680577b2ca631915b2335cadf5c57bf97"
   },
   "b1b": {
    "label": "B-1B Lancer",
@@ -288,7 +388,7 @@
    "licence": "Public domain",
    "credit": "B-1B Lancer. Photo: U.S. Air Force photo by Master Sgt. Lance Cheung \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1399261,
+   "at": 1811273,
    "size": 25368,
    "sha256": "54eca009153e63decbfefa05d876445dcea790737be814c31f0db7f4c9a0ebe0"
   },
@@ -298,7 +398,7 @@
    "licence": "Public domain",
    "credit": "B-2 Spirit. Photo: Staff Sgt. Bennie J. Davis III \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1424629,
+   "at": 1836641,
    "size": 29398,
    "sha256": "1c83e96f3f342f06147fe17d8cd4a37eafa85e7d2608c00702bebbc23d1b5a28"
   },
@@ -308,7 +408,7 @@
    "licence": "Public domain",
    "credit": "B-52G Stratofortress. Photo: U.S. Air Force \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1454027,
+   "at": 1866039,
    "size": 59376,
    "sha256": "1890ebf1cd113d2643e04876aef03ce2cc813f6bdb2d98862899434f5fae30e7"
   },
@@ -318,7 +418,7 @@
    "licence": "Public domain",
    "credit": "B-52H Stratofortress. Photo: Senior Airman Keifer Bowes \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1513403,
+   "at": 1925415,
    "size": 26966,
    "sha256": "379f68c972f2652190b7a5edb510a781dd57cc0d59e029ace9160fd0702b7595"
   },
@@ -328,7 +428,7 @@
    "licence": "Public domain",
    "credit": "Baden-Wurttemberg class frigate. Photo: Petty Officer 1st Class John Bellino \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 1540369,
+   "at": 1952381,
    "size": 85585,
    "sha256": "7da95bb954ba9a8b4c0441fdfcf3da8f56cd5210bb6c3168e249e09a01b2799e"
   },
@@ -338,7 +438,7 @@
    "licence": "Public domain",
    "credit": "Alvaro de Bazan class frigate. Photo: U.S. Navy photo by Photographer's Mate Airman Eben Boothby \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 1625954,
+   "at": 2037966,
    "size": 73263,
    "sha256": "3711703492f3b6d25c8dbec0bb4427238a8242d78672bc23d657b296d2bf8514"
   },
@@ -348,19 +448,9 @@
    "licence": "Public domain",
    "credit": "Benjamin Franklin class SSBN. Photo: Official U.S. Navy Photograph # DN-SC-85-11073, from the Department... \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 1699217,
+   "at": 2111229,
    "size": 53777,
    "sha256": "a0ae81501034cd0548c3e52aa6b453e6f6cde0f13b5b67d16264bbc0d546314f"
-  },
-  "bergamini_modern": {
-   "label": "Carlo Bergamini class FREMM",
-   "creator": "Japan Maritime Self-Defense Force",
-   "licence": "CC BY 4.0",
-   "credit": "Carlo Bergamini class FREMM. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
-   "kind": "ship",
-   "at": 1752994,
-   "size": 82127,
-   "sha256": "998dd7fe9c9f365461378a2e2037e9f59301fc9b513183201617f64c7e636edc"
   },
   "brandenburg": {
    "label": "Brandenburg class frigate",
@@ -368,7 +458,7 @@
    "licence": "Public domain",
    "credit": "Brandenburg class frigate. Photo: Avalikarvamus at English Wikipedia \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 1835121,
+   "at": 2165006,
    "size": 60127,
    "sha256": "a17ec3fe880405ebeb500e337dd25800f828f808bf5b747274ba3c150ef25cbf"
   },
@@ -378,7 +468,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Braunschweig class corvette. Photo: HardDisk (Marco Sch.) \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 1895248,
+   "at": 2225133,
    "size": 58917,
    "sha256": "d68a854e58172fde1a4236fea197300dc6142573d80cc2d27c43abebb39e60c7"
   },
@@ -388,7 +478,7 @@
    "licence": "CC BY 2.0",
    "credit": "Blackburn Buccaneer. Photo: Mike McBey \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 1954165,
+   "at": 2284050,
    "size": 59963,
    "sha256": "a482656c42d60bb031c67c0997f4cdc3c315aaa3b37eefc04d28f86bb41193af"
   },
@@ -398,7 +488,7 @@
    "licence": "Public domain",
    "credit": "California class cruiser. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2014128,
+   "at": 2344013,
    "size": 48416,
    "sha256": "2ab02293c0af1b06c07c54a475e99e8607e4886ec756dc8cefb571a1bcfd8056"
   },
@@ -408,7 +498,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Canberra class LHD. Photo: Nick-D \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 2062544,
+   "at": 2392429,
    "size": 72311,
    "sha256": "4080417a9218e7eff5578f8901857f6425ec44886eccce9c4c347aea3f181c60"
   },
@@ -418,9 +508,19 @@
    "licence": "Public domain",
    "credit": "Combat Boat 90. Photo: A1C Josie Kemp \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2134855,
+   "at": 2464740,
    "size": 54060,
    "sha256": "c2959900fb194ac71e79f27dbc037beb516afcf965e97af979444a39c6e9edf1"
+  },
+  "cc330_rcaf": {
+   "label": "CC-330 Husky (RCAF)",
+   "creator": "DemieK07",
+   "licence": "CC BY-SA 4.0",
+   "credit": "CC-330 Husky (RCAF). Photo: DemieK07 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 2518800,
+   "size": 13754,
+   "sha256": "b89f4faed0711d371f9544dce51773693a3489058bef39900fe2c2c0e818663f"
   },
   "centaur_cv": {
    "label": "HMS Centaur aircraft carrier",
@@ -428,7 +528,7 @@
    "licence": "OGL 3",
    "credit": "HMS Centaur aircraft carrier. Photo: Ministry of Defence Stock Images \u00b7 OGL 3 \u00b7 cropped",
    "kind": "ship",
-   "at": 2188915,
+   "at": 2532554,
    "size": 54460,
    "sha256": "7a7f26baa67f2e2545c4983466362a43328a2056ef95df6e7e2dcc63dd8e326b"
   },
@@ -438,7 +538,7 @@
    "licence": "Public domain",
    "credit": "CH-46 Sea Knight. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Eva-Mari... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 2243375,
+   "at": 2587014,
    "size": 36447,
    "sha256": "0398aa261c33d1167e96a9809bd1b7c926028a5a5d747cc99d17cc389626618d"
   },
@@ -448,7 +548,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "CH-53E Super Stallion. Photo: Acroterion \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 2279822,
+   "at": 2623461,
    "size": 68937,
    "sha256": "36002f033fc628915d4900adaf76413fd664acb2af9654d6ccd997630104e7cc"
   },
@@ -458,7 +558,7 @@
    "licence": "Public domain",
    "credit": "HTMS Chakri Naruebet. Photo: PH3 ALEX C. WITTE, USN \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2348759,
+   "at": 2692398,
    "size": 59307,
    "sha256": "7ed2509ea39e78c6e0b9a92dd68ee6fb16afae2a370517587340f6365b34d540"
   },
@@ -468,7 +568,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Chao Phraya class frigate. Photo: JuneAugust \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 2408066,
+   "at": 2751705,
    "size": 49513,
    "sha256": "1bfc3758d65694e05b7ba22c003747b5343458e7e56c275b77ab14b2f505784e"
   },
@@ -478,7 +578,7 @@
    "licence": "Public domain",
    "credit": "Charles de Gaulle carrier. Photo: U.S. Marine Corps photo by Maj. Joshua Smith \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2457579,
+   "at": 2801218,
    "size": 57736,
    "sha256": "f0bea67b5ff2c5c0ba26b99b1c0207e18e7909cdecb55eb0029833a75134ffdb"
   },
@@ -488,9 +588,19 @@
    "licence": "Public domain",
    "credit": "Chungmugong Yi Sun-sin class. Photo: Petty Officer 1st Class John Bellino \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2515315,
+   "at": 2858954,
    "size": 102430,
    "sha256": "60c47c2e84c9790cc8c61b312a30d0fbd06abce5ffa8501a50cfcf8007c7fec9"
+  },
+  "cochrane_ff05": {
+   "label": "Almirante Cochrane (FF-05), Chilean Navy",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Analice Baker",
+   "licence": "Public domain",
+   "credit": "Almirante Cochrane (FF-05), Chilean Navy. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Analice... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 2961384,
+   "size": 52984,
+   "sha256": "d99b0ca27c15c08695706d526829cc6ba55997239be194ee351f999719fb7e5a"
   },
   "collins": {
    "label": "Collins class submarine",
@@ -498,9 +608,19 @@
    "licence": "Public domain",
    "credit": "Collins class submarine. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Leonard... \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 2617745,
+   "at": 3014368,
    "size": 71006,
    "sha256": "5dbac5d757ef76b99ecdbd71dcc5cd439a153d725c655f58a49803139c6ff3c8"
+  },
+  "conrado_yap_ps39": {
+   "label": "Pohang-class corvette (Philippine Navy)",
+   "creator": "Philippine Navy",
+   "licence": "Public domain",
+   "credit": "Pohang-class corvette (Philippine Navy). Photo: Philippine Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3085374,
+   "size": 58228,
+   "sha256": "5adaac9fd0d1fa168b0a32bc45bcf3a295556a4d6511b3c073b4c98017ff052e"
   },
   "daring_au": {
    "label": "Daring class \u2014 HMAS Vampire",
@@ -508,9 +628,249 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Daring class \u2014 HMAS Vampire. Photo: Ank Kumar \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 2688751,
+   "at": 3143602,
    "size": 46569,
    "sha256": "92cf7312da83f82edbcb72a871750758ffaa142a7e29126282dea9c4a773638d"
+  },
+  "ddg100_kidd": {
+   "label": "USS Kidd (DDG-100)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Crishanda K. McCall",
+   "licence": "Public domain",
+   "credit": "USS Kidd (DDG-100). Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Crishand... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3190171,
+   "size": 59522,
+   "sha256": "856d436645c53d18772c6ba672b2177f8fd64cb87d753c1f4b2279218db724b2"
+  },
+  "ddg102_sampson": {
+   "label": "USS Sampson (DDG-102)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 1st Class David Mercil",
+   "licence": "Public domain",
+   "credit": "USS Sampson (DDG-102). Photo: U.S. Navy photo by Mass Communication Specialist 1st Class David Me... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3249693,
+   "size": 26061,
+   "sha256": "7cde911291217c909f60e31b528d7cdd1f22840a75d095c6b01163c62a35860a"
+  },
+  "ddg108_wayneemeyer": {
+   "label": "USS Wayne E. Meyer (DDG-108)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Kenneth Abbate",
+   "licence": "Public domain",
+   "credit": "USS Wayne E. Meyer (DDG-108). Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Kenneth... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3275754,
+   "size": 62434,
+   "sha256": "04d67a4fa64f1c03ccc8c8598dc4e9dc3dfe75d4a2d9f0bc9789956a9993420f"
+  },
+  "ddg113_johnfinn": {
+   "label": "USS John Finn (DDG-113)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist Randi Brown",
+   "licence": "Public domain",
+   "credit": "USS John Finn (DDG-113). Photo: U.S. Navy photo by Mass Communication Specialist Randi Brown \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3338188,
+   "size": 28033,
+   "sha256": "1867c20f040a16cb4f5d41e69a7d52b6623ccce16ff0012f335c6c0cac1dc281"
+  },
+  "ddg125_jackhlucas": {
+   "label": "USS Jack H. Lucas (DDG-125)",
+   "creator": "Petty Officer 2nd Class Mikal Chapman",
+   "licence": "Public domain",
+   "credit": "USS Jack H. Lucas (DDG-125). Photo: Petty Officer 2nd Class Mikal Chapman \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3366221,
+   "size": 31052,
+   "sha256": "ba3f1dd25b3d55410dd847d383c811cd9b356b681518c4687cfa680e9c248855"
+  },
+  "ddg52_barry": {
+   "label": "USS Barry (DDG-52)",
+   "creator": "U.S. Navy photo by Photographer\u2019s Mate Airman Philip V. Morrill",
+   "licence": "Public domain",
+   "credit": "USS Barry (DDG-52). Photo: U.S. Navy photo by Photographer\u2019s Mate Airman Philip V. Morrill \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3397273,
+   "size": 36336,
+   "sha256": "0d7357b948e0f048404f67c48dd98452c6e6458ac74c67b329fb9ef1b8449624"
+  },
+  "ddg54_curtiswilbur": {
+   "label": "USS Curtis Wilbur (DDG-54)",
+   "creator": "U.S. Navy photo by Photographer's Mate Airman Stephen W. Rowe",
+   "licence": "Public domain",
+   "credit": "USS Curtis Wilbur (DDG-54). Photo: U.S. Navy photo by Photographer's Mate Airman Stephen W. Rowe \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3433609,
+   "size": 43140,
+   "sha256": "7ea6ac8b4e2f443b55ea08593c9dae2a92b88641df63aa9c39de5d944ab0d231"
+  },
+  "ddg62_fitzgerald": {
+   "label": "USS Fitzgerald (DDG-62)",
+   "creator": "U.S. Navy photo by Photographer\u2019s Mate 3rd Class Bo J. Flannigan",
+   "licence": "Public domain",
+   "credit": "USS Fitzgerald (DDG-62). Photo: U.S. Navy photo by Photographer\u2019s Mate 3rd Class Bo J. Flannigan \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3476749,
+   "size": 46267,
+   "sha256": "4d7f187694d869b844b09b10b0658f3f444f66fe8d719a2a6e0d14d25a76d87b"
+  },
+  "ddg64_carney": {
+   "label": "USS Carney (DDG-64)",
+   "creator": "U.S. Navy photo by Petty Officer 3rd Class T. Logan Keown",
+   "licence": "Public domain",
+   "credit": "USS Carney (DDG-64). Photo: U.S. Navy photo by Petty Officer 3rd Class T. Logan Keown \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3523016,
+   "size": 41592,
+   "sha256": "76b62e483b69a1d9b7a86eaf040fac192cf1307687c4e6b7431f520bd3d78021"
+  },
+  "ddg72_mahan": {
+   "label": "USS Mahan (DDG-72)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist Seaman Vincent J. Street",
+   "licence": "Public domain",
+   "credit": "USS Mahan (DDG-72). Photo: U.S. Navy photo by Mass Communication Specialist Seaman Vincent J.... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3564608,
+   "size": 53518,
+   "sha256": "b9ae4a04f17957e6974fa1ee54b76e01207ea176e0b2c339fe80771e7ffe3cd2"
+  },
+  "ddg73_decatur": {
+   "label": "USS Decatur (DDG-73)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist First Class Ryan A. LeCompte",
+   "licence": "Public domain",
+   "credit": "USS Decatur (DDG-73). Photo: U.S. Navy photo by Mass Communication Specialist First Class Ryan A... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3618126,
+   "size": 95296,
+   "sha256": "a63c7b62ce63ec09136ae48b129ffe8af99de6f77315b96dbad14032950de45f"
+  },
+  "ddg75_donaldcook": {
+   "label": "USS Donald Cook (DDG-75)",
+   "creator": "U.S. Navy photo by Chief Journalist Alan J. Baribeau.",
+   "licence": "Public domain",
+   "credit": "USS Donald Cook (DDG-75). Photo: U.S. Navy photo by Chief Journalist Alan J. Baribeau. \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3713422,
+   "size": 68656,
+   "sha256": "55308852ffa30e44bf64a15801066be50a39f59e13e3477c3ee63e71ec18a224"
+  },
+  "ddg79_oscaraustin": {
+   "label": "USS Oscar Austin (DDG-79)",
+   "creator": "Mass Communication Specialist 2nd Class Ryan U. Kledzik/U.S. Navy",
+   "licence": "Public domain",
+   "credit": "USS Oscar Austin (DDG-79). Photo: Mass Communication Specialist 2nd Class Ryan U. Kledzik/U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3782078,
+   "size": 95674,
+   "sha256": "3380661eca4545216fd1e19dad27eda381bd62c650a64ed5afcc8091e7732950"
+  },
+  "ddg80_roosevelt": {
+   "label": "USS Roosevelt (DDG-80)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Jason R. Zalasky",
+   "licence": "Public domain",
+   "credit": "USS Roosevelt (DDG-80). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Jason R.... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3877752,
+   "size": 66931,
+   "sha256": "935ff17f956d1be38f1481f20b1282a5ceaedcf27156985e31de075b4a4e194d"
+  },
+  "ddg81_winstonschurchill": {
+   "label": "USS Winston S. Churchill (DDG-81)",
+   "creator": "U.S. Navy Photo by Photographer's Mate 2nd Class Shane McCoy.",
+   "licence": "Public domain",
+   "credit": "USS Winston S. Churchill (DDG-81). Photo: U.S. Navy Photo by Photographer's Mate 2nd Class Shane McCoy. \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 3944683,
+   "size": 58692,
+   "sha256": "235344a1dc6612b25907d85aa72e0bc7d3180c3af7beeeec23fc56c9842fbddb"
+  },
+  "ddg84_bulkeley": {
+   "label": "USS Bulkeley (DDG-84)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Coleman Thompson",
+   "licence": "Public domain",
+   "credit": "USS Bulkeley (DDG-84). Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Coleman... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4003375,
+   "size": 66465,
+   "sha256": "3aa750073acad1b5db9f4c99e74595f6af819258890162566a71bb5bbadae750"
+  },
+  "ddg85_mccampbell": {
+   "label": "USS McCampbell (DDG-85)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Adam K. Thomas",
+   "licence": "Public domain",
+   "credit": "USS McCampbell (DDG-85). Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Adam K.... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4069840,
+   "size": 47201,
+   "sha256": "558b60573e809f7260be59bcb85a77a43c8f91a8c5e8ac0da1d1a739917294e7"
+  },
+  "ddg88_preble": {
+   "label": "USS Preble (DDG-88)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Ron Reeves",
+   "licence": "Public domain",
+   "credit": "USS Preble (DDG-88). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Ron Reeves \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4117041,
+   "size": 52446,
+   "sha256": "22c31c1f578ad4c6cb7e689199bd789f019d074c804025d8aeb66ce5735376b7"
+  },
+  "ddg89_mustin": {
+   "label": "USS Mustin (DDG-89)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Bryan Reckard",
+   "licence": "Public domain",
+   "credit": "USS Mustin (DDG-89). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Bryan Re... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4169487,
+   "size": 47728,
+   "sha256": "225fba53d6b73564d9446cca25303c39b2341b0851d8cf06732fa65ce8b1444b"
+  },
+  "ddg91_pinckney": {
+   "label": "USS Pinckney (DDG-91)",
+   "creator": "U.S. Navy photo by Photographer's Mate 3rd Class Timothy F. Sosa",
+   "licence": "Public domain",
+   "credit": "USS Pinckney (DDG-91). Photo: U.S. Navy photo by Photographer's Mate 3rd Class Timothy F. Sosa \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4217215,
+   "size": 41539,
+   "sha256": "38ab57ee69eedf5bff10af3e135ce628f5ee34877436ef3a63842acbff742dd1"
+  },
+  "ddg92_momsen": {
+   "label": "USS Momsen (DDG-92)",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class James R. Evans",
+   "licence": "Public domain",
+   "credit": "USS Momsen (DDG-92). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class James R.... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4258754,
+   "size": 69400,
+   "sha256": "6135e14ae183ec557be2843c8abf7ed20faf9e9a7c35382fa9f600e97b91839f"
+  },
+  "ddg97_halsey": {
+   "label": "USS Halsey (DDG-97)",
+   "creator": "Official Navy Page from United States of America MC2 James R. Evans/U.S. Navy",
+   "licence": "Public domain",
+   "credit": "USS Halsey (DDG-97). Photo: Official Navy Page from United States of America MC2 James R. Evans... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4328154,
+   "size": 51402,
+   "sha256": "da9543d9bfdf64e5ae545470309ac92387f383aec678226bfb09c031962579dd"
+  },
+  "ddg98_forrestsherman": {
+   "label": "USS Forrest Sherman (DDG-98)",
+   "creator": "U.S. Navy photo by Mr. Paul Farley",
+   "licence": "Public domain",
+   "credit": "USS Forrest Sherman (DDG-98). Photo: U.S. Navy photo by Mr. Paul Farley \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4379556,
+   "size": 46830,
+   "sha256": "055f28c23cad3339bf01e3f5a9418647d51a9218f9438c1e0cd2da238627c49f"
+  },
+  "ddg99_farragut": {
+   "label": "USS Farragut (DDG-99)",
+   "creator": "MC2 Aaron Chase",
+   "licence": "Public domain",
+   "credit": "USS Farragut (DDG-99). Photo: MC2 Aaron Chase \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 4426386,
+   "size": 36189,
+   "sha256": "95788284fff1c9defbe27981355f4feb72043170cd7bb153ce5aeaa146ed1c38"
   },
   "dedalo": {
    "label": "Dedalo carrier",
@@ -518,9 +878,19 @@
    "licence": "Public domain",
    "credit": "Dedalo carrier. Photo: Lieutenant Commander John R. Leenhouts, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2735320,
+   "at": 4462575,
    "size": 76774,
    "sha256": "19b9e7c840207cdaa5da4b3e19625fa0350217bdc1f9aad2894ca3060bbafc5d"
+  },
+  "delta3_class": {
+   "label": "Delta III-class submarine",
+   "creator": "The original uploader was Victor12 at English Wikipedia .",
+   "licence": "Public domain",
+   "credit": "Delta III-class submarine. Photo: The original uploader was Victor12 at English Wikipedia . \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 4539349,
+   "size": 29321,
+   "sha256": "252af6748e3a3e29348f6955c8f7cdbaf71ca42b99b2dad0cd22a6ffdfee0898"
   },
   "delta4": {
    "label": "Delta IV class submarine",
@@ -528,7 +898,7 @@
    "licence": "Public domain",
    "credit": "Delta IV class submarine. Photo: US gov \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 2812094,
+   "at": 4568670,
    "size": 88020,
    "sha256": "2aeef2a0b5585d9bc7e0226d3191d5ece146a18acb563bf5b72b3d22245c0b63"
   },
@@ -538,7 +908,7 @@
    "licence": "Public domain",
    "credit": "Dokdo class LPH. Photo: Adam K. Thomas, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 2900114,
+   "at": 4656690,
    "size": 64168,
    "sha256": "dfc41ac751eb83ae1e1526c8fc051ac0c7acc8a57a558fa635cd9e2bb08b51f9"
   },
@@ -548,19 +918,19 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Andrea Doria class destroyer. Photo: user:gaetano56 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 2964282,
+   "at": 4720858,
    "size": 49581,
    "sha256": "06e46f6e8a915c945a8f4c8d87b9407a8d3b6aa4b043ee73db61b804c460a597"
   },
-  "durand": {
-   "label": "Luigi Durand de la Penne class",
-   "creator": "Julian Lupyan",
-   "licence": "CC0",
-   "credit": "Luigi Durand de la Penne class. Photo: Julian Lupyan \u00b7 CC0 \u00b7 cropped",
+  "durand_class": {
+   "label": "Durand de la Penne-class destroyer",
+   "creator": "PH1(NAO) JIM HAMPSHIRE, USN",
+   "licence": "Public domain",
+   "credit": "Durand de la Penne-class destroyer. Photo: PH1(NAO) JIM HAMPSHIRE, USN \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 3013863,
-   "size": 94485,
-   "sha256": "76f06755925315ec9bfcfb7909fe26fe730111737f00a5de83d796c74d58f056"
+   "at": 4770439,
+   "size": 40092,
+   "sha256": "b6d0c84f98b7fb2a53f9d73b7ad6261dc87cc90dd0810195b6b36b5f40d36de2"
   },
   "e2c": {
    "label": "E-2C Hawkeye",
@@ -568,7 +938,7 @@
    "licence": "Public domain",
    "credit": "E-2C Hawkeye. Photo: U.S. Navy photo by Lt. j.g. Andrew Leatherwood \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3108348,
+   "at": 4810531,
    "size": 76447,
    "sha256": "0416fc0fa17cffe2033734f94143fa872019f963995552e016685d7d8e89db7d"
   },
@@ -578,7 +948,7 @@
    "licence": "Public domain",
    "credit": "E-2D Advanced Hawkeye. Photo: US Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3184795,
+   "at": 4886978,
    "size": 42330,
    "sha256": "bea993524636f8c3aa6b6d0861ab6f9efc1254cf95caaa17ffe5c4a3a89e2d3d"
   },
@@ -588,7 +958,7 @@
    "licence": "Public domain",
    "credit": "E-3 Sentry. Photo: U.S. Air Force photo by 1st. Lt. Kinder Blacke \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3227125,
+   "at": 4929308,
    "size": 34888,
    "sha256": "52cbc8283ca3fffd229610d38c88af9f22471eb360200a2b0e80faa5235ad4ac"
   },
@@ -598,7 +968,7 @@
    "licence": "Public domain",
    "credit": "E-7A Wedgetail \u2014 RAAF. Photo: U.S. Air Force photo by Lawrence Crespo \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3262013,
+   "at": 4964196,
    "size": 32946,
    "sha256": "4a9c61fa54fe62ec53ce9cc6c2df600914e61672927c6139bd2e8f48b9e9a435"
   },
@@ -608,7 +978,7 @@
    "licence": "Public domain",
    "credit": "EA-18G Growler. Photo: Mass Communication Specialist Seaman Leon Vonguyen \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3294959,
+   "at": 4997142,
    "size": 56392,
    "sha256": "01a8e24934bf470d0f0d541b7afe6e4f1f871aec75d8e6e620a94f900de81ef4"
   },
@@ -618,7 +988,7 @@
    "licence": "Public domain",
    "credit": "EA-6B Prowler. Photo: U.S. Navy photo by Illustrator Draftsman Seaman William T. Jenkins \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3351351,
+   "at": 5053534,
    "size": 49318,
    "sha256": "d5cbaddd3bb0cd24f3a038baf6597d71585b6bf8c28a9b9b2a63d686520593ff"
   },
@@ -628,9 +998,19 @@
    "licence": "CC BY 4.0",
    "credit": "Kawasaki RC-2 \u2014 related reference. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3400669,
+   "at": 5102852,
    "size": 42911,
    "sha256": "7f819046c1bc0a50cfdf7f2cf34225068592680200b2db3bfaa5bb88b784f79a"
+  },
+  "echo2_class": {
+   "label": "Echo II-class submarine",
+   "creator": "employed US Navy",
+   "licence": "Public domain",
+   "credit": "Echo II-class submarine. Photo: employed US Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 5145763,
+   "size": 91521,
+   "sha256": "d8c7aabb09df12e37d83aa4e104de8648d59ebc4565d0ee2395e92969812006b"
   },
   "edar": {
    "label": "EDA-R landing craft",
@@ -638,9 +1018,29 @@
    "licence": "CC BY-SA 2.0",
    "credit": "EDA-R landing craft. Photo: Marinha do Brasil \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 3443580,
+   "at": 5237284,
    "size": 58466,
    "sha256": "aeac80b4299cef6509a18ae3eee0c67c72188b1923657422bf4793ff5846d658"
+  },
+  "ef18_spain": {
+   "label": "EF-18A Hornet (Spanish Air and Space Force)",
+   "creator": "Contando Estrelas from Vigo, Espa\u00f1a / Spain",
+   "licence": "CC BY-SA 2.0",
+   "credit": "EF-18A Hornet (Spanish Air and Space Force). Photo: Contando Estrelas from Vigo, Espa\u00f1a / Spain \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 5295750,
+   "size": 16065,
+   "sha256": "99bfa6a42d4555a61281eb4141eb67feeabd2b0eaf4db10b00afbb7c161ce776"
+  },
+  "ef2000_spain": {
+   "label": "Eurofighter Typhoon C.16 (Spanish Air and Space Force)",
+   "creator": "Ej\u00e9rcito del Aire Ministerio de Defensa Espa\u00f1a",
+   "licence": "CC BY-SA 2.0",
+   "credit": "Eurofighter Typhoon C.16 (Spanish Air and Space Force). Photo: Ej\u00e9rcito del Aire Ministerio de Defensa Espa\u00f1a \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 5311815,
+   "size": 61228,
+   "sha256": "3b2674a7d17e2e4b35f32a2d29167a8a87b3f660f005482bf72cc826a6af8239"
   },
   "enterprise": {
    "label": "USS Enterprise CVN-65",
@@ -648,7 +1048,7 @@
    "licence": "Public domain",
    "credit": "USS Enterprise CVN-65. Photo: U.S. Navy photo by Photographer's Mate Airman Rob Gaston \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 3502046,
+   "at": 5373043,
    "size": 74536,
    "sha256": "c27d3cd2d9a537ab2b5c8ee9a25d0b540416aa81efaf2c96efedaf966fb6bdc0"
   },
@@ -658,7 +1058,7 @@
    "licence": "Public domain",
    "credit": "EP-3E Aries II. Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Bobby J.... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3576582,
+   "at": 5447579,
    "size": 21167,
    "sha256": "5cc060fa40dcfc8a6cfc950ccb182bfa2d661a0768aa37fbf6fb0708baae4a35"
   },
@@ -668,7 +1068,7 @@
    "licence": "Public domain",
    "credit": "ES-3A Shadow. Photo: U.S. Navy; The original uploader was Morven at English Wikipedia .,... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3597749,
+   "at": 5468746,
    "size": 39143,
    "sha256": "8bfd0c02b405271eb82459af4778326b81929038bc8feb54c45cc368421eaaaa"
   },
@@ -678,7 +1078,7 @@
    "licence": "CC BY 2.0",
    "credit": "F-104 Starfighter. Photo: FaceMePLS \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3636892,
+   "at": 5507889,
    "size": 64503,
    "sha256": "9f56ffd49012e4e39c08c4c785be518ec83a01406837c4980d8acb7edde0b190"
   },
@@ -688,7 +1088,7 @@
    "licence": "Public domain",
    "credit": "F-117 Nighthawk. Photo: United States Air Force \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3701395,
+   "at": 5572392,
    "size": 42977,
    "sha256": "635e24bd6fd8c6129f85162e1baf6ce9034569ab30394c6c97ad6e1f90b98025"
   },
@@ -698,7 +1098,7 @@
    "licence": "Public domain",
    "credit": "F125 Baden-Wuerttemberg-class MLU. Photo: Petty Officer 1st Class John Bellino \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 3744372,
+   "at": 5615369,
    "size": 77610,
    "sha256": "63db51df5149543f3f406853c1fcd80e350ec2abb3800d2d4c303ad37f9f4073"
   },
@@ -708,7 +1108,7 @@
    "licence": "Public domain",
    "credit": "F-14D Tomcat. Photo: U.S. Navy photo by Photographer's Mate 2nd Class Daniel J. McLain \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3821982,
+   "at": 5692979,
    "size": 47523,
    "sha256": "c4666c04a95d4a78cc81e71b9bc87ac1d3a8efc15eac1993ffd533f4c62e7220"
   },
@@ -718,7 +1118,7 @@
    "licence": "Public domain",
    "credit": "F-15C Eagle. Photo: Sgt. Chris Putnam \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3869505,
+   "at": 5740502,
    "size": 60293,
    "sha256": "39678bbcd062ed8663df9c59ceeb1ed4d27189a3d6ef72f8ed0aa4a90cdb421d"
   },
@@ -728,9 +1128,39 @@
    "licence": "CC0",
    "credit": "F-15J \u2014 JASDF. Photo: Balon Greyjoy \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3929798,
+   "at": 5800795,
    "size": 54711,
    "sha256": "9ab9c2ace734e21691c076aac577614d1a9e30f5c9ae65466e8722dcd036ded3"
+  },
+  "f16_chile": {
+   "label": "F-16 (Chilean Air Force)",
+   "creator": "Hippocamelus",
+   "licence": "CC BY-SA 3.0",
+   "credit": "F-16 (Chilean Air Force). Photo: Hippocamelus \u00b7 CC BY-SA 3.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 5855506,
+   "size": 13681,
+   "sha256": "d4d40c532fc04953f607bf4c40897235b1c5c4f254cf9a016fa0e6050a2072b3"
+  },
+  "f16_hellenic": {
+   "label": "F-16C Block 52+ (Hellenic Air Force)",
+   "creator": "Jakub Ha\u0142un",
+   "licence": "CC BY-SA 4.0",
+   "credit": "F-16C Block 52+ (Hellenic Air Force). Photo: Jakub Ha\u0142un \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 5869187,
+   "size": 53031,
+   "sha256": "3af9d6820c063774921df5964680edb49bf0812065d286ae31b77ff3e26f9c2a"
+  },
+  "f16_poland": {
+   "label": "F-16C Block 52+ (Polish Air Force)",
+   "creator": "Gerard van der Schaaf",
+   "licence": "CC BY 2.0",
+   "credit": "F-16C Block 52+ (Polish Air Force). Photo: Gerard van der Schaaf \u00b7 CC BY 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 5922218,
+   "size": 30543,
+   "sha256": "c398d3a25d3087d3b2bb099be6917ed03d585bd713888292616ed861ddc48fc3"
   },
   "f16c": {
    "label": "F-16C Fighting Falcon",
@@ -738,7 +1168,7 @@
    "licence": "Public domain",
    "credit": "F-16C Fighting Falcon. Photo: Master Sgt. Benjamin Bloker \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 3984509,
+   "at": 5952761,
    "size": 95101,
    "sha256": "9bae5f20a62d695e42b7dd4d17cd775160ab69c2b047ddcb159f8c91d21098a5"
   },
@@ -748,7 +1178,7 @@
    "licence": "Public domain",
    "credit": "F-22A Raptor. Photo: F-22_Raptor.JPG : Master Sgt. Andy Dunaway \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4079610,
+   "at": 6047862,
    "size": 28355,
    "sha256": "e10445ace57158e946ebfeaabf15c4113f513b184879e9740eacfb97b7fce571"
   },
@@ -758,7 +1188,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "F-2A \u2014 JASDF. Photo: Jerry Gunner from Lincoln, UK \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4107965,
+   "at": 6076217,
    "size": 37035,
    "sha256": "c55c9b72301bd3c6fecea028a6576aca3f2a07a0d993ac8efa8f6eb1e0305692"
   },
@@ -768,7 +1198,7 @@
    "licence": "Public domain",
    "credit": "F-35A \u2014 RAAF. Photo: U.S. Air Force photo by Senior Airman J. Michael Pe\u00f1a \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4145000,
+   "at": 6113252,
    "size": 58591,
    "sha256": "2bfc036cad43ace1b2d4a31ee6c9d77d06bd7a8127e82f17d11262070c93fe76"
   },
@@ -778,7 +1208,7 @@
    "licence": "Public domain",
    "credit": "F-35C Lightning II. Photo: Dane Wiedmann \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4203591,
+   "at": 6171843,
    "size": 42275,
    "sha256": "f59bdb6b322cc82d201e4bdf691da858d118632c12eb76fc7d0047b052823b23"
   },
@@ -788,7 +1218,7 @@
    "licence": "Public domain",
    "credit": "ROKAF F-5E. Photo: TSgt. Ken Hammond, USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4245866,
+   "at": 6214118,
    "size": 51565,
    "sha256": "2c7e7230c04f3ee0bf498e1a706d28ae6b4403fb52099492e860a0b46a7115c2"
   },
@@ -798,9 +1228,39 @@
    "licence": "CC BY-SA 4.0",
    "credit": "F-8 Crusader. Photo: Anidaat \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4297431,
+   "at": 6265683,
    "size": 41966,
    "sha256": "81ed8d992dcac6a67b638fc1e7ed5ca8c23b305bca1f5ae637aadbf74393b2f8"
+  },
+  "f8e_crusader": {
+   "label": "F-8E Crusader",
+   "creator": "U.S. Navy",
+   "licence": "Public domain",
+   "credit": "F-8E Crusader. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 6307649,
+   "size": 39458,
+   "sha256": "2a6b3959563abd6db8f783ec74a5be048759b8cf203ab48416e780bea8e4da62"
+  },
+  "f8h_paf": {
+   "label": "F-8H Crusader (Philippine Air Force)",
+   "creator": "U.S. Navy",
+   "licence": "Public domain",
+   "credit": "F-8H Crusader (Philippine Air Force). Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 6347107,
+   "size": 35387,
+   "sha256": "db590cbe5967146cdbc8f5ad2e59cf62a6aafd7767e463585ab0b05dbb9b7d03"
+  },
+  "f8j_crusader": {
+   "label": "F-8J Crusader",
+   "creator": "U.S. Navy",
+   "licence": "Public domain",
+   "credit": "F-8J Crusader. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 6382494,
+   "size": 51095,
+   "sha256": "310296719c7b4755b49684f8ea78ec400085b1f099bdc3939d973c0efebcb637"
   },
   "fa18c": {
    "label": "F/A-18C Hornet",
@@ -808,7 +1268,7 @@
    "licence": "Public domain",
    "credit": "F/A-18C Hornet. Photo: U.S. Navy photo by Photographer's Mate 3rd Class Jonathan Chandler \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4339397,
+   "at": 6433589,
    "size": 48784,
    "sha256": "5adad142ee61930741ff0d5ac8299ff93d7f3f3966fceb8224830a1a4736ccf0"
   },
@@ -818,7 +1278,7 @@
    "licence": "Public domain",
    "credit": "F/A-18D Hornet. Photo: William Lewis \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4388181,
+   "at": 6482373,
    "size": 29773,
    "sha256": "ba551db298e06b4bb9eaad2d9534eb9b3819d2f4543b45c7d0a4f603ce683df5"
   },
@@ -828,7 +1288,7 @@
    "licence": "Public domain",
    "credit": "F/A-18E Super Hornet. Photo: Official U.S. Navy Page from United States of America Mass Communic... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4417954,
+   "at": 6512146,
    "size": 48635,
    "sha256": "b1d04b498a5d2092ac5aa3532c99d2f37402869fc20b33e1aa9ecf310fa881b8"
   },
@@ -838,7 +1298,7 @@
    "licence": "Public domain",
    "credit": "F/A-18F Super Hornet. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class James R.... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4466589,
+   "at": 6560781,
    "size": 36211,
    "sha256": "2175de80dc8ca9e41f78f806430104b4cf15fe4a6eb17c8355401e84860fb024"
   },
@@ -848,7 +1308,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "ROKAF FA-50 Fighting Eagle. Photo: Republic of Korea Armed Forces \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4502800,
+   "at": 6596992,
    "size": 39062,
    "sha256": "0358f7b531e152942b337ee5432a9d93e4f03df4cfe1beaf0f722ce8b2659746"
   },
@@ -858,7 +1318,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Amiral Ronarc'h class FDI. Photo: Oleg Yunakov \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 4541862,
+   "at": 6636054,
    "size": 70847,
    "sha256": "d22987f493b18703186aebadcef53018d821b0d5ef7fd5673c9ab2f17368f3ce"
   },
@@ -868,7 +1328,7 @@
    "licence": "Public domain",
    "credit": "Gerald R. Ford class. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Ridge Leoni \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 4612709,
+   "at": 6706901,
    "size": 75932,
    "sha256": "0962d7c85a4da9bc81f7475914f6b898b47f56b5ace2c9b2d5ff8f61c4c3feab"
   },
@@ -878,9 +1338,19 @@
    "licence": "Public domain",
    "credit": "Forrestal class. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 4688641,
+   "at": 6782833,
    "size": 89583,
    "sha256": "fb0b0ff2155c2fd1dac34ff265f19189f1ad986ec4bc1b64dd6290ed26c0f317"
+  },
+  "foxtrot_class": {
+   "label": "Foxtrot-class submarine",
+   "creator": "Unknown, US Navy",
+   "licence": "Public domain",
+   "credit": "Foxtrot-class submarine. Photo: Unknown, US Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 6872416,
+   "size": 74257,
+   "sha256": "a2fb146b6cc5c817894e0aff689c7046625441be4710d749ef33ed6ed007d125"
   },
   "freedom": {
    "label": "Freedom class",
@@ -888,7 +1358,7 @@
    "licence": "Public domain",
    "credit": "Freedom class. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Michael... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 4778224,
+   "at": 6946673,
    "size": 56293,
    "sha256": "d34b2d25644ef13ba740beb830f64b8588345ea15111df38df620c7c4dee65ef"
   },
@@ -898,9 +1368,19 @@
    "licence": "CC BY 2.0",
    "credit": "Fremantle class patrol boat. Photo: Rae Allen from Brisbane, Australia \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 4834517,
+   "at": 7002966,
    "size": 47215,
    "sha256": "22f94d5d03511642be5bc39985f3a4933732183f7a3f2e3c7f2d9e1d446ce8cc"
+  },
+  "fremm_bergamini": {
+   "label": "Bergamini-class frigate (FREMM, Italy)",
+   "creator": "Cdr. Fernando Estrella",
+   "licence": "Public domain",
+   "credit": "Bergamini-class frigate (FREMM, Italy). Photo: Cdr. Fernando Estrella \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 7050181,
+   "size": 26032,
+   "sha256": "585766b11c282f716187eb33fa9f9fc6d2969146d1080101c7dcf91aee15ffb5"
   },
   "fury": {
    "label": "YFQ-44 test aircraft / Fury reference",
@@ -908,7 +1388,7 @@
    "licence": "Public domain",
    "credit": "YFQ-44 test aircraft / Fury reference. Photo: U.S. Air Force \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 4881732,
+   "at": 7076213,
    "size": 66565,
    "sha256": "2dafaf37654fbe709eb32d7363f8d0bd4c501ee4f7d2c8e74ec0d78c79743350"
   },
@@ -918,7 +1398,7 @@
    "licence": "Public domain",
    "credit": "Kirov-class cruiser Kalinin (085, later Admiral Nakhimov), 1991 \u2014 Class photo. Photo: USN \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 4948297,
+   "at": 7142778,
    "size": 66583,
    "sha256": "b80bca30a075b38c208d42fcb68750ac3df56ce9afbff6b44e6fc0120db3178e"
   },
@@ -928,7 +1408,7 @@
    "licence": "CC0",
    "credit": "Andrea Doria-class cruiser Caio Duilio (C 554), Taranto 1985 (class photo). Photo: Jk4u59 \u00b7 CC0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5014880,
+   "at": 7209361,
    "size": 44019,
    "sha256": "6fd58cd1cc19d78ab43baa9ae0bc604e3c6127e6b07b917e86338737c649fb3b"
   },
@@ -938,7 +1418,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Helicopter cruiser Vittorio Veneto (C 550) at Malaga. Photo: Antonio Mu\u00f1oz Criado \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5058899,
+   "at": 7253380,
    "size": 71842,
    "sha256": "6c4e28aa9bf68e3967b8bfd4b7b346757e2f4394e6c1a3edcd413e6052f25f45"
   },
@@ -948,7 +1428,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Audace-class destroyers Ardito (D 550) and Audace (D 551), laid up at La Spezia (class photo). Photo: Basilicofresco \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5130741,
+   "at": 7325222,
    "size": 64999,
    "sha256": "8687c2c1a0c962ec79aab159e455eb89db0cfbb2ab2923a2df629d0d50f8708e"
   },
@@ -958,7 +1438,7 @@
    "licence": "CC BY 2.1 es",
    "credit": "Alpino-class frigate Carabiniere (F 581). Photo: Javier Bueno Iturbe \u00b7 CC BY 2.1 es \u00b7 cropped",
    "kind": "ship",
-   "at": 5195740,
+   "at": 7390221,
    "size": 56368,
    "sha256": "a2a47a4b8477d6f51ee3ad96a688c4e2a8709f630b08f40c255c3c2bcf2cca4f"
   },
@@ -968,7 +1448,7 @@
    "licence": "CC0",
    "credit": "City-class minehunter BNS Oostende (M940), fitting out at Concarneau (class photo). Photo: Gloriouswarship \u00b7 CC0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5252108,
+   "at": 7446589,
    "size": 70944,
    "sha256": "f7c1aced34487d3b6e61d62bed933d0de87c4897809c8b8299c6aa0d4579cabf"
   },
@@ -978,7 +1458,7 @@
    "licence": "Public domain",
    "credit": "F123 Brandenburg-class frigate Brandenburg (F 215), Tallinn 2007 (class photo). Photo: Avalikarvamus at English Wikipedia \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5323052,
+   "at": 7517533,
    "size": 60668,
    "sha256": "85e59c4eab5dabe102bc878791088ec76b0992ba0afa843709c9509740e1062e"
   },
@@ -988,7 +1468,7 @@
    "licence": "Public domain",
    "credit": "F124 Sachsen-class frigate Sachsen (F 219), Mayport 2007 (class photo). Photo: Mass Communication Specialist 2nd Class Elizabeth Williams, USN \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5383720,
+   "at": 7578201,
    "size": 55593,
    "sha256": "e148ab481facdf68899b597e9607f6745b4fa2fbc533067ba5cfcdc786c0ac8c"
   },
@@ -998,7 +1478,7 @@
    "licence": "Public domain",
    "credit": "BRP Jose Rizal (FF-150), RIMPAC 2020. Photo: Mass Communication Specialist Seaman Lily Gebauer \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5439313,
+   "at": 7633794,
    "size": 52570,
    "sha256": "69d752edc2deb54d580085d8cb5f997f2ac0a386b6525f992b5059c2487e7c5c"
   },
@@ -1008,7 +1488,7 @@
    "licence": "Public domain",
    "credit": "BRP Gregorio del Pilar (PF-15), Pearl Harbor 2011. Photo: Petty Officer 2nd Class Mark Logico \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5491883,
+   "at": 7686364,
    "size": 45398,
    "sha256": "88d70236799d33a0ea79354b2315787b30053caf6526996ee9469f0f72c66ab2"
   },
@@ -1018,7 +1498,7 @@
    "licence": "Public domain",
    "credit": "French aircraft carrier Clemenceau (R98), 1981. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5537281,
+   "at": 7731762,
    "size": 52191,
    "sha256": "b26a92729b11d93ac052207d9d52bcd9a165e52059a00ca079e738bc3db08bec"
   },
@@ -1028,7 +1508,7 @@
    "licence": "CC BY 2.0",
    "credit": "Galicia-class LPD at Rota. Photo: Curimedia \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5589472,
+   "at": 7783953,
    "size": 71197,
    "sha256": "957e9e0e0b6aba2c45a73a46006f79e79f9151b4980c56d6ec7a89f2da434588"
   },
@@ -1038,7 +1518,7 @@
    "licence": "Public domain",
    "credit": "Soviet Don-class submarine tender (963), 1970. Photo: National Museum of the U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5660669,
+   "at": 7855150,
    "size": 53532,
    "sha256": "5b164a25b4c774bd349ecfd205af084c72bbf01a9a85e493f21051094d913789"
   },
@@ -1048,7 +1528,7 @@
    "licence": "CC BY 2.0",
    "credit": "HMAS Advance (P83), Attack-class patrol boat (museum ship, Sydney). Photo: sv1ambo \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5714201,
+   "at": 7908682,
    "size": 77069,
    "sha256": "d3e9dadba72f1bb0551a35f2b9f1914d07e5b7e8807657b930927f5c54734e26"
   },
@@ -1058,7 +1538,7 @@
    "licence": "Public domain",
    "credit": "HMAS Melbourne (R21), 1967. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5791270,
+   "at": 7985751,
    "size": 48655,
    "sha256": "8ce85b9f1f430507e8ce385b2cf583a187d0198ffcf6640c15fb84e317bfada0"
   },
@@ -1068,7 +1548,7 @@
    "licence": "Public domain",
    "credit": "HMAS Sydney (FFG 03), Adelaide class, 2009. Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Chad R.... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5839925,
+   "at": 8034406,
    "size": 54760,
    "sha256": "0f40d908d4014a5828e517dcc58258a95c611944425091de661d29b1a06f72cd"
   },
@@ -1078,7 +1558,7 @@
    "licence": "CC BY 2.0",
    "credit": "HMAS Tobruk (L50) departing Fort Hill Wharf, Darwin, 2012. Photo: Ken Hodge from Darwin, Australia \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 5894685,
+   "at": 8089166,
    "size": 40847,
    "sha256": "5e031b85509168f3505c4139264ca83501fbf9dd728b0c4e8c7a526fdebc4ac5"
   },
@@ -1088,7 +1568,7 @@
    "licence": "Public domain",
    "credit": "Rothesay-class frigate HMS Rothesay (F107), 1987. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 5935532,
+   "at": 8130013,
    "size": 84752,
    "sha256": "412f3f8cc9734895026f3391078841d1b4aeabcc89acb3c04d51484dcddc0b9b"
   },
@@ -1098,7 +1578,7 @@
    "licence": "Public domain",
    "credit": "INS Visakhapatnam (D66), 2024. Photo: U.S. Navy photo by Lt. j.g. Alexandra Morris \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6020284,
+   "at": 8214765,
    "size": 42442,
    "sha256": "e3e735b212871e2e25890c67fd07c9577efd2da4dae5d75dbfac238f127bb636"
   },
@@ -1108,7 +1588,7 @@
    "licence": "Public domain",
    "credit": "JS Hy\u016bga (DDH-181), 2009. Photo: Reann S. Mommsen, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6062726,
+   "at": 8257207,
    "size": 38164,
    "sha256": "e775ee2017c310473bf15faa84d1ef00fb672b28f6cedd307b870c8ead385f18"
   },
@@ -1118,7 +1598,7 @@
    "licence": "Public domain",
    "credit": "Kara-class (Project 1134B) cruiser, pennant 539 (Class photo). Photo: unknown; National Archive # NN33300514 2005-06-30 \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6100890,
+   "at": 8295371,
    "size": 55838,
    "sha256": "5d1fad97ff0d743813406f211c04aacd98ade9eca334c5d08e9347b56e9311ef"
   },
@@ -1128,7 +1608,7 @@
    "licence": "OGL v1.0",
    "credit": "Slava-class cruiser Marshal Ustinov (055), post-modernisation. Photo: Photo: LPHOT SEELEY/MOD \u00b7 OGL v1.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6156728,
+   "at": 8351209,
    "size": 72854,
    "sha256": "096c970798aba291068d3993613815ee28fe028ca8fbedc0257294bfeab54070"
   },
@@ -1138,7 +1618,7 @@
    "licence": "Public domain",
    "credit": "NAM Atl\u00e2ntico (A140). Photo: Marinha do Brasil \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6229582,
+   "at": 8424063,
    "size": 64484,
    "sha256": "3f9260da488b78116442a7473e2c1c4388b64f1ebd4a93658408013052b0f35e"
   },
@@ -1148,7 +1628,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Tamandar\u00e9-class frigate Tamandar\u00e9 (F200). Photo: Marinha do Brasil \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6294066,
+   "at": 8488547,
    "size": 51359,
    "sha256": "66618f8d6d77c48800698f7a48bd1373b5fa344fda3be1d9378d6736e692497f"
   },
@@ -1158,7 +1638,7 @@
    "licence": "Public domain",
    "credit": "PNS Alamgir (F260), O.H. Perry-class frigate. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Rawad Ma... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6345425,
+   "at": 8539906,
    "size": 72374,
    "sha256": "ed061d9cfa15e2332504ebb5d9133ba650b4572971106701527ede94ef3b5532"
   },
@@ -1168,7 +1648,7 @@
    "licence": "Public domain",
    "credit": "Ulsan-class frigate ROKS Kyongbuk (FF-956), RIMPAC 92. Photo: PH2 M. CORREA, USN \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6417799,
+   "at": 8612280,
    "size": 76777,
    "sha256": "f5f5acd579d40a44914c53905aa422f6a213b1e4466b0a5871acd9d88ee0ccee"
   },
@@ -1178,7 +1658,7 @@
    "licence": "Public domain",
    "credit": "Daegu-class frigate ROKS Seoul (FFG-821). Photo: Petty Officer 2nd Class Thomas B. Contant \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6494576,
+   "at": 8689057,
    "size": 19368,
    "sha256": "36bc111566a575a1681dfdb5faa475e1db9a5bedb1282fb1935dce398204b650"
   },
@@ -1188,7 +1668,7 @@
    "licence": "Public domain",
    "credit": "Pohang-class corvette ROKS Sinseong (PCC-783). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Corey Truax \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6513944,
+   "at": 8708425,
    "size": 41542,
    "sha256": "c2215de18bee1458360268e22c064a09b32a91cf93ad09da7711a23b0eaaa96c"
   },
@@ -1198,7 +1678,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Chamsuri-class patrol boat PKM-279 (class photo). Photo: Hunini \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6555486,
+   "at": 8749967,
    "size": 88122,
    "sha256": "7d2f70d232b5218d2da1cf4ce95fbbda6e2921ab28cb096db2af65e2f4b4ce02"
   },
@@ -1208,7 +1688,7 @@
    "licence": "Public domain",
    "credit": "Skoryy-class destroyer (Soviet Ser'yoznyi, class photo). Photo: US Navy photo \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6643608,
+   "at": 8838089,
    "size": 84192,
    "sha256": "513d0668eddb7623c227549b8d4707c6411ce865cf5388ddb9f26e44cda7153a"
   },
@@ -1218,7 +1698,7 @@
    "licence": "Public domain",
    "credit": "Riga-class frigate (Soviet SKR-57, class photo). Photo: Stokes \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6727800,
+   "at": 8922281,
    "size": 55289,
    "sha256": "bd609fa752bd84466155f39591f8aca53199cdfa910790be1257e6bf0a03719f"
   },
@@ -1228,7 +1708,7 @@
    "licence": "Public domain",
    "credit": "USS Shiloh (CG-67) fires a Tomahawk, Operation Desert Strike, 1996. Photo: U.S. Navy photo \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6783089,
+   "at": 8977570,
    "size": 56235,
    "sha256": "c81cf5eadf13e78abaf259466794b696175b39c8b259fa65dee19f80bda4cb3b"
   },
@@ -1238,7 +1718,7 @@
    "licence": "CC BY 3.0",
    "credit": "Type 037II missile boat Nanhai (772), Hong Kong garrison. Photo: Tksteven \u00b7 CC BY 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6839324,
+   "at": 9033805,
    "size": 68021,
    "sha256": "37afdf145db591039341234d55b1b240ca8c1c04d0fe8344de366136a728afa3"
   },
@@ -1248,7 +1728,7 @@
    "licence": "Public domain",
    "credit": "Type 052C destroyer Lanzhou (170). Photo: CSR Report RL33153 China Naval Modernization: Implications for U.S.... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 6907345,
+   "at": 9101826,
    "size": 37057,
    "sha256": "1e171eeafbd0554ea08674544ba955fd11ba07672e3e5a7ad9f32cc65e6ccec6"
   },
@@ -1258,7 +1738,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Type 052D destroyer Jiaozuo (163). Photo: Bestalex \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6944402,
+   "at": 9138883,
    "size": 51816,
    "sha256": "02055df8f18d865ff0f7e946c70c76d97f070c0050878fffe1baf4fd8d1c157b"
   },
@@ -1268,7 +1748,7 @@
    "licence": "CC BY 2.0",
    "credit": "Type 054 frigate Ma'anshan (525). Photo: mclarenshen \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 6996218,
+   "at": 9190699,
    "size": 73398,
    "sha256": "1561366ff1e2aecfcecfc92b08914e347f7ec17fa581c7260b490aff0e897cc9"
   },
@@ -1278,7 +1758,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Chilean Scorp\u00e8ne-class submarine off Valpara\u00edso. Photo: Florian W\u00f6hrl \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 7069616,
+   "at": 9264097,
    "size": 65469,
    "sha256": "7269673758118a175c0a7ebf66282d1aa6f248a4c7776aebb028dcc9b7698028"
   },
@@ -1288,7 +1768,7 @@
    "licence": "Public domain",
    "credit": "F-35B Lightning II, VMFAT-501, USMC. Photo: National Museum of the U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7135085,
+   "at": 9329566,
    "size": 39711,
    "sha256": "1ae4ea9656c767f0272708e9ad28b7409fa65d80272ee65f51fea22628ee2ea4"
   },
@@ -1298,7 +1778,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "P-3AM Orion, For\u00e7a A\u00e9rea Brasileira. Photo: Marinha do Brasil \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7174796,
+   "at": 9369277,
    "size": 52297,
    "sha256": "2997eb2023d8c089bb580335ef92e564c1c074e1bf9be8cebd82964e6ed13922"
   },
@@ -1308,7 +1788,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Brazilian Navy AF-1 Skyhawk landing on NAe Sao Paulo. Photo: Marinha do Brasil \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7227093,
+   "at": 9421574,
    "size": 86937,
    "sha256": "fc7326b668d0ccc3c1c68365ece11ffc1e94e88b9bd43ff4c2c09aa44cc75a84"
   },
@@ -1318,7 +1798,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Brazilian Air Force F-5E Tiger II (1st/1st GAvCa, 2005). Photo: Guilherme Bystronski \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7314030,
+   "at": 9508511,
    "size": 19515,
    "sha256": "778db75583675ef9b54370e048d4b8808f23dd59ea9acf4f49c01a07a9149513"
   },
@@ -1328,7 +1808,7 @@
    "licence": "Public domain",
    "credit": "Brazilian Navy UH-15 Super Cougar N-7102 over USS America. Photo: Petty Officer 1st Class Lewis Hunsaker \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7333545,
+   "at": 9528026,
    "size": 65659,
    "sha256": "837f43571212899bee7ed9c7f698b848176ae7639d7deb31f94c218a92c44a84"
   },
@@ -1338,7 +1818,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Chilean Air Force F-5E Tigre III. Photo: Chris Lofting \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7399204,
+   "at": 9593685,
    "size": 31991,
    "sha256": "2a8a1237784a4dbd21075c33604979a65c1cfe3aa4e4860f08f7905172071ef7"
   },
@@ -1348,7 +1828,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Forpost UAV (pre-localisation) - class photo. Photo: Vitaly V. Kuzmin \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7431195,
+   "at": 9625676,
    "size": 65765,
    "sha256": "daedd63ca62574d29a69f7b16e7a6978c8a863d276d5c287a13bf47cba92abcd"
   },
@@ -1358,7 +1838,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Kamov Ka-27PL Helix-A, Russian Navy (yellow 09). Photo: Igor Dvurekov \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7496960,
+   "at": 9691441,
    "size": 41860,
    "sha256": "fe1be4c78aa6caf9c21566f68787c22918e78852680d3d78628122dbdcc8fc2d"
   },
@@ -1368,7 +1848,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Dassault Etendard IVM, Marine nationale (60). Photo: Ad Meskens \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7538820,
+   "at": 9733301,
    "size": 68617,
    "sha256": "df6f78714eda837cfecc395bf0b7dd0efcfcab0861d4d9161a55d9d5b992e4d9"
   },
@@ -1378,7 +1858,7 @@
    "licence": "CC BY 3.0",
    "credit": "Sud-Est Aquilon 203 (Sea Venom family), Lorient 1973. Photo: RuthAS \u00b7 CC BY 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7607437,
+   "at": 9801918,
    "size": 71843,
    "sha256": "e338feff7303dcbe19fa96df89b0e38614f0182163dbde623f423b9c9c88e57a"
   },
@@ -1388,7 +1868,7 @@
    "licence": "CC BY 2.0",
    "credit": "Eurocopter AS332 Super Puma, French Air Force (2233/FY). Photo: Mark Harkin \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7679280,
+   "at": 9873761,
    "size": 53658,
    "sha256": "fb994946bd7afe7c3a7c9a7e52dcf9d60cb42e85b9c30df2713746e7ac55b998"
   },
@@ -1398,7 +1878,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Airbus VSR700 rotary-wing drone (demonstrator, ILA Berlin). Photo: Henning Rolapp \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7732938,
+   "at": 9927419,
    "size": 76789,
    "sha256": "5298a72ece55becf3f5cf8ab630d448a3438885cac74afb9dc48764d0345033b"
   },
@@ -1408,7 +1888,7 @@
    "licence": "Public domain",
    "credit": "Dassault Mirage IIIE, Arm\u00e9e de l'Air (EC 2/4, 1986). Photo: USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7809727,
+   "at": 10004208,
    "size": 44459,
    "sha256": "fa2d80515349796f022fb80bcc570181d7c0e059e48bc78295ab0f79a84c94a1"
   },
@@ -1418,7 +1898,7 @@
    "licence": "CC BY 3.0",
    "credit": "Eurocopter AS350 B3 Ecureuil (Wucher Helicopter, Austria). Photo: Marek Slusarczyk \u00b7 CC BY 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7854186,
+   "at": 10048667,
    "size": 24302,
    "sha256": "02c47f55f6d48ca786d4cb33772b89c74c63218894f8cad8d9d4efdcef0e7b2b"
   },
@@ -1428,7 +1908,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Submarine Galerna (S-71), M\u00e1laga. Photo: Antonio Mu\u00f1oz Criado, import\u00e9 par Basilio \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 7878488,
+   "at": 10072969,
    "size": 56586,
    "sha256": "5a50b4f4f257a382f47fc1e6153552921db198cd40ed22daf0d4b1708f8678b6"
   },
@@ -1438,7 +1918,7 @@
    "licence": "CC BY 4.0",
    "credit": "IAF F-16C Barak 2020 (557), Tel Nof 2017. Photo: MathKnight and Zachi Evenor \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7935074,
+   "at": 10129555,
    "size": 59301,
    "sha256": "03236e3b198d2254adc9dd806dece022a23b3858939afa9980f0a20725bc5d59"
   },
@@ -1448,7 +1928,7 @@
    "licence": "Public domain",
    "credit": "Swedish Air Force JAS 39 Gripen (179), Bulgaria 2003. Photo: Msgt. Billy Johnston, USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 7994375,
+   "at": 10188856,
    "size": 43350,
    "sha256": "6fa7bb7bdf5e2336c4ff2bb3b46f6ead7337fc7dfab059b87b9bdee6ecc366aa"
   },
@@ -1458,7 +1938,7 @@
    "licence": "Public domain",
    "credit": "Philippine Air Force FA-50PH, Exercise Pitch Black 2026. Photo: Philippine Air Force (PAF) \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8037725,
+   "at": 10232206,
    "size": 48800,
    "sha256": "cc6576580701d9f0e943faa771905e1a02212467a80192ecdc500b9b2cc7c514"
   },
@@ -1468,7 +1948,7 @@
    "licence": "Public domain",
    "credit": "JGSDF V-22 Osprey JG-1706 at Camp Kengun, Resolute Dragon 2023. Photo: U.S. Marine Corps photo by Cpl. Kyle Chan \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8086525,
+   "at": 10281006,
    "size": 34804,
    "sha256": "e37fcaf27d0d44d186661303188b3afaa921a37605b328410b9cb79daffcead8"
   },
@@ -1478,7 +1958,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Kilo 877V submarine B-871 Alrosa, Sevastopol. Photo: Andrew Butko \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 8121329,
+   "at": 10315810,
    "size": 53463,
    "sha256": "d9a6207d899cd1698bcabdb97e84e1c4c8ecec440fa1f73e82b9ceb2b8d6fef2"
   },
@@ -1488,7 +1968,7 @@
    "licence": "CC BY 3.0",
    "credit": "Italian submarine Primo Longobardo (S524) off Cartagena. Photo: Jos\u00e9 Mar\u00eda Casanova Colorado \u00b7 CC BY 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 8174792,
+   "at": 10369273,
    "size": 107712,
    "sha256": "a0d361e86476ccab656f7b9ee150437c880ac21767b73281a65ca490898a9ba4"
   },
@@ -1498,7 +1978,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Toti-class submarine Enrico Toti (S506), preserved in Milan. Photo: Alan Wilson \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 8282504,
+   "at": 10476985,
    "size": 68358,
    "sha256": "e6f001392bd759abb7d0bbad52086d60da5d2cef718e9ae442a2566563dff71a"
   },
@@ -1508,7 +1988,7 @@
    "licence": "Public domain",
    "credit": "Los Angeles-class Flight II USS Newport News (SSN-750). Photo: U.S. Navy photo by Journalist 2nd Class Christina M. Shaw \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 8350862,
+   "at": 10545343,
    "size": 65259,
    "sha256": "3bf7bfaca8737a1965deaac9a0af2c8581deb8116f35e8efca6cc013a78e27f9"
   },
@@ -1518,7 +1998,7 @@
    "licence": "Public domain",
    "credit": "Los Angeles-class 688i USS Columbia (SSN-771). Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Ronald G... \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 8416121,
+   "at": 10610602,
    "size": 53099,
    "sha256": "421f393b653acc219dcbd50c26ee591a8dd4c6c0efa5455254699023cbdad8df"
   },
@@ -1528,7 +2008,7 @@
    "licence": "Public domain",
    "credit": "Oberon-class submarine HMAS Onslow (RIMPAC 1998), class photo. Photo: PH1 (NAC) JAMES G. MCCARTER \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 8469220,
+   "at": 10663701,
    "size": 84940,
    "sha256": "cfb57ec323de5eb92e3c0d40afbf22bac46e3067bf04c7c97129eef80d7b3080"
   },
@@ -1538,7 +2018,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "RAAF F-4E Phantom II (leased), Pearce, March 1971. Photo: Kurt Finger \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8554160,
+   "at": 10748641,
    "size": 42519,
    "sha256": "a7e27ee40c6d972dfa345831d37e0b41f6bad0d9dff9cbbc62bbf32fd01e0331"
   },
@@ -1548,7 +2028,7 @@
    "licence": "CC BY 2.0",
    "credit": "CAC Winjeel A85-439 (VH-FTS). Photo: Michael Wignall \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8596679,
+   "at": 10791160,
    "size": 33338,
    "sha256": "03e3871ad81dc95e2be10775ca4e7b2f8fa05b22fd71e4f025ea637dc5875e7d"
   },
@@ -1558,7 +2038,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "RAN Westland Wessex HAS.31 WA202, Farnborough 1962 (Class photo). Photo: TSRL \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8630017,
+   "at": 10824498,
    "size": 39606,
    "sha256": "45d421e09d0e61e7969555134d25dd61da25b50930021df1bffe878bf58ae61d"
   },
@@ -1568,7 +2048,7 @@
    "licence": "Public domain",
    "credit": "RAN Sea King Mk 50A, HMAS Kanimbla, RIMPAC 2010 (Class photo). Photo: U.S. Navy photo \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8669623,
+   "at": 10864104,
    "size": 77154,
    "sha256": "dd981e1dc1b93bdaeec57086239b305325e7d2d8bf1cc6269214a733c4f3cebc"
   },
@@ -1578,7 +2058,7 @@
    "licence": "Public domain",
    "credit": "RNZN SH-2G(I) Seasprite NZ3616, RIMPAC 2016. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Demetriu... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8746777,
+   "at": 10941258,
    "size": 61020,
    "sha256": "5385c49714217bae49e60a56988d0183458af99779842b6842d494992a672f5f"
   },
@@ -1588,7 +2068,7 @@
    "licence": "Public domain",
    "credit": "Rubis-class SSN \u00c9meraude (S604), Guam, 2020. Photo: U.S. Navy photo by Mass Communication Specialist 2nd class Kelsey J... \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 8807797,
+   "at": 11002278,
    "size": 57101,
    "sha256": "d984a093390108b026171075d50681630f4a6bf1578853a7eb627f12e06268fa"
   },
@@ -1598,7 +2078,7 @@
    "licence": "Public domain",
    "credit": "RAN S-70B-2 Seahawk N24-001, Arabian Gulf 2004. Photo: U.S. Navy photo by Journalist 2nd Class Brian P. Biller \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8864898,
+   "at": 11059379,
    "size": 66962,
    "sha256": "96f90b865a3700f7b82c70a0b2015442abf63cd7a6751bcb52b6744315a09456"
   },
@@ -1608,7 +2088,7 @@
    "licence": "Public domain",
    "credit": "Sea Harrier FRS.1, 800 NAS (HMS Invincible), c.1991. Photo: USN \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8931860,
+   "at": 11126341,
    "size": 45451,
    "sha256": "388af9cce26c206de5eba555ee03d702bf63f3af5046a023328bae986f2ea8de"
   },
@@ -1618,7 +2098,7 @@
    "licence": "OGL v1.0",
    "credit": "Nimrod R1 XW664 of No. 51 Squadron RAF, with a Sentry AEW1. Photo: Photo: RAF IMAGE/MOD \u00b7 OGL v1.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 8977311,
+   "at": 11171792,
    "size": 28640,
    "sha256": "65e845ce7de6e58efeadcf9e3e57bf62d2f0029d10496b8846ec47946668ab41"
   },
@@ -1628,7 +2108,7 @@
    "licence": "Public domain",
    "credit": "Spanish Air Force EF-18 Hornets in formation, Aviano 2004 (class photo). Photo: TSgt. Dave Ahlschwede, USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9005951,
+   "at": 11200432,
    "size": 18407,
    "sha256": "50a0e8ff8585a7d1926046b6727576f49bc6074f3628a310b545f1166d015771"
   },
@@ -1638,7 +2118,7 @@
    "licence": "CC BY 2.0",
    "credit": "Dassault Mirage F1M, Spanish Air Force (C.14-41 / 14-22, Ala 14, Tiger Meet 2011). Photo: Flox Papa \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9024358,
+   "at": 11218839,
    "size": 30321,
    "sha256": "eff7505c9d9618c042adaf463b04b61b89d778cafa275ce58b10e3b6d81d2fe5"
   },
@@ -1648,7 +2128,7 @@
    "licence": "CC BY 2.0",
    "credit": "Yuan-class (Type 039A/041) submarine sail, Zhoushan 2011 (class photo). Photo: Chairman of the Joint Chiefs of Staff from Washington D.C, United S... \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 9054679,
+   "at": 11249160,
    "size": 29816,
    "sha256": "d50655962e37e8c5124496e91336314bece97a65ac6bbcb7008db6026f314776"
   },
@@ -1658,7 +2138,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Type 212A submarine on the shiplift quay, HDW Kiel (class photo). Photo: user:Stahlkocher \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 9084495,
+   "at": 11278976,
    "size": 73628,
    "sha256": "cb43addd7f16941ec49575191c7e83dfa68f8154c59595f3800497524d1a5b94"
   },
@@ -1668,7 +2148,7 @@
    "licence": "Public domain",
    "credit": "Whiskey-class (Project 613) submarine, Soviet Navy, c.1964 (class photo). Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 9158123,
+   "at": 11352604,
    "size": 61386,
    "sha256": "0dbd05b34f316b6a967e34e70889613221224e104b86bf4cd7d1edb078bd9e5f"
   },
@@ -1678,7 +2158,7 @@
    "licence": "CC BY 2.0",
    "credit": "Fairey Gannet. Photo: David Merrett from Daventry, England \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9219509,
+   "at": 11413990,
    "size": 58942,
    "sha256": "a678bbfeeb8818746441a583a95c70de73d5e2b33895472977a9f4dac06b5a3a"
   },
@@ -1688,7 +2168,7 @@
    "licence": "Public domain",
    "credit": "Giuseppe Garibaldi carrier. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 9278451,
+   "at": 11472932,
    "size": 68404,
    "sha256": "668b529845a83f53f731b3f2c755d96d80ec42458b2dd490a5e2d709da65099b"
   },
@@ -1698,7 +2178,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "SA342 Gazelle. Photo: Tim Felce (Airwolfhound) \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9346855,
+   "at": 11541336,
    "size": 51016,
    "sha256": "46dcab28ba02bf2f37773e018c28e79e37580b9835e61defdf32e2b38cdd2843"
   },
@@ -1708,7 +2188,7 @@
    "licence": "Public domain",
    "credit": "George Washington class SSBN. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 9397871,
+   "at": 11592352,
    "size": 88929,
    "sha256": "c6169dfb66bd8991e109b6e641482cc2bfe641ee3975d9827b2f073a74f8feaf"
   },
@@ -1718,7 +2198,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Saab GlobalEye. Photo: Airwolfhound from Hertfordshire, UK \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9486800,
+   "at": 11681281,
    "size": 32063,
    "sha256": "1a67cd751a7b619c925aee2a5e4fbe98232ff6b9b2b5ed71da9ba5fb8a1b2a1b"
   },
@@ -1728,7 +2208,7 @@
    "licence": "CC BY 4.0",
    "credit": "Admiral Gorshkov class frigate. Photo: Ministry of Defence of the Russian Federation \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9518863,
+   "at": 11713344,
    "size": 74253,
    "sha256": "5221965e957b6c8dfd6ad94e64fac7d278435d6f1c8db1943448cb5439ad99ad"
   },
@@ -1738,7 +2218,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Project 20385 corvette. Photo: Yu Chu Chin \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9593116,
+   "at": 11787597,
    "size": 41043,
    "sha256": "bab87214d6bb6c37ebc80183f72c50cc0e98ef37fa7784fce4c7bb54f450fbab"
   },
@@ -1748,7 +2228,7 @@
    "licence": "CC BY 4.0",
    "credit": "Project 11356R Admiral Grigorovich. Photo: Mil.ru \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9634159,
+   "at": 11828640,
    "size": 38722,
    "sha256": "47c7b9df7cddc9f8e1bcb71e9ba500e0ad508da596c091247112facc49d65267"
   },
@@ -1758,7 +2238,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Gwanggaeto the Great class destroyer. Photo: PhantomII.Rider \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9672881,
+   "at": 11867362,
    "size": 87259,
    "sha256": "8419e9bc0e069958b83d92e6a2f0548f08bd75cea825b7edb1304b607f8d9518"
   },
@@ -1768,7 +2248,7 @@
    "licence": "CC0",
    "credit": "H-6J. Photo: Pdxgs1208 \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9760140,
+   "at": 11954621,
    "size": 22451,
    "sha256": "08a2ca55357c82d10c2c27bbd71780fa05d6805f4363e7806361e42c8624ca86"
   },
@@ -1778,7 +2258,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "H-6K. Photo: Anna Zvereva \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9782591,
+   "at": 11977072,
    "size": 21461,
    "sha256": "cf93c25d5608b2869bb3567bff767c265cf5a1f5f7ac3191d0c9ae02ab93cd74"
   },
@@ -1788,7 +2268,7 @@
    "licence": "CC BY 4.0",
    "credit": "H-6N. Photo: Japan Ministry of Defense / Japan Air Self Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9804052,
+   "at": 11998533,
    "size": 10853,
    "sha256": "e4833e4ffe68949059e161d1f227449cd4bebdd9f837b6d42bf7b73107a606dc"
   },
@@ -1798,7 +2278,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Type 091 Han submarine. Photo: Plan 091 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 9814905,
+   "at": 12009386,
    "size": 57759,
    "sha256": "2c6d0dc5d480d59599aa42b545adf911c6387dfeb63de59481ca8a698805fcf5"
   },
@@ -1808,7 +2288,7 @@
    "licence": "CC BY 2.0",
    "credit": "AV-8B+. Photo: David Fierro Iglesias \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9872664,
+   "at": 12067145,
    "size": 23291,
    "sha256": "d9f92254c1ec29bdaeb518454f3ddbabcb4d29a64371d15b74ef5cea8bb820a5"
   },
@@ -1818,7 +2298,7 @@
    "licence": "Public domain",
    "credit": "HH-3 helicopter. Photo: TSgt. Gerald Hansen, USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 9895955,
+   "at": 12090436,
    "size": 45229,
    "sha256": "5b20c22d77e907a27228513d99983fc76ea4aea4b9b5d761e2eebb1c67959f12"
   },
@@ -1828,7 +2308,7 @@
    "licence": "CC BY 4.0",
    "credit": "Hobart class. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9941184,
+   "at": 12135665,
    "size": 35454,
    "sha256": "28cae4d78e89112465efb54ab065fa4f732eb3e3201b637f95b19f74777769c2"
   },
@@ -1838,7 +2318,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Holland class patrol ship. Photo: Ministerie van Defensie \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 9976638,
+   "at": 12171119,
    "size": 63928,
    "sha256": "0c83d18cc7db1ccb05ad52792c48ee9b8503bf69aee93236d7d904970168c58d"
   },
@@ -1848,7 +2328,7 @@
    "licence": "Public domain",
    "credit": "Horizon class destroyer. Photo: Mass Communication Specialist 2nd Class Rafael Figueroa Medina, U.S... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10040566,
+   "at": 12235047,
    "size": 74113,
    "sha256": "7c23ca768227d7466067a3e7122626089fcfdf5377503cc01ff08c43de81e3de"
   },
@@ -1858,9 +2338,19 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Iver Huitfeldt class frigate. Photo: Thomas Dahlstr\u00f8m Nielsen \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 10114679,
+   "at": 12309160,
    "size": 99004,
    "sha256": "dce0a1ca9081a96ee691e96813c0547842630da1cec264532841ed3db037345d"
+  },
+  "il38": {
+   "label": "Ilyushin Il-38",
+   "creator": "Boevaya mashina",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Ilyushin Il-38. Photo: Boevaya mashina \u00b7 CC BY-SA 3.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 12408164,
+   "size": 64498,
+   "sha256": "ed675a54580da7a074ede13db927fc4c3aafbc0ac75b494fe8881fdfdfc763ef"
   },
   "il76": {
    "label": "Il-76 transport",
@@ -1868,7 +2358,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Il-76 transport. Photo: Igor Dvurekov \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10213683,
+   "at": 12472662,
    "size": 65755,
    "sha256": "92803cfe4018230189965d96c3bd0f99c65b21379568fecfc766764b99df5341"
   },
@@ -1878,7 +2368,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Il-78 tanker. Photo: Dmitry Terekhov from Odintsovo, Russian Federation \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10279438,
+   "at": 12538417,
    "size": 32454,
    "sha256": "13240ddfbb3cb4249f02cc6d8f88070274c4638ce61519562242556753817f4c"
   },
@@ -1888,7 +2378,7 @@
    "licence": "Public domain",
    "credit": "Incheon Class. Photo: Roakr \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10311892,
+   "at": 12570871,
    "size": 80324,
    "sha256": "3877739a741a1e0faecec06585f5a0e3f5b16517ffb1d9af81c29357bfa599e9"
   },
@@ -1898,7 +2388,7 @@
    "licence": "Public domain",
    "credit": "Invincible class aircraft carrier. Photo: Camera Operator: PH1 TURNER II \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10392216,
+   "at": 12651195,
    "size": 73794,
    "sha256": "03525418de52039cf5dd015c998fd2237245f932b3d14a149cd170a2f5dc906e"
   },
@@ -1908,7 +2398,7 @@
    "licence": "Public domain",
    "credit": "Iowa class. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10466010,
+   "at": 12724989,
    "size": 85214,
    "sha256": "75fed19eb6db4e03b5375d8832b23839c23d4a11ec9519ea8ed1f5b9af87007a"
   },
@@ -1918,7 +2408,7 @@
    "licence": "Public domain",
    "credit": "JS Ise. Photo: Denver Applehans, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10551224,
+   "at": 12810203,
    "size": 59450,
    "sha256": "c6cc839750a8dcd05857fff981dcab5d2c8209522ee32595de2e645508abfed2"
   },
@@ -1928,7 +2418,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "J-10A. Photo: Li Pang \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10610674,
+   "at": 12869653,
    "size": 70212,
    "sha256": "960d3a87d32a05071119a6e13ad067c1c9ac5a8e175ca72efa83988833c2f41f"
   },
@@ -1938,7 +2428,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "J-10C / J-10CE. Photo: Hiroki.loh.st \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10680886,
+   "at": 12939865,
    "size": 48655,
    "sha256": "dd002e4d0121d89bbf882258c43574587472ff81fa7eec8c27865ed0beb98549"
   },
@@ -1948,7 +2438,7 @@
    "licence": "CC0",
    "credit": "J-10CE \u2014 Pakistan. Photo: Z3144228 \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10729541,
+   "at": 12988520,
    "size": 67933,
    "sha256": "68ac61623145f654a63333b3994c973be5561382132382f732d9161b2c271dcd"
   },
@@ -1958,7 +2448,7 @@
    "licence": "CC0",
    "credit": "J-15D. Photo: Z3144228 \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10797474,
+   "at": 13056453,
    "size": 21174,
    "sha256": "e849732e6b9ed2a404c789d144a677df90df64a52a9b155ccc419d48eacf1c61"
   },
@@ -1968,7 +2458,7 @@
    "licence": "CC BY 4.0",
    "credit": "J-16. Photo: Ministry of Defence of the Russian Federation \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10818648,
+   "at": 13077627,
    "size": 20729,
    "sha256": "85732a9db6db78e9caae055b89bf76f3c47be76bfe62a947a79ff3e2ba45a380"
   },
@@ -1978,7 +2468,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "J-20. Photo: Alert5 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10839377,
+   "at": 13098356,
    "size": 30901,
    "sha256": "7eaf72f46893ec0243049571e78fa060923d3247ec2650734394e6015b6428fa"
   },
@@ -1988,7 +2478,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "J-7 / F-7 family. Photo: BrokenSphere \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10870278,
+   "at": 13129257,
    "size": 64223,
    "sha256": "579386691bd1c4db69341d13cf965d5d41a5a9faceb8480936fea77513085edd"
   },
@@ -1998,7 +2488,7 @@
    "licence": "Public domain",
    "credit": "J-8 Finback-A reference. Photo: Max Smith \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 10934501,
+   "at": 13193480,
    "size": 61193,
    "sha256": "7b93d3328f7f1e5d07643f7be78b83e7b51d4cc31ef0152705dabd98898e7ebf"
   },
@@ -2008,7 +2498,7 @@
    "licence": "Public domain",
    "credit": "Jacinto class patrol vessel. Photo: National Security Council of the Philippines \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 10995694,
+   "at": 13254673,
    "size": 52473,
    "sha256": "d5349f4291f2cf3cd3d9da142c0d083d3fedece5125cd97ad00d5fe8ce2246fe"
   },
@@ -2018,7 +2508,7 @@
    "licence": "Public domain",
    "credit": "James Madison class SSBN. Photo: Service Depicted: Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 11048167,
+   "at": 13307146,
    "size": 83621,
    "sha256": "e53b5d499ecbbfd984e8e9242aeeba13a018564bfdeb5354d26a6f3196945f9e"
   },
@@ -2028,7 +2518,7 @@
    "licence": "Public domain",
    "credit": "Jeongjo the Great class destroyer. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Vance Hand \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 11131788,
+   "at": 13390767,
    "size": 56821,
    "sha256": "c35453ab4f28e706541ebf93b8f2d738702116c2a3e1b09d76c75a50a4108685"
   },
@@ -2038,7 +2528,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "JF-17 \u2014 Pakistan. Photo: Shimin Gu \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11188609,
+   "at": 13447588,
    "size": 33092,
    "sha256": "3a38acdc05c0c4951b6e8e4b7a7c03b5aa1f3fcda2215fe704fb4f2b520b8ce0"
   },
@@ -2048,7 +2538,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "JH-7A. Photo: Alert5 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11221701,
+   "at": 13480680,
    "size": 22681,
    "sha256": "8ceef9da2f93d0c7c81db9bc9087fa3df1c00c2cba6d6165e2b6b53dc81772c5"
   },
@@ -2058,7 +2548,7 @@
    "licence": "Public domain",
    "credit": "Type 094 Jin submarine. Photo: CSR Report RL33153 China Naval Modernization: Implications for U.S.... \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 11244382,
+   "at": 13503361,
    "size": 41469,
    "sha256": "5f4800147c023b4ad4fb0f2c20fd310b3957701171bfa0eaac411225a5972aa5"
   },
@@ -2068,7 +2558,7 @@
    "licence": "Public domain",
    "credit": "Juan Carlos I LHD. Photo: en:User:Pietje96 \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 11285851,
+   "at": 13544830,
    "size": 50909,
    "sha256": "3dcabf9fb71a4fee1c606844ab7cea1c670566ac5b710140b6a42ba1a53453bf"
   },
@@ -2078,7 +2568,7 @@
    "licence": "Public domain",
    "credit": "Ka-27/Ka-28 family. Photo: U.S. Embassy Kyiv Ukraine \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11336760,
+   "at": 13595739,
    "size": 51961,
    "sha256": "7a54e1cf48f5d85e5e52b6236ac595006cee83fa91fa26f4b0abaf38e574679a"
   },
@@ -2088,9 +2578,19 @@
    "licence": "CC BY-SA 1.0",
    "credit": "Ka-31 AEW helicopter. Photo: jno \u00b7 CC BY-SA 1.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11388721,
+   "at": 13647700,
    "size": 44756,
    "sha256": "29966ab61ba403eb8a7554036d7994db0086d956c0fe97c3659103b24f99c8ce"
+  },
+  "kaga_ddh184": {
+   "label": "JS Kaga (DDH-184)",
+   "creator": "Japan Maritime Self-Defense Force",
+   "licence": "CC BY 4.0",
+   "credit": "JS Kaga (DDH-184). Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
+   "kind": "ship",
+   "at": 13692456,
+   "size": 109574,
+   "sha256": "82ece7d43658f4d9346d685165732a5b700e464e8858c0cfa337273f35e30657"
   },
   "kaiser": {
    "label": "Henry J. Kaiser class",
@@ -2098,9 +2598,19 @@
    "licence": "Public domain",
    "credit": "Henry J. Kaiser class. Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Stephen... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 11433477,
+   "at": 13802030,
    "size": 71524,
    "sha256": "23f336781904547b9183a8fd066d4ab67d1684616913fef1960bd7ca083800f8"
+  },
+  "kanin_class": {
+   "label": "Kanin-class destroyer",
+   "creator": "Camera Operator: SSGT GLENN LINDSEY",
+   "licence": "Public domain",
+   "credit": "Kanin-class destroyer. Photo: Camera Operator: SSGT GLENN LINDSEY \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 13873554,
+   "size": 72007,
+   "sha256": "d4f408eb2d361a8d4077a0f599207d2322bf781f1482a287daa68ba1098624c0"
   },
   "karel_doorman": {
    "label": "Karel Doorman class frigate",
@@ -2108,7 +2618,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Karel Doorman class frigate. Photo: Cavernia \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 11505001,
+   "at": 13945561,
    "size": 35362,
    "sha256": "e4f2db7bbfd91c02a9ae68bf75943596082d28f97b337665ad5cfbd4103a32a2"
   },
@@ -2118,7 +2628,7 @@
    "licence": "Public domain",
    "credit": "Kashin class destroyer. Photo: Department of Defense. American Forces Information Service. Defense... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 11540363,
+   "at": 13980923,
    "size": 77416,
    "sha256": "300c08ab1b56a8967771cec60ae459f3dcfe05af5f0eaf53196d862b9b47288a"
   },
@@ -2128,7 +2638,7 @@
    "licence": "CC BY 2.0",
    "credit": "KC-10A Extender. Photo: Mark Harkin \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11617779,
+   "at": 14058339,
    "size": 15329,
    "sha256": "bcd0c95c91cdd00d6c6efa1dbd4b0b125e4d946fabe6269e66b4f6510b21e1ea"
   },
@@ -2138,7 +2648,7 @@
    "licence": "Public domain",
    "credit": "KC-130J. Photo: U.S. Marine Corps photo by Lance Cpl. Andrea Cleopatra Dickerson \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11633108,
+   "at": 14073668,
    "size": 41808,
    "sha256": "ca38664653ea91bbe36ffdf75ce2ada4eee6d439d7e6dd0154d382fb50403590"
   },
@@ -2148,9 +2658,19 @@
    "licence": "Public domain",
    "credit": "KC-135 Stratotanker. Photo: U.S. Air Force photo by Airman 1st Class Katie Mullikin \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11674916,
+   "at": 14115476,
    "size": 22369,
    "sha256": "88e438103a3f8ae506985c18691abab38afbb0cd2172d75559c05940dd270b77"
+  },
+  "kc30_fab": {
+   "label": "KC-30 (Brazilian Air Force)",
+   "creator": "MarcelX42",
+   "licence": "CC BY-SA 4.0",
+   "credit": "KC-30 (Brazilian Air Force). Photo: MarcelX42 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 14137845,
+   "size": 45275,
+   "sha256": "5f89b6967f1ffe1edd79c4971b975d077f671e6d939d6b0aae3d79d1f68b9133"
   },
   "kc46": {
    "label": "KC-46A Pegasus",
@@ -2158,7 +2678,7 @@
    "licence": "Public domain",
    "credit": "KC-46A Pegasus. Photo: Christopher Okula \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11697285,
+   "at": 14183120,
    "size": 55129,
    "sha256": "84b96f18930f7c3f8518ceeb92e76e4ba8710845ec6d9e9678f36997823abc90"
   },
@@ -2168,7 +2688,7 @@
    "licence": "CC BY 4.0",
    "credit": "ROKAF KF-21 Boramae. Photo: AnShmat \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 11752414,
+   "at": 14238249,
    "size": 75828,
    "sha256": "9976539ee9088176c2cfbfc96a1d271e60225c7f10743a4bd2e39a92380d22c1"
   },
@@ -2178,7 +2698,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Kiev class carrier. Photo: Yaohua2000 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 11828242,
+   "at": 14314077,
    "size": 51650,
    "sha256": "16d52c4ff37fe10c8511c518f1eca40797120403735ecff7d13d5eeb3e2a3ff9"
   },
@@ -2188,7 +2708,7 @@
    "licence": "Public domain",
    "credit": "Kilauea class ammunition ship. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 11879892,
+   "at": 14365727,
    "size": 63920,
    "sha256": "05155ebe87193db9ce1fd7b543370ca58cf97b4d63f89dc1707983d7b76b63f4"
   },
@@ -2198,7 +2718,7 @@
    "licence": "OGL v1.0",
    "credit": "Kilo class submarine. Photo: LA(Phot) Guy Pool \u00b7 OGL v1.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 11943812,
+   "at": 14429647,
    "size": 112186,
    "sha256": "5ef7a9470cb7e6d9bdc5bd83da217327f1b9c944580e979416774930b04abee3"
   },
@@ -2208,7 +2728,7 @@
    "licence": "Public domain",
    "credit": "Kitty Hawk class. Photo: U.S. Navy Photo by Chief Photographer\u2019s Mate Mahlon K. Miller. \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12055998,
+   "at": 14541833,
    "size": 76675,
    "sha256": "cd957e9d75b8bfd999ae66ea2a868a66a072a3d12680d977cf80c7a640ea5396"
   },
@@ -2218,7 +2738,7 @@
    "licence": "CC BY 4.0",
    "credit": "KJ-600 AEW&C. Photo: China News Service \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12132673,
+   "at": 14618508,
    "size": 48510,
    "sha256": "77e8862889a44f1169f64cb6fc6d09a82953ead23af73699097a6d772e891f54"
   },
@@ -2228,9 +2748,49 @@
    "licence": "Public domain",
    "credit": "Kolkata class destroyer. Photo: Mass Communication Specialist 3rd Class David Flewellyn \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12181183,
+   "at": 14667018,
    "size": 41421,
    "sha256": "c2516ab05c5789c10a6cfde0f0cf8b2f89cab6226eae194cc44987fafa7d927d"
+  },
+  "kongo_class": {
+   "label": "Kongo-class destroyer (JMSDF)",
+   "creator": "James E. Foehl, U.S. Navy",
+   "licence": "Public domain",
+   "credit": "Kongo-class destroyer (JMSDF). Photo: James E. Foehl, U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 14708439,
+   "size": 30507,
+   "sha256": "1cbdf0d82ada2ef866025264db0f24f7a1ae3574c1be1b2df695f2501100ddb6"
+  },
+  "kresta1_class": {
+   "label": "Kresta I-class cruiser",
+   "creator": "Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994",
+   "licence": "Public domain",
+   "credit": "Kresta I-class cruiser. Photo: Department of Defense. American Forces Information Service. Defense... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 14738946,
+   "size": 42845,
+   "sha256": "c44b33397832aca315926575a9cba014e90d87babd7691b545d51b7710e04a81"
+  },
+  "krivak1_class": {
+   "label": "Krivak I-class frigate",
+   "creator": "Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994",
+   "licence": "Public domain",
+   "credit": "Krivak I-class frigate. Photo: Department of Defense. American Forces Information Service. Defense... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 14781791,
+   "size": 32185,
+   "sha256": "4931171d69000fe144c8fec61f17ed0a59fc6d83ffbebff6e55f265c19e08c21"
+  },
+  "krivak2_class": {
+   "label": "Krivak II-class frigate",
+   "creator": "PH2 PAUL A. VISE, USN",
+   "licence": "Public domain",
+   "credit": "Krivak II-class frigate. Photo: PH2 PAUL A. VISE, USN \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 14813976,
+   "size": 124653,
+   "sha256": "a5d10f0f39d7ab12f9699b19fd038b5062e84098248fdc989ad38461f5a5b93b"
   },
   "kuznetsov": {
    "label": "Admiral Kuznetsov carrier",
@@ -2238,9 +2798,19 @@
    "licence": "Public domain",
    "credit": "Admiral Kuznetsov carrier. Photo: PH2 Jerry Ireland \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12222604,
+   "at": 14938629,
    "size": 74884,
    "sha256": "ac71174a068ec932eb3de6e4701e51a2b99edae2f34de53f1a938c15daa5b0a0"
+  },
+  "kynda_class": {
+   "label": "Kynda-class cruiser",
+   "creator": "Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994",
+   "licence": "Public domain",
+   "credit": "Kynda-class cruiser. Photo: Department of Defense. American Forces Information Service. Defense... \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 15013513,
+   "size": 95634,
+   "sha256": "d358b1175d799c45023bcb2878b4f4e9c36d01c55a75b3f676f2ae9006bffe91"
   },
   "lafayette": {
    "label": "La Fayette class frigate",
@@ -2248,7 +2818,7 @@
    "licence": "Public domain",
    "credit": "La Fayette class frigate. Photo: Mass Communication Specialist 3rd Class Ricardo J. Reyes, U.S. Navy... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12297488,
+   "at": 15109147,
    "size": 90951,
    "sha256": "438db3ec26ccf85d30512c92e75f43f16717b2a16d1cabd2bf73d70f417f4ef5"
   },
@@ -2258,7 +2828,7 @@
    "licence": "Public domain",
    "credit": "Lewis and Clark class. Photo: Paul Farley \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12388439,
+   "at": 15200098,
    "size": 70792,
    "sha256": "7d9ea9d0f18117f96e40b6bc3a5aed0cd1717c74968e9d1c4936ba4b7bf2dc1c"
   },
@@ -2268,7 +2838,7 @@
    "licence": "Public domain",
    "credit": "Lupo class frigate. Photo: MC3 DAMIEN HORVATH \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12459231,
+   "at": 15270890,
    "size": 48087,
    "sha256": "673136ee5fb07df802241fb4ec90f9a98ecc3daa7c5aecc4ad0921543add547a"
   },
@@ -2278,9 +2848,29 @@
    "licence": "CC BY 4.0",
    "credit": "Lynx AH7. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12507318,
+   "at": 15318977,
    "size": 42460,
    "sha256": "449bd1fc524e7c1b29a7bb60f66457dbfc3547b009a19b5b293a6042e7f259c2"
+  },
+  "lynx_hma8": {
+   "label": "Lynx HMA.8 (Royal Navy)",
+   "creator": "Sam Wise",
+   "licence": "CC BY-SA 2.0",
+   "credit": "Lynx HMA.8 (Royal Navy). Photo: Sam Wise \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 15361437,
+   "size": 20437,
+   "sha256": "000ecd2fc631987f8d442d5533f3ad451d70fb2625f1d0098a7a101320b57d06"
+  },
+  "lynx_mk88a": {
+   "label": "Sea Lynx Mk88A (German Navy)",
+   "creator": "Andr\u00e9 Gerwing",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Sea Lynx Mk88A (German Navy). Photo: Andr\u00e9 Gerwing \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 15381874,
+   "size": 32262,
+   "sha256": "443366380ab7d4f0fa9a06670c7667d40024d05d5ff24d335615b1026ee6c027"
   },
   "maestrale": {
    "label": "Maestrale class frigate",
@@ -2288,7 +2878,7 @@
    "licence": "Public domain",
    "credit": "Maestrale class frigate. Photo: U.S. Navy photo by Photographer's Mate 1st Class Marvin Harris (REL... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 12549778,
+   "at": 15414136,
    "size": 55026,
    "sha256": "aa8b1c1f0ffd983ebd730321940de054ced43297bf7d7cebe151edc6c46ba81a"
   },
@@ -2298,7 +2888,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Mashu class replenishment ship. Photo: Hunini \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 12604804,
+   "at": 15469162,
    "size": 43063,
    "sha256": "572aa3e99043941e7cd9e3a9a834e96e04c2677dc56acdaecfb943ca5265b367"
   },
@@ -2308,7 +2898,7 @@
    "licence": "CC BY 4.0",
    "credit": "Maya class destroyer. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 12647867,
+   "at": 15512225,
    "size": 71269,
    "sha256": "fc419d13bbfb4f747330254419e69f0c6790b6813a66c3d619e91323d2178fd7"
   },
@@ -2318,7 +2908,7 @@
    "licence": "Public domain",
    "credit": "Merlin HM2 / AW101. Photo: Alf van Beem \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12719136,
+   "at": 15583494,
    "size": 61441,
    "sha256": "3cd88f6a997478b76ca41db5e5b348dceb32d3d6cdcb51532a2b537a6e3305a1"
   },
@@ -2328,7 +2918,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Meteoro class patrol ship. Photo: Xo\u00e1n Port\u00f3 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 12780577,
+   "at": 15644935,
    "size": 43475,
    "sha256": "6a70262713e16df469277760f26eac11216911f2cce43be77f2c52cfa2efa43f"
   },
@@ -2338,7 +2928,7 @@
    "licence": "Public domain",
    "credit": "MH-60R Seahawk. Photo: U.S. Navy/Mass Communication Specialist 3rd Class Andrew Langholf \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12824052,
+   "at": 15688410,
    "size": 32607,
    "sha256": "82a9821c7d104d15de13a9bf313e97ab6ccec010efea4b902a3508499b46f340"
   },
@@ -2348,7 +2938,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Mi-24P Hind. Photo: Igor Dvurekov \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12856659,
+   "at": 15721017,
    "size": 85812,
    "sha256": "bb831b45d2849ccecb681fc11fad5de45d0cdcb781d1cf08909b16b24383b622"
   },
@@ -2358,9 +2948,19 @@
    "licence": "CC BY 4.0",
    "credit": "Mi-24V Hind. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12942471,
+   "at": 15806829,
    "size": 33960,
    "sha256": "3f71281d891de3e1b7bc41874ffeb0ecc48c0229d3ea302df82778a2e4787b8a"
+  },
+  "mi26": {
+   "label": "Mil Mi-26",
+   "creator": "aeroprints.com",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Mil Mi-26. Photo: aeroprints.com \u00b7 CC BY-SA 3.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 15840789,
+   "size": 59197,
+   "sha256": "4c13d0b493f536fd5eae38fb181f5517b51340b8e46cddbebe41c72733841820"
   },
   "mi8": {
    "label": "Mi-8 family",
@@ -2368,7 +2968,7 @@
    "licence": "CC BY 2.0",
    "credit": "Mi-8 family. Photo: Irish Defence Forces from Ireland \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 12976431,
+   "at": 15899986,
    "size": 62376,
    "sha256": "0fed65414c06b623330f41fd6138e56f31a990378937ed93c5a1895c3f1b4c2b"
   },
@@ -2378,7 +2978,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "MiG-29 land based family. Photo: Anna Zvereva from Tallinn, Estonia \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13038807,
+   "at": 15962362,
    "size": 37158,
    "sha256": "71823675c21857ed2e380a15ab9ad9bc14ed7e43e443d9ab3144493cd0ebf649"
   },
@@ -2388,9 +2988,19 @@
    "licence": "CC BY-SA 2.0",
    "credit": "MiG-29K carrier fighter. Photo: Anna Zvereva from Tallinn, Estonia \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13075965,
+   "at": 15999520,
    "size": 56929,
    "sha256": "698fafe6e7285be746e44c176768b4f91c43c93194b5eabb89297f720f269437"
+  },
+  "mig29m2": {
+   "label": "MiG-29M2",
+   "creator": "Anna Zvereva from Tallinn, Estonia",
+   "licence": "CC BY-SA 2.0",
+   "credit": "MiG-29M2. Photo: Anna Zvereva from Tallinn, Estonia \u00b7 CC BY-SA 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 16056449,
+   "size": 17849,
+   "sha256": "56d5343bc2d2d15f8742e08f53a21f93d93045c545291d314726ea1f1f12a842"
   },
   "mig31": {
    "label": "MiG-31 interceptor",
@@ -2398,7 +3008,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "MiG-31 interceptor. Photo: Andrei Shmatko \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13132894,
+   "at": 16074298,
    "size": 35671,
    "sha256": "1326f051cc785f68e1dfda806890428caf0a6eb92fda81f44b8edbdb7b0c11b7"
   },
@@ -2408,7 +3018,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "MiG-31K. Photo: Boevaya mashina \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13168565,
+   "at": 16109969,
    "size": 37136,
    "sha256": "1553dde0cabb14fa16ba3e29f7263792e49747aa49ca2b86cf7f857979b34f3f"
   },
@@ -2418,7 +3028,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "MiG-35. Photo: Oleg V. Belyakov - AirTeamImages \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13205701,
+   "at": 16147105,
    "size": 20021,
    "sha256": "0c9d981dd0162426956594655aa23c9d11b960e5588b3e9540e7001eb8040ab8"
   },
@@ -2428,7 +3038,7 @@
    "licence": "Public domain",
    "credit": "Miguel Malvar class frigate. Photo: Philippine Navy Public Affairs Office \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13225722,
+   "at": 16167126,
    "size": 98255,
    "sha256": "49d100ca1cee643efc454ab5abce558bd667d051a4d6192b0be8b5f213dbe1ab"
   },
@@ -2438,7 +3048,7 @@
    "licence": "Public domain",
    "credit": "Mirage 2000 family. Photo: U.S. Navy photo by Paul Farley \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13323977,
+   "at": 16265381,
    "size": 17265,
    "sha256": "61783589c1877547b133c03b75267d5c751bacd0e31075b7b003322393b3704f"
   },
@@ -2448,7 +3058,7 @@
    "licence": "CC BY 4.0",
    "credit": "Mirage 2000 single seat. Photo: Ukrainian Air Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13341242,
+   "at": 16282646,
    "size": 64967,
    "sha256": "174800fb56c7387549fdec38a620cdb841846c6cee2a0a861a646f897da2270a"
   },
@@ -2458,7 +3068,7 @@
    "licence": "CC BY 2.0",
    "credit": "Mirage 2000D two seat. Photo: Tony Hisgett from Birmingham, UK \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13406209,
+   "at": 16347613,
    "size": 18926,
    "sha256": "b50d42df0c7b33537af82d128b916c8ddc01d847b916756d6770bae111ad8a8b"
   },
@@ -2468,7 +3078,7 @@
    "licence": "Public domain",
    "credit": "Mistral class LHD. Photo: U.S. Marine Corps photo by Cpl. Gary Jayne \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13425135,
+   "at": 16366539,
    "size": 62005,
    "sha256": "6aa770da612c886887a71dcebb86c0e5606d9bab39625e8cf69c88767f8649dd"
   },
@@ -2478,7 +3088,7 @@
    "licence": "CC BY 4.0",
    "credit": "Mogami class frigate. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 13487140,
+   "at": 16428544,
    "size": 73617,
    "sha256": "e53ec15c899396b0877e11e53b05ac7e45ce67ea87ac983b74782d84f58b2d92"
   },
@@ -2488,7 +3098,7 @@
    "licence": "Public domain",
    "credit": "Moskva class helicopter cruiser. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13560757,
+   "at": 16502161,
    "size": 75623,
    "sha256": "ba896afe3addd7b79555ad53a18a532bc5f31ca57bfc5b4f2aef14871a90f09d"
   },
@@ -2498,7 +3108,7 @@
    "licence": "Public domain",
    "credit": "MQ-4C Triton. Photo: Alex Evers \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13636380,
+   "at": 16577784,
    "size": 26264,
    "sha256": "b397f4ff9541f21d53d2e716659252e1e5ad6f466231dd3c1cba440be3b881e4"
   },
@@ -2508,9 +3118,39 @@
    "licence": "Public domain",
    "credit": "MQ-9 Reaper. Photo: U.S. Air Force (individual photographer not credited by source) \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13662644,
+   "at": 16604048,
    "size": 40350,
    "sha256": "9ec7fb33871dd8832300e8f13cff04663a17bb3522fe73c8dc9b27f0e749f4bd"
+  },
+  "mrtt_mmf": {
+   "label": "A330 MRTT (NATO Multinational MRTT Fleet)",
+   "creator": "Defensie Nederlands",
+   "licence": "CC BY-SA 4.0",
+   "credit": "A330 MRTT (NATO Multinational MRTT Fleet). Photo: Defensie Nederlands \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 16644398,
+   "size": 36214,
+   "sha256": "ffccdd2a703431ecd252a5eee0bc66c407047a81bb35c6a589368c17ac5f8ed1"
+  },
+  "mrtt_rsaf_sa": {
+   "label": "A330 MRTT (Royal Saudi Air Force)",
+   "creator": "Steve Lynes from Sandshurst, United Kingdom",
+   "licence": "CC BY 2.0",
+   "credit": "A330 MRTT (Royal Saudi Air Force). Photo: Steve Lynes from Sandshurst, United Kingdom \u00b7 CC BY 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 16680612,
+   "size": 42183,
+   "sha256": "c616b1e8915022bb6f57506efd6e253aecbe6739363b1638dbdc7fe7163a7d1c"
+  },
+  "mrtt_uae": {
+   "label": "A330 MRTT (UAE Air Force)",
+   "creator": "Jonathan Palombo",
+   "licence": "CC BY 2.0",
+   "credit": "A330 MRTT (UAE Air Force). Photo: Jonathan Palombo \u00b7 CC BY 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 16722795,
+   "size": 50063,
+   "sha256": "a5183545103f5ccef1f236f9a69dd8a2d29cad2b5c45cc01c76fbd77ead73147"
   },
   "mv22": {
    "label": "MV-22B Osprey",
@@ -2518,7 +3158,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "MV-22B Osprey. Photo: Acroterion \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13702994,
+   "at": 16772858,
    "size": 60200,
    "sha256": "fe8b20aba697ca0a632227e6fc0428e78bce385f1cdae6f130df2558d90e1ec7"
   },
@@ -2528,7 +3168,7 @@
    "licence": "Public domain",
    "credit": "Nanuchka class corvette. Photo: Charvosi \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13763194,
+   "at": 16833058,
    "size": 71802,
    "sha256": "6519d837e5fbf4595ef7604d5f031fb9b2cc86e86a23453d2595b5f2ae6378f9"
   },
@@ -2538,7 +3178,7 @@
    "licence": "Public domain",
    "credit": "HTMS Naresuan. Photo: Kazec ( talk ) \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13834996,
+   "at": 16904860,
    "size": 32461,
    "sha256": "3651c17adfd6607e51c857ad392997c6598d7d5c463a23e4e86c5560505066f8"
   },
@@ -2548,9 +3188,29 @@
    "licence": "CC BY 2.0",
    "credit": "NH90 naval family. Photo: Steve Lynes from Sandshurst, United Kingdom \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13867457,
+   "at": 16937321,
    "size": 54822,
    "sha256": "5b7bd49f3a8692320d178be634a94e95034f9f09874a4c845e17921d5b89ed58"
+  },
+  "nh90_france": {
+   "label": "NH90 Ca\u00efman (French Army)",
+   "creator": "Ibex73",
+   "licence": "CC BY-SA 4.0",
+   "credit": "NH90 Ca\u00efman (French Army). Photo: Ibex73 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 16992143,
+   "size": 63732,
+   "sha256": "ae6073e5e780153faff967f5fd79498186090b6e7670dd92cfb21dc50ca0078b"
+  },
+  "nh90_germany": {
+   "label": "NH90 (German Army)",
+   "creator": "Julian Herzog",
+   "licence": "CC BY 4.0",
+   "credit": "NH90 (German Army). Photo: Julian Herzog \u00b7 CC BY 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 17055875,
+   "size": 37920,
+   "sha256": "29ab0f242dec506b55952c26a4c39dd4de8ec2d664d7357f0bb8300f2928b27a"
   },
   "nh90_tth": {
    "label": "NH90 TTH",
@@ -2558,7 +3218,7 @@
    "licence": "CC BY 4.0",
    "credit": "NH90 TTH. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 13922279,
+   "at": 17093795,
    "size": 63260,
    "sha256": "281bf9b9faa6f6c3b29ca929271f1ec8c3b3c10b525c52f796ea5cb2ae51bb5b"
   },
@@ -2568,7 +3228,7 @@
    "licence": "Public domain",
    "credit": "Nimitz class. Photo: U.S. Navy photo by Photographer\u2019s Mate 3rd Class Kristi Earl \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 13985539,
+   "at": 17157055,
    "size": 99513,
    "sha256": "9e2b0152acd2ef05dc2676a4fed59615c7d5abfb0dbdc158e36c3b2e7314b52e"
   },
@@ -2578,7 +3238,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Hawker Siddeley Nimrod. Photo: Andrew Thomas from Shrewsbury, UK \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14085052,
+   "at": 17256568,
    "size": 38713,
    "sha256": "a9571342c1d7368fcd80e4f9e84859260ea846dad30959c3f6516db7373d8016"
   },
@@ -2588,7 +3248,7 @@
    "licence": "CC BY 2.0",
    "credit": "HMS Ocean. Photo: Graham Richardson from Plymouth, England \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 14123765,
+   "at": 17295281,
    "size": 52115,
    "sha256": "06fe8e10c07bc2db4961da6b3cf16eedf129fe6488bf5398d5ec8cf0c1b9af84"
   },
@@ -2598,7 +3258,7 @@
    "licence": "Public domain",
    "credit": "Ohio class submarine. Photo: Clifford L. H. Davis, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 14175880,
+   "at": 17347396,
    "size": 73763,
    "sha256": "9f94c71f0ae2380ff348f427f5c7327efa7678c2a663c99f82bf43e7e53d3a82"
   },
@@ -2608,7 +3268,7 @@
    "licence": "CC BY 4.0",
    "credit": "Orlan-10 UAV. Photo: Ministry of Defence of the Russian Federation \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14249643,
+   "at": 17421159,
    "size": 93917,
    "sha256": "47d10eb164f65ec727c2b8d9768da5c2f103b9c541b164d691d7d4b142b0819d"
   },
@@ -2618,7 +3278,7 @@
    "licence": "Public domain",
    "credit": "P-3C Orion. Photo: U.S. Navy photo by Photographer's Mate 2nd Class Robert Fleugel. \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14343560,
+   "at": 17515076,
    "size": 60858,
    "sha256": "76778d6c7b559f4b28802cfb72999d2d25b2b86c05fe3647b7338bcfbcfdd537"
   },
@@ -2628,7 +3288,7 @@
    "licence": "Public domain",
    "credit": "ROK P-3C Orion. Photo: U.S. Navy photo by Photographer\u2019s Mate 2nd Class Richard J. Brunson \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14404418,
+   "at": 17575934,
    "size": 53170,
    "sha256": "703a355923f4ccb0693cb593d4d4af30755751ec8a53518adfbbb5dd3ff486bb"
   },
@@ -2638,9 +3298,29 @@
    "licence": "CC BY 4.0",
    "credit": "P-8A Poseidon. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14457588,
+   "at": 17629104,
    "size": 34702,
    "sha256": "aded9836d31a99761fcd0bb147831af9c42dc2ed367a61348090a0e87d441068"
+  },
+  "p8a_raaf": {
+   "label": "P-8A Poseidon (RAAF)",
+   "creator": "Robert Myers ( CC-BY-SA 3.0 AU )",
+   "licence": "CC BY-SA 3.0 au",
+   "credit": "P-8A Poseidon (RAAF). Photo: Robert Myers ( CC-BY-SA 3.0 AU ) \u00b7 CC BY-SA 3.0 au \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 17663806,
+   "size": 35923,
+   "sha256": "5f944feedf51b693aa96134e69e14a244121e8a92ccedecde4ad7469235f3966"
+  },
+  "p8a_rnzaf": {
+   "label": "P-8A Poseidon (RNZAF)",
+   "creator": "U.S. Air Force photo by Senior Airman James Johnson",
+   "licence": "Public domain",
+   "credit": "P-8A Poseidon (RNZAF). Photo: U.S. Air Force photo by Senior Airman James Johnson \u00b7 Public domain \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 17699729,
+   "size": 12792,
+   "sha256": "a4d41bb778311b0bc65595c8317dc16346f43937fb2e9c74c6bdcfb13da1d841"
   },
   "panther": {
    "label": "AS365 / AS565 naval family",
@@ -2648,7 +3328,7 @@
    "licence": "Public domain",
    "credit": "AS365 / AS565 naval family. Photo: Communication Specialist 3rd Class Michael H. Lehman \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 14492290,
+   "at": 17712521,
    "size": 57354,
    "sha256": "06d546cb5326abb0f3ba3028c4bb491c4eeb15f8b98e2cf1044e931459dd4257"
   },
@@ -2658,7 +3338,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Akademik Pashin tanker. Photo: Anastas nevsky \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 14549644,
+   "at": 17769875,
    "size": 91728,
    "sha256": "9918a5cbaa9e6b0348fb4ad0fe04f092ee34852902a282f18257dadd121737fd"
   },
@@ -2668,7 +3348,7 @@
    "licence": "Public domain",
    "credit": "Pegasus class hydrofoil. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 14641372,
+   "at": 17861603,
    "size": 36238,
    "sha256": "d29f3d6296d60ec2784302ff26b848810e64c8f8d54624097cb6ab88a35b2c40"
   },
@@ -2678,7 +3358,7 @@
    "licence": "Public domain",
    "credit": "Oliver Hazard Perry class. Photo: Bath Iron Works \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 14677610,
+   "at": 17897841,
    "size": 87568,
    "sha256": "8d5820cf183f9483b96d64b65c7faac4f9985085d6eae5ad680a16c6932abbc8"
   },
@@ -2688,9 +3368,19 @@
    "licence": "Public domain",
    "credit": "Perth class destroyer. Photo: SRA ANDY DUNAWAY \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 14765178,
+   "at": 17985409,
    "size": 56417,
    "sha256": "9ae6c52b6e15b0bf496879330aa60113760ed7ba82d775ffca87ee720ed81640"
+  },
+  "petya_class": {
+   "label": "Petya-class frigate",
+   "creator": "Camera Operator: PH2 D. BEECH",
+   "licence": "Public domain",
+   "credit": "Petya-class frigate. Photo: Camera Operator: PH2 D. BEECH \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 18041826,
+   "size": 70437,
+   "sha256": "fbf2aaa0ffaa56b0f32156cf5660a2aa4aa9a39b52dd656f40590f4a7df9c6cb"
   },
   "peykaap3": {
    "label": "Peykaap III-class",
@@ -2698,7 +3388,7 @@
    "licence": "CC BY 4.0",
    "credit": "Peykaap III-class. Photo: Fars Media Corporation \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 14821595,
+   "at": 18112263,
    "size": 55791,
    "sha256": "ae3f4eb4f056f0ac79aa1191502e70778832f4b38ded4b593ab05bdf8dba8472"
   },
@@ -2708,9 +3398,19 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Thaon di Revel class. Photo: HaukweKwor \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 14877386,
+   "at": 18168054,
    "size": 77231,
    "sha256": "bf36f00d57c1452938e0e92c67421982e0cdac486b7f6ae206e9dabd249a8d8c"
+  },
+  "ppa_revel": {
+   "label": "Thaon di Revel-class patrol vessel",
+   "creator": "Hunini",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Thaon di Revel-class patrol vessel. Photo: Hunini \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "ship",
+   "at": 18245285,
+   "size": 36849,
+   "sha256": "dec19b23e01bcd1742a565afaf4e60876cfa794a056c26cc89d464de00d8d65b"
   },
   "principe": {
    "label": "Principe de Asturias carrier",
@@ -2718,7 +3418,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Principe de Asturias carrier. Photo: Contando Estrelas \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 14954617,
+   "at": 18282134,
    "size": 74665,
    "sha256": "97104a6d130c2da02c23ad504db6d2daa9ff425502f9ef0d675f820ea0eb7d02"
   },
@@ -2728,7 +3428,7 @@
    "licence": "Public domain",
    "credit": "Rafale B. Photo: Dmitry A. Mottl \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15029282,
+   "at": 18356799,
    "size": 34669,
    "sha256": "e1d46ab86bd3e2f395e460ad649e88921035a4d885bee1d8d33e360d0932ef9a"
   },
@@ -2738,7 +3438,7 @@
    "licence": "CC BY 2.0",
    "credit": "Rafale C. Photo: Ronnie Macdonald from Chelmsford and Largs, United Kingdom \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15063951,
+   "at": 18391468,
    "size": 18994,
    "sha256": "2e36aa22fec4806cf52e92935f6aa87bfb7c03b20bd31fc165731de534c4e702"
   },
@@ -2748,7 +3448,7 @@
    "licence": "Public domain",
    "credit": "Rafale M. Photo: U.S. Navy photo by Mass Communication Specialist 3rd Class Karl And... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15082945,
+   "at": 18410462,
    "size": 24270,
    "sha256": "d9d644fa75df03b27545540ab85b50f6f2b4e07f79deedfe1881705a77d714e6"
   },
@@ -2758,7 +3458,7 @@
    "licence": "Public domain",
    "credit": "RC-135 Rivet Joint. Photo: USAF \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15107215,
+   "at": 18434732,
    "size": 39403,
    "sha256": "c665ebe570241e593e2101e7c7c8dedfb2669d3078a12b3b0d8c1b6bcf7491f1"
   },
@@ -2768,7 +3468,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Riachuelo class submarine. Photo: Marinha do Brasil \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 15146618,
+   "at": 18474135,
    "size": 48542,
    "sha256": "612ee067aab1e44ae1328a12e745c8b4e0e6fa03783e4ee2bab93a92b095068e"
   },
@@ -2778,9 +3478,19 @@
    "licence": "OGL v1.0",
    "credit": "River class Batch 2. Photo: Royal Navy \u00b7 OGL v1.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 15195160,
+   "at": 18522677,
    "size": 48635,
    "sha256": "5c4f9a09f11fefef99532687bc42e56363e28fc53323a3e62027d852d3c74c9d"
+  },
+  "ropucha_class": {
+   "label": "Ropucha-class landing ship",
+   "creator": "Jeff Viano, U.S. Navy",
+   "licence": "Public domain",
+   "credit": "Ropucha-class landing ship. Photo: Jeff Viano, U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 18571312,
+   "size": 80063,
+   "sha256": "3a7e03dbd85b916a0e187a7f1f386f3fbadbc422bd310f118024ca7d696d7256"
   },
   "rq7": {
    "label": "RQ-7 Shadow",
@@ -2788,7 +3498,7 @@
    "licence": "Public domain",
    "credit": "RQ-7 Shadow. Photo: U.S. Army JMRC by Sgt. Maria Tsukino \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15243795,
+   "at": 18651375,
    "size": 52519,
    "sha256": "fadf94d9e603aa331c015fef674584aec4e1ea795f6fc22fb4d3fad9e2438bfa"
   },
@@ -2798,7 +3508,7 @@
    "licence": "Public domain",
    "credit": "S-100 Camcopter. Photo: Dinas Penerangan TNI Angkatan Laut \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15296314,
+   "at": 18703894,
    "size": 66414,
    "sha256": "a5d4e04696f5fe6fca73b8808bb060a36eb04bb51ccc2711e440a3d7c7c6609d"
   },
@@ -2808,7 +3518,7 @@
    "licence": "CC BY 3.0",
    "credit": "S-2 Tracker \u2014 RAN. Photo: Nick Thorne \u00b7 CC BY 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15362728,
+   "at": 18770308,
    "size": 59318,
    "sha256": "d0862ad5d3dc7d69479685f2c5cd7128b3f19f3184a207f0362c52a35cf45d16"
   },
@@ -2818,7 +3528,7 @@
    "licence": "CC BY 2.0",
    "credit": "S-70B-2. Photo: Chris Phutully from Australia \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15422046,
+   "at": 18829626,
    "size": 34706,
    "sha256": "135a3c500690f1fca8e6491726814854d56de8964803d6efa070fae1bf4cf60c"
   },
@@ -2828,7 +3538,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "S-80-class. Photo: A Guy Named Nyal \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 15456752,
+   "at": 18864332,
    "size": 95397,
    "sha256": "443d6f4809383f24f9a84aff66bec2dd4e5f20c937bfa5a68f856a90bf3091e5"
   },
@@ -2838,7 +3548,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Sachsen class frigate. Photo: M J Richardson \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 15552149,
+   "at": 18959729,
    "size": 50528,
    "sha256": "ed561a6bf3d7048e04d78e603c9a7b302d5cd53c58c330fc5753c268f119952c"
   },
@@ -2848,7 +3558,7 @@
    "licence": "Public domain",
    "credit": "Sacramento class replenishment ship. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 15602677,
+   "at": 19010257,
    "size": 46648,
    "sha256": "32b4611f35a1f68c9bded2e2e955380b0ba3892199ec3baf38ad2c8488537bce"
   },
@@ -2858,7 +3568,7 @@
    "licence": "Public domain",
    "credit": "NAe S\u00e3o Paulo aircraft carrier. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 15649325,
+   "at": 19056905,
    "size": 66758,
    "sha256": "e6f115c176ca331671a2b2d532fae29af996de9fbbf246f00c1330331fd8f320"
   },
@@ -2868,7 +3578,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Sauro class submarine. Photo: Andrea Albini \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 15716083,
+   "at": 19123663,
    "size": 67878,
    "sha256": "fe996806ce3294f59486eb20ea9f8c0c06272c9da0be67be8b49851b637a0a4e"
   },
@@ -2878,7 +3588,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Sea Venom / Aquilon family. Photo: VISIT YOUR LOCAL AIR MUSEUM (HawkeyeUK) \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15783961,
+   "at": 19191541,
    "size": 61399,
    "sha256": "60789770038b670933164df55bbee2cf0b080d431e11f2f966fb20e65e3229ef"
   },
@@ -2888,19 +3598,29 @@
    "licence": "CC BY-SA 3.0",
    "credit": "de Havilland Sea Vixen. Photo: Nimbus227 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15845360,
+   "at": 19252940,
    "size": 68966,
    "sha256": "3b0d8af7fcab35c02e4601657e046bbff899537bdca8fb3ef3d8ed108fefd3c8"
   },
-  "seaking": {
-   "label": "Sea King naval family",
-   "creator": "NASA",
+  "seaking_has6": {
+   "label": "Sea King HAS.6 (Royal Navy)",
+   "creator": "U.S. Navy photo by Photographer's Mate 1st Class (AW/SW) Kevin H. Tierney",
    "licence": "Public domain",
-   "credit": "Sea King naval family. Photo: NASA \u00b7 Public domain \u00b7 cropped",
+   "credit": "Sea King HAS.6 (Royal Navy). Photo: U.S. Navy photo by Photographer's Mate 1st Class (AW/SW) Kevin H. T... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 15914326,
-   "size": 58115,
-   "sha256": "ba1ed37c01b0e05967a62970c2a13c4487ca759c73d0d395ead6d8a3187b97a6"
+   "at": 19321906,
+   "size": 33118,
+   "sha256": "de200b6e34621d822df205f4e5a5538479d4086135919ed058e484714b1942bb"
+  },
+  "seaking_hc4": {
+   "label": "Sea King HC.4 (Royal Navy)",
+   "creator": "User:Lmgaylard",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Sea King HC.4 (Royal Navy). Photo: User:Lmgaylard \u00b7 CC BY-SA 3.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 19355024,
+   "size": 44875,
+   "sha256": "801a4e2827f5bf05fad4f4d19f102d5d0b04994f1cd1edde81ed591ceda9fca3"
   },
   "seawolf": {
    "label": "Seawolf class submarine",
@@ -2908,7 +3628,7 @@
    "licence": "Public domain",
    "credit": "Seawolf class submarine. Photo: National Museum of the U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 15972441,
+   "at": 19399899,
    "size": 76703,
    "sha256": "2993814b0b975072a2f14ef528d9c5ffb0e5cbba43ec3347ead8bc2e4651c3ef"
   },
@@ -2918,7 +3638,7 @@
    "licence": "Public domain",
    "credit": "Sejong the Great class destroyer. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 16049144,
+   "at": 19476602,
    "size": 42612,
    "sha256": "79f601112d3f8e61873a0864f0196b88006f0b3bfaa9786886f7eeb3943a3839"
   },
@@ -2928,9 +3648,29 @@
    "licence": "CC BY 4.0",
    "credit": "SH-2G Super Seasprite. Photo: Unknown author, UK Ministry of Defence \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16091756,
+   "at": 19519214,
    "size": 25241,
    "sha256": "ede108f0fad129d3a683b0ebe927ca33a6ebec0cae33cdb4a54cc6bf088c4670"
+  },
+  "sh3d_italy": {
+   "label": "SH-3D Sea King (Italian Navy)",
+   "creator": "Bahnfrend",
+   "licence": "CC BY-SA 4.0",
+   "credit": "SH-3D Sea King (Italian Navy). Photo: Bahnfrend \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 19544455,
+   "size": 78186,
+   "sha256": "20d006d5b66d151977b9a82b317e0851d453c275767062f03a5ec3610db3a970"
+  },
+  "sh3h_usn": {
+   "label": "SH-3H Sea King (US Navy)",
+   "creator": "Robert Bunge, USN",
+   "licence": "Public domain",
+   "credit": "SH-3H Sea King (US Navy). Photo: Robert Bunge, USN \u00b7 Public domain \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 19622641,
+   "size": 59488,
+   "sha256": "2c863154e2e8677c4e60a80e13e9c4da58364459bf1b3e83cb43cdd5047aa677"
   },
   "sh60b": {
    "label": "SH-60B Seahawk",
@@ -2938,9 +3678,19 @@
    "licence": "Public domain",
    "credit": "SH-60B Seahawk. Photo: U.S. Navy photo by Mass Communication Specialist 2nd Class Justin S... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16116997,
+   "at": 19682129,
    "size": 80638,
    "sha256": "1ec7aa07bd938e38c5ac6b808f7c3cab41ec358454ef75272d0919a289d38fa6"
+  },
+  "sh60b_spain": {
+   "label": "SH-60B Seahawk (Spanish Navy)",
+   "creator": "Joaqu\u00edn Aldeguer \"quinocho\"",
+   "licence": "CC BY 2.0",
+   "credit": "SH-60B Seahawk (Spanish Navy). Photo: Joaqu\u00edn Aldeguer \"quinocho\" \u00b7 CC BY 2.0 \u00b7 cropped",
+   "kind": "aircraft",
+   "at": 19762767,
+   "size": 18455,
+   "sha256": "18aa2349ddcfd1153ccf7226386ca0f04a4185df0285d1591d617c8dd2b1ab14"
   },
   "sh60f": {
    "label": "SH-60F Seahawk",
@@ -2948,7 +3698,7 @@
    "licence": "Public domain",
    "credit": "SH-60F Seahawk. Photo: U.S. Navy photo by Mass Communication Specialist Seaman Justin E. Y... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16197635,
+   "at": 19781222,
    "size": 64953,
    "sha256": "2379bfdca71f4568f5ef6b3f005f22389a07621c2fa31591f1504a8791a3af42"
   },
@@ -2958,7 +3708,7 @@
    "licence": "CC0",
    "credit": "SH-60K \u2014 JMSDF. Photo: Los688 \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16262588,
+   "at": 19846175,
    "size": 77127,
    "sha256": "a7d168db263ceacebd21e9385dd455cae44e32e5cc14ce91600cc5ef24537abb"
   },
@@ -2968,7 +3718,7 @@
    "licence": "Public domain",
    "credit": "Sierra class submarine. Photo: DoDMedia \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 16339715,
+   "at": 19923302,
    "size": 59837,
    "sha256": "1ca8bbbe051b923b4a20dddaa67691a2cefe38a86c573f4295c610c0a98ac22b"
   },
@@ -2978,7 +3728,7 @@
    "licence": "CC BY 2.0",
    "credit": "Skjold class corvette. Photo: Matt from Annapolis, USA \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 16399552,
+   "at": 19983139,
    "size": 63662,
    "sha256": "888f6fff6abfb88706412ba969cdba1054c517b3d115e8f7657e552bf1ff9bda"
   },
@@ -2988,9 +3738,19 @@
    "licence": "Public domain",
    "credit": "Slava class cruiser. Photo: George Chernilevsky \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 16463214,
+   "at": 20046801,
    "size": 73996,
    "sha256": "13d8568fa42b79d4e3f3b074066a27997c5191c5052325ecad141a5b063e9a66"
+  },
+  "soryu_class": {
+   "label": "Soryu-class submarine",
+   "creator": "Christy Hagen, U.S. Navy",
+   "licence": "Public domain",
+   "credit": "Soryu-class submarine. Photo: Christy Hagen, U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 20120797,
+   "size": 38045,
+   "sha256": "d728ccd0e6c2330620d00f53d395ce5011562b8ab1b595cc2233cf9151ca35e9"
   },
   "sovremenny": {
    "label": "Sovremenny class destroyer",
@@ -2998,7 +3758,7 @@
    "licence": "Public domain",
    "credit": "Sovremenny class destroyer. Photo: U.S. Navy photo by Cmdr. Jamie Morrison \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 16537210,
+   "at": 20158842,
    "size": 65782,
    "sha256": "d2fa6122f974dc57b203ee7becce8c1d538f1da3681464438688df6c93c20176"
   },
@@ -3008,9 +3768,59 @@
    "licence": "Public domain",
    "credit": "Spruance class. Photo: U.S. Navy photo by Photographer's Mate 2nd Class Michael Sandberg \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 16602992,
+   "at": 20224624,
    "size": 78367,
    "sha256": "ce0fd2c59ff0e624269c6cc435dc7c380eb5a8820ee6cd58aafc17e36e8523c9"
+  },
+  "spruance_abl": {
+   "label": "Spruance class with armoured box launchers",
+   "creator": "US Navy",
+   "licence": "Public domain",
+   "credit": "Spruance class with armoured box launchers. Photo: US Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 20302991,
+   "size": 62763,
+   "sha256": "09cf90cb22a30a2d559b15ede1ff64e51488a0da4d7d5278bfe0b6ca9739f45b"
+  },
+  "ssn23_carter": {
+   "label": "USS Jimmy Carter (SSN-23)",
+   "creator": "U.S. Navy photo by Photographer's Mate 2nd Class Elizabeth Williams",
+   "licence": "Public domain",
+   "credit": "USS Jimmy Carter (SSN-23). Photo: U.S. Navy photo by Photographer's Mate 2nd Class Elizabeth Williams \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 20365754,
+   "size": 89593,
+   "sha256": "1bd726d350b4fa14c6726baa8fc46cc1fd90f22fd79171c15e8aff862b2a34d4"
+  },
+  "ssn778_newhampshire": {
+   "label": "USS New Hampshire (SSN-778), Virginia class Block II",
+   "creator": "Official U.S. Navy Page from United States of America",
+   "licence": "Public domain",
+   "credit": "USS New Hampshire (SSN-778), Virginia class Block II. Photo: Official U.S. Navy Page from United States of America \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 20455347,
+   "size": 68972,
+   "sha256": "365f170c372da3021baed03251ec9e5505294715c56f6c2ac672ae1903ee1cee"
+  },
+  "ssn784_northdakota": {
+   "label": "USS North Dakota (SSN-784), Virginia class Block III",
+   "creator": "U.S. Navy Photo/Released",
+   "licence": "Public domain",
+   "credit": "USS North Dakota (SSN-784), Virginia class Block III. Photo: U.S. Navy Photo/Released \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 20524319,
+   "size": 70468,
+   "sha256": "22b15e53cf0516f913c392430cfd761305bb51623a21cb33e57a180523a3d517"
+  },
+  "ssn792_vermont": {
+   "label": "USS Vermont (SSN-792), Virginia class Block IV",
+   "creator": "John Narewski",
+   "licence": "Public domain",
+   "credit": "USS Vermont (SSN-792), Virginia class Block IV. Photo: John Narewski \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 20594787,
+   "size": 83885,
+   "sha256": "32f8f04db965c634eef3ad7b7fcf84897449667caa261d26388f623690447ddd"
   },
   "steregushchiy": {
    "label": "Project 20380 corvette",
@@ -3018,7 +3828,7 @@
    "licence": "Public domain",
    "credit": "Project 20380 corvette. Photo: Tungsten \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 16681359,
+   "at": 20678672,
    "size": 42163,
    "sha256": "899c143d1420186dde54e6c68627f48af1af71fdcfcc204728310ddfd681f2e5"
   },
@@ -3028,7 +3838,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Su-24 family. Photo: Andr\u00e9 Gerwing \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16723522,
+   "at": 20720835,
    "size": 54781,
    "sha256": "cd278547c6440a241a287932a821062509dcd8292ace0f277106080746b2dbd1"
   },
@@ -3038,7 +3848,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Su-25 family. Photo: Fedor Leukhin \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16778303,
+   "at": 20775616,
    "size": 46677,
    "sha256": "c0f617aac292e589a7e5cf2c9d8f1bc50a8c060593b4164692bcd338fd072d46"
   },
@@ -3048,7 +3858,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Su-27 family. Photo: Dmitry A. Mottl \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16824980,
+   "at": 20822293,
    "size": 77536,
    "sha256": "476efe3af7ec35ce18d135b1b1c3f3bbacb29901841d08fcf23cb4a95d36fde9"
   },
@@ -3058,7 +3868,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Su-30 family. Photo: Vitaly V. Kuzmin \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16902516,
+   "at": 20899829,
    "size": 25751,
    "sha256": "810323a3c3df29aea88e9ca52d53d6f0abd467b4c10e6a817a65b9db782dabfc"
   },
@@ -3068,7 +3878,7 @@
    "licence": "CC BY 4.0",
    "credit": "Su-35S. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16928267,
+   "at": 20925580,
    "size": 61569,
    "sha256": "b83dec32a781812d8b5b66c1d89f9079469311bd06114e1f4ad95d86318d1223"
   },
@@ -3078,7 +3888,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Su-47 demonstrator. Photo: Anna Zvereva from Tallinn, Estonia \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 16989836,
+   "at": 20987149,
    "size": 55009,
    "sha256": "ed86d8b320434f7537e3ea027a8f3960381329c9917bc809f8d5d769dbb1fc73"
   },
@@ -3088,7 +3898,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Su-57. Photo: Andrei Shmatko \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17044845,
+   "at": 21042158,
    "size": 24695,
    "sha256": "2d2f47c631f5eb42a28d809645f4c999ec74c70fec8e8d42b1c98cf06070d3fd"
   },
@@ -3098,7 +3908,7 @@
    "licence": "Public domain",
    "credit": "Super \u00c9tendard. Photo: MC2 Tyler Caswell \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17069540,
+   "at": 21066853,
    "size": 10562,
    "sha256": "4ee2a212f11a672ee3f7d9bba79a17e991e38b437e9b7dca676ddab8ed9d1218"
   },
@@ -3108,7 +3918,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "SA321 Super Frelon. Photo: Rob Schleiffert from Holland \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17080102,
+   "at": 21077415,
    "size": 29645,
    "sha256": "498039f29d501e2234f036db49ad4e4902e2a26ea10760c78e05c78f5945c909"
   },
@@ -3118,7 +3928,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Supply class Australian replenishment ship. Photo: Nick-D \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 17109747,
+   "at": 21107060,
    "size": 58815,
    "sha256": "4a92ed706ef968a6ed5667b9a3e6bea48f88944d717afb105e6b9bccd9cab527"
   },
@@ -3128,7 +3938,7 @@
    "licence": "Public domain",
    "credit": "Supply class US replenishment ship. Photo: PH3 Joshua Kinter, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 17168562,
+   "at": 21165875,
    "size": 87030,
    "sha256": "b4c79bcd63f300ffa5b752fb8814110764d76668077dd3c603c6a6c68e2c7b0f"
   },
@@ -3138,9 +3948,19 @@
    "licence": "CC BY 2.0",
    "credit": "ROK KUH-1 Surion. Photo: Korea Aerospace Industries \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17255592,
+   "at": 21252905,
    "size": 27862,
    "sha256": "f18434d425dd4788ae039623806ecc2673ab2cf4ce961fde73fcde72c69d34b0"
+  },
+  "sverdlov_class": {
+   "label": "Sverdlov-class cruiser",
+   "creator": "U.S. Navy",
+   "licence": "Public domain",
+   "credit": "Sverdlov-class cruiser. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
+   "kind": "ship",
+   "at": 21280767,
+   "size": 56751,
+   "sha256": "94debd666159a8436fbc4d0af99ca4d4b93bd500261c96bdbcae127c61256436"
   },
   "t28_ph": {
    "label": "T-28 Trojan \u2014 Philippines",
@@ -3148,7 +3968,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "T-28 Trojan \u2014 Philippines. Photo: Aeroprints.com \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17283454,
+   "at": 21337518,
    "size": 58223,
    "sha256": "3affe9a4ba73ba194ef4856473d8d09482f75331065a1c329954122af81ba37a"
   },
@@ -3158,9 +3978,29 @@
    "licence": "CC BY-SA 4.0",
    "credit": "T-50TH \u2014 Royal Thai Air Force. Photo: Sorasak5492 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17341677,
+   "at": 21395741,
    "size": 41831,
    "sha256": "096f4adc4c23778412bdf3ee93db332e83b7044468280f16ac4f6116d29c57f2"
+  },
+  "taizhou_138": {
+   "label": "Taizhou (138), PLA Navy Type 956EM",
+   "creator": "Japan Ministry of Defense",
+   "licence": "CC BY 4.0",
+   "credit": "Taizhou (138), PLA Navy Type 956EM. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
+   "kind": "ship",
+   "at": 21437572,
+   "size": 73663,
+   "sha256": "4b7820dd643801685acd07ba8bfb245ab2d11bdc62027b20eb856c1ba69d7ed4"
+  },
+  "tango_class": {
+   "label": "Tango-class submarine",
+   "creator": "Thomas Dahlstr\u00f8m Nielsen",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Tango-class submarine. Photo: Thomas Dahlstr\u00f8m Nielsen \u00b7 CC BY-SA 4.0 \u00b7 cropped",
+   "kind": "submarine",
+   "at": 21511235,
+   "size": 80120,
+   "sha256": "7cf4155d5aac524f095c5a7ca8331bed36c9c0e0371db832af354648dc278a0e"
   },
   "tanker": {
    "label": "Oil tanker \u2014 civilian reference",
@@ -3168,7 +4008,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Oil tanker \u2014 civilian reference. Photo: TCExplorer \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 17383508,
+   "at": 21591355,
    "size": 71710,
    "sha256": "53dea5eb2c3efd29ef296a6603dc96e16dbc5bbc7d92527e007ae7fa5aabe15e"
   },
@@ -3178,7 +4018,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Tarantul class missile corvette. Photo: Alexxx1979 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 17455218,
+   "at": 21663065,
    "size": 70898,
    "sha256": "556f745161a4b347ec7018823e10ad460c9d4c5b1dd9d16f51cde7f908d51b87"
   },
@@ -3188,7 +4028,7 @@
    "licence": "Public domain",
    "credit": "Tarawa class. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 17526116,
+   "at": 21733963,
    "size": 58135,
    "sha256": "3b2b925da0e03efaf16776885148287c303d3dceb8e9edc76029131190ff0b53"
   },
@@ -3198,7 +4038,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Tarlac class landing platform dock. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Daniel B... \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 17584251,
+   "at": 21792098,
    "size": 32664,
    "sha256": "44dafbdbb636db8dee6717be4f231ccfd7eae0143f13063ecde17aad161cc4a3"
   },
@@ -3208,7 +4048,7 @@
    "licence": "Public domain",
    "credit": "Ticonderoga class. Photo: Bruce Trombecky, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 17616915,
+   "at": 21824762,
    "size": 72682,
    "sha256": "21bc159e52b94733e3d3bab826cb08761d4b5193439188d031e519eaa385ba59"
   },
@@ -3218,7 +4058,7 @@
    "licence": "CC BY 4.0",
    "credit": "Tide class replenishment ship. Photo: Japan Maritime Self-Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 17689597,
+   "at": 21897444,
    "size": 79861,
    "sha256": "01b8adc38f42cf9b5d48745fcd5de3ad3d986acf44eddbb97e733d8728d2876f"
   },
@@ -3228,7 +4068,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Tiger attack helicopter. Photo: Bidgee \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17769458,
+   "at": 21977305,
    "size": 58902,
    "sha256": "cdd248a4f20d48ad16b03bad587a35f7270a1d02e18db8f348f8d2e9e28887aa"
   },
@@ -3238,7 +4078,7 @@
    "licence": "Public domain",
    "credit": "Todaro class (Batch I). Photo: U.S. Navy photo by John Narewski \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 17828360,
+   "at": 22036207,
    "size": 60228,
    "sha256": "452032aeb92970920e27cff1390d46f52e627d92151beef6540d66852239a3f1"
   },
@@ -3248,7 +4088,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Tornado IDS. Photo: Matti Blume \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17888588,
+   "at": 22096435,
    "size": 27036,
    "sha256": "fb980fb0c4e598bfbfc5e75add4571922079fee36ce23176e65952bd0ad47f14"
   },
@@ -3258,7 +4098,7 @@
    "licence": "Public domain",
    "credit": "Tornado ADV. Photo: Photographed by Adrian Pingstone ( Arpingstone ) in June 2008 and p... \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17915624,
+   "at": 22123471,
    "size": 36309,
    "sha256": "97a6d83b20fba450382a0ffc0e55f697c540e1331a8aa10257c2f1c151e8793d"
   },
@@ -3268,7 +4108,7 @@
    "licence": "Public domain",
    "credit": "Tu-16 family. Photo: U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 17951933,
+   "at": 22159780,
    "size": 67113,
    "sha256": "e9b5aa2991c0e3b510db6fae0ca4ea1cb090b7dacddcba31c1099b2450c4b4d4"
   },
@@ -3278,7 +4118,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Tu-160 bomber. Photo: Alex Beltyukov \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 18019046,
+   "at": 22226893,
    "size": 118878,
    "sha256": "ef8eb0a0473e0ff3c53ebba8158d1b5ffdacf7b60692b75d15a1521cee6f59c8"
   },
@@ -3288,7 +4128,7 @@
    "licence": "CC BY 4.0",
    "credit": "Tu-214R reconnaissance. Photo: Japan Ministry of Defense / JASDF \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 18137924,
+   "at": 22345771,
    "size": 25274,
    "sha256": "08081bb740d65a865ef052fd9579d271d3fda0b44f65a4c7b3d9839bdef2c625"
   },
@@ -3298,7 +4138,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Tu-95MS bomber. Photo: Igor Dvurekov \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 18163198,
+   "at": 22371045,
    "size": 29566,
    "sha256": "b34f4994378c2f9f41d9bf18f599796d1ad02d9192c5024bd28b47167de1b851"
   },
@@ -3308,7 +4148,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Tupi class submarine. Photo: Marinha do Brasil \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 18192764,
+   "at": 22400611,
    "size": 39859,
    "sha256": "a2ad7d5da88e5be098dcfd0eafaf9e36481fcc634f30545596a42f800664effb"
   },
@@ -3318,7 +4158,7 @@
    "licence": "CC BY 4.0",
    "credit": "Type 003 Fujian carrier. Photo: China News Service \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18232623,
+   "at": 22440470,
    "size": 48111,
    "sha256": "10c44458997109cc8269e99f0dedbb946e84156c4064b827bf63b24f407fe139"
   },
@@ -3328,7 +4168,7 @@
    "licence": "Public domain",
    "credit": "Type 051B destroyer. Photo: User Nathanael T. Miller, uploaded by Wikifreund on de.wikipedia \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 18280734,
+   "at": 22488581,
    "size": 39570,
    "sha256": "70b6a4f0ce44629c5f36f226d67201bade6eaf6495810e31cb82cc77b17a1bc6"
   },
@@ -3338,7 +4178,7 @@
    "licence": "CC BY 4.0",
    "credit": "Type 051C destroyer. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18320304,
+   "at": 22528151,
    "size": 90542,
    "sha256": "8785245ccbd5464f4746b4df507e57e3940017e70ba341fd399d4f525a0df817"
   },
@@ -3348,7 +4188,7 @@
    "licence": "Public domain",
    "credit": "Type 052 destroyer. Photo: David Mercil, uploaded by User Wikifreund on de.wikipedia \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 18410846,
+   "at": 22618693,
    "size": 85056,
    "sha256": "64a9586ca27580d37a3721efc10cb6687c2dde7bebf156749567f9984ff540b4"
   },
@@ -3358,7 +4198,7 @@
    "licence": "Public domain",
    "credit": "Type 052B destroyer. Photo: Fergon \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 18495902,
+   "at": 22703749,
    "size": 51538,
    "sha256": "58745b341b17f51988ce053cd8bd2519d50c758f75e15083e35f6c23d32052e4"
   },
@@ -3368,7 +4208,7 @@
    "licence": "CC BY 4.0",
    "credit": "Type 052C destroyer. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18547440,
+   "at": 22755287,
    "size": 69577,
    "sha256": "a2f99c7d35ecef08fc2a6650184aa5702d59cc8c82408b261d9f8696a9213aba"
   },
@@ -3378,7 +4218,7 @@
    "licence": "Public domain",
    "credit": "Type 054A frigate. Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Scott Ta... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 18617017,
+   "at": 22824864,
    "size": 20476,
    "sha256": "836820ccdae9318355e5122b7817b628dcf32f6b0b8ef094219f2ad8377cb7fe"
   },
@@ -3388,7 +4228,7 @@
    "licence": "CC BY 4.0",
    "credit": "Type 055 destroyer. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18637493,
+   "at": 22845340,
    "size": 47422,
    "sha256": "8d532711d1cfd700ef6d9626f83f4db82024c782df5c5d4c33bc29530b9670d2"
   },
@@ -3398,7 +4238,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Type 071 Amphibious Transport Dock. Photo: RIA Novosti archive, image # / CC-BY-SA 3.0 \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18684915,
+   "at": 22892762,
    "size": 56140,
    "sha256": "bfc3e35b2df404495865caa9521ab80901ff0267459a27841dbad7510a4e982c"
   },
@@ -3408,7 +4248,7 @@
    "licence": "OGL v1.0",
    "credit": "Type 22 frigate. Photo: POA(Phot) Owen King \u00b7 OGL v1.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18741055,
+   "at": 22948902,
    "size": 25189,
    "sha256": "d4362c84b753820bb1da3142ae0ed309fa769d49ddf4e46f6610fe733f278b50"
   },
@@ -3418,7 +4258,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Type 23 frigate. Photo: Addshore \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18766244,
+   "at": 22974091,
    "size": 59526,
    "sha256": "7cdd3bb8db36a1bc2cef66641cbb93bba4990758b8fb76d2b75e4cd9addd21f5"
   },
@@ -3428,7 +4268,7 @@
    "licence": "CC BY 2.0",
    "credit": "Type 42 destroyer. Photo: Tony Hisgett from Birmingham, UK \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18825770,
+   "at": 23033617,
    "size": 56908,
    "sha256": "c3b0eb934b500a4f551d2627524c7fa4fde41b974ff9ed052c927dbc8c11772d"
   },
@@ -3438,7 +4278,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Type 45 destroyer. Photo: Chris Allen \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18882678,
+   "at": 23090525,
    "size": 25692,
    "sha256": "dc9de4b05208cc50a12d46d0ccf367aa2772e5afc078ca6555a6405d5ec6dad2"
   },
@@ -3448,7 +4288,7 @@
    "licence": "CC BY 4.0",
    "credit": "Type 901 replenishment ship. Photo: Japan Ministry of Defense \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 18908370,
+   "at": 23116217,
    "size": 54298,
    "sha256": "f45fab86e4a2c22ca1a8ced6e3a87f257ab57fa8d68ca9551719db5effaac94d"
   },
@@ -3458,7 +4298,7 @@
    "licence": "Public domain",
    "credit": "Type 903 replenishment ship. Photo: RIMPAC \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 18962668,
+   "at": 23170515,
    "size": 79463,
    "sha256": "0681ca579495b492162233c153dc9a1d442a1e494d42d0552de5cb2c2401fe48"
   },
@@ -3468,9 +4308,19 @@
    "licence": "CC BY 4.0",
    "credit": "Eurofighter Typhoon. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19042131,
+   "at": 23249978,
    "size": 38621,
    "sha256": "d229830ac2362dc3a8e19816f178f950755d8de7b71bdb93b90167198f2baa96"
+  },
+  "typhoon_class": {
+   "label": "Typhoon-class submarine",
+   "creator": "Robert Lawson Collection",
+   "licence": "Public domain",
+   "credit": "Typhoon-class submarine. Photo: Robert Lawson Collection \u00b7 Public domain \u00b7 cropped",
+   "kind": "submarine",
+   "at": 23288599,
+   "size": 76393,
+   "sha256": "1230e70af3ce1915d3d06ace858263639a729880467c51424fc64a384fd794f7"
   },
   "u2": {
    "label": "U-2 Dragon Lady",
@@ -3478,7 +4328,7 @@
    "licence": "CC BY 4.0",
    "credit": "U-2 Dragon Lady. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19080752,
+   "at": 23364992,
    "size": 28323,
    "sha256": "141f1f7e38c17c5727d86553c89c74eb5482e63fddd43927f2c63252eb5287ca"
   },
@@ -3488,7 +4338,7 @@
    "licence": "Public domain",
    "credit": "Udaloy class destroyer. Photo: PHCS TERRY COSGROVE \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 19109075,
+   "at": 23393315,
    "size": 64692,
    "sha256": "4cc03c92bd1ada1d75feed67a76ae76039f503bb33ba88ac1e1d2a878653fcd4"
   },
@@ -3498,7 +4348,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "UH-1Y Venom. Photo: Acroterion \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19173767,
+   "at": 23458007,
    "size": 85101,
    "sha256": "ab24dbd42c580bf0948138238d1c8339a96a9f9667a60d9a0089feb6a4b80a73"
   },
@@ -3508,7 +4358,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "UH-60 Black Hawk. Photo: Matti Blume \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19258868,
+   "at": 23543108,
    "size": 69380,
    "sha256": "e3951a8f6e48147cb0ef772175dc6951e1a9b7c5effac4b8a3774e622bf61454"
   },
@@ -3518,9 +4368,19 @@
    "licence": "CC BY-SA 4.0",
    "credit": "V-280 Valor demonstrator. Photo: Danazar \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19328248,
+   "at": 23612488,
    "size": 24515,
    "sha256": "130ea89034f164e1c43838769a9e6aa794969368e5e2c4e2462a1863fa115798"
+  },
+  "vanguard_class": {
+   "label": "Vanguard-class submarine",
+   "creator": "Photo: CPOA(Phot) Tam McDonald/MOD",
+   "licence": "OGL v1.0",
+   "credit": "Vanguard-class submarine. Photo: Photo: CPOA(Phot) Tam McDonald/MOD \u00b7 OGL v1.0 \u00b7 cropped",
+   "kind": "submarine",
+   "at": 23637003,
+   "size": 17449,
+   "sha256": "379d4f9a309a07097f2aee0f062612335334cacd9550c8ad15cfd10282efb18f"
   },
   "vh3d": {
    "label": "VH-3D Marine One",
@@ -3528,7 +4388,7 @@
    "licence": "Public domain",
    "credit": "VH-3D Marine One. Photo: PH2(AW) Daniel J. McLain \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19352763,
+   "at": 23654452,
    "size": 40731,
    "sha256": "234b853bd4093171865ab620478e70db198354e2541f7b66385d3794031559c6"
   },
@@ -3538,7 +4398,7 @@
    "licence": "Public domain",
    "credit": "Virginia class cruiser. Photo: JO1(Sw) Gregg L. Snaza, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 19393494,
+   "at": 23695183,
    "size": 99231,
    "sha256": "ff47aaa305c90aacf12540daae338741ebbe7cbed3b24ca04b3de1926a4825e1"
   },
@@ -3548,7 +4408,7 @@
    "licence": "Public domain",
    "credit": "Virginia class submarine. Photo: U.S. Navy photo by Journalist 2nd Class Christina M. Shaw (RELEASED) \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 19492725,
+   "at": 23794414,
    "size": 23525,
    "sha256": "60f18e281faa9cb252057bd547f92d7f94207fc31924f974734d7121b20e0a7e"
   },
@@ -3558,7 +4418,7 @@
    "licence": "CC BY 2.0",
    "credit": "Visby class corvette. Photo: Mark Harkin \u00b7 CC BY 2.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 19516250,
+   "at": 23817939,
    "size": 44434,
    "sha256": "120b951e2253e1689b63efe3cc629e258605456a4cac360dcefc46a1859d5a15"
   },
@@ -3568,7 +4428,7 @@
    "licence": "Public domain",
    "credit": "Wasp class. Photo: U.S. Navy photo by Mass Communication Specialist Petty Officer 2nd... \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 19560684,
+   "at": 23862373,
    "size": 65263,
    "sha256": "5b18b832ae933ecdd570ce55d430f40bafa484b18f9bb08b2bda0d8c45b0c78a"
   },
@@ -3578,7 +4438,7 @@
    "licence": "CC BY 4.0",
    "credit": "AW159 Wildcat. Photo: Julian Herzog ( Website ) \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19625947,
+   "at": 23927636,
    "size": 36163,
    "sha256": "d785e7fdda06008d00fcf230573230cda856ccd4704c7991993b4e3e496b08bf"
   },
@@ -3588,7 +4448,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Y-20 transport. Photo: Alert5 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19662110,
+   "at": 23963799,
    "size": 17274,
    "sha256": "4ce7946e471b50c839345c652f3e7890482a4bbce966db64cedf9a4eb25f3d47"
   },
@@ -3598,7 +4458,7 @@
    "licence": "CC BY-SA 2.0",
    "credit": "Y-8 special mission family. Photo: kevinmcgill from Den Bosch, Netherlands \u00b7 CC BY-SA 2.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19679384,
+   "at": 23981073,
    "size": 31485,
    "sha256": "6c48f2a0a022cb68fb5b0942fba954aad12b3dbaa791a89f4b515ca9c71930bd"
   },
@@ -3608,7 +4468,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Y-9 special mission family. Photo: Alert5 \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19710869,
+   "at": 24012558,
    "size": 26054,
    "sha256": "76fe6c1f81f76aa57a9aac3ed92f0f2b71196c6c9dc6bd51acdd478813fcbcf0"
   },
@@ -3618,7 +4478,7 @@
    "licence": "CC BY 4.0",
    "credit": "Yasen-class. Photo: Mil.ru \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "submarine",
-   "at": 19736923,
+   "at": 24038612,
    "size": 61084,
    "sha256": "b179f168df628b383f1d2ad70b26e462d14daa189bd5aaa787afa3f32afb8626"
   },
@@ -3628,7 +4488,7 @@
    "licence": "Public domain",
    "credit": "YF-23 prototype. Photo: U.S. Air Force \u00b7 Public domain \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19798007,
+   "at": 24099696,
    "size": 24202,
    "sha256": "6998e06222a77484b5974228e202ffc0ee539b176519259d380aa00cc733ce32"
   },
@@ -3638,7 +4498,7 @@
    "licence": "CC BY-SA 3.0",
    "credit": "Yoon Youngha class patrol ship. Photo: Helznite at English Wikipedia \u00b7 CC BY-SA 3.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 19822209,
+   "at": 24123898,
    "size": 61364,
    "sha256": "a6fe0f225cbfe75c322423f14d695f3676049202ff6cf0c56f5925fe83aaff44"
   },
@@ -3648,7 +4508,7 @@
    "licence": "Public domain",
    "credit": "Type 039C Yuan-class. Photo: Petty Officer 1st Class Chad J. McNeeley, U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "submarine",
-   "at": 19883573,
+   "at": 24185262,
    "size": 40077,
    "sha256": "42e2724bdfb3c6c42356285fd46ad83af1d0f28c5bc692a75c9e41de82f2c3f5"
   },
@@ -3658,7 +4518,7 @@
    "licence": "CC BY 4.0",
    "credit": "YY-20 tanker. Photo: Japan Ministry of Defense / Japan Air Self Defense Force \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19923650,
+   "at": 24225339,
    "size": 13816,
    "sha256": "06352b0113af28bc95b728a70f32c7e2f124c877903d9adc571a4dd418223253"
   },
@@ -3668,7 +4528,7 @@
    "licence": "CC0",
    "credit": "Z-18 helicopter. Photo: Z3144228 \u00b7 CC0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19937466,
+   "at": 24239155,
    "size": 38442,
    "sha256": "82abc9021dec61f9fdd1ea26a9cdc6c332c785e4abaf660c8a308e367bde8b08"
   },
@@ -3678,7 +4538,7 @@
    "licence": "CC BY 4.0",
    "credit": "Z-20 helicopter. Photo: China News Service \u00b7 CC BY 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 19975908,
+   "at": 24277597,
    "size": 38718,
    "sha256": "8ca0ad5044395927e6aff29a14878820c85ff75613d3ed51c9d7822fac3069f2"
   },
@@ -3688,7 +4548,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "Z-9 helicopter. Photo: Sparktour \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "aircraft",
-   "at": 20014626,
+   "at": 24316315,
    "size": 68477,
    "sha256": "bde40a37780058fcbb39321ff9494b44201dcad08da436938c36df6cb9d58192"
   },
@@ -3698,7 +4558,7 @@
    "licence": "CC BY-SA 4.0",
    "credit": "De Zeven Provincien class. Photo: seriouslyfab \u00b7 CC BY-SA 4.0 \u00b7 cropped",
    "kind": "ship",
-   "at": 20083103,
+   "at": 24384792,
    "size": 87586,
    "sha256": "08be4667589df3f97112144e7dd4f4b395b30891a5fa5b5b71c49a6896d2313f"
   },
@@ -3708,7 +4568,7 @@
    "licence": "Public domain",
    "credit": "Zumwalt class. Photo: National Museum of the U.S. Navy \u00b7 Public domain \u00b7 cropped",
    "kind": "ship",
-   "at": 20170689,
+   "at": 24472378,
    "size": 59756,
    "sha256": "e714d23444e08d9eb5ebacb73cb2bc846c4937cb23157318cedd0c50d8faf029"
   }
@@ -3743,7 +4603,7 @@
   "bel_a400m_tankers": "a400m",
   "boeing_rc135": "rc135",
   "boeing_rc135_early": "rc135",
-  "br_a330_mrtt": "a330_mrtt",
+  "br_a330_mrtt": "kc30_fab",
   "bra_a4m": "g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt1",
   "bra_cv_sao_paulo": "sao_paulo",
   "bra_f-5em": "g24_subs_air_fab_p_3am_brazilian_navy_af_1_fab_f_5e_alt2",
@@ -3758,19 +4618,20 @@
   "bre_m2kb": "mirage2000d",
   "bre_m2kc_rdi": "mirage2000c",
   "bw_ec_665_had-e": "tiger",
-  "ca_a330_mrtt": "a330_mrtt",
+  "ca_a330_mrtt": "cc330_rcaf",
   "ch_e3d": "e3",
-  "ch_f-16": "f16c",
-  "ch_f-16_mlu": "f16c",
+  "ch_f-16": "f16_chile",
+  "ch_f-16_mlu": "f16_chile",
   "ch_f-5e": "g24_subs_air_fach_kc_135e_f_5e_tigre_iii_alt1",
   "ch_ffg_karel_doorman": "karel_doorman",
   "ch_ffg_type22b2_barak": "type22",
-  "ch_ffg_type23": "type23",
-  "ch_ffg_type23_pida": "type23",
+  "ch_ffg_type23": "cochrane_ff05",
+  "ch_ffg_type23_pida": "cochrane_ff05",
   "ch_kc135": "kc135",
   "ch_ss_scorpene": "g24_subs_air_chilean_type_209_thomson_ss_20_chilean_s_alt1",
   "co_a330_mrtt": "a330_mrtt",
   "de_nh90": "nh90",
+  "de_sea_lynx_mk88": "lynx_mk88a",
   "dk_mh-60r": "mh60r",
   "dts_b-52h": "b52h",
   "dts_saab_ge": "globaleye",
@@ -3786,9 +4647,9 @@
   "exp_rafale_m": "rafale_m",
   "exp_rafale_m_l": "rafale_m",
   "fr_a330_mrtt": "a330_mrtt",
-  "fr_a400m_airdroop-para": "a400m",
-  "fr_a400m_sf": "a400m",
-  "fr_a400m_tankers": "a400m",
+  "fr_a400m_airdroop-para": "a400m_faf",
+  "fr_a400m_sf": "a400m_faf",
+  "fr_a400m_tankers": "a400m_faf",
   "fr_aquilon_202": "g24_subs_air_french_naval_aviation_set_exact_or_class_alt2",
   "fr_as-565_sa": "panther",
   "fr_as_332b": "g24_subs_air_french_naval_aviation_set_exact_or_class_alt3",
@@ -3831,8 +4692,8 @@
   "fr_mirage_iii": "g24_subs_air_french_naval_aviation_set_exact_or_class_alt7",
   "fr_mq-9a": "mq9",
   "fr_nh90": "nh90",
-  "fr_nh90_tth": "nh90_tth",
-  "fr_nh90_tth_special_forces": "nh90_tth",
+  "fr_nh90_tth": "nh90_france",
+  "fr_nh90_tth_special_forces": "nh90_france",
   "fr_rafale_b": "rafale_b",
   "fr_rafale_b_l": "rafale_b",
   "fr_rafale_b_l_nuclear": "rafale_b",
@@ -3858,8 +4719,8 @@
   "fra_cv_clemenceau_80_low": "g24_ships_clemenceau_r98_1981_class_photo_for_othe",
   "fra_cv_clemenceau_90_deck_parkings": "g24_ships_clemenceau_r98_1981_class_photo_for_othe",
   "fra_cv_clemenceau_90_low": "g24_ships_clemenceau_r98_1981_class_photo_for_othe",
-  "ger_a400m_airdroop-para": "a400m",
-  "ger_a400m_tankers": "a400m",
+  "ger_a400m_airdroop-para": "a400m_luftwaffe",
+  "ger_a400m_tankers": "a400m_luftwaffe",
   "ger_ffg_f123_1994": "brandenburg",
   "ger_ffg_f123_2007": "brandenburg",
   "ger_ffg_f123_2012_mvp": "g24_ships_brandenburg_f215_sachsen_f219_class_phot",
@@ -3875,7 +4736,7 @@
   "ger_fsg_k130_batch1_late": "braunschweig",
   "ger_fsg_k130_batch2": "braunschweig",
   "ger_fsg_k130_batch2_late": "braunschweig",
-  "ger_nh90_tth": "nh90_tth",
+  "ger_nh90_tth": "nh90_germany",
   "ger_ssk_type_212a_batch1": "g24_subs_air_type_212a_class_photo_hull_and_batch_not",
   "ger_ssk_type_212a_batch1_upgraded": "g24_subs_air_type_212a_class_photo_hull_and_batch_not",
   "gre_m2k-5_bg": "mirage2000d",
@@ -3884,8 +4745,8 @@
   "gre_m2kbg": "mirage2000d",
   "gre_m2keg": "mirage2000",
   "gre_nh90_tth": "nh90_tth",
-  "haf_f-16c-bl50": "f16c",
-  "haf_f-16c-bl52plus": "f16c",
+  "haf_f-16c-bl50": "f16_hellenic",
+  "haf_f-16c-bl52plus": "f16_hellenic",
   "hdms_iver_huitfeldt": "huitfeldt",
   "hdms_iver_huitfeldt_mlu": "huitfeldt",
   "iaf_f-16c-barakii": "g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50",
@@ -3908,10 +4769,11 @@
   "it_nh90_tth": "nh90_tth",
   "ita_ddg_orizzonte": "doria_modern",
   "ita_ddg_orizzonte_18": "doria_modern",
-  "ita_ffg_fremm": "bergamini_modern",
-  "ita_ffg_fremm_asw": "bergamini_modern",
+  "ita_ffg_fremm": "fremm_bergamini",
+  "ita_ffg_fremm_asw": "fremm_bergamini",
   "ita_ffg_ppa": "ppa",
   "ita_ffg_ppa_evo": "ppa",
+  "ita_fs_ppx": "ppa_revel",
   "ita_sh-101a": "merlin",
   "ita_sh90": "nh90",
   "ita_ssk_todaro_batch1": "todaro",
@@ -3921,8 +4783,12 @@
   "jgsdf_mv22b_osprey": "g24_subs_air_jgsdf_v_22b_with_usmc_vmm_262_mv_22b_two",
   "jmsdf_aoe_mashuu": "mashu",
   "jmsdf_ch53_standalone": "ch53e",
+  "jmsdf_cvm_kaga": "kaga_ddh184",
+  "jmsdf_dd_akizuki": "akizuki_2010",
   "jmsdf_dd_asahi": "asahi",
   "jmsdf_ddg_atago": "atago",
+  "jmsdf_ddg_kongo": "kongo_class",
+  "jmsdf_ddg_kongo_bmd": "kongo_class",
   "jmsdf_ddg_maya": "maya",
   "jmsdf_ddh_hyuga": "g24_ships_js_hy_ga_ddh_181",
   "jmsdf_ddh_hyuuga": "g24_ships_js_hy_ga_ddh_181",
@@ -3931,6 +4797,8 @@
   "jmsdf_ffg_mogami_improved": "mogami",
   "jmsdf_sh-60j": "sh60k",
   "jmsdf_sh-60k": "sh60k",
+  "jmsdf_ss_soryu": "soryu_class",
+  "jmsdf_ssn_unryu": "soryu_class",
   "jp_f-2a": "f2a",
   "jp_f-2a_late": "f2a",
   "js_ffg_mogami": "mogami",
@@ -3960,8 +4828,8 @@
   "mm_cgh_vittorio_veneto_91": "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1",
   "mm_ddg_audace": "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2",
   "mm_ddg_audace_88": "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt2",
-  "mm_ddgh_durand_de_la_penne": "durand",
-  "mm_ddgh_durand_de_la_penne_02": "durand",
+  "mm_ddgh_durand_de_la_penne": "durand_class",
+  "mm_ddgh_durand_de_la_penne_02": "durand_class",
   "mm_ff_alpino": "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3",
   "mm_ff_alpino_85": "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3",
   "mm_ffg_lupo": "lupo",
@@ -3969,8 +4837,8 @@
   "mm_lha_garibaldi": "garibaldi_cv",
   "mm_lha_garibaldi_91": "garibaldi_cv",
   "mm_lha_garibaldi_94": "garibaldi_cv",
-  "mm_sh-3": "seaking",
-  "mm_sh-3_91": "seaking",
+  "mm_sh-3": "sh3d_italy",
+  "mm_sh-3_91": "sh3d_italy",
   "mm_ss_longobardo": "g24_subs_air_longobardo_s524_toti_class_enrico_toti_s",
   "mm_ss_sauro": "sauro",
   "mm_ss_toti": "g24_subs_air_longobardo_s524_toti_class_enrico_toti_s_alt1",
@@ -3978,15 +4846,16 @@
   "nato_e-3a": "e3",
   "nl_nh90": "nh90",
   "nl_nh90_tth": "nh90_tth",
-  "otan_a330_mrtt": "a330_mrtt",
+  "otan_a330_mrtt": "mrtt_mmf",
   "paf_j-10ce": "j10ce_paf",
   "paf_j-7pg": "j7",
   "paf_jf-17_blk_i": "jf17",
   "paf_jf-17_blk_ii": "jf17",
   "paf_jf-17_blk_iii": "jf17",
   "paf_mirage_iii": "g24_subs_air_french_naval_aviation_set_exact_or_class_alt7",
-  "ph_f-8h": "f8_crusader",
+  "ph_f-8h": "f8h_paf",
   "phl_ff_hamilton": "g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p_alt1",
+  "phl_fs_pohang": "conrado_yap_ps39",
   "phl_lpd_tarlac": "tarlac",
   "phl_pt_jacinto": "jacinto",
   "phl_t28": "t28_ph",
@@ -4024,8 +4893,8 @@
   "plaf_j16a": "j16",
   "plan_956e_2000": "sovremenny",
   "plan_956e_2019": "sovremenny",
-  "plan_956em_2005": "sovremenny",
-  "plan_956em_2026": "sovremenny",
+  "plan_956em_2005": "taizhou_138",
+  "plan_956em_2026": "taizhou_138",
   "plan_aor_type901": "type901",
   "plan_aor_type903a": "type903",
   "plan_cv16_liaoning": "kuznetsov",
@@ -4104,8 +4973,8 @@
   "pns_ffg_oliver_hazard_perry_longhull": "g24_ships_pns_alamgir_f260_ex_uss_mcinerney",
   "pns_ss_hashmat": "g24_subs_air_galerna_s_71_early_late_fit_to_be_confir",
   "pns_type_054a_p": "type054a",
-  "pol_a330_mrtt": "a330_mrtt",
-  "pol_f-16c-bl52plus": "f16c",
+  "pol_a330_mrtt": "mrtt_mmf",
+  "pol_f-16c-bl52plus": "f16_poland",
   "qeaf_m2k-5dda": "mirage2000d",
   "qeaf_m2k-5dda_late": "mirage2000d",
   "qeaf_m2k-5eda": "mirage2000c",
@@ -4122,7 +4991,7 @@
   "raaf_fa-18a_2011": "fa18c",
   "raaf_fa-18f": "fa18f",
   "raaf_mq-4c_triton": "mq4c",
-  "raaf_p8": "p8a",
+  "raaf_p8": "p8a_raaf",
   "raaf_winjeel": "g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt1",
   "raf_ef2000_fgr4": "typhoon",
   "raf_ef2000_fgr4_late": "typhoon",
@@ -4207,9 +5076,11 @@
   "rn_sea_gannet_aew_7": "gannet",
   "rn_sea_gannet_ecm": "gannet",
   "rn_sea_harrier": "g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r_",
-  "rn_sea_king_has6": "seaking",
-  "rn_sea_king_hc4": "seaking",
+  "rn_sea_king_has6": "seaking_has6",
+  "rn_sea_king_hc4": "seaking_hc4",
+  "rn_sea_lynx_mk8": "lynx_hma8",
   "rn_sea_vixen": "sea_vixen",
+  "rn_ssbn_vanguard": "vanguard_class",
   "rn_type23": "type23",
   "rn_type23_refit": "type23",
   "rn_wildcat": "wildcat",
@@ -4221,7 +5092,7 @@
   "rnn_ffg_karel_mlu": "karel_doorman",
   "rnn_mcm_city": "g24_ships_bns_oostende_m940_city_class_belgian_nrp",
   "rnzaf_a-4k": "a4k",
-  "rnzaf_p8": "p8a",
+  "rnzaf_p8": "p8a_rnzaf",
   "rnzn_ff_rothesay": "g24_ships_hms_rothesay_f107_exact_rn_rothesay_clas",
   "rnzn_sh-2gi": "g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt4",
   "rok_f-50_ph": "g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt2",
@@ -4233,30 +5104,31 @@
   "rok_p-3c": "p3c_rok",
   "rok_t-50_tha": "t50_thai",
   "rok_uh60": "uh60",
-  "rs_a330_mrtt": "a330_mrtt",
+  "rs_a330_mrtt": "mrtt_rsaf_sa",
   "ru_cv_kuznetsov": "kuznetsov",
   "ru_cv_varyag": "kuznetsov",
   "s-70b-2_seahawk": "s70b2",
   "se_jas-39": "g24_subs_air_iaf_f_16c_barak_swedish_gripen_paf_fa_50_alt1",
-  "sp_a330_mrtt": "a330_mrtt",
+  "sov_mi26": "mi26",
+  "sp_a330_mrtt": "a330_t24_spain",
   "sp_ec_665_had-e": "tiger",
   "sp_nh90_mspt": "nh90_tth",
   "sp_nh90_tth": "nh90_tth",
-  "spa_a400m_airdroop-para": "a400m",
-  "spa_a400m_tankers": "a400m",
+  "spa_a400m_airdroop-para": "a400m_spain",
+  "spa_a400m_tankers": "a400m_spain",
   "spa_ab212": "ab212",
   "spa_av-8b_plus": "harrier_av8b",
-  "spa_ef2000": "typhoon",
-  "spa_f-18a": "fa18c",
+  "spa_ef2000": "ef2000_spain",
+  "spa_f-18a": "ef18_spain",
   "spa_f-18m": "g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt1",
   "spa_f104g": "f104",
   "spa_f1c": "g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2",
   "spa_f1e": "g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2",
   "spa_mirage_iii": "g24_subs_air_french_naval_aviation_set_exact_or_class_alt7",
-  "spa_sh-60b": "sh60b",
-  "spa_sh-60b_block1": "sh60b",
-  "spa_sh-60bv1": "sh60b",
-  "spa_sh-60bv1_block1": "sh60b",
+  "spa_sh-60b": "sh60b_spain",
+  "spa_sh-60b_block1": "sh60b_spain",
+  "spa_sh-60bv1": "sh60b_spain",
+  "spa_sh-60bv1_block1": "sh60b_spain",
   "swe_fsg_visby_v5": "visby",
   "swe_fsg_visby_v6": "visby",
   "tha_cvl_chakri_naruebet": "chakri",
@@ -4265,19 +5137,19 @@
   "tha_ffg_naresuan": "naresuan",
   "thai_a330_mrtt": "a330_mrtt",
   "tuaf_f-16c": "f16c",
-  "tur_a400m_airdroop-para": "a400m",
-  "tur_a400m_tankers": "a400m",
+  "tur_a400m_airdroop-para": "a400m_turkey",
+  "tur_a400m_tankers": "a400m_turkey",
   "tw_m2k-5di": "mirage2000d",
   "tw_m2k-5ei": "mirage2000c",
-  "uae_a330_mrtt": "a330_mrtt",
+  "uae_a330_mrtt": "mrtt_uae",
   "uae_m2k-9": "mirage2000",
   "uae_m2k-9_dad": "mirage2000",
   "uae_m2k_dad": "mirage2000",
   "uae_m2k_ead": "mirage2000",
   "uae_m2k_rad": "mirage2000",
   "uk_a330_mrtt": "a330_mrtt",
-  "uk_a400m_airdroop-para": "a400m",
-  "uk_a400m_tankers": "a400m",
+  "uk_a400m_airdroop-para": "atlas_raf",
+  "uk_a400m_tankers": "atlas_raf",
   "uk_ah_mk_1": "ah64d",
   "usa_a-10a": "a10a",
   "usa_a-10c": "a10c",
@@ -4365,7 +5237,7 @@
   "usn_dd_spruance": "spruance",
   "usn_dd_spruance_1994": "spruance",
   "usn_dd_spruance_2003": "spruance",
-  "usn_dd_spruance_abl": "spruance",
+  "usn_dd_spruance_abl": "spruance_abl",
   "usn_dd_spruance_mk71": "spruance",
   "usn_dd_spruance_ram_lamps-3": "spruance",
   "usn_dd_spruance_vls": "spruance",
@@ -4378,97 +5250,97 @@
   "usn_ddg_arleigh_burke_flight1_2013": "arleigh_burke",
   "usn_ddg_arleigh_burke_flight1_2016": "arleigh_burke",
   "usn_ddg_arleigh_burke_flight1_2025": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2_1998": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2_2003": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2_2013": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2_2016": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2_2025": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2000": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2003": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2013": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2019": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2026": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight2a_2030": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight3_2023": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight3_2027": "arleigh_burke",
-  "usn_ddg_arleigh_burke_flight3_2030": "arleigh_burke",
+  "usn_ddg_arleigh_burke_flight2_1998": "ddg73_decatur",
+  "usn_ddg_arleigh_burke_flight2_2003": "ddg73_decatur",
+  "usn_ddg_arleigh_burke_flight2_2013": "ddg73_decatur",
+  "usn_ddg_arleigh_burke_flight2_2016": "ddg73_decatur",
+  "usn_ddg_arleigh_burke_flight2_2025": "ddg73_decatur",
+  "usn_ddg_arleigh_burke_flight2a_2000": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight2a_2003": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight2a_2013": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight2a_2019": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight2a_2026": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight2a_2030": "ddg102_sampson",
+  "usn_ddg_arleigh_burke_flight3_2023": "ddg125_jackhlucas",
+  "usn_ddg_arleigh_burke_flight3_2027": "ddg125_jackhlucas",
+  "usn_ddg_arleigh_burke_flight3_2030": "ddg125_jackhlucas",
   "usn_ddg_arleigh_concept": "arleigh_burke",
   "usn_ddg_arleigh_flt1_051_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt1_052_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt1_054_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt1_062_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt1_064_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2_072_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2_075_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_079_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_080_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_081_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_084_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_085_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_088_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_089_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_091_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_092_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_097_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_098_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_099_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_100_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_108_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt2a_113_2027": "arleigh_burke",
+  "usn_ddg_arleigh_flt1_052_2027": "ddg52_barry",
+  "usn_ddg_arleigh_flt1_054_2027": "ddg54_curtiswilbur",
+  "usn_ddg_arleigh_flt1_062_2027": "ddg62_fitzgerald",
+  "usn_ddg_arleigh_flt1_064_2027": "ddg64_carney",
+  "usn_ddg_arleigh_flt2_072_2027": "ddg72_mahan",
+  "usn_ddg_arleigh_flt2_075_2027": "ddg75_donaldcook",
+  "usn_ddg_arleigh_flt2a_079_2027": "ddg79_oscaraustin",
+  "usn_ddg_arleigh_flt2a_080_2027": "ddg80_roosevelt",
+  "usn_ddg_arleigh_flt2a_081_2027": "ddg81_winstonschurchill",
+  "usn_ddg_arleigh_flt2a_084_2027": "ddg84_bulkeley",
+  "usn_ddg_arleigh_flt2a_085_2027": "ddg85_mccampbell",
+  "usn_ddg_arleigh_flt2a_088_2027": "ddg88_preble",
+  "usn_ddg_arleigh_flt2a_089_2027": "ddg89_mustin",
+  "usn_ddg_arleigh_flt2a_091_2027": "ddg91_pinckney",
+  "usn_ddg_arleigh_flt2a_092_2027": "ddg92_momsen",
+  "usn_ddg_arleigh_flt2a_097_2027": "ddg97_halsey",
+  "usn_ddg_arleigh_flt2a_098_2027": "ddg98_forrestsherman",
+  "usn_ddg_arleigh_flt2a_099_2027": "ddg99_farragut",
+  "usn_ddg_arleigh_flt2a_100_2027": "ddg100_kidd",
+  "usn_ddg_arleigh_flt2a_108_2027": "ddg108_wayneemeyer",
+  "usn_ddg_arleigh_flt2a_113_2027": "ddg113_johnfinn",
   "usn_ddg_arleigh_flt2a_117_2027": "arleigh_burke",
   "usn_ddg_arleigh_flt2a_119_2027": "arleigh_burke",
-  "usn_ddg_arleigh_flt3_2027": "arleigh_burke",
+  "usn_ddg_arleigh_flt3_2027": "ddg125_jackhlucas",
   "usn_ddg_burke_f1_051": "arleigh_burke",
   "usn_ddg_burke_f1_051_early": "arleigh_burke",
   "usn_ddg_burke_f1_051_late": "arleigh_burke",
-  "usn_ddg_burke_f1_052": "arleigh_burke",
-  "usn_ddg_burke_f1_052_early": "arleigh_burke",
-  "usn_ddg_burke_f1_052_late": "arleigh_burke",
-  "usn_ddg_burke_f1_054": "arleigh_burke",
-  "usn_ddg_burke_f1_054_early": "arleigh_burke",
-  "usn_ddg_burke_f1_054_late": "arleigh_burke",
-  "usn_ddg_burke_f1_062_late": "arleigh_burke",
-  "usn_ddg_burke_f1_064_late": "arleigh_burke",
-  "usn_ddg_burke_f2_072": "arleigh_burke",
-  "usn_ddg_burke_f2_072_early": "arleigh_burke",
-  "usn_ddg_burke_f2_072_late": "arleigh_burke",
-  "usn_ddg_burke_f2_075_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_079": "arleigh_burke",
-  "usn_ddg_burke_f2a_079_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_079_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_080": "arleigh_burke",
-  "usn_ddg_burke_f2a_080_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_080_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_081": "arleigh_burke",
-  "usn_ddg_burke_f2a_081_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_081_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_084_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_085": "arleigh_burke",
-  "usn_ddg_burke_f2a_085_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_085_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_088_laser": "arleigh_burke",
-  "usn_ddg_burke_f2a_089": "arleigh_burke",
-  "usn_ddg_burke_f2a_089_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_089_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_091": "arleigh_burke",
-  "usn_ddg_burke_f2a_091_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_091_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_091_sewip": "arleigh_burke",
-  "usn_ddg_burke_f2a_097": "arleigh_burke",
-  "usn_ddg_burke_f2a_097_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_097_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_097_sewip": "arleigh_burke",
-  "usn_ddg_burke_f2a_099": "arleigh_burke",
-  "usn_ddg_burke_f2a_099_early": "arleigh_burke",
-  "usn_ddg_burke_f2a_099_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_100_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_108": "arleigh_burke",
-  "usn_ddg_burke_f2a_108_late": "arleigh_burke",
-  "usn_ddg_burke_f2a_113": "arleigh_burke",
+  "usn_ddg_burke_f1_052": "ddg52_barry",
+  "usn_ddg_burke_f1_052_early": "ddg52_barry",
+  "usn_ddg_burke_f1_052_late": "ddg52_barry",
+  "usn_ddg_burke_f1_054": "ddg54_curtiswilbur",
+  "usn_ddg_burke_f1_054_early": "ddg54_curtiswilbur",
+  "usn_ddg_burke_f1_054_late": "ddg54_curtiswilbur",
+  "usn_ddg_burke_f1_062_late": "ddg62_fitzgerald",
+  "usn_ddg_burke_f1_064_late": "ddg64_carney",
+  "usn_ddg_burke_f2_072": "ddg72_mahan",
+  "usn_ddg_burke_f2_072_early": "ddg72_mahan",
+  "usn_ddg_burke_f2_072_late": "ddg72_mahan",
+  "usn_ddg_burke_f2_075_late": "ddg75_donaldcook",
+  "usn_ddg_burke_f2a_079": "ddg79_oscaraustin",
+  "usn_ddg_burke_f2a_079_early": "ddg79_oscaraustin",
+  "usn_ddg_burke_f2a_079_late": "ddg79_oscaraustin",
+  "usn_ddg_burke_f2a_080": "ddg80_roosevelt",
+  "usn_ddg_burke_f2a_080_early": "ddg80_roosevelt",
+  "usn_ddg_burke_f2a_080_late": "ddg80_roosevelt",
+  "usn_ddg_burke_f2a_081": "ddg81_winstonschurchill",
+  "usn_ddg_burke_f2a_081_early": "ddg81_winstonschurchill",
+  "usn_ddg_burke_f2a_081_late": "ddg81_winstonschurchill",
+  "usn_ddg_burke_f2a_084_late": "ddg84_bulkeley",
+  "usn_ddg_burke_f2a_085": "ddg85_mccampbell",
+  "usn_ddg_burke_f2a_085_early": "ddg85_mccampbell",
+  "usn_ddg_burke_f2a_085_late": "ddg85_mccampbell",
+  "usn_ddg_burke_f2a_088_laser": "ddg88_preble",
+  "usn_ddg_burke_f2a_089": "ddg89_mustin",
+  "usn_ddg_burke_f2a_089_early": "ddg89_mustin",
+  "usn_ddg_burke_f2a_089_late": "ddg89_mustin",
+  "usn_ddg_burke_f2a_091": "ddg91_pinckney",
+  "usn_ddg_burke_f2a_091_early": "ddg91_pinckney",
+  "usn_ddg_burke_f2a_091_late": "ddg91_pinckney",
+  "usn_ddg_burke_f2a_091_sewip": "ddg91_pinckney",
+  "usn_ddg_burke_f2a_097": "ddg97_halsey",
+  "usn_ddg_burke_f2a_097_early": "ddg97_halsey",
+  "usn_ddg_burke_f2a_097_late": "ddg97_halsey",
+  "usn_ddg_burke_f2a_097_sewip": "ddg97_halsey",
+  "usn_ddg_burke_f2a_099": "ddg99_farragut",
+  "usn_ddg_burke_f2a_099_early": "ddg99_farragut",
+  "usn_ddg_burke_f2a_099_late": "ddg99_farragut",
+  "usn_ddg_burke_f2a_100_late": "ddg100_kidd",
+  "usn_ddg_burke_f2a_108": "ddg108_wayneemeyer",
+  "usn_ddg_burke_f2a_108_late": "ddg108_wayneemeyer",
+  "usn_ddg_burke_f2a_113": "ddg113_johnfinn",
   "usn_ddg_burke_f2a_117": "arleigh_burke",
   "usn_ddg_burke_f2a_119": "arleigh_burke",
-  "usn_ddg_burke_f3_125": "arleigh_burke",
-  "usn_ddg_burke_f3_concept": "arleigh_burke",
+  "usn_ddg_burke_f3_125": "ddg125_jackhlucas",
+  "usn_ddg_burke_f3_concept": "ddg125_jackhlucas",
   "usn_e-2d": "e2d",
   "usn_e_2c_group2_plus": "e2c",
   "usn_ea-18g": "ea18g",
@@ -4481,15 +5353,15 @@
   "usn_es-3a": "es3a",
   "usn_f-14e": "f14d",
   "usn_f-35c": "f35c",
-  "usn_f-8a": "f8_crusader",
-  "usn_f-8b": "f8_crusader",
-  "usn_f-8c": "f8_crusader",
-  "usn_f-8d": "f8_crusader",
-  "usn_f-8e": "f8_crusader",
-  "usn_f-8h": "f8_crusader",
-  "usn_f-8j": "f8_crusader",
-  "usn_f-8k": "f8_crusader",
-  "usn_f-8l": "f8_crusader",
+  "usn_f-8a": "f8e_crusader",
+  "usn_f-8b": "f8e_crusader",
+  "usn_f-8c": "f8e_crusader",
+  "usn_f-8d": "f8e_crusader",
+  "usn_f-8e": "f8e_crusader",
+  "usn_f-8h": "f8j_crusader",
+  "usn_f-8j": "f8j_crusader",
+  "usn_f-8k": "f8e_crusader",
+  "usn_f-8l": "f8e_crusader",
   "usn_f_14d": "f14d",
   "usn_f_35c": "f35c",
   "usn_fa-18a+": "fa18c",
@@ -4538,11 +5410,11 @@
   "usn_rf-8g": "f8_crusader",
   "usn_rq7705": "rq7",
   "usn_sh-2g": "sh2g",
-  "usn_sh-3j": "seaking",
+  "usn_sh-3j": "sh3h_usn",
   "usn_sh-60b": "sh60b",
   "usn_sh-60b_late": "sh60b",
   "usn_sh-60f": "sh60f",
-  "usn_sh_3h": "seaking",
+  "usn_sh_3h": "sh3h_usn",
   "usn_ssbn_franklin_late": "ben_franklin",
   "usn_ssbn_george_washington": "george_washington",
   "usn_ssbn_james_madison": "james_madison",
@@ -4559,20 +5431,20 @@
   "usn_ssn_los_angeles_flt3_90": "g24_subs_air_los_angeles_class_flight_iii_688i_uss_co",
   "usn_ssn_seawolf": "seawolf",
   "usn_ssn_seawolf_2027": "seawolf",
-  "usn_ssn_seawolf_carter": "seawolf",
-  "usn_ssn_seawolf_carter_2027": "seawolf",
-  "usn_ssn_seawolf_carter_rsa": "seawolf",
+  "usn_ssn_seawolf_carter": "ssn23_carter",
+  "usn_ssn_seawolf_carter_2027": "ssn23_carter",
+  "usn_ssn_seawolf_carter_rsa": "ssn23_carter",
   "usn_ssn_seawolf_late_rsa": "seawolf",
   "usn_ssn_seawolf_rsa": "seawolf",
   "usn_ssn_virginia": "virginia_ssn",
-  "usn_ssn_virginia_blk2": "virginia_ssn",
-  "usn_ssn_virginia_blk3": "virginia_ssn",
-  "usn_ssn_virginia_blk4": "virginia_ssn",
+  "usn_ssn_virginia_blk2": "ssn778_newhampshire",
+  "usn_ssn_virginia_blk3": "ssn784_northdakota",
+  "usn_ssn_virginia_blk4": "ssn792_vermont",
   "usn_ssn_virginia_blk5": "virginia_ssn",
   "usn_ssn_virginia_block1": "virginia_ssn",
-  "usn_ssn_virginia_block2": "virginia_ssn",
-  "usn_ssn_virginia_block3": "virginia_ssn",
-  "usn_ssn_virginia_block4": "virginia_ssn",
+  "usn_ssn_virginia_block2": "ssn778_newhampshire",
+  "usn_ssn_virginia_block3": "ssn784_northdakota",
+  "usn_ssn_virginia_block4": "ssn792_vermont",
   "usn_ssn_virginia_block5": "virginia_ssn",
   "usn_ssn_virginia_seal": "virginia_ssn",
   "usn_ssn_virginia_seal_2027": "virginia_ssn",
@@ -4583,24 +5455,31 @@
   "wp_a-50": "a50",
   "wp_a-50b": "a50",
   "wp_a-50g": "a50",
-  "wp_a-50u": "a50",
+  "wp_a-50u": "a50u_mainstay",
   "wp_a-50ub": "a50",
   "wp_a-50ubr": "a50",
   "wp_a_50": "a50",
   "wp_a_50u": "a50",
+  "wp_bdk_alligator": "alligator_class",
+  "wp_bdk_ropucha": "ropucha_class",
+  "wp_bpk_kanin": "kanin_class",
+  "wp_bpk_kara": "g24_ships_kara_class_cruiser_class_photo",
   "wp_bpk_karal": "g24_ships_kara_class_cruiser_class_photo",
+  "wp_bpk_kashin": "kashin",
   "wp_bpk_udaloy": "udaloy",
   "wp_bpk_udaloy3": "udaloy",
   "wp_bpk_udaloy_98": "udaloy",
   "wp_em_sovremenny": "sovremenny",
   "wp_em_sovremenny_98": "sovremenny",
   "wp_em_sovremenny_vls": "sovremenny",
+  "wp_il-38n": "il38",
   "wp_il-76md": "il76",
   "wp_il-76mdg": "il76",
   "wp_il-78": "il78",
   "wp_il_76md": "il76",
   "wp_ka-27rdl": "ka27",
   "wp_ka_27pl": "g24_subs_air_forpost_pre_localisation_class_photo_ka__alt1",
+  "wp_kr_sverdlov": "sverdlov_class",
   "wp_mi-24p": "mi24p",
   "wp_mi-24v": "mi24v",
   "wp_mi-24vp": "mi24v",
@@ -4611,9 +5490,9 @@
   "wp_mig-29k": "mig29k",
   "wp_mig-29k_941": "mig29k",
   "wp_mig-29k_947": "mig29k",
-  "wp_mig-29m2_967": "mig29",
-  "wp_mig-29m_915": "mig29",
-  "wp_mig-29m_961": "mig29",
+  "wp_mig-29m2_967": "mig29m2",
+  "wp_mig-29m_915": "mig29m2",
+  "wp_mig-29m_961": "mig29m2",
   "wp_mig-29smt_918": "mig29",
   "wp_mig-31": "mig31",
   "wp_mig-31bm": "mig31",
@@ -4629,6 +5508,8 @@
   "wp_ptg_tarantul_r71": "tarantul",
   "wp_rkr_admiral_nakhimov_refit": "g24_ships_admiral_nakhimov_under_refit_as_kalinin__alt1",
   "wp_rkr_kirov_improved": "g24_ships_admiral_nakhimov_under_refit_as_kalinin__alt1",
+  "wp_rkr_kresta1": "kresta1_class",
+  "wp_rkr_kynda": "kynda_class",
   "wp_rkr_slava": "slava",
   "wp_rkr_slava_16": "slava",
   "wp_rkr_slava_98": "slava",
@@ -4638,10 +5519,19 @@
   "wp_skr_admiral_gorshkov_m_rsa": "gorshkov",
   "wp_skr_admiral_gorshkov_rsa": "gorshkov",
   "wp_skr_admiral_grigorovich_rsa": "grigorovich",
+  "wp_skr_krivak1": "krivak1_class",
+  "wp_skr_krivak2": "krivak2_class",
+  "wp_skr_petya2": "petya_class",
+  "wp_skr_petya3": "petya_class",
+  "wp_ss_foxtrot": "foxtrot_class",
   "wp_ss_improved_kilo": "kilo",
   "wp_ss_kilo": "kilo",
   "wp_ss_kilo_877v": "g24_subs_air_kilo_class_class_photo_b_871_alrosa_not_",
+  "wp_ss_tango": "tango_class",
+  "wp_ssbn_delta3": "delta3_class",
   "wp_ssbn_delta4": "delta4",
+  "wp_ssbn_typhoon": "typhoon_class",
+  "wp_ssgn_echo2": "echo2_class",
   "wp_ssgn_yasen": "yasen",
   "wp_ssgn_yasen_m": "yasen",
   "wp_ssn_akula": "akula",
@@ -4649,6 +5539,7 @@
   "wp_ssn_akula1_971i": "akula",
   "wp_ssn_akula2_971u": "akula",
   "wp_ssn_akula3_971m": "akula",
+  "wp_ssn_alfa": "alfa_class",
   "wp_ssn_sierra1": "sierra",
   "wp_ssn_sierra2": "sierra",
   "wp_su-24m2": "su24",
@@ -4688,18 +5579,31 @@
    "g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar_",
    "g24_ships_nam_atl_ntico_a140_niter_i_f40_tamandar__alt2"
   ],
+  "Canada": [
+   "cc330_rcaf"
+  ],
   "Chile": [
+   "cochrane_ff05",
    "g24_subs_air_chilean_type_209_thomson_ss_20_chilean_s_alt1"
   ],
   "China": [
    "g24_ships_type_037ii_missile_boat_nanhai_772_hong_",
    "g24_ships_type_052c_destroyer_class_photo",
+   "taizhou_138",
    "type071",
    "type901"
   ],
   "France": [
    "charles_de_gaulle",
    "g24_subs_air_rubis_class_meraude_s604_triomphant_clas"
+  ],
+  "Germany": [
+   "a400m_luftwaffe",
+   "lynx_mk88a",
+   "nh90_germany"
+  ],
+  "Greece": [
+   "f16_hellenic"
   ],
   "India": [
    "g24_ships_ins_visakhapatnam_d66",
@@ -4710,35 +5614,66 @@
    "peykaap3"
   ],
   "Italy": [
+   "durand_class",
+   "fremm_bergamini",
    "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt1",
    "g24_ships_andrea_doria_vittorio_veneto_audace_alpi_alt3",
    "g24_subs_air_longobardo_s524_toti_class_enrico_toti_s",
    "g24_subs_air_longobardo_s524_toti_class_enrico_toti_s_alt1",
+   "ppa_revel",
    "todaro"
   ],
   "Japan": [
+   "akizuki_2010",
    "g24_ships_js_hy_ga_ddh_181",
-   "mashu"
+   "kaga_ddh184",
+   "kongo_class",
+   "mashu",
+   "soryu_class"
   ],
   "NewZealand": [
-   "g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt4"
+   "g24_subs_air_raaf_f_4e_1971_cac_winjeel_ran_wessex_ra_alt4",
+   "p8a_rnzaf"
   ],
   "Pakistan": [
    "g24_ships_pns_alamgir_f260_ex_uss_mcinerney"
   ],
   "Philippines": [
+   "conrado_yap_ps39",
    "g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p",
    "g24_ships_brp_jose_rizal_ff_150_brp_gregorio_del_p_alt1"
   ],
+  "Poland": [
+   "f16_poland"
+  ],
   "Russia": [
    "akula",
+   "alfa_class",
+   "alligator_class",
+   "delta3_class",
+   "echo2_class",
+   "foxtrot_class",
+   "g24_ships_kara_class_cruiser_class_photo",
    "g24_ships_marshal_ustinov_exact_for_wp_rkr_slavalu",
    "g24_subs_air_kilo_class_class_photo_b_871_alrosa_not_",
    "grigorovich",
+   "kanin_class",
+   "kashin",
+   "kresta1_class",
+   "krivak1_class",
+   "krivak2_class",
+   "kynda_class",
    "pashin",
+   "ropucha_class",
    "slava",
+   "sverdlov_class",
+   "tango_class",
+   "typhoon_class",
    "udaloy",
    "yasen"
+  ],
+  "Saudi": [
+   "mrtt_rsaf_sa"
   ],
   "South_Korea": [
    "dokdo",
@@ -4748,12 +5683,50 @@
    "incheon",
    "yoon"
   ],
+  "Spain": [
+   "a330_t24_spain",
+   "a400m_spain",
+   "ef18_spain",
+   "ef2000_spain",
+   "sh60b_spain"
+  ],
+  "Turkey": [
+   "a400m_turkey"
+  ],
+  "UAE": [
+   "mrtt_uae"
+  ],
   "UK": [
    "ocean",
-   "tide"
+   "tide",
+   "vanguard_class"
   ],
   "US": [
    "california_cgn",
+   "ddg100_kidd",
+   "ddg102_sampson",
+   "ddg108_wayneemeyer",
+   "ddg113_johnfinn",
+   "ddg125_jackhlucas",
+   "ddg52_barry",
+   "ddg54_curtiswilbur",
+   "ddg62_fitzgerald",
+   "ddg64_carney",
+   "ddg72_mahan",
+   "ddg73_decatur",
+   "ddg75_donaldcook",
+   "ddg79_oscaraustin",
+   "ddg80_roosevelt",
+   "ddg81_winstonschurchill",
+   "ddg84_bulkeley",
+   "ddg85_mccampbell",
+   "ddg88_preble",
+   "ddg89_mustin",
+   "ddg91_pinckney",
+   "ddg92_momsen",
+   "ddg97_halsey",
+   "ddg98_forrestsherman",
+   "ddg99_farragut",
    "ford",
    "g24_ships_tomahawk_launch_operation_desert_strike_",
    "g24_subs_air_los_angeles_class_flight_ii_uss_newport_",
@@ -4762,10 +5735,14 @@
    "lewis_clark",
    "pegasus",
    "spruance",
+   "spruance_abl",
+   "ssn23_carter",
+   "ssn778_newhampshire",
+   "ssn784_northdakota",
+   "ssn792_vermont",
    "supply_us",
    "tarawa",
-   "virginia_cgn",
-   "virginia_ssn"
+   "virginia_cgn"
   ]
  },
  "charts": {
