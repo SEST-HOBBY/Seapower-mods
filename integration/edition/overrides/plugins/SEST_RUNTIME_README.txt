@@ -66,8 +66,8 @@ Global Command Operations recon order
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
-- While [CT] UNREP is enabled in the Mod Manager, the stock replenishment ships MNO gives a supply system (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) load without MNO's supply block, so [CT] UNREP is their only supply system. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
-- sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips lists the ships handed over. A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
+- While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers.
+- sest_runtime.ini [Runtime]: UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.
