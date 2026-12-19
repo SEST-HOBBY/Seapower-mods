@@ -238,6 +238,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// off when absent) and while that mod is loaded, read in place.
 			WorldCommanders.Option = option => Policy.TextOption(lines, option, "0");
 			WorldCommanders.Start(assembly, Policy.TextOption(lines, "WorldCommanders", "1") == "1", fullName);
+			// Default on: WorldCommanderName=0 in [Runtime] keeps DCM's picker
+			// rule (a new face keeps the name). On, in GCO's campaigns a new
+			// face draws a new name while the name box still holds the drawn
+			// one, as DCM already does for a new navy (WorldCommanderName.cs).
+			WorldCommanderName.Start(assembly, Policy.TextOption(lines, "WorldCommanderName", "1") == "1");
 			// Beta only, default on: WorldBattleBriefing=0 in [Runtime] leaves every
 			// battle Dynamic Campaign Mod generates with DCM's own text-only
 			// briefing. On, a Global Command Operations battle opens with a
