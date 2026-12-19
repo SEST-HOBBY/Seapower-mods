@@ -13,15 +13,17 @@ HOW TO OPEN IT
 WHAT THE NUMBERS MEAN
 The top of gallery.html counts what this folder holds when the page opens,
 so its numbers always match the installed version:
-- Real photographs: the photographs in images/, each credited in
-  PHOTO_CREDITS.txt.
-- Units with a photo in the game's encyclopedia: the units whose
-  encyclopedia picture is one of these photographs. One photograph often
-  pictures several units, such as every ship of a class or every variant of
-  an aircraft, so this number is larger than the number of photographs it
-  uses. It is split into exact-type photos and class photos: where a unit has
-  no photograph of its exact type, its picture shows the class and says
-  "Class photo".
+- Real photographs: the photographs in images/, each counted once and
+  credited in PHOTO_CREDITS.txt.
+- Units shown by a photo of their own type: units whose encyclopedia
+  picture is a photograph of that ship, aircraft or vehicle itself, or of
+  its exact variant.
+- Units shown by a photo of a related class: units that have no photograph
+  of their own yet, so their picture shows a sister ship or a related
+  variant and says "Class photo". A photograph can picture several units
+  (every ship of a class, every variant of an aircraft), so these units
+  share photographs; the line under the numbers says how many, and which
+  photograph is shared most.
 - Unit and weapon records: the entries in the unit index (see below).
 The Encyclopedia tab lists every one of those units and shows its picture as
 the game draws it.

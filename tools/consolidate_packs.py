@@ -291,7 +291,7 @@ def credits_text(staged):
     profiles = sum(1 for rel in staged if rel.startswith("ui/profiles/"))
     if profiles:
         L += ["", f"The {profiles} encyclopedia pictures in ui/profiles/ are real",
-              "photographs from the SEST gallery. Each carries its photographer",
+              "photographs from the MNO Gallery. Each carries its photographer",
               "and licence on the picture; the full credits, with sources, are",
               "in Gallery/PHOTO_CREDITS.txt."]
     # The photographs and charts the runtime puts on a generated battle's
@@ -299,7 +299,7 @@ def credits_text(staged):
     if "gco_briefing/GCO-BRIEFING-CREDITS.txt" in staged:
         L += ["", "The photographs a Global Command Operations battle briefing",
               "shows (gco_briefing/banners.bin) are real photographs from the",
-              "SEST gallery, cropped; each is shown with its creator and",
+              "MNO Gallery, cropped; each is shown with its creator and",
               "licence, and all are listed with their sources in",
               "gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them",
               "(gco_briefing/charts.bin) are drawn by SEST from Natural Earth",

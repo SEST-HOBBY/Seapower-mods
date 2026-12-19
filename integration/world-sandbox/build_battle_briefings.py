@@ -484,7 +484,7 @@ def credits_text(assets):
     import build_pack as bp
     L = ["GLOBAL COMMAND OPERATIONS - BATTLE BRIEFING PHOTO CREDITS", "",
          "Every photograph a generated battle's briefing can show, with its creator",
-         "and licence. Each is a real photograph from the SEST Gallery (see",
+         "and licence. Each is a real photograph from the MNO Gallery (see",
          "Gallery/PHOTO_CREDITS.txt for the full record under the same id), cropped",
          "to 900x320 and stored as JPEG in banners.bin. No picture of a ship, an",
          "aircraft or a person in this folder is drawn or generated.", "",

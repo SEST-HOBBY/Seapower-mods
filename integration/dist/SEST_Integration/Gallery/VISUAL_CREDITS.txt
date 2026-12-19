@@ -1,4 +1,4 @@
-SEST VISUAL OVERHAUL — SOURCES AND MODIFICATIONS
+MNO GALLERY VISUALS — SOURCES AND MODIFICATIONS
 No AI imagery is included. Each source keeps its own licence.
 
 visuals/flags/source/australia.svg
@@ -720,129 +720,9 @@ Licence: Public domain https://commons.wikimedia.org/wiki/File:French_Caesar_sel
 Changes: Conventional Lanczos resize and dark letterboxing. No cropping, recolouring, generative fill, AI enhancement or AI imagery.
 Photographic source fitted to widescreen canvas.
 
-STEAM ARTWORK (visuals/steam/)
-Made for the SEST Steam pages from the photos below: cropped, darkened, text added. No AI imagery.
-
-Hobart class
-File:HMAS Hobart (DDG 39) participating in the International Fleet Review 2022.jpg
-Creator: Japan Maritime Self-Defense Force
-Source: https://commons.wikimedia.org/wiki/File:HMAS_Hobart_(DDG_39)_participating_in_the_International_Fleet_Review_2022.jpg
-Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
-Used in: Collection cover, Collection background, Southern Watch
-
-Arleigh Burke class
-File:USS Arleigh Burke (DDG 51) steams through the Mediterranean Sea.jpg
-Creator: U.S. Navy photo by Journalist 2nd Class Patrick Reilly
-Source: https://commons.wikimedia.org/wiki/File:USS_Arleigh_Burke_(DDG_51)_steams_through_the_Mediterranean_Sea.jpg
-Licence: Public domain
-Used in: Collection background, What's in the pack
-
-Collins class submarine
-File:HMAS Collins rises to the surface during exercise La Perouse in 2019.jpg
-Creator: U.S. Navy photo by Mass Communication Specialist 1st Class Leonard Adams
-Source: https://commons.wikimedia.org/wiki/File:HMAS_Collins_rises_to_the_surface_during_exercise_La_Perouse_in_2019.jpg
-Licence: Public domain
-Used in: Collection background, Southern Reach
-
-Type 054A frigate
-File:CNS Huangshan (FFG-570) 170616-N-ZW825-722.jpg
-Creator: U.S. Navy photo by Mass Communication Specialist 1st Class Scott Taylor
-Source: https://commons.wikimedia.org/wiki/File:CNS_Huangshan_(FFG-570)_170616-N-ZW825-722.jpg
-Licence: Public domain
-Used in: Collection background, Red Line
-
-F-35A — RAAF
-File:No 75 Squadron F-35A at RAAF Base Tindal in July 2023.jpg
-Creator: U.S. Air Force photo by Senior Airman J. Michael Peña
-Source: https://commons.wikimedia.org/wiki/File:No_75_Squadron_F-35A_at_RAAF_Base_Tindal_in_July_2023.jpg
-Licence: Public domain
-Used in: Pack cover
-
-Tarlac class
-File:Balikatan 2019 USS WASP (LHD 1) BRP TARLAC (LD 601) AMPHIBIOUS OPERATIONS.jpg
-Creator: U.S. Navy photo by Mass Communication Specialist 1st Class Daniel Barker
-Source: https://commons.wikimedia.org/wiki/File:Balikatan_2019_USS_WASP_(LHD_1)_BRP_TARLAC_(LD_601)_AMPHIBIOUS_OPERATIONS.jpg
-Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
-Used in: Sulu Line (campaign map on the Steam card); Latest update until 13 Oct 2026. The adapted image is shared under the same licence.
-
-Arleigh Burke class (USS Decatur, SM-3 launch)
-File:SM-3 launch-USS Decatur.jpg
-Creator: United States Navy photo
-Source: https://commons.wikimedia.org/wiki/File:SM-3_launch-USS_Decatur.jpg
-Licence: Public domain
-Used in: Latest update until 19 Oct 2026 (the 13 and 14 Oct cards). The same photograph is loading screen 27 (LOADING-SCREEN-CREDITS.txt).
-
-A-10C Thunderbolt II
-File:A-10C arrives in Davis-Monthan.jpg
-Creator: U.S. Air Force photo/Airman 1st Class Alesia Goosic
-Source: https://commons.wikimedia.org/wiki/File:A-10C_arrives_in_Davis-Monthan.jpg
-Licence: Public domain
-Used in: Latest update on 19 Oct 2026
-
-Gerald R. Ford class
-File:USS Gerald R. Ford (CVN-78) underway on 8 April 2017.JPG
-Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Ridge Leoni
-Source: https://commons.wikimedia.org/wiki/File:USS_Gerald_R._Ford_(CVN-78)_underway_on_8_April_2017.JPG
-Licence: Public domain
-Used in: Latest update from 20 Oct to 10 Nov 2026
-
-MH-60R Seahawk
-File:MH-60R Seahawk from HSM-37 during counterdrug operations (200713-N-FA490-1857).jpg
-Creator: U.S. Navy/Mass Communication Specialist 3rd Class Andrew Langholf
-Source: https://commons.wikimedia.org/wiki/File:MH-60R_Seahawk_from_HSM-37_during_counterdrug_operations_(200713-N-FA490-1857).jpg
-Licence: Public domain
-Used in: Southern Watch (the in-game campaign map inset; the campaign screen's backdrop in game)
-
-Type 003 Fujian carrier
-File:Chinese aircraft carrier Fujian flight deck.jpg
-Creator: China News Service
-Source: https://commons.wikimedia.org/wiki/File:Chinese_aircraft_carrier_Fujian_flight_deck.jpg
-Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
-Used in: Red Line (the in-game campaign map inset; the campaign screen's backdrop in game)
-
-Canberra class LHD
-File:HMAS Canberra at HMAS Kuttabul December 2021.jpg
-Creator: Nick-D
-Source: https://commons.wikimedia.org/wiki/File:HMAS_Canberra_at_HMAS_Kuttabul_December_2021.jpg
-Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
-Used in: Southern Reach (the in-game campaign map inset; the campaign screen's backdrop in game). The adapted image is shared under the same licence.
-
-Miguel Malvar class frigate
-File:BRP Miguel Malvar in Subic.jpg
-Creator: Philippine Navy Public Affairs Office
-Source: https://commons.wikimedia.org/wiki/File:BRP_Miguel_Malvar_in_Subic.jpg
-Licence: Public domain
-Used in: Sulu Line (Steam campaign card); collection background
-
-E-7A Wedgetail — RAAF
-File:Royal Australian Air Force E-7A at Red Flag Feb 2013.jpg
-Creator: U.S. Air Force photo by Lawrence Crespo
-Source: https://commons.wikimedia.org/wiki/File:Royal_Australian_Air_Force_E-7A_at_Red_Flag_Feb_2013.jpg
-Licence: Public domain
-Used in: Installing
-
-Combined Air Operations Center
-File:Combined Air Operations Center 151007-F-MS415-019.jpg
-Creator: U.S. Air Force photo by Tech. Sgt. Joshua Strang
-Source: https://commons.wikimedia.org/wiki/File:Combined_Air_Operations_Center_151007-F-MS415-019.jpg
-Licence: Public domain
-Used in: Latest update (R12, 10 Nov 2026). The same photograph is in the SEST media pack (integration/media-pack/ATTRIBUTION.md).
-
-Nimitz class (underway replenishment with USS Bridge and USS Princeton)
-File:USS Nimitz USS Bridge and USS Princeton participate in an underway replenishment.jpg
-Creator: U.S. Navy photo by Photographer's Mate 3rd Class Kristi Earl
-Source: https://commons.wikimedia.org/wiki/File:USS_Nimitz_USS_Bridge_and_USS_Princeton_participate_in_an_underway_replenishment.jpg
-Licence: Public domain
-Used in: Global Maritime Operations 2028 (world campaign card)
-
-World campaign chart (the world campaign card's inset)
-Creator: SEST, drawn by integration/gallery/steam_art/world_map.py from the campaign's own file (every base and patrol, by coalition) over the global-land-mask 1 km land grid (NOAA GLOBE elevation data, public domain)
-Licence: CC0 - a SEST original
-Changes: None. No generative AI.
-
 visuals/flags/png/meridian.png
-Meridian Maritime Group (fictional company flag, SEST campaigns)
-Creator: SEST, drawn in Pillow for this collection (a navy field, a gold meridian, a white sea lane and a four-point star)
+Meridian Maritime Group (fictional company flag, MNO campaigns)
+Creator: MNO, drawn in Pillow for this collection (a navy field, a gold meridian, a white sea lane and a four-point star)
 Source: integration/common/flags.py
-Licence: CC0 - a SEST original with no real-world flag as its source
+Licence: CC0 - an MNO original with no real-world flag as its source
 Changes: None. No generative AI.

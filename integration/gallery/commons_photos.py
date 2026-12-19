@@ -2,10 +2,12 @@
 """Bring reviewed Wikimedia Commons photos into the gallery, with their
 credits, and make them the units' encyclopedia pictures.
 
-The photos come from the acquisition kit in tools/image-acquisition, run on
-the gaming PC (Commons is not reachable from the build machine). Its output -
-downloaded/ and ACQUIRED_IMAGES.csv - is pushed to a branch of its own and
-never merged; only the photos a reviewer approves are copied here.
+The photos come from a kit folder - downloaded/ and ACQUIRED_IMAGES.csv -
+made either by the acquisition kit in tools/image-acquisition on the gaming
+PC, or, since 19 Dec 2026, by commons_fetch.py from the build machine (it
+reads Commons' rendered pages and its standard thumbnail sizes, which stay
+reachable when the API is rate-limited). A kit is never committed; only the
+photos a reviewer approves are copied here.
 
     commons/                 the approved photos, byte for byte as downloaded
     commons-photos.csv       one row per approved photo: the units it shows,
@@ -27,7 +29,9 @@ Two steps:
         to build a gallery this sheet is not applied to.
 
 review.csv columns: asset_group, decision (approve or reject), verdict
-(same_type, same_family or context), category (optional: a gallery
+(same_ship: the very ship the units name, or the operator's own aircraft
+of the version they name; same_type,
+same_family or context), category (optional: a gallery
 category, else taken from the units' folder), also_units (optional: more
 unit ids, separated by ;, that the photo shows too), note. A group whose id
 the gallery already uses for another photo is refused: an existing photo,
@@ -36,6 +40,7 @@ same_family make the photo the units' encyclopedia picture (same_family is
 labelled "Class photo"); context puts it in the gallery only.
 """
 import csv
+import datetime
 import hashlib
 import json
 import re
@@ -56,13 +61,22 @@ COLUMNS = ["file", "asset_id", "unit_ids", "label", "category", "verdict", "refe
 CAT_DIR = {"Aircraft & helicopters": "aircraft", "Ships": "ships", "Submarines": "submarines",
            "Land units": "land", "Sensors & equipment": "sensors",
            "Bases & installations": "bases", "Weapons & ammunition": "weapons"}
-VERDICTS = {"same_type": "exact_class_photo", "same_family": "family_reference",
+VERDICTS = {"same_ship": "exact_ship_photo", "same_type": "exact_class_photo", "same_family": "family_reference",
             "context": "context_reference"}
 UNIT_DIRS = ("aircraft", "vessels", "submarines", "land_units", "ammunition")
 # Weapons are gallery entries only: the game shows no encyclopedia photo for them.
 NO_PROFILE_DIRS = ("ammunition",)
 SUB = re.compile(r"(?i)(^|_)(ss|ssk|ssn|ssg|ssgn|ssbn)(_|-|$)|submarine|_sub_")
 BASE = re.compile(r"(?i)airbase|airfield|^fob$|tent|govu|silo|powerplant|oil_pump|liberty|rig")
+
+
+def reviewed(row):
+    """The day a photo was checked, as profiles.tsv notes it (15 Oct 2026
+    for the first batch, which kept no date)."""
+    try:
+        return datetime.date.fromisoformat(row.get("date_checked", "")[:10]).strftime("%-d %b %Y")
+    except ValueError:
+        return "15 Oct 2026"
 
 
 def unit_folders():
@@ -229,6 +243,7 @@ def remap(text, units, aid, file, status):
 def apply():
     from PIL import Image
     rows = sheet()
+    ship_photos = {r["asset_id"] for r in rows if r["verdict"] == "same_ship"}
     folders = unit_folders()
     cat = load_catalogue()
     assets = {a["asset_id"]: a for a in cat["assets"]}
@@ -274,20 +289,26 @@ def apply():
             else credits.rstrip("\n") + "\n\n" + block + "\n"
         # the encyclopedia picture: a reviewed photo takes a unit with no
         # row, or a row whose photo was judged wrong or unusable; a same_type
-        # photo also takes a same_family row. A reviewed same_type row is
-        # never replaced.
-        if row["verdict"] in ("same_type", "same_family"):
+        # photo also takes a same_family row; a same_ship photo (the very
+        # hull the unit names, or the operator's own aircraft, December
+        # 2026) also takes a same_type row that shows a sister ship or
+        # another air arm's aircraft. A reviewed same_ship row, and a reviewed
+        # same_type row for anything less, is never replaced.
+        if row["verdict"] in ("same_ship", "same_type", "same_family"):
+            level = "same_type" if row["verdict"] == "same_ship" else row["verdict"]
             for uid in [u for u in row["unit_ids"].split(";")
                         if u and folders.get(u.lower()) not in NO_PROFILE_DIRS]:
                 hit = next((i for i, l in enumerate(profile_lines)
                             if l.split("\t")[0].lower() == uid.lower()), None)
-                new = f"{uid}\t{aid}\t{row['verdict']}\tWikimedia Commons, reviewed 15 Oct 2026"
+                new = f"{uid}\t{aid}\t{level}\tWikimedia Commons, reviewed {reviewed(row)}"
                 if hit is None:
                     profile_lines.append(new)
                 else:
                     have = profile_lines[hit].split("\t")
                     if (have[1] == aid or have[2] not in ("same_type", "same_family")
-                            or (have[2] == "same_family" and row["verdict"] == "same_type")):
+                            or (have[2] == "same_family" and level == "same_type")
+                            or (have[2] == "same_type" and row["verdict"] == "same_ship"
+                                and have[1] not in ship_photos)):
                         profile_lines[hit] = new
     cat["summary"]["photo_assets"] = len(cat["assets"])
     cat["summary"]["unique_photo_hashes"] = len({a["sha256"] for a in cat["assets"]})
