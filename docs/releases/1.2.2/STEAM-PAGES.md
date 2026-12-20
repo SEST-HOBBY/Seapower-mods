@@ -1,5 +1,15 @@
 # Steam Workshop publishing copy · MNO 1.2.2
 
+## Published 21 December 2026
+
+The owner pages were updated and checked after saving. The live pages retain existing credits and compatibility guidance. The text templates below are a reference for future edits. Do not repost the announcement.
+
+- [MNO 1.2.2](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Loader 1.2](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985) · [Standard collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790)
+- [Pinned load order](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) · [Install and report](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/) · [Known issues](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/)
+- [Release announcement and optional DCM Land walkthrough](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762988944072322/)
+
+The collection contained all 229 IDs from the pinned order. Membership and Required Items were left alone. Both land extensions remain optional. The existing three pinned posts were edited in place. The single new discussion combines the announcement and DCM Land guide.
+
 ## 00 Read first
 
 ```text
