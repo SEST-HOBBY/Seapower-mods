@@ -236,7 +236,7 @@ internal static class WorldOperations
                 string subtitle = Subtitle();
                 if (report.Subtitle != subtitle) report.Subtitle = subtitle;
             }
-            NativeCombatSurface.Tick(false, shown, report, "world:" + scope + ":" + Tab, () => shown = false, Now);
+            NativeCombatSurface.Tick(false, shown, report, shown ? "world:" + scope + ":" + Tab : null, () => shown = false, Now);
         }
         catch (Exception ex)
         {

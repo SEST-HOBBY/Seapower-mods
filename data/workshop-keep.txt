@@ -12,3 +12,8 @@
 3847479552  # DCM Expanded Ground Forces: DCM add-on
 3853598658  # MQ-9B LoyalEye (Swedish AF): owner keeps it (19 Dec 2026)
 3849094699  # DCM Construction Extension - Hot War (Unborn): DCM add-on, owner keeps it (19 Dec 2026)
+3852242240  # Air-to-Air Refueling (Keel): optional, compatibility review (20 Dec 2026)
+3855851148  # True Squadron KC-10A: optional, requires AAR (20 Dec 2026)
+3836624723  # R.A.T.S. Flotilla: separate test utility, app entry stays off
+3854800081  # RAN Ghost Shark XXL: experimental review; leave disabled
+3854802645  # RAN Reefwatch: alpha review; leave disabled

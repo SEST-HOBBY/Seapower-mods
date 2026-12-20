@@ -1,7 +1,7 @@
 {
   "id": "sest.world_sandbox_2028.regional",
   "name": "Global Command Operations (GCO)",
-  "description": "October 2028. A war at sea between the United States and its partners and China, Russia and theirs, from the Arctic ice to the Antarctic coast.\n\nCommand either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and replenishment ships moving. F11 shows combat costs.\n\nA hypothetical scenario: alignments, access and forces are design assumptions. Requires the SEST collection.",
+  "description": "October 2028. A war at sea between the United States and its partners and China, Russia and theirs, from the Arctic ice to the Antarctic coast.\n\nCommand either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and replenishment ships moving. F11 shows combat costs.\n\nA hypothetical scenario: alignments, access and forces are design assumptions. Requires the MNO collection.",
   "start": "2028-10-01T00:00:00Z",
   "bounds": {
     "latMin": -79.0,
@@ -3251,6 +3251,66 @@
         "lon": 129.647555
       },
       "supplyFrom": "home_prk_nampo"
+    },
+    {
+      "id": "south_garden_island",
+      "name": "Fleet Base East (Garden Island)",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "NavalBase",
+      "lat": -33.859,
+      "lon": 151.2265,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_devonport",
+      "name": "Devonport Naval Base",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "NavalBase",
+      "lat": -36.84,
+      "lon": 174.81,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_ybtl",
+      "name": "RAAF Base Townsville",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "AirBase",
+      "lat": -19.2529,
+      "lon": 146.7665,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 23.9,
+        "lat": -19.2529,
+        "lon": 146.7665
+      }
+    },
+    {
+      "id": "south_nzwp",
+      "name": "RNZAF Base Auckland (Whenuapai)",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "AirBase",
+      "lat": -36.7878,
+      "lon": 174.63,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 53.4,
+        "lat": -36.7878,
+        "lon": 174.63
+      }
     }
   ],
   "labels": [
@@ -3303,6 +3363,31 @@
       "text": "Tasman Sea",
       "lat": -38.0,
       "lon": 160.0
+    },
+    {
+      "text": "Drake Passage",
+      "lat": -59,
+      "lon": -64
+    },
+    {
+      "text": "Scotia Sea",
+      "lat": -57,
+      "lon": -42
+    },
+    {
+      "text": "Southern Ocean",
+      "lat": -61,
+      "lon": 75
+    },
+    {
+      "text": "Mozambique Channel",
+      "lat": -18,
+      "lon": 41
+    },
+    {
+      "text": "Gulf of Guinea",
+      "lat": 1,
+      "lon": 3
     }
   ],
   "forces": [
@@ -3809,33 +3894,6 @@
       "cargo": "full"
     },
     {
-      "name": "Naval Air Station North Island MH-60R",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x6"
-      ]
-    },
-    {
-      "name": "Naval Air Station North Island HH-60H",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x4"
-      ]
-    },
-    {
-      "name": "Naval Station Norfolk MH-60R",
-      "side": "blue",
-      "base": "usa_norfolk_naval_station_norfolk_air",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x4"
-      ]
-    },
-    {
       "name": "Naval Station Norfolk E-2D",
       "side": "blue",
       "base": "usa_norfolk_naval_station_norfolk_air",
@@ -3851,15 +3909,6 @@
       "type": "Air",
       "units": [
         "usn_p8_2027 x4"
-      ]
-    },
-    {
-      "name": "Naval Air Station Jacksonville MH-60R",
-      "side": "blue",
-      "base": "usa_jacksonville_nas_jacksonville",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x3"
       ]
     },
     {
@@ -3971,39 +4020,12 @@
       ]
     },
     {
-      "name": "Camp Lemonnier HH-60H",
-      "side": "blue",
-      "base": "hoa_djibouti_camp_lemonnier",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x2"
-      ]
-    },
-    {
       "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming Mirage 2000-5F",
       "side": "blue",
       "base": "hoa_djibouti_fr_ba188_heron_air",
       "type": "Air",
       "units": [
         "fr_m2k-5f x2"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming AS332M Super Puma",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_as_332M"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming SA-342 Gazelle",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_sa_342_gazelle"
       ]
     },
     {
@@ -4058,15 +4080,6 @@
       "type": "Air",
       "units": [
         "uk_a400m_airdroop-para"
-      ]
-    },
-    {
-      "name": "RAF Akrotiri Merlin HM.2",
-      "side": "blue",
-      "base": "med_akrotiri_raf",
-      "type": "Air",
-      "units": [
-        "rn_merlin_hm2"
       ]
     },
     {
@@ -4557,15 +4570,6 @@
       "type": "Surface",
       "units": [
         "hdms_iver_huitfeldt x3"
-      ]
-    },
-    {
-      "name": "Karup Air Base MH-60R Seahawk (Denmark)",
-      "side": "blue",
-      "base": "home_dnk_karup",
-      "type": "Air",
-      "units": [
-        "dk_mh-60r x4"
       ]
     },
     {
@@ -6143,8 +6147,7 @@
       "name": "Pskov transport and helicopter group",
       "type": "Air",
       "units": [
-        "wp_il-76md x2",
-        "wp_mi-8tv x4"
+        "wp_il-76md x2"
       ],
       "base": "reg_rus_pskov",
       "side": "red"
@@ -6182,15 +6185,6 @@
       "side": "red"
     },
     {
-      "name": "Al-Khadim helicopter detachment",
-      "type": "Air",
-      "units": [
-        "wp_mi-24p x4"
-      ],
-      "base": "reg_rus_alkhadim",
-      "side": "red"
-    },
-    {
       "name": "Al-Jufra strike detachment",
       "type": "Air",
       "units": [
@@ -6206,51 +6200,6 @@
         "wp_il-76md x2"
       ],
       "base": "reg_rus_aljufra",
-      "side": "red"
-    },
-    {
-      "name": "Bamako Africa Corps helicopters",
-      "type": "Air",
-      "units": [
-        "wp_mi-24v x3"
-      ],
-      "base": "reg_rus_bamako",
-      "side": "red"
-    },
-    {
-      "name": "Bamako Africa Corps transport helicopters",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x2"
-      ],
-      "base": "reg_rus_bamako",
-      "side": "red"
-    },
-    {
-      "name": "Niamey Africa Corps mobility",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x3"
-      ],
-      "base": "reg_rus_niamey",
-      "side": "red"
-    },
-    {
-      "name": "Bangui helicopter detachment",
-      "type": "Air",
-      "units": [
-        "wp_mi-24p x2"
-      ],
-      "base": "reg_rus_bangui",
-      "side": "red"
-    },
-    {
-      "name": "Bangui air support",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x2"
-      ],
-      "base": "reg_rus_bangui",
       "side": "red"
     },
     {
@@ -6914,6 +6863,7 @@
           "Concentrate locally, retain a reserve and coordinate air cover with surface and submarine operations. Accept Admiralty assignments whose deadlines your force can meet.",
           "Check fuel, magazines and base stocks before sailing. Set supply priorities, escort exposed convoys and use airlift for urgent ammunition. Replenishment ships draw from port stocks.",
           "Renown records operational achievement and opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits without a fleet battle. Read the offered task's conditions and rewards; routine movement alone earns no task reward.",
+          "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget.",
           "Begin each engagement paused, prepare aircraft and issue initial orders, then unpause. To disengage, press Esc and choose End battle. Victory is not required; the campaign assesses survivors, losses and unresolved fighting on return."
         ]
       },
@@ -6929,6 +6879,7 @@
           "Concentrate locally, retain a reserve and coordinate air cover with surface and submarine operations. Accept Admiralty assignments whose deadlines your force can meet.",
           "Check fuel, magazines and base stocks before sailing. Set supply priorities, escort exposed convoys and use airlift for urgent ammunition. Replenishment ships draw from port stocks.",
           "Renown records operational achievement and opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits without a fleet battle. Read the offered task's conditions and rewards; routine movement alone earns no task reward.",
+          "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget.",
           "Begin each engagement paused, prepare aircraft and issue initial orders, then unpause. To disengage, press Esc and choose End battle. Victory is not required; the campaign assesses survivors, losses and unresolved fighting on return."
         ]
       }
@@ -23033,6 +22984,162 @@
           [
             -6.9,
             104.8
+          ]
+        ]
+      },
+      {
+        "name": "Tasman Sea to northern New Zealand",
+        "weight": 1,
+        "points": [
+          [
+            -33.9,
+            151.65
+          ],
+          [
+            -34.4,
+            155.3
+          ],
+          [
+            -34.1,
+            162.5
+          ],
+          [
+            -33.5,
+            171.8
+          ],
+          [
+            -33.65,
+            173.3
+          ],
+          [
+            -34.5,
+            175.2
+          ],
+          [
+            -36.0,
+            176.15
+          ]
+        ]
+      },
+      {
+        "name": "Brazil to the Cape approaches",
+        "weight": 1,
+        "points": [
+          [
+            -24,
+            -42
+          ],
+          [
+            -28,
+            -33
+          ],
+          [
+            -32,
+            -19
+          ],
+          [
+            -35,
+            0
+          ],
+          [
+            -36,
+            15
+          ],
+          [
+            -36.5,
+            21
+          ],
+          [
+            -35.5,
+            26
+          ]
+        ]
+      },
+      {
+        "name": "Cape to Mozambique Channel",
+        "weight": 1,
+        "points": [
+          [
+            -35.5,
+            26
+          ],
+          [
+            -33.5,
+            30
+          ],
+          [
+            -30,
+            32.5
+          ],
+          [
+            -26,
+            35
+          ],
+          [
+            -24,
+            37
+          ],
+          [
+            -20,
+            40
+          ],
+          [
+            -16,
+            42
+          ],
+          [
+            -12,
+            42
+          ],
+          [
+            -9,
+            42
+          ]
+        ]
+      },
+      {
+        "name": "Patagonia around Cape Horn",
+        "weight": 1,
+        "points": [
+          [
+            -43,
+            -62
+          ],
+          [
+            -48,
+            -63
+          ],
+          [
+            -53,
+            -63
+          ],
+          [
+            -55.6,
+            -63
+          ],
+          [
+            -56.8,
+            -66
+          ],
+          [
+            -57.2,
+            -70
+          ],
+          [
+            -55.8,
+            -75
+          ],
+          [
+            -51,
+            -77
+          ],
+          [
+            -46,
+            -78
+          ],
+          [
+            -40,
+            -76
           ]
         ]
       }

@@ -68,6 +68,7 @@ here checks the tags against the rule.
 Usage (repo root):  python3 integration/replenishment/build_patch.py
 """
 import collections
+import math
 import re
 import sys
 from pathlib import Path
@@ -451,7 +452,7 @@ def ammo_facts(ammo_id, _seen=None):
     points, kind, target = key("AmmoPoints"), key("Type"), key("TargetType")
     has_cat = any(re.search(r"^SupplyCategory\s*=", source, re.M) for source in sources)
     target_file = _alias_target(text)
-    if target_file and not (points and kind and target):
+    if target_file and not (points and kind and target and has_cat):
         parent = ammo_facts(Path(target_file).stem, _seen)
         if parent:
             points = points or parent[0]
@@ -617,6 +618,27 @@ def aircraft_carried():
     return carried
 
 
+def _priced(points):
+    try:
+        value = float(points)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(value) and value > 0
+
+
+def _round_covered(rid, overlay, allow_category):
+    general = _general(read(overlay)) if overlay and overlay.exists() else ""
+    if allow_category and re.search(r"^SupplyCategory\s*=", general, re.M):
+        return True
+    price = re.search(r"^AmmoPoints[ \t]*=[ \t]*([^\s/]*)", general, re.M)
+    if price and _priced(price[1]):
+        return True
+    facts = ammo_facts(rid)
+    if facts is None:
+        return price is None  # dangling stores belong to check_dependencies
+    return (price is None and _priced(facts[0])) or (allow_category and facts[3])
+
+
 def free_to_replenish():
     """Launchers this pack opened whose round costs the supplier nothing.
 
@@ -647,12 +669,7 @@ def free_to_replenish():
                 rid = a.group(1)
                 if rid not in seen:
                     own = OUT / "ammunition" / f"{rid}.ini"
-                    if own.exists() and re.search(r"^(AmmoPoints|SupplyCategory)\s*=",
-                                                  read(own), re.M):
-                        seen[rid] = True          # this pack priced or metered it
-                    else:
-                        facts = ammo_facts(rid)
-                        seen[rid] = facts is None or bool(facts[0]) or bool(facts[3])
+                    seen[rid] = _round_covered(rid, own, allow_category=True)
                 if not seen[rid]:
                     launchers += 1
                     rounds.add(rid)
@@ -708,20 +725,13 @@ def free_round_check():
         # NumberOfAmmunitionTypes, so it costs nothing to be exhaustive.
         for rid in sorted(live_ammunition(read(path))):
             sibling = owned.get(f"ammunition/{rid}.ini".lower())
-            if sibling and re.search(r"^AmmoPoints\s*=\s*[\d.]*[1-9]", read(sibling), re.M):
-                continue
-            facts = ammo_facts(rid)
-            if facts is None:
-                # resolves to no file at all - a dangling store, which
-                # check_dependencies owns. Not a pricing question.
-                continue
-            if facts[0]:
+            if _round_covered(rid, sibling, allow_category=False):
                 continue
             if (unit, rid) in FREE_ROUND_ACCEPTED:
                 continue
             problems.append(
-                f"{unit}: it carries {rid}, which resolves but has no AmmoPoints "
-                "anywhere in its alias chain - it would replenish for free and never "
+                f"{unit}: it carries {rid}, which resolves but has no positive AmmoPoints "
+                "after overrides - it would replenish for free and never "
                 "touch a supplier's pool. Pick a priced round in the refit table, or "
                 "argue the exception in FREE_ROUND_ACCEPTED")
     return problems

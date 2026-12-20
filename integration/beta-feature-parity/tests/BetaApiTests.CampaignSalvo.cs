@@ -100,9 +100,19 @@ static partial class BetaApiTests
         var facts = ((IEnumerable)gameFacts.GetField("Facts", all).GetValue(null)).Cast<object>().ToList();
         object Get(object o, string f) => o.GetType().GetField(f, all).GetValue(o);
         var missing = facts.Where(f => ((Func<object>)Get(f, "Find"))() == null).ToList();
-        Check(facts.Count == 833 && missing.Count == 1 && (string)Get(missing[0], "What") == "AI." + SalvoOld && (string)Get(missing[0], "Feature") == SalvoFeature &&
+        // D3: Dynamic Campaign Mod 1.0.6 (b0d6664b) builds 841 facts (its
+        // GameFacts..cctor: ldc.i4 841, newarr Fact; 1.0.4 had 833). Static
+        // check of 1.0.6's 758 type-member facts against 261216 (adc9a567),
+        // 20 Dec 2026: only AI.ShipAntiShipMissileAutoEngagementBlocked is
+        // missing, the same one as before.
+        string dcmSha;
+        using (var sha = System.Security.Cryptography.SHA256.Create())
+        using (var stream = File.OpenRead(source))
+            dcmSha = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        int expectedFacts = dcmSha == "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e" ? 841 : 833;
+        Check(facts.Count == expectedFacts && missing.Count == 1 && (string)Get(missing[0], "What") == "AI." + SalvoOld && (string)Get(missing[0], "Feature") == SalvoFeature &&
             (string)Get(missing[0], "Kind") == "method" && !(bool)Get(missing[0], "Essential"),
-            "Of DCM's 833 game facts, 0.9.3 misses only the non-essential method AI." + SalvoOld + " (missing: " + String.Join(", ", missing.Select(f => Get(f, "What"))) + ")");
+            "Of DCM's " + expectedFacts + " game facts (" + facts.Count + " found), 0.9.3 misses only the non-essential method AI." + SalvoOld + " (missing: " + String.Join(", ", missing.Select(f => Get(f, "What"))) + ")");
         Check(facts.Where(f => (string)Get(f, "Feature") == SalvoFeature).Select(f => (string)Get(f, "What")).OrderBy(x => x, StringComparer.Ordinal)
             .SequenceEqual(new[] { "AI." + SalvoOld, "AI._baseObject", "AI._defensiveMissileTargets" }), "Salvo-hold feature lists the old blocker and its two AI fields");
         var off = (IDictionary)gameFacts.GetField("Off", all).GetValue(null);

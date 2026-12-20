@@ -1,7 +1,7 @@
 GLOBAL COMMAND OPERATIONS (GCO)
 
 One new-game entry combines the original World Sandbox and the complete
-regional expansion: 196 bases, 343 forces, 59 patrols and 1,733 buy entries.
+regional expansion: 196 bases, 328 forces, 59 patrols and 1,733 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
@@ -12,7 +12,7 @@ from 0.25 and earlier need a new game.
 GCO: NORTHERN FLANK 2028
 A second [Dynamic] entry is GCO cut down to the North Atlantic, the GIUK
 gap, the Norwegian and Barents Seas, the North Sea and the Baltic:
-34 bases, 52 forces, 5 patrols and 7 Career starts. It is rebuilt
+34 bases, 51 forces, 5 patrols and 7 Career starts. It is rebuilt
 from GCO with every GCO build, so it keeps GCO's sides, shipyard, prices,
 ranks and rules. A US carrier strike group starts in the Norwegian Sea.
 

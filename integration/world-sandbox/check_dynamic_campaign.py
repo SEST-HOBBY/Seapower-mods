@@ -15,7 +15,8 @@ Three layers, reported separately:
   AUDIT    the review bundle's scoped reference checks: every placed or
            catalogued unit has a value, no duplicated ids.
   SEST     every unit id resolves to a file the SEST load order makes the
-           winner, force types match unit types, an air base's field is an
+           winner, force types match unit types (no helicopter in an Air
+           force: DCM writes those as fixed-wing), an air base's field is an
            airbase land unit, and positions the engine will sail to are water.
 
 Passing all three is NOT a load test. The game, BepInEx, Anchor Chain and the
@@ -302,11 +303,19 @@ def main():
                         "(WORLD_UNIT_SUBSTITUTIONS: the model it draws is wrong)")
 
     for f in forces.values():
-        want = {"Surface": ("Vessel", "Submarine"), "Air": ("Aircraft", "Helicopter", "VTOL")}[f["type"]]
+        # No Helicopter in an Air force: Dynamic Campaign Mod 1.0.6 has no
+        # helicopter battle-unit kind and writes the wing as a fixed-wing
+        # [TaskforceNAircraftM] entry, whose load can fail in
+        # SpeedState.UpdateMachLimit.
+        want = {"Surface": ("Vessel", "Submarine"), "Air": ("Aircraft", "VTOL")}[f["type"]]
         for s in f["units"]:
             uid = SPEC.match(s).group("uid")
             if not resolves(uid):
                 sest.append(f'force "{f["name"]}": no enabled mod defines {uid}')
+            elif f["type"] == "Air" and bp.unit_type(uid) == "Helicopter":
+                sest.append(f'force "{f["name"]}": {uid} is a Helicopter in an Air force; Dynamic Campaign '
+                            "Mod 1.0.6 writes it as a fixed-wing Aircraft and the battle load can fail in "
+                            "SpeedState.UpdateMachLimit (ships fly their own helicopters)")
             elif bp.unit_type(uid) not in want:
                 sest.append(f'force "{f["name"]}": {uid} is a {bp.unit_type(uid)}, not {"/".join(want)}')
         if "at" in f and adapter.is_water(*f["at"]) is False:

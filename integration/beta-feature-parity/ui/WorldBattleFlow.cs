@@ -73,10 +73,9 @@ namespace Sest.UiFixes
 
         internal static bool Bind(Assembly campaign)
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(campaign)))
-                if (!DcmImages.IsReviewed(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant()))
-                    return false;
+            // ContactsFix.Sha256: the session's one hash of the 14 MB DCM image.
+            if (!DcmImages.IsReviewed(ContactsFix.Sha256(BetaAssemblyPolicy.OriginalLocation(campaign))))
+                return false;
             Type battle = campaign.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);
             active = battle.GetProperty("Active", ContactsFix.All);
             ownsMission = battle.GetProperty("IsOurMission", ContactsFix.All)?.GetGetMethod(true);

@@ -98,7 +98,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 | Item | Number |
 |---|---|
 | Bases | 196 |
-| Force groups | 343 |
+| Force groups | 328 |
 | Patrol routes | 59 |
 | Recruitment (shipyard) entries | 1,733 |
 | Command stages | 8 |
@@ -188,7 +188,7 @@ A second **[Dynamic]** entry, *GCO: Northern Flank 2028*, is GCO cut down to the
 | Item | Number |
 |---|---|
 | Bases | 34 |
-| Force groups | 52 (GCO's 51 inside the area, plus a US carrier strike group) |
+| Force groups | 51 (GCO's 50 inside the area, plus a US carrier strike group) |
 | Patrol routes | 5 |
 | Sea regions | 5: Greenland Sea and GIUK Gap; North Atlantic Approaches; Norwegian, Barents and White Seas; North Sea and Norwegian Coast; Baltic Sea and Gulf of Bothnia |
 | Fleets | 5: Royal Navy, Royal Norwegian Navy and German Navy (Blue); Russia's Northern and Baltic Fleets (Red) |

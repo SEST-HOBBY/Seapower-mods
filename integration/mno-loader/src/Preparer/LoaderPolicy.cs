@@ -43,6 +43,18 @@ internal sealed class MnoDecision
 
 public static partial class BetaAssemblyPolicy
 {
+    // P-5c (compatibility review, 20 Dec 2026): [CT] UNREP 0.2.20 (Workshop
+    // 3817593145, UNREP.dll a839a1c4) stops at start on 0.9.3-261216 / 261216b:
+    // its SP.Internals layer checks the game's module ID (expects f8b0a944,
+    // finds 7da4c45c) on purpose. MNO does not adapt or bypass that check; it
+    // only says on UNREP's row that the failure is expected, so players stop
+    // reporting it. No KeepOut, no behaviour change; a new UNREP image (a
+    // rebuild by its author) has another hash and gets no note.
+    internal const string UnrepImageHash = "a839a1c4a4c4f51d34855a02f3b4e7c032c4bd140ad93ae932c471435b473ef3";
+    internal const string UnrepFailsOnBuild = "0.9.3-261216";
+    internal const string UnrepBetaNote = "[CT] UNREP 0.2.20 is expected to fail to start on this game build (0.9.3-261216b) until its author rebuilds SP.Internals for it; "
+        + "MNO keeps its own replenishment meanwhile (UNREP handoff waits). Not a fault of MNO's set-up";
+
     // The startup holds MNO keeps under Keel: the author verdicts. The three
     // R.A.T.S. Keel holds were SEST decisions against a second loader; under
     // Keel they are dropped by design.
@@ -116,6 +128,7 @@ public static partial class BetaAssemblyPolicy
         var adapter = AdapterFor(hash);
         // Findings that do not stop this DLL: they go to Keel's report (Warn).
         var notes = new List<string>();
+        if (hash == UnrepImageHash && GameBuildName(pass.NativeSha256) == UnrepFailsOnBuild) notes.Add(UnrepBetaNote);
         if (KeelStartsBepInEntry(module)) {
             // Keel would start a BepInEx entry of this DLL: start only the
             // reviewed pins (the allow-list).
@@ -305,7 +318,9 @@ public static partial class BetaAssemblyPolicy
         foreach (string advice in UntickAdvice)
             if (reason.EndsWith(advice, StringComparison.Ordinal)) { reason = reason.Substring(0, reason.Length - advice.Length); break; }
         reason = "another copy runs: " + reason.TrimEnd('.');
-        if (betweenItems) reason += ". Keep both items ticked: the copy that loads serves both";
+        if (betweenItems) reason += ". Keep required items ticked for their data; "
+            + (reason.Contains("is byte-identical to") ? "the identical DLL serves both" :
+                "the selected DLL differs, so verify that it supports both items' data");
         return MnoDecision.Make(MnoDecision.Skip, reason);
     }
 

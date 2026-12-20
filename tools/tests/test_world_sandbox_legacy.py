@@ -57,7 +57,14 @@ class WorldHullCompatibilityTests(unittest.TestCase):
                 data = json.loads((ROOT / pack / campaign).read_text(encoding="utf-8"))
                 placed = [u for f in data["forces"] for u in f["units"]]
                 self.assertFalse([u for u in placed if u.split(" x")[0] == "usn_hh-60"], campaign)
-                self.assertTrue([u for u in placed if u.split(" x")[0] == "usn_hh-60h"], campaign)
+                # Since 20 Dec 2026 no HH-60H is placed: its land Air wings were
+                # written by Dynamic Campaign Mod as fixed-wing aircraft and
+                # stopped battle_1506 (tools/check_campaign_helicopters.py). The
+                # current id keeps its value and buy entry.
+                self.assertFalse([u for f in data["forces"] if f["type"] == "Air" for u in f["units"]
+                                  if u.split(" x")[0] == "usn_hh-60h"], campaign)
+                self.assertIn("usn_hh-60h", data["values"])
+                self.assertIn("usn_hh-60h", [e["unit"] for e in data["catalogue"]])
                 self.assertNotIn("usn_hh-60", data["values"])
                 self.assertNotIn("usn_hh-60", [e["unit"] for e in data["catalogue"]])
             unit = (ROOT / pack / "aircraft/usn_hh-60.ini").read_text(encoding="utf-8")

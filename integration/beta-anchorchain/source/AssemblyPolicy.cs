@@ -236,6 +236,13 @@ public static partial class BetaAssemblyPolicy
             while (type?.DeclaringType != null && type.Scope == null) type = type.DeclaringType;
             return type != null && type.Scope is AssemblyNameReference scope && scope.Name == native.Assembly.Name.Name;
         }
+        // Cecil's resolver can miss valid nested native types (for example
+        // ObjectCodeAnimationSequence/Data in AAR 0.8.6). Only use an exact
+        // full-name lookup in the captured game as a nested-type fallback;
+        // do not relax field or method signatures.
+        TypeDefinition NestedNative(TypeReference type)
+            => type != null && type.DeclaringType != null && Native(type)
+                ? native.GetType(type.FullName) : null;
         void Type(TypeReference type)
         {
             if (type == null || type.IsGenericParameter) return;
@@ -244,7 +251,7 @@ public static partial class BetaAssemblyPolicy
             if (!Native(type) || !seen.Add("T " + type.FullName)) return;
             TypeDefinition resolved = null;
             try { resolved = resolver.Resolve(type); } catch (Exception) { }
-            if (resolved == null) missing.Add("type " + type.FullName);
+            if (resolved == null && NestedNative(type) == null) missing.Add("type " + type.FullName);
         }
         void Member(MemberReference member)
         {
@@ -259,6 +266,14 @@ public static partial class BetaAssemblyPolicy
             object resolved = null;
             try { resolved = member is MethodReference method ? resolver.Resolve(method) : member is FieldReference field ? resolver.Resolve(field) : (object)member; }
             catch (Exception) { }
+            if (resolved == null) {
+                var nested = NestedNative(member.DeclaringType);
+                if (nested != null && member is MethodReference m)
+                    resolved = nested.Methods.SingleOrDefault(candidate => candidate.FullName == m.FullName &&
+                        candidate.HasThis == m.HasThis && candidate.GenericParameters.Count == m.GenericParameters.Count);
+                else if (nested != null && member is FieldReference f)
+                    resolved = nested.Fields.SingleOrDefault(candidate => candidate.FullName == f.FullName);
+            }
             if (resolved == null) missing.Add(member.FullName);
         }
         foreach (var type in Types(module.Types)) {

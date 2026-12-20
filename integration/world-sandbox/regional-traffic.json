@@ -1,0 +1,16 @@
+{
+  "source": "docs/handoff/inputs/regional-watch-20261118.json",
+  "policy": "Scenario civilian route sketches in [latitude,longitude]. Reference positions in the original registry are [longitude,latitude] and never used as route geometry. No new convoys, ownership, watch triggers or Antarctic station access.",
+  "routes": [
+    {"family":"C-CAPE-ATL-IO","zones":["SAM-05","AFR-01"],"lane":{"name":"Brazil to the Cape approaches","weight":1,"points":[[-24,-42],[-28,-33],[-32,-19],[-35,0],[-36,15],[-36.5,21],[-35.5,26]]}},
+    {"family":"C-CAPE-ATL-IO","zones":["AFR-01","AFR-02","AFR-03"],"lane":{"name":"Cape to Mozambique Channel","weight":1,"points":[[-35.5,26],[-33.5,30],[-30,32.5],[-26,35],[-24,37],[-20,40],[-16,42],[-12,42],[-9,42]]}},
+    {"family":"C-SOUTH-ATL-PAC","zones":["SAM-02","SAM-06"],"lane":{"name":"Patagonia around Cape Horn","weight":1,"points":[[-43,-62],[-48,-63],[-53,-63],[-55.6,-63],[-56.8,-66],[-57.2,-70],[-55.8,-75],[-51,-77],[-46,-78],[-40,-76]]}}
+  ],
+  "labels":[
+    {"text":"Drake Passage","lat":-59,"lon":-64},
+    {"text":"Scotia Sea","lat":-57,"lon":-42},
+    {"text":"Southern Ocean","lat":-61,"lon":75},
+    {"text":"Mozambique Channel","lat":-18,"lon":41},
+    {"text":"Gulf of Guinea","lat":1,"lon":3}
+  ]
+}

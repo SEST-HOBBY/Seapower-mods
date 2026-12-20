@@ -176,15 +176,16 @@ static class PreparerTests
             keelNestedHashes.Add((string)e.Key);
             foreach (object c in (Array)e.Value) keelNestedHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
         }
-        Check(keelOnlyAdapted.Count == 3 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
-            keelOnlyAdapted.All(h => keelPins.Contains(h) ^ keelNestedHashes.Contains(h)) && keelOnlyAdapted.Count(keelPins.Contains) == 1 &&
+        var aarHash = (string)mnoPolicy.GetField("Aar086Hash", any).GetRawConstantValue();
+        Check(keelOnlyAdapted.Count == 4 && keelOnlyAdapted.Contains(aarHash) && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.Where(h => h != aarHash).All(h => keelPins.Contains(h) ^ keelNestedHashes.Contains(h)) && keelOnlyAdapted.Count(keelPins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 3 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta), "
+            "the Keel-only review: 4 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; AAR 0.8.6), "
             + "5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
-            + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
+            + keelPins.Count + " Keel-reviewed images, AAR and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 
         // 4. The captured set in a stable order (folder, then path) and the fork's answers for it.
@@ -330,7 +331,7 @@ static class PreparerTests
         var rigging = rows.Values.Where(r => Path.GetFileName(r.Dll) == "SeaPowerRigging.dll").ToList();
         Check(rigging.Count == 4 && rigging[0].Decision == "Unchanged" && rigging.Skip(1).All(r => r.Decision == "Skip"
             && r.Reason.StartsWith("another copy runs: ", StringComparison.Ordinal) && !r.Reason.Contains("ntick")
-            && r.Reason.EndsWith("Keep both items ticked: the copy that loads serves both", StringComparison.Ordinal)),
+            && r.Reason.Contains("Keep required items ticked for their data") && (r.Reason.Contains("the identical DLL serves both") || r.Reason.Contains("the selected DLL differs"))),
             "one SeaPowerRigging loads; the 3 later copies are Skip (another copy runs), with no advice to untick an item: " + String.Join(" | ", rigging.Skip(1).Select(r => r.Reason)));
         var guidance = rows.Values.Single(r => Path.GetFileName(r.Dll) == "ExtendedGuidance.dll");
         Check(guidance.Decision == "Skip", "ExtendedGuidance is Skip (SEST profile): " + guidance);

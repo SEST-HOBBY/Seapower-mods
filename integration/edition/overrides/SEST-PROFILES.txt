@@ -1,12 +1,13 @@
-MODERN NAVAL OPERATIONS 1.0 - GAME BUILD, KEEL AND MNO LOADER
+MODERN NAVAL OPERATIONS 1.2.1 - GAME BUILD, KEEL AND MNO LOADER
 
-WHAT 1.0 NEEDS
-- Sea Power 0.9.3 public beta, Build 261216. Keel names it 0.9.3-261216b
-  (Sea Power_Data\Managed\Seapower-Scripts.dll SHA-256 adc9a567...).
-  This is the build 1.0 was tested on.
-- Keel - Sea Power Mod Loader (Workshop 3835527459), 0.9.0 or later.
+WHAT 1.2.1 NEEDS
+- Sea Power 0.9.3 on Windows, default 261116 or stable public beta
+  261216 (Keel reports 261216b). Dynamic Campaign Mod 1.0.6.
+- Beta adds local weather for sensors, planning-map topography and
+  F11 campaign totals. Default supports [CT] UNREP and TRAM.
+- Keel - Sea Power Mod Loader (Workshop 3835527459), 0.9.0.
   Keel starts MNO's plugins and every other code mod.
-- MNO Loader, MNO's companion Workshop item (listed under Required Items).
+- MNO Loader 1.2 (3857664985), MNO's companion Workshop item (listed under Required Items).
 - The Workshop mods in REQUIRED-MODS.txt, ordered as in LOAD-ORDER.txt,
   with MNO Loader at the very top of the Mod Manager and Modern Naval
   Operations right below it.
@@ -22,12 +23,12 @@ FIRST START
    bottom left (or press Ctrl+Shift+K). If the report starts with
    "Waiting for your OK: MNO Loader", press Trust and restart the
    game. MNO never trusts itself; Keel asks again only when MNO
-   Loader's MNO.Preparer.dll changes (it did in 1.1.1).
+   Loader's MNO.Preparer.dll changes (it did in 1.2).
 4. At the main menu Keel's panel (and BepInEx\Keel-report.txt) lists
    what MNO Loader adapted, what it held and why.
 
 WHAT MNO LOADER DOES
-On a game build MNO has reviewed (Build 261216 for 1.0) it adapts the
+On a game build MNO has reviewed (261116 and 261216b for 1.2) it adapts the
 author mods it knows to that build's code, for example Dynamic Campaign
 Mod's carrier deck launches, and holds the few that are known to break
 it; Keel's report gives the reason for each hold. Other mods are left as
@@ -50,20 +51,27 @@ Each part checks the game and author code it touches and stays off
 where that code is not what it expects. sest_runtime.ini
 RequireReviewedBuild=1 keeps everything off on an unreviewed build.
 
-KNOWN ON BUILD 261216 (not MNO's own errors)
-- Custom Loadout Editor (3606134711): its loadout patch fails on this
-  build until its author updates it.
+ON THE STABLE BETA
+- MNO Loader 1.2 adapts Custom Loadout Editor u8.25 (3606134711)
+  for the reviewed LoadoutSelector (e2ea6a7f) and LoadoutManagerBeta
+  (694e86cf) pair. Check Keel's report after an upstream update.
+  A newer file may run without this adapter.
 - Anduril FQ-44 Fury carrier wingmen (3804868806): its Drone Control
   plugin reports an unsupported game assembly; the aircraft still load.
-Keel's report shows both with errors.
+Check the affected plugin by name in Keel's report.
 
 COMING FROM MNO R12 TO R16 (SETUP AND ANCHOR CHAIN)
-1.0 replaces the old SETUP route. "SETUP - double-click me.cmd", the SEST
+Keel replaces the old SETUP route. "SETUP - double-click me.cmd", the SEST
 beta feature commands and the Anchor Chain preloader are no longer part
 of this item, and nothing in it installs files into the game's folders
 (Keel keeps MNO Loader's adapted copies in Keel's own cache).
+- Keep R.A.T.S. Sensor Views (3833019654) in slot 14. Disable the
+  five discontinued Sensor View items if still present.
 - Switch the old Modern Naval Operations item (3812461539) off in the
   Mod Manager, or unsubscribe from it.
 - An earlier SETUP may have left SEST.BetaSafeBootstrap.dll and
   AnchorChain.Preloader.dll in Sea Power\BepInEx\plugins. Keel does not
   use them: with the game closed, move both out of that folder.
+
+OPTIONAL LAND CAMPAIGN
+See DCM-ADDONS.txt for Expanded Ground Forces and Construction.

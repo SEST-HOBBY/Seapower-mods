@@ -2851,33 +2851,6 @@
       "cargo": "full"
     },
     {
-      "name": "Naval Air Station North Island MH-60R",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x6"
-      ]
-    },
-    {
-      "name": "Naval Air Station North Island HH-60H",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x4"
-      ]
-    },
-    {
-      "name": "Naval Station Norfolk MH-60R",
-      "side": "blue",
-      "base": "usa_norfolk_naval_station_norfolk_air",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x4"
-      ]
-    },
-    {
       "name": "Naval Station Norfolk E-2D",
       "side": "blue",
       "base": "usa_norfolk_naval_station_norfolk_air",
@@ -2893,15 +2866,6 @@
       "type": "Air",
       "units": [
         "usn_p8_2027 x4"
-      ]
-    },
-    {
-      "name": "Naval Air Station Jacksonville MH-60R",
-      "side": "blue",
-      "base": "usa_jacksonville_nas_jacksonville",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x3"
       ]
     },
     {
@@ -3013,39 +2977,12 @@
       ]
     },
     {
-      "name": "Camp Lemonnier HH-60H",
-      "side": "blue",
-      "base": "hoa_djibouti_camp_lemonnier",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x2"
-      ]
-    },
-    {
       "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming Mirage 2000-5F",
       "side": "blue",
       "base": "hoa_djibouti_fr_ba188_heron_air",
       "type": "Air",
       "units": [
         "fr_m2k-5f x2"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming AS332M Super Puma",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_as_332M"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming SA-342 Gazelle",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_sa_342_gazelle"
       ]
     },
     {
@@ -3100,15 +3037,6 @@
       "type": "Air",
       "units": [
         "uk_a400m_airdroop-para"
-      ]
-    },
-    {
-      "name": "RAF Akrotiri Merlin HM.2",
-      "side": "blue",
-      "base": "med_akrotiri_raf",
-      "type": "Air",
-      "units": [
-        "rn_merlin_hm2"
       ]
     },
     {
@@ -3596,15 +3524,6 @@
       "type": "Surface",
       "units": [
         "hdms_iver_huitfeldt x3"
-      ]
-    },
-    {
-      "name": "Karup Air Base MH-60R Seahawk (Denmark)",
-      "side": "blue",
-      "base": "home_dnk_karup",
-      "type": "Air",
-      "units": [
-        "dk_mh-60r x4"
       ]
     },
     {

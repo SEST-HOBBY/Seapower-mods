@@ -15,8 +15,8 @@
     "combat_catalogue": "USD estimates; catalogue basis shown in UI"
   },
   "counts": {
-    "bases": 196,
-    "forces": 343,
+    "bases": 200,
+    "forces": 328,
     "patrols": 59,
     "catalogue": 1733
   },
@@ -141,7 +141,9 @@
   "geography": {
     "spec": "integration/world-sandbox/world-operations-2028.json",
     "corrected_airfields": 37,
-    "added_airfields": 40,
+    "added_airfields": 42,
+    "added_southern_ports": 2,
+    "southern_spec": "southern-access.json",
     "terrain_validation": "Geographic mask checked; native terrain and gameplay acceptance pending."
   }
 }

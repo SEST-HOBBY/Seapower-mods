@@ -9,7 +9,7 @@ PKG=$(sha256sum integration/dist/SEST_Integration/beta-support/SEST-Beta-Feature
 grep -q "VERIFIED: all $COUNT canonical" <(tr -s ' \n' ' ' < docs/releases/20261107/README-FIRST.txt) || { echo "FAIL README count is not $COUNT"; exit 1; }
 python3 $S/scripts/update_validation_r16.py $COUNT $PKG || exit 1
 echo "== gates"
-for c in "tools/check_pack_fidelity.py" "tools/check_campaign_coverage.py" "tools/check_dependencies.py" "tools/check_load_order.py" "tools/preflight.py --all" "tools/check_weapon_employment.py" "tools/check_alias_bases.py" "tools/check_scenarios.py" "tools/check_stale_phrases.py" "tools/check_inventory.py" "tools/check_game_version.py" "tools/check_vanilla_drift.py --since 1bda58a6" "tools/check_combat_costs.py" "integration/world-sandbox/check_dynamic_campaign.py integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json"; do
+for c in "tools/check_pack_fidelity.py" "tools/check_campaign_coverage.py" "tools/check_dependencies.py" "tools/check_load_order.py" "tools/preflight.py --all" "tools/check_weapon_employment.py" "tools/check_alias_bases.py" "tools/check_scenarios.py" "tools/check_stale_phrases.py" "tools/check_inventory.py" "tools/check_game_version.py" "tools/check_vanilla_drift.py --since 1bda58a6" "tools/check_combat_costs.py" "tools/check_campaign_helicopters.py" "integration/world-sandbox/check_dynamic_campaign.py integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json"; do
   python3 $c > $S/gate.log 2>&1; e=$?; echo "  $e $c"; [ $e != 0 ] && { grep -iE "FAIL|error|missing|stale" $S/gate.log | head -8 | cut -c1-400 | sed 's/^/      /'; tail -2 $S/gate.log | cut -c1-300 | sed 's/^/      /'; }
 done
 echo "== tests"

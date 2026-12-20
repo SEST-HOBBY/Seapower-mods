@@ -73,6 +73,7 @@ csc "${switches[@]}" -target:library "-out:$forkmods/SEST.IdentifyDataPaths.dll"
 csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" "$here/PreparerTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelReviewTests.exe" "${refargs[@]}" "$here/KeelReviewTests.cs"
+csc "${switches[@]}" -target:exe "-out:$work/OptionalModTests.exe" "${refargs[@]}" "$here/OptionalModTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/ClmTranspilerProbe.exe" "${refargs[@]}" "$here/ClmTranspilerProbe.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
@@ -121,6 +122,8 @@ if [ -d "$refs/workshop/keel-review" ]; then
     fixed=$(ls "$work"/review-scratch/BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/694e86cf*/LoadoutManagerBeta.dll 2>/dev/null | head -1)
     if [ -f "$clm" ]; then
         MONO_PATH="$deps:$build" t clm-transpiler-published mono "$work/ClmTranspilerProbe.exe" "$clm" published
+        # A1: the editor's spawn-path transpilers the ClmBeta adapter makes live.
+        MONO_PATH="$deps:$build" t clm-transpiler-spawn mono "$work/ClmTranspilerProbe.exe" "$clm" spawn
         if [ -n "$fixed" ]; then MONO_PATH="$deps:$build" t clm-transpiler-fixed mono "$work/ClmTranspilerProbe.exe" "$fixed" fixed
         else echo "FAIL clm-transpiler-fixed: keel-review wrote no fixed LoadoutManagerBeta"; status=1; fi
     else
@@ -128,6 +131,21 @@ if [ -d "$refs/workshop/keel-review" ]; then
     fi
 else
     echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"
+fi
+# Optional 20 Dec capture. The AAR test was reviewed against the 261216 beta.
+aar="$refs/workshop/keel-review/3852242240/AARMod.dll"
+if [ -f "$aar" ] && [ "$(sha256sum "$managed/Seapower-Scripts.dll" | cut -d' ' -f1)" = "adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74" ]; then
+    optional=()
+    for rel in 3855851148/TrueSquadron.KC10.dll 3854802645/ReefwatchEditor.dll 3854802645/ReefwatchMotion.dll 3847479552/DCMGroundForces.dll 3849094699/DCMBuildings.dll; do
+        if [ -f "$refs/workshop/keel-review/$rel" ]; then
+            optional+=("$refs/workshop/keel-review/$rel")
+        else
+            echo "NOT RUN optional plugin check: no $rel captured"
+        fi
+    done
+    MONO_PATH="$deps:$build" t optional-mods mono "$work/OptionalModTests.exe" "$build" "$managed/Seapower-Scripts.dll" "$aar" "${optional[@]}"
+else
+    echo "NOT RUN optional-mods: requires captured AAR 0.8.6 and native 261216"
 fi
 t assembly-preload-policy mono "$fork/AssemblyPolicyTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"
 t beta-api-regressions mono "$fork/BetaApiTests.exe" "$workshop" "$flat/Seapower-Scripts.dll"

@@ -31,39 +31,103 @@
     "soviet": { "name": "Russian Navy" }
   },
   "traits": {
-    "aviation_enthusiast": { "name": "Air power advocate" },
-    "missile_adherent": { "name": "Long-range striker",
-      "text": "Closes to launch range early: a task force reacts 50 nm farther; a base keeps one combat air patrol pair fewer." },
-    "logistician": { "enemyText": "Logistician: keeps their groups supplied; no change in how they come at you." },
-    "convoy_man": { "name": "Sea-lanes guardian",
-      "enemyText": "Sea-lanes guardian: minds their own shipping; no change in how they come at you." },
-    "career_officer": { "enemyText": "Career officer: plays it by the book; no change in how they come at you." },
-    "naval_lineage": { "enemyText": "Naval lineage: a name to live up to; no change in how they come at you." },
-    "media_personality": { "name": "Media-savvy",
-      "enemyText": "Media-savvy: plays to the cameras; no change in how they come at you." },
-    "cool_head": { "text": "Never chases a contact not yet identified (decoys, spoofed tracks and feints)." },
-    "methodical": { "text": "Attacks nothing without a targeting fix less than an hour old." },
-    "night_fighter": { "enemyText": "Night fighter: at home in the dark; no change in how they come at you." },
-    "submariner": { "text": "An enemy admiral's trait: their answers come more often as submarines.",
-      "enemyText": "Sends boats: their answers come more often as submarines." },
-    "poor_planner": { "enemyText": "Poor planner: loose plans; no change in how they come at you." },
-    "political": { "enemyText": "Political: watches their superiors; no change in how they come at you." },
-    "rigid": { "enemyText": "Rigid: sticks to their orders; no change in how they come at you." },
-    "old_guard": { "name": "Old school",
-      "enemyText": "Old school: Cold War habits; no change in how they come at you." },
-    "craven": { "name": "Risk-averse" },
-    "caustic": { "name": "Abrasive",
-      "enemyText": "Abrasive: hard on their staff; no change in how they come at you." },
-    "spotter": { "name": "ISR specialist" },
-    "air_controller": { "name": "Strike planner" },
-    "fly_swatter": { "name": "Air defence ace" },
-    "cold_water_expert": { "name": "High North expert" },
-    "inshore_fighter": { "name": "Littoral warfare expert" },
-    "flight_deck_manager": { "name": "Air boss" },
-    "fighter_director": { "name": "Air battle manager" },
-    "search_pattern_expert": { "name": "ISR planner" },
-    "torpedo_expert": { "name": "Undersea warfare specialist" },
-    "ground_pounder": { "name": "Interdiction planner" }
+    "aviation_enthusiast": {
+      "name": "Maritime strike specialist",
+      "text": "Launches 50% larger air strikes against ships from a base or carrier."
+    },
+    "missile_adherent": {
+      "name": "Long-range striker",
+      "text": "Closes to launch range early: a task force reacts 50 nm farther; a base keeps one combat air patrol pair fewer."
+    },
+    "logistician": {
+      "name": "Sustainment planner",
+      "text": "Returns to port when fuel or weapons fall to 50%.",
+      "enemyText": "Sustainment planner: returns to port early to replenish."
+    },
+    "convoy_man": {
+      "name": "Convoy coordinator",
+      "text": "Raises convoy and shipping lane priority by one place. Sector commanders organise escorts for a cut lane in half the usual time.",
+      "enemyText": "Convoy coordinator: prioritises shipping lanes and restores escort coverage sooner."
+    },
+    "career_officer": {
+      "enemyText": "Career officer: plays it by the book; no change in how they come at you."
+    },
+    "naval_lineage": {
+      "enemyText": "Naval lineage: a name to live up to; no change in how they come at you."
+    },
+    "media_personality": {
+      "name": "Media-savvy",
+      "enemyText": "Media-savvy: plays to the cameras; no change in how they come at you."
+    },
+    "cool_head": {
+      "text": "Never chases a contact not yet identified (decoys, spoofed tracks and feints)."
+    },
+    "methodical": {
+      "text": "Attacks nothing without a targeting fix less than an hour old."
+    },
+    "night_fighter": {
+      "enemyText": "Night fighter: at home in the dark; no change in how they come at you."
+    },
+    "submariner": {
+      "text": "An enemy admiral's trait: their answers come more often as submarines.",
+      "enemyText": "Sends boats: their answers come more often as submarines."
+    },
+    "poor_planner": {
+      "enemyText": "Poor planner: loose plans; no change in how they come at you."
+    },
+    "political": {
+      "enemyText": "Political: watches their superiors; no change in how they come at you."
+    },
+    "rigid": {
+      "enemyText": "Rigid: sticks to their orders; no change in how they come at you."
+    },
+    "old_guard": {
+      "name": "Old school",
+      "enemyText": "Old school: Cold War habits; no change in how they come at you."
+    },
+    "craven": {
+      "name": "Risk-averse"
+    },
+    "caustic": {
+      "name": "Abrasive",
+      "enemyText": "Abrasive: hard on their staff; no change in how they come at you."
+    },
+    "spotter": {
+      "name": "ISR specialist",
+      "text": "Earned when your units are first to detect 10 enemy groups."
+    },
+    "air_controller": {
+      "name": "Strike planner",
+      "text": "Earned after 10 air strikes from your base or carrier."
+    },
+    "fly_swatter": {
+      "name": "Air defence ace"
+    },
+    "cold_water_expert": {
+      "name": "High North expert"
+    },
+    "inshore_fighter": {
+      "name": "Littoral warfare expert"
+    },
+    "flight_deck_manager": {
+      "name": "Flight operations lead",
+      "text": "Maintains one extra combat air patrol pair when fighters are available."
+    },
+    "fighter_director": {
+      "name": "Air battle manager",
+      "text": "Extends raid interception range by 50 nm."
+    },
+    "search_pattern_expert": {
+      "name": "ISR planner",
+      "text": "Launches search and reconnaissance flights every 8 hours, down from 12."
+    },
+    "torpedo_expert": {
+      "name": "Undersea warfare specialist"
+    },
+    "ground_pounder": {
+      "name": "Rail interdiction",
+      "text": "On Automatic outside Defend, a base or carrier launches one daily strike against the rail junction whose loss would most disrupt an active front in range."
+    }
   },
   "external": [
     {

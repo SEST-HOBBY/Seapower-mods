@@ -1,0 +1,40 @@
+MODERN NAVAL OPERATIONS - OPTIONAL ADD-ON PREVIEW (20261220a)
+
+The standard MNO profile and Required Items are unchanged. These optional
+add-ons are individually subscribed Workshop items, not bundled content.
+They are not required for normal MNO or existing GCO saves. Offline checks
+passed against the captured 0.9.3 stable beta build 261216; gameplay and
+the default 261116 build are not yet accepted. Keep them off outside a
+disposable test save/installation until verified.
+
+Optional item                          Steam Workshop ID
+Air-to-Air Refueling (Keel)             3852242240
+True Squadron - KC-10A                 3855851148
+RAN Reefwatch                           3854802645
+DCM Expanded Ground Forces              3847479552
+DCM Construction Extension              3849094699
+
+Subscribe only to the options wanted. True Squadron also needs the Keel
+AAR port. Do not enable legacy AAR (3820705074). The AAR compatibility
+adapter is in the updated companion MNO Loader (3857664985); do not apply
+an AAR profile until this exact new Loader build is installed and trusted.
+The other options passed the direct native member and field checks under
+the candidate Loader without changes to their author DLLs. Keel may still
+report an unreviewed BepInEx plugin; that is not a gameplay acceptance.
+
+The OPTIONAL-TEST-PROFILES.ini file contains independent Mod Profiles.
+With the game closed, back up usersettings.ini and saves. Append it once
+to the end of usersettings.ini following LOAD-ORDER.txt. Start and load
+one profile in Mod Manager. Verify MNO Loader first and MNO second, and
+no other copy of MNO Loader enabled. Accept, restart, and trust the
+updated companion if prompted. The selected profile switches all
+unlisted mods off. Existing saves are not test saves.
+
+Use AAR first, then AAR KC10; Reefwatch independently; DCM Ground and
+DCM Construction separately, then DCM Both. See the in-game Keel report
+and verify the add-on functions on a fresh save before using it normally.
+Return to the original MNO profile and original save to resume normal play.
+
+Pacific 2027 and Extras retain their own existing opt-in arrangement
+and are not added by these profiles. Ghost Shark XXL is not ready.
+Flotilla is an external app, not a mod to enable.

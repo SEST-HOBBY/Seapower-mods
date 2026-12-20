@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.2.1 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -17,7 +18,9 @@ namespace Sest.UiFixes
         static FieldInfo initialized, closing, helicopterFlight, contactWindow;
         static ConditionalWeakTable<object, UiRefreshGate> contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
         static object game;
+        static AccessTools.FieldRef<SeaPower.GameMain, bool> ready, shuttingDown;
         static float nextReport;
+        static bool reportArmed;
         static readonly Dictionary<MethodBase, int> slots = new Dictionary<MethodBase, int>();
         static readonly Sample[] samples = { new Sample("simulation"), new Sample("contact begin"),
             new Sample("contact step"), new Sample("cost capture"), new Sample("formation tick"),
@@ -45,7 +48,13 @@ namespace Sest.UiFixes
 
         internal static bool Live
         {
-            get { return game != null && (bool)initialized.GetValue(game) && !(bool)closing.GetValue(game); }
+            get
+            {
+                var current = game;
+                if (ReferenceEquals(current, null)) return false;
+                if (ready != null && current is SeaPower.GameMain main) return ready(main) && !shuttingDown(main);
+                return (bool)initialized.GetValue(current) && !(bool)closing.GetValue(current);
+            }
         }
 
         internal static object MissionContext => Live ? game : null;
@@ -60,6 +69,12 @@ namespace Sest.UiFixes
                 closing = main.GetField("_closing", All);
                 if (initialized == null || closing == null || initialized.FieldType != typeof(bool) || closing.FieldType != typeof(bool))
                     throw new MissingFieldException("Inspected GameMain lifecycle");
+                try
+                {
+                    shuttingDown = AccessTools.FieldRefAccess<SeaPower.GameMain, bool>(closing);
+                    ready = AccessTools.FieldRefAccess<SeaPower.GameMain, bool>(initialized);
+                }
+                catch (Exception) { ready = null; } // Retain reflection on incompatible runtimes.
                 life.Patch(main.GetMethod("Update", All), prefix: Hook(nameof(BeforeGame)), postfix: Hook(nameof(Report)));
                 life.Patch(main.GetMethod("OnDestroy", All), prefix: Hook(nameof(EndGame)));
             }
@@ -124,8 +139,9 @@ namespace Sest.UiFixes
                 {
                     if (methods[i] == null) throw new MissingMethodException(samples[i].Name);
                     slots.Add(methods[i], i);
-                    metrics.Patch(methods[i], prefix: Hook(nameof(BeginSample)), finalizer: Hook(nameof(EndSample)));
+                    metrics.Patch(methods[i], prefix: Hook(i == 0 ? nameof(BeginSimulation) : nameof(BeginSample)), finalizer: Hook(i == 0 ? nameof(EndSimulation) : nameof(EndSample)));
                 }
+                SimulationProbe.Install(methods[0]);
                 ContactsFix.Log("Performance samples enabled: one aggregate line every 30 seconds; original simulation and contact polling cadence retained.");
             }
             catch (Exception e) { metrics.UnpatchSelf(); slots.Clear(); ContactsFix.Log("Performance samples inactive: " + e.Message); }
@@ -137,7 +153,7 @@ namespace Sest.UiFixes
         public static void BeforeGame(object __instance)
         {
             if (ReferenceEquals(game, __instance)) return;
-            game = __instance; CostCatalogueCache.Clear(); nextReport = Time.unscaledTime + 30;
+            game = __instance; CostCatalogueCache.Clear(); reportArmed = false;
             FramePacing.Clear();
             foreach (var s in samples) s.Clear();
             contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
@@ -145,7 +161,7 @@ namespace Sest.UiFixes
         }
         public static void EndGame()
         {
-            game = null; CostCatalogueCache.Clear();
+            game = null; reportArmed = false; CostCatalogueCache.Clear();
             FramePacing.Clear(); StutterDiagnostics.End(); TerrainCleanup.End();
             UiRefinements.End();
             contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
@@ -154,12 +170,63 @@ namespace Sest.UiFixes
         public static void Report()
         {
             UiRefinements.Tick();
+            if (!Live) { reportArmed = false; return; }
+            if (!reportArmed)
+            {
+                // The first live delta may include loading. Begin at this boundary.
+                reportArmed = true;
+                nextReport = Time.unscaledTime + 30;
+                FramePacing.Clear();
+                foreach (var sample in samples) sample.Clear();
+                SimulationProbe.Reset();
+                return;
+            }
+            SimulationProbe.Frame();
             FramePacing.Tick();
-            if (!Live || Time.unscaledTime < nextReport) return;
+            if (Time.unscaledTime < nextReport) return;
             nextReport = Time.unscaledTime + 30;
+            SimulationProbe.Report(samples[0].Count);
             ContactsFix.Log("Perf (30 s; nested measurements): " + string.Join(" | ", samples.Select(s => s.Describe())));
             FramePacing.Report();
+            ReportDisplay();
             foreach (var s in samples) s.Clear();
+        }
+        // Endpoint sample only. No camera writes or per-frame enumeration.
+        static void ReportDisplay()
+        {
+            try
+            {
+                var vm = SeaPower.Globals._mainGameViewModel;
+                if (vm == null) return;
+                var cam = Camera.main;
+                string route = vm.WorldViewDetached ? "monitor-" + (vm.WorldViewMonitor + 1) :
+                    vm.ShowPip3D ? "pip" : "main";
+                ContactsFix.Log("Display sample: route=" + route + "; cameras=" + Camera.allCamerasCount +
+                    "; colour=" + QualitySettings.activeColorSpace +
+                    "; compression=" + SeaPower.GameTime.TimeCompression.ToString("R", CultureInfo.InvariantCulture) +
+                    "; missionSeconds=" + SeaPower.GameTime.missionElapsedTime.ToString("R", CultureInfo.InvariantCulture) +
+                    (cam == null ? "; mainCamera=absent" : "; mainDisplay=" + (cam.targetDisplay + 1) +
+                     "; pixels=" + cam.pixelWidth + "x" + cam.pixelHeight + "; allowHDR=" + cam.allowHDR +
+                     "; targetTexture=" + (cam.targetTexture != null)));
+            }
+            catch (Exception) { /* Display diagnostics must never affect a game tick. */ }
+        }
+        public static void BeginSimulation(out long __state)
+        {
+            __state = 0;
+            if (!reportArmed || !Live) return;
+            SimulationProbe.Begin();
+            __state = Stopwatch.GetTimestamp();
+        }
+        public static Exception EndSimulation(long __state, Exception __exception)
+        {
+            if (__state != 0)
+            {
+                long ticks = Stopwatch.GetTimestamp() - __state;
+                samples[0].Add(ticks);
+                SimulationProbe.End(ticks, __exception != null);
+            }
+            return __exception;
         }
         public static void BeginSample(out long __state) { __state = Live ? Stopwatch.GetTimestamp() : 0; }
         public static bool BeforeContactControls(object __0, bool __1)

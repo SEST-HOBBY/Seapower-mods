@@ -101,6 +101,18 @@ class ReleaseConsistency(unittest.TestCase):
         self.assertEqual(a.exit_code(True),0)
         self.assertFalse(a.facts['gameplay_acceptance_evaluated'])
 
+    def test_workshop_id_follows_the_edition(self):
+        self.f.upload['workshop_item_id'] = '3849057685'
+        self.f.save_upload()
+        self.assertIn('ITEM_ID', self.codes())  # Installer still included.
+        self.f.record(self.root / 'integration/edition/gpt-20261130/content-audit.json',
+                      {'files': [{'path': 'beta-support/SEST-Beta-Features.zip', 'action': 'omit'}]})
+        self.f.record(self.root / 'data/workshop-watch.json', {'mno_item': '3849057685'})
+        self.assertEqual(self.result().findings, [])
+        self.f.upload['workshop_item_id'] = '3812461539'
+        self.f.save_upload()
+        self.assertIn('ITEM_ID', self.codes())
+
     def test_read_only(self):
         before=self.f.state(); self.result(full_dist=True); self.assertEqual(before,self.f.state())
 

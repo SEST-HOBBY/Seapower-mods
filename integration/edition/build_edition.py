@@ -40,6 +40,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'integration' / 'gallery'))
 import mno_local_recipes as recipes  # noqa: E402
+import build_optional_profiles as optional  # noqa: E402
 import publish  # noqa: E402
 
 GPT = HERE / 'gpt-20261130'
@@ -95,6 +96,42 @@ def gallery_omissions(canon, omit):
     return drop | (listed - pictured), restored
 
 
+def edition_requirements(plan):
+    """Use the current player list, rejecting any donor outside that list."""
+    base = optional.base
+    part, _ = base.split(base.LOAD_ORDER.read_text(encoding="utf-8"))
+    errors = base.problems(part)
+    if errors:
+        raise ValueError("; ".join(errors))
+    ids = {wid for _, wid, _ in base.rows(part)} - {base.MNO, base.MNO_LOADER}
+    donors = {s["workshop_id"] for s in plan["sources"].values() if s["root"] == "workshop"}
+    if donors - ids:
+        raise ValueError("Unlisted Workshop recipe sources: " + ", ".join(sorted(donors - ids)))
+    return sorted(ids)
+
+
+def optional_preview_files():
+    """Only MNO-authored metadata, never author DLLs or Required Item changes."""
+    spec = json.loads(optional.SPEC.read_text(encoding='utf-8'))
+    baseline = optional.base.LOAD_ORDER.read_text(encoding='utf-8')
+    profiles = optional.compile_profiles(baseline, spec)
+    # Generate the combined profile from the same validated Workshop IDs.
+    # Never copy the add-ons or their campaign settings into an MNO edition.
+    expected = ["3847479552", "3849094699"]
+    if spec["profiles"].get("DCM Both") != expected:
+        raise ValueError("DCM Both must contain Ground and Construction, in that order")
+    ids = [wid for _, wid, _ in optional.base.rows(optional.base.split(baseline)[0])]
+    version = optional.base.version(baseline)
+    combined = optional.base.block(ids + expected, version + " DCM Land")
+    restore = optional.base.block(ids, version + " Standard")
+    return {
+        'DCM-LAND-PROFILES.ini': (combined + "\n" + restore).encode("utf-8"),
+        'DCM-ADDONS.txt': (HERE / "DCM-ADDONS.txt").read_bytes(),
+        'OPTIONAL-TEST-PROFILES.ini': '\n'.join(profiles.values()).encode('utf-8'),
+        'OPTIONAL-MODS-READ-ME.txt': (HERE / 'OPTIONAL-MODS-READ-ME.txt').read_bytes(),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--canonical', type=Path, default=ROOT / 'integration/dist/SEST_Integration')
@@ -145,6 +182,13 @@ def main():
     for p in sorted(edited - set(canon)):            # GPT's additions (DISTRIBUTION-SCOPE.txt)
         if (OVERRIDES / p).is_file():
             final[p] = (OVERRIDES / p).read_bytes()
+    # First-party opt-in profile preview, generated from the current baseline.
+    # Do not silently replace a file introduced by an independent build.
+    for p, b in optional_preview_files().items():
+        if p in final:
+            problems.append(f'{p}: optional preview output collides with canonical content')
+        else:
+            final[p] = b
     # The Gallery as shipped: no SEST name left in its text, and every unit
     # its Encyclopedia tab lists with a shipped photograph has its picture.
     for p, b in final.items():
@@ -173,7 +217,7 @@ def main():
     # Local recipes: GPT's set, plus any new canonical text file absent from
     # GPT's audit whose best single donor covers at least half of it.
     new_paths = sorted(p for p in final if p not in decided and p not in RENAMES.values()
-                       and p.endswith('.ini'))
+                       and p.endswith('.ini') and p not in ('OPTIONAL-TEST-PROFILES.ini', 'DCM-LAND-PROFILES.ini'))
     a.output.mkdir(parents=True)
     staged = a.output / 'staged-final'
     for p, b in final.items():
@@ -194,6 +238,7 @@ def main():
     if recipes.main():
         return 1
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
+    plan['required_workshop_ids'] = edition_requirements(plan)
     local = {r['path'] for r in plan['recipes']}
     receipt = a.receipt.read_bytes()
     files = [{'path': p, 'bytes': len(b), 'sha256': sha(b)} for p, b in sorted(final.items())]

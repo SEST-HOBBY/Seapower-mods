@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "revision": "20261220a",
+  "native_sha256": "adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74",
+  "items": {
+    "3852242240": {
+      "name": "Air-to-Air Refueling (Keel)",
+      "requires": ["3835527459", "3857664985"],
+      "conflicts": ["3820705074"],
+      "dlls": {"AARMod.dll": "8fc8bde20aff162b090968872e27aca3028bb0df0d3f3614ee41f2584d82e9ea"}
+    },
+    "3855851148": {
+      "name": "True Squadron KC-10A",
+      "requires": ["3835527459", "3852242240"],
+      "conflicts": ["3820705074"],
+      "dlls": {"TrueSquadron.KC10.dll": "07b0a69fba318b5ba2c7fd99f19f5cbc05317413f2d3c209e4bc8e93c0632a6a"}
+    },
+    "3854802645": {
+      "name": "RAN Reefwatch",
+      "requires": ["3835527459"],
+      "conflicts": [],
+      "dlls": {
+        "ReefwatchEditor.dll": "e4d2e5afa39fb76583a75a8c79bacd5d727136e77daca2d1e5250fa01a6a1220",
+        "ReefwatchMotion.dll": "b8a6fd32a9fbec249eb38ebf2c26621ddaa3a9498d700cae145add7dcc0c0b1d"
+      }
+    },
+    "3847479552": {
+      "name": "DCM Expanded Ground Forces",
+      "requires": ["3813157776"],
+      "conflicts": [],
+      "dlls": {"DCMGroundForces.dll": "4009e8c67724a95e51c9332293384db9f7e31fe35f64f657bdce54c3c8a24217"}
+    },
+    "3849094699": {
+      "name": "DCM Construction Extension",
+      "requires": ["3813157776", "3835527459"],
+      "conflicts": [],
+      "data_files": {
+        "blueprints/bungalow.east_asia_1985.json": "139bd9e6bd93f55c93d0be9d0c570aaffe6f9e1853eb945bdc8e77afd69f07cc",
+        "buildings.json": "3ccf4a6bd2cc9dfc35fabb0b97261c70fb3e21d3fb1d0fcb83c12094392ed4d5",
+        "historical/aircraft_factories.json": "8d495dbdd95aa60b724c3e0f01107db1ea4af9f5517a8d7e1101fc1e1a0dfb1b",
+        "historical/coal_power_plants.json": "d551eace2485673dffdff07bf370e4aa523c9b7ad8c9b172c985e47e674860a3",
+        "historical/desalination_plants.json": "10bb7281336a1dbdd4f76fd1ecc2c6d271467d0ca85fb5631a2cb4136b5fab2f",
+        "historical/early_warning_radars.json": "c15a73355bb496dfbafafff9781498a9d551da2c7d63d16c090a793b83a52cfb",
+        "historical/enrichment_plants.json": "63589f2a01ff0cdb8dc11c4221d5d1c16d877cce665c1856781f2292f8870e52",
+        "historical/gas_and_oil_power_plants.json": "22f7b8ef084af63f6e8f31ea0df9c1b5af58b75f7c3b5b3a3099e9725d58dd98",
+        "historical/gas_storage.json": "edfb42135c1953cea69b002573e16ee83791530f0cd52d7c1ecd12fa13044b9e",
+        "historical/icbm_fields.json": "323574ea62c27b210232ebddaefbf287142c65cc4697839a45327a8223412832",
+        "historical/lng_terminals.json": "47c1a890ab07777e5294b698182f15ec8369be91e0c2f2fd4ad68678f4f8660d",
+        "historical/military_bases_reference.json": "cbae26b7a5ff8307872e4fc26c9215b6a91ad4cd5bde0825c1e8868ae5ae7fbb",
+        "historical/mines.json": "5b3544466e2e9190e63a0a29e249ab75b4ee2e097471ea66362cfab0401e87b8",
+        "historical/missile_defence_sites.json": "ebf6eaa8230c8d37e16d9bc6bb9676b34e4f48bee71bd019364713521d6aff08",
+        "historical/munitions_factories.json": "97508a856a22f3adb8d5e19adb2877fa7864bdaafc43b644b3a86c658e0856e1",
+        "historical/navigation_stations.json": "f9278b2af71c57ea85e3ed2c1eba11338931fe1d914c1d89e2195b5d7b794bf6",
+        "historical/offshore_oil.json": "d0a383c6b12e2b87b49363c45fee1d4fad177d3b42674aa8356b2db974c80616",
+        "historical/oil_refineries.json": "4779e2608e330109623e68a192dfd93ece24a0a9b7d75805f5b6b782dc5ecc56",
+        "historical/oil_reserves.json": "5cefb9fadb82a1e7e8b82bea7112edf2b379ff83ac7ef9861ed657c933dd5afc",
+        "historical/oil_terminals.json": "2c24d9096afd3c6fbe15b142df06d1cb97e5b70dfd1e89dd2ad91b7d08e92ab1",
+        "historical/onshore_oil.json": "0946946e05382f0ec2487ae8cba9e1deed5cc11f3711f68f98eec6437205734d",
+        "historical/pipelines.json": "603d1dfd5591b8450419be9a6e7a36e3a047d17d206ace1d04d90386c299b41f",
+        "historical/power_cables.json": "e8af2f4333dc75e9525bb0bfc1dc238b57c462a0a8d1e41d19c014e8ae46f9e8",
+        "historical/reservoirs.json": "459d431018974810839804c40caed8a7444e180d85398bf2ffaeaf8a6854ab2d",
+        "historical/shipyards.json": "b5bf7550a48e4ee51b02bf02c3f7a9e348a49ddf0af895d6e70396340e196c55",
+        "historical/sigint_stations.json": "d850102eb6b20f68aaf80744c8932071a0c66bb3766e9df8dca9eaba87dff4b5",
+        "historical/solar_farms.json": "dc7be9f1f08959b7deb1f57ae0b415f9d6182317f56e6edc5f1abe43f7a26af1",
+        "historical/sosus_arrays.json": "5be3a2ed8cf828ddf7343c74dff3da8125fd55dedc919ab9fbc2365d5596fd17",
+        "historical/space_launch_sites.json": "01fd28a294b573959c2ad42eb9d959750fc1b69520b35bfda947a93f5dbfd637",
+        "historical/steel_mills.json": "63780fa5a7fad96d6c320cab2384d071678ad1d5bda55970e54664ce6987709f",
+        "historical/tidal_power.json": "eabed7168c0da849c24b7d2fe3ab3c00cd33cfd92a8079e7a56ab3212906c455",
+        "historical/water_mains.json": "0f18a2a5dd832faeb3de96f4b45854b77e668dd6afd634e0e2506797e5ecde1d",
+        "historical/wind_farms.json": "f0607c0df20e907202181531868862920b270bf8703e482e71b6a9fae6e5976a",
+        "historical/world_countries.json": "b7058541f2ac56d87325b574791acf0458e570d830f2b71ddd89a29900343540",
+        "hydro_dams.json": "ef839eab312d73b55c2dea361a595689320750175509f756c480ddb87c110ac0",
+        "land_units/dcmb_aircraft_shelter.ini": "fbbfb341dd8d918325306005093475e0b770a07131d953ae11744eea7906e2bf",
+        "land_units/dcmb_aircraft_shelter_variants.ini": "cd76edbb4fc349cba27d573f056c38cd61e0b761904b1b4480543f8502b29177",
+        "missiles/launchers.json": "04f54900710234b37530d3f385f685b441f2e647a80e864d8b456943e414695b",
+        "missiles/missile_operators.json": "3068c6195a47495f34c2fb79b62c306f6e19fd334e4a97886eb61d0b47de68d8",
+        "missiles/missiles.json": "a90658d3eff6c9b7ab078b0ca6905427e10630e94ce097d0bce497f1b2e0e57a",
+        "nuclear_plants.json": "90628b2350d3568f8a68eb0dcb3223176cbbda21177d1e2a94344bab21ceb47d"
+      },
+      "dlls": {"DCMBuildings.dll": "0f0664e28a10c7fd96a20c3fe573af37be710c3f641b946997e0bc1c1f01668b"}
+    }
+  },
+  "dcm_core_sha256": "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e",
+  "profiles": {
+    "AAR": ["3852242240"],
+    "AAR KC10": ["3852242240", "3855851148"],
+    "Reefwatch": ["3854802645"],
+    "DCM Ground": ["3847479552"],
+    "DCM Construction": ["3849094699"],
+    "DCM Both": ["3847479552", "3849094699"]
+  },
+  "blocked": {
+    "3854800081": "Requires matching experimental XL and Echidna bridge, not in capture",
+    "3820272150": "Existing GCO portrait integration; fork requires separate beta verification",
+    "3855294021": "Author declares conflicts with standard MNO content; replacement dependency review pending",
+    "3836624723": "External Flotilla application, not an enabled game mod"
+  }
+}

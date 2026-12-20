@@ -384,6 +384,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				TacviewBridge.Start(assembly, Version);
 			}
+			AircraftFaultProbe.Install();
 			// 1.9, default on: PatchCensus=0 in [Runtime] skips the patch report.
 			// On, 20 s into the first mission it writes every Harmony patch in
 			// the game (owner, kind, priority, assembly) to

@@ -99,7 +99,9 @@ def plan():
         if r["key"] == "Ceiling":
             ceiling = float(r["value"])
             cruise = numbers(e.get(section_of(e, "CruiseAltitude") or "", "CruiseAltitude"))
-            if cruise and cruise[0] >= ceiling:
+            # Match modern-aircraft's fallback for missing or placeholder cruise.
+            cruise = cruise or [37000.0]
+            if cruise[0] >= ceiling:
                 left.append((r, f"the cruise altitude ({cruise[0]:.0f} ft) is not below the new ceiling"))
                 continue
             asec = section_of(e, "Altitudes")
@@ -108,7 +110,11 @@ def plan():
                 if is_sest_extend(e.set_by(asec, "Altitudes") or ""):
                     left.append((r, "an altitude step at or above the new ceiling is set by another SEST stub"))
                     continue
-                extra[(asec, "Altitudes")] = ",".join(f"{s:g}" for s in steps if s < ceiling)
+                kept = [s for s in steps if s < ceiling]
+                if len(kept) < 2:
+                    left.append((r, "fewer than two altitude steps below the new ceiling"))
+                    continue
+                extra[(asec, "Altitudes")] = ",".join(f"{s:g}" for s in kept)
         folder, name = target.split("/", 1)
         unit = name[:-4]
         stub = stubs.setdefault(target, {"id": unit, "folder": folder, "sections": OrderedDict(), "rows": []})

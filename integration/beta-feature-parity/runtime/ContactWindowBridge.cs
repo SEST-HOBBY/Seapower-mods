@@ -141,10 +141,8 @@ internal static class ContactWindowBridge
 				continue;
 			}
 			// The Workshop file as published (data/author-images.json).
-			using (FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly)))
 			{
-				using SHA256 sHA = SHA256.Create();
-				if (Array.IndexOf(AuthorImages.ContactLog, BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant()) < 0)
+				if (Array.IndexOf(AuthorImages.ContactLog, Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly))) < 0)
 				{
 					rejected = true;
 					Api.Log("Contacts bridge inactive for an uninspected Contact Log DLL");

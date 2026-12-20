@@ -82,6 +82,9 @@ LEGACY_HULL_ALIASES |= {
 # treatment: new campaigns name the current id (RETARGET), and saves made
 # before the rename keep their helicopters through an alias.
 LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h"}
+HELICOPTER_WING_NOTE = ("left out: a land-based helicopter wing; Dynamic Campaign Mod 1.0.6 writes "
+                        "every Air force as a fixed-wing [TaskforceNAircraftM] entry and the helicopter "
+                        "can fail in SpeedState.UpdateMachLimit")
 
 
 def write_legacy_hull_compatibility():
@@ -1387,6 +1390,30 @@ def compose():
 
     yard_picks, aircraft_yards, yard_report = yard_choices.build(
         bases, catalogue, lambda u: bp.unit_type(u) == "Submarine")
+
+    # Dynamic Campaign Mod 1.0.6 has no helicopter battle-unit kind: it writes
+    # every Air force into a fixed-wing [TaskforceNAircraftM] section, and a
+    # helicopter there can stop the battle load in SpeedState.UpdateMachLimit
+    # if the Mach limit curve is missing. Land-based
+    # helicopters leave their Air forces here, after the values and the buy
+    # list are made, so each keeps its value and catalogue entry, and ships
+    # still fly their own (AllowHelicopters). check_dynamic_campaign.py and
+    # tools/check_campaign_helicopters.py fail a campaign that has one.
+    for f in list(forces):
+        if f["type"] != "Air":
+            continue
+        helicopters = [u for u in f["units"] if bp.unit_type(parse_spec(u)[0]) == "Helicopter"]
+        if not helicopters:
+            continue
+        f["units"] = [u for u in f["units"] if u not in helicopters]
+        if not f["units"]:
+            forces.remove(f)
+            for entry in report["bases"]:
+                if f["name"] in entry.get("forces", []):
+                    entry["forces"].remove(f["name"])
+        for entry in report["forces"]:
+            if entry.get("force") == f["name"]:
+                entry["now"] = HELICOPTER_WING_NOTE
 
     campaign = {
         "id": CAMPAIGN_ID,

@@ -51,7 +51,7 @@ def modernise(expanded):
         "Command either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy "
         "you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and "
         "replenishment ships moving. F11 shows combat costs.\n\n"
-        "A hypothetical scenario: alignments, access and forces are design assumptions. Requires the SEST "
+        "A hypothetical scenario: alignments, access and forces are design assumptions. Requires the MNO "
         "collection."
     )
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
@@ -78,6 +78,26 @@ def modernise(expanded):
         b["lon"] = b["field"]["lon"] = continuous(b["lon"])
         world["bases"].append(b)
         bases[b["id"]] = b
+    south = json.loads(SPEC.with_name("southern-access.json").read_text(encoding="utf-8"))
+    depot = bases["aus_stirling_hmas_stirling"]
+    if not depot.get("depot") or depot["side"] != "blue":
+        raise ValueError("Southern access requires the allied Stirling depot")
+    for site in south["sites"]:
+        if site["id"] in bases:
+            raise ValueError("duplicate southern base " + site["id"])
+        air = "airport" in site
+        lat, lon = site["reference"] if air else site["anchor"]
+        b = dict(id=site["id"], name=site["name"], side="blue", nation=site["nation"],
+                 kind="AirBase" if air else "NavalBase", lat=lat, lon=continuous(lon),
+                 income=0, startShare=0.25, supplyFrom=depot["id"])
+        if air:
+            b["field"] = dict(unit="nato_small_airbase", heading=site["heading"], lat=lat, lon=b["lon"])
+        world["bases"].append(b)
+        bases[b["id"]] = b
+    world["traffic"]["lanes"].append(south["lane"])
+    regional = json.loads(SPEC.with_name("regional-traffic.json").read_text(encoding="utf-8"))
+    world["traffic"]["lanes"].extend(route["lane"] for route in regional["routes"])
+    world["labels"].extend(regional["labels"])
     for side in world["sides"]:
         side["hq"] = "Coalition Maritime Headquarters"
         side["command"] = "Maritime Component Command"
@@ -106,6 +126,8 @@ def modernise(expanded):
                 "Renown records operational achievement and opens eight command stages. Escort, "
                 "surveillance and area-control assignments can earn renown and credits without a fleet battle. "
                 "Read the offered task's conditions and rewards; routine movement alone earns no task reward.",
+                "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also "
+                "funds the opposition. Check the front before spending your naval budget.",
                 "Begin each engagement paused, prepare aircraft and issue initial orders, "
                 "then unpause. To disengage, press Esc and choose End battle. Victory is not required; "
                 "the campaign assesses survivors, losses and unresolved fighting on return."]}
@@ -141,6 +163,6 @@ def operations_manifest(world):
                         "rewards": "Native battle results and accepted Admiralty assignments; no custom currency or automatic transit reward.",
                         "supply": "Native depot production, convoys, ammunition airlifts and replenishment cargo. Credits are not physical supplies."},
         "geography": {"spec": "integration/world-sandbox/world-operations-2028.json",
-                      "corrected_airfields": 37, "added_airfields": 40,
+                      "corrected_airfields": 37, "added_airfields": 42, "added_southern_ports": 2, "southern_spec": "southern-access.json",
                       "terrain_validation": "Geographic mask checked; native terrain and gameplay acceptance pending."},
     }

@@ -19,6 +19,7 @@ namespace Sest.UiFixes
         static ConditionalWeakTable<object, UiRefreshGate> contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
         static object game;
         static float nextReport;
+        static bool reportArmed;
         static readonly Dictionary<MethodBase, int> slots = new Dictionary<MethodBase, int>();
         static readonly Sample[] samples = { new Sample("simulation"), new Sample("contact begin"),
             new Sample("contact step"), new Sample("cost capture"), new Sample("formation tick"),
@@ -138,7 +139,7 @@ namespace Sest.UiFixes
         public static void BeforeGame(object __instance)
         {
             if (ReferenceEquals(game, __instance)) return;
-            game = __instance; CostCatalogueCache.Clear(); nextReport = Time.unscaledTime + 30;
+            game = __instance; CostCatalogueCache.Clear(); reportArmed = false;
             FramePacing.Clear();
             foreach (var s in samples) s.Clear();
             contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
@@ -146,7 +147,7 @@ namespace Sest.UiFixes
         }
         public static void EndGame()
         {
-            game = null; CostCatalogueCache.Clear();
+            game = null; reportArmed = false; CostCatalogueCache.Clear();
             FramePacing.Clear(); StutterDiagnostics.End(); TerrainCleanup.End();
             UiRefinements.End();
             contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
@@ -155,8 +156,18 @@ namespace Sest.UiFixes
         public static void Report()
         {
             UiRefinements.Tick();
+            if (!Live) { reportArmed = false; return; }
+            if (!reportArmed)
+            {
+                // The first live delta may include loading. Begin at this boundary.
+                reportArmed = true;
+                nextReport = Time.unscaledTime + 30;
+                FramePacing.Clear();
+                foreach (var sample in samples) sample.Clear();
+                return;
+            }
             FramePacing.Tick();
-            if (!Live || Time.unscaledTime < nextReport) return;
+            if (Time.unscaledTime < nextReport) return;
             nextReport = Time.unscaledTime + 30;
             ContactsFix.Log("Perf (30 s; nested measurements): " + string.Join(" | ", samples.Select(s => s.Describe())));
             FramePacing.Report();

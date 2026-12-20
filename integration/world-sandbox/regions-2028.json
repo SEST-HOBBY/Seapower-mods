@@ -137,8 +137,7 @@
           "name": "Pskov transport and helicopter group",
           "type": "Air",
           "units": [
-            "wp_il-76md x2",
-            "wp_mi-8tv x4"
+            "wp_il-76md x2"
           ]
         }
       ]
@@ -208,13 +207,6 @@
           "units": [
             "wp_mig-29a x4"
           ]
-        },
-        {
-          "name": "Al-Khadim helicopter detachment",
-          "type": "Air",
-          "units": [
-            "wp_mi-24p x4"
-          ]
         }
       ]
     },
@@ -277,22 +269,7 @@
         },
         "supplyFrom": "home_rus_novorossiysk"
       },
-      "forces": [
-        {
-          "name": "Bamako Africa Corps helicopters",
-          "type": "Air",
-          "units": [
-            "wp_mi-24v x3"
-          ]
-        },
-        {
-          "name": "Bamako Africa Corps transport helicopters",
-          "type": "Air",
-          "units": [
-            "wp_mi-8tv x2"
-          ]
-        }
-      ]
+      "forces": []
     },
     {
       "region": "Africa",
@@ -315,15 +292,7 @@
         },
         "supplyFrom": "home_rus_novorossiysk"
       },
-      "forces": [
-        {
-          "name": "Niamey Africa Corps mobility",
-          "type": "Air",
-          "units": [
-            "wp_mi-8tv x3"
-          ]
-        }
-      ]
+      "forces": []
     },
     {
       "region": "Africa",
@@ -346,22 +315,7 @@
         },
         "supplyFrom": "home_rus_novorossiysk"
       },
-      "forces": [
-        {
-          "name": "Bangui helicopter detachment",
-          "type": "Air",
-          "units": [
-            "wp_mi-24p x2"
-          ]
-        },
-        {
-          "name": "Bangui air support",
-          "type": "Air",
-          "units": [
-            "wp_mi-8tv x2"
-          ]
-        }
-      ]
+      "forces": []
     },
     {
       "region": "Middle East",

@@ -141,7 +141,122 @@ public static partial class BetaAssemblyPolicy
         var first = code.FirstOrDefault(i => (i.OpCode == OpCodes.Ldloc_S || i.OpCode == OpCodes.Ldloc) && i.Operand == keyLocal);
         if (first == null || first.OpCode != OpCodes.Ldloc_S || targets.Contains(first) || keyLocal.Index > 255 || task.Index > 255)
             throw new InvalidOperationException("Inspected 261216 LoadStateFromFile key load is not a plain first ldloc.s");
+        ClmSpawnPathAnchors(native);
         return keyLocal.Index;
+    }
+
+    // A1 (compatibility review, 20 Dec 2026). The ClmBeta adapter makes every
+    // patch of Loadout Manager Beta live, not only the LoadStateFromFile one it
+    // fixes, so the editor's other transpilers on this build's spawn path must
+    // still find what they were written against. Each matches by position or
+    // by the first hit, the way LoadStateFromFile broke. Read 20 Dec 2026 from
+    // LoadoutManagerBeta 694e86cf against Seapower-Scripts adc9a567; every
+    // anchor below held. If one does not, ClmNative throws, the adapter is not
+    // applied and the editor loads exactly as published (on 261216 its
+    // LoadStateFromFile transpiler then fails and it unpatches itself).
+    //  - SaveAndLoad.AircraftLoad / HelicoptersLoad on the MoveNext of the one
+    //    SceneCreator state machine named <initAircraft> / <initHelicopters>
+    //    (d__144 / d__146): it copies the four instructions 7 to 4 before the
+    //    call to ReadAndParseSharedUnitData (ldarg.0; ldfld ini; ldarg.0;
+    //    ldfld <pvKey>) and inserts them with a call to
+    //    LoadoutLoader.GenerateSavefile(IniHandler, string) after the first
+    //    callvirt Stopwatch.Stop. That call must come before that Stop.
+    //  - SaveObjectReference on loadAircraftFromInternalResources and
+    //    loadHelicopterFromInternalResources: after the first stfld
+    //    ObjectBaseParameters._baseObject it inserts a copy of the instruction
+    //    before it (a local load, the new unit), the last "ldloc.0; ldfld
+    //    <parameters>" pair before it and a call to
+    //    LoadoutAssignments.CheckSaves(ObjectBase, ObjectBaseParameters).
+    //  - PatchFuckinTypeOfSensorSystemRadar on WeaponBase.ActivateNonLaserGuidanceSystem
+    //    (its first existing name on 261216), WeaponSystem.EndEngageTask,
+    //    Submarine.toggleRadarMast, RadiationSeeker.getTargetSensorSystemPosition
+    //    and DM_Sensors.RadarSetupWindow: it rewrites each
+    //    "callvirt GetType; ldtoken SensorSystemRadar; call GetTypeFromHandle;
+    //    call op_Equality" into an isinst test (10 sites).
+    //  - INIPatcher.PatchUnitMetadataProvider: the first "<>c" type with a
+    //    <GetIniNames> method (UnitMetadataProvider's own); it copies the
+    //    lambda's first four instructions (ldarg.1; ldstr; callvirt EndsWith;
+    //    brtrue) for "_loadouts.ini" and branches to the instruction two or more
+    //    branches already reach. Its TargetMethod calls
+    //    AccessTools.Method(type, null) on every earlier "<>c" type: the 374
+    //    "AccessTools.Method: name is null" warnings in the 19 Dec Keel log are
+    //    the 374 "<>c" types before UnitMetadataProvider's in this build; noise,
+    //    no fault.
+    internal static void ClmSpawnPathAnchors(ModuleDefinition native)
+    {
+        var scene = native.GetType("SeaPower.SceneCreator") ?? throw new InvalidOperationException("SeaPower.SceneCreator is missing");
+        foreach (string prefix in new[] { "<initAircraft>", "<initHelicopters>" }) {
+            var machines = Types(native.Types).Where(t => t.Name.Contains(prefix)).ToList();
+            var move = machines.Count == 1 ? machines[0].Methods.Where(m => m.Name == "MoveNext" && m.HasBody).ToList() : new List<MethodDefinition>();
+            if (machines.Count != 1 || machines[0].DeclaringType != scene || move.Count != 1)
+                throw new InvalidOperationException("Inspected 261216 has " + machines.Count + " " + prefix + " state machines, not SceneCreator's one");
+            var code = move[0].Body.Instructions;
+            bool IsRead(Instruction i) => i.OpCode == OpCodes.Call && i.Operand is MethodReference m && m.DeclaringType.FullName == "SeaPower.SceneCreator" && m.Name == "ReadAndParseSharedUnitData";
+            int read = ClmIndex(code, IsRead);
+            int stop = ClmIndex(code, i => i.OpCode == OpCodes.Callvirt && i.Operand is MethodReference m && m.DeclaringType.FullName == "System.Diagnostics.Stopwatch" && m.Name == "Stop");
+            if (read < 7 || stop <= read || code.Count(IsRead) != 1)
+                throw new InvalidOperationException("Inspected 261216 " + prefix + " MoveNext no longer calls ReadAndParseSharedUnitData once before its first Stopwatch.Stop");
+            if (code[read - 7].OpCode != OpCodes.Ldarg_0 || code[read - 6].OpCode != OpCodes.Ldfld || (code[read - 6].Operand as FieldReference)?.FieldType.FullName != "SeaPower.IniHandler" ||
+                code[read - 5].OpCode != OpCodes.Ldarg_0 || code[read - 4].OpCode != OpCodes.Ldfld || (code[read - 4].Operand as FieldReference)?.FieldType.FullName != "System.String")
+                throw new InvalidOperationException("Inspected 261216 " + prefix + " MoveNext: the four instructions the editor copies are not ldarg.0; ldfld IniHandler; ldarg.0; ldfld string");
+            // The editor inserts the same four instruction objects a second
+            // time (List.GetRange): none may carry a label or an exception
+            // block, and no branch may land where they go.
+            var landed = new HashSet<Instruction>(code.Select(i => i.Operand).OfType<Instruction>().Concat(code.Select(i => i.Operand).OfType<Instruction[]>().SelectMany(x => x)));
+            foreach (var h in move[0].Body.ExceptionHandlers) { landed.Add(h.TryStart); landed.Add(h.TryEnd); landed.Add(h.HandlerStart); landed.Add(h.HandlerEnd); if (h.FilterStart != null) landed.Add(h.FilterStart); }
+            if (Enumerable.Range(read - 7, 4).Any(k => landed.Contains(code[k])) || stop + 1 >= code.Count || landed.Contains(code[stop + 1]))
+                throw new InvalidOperationException("Inspected 261216 " + prefix + " MoveNext: a branch or exception block lands on the instructions the editor copies or where it inserts them");
+        }
+        foreach (var (typeName, methodName) in new[] { ("SeaPower.AircraftLoader", "loadAircraftFromInternalResources"), ("SeaPower.HelicopterLoader", "loadHelicopterFromInternalResources") }) {
+            var loads = native.GetType(typeName)?.Methods.Where(m => m.Name == methodName && m.HasBody).ToList() ?? new List<MethodDefinition>();
+            if (loads.Count != 1) throw new InvalidOperationException("Inspected 261216 " + typeName + "." + methodName + " is not one method");
+            var code = loads[0].Body.Instructions;
+            int pair = -1, store = -1;
+            for (int k = 0; k < code.Count; k++) {
+                if (code[k].OpCode == OpCodes.Ldloc_0 && k + 1 < code.Count && code[k + 1].OpCode == OpCodes.Ldfld) pair = k;
+                else if (code[k].OpCode == OpCodes.Stfld && code[k].Operand is FieldReference f && f.DeclaringType.FullName == "SeaPower.ObjectBaseParameters" && f.Name == "_baseObject" && pair >= 0) { store = k; break; }
+            }
+            var copied = store > 0 ? code[store - 1] : null;
+            bool localLoad = copied != null && (copied.OpCode == OpCodes.Ldloc_0 || copied.OpCode == OpCodes.Ldloc_1 || copied.OpCode == OpCodes.Ldloc_2 || copied.OpCode == OpCodes.Ldloc_3 ||
+                copied.OpCode == OpCodes.Ldloc_S || copied.OpCode == OpCodes.Ldloc);
+            string parameters = store > 0 ? (code[pair + 1].Operand as FieldReference)?.FieldType.FullName : null;
+            if (!localLoad || (parameters != "SeaPower.AircraftParameters" && parameters != "SeaPower.HelicopterParameters"))
+                throw new InvalidOperationException("Inspected 261216 " + methodName + ": the unit stored in _baseObject or the parameters the editor loads changed");
+        }
+        var radarTargets = new[] {
+            ("SeaPower.WeaponBase", new[] { "activateGuidingSystem", "ActivateRadarGuidanceSystem", "ActivateNonLaserGuidanceSystem" }),
+            ("SeaPower.WeaponSystem", new[] { "EndEngageTask" }), ("SeaPower.Submarine", new[] { "toggleRadarMast" }),
+            ("SeaPower.RadiationSeeker", new[] { "getTargetSensorSystemPosition" }), ("SeaPower.DM_Sensors", new[] { "RadarSetupWindow" }) };
+        int radarSites = 0;
+        foreach (var (typeName, names) in radarTargets) {
+            var type = native.GetType(typeName) ?? throw new InvalidOperationException(typeName + " is missing");
+            var target = names.Select(n => type.Methods.Where(m => m.Name == n && m.HasBody).ToList()).FirstOrDefault(found => found.Count > 0);
+            if (target == null || target.Count != 1) throw new InvalidOperationException("Inspected 261216 " + typeName + " radar-type target is not one method");
+            var code = target[0].Body.Instructions;
+            for (int k = 0; k < code.Count - 2; k++) {
+                if (code[k].OpCode != OpCodes.Ldtoken || (code[k].Operand as TypeReference)?.FullName != "SeaPower.SensorSystemRadar") continue;
+                radarSites++;
+                if (k == 0 || !(code[k - 1].Operand is MethodReference g && g.Name == "GetType" && g.DeclaringType.FullName == "System.Object") ||
+                    !(code[k + 1].Operand is MethodReference h && h.Name == "GetTypeFromHandle") || !(code[k + 2].Operand is MethodReference e && e.Name == "op_Equality" && e.DeclaringType.FullName == "System.Type"))
+                    throw new InvalidOperationException("Inspected 261216 " + typeName + ": a SensorSystemRadar type test is not GetType() == typeof(SensorSystemRadar)");
+            }
+        }
+        if (radarSites != 10) throw new InvalidOperationException("Inspected 261216 has " + radarSites + " SensorSystemRadar type tests on the editor's targets, not 10");
+        var closures = Types(native.Types).Where(t => t.Name == "<>c" && t.Methods.Any(m => m.Name.Contains("<GetIniNames>"))).ToList();
+        var lambda = closures.Count == 1 ? closures[0].Methods.Where(m => m.Name.Contains("<GetIniNames>") && m.HasBody).ToList() : new List<MethodDefinition>();
+        if (closures.Count != 1 || closures[0].DeclaringType?.FullName != "SeaPower.UnitMetadataProvider" || lambda.Count != 1)
+            throw new InvalidOperationException("Inspected 261216 <GetIniNames> lambda is not UnitMetadataProvider's one");
+        var body = lambda[0].Body.Instructions;
+        var reached = body.Select(i => i.Operand).OfType<Instruction>().GroupBy(i => i).Count(g => g.Count() > 1);
+        if (body.Count < 5 || body[0].OpCode != OpCodes.Ldarg_1 || body[1].OpCode != OpCodes.Ldstr || !(body[2].Operand is MethodReference ends && ends.Name == "EndsWith") ||
+            body[3].OpCode != OpCodes.Brtrue_S || reached < 1)
+            throw new InvalidOperationException("Inspected 261216 <GetIniNames> lambda no longer starts with the file-name test the editor copies");
+    }
+
+    private static int ClmIndex(Mono.Collections.Generic.Collection<Instruction> code, Func<Instruction, bool> match)
+    {
+        for (int k = 0; k < code.Count; k++) if (match(code[k])) return k;
+        return -1;
     }
 
     private static bool ClmSelectorRewriteCall(AdapterScope scope, TypeDefinition type, MethodDefinition method, Instruction instruction, MethodReference call)

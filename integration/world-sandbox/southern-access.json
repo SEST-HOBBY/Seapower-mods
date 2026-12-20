@@ -1,0 +1,10 @@
+{
+  "policy": "Real facilities with scenario access in October 2028. Positions in degrees. Port anchors represent water near the facility. Airfields use a generic model with the main runway true heading. Future proposals remain outside the active world until reviewed.",
+  "sites": [
+    {"id":"south_garden_island","nation":"Australia","name":"Fleet Base East (Garden Island)","reference":[-33.8654,151.2265],"anchor":[-33.859,151.2265],"source":"https://www.defence.gov.au/about/locations-property/base-induction/hmas-kuttabul","geometry":"https://en.wikipedia.org/wiki/Garden_Island_(New_South_Wales)"},
+    {"id":"south_devonport","nation":"NewZealand","name":"Devonport Naval Base","reference":[-36.83066,174.79099],"anchor":[-36.84,174.81],"source":"https://www.nzdf.mil.nz/navy/where-we-are/devonport/","geometry":"https://mapcarta.com/N8163439713"},
+    {"id":"south_ybtl","nation":"Australia","name":"RAAF Base Townsville","reference":[-19.2529,146.7665],"airport":"YBTL","heading":23.9,"source":"https://www.pilotnav.com/airport/YBTL"},
+    {"id":"south_nzwp","nation":"NewZealand","name":"RNZAF Base Auckland (Whenuapai)","reference":[-36.7878,174.63],"airport":"NZWP","heading":53.4,"source":"https://www.pilotnav.com/airport/NZWP"}
+  ],
+  "lane":{"name":"Tasman Sea to northern New Zealand","weight":1,"points":[[-33.9,151.65],[-34.4,155.3],[-34.1,162.5],[-33.5,171.8],[-33.65,173.3],[-34.5,175.2],[-36.0,176.15]]}
+}

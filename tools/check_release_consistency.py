@@ -262,7 +262,6 @@ def audit(root=ROOT, full_dist=False, toolkit=None, expected_capture=None, expec
         a.error('CANDIDATE_TESTED_FILES', 'candidate validation tested_files', validation['tested_files'], files)
         a.error('CANDIDATE_FAILED_GROUPS', 'candidate failed groups', sorted(k for k,v in current_groups.items() if v != 'passed'), [])
         a.error('CANDIDATE_STATUS', 'candidate validation status', validation.get('status'), 'managed-and-fixture-checks-passed-needs-pc-gameplay')
-        a.error('ITEM_ID', 'beta-support workshop item', str(support['workshop_item_id']), str(upload['workshop_item_id']))
         # These fields identify the ORIGINAL distribution plugins, not beta replacements.
         for key, name in [('runtime_sha256', RUNTIME), ('ui_sha256', UI)]:
             row = entries.get('plugins/' + name)
@@ -278,6 +277,13 @@ def audit(root=ROOT, full_dist=False, toolkit=None, expected_capture=None, expec
         for name in sorted(required):
             check_file(a, root, entries, name)
         check_archive(a, root, support, receipt, validation, candidate)
+        # The retired SETUP package retains the ID it actually targeted.
+        if a.facts['beta_support_in_steam_edition']:
+            expected_item = support['workshop_item_id']
+        else:
+            expected_item = read_json(root / 'data/workshop-watch.json')['mno_item']
+            a.error('LEGACY_ITEM_ID', 'retired beta-support item', str(support['workshop_item_id']), '3812461539')
+        a.error('ITEM_ID', 'upload.workshop_item_id', str(upload['workshop_item_id']), str(expected_item))
 
         # Current summary only; never rewrite or inspect historical nested releases.
         a.drift('RELEASE_REVISION', 'validation.revision', release.get('revision'), rev)
