@@ -111,7 +111,7 @@ internal static class TacticalMapHost
         object words = languageDictionary.Invoke(languageInstance.Invoke(null, null), null);
         dictionarySet.Invoke(words, new object[] { ("MapLayers" + name).ToLowerInvariant(), text });
         object e = entryCtor.Invoke(new object[] { number, name, true });
-        object created = layerCtor.Invoke(new[] { state, e, true });
+        object created = layerCtor.Invoke(new[] { state, e, name != MissionWeatherMap.LayerName });
         ((IList)layersList.Invoke(state, null)).Add(created);
         byName[name] = created;
         byId[number] = created;

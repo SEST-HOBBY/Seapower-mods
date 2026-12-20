@@ -78,39 +78,42 @@ internal static class MissionWeatherMapRules
     private static int Rank(MissionCellKind k) => k == MissionCellKind.Thunder ? 0 : k == MissionCellKind.Shower ? 1 : 2;
 
     // The picture for a view box (field nm) at mission time t (field time).
-    internal static MissionWeatherPicture Picture(MissionWeatherField f, double t, double e0, double n0, double e1, double n1)
+    internal static MissionWeatherPicture Picture(MissionWeatherField f, double t, double e0, double n0, double e1, double n1, bool frontsOnly = false)
     {
         var p = new MissionWeatherPicture();
         if (f == null || !(e1 > e0) || !(n1 > n0)) return p;
         double ce = (e0 + e1) / 2, cn = (n0 + n1) / 2, half = Math.Sqrt((e1 - e0) * (e1 - e0) + (n1 - n0) * (n1 - n0)) / 2;
 
-        // Cells: live, touching the box.
-        var live = new List<(MissionCell c, double e, double n, double r, double d)>();
-        foreach (var c in f.Cells)
+        if (!frontsOnly)
         {
-            double r = c.RadiusAt(t);
-            if (r <= 0) continue;
-            f.CellAt(c, t, out double e, out double n);
-            if (e + r < e0 || e - r > e1 || n + r < n0 || n - r > n1) continue;
-            live.Add((c, e, n, r, Math.Sqrt((e - ce) * (e - ce) + (n - cn) * (n - cn))));
-        }
-        var kept = live.OrderBy(x => Rank(x.c.Kind)).ThenBy(x => x.d).Take(MaxRings).ToList();
-        p.LeftOut = live.Count - kept.Count;
-        // Fog under showers under thunderstorms: drawn in that order.
-        foreach (var x in kept.OrderByDescending(x => Rank(x.c.Kind)))
-        {
-            switch (x.c.Kind)
+            // Cells: live, touching the box.
+            var live = new List<(MissionCell c, double e, double n, double r, double d)>();
+            foreach (var c in f.Cells)
             {
-                case MissionCellKind.Fog: p.Fog++; p.Shapes.Add(Ring(MapShapeKind.Fog, x.e, x.n, x.r)); break;
-                case MissionCellKind.Shower: p.Showers++; p.Shapes.Add(Ring(MapShapeKind.Shower, x.e, x.n, x.r)); break;
-                default:
-                    p.Thunderstorms++;
-                    p.Shapes.Add(Ring(MapShapeKind.Thunder, x.e, x.n, x.r));
-                    p.Shapes.Add(Ring(MapShapeKind.ThunderCore, x.e, x.n, x.r * (1 - CoreDepth)));
-                    break;
+                double r = c.RadiusAt(t);
+                if (r <= 0) continue;
+                f.CellAt(c, t, out double e, out double n);
+                if (e + r < e0 || e - r > e1 || n + r < n0 || n - r > n1) continue;
+                live.Add((c, e, n, r, Math.Sqrt((e - ce) * (e - ce) + (n - cn) * (n - cn))));
             }
-        }
+            var kept = live.OrderBy(x => Rank(x.c.Kind)).ThenBy(x => x.d).Take(MaxRings).ToList();
+            p.LeftOut = live.Count - kept.Count;
+            // Fog under showers under thunderstorms: drawn in that order.
+            foreach (var x in kept.OrderByDescending(x => Rank(x.c.Kind)))
+            {
+                switch (x.c.Kind)
+                {
+                    case MissionCellKind.Fog: p.Fog++; p.Shapes.Add(Ring(MapShapeKind.Fog, x.e, x.n, x.r)); break;
+                    case MissionCellKind.Shower: p.Showers++; p.Shapes.Add(Ring(MapShapeKind.Shower, x.e, x.n, x.r)); break;
+                    default:
+                        p.Thunderstorms++;
+                        p.Shapes.Add(Ring(MapShapeKind.Thunder, x.e, x.n, x.r));
+                        p.Shapes.Add(Ring(MapShapeKind.ThunderCore, x.e, x.n, x.r * (1 - CoreDepth)));
+                        break;
+                }
+            }
 
+        }
         // Fronts whose line crosses the box (a later whole-map change may
         // have taken over what one sets: only what it still brings counts).
         Axes(f, out double ux, out double uy, out double vx, out double vy);
@@ -126,6 +129,7 @@ internal static class MissionWeatherMapRules
                 p.Fronts++;
                 var line = Line(MapShapeKind.Front, s, ux, uy, vx, vy, across, half);
                 p.Shapes.Add(line);
+                if (frontsOnly) continue;
                 p.Shapes.AddRange(Pips(s, ux, uy, vx, vy, across, half));
                 // The label where the line passes nearest the view's centre.
                 p.Labels.Add(new MapLabel
@@ -135,6 +139,7 @@ internal static class MissionWeatherMapRules
                     EastNm = s * ux + across * vx, NorthNm = s * uy + across * vy,
                 });
             }
+            if (frontsOnly) continue;
             double ahead = s + f.SpeedKn * AheadHours;
             if (Math.Abs(ahead - along) <= half)
             {

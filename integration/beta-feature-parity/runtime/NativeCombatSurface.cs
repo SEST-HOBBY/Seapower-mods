@@ -47,7 +47,6 @@ internal static class NativeCombatSurface
 
 	private static CostWindowState state;
 
-	private static Action closed;
 
 	private static double nextLayout;
 
@@ -70,13 +69,9 @@ internal static class NativeCombatSurface
 	internal static void Bind()
 	{
         if (uiInitialized != null) return;
-		using (FileStream inputStream = File.OpenRead(typeof(GUI).Assembly.Location))
+		if (Api.FileSha256Hex(typeof(GUI).Assembly.Location) != "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d")
 		{
-			using SHA256 sHA = SHA256.Create();
-			if (BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant() != "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d")
-			{
-				throw new InvalidOperationException("uninspected Noesis UI assembly");
-			}
+			throw new InvalidOperationException("uninspected Noesis UI assembly");
 		}
 		uiInitialized = typeof(GUI).GetField("_initialized", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static);
 		if (uiInitialized == null || !uiInitialized.IsStatic || uiInitialized.FieldType != typeof(bool))
@@ -190,7 +185,6 @@ internal static class NativeCombatSurface
 				return;
 			}
 			PopOutBridge.EnsureBound();
-			closed = onClosed;
 			FrameworkElement objB = Root(live);
 			if (!object.ReferenceEquals(root, objB) || wasLive != live)
 			{
@@ -213,12 +207,14 @@ internal static class NativeCombatSurface
 				boundsLogged = false;
 				Register(root);
 			}
-			Register(PopOutBridge.Root);
 			if (!open || root == null || home == null)
 			{
 				Close();
 				return;
 			}
+			// Late binding and close handling must run even when F11 is hidden.
+			// Only an open panel needs the pop-out resource dictionary.
+			Register(PopOutBridge.Root);
 			if (scope != identity)
 			{
 				scope = identity;
@@ -246,10 +242,7 @@ internal static class NativeCombatSurface
 				summaryPanel = (detailPanel = null);
                 worldTabs = null;
 				renderedRevision = -1;
-				if (closed != null)
-				{
-					closed();
-				}
+				onClosed?.Invoke();
 				return;
 			}
 			if (now < nextLayout)

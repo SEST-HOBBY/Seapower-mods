@@ -132,43 +132,26 @@ internal static class Api
 		Hooks(target, owner, null, callback, harmonyId);
 	}
 
+	// Harmony's Patch(..., postfix ...) and HarmonyMethod(MethodInfo), looked
+	// up once (3.x, 20 Dec 2026): every hook used to search the loaded
+	// assemblies twice and Harmony's methods once, about a hundred times at
+	// start. The same first match is found; nothing else changes.
+	private static Type harmonyType;
+
+	private static MethodInfo harmonyPatch;
+
+	private static ConstructorInfo harmonyMethodCtor;
+
 	// MethodBase: a method or a constructor (WorldCableTap patches Admiralty's).
 	internal static void Hooks(MethodBase target, Type owner, string before, string after, string harmonyId, string finalizer = null, string transpiler = null)
 	{
-		Type type = FindType("HarmonyLib.Harmony");
-		Type type2 = FindType("HarmonyLib.HarmonyMethod");
-		MethodInfo methodInfo = null;
-		MethodInfo[] methods = type.GetMethods(BindingFlags.Instance | BindingFlags.Public);
-		foreach (MethodInfo methodInfo2 in methods)
+		if (harmonyPatch == null || harmonyMethodCtor == null)
 		{
-			if (methodInfo2.Name != "Patch")
-			{
-				continue;
-			}
-			ParameterInfo[] parameters = methodInfo2.GetParameters();
-			if (parameters.Length < 2 || parameters[0].ParameterType != typeof(MethodBase))
-			{
-				continue;
-			}
-			ParameterInfo[] array = parameters;
-			foreach (ParameterInfo parameterInfo in array)
-			{
-				if (parameterInfo.Name == "postfix" && parameterInfo.ParameterType == type2)
-				{
-					methodInfo = methodInfo2;
-					break;
-				}
-			}
-			if (methodInfo != null)
-			{
-				break;
-			}
+			BindHarmony();
 		}
-		ConstructorInfo constructor = type2.GetConstructor(new Type[1] { typeof(MethodInfo) });
-		if (methodInfo == null || constructor == null)
-		{
-			throw new MissingMethodException("Harmony.Patch(..., postfix)");
-		}
+		Type type = harmonyType;
+		MethodInfo methodInfo = harmonyPatch;
+		ConstructorInfo constructor = harmonyMethodCtor;
 		object obj = ((before != null) ? constructor.Invoke(new object[1] { owner.GetMethod(before, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static) }) : null);
 		object obj2 = ((after != null) ? constructor.Invoke(new object[1] { owner.GetMethod(after, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static) }) : null);
 		object obj3 = ((finalizer != null) ? constructor.Invoke(new object[1] { owner.GetMethod(finalizer, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static) }) : null);
@@ -204,5 +187,46 @@ internal static class Api
 			throw new MissingMethodException("Harmony.Patch(..., transpiler)");
 		}
 		methodInfo.Invoke(Activator.CreateInstance(type, harmonyId), array2);
+	}
+
+	private static void BindHarmony()
+	{
+		Type type = FindType("HarmonyLib.Harmony");
+		Type type2 = FindType("HarmonyLib.HarmonyMethod");
+		MethodInfo methodInfo = null;
+		MethodInfo[] methods = type.GetMethods(BindingFlags.Instance | BindingFlags.Public);
+		foreach (MethodInfo methodInfo2 in methods)
+		{
+			if (methodInfo2.Name != "Patch")
+			{
+				continue;
+			}
+			ParameterInfo[] parameters = methodInfo2.GetParameters();
+			if (parameters.Length < 2 || parameters[0].ParameterType != typeof(MethodBase))
+			{
+				continue;
+			}
+			ParameterInfo[] array = parameters;
+			foreach (ParameterInfo parameterInfo in array)
+			{
+				if (parameterInfo.Name == "postfix" && parameterInfo.ParameterType == type2)
+				{
+					methodInfo = methodInfo2;
+					break;
+				}
+			}
+			if (methodInfo != null)
+			{
+				break;
+			}
+		}
+		ConstructorInfo constructor = type2.GetConstructor(new Type[1] { typeof(MethodInfo) });
+		if (methodInfo == null || constructor == null)
+		{
+			throw new MissingMethodException("Harmony.Patch(..., postfix)");
+		}
+		harmonyType = type;
+		harmonyMethodCtor = constructor;
+		harmonyPatch = methodInfo;
 	}
 }

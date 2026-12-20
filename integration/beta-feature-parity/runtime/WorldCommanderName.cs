@@ -90,13 +90,11 @@ internal static class WorldCommanderName
     // review test binds a stand-in or a DCM image by shape only.
     internal static void Bind(Assembly a, bool hashLock)
     {
-        if (hashLock)
-        {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(a)))
-                if (DcmImages.Refusal(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant(), "the GCO commander name") is string refused)
-                    throw new InvalidOperationException(refused);
-        }
+        // Api.FileSha256Hex: the session's one hash of the 14 MB DCM image (the
+        // other DCM features have read it by now); this read it again, 0.24 s
+        // of the 9.33 s start on the 19 Dec PC run.
+        if (hashLock && DcmImages.Refusal(Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(a)), "the GCO commander name") is string refused)
+            throw new InvalidOperationException(refused);
         var setup = a.GetType(SetupType, true);
         var definition = a.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         name = setup.GetField("_name", Api.All);

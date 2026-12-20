@@ -1,8 +1,12 @@
 # Modern Naval Operations: player manual
 
-**MNO 1.2 for Windows · 19 December 2026**
+**MNO 1.2.2 for Windows**
 
 Start with sections 2 and 3 for installation and build differences. Older dated playtest notes elsewhere in this manual refer to the builds they name.
+
+[1.2.2 controls](../../releases/1.2.2/STEAM-CHANGE-NOTE.txt) · [Optional DCM Land setup](../../releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt)
+
+Open the installed MNO folder from Mod Manager and double-click `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. Keep the Gallery folder and its neighbouring ui folder together.
 
 ## Contents
 
@@ -53,10 +57,10 @@ The collection provides the original creators' units and tools. Bungalow's Dynam
 ### First installation
 
 1. Open the [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) and choose **Subscribe to all**. Wait for Steam to finish downloading. Start Sea Power once to the main menu and quit.
-2. Open the [pinned profile](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) or the bottom of MNO's `LOAD-ORDER.txt`. Copy from `[LoadOrderProfile_MNO 1.2]` through `Mod229Directory=3817593145`.
+2. Open the [pinned profile](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) or the bottom of MNO's `LOAD-ORDER.txt`. Copy from `[LoadOrderProfile_MNO 1.2.2]` through `Mod229Directory=3817593145`.
 3. Press **Windows key + R**, paste `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power` and press Enter. Make a backup of `usersettings.ini` and open the original with Notepad.
-4. Paste the block on a new line at the end, save and close. If the file already has an MNO 1.2 section, replace just that section. Keep only one copy because the game reads the first section with that name.
-5. Start Sea Power. In **Mod Manager → Mod Profiles**, load **MNO 1.2**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
+4. Paste the block on a new line at the end, save and close. If the file already has an MNO 1.2.2 section, replace just that section. Keep only one copy because the game reads the first section with that name.
+5. Start Sea Power. In **Mod Manager → Mod Profiles**, load **MNO 1.2.2**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
 6. When Keel asks, choose **Trust** for MNO Loader. If you missed the prompt, open **Ctrl+Shift+K** at the main menu and check for a pending MNO Loader request. Trust it and restart.
 
 Leave the order as loaded. **Sort** and **Move dependencies** can place other mods above MNO and undo fixes. The red dependency markers beside MNO and Loader are expected.
@@ -67,7 +71,7 @@ Subscribe to the main [Pacific 2027 campaign (3820272150)](https://steamcommunit
 
 ### Updating
 
-From 1.1.1, subscribe to the collection again for the new items, load the 1.2 profile and renew Keel's trust when prompted. The four items removed from the profile are listed in `REQUIRED-MODS.txt`. Keep any that other profiles need.
+From 1.1.1, subscribe to the collection again for the new items, load the 1.2.2 profile and renew Keel's trust when prompted. The four items removed from the profile are listed in `REQUIRED-MODS.txt`. Keep any that other profiles need.
 
 From R12–R16, disable item 3812461539. Keep **R.A.T.S. Sensor Views (3833019654)** enabled in slot 14. The five discontinued Sensor View items are separate. See `SEST-PROFILES.txt` for legacy loader cleanup. A GCO world from DCM 0.25 or earlier needs a new game.
 
@@ -624,25 +628,11 @@ A ribbon you already hold is not granted again. `MissionAwards=0` turns these of
 
 ### 5.10 Encyclopedia photos and the offline gallery
 
-This is a **data feature**. It works on any build.
+1. Select Modern Naval Operations in Mod Manager and choose **Open Folder**.
+2. Double-click **Open MNO Encyclopedia.cmd** or open **Gallery/gallery.html** in your browser. The complete installation works offline. Leave the neighbouring image folders in place.
+3. Browse aircraft, ships, land units, sensors and weapons. The release includes 747 photographs and 1,141 portrait paths. A class photo can stand in for an exact unit. The Gallery credits list sources and licences.
 
-**What it does.**
-
-- **Encyclopedia:** MNO ships 872 encyclopedia pictures, all real photographs. Each picture carries its photographer and licence. Where a unit has no exact photo, a photo of the same class is used, and the picture says "Class photo". R16 adds 117 newly reviewed photographs (for example K9 Thunder, 2S43 Malva and NSM).
-- **Briefings:** every SEST mission briefing ends with a RECOGNITION section showing photos of your forces and the expected opposition, with credits.
-- **Offline gallery:** a browser page of the photos, flags and loading-screen backgrounds, with a unit index.
-
-**How to open the gallery.**
-
-1. In the Mod Manager, select *Modern Naval Operations* and press **Open Folder**.
-2. Open the **Gallery** folder.
-3. Double-click **gallery.html**. It opens in your web browser and works offline.
-
-`visual_overhaul.html` in the same folder shows the flags and backgrounds. `PHOTO_CREDITS.txt` and `VISUAL_CREDITS.txt` credit every image.
-
-Only real photographs are used. No AI imagery.
-
-[owner to confirm: the Gallery's README.txt still says 517 photographs and 601 encyclopedia units, while CREDITS.txt says 872 encyclopedia pictures. Update the Gallery README for R16.]
+The Live .ini indicator means specifications were compiled from the release data. Changing a local mod will not update those values. Task Force and GCO prices use their respective campaign rules.
 
 ### 5.11 Keys and UI changes
 

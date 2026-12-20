@@ -1,14 +1,570 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MNO Gallery · Modern Naval Operations</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MNO Encyclopedia">
+<title>MNO Gallery &amp; Technical Encyclopedia · Modern Naval Operations</title>
 <style>
-:root{--pine:#163f35;--ink:#172c26;--paper:#f3f3ed;--line:#d5dfd7;--muted:#55675d;--white:#fff;--soft:#e5ece6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}a{color:#225b49;text-underline-offset:3px}button{cursor:pointer}header{padding:34px max(4vw,22px) 30px;background:var(--pine);color:#fff}.brand{font-size:24px;font-weight:800;letter-spacing:2px}.eyebrow{font-size:11px;font-weight:650;letter-spacing:2px;text-transform:uppercase;color:#bad4c4}h1{font-size:clamp(30px,4vw,52px);font-weight:550;letter-spacing:-1.6px;line-height:1.1;margin:20px 0 12px}header p{max-width:900px;color:#d2e1d7;font-size:16px}.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:26px}.stat small{display:block;font-size:12px;color:#9fc0ab}.explain{max-width:900px;margin:18px 0 0;font-size:13px;color:#c5d9cb}.enc{font-size:12px;color:#2f5f49;margin:7px 0}.enc strong{color:#163f35}.photo.stripbox{height:auto;background:#1d2a25}.photo img.strip{display:block;width:100%;height:auto;aspect-ratio:768/232;object-fit:cover}.stat strong{display:block;font-size:26px;font-weight:500}.stat span{font-size:12px;color:#c5d9cb}.toplinks{font-size:12px;margin-top:25px;display:flex;gap:20px;flex-wrap:wrap}.toplinks a{color:#dceade}nav{padding:0 max(4vw,22px);display:flex;gap:8px;border-bottom:1px solid var(--line);background:#fff}nav button{padding:17px 21px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted)}nav button.active{border-color:var(--pine);color:var(--pine);font-weight:700}main{padding:26px max(4vw,22px) 50px}.toolbar{display:grid;grid-template-columns:minmax(220px,2fr) 1fr minmax(180px,1.5fr) 1fr;gap:12px}.toolbar input,.toolbar select{width:100%;padding:11px 13px;border:1px solid #bdcdbf;border-radius:5px;background:#fff;color:var(--ink);min-width:0}.toolbar label{display:block;font-size:11px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.meta{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:22px 0 16px;color:var(--muted);font-size:13px}.meta button,.paging button{background:#fff;border:1px solid #b7c8bb;border-radius:4px;padding:7px 12px;color:var(--pine)}.note{color:var(--muted);font-size:13px;max-width:1050px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:21px}.card{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}.photo{display:block;background:#e1e7e2;height:218px;border:0;padding:0;width:100%;text-align:inherit}.photo img{width:100%;height:100%;object-fit:contain;display:block}.missing{height:130px;display:flex;align-items:center;justify-content:center;background:#e5ebe5;color:#65756a;font-size:13px;border-bottom:1px solid var(--line)}.body{padding:17px;flex:1}.tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:#39614f}.card h2{font-size:18px;line-height:1.25;margin:6px 0 10px;font-weight:650}.card p{font-size:12px;color:var(--muted);margin:7px 0}.card .id{font:11px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;color:#55675d}.card button.open{margin-top:10px;background:var(--pine);border:0;color:white;padding:8px 12px;border-radius:4px;font-size:12px}.badges{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#3e5c4d}.paging{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:30px}.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}th{background:#e6eee7;font-weight:650;white-space:nowrap}td.code{font-family:ui-monospace,monospace;font-size:11px;max-width:380px;overflow-wrap:anywhere}.countbar{height:5px;background:#edf0eb;margin:16px 0 8px;border-radius:4px;overflow:hidden}.countbar i{height:100%;display:block;background:#41785c}footer{padding:24px max(4vw,22px);background:#e2eae1;font-size:12px;color:#4d6253}dialog{border:0;border-radius:9px;padding:0;width:min(1050px,95vw);max-height:94vh;color:var(--ink);background:#fff}dialog::backdrop{background:#102c24c9}.modalhead{padding:18px 25px;display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);align-items:center}.modalhead h2{font-size:21px;margin:0}.close{background:#e5ede7;border:0;border-radius:4px;padding:7px 14px;color:var(--ink)}.hero{width:100%;max-height:55vh;object-fit:contain;background:#e4e9e3;display:block}.detail{padding:22px 26px;font-size:13px}.detail p{overflow-wrap:anywhere}.detail .links{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}.variants{max-height:210px;overflow:auto;padding:12px 18px;background:#f0f3ee}.variant{padding:7px 0;border-bottom:1px solid var(--line)}.variant code{font-size:11px}.empty{padding:35px;color:var(--muted);border:1px dashed #aebeb1;border-radius:6px}.source{font-size:11px;color:var(--muted)}.hide{display:none!important}
-@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.stats{gap:20px}nav button{padding:15px 14px}.grid{grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}}
-@media(max-width:540px){.toolbar{grid-template-columns:1fr}.toolbar .modfilter{display:none}h1{letter-spacing:-1px}nav{gap:0}nav button{padding:14px 9px;font-size:13px}.stats{gap:16px}.stat strong{font-size:22px}.meta{align-items:start}.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="brand">MNO</div><div class="eyebrow">Modern Naval Operations · Sea Power</div><h1>The MNO Gallery.</h1><p>Real photographs of the aircraft, ships, submarines, land units and weapons in Modern Naval Operations and its Required Items, each with its photographer, licence and source, and the units each one pictures in the game.</p><div class="stats" id="stats"></div><p class="explain" id="explain"></p><div class="toplinks"><a href="visual_overhaul.html">Flags & loading screens</a><a href="data/unit_image_mapping.csv">Unit mappings</a><a href="data/mod_coverage.csv">Collection coverage</a><a href="data/unmapped_entries.csv">Missing images</a><a href="data/photo_priorities_fielded_units_191.csv">Campaign units and their photos</a><a href="PHOTO_CREDITS.txt">Photo credits</a><a href="README.txt">Read me</a></div></header>
-<nav aria-label="Gallery sections"><button data-view="photos" class="active">Photos</button><button data-view="encyclopedia">Encyclopedia</button><button data-view="units">Unit index</button><button data-view="mods">Collection</button><button data-view="systems">Systems</button></nav>
-<main><div class="toolbar"><div><label for="search">Search</label><input type="search" id="search" placeholder="Name, unit ID, class, mod or photographer…"></div><div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div><div class="modfilter"><label for="mod">Workshop mod</label><select id="mod"><option value="">Whole collection</option></select></div><div><label for="status">Image coverage</label><select id="status"><option value="">All entries</option><option value="encyclopedia">Shown in the encyclopedia</option><option value="exact">Encyclopedia: exact-type photo</option><option value="class">Encyclopedia: class photo</option><option value="mapped">Has photo reference</option><option value="missing">Photo gap</option><option value="quality">Needs image upgrade (P1/P2)</option><option value="future">Future / upgrade / prototype</option><option value="context">Context / system reference</option></select></div></div>
-<div class="meta"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><p class="note" id="viewnote"></p><div id="content"></div><div class="paging" id="paging"></div></main>
-<footer>MNO Gallery · Modern Naval Operations for Sea Power. Real photographs only; no AI imagery. Every photograph keeps its own licence, and PHOTO_CREDITS.txt gives its creator, licence, source and any changes. In the game the same photographs are the encyclopedia pictures of the units in the Encyclopedia tab, and they appear in the RECOGNITION section of MNO mission briefings. Many units show a photo of their class rather than their exact type, and each says so. The unit index was compiled on 5 October 2026; mods added to the collection since are not in it yet.</footer>
-<dialog id="detail"><div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="close">Close</button></div><div id="modalContent"></div></dialog>
-<script src="catalogue.js"></script><script src="encyclopedia.js"></script><script src="gallery.js"></script></body></html>
+:root{
+  /* Default: Dark CIC / Naval Reference Theme */
+  --pine:#2a7d68;
+  --pine-deep:#1a5949;
+  --ink:#e6eef4;
+  --paper:#0b1116;
+  --sheet:#121a22;
+  --sheet-alt:#0f161d;
+  --surface:#17222c;
+  --surface-hover:#1f2e3b;
+  --nav-bg:rgba(13,20,27,.95);
+  --table-head:#182430;
+  --line:#243342;
+  --line-strong:#34485c;
+  --muted:#8fa3b5;
+  --white:#ffffff;
+  --soft:#182834;
+  --link:#6bc9ae;
+  --code-fg:#8cd6c0;
+  --subcat-bg:#111921;
+  --ref-bg:#211d13;
+  --ref-fg:#e0cfa3;
+  --audit-bg:#261416;
+  --audit-border:#6e2b2f;
+  --audit-fg:#f2a7ab;
+  --ch-weapons:#d9534f;
+  --ch-air:#4da3d9;
+  --ch-ships:#3fa689;
+  --ch-subs:#6c93ad;
+  --ch-land:#8cab52;
+  --ch-sensors:#e0913d;
+  --ch-bases:#8b98a5;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 12px 32px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.28);
+}
+[data-theme="light"]{
+  --pine:#163f35;
+  --pine-deep:#0f2b24;
+  --ink:#172c26;
+  --paper:#f3f3ed;
+  --sheet:#ffffff;
+  --sheet-alt:#fafbf9;
+  --surface:#f5f7f5;
+  --surface-hover:#e5ece6;
+  --nav-bg:rgba(255,255,255,.97);
+  --table-head:#e6eee7;
+  --line:#d5dfd7;
+  --line-strong:#b7c8bb;
+  --muted:#55675d;
+  --white:#ffffff;
+  --soft:#e5ece6;
+  --link:#225b49;
+  --code-fg:#2b473e;
+  --subcat-bg:#e8eee8;
+  --ref-bg:#f4f2e8;
+  --ref-fg:#4a402a;
+  --audit-bg:#fff6f5;
+  --audit-border:#e6b8b8;
+  --audit-fg:#8c1d1e;
+  --ch-weapons:#9e2a2b;
+  --ch-air:#1e4d6b;
+  --ch-ships:#163f35;
+  --ch-subs:#263842;
+  --ch-land:#4e5d2f;
+  --ch-sensors:#a45c17;
+  --ch-bases:#4b5056;
+  --shadow:0 10px 28px rgba(15,43,36,.08), 0 2px 6px rgba(15,43,36,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+a{color:var(--link);text-underline-offset:3px}
+button{cursor:pointer}
+
+/* Masthead — Earth horizon backdrop + compact typography */
+header{
+  position:relative;
+  padding:22px max(4vw,22px) 18px;
+  background:
+    linear-gradient(180deg, rgba(4,9,15,.62) 0%, rgba(4,9,15,.28) 46%, rgba(4,9,15,.82) 100%),
+    radial-gradient(ellipse 90% 140% at 74% 150%, #27718a 0%, #123447 52%, #060b10 53%);
+  color:#fff;
+  border-bottom:1px solid rgba(170,212,245,.22);
+}
+.masthead-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:2px;text-transform:uppercase;color:#c8ddf0}
+h1{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-1px;line-height:1.1;margin:8px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.specs-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(6,14,22,.62);border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(6px);
+  font-size:11px;color:#eaf2f8;
+}
+.specs-pill .dot{width:7px;height:7px;border-radius:50%;background:#d8c488}
+.specs-pill.live .dot{background:#52d18c}
+.header-bottom{
+  display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;
+  margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+}
+.stats{display:flex;flex-wrap:wrap;gap:20px;margin:0}
+.stat{display:flex;align-items:baseline;gap:6px}
+.stat strong{font-size:18px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.stat span{font-size:12px;color:#d6e4ee;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.toplinks{font-size:12px;margin:0;display:flex;gap:14px;flex-wrap:wrap}
+.toplinks a{color:#e2eef8;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+
+/* Sticky Navigation */
+nav.mainnav{
+  position:sticky;top:0;z-index:40;
+  padding:0 max(4vw,18px);
+  display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-bottom:1px solid var(--line);
+  background:var(--nav-bg);backdrop-filter:blur(8px);
+}
+nav.mainnav button{
+  padding:12px 16px;background:none;border:0;border-bottom:3px solid transparent;
+  color:var(--muted);white-space:nowrap;font-weight:500;font-size:14px;
+}
+nav.mainnav button:hover{color:var(--ink)}
+nav.mainnav button.active{border-color:var(--pine);color:var(--link);font-weight:700}
+
+main{padding:16px max(4vw,18px) 48px;max-width:1520px;margin:0 auto}
+
+/* Filter Toolbar (5 columns: Search, Chapter, Role/Type, Workshop mod, Coverage) */
+.toolbar{display:grid;grid-template-columns:minmax(200px,1.8fr) 1fr 1fr minmax(160px,1.2fr) 1fr;gap:11px}
+.toolbar input,.toolbar select{
+  width:100%;padding:10px 11px;border:1px solid var(--line-strong);
+  border-radius:5px;background:var(--sheet);color:var(--ink);min-width:0;
+}
+.toolbar label{display:block;font-size:10.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px}
+.meta{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 10px;color:var(--muted);font-size:12.5px}
+.meta-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  background:var(--sheet);border:1px solid var(--line-strong);border-radius:4px;
+  padding:7px 12px;color:var(--ink);font-size:12.5px;font-weight:600;
+}
+.btn:hover{background:var(--surface-hover);border-color:var(--pine)}
+.btn.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn.primary:hover{background:var(--pine-deep)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.note{color:var(--muted);font-size:13px;max-width:1080px;margin:0 0 14px}
+
+/* =========================================================
+   COMPENDIUM (DOUBLE-PAGE SPREAD VIEW)
+   ========================================================= */
+.chapter-bar{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.chapter-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--sheet);color:var(--ink);font-size:12.5px;font-weight:600;
+}
+.chapter-pill .swatch{width:9px;height:9px;border-radius:50%}
+.chapter-pill small{opacity:.7;font-weight:500}
+.chapter-pill.active{background:var(--pine);color:#fff;border-color:var(--pine)}
+
+.subcat-bar{
+  display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;
+  padding:8px 10px;background:var(--subcat-bg);border:1px solid var(--line);border-radius:6px;
+}
+.subcat-pill{
+  padding:5px 10px;border-radius:4px;border:1px solid var(--line-strong);
+  background:var(--sheet);color:var(--ink);font-size:11.5px;font-weight:600;
+}
+.subcat-pill small{opacity:.7;font-weight:500}
+.subcat-pill.active{background:var(--pine-deep);color:#fff;border-color:var(--pine-deep)}
+
+.spread-controls{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.spread-nav-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread-counter{font:600 12.5px/1 var(--mono);color:var(--pine);padding:0 6px}
+
+.book-spread{
+  position:relative;
+  display:grid;grid-template-columns:1.05fr 1fr;
+  background:var(--sheet);
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  min-height:600px;
+}
+.spread-page{padding:24px 28px;display:flex;flex-direction:column;position:relative;min-width:0}
+.spread-left{border-right:1px solid var(--line);background:var(--sheet-alt)}
+.spread-right{background:var(--sheet)}
+
+.chapter-ribbon{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding-bottom:9px;margin-bottom:14px;
+  border-bottom:2px solid var(--ch-color,var(--pine));
+}
+.chapter-ribbon .ch-label{
+  font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--ch-color,var(--pine));
+}
+.chapter-ribbon .plate-no{font:600 11px/1 var(--mono);color:var(--muted);letter-spacing:.8px}
+
+.plate-stage{
+  position:relative;background:#101917;border-radius:6px;overflow:hidden;
+  border:1px solid #26352f;aspect-ratio:16/10;
+  display:flex;align-items:center;justify-content:center;cursor:zoom-in;
+}
+.plate-stage img{width:100%;height:100%;object-fit:contain;display:block}
+.plate-badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(15,29,25,.88);color:#f0eee6;
+  border:1px solid rgba(255,255,255,.22);
+  padding:4px 9px;border-radius:4px;
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+}
+.plate-zoom-hint{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(15,29,25,.78);color:#d7e3dc;
+  padding:4px 8px;border-radius:4px;font-size:11px;
+}
+
+.profile-strip-wrap{
+  margin-top:12px;padding:10px 12px;border-radius:6px;
+  background:#182420;border:1px solid #2b3c35;
+}
+.profile-strip-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font:600 10px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;
+  color:#b6cbbd;margin-bottom:7px;
+}
+.profile-strip-wrap img{display:block;width:100%;height:auto;max-height:110px;object-fit:contain;border-radius:3px}
+
+.caption-block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+.caption-block p{margin:0 0 8px}
+.ref-limit{
+  background:var(--ref-bg);border-left:3px solid #b59449;
+  padding:8px 11px;border-radius:0 4px 4px 0;
+  font-size:12px;color:var(--ref-fg);margin:8px 0;
+}
+.credit-footer{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* Right Page Technical Dossier */
+.spread-title{font-size:clamp(22px,2.2vw,30px);font-weight:650;line-height:1.15;letter-spacing:-0.6px;margin:0 0 8px;color:var(--ink)}
+.spread-subtitle{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pill-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:4px;font-size:11px;font-weight:650;
+  background:var(--soft);color:var(--link);border:1px solid var(--line-strong);
+}
+.pill-tag.role{background:#162938;color:#7cc4f0;border-color:#26465e}
+.pill-tag.warn{background:#2e2212;color:#f0b86c;border-color:#59401d}
+.pill-tag.audit{background:#301518;color:#f28b90;border-color:#692a2f}
+[data-theme="light"] .pill-tag.role{background:#e7f0f5;color:#17415c;border-color:#bfd4e2}
+[data-theme="light"] .pill-tag.warn{background:#fdf2e4;color:#8a4b08;border-color:#e8c79b}
+[data-theme="light"] .pill-tag.audit{background:#fdecec;color:#8d1d1e;border-color:#e9b3b4}
+.pill-tag.faction{background:var(--pine-deep);color:#e2eee5;border-color:var(--pine-deep);font-family:var(--mono);font-size:10.5px}
+
+.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.spec-box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 11px}
+.spec-box small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin-bottom:3px}
+.spec-box strong{display:block;font:650 14.5px/1.2 var(--mono);color:var(--ink)}
+.spec-box span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.spec-bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.spec-bar i{display:block;height:100%;background:var(--ch-color,var(--pine))}
+
+.audit-banner{
+  background:var(--audit-bg);border:1px solid var(--audit-border);border-left:4px solid #d9534f;
+  border-radius:5px;padding:10px 13px;margin:0 0 14px;font-size:12.5px;
+}
+.audit-banner strong{color:var(--audit-fg)}
+.audit-banner code{font-family:var(--mono);font-size:11.5px;background:rgba(217,83,79,.16);color:var(--ink);padding:1px 4px;border-radius:3px}
+
+/* Punchy Tactical Brief & Authoritative References Box */
+.brief-box{
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ch-color,var(--pine));
+  border-radius:6px;padding:12px 14px;margin:0 0 14px;
+}
+.brief-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.brief-head strong{font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase;color:var(--ch-color,var(--pine))}
+.brief-head span{font:600 11px/1 var(--mono);color:var(--muted)}
+.brief-facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px;
+}
+.brief-fact{background:var(--sheet);border:1px solid var(--line);border-radius:5px;padding:7px 9px}
+.brief-fact small{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.brief-fact b{display:block;font:650 12.5px/1.25 var(--mono);color:var(--ink);margin-top:2px}
+.brief-note{margin:0 0 10px;font-size:12.5px;color:var(--ink);opacity:.9;line-height:1.45}
+.auth-links{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.auth-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:4px;background:var(--sheet);border:1px solid var(--line-strong);
+  font-size:11.5px;font-weight:600;color:var(--link);text-decoration:none;
+}
+.auth-link:hover{background:var(--pine);color:#fff;border-color:var(--pine)}
+.auth-link.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.auth-link.primary:hover{background:var(--pine-deep)}
+
+.section-label{
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--muted);margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;
+}
+.chip-list{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{
+  font:600 11px/1.2 var(--mono);padding:4px 8px;border-radius:4px;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+}
+button.chip{cursor:pointer;transition:background .12s,border-color .12s}
+button.chip:hover{background:var(--surface-hover);border-color:var(--pine)}
+button.chip.sensor{background:#292014;border-color:#5e4522;color:#f0be74}
+button.chip.sensor:hover{background:#382b18;border-color:#e0913d}
+button.chip.weapon{background:#2d1618;border-color:#662d31;color:#f59ea2}
+button.chip.weapon:hover{background:#3d1d20;border-color:#d9534f}
+button.chip.primary-range{font-weight:800;border-width:1.5px;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+button.chip.sensor.primary-range{background:#3f2d14;border-color:#e0913d;color:#ffd89b}
+button.chip.weapon.primary-range{background:#471c20;border-color:#e86460;color:#ffc4c7}
+[data-theme="light"] button.chip.sensor{background:#fdf4e7;border-color:#e5cca6;color:#7a440c}
+[data-theme="light"] button.chip.sensor:hover{background:#f8e7cf;border-color:#a45c17}
+[data-theme="light"] button.chip.weapon{background:#fceeed;border-color:#e5baba;color:#7f1f20}
+[data-theme="light"] button.chip.weapon:hover{background:#f7dcda;border-color:#9e2a2b}
+[data-theme="light"] button.chip.sensor.primary-range{background:#f7e2c1;border-color:#a45c17;color:#5c3105}
+[data-theme="light"] button.chip.weapon.primary-range{background:#f5d3d0;border-color:#9e2a2b;color:#631415}
+
+.variant-table-wrap{border:1px solid var(--line);border-radius:6px;overflow:auto;max-height:240px;background:var(--sheet)}
+.variant-table{width:100%;border-collapse:collapse;font-size:12px}
+.variant-table th{
+  position:sticky;top:0;background:var(--table-head);color:var(--ink);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;
+}
+.variant-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.variant-table code{font:11px/1.3 var(--mono);color:var(--code-fg);overflow-wrap:anywhere}
+.src-badge{
+  display:inline-block;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:700;
+  background:var(--surface);color:var(--ink);
+}
+.src-badge.live{background:#143628;color:#6be0ab}
+.src-badge.camp{background:#332411;color:#f0bc6b;margin-left:4px}
+[data-theme="light"] .src-badge.live{background:#e2f3ea;color:#115735}
+[data-theme="light"] .src-badge.camp{background:#fdf2e4;color:#8a4b08}
+
+/* Filmstrip */
+.filmstrip{margin-top:14px;display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+.thumb-btn{
+  flex:0 0 132px;background:var(--sheet);border:2px solid var(--line);border-radius:6px;
+  padding:0;overflow:hidden;text-align:left;
+}
+.thumb-btn:hover{border-color:var(--pine)}
+.thumb-btn.active{border-color:var(--pine);box-shadow:0 0 0 2px rgba(22,63,53,.22)}
+.thumb-btn img{width:100%;height:72px;object-fit:cover;display:block;background:#182420}
+.thumb-btn span{display:block;padding:6px 7px;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* =========================================================
+   WEAPONS & SENSORS + RANGE & TACTICS CALCULATOR
+   ========================================================= */
+.infographic-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.infographic-card{
+  background:var(--sheet);border:1px solid var(--line);border-radius:8px;
+  box-shadow:var(--shadow);padding:22px 24px;
+}
+.infographic-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:16px;border-bottom:2px solid var(--pine);
+}
+.infographic-head h2{font-size:23px;font-weight:650;letter-spacing:-0.4px;margin:4px 0 0}
+.toggle-group{display:flex;gap:6px;flex-wrap:wrap}
+.toggle-btn{
+  padding:7px 12px;border-radius:4px;border:1px solid var(--line-strong);
+  background:var(--sheet);color:var(--ink);font-size:12px;font-weight:600;
+}
+.toggle-btn.active{background:var(--pine);border-color:var(--pine);color:#fff}
+.toggle-btn.audit-on.active{background:#9e2a2b;border-color:#9e2a2b;color:#fff}
+.svg-stage{background:#0d141c;border-radius:6px;padding:16px 18px;border:1px solid var(--line);overflow-x:auto}
+.svg-stage svg{width:100%;min-width:680px;height:auto;display:block}
+
+.explorer-search{
+  width:100%;max-width:250px;padding:6px 10px;font-size:12.5px;
+  border:1px solid var(--line-strong);border-radius:5px;background:var(--sheet);color:var(--ink);min-width:0;
+}
+.filter-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.faction-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.plot-wrap{position:relative}
+.plot-tip{
+  position:absolute;pointer-events:none;z-index:20;
+  background:rgba(11,17,22,.96);color:#eaf2f8;border:1px solid #3c546b;
+  border-radius:6px;padding:8px 10px;font-size:11.5px;box-shadow:0 8px 20px rgba(0,0,0,.45);
+  max-width:260px;display:none;
+}
+
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.sys-card{background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sys-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sys-card h3{margin:0;font-size:16px;font-weight:650;line-height:1.25}
+.sys-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--surface);padding:9px 10px;border-radius:5px;border:1px solid var(--line);font-size:12px}
+.sys-kv small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:650}
+.sys-kv strong{font-family:var(--mono);font-size:12.5px}
+
+/* =========================================================
+   CLASSIC GALLERY GRIDS & TABLES
+   ========================================================= */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
+.photo{display:block;background:#0d141b;height:210px;border:0;padding:0;width:100%;text-align:inherit}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.photo.stripbox{height:auto;background:#1d2a25}
+.photo img.strip{display:block;width:100%;height:auto;aspect-ratio:768/232;object-fit:cover}
+.missing{height:126px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}
+.body{padding:16px;flex:1;display:flex;flex-direction:column}
+.tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:var(--link)}
+.card h2{font-size:17px;line-height:1.25;margin:6px 0 8px;font-weight:650}
+.card p{font-size:12px;color:var(--muted);margin:6px 0}
+.card .id{font:11px/1.4 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.enc{font-size:12px;color:var(--link);margin:6px 0}
+.enc strong{color:var(--ink)}
+.card-actions{margin-top:auto;padding-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.card button.open{background:var(--pine);border:0;color:#fff;padding:7px 11px;border-radius:4px;font-size:12px;font-weight:600}
+.card button.open.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.paging{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.tablewrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+table.data-table{border-collapse:collapse;width:100%;font-size:12.5px}
+table.data-table td,table.data-table th{text-align:left;border-bottom:1px solid var(--line);padding:11px 13px;vertical-align:top}
+table.data-table th{background:var(--table-head);font-weight:650;white-space:nowrap}
+td.code{font-family:var(--mono);font-size:11px;max-width:340px;overflow-wrap:anywhere}
+.countbar{height:5px;background:var(--line);margin:14px 0 8px;border-radius:4px;overflow:hidden}
+.countbar i{height:100%;display:block;background:#41785c}
+.empty{padding:36px;color:var(--muted);border:1px dashed var(--line-strong);border-radius:8px;background:var(--sheet);text-align:center}
+.source{font-size:11px;color:var(--muted)}
+.hide{display:none!important}
+
+footer{padding:20px max(4vw,22px);background:var(--sheet-alt);font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* Modal */
+dialog{border:1px solid var(--line-strong);border-radius:9px;padding:0;width:min(1060px,95vw);max-height:94vh;color:var(--ink);background:var(--sheet);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(4,9,15,.82)}
+.modalhead{padding:16px 24px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.modalhead-titles{min-width:0;flex:1}
+.modalhead h2{font-size:20px;font-weight:650;margin:0;line-height:1.25}
+.weap-sub{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35;max-width:360px}
+.modal-sub{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.45;font-weight:400;overflow-wrap:anywhere}
+.close{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:7px 14px;color:var(--ink);font-weight:600}
+.hero{width:100%;max-height:55vh;object-fit:contain;background:#101917;display:block}
+.detail{padding:20px 24px;font-size:13px}
+.detail p{overflow-wrap:anywhere}
+.detail .links{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}
+.variants{max-height:210px;overflow:auto;padding:12px 16px;background:var(--surface);border-radius:5px}
+.variant{padding:7px 0;border-bottom:1px solid var(--line)}
+.variant code{font-size:11px;font-family:var(--mono)}
+
+@media(max-width:1100px){
+  .book-spread{grid-template-columns:1fr}
+  .spread-left{border-right:0;border-bottom:1px solid var(--line)}
+  .toolbar{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .toolbar{grid-template-columns:1fr}
+  .toolbar .modfilter{display:none}
+  .spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spread-page{padding:18px 16px}
+  nav.mainnav button{padding:13px 11px;font-size:13px}
+  .grid,.sys-grid{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:landscape;margin:10mm}
+  header,nav.mainnav,.toolbar,.meta,.note,.chapter-bar,.subcat-bar,.spread-controls,.filmstrip,footer,.plate-zoom-hint{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .book-spread{grid-template-columns:1.05fr 1fr!important;box-shadow:none;border:1px solid #ccc;min-height:auto;page-break-inside:avoid}
+  .variant-table-wrap{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead-top">
+    <div>
+      <div class="eyebrow">Modern Naval Operations · Sea Power</div>
+      <h1>MNO Encyclopedia</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="specs-pill" id="specsStatus"><span class="dot"></span><span>Photo Edition</span></div>
+      <button class="specs-pill" id="themeToggle" type="button" title="Switch Dark / Light theme" style="cursor:pointer">☀ Light</button>
+    </div>
+  </div>
+  <div class="header-bottom">
+    <div class="stats" id="stats"></div>
+    <div class="toplinks">
+      <a href="visual_overhaul.html">Flags</a>
+      <a href="data/unit_image_mapping.csv">Mappings</a>
+      <a href="data/mod_coverage.csv">Coverage</a>
+      <a href="data/unmapped_entries.csv">Gaps</a>
+      <a href="PHOTO_CREDITS.txt">Credits</a>
+      <a href="README.txt">Read me</a>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Encyclopedia sections">
+  <button data-view="book" class="active">Compendium</button>
+  <button data-view="weapons_sensors">Weapons &amp; Sensors</button>
+  <button data-view="envelopes">Weapon Ranges</button>
+  <button data-view="photos">Photos</button>
+  <button data-view="encyclopedia">Encyclopedia</button>
+  <button data-view="units">Unit index</button>
+  <button data-view="mods">Collection</button>
+  <button data-view="systems">Systems</button>
+</nav>
+
+<main>
+  <div class="toolbar" id="toolbar">
+    <div><label for="search">Search</label><input type="search" id="search" placeholder="Units, weapons, sensors…"></div>
+    <div><label for="category">Chapter</label><select id="category"><option value="">All chapters</option></select></div>
+    <div><label for="subcat">Role</label><select id="subcat"><option value="">All roles</option></select></div>
+    <div class="modfilter"><label for="mod">Mod</label><select id="mod"><option value="">All mods</option></select></div>
+    <div><label for="status">Filter</label>
+      <select id="status">
+        <option value="">All entries</option>
+        <option value="encyclopedia">Shown in the encyclopedia</option>
+        <option value="exact">Encyclopedia: exact-type photo</option>
+        <option value="class">Encyclopedia: class photo</option>
+        <option value="mapped">Has photo reference</option>
+        <option value="missing">Photo gap</option>
+        <option value="quality">Needs image upgrade (P1/P2)</option>
+        <option value="future">Future / upgrade / prototype</option>
+        <option value="context">Context / system reference</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span id="count" aria-live="polite"></span>
+    <div class="meta-actions">
+      <button class="btn" id="copyLink" title="Copy deep link">Copy Link</button>
+      <button class="btn" id="printSpread" title="Print or Save as PDF">Print / PDF</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+  </div>
+  <p class="note" id="viewnote"></p>
+  <div id="content"></div>
+  <div class="paging" id="paging"></div>
+</main>
+
+<footer>
+  MNO Gallery &amp; Encyclopedia · Modern Naval Operations for Sea Power. Works 100% offline directly from the mod's <code>Gallery/</code> folder — no server or external libraries required. Real photographs only; no AI imagery.
+</footer>
+
+<dialog id="detail">
+  <div class="modalhead"><div class="modalhead-titles"><h2 id="modalTitle"></h2><p class="modal-sub hide" id="modalSub"></p></div><button class="close" id="close">Close</button></div>
+  <div id="modalContent"></div>
+</dialog>
+
+<script src="catalogue.js"></script>
+<script src="encyclopedia.js"></script>
+<script src="specs.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

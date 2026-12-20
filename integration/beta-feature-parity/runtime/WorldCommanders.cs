@@ -473,10 +473,7 @@ internal static class WorldCommanders
             if (!info.Exists) return null;
             string stamp = info.Length + ":" + info.LastWriteTimeUtc.Ticks;
             if (hashes.TryGetValue(path, out var known) && known.Key == stamp) return known.Value;
-            string sha;
-            using (var hash = SHA256.Create())
-            using (var stream = File.OpenRead(path))
-                sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            string sha = Api.FileSha256Hex(path);
             hashes[path] = new KeyValuePair<string, string>(stamp, sha);
             return sha;
         }

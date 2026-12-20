@@ -65,6 +65,16 @@ ApproximateVersion=0.9.3
 """
 
 
+# Gallery/specs.js (the encyclopedia's spec sheet) is not built here: it reads
+# every pack's output, and SEST_Stat_Fixes and SEST_Aerial_Refuelling build
+# after this pack, so tools/build_all.py writes it once all packs and the cost
+# list exist (tools/build_encyclopedia_specs.py). A rebuild of this pack alone
+# keeps the last one rather than shipping a gallery without it.
+SPECS = "Gallery/specs.js"
+LAUNCHER = "Open MNO Encyclopedia.cmd"
+LAUNCHER_TEXT = b'@echo off\r\nstart "" "%~dp0Gallery\\gallery.html"\r\n'
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -72,11 +82,16 @@ def digest(path):
 def main():
     if not (SOURCE / "gallery.html").is_file():
         sys.exit(f"{SOURCE} has no gallery.html")
+    specs = (OUT / SPECS).read_bytes() if (OUT / SPECS).is_file() else None
     if OUT.exists():
         shutil.rmtree(OUT)
     target = OUT / "Gallery"
     (OUT / "_info.ini").parent.mkdir(parents=True)
     (OUT / "_info.ini").write_text(INFO, encoding="utf-8")
+    (OUT / LAUNCHER).write_bytes(LAUNCHER_TEXT)
+    if specs is not None:
+        (OUT / SPECS).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / SPECS).write_bytes(specs)
 
     src = {p.relative_to(SOURCE).as_posix(): p for p in SOURCE.rglob("*") if p.is_file()}
     shipped, left = {}, []

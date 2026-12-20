@@ -236,7 +236,7 @@ internal static class WorldOperations
                 string subtitle = Subtitle();
                 if (report.Subtitle != subtitle) report.Subtitle = subtitle;
             }
-            NativeCombatSurface.Tick(false, shown, report, "world:" + scope + ":" + Tab, () => shown = false, Now);
+            NativeCombatSurface.Tick(false, shown, report, shown ? "world:" + scope + ":" + Tab : null, () => shown = false, Now);
         }
         catch (Exception ex)
         {
@@ -479,6 +479,10 @@ internal static class WorldOperations
 
     // What the open tab shows, without building it. The campaign clock is
     // excluded: it is shown in the bound subtitle.
+    private static string[] dispatches = new string[0];
+    private static Type unsupportedDispatchState;
+    private static bool IsRegional => S(definition,"id") == "sest.world_sandbox_2028.regional";
+
     internal static string Signature()
     {
         var b = new StringBuilder(scope).Append('|').Append(Tab).Append('|').Append(campaignName);
@@ -487,6 +491,17 @@ internal static class WorldOperations
         {
             case 0:
                 b.Append('|').Append(Dict(Get(state, "Points"), side)).Append('|').Append(Lookup(Get(state, "Renown"), side)).Append('|').Append(Lookup(Get(state, "Ranks"), side));
+                dispatches = new string[0];
+                if (IsRegional && state != null && unsupportedDispatchState != state.GetType())
+                {
+                    try { dispatches = RegionalWatch.Read(Get(state,"Messages") as IList, side, (DateTime)Get(state,"Now"), Get); }
+                    catch (Exception ex)
+                    {
+                        unsupportedDispatchState = state.GetType();
+                        Api.Log("Regional dispatches unavailable for this campaign API: " + ex.Message);
+                    }
+                    foreach (string line in dispatches) b.Append('|').Append(line);
+                }
                 var owners = Get(state, "BaseOwner") as IDictionary;
                 b.Append('|').Append(owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side));
                 b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(Size("BuildOrders")).Append('|').Append(Size("Operations"));
@@ -530,6 +545,11 @@ internal static class WorldOperations
     private static void Overview(CampaignCosts.CostView v)
     {
         v.AddSummary(CostLineKind.PlayerTotal, "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits");
+        if (IsRegional && dispatches.Length > 0)
+        {
+            v.AddDetail(CostLineKind.Section, "REGIONAL WATCH  |  RECENT CONTACT AND SUPPLY REPORTS");
+            foreach (string line in dispatches) v.AddDetail(CostLineKind.Item, line);
+        }
         Progression(v, state, definition, side);
         var owners = Get(state, "BaseOwner") as IDictionary;
         int ports = owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side);
@@ -550,6 +570,18 @@ internal static class WorldOperations
             integrations = types.Select((t, i) => names[i] + ": " + (assemblies.Any(a => a.GetType(t, false) != null) ? "assembly detected; check its in-game controls" : "not detected by this panel")).ToArray();
         }
         foreach (var line in integrations) v.AddDetail(CostLineKind.Item, line);
+        if (IsRegional)
+        {
+            v.AddDetail(CostLineKind.Section, "DCM LAND | OPTIONAL EXTENSIONS");
+            var loaded = AppDomain.CurrentDomain.GetAssemblies();
+            foreach (var item in new[]{"DCMGroundForces","DCMBuildings"})
+            {
+                var found = loaded.FirstOrDefault(a=>!a.IsDynamic && a.GetName().Name==item);
+                string name=item=="DCMBuildings"?"Construction":"Expanded Ground Forces";
+                v.AddDetail(CostLineKind.Item, name + (found==null ? " | assembly absent" : " | assembly present " + found.GetName().Version + " | confirm RUNNING in Keel"));
+            }
+            v.AddDetail(CostLineKind.Body,"Buildings appears at a base. Check divisions at an active land front. Both use separate Workshop subscriptions.");
+        }
         v.AddDetail(CostLineKind.Section, "CAMPAIGN CONTENT");
         v.AddDetail(CostLineKind.Body, WorldOpeningBriefing.CampaignTitle + " uses hypothetical coalition access, forces and stocks. Revised facilities and command stages apply to new campaigns. Dynamic Campaign Mod 1.0.4 refuses campaign saves made by its version 0.25 or older, so a new campaign is required after that update. A save made under 1.0.0 or 1.0.1 keeps its saved forces and stocks.");
     }
@@ -579,6 +611,12 @@ internal static class WorldOperations
         v.AddDetail(CostLineKind.Body, "SUPPLIES: depot production feeds convoys; airlift moves urgent ammunition; loaded replenishment ships support forces at sea. Protect deliveries and raise a short base's supply priority. Credits fund purchases and are separate from physical stocks.");
         v.AddDetail(CostLineKind.Section, "CURRENT ADMIRALTY TASKS");
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
+        if (S(def, "id") == "sest.world_sandbox_2028.regional")
+        {
+            var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
+            foreach (var task in support.Where(x => !orders.Take(4).Contains(x)).Take(3))
+                v.AddDetail(CostLineKind.Item, "Admiralty | " + S(task,"Status") + " | " + Clean(Get(task,"Title")));
+        }
         foreach (var order in orders.Take(4))
         {
             bool offered = S(order, "Status") == "Offered";

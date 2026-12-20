@@ -234,9 +234,9 @@ internal static class ZoneSensors
         catch (Exception ex) { mode = 0; Stop("zoned weather sensors stopped; every sensor reads the game's one weather", ex); }
     }
 
-    internal static void BeforeCrew(ObjectBase unit) { if (unit != null) PointOf(unit.transform.position); else mode = 0; }
+    internal static void BeforeCrew(ObjectBase unit) { mode = 0; if (Provider == null || stopped || unit == null) return; PointOf(unit.transform.position); }
 
-    internal static void BeforeAmmo(ObjectBase __instance) { if (__instance != null) PointOf(__instance.transform.position); else mode = 0; }
+    internal static void BeforeAmmo(ObjectBase __instance) { mode = 0; if (Provider == null || stopped || __instance == null) return; PointOf(__instance.transform.position); }
 
     // lowAltitudeRangeFactor is applied to the range just before jamming.
     internal static void BeforeEcho(Vector3 sourcePosition, ObjectBase potentialContact, float waveLength, ref float lowAltitudeRangeFactor)

@@ -1,0 +1,14 @@
+Modern Naval Operations 1.2.2 | Offline encyclopedia, campaign fronts and map controls
+
+- Stock map palette across game modes. Ctrl+Shift+D for day, N for night or A for automatic, using the same modifiers.
+- Topographic Map has an independent override. Ctrl+Alt+D for day, N for night or A to follow stock. These controls leave mission time unchanged.
+- Mission weather starts hidden in regular battles. Enable it under Layers for a thin front and hover details. Removed weather circles, large triangles and floating labels. Weather effects continue.
+- Open Group Manager and press Ctrl+Shift+G or use Layers to toggle top-level ground rows.
+- Click underlined weapon names in supported ship stores to open weapon information.
+- Optional DCM Land profile for Expanded Ground Forces and Construction Extension. Both require separate subscriptions. See DCM-ADDONS.txt. F11 Overview in GCO shows assembly detection. Check Keel for successful startup.
+- Updated Wasp deck details for Modern US Navy 690. Reduced unnecessary weather drawing work.
+- GCO adds 12 linked logistics locations and strategic city definitions. New careers with new rules include a Korean front in global GCO and a High North front in each northern campaign. Each starts with six divisions.
+
+- Open MNO Encyclopedia.cmd in the mod folder on Windows, or open Gallery/gallery.html directly in a browser. Works offline without setup.
+- Explore the new Compendium, weapons, sensors, range charts and Task Force / GCO point prices. The specifications reflect the release build.
+- Start a fresh GCO career with new rules to use the new fronts. Back up existing saves first.

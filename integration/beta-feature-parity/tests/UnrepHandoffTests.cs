@@ -166,6 +166,11 @@ static class UnrepHandoffTests
 
         // The merged file the game builds: [CT] UNREP's #!extend first, then
         // MNO's unit file, first value wins, sections join.
+        var counted = Keys("[SupplySystems]", "NumberOfSupplySystems=1", "[SupplySystem1]", "LoadSpeed=10");
+        var bareHold = Keys("[SupplySystem1]", "SystemName=Hold");
+        var inherited = UnrepHandoffRules.Plan(counted, bareHold, Merge(bareHold, counted));
+        Check(inherited.Count == 1 && inherited[0].ToString() == "SupplySystem1.LoadSpeed", "numbered hold inherits the count only");
+        Check(UnrepHandoffRules.Plan(counted, pools, Merge(pools, counted)).Count == 2, "pool-only handoff still removes the count");
         var merged = Merge(hold, mnoBlock);
         var plan = UnrepHandoffRules.Plan(mnoBlock, hold, merged);
         var dropped = plan.Select(r => r.ToString()).OrderBy(s => s).ToList();

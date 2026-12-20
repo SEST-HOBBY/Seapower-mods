@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2 - the load order it was tested with
+MODERN NAVAL OPERATIONS 1.2.2 - standard load order
 
 229 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
@@ -13,6 +13,9 @@ plugins in Modern Naval Operations start after MNO Compat in MNO
 Loader, and Keel warns about the load order when they are the other
 way round. MNO Loader has no unit or campaign files, so it outranks
 nothing. Keel can sit anywhere, as long as it is on.
+
+Keep R.A.T.S. Sensor Views (3833019654) enabled in slot 14. The
+five discontinued Sensor View items are separate.
 
 A mod you have subscribed to that is not on this list is not a
 problem: put it at the bottom, where it cannot outrank anything
@@ -255,18 +258,19 @@ PASTE-IN VERSION FOR USERSETTINGS.INI
 
 The Mod Manager's Mod Profiles can set the whole list above in
 one go. The lines at the end of this file are that list as a
-profile named MNO 1.2. To add it:
+profile named MNO 1.2.2. To add it:
 
 1. Let Steam finish downloading, start Sea Power once to the main
    menu, then quit.
-2. Paste this folder into File Explorer's address bar and open
-   usersettings.ini there with Notepad:
+2. With the game closed, press Windows key + R, paste
    %USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power
+   and press Enter. Right-click usersettings.ini (it may appear as
+   usersettings) and choose Open with > Notepad.
 3. Go to the very end of usersettings.ini, start a new line, and
-   paste everything from [LoadOrderProfile_MNO 1.2] to the last
+   paste everything from [LoadOrderProfile_MNO 1.2.2] to the last
    line of this file. Change nothing else. Save and close.
 4. Start the game and open the Mod Manager. Under Mod Profiles,
-   press Load next to MNO 1.2: MNO Loader and Modern Naval
+   press Load next to MNO 1.2.2: MNO Loader and Modern Naval
    Operations move to the top and the list falls into this order.
    Optional Pacific 2027 portraits in GCO: subscribe to the main
    Pacific 2027 campaign (3820272150). Steam lists Pacific 2027
@@ -278,6 +282,7 @@ profile named MNO 1.2. To add it:
    is not verified for gameplay. Do not play Pacific 2027's own
    campaigns without its author's required items. Neither mod
    is required by MNO's standard profile.
+   U.S. Navy 2027 Capabilities is a separate mod.
 5. Press Accept, then Restart in Keel's box. The game saves the
    list and starts again with it.
 6. Keel asks you to Trust MNO Loader the first time, and again
@@ -298,13 +303,13 @@ the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
 
 The same steps are pinned on MNO's Steam page as the discussion
-"Paste-in load order for MNO 1.2".
+"Paste-in load order for MNO 1.2.2".
 
 Pasted it twice, or an older MNO profile is in the file? The game
 reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
-[LoadOrderProfile_MNO 1.2]
+[LoadOrderProfile_MNO 1.2.2]
 NumberOfModFiles=229
 Mod1Directory=3857664985
 Mod2Directory=3849057685

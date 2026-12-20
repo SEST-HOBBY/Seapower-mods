@@ -47,6 +47,16 @@ internal static class StartupClock
 		}
 	}
 
+	// 3.x (20 Dec 2026): a point inside a feature's start that logs nothing,
+	// so the summary can charge a long start to the part that took it
+	// ("2.11 s before 'Coordinated Strike refinements attached'" said only
+	// which feature). Outside the start it does nothing. Labels avoid ':', ';'
+	// and '(' early on, which the summary cuts at.
+	internal static void Step(string label)
+	{
+		Mark(label);
+	}
+
 	// The summary line, or null when Begin was not called. Stops the clock.
 	internal static string End()
 	{

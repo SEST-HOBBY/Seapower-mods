@@ -31,12 +31,38 @@ namespace Sest.UiFixes
                 ?? throw new MissingMemberException(name);
         }
         internal static void Require(Assembly a, string expected) { RequireAny(a, expected); }
-        // Returns which inspected image is loaded; any other hash throws.
+
+        // 3.x (20 Dec 2026): each file is hashed once a session. This plugin
+        // read Seapower-Scripts (12 MB) and Dynamic Campaign Mod (14 MB) again
+        // after SEST Runtime Fixes had hashed both; once the runtime image is
+        // verified (TriggerEntryPoint), its own per-session cache
+        // (Sest.RuntimeFixes.Api.FileSha256Hex) answers instead, keyed on the
+        // full path and re-read when a file's size or write time changes.
+        // Until then a local cache with the same rule does. Same hashes, same
+        // exceptions for a missing file.
+        static Func<string, string> runtimeSha;
+        static readonly Dictionary<string, KeyValuePair<string, string>> hashes = new Dictionary<string, KeyValuePair<string, string>>(StringComparer.OrdinalIgnoreCase);
         internal static string Sha256(string path)
         {
-            using (var stream = File.OpenRead(path))
-            using (var sha = SHA256.Create())
-                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            var shared = runtimeSha;
+            if (shared != null) return shared(path);
+            string full = System.IO.Path.GetFullPath(path);
+            var info = new FileInfo(full);
+            string stamp = info.Exists ? info.Length + ":" + info.LastWriteTimeUtc.Ticks : null;
+            lock (hashes)
+                if (stamp != null && hashes.TryGetValue(full, out var known) && known.Key == stamp) return known.Value;
+            string sha;
+            using (var stream = File.OpenRead(full))
+            using (var hasher = SHA256.Create())
+                sha = BitConverter.ToString(hasher.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            if (stamp != null) lock (hashes) hashes[full] = new KeyValuePair<string, string>(stamp, sha);
+            return sha;
+        }
+        static void ShareRuntimeHashes(Assembly runtime)
+        {
+            var api = runtime.GetType("Sest.RuntimeFixes.Api", false)?.GetMethod("FileSha256Hex", All, null, new[] { typeof(string) }, null);
+            if (api != null && api.IsStatic && api.ReturnType == typeof(string))
+                runtimeSha = (Func<string, string>)Delegate.CreateDelegate(typeof(Func<string, string>), api);
         }
         internal static string RequireAny(Assembly a, params string[] expected)
         {
@@ -49,6 +75,7 @@ namespace Sest.UiFixes
         public void TriggerEntryPoint()
         {
             if (installed) return;
+            var start = System.Diagnostics.Stopwatch.StartNew();
             Harmony harmony = null;
             try
             {
@@ -57,6 +84,7 @@ namespace Sest.UiFixes
                     "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
                 var runtime = Find("Sest.RuntimeFixes.Policy");
                 Require(runtime.Assembly, RuntimeHash);
+                ShareRuntimeHashes(runtime.Assembly);
                 var enabled = runtime.GetMethod("PackEnabled", All);
                 if (!(bool)enabled.Invoke(null, new object[] { File.ReadAllLines(settings), new DirectoryInfo(pack).Name }))
                 { Log("inactive: owning pack is disabled"); return; }
@@ -92,13 +120,25 @@ namespace Sest.UiFixes
             {
                 // Each UI module has its own rollback boundary; neither can
                 // remove the independently installed, PC-confirmed input fix.
-                ContactsSurfaceFix.Install();
-                FormationUiMode.Install();
-                PerformanceReview.Install();
-                UiRefinements.Install();
-                TerrainCleanup.Install();
-                CostCatalogueCache.Install();
-                StutterDiagnostics.Install();
+                // 3.x: one line with each module's start time (Keel's report
+                // gave 961 ms for the whole plugin on 19 Dec 2026).
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                var took = new List<string> { "input fix " + start.ElapsedMilliseconds + " ms" };
+                void Timed(string name, Action install)
+                {
+                    long before = clock.ElapsedMilliseconds;
+                    install();
+                    took.Add(name + " " + (clock.ElapsedMilliseconds - before) + " ms");
+                }
+                Timed("Contacts surface", ContactsSurfaceFix.Install);
+                Timed("formation UI", FormationUiMode.Install);
+                Timed("performance", PerformanceReview.Install);
+                Timed("refinements", UiRefinements.Install);
+                Timed("terrain cleanup", TerrainCleanup.Install);
+                Timed("cost catalogues", CostCatalogueCache.Install);
+                Timed("stutter observations", StutterDiagnostics.Install);
+                Timed("chain timing", ChainTimingProbe.Install);
+                Log("UI start took " + (start.ElapsedMilliseconds) + " ms: " + string.Join(", ", took) + ".");
             }
         }
 

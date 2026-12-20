@@ -227,6 +227,23 @@ internal static class WorldBattleBriefing
         {
             try { Api.LogFailure("battle briefing unavailable for this battle; " + Retained, ex); } catch { }
         }
+        // A3: read-only check that no helicopter sits in an Aircraft section
+        // (BattleAirSections.cs). Its own fault boundary; GCO campaigns only.
+        try
+        {
+            if (write != null && GcoCampaigns.Is(CampaignId()))
+                foreach (string line in BattleAirSections.Check(__result)) Api.Log(line);
+        }
+        catch (Exception ex)
+        {
+            try { Api.LogFailure("battle air section check unavailable for this battle", ex); } catch { }
+        }
+    }
+
+    private static string CampaignId()
+    {
+        var current = definition?.GetValue(null, null);
+        return current == null ? null : definitionId.GetValue(current) as string;
     }
 
     // The one line that says what was done; null when there is nothing to say

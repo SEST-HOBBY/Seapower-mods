@@ -129,12 +129,7 @@ internal static class F11CombatCosts
 			}
 			try
 			{
-				string text;
-				using (FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly)))
-				{
-					using SHA256 sHA = SHA256.Create();
-					text = BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant();
-				}
+				string text = Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly));
 				if (Array.IndexOf(AuthorImages.CombatCosts, text) < 0)
 				{
 					stopped = true;
@@ -282,7 +277,13 @@ internal static class F11CombatCosts
 			view = ((!live) ? CampaignCosts.CampaignView(CampaignCosts.SavedGames()) : CampaignCosts.LiveView(CampaignCosts.CaptureLive("Current mission")));
 			nextLines = Now + ((!live) ? 2.0 : 0.5);
 		}
-		NativeCombatSurface.Tick(live, flag, view, text, delegate
+		NativeCombatSurface.Tick(live, flag, view, text, flag ? OnClosed(owner, live) : null, Now);
+	}
+
+	// Keep the captured owner out of the per-frame closed-window path.
+	private static Action OnClosed(object owner, bool live)
+	{
+		return delegate
 		{
 			if (live)
 			{
@@ -292,6 +293,6 @@ internal static class F11CombatCosts
 			{
 				menuShown = false;
 			}
-		}, Now);
+		};
 	}
 }

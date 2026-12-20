@@ -30,11 +30,11 @@ internal static class MissionWeatherMap
 {
     private const string HarmonyId = "io.github.sest-hobby.mission-weather.map-layer";
     internal const string LayerName = "SEST_MISSION_WEATHER";
-    internal const string LayerText = "Mission weather (fronts, showers, storms, fog)";
+    internal const string LayerText = "Mission weather (fronts and cursor readout)";
     internal const int LayerNumber = 612;
     internal const string CanvasName = "SestMissionWeatherMap";
     private const double CheckEvery = 0.5, ProjectEvery = 0.05, RebuildGameSeconds = 15, MaxHalfNm = 600, Pad = 0.25;
-    private const int MaxLabels = 12;
+    private const int MaxLabels = 0;
 
     private static bool installed, stopped, diagnostics;
     private static object layer;
@@ -75,7 +75,7 @@ internal static class MissionWeatherMap
         {
             foreach (var h in Plan(game)) h.Apply(HarmonyId);
             installed = true;
-            Api.Log("mission weather map layer installed: a \"Mission weather\" entry in the tactical map's Layers menu draws showers, thunderstorms, fog banks and fronts where they are, under the unit symbols");
+            Api.Log("mission weather map layer installed: a \"Mission weather\" entry in the tactical map's Layers menu starts off and shows only a fine front line and cursor readout when enabled");
         }
         catch (Exception ex)
         {
@@ -211,10 +211,11 @@ internal static class MissionWeatherMap
 
         double pad = Pad * Math.Max(w, h);
         var box = new[] { e0 - pad, n0 - pad, e1 + pad, n1 + pad };
-        var picture = MissionWeatherMapRules.Picture(field, t, box[0], box[1], box[2], box[3]);
+        var picture = MissionWeatherMapRules.Picture(field, t, box[0], box[1], box[2], box[3], frontsOnly: true);
         var g = new GeoPicture();
         foreach (var s in picture.Shapes)
         {
+            if (s.Kind != MapShapeKind.Front) continue;
             var pts = new List<double[]>(s.Points.Count);
             foreach (var p in s.Points)
                 pts.Add(MissionWeather.FieldToGeo(p[0], p[1], out double lat, out double lon) ? new[] { lat, lon } : new[] { double.NaN, double.NaN });
@@ -255,7 +256,7 @@ internal static class MissionWeatherMap
             (MapShapeKind.Thunder, C(255, 160, 50, 0.90), 1.6f, null, C(255, 150, 40, 0.18)),
             (MapShapeKind.ThunderCore, default, 0f, null, C(255, 80, 40, 0.30)),
             (MapShapeKind.FrontAhead, C(80, 150, 255, 0.50), 1.4f, "4 3", default),
-            (MapShapeKind.Front, C(60, 130, 255, 0.95), 2.4f, null, default),
+            (MapShapeKind.Front, C(111, 170, 213, 0.52), 1.1f, null, default),
             (MapShapeKind.FrontPips, default, 0f, null, C(60, 130, 255, 0.95)),
         };
 
