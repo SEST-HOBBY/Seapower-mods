@@ -1,5 +1,5 @@
 MODERN NAVAL OPERATIONS 1.2.1 | DCM LAND
-Private release candidate. Gameplay acceptance pending on Sea Power
+Early release. In-game verification pending on Sea Power
 0.9.3-261216b, Keel 0.9.0 and Dynamic Campaign Mod 1.0.6.
 
 DCM Land keeps the standard 229 entries and enables two Workshop items.

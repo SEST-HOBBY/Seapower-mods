@@ -97,7 +97,8 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 196 |
+| Bases | 206 |
+| Civilian shipping lanes | 15 |
 | Force groups | 328 |
 | Patrol routes | 59 |
 | Recruitment (shipyard) entries | 1,733 |

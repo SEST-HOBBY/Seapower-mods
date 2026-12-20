@@ -85,10 +85,13 @@ def modernise(expanded):
     for site in south["sites"]:
         if site["id"] in bases:
             raise ValueError("duplicate southern base " + site["id"])
+        depot = bases[site.get("supplyFrom", "aus_stirling_hmas_stirling")]
+        if not depot.get("depot") or depot["side"] != "blue":
+            raise ValueError("Unknown or hostile supply source for " + site["id"])
         air = "airport" in site
         lat, lon = site["reference"] if air else site["anchor"]
         b = dict(id=site["id"], name=site["name"], side="blue", nation=site["nation"],
-                 kind="AirBase" if air else "NavalBase", lat=lat, lon=continuous(lon),
+                 kind="AirBase" if air else site.get("kind", "NavalBase"), lat=lat, lon=continuous(lon),
                  income=0, startShare=0.25, supplyFrom=depot["id"])
         if air:
             b["field"] = dict(unit="nato_small_airbase", heading=site["heading"], lat=lat, lon=b["lon"])
@@ -98,6 +101,8 @@ def modernise(expanded):
     regional = json.loads(SPEC.with_name("regional-traffic.json").read_text(encoding="utf-8"))
     world["traffic"]["lanes"].extend(route["lane"] for route in regional["routes"])
     world["labels"].extend(regional["labels"])
+    for station in regional["research"]:
+        world["labels"].append({key: station[key] for key in ("text", "lat", "lon")})
     for side in world["sides"]:
         side["hq"] = "Coalition Maritime Headquarters"
         side["command"] = "Maritime Component Command"
@@ -163,6 +168,6 @@ def operations_manifest(world):
                         "rewards": "Native battle results and accepted Admiralty assignments; no custom currency or automatic transit reward.",
                         "supply": "Native depot production, convoys, ammunition airlifts and replenishment cargo. Credits are not physical supplies."},
         "geography": {"spec": "integration/world-sandbox/world-operations-2028.json",
-                      "corrected_airfields": 37, "added_airfields": 42, "added_southern_ports": 2, "southern_spec": "southern-access.json",
+                      "corrected_airfields": 37, "added_airfields": 44, "added_southern_ports": 6, "southern_spec": "southern-access.json",
                       "terrain_validation": "Geographic mask checked; native terrain and gameplay acceptance pending."},
     }

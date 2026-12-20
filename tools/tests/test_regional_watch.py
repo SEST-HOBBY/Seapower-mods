@@ -40,4 +40,7 @@ class RegionalWatch(unittest.TestCase):
         for label in SPEC["labels"]:
             self.assertEqual(WORLD["labels"].count(label),1)
             self.assertTrue(globe.is_ocean(label["lat"],label["lon"]))
+        for station in SPEC["research"]:
+            self.assertIn({k: station[k] for k in ("text","lat","lon")},WORLD["labels"])
+            self.assertLessEqual(WORLD["bounds"]["latMin"],station["lat"])
         self.assertFalse(any(b["lat"] < -60 for b in WORLD["bases"]))

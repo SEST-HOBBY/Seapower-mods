@@ -59,7 +59,7 @@ class RegionalExpansionTest(unittest.TestCase):
         self.assertNotEqual(self.original["id"], self.variant["id"])
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")
         self.assertEqual(self.variant["id"], "sest.world_sandbox_2028.regional")
-        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 59)
+        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 65)
         # 26 regional forces until 20 Dec 2026; six land-based helicopter Air
         # forces left (tools/check_campaign_helicopters.py, battle_1506 P0).
         self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 20 + DETAIL_FORCES)

@@ -3311,6 +3311,90 @@
         "lat": -36.7878,
         "lon": 174.63
       }
+    },
+    {
+      "id": "south_iquique",
+      "name": "Port of Iquique",
+      "side": "blue",
+      "nation": "Chile",
+      "kind": "Port",
+      "lat": -20.2,
+      "lon": -70.17,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chl_talcahuano"
+    },
+    {
+      "id": "south_port_said",
+      "name": "Port Said",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "Port",
+      "lat": 31.28,
+      "lon": 32.304,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria"
+    },
+    {
+      "id": "south_reunion",
+      "name": "Le Port (Reunion)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "Port",
+      "lat": -20.913,
+      "lon": 55.29,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon"
+    },
+    {
+      "id": "south_hobart",
+      "name": "Port of Hobart",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "Port",
+      "lat": -42.877867,
+      "lon": 147.347305,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_sbnt",
+      "name": "Natal Air Force Base",
+      "side": "blue",
+      "nation": "Brazil",
+      "kind": "AirBase",
+      "lat": -5.9114,
+      "lon": -35.2477,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_bra_rio",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 98.9,
+        "lat": -5.9114,
+        "lon": -35.2477
+      }
+    },
+    {
+      "id": "south_fmee",
+      "name": "Roland Garros Airport (Reunion)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "AirBase",
+      "lat": -20.8901,
+      "lon": 55.5189,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 102.5,
+        "lat": -20.8901,
+        "lon": 55.5189
+      }
     }
   ],
   "labels": [
@@ -3388,6 +3472,16 @@
       "text": "Gulf of Guinea",
       "lat": 1,
       "lon": 3
+    },
+    {
+      "text": "Casey Station",
+      "lat": -66.2822,
+      "lon": 110.5266
+    },
+    {
+      "text": "McMurdo Station",
+      "lat": -77.85,
+      "lon": 166.6667
     }
   ],
   "forces": [

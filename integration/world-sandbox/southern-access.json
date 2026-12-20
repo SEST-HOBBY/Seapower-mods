@@ -1,10 +1,184 @@
 {
   "policy": "Real facilities with scenario access in October 2028. Positions in degrees. Port anchors represent water near the facility. Airfields use a generic model with the main runway true heading. Future proposals remain outside the active world until reviewed.",
   "sites": [
-    {"id":"south_garden_island","nation":"Australia","name":"Fleet Base East (Garden Island)","reference":[-33.8654,151.2265],"anchor":[-33.859,151.2265],"source":"https://www.defence.gov.au/about/locations-property/base-induction/hmas-kuttabul","geometry":"https://en.wikipedia.org/wiki/Garden_Island_(New_South_Wales)"},
-    {"id":"south_devonport","nation":"NewZealand","name":"Devonport Naval Base","reference":[-36.83066,174.79099],"anchor":[-36.84,174.81],"source":"https://www.nzdf.mil.nz/navy/where-we-are/devonport/","geometry":"https://mapcarta.com/N8163439713"},
-    {"id":"south_ybtl","nation":"Australia","name":"RAAF Base Townsville","reference":[-19.2529,146.7665],"airport":"YBTL","heading":23.9,"source":"https://www.pilotnav.com/airport/YBTL"},
-    {"id":"south_nzwp","nation":"NewZealand","name":"RNZAF Base Auckland (Whenuapai)","reference":[-36.7878,174.63],"airport":"NZWP","heading":53.4,"source":"https://www.pilotnav.com/airport/NZWP"}
+    {
+      "id": "south_garden_island",
+      "nation": "Australia",
+      "name": "Fleet Base East (Garden Island)",
+      "reference": [
+        -33.8654,
+        151.2265
+      ],
+      "anchor": [
+        -33.859,
+        151.2265
+      ],
+      "source": "https://www.defence.gov.au/about/locations-property/base-induction/hmas-kuttabul",
+      "geometry": "https://en.wikipedia.org/wiki/Garden_Island_(New_South_Wales)"
+    },
+    {
+      "id": "south_devonport",
+      "nation": "NewZealand",
+      "name": "Devonport Naval Base",
+      "reference": [
+        -36.83066,
+        174.79099
+      ],
+      "anchor": [
+        -36.84,
+        174.81
+      ],
+      "source": "https://www.nzdf.mil.nz/navy/where-we-are/devonport/",
+      "geometry": "https://mapcarta.com/N8163439713"
+    },
+    {
+      "id": "south_ybtl",
+      "nation": "Australia",
+      "name": "RAAF Base Townsville",
+      "reference": [
+        -19.2529,
+        146.7665
+      ],
+      "airport": "YBTL",
+      "heading": 23.9,
+      "source": "https://www.pilotnav.com/airport/YBTL"
+    },
+    {
+      "id": "south_nzwp",
+      "nation": "NewZealand",
+      "name": "RNZAF Base Auckland (Whenuapai)",
+      "reference": [
+        -36.7878,
+        174.63
+      ],
+      "airport": "NZWP",
+      "heading": 53.4,
+      "source": "https://www.pilotnav.com/airport/NZWP"
+    },
+    {
+      "id": "south_iquique",
+      "nation": "Chile",
+      "name": "Port of Iquique",
+      "reference": [
+        -20.20037,
+        -70.15741
+      ],
+      "anchor": [
+        -20.2,
+        -70.17
+      ],
+      "supplyFrom": "home_chl_talcahuano",
+      "source": "https://epi.cl/wp-content/uploads/2026/01/Plan-Maestro-EPI-2025-DICIEMBRE-2025-20.01.26.pdf",
+      "kind": "Port"
+    },
+    {
+      "id": "south_port_said",
+      "nation": "Egypt",
+      "name": "Port Said",
+      "reference": [
+        31.247795,
+        32.304421
+      ],
+      "anchor": [
+        31.28,
+        32.304
+      ],
+      "supplyFrom": "home_egy_alexandria",
+      "source": "https://www.wilhelmsen.com/contacts-locations/locations/africa/egypt/ports/port-said/",
+      "kind": "Port",
+      "approach": "Offshore approach north of the port entrance to clear the land mask."
+    },
+    {
+      "id": "south_reunion",
+      "nation": "France",
+      "name": "Le Port (Reunion)",
+      "reference": [
+        -20.92,
+        55.2964
+      ],
+      "anchor": [
+        -20.913,
+        55.29
+      ],
+      "supplyFrom": "home_fra_toulon",
+      "source": "https://www.noonsite.com/place/reunion-island/pointe-des-galets-le-port/",
+      "kind": "Port"
+    },
+    {
+      "id": "south_hobart",
+      "nation": "Australia",
+      "name": "Port of Hobart",
+      "reference": [
+        -42.877867,
+        147.347305
+      ],
+      "anchor": [
+        -42.877867,
+        147.347305
+      ],
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "source": "https://www.wilhelmsen.com/contacts-locations/locations/oceania/australia/ports/hobart/",
+      "kind": "Port"
+    },
+    {
+      "id": "south_sbnt",
+      "nation": "Brazil",
+      "name": "Natal Air Force Base",
+      "reference": [
+        -5.9114,
+        -35.2477
+      ],
+      "airport": "SBNT",
+      "heading": 98.9,
+      "supplyFrom": "home_bra_rio",
+      "source": "https://www.pilotnav.com/airport/SBNT"
+    },
+    {
+      "id": "south_fmee",
+      "nation": "France",
+      "name": "Roland Garros Airport (Reunion)",
+      "reference": [
+        -20.8901,
+        55.5189
+      ],
+      "airport": "FMEE",
+      "heading": 102.5,
+      "supplyFrom": "home_fra_toulon",
+      "source": "https://www.pilotnav.com/airport/FMEE"
+    }
   ],
-  "lane":{"name":"Tasman Sea to northern New Zealand","weight":1,"points":[[-33.9,151.65],[-34.4,155.3],[-34.1,162.5],[-33.5,171.8],[-33.65,173.3],[-34.5,175.2],[-36.0,176.15]]}
+  "lane": {
+    "name": "Tasman Sea to northern New Zealand",
+    "weight": 1,
+    "points": [
+      [
+        -33.9,
+        151.65
+      ],
+      [
+        -34.4,
+        155.3
+      ],
+      [
+        -34.1,
+        162.5
+      ],
+      [
+        -33.5,
+        171.8
+      ],
+      [
+        -33.65,
+        173.3
+      ],
+      [
+        -34.5,
+        175.2
+      ],
+      [
+        -36.0,
+        176.15
+      ]
+    ]
+  }
 }

@@ -1,13 +1,22 @@
 GLOBAL COMMAND OPERATIONS (GCO)
 
 One new-game entry combines the original World Sandbox and the complete
-regional expansion: 196 bases, 328 forces, 59 patrols and 1,733 buy entries.
+regional expansion: 206 bases, 328 forces, 59 patrols and 1,733 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
 Use a new game for the full revised layout. 1.0 was tested on new games
 with Dynamic Campaign Mod 1.0.5; 1.1.1 runs with 1.0.5 and 1.0.6. Worlds
 from 0.25 and earlier need a new game.
+
+REGIONAL WATCH
+In a new global game open F11 on the campaign map. Overview shows up to
+four recent contact, intelligence warning or supply dispatches addressed
+to your side from the last 24 campaign hours. Open Admiralty to accept
+rescue, supply and escort orders when offered. DCM controls assignments.
+Casey and McMurdo appear as map references only. Southern ports and
+airfields use fictional wartime access and generic game facilities.
+See DCM-ADDONS.txt for optional building queues and ground divisions.
 
 GCO: NORTHERN FLANK 2028
 A second [Dynamic] entry is GCO cut down to the North Atlantic, the GIUK

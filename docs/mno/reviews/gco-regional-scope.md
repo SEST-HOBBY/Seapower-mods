@@ -1,6 +1,6 @@
 # Standard GCO regional scope for 1.2.1
 
-Both Standard and DCM Land use the same worldwide campaign. A new career gets all four new facilities and four extra civilian lanes. Both northern campaigns keep their own routes. No third-party extension is required for regional coverage.
+Both Standard and DCM Land use the same worldwide campaign. A new career gets all ten new facilities and four extra civilian lanes. Both northern campaigns keep their own routes. No third-party extension is required for regional coverage.
 
 The 18 November regional watch registry is preserved in docs/handoff/inputs/regional-watch-20261118.json. All 26 distinct referenced bases resolve. The old map limits are historical. Its 26 zones, 12 gates and six corridor families are planning records. They contain no detection polygons. The route sketches in regional-traffic.json use DCM's weighted civilian traffic model. They do not generate naval convoys or claim real-world commercial schedules.
 
@@ -11,4 +11,8 @@ The 18 November regional watch registry is preserved in docs/handoff/inputs/regi
 
 ## Release checks
 
-Run the regional builder and tools.tests.test_regional_watch and tools.tests.test_southern_access. Confirm the default world has 200 bases, 328 forces, 59 patrols and 15 lanes. Test a fresh US career with a sortie from port and a timed encounter separately. Inspect native terrain and traffic, return to the map, save and reload. Compare game time over 30 real seconds at 1x and 5x. Repeat with Land only after the standard baseline passes.
+Run the regional builder and tools.tests.test_regional_watch and tools.tests.test_southern_access. Confirm the default world has 206 bases, 328 forces, 59 patrols and 15 lanes. Test a fresh US career with a sortie from port and a timed encounter separately. Inspect native terrain and traffic, return to the map, save and reload. Compare game time over 30 real seconds at 1x and 5x. Repeat with Land only after the standard baseline passes.
+
+## Release integration
+
+Iquique, Port Said, Le Port and Hobart are supply ports. Natal and Roland Garros use generic airfield models. Casey and McMurdo are reference labels only. F11 Overview checks the last 128 messages while open and displays up to four recent friendly contact, supply or intelligence dispatches. Admiralty remains responsible for triggering, scoring and resolving rescue and supply tasks. No automated zone detection or polar missions are claimed.
