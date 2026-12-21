@@ -40,6 +40,7 @@ game survives (the unit spawns with a default fit, or not at all), and
 holding the sweep to those would keep it red for good.
 """
 import argparse
+from functools import lru_cache
 import re
 import sys
 from pathlib import Path
@@ -348,4 +349,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # One read-only CLI sweep can revisit a unit thousands of times. Keep
+    # the original resolver and cache its exact, case-sensitive queries only
+    # for this process. Imported checks still see edits between calls.
+    winning_file = lru_cache(maxsize=16384)(winning_file)
     main()

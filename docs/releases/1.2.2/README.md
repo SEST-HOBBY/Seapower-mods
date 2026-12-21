@@ -68,6 +68,10 @@ The archived capture covers 2,233 inherited files. Of these, 1,896 match the edi
 
 The 21 December reconstruction matched the original R4 update on all 30 SHA-256 hashes using the archived Workshop inputs and grid set. The three rebuilt Keel plugins matched the receipt. The published Gallery has 5,084 units. The campaign copy of MenuBackground now uses the same existing binary as its source, consolidated output and the captured pre-update Workshop item.
 
+All 28 development packs built from scratch. The release step then reproduced the original update byte for byte. Local checks passed for pack fidelity, game version, dependency order, vanilla drift (including the 22 October baseline), weapon employment, Gallery data and edition overrides. The 29 Gallery tests, six release tests and three preflight tests passed. These results cover the local checks listed here. The inventory and clean-output discrepancies below remain open.
+
+The alias check reported a missing upstream `stdm_base.ini` for `aces_aim-9m_stdm.ini`. Preflight checked 13,161 references across 50 mission seeds and reported 28 dangling references in five older seeds. No editor-crash condition or unresolved pylon store was detected. The read-only command now caches repeated file lookups for one run. Its report matched the archived preflight report byte for byte.
+
 The release profile test checks the 227 required IDs, the order of both MNO items, the land additions and the standard restore block. The separate historical export inventory still fails. Its manifest has 216 IDs, the source directory has 231 and the development catalogue has 232. Never use those totals as the subscriber count or rewrite the export manifest from an incomplete checkout. The published profile is the installation reference.
 
 Before tagging, compare the carried-forward paths against a verified subscriber inventory. A fresh generic build changes two navy emblems and the battle briefing manifest input hashes. Preserve the existing release assets until compared. The briefing image containers themselves rebuilt identically.
