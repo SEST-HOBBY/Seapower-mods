@@ -21,10 +21,38 @@ From the repository root run `python3 docs/releases/1.2.2/verify_release.py` at 
 
 The [update directory](update) preserves the released campaign definitions, profiles and release telemetry. The canonical Gallery HTML, JavaScript, README and launcher are in [dist](../../../integration/dist/SEST_Integration). The nine land grid binaries, three compiled DLLs and upstream Wasp derivative are identified by hash and are available in the verified install. This archive is intentionally incomplete as a standalone uploader. Preserve the complete installed 1.2.2 item for the next baseline.
 
-1. Start from the verified Workshop installation. Compare it against this release record before carrying forward changes. Do not replace the release with the raw canonical dist. Move the final campaign data into the world builders and compare the output with all three stored JSON files and the grid sets from the verified install before retiring the overlay.
-2. `python3 tools/build_all.py --from-scratch` builds 28 packs, computes specs after stat and cost inputs and consolidates. Check `python3 tools/build_encyclopedia_specs.py --check` and `python3 integration/edition/edition_gallery.py --check`. The canonical export had 5,089 units. The published one used the current release load order and available author captures through `tools/build_release_gallery.py RELEASE WORKSHOP --out OUTPUT`. TRAM and Controls & Settings lacked source exports. Recheck them on refresh.
-3. Run pack fidelity, vanilla drift, alias bases, weapon employment and preflight --all. The earlier baseline was 8f4bbde9. Previous checks found an upstream missing stdm_base.ini for aces_aim-9m_stdm and 28 unresolved references in five older mission seeds outside the upload. The 29 Gallery and 24 profile, display and world tests passed during preparation. Check the installed Gallery via file URL, including real image rendering.
-4. Preserve independent Keel and Loader versioning. AAR Keel, True Squadron, Reefwatch and Ghost Shark XXL remain separate review work. Pacific 2027 portrait reading remains distinct from the upstream full campaign's Extras requirement.
+## Rebuild the published update
+
+The standard 28-pack build produces the development tree. The Steam edition also carries forward files from the installed 1.2.1 item. Never publish the development tree or the 30-file update directory as a complete Workshop item.
+
+Run these commands from a clean checkout on Linux using Python 3.13, the dependencies pinned in the release workflow and .NET SDK 8.0.428. Set WORKSHOP to the archived Sea Power Workshop exports directory containing the numbered item folders, including the MNO data and Modern US Navy revision 690. Set LOADER to the compatible MNO Loader build directory, REFS to the matching game and Keel references, GRIDS to the verified item or original R4 update folder containing dynamic_campaigns, and OUT to an existing scratch directory outside the checkout and inputs. Use fresh output names.
+
+```bash
+python3 tools/build_all.py --from-scratch
+bash integration/mno-loader/build-keel-mods.sh "$OUT/plugins" "$LOADER" "$REFS"
+python3 tools/tests/test_workshop_122.py
+python3 docs/releases/1.2.2/rebuild.py --workshop "$WORKSHOP" --plugins "$OUT/plugins" --grids "$GRIDS" --out "$OUT/update"
+```
+
+[Rebuild](rebuild.py) applies the [campaign edits](campaign-edits.json) to the three generated campaigns and the global operations file. The edits include the changes carried forward from 1.2.1. A changed base stops the build before an array edit can target the wrong unit. For future releases, rebase those edits against the new world builder and review the results before updating any hashes.
+
+The script also reapplies two reload flags to the upstream Wasp, drops its measurement section, imports nine hash-checked grid files, takes the three newly compiled plugins and uses the published profile to regenerate Gallery data. The release texts and profiles are frozen inputs. The output directory appears only after all 30 pre-upload SHA-256 checks pass. A fresh Workshop download with newer dependencies can fail these checks. Keep original captures private. Do not substitute a new hash to accept a mismatch.
+
+### Check the whole installation
+
+After Steam finishes downloading, save [Measure-MNO122.ps1](Measure-MNO122.ps1) outside the game and run it in PowerShell. For a different Steam library add `-Item` followed by the full path to folder `3849057685`. The script reads that item and writes one local JSON report beside the script containing relative names, sizes and hashes. It never publishes anything.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\Downloads\Measure-MNO122.ps1"
+```
+
+Run `python3 docs/releases/1.2.2/compare_install.py INVENTORY.json` against the report. Expect 5,893 paths including the 30 R4 files. The checker accepts the one reviewed post-upload Wasp measurement variant. It reports extra local files separately. Keep the inventory from a verified installation and supply it as `--reference REFERENCE.json` for a second comparison of all expected file hashes, including inherited files. The initial inventory alone cannot prove that all inherited bytes match Steam. Use a separate clean subscriber installation for independent confirmation.
+
+### Development checks
+
+1. `python3 tools/build_all.py --from-scratch` builds 28 packs, computes specs after stat and cost inputs and consolidates. Check `python3 tools/build_encyclopedia_specs.py --check` and `python3 integration/edition/edition_gallery.py --check`. The canonical export had 5,089 units. The published one used the current release load order and available author captures through `tools/build_release_gallery.py RELEASE WORKSHOP --out OUTPUT`. TRAM and Controls & Settings lacked source exports. Recheck them on refresh.
+2. Run pack fidelity, vanilla drift, alias bases, weapon employment and preflight --all. The earlier baseline was 8f4bbde9. Previous checks found an upstream missing stdm_base.ini for aces_aim-9m_stdm and 28 unresolved references in five older mission seeds outside the upload. The 29 Gallery and 24 profile, display and world tests passed during preparation. Check the installed Gallery via file URL, including real image rendering.
+3. Preserve independent Keel and Loader versioning. AAR Keel, True Squadron, Reefwatch and Ghost Shark XXL remain separate review work. Pacific 2027 portrait reading remains distinct from the upstream full campaign's Extras requirement.
 
 ## Priorities for the next maintainer
 
