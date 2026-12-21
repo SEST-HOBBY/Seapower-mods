@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import re
 import unittest
 
 from pathlib import Path
@@ -33,6 +34,26 @@ class ReleaseTests(unittest.TestCase):
                 rebuild.check(data, self.files[key], key)
                 with self.assertRaises(ValueError):
                     rebuild.campaign(rebuild.DIST / key, dict(recipe, base='0'*64))
+
+    def test_published_profiles(self):
+        root = rebuild.HERE / 'update'
+        def read(name):
+            return (root / name).read_text(encoding='utf-8-sig')
+
+        def profile(text):
+            rows = re.findall(r'^Mod(\d+)Directory=(\d+)$', text, re.M)
+            self.assertEqual([int(i) for i, _ in rows], list(range(1, len(rows)+1)))
+            self.assertIn(f'NumberOfModFiles={len(rows)}\n', text)
+            return [item for _, item in rows]
+
+        standard = profile(read('LOAD-ORDER.txt'))
+        self.assertEqual(standard[:2], ['3857664985', '3849057685'])
+        required = re.findall(r'^(\d{10})\s+', read('REQUIRED-MODS.txt'), re.M)
+        self.assertEqual(len(set(required)), 227)
+        self.assertCountEqual(standard[2:], required)
+        _, land, restore = read('DCM-LAND-PROFILES.ini').split('[LoadOrderProfile_')
+        self.assertEqual(profile(land), standard + ['3847479552', '3849094699'])
+        self.assertEqual(profile(restore), standard)
 
     def test_inventory(self):
         self.assertEqual(len(self.rows), 5893)

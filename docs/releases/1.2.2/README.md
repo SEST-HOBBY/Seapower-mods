@@ -54,6 +54,14 @@ Run `python3 docs/releases/1.2.2/compare_install.py INVENTORY.json` against the 
 2. Run pack fidelity, vanilla drift, alias bases, weapon employment and preflight --all. The earlier baseline was 8f4bbde9. Previous checks found an upstream missing stdm_base.ini for aces_aim-9m_stdm and 28 unresolved references in five older mission seeds outside the upload. The 29 Gallery and 24 profile, display and world tests passed during preparation. Check the installed Gallery via file URL, including real image rendering.
 3. Preserve independent Keel and Loader versioning. AAR Keel, True Squadron, Reefwatch and Ghost Shark XXL remain separate review work. Pacific 2027 portrait reading remains distinct from the upstream full campaign's Extras requirement.
 
+## Reconciliation status
+
+The 21 December reconstruction matched the original R4 update on all 30 SHA-256 hashes using the archived Workshop inputs and grid set. The three rebuilt Keel plugins matched the receipt. The published Gallery has 5,084 units. The campaign copy of MenuBackground now uses the same existing binary as its source, consolidated output and the captured pre-update Workshop item.
+
+The release profile test checks the 227 required IDs, the order of both MNO items, the land additions and the standard restore block. The separate historical export inventory still fails. Its manifest has 216 IDs, the source directory has 231 and the development catalogue has 232. Never use those totals as the subscriber count or rewrite the export manifest from an incomplete checkout. The published profile is the installation reference.
+
+Before tagging, compare the carried-forward paths against a verified subscriber inventory. A fresh generic build changes two navy emblems and the battle briefing manifest input hashes. Preserve the existing release assets until compared. The briefing image containers themselves rebuilt identically.
+
 ## Priorities for the next maintainer
 
 1. Check DCMBuildings.dll and DCMGroundForces.dll in Keel with standard, each extension alone and both. Start new Theatre Commander careers with new rules. Record building queues, points, division purchases and assignments before and after a save, reload and battle. Investigate a Loader change only if startup evidence identifies a Loader issue.
