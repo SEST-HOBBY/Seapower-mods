@@ -48,6 +48,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\Downloads\Measure
 
 Run `python3 docs/releases/1.2.2/compare_install.py INVENTORY.json` against the report. Expect 5,893 paths including the 30 R4 files. The checker accepts the one reviewed post-upload Wasp measurement variant. It reports extra local files separately. Keep the inventory from a verified installation and supply it as `--reference REFERENCE.json` for a second comparison of all expected file hashes, including inherited files. The initial inventory alone cannot prove that all inherited bytes match Steam. Use a separate clean subscriber installation for independent confirmation.
 
+### Reconcile the 5,863 inherited files
+
+Run the following from the repository root, using the archived edition plan, the original pre-update capture and the new hash inventory. Omit the last two options for a coverage report without an installed item. The comparison ignores paths replaced by R4 and requires every other path in the edition plan.
+
+```bash
+python3 docs/releases/1.2.2/audit_inherited.py local-content-plan.json ARCHIVED_ITEM --installed INVENTORY.json --details
+```
+
+The archived capture covers 2,233 inherited files. Of these, 1,896 match the edition plan and 337 differ by SHA-256. The other 3,630 have no pre-update sample. These counts describe coverage, not confirmed defects. Check differences for measurements, local assembly and earlier release changes before altering any source. Keep captures and inventory reports private.
+
 ### Development checks
 
 1. `python3 tools/build_all.py --from-scratch` builds 28 packs, computes specs after stat and cost inputs and consolidates. Check `python3 tools/build_encyclopedia_specs.py --check` and `python3 integration/edition/edition_gallery.py --check`. The canonical export had 5,089 units. The published one used the current release load order and available author captures through `tools/build_release_gallery.py RELEASE WORKSHOP --out OUTPUT`. TRAM and Controls & Settings lacked source exports. Recheck them on refresh.

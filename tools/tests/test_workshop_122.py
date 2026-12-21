@@ -3,11 +3,13 @@ import io
 import json
 import re
 import unittest
+from tempfile import TemporaryDirectory
 
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs/releases/1.2.2"))
+import audit_inherited
 import compare_install
 import rebuild
 sys.path.pop(0)
@@ -68,6 +70,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.audit(), 0)
         self.rows['gallery/gallery.js'] = self.rows[rebuild.WASP]
         self.assertEqual(self.audit(), 1)
+
+    def test_inherited_plan(self):
+        manifest = json.loads((rebuild.HERE / 'update.json').read_bytes())
+        plan = {'format': 'mno-local-content-plan/1',
+                'files': [{'path': key, 'sha256': 'a'*64} for key in manifest['known']
+                          if key not in self.files]}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / '_info.ini').touch()
+            rows = dict(audit_inherited.compare(plan, root, self.rows))
+            self.assertEqual(len(rows), 5863)
+            self.assertEqual(set(rows.values()), {'matches plan'})
+            self.assertNotIn(rebuild.WASP, rows)
+            plan['files'].pop()
+            with self.assertRaises(ValueError):
+                list(audit_inherited.compare(plan, root, self.rows))
 
     def test_inherited_drift(self):
         previous = self.rows.copy()
