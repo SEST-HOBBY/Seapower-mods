@@ -6,9 +6,10 @@
 # Strike F8 window), Contact Log, Combat Cost Tracker, Identify Expanded and
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
-# ini save fix, loadout merge, moving zoned weather (mission weather fronts,
-# the sensors that see them and the tactical map's layer), gridded weather
-# data sets and the sensors' weather in DCM battles against the game.
+# ini save fix, loadout merge, unit rules, the mission editor's date and world
+# places, moving zoned weather (mission weather fronts, the sensors that see
+# them and the tactical map's layer), gridded weather data sets and the
+# sensors' weather in DCM battles against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
 # or data/author-images.json (tools/sync_game_builds.py writes both into the
 # plugins), and the features run on it.
@@ -97,6 +98,8 @@ t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRule
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
+t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
+t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
@@ -167,6 +170,9 @@ run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFi
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
+run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
+    "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

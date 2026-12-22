@@ -13,7 +13,7 @@ across every campaign in the pack.
   3806197116    a unit a mission places          Civilian AS350 Ecureuil/AStar MOD
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
   3820759806    a hull variant in use            Euromod - Modern Royal Australian Navy Mod
-  3812454152    a hull variant in use            Euromod-HD Hyundai Export Ships Mod
+  3812454152    a unit a mission places          Euromod-HD Hyundai Export Ships Mod
   3789208859    a weapon a loadout hangs         Euromod-South Korea Navy
   3508275114    a unit a mission places          Ground Upgrade: SPAA
   3549377308    a unit a mission places          Iran Bell-212

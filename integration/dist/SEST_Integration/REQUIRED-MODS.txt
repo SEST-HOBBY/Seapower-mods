@@ -64,7 +64,7 @@ Workshop id   supplies                         mod
 3630495619    a unit a mission places          Euromod - Cold War Spanish Navy
 3629144864    a weapon a loadout hangs         Euromod - Main Pack
 3599752717    a unit a mission places          Euromod - Modern British Navy
-3444379330    a hull variant in use            Euromod - Modern Dutch navy
+3444379330    a unit a mission places          Euromod - Modern Dutch navy
 3575847216    a unit a mission places          Euromod - Modern German Navy
 3807164392    a unit a mission places          Euromod - Modern Indian Navy
 3488139470    a unit a mission places          Euromod - Modern Italian Navy
@@ -72,7 +72,7 @@ Workshop id   supplies                         mod
 3642656500    a unit a mission places          Euromod - Modern Nordic Navy
 3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
 3731208477    a unit a mission places          Euromod - Modern Spanish Navy
-3812454152    a hull variant in use            Euromod-HD Hyundai Export Ships Mod
+3812454152    a unit a mission places          Euromod-HD Hyundai Export Ships Mod
 3789208859    a unit a mission places          Euromod-South Korea Navy
 3448845252    a unit a mission places          F-117 Nighthawk
 3636386513    a weapon a loadout hangs         F-15 EX Eagle II
@@ -106,7 +106,7 @@ Workshop id   supplies                         mod
 3776340577    a unit a mission places          Ka-27RLD
 3722749887    a unit a mission places          KC-135 STRATOTANKER
 3744475027    a unit a mission places          KC-46A Pegasus - Strategic Tanker
-3406985435    a hull variant in use            Kirov-class (Pyotr Velikiy Upgrade)
+3406985435    a unit a mission places          Kirov-class (Pyotr Velikiy Upgrade)
 3559495372    a unit a mission places          Lockheed AC-130 Pack
 3842721832    a unit a mission places          Marine Fauna Expansion
 3740293822    a unit a mission places          McDonnell Douglas KC-10A Extender - Strategic Tanker
@@ -140,7 +140,7 @@ Workshop id   supplies                         mod
 3812111085    a unit a mission places          PLAAF Aircraft Pack
 3594891803    a unit a mission places          PLAN Submarines
 3774859959    a unit a mission places          PLAN Type 001 Aircraft Carrier Liaoning
-3774572038    a hull variant in use            PLAN Type 071 Amphibious Transport Dock
+3774572038    a unit a mission places          PLAN Type 071 Amphibious Transport Dock
 3399699218    a unit a mission places          Project 2498 Zyetseth Class Assault Vessel
 3843495110    a weapon a loadout hangs         RAN / Echidna SRT-01
 3843501029    a unit a mission places          RAN Ghost Shark XL-AUV
@@ -150,11 +150,11 @@ Workshop id   supplies                         mod
 3413868677    a unit a mission places          Red Storm Arsenal
 3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
 3455404959    a hull variant in use            Royal Australian Defence Forces
-3378409795    a hull variant in use            Royal Navy Type 23 'Duke Class' Frigate [OLD]
+3378409795    a unit a mission places          Royal Navy Type 23 'Duke Class' Frigate [OLD]
 3373356293    a unit a mission places          Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
 3796113927    a unit a mission places          RQ-180 White Bat Airframe
 3603306548    a unit a mission places          Russian Ground Enhancement Series 1: Artillery
-3597650470    a hull variant in use            Russian Navy 21
+3597650470    a unit a mission places          Russian Navy 21
 3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
 3652906664    a unit a mission places          S-300PMU2
 3524446392    a unit a mission places          S-350 Vityaz
@@ -192,7 +192,7 @@ Workshop id   supplies                         mod
 3737267013    a unit a mission places          United States Naval Aviation
 3806466625    a unit a mission places          V-22 Osprey / SV-22 2024 ASW prototype
 3478767194    a unit a mission places          VH-3D Marine One MOD
-3433957933    a hull variant in use            Virginia-, Seawolf-, and Ohio-class Submarines
+3433957933    a unit a mission places          Virginia-, Seawolf-, and Ohio-class Submarines
 3526982088    a weapon a loadout hangs         XIAN JH-7A (歼轰-7A 飞豹)
 3782020901    a unit a mission places          Y-20 / KJ-3000
 3796349767    a unit a mission places          YF-23 Black Widow II

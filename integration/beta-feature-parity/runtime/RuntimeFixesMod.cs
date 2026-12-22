@@ -439,6 +439,22 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
 			// it to battles.
 			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
+			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
+			// first"): MNO's unit rules (integration/unit-rules/rules.json)
+			// reach every unit as the game reads it, including mods MNO has
+			// never seen, and only add keys a unit leaves unset (UnitRules.cs,
+			// UnitRulesRules.cs). UnitRules=0 leaves the build-time patches only.
+			UnitRules.Start(assembly, Policy.TextOption(lines, "UnitRules", "1") == "1");
+			// Default on (owner, 19 Dec 2026: in the mission editor "I want to
+			// see all of these bases, locations, strategic points across the
+			// globe, not just nicely shown in Europe. And the default time is
+			// modern day"): a new mission starts today instead of in 1985, and
+			// the editor's map also shows the game's other lists of places and
+			// MNO's own (EditorDefaults.cs, EditorDefaultsRules.cs).
+			// EditorModernDate=0 and EditorWorldPlaces=0 leave the editor as
+			// the game ships it.
+			EditorDefaults.Start(assembly, Policy.TextOption(lines, "EditorModernDate", "1"),
+				Policy.TextOption(lines, "EditorWorldPlaces", "1"), fullName);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

@@ -2346,13 +2346,23 @@ class RosterAndSeahawk(unittest.TestCase):
 
     def test_a_sold_hull_credits_its_variants_file(self):
         # Until 28 Oct 2026 a sold hull's own variants file was credited only
-        # where a mission placed the hull: Euromod-Philippine-Navy writes the
-        # BRP Antonio Luna's, under SEST Replenishment's hull file.
-        uid = "pn_ffg-150"
+        # where a mission placed the hull. The example has to be a hull whose
+        # file and variants file have different holders: SEST Replenishment
+        # ships the BRP Tarlac whole (its supply system), and Philippines:
+        # The Luzon Line writes its variants. Until the update after 1.2.3 the
+        # example was the BRP Antonio Luna, whose hull was a copy shipped
+        # for the reload flag alone; that is a patch now, the hull is its
+        # author's again, and the author is credited for the hull itself.
+        uid = "phl_lpd_tarlac"
         holder = bp.owner(f"vessels/{uid}_variants.ini")
         self.assertNotEqual(holder, bp.owner(f"vessels/{uid}.ini"))
         credits = self.sulu_credits((uid, ["Variant1"]))
         self.assertEqual(credits[holder], ("variant", f"{uid} Variant1"))
+        uid = "pn_ffg-150"
+        holder = bp.owner(f"vessels/{uid}_variants.ini")
+        self.assertEqual(holder, bp.owner(f"vessels/{uid}.ini"))
+        credits = self.sulu_credits((uid, ["Variant1"]))
+        self.assertEqual(credits[holder], ("roster", f"{uid} at 100 points"))
 
     def test_a_sold_hull_credits_the_rounds_its_fit_hangs(self):
         # Red Storm Arsenal's Burke Flight IIA (2003), forked by SEST
@@ -2375,16 +2385,17 @@ class RosterAndSeahawk(unittest.TestCase):
                 self.assertEqual(credits[owner], ("store", f"{uid} / {rid}"))
 
     def test_a_sold_hull_credits_its_variants_file_and_not_its_deck(self):
-        # Modern German Navy writes the F124's variants file and the NH90 on
-        # its default deck: it is credited for the variant, and the NH90,
-        # which no roster sells, is credited nothing.
+        # Modern German Navy writes the F124, its variants file and the NH90
+        # on its default deck: it is credited for the hull the roster sells
+        # (for the variant only, while SEST Replenishment shipped a copy of
+        # the hull), and the NH90, which no roster sells, is credited nothing.
         uid = "ger_ffg_f124_MLU"
         holder = bp.owner(f"vessels/{uid}_variants.ini")
         self.assertEqual(holder, bp.owner("aircraft/ger_nh90.ini"))
         kind, path = bp.unit_file(uid)
         self.assertIn("ger_nh90", bp.deck_aircraft(uid, kind, path, "Variant1", {}))
         credits = self.sulu_credits((uid, ["Variant1"]))
-        self.assertEqual(credits[holder], ("variant", f"{uid} Variant1"))
+        self.assertEqual(credits[holder], ("roster", f"{uid} at 100 points"))
         self.assertEqual(self.names(credits, "ger_nh90"), {})
 
     def test_a_sold_hull_credits_every_fit_it_offers(self):
@@ -7670,7 +7681,10 @@ class PluginsFolder(unittest.TestCase):
         self.assertEqual(sorted(f.name for f in folder.iterdir()),
                          ["MENU_CREDITS.txt", "README.txt", "SEST.ContactsFix.dll",
                           "SEST.MenuBackground.dll", "SEST.RuntimeFixes.dll", "SEST_RUNTIME_README.txt",
-                          "sest_menu.ini", "sest_menu.mp4", "sest_runtime.ini"])
+                          "editor-places", "sest_menu.ini", "sest_menu.mp4", "sest_runtime.ini"])
+        # The mission editor's place lists ride with the Runtime that reads them.
+        self.assertEqual(sorted(f.name for f in (folder / "editor-places").iterdir()),
+                         sorted(f.name for f in (bp.ROOT / "integration/editor-places/editor-places").glob("*.ini")))
         self.assertEqual(sorted(f.name for f in self.tmp.rglob("*.dll")),
                          ["SEST.ContactsFix.dll", "SEST.MenuBackground.dll", "SEST.RuntimeFixes.dll"])
         self.assertEqual([f for f in self.tmp.rglob("*") if f.suffix in (".cs", ".py")], [])

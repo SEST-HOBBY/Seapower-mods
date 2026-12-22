@@ -10,10 +10,10 @@ This campaign reaches 86 of the enabled mods and packs; 6 more are required by a
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 31 |
-| `variant` | supplies the hull variant a placed or sold unit uses | 9 |
+| `unit` | places the unit; this mod wins its file | 33 |
+| `variant` | supplies the hull variant a placed or sold unit uses | 2 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 5 |
-| `roster` | the requisition roster prices it, so the player can buy it | 13 |
+| `roster` | the requisition roster prices it, so the player can buy it | 18 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 19 |
 | `asset` | supplies a model folder a placed or sold unit's file draws from | 8 |
 | `deck` | widens a placed or sold deck's AircraftSupported to an airframe the campaign flies from it | 1 |
@@ -36,17 +36,17 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `dingtools-weapon-pack` | Dingtools Weapon Pack | `store` | airbase_raaf_east_sale deck / raaf_f-35a / dts_aim-260 | Turning North |
 | `e-3g` | <<E-3G>> | `roster` | usaf_e-3g at 90 points | requisition roster |
 | `eurofighter-typhoon` | Eurofighter Typhoon | `roster` | eu_ef2000_fgr4_late at 45 points | requisition roster |
-| `euromod-british` | Euromod - Modern British Navy | `variant` | rn_ddg_type45_26 Variant3 | requisition roster |
+| `euromod-british` | Euromod - Modern British Navy | `roster` | rn_opv_river_batch2 at 80 points | requisition roster |
 | `euromod-dutch` | Euromod - Modern Dutch navy | `roster` | rnn_ffg_hol at 100 points | requisition roster |
-| `euromod-german` | Euromod - Modern German Navy | `variant` | ger_ffg_f124_MLU Variant1 | requisition roster |
+| `euromod-german` | Euromod - Modern German Navy | `roster` | ger_ffg_f125_MLU at 300 points | requisition roster |
 | `euromod-italian-modern` | Euromod - Modern Italian Navy | `roster` | ita_fs_ppx at 100 points | requisition roster |
 | `euromod-jmsdf` | Euromod - Modern Japanese Maritime Self Defence Force | `roster` | jmsdf_sh-60j at 18 points | requisition roster |
 | `euromod-main` | Euromod - Main Pack | `store` | ran_ffh_anzac / eu_mu_90_ship | Southern Departure |
-| `euromod-nordic` | Euromod - Modern Nordic Navy | `variant` | knm_cor_skjold Variant1 | requisition roster |
+| `euromod-nordic` | Euromod - Modern Nordic Navy | `roster` | hdms_iver_huitfeldt at 400 points | requisition roster |
 | `euromod-ran` | Euromod - Modern Royal Australian Navy Mod | `unit` | E7A_Wedgetail | Cold Route |
-| `euromod-south-korea` | Euromod-South Korea Navy | `variant` | ko_ddg-995 Variant1 | requisition roster |
+| `euromod-south-korea` | Euromod-South Korea Navy | `roster` | ko_ddh-971 at 220 points | requisition roster |
 | `euromod-spanish-cold-war` | Euromod - Cold War Spanish Navy | `roster` | ae_ffg_santa_maria_late at 220 points | requisition roster |
-| `euromod-spanish-modern` | Euromod - Modern Spanish Navy | `variant` | ae_lhd_juan_carlos Variant1 | requisition roster |
+| `euromod-spanish-modern` | Euromod - Modern Spanish Navy | `roster` | ae_opv_meteoro at 100 points | requisition roster |
 | `f-15e-strike-eagle` | F-15E StrikeEagle | `roster` | usaf_f-15e_SE at 45 points | requisition roster |
 | `f-15ex` | F-15 EX Eagle II | `store` | airbase_raaf_williamtown deck / usaf_f-15ex_SEII / dts_anaaq-13 | Tasman Crossing |
 | `f-16c-modern` | F-16C Fighting Falcon (modern) | `store` | usaf_f-15e_SE / usn_aim-7m | requisition roster |
@@ -67,8 +67,8 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `liaoning-type-001` | PLAN Type 001 Aircraft Carrier Liaoning | `unit` | plan_cv16_liaoning | Cold Route |
 | `marine-fauna-expansion` | Marine Fauna Expansion | `unit` | bio_mf_orca | Beneath the South |
 | `merchants-expanded` | Merchants Expanded | `unit` | civ_ms_mairangi_bay | Southern Departure |
-| `modern-plan-systems` | Modern PLAN Systems | `unit` | plan_type_054a_p5 deck / plan_z-9f | Southern Departure |
-| `modern-us-navy` | Modern US Navy | `variant` | usn_ssn_virginia_block2 | Approaches |
+| `modern-plan-systems` | Modern PLAN Systems | `unit` | plan_type_054a_p5 | Southern Departure |
+| `modern-us-navy` | Modern US Navy | `unit` | usn_ssn_virginia_block2 | Approaches |
 | `mogami-frigate` | Mogami-class Frigate | `variant` | js_ffg_mogami Variant2 | requisition roster |
 | `mq-28-ghost-bat` | Boeing MQ-28A & MQ-28N Ghost Bat | `unit` | raaf_mq-28a | Southern Air Bridge |
 | `mq-9-reaper` | General Atomics MQ-9 Reaper | `squadron` | airbase_raaf_edinburgh deck / usaf_mq-9a | Southern Departure |
@@ -86,7 +86,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `re-power-resupply` | RE-power: the resupply mod | `unit` | civ_ms_freighter_d | Southern Departure |
 | `red-storm-arsenal` | Red Storm Arsenal | `store` | usn_cvn_gerald_r_ford / usn_rim_116c | requisition roster |
 | `road-mobile-icbms` | Road Mobile ICBMs (Topol-M, DF-41) | `asset` | ran_ddg_hobart / ships/materials/shared | Cold Route |
-| `russian-navy-21` | Russian Navy 21 | `variant` | rfn_cvt_20380_7-12 | Beneath the South |
+| `russian-navy-21` | Russian Navy 21 | `unit` | rfn_cvt_20380_7-12 | Beneath the South |
 | `russian-submarines` | Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes) | `unit` | wp_ssn_akula | Silent Track |
 | `the-redfor-mod` | THE REDFOR MOD | `asset` | wp_il-78 / materials/ships | Macquarie Passage |
 | `tu-95-as-15` | Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke) | `store` | airfield_small_1 deck / usaf_f-4e / usn_rockeye | Southern Departure |

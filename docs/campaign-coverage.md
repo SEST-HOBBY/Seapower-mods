@@ -10,8 +10,8 @@ This campaign reaches 245 of the enabled mods and packs; 1 more are required by 
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 142 |
-| `variant` | supplies the hull variant a placed or sold unit uses | 10 |
+| `unit` | places the unit; this mod wins its file | 147 |
+| `variant` | supplies the hull variant a placed or sold unit uses | 5 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 8 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 10 |
 | `asset` | supplies a model folder a placed or sold unit's file draws from | 6 |
@@ -52,7 +52,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `buk-m3` | BUK-M3 | `variant` | wp_buk-m3 | Second Ring |
 | `cdg-modern-french-navy` | Charles De Gaulle & Modern French Navy Pack (WIP) | `unit` | fr_cvn_charles-de-gaulle | The Relief Ship |
 | `ch-53e-standalone` | CH-53E Standalone v0.1.0 | `unit` | usmc_ch53_standalone | Rig Seventeen |
-| `chinese-navy-plan` | Chinese Navy (PLAN) | `unit` | pla_airbase_modern deck / plan_j-15a | The Open Door |
+| `chinese-navy-plan` | Chinese Navy (PLAN) | `unit` | plan_em_sovremenny | Weapons Free |
 | `civil-aircraft-airbus` | Civil Aircraft Mod (Airbus Family) | `unit` | civ_a320 | White Water |
 | `civil-airliners-mega-pack` | Civil Airliners Mega Pack | `external` | civilian airliners and freighters (`civ_` ids) for the mission editor; no authored mission places one | - |
 | `civil-airliners-vip` | Civil Airliners - VIP & State Transports | `external` | government and royal transports on the Mega Pack's models, for the mission editor; no authored mission places one | - |
@@ -74,18 +74,18 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `eurofighter-typhoon` | Eurofighter Typhoon | `unit` | raf_ef2000_fgr4_late | Western Passage |
 | `euromod-anchorchain-expansion` | Euromod - Anchorchain Expansion Pack | `library` | well-deck and effects framework: the effects library, `systems/` mappings and ammunition overwrites that the EuroMod hulls in WESTERN PASSAGE and THE RELIEF SHIP resolve through | - |
 | `euromod-brazil` | Euromod-Brazilian Armed Forces(2000) | `external` | Brazilian Navy and naval air arm (service 1976-2029) outside every SEST theatre; placed by no installed campaign | - |
-| `euromod-british` | Euromod - Modern British Navy | `unit` | rn_ddg_type45 deck / rn_merlin_hm2 | Western Passage |
+| `euromod-british` | Euromod - Modern British Navy | `unit` | rn_ddg_type45 | Western Passage |
 | `euromod-chile` | EUROMOD-Armada de Chile | `external` | Chilean Navy and Air Force of 2005-2021 outside every SEST theatre; the world campaign's Chilean bases field it, and its Thomson-class boats stand in for four navies' Type 209s | - |
-| `euromod-dutch` | Euromod - Modern Dutch navy | `variant` | rnn_ffg_karel_mlu | Western Passage |
-| `euromod-german` | Euromod - Modern German Navy | `unit` | ger_ffg_f124 deck / ger_sea_lynx_mk88 | Western Passage |
-| `euromod-italian-modern` | Euromod - Modern Italian Navy | `unit` | ita_ffg_fremm_asw deck / ita_sh90 | Western Passage |
+| `euromod-dutch` | Euromod - Modern Dutch navy | `unit` | rnn_ffg_karel_mlu | Western Passage |
+| `euromod-german` | Euromod - Modern German Navy | `unit` | ger_ffg_f124 | Western Passage |
+| `euromod-italian-modern` | Euromod - Modern Italian Navy | `unit` | ita_ffg_fremm_asw | Western Passage |
 | `euromod-jmsdf` | Euromod - Modern Japanese Maritime Self Defence Force | `unit` | js_ffg_mogami deck / jmsdf_sh-60k | Common Sea |
 | `euromod-main` | Euromod - Main Pack | `store` | ran_ffh_anzac / eu_mu_90_ship | White Water |
-| `euromod-nordic` | Euromod - Modern Nordic Navy | `unit` | hdms_iver_huitfeldt deck / dk_mh-60r | Western Passage |
+| `euromod-nordic` | Euromod - Modern Nordic Navy | `unit` | hdms_iver_huitfeldt | Western Passage |
 | `euromod-ran` | Euromod - Modern Royal Australian Navy Mod | `unit` | E7A_Wedgetail | Steel Highway |
-| `euromod-south-korea` | Euromod-South Korea Navy | `unit` | ko_ddg-991 deck / rok_mk99_a | Blind Horizon |
+| `euromod-south-korea` | Euromod-South Korea Navy | `unit` | ko_ddg-991 | Blind Horizon |
 | `euromod-spanish-cold-war` | Euromod - Cold War Spanish Navy | `unit` | ae_lhd_juan_carlos deck / spa_ab212 | The Relief Ship |
-| `euromod-spanish-modern` | Euromod - Modern Spanish Navy | `unit` | ae_lhd_juan_carlos deck / spa_av-8b_plus | The Relief Ship |
+| `euromod-spanish-modern` | Euromod - Modern Spanish Navy | `unit` | ae_lhd_juan_carlos | The Relief Ship |
 | `f-117` | F-117 Nighthawk | `unit` | usaf_f-117 | Before the Lifeline |
 | `f-15e-strike-eagle` | F-15E StrikeEagle | `unit` | usaf_f-15e_SE | The Long Perimeter |
 | `f-15ex` | F-15 EX Eagle II | `store` | airbase_raaf_darwin deck / usaf_f-15ex_SEII / dts_anaaq-13 | White Water |
@@ -134,8 +134,8 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `kc-10a` | McDonnell Douglas KC-10A Extender - Strategic Tanker | `unit` | usaf_kc-10a_extender | Before the Lifeline |
 | `kc-135` | KC-135 STRATOTANKER | `unit` | airbase_raaf_tindal deck / usaf_stratotanker | Blind Horizon |
 | `kc-46a` | KC-46A Pegasus - Strategic Tanker | `unit` | airbase_raaf_darwin deck / usaf_kc-46a_warp | White Water |
-| `kirov-pyotr-velikiy` | Kirov-class (Pyotr Velikiy Upgrade) | `variant` | wp_rkr_kirov_improved | Return Passage |
-| `kuznetsov-1143-5` | 1143.5 Kuznetsov | `unit` | ru_cv_kuznetsov deck / wp_su-33 | Return Passage |
+| `kirov-pyotr-velikiy` | Kirov-class (Pyotr Velikiy Upgrade) | `unit` | wp_rkr_kirov_improved | Return Passage |
+| `kuznetsov-1143-5` | 1143.5 Kuznetsov | `unit` | ru_cv_kuznetsov | Return Passage |
 | `liaoning-type-001` | PLAN Type 001 Aircraft Carrier Liaoning | `unit` | plan_lpd_type_071 deck / planaf_z-20j | Weapons Free |
 | `mare-nostrum-28` | Mare Nostrum '28 | `external` | a third-party Task Force Mode campaign (11 missions, Mediterranean 2028) that ships no unit, round or system; its missions place other mods' units, all of them in the order | - |
 | `merchants-expanded` | Merchants Expanded | `unit` | civ_ms_mairangi_bay | White Water |
@@ -152,7 +152,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `modern-plan-systems` | Modern PLAN Systems | `unit` | plan_ss_type_039b | Steel Highway |
 | `modern-russian-airbase` | Modern Russian Airbase (Large) | `variant` | wp_airbase_modern | The Open Door |
 | `modern-us-airbase` | Modern US Airbase | `unit` | airbase_us | Steel Highway |
-| `modern-us-navy` | Modern US Navy | `unit` | usn_ddg_burke_f3_125 | Fujian's Shadow |
+| `modern-us-navy` | Modern US Navy | `unit` | usn_cvn_nimitz_2025 | The Open Door |
 | `mogami-frigate` | Mogami-class Frigate | `variant` | js_ffg_mogami | Common Sea |
 | `more-su-24m-variants` | MORE SU-24M VARIANTS | `unit` | wp_su-24mp | Western Passage |
 | `mq-25a-stingray` | Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD) | `external` | the MQ-25A tanker and EW drone (ServiceDate 2021) joins the Ford, Ford EASR and Nimitz 2025 air groups through its own `#!extend` of their [AirGroup], which the game applies in play; no authored mission names it | - |
@@ -181,14 +181,14 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `rats-sensor-views` | R.A.T.S. Sensor Views | `library` | R.A.T.S. Sensor Views: sensor board, radar scope and sonar display windows, code only; it works in every mission and no mission may depend on it | - |
 | `re-power-resupply` | RE-power: the resupply mod | `unit` | civ_ms_freighter_a | White Water |
 | `real-photos-aircraft` | Real photos of airplanes and helicopters | `library` | encyclopedia profile pictures only (ui/profiles/), no unit, round or text file; nothing a mission can place | - |
-| `red-storm-arsenal` | Red Storm Arsenal | `unit` | _narco_narcosub_adv | The Quiet Passenger |
+| `red-storm-arsenal` | Red Storm Arsenal | `unit` | ir_ptg_peykaap_3 | White Water |
 | `rn-lynx-has3-old` | Royal Navy Westland Lynx HAS.3 Kitbash [OLD] | `unit` | rn_wildcat | Western Passage |
-| `rn-type23-old` | Royal Navy Type 23 'Duke Class' Frigate [OLD] | `variant` | rn_type23_refit | Western Passage |
+| `rn-type23-old` | Royal Navy Type 23 'Duke Class' Frigate [OLD] | `unit` | rn_type23_refit | Western Passage |
 | `road-mobile-icbms` | Road Mobile ICBMs (Topol-M, DF-41) | `asset` | ran_ddg_hobart / ships/materials/shared | Steel Highway |
 | `roc-navy-modern` | Modern Republic of China (Taiwan) Navy | `external` | the Republic of China Navy (Taiwan), outside every SEST theatre; no authored mission names it | - |
 | `rq-180-white-bat` | RQ-180 White Bat Airframe | `unit` | usaf_rq-180 | Long Reach |
 | `russian-ground-artillery` | Russian Ground Enhancement Series 1: Artillery | `unit` | wp_2s19 | Joint Fires School |
-| `russian-navy-21` | Russian Navy 21 | `variant` | rfn_cvt_20380_7-12 | Southern Lifeline |
+| `russian-navy-21` | Russian Navy 21 | `unit` | rfn_cvt_20380_7-12 | Southern Lifeline |
 | `russian-submarines` | Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes) | `unit` | wp_ssn_akula | Southern Lifeline |
 | `s-300pmu2` | S-300PMU2 | `unit` | wp_tombstone | Second Ring |
 | `s-350-vityaz` | S-350 Vityaz | `unit` | ru_50n6 | Second Ring |
@@ -233,7 +233,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `tu-95k-22` | Tu-95K-22 Bear G MOD | `unit` | wp_tu-95_bearg | Before the Lifeline |
 | `tu-95ms-x-101` | Tu-95MS (X-101) | `unit` | wp_tu95ms | Return Passage |
 | `type-003-004-maneuverwarfare` | Type 003 Fujian / Type 004 CVN Aircraft Carriers | `unit` | pla_airbase_modern deck / plan_j-15 | The Open Door |
-| `type-071-lpd` | PLAN Type 071 Amphibious Transport Dock | `variant` | plan_lpd_type_071 | Weapons Free |
+| `type-071-lpd` | PLAN Type 071 Amphibious Transport Dock | `unit` | plan_lpd_type_071 | Weapons Free |
 | `type-12-ssm` | Type 12 SSM-ER Anti-Ship Missile System | `unit` | jp_12ssmht | Range Week |
 | `u-2` | U-2 "Dragon Lady" | `unit` | usaf_u-2_1960 | Before the Lifeline |
 | `ultimate-missile-workshop` | Ultimate Missile Workshop | `external` | a missile rebalance placed below every mod it duplicates on the player's call: its 95 contested rounds load from the mods that field them, and no unit in the collection hangs the 16 rounds only it ships | - |
@@ -266,7 +266,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `SEST_RAN_Fleet` | SEST RAN Fleet | `unit` | ran_ffh_anzac | White Water |
 | `SEST_Rafale_F5` | SEST Rafale F5 | `unit` | fr_cvn_charles-de-gaulle deck / fr_rafale_m_l | The Relief Ship |
 | `SEST_Raptor_Squadrons` | SEST Raptor Squadrons | `squadron` | usaf_f-22_s6 | Long Way Home |
-| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | ir_ptg_peykaap_3 | White Water |
+| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | usn_cvn_ford | Fujian's Shadow |
 | `SEST_Stat_Fixes` | SEST Stat Fixes | `library` | one `#!extend` per unit or round whose published figures the 18 Dec 2026 stat audit sourced (mass, fuel, thrust, ceiling, span, displacement, weapon range, speed and warhead); it places nothing and adds no unit, round or loadout | - |
 | `SEST_TacMap_Colors` | SEST TacMap Colors | `library` | recolours the tactical map (`ui/`); no unit, no round | - |
 | `SEST_World_Campaign` | SEST World Campaign (Dynamic Campaign Mod) | `library` | a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; the Task Force Mode campaigns place nothing from it, and its own units are checked against this load order by integration/world-sandbox/check_dynamic_campaign.py on every build | - |
