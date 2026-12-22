@@ -4,7 +4,7 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 22 December 2026: Modern Naval Operations 1.2.2
+State of 22 December 2026: Modern Naval Operations 1.2.3
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 was built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 and 1.2.3 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -70,7 +70,7 @@ Checked on 22 December 2026 in a clean machine: identical. The default branch af
 `b0d911f9` carries a later change to `AssemblyPolicy.cs` that is not in Loader 1.2, so the branch
 head gives another `MNO.Preparer.dll` until the next Loader release.
 
-### MNO 1.2.2 (published 20 December 2026)
+### MNO 1.2.2 (published 20 December 2026, replaced by 1.2.3)
 
 Commit `df53acd60783e42957d6d9019642d4347e931987`, SDK 8.0.428, with the Loader 1.2 build above
 as the second argument. Record: `docs/releases/1.2.2/build-receipt.json`.
@@ -83,13 +83,30 @@ as the second argument. Record: `docs/releases/1.2.2/build-receipt.json`.
 
 Checked on 22 December 2026 in a clean machine: identical.
 
+### MNO 1.2.3 (published 22 December 2026)
+
+Commit `155f23bbe1fb17f69aa9e679ab01809c06d1a032`, SDK 8.0.428, with the Loader 1.2 build above
+as the second argument. Record: `docs/releases/1.2.3/build-receipt.json`. MNO Runtime 1.15.0.
+MNO Loader was not updated and stays 1.2.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `56cc4b714f16d4a63501bec7ccba96b6f5c9a0c5b5346b9c9a4c5829997fa358` |
+| `plugins/SEST.ContactsFix.dll` | `07db591d70a3adab0db83b2be0123b32f6d4e683b8111db91527e5c3748d3267` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `ccc70469711b903b50124d911bbc9e6470b0d536a24470c80ae1bacdef17b57d` |
+
+Checked on 22 December 2026 in a clean checkout of that commit: identical. The release's own check
+found the same three files in the item as Steam delivers it (`docs/releases/1.2.3/README.md`,
+"Publication").
+
 ### SEST.MenuBackground.dll (last changed 18 December 2026, commit a3bb1c19)
 
 Shipped file: SHA-256 `f55378b840e55ee9ee5f371727bc2e8d602347a4f0fc91c1fd557115037805df`,
 committed in the repository as a binary. It was built with Mono's `mcs`, which writes a new module
 id into every build, so a rebuild has the same code and different bytes.
 
-From the next update it is built with Roslyn instead, which is deterministic:
+MNO 1.2.3 still ships that file. A coming update builds it with Roslyn instead, which is
+deterministic:
 
 ```bash
 # Unity reference assemblies: nuget.org UnityEngine.Modules 2021.3.33, lib/net45,
