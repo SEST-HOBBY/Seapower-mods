@@ -114,6 +114,22 @@ def plan():
                     left.append((r, "an altitude step at or above the new ceiling is set by another SEST stub"))
                     continue
                 extra[(asec, "Altitudes")] = ",".join(f"{s:g}" for s in steps if s < ceiling)
+        if r["key"] == "CruiseAltitude":
+            # The loader adds CruiseAltitude and Ceiling to Altitudes and sorts; the AI and the waypoint
+            # menu take the last-but-one entry as "Cruise". A step above the new cruise altitude would
+            # take that place, so it goes with the fix (integration/modern-aircraft does not read this pack).
+            cruise = float(r["value"])
+            asec = section_of(e, "Altitudes")
+            steps = numbers(e.get(asec, "Altitudes")) if asec else []
+            if steps and max(steps) > cruise:
+                if is_sest_extend(e.set_by(asec, "Altitudes") or ""):
+                    left.append((r, "an altitude step above the new cruise altitude is set by another SEST stub"))
+                    continue
+                keep = [s for s in steps if s <= cruise]
+                if len(keep) < 2:
+                    left.append((r, "fewer than two altitude steps would stay below the new cruise altitude"))
+                    continue
+                extra[(asec, "Altitudes")] = ",".join(f"{s:g}" for s in keep)
         folder, name = target.split("/", 1)
         unit = name[:-4]
         stub = stubs.setdefault(target, {"id": unit, "folder": folder, "sections": OrderedDict(), "rows": []})
@@ -146,7 +162,8 @@ def stub_text(target, stub):
             lines.append(f"#   {r['note']}")
         lines.append(f"#   Source: {r['source']}")
         for (s, k), v in extra.items():
-            lines.append(f"# {k}: steps at or above the new ceiling dropped -> {v}")
+            what = "above the new cruise altitude" if r["key"] == "CruiseAltitude" else "at or above the new ceiling"
+            lines.append(f"# {k}: steps {what} dropped -> {v}")
     for sec, keys in stub["sections"].items():
         lines += ["", f"[{sec}]"] + [f"{k}={v}" for k, v in keys.items()]
     return "\n".join(lines) + "\n"

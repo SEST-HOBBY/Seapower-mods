@@ -1416,11 +1416,11 @@
   },
   {
    "path": "aircraft_overwrite/wp_su-25_SEST_stat.ini",
-   "sha256": "07acfbc738ec9d66845b3f137ecc2883a7b8338ed5586c0704b07b9a2538d28a"
+   "sha256": "bad6b96c57b4f4158b9eb9fc9191497c1e0492518ecbcf71301fd427fc021816"
   },
   {
    "path": "aircraft_overwrite/wp_su-25sm3_SEST_stat.ini",
-   "sha256": "05f7228a78feca1bce72eb16c2fac6d1bb293099992db14e3e0929482b0bb3c7"
+   "sha256": "93ecf236ead235aaa7896c0eac3681a1c796352dc38830be72b310008e3bf040"
   },
   {
    "path": "aircraft_overwrite/wp_su-30m_SEST_stat.ini",
