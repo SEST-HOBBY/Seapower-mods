@@ -1,6 +1,6 @@
 Sulu Line - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-37 items, in canonical load order. NOT the Workshop item's
+36 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -26,7 +26,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3432668460    # Auxilliar
 https://steamcommunity.com/sharedfiles/filedetails/?id=3567256221    # Charles De Gaulle & Modern French Navy Pack (WIP) - required by Euromod-HD Hyundai Export Ships Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789208859    # Euromod-South Korea Navy
 https://steamcommunity.com/sharedfiles/filedetails/?id=3430106996    # Merchants Expanded
-https://steamcommunity.com/sharedfiles/filedetails/?id=3485917612    # Moloti's Armed Merchantmen
 https://steamcommunity.com/sharedfiles/filedetails/?id=3594891803    # PLAN Submarines
 https://steamcommunity.com/sharedfiles/filedetails/?id=3486502935    # Type 003 Fujian / Type 004 CVN Aircraft Carriers
 https://steamcommunity.com/sharedfiles/filedetails/?id=3399699218    # Project 2498 Zyetseth Class Assault Vessel

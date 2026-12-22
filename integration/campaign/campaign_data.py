@@ -211,6 +211,11 @@ EXCUSES = {
         "18 Dec 2026 stat audit sourced (mass, fuel, thrust, ceiling, span, "
         "displacement, weapon range, speed and warhead); it places nothing and "
         "adds no unit, round or loadout"),
+    "SEST_Aerial_Refuelling": (
+        "library", "one `#!extend` per tanker or receiver whose air-to-air refuelling "
+        "data the 19 Dec 2026 audit sourced (systems, transfer rates, hose and boom "
+        "points, offload fuel, receiving systems); it places nothing and adds no "
+        "unit, round or loadout"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "
@@ -305,9 +310,6 @@ EXCUSES = {
         "external", "standalone NATO artillery (PzH 2000, K9) subscribed with the "
         "Second Northern War, which places neither; no SEST campaign fields "
         "it"),
-    "wp-sattelite-center": (
-        "shadowed", "both files it ships are byte-identical to THE REDFOR MOD's, which "
-        "sits directly above it, so nothing it contains loads"),
     "ultimate-missile-workshop": (
         "external", "a missile rebalance placed below every mod it duplicates on the "
         "player's call: its 95 contested rounds load from the mods that "
@@ -353,10 +355,6 @@ EXCUSES = {
     "prithvi-tbm": (
         "external", "Indian Prithvi II/III TELs kept for scenarios; no SEST mission "
         "places them, and the world campaign's India does not field them"),
-    "iskander-k": (
-        "shadowed", "every file it ships loses to THE REDFOR MOD directly above it "
-        "(fuller wp_iskander and wp_r-500) or is an identical copy, so nothing it "
-        "contains loads"),
     "icbm-silos": (
         "external", "US and Soviet ICBM silo fields kept for the mission editor; "
         "their rounds are nuclear-scale (Power 10000) and no SEST campaign puts "
@@ -378,6 +376,35 @@ EXCUSES = {
     "cruise-ships-liners": (
         "external", "civilian cruise ships and liners (`civ_ms_` ids) for the mission "
         "editor, and neutral shipping names; no authored mission places one"),
+    # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
+    # the kept unit mods and the two airliner packs; no authored mission places them yet.
+    "ct-tram": (
+        "library", "[CT] TRAM: `#!extend` reload patches on shipboard launchers and supply "
+        "ships, read by [CT] UNREP's code; it acts in every mission and no mission may depend on it"),
+    "roc-navy-modern": (
+        "external", "the Republic of China Navy (Taiwan), outside every SEST theatre; "
+        "no authored mission names it"),
+    "jmsdf-fleet": (
+        "external", "JMSDF destroyer fits for the mission editor and other campaigns "
+        "(Pacific 2027 needs it); SEST's JMSDF comes from Euromod's Modern JMSDF"),
+    "jmsdf-submarines": (
+        "external", "JMSDF submarines for the mission editor and other campaigns "
+        "(Pacific 2027 needs it); no authored mission names them"),
+    "saab-gripen-a-c": (
+        "external", "JAS 39A and 39C Gripens beside the JAS-39 Gripen mod SEST already "
+        "flies; no authored mission names them"),
+    "plan-shandong": (
+        "external", "the PLAN carrier Shandong and its deck helicopters; the authored "
+        "missions' PLAN carriers are Liaoning and Fujian fits"),
+    "saab-loyaleye": (
+        "external", "a Swedish MQ-9B LoyalEye surveillance drone, outside every SEST "
+        "theatre; no authored mission names it"),
+    "civil-airliners-mega-pack": (
+        "external", "civilian airliners and freighters (`civ_` ids) for the mission editor; "
+        "no authored mission places one"),
+    "civil-airliners-vip": (
+        "external", "government and royal transports on the Mega Pack's models, for the "
+        "mission editor; no authored mission places one"),
 }
 
 EVENTS = [
@@ -1543,7 +1570,7 @@ MISSIONS.append(dict(
         )),
     forces="Two F-22 on station, one EA-18G, two returning F/A-18F, a returning "
            "B-21, a Wedgetail "
-           "orbiting to the south, one KC-135, HMAS Arunta "
+           "orbiting to the south, one RAAF KC-30A, HMAS Arunta "
            "on picket near the track. Opposing: two MiG-31BM, one A-50U, one Il-78, "
            "and an S-500 battery at the enclave field.",
     objectives=[
@@ -1594,7 +1621,7 @@ MISSIONS.append(dict(
         "red_sam": S(-1.17, 136.08, "Enclave air defence"),
     },
     units=[
-        U("blue", "kc-135", "usaf_stratotanker", "tanker", name="Texaco 41",
+        U("blue", "french-air-force", "aus_a330_mrtt", "tanker", name="Texaco 41",
           weapons="Hold"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 11"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 12"),
@@ -5210,7 +5237,7 @@ DOCUMENTS = [
                  ("SUBJ:", "TOMORROW'S FLYING PROGRAMME - WHAT IT COSTS")],
          body=[
              "1. YOU HAVE ONE TANKER IN THE NORTH. NOT ONE TANKER TYPE. ONE "
-             "TANKER: TEXACO 41, THE USAF KC-135. EVERY SORTIE PAST DARWIN'S "
+             "TANKER: TEXACO 41, THE RAAF KC-30A. EVERY SORTIE PAST DARWIN'S "
              "UNREFUELLED RADIUS TOMORROW IS PLANNED "
              "AROUND IT BEING WHERE IT SAYS IT WILL BE, WHEN IT SAYS.", "",
              "2. TOMORROW'S PACKAGE OVER THE ENCLAVE - TWO SUPER HORNETS AND "
@@ -5399,7 +5426,7 @@ STRIKE_FORD = STRIKE + "/SEAD"
 # There is no tanker row. `ui.ini` localises exactly six air-tasking roles -
 # AirTaskingRole_SuCAP, _CAP, _Recon, _HeloRecon, _Attack and _AEW, lines
 # 3032-3037 - and Tanker is not among them. A seventh label would be a role
-# token invented here. The KC-46 and the KC-135 stay authored mission assets,
+# token invented here. The KC-46 and the KC-30A stay authored mission assets,
 # which is what they already were; they are not sold as a taskable flight.
 
 # The native build brief's service table, adopted as written. Purchases open

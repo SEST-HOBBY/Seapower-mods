@@ -30,7 +30,7 @@ Nothing here changes a victory, an objective or a fatal loss: a held group
 feeds events only (mission_events.check refuses anything else), and a
 retreat moves a group that no result counts.
 """
-from mission_events import E, minute, area, destroyed, classified
+from mission_events import E, minute, area, destroyed, classified, detected
 
 # Variables the reports below set. The Situation screen reads them
 # (INTEL); no mission branches on them.
@@ -132,14 +132,25 @@ def weapons_free(m, U, S):
 
 
 def blind_horizon(m, U, S):
-    """SW06: a satellite pass over the enclave field, and on some plays a
-    third J-16 behind the first pair."""
+    """SW06: our satellite pass over the enclave field, and theirs over the
+    convoy: a warning and a countdown, then six minutes in which the convoy
+    is on the enemy's plot whatever the escort does (design note: the
+    satellite window studied in Pacific 2027 - warning, then a timed pass -
+    built as MNO's own with the stock reveal to Taskforce2). It sharpens the
+    mission's question: find the surface group with the Triton before the
+    pass, or meet the pass not knowing where it is. On some plays a third
+    J-16 behind the first pair."""
     m["stations"]["red_air_two"] = S(-7.5, 133.5, "Enclave fighters, third aircraft", 200, 34000)
     # One aircraft: a recon mission fields at most five red combat units.
     m["units"].append(U("red", "j-16-multirole", "plaaf_j16", "red_air_two",
                         name="Enclave 13", held="ThirdFighter",
                         route=[(-8.4, 133.3, 34000), (-8.2, 132.7, 34000)]))
     m["events"] = [
+        E("PassWarning", minute(8),
+          timer=dict(show="Pass", to="Pass", label="Enemy satellite pass"),
+          intel="DIO (CANBERRA): A Chinese imaging satellite crosses the Arafura at 0730. For "
+                "six minutes it will see the convoy, and the enclave will have the picture "
+                "within the hour. Know where their surface group is before then."),
         E("EnclaveImagery", minute(10), sets=SAT_FIELD,
           intel="DIO (CANBERRA): This morning's satellite pass over the enclave airfield shows "
                 "J-16s on the ready line, a Y-20 loading and a Mi-26 on the pad. The "
@@ -147,6 +158,11 @@ def blind_horizon(m, U, S):
         E("ThirdFighter", minute(20), release="red_air_two", chance=0.35,
           intel="SENTRY 06: Another fast mover off the enclave, climbing south behind the "
                 "first pair. A third J-16."),
+        E("Pass", minute(30),
+          reveal=dict(units="convoy", level="Classify", seconds=360, to="red"),
+          timer=dict(hide="Pass"),
+          intel="DIO (CANBERRA): The satellite is overhead. Assume the enclave and its surface "
+                "group can see the convoy for the next six minutes."),
     ]
 
 
@@ -213,10 +229,49 @@ def fujians_shadow(m, U, S):
     ]
 
 
+def borrowed_shield(m, U, S):
+    """SWO3: the Kilo crosses the seabed listening line across the Korean
+    approach, and the line gives a cue, not a fix (design note: the
+    listening line studied in Pacific 2027, built as MNO's own); the strike
+    pair on alert comes high and turns back at the edge of the Koreans'
+    missiles, a look as it has been all week, and the real strike comes low
+    from the south-west while everyone watches it go (design note: the
+    feint studied in Desert Storm's convoy counterattack, rebuilt here as
+    MNO's own). On Veteran a second Kilo is east of the approach from the
+    first minute."""
+    m["stations"]["red_low"] = S(-12.5, 124.8, "Low strike pair", 40, 300)
+    for n in (23, 24):
+        m["units"].append(U("red", "jh-7a", "plaaf_jh7a", "red_low", name=f"Strike {n}",
+                            loadout="AntiShip", held="HighPairTurns",
+                            route=[(-11.4, 125.9, 300)], telegraph=3))
+    m["stations"]["red_sub_two"] = S(-11.1, 126.6, "Second Kilo", 260)
+    m["units"].append(U("red", "chinese-navy-plan", "plan_ss_kilo", "red_sub_two",
+                        name="Contact KILO TWO", depth="belowlayer", difficulty=("Veteran",),
+                        route=[(-11.2, 126.3, "belowlayer")], telegraph=2))
+    m["events"] = [
+        E("ListeningLine", area("red_sub", (-11.42, 126.09), 2.5, side="red"),
+          reveal=dict(units="red_sub", level="", seconds=120),
+          intel="RAN SEABED LINE (DARWIN): A submarine crossed the western approach line, "
+                "northbound. The bearing and time are on your plot for two minutes. It is a cue, "
+                "not a fix."),
+        E("HighPairTurns", area("red_air", (-11.0, 126.0), 45, side="red"),
+          retreat=dict(units="red_air", to=[(-9.6, 126.8, 30000)]),
+          release="red_low",
+          intel="ROKS SEJONG THE GREAT: The high pair has turned north short of our missiles. "
+                "That is the third time this week they have come to look and gone home."),
+        E("LowStrikeSeen", detected("red_low"),
+          intel="ROKS SEJONG THE GREAT: Two contacts very low out of the south-west, fast, on "
+                "our track. The high pair was the look. This is the strike."),
+        E("KiloTwoSeen", detected("red_sub_two"),
+          intel="DETACHMENT ASW: A second submarine east of the Korean approach, "
+                "coming west. There are two boats on this water, not one."),
+    ]
+
+
 AUTHORED = {"01": white_water, "02": steel_highway, "03": rig_seventeen,
             "04": quiet_passenger, "05": weapons_free, "06": blind_horizon,
             "07": long_way_home, "08": open_door, "09": southern_lifeline,
-            "10": common_sea, "11": fujians_shadow}
+            "10": common_sea, "11": fujians_shadow, "O3": borrowed_shield}
 
 
 # October in the Arafura and Timor Seas is the end of the south-east trade

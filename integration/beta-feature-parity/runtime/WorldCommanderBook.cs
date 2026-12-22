@@ -108,10 +108,7 @@ internal static class WorldCommanderBook
     // it. Returns the one line that says what was done.
     internal static string Apply(Assembly a)
     {
-        string image = BetaAssemblyPolicy.OriginalLocation(a), sha;
-        using (var hash = SHA256.Create())
-        using (var stream = File.OpenRead(image))
-            sha = BitConverter.ToString(hash.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+        string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
         if (DcmImages.Refusal(sha, "the commander book") is string refused)
             return "not set: " + refused + "; " + Retained;
         var book = a.GetType(BookType, false);

@@ -3,9 +3,12 @@
 # another author's mod against one capture: Dynamic Campaign Mod (the GCO
 # features of SEST Runtime Fixes and UI Follow-up), R.A.T.S. Pop-Out Windows
 # and Group Manager (pop-out bridge, Contacts surface, Formation UI, compass,
-# Strike F8 window), Contact Log, Combat Cost Tracker and Identify Expanded;
-# and MNO's METOC, Tacview additions, patch census, mission end choice,
-# UNREP handoff, ini save fix, loadout merge and unit rules against the game.
+# Strike F8 window), Contact Log, Combat Cost Tracker, Identify Expanded and
+# R.A.T.S. Topographic Map with Rigging (topo on the planning maps); and MNO's
+# METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
+# ini save fix, loadout merge, unit rules and moving zoned weather (mission
+# weather fronts, the sensors that see them and the tactical map's layer)
+# against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
 # or data/author-images.json (tools/sync_game_builds.py writes both into the
 # plugins), and the features run on it.
@@ -65,6 +68,7 @@ t WorldClimateTests "$here/WorldClimateTests.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
 t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
 t WorldCommandersTests "$here/WorldCommandersTests.cs"
+t WorldCommanderNameTests "$here/WorldCommanderNameTests.cs"
 t WorldBattleBriefingTests "$here/WorldBattleBriefingTests.cs"
 t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
@@ -92,8 +96,11 @@ t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
+t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
 t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
+t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
+t ZoneSensorTests "$here/ZoneSensorTests.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -133,6 +140,7 @@ run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/gco_commanders/manifest.json" "$hormuz/campaign.json" \
     "$out/p2027/DynamicCampaignMod.Fork.dll"
+run world-commander-name mono "$out/WorldCommanderNameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-battle-briefing mono "$out/WorldBattleBriefingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco" "$hormuz/campaign.json"
 run local-battle-weather mono "$out/LocalWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -154,8 +162,11 @@ run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
+run mission-weather mono "$out/MissionWeatherTests.exe"
+run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"

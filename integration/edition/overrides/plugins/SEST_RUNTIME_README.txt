@@ -1,13 +1,39 @@
-SEST Runtime 1.12.0 (Modern Naval Operations)
+MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.2)
+Global Command Operations and its two regional campaigns start on the default public
+game version again. Their purchase list named the E-3C, which only the stable public
+beta has. The E-3A and E-3G remain on sale.
+Weather: the Intel screen now gets one short METOC brief per game hour instead of a
+post for every forecast step. New fog, thunderstorms and sea state 6 still warn at once.
+A forecast that changes inside the hour is held and goes out with the next brief.
+sest_runtime.ini [Runtime] MetocIntel=all brings back every post, MetocIntel=0 none.
+Contacts: the window closes when you leave a mission and no longer shows over the menus
+or the campaign map. Open it again in the next mission with its button.
+F11: with a Combat Cost Tracker version MNO has not reviewed, F11 keeps the tracker's own
+compact panel and Shift+F11 opens MNO's detailed costs in a separate window.
 
-Own code for Sea Power 0.9.3, reviewed on Build 261216 (and the earlier 261130 and 261204b; data/game-builds.json in the source). Keel starts it. On a game build not in that list every feature still starts behind its own checks and says in the log what it could not do; plugins/sest_runtime.ini RequireReviewedBuild=1 keeps it all off instead. The game and author-reference checks determine which bridges can run. No game or third-party DLL is distributed in this pack.
+MNO 1.2.2 and later | MAP AND STORES CONTROLS
+Ctrl + Shift + D / N / A selects stock Light / Dark / Auto across stock map contexts.
+Ctrl + Alt + D / N / A selects Topographic Map day / night / follow stock.
+A pinned topographic choice is saved locally. The layer must be enabled.
+Ctrl + Shift + G toggles land rows after opening Group Manager. The same switch
+is in tactical Layers under Group Manager - Ground units. It affects top-level
+land entries only. Ship, submarine, aircraft and helicopter filters are unchanged.
+Mission weather starts hidden. Use Layers to opt into the weather detail.
+When ship stores support a native information command, hover over the weapon name
+and click the underlined text. This never issues a quantity or purchase command.
+
+SEST Runtime 1.14.2 (Modern Naval Operations)
+
+MNO 1.2 supports Sea Power 0.9.3 on Windows, default 261116 and stable public beta 261216b. Keel starts the plugins through MNO Loader. Check Keel's report for the installed versions. With RequireReviewedBuild=1 the Runtime stays off on an unreviewed build.
+
+Only the stable public beta supports weather along sensor sight lines, topography on planning maps and F11 campaign totals. Both builds show moving weather in supported missions. On default, sensors use weather at the camera.
 
 Startup correction: native cost-window templates, input hooks and the pop-out bridge wait until the game's Noesis UI is initialized and a loaded game view is attached. No native UI setup runs from the early mod-assembly loading callback. The original tracker remains available until the replacement is ready.
 
 F11: CUMULATIVE COMBAT COSTS
 - Mission headings are bold with separators; side totals are larger with subtle colour accents. Pricing information, breakdowns and native completion dates have smaller secondary styles. Labels accompany every colour cue.
 - In a mission: read-only USD category totals, quantities and cost details.
-- Between missions in a Task Force campaign: cumulative totals and every completed mission, with authored mission labels and native completion dates.
+- Stable beta only, between missions in a Task Force campaign: cumulative totals and every completed mission, with authored mission labels and native completion dates.
 - The campaign window fits between the native upper unit bar and lower timeline.
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.
 - Drag the native title bar to move the window; use its edges to resize. Placement is saved outside the game/mod files, separately for the mission and campaign.
@@ -23,7 +49,7 @@ Group Manager (versions on MNO's reviewed list)
 
 SEST default UI keys
 - Contacts: open it with its existing on-screen button. SEST does not change Contact Log's or Topographic Map's keys.
-- Contact Log's default F6 window key clashes with Topographic Map's F6, and its F8 diagnostic probe with Coordinated Strike Tool's F8 planner. An earlier MNO SETUP may already have unbound both; 1.0 leaves them as they are.
+- Contact Log's default F6 window key clashes with Topographic Map's F6, and its F8 diagnostic probe with Coordinated Strike Tool's F8 planner. An earlier MNO SETUP may already have unbound both; 1.2 leaves them as they are.
 - To change them, edit [Input] in BepInEx\config\com.seapower.contactlog.cfg with the game closed.
 - Where SEST UI Follow-up is active, the game's Quick Load moves from F9 alone to Ctrl+F9; see plugins/README.txt.
 
@@ -66,7 +92,7 @@ Global Command Operations recon order
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
-- [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. Everything else MNO does for replenishment stays: its eight modern supply ships, the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
+- [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry MNO's own fittings in its format and are handed over the same way; everything else MNO does for replenishment stays: the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
 - sest_runtime.ini [Runtime]: UnrepHandoff=1 (shipped); UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 
 Scenario best scores (Runtime 1.11.0)
@@ -78,6 +104,28 @@ Loadouts from several mods (Runtime 1.12.0)
 - A load another mod deliberately took off an aircraft comes back if any other ticked mod still lists it (Pacific 2027 takes nuclear loads off four bombers, for example). Player.log names every aircraft whose list grew, and every list left out ("loadout merge").
 - sest_runtime.ini [Runtime] LoadoutMerge=0 restores the game's rule (the highest mod's list only).
 
+Choosing your commander in Global Command Operations (Runtime 1.13.0)
+- On the career start pages of Global Command Operations and its two regional campaigns, picking another face draws a new random name, as Dynamic Campaign Mod already does when you pick another navy. Once you have typed in the name box, your name stays whatever face you pick. Other campaigns' start pages are unchanged.
+- The commander picker shows Dynamic Campaign Mod's painted portraits only: the real photographs of MNO 1.1 are gone. Portraits that don't suit a 2028 flag officer stay hidden.
+- With Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Workshop 3820272150) loaded, the picker also shows 58 of its painted naval commanders' portraits for the eight navies GCO shares with it (US, PLA, JMSDF, Russian, RAN, ROK, ROC and Philippine navies), read from that mod's own folder with its author's agreement. Nothing of Pacific 2027 is copied into MNO; without it, nothing changes. sest_runtime.ini [Runtime] WorldCommandersPacific2027=0 turns them off.
+- sest_runtime.ini [Runtime] WorldCommanderName=0 keeps Dynamic Campaign Mod's own rule (a new face keeps the name).
+
+Weather forecasts in campaign missions (Runtime 1.13.0)
+- In a mission with timed weather changes (46 of MNO's 73 campaign missions), the Intel screen's METOC forecast now steps at 15, 30 and 45 minutes, then 1, 2, 3, 6, 12 and 24 hours, instead of jumping straight to 1 hour. A timed change is forecast as a window on the clock ("Expected 1435-1455 (in 25 to 45 min): thunder begins, rain begins"), not to the minute, and a "METOC WARNING" entry follows 8 to 14 minutes before it. A change that arrives as forecast issues no new entry. Dynamic Campaign Mod battles and live weather keep their behaviour, with the finer steps.
+
+Topographic Map on planning maps (stable beta only)
+- R.A.T.S. Topographic Map drew only in battles, so the campaign's Task Force map, Dynamic Campaign Mod's campaign map (GCO) and the Instant Action setup showed plain terrain. MNO now runs it there too, with the same on/off, look, menu, legend and cursor height as in battle; a change made there carries into the battle and back. Dynamic Campaign Mod's fog of war, weather and fleet areas stay drawn above the topographic colours. Topographic Map's and DCM's files are untouched.
+- sest_runtime.ini [Runtime] TopoCampaignMap=0 keeps Topographic Map to battles, as it ships.
+
+Weather that differs across the map (Runtime 1.14.0)
+- In missions (not Dynamic Campaign Mod battles), the mission's timed weather now crosses the map as a front moving with the wind, with showers, thunderstorms and fog banks drifting across the sea. The weather you see and feel is the weather where the camera is, and a change arrives about when the Intel forecast said.
+- On the stable beta, sensors see the weather along each line of sight: visual and infrared detection drop through rain, cloud and fog between two units, and radar fades in heavy rain, so a ship can hide behind a squall and find it again when the storm moves on.
+- Mission weather starts hidden. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
+- sest_runtime.ini [Runtime] MissionWeather=0 brings back the game's one map-wide weather; MissionWeatherMapLayer=0 leaves out the map layer.
+
+Startup timing
+- Look for "start took" in Player.log to measure the Runtime. Keel's cache contains mno-timing.txt for MNO Loader preparation. Compare runs with the same game build and mod profile.
+
 Other retained corrections
 - Compact debrief: mission and campaign cost totals; complete detail through F11.
 - Destroyed launch-snapshot hull rows missing from the native debrief.
@@ -86,6 +134,6 @@ Other retained corrections
 - Native debrief times are unchanged.
 
 Mods made for a newer game version
-1.0 changes no author's _info.ini or compatibility declaration. The game names mods that declare a newer or older version at start; choose Ignore to play with them. This does not claim every REDFOR unit has been playtested.
+1.2 changes no author's _info.ini or compatibility declaration. The game names mods that declare a newer or older version at start; choose Ignore to play with them. [CT] UNREP and Controls & Settings, Required Items from 1.2, declare 0.9.3-261116, so the beta names them too. This does not claim every REDFOR unit has been playtested.
 
 Settings: plugins/sest_runtime.ini. Set an individual option to 0 and restart to disable that SEST correction. This plugin changes no key bindings; SEST UI Follow-up's Quick Load move is described in plugins/README.txt.

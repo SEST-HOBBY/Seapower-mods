@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-171 mods. Each supplies a file a mission names directly - by
+172 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -81,6 +81,7 @@ Workshop id   supplies                         mod
 3755769170    a unit a mission places          F-2A 'Viper Zero'
 3607989779    a weapon a loadout hangs         F-35C Lightning II Alt. Loadouts
 3430135740    a unit a mission places          F/A-18 Murder Hornet with AIM-174B
+3849836588    a weapon a loadout hangs         FAMM and MACE Loadouts
 3673703427    a unit a mission places          Fattah-1
 3672497668    a unit a mission places          Fattah-2
 3373960386    a unit a mission places          Flight Deck Ops
@@ -211,11 +212,12 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (23), and left in the order
+Also enabled while this was built (22), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
 
+3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
 3774105087    library                          Automatic SAR
 3768036424    library                          Better TacMap
@@ -226,7 +228,6 @@ by something above them. The campaign does not call for them.
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded
-3569219326    shadowed                         ISKANDER-K
 3432592449    shadowed                         Nimitz Expanded
 3843688859    library                          R.A.T.S. Rigging
 3833019654    library                          R.A.T.S. Sensor Views
@@ -238,17 +239,18 @@ by something above them. The campaign does not call for them.
 3838472767    library                          Sensor View - Colour-blind palette
 3838471268    library                          Sensor View - Euromod support
 3838469336    library                          Sensor View - ExtendedGuidance support
-3636213685    shadowed                         wp_sattelite_center
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (26):
+In the collection for other campaigns and scenarios (34):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
 
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
+3858095188    other campaigns                  Civil Airliners - VIP & State Transports
+3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
@@ -260,12 +262,18 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3410473695    other campaigns                  Ground Upgrade: MBT
 3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
 3556629790    other campaigns                  ICBM silos
+3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3759042728    other campaigns                  Mare Nostrum '28
 3840530663    other campaigns                  Mil Mi-6 Hook
+3833955155    other campaigns                  Modern JMSDF Submarines
+3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
+3853598658    other campaigns                  MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
 3779799226    other campaigns                  Operation STEADFAST LANTERN
+3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
 3731931836    other campaigns                  Prithvi TBM (大地弹道导弹)
 3832576339    other campaigns                  RBS 15 KA - Swedish Coastal Missile Battery
+3835631007    other campaigns                  Saab JAS 39 Gripen - JAS 39A and JAS 39C
 3628247436    other campaigns                  Sea Venom - Aquilon
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3829171147    other campaigns                  Swedish Army Air Defence (Tridon Mk2)
@@ -283,6 +291,7 @@ to; the repository also builds each of them on its own.
 
 (local)       unit                             SEST A-10C+
 (local)       unit                             SEST ADF Persistent ISR
+(local)       library                          SEST Aerial Refuelling
 (local)       unit                             SEST Allied Fixes
 (local)       unit                             SEST B-52 ARRW
 (local)       unit                             SEST Collection Fixes

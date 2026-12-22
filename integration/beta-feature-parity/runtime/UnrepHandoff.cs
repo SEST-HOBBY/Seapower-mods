@@ -33,10 +33,17 @@ namespace Sest.RuntimeFixes;
 // whole), through the game's own IniHandler.RemoveKey/RemoveSection, before
 // the game builds the supply systems. The ship then loads with exactly the
 // supply sections [CT] UNREP gives it on a game without MNO. Everything else
-// stays: MNO's other keys on the hull, its reload flags on receiving ships, its
-// eight modern supply ships (which [CT] UNREP does not fit out) and every ship
-// [CT] UNREP only receives on. A supply system a mission gives a unit
-// (SupplySystem1_SystemName) is the mission author's, as before.
+// stays: MNO's other keys on the hull, its reload flags on receiving ships and
+// every ship [CT] UNREP only receives on. A supply system a mission gives a
+// unit (SupplySystem1_SystemName) is the mission author's, as before.
+//
+// MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry
+// MNO's own fittings in [CT] UNREP's format (vessels_overwrite/
+// <unit>_UNREP_SEST.ini: cargo fuel, stores, ammunition pools; no cargo hold).
+// They count as [CT] UNREP's side, so while its code runs those ships drop
+// MNO's supply sections like the stock ones and supply through [CT] UNREP
+// alone. The game ignores the fittings' sections, so without [CT] UNREP they
+// change nothing.
 //
 // Ticked is not enough: [CT] UNREP 0.2.20 is built for 0.9.3-261116 and
 // refuses to start on 261216b (Keel: Seapower-Scripts module ID mismatch),
@@ -317,9 +324,12 @@ internal static class UnrepHandoff
 		}
 		IniHandler.GetModifierFilePaths(path, out IReadOnlyList<string> extendFiles, out IReadOnlyList<string> _);
 		Dictionary<string, HashSet<string>> unrep = null;
+		string root = Path.GetFullPath(mnoRoot);
 		foreach (string file in extendFiles)
 		{
-			if (!UnrepHandoffRules.InFolderNamed(file, unrepFolders))
+			// [CT] UNREP's own files, and MNO's fittings in its format for the
+			// eight modern supply ships it does not fit out.
+			if (!UnrepHandoffRules.UnrepSide(Path.GetFullPath(file), unrepFolders, root))
 			{
 				continue;
 			}

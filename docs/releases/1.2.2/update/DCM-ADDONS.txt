@@ -1,0 +1,60 @@
+MODERN NAVAL OPERATIONS 1.2.2 | DCM LAND
+Early release. In-game verification pending on Sea Power
+0.9.3-261216b, Keel 0.9.0 and Dynamic Campaign Mod 1.0.6.
+
+DCM Land keeps the standard 229 entries and enables two Workshop items.
+Both come from their authors. Subscribe to both and let Steam finish.
+If already subscribed, check their enabled state in Mod Manager.
+
+Expanded Ground Forces (3847479552)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552
+Buy divisions from the naval budget and assign them to active fronts.
+The author says each purchase also funds the enemy. This is a campaign
+extension. MNO makes no change to the list of tactical vehicle models.
+
+DCM Construction Extension / DCM Buildings (3849094699)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699
+Use Construction Options before the campaign and Buildings at a base.
+The mod stores building progress in the campaign save. No editor
+pre-generation is required for this first test.
+
+SETUP
+Save a separate copy of your Mod Manager profile and campaign saves.
+With Sea Power closed, back up usersettings.ini. Windows users can open
+the folder with Win+R and the following path.
+%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power
+
+Append DCM-LAND-PROFILES.ini once at the end of usersettings.ini, on a
+new line. Do not replace the file. If these named sections already
+exist, do not duplicate them. This adds choices without activating them.
+In Mod Manager load MNO 1.2.2 DCM Land. Applying it disables unlisted
+mods. Confirm MNO Loader first, MNO second, DCM and both extensions
+enabled. Accept and restart. Check the Keel report for all three
+running together. These profiles point at the existing Workshop items.
+They do not install a local test build or upgrade Steam's current MNO.
+
+FIRST PLAYTEST
+Start a fresh Theatre Commander career with new rules. Check for Korea in global GCO or High North in the northern campaigns. Look under Ship Requests for Ground forces. Leave economy off at first.
+1. At an eligible base order a building and queue another. Check the
+   points, construction timer and queue after advancing time.
+2. At an active front buy and assign a division. Check the budget and
+   the map. If no front is active, record that test as pending.
+3. Save under a new name, close and reload with the same mods. Verify
+   buildings, queues, division assignments and points survived.
+4. Play a generated battle and return to the world. Record load time,
+   responsiveness and any errors. Keep the save for comparison.
+5. If a problem occurs, duplicate your profile and disable one add-on
+   at a time. Restart and use a new save for each test.
+
+RETURN
+Load MNO 1.2.2 Standard for the original 229 entries or restore your
+previous profile for a custom setup. Restart. Use a pre-extension save.
+Keep both add-ons enabled for any campaign started with both.
+
+IF CONTROLS ARE MISSING
+Open F11 on the GCO map, then Overview. DCM Land lists the two assemblies.
+A loaded assembly alone does not prove the plugin started. Check Keel for
+DCMBuildings.dll and DCMGroundForces.dll individually. The base campaign's
+ground fronts do not confirm either extension. Construction Options appears
+under Advanced Options before a new game. The Buildings tab sits between
+Defences and Command at a base. Look for a live front before buying a division.

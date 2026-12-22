@@ -726,3 +726,8 @@ Creator: MNO, drawn in Pillow for this collection (a navy field, a gold meridian
 Source: integration/common/flags.py
 Licence: CC0 - an MNO original with no real-world flag as its source
 Changes: None. No generative AI.
+
+horizon-1920.jpg (gallery.html masthead backdrop)
+Creator: MNO, drawn by integration/gallery/make_masthead.py (a planet limb, atmosphere glow, ocean, sun glint and star field computed from fixed numbers; no photograph or third-party artwork)
+Licence: CC0 - an MNO original
+Changes: None. No generative AI.

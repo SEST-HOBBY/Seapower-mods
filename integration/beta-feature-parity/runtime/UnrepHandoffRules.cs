@@ -175,6 +175,29 @@ internal static class UnrepHandoffRules
 		return false;
 	}
 
+	// MNO's own [CT] UNREP fittings for its eight modern supply ships, which
+	// [CT] UNREP does not fit out itself: integration/common/unrep_fittings.py
+	// writes vessels_overwrite/<unit>_UNREP_SEST.ini (keep the two in step).
+	// They are written in [CT] UNREP's format, so they count as its side.
+	internal const string MnoFittingSuffix = "_UNREP_SEST.ini";
+
+	// Whether an #!extend file merged into a unit is [CT] UNREP's side: one of
+	// its own files (in a folder it is enabled from), or one of MNO's fittings
+	// in its format (by name, under MNO's own folder only).
+	internal static bool UnrepSide(string path, IEnumerable<string> unrepFolders, string mnoRoot)
+	{
+		if (InFolderNamed(path, unrepFolders))
+		{
+			return true;
+		}
+		if (string.IsNullOrEmpty(path) || !UnderRoot(path, mnoRoot))
+		{
+			return false;
+		}
+		string name = LastSegment(path);
+		return name.Length > MnoFittingSuffix.Length && name.EndsWith(MnoFittingSuffix, StringComparison.OrdinalIgnoreCase);
+	}
+
 	// Whether a file lies under a folder (both full paths; any separator and
 	// case, as on Windows).
 	internal static bool UnderRoot(string path, string root)
@@ -301,6 +324,12 @@ internal static class UnrepHandoffRules
 		{
 			return removals;
 		}
+		// A numbered cargo hold may inherit the count from the unit file.
+		bool hasHold = false;
+		foreach (string name in unrep.Keys)
+		{
+			if (SupplySection.IsMatch(name)) { hasHold = true; break; }
+		}
 		foreach (KeyValuePair<string, List<string>> section in merged)
 		{
 			if (!IsSupplySection(section.Key) || !mno.TryGetValue(section.Key, out HashSet<string> own))
@@ -311,6 +340,11 @@ internal static class UnrepHandoffRules
 			List<string> drop = new List<string>();
 			foreach (string key in section.Value)
 			{
+				if (hasHold && section.Key.Equals("SupplySystems", StringComparison.OrdinalIgnoreCase)
+					&& key.Equals("NumberOfSupplySystems", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
 				if (own.Contains(key) && (theirs == null || !theirs.Contains(key)))
 				{
 					drop.Add(key);

@@ -153,10 +153,8 @@ internal static class WorldBattleBriefing
     // before anything is patched. Returns why not, or null when bound.
     internal static string Bind(Assembly a)
     {
-        using (var sha = SHA256.Create())
-        using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-            if (DcmImages.Refusal(Hex(sha.ComputeHash(stream)), "the battle briefing") is string refused)
-                return refused;
+        if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "the battle briefing") is string refused)
+            return refused;
         Type T(string name) => a.GetType(name, false);
         Type plan = T("DynamicCampaignMod.Core.State.BattlePlan"), eng = T("DynamicCampaignMod.Core.State.Engagement"), unit = T("DynamicCampaignMod.Core.State.BattleUnit"),
              brief = T("DynamicCampaignMod.Core.Sim.Briefing"), geo = T("DynamicCampaignMod.Core.Geo.GeoPoint"), est = T("DynamicCampaignMod.Core.State.EnemyEstimate"),
@@ -229,6 +227,23 @@ internal static class WorldBattleBriefing
         {
             try { Api.LogFailure("battle briefing unavailable for this battle; " + Retained, ex); } catch { }
         }
+        // A3: read-only check that no helicopter sits in an Aircraft section
+        // (BattleAirSections.cs). Its own fault boundary; GCO campaigns only.
+        try
+        {
+            if (write != null && GcoCampaigns.Is(CampaignId()))
+                foreach (string line in BattleAirSections.Check(__result)) Api.Log(line);
+        }
+        catch (Exception ex)
+        {
+            try { Api.LogFailure("battle air section check unavailable for this battle", ex); } catch { }
+        }
+    }
+
+    private static string CampaignId()
+    {
+        var current = definition?.GetValue(null, null);
+        return current == null ? null : definitionId.GetValue(current) as string;
     }
 
     // The one line that says what was done; null when there is nothing to say

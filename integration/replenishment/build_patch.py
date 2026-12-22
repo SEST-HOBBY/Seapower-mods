@@ -84,6 +84,7 @@ from common.ras import (                                          # noqa: E402
     FREE_ROUND_ACCEPTED, RELOAD_LINE, RESTORE_ROUNDS, STORE_FIXES, SUPPLIERS,
     _WEAPON_BLOCK, apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix, insert_supply_block,
     make_reloadable, tag_ammunition)
+from common import unrep_fittings                                 # noqa: E402
 from refine_civ_traffic import winning_file                       # noqa: E402
 
 # Hulls whose supply block is emitted by ANOTHER pack's builder, from the same
@@ -871,6 +872,15 @@ def stage_clones(owned):
 
         write(f"vessels/{unit}_variants.ini",
               clone_variants(read(base / "vessels" / f"{donor}_variants.ini"), clone, unit))
+
+        # MNO's own [CT] UNREP fitting for the clone (AGM-114's mod fits the
+        # stock ships only): an #!extend file the game ignores and [CT] UNREP
+        # reads. Written from scratch (common/unrep_fittings.py), so like the
+        # _variants file it has no upstream; check_pack_fidelity counts it.
+        fitting = unrep_fittings.path(unit)
+        if fitting.lower() in owned:
+            sys.exit(f"{fitting} collides with another SEST pack")
+        write(fitting, unrep_fittings.render(unit, clone))
 
         # The bloc rides in the category field of the Type= line, which is what
         # the mission editor groups the list by. It is one string, so "modern

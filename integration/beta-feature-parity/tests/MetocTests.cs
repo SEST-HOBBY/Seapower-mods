@@ -14,7 +14,8 @@ using Sest.RuntimeFixes;
 // MNO 1.9 METOC, Tacview additions and patch census (runtime/Metoc*.cs,
 // runtime/TacviewBridge.cs, runtime/PatchCensus.cs) under Mono, no Unity:
 // 1. the forecast rules (Metoc.cs, compiled in): the mission timetable,
-//    samplers, when a new Intel entry is due, the words and the JSON;
+//    samplers, when a new Intel entry is due, the words, the timetable's
+//    forecast windows and warnings (MNO 1.13) and the JSON;
 // 2. the live-weather cache reader (MetocLive.cs, compiled in), on the sample
 //    tools/fetch_live_weather.py wrote (tools/tests/live_weather_sample.json)
 //    and on files it must reject;
@@ -48,6 +49,9 @@ static class MetocTests
             Timetable();
             Significance();
             Words();
+            Windows();
+            Warnings();
+            SouthernWatch05();
             JsonOut();
             Live(sample);
             Acmi(rt);
@@ -63,7 +67,7 @@ static class MetocTests
             throw;
         }
         finally { Console.SetOut(console); }
-        Console.WriteLine("METOC and Tacview: " + checks + " checks passed (timetable, samplers, issue rules, words, JSON, live cache reader on the tool's sample, ACMI escaping, " +
+        Console.WriteLine("METOC and Tacview: " + checks + " checks passed (timetable, samplers, issue rules, words, forecast windows and warnings, Southern Watch 05's storm, JSON, live cache reader on the tool's sample, ACMI escaping, " +
                           "MnoMetoc surface, every game member bound on Seapower-Scripts " + Sha(game.Location).Substring(0, 8) + ", Cecil contracts, patch census on real Harmony patches); no Unity, no PC gameplay claim.");
     }
 
@@ -92,24 +96,32 @@ static class MetocTests
             new ScriptedWeather { AtSeconds = 50000, SeaState = 2, Thunder = false, Rain = false, Fog = true },
         };
         var f = Metoc.FromScript(S(3), Clock, 300, changes);
-        Check(f.Kind == MetocKind.MissionScript && f.Steps.Count == Metoc.Leads.Length, "timetable kind and six leads");
+        Check(Metoc.Leads.SequenceEqual(new[] { 0, 0.25, 0.5, 0.75, 1, 2, 3, 6, 12, 24 }), "quarter-hour leads through the first hour, then 2, 3, 6, 12, 24 h");
+        Check(f.Kind == MetocKind.MissionScript && f.Steps.Count == Metoc.Leads.Length, "timetable kind and ten leads");
         Check(f.Now.Equals(S(3)), "+0 is the present: a change already due is not folded in twice");
-        Check(f.Steps[1].State.Rain && f.Steps[1].State.Clouds == "Broken" && f.Steps[1].State.SeaState == 3, "+1 h: the rain at 900 s");
-        Check(f.Steps[2].State.SeaState == 6 && f.Steps[2].State.Wind == "NW" && f.Steps[2].State.Thunder && f.Steps[2].State.Rain, "+3 h: the squall at 7500 s, rain kept");
-        Check(f.Steps[4].State.SeaState == 6 && f.Steps[5].State.Fog && !f.Steps[5].State.Thunder && f.Steps[5].State.SeaState == 2, "+12 h holds, +24 h the fog at 50000 s");
+        Check(At(f, 0.25).Rain && At(f, 0.25).Clouds == "Broken" && At(f, 0.25).SeaState == 3, "+15 min: the rain at 900 s (10 min on)");
+        Check(At(f, 2).SeaState == 6 && At(f, 2).Wind == "NW" && At(f, 2).Thunder && At(f, 2).Rain, "+2 h: the squall at 7500 s (exactly 2 h on), rain kept");
+        Check(!At(f, 1).Thunder && At(f, 1).SeaState == 3, "+1 h: before the squall");
+        Check(At(f, 12).SeaState == 6 && At(f, 24).Fog && !At(f, 24).Thunder && At(f, 24).SeaState == 2, "+12 h holds, +24 h the fog at 50000 s");
+        Check(f.Windows.Count == 3, "three windows: the change that sets nothing has none, the one already due neither");
         var p = Metoc.FromScript(S(3), Clock, 60000, changes);
         Check(p.Kind == MetocKind.Persistence && p.Steps.All(s => s.State.Equals(S(3))), "nothing pending: persistence");
         var sea = new ScriptedWeather { SeaState = 5 }.ApplyTo(new MetocState { SeaState = 2, WindKnots = 6 });
         Check(sea.SeaState == 5 && double.IsNaN(sea.WindKnots), "a scripted sea state drops a measured wind figure");
 
         var sampled = Metoc.FromSampler(MetocKind.LiveCached, "x", Clock, lead => lead <= 6 ? (true, S((int)lead)) : (false, default));
-        Check(sampled.Steps.Count == 4 && sampled.Steps[3].LeadHours == 6, "a sampler stops at its first missing lead");
+        Check(sampled.Steps.Count == 8 && sampled.Steps[7].LeadHours == 6, "a sampler stops at its first missing lead");
     }
 
+    static MetocState At(MetocForecast f, double lead) => f.Steps.Single(x => Math.Abs(x.LeadHours - lead) < 1e-9).State;
+
+    // A forecast on the six leads of METOC 1.9 (0, 1, 3, 6, 12, 24 h): the
+    // issue rules do not depend on which leads a forecast has.
+    static readonly double[] L6 = { 0, 1, 3, 6, 12, 24 };
     static MetocForecast F(MetocKind kind, DateTime issued, params MetocState[] states)
     {
         var f = new MetocForecast { Kind = kind, Issued = issued };
-        for (int i = 0; i < states.Length; i++) f.Steps.Add(new MetocStep { LeadHours = Metoc.Leads[i], State = states[i] });
+        for (int i = 0; i < states.Length; i++) f.Steps.Add(new MetocStep { LeadHours = L6[i], State = states[i] });
         return f;
     }
 
@@ -118,6 +130,25 @@ static class MetocTests
     {
         var k = MetocKind.DcmModel;
         var a = F(k, Clock, S(3), S(3), S(4), S(5), S(5), S(5));
+        Check(Metoc.BriefDue(null, Clock) && !Metoc.BriefDue(Clock, Clock.AddMinutes(15)) &&
+              !Metoc.BriefDue(Clock, Clock.AddMinutes(59)) && Metoc.BriefDue(Clock, Clock.AddMinutes(60)) &&
+              Metoc.BriefDue(Clock, Clock.AddMinutes(-1)), "brief Intel uses game time, resets on rewind");
+        bool held = false;
+        DateTime? last = null;
+        bool first = Metoc.BriefNow(true, ref held, last, Clock);
+        last = Clock;
+        bool inside = Metoc.BriefNow(true, ref held, last, Clock.AddMinutes(20));
+        bool stillHeld = held && !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(59));
+        bool noLog = !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(61), ready: false) && held;
+        bool onTheHour = Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(62)) && !held;
+        bool quiet = !Metoc.BriefNow(false, ref held, Clock.AddMinutes(62), Clock.AddMinutes(130));
+        Check(first && !inside && stillHeld && noLog && onTheHour && quiet,
+              "a significant forecast inside the hour is held and goes out when the hour is up (and the log exists), not dropped; a quiet hour posts nothing");
+        Check(!Metoc.NewHazard(S(4), S(5, rain: true)) && Metoc.NewHazard(S(5), S(6)) &&
+              Metoc.NewHazard(S(4), S(4, fog: true)) && Metoc.NewHazard(S(4), S(4, thunder: true)),
+              "ordinary squalls do not repeat warnings, new hazards do");
+        Check(Metoc.Brief(a, "Hobart").Contains("Hobart") && !Metoc.Brief(a, "Hobart").Contains("Expected"),
+              "brief format omits the full timetable");
         Check(Metoc.Significant(null, a), "the first forecast is issued");
         Check(!Metoc.Significant(a, F(k, Clock.AddMinutes(30), S(3), S(4), S(4), S(5), S(5), S(5))), "the same picture half an hour on: no new entry (a one-step drift)");
         Check(!Metoc.Significant(a, F(k, Clock.AddHours(1), S(3), S(4), S(5), S(5), S(5), S(5))), "an hour on, the old +3 h now at +2: compared at the same moment");
@@ -143,8 +174,8 @@ static class MetocTests
         Check(Metoc.Describe(S(0, clouds: null)) == "sea state 0, wind NE 0 kt, dry", "calm: " + Metoc.Describe(S(0, clouds: null)));
         Check(Metoc.Change(S(3), S(6, "N", rain: true, thunder: true, clouds: "Overcast")) == "sea state rising 3 to 6, wind NE to N, thunder begins, rain begins, overcast",
               "change: " + Metoc.Change(S(3), S(6, "N", rain: true, thunder: true, clouds: "Overcast")));
-        var f = F(MetocKind.MissionScript, Clock.AddMinutes(37), S(3), S(3, rain: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(2, "NW", fog: true, clouds: "Broken"));
-        string text = Metoc.IntelText(f, "Strait of Hormuz");
+        var f = F(MetocKind.DcmModel, Clock.AddMinutes(37), S(3), S(3, rain: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(6, "NW", rain: true, thunder: true, clouds: "Broken"), S(2, "NW", fog: true, clouds: "Broken"));
+        string text = Metoc.IntelText(f, "Strait of Hormuz").Replace("(campaign weather model)", "(mission timetable)");
         Check(text == "METOC FORECAST 0637 Strait of Hormuz (mission timetable): now sea state 3, wind NE 8 kt, dry, scattered cloud. By +1 h: rain begins, broken cloud. " +
                       "By +3 h: sea state rising 3 to 6, wind NE to NW, thunder begins. By +24 h: sea state easing 6 to 2, thunder ends, rain ends, fog begins.", "intel text: " + text);
         string still = Metoc.IntelText(F(MetocKind.Persistence, Clock, S(3), S(3), S(3), S(3), S(3), S(3)));
@@ -152,11 +183,148 @@ static class MetocTests
         var live = F(MetocKind.LiveCached, Clock, S(3), S(3));
         live.Source = "Open-Meteo forecast retrieved 2026-12-17 22:00Z";
         Check(Metoc.IntelText(live).Contains("(real-world data)") && Metoc.IntelText(live).EndsWith("Source: Open-Meteo forecast retrieved 2026-12-17 22:00Z.", StringComparison.Ordinal), "live data names its source");
-        Check(Metoc.Lead(0.5) == "30 min" && Metoc.Lead(24) == "24 h", "leads");
+        Check(Metoc.Lead(0.5) == "30 min" && Metoc.Lead(0.25) == "15 min" && Metoc.Lead(0.75) == "45 min" && Metoc.Lead(1) == "1 h" && Metoc.Lead(24) == "24 h", "leads");
+        Check(Metoc.Minutes(45) == "45 min" && Metoc.Minutes(60) == "1 h" && Metoc.Minutes(80) == "1 h 20 min", "minutes: " + Metoc.Minutes(80));
+        Check(Metoc.Span(0, 15) == "within 15 min" && Metoc.Span(25, 40) == "in 25 to 40 min" && Metoc.Span(50, 80) == "in 50 min to 1 h 20 min", "spans: " + Metoc.Span(50, 80));
         Check(Metoc.KindId(MetocKind.DcmModel) == "dcm-model" && Metoc.KindId(MetocKind.LiveCached) == "live-cached" && Metoc.KindId(MetocKind.MissionScript) == "mission-script" && Metoc.KindId(MetocKind.Persistence) == "persistence", "kind ids");
         var v = new ViewWeather { SeaState = 5, Wind = "SW", Rain = true, Lightning = true, Fog = false, Snow = false, Clouds = "Broken" };
         Check(MetocState.Of(v).ToView().Equals(v) && MetocState.Of(v).Thunder && double.IsNaN(MetocState.Of(v).WindKnots), "the local weather's view round-trips");
         Check(MetocState.GameKnots.Length == 13, "13 sea states");
+    }
+
+    // 1. A timetable as forecast windows (MNO 1.13): every window holds the
+    // change's real time, starts and ends on five-minute marks, never before
+    // the present, is half the lead wide (10 to 60 min), and does not centre
+    // on the real time; the same change gets the same window every play.
+    static void Windows()
+    {
+        Check(Metoc.WindowMinutes(0.1) == 10 && Metoc.WindowMinutes(0.5) == 15 && Metoc.WindowMinutes(1) == 30 && Metoc.WindowMinutes(5) == 60, "window widths 10..60");
+        Check(Metoc.Seed("Event Thunderstorm@1800") == Metoc.Seed("Event Thunderstorm@1800") && Metoc.Seed("a@1") != Metoc.Seed("b@1"), "a change's seed is stable and differs between changes");
+        int centred = 0, n = 0;
+        var issued = new DateTime(2028, 11, 2, 14, 10, 7);
+        foreach (string name in new[] { "Event Squall", "Event SquallClears", "Event RainBand", "Event Trough", "Event Showers", "Event Thunderstorm", "Event TradeWind", "x" })
+            foreach (double minutes in new[] { 3.0, 12, 18, 29.5, 30, 34, 45, 58, 85, 150, 600 })
+            {
+                double seed = Metoc.Seed(name + "@" + minutes);
+                Check(seed >= 0.25 && seed <= 0.75, "seed in 0.25..0.75");
+                var w = Metoc.Window(issued, minutes / 60, S(3), S(3, rain: true), seed);
+                var at = issued.AddMinutes(minutes);
+                n++;
+                Check(w.From <= at && at < w.To, name + " +" + minutes + " min: the window " + w.From.ToString("HHmm") + "-" + w.To.ToString("HHmm") + " holds the real time " + at.ToString("HHmm:ss"));
+                Check(w.From.Minute % 5 == 0 && w.To.Minute % 5 == 0 && w.From.Second == 0 && w.To.Second == 0, "five-minute marks");
+                Check(w.From >= new DateTime(2028, 11, 2, 14, 10, 0), "never before the present's five-minute mark");
+                Check((w.To - w.From).TotalMinutes <= Metoc.WindowMinutes(minutes / 60) + 10, "no wider than its width and the rounding");
+                if (Math.Abs(((w.From - issued).TotalMinutes + (w.To - issued).TotalMinutes) / 2 - minutes) < 0.5) centred++;
+            }
+        Check(centred < n / 4, "windows rarely centre on the real time (" + centred + " of " + n + ")");
+
+        // The text: windows on the clock, "expected", never the exact minute.
+        var changes = new List<ScriptedWeather>
+        {
+            new ScriptedWeather { AtSeconds = 1080, Name = "Event Squall", Rain = true, Clouds = "Broken_2", SeaState = 3 },
+            new ScriptedWeather { AtSeconds = 2040, Name = "Event SquallClears", Rain = false, Clouds = "Scattered_1", SeaState = 2 },
+            new ScriptedWeather { AtSeconds = 2500, Name = "same again", Rain = false },
+        };
+        var f = Metoc.FromScript(S(2, "SE", clouds: "Scattered_1"), new DateTime(2028, 10, 18, 9, 0, 6), 6, changes);
+        Check(f.Windows.Count == 2, "two windows; the change that sets what already holds has none");
+        string text = Metoc.IntelText(f);
+        Check(text.StartsWith("METOC FORECAST 0900 (mission timetable): now sea state 2, wind SE 5 kt, dry, scattered cloud. Expected ", StringComparison.Ordinal), "headline: " + text);
+        Check(text.Contains(": sea state rising 2 to 3, rain begins, broken cloud.") && text.Contains(": sea state easing 3 to 2, rain ends, scattered cloud."), "both changes in words: " + text);
+        Check(!text.Contains("By +") && !text.Contains("0918") && !text.Contains("0934") && !text.Contains("18 min") && !text.Contains("34 min"), "no exact minute: " + text);
+        Check(Regex(text, @"Expected (\d{4})-(\d{4}) \(in \d+ to \d+ min\)") == 2, "two windows as clock times and minutes: " + text);
+        string soon = Metoc.IntelText(Metoc.FromScript(S(2), Clock, 6, new[] { new ScriptedWeather { AtSeconds = 60, Rain = true } }));
+        Check(Regex(soon, @"Expected 0600-06(05|10) \(within (5|10) min\): rain begins\.$") == 1, "a change a minute off: from the present, within 5 or 10 min: " + soon);
+
+        // When a new timetable entry is due.
+        var g = Metoc.FromScript(S(2, "SE", clouds: "Scattered_1"), new DateTime(2028, 10, 18, 9, 18, 30), 1110, changes);
+        var asForecast = new MetocForecast { Kind = MetocKind.MissionScript, Issued = g.Issued };
+        asForecast.Steps.Add(new MetocStep { State = S(3, "SE", rain: true, clouds: "Broken_2") });
+        asForecast.Windows.AddRange(g.Windows.Where(w => w.Key.StartsWith("Event SquallClears", StringComparison.Ordinal)));
+        Check(!Metoc.Significant(f, asForecast), "the squall arriving as forecast is not a new entry");
+        var other = new MetocForecast { Kind = MetocKind.MissionScript, Issued = g.Issued };
+        other.Steps.Add(new MetocStep { State = S(2, "SE", fog: true, clouds: "Scattered_1") });
+        other.Windows.AddRange(asForecast.Windows);
+        Check(Metoc.Significant(f, other), "weather the timetable did not give (fog from another trigger) is");
+        var added = new MetocForecast { Kind = MetocKind.MissionScript, Issued = f.Issued.AddMinutes(2) };
+        added.Steps.Add(new MetocStep { State = f.Now });
+        added.Windows.AddRange(f.Windows);
+        added.Windows.Add(new MetocWindow { Key = "Event Fog@3000", After = S(1, fog: true) });
+        Check(Metoc.Significant(f, added), "a change the last entry did not give (a trigger enabled since) is");
+        var same = new MetocForecast { Kind = MetocKind.MissionScript, Issued = f.Issued.AddMinutes(5) };
+        same.Steps.Add(new MetocStep { State = f.Now });
+        same.Windows.AddRange(f.Windows);
+        Check(!Metoc.Significant(f, same), "the same timetable five minutes on (windows narrower) is not");
+    }
+
+    static int Regex(string text, string pattern) => System.Text.RegularExpressions.Regex.Matches(text, pattern).Count;
+
+    // 1. Warnings: 8 to 14 minutes before each change, once, "within 15 min",
+    // none for a change the forecast already gave inside that time.
+    static void Warnings()
+    {
+        foreach (string k in new[] { "a@1", "Event Thunderstorm@1800", "Event Squall@1080", "zz@99999" })
+            Check(Metoc.WarningMinutes(k) >= 8 && Metoc.WarningMinutes(k) <= 14, "warning lead 8..14 min for " + k);
+        var changes = new List<ScriptedWeather>
+        {
+            new ScriptedWeather { AtSeconds = 1080, Name = "Event Squall", Rain = true, SeaState = 3 },
+            new ScriptedWeather { AtSeconds = 2040, Name = "Event SquallClears", Rain = false, SeaState = 2 },
+        };
+        var warned = new HashSet<string>();
+        double w1 = 1080 - Metoc.WarningMinutes(changes[0].Key) * 60, w2 = 2040 - Metoc.WarningMinutes(changes[1].Key) * 60;
+        Check(Metoc.DueWarning(S(2), w1 - 3, changes, warned, out _, out _) == null, "not yet: three seconds before the warning time");
+        var due = Metoc.DueWarning(S(2), w1 + 1, changes, warned, out var before, out var after);
+        Check(due == changes[0] && !before.Rain && after.Rain && after.SeaState == 3, "the squall's warning is due");
+        warned.Add(due.Key);
+        Check(Metoc.DueWarning(S(2), w1 + 30, changes, warned, out _, out _) == null, "once only");
+        Check(Metoc.DueWarning(S(3, rain: true), 1100, changes, warned, out _, out _) == null, "after the squall, nothing until the next warning time");
+        due = Metoc.DueWarning(S(3, rain: true), w2 + 1, changes, warned, out before, out after);
+        Check(due == changes[1] && before.Rain && !after.Rain, "the clearing's warning, from the weather in play");
+        string text = Metoc.WarningText(new DateTime(2028, 10, 18, 9, 23, 40), before, after, "Arafura Sea");
+        Check(text == "METOC WARNING 0923 Arafura Sea (mission timetable): expected within 15 min: sea state easing 3 to 2, rain ends.", "warning text: " + text);
+
+        var compact = new MetocForecast();
+        var briefKeys = new HashSet<string>();
+        compact.Windows.Add(new MetocWindow { Key = "rain", LeadHours = 0.05 });
+        compact.Windows.Add(new MetocWindow { Key = "storm", LeadHours = 0.08 });
+        Metoc.MarkBriefCovered(compact, briefKeys);
+        Check(briefKeys.SetEquals(new[] { "rain" }), "second imminent hazard remains eligible");
+        compact.Windows.Clear();
+        compact.Windows.Add(new MetocWindow { Key = "later", LeadHours = 1 });
+        Metoc.MarkBriefCovered(compact, briefKeys);
+        Check(!briefKeys.Contains("later"), "later hazards retain their lead-time warnings");
+
+        var covered = new HashSet<string>();
+        Metoc.MarkCovered(1080 - 300, changes, covered);
+        Check(covered.Contains(changes[0].Key) && !covered.Contains(changes[1].Key), "a forecast issued five minutes before the squall covers it, not the clearing");
+        Check(Metoc.DueWarning(S(2), 1080 - 290, changes, covered, out _, out _) == null, "so no warning straight after that forecast");
+
+        var noop = new List<ScriptedWeather> { new ScriptedWeather { AtSeconds = 600, Name = "dry again", Rain = false }, new ScriptedWeather { AtSeconds = 700, Name = "rain", Rain = true } };
+        var nw = new HashSet<string>();
+        due = Metoc.DueWarning(S(2), 590, noop, nw, out _, out after);
+        Check(due == noop[1] && after.Rain, "a change that sets what already holds is passed over, the next one warned");
+        Check(nw.Contains(noop[0].Key) && !nw.Contains(noop[1].Key), "the no-op is marked, the warned one left to the caller");
+    }
+
+    // 1. Southern Watch 05 as published (thunderstorm trigger at 1800 s, start
+    // 14:10, SS4 SE overcast dry): the 18 Dec PC log read "By +1 h: thunder
+    // begins, rain begins". Now a window that holds minute 30, and a warning
+    // 8 to 14 minutes before it.
+    static void SouthernWatch05()
+    {
+        var storm = new List<ScriptedWeather> { new ScriptedWeather { AtSeconds = 1800, Name = "Event Thunderstorm", Rain = true, Thunder = true } };
+        var start = new DateTime(2028, 11, 2, 14, 10, 6);
+        var now = S(4, "SE", clouds: "Overcast");
+        var f = Metoc.FromScript(now, start, 6, storm);
+        string text = Metoc.IntelText(f);
+        Check(Regex(text, @"^METOC FORECAST 1410 \(mission timetable\): now sea state 4, wind SE 14 kt, dry, overcast\. Expected 14[2-4]\d-14[3-5]\d \(in \d+ to \d+ min\): thunder begins, rain begins\.$") == 1, "SW05 at the start: " + text);
+        var w = f.Windows.Single();
+        Check(w.From <= start.AddSeconds(1794) && start.AddSeconds(1794) < w.To && (w.To - w.From).TotalMinutes <= 25, "SW05's window holds 14:40 and is at most 25 min wide: " + w.From.ToString("HHmm") + "-" + w.To.ToString("HHmm"));
+        Check(At(f, 0.5).Thunder && !At(f, 0.25).Thunder, "the steps (MnoMetoc JSON) put the storm at +30 min, not +1 h");
+        var warned = new HashSet<string>();
+        Metoc.MarkCovered(6, storm, warned);
+        Check(warned.Count == 0, "the start forecast does not cover a storm 30 minutes off");
+        double at = 1800 - Metoc.WarningMinutes(storm[0].Key) * 60;
+        Check(Metoc.DueWarning(now, at + 2, storm, warned, out var b, out var a) == storm[0] && a.Thunder, "SW05's warning at minute " + (at / 60).ToString("0.0"));
     }
 
     // 1. JSON for other mods: valid, read back by the runtime's own strict reader.

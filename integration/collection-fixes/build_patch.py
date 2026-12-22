@@ -3162,6 +3162,17 @@ _KH55 = dict(
     why="The Tu-95 mod drew its four Kh-55 variants as the stock Tomahawk. The TU-160 mod's "
         "Kh-55 model is the missile's own, with its folded-wing carriage part for the first "
         "2 s. The Tu-95MS of Southern Watch 08's Russian air group carries them.")
+
+# Rounds another mod #!aliases, checked by hand. The game reads an #!alias
+# base as shipped: an #!extend on the base path (the model stub) does not
+# reach the alias, so the alias keeps the base author's model and keys.
+#   (round, alias file under mods-source) -> why that is acceptable
+ALIAS_READERS_DECIDED = {
+    ("usn_rum-139c", "3814016483/ammunition/jmsdf_ffm_type07_asroc_proxy.ini"):
+        "JMSDF Fleet's Type 07 ASROC proxy (a Required Item from MNO 1.2) keeps "
+        "Euromod's RUM-139C as shipped, RUR-5 model included; no SEST mission fires it",
+}
+
 MISSILE_MODELS = {
     # Fired at the player: the combat history counts ir_nasir.
     "ir_nasir": dict(
@@ -3435,14 +3446,16 @@ def layer_index():
     order, then the game's own files. Paths match without regard to case, as
     the game's layer index does (OrdinalIgnoreCase)."""
     rank = load_rank()
-    # SEST Stat Fixes builds after every pack and only sets published figures
-    # (mass, range, speed, warhead...), never a model or effect key, and it
-    # refuses a key another SEST stub sets. Reading its previous build here
-    # would make this pack's guards depend on whether that output is on disk
-    # (build_all --from-scratch deletes it first, a plain run does not).
+    # SEST Stat Fixes and SEST Aerial Refuelling build after every pack and
+    # only set published figures (mass, range, speed, warhead...) or refuelling
+    # data, never a model or effect key this pack guards, and they refuse a key
+    # another SEST stub sets. Reading their previous build here would make this
+    # pack's guards depend on whether that output is on disk (build_all
+    # --from-scratch deletes it first, a plain run does not).
+    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling"}
     layers = [(rank.get("SEST_Integration", -1), "SEST_Integration", p)
               for p in sorted((ROOT / "integration").glob("*/SEST_*"))
-              if p.is_dir() and p.parent.name != "dist" and p.name != "SEST_Stat_Fixes"]
+              if p.is_dir() and p.parent.name != "dist" and p.name not in late]
     layers += [(r, t, MODS / t) for t, r in rank.items()
                if t != "SEST_Integration" and (MODS / t).is_dir()]
     layers.append((len(rank), "_vanilla/original", MODS / "_vanilla" / "original"))
@@ -3574,7 +3587,9 @@ def missile_stub(uid, spec):
         sys.exit(f"{uid}: {mod}'s file is an alias/extend itself - extend its base instead")
     aimed = [(kw, p) for kw, t, p in header_targets().get(rel, [])
              if not (t == "SEST_Integration" and p.parent.name == "ammunition_overwrite"
-                     and p.name.lower() == name.lower())]
+                     and p.name.lower() == name.lower())
+             and not (kw == "alias" and (uid, p.relative_to(MODS).as_posix().lower())
+                      in ALIAS_READERS_DECIDED)]
     if aimed:
         sys.exit(f"{uid}: " + "; ".join(f"{p.relative_to(ROOT).as_posix()} #!{kw}s it"
                                         for kw, p in aimed)
@@ -4015,6 +4030,11 @@ RU_AIRCRAFT = {
                              "carriers alike, as wp_su-33 on the fictional Varyag", None),
     "wp_mig-31bm": (ALL_SOVIET, "the MiG-31BM, the upgrade approved after state tests in "
                                 "2008 (ServiceDate 2012)", None),
+    "civ_il96_aeroflot": (ALL_SOVIET, "the Il-96-300 in Aeroflot service (its own ServiceDate "
+                                      "1992); the type entered airline service after 1991", None),
+    "civ_il96_rossiya_pu": (ALL_SOVIET, "the Il-96-300PU of the Rossiya special flight detachment, "
+                                        "the Russian president's aircraft (its own ServiceDate 1996)",
+                            None),
     "wp_mig-31k": (ALL_SOVIET, "the MiG-31K, the Kinzhal carrier (ServiceDate 2017)", None),
     "wp_mig-35": (ALL_SOVIET, "the MiG-35, in Russian service from June 2019", None),
     "wp_mig-29k_941": (ALL_SOVIET, "the MiG-29K/KR, product 9.41, first flown in 2007 and "

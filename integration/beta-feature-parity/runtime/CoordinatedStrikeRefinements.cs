@@ -35,16 +35,21 @@ internal static class CoordinatedStrikeRefinements
         if (attached && PopOutEnabled) StrikePopOut.Poll(panel);
         if (attached || stopped || Now < next) return;
         next = Now + 2;
+        // Start-clock steps (StartupClock.Step, no log line): the 19 Dec PC run
+        // charged 2.11 s to this attach as one step; these split it.
+        StartupClock.Step("strike tool search");
         var a = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(x => x.GetType("CoordinatedStrikeTool.StrikePanel", false) != null);
         if (a == null) return;
         try
         {
-            using (var sha = SHA256.Create())
-            using (var stream = File.OpenRead(BetaAssemblyPolicy.OriginalLocation(a)))
-                if (Array.IndexOf(AuthorImages.CoordinatedStrikeTool, BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant()) < 0)
-                    throw new InvalidOperationException("uninspected Coordinated Strike Tool image");
+            StartupClock.Step("strike tool found among the loaded assemblies");
+            if (Array.IndexOf(AuthorImages.CoordinatedStrikeTool, Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a))) < 0)
+                throw new InvalidOperationException("uninspected Coordinated Strike Tool image");
+            StartupClock.Step("strike tool image checked");
             Bind(a);
+            StartupClock.Step("strike tool members bound");
             Api.Postfix(Api.Method(styles, "For", styles, styles, typeof(float)), typeof(CoordinatedStrikeRefinements), "AfterStyles", "io.github.sest-hobby.strike-presentation");
+            StartupClock.Step("strike tool PanelStyles.For patched");
             Api.Postfix(Api.Method(panel, "DrawPlan", typeof(void)), typeof(CoordinatedStrikeRefinements), "AfterPlan", "io.github.sest-hobby.strike-presentation");
             attached = true;
             Api.Log("Coordinated Strike refinements attached: shared SEST colours, readable sections and planned/remaining weapon estimates; author controls retained");

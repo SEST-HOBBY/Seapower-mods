@@ -13,6 +13,7 @@ namespace Sest.UiFixes
         static readonly CleanupBatchGate batch = new CleanupBatchGate();
         static AsyncOperation active;
         static GameObject driver;
+        internal static bool SweepPending => active != null && !active.isDone;
         internal static void Install()
         {
             var hooks = new Harmony("io.github.sest-hobby.terrain-cleanup-batch");

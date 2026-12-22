@@ -174,7 +174,12 @@ class CompatibilityBuild(unittest.TestCase):
         # 28 Oct 2026: + usaf_b-21_raider. 13 Nov 2026: + the three #!copy fits of the Kraken K5,
         # which carry the K5's own reviewed estimate now that the inventory reads #!copy.
         # 17 Dec 2026: - pla_hj-10a_air_z21 (the Z-21 left the Workshop).
-        self.assertEqual(count, 118)
+        # 19 Dec 2026: + 157 sourced prices for MNO 1.2's new Required Items (cruise ships,
+        # airliners, Ka-52K, Akizuki, Taigei, Soryu, Hai Kun) and 4 for Izumo, Kaga, Hyuga, Ise.
+        # 19 Dec 2026 (after 1.2): + 47 checked from the outside F11 review: 22 Boeing 747-400
+        # and 15 757 liveries, C-17A, KC-10A (2 ids), E-3C, KC-46A (2), MQ-25A, Tarlac, Supply,
+        # and the jmsdf_dd_akizuki copy of the Akizuki estimate.
+        self.assertEqual(count, 326)
 
     def test_refuted_and_unshipped_research_carries_no_price(self):
         for item in self.research["items"]:
@@ -224,11 +229,19 @@ class CompatibilityBuild(unittest.TestCase):
 
     def test_custom_rounds_and_wrong_ran_names_stay_unknown(self):
         for kind, uid in (("weapon", "sest_aim-424"),
-                          ("vessel", "ran_aor_supply"), ("vessel", "ran_ffh_anzac"),
+                          ("vessel", "ran_ffh_anzac"),
                           ("vessel", "ran_ssg_collins")):
             fields = self.result["extensions"][kind][uid]
             self.assertEqual(fields[KINDS[kind][2]], "")
             self.assertEqual(fields["CurrentYearCost"], "")
+
+    def test_modern_supply_has_its_own_price_not_the_old_hmas_supply_row(self):
+        # The tracker's ran_oa_supply is the 1960s HMAS Supply (36M / 379M).
+        # The modern Supply class is priced from its own 2016 contract.
+        fields = self.result["extensions"]["vessel"]["ran_aor_supply"]
+        self.assertEqual((fields["VesselCosts"], fields["CurrentYearCost"], fields["Category"]),
+                         ("232449000", "322053968", "AO"))
+        self.assertNotEqual(fields["CurrentYearCost"], "379000000")
 
     def test_redback_is_a_labelled_model_estimate(self):
         fields = self.result["extensions"]["weapon"]["sest_agr-30"]

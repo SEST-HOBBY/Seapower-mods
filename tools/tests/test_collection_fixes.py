@@ -631,9 +631,9 @@ class RussianRegistration(unittest.TestCase):
         self.assertEqual(sorted(self.air),
                          sorted(uid + self.b.RU_AIR_STUB_SUFFIX for uid in self.b.RU_AIRCRAFT))
         self.assertEqual((len(self.b.RU_REREGISTER), len(self.b.RU_BY_SECTION), len(self.b.RU_AIRCRAFT)),
-                         (16, 11, 35))
+                         (16, 11, 37))
         self.assertEqual(len(self.stubs), 27)
-        self.assertEqual(len(self.air), 35)
+        self.assertEqual(len(self.air), 37)
 
     def test_the_lists_are_apart_and_the_pashin_is_in_none(self):
         hulls = [self.b.RU_REREGISTER, self.b.RU_BY_SECTION, self.b.RU_LEFT_SOVIET]

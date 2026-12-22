@@ -108,10 +108,30 @@ class CompleteCatalog(unittest.TestCase):
         self.assertNotEqual(costs.price(pod['current']),7*costs.price(missile['current']))
 
     def test_no_cross_name_mapping_for_modern_supply_and_anzac(self):
-        for uid in ['ran_aor_supply','ran_ffh_anzac']:
-            model=self.rows['vessel',uid]['completion']
-            self.assertIsNone(model['source'])
-            self.assertEqual(model['confidence'],'rough model')
+        model=self.rows['vessel','ran_ffh_anzac']['completion']
+        self.assertIsNone(model['source'])
+        self.assertEqual(model['confidence'],'rough model')
+        # Modern Supply now has its own sourced estimate, never the old HMAS Supply row.
+        supply=self.rows['vessel','ran_aor_supply']
+        self.assertEqual(supply['field_methods']['current'],'existing usable value preserved')
+        self.assertEqual(costs.price(supply['current']),322053968)
+
+    def test_rough_model_rules_for_names_it_used_to_misread(self):
+        light={'general':{'type':'Torpedo','mass':'300'}}
+        cases=[('weapon','jmsdf_type89',light,'heavy_torpedo'),
+               ('weapon','jmsdf_type_18',light,'heavy_torpedo'),
+               ('weapon','jmsdf_type_97',light,'light_torpedo'),
+               ('aircraft','usn_mq-25a',{},'large_uav'),
+               ('aircraft','plaaf_wz-7',{},'large_uav'),
+               ('aircraft','usaf_e-3c',{},'aew'),
+               ('aircraft','usaf_e-3g_sentry',{},'aew'),
+               ('aircraft','civ_b747_400_qantas',{},'civil_airliner'),
+               ('aircraft','civ_b757_200',{},'civil_airliner'),
+               ('vessel','usn_take_lewis_clark',{},'auxiliary'),
+               ('vessel','phl_lpd_tarlac',{},'amphibious')]
+        for kind,name,sections,want in cases:
+            with self.subTest(name=name):
+                self.assertEqual(select_model(kind,name,sections)[0],want)
 
     def test_model_ranges_and_sources_are_explicit(self):
         for row in self.rows.values():

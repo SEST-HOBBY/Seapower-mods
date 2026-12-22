@@ -13,6 +13,7 @@ FACTION_ORDER = [
     ("usa", "United States"),
     ("russia", "Russia / USSR"),
     ("china", "China (PLA/PLAN/PLAAF)"),
+    ("taiwan", "Taiwan (Republic of China)"),
     ("europe", "Europe (multinational / Euromod)"),
     ("france", "France"),
     ("italy", "Italy"),

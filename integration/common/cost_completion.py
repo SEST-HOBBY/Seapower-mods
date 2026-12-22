@@ -235,6 +235,8 @@ def select_model(kind, uid, sections):
             if re.search(r"seaspider|m15at|yu[-_]?12a", name): return "antitorpedo", None
             # usn_mk13: the 1,000 kg wartime air-dropped Mark 13, straight-running.
             if re.search(r"g7[eat]|si270|tipo_i|g6e|^usn_mk13$", name): return "ww2_torpedo", None
+            # Japan's Type 89 and Type 18 are 533 mm heavyweights; some mods give them a light mass.
+            if re.search(r"type[-_]?(?:89|18)(?:$|_)", name): return "heavy_torpedo", None
             if re.search(r"mu[-_]?90|stingray|mk[-_]?54|torped[-_]?45|torped[-_]?47|yu[-_]?12", name): return "modern_light_torpedo", None
             if number(general.get("mass")) >= 700:
                 return ("legacy_torpedo" if re.search(r"53[-_]?65|65[-_]?76|set[-_]?65|at[-_]?2|saet|e15|set[-_]?40", name) else "heavy_torpedo"), None
@@ -301,13 +303,15 @@ def select_model(kind, uid, sections):
         if "satellite" in name: return "satellite", None
         if re.search(r"balloon", name): return "small_uav", 200000
         if re.search(r"f[-_]?47|fa[-_]?xx|j[-_]?36|j[-_]?50|yf[-_]?23|su[-_]?47|jh[-_]?[26]|j9$", name): return "future_fighter", None
-        if re.search(r"mq[-_]?4|triton|global.?hawk|rq[-_]?4|rq[-_]?180", name): return "large_uav", None
+        # MQ-25 Stingray (carrier tanker UAV) and WZ-7 Soaring Dragon (HALE) are large UAVs, not fighters.
+        if re.search(r"mq[-_]?4|mq[-_]?25|triton|global.?hawk|rq[-_]?4|rq[-_]?180|wz[-_]?7", name): return "large_uav", None
         if re.search(r"fury|loyal|wingman|mq[-_]?28|xq[-_]?", name): return "loyal_wingman", None
         # Aliaca: the French Navy's 13 kg hand-launched mini-UAV (fr_aliaca, Role=Recon), named without "uav".
         if re.search(r"uav|rq[-_]?7|djo|drone|mq[-_]?9|aliaca", name): return "small_uav", None
-        if re.search(r"aew|kj[-_]|ec[-_]?2|tu[-_]?214r|rc[-_]?135|e[-_]?7|zdk|kq100", name): return "aew", None
+        if re.search(r"aew|kj[-_]|ec[-_]?2|tu[-_]?214r|rc[-_]?135|e[-_]?7|(?:^|_)e[-_]?3[a-z]?(?:_|$)|zdk|kq100", name): return "aew", None
         if re.search(r"kc[-_]|y[-_]?20|yy[-_]?20|c[-_]?17|c[-_]?130|il[-_]?76", name): return "transport", None
-        if re.search(r"civ_a(?:3|[0-9])|boeing|airbus", name): return "civil_airliner", None
+        # civ_b7xx/civ_md: Boeing and McDonnell Douglas airliners named without "boeing".
+        if re.search(r"civ_a(?:3|[0-9])|civ_b7\d\d|civ_md|boeing|airbus", name): return "civil_airliner", None
         # The Bandeirante family (the game's civ_e100, C-95 and EMB-111/P-95) and the
         # Skyvan are light utility twins named without a word the rule could read.
         if re.search(r"n22|searchmaster|t28|t-28|^civ_e100$|_[cp]-95$|_sc-7$", name): return "civil_light", None
@@ -325,7 +329,8 @@ def select_model(kind, uid, sections):
         if general.get("unittype", "").casefold() == "submarine" or re.search(r"collins|_ss_|ming|s-26", name): return "ssk", None
         if "choules" in name: return "amphibious", 400000000
         if re.search(r"cvn|nimitz|ford", name): return "carrier", None
-        if re.search(r"lhd|lpd|lsd|lst|take_|tarlac|sichang", name): return "amphibious", None
+        # usn_take_lewis_clark (T-AKE) is a dry cargo ship: the auxiliary rule below names it.
+        if re.search(r"lhd|lpd|lsd|lst|tarlac|sichang", name): return "amphibious", None
         if re.search(r"aor|taoe|aor_|chula|supply|lewis.clark|type90[13]", name): return "auxiliary", None
         if re.search(r"_dd[g_]|destroy|_cg_|udaloy|bunker|spruance|ins_d", name): return "destroyer", None
         if re.search(r"_ff[g_h_]|frigate|anzac|cannon|makut|hamilton|054a|ins_f", name): return "frigate", None

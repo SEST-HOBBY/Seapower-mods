@@ -1,0 +1,12 @@
+Validated tmp/landruns/sest-gco-northern-flank-2028/campaign.json
+cells 8473
+land war: blue 852 cells, red 7621 cells; 19 cells in contact (High North); 6 divisions (83 ms)
+contacts 19
+Validated tmp/landruns/sest-gco-northern-sea-route-2028/campaign.json
+cells 14081
+land war: blue 340 cells, red 13741 cells; 19 cells in contact (High North); 6 divisions (98 ms)
+contacts 19
+Validated tmp/landruns/sest-world-regions-2028/campaign.json
+cells 450
+land war: blue 215 cells, red 235 cells; 26 cells in contact (Korea); 6 divisions (58 ms)
+contacts 26
