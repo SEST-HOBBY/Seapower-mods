@@ -116,9 +116,16 @@ Outside a mission with a data set and outside DCM battles nothing new runs.
 - Sea state stays one value for ship motion and flight decks (the view's),
   as before. Sonar does not read rain.
 
-## A ready test data set
+## Ready test data sets
 
-`tools/tests/arafura-exercise-squall-synthetic.json` is a made-up squall line
-(kind `synthetic`) that crosses the Southern Watch 01 map from the east at
-15 nm an hour. Copy it into the `weather-grids` folder and start the scenario
-"Southern Watch 01 - White Water" to see a data set play.
+Both are made-up squall lines (kind `synthetic`) that cross the map from the
+east at about 30 nm an hour. Copy one into the `weather-grids` folder.
+
+- `tools/tests/western-passage-exercise-squall-synthetic.json` plays in the
+  scenario "Southern Watch D1 - Western Passage" (Scenarios menu, Southern
+  Watch - Dispatches), which sets no weather of its own. The data starts at
+  the scenario's own start time; rain reaches the task group within about
+  10 minutes and the storm core within about 30.
+- `tools/tests/arafura-exercise-squall-synthetic.json` lies over "Southern
+  Watch 01 - White Water". That scenario has its own timed squall, so the data
+  set stays out of it unless `LiveWeather=force` is set.
