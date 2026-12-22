@@ -148,7 +148,7 @@ internal static class F11CombatCosts
 				Type type = Api.Type(assembly, "WeaponCostsMod.Overlay");
 				Api.Postfix(Api.Method(type, "Update", typeof(void)), typeof(F11CombatCosts), "AfterUpdate", "io.github.sest-hobby.cumulative-combat-costs");
 				Api.Hooks(Api.Method(type, "OnGUI", typeof(void)), typeof(F11CombatCosts), "BeforeGUI", null, "io.github.sest-hobby.cumulative-combat-costs");
-				Api.Log("F11 campaign combat costs installed: native movable windows, mission detail and complete scrollable campaign history");
+				Api.Log("F11 campaign combat costs installed: compact mission panel with a Details switch to the full window, and complete scrollable campaign history");
 				break;
 			}
 			catch (Exception error)
@@ -348,7 +348,9 @@ internal static class F11CombatCosts
 			view = ((!live) ? CampaignCosts.CampaignView(CampaignCosts.SavedGames()) : CampaignCosts.LiveView(CampaignCosts.CaptureLive("Current mission")));
 			nextLines = Now + ((!live) ? 2.0 : 0.5);
 		}
-		NativeCombatSurface.Tick(live, flag, view, text, flag ? OnClosed(owner, live) : null, Now);
+		// A mission opens as the compact panel in MNO's wording; its Details
+		// button opens the full window. The campaign history is always full.
+		NativeCombatSurface.Tick(live, flag, view, text, flag ? OnClosed(owner, live) : null, Now, compactScope: live);
 	}
 
 	// Keep the captured owner out of the per-frame closed-window path.

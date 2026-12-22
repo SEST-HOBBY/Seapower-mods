@@ -120,6 +120,16 @@ internal static class MapPreferences
             }
         }
     }
+    // SEST UI Follow-up's ground-unit and base buttons in Group Manager's filter
+    // row (1.2.3) keep this Layers entry in step with them: off when both are
+    // off, on otherwise, and both follow it when it or Ctrl+Shift+G changes.
+    // Null until Group Manager's rows have run once on a reviewed image.
+    internal static bool? GroundRows => layer == null || groupOff ? (bool?)null : TacticalMapHost.Visible(layer);
+    internal static void SetGroundRows(bool shown)
+    {
+        if (layer == null || groupOff || TacticalMapHost.Visible(layer) == shown) return;
+        layer.GetType().GetProperty("Visible",Api.All).SetValue(layer,shown,null);
+    }
     internal static void Shade(ref bool __result)
     {
         if(topo!=0) __result=topo==2;

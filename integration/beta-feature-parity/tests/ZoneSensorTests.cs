@@ -115,6 +115,9 @@ static class ZoneSensorTests
             var sensorPlan = ((Array)zs.GetMethod("Plan", All).Invoke(null, null)).Cast<object>().ToList();
             var mapPlan = ((Array)rt.GetType("Sest.RuntimeFixes.MissionWeatherMap", true).GetMethod("Plan", All).Invoke(null, new object[] { game })).Cast<object>().ToList();
             Check(weatherPlan.Count == 4 && sensorPlan.Count == 6 && mapPlan.Count == 2, "mission weather hooks 4 game methods, zoned sensors 6, the map layer 2 (" + weatherPlan.Count + ", " + sensorPlan.Count + ", " + mapPlan.Count + ")");
+            var setVisible = rt.GetType("Sest.RuntimeFixes.TacticalMapHost", true).GetField("layerSetVisible", All).GetValue(null) as MethodInfo;
+            Check(setVisible != null && setVisible.DeclaringType.FullName == "SeapowerUI.MapLayer" && setVisible.ReturnType == typeof(void),
+                  "the map host finds MapLayer.set_Visible: the layer can start shown when a weather data set plays");
             var all = weatherPlan.Concat(sensorPlan).Concat(mapPlan).ToList();
             var names = all.Select(h => Name((MethodBase)F(h, "Target"))).ToList();
             Check(names.SequenceEqual(new[]

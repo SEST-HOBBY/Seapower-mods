@@ -28,6 +28,7 @@ internal static class AuthorImages
     // Combat Cost Tracker (Workshop 3807187341): Runtime: F11 combat costs; UI Follow-up: cost catalogue cache, timing observations
     internal static readonly string[] CombatCosts = {
         "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", // 0.8.0 (played 2026-10-27)
+        "961413d14081cf5919b82786909dfe162103355a06ea575b4691b420d29dcfa9", // 0.8.1 (reviewed 2026-12-22)
     };
 
     // Coordinated Strike Tool (Workshop 3806686336): Runtime: Coordinated Strike refinements

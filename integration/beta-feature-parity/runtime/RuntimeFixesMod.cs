@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.14.3";
+	internal const string Version = "1.14.4";
 
 	public void TriggerEntryPoint()
 	{
@@ -353,10 +353,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (default) applies a covering live file only to missions without
 			// scripted weather and outside DCM battles; force applies it to
 			// scripted missions too; 0 ignores live files (Metoc*.cs).
+			// WeatherGrids=1 (default) plays a gridded weather data set from
+			// LocalLow\...\SEST\weather-grids in the missions a live file would
+			// play in, and in its place: the weather then differs from place to
+			// place and changes through the data's hours, for the view, the
+			// sensors and the forecast (WeatherGrids.cs; needs MissionWeather=1);
+			// 0 ignores the files.
 			if (Policy.TextOption(lines, "Metoc", "1") == "1")
 			{
 				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
-					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
+					Policy.TextOption(lines, "MetocIntel", "1"), fullName, Policy.TextOption(lines, "WeatherGrids", "1"));
 			}
 			// 1.2, default on: MissionWeather=0 in [Runtime] keeps every
 			// mission's one map-wide weather. On, in missions that are not
@@ -370,10 +376,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map's "Mission weather" layer (showers, storms, fog banks, fronts).
 			// MissionWeatherDiagnostics=1 logs the view, the sensors and the map
 			// every 30 s (MissionWeather.cs, ZoneSensors.cs, MissionWeatherMap.cs).
+			// BattleZoneSensors=1 (default): in Dynamic Campaign Mod battles the
+			// same sensor checks read DCM's weather where each one happens
+			// instead of the weather under the camera (BattleZones.cs); 0 keeps
+			// the one weather for every sensor there.
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
-					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1");
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1");
 			}
 			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
 			// own Tacview recording exactly as it writes it. On (only when the

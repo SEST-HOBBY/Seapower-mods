@@ -50,7 +50,7 @@ internal sealed class MissionWeatherPicture
 
 internal static class MissionWeatherMapRules
 {
-    internal const int RingSegments = 20, MaxRings = 400, LineSamples = 32;
+    internal const int RingSegments = 20, MaxRings = 400, LineSamples = 32, GridMarks = 12;
     internal const double AheadHours = 1, NearFrontNm = 5, CoreDepth = 0.4, FrontLookHours = 3;
 
     private static string N(double v, string f = "0") => v.ToString(f, CultureInfo.InvariantCulture);
@@ -84,7 +84,38 @@ internal static class MissionWeatherMapRules
         if (f == null || !(e1 > e0) || !(n1 > n0)) return p;
         double ce = (e0 + e1) / 2, cn = (n0 + n1) / 2, half = Math.Sqrt((e1 - e0) * (e1 - e0) + (n1 - n0) * (n1 - n0)) / 2;
 
-        if (!frontsOnly)
+        if (f.Spec.Backdrop != null)
+        {
+            // A data set: its rain, thunder and fog areas, read on a lattice
+            // of the view's own (GridMarks each way, never finer than the
+            // data's own spacing), one ring for each wet or fogged point.
+            var grid = f.Spec.Backdrop.Grid;
+            double own = Math.Min(grid.DLat * 60, grid.DLon * 60 * Math.Cos(f.Spec.CentreLat * Math.PI / 180));
+            double step = Math.Max(Math.Max(e1 - e0, n1 - n0) / GridMarks, Math.Max(1, own));
+            int cols = Math.Min(GridMarks, (int)Math.Ceiling((e1 - e0) / step)), rows = Math.Min(GridMarks, (int)Math.Ceiling((n1 - n0) / step));
+            var baseline = f.Spec.Baseline;
+            // Marks on the world's own lattice of that step, so they hold still as the view moves.
+            double fe = Math.Floor(e0 / step) * step + step / 2, fn = Math.Floor(n0 / step) * step + step / 2;
+            for (int layer = 0; layer < 3; layer++)   // fog under rain under thunder
+                for (int r = 0; r <= rows; r++)
+                    for (int c = 0; c <= cols; c++)
+                    {
+                        double e = fe + c * step, n = fn + r * step;
+                        var z = f.Probe(e, n, t, baseline);
+                        var w = z.Weather;
+                        int kind = w.Lightning ? 2 : (w.Rain || w.Snow) ? 1 : w.Fog ? 0 : -1;
+                        if (kind != layer) continue;
+                        if (kind == 0) { p.Fog++; p.Shapes.Add(Ring(MapShapeKind.Fog, e, n, step * 0.6)); }
+                        else if (kind == 1) { p.Showers++; p.Shapes.Add(Ring(MapShapeKind.Shower, e, n, step * 0.6)); }
+                        else
+                        {
+                            p.Thunderstorms++;
+                            p.Shapes.Add(Ring(MapShapeKind.Thunder, e, n, step * 0.6));
+                            p.Shapes.Add(Ring(MapShapeKind.ThunderCore, e, n, step * 0.6 * (1 - CoreDepth)));
+                        }
+                    }
+        }
+        else if (!frontsOnly)
         {
             // Cells: live, touching the box.
             var live = new List<(MissionCell c, double e, double n, double r, double d)>();

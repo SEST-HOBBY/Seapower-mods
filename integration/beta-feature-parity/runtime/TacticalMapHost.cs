@@ -27,7 +27,7 @@ namespace Sest.RuntimeFixes;
 internal static class TacticalMapHost
 {
     private static bool bound;
-    private static MethodInfo tactical, layersByName, layersById, layersList, layerVisible, languageInstance, languageDictionary, dictionarySet;
+    private static MethodInfo tactical, layersByName, layersById, layersList, layerVisible, layerSetVisible, languageInstance, languageDictionary, dictionarySet;
     private static MethodInfo parentMap, sceneMap, displayMap;
     private static ConstructorInfo layerCtor, entryCtor;
     private static FieldInfo mainGameViewModel;
@@ -63,6 +63,8 @@ internal static class TacticalMapHost
         layersById = M(displayState, "get_LayersById", typeof(IReadOnlyDictionary<,>).MakeGenericType(typeof(int), mapLayer), false);
         layersList = M(displayState, "get_Layers", typeof(System.Collections.ObjectModel.ObservableCollection<>).MakeGenericType(mapLayer), false);
         layerVisible = M(mapLayer, "get_Visible", typeof(bool), false);
+        // Not required: without it a layer only starts as it was made.
+        layerSetVisible = mapLayer.GetMethod("set_Visible", Api.All, null, new[] { typeof(bool) }, null);
         layerCtor = mapLayer.GetConstructor(Api.All, null, new[] { displayState, entry.MakeByRefType(), typeof(bool) }, null);
         Member("MapLayer.ctor(MapDisplayState, in GizmoLayerManager.Entry, Boolean)", layerCtor != null);
         entryCtor = entry.GetConstructor(Api.All, null, new[] { typeof(int), typeof(string), typeof(bool) }, null);
@@ -120,6 +122,14 @@ internal static class TacticalMapHost
     }
 
     internal static bool Visible(object layer) => layer != null && (bool)layerVisible.Invoke(layer, null);
+
+    // Switches a Layers entry as a click on it does; false when this build has no setter.
+    internal static bool SetVisible(object layer, bool on)
+    {
+        if (layer == null || layerSetVisible == null) return false;
+        layerSetVisible.Invoke(layer, new object[] { on });
+        return true;
+    }
 
     internal static bool ToView(MapControl.MapBase map, double lat, double lon, out double x, out double y)
     {

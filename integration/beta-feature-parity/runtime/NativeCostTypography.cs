@@ -20,6 +20,12 @@ internal static class NativeCostTypography
 
 	internal static void Render(Panel panel, IEnumerable<CostReportLine> rows)
 	{
+		Render(panel, rows, compact: false);
+	}
+
+	// The compact mission panel sets the same rows closer together.
+	internal static void Render(Panel panel, IEnumerable<CostReportLine> rows, bool compact)
+	{
 		if (!NativeCombatSurface.Ready)
 		{
 			return;
@@ -100,6 +106,25 @@ internal static class NativeCostTypography
 				textBlock2.Foreground = Ink("#A3B3BF");
 				textBlock2.Margin = new Thickness(26f, 0f, 0f, 2f);
 				break;
+			}
+			if (compact)
+			{
+				switch (row.Kind)
+				{
+				case CostLineKind.Body:
+					textBlock2.FontSize = 12f;
+					textBlock2.Margin = new Thickness(0f, 0f, 0f, 2f);
+					break;
+				case CostLineKind.PlayerTotal:
+				case CostLineKind.EnemyTotal:
+				case CostLineKind.Amount:
+					textBlock2.FontSize = 14f;
+					textBlock2.Margin = new Thickness(0f, 2f, 0f, 2f);
+					break;
+				case CostLineKind.Section:
+					textBlock2.Margin = new Thickness(0f, 6f, 0f, 3f);
+					break;
+				}
 			}
 			if (row.Kind == CostLineKind.Mission)
 			{

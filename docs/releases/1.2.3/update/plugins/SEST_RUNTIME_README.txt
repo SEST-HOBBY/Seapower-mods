@@ -1,4 +1,4 @@
-MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.3)
+MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.4)
 Global Command Operations and its two regional campaigns start on the default public
 game version again. Their purchase list named the E-3C, which only the stable public
 beta has. The E-3A and E-3G remain on sale.
@@ -8,10 +8,22 @@ A forecast that changes inside the hour is held and goes out with the next brief
 sest_runtime.ini [Runtime] MetocIntel=all brings back every post, MetocIntel=0 none.
 Contacts: the window closes when you leave a mission and no longer shows over the menus
 or the campaign map. Open it again in the next mission with its button.
-F11: with a Combat Cost Tracker version MNO has not reviewed, F11 keeps the tracker's own
-compact panel and Shift+F11 opens MNO's detailed costs in a separate window.
-That window reads the price lists once each time it opens, so it no longer slows the
-game while it is open. Shift+F11 or its X closes it.
+F11 in a mission (stable public beta): MNO's cost window now opens as a compact panel at
+the right edge, in MNO's wording: each side's total, then one line each for weapons
+expended, ships and submarines, aircraft, land units and stores lost. Its Details button
+opens the full MNO window with every category and item; Compact goes back. Each view
+keeps its own place and size, and MNO remembers which one you used last. Campaign and
+GCO totals still open in the full window.
+Combat Cost Tracker 0.8.1 (21 Dec) is accepted. With a tracker version MNO has not
+reviewed, F11 keeps the tracker's own panel and Shift+F11 opens MNO's details in a
+separate window. That window reads the price lists once each time it opens, so it no
+longer slows the game while it is open.
+Formation Manager (stable public beta): two new buttons beside Group Manager's four
+filters, Ground units and Bases and installations. Left click shows or hides those rows.
+Right click shows only them; right click again shows everything else. Air bases, ports,
+installations, bridges and oil rigs count as bases; mobile units, AAA, SAM, missile
+sites and radars as ground units. Ctrl + Shift + G and the Layers entry
+Group Manager - Ground units still switch all land rows at once, on both game versions.
 
 MNO 1.2.2 and later | MAP AND STORES CONTROLS
 Ctrl + Shift + D / N / A selects stock Light / Dark / Auto across stock map contexts.
@@ -20,11 +32,12 @@ A pinned topographic choice is saved locally. The layer must be enabled.
 Ctrl + Shift + G toggles land rows after opening Group Manager. The same switch
 is in tactical Layers under Group Manager - Ground units. It affects top-level
 land entries only. Ship, submarine, aircraft and helicopter filters are unchanged.
+From 1.2.3 the Formation Manager's Ground units and Bases buttons follow it.
 Mission weather starts hidden. Use Layers to opt into the weather detail.
 When ship stores support a native information command, hover over the weapon name
 and click the underlined text. This never issues a quantity or purchase command.
 
-SEST Runtime 1.14.3 (Modern Naval Operations)
+SEST Runtime 1.14.4 (Modern Naval Operations)
 
 MNO 1.2 supports Sea Power 0.9.3 on Windows, default 261116 and stable public beta 261216b. Keel starts the plugins through MNO Loader. Check Keel's report for the installed versions. With RequireReviewedBuild=1 the Runtime stays off on an unreviewed build.
 
@@ -35,6 +48,7 @@ Startup correction: native cost-window templates, input hooks and the pop-out br
 F11: CUMULATIVE COMBAT COSTS
 - Mission headings are bold with separators; side totals are larger with subtle colour accents. Pricing information, breakdowns and native completion dates have smaller secondary styles. Labels accompany every colour cue.
 - In a mission: read-only USD category totals, quantities and cost details.
+- From Runtime 1.14.4 the mission window opens as a compact panel: side totals and one line per kind of cost. Details opens every category and item; Compact goes back. Each view keeps its own place and size.
 - Stable beta only, between missions in a Task Force campaign: cumulative totals and every completed mission, with authored mission labels and native completion dates.
 - The campaign window fits between the native upper unit bar and lower timeline.
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.

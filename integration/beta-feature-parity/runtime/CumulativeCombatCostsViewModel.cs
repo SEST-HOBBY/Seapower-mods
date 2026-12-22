@@ -17,6 +17,29 @@ public sealed class CumulativeCombatCostsViewModel : INotifyPropertyChanged
     public string Title => title;
     internal bool World { get; private set; }
 
+    // The compact mission panel (CostCompactRules) and the button that switches
+    // between it and the full window. Both are off outside a mission.
+    internal bool ModeAvailable { get; private set; }
+    internal bool Compact { get; private set; }
+    public string ModeLabel => Compact ? CostCompactRules.DetailsLabel : CostCompactRules.CompactLabel;
+    public string ModeTip => Compact ? CostCompactRules.DetailsTip : CostCompactRules.CompactTip;
+    private bool modeChanged;
+
+    internal void SetMode(bool available, bool compact)
+    {
+        compact &= available;
+        if (ModeAvailable == available && Compact == compact) return;
+        ModeAvailable = available;
+        Compact = compact;
+        modeChanged = true;
+        shownReport = null; // The next Set rebuilds the rows and the subtitle for this mode.
+        this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("ModeLabel"));
+        this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("ModeTip"));
+    }
+
+    private string DefaultSubtitle(bool live) =>
+        Compact ? CostCompactRules.Subtitle : (((!live) ? "Campaign" : "Current mission") + " | F11 closes | Drag the title bar to move");
+
 	public string Subtitle => subtitle;
 
 	public string Summary => summary;
@@ -52,15 +75,17 @@ public sealed class CumulativeCombatCostsViewModel : INotifyPropertyChanged
 			if (!ReferenceEquals(report.Subtitle, shownSubtitle))
 			{
 				shownSubtitle = report.Subtitle;
-				Change(ref subtitle, report.Subtitle ?? (((!live) ? "Campaign" : "Current mission") + " | F11 closes | Drag the title bar to move"), "Subtitle");
+				Change(ref subtitle, report.Subtitle ?? DefaultSubtitle(live), "Subtitle");
 			}
 			return;
 		}
 		shownReport = report;
 		shownLive = live;
 		shownSubtitle = report.Subtitle;
-		Change(ref subtitle, report.Subtitle ?? (((!live) ? "Campaign" : "Current mission") + " | F11 closes | Drag the title bar to move"), "Subtitle");
+		Change(ref subtitle, report.Subtitle ?? DefaultSubtitle(live), "Subtitle");
 		bool flag = Change(ref title, report.Title ?? "CUMULATIVE COMBAT COSTS", "Title");
+		flag |= modeChanged;
+		modeChanged = false;
         flag |= World != report.World;
         World = report.World;
 		flag |= Change(ref summary, string.Join("\n", report.Summary), "Summary");
@@ -68,7 +93,7 @@ public sealed class CumulativeCombatCostsViewModel : INotifyPropertyChanged
 		if (flag | Change(ref notes, string.Join("\n", report.Notes), "Notes"))
 		{
 			SummaryRows = report.SummaryRows.ToArray();
-			DetailRows = report.DetailRows.ToArray();
+			DetailRows = Compact ? CostCompactRules.Rows(report.DetailRows) : report.DetailRows.ToArray();
 			Revision++;
 		}
 	}

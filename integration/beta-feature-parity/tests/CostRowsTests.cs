@@ -53,6 +53,85 @@ static class CostRowsTests
         return prices.GetType().GetMethod("Read", All).Invoke(prices, new object[] { "weapon", reference, "ammunition", null });
     }
     static T Get<T>(object o, string field) { return (T)o.GetType().GetField(field, All).GetValue(o); }
+    // The compact mission panel: the same live report without its category and
+    // item rows, MNO's wording, a Details button to the full window and back,
+    // its own place and size, and the choice kept in a file of its own.
+    static void CompactPanel(Assembly runtime, Type ledgerType, object prices)
+    {
+        Type costs = runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true), rules = runtime.GetType("Sest.RuntimeFixes.CostCompactRules", true);
+        Type gameType = runtime.GetType("Sest.RuntimeFixes.CombatGameRecord", true), sideType = runtime.GetType("Sest.RuntimeFixes.CombatSideRecord", true);
+        object game = Activator.CreateInstance(gameType, true);
+        var sides = (IList)gameType.GetField("Sides", All).GetValue(game);
+        foreach (string name in new[] { "Player", "Enemy" })
+        {
+            object side = Activator.CreateInstance(sideType, true);
+            sideType.GetField("Name", All).SetValue(side, name);
+            var spent = (Dictionary<string, long>)ledgerType.GetField("Ammo", All).GetValue(sideType.GetField("Spent", All).GetValue(side));
+            spent["usn_agm-114l"] = name == "Player" ? 4 : 1; spent["sest_agr-30"] = 2;
+            sides.Add(side);
+        }
+        object view = costs.GetMethod("PricedLiveView", All).Invoke(null, new object[] { game, prices });
+        var full = ((IEnumerable)view.GetType().GetField("DetailRows", All).GetValue(view)).Cast<object>().ToList();
+        Func<object, string> kindOf = r => Get<object>(r, "Kind").ToString();
+        Check(full.Any(r => kindOf(r) == "Category") && full.Any(r => kindOf(r) == "Item"), "The full report has category and item rows");
+        var compact = ((IEnumerable)rules.GetMethod("Rows", All).Invoke(null, new object[] { view.GetType().GetField("DetailRows", All).GetValue(view) })).Cast<object>().ToList();
+        Check(compact.All(r => kindOf(r) == "Section" || kindOf(r) == "Body" || kindOf(r) == "Spacer") && kindOf(compact.Last()) != "Spacer",
+            "The compact panel keeps headings and one-line amounts only, with no trailing gap");
+        var texts = compact.Where(r => kindOf(r) != "Spacer").Select(r => Get<string>(r, "Text")).ToList();
+        Check(texts.Count == 12 && texts[0] == "Player - expenditure and losses" && texts[1] == "Weapons expended: $540,000" &&
+            texts[2].StartsWith("Ships & submarines destroyed: 0") && texts[3].StartsWith("Aircraft destroyed: 0") && texts[4].StartsWith("Land units destroyed: 0") &&
+            texts[5].StartsWith("Stores lost with destroyed units:") && texts[6] == "Enemy - expenditure and losses" && texts[7] == "Weapons expended: $240,000",
+            "Each side: its heading and five amounts in MNO's wording: " + string.Join(" / ", texts));
+        var summary = ((IEnumerable)view.GetType().GetField("SummaryRows", All).GetValue(view)).Cast<object>().Select(r => Get<string>(r, "Text")).ToList();
+        Check(summary.Count == 3 && summary[1].StartsWith("Player total  ") && summary[2].StartsWith("Enemy total  "), "Side totals stay above them in both layouts");
+
+        Check((bool)rules.GetMethod("ParseMode", All).Invoke(null, new object[] { null }) && (bool)rules.GetMethod("ParseMode", All).Invoke(null, new object[] { "compact" }) &&
+            (bool)rules.GetMethod("ParseMode", All).Invoke(null, new object[] { "anything" }) && !(bool)rules.GetMethod("ParseMode", All).Invoke(null, new object[] { " full\n" }),
+            "Compact unless the player chose the full window");
+        Check((string)rules.GetMethod("EncodeMode", All).Invoke(null, new object[] { false }) == "full" && (string)rules.GetMethod("EncodeMode", All).Invoke(null, new object[] { true }) == "compact",
+            "The choice is saved as one word");
+
+        object vm = Activator.CreateInstance(runtime.GetType("Sest.RuntimeFixes.CumulativeCombatCostsViewModel", true));
+        Func<string, object> prop = name => vm.GetType().GetProperty(name, All).GetValue(vm, null);
+        Action<bool, bool> mode = (available, wantCompact) => vm.GetType().GetMethod("SetMode", All).Invoke(vm, new object[] { available, wantCompact });
+        Action set = () => vm.GetType().GetMethod("Set", All).Invoke(vm, new object[] { view, true });
+        var changed = new List<string>();
+        ((System.ComponentModel.INotifyPropertyChanged)vm).PropertyChanged += (sender, e) => changed.Add(e.PropertyName);
+        set();
+        int fullRevision = (int)prop("Revision");
+        Check(!(bool)prop("Compact") && !(bool)prop("ModeAvailable") && ((Array)prop("DetailRows")).Length == full.Count &&
+            (string)prop("Subtitle") == "Current mission | F11 closes | Drag the title bar to move", "Without the switch the window is the full one, as before");
+        mode(true, true); set();
+        Check((bool)prop("Compact") && (bool)prop("ModeAvailable") && ((Array)prop("DetailRows")).Length == compact.Count && (int)prop("Revision") == fullRevision + 1 &&
+            (string)prop("ModeLabel") == "Details" && (string)prop("Subtitle") == "Current mission | F11 closes" && changed.Contains("ModeLabel") && changed.Contains("ModeTip"),
+            "A mission opens compact; its button reads Details");
+        int compactRevision = (int)prop("Revision");
+        set(); mode(true, true);
+        Check((int)prop("Revision") == compactRevision, "The same report in the same layout is not rendered again");
+        mode(true, false); set();
+        Check(!(bool)prop("Compact") && ((Array)prop("DetailRows")).Length == full.Count && (string)prop("ModeLabel") == "Compact" && (int)prop("Revision") == compactRevision + 1,
+            "Details opens the full window with every row; its button reads Compact");
+        mode(false, true); set();
+        Check(!(bool)prop("Compact") && !(bool)prop("ModeAvailable"), "Outside a mission there is no compact panel and no switch");
+
+        Type stateType = runtime.GetType("Sest.RuntimeFixes.CostWindowState", true), boundsType = runtime.GetType("Sest.RuntimeFixes.CostBounds", true);
+        object area = Activator.CreateInstance(boundsType, All, null, new object[] { 8f, 8f, 1912f, 1072f }, null);
+        Func<object, string, float> num = (o, name) => (float)stateType.GetField(name, All).GetValue(o);
+        object panel = stateType.GetMethod("Compact", All).Invoke(null, null);
+        stateType.GetMethod("Fit", All).Invoke(panel, new object[] { area, false });
+        Check(num(panel, "Width") == 380f && num(panel, "Height") == 390f && num(panel, "X") == 1912f - 380f && num(panel, "Y") == 96f,
+            "The compact panel starts at the right edge, small: " + stateType.GetMethod("Encode", All).Invoke(panel, null));
+        object moved = stateType.GetMethod("Parse", All, null, new[] { typeof(string), stateType }, null).Invoke(null, new object[] { "1|40|50|300|200", stateType.GetMethod("Compact", All).Invoke(null, null) });
+        stateType.GetMethod("Fit", All).Invoke(moved, new object[] { area, false });
+        Check(num(moved, "X") == 40f && num(moved, "Y") == 50f && num(moved, "Width") == 300f && num(moved, "Height") == 200f,
+            "A compact panel the player moved and made smaller stays where it was put");
+        object window = stateType.GetMethod("Parse", All, null, new[] { typeof(string) }, null).Invoke(null, new object[] { "1|40|50|300|200" });
+        stateType.GetMethod("Fit", All).Invoke(window, new object[] { area, false });
+        Check(num(window, "X") == 40f && num(window, "Width") == 360f && num(window, "Height") == 300f, "The full window keeps its own limits and its own saved line");
+        object fresh = stateType.GetMethod("Parse", All, null, new[] { typeof(string) }, null).Invoke(null, new object[] { null });
+        stateType.GetMethod("Fit", All).Invoke(fresh, new object[] { area, false });
+        Check(num(fresh, "X") == 12f && num(fresh, "Y") == 170f && num(fresh, "Width") == 570f && num(fresh, "Height") == 560f, "The full window's first place and size are unchanged");
+    }
     static void Main(string[] args)
     {
         string refs = Path.GetFullPath(args[0]);
@@ -103,6 +182,7 @@ static class CostRowsTests
             .Cast<object>().Select(r => Get<string>(r, "Text").Trim()).ToList();
         Check(deckRows.Count == 3 && deckRows[1] == "usn_agm-114l (deck stock, est.) ×2 @ $100,000 = $200,000 | weaponcosts.ini [usn_agm-114l]", "A deck stock row prices the round itself and says it is deck stock: " + string.Join(" / ", deckRows));
         Check(deckRows[2] == "usn_agm-114l ×1 @ $100,000 = $100,000 | weaponcosts.ini [usn_agm-114l]", "The same round carried aboard stays its own row: " + string.Join(" / ", deckRows));
+        CompactPanel(runtime, ledgerType, reference);
         Console.WriteLine("Cost row and SEST catalog fallback checks passed: " + checks + " assertions on in-memory catalogs; no game execution.");
     }
 }
