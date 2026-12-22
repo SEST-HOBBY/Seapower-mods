@@ -51,7 +51,7 @@ MISSION = dict(
         "Your task group, its flights, and a Poseidon and Typhoons from Banak if you have "
         "bought them. Opposing: the battlecruiser Admiral Nakhimov, one Sovremenny-class and "
         "one Udaloy-class destroyer, two Steregushchiy-class corvettes, one Yasen-M class "
-        "submarine, two Su-30SM and four Su-24M. Neutral: one Norwegian trawler."
+        "submarine, two Su-30SM and two to four Su-24M. Neutral: one Norwegian trawler."
     ),
     special=(
         "The final mission. No rearm: the tanker is a day short of the group. The whole "
@@ -94,6 +94,7 @@ MISSION = dict(
         "cap": S(72.50, 27.20, "Typhoons", heading=120, alt=28000),
         "flag": S(71.75, 29.30, "Admiral Nakhimov", heading=340),
         "red_escort": S(71.84, 29.15, "Escorts", heading=340),
+        "red_remnant": S(71.66, 29.42, "Gorshkov-class frigate", heading=340),
         "red_sub": S(72.35, 28.70, "Yasen-M", heading=340),
         "red_cap": S(71.50, 29.80, "Su-30SM", heading=340, alt=30000),
         "strike": S(69.60, 32.60, "Su-24M", heading=320, alt=1500),
@@ -140,7 +141,20 @@ MISSION = dict(
         *[U("red", "_vanilla", "wp_su-24m", "strike", squadron="Squadron1",
             name=f"Su-24M {n}", alt=1500, loadout="AntiShip",
             route=[(71.60, 30.50, 1500), (72.90, 28.30, 1500)])
-          for n in (1, 2, 3, 4)],
+          for n in (1, 2)],
+        # The Coast Road's convoy carried Banak's air-defence missiles. If it did
+        # not get in (NWConvoyIn never set), the raid comes through whole.
+        *[U("red", "_vanilla", "wp_su-24m", "strike", squadron="Squadron1",
+            name=f"Su-24M {n}", alt=1500, loadout="AntiShip",
+            route=[(71.60, 30.50, 1500), (72.90, 28.30, 1500)],
+            spawn_if=("NWConvoyIn", "IsFalse"))
+          for n in (3, 4)],
+        # The Bastion's Edge: a surface group left unbroken (NWGroupBroken never
+        # set) sends a frigate to join her. Her own station, so the escorts
+        # objective counts the four it names.
+        U("red", "russian-navy-21", "rfn_ffg_22350_1-4", "red_remnant", variant="Variant3",
+          route=[(72.40, 28.70, 0), (72.90, 28.30, 0)], telegraph=3,
+          spawn_if=("NWGroupBroken", "IsFalse")),
         U("neutral", "_vanilla", "civ_fv_sterntrawler_a", "fisher", name="FV Nordkappjenta",
           nation="Norway", route=[(72.00, 26.80, 0)], telegraph=2),
     ],

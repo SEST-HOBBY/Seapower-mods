@@ -2487,6 +2487,12 @@ STANDALONE_ESCORTS = {
                             names={"Variant2": "Antonio Luna FFG-151"}),
                        dict(mod="philippines-luzon-line", type="phl_fs_pohang",
                             variants=("Variant1",))],
+    # HMS Richmond (Variant7) is the anchor; her sisters stand in beside her.
+    "sest-northern-watch": [dict(mod="euromod-british", type="rn_ff_type23",
+                                 variants=("Variant9", "Variant10", "Variant11", "Variant12",
+                                           "Variant3")),
+                            dict(mod="euromod-british", type="rn_ddg_type45_26",
+                                 variants=("Variant3", "Variant5"))],
     "sest-makran-line": [dict(mod="pakistani-pack", type="pns_type_054a_p",
                               variants=("Variant3", "Variant4", "Variant2", "Variant1"))],
     "sest-red-line": [dict(mod="modern-plan-systems", type="plan_type_056a",

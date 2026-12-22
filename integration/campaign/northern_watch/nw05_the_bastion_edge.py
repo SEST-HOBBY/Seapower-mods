@@ -65,6 +65,13 @@ MISSION = dict(
     victory=dict(kind="destroy", stations=["red_sag"], min_units=3, objective="Group",
                  sets="NWGroupBroken"),
     neutral_objective="Traffic",
+    reveal_if=[dict(variable="NWCableRepaired", units=["red_sag"], level="Classify",
+                    intel=(
+                        "GROUP WARFARE OFFICER: The Svalbard cable is carrying the seabed "
+                        "array again, and the array has had four ships since they cleared "
+                        "the Kola Inlet. Two Gorshkovs, an Udaloy and a Sovremenny. Their "
+                        "tracks are on your plot."
+                    ))],
     win=(
         "Three of the four are gone and the fourth has turned for the Kola Inlet with her "
         "radars off. The line is where it was this morning."
