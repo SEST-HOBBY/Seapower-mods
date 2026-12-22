@@ -7662,7 +7662,10 @@ class PluginsFolder(unittest.TestCase):
         self.assertEqual(sorted(f.name for f in folder.iterdir()),
                          ["MENU_CREDITS.txt", "README.txt", "SEST.ContactsFix.dll",
                           "SEST.MenuBackground.dll", "SEST.RuntimeFixes.dll", "SEST_RUNTIME_README.txt",
-                          "sest_menu.ini", "sest_menu.mp4", "sest_runtime.ini"])
+                          "editor-places", "sest_menu.ini", "sest_menu.mp4", "sest_runtime.ini"])
+        # The mission editor's place lists ride with the Runtime that reads them.
+        self.assertEqual(sorted(f.name for f in (folder / "editor-places").iterdir()),
+                         sorted(f.name for f in (bp.ROOT / "integration/editor-places/editor-places").glob("*.ini")))
         self.assertEqual(sorted(f.name for f in self.tmp.rglob("*.dll")),
                          ["SEST.ContactsFix.dll", "SEST.MenuBackground.dll", "SEST.RuntimeFixes.dll"])
         self.assertEqual([f for f in self.tmp.rglob("*") if f.suffix in (".cs", ".py")], [])

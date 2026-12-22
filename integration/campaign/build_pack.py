@@ -10453,6 +10453,11 @@ SEST's two other plugins share this folder:
   SEST.RuntimeFixes.dll    SEST Runtime Fixes 1.5.0. SEST_RUNTIME_README.txt
   SEST_RUNTIME_README.txt  says what it does; sest_runtime.ini turns its
   sest_runtime.ini         corrections off one at a time.
+  editor-places            lists of places SEST Runtime Fixes shows on the
+                           mission editor's map: naval bases, air bases,
+                           key cities, and straits and other strategic
+                           points. A list of your own in that folder is
+                           shown too (EditorWorldPlaces in sest_runtime.ini).
   SEST.ContactsFix.dll     SEST UI Follow-up 1.4.6, for players of Contact
                            Log: its window no longer opens or closes on the
                            time-control keys; the live F11 cost report
@@ -10523,7 +10528,22 @@ def write_runtime_fixes(out):
     (folder / dll.name).write_bytes(dll.read_bytes())
     for name in ("sest_runtime.ini", "SEST_RUNTIME_README.txt"):
         (folder / name).write_bytes((source / name).read_bytes())
-    print(f"  runtime fixes: {dll.name} ({dll.stat().st_size} bytes); own code only")
+    # The mission editor's worldwide places (EditorWorldPlaces): MNO's lists,
+    # written by integration/editor-places/build_places.py, which the Runtime
+    # reads from plugins/editor-places beside it.
+    lists = sorted((ROOT / "integration/editor-places/editor-places").glob("*.ini"))
+    if not lists:
+        raise SystemExit("the mission editor's place lists are missing: run "
+                         "integration/editor-places/build_places.py")
+    places = folder / "editor-places"
+    places.mkdir(exist_ok=True)
+    for stale in places.glob("*.ini"):
+        if stale.name not in {f.name for f in lists}:
+            stale.unlink()
+    for f in lists:
+        (places / f.name).write_bytes(f.read_bytes())
+    print(f"  runtime fixes: {dll.name} ({dll.stat().st_size} bytes); own code only; "
+          f"{len(lists)} mission editor place lists")
 
 
 # SEST UI Follow-up 1.4.6 (SEST.ContactsFix.dll), SEST's third plugin: built

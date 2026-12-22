@@ -1,0 +1,645 @@
+{
+ "format": "mno-editor-places/1",
+ "about": "Data for build_places.py. nation_names: the campaigns' nation ids as plain names. city_nations: the nation of each key city of the GCO campaigns. points: straits, canals, capes, islands and other strategic points, each with where its coordinates come from: the English Wikipedia article of that name (read 22 Dec 2026), or, where the article prints none, Natural Earth 1:10m physical labels (version 5.2.0-pre, public domain). nation only where the place belongs to one.",
+ "nation_names": {
+  "NewZealand": "New Zealand",
+  "North_Korea": "North Korea",
+  "South_Korea": "South Korea",
+  "RoC": "Taiwan",
+  "Saudi": "Saudi Arabia"
+ },
+ "city_nations": {
+  "Canberra": "Australia",
+  "Sydney": "Australia",
+  "Brisbane": "Australia",
+  "Darwin": "Australia",
+  "Perth": "Australia",
+  "Tokyo": "Japan",
+  "Beijing": "China",
+  "Shanghai": "China",
+  "Washington": "US",
+  "San Diego": "US",
+  "Honolulu": "US",
+  "Brasilia": "Brazil",
+  "Rio de Janeiro": "Brazil",
+  "Santiago": "Chile",
+  "Punta Arenas": "Chile",
+  "Cairo": "Egypt",
+  "Alexandria": "Egypt",
+  "New Delhi": "India",
+  "Mumbai": "India",
+  "London": "UK",
+  "Oslo": "Norway",
+  "Stockholm": "Sweden",
+  "Copenhagen": "Denmark",
+  "Moscow": "Russia",
+  "Saint Petersburg": "Russia",
+  "Bergen": "Norway",
+  "Tromso": "Norway",
+  "Bodo": "Norway",
+  "Murmansk": "Russia",
+  "Arkhangelsk": "Russia",
+  "Norilsk": "Russia",
+  "Anadyr": "Russia"
+ },
+ "points": [
+  {
+   "name": "Strait of Hormuz",
+   "lat": 26.6,
+   "lon": 56.5,
+   "source": "Wikipedia: Strait of Hormuz"
+  },
+  {
+   "name": "Bab-el-Mandeb Strait",
+   "lat": 12.5833,
+   "lon": 43.3333,
+   "source": "Wikipedia: Bab al-Mandab Strait"
+  },
+  {
+   "name": "Suez Canal",
+   "lat": 30.705,
+   "lon": 32.3442,
+   "source": "Wikipedia: Suez Canal"
+  },
+  {
+   "name": "Strait of Gibraltar",
+   "lat": 35.95,
+   "lon": -5.5,
+   "source": "Wikipedia: Strait of Gibraltar"
+  },
+  {
+   "name": "Bosporus",
+   "lat": 41.1194,
+   "lon": 29.0753,
+   "source": "Wikipedia: Bosporus"
+  },
+  {
+   "name": "Dardanelles",
+   "lat": 40.2,
+   "lon": 26.4,
+   "source": "Wikipedia: Dardanelles"
+  },
+  {
+   "name": "Oresund",
+   "lat": 55.75,
+   "lon": 12.75,
+   "source": "Wikipedia: \u00d8resund"
+  },
+  {
+   "name": "Great Belt",
+   "lat": 55.333,
+   "lon": 11.0,
+   "source": "Wikipedia: Great Belt"
+  },
+  {
+   "name": "Strait of Dover",
+   "lat": 51.0,
+   "lon": 1.5,
+   "source": "Wikipedia: Strait of Dover"
+  },
+  {
+   "name": "Denmark Strait",
+   "lat": 67.0,
+   "lon": -24.0,
+   "source": "Wikipedia: Denmark Strait"
+  },
+  {
+   "name": "Bear Island",
+   "lat": 74.44,
+   "lon": 19.0475,
+   "nation": "Norway",
+   "source": "Wikipedia: Bj\u00f8rn\u00f8ya"
+  },
+  {
+   "name": "Strait of Malacca",
+   "lat": 4.9041,
+   "lon": 99.2978,
+   "source": "Natural Earth: Strait of Malacca (ne_10m_geography_marine_polys, centre of the outline)"
+  },
+  {
+   "name": "Singapore Strait",
+   "lat": 1.22,
+   "lon": 103.92,
+   "source": "Wikipedia: Singapore Strait (first coordinates in the article)"
+  },
+  {
+   "name": "Sunda Strait",
+   "lat": -5.92,
+   "lon": 105.88,
+   "source": "Wikipedia: Sunda Strait"
+  },
+  {
+   "name": "Lombok Strait",
+   "lat": -8.7667,
+   "lon": 115.7333,
+   "source": "Wikipedia: Lombok Strait"
+  },
+  {
+   "name": "Makassar Strait",
+   "lat": -2.0267,
+   "lon": 118.2152,
+   "source": "Natural Earth: Makassar Strait (ne_10m_geography_marine_polys, centre of the outline)"
+  },
+  {
+   "name": "Luzon Strait",
+   "lat": 21.0,
+   "lon": 121.0,
+   "source": "Wikipedia: Luzon Strait"
+  },
+  {
+   "name": "Bashi Channel",
+   "lat": 21.4167,
+   "lon": 121.5,
+   "source": "Wikipedia: Bashi Channel"
+  },
+  {
+   "name": "Taiwan Strait",
+   "lat": 24.8111,
+   "lon": 119.9283,
+   "source": "Wikipedia: Taiwan Strait"
+  },
+  {
+   "name": "Miyako Strait",
+   "lat": 25.3833,
+   "lon": 126.4167,
+   "source": "Wikipedia: Miyako Strait"
+  },
+  {
+   "name": "Tsushima Strait",
+   "lat": 34.0075,
+   "lon": 129.49,
+   "source": "Wikipedia: Tsushima Strait"
+  },
+  {
+   "name": "La Perouse Strait",
+   "lat": 45.7222,
+   "lon": 142.0267,
+   "source": "Wikipedia: La P\u00e9rouse Strait"
+  },
+  {
+   "name": "Tsugaru Strait",
+   "lat": 41.4992,
+   "lon": 140.6158,
+   "source": "Wikipedia: Tsugaru Strait"
+  },
+  {
+   "name": "Bering Strait",
+   "lat": 65.75,
+   "lon": -168.9769,
+   "source": "Wikipedia: Bering Strait"
+  },
+  {
+   "name": "Panama Canal",
+   "lat": 9.12,
+   "lon": -79.75,
+   "source": "Wikipedia: Panama Canal"
+  },
+  {
+   "name": "Strait of Magellan",
+   "lat": -54.0,
+   "lon": -71.0,
+   "source": "Wikipedia: Strait of Magellan"
+  },
+  {
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.2892,
+   "nation": "Chile",
+   "source": "Wikipedia: Cape Horn"
+  },
+  {
+   "name": "Cape of Good Hope",
+   "lat": -34.3581,
+   "lon": 18.4756,
+   "nation": "South Africa",
+   "source": "Wikipedia: Cape of Good Hope"
+  },
+  {
+   "name": "Mozambique Channel",
+   "lat": -19.0969,
+   "lon": 40.9799,
+   "source": "Natural Earth: Mozambique Channel (ne_10m_geography_marine_polys, centre of the outline)"
+  },
+  {
+   "name": "Torres Strait",
+   "lat": -9.8333,
+   "lon": 142.5,
+   "source": "Wikipedia: Torres Strait"
+  },
+  {
+   "name": "Bass Strait",
+   "lat": -40.0,
+   "lon": 146.0,
+   "source": "Wikipedia: Bass Strait"
+  },
+  {
+   "name": "Strait of Sicily",
+   "lat": 37.2,
+   "lon": 11.2,
+   "source": "Wikipedia: Strait of Sicily"
+  },
+  {
+   "name": "Strait of Otranto",
+   "lat": 40.2194,
+   "lon": 18.9256,
+   "source": "Wikipedia: Strait of Otranto"
+  },
+  {
+   "name": "Kerch Strait",
+   "lat": 45.25,
+   "lon": 36.5,
+   "source": "Wikipedia: Kerch Strait"
+  },
+  {
+   "name": "Straits of Tiran",
+   "lat": 28.0039,
+   "lon": 34.4653,
+   "source": "Wikipedia: Straits of Tiran"
+  },
+  {
+   "name": "Palk Strait",
+   "lat": 10.0,
+   "lon": 79.75,
+   "source": "Wikipedia: Palk Strait"
+  },
+  {
+   "name": "Ten Degree Channel",
+   "lat": 10.0,
+   "lon": 92.4828,
+   "source": "Wikipedia: Ten Degree Channel"
+  },
+  {
+   "name": "Windward Passage",
+   "lat": 20.0,
+   "lon": -74.0,
+   "source": "Wikipedia: Windward Passage"
+  },
+  {
+   "name": "Straits of Florida",
+   "lat": 24.0,
+   "lon": -80.8333,
+   "source": "Wikipedia: Straits of Florida"
+  },
+  {
+   "name": "Yucatan Channel",
+   "lat": 21.5783,
+   "lon": -85.9075,
+   "source": "Wikipedia: Yucat\u00e1n Channel"
+  },
+  {
+   "name": "Mona Passage",
+   "lat": 18.5,
+   "lon": -67.8833,
+   "source": "Wikipedia: Mona Passage"
+  },
+  {
+   "name": "Davis Strait",
+   "lat": 65.0,
+   "lon": -58.0,
+   "source": "Wikipedia: Davis Strait"
+  },
+  {
+   "name": "Fram Strait",
+   "lat": 78.0,
+   "lon": 0.0,
+   "source": "Wikipedia: Fram Strait"
+  },
+  {
+   "name": "Kara Strait",
+   "lat": 70.5,
+   "lon": 58.0,
+   "source": "Wikipedia: Kara Strait"
+  },
+  {
+   "name": "Vilkitsky Strait",
+   "lat": 77.95,
+   "lon": 103.5833,
+   "source": "Wikipedia: Vilkitsky Strait"
+  },
+  {
+   "name": "Cook Strait",
+   "lat": -41.2294,
+   "lon": 174.4831,
+   "source": "Wikipedia: Cook Strait"
+  },
+  {
+   "name": "Scarborough Shoal",
+   "lat": 15.1833,
+   "lon": 117.7667,
+   "source": "Wikipedia: Scarborough Shoal"
+  },
+  {
+   "name": "Second Thomas Shoal",
+   "lat": 9.733,
+   "lon": 115.867,
+   "nation": "Philippines",
+   "source": "Wikipedia: Second Thomas Shoal (first coordinates in the article)"
+  },
+  {
+   "name": "Senkaku Islands",
+   "lat": 25.745,
+   "lon": 123.485,
+   "nation": "Japan",
+   "source": "Wikipedia: Senkaku Islands (first coordinates in the article)"
+  },
+  {
+   "name": "Snake Island",
+   "lat": 45.255,
+   "lon": 30.2042,
+   "nation": "Ukraine",
+   "source": "Wikipedia: Snake Island (Ukraine)"
+  },
+  {
+   "name": "Socotra",
+   "lat": 12.51,
+   "lon": 53.92,
+   "nation": "Yemen",
+   "source": "Wikipedia: Socotra"
+  },
+  {
+   "name": "Falkland Islands",
+   "lat": -51.73,
+   "lon": -59.22,
+   "nation": "UK",
+   "source": "Wikipedia: Falkland Islands"
+  },
+  {
+   "name": "Jan Mayen",
+   "lat": 70.9833,
+   "lon": -8.5333,
+   "nation": "Norway",
+   "source": "Wikipedia: Jan Mayen"
+  },
+  {
+   "name": "Faroe Islands",
+   "lat": 62.0,
+   "lon": -6.7833,
+   "nation": "Denmark",
+   "source": "Wikipedia: Faroe Islands"
+  },
+  {
+   "name": "Gotland",
+   "lat": 57.5,
+   "lon": 18.5,
+   "nation": "Sweden",
+   "source": "Wikipedia: Gotland"
+  },
+  {
+   "name": "Bornholm",
+   "lat": 55.1333,
+   "lon": 14.9167,
+   "nation": "Denmark",
+   "source": "Wikipedia: Bornholm"
+  },
+  {
+   "name": "Kinmen",
+   "lat": 24.44,
+   "lon": 118.33,
+   "nation": "Taiwan",
+   "source": "Wikipedia: Kinmen (first coordinates in the article)"
+  },
+  {
+   "name": "Pratas Island",
+   "lat": 20.7022,
+   "lon": 116.7275,
+   "nation": "Taiwan",
+   "source": "Wikipedia: Pratas Island (first coordinates in the article)"
+  },
+  {
+   "name": "Natuna Islands",
+   "lat": 3.9361,
+   "lon": 108.2123,
+   "nation": "Indonesia",
+   "source": "Natural Earth: Natuna Basar (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Ombai Strait",
+   "lat": -8.5,
+   "lon": 125.0,
+   "source": "Wikipedia: Ombai Strait"
+  },
+  {
+   "name": "Balabac Strait",
+   "lat": 7.6667,
+   "lon": 117.0,
+   "source": "Wikipedia: Balabac Strait"
+  },
+  {
+   "name": "Mindoro Strait",
+   "lat": 12.3331,
+   "lon": 120.6667,
+   "source": "Wikipedia: Mindoro Strait"
+  },
+  {
+   "name": "Strait of Juan de Fuca",
+   "lat": 48.225,
+   "lon": -123.5583,
+   "source": "Wikipedia: Strait of Juan de Fuca"
+  },
+  {
+   "name": "Nares Strait",
+   "lat": 80.0,
+   "lon": -70.0,
+   "source": "Wikipedia: Nares Strait"
+  },
+  {
+   "name": "Suwalki Gap",
+   "lat": 54.2,
+   "lon": 23.4,
+   "source": "Wikipedia: Suwa\u0142ki Gap"
+  },
+  {
+   "name": "Abu Musa",
+   "lat": 25.8667,
+   "lon": 55.0333,
+   "nation": "Iran",
+   "source": "Wikipedia: Abu Musa"
+  },
+  {
+   "name": "Perim",
+   "lat": 12.66,
+   "lon": 43.42,
+   "nation": "Yemen",
+   "source": "Wikipedia: Perim"
+  },
+  {
+   "name": "Itu Aba (Taiping Island)",
+   "lat": 10.3769,
+   "lon": 114.3658,
+   "nation": "Taiwan",
+   "source": "Wikipedia: Taiping Island"
+  },
+  {
+   "name": "Thitu Island",
+   "lat": 11.0522,
+   "lon": 114.2833,
+   "nation": "Philippines",
+   "source": "Wikipedia: Thitu Island"
+  },
+  {
+   "name": "Andaman Islands",
+   "lat": 11.9569,
+   "lon": 92.6388,
+   "nation": "India",
+   "source": "Natural Earth: ANDAMAN ISLANDS (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Nicobar Islands",
+   "lat": 7.8083,
+   "lon": 93.3368,
+   "nation": "India",
+   "source": "Natural Earth: NICOBAR ISLANDS (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Korea Strait",
+   "lat": 34.0315,
+   "lon": 128.7385,
+   "source": "Natural Earth: Korea Strait (ne_10m_geography_marine_polys, centre of the outline)"
+  },
+  {
+   "name": "Cape Leeuwin",
+   "lat": -34.328,
+   "lon": 115.128,
+   "nation": "Australia",
+   "source": "Natural Earth: Cape Leeuwin (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Wake Island",
+   "lat": 19.3036,
+   "lon": 166.6362,
+   "nation": "US",
+   "source": "Natural Earth: Wake I. (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Kwajalein Atoll",
+   "lat": 8.7467,
+   "lon": 167.7351,
+   "nation": "Marshall Islands",
+   "source": "Natural Earth: Kwajalein (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Cape Agulhas",
+   "lat": -34.8011,
+   "lon": 19.9934,
+   "nation": "South Africa",
+   "source": "Natural Earth: Cape Agulhas (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "North Cape",
+   "lat": 71.1545,
+   "lon": 25.6607,
+   "nation": "Norway",
+   "source": "Natural Earth: Nordkapp (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Ascension Island",
+   "lat": -7.9252,
+   "lon": -14.3627,
+   "nation": "UK",
+   "source": "Natural Earth: Ascension (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Tristan da Cunha",
+   "lat": -37.0702,
+   "lon": -12.2654,
+   "nation": "UK",
+   "source": "Natural Earth: Tristan da Cunha (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Cocos (Keeling) Islands",
+   "lat": -12.1583,
+   "lon": 96.8284,
+   "nation": "Australia",
+   "source": "Natural Earth: Cocos Is. (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Christmas Island",
+   "lat": -10.4726,
+   "lon": 105.6671,
+   "nation": "Australia",
+   "source": "Natural Earth: Christmas Island (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Saint Helena",
+   "lat": -15.9509,
+   "lon": -5.7051,
+   "nation": "UK",
+   "source": "Natural Earth: Saint Helena (ne_10m_geography_regions_points, label point)"
+  },
+  {
+   "name": "Azores",
+   "lat": 38.6476,
+   "lon": -27.6873,
+   "nation": "Portugal",
+   "source": "Natural Earth: A\u00c7ORES (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Midway Atoll",
+   "lat": 28.204,
+   "lon": -177.3675,
+   "nation": "US",
+   "source": "Natural Earth: Midway Is. (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Aland Islands",
+   "lat": 60.2301,
+   "lon": 19.9421,
+   "nation": "Finland",
+   "source": "Natural Earth: \u00c5land (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Novaya Zemlya",
+   "lat": 74.1233,
+   "lon": 58.3943,
+   "nation": "Russia",
+   "source": "Natural Earth: NOVAYA ZEMLYA (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Svalbard",
+   "lat": 78.6555,
+   "lon": 21.7701,
+   "nation": "Norway",
+   "source": "Natural Earth: SVALBARD (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Kuril Islands",
+   "lat": 47.0533,
+   "lon": 151.1151,
+   "nation": "Russia",
+   "source": "Natural Earth: KURIL ISLANDS (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Spratly Islands",
+   "lat": 9.7635,
+   "lon": 114.634,
+   "source": "Natural Earth: Spratly Islands (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Paracel Islands",
+   "lat": 16.3937,
+   "lon": 112.1997,
+   "source": "Natural Earth: Paracel Islands (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "South Georgia",
+   "lat": -54.3574,
+   "lon": -36.7051,
+   "nation": "UK",
+   "source": "Natural Earth: South Georgia (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Kerguelen Islands",
+   "lat": -49.2483,
+   "lon": 69.4361,
+   "nation": "France",
+   "source": "Natural Earth: \u00celes Kerguelen (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Lakshadweep",
+   "lat": 10.1828,
+   "lon": 72.9616,
+   "nation": "India",
+   "source": "Natural Earth: Laccadive Islands (ne_10m_geography_regions_polys, centre of the outline)"
+  }
+ ]
+}
