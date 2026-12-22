@@ -74,79 +74,39 @@ class ManualGcoNumbers(unittest.TestCase):
                     self.assertIn(f"({len(side['nations'])} nations", self.gco)
 
 
-FLANK = ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json"
+ARCTIC = ROOT / "integration/world-sandbox"
 
 
-class ManualNorthernFlankNumbers(unittest.TestCase):
-    """Section 4.2's table, held to the cut build_northern_flank.py writes."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.text = section(MANUAL.read_text(encoding="utf-8"), "### 4.2 GCO: Northern Flank 2028")
-        cls.campaign = json.loads(FLANK.read_text(encoding="utf-8"))
-        cls.regions = json.loads((FLANK.parent.parent / cls.campaign["seaRegions"]).read_text(encoding="utf-8"))["regions"]
-
-    def test_contents_table(self):
-        c = self.campaign
-        expected = {
-            "Bases": len(c["bases"]),
-            "Force groups": len(c["forces"]),
-            "Patrol routes": len(c["patrols"]),
-            "Sea regions": len(self.regions),
-            "Fleets": len(c["fleets"]),
-            "Career starts": len(c["careerStarts"]["starts"]),
-        }
-        for label, value in expected.items():
-            with self.subTest(row=label):
-                self.assertEqual(number(row(self.text, label)), value)
-        gco = {json.dumps(f, sort_keys=True) for f in json.loads(GCO.read_text(encoding="utf-8"))["forces"]}
-        kept = sum(1 for f in c["forces"] if json.dumps(f, sort_keys=True) in gco)
-        self.assertIn(f"GCO's {kept} inside the area, plus a US carrier strike group", row(self.text, "Force groups"))
-        self.assertEqual(len(c["forces"]) - kept, 1)
-        for region in self.regions:
-            with self.subTest(region=region["id"]):
-                self.assertIn(region["name"], row(self.text, "Sea regions"))
-
-
-ROUTE = ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-
-
-class ManualNorthernSeaRouteNumbers(unittest.TestCase):
-    """Section 4.3's table, held to the cut build_northern_sea_route.py writes."""
+class ManualArcticNumbers(unittest.TestCase):
+    """Section 4.2 names every Arctic base arctic_theatre.py adds to GCO, and its lane count."""
 
     @classmethod
     def setUpClass(cls):
-        cls.text = section(MANUAL.read_text(encoding="utf-8"), "### 4.3 GCO: Northern Sea Route 2028")
-        cls.campaign = json.loads(ROUTE.read_text(encoding="utf-8"))
-        cls.regions = json.loads((ROUTE.parent.parent / cls.campaign["seaRegions"]).read_text(encoding="utf-8"))["regions"]
+        import sys
+        sys.path.insert(0, str(ARCTIC))
+        try:
+            import arctic_theatre
+        finally:
+            sys.path.pop(0)
+        cls.arctic = arctic_theatre
+        cls.text = section(MANUAL.read_text(encoding="utf-8"), "### 4.2 The Arctic in GCO")
 
-    def test_contents_table(self):
-        c = self.campaign
-        expected = {
-            "Bases": len(c["bases"]),
-            "Force groups": len(c["forces"]),
-            "Patrol routes": len(c["patrols"]),
-            "Sea regions": len(self.regions),
-            "Fleets": len(c["fleets"]),
-            "Career starts": len(c["careerStarts"]["starts"]),
-        }
-        for label, value in expected.items():
-            with self.subTest(row=label):
-                self.assertEqual(number(row(self.text, label)), value)
-        world = json.loads(GCO.read_text(encoding="utf-8"))
-        gco_bases = {b["id"] for b in world["bases"]}
-        kept_bases = sum(1 for b in c["bases"] if b["id"] in gco_bases)
-        self.assertIn(f"GCO's {kept_bases} on the Kola and at Evenes, plus {len(c['bases']) - kept_bases} Arctic bases",
-                      row(self.text, "Bases"))
-        gco = {json.dumps(f, sort_keys=True) for f in world["forces"]}
-        kept = sum(1 for f in c["forces"] if json.dumps(f, sort_keys=True) in gco)
-        self.assertIn(f"GCO's {kept} inside the area, plus {len(c['forces']) - kept} for the Arctic bases",
-                      row(self.text, "Force groups"))
-        for region in self.regions:
-            with self.subTest(region=region["id"]):
-                self.assertIn(region["name"], row(self.text, "Sea regions"))
-        self.assertEqual(len(c["traffic"]["lanes"]), 12)
-        self.assertIn("Twelve shipping lanes", self.text)
+    def test_every_arctic_base_is_named(self):
+        for base in self.arctic.BASES:
+            place = base["name"].split(" (")[0].replace(" Air Base", "").replace(" Naval Station", "")
+            place = {"Port of Nome": "Port of Nome", "Eielson Air Force Base": "Eielson"}.get(place, place)
+            with self.subTest(base=base["id"]):
+                self.assertIn(place, self.text)
+
+    def test_lane_count(self):
+        words = {12: "Twelve"}
+        self.assertIn(f"{words[len(self.arctic.LANES)]} shipping lanes", self.text)
+
+    def test_the_removed_campaigns_are_said_to_be_removed(self):
+        self.assertIn("have been removed", self.text)
+        manual = MANUAL.read_text(encoding="utf-8")
+        self.assertNotIn("### 4.2 GCO: Northern Flank 2028", manual)
+        self.assertNotIn("### 4.3 GCO: Northern Sea Route 2028", manual)
 
 
 if __name__ == "__main__":

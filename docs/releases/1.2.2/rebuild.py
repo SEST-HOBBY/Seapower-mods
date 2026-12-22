@@ -11,6 +11,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DIST = ROOT / 'integration/dist/SEST_Integration'
+# The 1.2 campaign files the recipes start from (base/README.txt).
+BASE = HERE / 'base'
 WASP = 'vessels/usn_lhd_wasp.ini'
 GALLERY = {'Gallery/gallery.js', 'Gallery/gallery.html', 'Gallery/README.txt',
            'Open MNO Encyclopedia.cmd'}
@@ -71,7 +73,7 @@ def rebuild(args):
             if name == 'Gallery/specs.js':
                 continue
             if name in recipes:
-                data = campaign(DIST / name, recipes[name])
+                data = campaign(BASE / name, recipes[name])
             elif name == WASP:
                 data = wasp(args.workshop / '3390330875' / name)
             elif name.endswith('.bin'):

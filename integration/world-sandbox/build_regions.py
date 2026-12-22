@@ -94,6 +94,10 @@ def main():
     sys.path.insert(0, str(ROOT / "integration" / "campaign"))
     import build_pack as bp
     new = fleet_detail.apply(new, resolves=lambda uid: bp.unit_file(uid)[1] is not None)
+    # The Arctic east of the Kola: the bases, forces and lanes the Northern Sea
+    # Route campaign held until GCO became the one dynamic campaign.
+    import arctic_theatre
+    new = arctic_theatre.apply(new)
     # DCM's own enemy feints and demonstrations, and its cable-tap recon
     # order (16 Dec 2026); the cable for each side is in sest-cable-taps.json.
     import world_distractions
@@ -128,19 +132,6 @@ def main():
         raise ValueError(result.stdout + result.stderr)
     print(f"modernised worldwide campaign: {len(new['bases'])} bases; {len(new['forces'])} forces; "
           f"{len(new['patrols'])} patrols; {len(new['catalogue'])} buy entries")
-    # GCO: Northern Flank 2028 and Northern Sea Route 2028 are cut from the
-    # campaign just written, so they follow every change to GCO.
-    import build_northern_flank
-    nf = build_northern_flank.write(new, PACK)
-    print(f"{build_northern_flank.NAME}: {len(nf['bases'])} bases; {len(nf['forces'])} forces; "
-          f"{len(nf['patrols'])} patrols; {len(nf['catalogue'])} buy entries; "
-          f"{len(nf['careerStarts']['starts'])} Career starts")
-    # GCO: Northern Sea Route 2028, cut from it the same way (build_northern_sea_route.py).
-    import build_northern_sea_route
-    ns = build_northern_sea_route.write(new, PACK)
-    print(f"{build_northern_sea_route.NAME}: {len(ns['bases'])} bases; {len(ns['forces'])} forces; "
-          f"{len(ns['patrols'])} patrols; {len(ns['catalogue'])} buy entries; "
-          f"{len(ns['careerStarts']['starts'])} Career starts")
 
 
 if __name__ == "__main__":

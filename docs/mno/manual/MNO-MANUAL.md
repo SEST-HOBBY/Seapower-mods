@@ -39,7 +39,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
 
 - **Modern Naval Operations** (3849057685) and its companion **MNO Loader** (3857664985) work together. The former SEST Integration Pack (3812461539) is retired.
 - **A world campaign.** *Global Command Operations (GCO)* is a persistent world campaign. It runs on Bungalow's Dynamic Campaign Mod.
-- **Five authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line and Makran Line.
+- **Six authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 - **Integration fixes** for 227 Workshop mods, including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
 - **MNO features** including F11 World Operations, sea ice, local battle weather and debrief ribbons.
 
@@ -101,9 +101,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 196 |
-| Force groups | 343 |
-| Patrol routes | 59 |
+| Bases | 210 |
+| Force groups | 360 |
+| Patrol routes | 64 |
 | Recruitment (shipyard) entries | 1,733 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
@@ -185,56 +185,25 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 [owner to confirm: on R15 the game warned that 44 named ships used their class's default hull under the campaign name (for example Warramunga and Toowoomba). Is this fixed in R16?]
 
-### 4.2 GCO: Northern Flank 2028
+### 4.2 The Arctic in GCO
 
-A second **[Dynamic]** entry, *GCO: Northern Flank 2028*, is GCO cut down to the North Atlantic, the GIUK gap, the Norwegian and Barents Seas, the North Sea and the Baltic (50° to 81° N, 35° W to 60° E). It is built from GCO every time GCO is built, so it keeps GCO's sides, shipyard, prices, ranks, command stages, supply and rules; only what lies inside its area is kept.
+GCO is the one **[Dynamic]** campaign. Its world runs along the Russian Arctic from the Kola and the White Sea to the Bering Strait.
 
-| Item | Number |
-|---|---|
-| Bases | 34 |
-| Force groups | 52 (GCO's 51 inside the area, plus a US carrier strike group) |
-| Patrol routes | 5 |
-| Sea regions | 5: Greenland Sea and GIUK Gap; North Atlantic Approaches; Norwegian, Barents and White Seas; North Sea and Norwegian Coast; Baltic Sea and Gulf of Bothnia |
-| Fleets | 5: Royal Navy, Royal Norwegian Navy and German Navy (Blue); Russia's Northern and Baltic Fleets (Red) |
-| Career starts | 7: GCO's four northern starts, plus a Norwegian group in Vestfjorden, a German group in the Fehmarn Belt and a Russian group in Gdansk Bay |
-
-- **The carrier.** The USS *Gerald R. Ford* (CVN-78), two Arleigh Burke destroyers and a Lewis and Clark supply ship start in the Norwegian Sea, supplied from Portsmouth.
-- **Air.** From GCO: the 48th Fighter Wing's two F-15E squadrons at Lakenheath and KC-46A tankers at Mildenhall; Russia answers with MiG-31BMs at Monchegorsk, Tu-22M bombers at Shaykovka and a third Admiral Gorshkov-class frigate at Severomorsk.
-- **Supply and shipyards.** Three bases whose depot lies outside the area are supplied from the nearest depot of their side inside it (Engels-2 from Baltiysk; Lakenheath and Mildenhall from Portsmouth). Each nation builds at its own yards inside the area; a nation with none builds at Portsmouth (Blue) or Severomorsk (Red).
-- **Traffic.** Seven shipping lanes (the Dover Strait, the Danish straits, the Baltic, the Gulf of Finland, the Norwegian coast, the North Channel and the GIUK gap) and six airline routes with matching airline colours.
-- **Officers.** Norwegian and German officers get Dynamic Campaign Mod's Royal Norwegian Navy and Bundesmarine; a Russian officer gets the Soviet Navy's (see 4.1).
-- **SEST's GCO extras work here too:** the Blue/Red choice on the start page, the short opening brief (under this campaign's name), the shipyard's service years with lift ships also under *Ships*, and the photo card and chart on each battle's briefing (see 4.1). Where no photograph is credited for your units or your navy, the card shows the order alone.
-
-**Status:** built and checked here (Dynamic Campaign Mod 1.0.4 and 1.0.5 load it with their own campaign loader); not yet played on a PC.
-
-### 4.3 GCO: Northern Sea Route 2028
-
-A third **[Dynamic]** entry, *GCO: Northern Sea Route 2028*, is GCO along the Russian Arctic: the Barents and White Seas, the Kara, Laptev, East Siberian and Chukchi Seas and the Bering Strait (62° to 85° N, 15° E to 145° W). Like Northern Flank it is built from GCO every time GCO is built and keeps GCO's sides, shipyard, prices, ranks, command stages and rules. GCO has almost nothing in the Arctic east of the Kola, so this campaign adds fourteen bases on real sites.
-
-| Item | Number |
-|---|---|
-| Bases | 21 (GCO's 7 on the Kola and at Evenes, plus 14 Arctic bases) |
-| Force groups | 34 (GCO's 17 inside the area, plus 17 for the Arctic bases and the groups at sea) |
-| Patrol routes | 7 |
-| Sea regions | 5: Barents, Pechora and White Seas; Kara Sea; Laptev Sea; East Siberian Sea; Chukchi Sea and Bering Strait |
-| Fleets | 4: Royal Norwegian Navy and US 3rd Fleet (Blue); Russia's Northern and Pacific Fleets (Red) |
-| Career starts | 10: GCO's two in the Barents Sea, plus eight of its own, four for each side |
-
-- **The race against the freeze.** The campaign starts on 1 October 2028 with the whole route clear of ice. MNO's sea ice (see 5.4) closes the Vilkitsky Strait and the Laptev Sea around 20 October, the East Siberian Sea and Pevek by 1 November and the Kara Sea in November. The Kara Gate, the Barents Sea and the Bering Strait stay open into December. No ship in the game has an ice class yet, so a surface group in heavy pack (60 % and more) barely moves; submarines pass under the ice.
 - **Bases.** For Russia: Severodvinsk (Sevmash), Rogachevo on Novaya Zemlya, Nagurskoye on Franz Josef Land, Sabetta (Yamal LNG), Dikson, Tiksi, Temp on Kotelny Island, Pevek, Anadyr and Provideniya Bay. For the coalition: Ramsund Naval Station in northern Norway, the Port of Nome, Nome Airport and Eielson Air Force Base. Runway headings are the charts'.
-- **Supply runs along the route.** Severodvinsk, Sabetta, Dikson, Tiksi and Temp draw their supply by convoy from Severomorsk; Pevek and Anadyr from Provideniya Bay, the Pacific Fleet's forward depot; Rogachevo and Nagurskoye by airlift from Olenya. What the convoys have not delivered before the freeze has to come by air. Ramsund supplies Evenes; Nome and Eielson are the coalition's depots in Alaska.
-- **Forces.** MiG-31BMs at Monchegorsk (from GCO), Rogachevo, Nagurskoye, Temp and Anadyr, Tu-95MS bombers at Anadyr, Il-38N patrol aircraft at Tiksi, new submarines on trials at Severodvinsk, a Northern Fleet group in the Kara Sea and a Pacific Fleet detachment at Provideniya. For the coalition: Standing NATO Maritime Group 1 off the North Cape, an Astute-class submarine in the Barents Sea, a destroyer group with an oiler south of the Bering Strait, a Seawolf-class submarine in the Chukchi Sea, P-8As at Nome, and F-22s and tankers at Eielson.
-- **Career starts.** Norway: watch the Varanger approaches. UK (submarine): watch the Kara Gate. US: hold the Bering Strait; (submarine) watch the Long Strait. Russia: hold the Kara Gate, hold the Vilkitsky Strait before it freezes, close the Bering Strait; (submarine) find the NATO group off the North Cape.
-- **Traffic.** Twelve shipping lanes along the route, from the Norwegian coast and the White Sea to Nome, and one airline route (Murmansk to Arkhangelsk).
-- **SEST's GCO extras work here too,** as in Northern Flank.
+- **Supply runs along the route.** Severodvinsk, Sabetta, Dikson, Tiksi and Temp draw their supply by convoy from Severomorsk; Pevek and Anadyr from Provideniya Bay, the Pacific Fleet's forward depot; Rogachevo and Nagurskoye by airlift from Olenya. Nome and Eielson are the coalition's depots in Alaska.
+- **Forces.** MiG-31BMs at Rogachevo, Nagurskoye, Temp and Anadyr, Tu-95MS bombers at Anadyr, Il-38N patrol aircraft at Tiksi, new submarines on trials at Severodvinsk, a Northern Fleet group in the Kara Sea and a Pacific Fleet detachment at Provideniya. For the coalition: Standing NATO Maritime Group 1 off the North Cape, an Astute-class submarine in the Barents Sea, a destroyer group in the Bering Strait, a Seawolf-class submarine in the Chukchi Sea, P-8A Poseidons at Nome, and F-22As and KC-135Rs at Eielson.
+- **The freeze.** On 1 October 2028 the whole route is clear of ice. MNO's sea ice (see 5.4) closes the Vilkitsky Strait and the Laptev Sea around 20 October, the East Siberian Sea and Pevek by 1 November and the Kara Sea in November. The Kara Gate, the Barents Sea and the Bering Strait stay open into December. No ship in the game has an ice class yet, so a surface group in heavy pack moves at a crawl; submarines pass under.
+- **Traffic.** Twelve shipping lanes along the route, from the Norwegian coast and the White Sea to Nome.
 
-**Status:** built and checked here (Dynamic Campaign Mod's own campaign loader reads it); not yet played on a PC. Every base, force and alignment is a scenario choice.
+**Status:** built and checked here (Dynamic Campaign Mod's campaign checker accepts the world with these bases); not yet played on a PC. Every base, force and alignment is a scenario choice.
 
-### 4.4 The five Task Force campaigns
+**GCO: Northern Flank 2028 and GCO: Northern Sea Route 2028 have been removed.** They were GCO cut down to the northern seas and to the Russian Arctic. A career saved in either of them no longer opens. What they held is in GCO, and the Arctic war is now told as a Task Force campaign, *Northern Watch* (see 4.3).
 
-All five use the game's own **Task Force Mode**, like the stock Pacific Strike campaign. You buy your force from a priced roster. The story releases more of it as you go. Losses, damage, ammunition and crew experience carry forward.
+### 4.3 The six Task Force campaigns
 
-**Start one:** open **Campaigns** and choose *Southern Watch*, *Southern Reach - Tasman Shield*, *Red Line - The Other Watch*, *Sulu Line - The Island Road* or *Makran Line - The Fuel Road*. Choose your commander's nation in the Service Record when the campaign starts (see 5.9).
+All six use the game's own **Task Force Mode**, like the stock Pacific Strike campaign. You buy your force from a priced roster. The story releases more of it as you go. Losses, damage, ammunition and crew experience carry forward.
+
+**Start one:** open **Campaigns** and choose *Southern Watch*, *Southern Reach - Tasman Shield*, *Red Line - The Other Watch*, *Sulu Line - The Island Road*, *Makran Line - The Fuel Road* or *Northern Watch - The Bear Gap*. Choose your commander's nation in the Service Record when the campaign starts (see 5.9).
 
 **Difficulty.** Each campaign offers three levels:
 
@@ -255,6 +224,7 @@ All five use the game's own **Task Force Mode**, like the stock Pacific Strike c
 | Red Line | People's Liberation Army Navy | Northern crisis and southern waters | Nov 2028-Feb 2029 | 9: 6 core, 2 optional air operations, 1 pilot-recovery contingency |
 | Sulu Line | Philippine Navy | Sulu Sea and West Philippine Sea | Oct-Nov 2028 | 10: 7 core, 3 optional side operations |
 | Makran Line | Pakistan Navy | North Arabian Sea | Oct-Nov 2028 | 4 |
+| Northern Watch | Royal Navy, with Norwegian, Danish and Dutch ships | Norwegian and Barents Seas, Svalbard to the North Cape | Oct-Nov 2028 | 6 |
 
 **Southern Watch - The Northern Lifeline.** October 2028. A confrontation elsewhere in the Indo-Pacific has drawn most of America's ready combat power north. Forged orders and insurers refusing cover are closing the sea lanes above Australia. The Meridian Maritime Group offers escorts, inspections and access to its terminals, and some of its ships carry armed teams. When one escort fires on an Indonesian patrol in the Arafura Sea, HMAS Warramunga is the nearest warship. Over six weeks, the Australian-led task group protects people, fuel and supplies as the crisis spreads to the Biak enclave and Chinese carrier groups. Optional operations carry results into later missions. From the mission *Weapons Free*, every force allocation offers the whole roster and an allied fleet at its own navies' prices. The 11 *Dispatches* are single missions in the mission list: allied and opposing ships in the same weeks, a weapons range trial, a 2034 bomber escort and a 1988 exercise that went live.
 
@@ -265,6 +235,8 @@ All five use the game's own **Task Force Mode**, like the stock Pacific Strike c
 **Sulu Line - The Island Road.** October 2028. With most of America's ready combat power drawn north, the Philippine Navy holds the island supply road alone: Puerto Princesa to Balabac, the gun line off Jolo, the boats to Ayungin Shoal. A Philippine-led group, with a Royal Thai Navy detachment and later one Australian frigate, escorts convoys and fires for the Marines ashore. **There is no free rearm.** What a ship fires stays fired until a supply ship you bought comes alongside at sea (BRP Tarlac, the Thai oiler Chula or a chartered barge carrier), or until a convoy you escorted holds its service window. Supply ships are sold at three points only. Lose one and its cargo is gone. The three optional side operations are flown by other units, so your no-rearm magazines are untouched.
 
 **Makran Line - The Fuel Road.** October 2028. Insurers are refusing cover on the tanker road from the Gulf to Karachi. A Pakistan Navy task group, Task Force 88, keeps the road open: the Karachi approaches, the Gwadar anchorage, a submarine trail off the Makran coast and the last convoy into Port Qasim. The opponent is the fictional Meridian network alone, in armed merchants and trawlers. Your force is the Tughril-class frigates, PNS Alamgir, their helicopters, and the Air Force's JF-17s and ZDK-03 from the second week. There is no Pakistani supply ship in the collection, so your ships rearm at Karachi between missions.
+
+**Northern Watch - The Bear Gap.** October 2028. With the Northern Sea Route about to freeze, the Northern Fleet tests the gap between the North Cape and Bear Island. A Royal Navy led group, Task Group 331, hunts a submarine in the gap, covers a cable repair west of Svalbard, brings a convoy into Hammerfest, trails a new cruise-missile submarine with HMS Anson, and meets the Northern Fleet's surface group and then its battlecruiser off the North Cape. Built and checked here; not yet played on a PC.
 
 **In every campaign:**
 
