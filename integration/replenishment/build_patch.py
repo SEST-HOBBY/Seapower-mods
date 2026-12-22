@@ -109,13 +109,13 @@ RULE_FLAGGED = {}
 # unconditional consolidation failure.
 FOREIGN_SUPPLIERS = {"ran_aor_supply"}
 
-# Stage 4's REPAIR scope. Until the update after 1.2.3 this list was the whole
+# Stage 4's REPAIR scope. Until December 2026 this list was the whole
 # of stage 4: every hull of these mods with a bare launcher was shipped as a
 # tier-0 whole-file copy with the reload flag added, about 350 files, each
 # frozen at the day it was copied (an author's later update never reached the
 # player). The flag now comes from the unit rule "reload-at-sea"
-# (integration/unit-rules/rules.json: hulls in service from 1990, any mod,
-# listed or not) as key-level #!extend patches, and MNO Runtime applies the
+# (integration/unit-rules/rules.json: hulls of any mod and any era, listed
+# or not) as key-level #!extend patches, and MNO Runtime applies the
 # same rule at load time to hulls no patch names. What this list still decides
 # is where the hand-written REPAIRS are looked for (a mistyped store, a
 # dropped air group unit, the HULL_REPAIRS lines): a hull that needs one is
@@ -1177,7 +1177,7 @@ def stage_rule_patches(owned, whole):
     installed (the sibling SEST packs laid on top of the mods), so a hull a
     sibling ships whole is patched only where that copy leaves a launcher
     bare, and MNO's own new hulls are reached like anyone's. Until the
-    update after 1.2.3 a sibling's hull was skipped and reported ("must
+    December 2026 rule patches a sibling's hull was skipped and reported ("must
     apply the launcher fix itself"); two packs never did (SEST Collection
     Fixes' Barnegat, five hulls of the world campaign).
 

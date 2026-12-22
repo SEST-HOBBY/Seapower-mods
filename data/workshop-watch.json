@@ -1200,7 +1200,7 @@
    "unit": "ae_cvl_dedalo",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -1210,7 +1210,7 @@
    "unit": "ae_cvl_dedalo_late",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -1230,7 +1230,7 @@
    "unit": "ae_dd_churruca_fram_i",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -1240,7 +1240,7 @@
    "unit": "ae_dd_churruca_fram_ib",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -1250,7 +1250,7 @@
    "unit": "ae_f31_pizarro",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -1340,7 +1340,7 @@
    "unit": "ae_ffg_descubierta",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -9866,7 +9866,7 @@
    "unit": "idn_dd_skory",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -9876,7 +9876,7 @@
    "unit": "idn_ff_riga",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -9896,7 +9896,7 @@
    "unit": "idn_kr_sverdlov",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -11223,7 +11223,7 @@
    "unit": "mm_cg_garibaldi",
    "supplier": "3505420313",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -11253,7 +11253,7 @@
    "unit": "mm_cgh_vittorio_veneto_69",
    "supplier": "3505420313",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -11273,7 +11273,7 @@
    "unit": "mm_ddg_audace",
    "supplier": "3505420313",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -13529,7 +13529,7 @@
    "unit": "ran_dd_anzac",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -13559,7 +13559,7 @@
    "unit": "ran_dd_daring1968",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -13609,7 +13609,7 @@
    "unit": "ran_ddg_perth_early",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -13799,7 +13799,7 @@
    "unit": "ran_majestic",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -13819,7 +13819,7 @@
    "unit": "ran_melbourne",
    "supplier": "3455404959",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -14269,7 +14269,7 @@
    "unit": "rn_cv_centaur_commando",
    "supplier": "3491248180",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -14279,7 +14279,7 @@
    "unit": "rn_cv_invincible_refit",
    "supplier": "3491248180",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -15418,7 +15418,7 @@
    "unit": "tha_ff_makut_rajakumarn",
    "supplier": "3711297532",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -16267,7 +16267,7 @@
    "unit": "usn_cvn_enterprise",
    "supplier": "3373960386",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
@@ -18678,6 +18678,16 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
+  "vessels/wp_mpk_grisha4": {
+   "unit": "wp_mpk_grisha4",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
   "vessels/wp_mpk_grisha_mu": {
    "unit": "wp_mpk_grisha_mu",
    "supplier": "3732654992",
@@ -18940,6 +18950,16 @@
   "vessels/wp_ssgn_oscar2": {
    "unit": "wp_ssgn_oscar2",
    "supplier": "3468260539",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
+    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
+   ]
+  },
+  "vessels/wp_ssgn_papa": {
+   "unit": "wp_ssgn_papa",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 4,
    "examples": [
@@ -19313,16 +19333,6 @@
     "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
    ]
   },
-  "vessels/wp_mpk_grisha4": {
-   "unit": "wp_mpk_grisha4",
-   "supplier": "3732654992",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
   "vessels/wp_ms_andizhan_armed": {
    "unit": "wp_ms_andizhan_armed",
    "supplier": "3605013271",
@@ -19513,16 +19523,6 @@
   "vessels/wp_ssgn_belgorod": {
    "unit": "wp_ssgn_belgorod",
    "supplier": "3468260539",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json",
-    "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json"
-   ]
-  },
-  "vessels/wp_ssgn_papa": {
-   "unit": "wp_ssgn_papa",
-   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -19763,7 +19763,7 @@
  },
  "stats": {
   "required_items": 227,
-  "units_named": 3311,
+  "units_named": 3332,
   "units_from_required_items": 1891,
   "names_that_are_not_units": 194,
   "suppliers": 192

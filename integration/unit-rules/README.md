@@ -42,27 +42,31 @@ shipped (a patch must name the alias path), prepends fill what is left.
 ## Rules
 
 `reload-at-sea`: a ship launcher with ammunition, no magazine and no reload
-setting of its own can be reloaded alongside a supply ship. Hulls in service
-in 1990 or later (or undated); the game's own ships keep the developers'
-calibration.
+setting of its own can be reloaded alongside a supply ship. Hulls of any mod
+and any era; the game's own ships keep the developers' calibration.
 
 Reach on the captured mods (22 Dec 2026, with MNO's other packs installed):
-496 hulls, 2,983 launchers. Since the update after 1.2.3 this rule is how SEST
-Replenishment carries the reload setting: 484 hulls get a patch
-(`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,899 launchers, 52 mods and two
+519 hulls, 3,031 launchers. Since December 2026 this rule is how SEST
+Replenishment carries the reload setting: 507 hulls get a patch
+(`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,947 launchers, 51 mods and two
 MNO packs) and 12 hulls the pack ships whole for another reason (its supply
 ships, hulls with a repair) carry the same 84 launchers in the copy. The 326
 hull copies MNO shipped for this one key are gone, so those authors' updates
 reach the player again.
 
-Against the copies it replaced: every launcher they flagged still reloads,
-except on five hulls that left service before 1990 (Dédalo and Dédalo late,
-Pizarro, Descubierta, Makut Rajakumarn), which the rule leaves to their era.
+Against the copies it replaced: every launcher they flagged still reloads.
+The rule's first form stopped at hulls out of service before 1990, which took
+the setting from five hulls the copies had given it (Dédalo and Dédalo late,
+Pizarro, Descubierta, Makut Rajakumarn); the project owner asked on 22 Dec
+2026 why an older ship should not reload, and nothing in the game says it
+should not, so the line went. That reaches those five and 18 more older hulls
+of seven mods (48 launchers in all). A rule can still name a year
+(`scope.in_service_from`); none shipped today does.
 Reached for the first time: 144 hulls of mods the copies never covered (French
 Navy, Italian Navy, REDFOR, Anduril, Taiwan, Brazil and others) and six hulls
 of MNO's own packs whose builders never set the flag. In
 `tools/check_reloadable.py` the rounds a supply ship can hand over go from 652
-to 675 of 702.
+to 678 of 702, and the 13 still on a bare tube are all on the game's own ships.
 
 The rule is worked out on what the game reads with MNO's other packs on top
 of the mods, so a hull another MNO pack ships whole is patched only where that

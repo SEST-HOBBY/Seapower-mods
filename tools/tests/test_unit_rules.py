@@ -190,14 +190,15 @@ class RuntimeData(unittest.TestCase):
 @unittest.skipUnless((DIST / "vessels").is_dir() and (ROOT / "mods-source/_vanilla/original").is_dir(),
                      "needs a build (integration/dist) and the captured mods")
 class ReloadParity(unittest.TestCase):
-    """The reload rule against what MNO ships: since the update after 1.2.3
+    """The reload rule against what MNO ships: since December 2026
     SEST Replenishment no longer copies a hull to add the reload flag. The
     rule's key-level patches carry it (vessels_overwrite/*_Reload_SEST.ini),
     and a hull is shipped whole only where a repair replaces lines."""
 
-    # Flagged by the old copies, deliberately not by the rule: out of service before 1990.
-    PRE_1990 = {"vessels/ae_cvl_dedalo.ini", "vessels/ae_cvl_dedalo_late.ini", "vessels/ae_f31_pizarro.ini",
-                "vessels/ae_ffg_descubierta.ini", "vessels/tha_ff_makut_rajakumarn.ini"}
+    # Flagged by the old copies and out of service before 1990: the rule's first
+    # form stopped at 1990 and dropped them. It has no era line now.
+    OLDER = {"vessels/ae_cvl_dedalo.ini", "vessels/ae_cvl_dedalo_late.ini", "vessels/ae_f31_pizarro.ini",
+             "vessels/ae_ffg_descubierta.ini", "vessels/tha_ff_makut_rajakumarn.ini"}
     PACK = ROOT / "integration/replenishment/SEST_Replenishment"
 
     @classmethod
@@ -233,7 +234,7 @@ class ReloadParity(unittest.TestCase):
         """The whole-copy stage flagged by the hull file's own text
         (ras.make_reloadable). Each of those launchers still reloads, unless
         the game's merged view shows what the text did not (a magazine, an
-        own reload setting) or the hull is out of the rule's scope."""
+        own reload setting)."""
         dropped, checked = {}, 0
         for rel, mod, _title in self.builder.modern_hulls():
             text = U.read(ROOT / "mods-source" / mod / rel)
@@ -256,9 +257,20 @@ class ReloadParity(unittest.TestCase):
                     continue            # magazine-fed once the game has merged a repeated section
                 dropped.setdefault(rel, []).append(sec)
         self.assertGreater(checked, 2000)
-        self.assertEqual(set(dropped), self.PRE_1990, dropped)
-        for rel in self.PRE_1990:
-            self.assertTrue(self.left["reload-at-sea"].get(rel, "").startswith("out of service"), rel)
+        self.assertEqual(dropped, {}, dropped)
+
+    def test_a_hull_of_any_era_is_reached(self):
+        """No era line: the five hulls the copies flagged that left service
+        before 1990 reload again, and no hull is left out for its dates."""
+        self.assertNotIn("in_service_from", self.rule["scope"])
+        by_date = {rel: why for rel, why in self.left["reload-at-sea"].items() if why.startswith("out of service")}
+        self.assertEqual(by_date, {})
+        for rel in self.OLDER:
+            view = self.shipped.merged(rel)
+            bare = [sec for sec, kv in view.items()
+                    if U.evaluate(self.rule, {sec: kv})]
+            self.assertEqual(bare, [], rel)
+            self.assertTrue(any((self.flag(view, sec) or "").lower() == "true" for sec in view), rel)
 
     def test_no_hull_is_copied_for_the_flag_alone(self):
         """A whole copy freezes its author's file. One stays only where the

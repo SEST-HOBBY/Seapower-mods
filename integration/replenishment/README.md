@@ -177,7 +177,7 @@ supplier's own point defence is nearly always magazine-fed already. SEST RAN Fle
 more on five of its own hulls, so the collection-wide total is **2 240 launchers on 315
 hulls**.
 
-#### How the flag ships (since the update after 1.2.3)
+#### How the flag ships (since December 2026)
 
 The figures above are the 24 Sep 2026 measurement that sized the problem. Until 1.2.3 the pack
 answered it by shipping each affected hull **whole**, the author's file with the flag added:
@@ -185,27 +185,29 @@ answered it by shipping each affected hull **whole**, the author's file with the
 reached a hull from a mod outside `MODERN_SOURCES`.
 
 The flag is now a **unit rule** (`reload-at-sea` in `integration/unit-rules/rules.json`: a ship
-launcher with ammunition, no magazine and no reload setting of its own; hulls in service in
-1990 or later; not the game's own ships). `stage_rule_patches()` writes one small `#!extend`
+launcher with ammunition, no magazine and no reload setting of its own; hulls of any mod and
+any era; not the game's own ships). `stage_rule_patches()` writes one small `#!extend`
 patch per hull the rule reaches, `vessels_overwrite/<hull>_Reload_SEST.ini`, holding that key
 on those launchers and nothing else. The hull file stays its author's, so their next update
 reaches the player with the flag still on it, and MNO Runtime applies the same rule at load
 time to hulls of mods this build has never seen.
 
-On the 22 Dec 2026 export: **2 983 launchers on 496 hulls** - 2 899 on 484 hulls by patch
-(52 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
+On the 22 Dec 2026 export: **3 031 launchers on 519 hulls** - 2 947 on 507 hulls by patch
+(51 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
 and the hulls with a broken store reference, below). A hull is shipped whole only when it
 needs more than the flag; `tools/check_pack_fidelity.py` fails a whole copy with no repair,
 and works every patch out again from the rule.
 
-What changed for the player against 1.2.3: every launcher the copies flagged still reloads,
-except on five hulls that left service before 1990 (`ae_cvl_dedalo`, `ae_cvl_dedalo_late`,
-`ae_f31_pizarro`, `ae_ffg_descubierta`, `tha_ff_makut_rajakumarn`), which the rule leaves to
-their era. 144 hulls of mods the copies never covered are reached, and so are six hulls of
+What changed for the player against 1.2.2: every launcher the copies flagged still reloads,
+the five hulls that left service before 1990 included (`ae_cvl_dedalo`, `ae_cvl_dedalo_late`,
+`ae_f31_pizarro`, `ae_ffg_descubierta`, `tha_ff_makut_rajakumarn`): the rule has no era line,
+so 18 more older hulls of seven mods reload as well. 144 hulls of mods the copies never
+covered are reached, and so are six hulls of
 MNO's own packs whose builders never set the flag (`usn_avp_barnegat_mod`, `ch_ffg_jvh`,
 `ins_F-33`, `ins_F-47`, `ins_d-63`, `ins_d-66`): the rule is worked out with MNO's other packs
 installed, so a sibling's hull is no longer skipped on trust. `tools/check_reloadable.py`:
-675 of 702 ship-carried rounds can be handed over, up from 652.
+678 of 702 ship-carried rounds can be handed over, up from 652; the 13 still on a bare tube
+are all on the game's own ships.
 
 ### The broken store references
 

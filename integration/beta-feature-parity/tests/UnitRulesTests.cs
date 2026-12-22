@@ -9,7 +9,8 @@ using Sest.RuntimeFixes;
 // rule file (UnitRulesData.g.cs, from integration/unit-rules/rules.json) and
 // on the cases the build-time tool pins (tools/tests/test_unit_rules.py): an
 // author's own key stays, a magazine-fed launcher and a gun are left alone,
-// the game's own units and hulls out of service before 1990 are left alone;
+// the game's own units are left alone, and so is a hull out of service before
+// the year a rule names (the reload rule names none: hulls of every era);
 // then the game: the IniHandler.open postfix shares the loadout merge's target,
 // get_Data, getFilePath, _filePath, _cacheWithoutExtension and
 // invalidateModifierRegistry bind on the assembly given. Args: flat
@@ -41,7 +42,7 @@ static class UnitRulesTests
         UnitRule[] shipped = UnitRulesData.Rules();
         Check(UnitRulesData.Format == "mno-unit-rules/1" && UnitRulesData.RulesSha256.Length == 64, "generated from a mno-unit-rules/1 file");
         UnitRule reload = shipped.Single(r => r.Id == "reload-at-sea");
-        Check(reload.Folder == "vessels" && reload.SkipSuffix == "_variants" && reload.InServiceFrom == 1990 && !reload.GameUnits, "reload rule: vessels, in service from 1990, not the game's own");
+        Check(reload.Folder == "vessels" && reload.SkipSuffix == "_variants" && reload.InServiceFrom == 0 && !reload.GameUnits, "reload rule: vessels of every era, not the game's own");
 
         var hull = Hull();
         List<string> changed = UnitRulesRules.Apply(hull, reload);
@@ -64,8 +65,15 @@ static class UnitRulesTests
         string mod = "C:/Steam/steamapps/workshop/content/1286220/3567256221/vessels/fr_ffg_lafayette.ini";
         Check(UnitRulesRules.OutOfScope(reload, game, null) == "the game's own unit", "the game's own hulls keep the developers' calibration");
         Check(UnitRulesRules.OutOfScope(reload, mod, null) == null, "an undated mod hull is taken as current");
-        Check(UnitRulesRules.OutOfScope(reload, mod, 2040) == null && UnitRulesRules.OutOfScope(reload, mod, 1990) == null, "in service in 1990 or later");
-        Check(UnitRulesRules.OutOfScope(reload, mod, 1985) == "out of service by 1985", "retired before 1990: left alone");
+        Check(UnitRulesRules.OutOfScope(reload, mod, 2040) == null && UnitRulesRules.OutOfScope(reload, mod, 1985) == null && UnitRulesRules.OutOfScope(reload, mod, 1961) == null,
+            "the reload rule has no era line: a hull retired in 1985 or 1961 is reached");
+        // A rule that does name a year (none shipped today) still stops there.
+        var dated = new UnitRule("dated", "a rule with an era line", "vessels", "_variants", 1990, false,
+            new[] { "WeaponSystem\\d+" }, new string[0], new[] { "Ammunition\\d*" }, new[] { "AssociatedMagazine" }, new[] { "ReloadableWithoutMagazine", "True" });
+        Check(UnitRulesRules.OutOfScope(dated, mod, null) == null && UnitRulesRules.OutOfScope(dated, mod, 2040) == null && UnitRulesRules.OutOfScope(dated, mod, 1990) == null,
+            "a dated rule: undated hulls and hulls in service in that year or later are in");
+        Check(UnitRulesRules.OutOfScope(dated, mod, 1985) == "out of service by 1985", "a dated rule: retired before its year, left alone");
+        Check(UnitRulesRules.OutOfScope(dated, game, null) == "the game's own unit", "a dated rule: the game's own hulls first");
 
         // Deck lists: SEST Cross-Deck's patch sits on top with the list it was
         // built from; the author's v2 adds a type the patch never saw.

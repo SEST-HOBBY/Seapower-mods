@@ -25,7 +25,7 @@ where all five gates pass. The gates, and which of them this can decide:
      The flag is read where the game reads it: in the hull file, or in a
      key-level patch on it (SEST_Integration/<folder>_overwrite/*.ini with
      "#!extend <folder>/<hull>.ini" - how the unit rule reload-at-sea carries
-     it since the update after 1.2.3).
+     it since December 2026).
 
 FLIGHT DECKS ARE A SEPARATE MECHANISM and are deliberately out of scope. Ships
 and airbases stock aircraft ordnance through FlightDeck_AccountableAmmunitionCategory_N

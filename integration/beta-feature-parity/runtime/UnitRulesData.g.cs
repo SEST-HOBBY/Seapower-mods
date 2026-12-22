@@ -10,13 +10,13 @@ internal static class UnitRulesData
 {
 	internal const string Format = "mno-unit-rules/1";
 
-	internal const string RulesSha256 = "db985d622b5822ad3b95255ffc8a57f1f6b72e808be93355a4ddb6792e5f3da7";
+	internal const string RulesSha256 = "08da072204ef1e042c6c83264e7b1240c380f67a728b2aa125907f0c91ba64f5";
 
 	internal static UnitRule[] Rules()
 	{
 		return new UnitRule[]
 		{
-			new UnitRule("reload-at-sea", "a launcher with ammunition, no magazine and no reload setting of its own can be reloaded alongside a supply ship", "vessels", "_variants", 1990, false,
+			new UnitRule("reload-at-sea", "a launcher with ammunition, no magazine and no reload setting of its own can be reloaded alongside a supply ship", "vessels", "_variants", 0, false,
 				new string[] { "WeaponSystem\\d+([A-Za-z]\\w*)?" }, new string[] { "WeaponSystems" },
 				new string[] { "Ammunition\\d*" }, new string[] { "AssociatedMagazine", "ReloadableWithoutMagazine" },
 				new string[] { "ReloadableWithoutMagazine", "True" }),
