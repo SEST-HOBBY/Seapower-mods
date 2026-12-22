@@ -80,7 +80,10 @@ def numbers(text):
 def plan():
     """{target: {"id", "folder", "sections": {sec: {key: (value, row)}}}}, [(row, reason)] left out."""
     stubs, left = OrderedDict(), []
-    for r in read_fixes():
+    fixes = read_fixes()
+    # a cruise altitude corrected in the same list is the one a new ceiling has to clear
+    new_cruise = {r["target"]: float(r["value"]) for r in fixes if r["key"] == "CruiseAltitude"}
+    for r in fixes:
         target = r["target"]
         e = effective(target, exclude=(OUT,))
         if e is None:
@@ -99,6 +102,8 @@ def plan():
         if r["key"] == "Ceiling":
             ceiling = float(r["value"])
             cruise = numbers(e.get(section_of(e, "CruiseAltitude") or "", "CruiseAltitude"))
+            if target in new_cruise:
+                cruise = [new_cruise[target]]
             if cruise and cruise[0] >= ceiling:
                 left.append((r, f"the cruise altitude ({cruise[0]:.0f} ft) is not below the new ceiling"))
                 continue
