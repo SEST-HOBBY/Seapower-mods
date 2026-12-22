@@ -145,10 +145,11 @@ internal static class ContactBarSlot
 		return panel is StackPanel || panel is WrapPanel || panel is DockPanel;
 	}
 
-	// Contact Log's own shift works where a star column to the left of
-	// Standing Orders leaves room (the unit panel up to 0.9.3-261204b).
+	// True when a grid child starting at start and spanning span cells covers index.
 	internal static bool Covers(int start, int span, int index) => index >= start && index - start < Math.Max(1, span);
 
+	// Contact Log's own shift works where a star column to the left of
+	// Standing Orders leaves room (the unit panel up to 0.9.3-261204b).
 	internal static bool KeepsShift(bool leftIsStar)
 	{
 		return leftIsStar;

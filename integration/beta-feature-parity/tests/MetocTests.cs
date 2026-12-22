@@ -133,6 +133,17 @@ static class MetocTests
         Check(Metoc.BriefDue(null, Clock) && !Metoc.BriefDue(Clock, Clock.AddMinutes(15)) &&
               !Metoc.BriefDue(Clock, Clock.AddMinutes(59)) && Metoc.BriefDue(Clock, Clock.AddMinutes(60)) &&
               Metoc.BriefDue(Clock, Clock.AddMinutes(-1)), "brief Intel uses game time, resets on rewind");
+        bool held = false;
+        DateTime? last = null;
+        bool first = Metoc.BriefNow(true, ref held, last, Clock);
+        last = Clock;
+        bool inside = Metoc.BriefNow(true, ref held, last, Clock.AddMinutes(20));
+        bool stillHeld = held && !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(59));
+        bool noLog = !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(61), ready: false) && held;
+        bool onTheHour = Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(62)) && !held;
+        bool quiet = !Metoc.BriefNow(false, ref held, Clock.AddMinutes(62), Clock.AddMinutes(130));
+        Check(first && !inside && stillHeld && noLog && onTheHour && quiet,
+              "a significant forecast inside the hour is held and goes out when the hour is up (and the log exists), not dropped; a quiet hour posts nothing");
         Check(!Metoc.NewHazard(S(4), S(5, rain: true)) && Metoc.NewHazard(S(5), S(6)) &&
               Metoc.NewHazard(S(4), S(4, fog: true)) && Metoc.NewHazard(S(4), S(4, thunder: true)),
               "ordinary squalls do not repeat warnings, new hazards do");

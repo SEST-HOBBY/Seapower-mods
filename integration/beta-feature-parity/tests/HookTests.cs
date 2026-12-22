@@ -213,6 +213,13 @@ static class HookTests
         var trackerEvent = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("TrackerLoaded", All));
         Check(Calls(trackerEvent, "Exchange") && !Calls(trackerEvent, "Poll") && !Calls(trackerEvent, "Bind"),
             "AssemblyLoad signals the update loop without executing game UI or tracker binding");
+        var hostPoll = Body(runtime.GetType("Sest.RuntimeFixes.ContactWindowBridge", true).GetMethod("InstallHostPoll", All));
+        var f11Install = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("Install", All));
+        var startup = Body(runtime.GetType("Sest.RuntimeFixes.RuntimeFixesMod", true).GetMethod("TriggerEntryPoint", All));
+        int hostAt = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "InstallHostPoll");
+        int f11At = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "Install" && (i.operand as MethodBase).DeclaringType.Name == "F11CombatCosts");
+        Check(Calls(hostPoll, "Postfix") && !f11Install.Any(i => i.operand as string == "PollHost") && hostAt >= 0 && f11At > hostAt,
+            "Contacts' GameMain poll is its own hook, installed before (and apart from) the F11 features");
         var chord = runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("DetailsChord", All);
         Func<bool,bool,bool,bool> shortcut = (heldShift, ctrl, alt) => (bool)chord.Invoke(null, new object[] { heldShift, ctrl, alt });
         Check(shortcut(true,false,false) && !shortcut(false,false,false) && !shortcut(true,true,false) && !shortcut(true,false,true),

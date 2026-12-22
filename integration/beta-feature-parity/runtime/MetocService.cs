@@ -71,6 +71,7 @@ internal static class MetocService
     private static MetocState? marked;
     private static double nextTick, nextIntel;
     private static DateTime? lastBrief;
+    private static bool briefHeld;
     private static List<LiveWeatherFile> files;
     private static readonly HashSet<string> reported = new HashSet<string>();
     // This mission's timetable changes whose warning has gone out (ScriptedWeather.Key).
@@ -300,21 +301,29 @@ internal static class MetocService
             }
         }
 
-        if (!Metoc.Significant(issued, forecast)) return;
-        issued = forecast;
-        nextIntel = now + 10;
-        if (intelMode != "1" && Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
-        string text = Metoc.IntelText(forecast, place);
-        Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
-        if (intelMode == "all") Intel(clock, text, forecast.Kind);
-        else if (ToIntel(intelMode, forecast.Kind) && Metoc.BriefDue(lastBrief, clock) && Exists(logExists))
+        bool significant = Metoc.Significant(issued, forecast);
+        if (significant)
+        {
+            issued = forecast;
+            nextIntel = now + 10;
+            if (intelMode != "1" && Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
+            string text = Metoc.IntelText(forecast, place);
+            Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
+            if (intelMode == "all") Intel(clock, text, forecast.Kind);
+            TacviewBridge.Message(text);
+            MnoMetoc.Publish(forecast);
+        }
+        // MetocIntel=1: at most one brief bulletin per game hour. A significant
+        // forecast inside the hour is held and the picture as it stands goes
+        // out when the hour is up (Metoc.BriefNow), never dropped.
+        if (intelMode == "1" && ToIntel(intelMode, forecast.Kind) &&
+            Metoc.BriefNow(significant, ref briefHeld, lastBrief, clock, Exists(logExists)))
         {
             Intel(clock, Metoc.Brief(forecast, place), forecast.Kind);
             Metoc.MarkBriefCovered(forecast, warned);
             lastBrief = clock;
+            nextIntel = now + 10;
         }
-        TacviewBridge.Message(text);
-        MnoMetoc.Publish(forecast);
     }
 
     private static void Intel(DateTime clock, string text, MetocKind kind)
@@ -339,7 +348,7 @@ internal static class MetocService
     private static void Begin(object ini, DateTime clock, double t)
     {
         mission = ini;
-        lastBrief = null;
+        lastBrief = null; briefHeld = false;
         issued = null; marked = null; liveIndex = -1; nextIntel = 0;
         warned.Clear();
         MnoMetoc.Reset();

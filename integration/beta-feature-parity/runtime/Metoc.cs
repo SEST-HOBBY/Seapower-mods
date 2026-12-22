@@ -291,6 +291,18 @@ internal static class Metoc
     internal static bool BriefDue(DateTime? previous, DateTime clock) =>
         !previous.HasValue || clock < previous.Value || (clock - previous.Value).TotalMinutes >= 60;
 
+    // A significant forecast that comes inside the hour is held, not dropped:
+    // the picture as it stands then goes out once the hour is up, so the
+    // Intel screen never keeps a forecast the weather has moved past.
+    // ready: the Intel log exists to take it (a held brief waits for it).
+    internal static bool BriefNow(bool significant, ref bool held, DateTime? previous, DateTime clock, bool ready = true)
+    {
+        if (significant) held = true;
+        if (!held || !ready || !BriefDue(previous, clock)) return false;
+        held = false;
+        return true;
+    }
+
     internal static bool NewHazard(MetocState before, MetocState after) =>
         (after.Thunder && !before.Thunder) || (after.Fog && !before.Fog) ||
         (after.SeaState >= 6 && before.SeaState < 6);

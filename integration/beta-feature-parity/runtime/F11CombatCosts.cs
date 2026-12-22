@@ -79,15 +79,8 @@ internal static class F11CombatCosts
 			stopped = true;
 			throw;
 		}
-		// Poll() also runs on AssemblyLoad. Keep Noesis work on GameMain.Update only.
-		try
-		{
-			Api.Postfix(target, typeof(ContactWindowBridge), "PollHost", "io.github.sest-hobby.contacts-host");
-		}
-		catch (Exception error)
-		{
-			Api.LogFailure("Independent Contacts startup unavailable", error);
-		}
+		// AssemblyLoad only flags the tracker (TrackerLoaded); Poll and the
+		// details shortcut run on GameMain.Update, where Noesis work is safe.
 		try
 		{
 			Api.Postfix(target, typeof(F11CombatCosts), "PollDetails", "io.github.sest-hobby.cost-details");
@@ -128,7 +121,10 @@ internal static class F11CombatCosts
 			return;
 		}
 		Interlocked.Exchange(ref trackerPending, 0);
-		nextAttach = Now + 1.0;
+		// The tracker's AssemblyLoad flag (TrackerLoaded) brings the next scan
+		// forward; the timed rescan is only the fallback for a renamed image,
+		// so it need not walk every loaded assembly each second.
+		nextAttach = Now + 5.0;
 		Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
 		foreach (Assembly assembly in assemblies)
 		{

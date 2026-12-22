@@ -448,6 +448,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			ContactBarSlot.Enabled = Policy.TextOption(lines, "ContactsBarSlot", "1") == "1";
 			try
 			{
+				ContactWindowBridge.InstallHostPoll(assembly);
+			}
+			catch (Exception error)
+			{
+				Api.LogFailure("Independent Contacts startup unavailable", error);
+			}
+			try
+			{
 				F11CombatCosts.Install(assembly, Path.Combine(Path.GetDirectoryName(path), "SEST", "combat-history-v1.txt"));
 			}
 			catch (Exception error7)

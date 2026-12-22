@@ -292,6 +292,13 @@ internal static class ContactWindowBridge
 	internal static bool IsReturnScene(string scene) =>
 		scene == "background" || scene == "linear-campaign";
 
+	// Its own GameMain.Update postfix, installed before the F11 features so a
+	// failure there never takes Contacts' independent startup with it.
+	internal static void InstallHostPoll(Assembly native)
+	{
+		Api.Postfix(Api.Method(Api.Type(native, "SeaPower.GameMain"), "Update", typeof(void)), typeof(ContactWindowBridge), nameof(PollHost), "io.github.sest-hobby.contacts-host");
+	}
+
 	internal static void PollHost()
 	{
 		if (hostFailed || rejected || NoesisTeardown.InProgress) return;
