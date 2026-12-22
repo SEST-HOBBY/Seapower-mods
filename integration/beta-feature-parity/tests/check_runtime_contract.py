@@ -47,6 +47,15 @@ WIDENED = {
         'Postfix:0/0:0x1(System.Reflection.MethodBase,System.Type,0xe,0xe)',
     ('Sest.RuntimeFixes.Api', 'Hooks:0/0:0x1(System.Reflection.MethodInfo,System.Type,0xe,0xe,0xe,0xe,0xe)'):
         'Hooks:0/0:0x1(System.Reflection.MethodBase,System.Type,0xe,0xe,0xe,0xe,0xe)',
+    # 1.2.3 (weather data sets): one more option read from sest_runtime.ini, optional in the source.
+    ('Sest.RuntimeFixes.MetocService', 'Start:0/0:0x1(System.Reflection.Assembly,0xe,0xe,0xe)'):
+        'Start:0/0:0x1(System.Reflection.Assembly,0xe,0xe,0xe,0xe)',
+    ('Sest.RuntimeFixes.MissionWeather', 'Start:0/0:0x1(System.Reflection.Assembly,0x2,0xe,0x2)'):
+        'Start:0/0:0x1(System.Reflection.Assembly,0x2,0xe,0x2,0x2)',
+    # 1.2.3 (compact F11 mission panel): the caller says whether the scope has a compact view.
+    # Kept as one method: UI Follow-up's frame diagnostics find Tick by name.
+    ('Sest.RuntimeFixes.NativeCombatSurface', 'Tick:0/0:0x1(0x2,0x2,.CostView,0xe,System.Action,0xd)'):
+        'Tick:0/0:0x1(0x2,0x2,.CostView,0xe,System.Action,0xd,0x2)',
 }
 
 old, new = inventory(a.captured), inventory(a.candidate)
