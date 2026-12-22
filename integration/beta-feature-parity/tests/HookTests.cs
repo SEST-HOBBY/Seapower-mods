@@ -265,6 +265,103 @@ static class HookTests
         Check(M(pop, "SeaPowerPopOut.PopOutScreen", "Open").ReturnType == typeof(bool) && screen.GetProperty("DisplayAvailable", All) == null,
             "Open reports whether the off-screen host is built; there is no display gate any more");
     }
+    // MNO's ground-unit and base filters sit in Group Manager's filter row.
+    // Its SquadRow.ApplyWindowState shows every LandUnit row whatever the mask
+    // says, through the row's _filtered override; MNO hides a land row through
+    // that same override and skips the author's method for it.
+    static void FormationLandFilters(Assembly native, Assembly ui, string workshop)
+    {
+        var group = Assembly.LoadFrom(Path.Combine(workshop, "3818251045/SeaPowerSquadPanel.dll"));
+        var reviewed = (string[])ui.GetType("Sest.UiFixes.AuthorImages", true).GetField("SeaPowerSquadPanel", All).GetValue(null);
+        Check(reviewed.Contains(Sha(group.Location)), "Captured Group Manager is a reviewed image (data/author-images.json)");
+        var filter = ui.GetType("Sest.UiFixes.FormationLandFilter", true);
+        var targets = (MethodInfo[])filter.GetMethod("Bind", All).Invoke(null, new object[] {
+            group.GetType("SeaPowerSquadPanel.SquadManagerController", true), group.GetType("SeaPowerSquadPanel.SquadBarController", true),
+            group.GetType("SeaPowerSquadPanel.SquadBarTools", true) });
+        Check(targets.Length == 2 && targets[0].Name == "ApplyWindowState" && targets[1].Name == "OnRightFilter",
+            "The filters bind Group Manager's row filter step and its right-click handler");
+        var apply = Body(targets[0]);
+        int land = apply.FindIndex(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).FullName == "SeaPower.LandUnit");
+        int restore = apply.FindIndex(i => (i.operand as MethodInfo)?.Name == "Restore" && ((MethodInfo)i.operand).DeclaringType.Name == "PropertyOverride");
+        int set = apply.FindIndex(i => (i.operand as MethodInfo)?.Name == "Set" && ((MethodInfo)i.operand).DeclaringType.Name == "PropertyOverride");
+        Check(land > 0 && set > land && restore > set && apply.Count(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).FullName == "SeaPower.LandUnit") == 1,
+            "Group Manager's row filter step has one LandUnit test, before its one collapse and its restore");
+        Check(apply[land + 1].Branches(out var shown) && shown.HasValue && apply[restore - 1].operand is FieldInfo f && f.Name == "_filtered" &&
+            apply.Skip(land).Take(restore - land).Any(i => i.labels.Contains(shown.Value)),
+            "A LandUnit row goes straight to _filtered.Restore(): the author never filters it");
+        var visibility = apply[set - 1].operand as Type;
+        Check(apply[set - 1].opcode == OpCodes.Box && visibility?.FullName == "Noesis.Visibility" && apply[set - 2].opcode == OpCodes.Ldc_I4_0 &&
+            (int)Enum.Parse(visibility, "Collapsed") == 0, "The author's filter collapses a row: the value MNO passes to the same override");
+        Check(apply.Take(4).Any(i => (i.operand as MethodInfo)?.Name == "get_IsMember"), "Member rows are left alone by the author's filter step, as by MNO's");
+        var over = group.GetType("SeaPowerSquadPanel.PropertyOverride", true);
+        Check(Body(over.GetMethod("Restore", All)).Take(4).Any(i => (i.operand as FieldInfo)?.Name == "_active") &&
+            Body(over.GetMethod("Set", All)).Any(i => (i.operand as MethodInfo)?.Name == "Equals"),
+            "The override restores only what it set, and setting the same value again changes nothing");
+        Check(Body(group.GetType("SeaPowerSquadPanel.SquadRow", true).GetMethod("Restore", All)).Any(i => (i.operand as FieldInfo)?.Name == "_filtered"),
+            "A row's own Restore puts back its filter override, so a row MNO hid returns with the author's clean-up");
+        var glyph = (string)((MethodInfo)filter.GetField("glyph", All).GetValue(null)).Invoke(null, new[] { filter.GetField("groundGlyph", All).GetValue(null) });
+        Check(glyph != null && glyph.StartsWith("M ") && glyph.Length > 20, "The ground-unit button draws Group Manager's own Ground glyph");
+        var right = Body(targets[1]);
+        Check(right.Any(i => i.opcode == OpCodes.Ldc_I4_S && Convert.ToInt32(i.operand) == 15) && right.Any(i => (i.operand as MethodInfo)?.Name == "set_FilterMask") &&
+            right.Any(i => (i.operand as MethodInfo)?.Name == "SetFilters") && right.Any(i => (i.operand as FieldInfo)?.Name == "_updatingFilters"),
+            "The author's right click sets one bit or the other three of 15, under _updatingFilters, and saves it: what MNO's right click repeats");
+        var prefix = filter.GetMethod("BeforeRowFilter", All);
+        Check(prefix.ReturnType == typeof(bool) && prefix.GetParameters().Single().Name == "__instance", "The row prefix can skip the author's method for a hidden land row");
+
+        var state = ui.GetType("Sest.UiFixes.FormationLandFilterState", true);
+        var kind = state.GetMethod("Kind", All);
+        var subTypes = Enum.GetNames(native.GetType("SeaPower.LandUnitParameters+LandUnitSubType", true));
+        string[] bases = { "AirBase", "Installation", "Port", "Bridge", "OilRig" }, ground = { "MobileUnit", "AAA", "SAM", "MissileSite", "Radar" };
+        Check(subTypes.OrderBy(n => n).SequenceEqual(bases.Concat(ground).OrderBy(n => n)), "The game's land unit sub-types are the ten MNO sorts into bases and ground units");
+        Check(bases.All(n => (int)kind.Invoke(null, new object[] { n, false }) == 2) && ground.All(n => (int)kind.Invoke(null, new object[] { n, false }) == 1),
+            "Airbases, ports, installations, bridges and oil rigs are bases; the rest are ground units");
+        Check(bases.All(n => (int)kind.Invoke(null, new object[] { n, true }) == 1) && (int)kind.Invoke(null, new object[] { null, false }) == 1,
+            "A land unit that can move is a ground unit whatever its sub-type (an unread sub-type loads as AirBase)");
+        var land0 = native.GetType("SeaPower.LandUnit", true);
+        Check(land0.GetProperty("LandUnitParams", All)?.PropertyType.GetField("_landUnitSubType", All) != null && land0.GetField("_isMobile", All)?.FieldType == typeof(bool),
+            "The game exposes a land unit's sub-type and whether it can move");
+        object s = Activator.CreateInstance(state);
+        Func<int> mask = () => (int)state.GetProperty("Mask").GetValue(s, null);
+        Func<string, object[], object> call = (name, a) => state.GetMethod(name).Invoke(s, a);
+        Check(mask() == 3 && !(bool)state.GetProperty("HidesAny").GetValue(s, null), "Both shown by default");
+        Check((bool)call("Set", new object[] { 1, false }) && mask() == 2 && !(bool)call("Shows", new object[] { 1 }) && (bool)call("Shows", new object[] { 2 }) &&
+            (bool)call("Shows", new object[] { 0 }), "Left click hides ground units only; ships and aircraft rows are never MNO's to hide");
+        call("Restore", new object[] { (string)call("Encode", null) + "\r\n" });
+        Check(mask() == 2, "The choice is kept between sessions");
+        call("Restore", new object[] { "7" }); Check(mask() == 3, "An unreadable saved choice shows both");
+        Check((int)call("Only", new object[] { 2, 15 }) == 0 && mask() == 2, "Right click: only bases, the author's four off");
+        Check((int)call("Only", new object[] { 2, 0 }) == 15 && mask() == 1, "The same right click again: every other one");
+        Check((bool)call("FollowAuthor", new object[] { 4 }) && mask() == 0, "Right click on one of the author's four (only aircraft) turns MNO's two off");
+        Check((bool)call("FollowAuthor", new object[] { 11 }) && mask() == 3, "Its repeat (all others) turns both on");
+        Check(!(bool)call("FollowAuthor", new object[] { 5 }) && mask() == 3, "Any other author mask leaves MNO's two as they are");
+        Check((bool)call("SetAll", new object[] { false }) && mask() == 0 && (bool)call("SetAll", new object[] { true }) && mask() == 3 && !(bool)call("SetAll", new object[] { true }),
+            "The Layers entry and Ctrl+Shift+G switch both at once");
+    }
+    // MNO 1.2.2's one switch for every land row lives in the Runtime (the
+    // Layers entry "Group Manager - Ground units" and Ctrl+Shift+G, a postfix
+    // on the same row method). The buttons and that entry follow each other
+    // through two Runtime members; the Runtime's postfix collapses through the
+    // same override, so a row both hide is set once.
+    static void GroundRowsSwitch(Assembly runtime, Assembly ui)
+    {
+        var switches = runtime.GetType("Sest.RuntimeFixes.MapPreferences", true);
+        var get = switches.GetProperty("GroundRows", All)?.GetGetMethod(true);
+        var set = switches.GetMethod("SetGroundRows", All, null, new[] { typeof(bool) }, null);
+        Check(get != null && get.IsStatic && get.ReturnType == typeof(bool?) && set != null && set.IsStatic && set.ReturnType == typeof(void),
+            "The Runtime offers the ground rows switch to the UI's two buttons");
+        Check(get.Invoke(null, null) == null, "Before Group Manager's rows have run there is no switch to follow");
+        set.Invoke(null, new object[] { false });
+        Check(get.Invoke(null, null) == null, "Setting it before then changes nothing");
+        var filter = Body(switches.GetMethod("Filter", All));
+        Check(filter.Any(i => i.opcode == OpCodes.Isinst && ((Type)i.operand).FullName == "SeaPower.LandUnit") && filter.Any(i => (i.operand as FieldInfo)?.Name == "filtered"),
+            "The Runtime's own filter still collapses land rows through the row's override when the Layers entry is off");
+        var install = Body(ui.GetType("Sest.UiFixes.FormationLandFilter", true).GetMethod("Install", All));
+        Check(install.Any(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "GroundRows") && install.Any(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "SetGroundRows") &&
+            install.Any(i => i.opcode == OpCodes.Ldstr && (string)i.operand == "Sest.RuntimeFixes.MapPreferences"), "The UI's buttons bind those two members by name");
+        var follow = Body(ui.GetType("Sest.UiFixes.FormationLandFilter", true).GetMethod("FollowLayer", All));
+        Check(follow.Any(i => (i.operand as MethodInfo)?.Name == "SetAll") && follow.Any(i => (i.operand as MethodInfo)?.Name == "PushLayer"),
+            "A change of the Layers entry sets both buttons; a change of the buttons sets the entry");
+    }
     static void Main(string[] args)
     {
         string refs = Path.GetFullPath(args[0]), workshop = Path.GetFullPath(args[3]);
@@ -310,6 +407,8 @@ static class HookTests
         ScreenSwitches(runtime, pop);
         StackOrder(runtime, workshop);
         BarSlot(runtime, workshop);
+        FormationLandFilters(native, ui, workshop);
+        GroundRowsSwitch(runtime, ui);
         Console.WriteLine("Native/plugin hook checks passed: " + checks + " assertions using beta IL and current Pop-Out metadata; no Unity gameplay execution.");
     }
 }
