@@ -339,6 +339,32 @@ internal static class LocalWeatherView
         return LocalWeatherPolicy.Target(ss, rain, thunder, snow, fog, from, held, baseline, bClouds.GetValue(w) as string);
     }
 
+    // The same without the words (BattleZones samples a lattice with it).
+    internal static ViewWeather SampleLean(object model, double lat, double lon, DateTime utc, string held, ViewWeather baseline)
+    {
+        object w = modelBattle.Invoke(model, new[] { geoPoint.Invoke(new object[] { lat, lon }), (object)DateTime.SpecifyKind(utc, DateTimeKind.Utc) });
+        return LocalWeatherPolicy.Target((int)bSeaState.GetValue(w), (bool)bRain.GetValue(w), (bool)bThunder.GetValue(w), (bool)bSnow.GetValue(w), (bool)bFog.GetValue(w),
+            bWindFrom.GetValue(w) as string, held, baseline, bClouds.GetValue(w) as string);
+    }
+
+    // BattleZones: the running battle view's model, the model time the view
+    // samples now, its baseline and the cover its flags are judged under.
+    // False when no view weather runs in this battle. Main thread only.
+    internal static bool BattleSampling(out object model, out DateTime at, out ViewWeather baseline, out string held, out int id)
+    {
+        model = null; at = default; baseline = default; held = null; id = int.MinValue;
+        if (!installed || stopped || controller == null || weather == null) return false;
+        object engagement = WorldStorms.BattleEngagement();
+        if (engagement == null) return false;
+        model = WorldStorms.BattleModel(out _);
+        if (model == null) return false;
+        WorldStorms.EngagementOf(engagement, out id, out _, out _, out DateTime utc);
+        at = LocalWeatherPolicy.SampleTime(WorldStorms.EngagementStart(engagement), utc);
+        held = getClouds.Invoke(weather.Env, null) as string ?? heldClouds;
+        baseline = controller.Baseline;
+        return true;
+    }
+
     // MNO METOC (MetocService.cs): DCM's weather for the battle centre at a
     // lead (hours) after the battle's present model time, with DCM's own wind
     // speed and cloud cover; the flags are judged as the view judges them.

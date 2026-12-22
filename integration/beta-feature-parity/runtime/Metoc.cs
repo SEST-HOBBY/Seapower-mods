@@ -23,7 +23,7 @@ namespace Sest.RuntimeFixes;
 //                   beforehand by tools/fetch_live_weather.py into a
 //                   cache file (the game itself never goes online);
 //   persistence     none of the above: the present weather, held.
-internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached, MissionModel }
+internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached, MissionModel, DataSet }
 
 // The weather at one time, in the game's own terms (Environment's sea state
 // 0-12, CloudsManager's eight wind points, the four weather flags, a cloud
@@ -411,6 +411,7 @@ internal static class Metoc
         MetocKind.MissionScript => "mission timetable",
         MetocKind.MissionModel => "mission weather",
         MetocKind.LiveCached => "real-world data",
+        MetocKind.DataSet => "weather data set",
         _ => "persistence",
     };
 
@@ -420,6 +421,7 @@ internal static class Metoc
         MetocKind.MissionScript => "mission-script",
         MetocKind.MissionModel => "mission-model",
         MetocKind.LiveCached => "live-cached",
+        MetocKind.DataSet => "data-set",
         _ => "persistence",
     };
 
@@ -526,7 +528,7 @@ internal static class Metoc
         }
         if (!any && f.Steps.Count > 1)
             sb.Append(" No significant change through +").Append(Lead(f.Steps[f.Steps.Count - 1].LeadHours)).Append(".");
-        if (f.Kind == MetocKind.LiveCached && !string.IsNullOrEmpty(f.Source)) sb.Append(" Source: ").Append(f.Source).Append(".");
+        if ((f.Kind == MetocKind.LiveCached || f.Kind == MetocKind.DataSet) && !string.IsNullOrEmpty(f.Source)) sb.Append(" Source: ").Append(f.Source).Append(".");
         if (f.Kind == MetocKind.Persistence) sb.Append(" No forecast source for this mission: present conditions held.");
         return sb.ToString();
     }
