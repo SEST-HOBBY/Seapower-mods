@@ -1,10 +1,10 @@
 # Modern Naval Operations: player manual
 
-**MNO 1.2.2 for Windows**
+**MNO 1.2.3 for Windows**
 
 Start with sections 2 and 3 for installation and build differences. Older dated playtest notes elsewhere in this manual refer to the builds they name.
 
-[1.2.2 controls](../../releases/1.2.2/STEAM-CHANGE-NOTE.txt) · [Optional DCM Land setup](../../releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt)
+[What changed in 1.2.3](../../releases/1.2.3/STEAM-CHANGE-NOTE.txt) · [Optional DCM Land setup](../../releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt)
 
 Open the installed MNO folder from Mod Manager and double-click `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. Keep the Gallery folder and its neighbouring ui folder together.
 
@@ -28,6 +28,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
    - 5.11 Keys and UI changes
    - 5.12 Working with other code mods
    - 5.13 Smaller fixes that run in the background
+   - 5.14 The mission editor
 6. Troubleshooting and reporting a problem
 7. Credits and licence
 
@@ -172,6 +173,8 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 - **Battles.** Play engagements in Sea Power and return to the map with the results. See 5.1 for the paused start and the end-of-battle flow.
 - **F11 World Operations.** See 5.2.
 - **Sea ice and weather** on the campaign map. See 5.3 and 5.4.
+
+**Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (33 of GCO's 38 nations change at least one list): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
 
 **Geography note.** 37 airfield positions or headings were reviewed against public airport data. Geographic checks cannot certify the game's own coastlines. Small reclaimed-island airfields are explicit exceptions.
 
@@ -335,6 +338,8 @@ In a mission, F11 opens the mission's cost windows.
 
 **Options.** `CampaignCombatCosts`, `CombatCostInventories` and `CumulativeCombatCosts` (all `1` by default) control the cost reports.
 
+**The compact panel in a mission.** With Combat Cost Tracker 0.8.0 or 0.8.1 running, F11 in a mission opens MNO's costs as a compact panel at the right edge: the totals of both sides and, under each side's heading, its main amounts on one line each. **Details** opens the full MNO window with every category and item; **Compact** goes back. MNO remembers which of the two you used last and where you put each. On the campaign map and in GCO's World Operations the full window opens as before. If the installed tracker is a version MNO has not reviewed, F11 shows the tracker's own panel and Shift+F11 opens MNO's window. Tracker 0.8.1 also prices land units; MNO's totals do not read those prices yet.
+
 ### 5.3 Weather, storms and local battle weather
 
 #### World weather in GCO
@@ -400,6 +405,16 @@ Hover inside a storm for a readout. The layer moves with the battle clock.
 | `LocalWeatherFollow` | view | `centre` samples the battle centre instead of your view |
 
 **In the Task Force campaigns** (data, all builds): ships make less speed in heavy seas, and objectives are placed so they can still be reached in time.
+
+#### Weather data sets
+
+A weather data set is a file that holds the weather over an area on a grid of points, step by step in time: sea state, wind, rain, visibility, cloud, thunderstorms. When a file covers a mission's map centre, the mission plays it. The weather you see is the weather where you look, it changes as the data's hours pass, and two groups a hundred miles apart can sit in different weather. The Intel screen's forecast reads the data's own hours ahead and names the source. The map's Mission weather layer marks the data's rain, storm and fog areas and shows by itself in these missions. On the stable Public Beta sensors read the data along each line of sight.
+
+Files go in `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\SEST\weather-grids`. `tools/fetch_weather_grid.py` in the repository writes them from a forecast, from past weather or from your own table; the game itself never goes online. A data set plays in missions that set no timed weather of their own, and not inside GCO battles. `WeatherGrids=0` in `plugins\sest_runtime.ini` turns it off. The full guide is [WEATHER-DATA-SETS.md](../WEATHER-DATA-SETS.md).
+
+#### Weather by place in GCO battles (stable Public Beta)
+
+In a GCO battle the weather comes from Dynamic Campaign Mod. Until now every sensor check read the weather under the camera. Each check now reads Dynamic Campaign Mod's weather at the place where it happens, so a squall between two ships hides them from each other wherever you are looking. `BattleZoneSensors=0` in `plugins\sest_runtime.ini` turns it off.
 
 ### 5.4 Sea ice
 
@@ -516,6 +531,8 @@ Most auxiliaries serve two ships at once. The Akademik Pashin serves one.
 
 **Status.** Transfers from HMAS Supply and Stalwart, and Sulu Line's no-rearm rule, were listed as not yet confirmed in game.
 
+**Which ships can rearm at sea.** A launcher that carries ammunition, has no magazine and no reload setting of its own can be reloaded alongside a supply ship. MNO works this out by rule from each ship's own file and adds the setting with a small patch (506 patches). It no longer replaces 187 hull files of other mods, so their authors' updates reach you unchanged, and 174 more ships can reload at sea. 139 copies stay, because the game reads hull measurements from them that the author's file does not carry. The game's own ships are left to the game and to [CT] TRAM, which gives many of them the same setting. This applies where MNO's replenishment runs, on the stable Public Beta; on the Default Public Version [CT] UNREP handles replenishment.
+
 ### 5.7 Cross-deck operations
 
 This is a **data feature** (the *SEST Cross-Deck* pack). It works on any build.
@@ -625,6 +642,8 @@ The Live .ini indicator means specifications were compiled from the release data
 
 R.A.T.S. Sensor Views uses `Ctrl+Insert` for the board, `Ctrl+PageUp` for the scope, `Ctrl+PageDown` for sonar, `Ctrl+Shift+PageUp` for sensor lines and `Ctrl+Shift+PageDown` for coverage; you can change them on its options page.
 
+**Group Manager: ground units and bases (stable Public Beta).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
+
 ### 5.12 Working with other code mods
 
 Open Keel's report with **Ctrl+Shift+K**. It shows which mods started, which were held and why. MNO Loader checks the installed versions before applying its adapters. For Custom Loadout Editor, see the version details in `SEST-PROFILES.txt`.
@@ -642,6 +661,10 @@ These run without any action from you. Each has a switch in `plugins\sest_runtim
 | Contacts window order | When a game window opens after Contacts, Contact Log and the game no longer swap the last place four times a second (it cost about 15 frames a second); clicking a window still brings it to the front | none: part of the Contacts bridge, which only binds the reviewed Contact Log 1.0.1 |
 
 MNO's data also carries many fixes where two mods clash: missile and bomb values, carrier and helicopter references, unit names, flags for 11 nations, airbase launch rates and English loading tips. `CREDITS.txt` lists every mod file MNO carries a changed copy of.
+
+### 5.14 The mission editor
+
+A new mission in the editor starts on today's date at 10:00, not on 26 June 1985, and the year list runs to 2040. A mission you open keeps its own date. The editor's map also shows 910 more places in seven lists: 94 naval bases, 138 air bases, 7 key cities and 93 straits and other strategic points from MNO's campaigns, and the world's main airports, cities and ports. Only the map changes: a mission made here opens without MNO. MNO's own names show when the game and the Workshop folder are on the same drive. `EditorModernDate` takes `1` (today), a date such as `2028-10-01`, or `0`; `EditorWorldPlaces=0` hides the added names. Both are in `plugins\sest_runtime.ini`.
 
 ---
 

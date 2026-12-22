@@ -1,8 +1,32 @@
-# Modern Naval Operations 1.2.3 (candidate, not published)
+# Modern Naval Operations 1.2.3
 
-An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. Nothing here has been uploaded to Steam. The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
+An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. It was published on Steam on 22 December 2026 at 23:07 UTC ([record](#publication)). The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
 
-Never publish this folder, the update files or the development tree as a whole Workshop item. `3-Stage.cmd` builds the publishing copy from the installed 1.2.2 item.
+For a later update: never publish this folder, the update files or the development tree as a whole Workshop item. `3-Stage.cmd` builds the publishing copy from the installed 1.2.2 item.
+
+## Publication
+
+MNO 1.2.3 went to Workshop item 3849057685 on 22 December 2026 at 23:07 UTC, through the game's own uploader on the stable Public Beta, after both play tests [below](#play-test-of-the-full-build) had passed. The page texts as posted are in [STEAM-PAGES.md](STEAM-PAGES.md) and the change note in [STEAM-CHANGE-NOTE.txt](STEAM-CHANGE-NOTE.txt). MNO Loader was not updated and stays 1.2. The Required Items (228), the collection (229 entries) and the load order did not change.
+
+| Step | Result |
+|---|---|
+| `2-Test-Restore.cmd` | Put the published 1.2.2 back after the play test. A separate hash check found all 5,893 files of the 1.2.2 list, none different. |
+| `3-Stage.cmd` | Built the publishing copy `MNO_123_Publish` from the installed 1.2.2 item and the update files: 6,540 files. A separate hash check against the tested 1.2.3 list found none missing, none extra and none different. |
+| Upload | Mod Manager, Create Mod, Update Existing on Modern Naval Operations, the staged folder, visibility Public, Submit pressed once. Required Workshop IDs and Tags were left empty. |
+| The game's measuring pass | The uploader measures unit files again before it sends them. It rewrote the `[Measured]` section of 46 files under `vessels` and changed nothing else in them (checked file by file). It also showed its known note that `rnn_ddg_zeven.ini` names a part model it cannot find. |
+| `4-Finish.cmd` | Moved the staged copy out of the game folder into the local archive. |
+| Steam | The item is 872,890,307 bytes, which is exactly the sum of the 6,540 staged files, so `Gallery/horizon-1920.jpg` is no longer in it. Steam delivered the update to the test PC within three minutes. |
+| `5-Verify.cmd` | "Steam item 3849057685 contains all 1.2.3 changes." A separate hash check of the delivered item found all 6,540 files; the only differences from the tested list are the 46 measured files. |
+
+On the test PC an old local copy of `Gallery/horizon-1920.jpg` stayed in the item's folder after the update. Steam did not send it, as the size above shows, and nothing reads it.
+
+The three plugins in the item are the ones this checkout builds with .NET SDK 8.0.428:
+
+| Plugin | SHA-256 |
+|---|---|
+| `SEST.RuntimeFixes.dll` | `56cc4b714f16d4a63501bec7ccba96b6f5c9a0c5b5346b9c9a4c5829997fa358` |
+| `SEST.ContactsFix.dll` | `07db591d70a3adab0db83b2be0123b32f6d4e683b8111db91527e5c3748d3267` |
+| `SEST.IdentifyDataPaths.dll` | `ccc70469711b903b50124d911bbc9e6470b0d536a24470c80ae1bacdef17b57d` |
 
 ## What changes for players
 
