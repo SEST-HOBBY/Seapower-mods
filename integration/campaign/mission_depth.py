@@ -104,6 +104,14 @@ REPORTS = {
     "MK02": "TF-88 STAFF: One of the ships at anchor is not a merchant. Classify before you shoot into the anchorage, keep a missile defence over the two tankers, and let the JF-17s work the trawlers to the south-west.",
     "MK03": "BOAT CONTROL: A trail is won by patience. Let the merchant's own noise bring her to you, classify her on passive sonar, and keep below the layer; nothing is fired on this patrol.",
     "MK04": "TF-88 STAFF: The convoy and the mothership pull the screen two ways. Keep a second ship with the tankers and send the lead ship for Sentinel: she stops when it is within about three miles, and a ship that has hove to is protected.",
+    # Northern Watch's six (22 Dec 2026) speak as roles, as Makran Line's do:
+    # the campaign names no serving officer.
+    "NW01": "GROUP WARFARE OFFICER: A Kilo on battery is quiet and slow. Put the Merlin's dipping sonar ahead of her last datum, keep the frigate's towed array clear of the trawlers' noise, and leave the intelligence ship and the Il-38N alone whatever they do short of firing.",
+    "NW02": "GROUP WARFARE OFFICER: The research ship is the story and the trawlers are the threat. Keep an escort between them and the repair ship, classify before you fire, and do not take the group inside the fjord mouth: there is no sea room there and no base behind it.",
+    "NW03": "GROUP WARFARE OFFICER: The convoy cannot leave the lead, so the boat off Soroya knows where it will be. Put the helicopter ahead of the convoy, not beside it, and hold the Typhoons for the strike aircraft: they will come low from the east.",
+    "NW04": "BOAT CONTROL: She is faster and newer than the boats you have trailed before. Stay below the layer and astern of her, let the intelligence ship's own noise cover you, and fire nothing.",
+    "NW05": "GROUP WARFARE OFFICER: Their missiles outrange every weapon in the group. Stay emission-silent until the Poseidon has them, let the Typhoons thin the screen, and close only when the air defence ship has rounds left for what comes back.",
+    "NW06": "GROUP WARFARE OFFICER: The battlecruiser is the one target that ends this. She is escorted and she is not alone under the water. Keep the tanker south of the group, spend the aircraft on her escorts first, and remember that nothing fired tonight is replaced.",
 }
 
 # code: (friendly recovery location, target station). The forward sites are

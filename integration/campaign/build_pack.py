@@ -243,6 +243,10 @@ RULES_WELCOME = {
         "October 2028. With the coalition's ships drawn east, the tanker road from the Gulf "
         "to Karachi is closing. You command the Pakistan Navy task group sent to keep it "
         "open."),
+    "sest-northern-watch": (
+        "October 2028. With America's ready combat power drawn to the Pacific, Russia has "
+        "closed the sea between the Kola coast and Svalbard. You command the Royal Navy led "
+        "task group sent to hold the Bear Gap."),
 }
 
 
@@ -964,6 +968,15 @@ def campaign_specs():
     else:
         if getattr(ml, "__file__", None):
             specs.append(ml.CAMPAIGN)
+    # Northern Watch, the same way: optional, appended after Makran Line.
+    try:
+        import northern_watch as nw                 # noqa: E402
+    except ModuleNotFoundError as exc:
+        if exc.name != "northern_watch":
+            raise
+    else:
+        if getattr(nw, "__file__", None):
+            specs.append(nw.CAMPAIGN)
     # Two campaigns sharing a pack folder or a report overwrite each other in
     # build order, silently. Southern Watch's own paths are set_campaign()'s
     # to guard; this is every other pair.
