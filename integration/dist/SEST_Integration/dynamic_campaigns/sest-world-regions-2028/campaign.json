@@ -3251,6 +3251,226 @@
         "lon": 129.647555
       },
       "supplyFrom": "home_prk_nampo"
+    },
+    {
+      "id": "rus_nsr_severodvinsk",
+      "name": "Severodvinsk (Sevmash)",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "NavalBase",
+      "lat": 64.62,
+      "lon": 39.75,
+      "income": 3,
+      "homeland": true,
+      "supplyFrom": "home_rus_severomorsk"
+    },
+    {
+      "id": "rus_nsr_rogachevo",
+      "name": "Rogachevo Air Base (Novaya Zemlya)",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 71.61667,
+      "lon": 52.47833,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 160,
+        "lat": 71.61667,
+        "lon": 52.47833
+      },
+      "supplyFrom": "hn_kola_olenya_airbase"
+    },
+    {
+      "id": "rus_nsr_nagurskoye",
+      "name": "Nagurskoye Air Base (Franz Josef Land)",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 80.79861,
+      "lon": 47.47972,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 140,
+        "lat": 80.79861,
+        "lon": 47.47972
+      },
+      "supplyFrom": "hn_kola_olenya_airbase"
+    },
+    {
+      "id": "rus_nsr_sabetta",
+      "name": "Sabetta (Yamal LNG)",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "Port",
+      "lat": 71.27,
+      "lon": 72.2,
+      "income": 2,
+      "homeland": true,
+      "supplyFrom": "home_rus_severomorsk"
+    },
+    {
+      "id": "rus_nsr_dikson",
+      "name": "Dikson",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "Port",
+      "lat": 73.52,
+      "lon": 80.45,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_rus_severomorsk"
+    },
+    {
+      "id": "rus_nsr_tiksi",
+      "name": "Tiksi Air Base",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 71.6975,
+      "lon": 128.90278,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_2",
+        "heading": 30,
+        "lat": 71.6975,
+        "lon": 128.90278
+      },
+      "supplyFrom": "home_rus_severomorsk"
+    },
+    {
+      "id": "rus_nsr_temp",
+      "name": "Temp Air Base (Kotelny Island)",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 75.755,
+      "lon": 137.65,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 110,
+        "lat": 75.755,
+        "lon": 137.65
+      },
+      "supplyFrom": "home_rus_severomorsk"
+    },
+    {
+      "id": "rus_nsr_provideniya",
+      "name": "Provideniya Bay",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "NavalBase",
+      "lat": 64.42,
+      "lon": 186.78,
+      "income": 3,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "rus_nsr_pevek",
+      "name": "Pevek",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "Port",
+      "lat": 69.74,
+      "lon": 170.3,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "rus_nsr_provideniya"
+    },
+    {
+      "id": "rus_nsr_anadyr",
+      "name": "Anadyr (Ugolny) Air Base",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 64.735,
+      "lon": 177.74167,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_1",
+        "heading": 10,
+        "lat": 64.735,
+        "lon": 177.74167
+      },
+      "supplyFrom": "rus_nsr_provideniya"
+    },
+    {
+      "id": "nor_nsr_ramsund",
+      "name": "Ramsund Naval Station",
+      "side": "blue",
+      "nation": "Norway",
+      "kind": "NavalBase",
+      "lat": 68.47,
+      "lon": 16.5,
+      "income": 3,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "us_nsr_nome",
+      "name": "Port of Nome",
+      "side": "blue",
+      "nation": "US",
+      "kind": "NavalBase",
+      "lat": 64.495,
+      "lon": 194.57,
+      "income": 3,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "us_nsr_nome_air",
+      "name": "Nome Airport",
+      "side": "blue",
+      "nation": "US",
+      "kind": "AirBase",
+      "lat": 64.51256,
+      "lon": 194.55561,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 42,
+        "lat": 64.51256,
+        "lon": 194.55561
+      },
+      "supplyFrom": "us_nsr_nome",
+      "port": "us_nsr_nome",
+      "colocated": true
+    },
+    {
+      "id": "us_nsr_eielson",
+      "name": "Eielson Air Force Base",
+      "side": "blue",
+      "nation": "US",
+      "kind": "AirBase",
+      "lat": 64.66564,
+      "lon": 212.89857,
+      "income": 3,
+      "homeland": true,
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 159,
+        "lat": 64.66564,
+        "lon": 212.89857
+      },
+      "depot": true,
+      "production": 1,
+      "airlifts": 10
     }
   ],
   "labels": [
@@ -3303,6 +3523,81 @@
       "text": "Tasman Sea",
       "lat": -38.0,
       "lon": 160.0
+    },
+    {
+      "text": "Barents Sea",
+      "lat": 73.0,
+      "lon": 38.0
+    },
+    {
+      "text": "White Sea",
+      "lat": 65.8,
+      "lon": 37.5
+    },
+    {
+      "text": "Kara Sea",
+      "lat": 75.5,
+      "lon": 72.0
+    },
+    {
+      "text": "Laptev Sea",
+      "lat": 76.0,
+      "lon": 124.0
+    },
+    {
+      "text": "East Siberian Sea",
+      "lat": 73.5,
+      "lon": 160.0
+    },
+    {
+      "text": "Chukchi Sea",
+      "lat": 70.5,
+      "lon": 192.0
+    },
+    {
+      "text": "Bering Strait",
+      "lat": 65.2,
+      "lon": 189.5
+    },
+    {
+      "text": "Novaya Zemlya",
+      "lat": 74.0,
+      "lon": 56.0
+    },
+    {
+      "text": "Franz Josef Land",
+      "lat": 81.3,
+      "lon": 55.0
+    },
+    {
+      "text": "Severnaya Zemlya",
+      "lat": 79.3,
+      "lon": 97.0
+    },
+    {
+      "text": "New Siberian Islands",
+      "lat": 75.3,
+      "lon": 145.0
+    },
+    {
+      "text": "Wrangel Island",
+      "lat": 71.3,
+      "lon": 180.5
+    },
+    {
+      "text": "Svalbard",
+      "lat": 78.5,
+      "lon": 18.5
+    },
+    {
+      "text": "Kara Gate",
+      "lat": 69.9,
+      "lon": 58.5
+    },
+    {
+      "text": "Vilkitsky Strait",
+      "lat": 78.3,
+      "lon": 106.5
     }
   ],
   "forces": [
@@ -6891,6 +7186,190 @@
       "units": [
         "wp_tu-22m2 x6"
       ]
+    },
+    {
+      "name": "Severodvinsk (Sevmash) boats on trials",
+      "side": "red",
+      "base": "rus_nsr_severodvinsk",
+      "type": "Surface",
+      "units": [
+        "wp_ssgn_yasen_m",
+        "wp_ssbn_borei_a"
+      ]
+    },
+    {
+      "name": "Rogachevo MiG-31BM",
+      "side": "red",
+      "base": "rus_nsr_rogachevo",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x4"
+      ]
+    },
+    {
+      "name": "Nagurskoye MiG-31BM",
+      "side": "red",
+      "base": "rus_nsr_nagurskoye",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x2"
+      ]
+    },
+    {
+      "name": "Tiksi Il-38N",
+      "side": "red",
+      "base": "rus_nsr_tiksi",
+      "type": "Air",
+      "units": [
+        "wp_il-38N x2"
+      ]
+    },
+    {
+      "name": "Temp MiG-31BM",
+      "side": "red",
+      "base": "rus_nsr_temp",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x2"
+      ]
+    },
+    {
+      "name": "Anadyr MiG-31BM",
+      "side": "red",
+      "base": "rus_nsr_anadyr",
+      "type": "Air",
+      "units": [
+        "wp_mig-31bm x4"
+      ]
+    },
+    {
+      "name": "Anadyr Tu-95MS",
+      "side": "red",
+      "base": "rus_nsr_anadyr",
+      "type": "Air",
+      "units": [
+        "wp_tu95ms x2"
+      ]
+    },
+    {
+      "name": "Provideniya Bay (Pacific Fleet detachment)",
+      "side": "red",
+      "base": "rus_nsr_provideniya",
+      "type": "Surface",
+      "units": [
+        "rfn_cvt_20380_7-12 x2",
+        "wp_ss_improved_kilo"
+      ]
+    },
+    {
+      "name": "Northern Fleet Arctic group",
+      "side": "red",
+      "base": "home_rus_severomorsk",
+      "type": "Surface",
+      "at": [
+        73.6,
+        73.0
+      ],
+      "units": [
+        "wp_bpk_udaloy_98",
+        "rfn_ffg_22350_5-8",
+        "rfn_cvt_20380_3-6"
+      ]
+    },
+    {
+      "name": "Ramsund Naval Station harbour",
+      "side": "blue",
+      "base": "nor_nsr_ramsund",
+      "type": "Surface",
+      "units": [
+        "knm_cor_skjold x2"
+      ]
+    },
+    {
+      "name": "Standing NATO Maritime Group 1",
+      "side": "blue",
+      "base": "nor_nsr_ramsund",
+      "type": "Surface",
+      "at": [
+        71.6,
+        24.0
+      ],
+      "units": [
+        "usn_ddg_burke_f1_051_late",
+        "rn_ff_type23_mlu",
+        "hdms_iver_huitfeldt_mlu",
+        "rn_aor_tide"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "Astute-class submarine, Barents Sea",
+      "side": "blue",
+      "base": "nor_nsr_ramsund",
+      "type": "Surface",
+      "at": [
+        73.5,
+        36.0
+      ],
+      "units": [
+        "rn_ssn_astute"
+      ]
+    },
+    {
+      "name": "Bering Strait task group",
+      "side": "blue",
+      "base": "us_nsr_nome",
+      "type": "Surface",
+      "at": [
+        64.9,
+        191.5
+      ],
+      "units": [
+        "usn_ddg_burke_f2a_100_late",
+        "usn_ddg_burke_f2a_108_late",
+        "usn_tao_kaiser"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "Seawolf-class submarine, Chukchi Sea",
+      "side": "blue",
+      "base": "us_nsr_nome",
+      "type": "Surface",
+      "at": [
+        71.0,
+        186.0
+      ],
+      "units": [
+        "usn_ssn_seawolf_2027"
+      ]
+    },
+    {
+      "name": "Nome Airport P-8A Poseidon",
+      "side": "blue",
+      "base": "us_nsr_nome_air",
+      "type": "Air",
+      "units": [
+        "usn_p8_2027 x2"
+      ]
+    },
+    {
+      "name": "Eielson Air Force Base F-22A",
+      "side": "blue",
+      "base": "us_nsr_eielson",
+      "type": "Air",
+      "units": [
+        "usaf_f-22 x6"
+      ]
+    },
+    {
+      "name": "Eielson Air Force Base KC-135R",
+      "side": "blue",
+      "base": "us_nsr_eielson",
+      "type": "Air",
+      "units": [
+        "usaf_stratotanker x2"
+      ]
     }
   ],
   "fogOfWar": true,
@@ -8138,6 +8617,113 @@
         [
           39.0,
           134.0
+        ]
+      ]
+    },
+    {
+      "force": "Northern Fleet Arctic group",
+      "points": [
+        [
+          73.941,
+          75.341
+        ],
+        [
+          73.117,
+          75.27
+        ],
+        [
+          73.117,
+          72.432
+        ],
+        [
+          73.941,
+          72.361
+        ]
+      ]
+    },
+    {
+      "force": "Standing NATO Maritime Group 1",
+      "points": [
+        [
+          72.162,
+          24.493
+        ],
+        [
+          71.441,
+          25.769
+        ],
+        [
+          71.036,
+          23.536
+        ],
+        [
+          71.742,
+          22.202
+        ]
+      ]
+    },
+    {
+      "force": "Astute-class submarine, Barents Sea",
+      "hold": true,
+      "points": [
+        [
+          73.907,
+          37.487
+        ],
+        [
+          73.083,
+          37.417
+        ],
+        [
+          73.083,
+          34.583
+        ],
+        [
+          73.907,
+          34.513
+        ]
+      ]
+    },
+    {
+      "force": "Bering Strait task group",
+      "points": [
+        [
+          65.483,
+          191.5
+        ],
+        [
+          64.894,
+          192.874
+        ],
+        [
+          64.317,
+          191.5
+        ],
+        [
+          64.894,
+          190.126
+        ]
+      ]
+    },
+    {
+      "force": "Seawolf-class submarine, Chukchi Sea",
+      "hold": true,
+      "points": [
+        [
+          71.583,
+          186.0
+        ],
+        [
+          70.991,
+          187.79
+        ],
+        [
+          70.417,
+          186.0
+        ],
+        [
+          70.991,
+          184.21
         ]
       ]
     }
@@ -23033,6 +23619,270 @@
           [
             -6.9,
             104.8
+          ]
+        ]
+      },
+      {
+        "name": "Norwegian coast to the Kola",
+        "weight": 2,
+        "points": [
+          [
+            69.9,
+            16.0
+          ],
+          [
+            71.49,
+            26.72
+          ],
+          [
+            69.87,
+            33.66
+          ],
+          [
+            69.45,
+            33.55
+          ]
+        ]
+      },
+      {
+        "name": "White Sea: Severodvinsk to the Barents Sea",
+        "weight": 1,
+        "points": [
+          [
+            64.62,
+            39.75
+          ],
+          [
+            65.73,
+            39.66
+          ],
+          [
+            67.11,
+            41.64
+          ],
+          [
+            69.03,
+            43.62
+          ],
+          [
+            69.1,
+            43.8
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: Kola Inlet to the Kara Gate",
+        "weight": 2,
+        "points": [
+          [
+            69.45,
+            33.55
+          ],
+          [
+            69.67,
+            45.46
+          ],
+          [
+            70.39,
+            57.42
+          ],
+          [
+            70.42,
+            57.85
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: Kara Gate to Dikson",
+        "weight": 2,
+        "points": [
+          [
+            70.42,
+            57.85
+          ],
+          [
+            73.36,
+            67.38
+          ],
+          [
+            73.7,
+            76.1
+          ],
+          [
+            73.52,
+            80.45
+          ]
+        ]
+      },
+      {
+        "name": "Yamal LNG: Sabetta to the Kara Sea",
+        "weight": 2,
+        "points": [
+          [
+            71.27,
+            72.2
+          ],
+          [
+            73.02,
+            73.35
+          ],
+          [
+            73.7,
+            70.5
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: Dikson to the Vilkitsky Strait",
+        "weight": 1,
+        "points": [
+          [
+            73.52,
+            80.45
+          ],
+          [
+            76.55,
+            90.38
+          ],
+          [
+            76.48,
+            97.83
+          ],
+          [
+            77.86,
+            104.21
+          ],
+          [
+            77.75,
+            106.0
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: Laptev Sea and the Sannikov Strait",
+        "weight": 1,
+        "points": [
+          [
+            77.75,
+            106.0
+          ],
+          [
+            76.5,
+            123.86
+          ],
+          [
+            74.57,
+            138.6
+          ],
+          [
+            74.6,
+            140.5
+          ]
+        ]
+      },
+      {
+        "name": "Laptev Sea to Tiksi",
+        "weight": 1,
+        "points": [
+          [
+            75.0,
+            132.0
+          ],
+          [
+            71.68,
+            129.62
+          ],
+          [
+            71.62,
+            129.0
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: East Siberian Sea to Pevek",
+        "weight": 1,
+        "points": [
+          [
+            74.6,
+            140.5
+          ],
+          [
+            72.8,
+            153.9
+          ],
+          [
+            70.64,
+            165.21
+          ],
+          [
+            69.77,
+            170.32
+          ],
+          [
+            69.74,
+            170.3
+          ]
+        ]
+      },
+      {
+        "name": "Northern Sea Route: Pevek and the Long Strait to the Bering Strait",
+        "weight": 1,
+        "points": [
+          [
+            69.74,
+            170.3
+          ],
+          [
+            70.24,
+            170.537
+          ],
+          [
+            69.7,
+            182.582
+          ],
+          [
+            66.63,
+            190.068
+          ],
+          [
+            66.0,
+            190.4
+          ]
+        ]
+      },
+      {
+        "name": "Bering Strait to the Bering Sea",
+        "weight": 2,
+        "points": [
+          [
+            66.0,
+            190.4
+          ],
+          [
+            63.4,
+            187.89
+          ],
+          [
+            62.2,
+            188.0
+          ]
+        ]
+      },
+      {
+        "name": "Bering Strait to Nome",
+        "weight": 1,
+        "points": [
+          [
+            66.0,
+            190.4
+          ],
+          [
+            64.6,
+            193.27
+          ],
+          [
+            64.45,
+            194.5
           ]
         ]
       }

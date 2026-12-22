@@ -36,7 +36,8 @@
    "workshop": "3807187341",
    "used_by": "Runtime: F11 combat costs; UI Follow-up: cost catalogue cache, timing observations",
    "images": [
-    {"version": "0.8.0", "sha256": "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"}
+    {"version": "0.8.0", "sha256": "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"},
+    {"version": "0.8.1", "sha256": "961413d14081cf5919b82786909dfe162103355a06ea575b4691b420d29dcfa9", "status": "reviewed", "reviewed": "2026-12-22", "note": "1.2.3 review of the author's 21 Dec update (land unit costs): the Overlay fields MNO reads, Overlay.Update and LoadConfig(bool) are as in 0.8.0; OnGUI differs only in the land category order it passes on"}
    ]
   },
   {

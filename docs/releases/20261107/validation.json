@@ -7,11 +7,11 @@
   "ui_version": "1.6.0",
   "world": {
     "name": "Global Command Operations (GCO)",
-    "bases": 196,
+    "bases": 210,
     "added_airfields": 40,
     "reviewed_existing_airfields": 37,
-    "forces": 343,
-    "patrols": 59,
+    "forces": 360,
+    "patrols": 64,
     "catalogue": 1733,
     "command_stages": 8
   },
@@ -401,11 +401,11 @@
   },
   "canonical_upload": {
     "scope": "Current R16 build from SEST-Workshop-Capture-20261202-013651.zip; refresh_upload_manifest.py --check matches the built pack.",
-    "file_count": 5951,
+    "file_count": 6306,
     "verify": {
       "name": "verify-only",
       "exit_code": 0,
-      "message": "VERIFIED: all 5951 canonical upload files match the release manifest."
+      "message": "VERIFIED: all 6306 canonical upload files match the release manifest."
     }
   },
   "ribbons": {
@@ -2527,7 +2527,7 @@
       "loader-source-contracts": "passed"
     },
     "package": "beta-support/SEST-Beta-Features.zip f4987d6188d976acd98789a67c2f9b03e55eaf934ee654773f6100a4ca66540b with a repair receipt of 40 earlier sets",
-    "canonical_upload": "refresh_upload_manifest.py here: 5951 files match the manifest; prepare-workshop-upload.ps1 -VerifyOnly runs on the PC through Prepare-PC",
+    "canonical_upload": "refresh_upload_manifest.py here: 6306 files match the manifest; prepare-workshop-upload.ps1 -VerifyOnly runs on the PC through Prepare-PC",
     "not_run": "R16 has not run in the game",
     "not_for_posting": "PC test build only; the public MNO post waits for permissions and a default-branch capture",
     "status": "compiled-and-fixture-tested-pc-checks-pending"

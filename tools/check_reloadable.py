@@ -22,6 +22,10 @@ where all five gates pass. The gates, and which of them this can decide:
   4. the round's SupplyCategory vs the supplier's AccountableAmmunitionCategory
      list. An uncategorised round bypasses this gate entirely.
   5. the receiving launcher: AssociatedMagazine= or ReloadableWithoutMagazine=True.
+     The flag is read where the game reads it: in the hull file, or in a
+     key-level patch on it (SEST_Integration/<folder>_overwrite/*.ini with
+     "#!extend <folder>/<hull>.ini" - how the unit rule reload-at-sea carries
+     it since December 2026).
 
 FLIGHT DECKS ARE A SEPARATE MECHANISM and are deliberately out of scope. Ships
 and airbases stock aircraft ordnance through FlightDeck_AccountableAmmunitionCategory_N
@@ -78,6 +82,26 @@ def shipped_hulls():
             for f in sorted(p.glob("*.ini")):
                 if not f.stem.endswith("_variants"):
                     out.setdefault((sub, f.stem), f)
+    return out
+
+
+def patched_launchers():
+    """{(folder, hull): {launcher section, lower case}} that a shipped
+    #!extend patch flags as reloadable. A patch only adds keys the hull does
+    not set, and a bare launcher by definition does not set this one."""
+    out = collections.defaultdict(set)
+    for sub in ("vessels", "submarines"):
+        for f in sorted((DIST / f"{sub}_overwrite").glob("*.ini")):
+            text = read(f)
+            first = re.match(r"#!extend\s+(\S+)", text)
+            if not first:
+                continue
+            target = Path(first.group(1).replace("\\", "/"))
+            if target.parent.as_posix() != sub:
+                continue
+            for name, body in SECTION.findall(text):
+                if FLAGGED.search(body):
+                    out[(sub, target.stem)].add(name.strip().lower())
     return out
 
 
@@ -169,8 +193,10 @@ def carried_rounds(hulls):
     whole collection is a bare, unflagged launcher.
     """
     held = collections.defaultdict(lambda: {"ok": 0, "bare": 0, "hulls": set(), "sub": False})
+    patched = patched_launchers()
     for (sub, stem), f in hulls.items():
         text = read(f)
+        by_patch = patched.get((sub, stem), ())
         for name, body in SECTION.findall(text):
             declared = re.search(r"^NumberOfAmmunitionTypes=(\d+)", body, re.M)
             for slot, rid in re.findall(r"^Ammunition(\d+)=(\S+)", body, re.M):
@@ -181,8 +207,10 @@ def carried_rounds(hulls):
                 held[rid]["sub"] |= sub == "submarines"
         for m in _WEAPON_BLOCK.finditer(text):
             block = m.group(0)
+            section = ("WeaponSystem" + m.group(1) + (m.group(2) or "")).lower()
             for rid in re.findall(r"^Ammunition=(\S+)", block, re.M):
-                key = "ok" if (_HAS_MAGAZINE.search(block) or FLAGGED.search(block)) else "bare"
+                key = "ok" if (_HAS_MAGAZINE.search(block) or FLAGGED.search(block)
+                               or section in by_patch) else "bare"
                 held[rid][key] += 1
                 held[rid]["hulls"].add(stem)
                 held[rid]["sub"] |= sub == "submarines"

@@ -45,7 +45,23 @@ PHOTO_CREDITS.txt     Creator, licence, source and changes for every photograph.
 VISUAL_CREDITS.txt    The same for the flags and backgrounds.
 encyclopedia.js       The units with an encyclopedia photo, and the photograph
                       each one shows.
+specs.js              The figures the Compendium, Weapons & Sensors and Weapon
+                      Ranges tabs show, read from the unit files the game
+                      loads when MNO is built (see THE SPEC SHEET below).
+horizon-1920.jpg      The page header backdrop: drawn, not photographed
+                      (VISUAL_CREDITS.txt).
 data/                 The unit index as spreadsheets (CSV).
+
+THE SPEC SHEET
+specs.js is written from the winning copy of every unit, round and sensor
+file in the build's load order, MNO's own stat fixes included. Ranges are in
+nautical miles and speeds in knots, as the game's files give them (gun
+ranges in metres and sensor ranges in kilometres are converted). Weapon
+Ranges charts missiles, torpedoes, bombs and rockets only. Select Strategic
+/ Ballistic for weapons with a listed range of at least 2,000 nautical miles. Task Force points
+come from the campaigns' rosters and GCO points from MNO's GCO campaigns;
+where campaigns price a unit differently, the range is shown. Mods you add
+yourself are not in it.
 
 THE UNIT INDEX
 The Unit index, Collection and Systems tabs and the spreadsheets in data/

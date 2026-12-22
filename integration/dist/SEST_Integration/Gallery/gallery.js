@@ -1344,6 +1344,8 @@ function classifyWeaponFaction(id, provider) {
 }
 
 function classifyWeaponDomain(id, rec) {
+  // ICBMs, SLBMs and IRBMs (2,000+ nmi) would flatten every tactical bar on the chart.
+  if ((rec.max_range_nmi || 0) >= 2000) return 'Strategic / Ballistic';
   const blob = `${id} ${rec.name || ''} ${rec.seeker || ''} ${rec.flight_profile || ''} ${rec.role || ''}`.toLowerCase();
   if (/\b(torp|mk46|mk48|mk50|mk54|mk44|mu90|stingray|a244|a184|yu-|65-76|53-65|shkval|asroc|rum-139|milas|malafon|subroc|type97|ugst)\b/.test(blob)) return 'Torpedoes & ASW';
   if (/\b(harm|aargm|agm-88|agm_88|shrike|kh-31p|kh31p|yj-91|anti-radiation|sead|arm\b|ld-10|mar-1)\b/.test(blob)) return 'SEAD / ARM';
@@ -1417,7 +1419,7 @@ function getLiveWeaponsCatalog() {
 function renderEnvelopesView() {
   const allWeaps = getLiveWeaponsCatalog();
   const factions = ['ALL', 'USN / RAN', 'PLAN / PLAAF', 'Russia / WP', 'NATO / EU', 'Other'];
-  const domains = ['ALL', 'Anti-Ship / Cruise', 'Fleet SAM', 'BVR AAM', 'SEAD / ARM', 'Torpedoes & ASW', 'Guided Bombs'];
+  const domains = ['ALL', 'Anti-Ship / Cruise', 'Fleet SAM', 'BVR AAM', 'SEAD / ARM', 'Torpedoes & ASW', 'Guided Bombs', 'Strategic / Ballistic'];
   const qLow = envQuery.toLowerCase().trim();
 
   const filteredWeaps = allWeaps.filter(w => {
@@ -1438,7 +1440,7 @@ function renderEnvelopesView() {
     const rowH = 32, svgH = 44 + topBars.length * rowH, leftPad = 210, rightPad = 155, chartW = 515;
     const step = envSort === 'mach'
       ? (maxVal > 6 ? 2 : 1)
-      : (maxVal <= 100 ? 20 : (maxVal <= 300 ? 50 : (maxVal <= 800 ? 150 : 300)));
+      : (() => { const raw = maxVal / 8, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map(m => m * mag).find(v => v >= raw); })();
     const ticks = [];
     for (let t = 0; t <= maxVal * 1.02; t += step) ticks.push(t);
     const scaleX = v => leftPad + Math.round((v / maxVal) * chartW);

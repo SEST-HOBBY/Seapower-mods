@@ -1,0 +1,54 @@
+{
+ "_comment": "Land fronts of MNO's Global Command Operations campaigns, described without reference to any game or mod. land_warfare.py compiles a front into the campaign keys Dynamic Campaign Mod reads; another host needs only its own compiler. Positions are [latitude, longitude] in degrees. A division is [side, type, latitude, longitude]. country is the name of the state on the map whose territory the side holds; nation is the armed force that fights there.",
+ "format": "mno-land-theatre/1",
+ "defaults": {
+  "pocketKm": 50,
+  "garrison": 3,
+  "landSupply": 1,
+  "tempo": 30,
+  "strength": 60,
+  "reserve": {"types": ["infantry"], "count": 1, "days": 7},
+  "templates": {
+   "infantry": {"attack": 8, "defence": 11, "armour": 0.15, "organisation": 70},
+   "mechanised": {"attack": 12, "defence": 12, "armour": 0.45, "organisation": 70},
+   "armour": {"attack": 14, "defence": 10, "armour": 0.7, "organisation": 70}
+  }
+ },
+ "theatres": {
+  "korea": {
+   "name": "Korea",
+   "gridOrigin": [38, 127],
+   "attacker": "red",
+   "area": [[34, 124], [42, 124], [42, 130], [34, 130]],
+   "startLine": {"points": [[38, 123], [38, 126.5], [38.35, 129], [38.35, 131]], "left": "red", "right": "blue"},
+   "sides": {
+    "blue": {"country": "South Korea", "nation": "South_Korea", "city": ["Seoul", 37.57, 126.98], "port": "home_kor_jinhae"},
+    "red": {"country": "North Korea", "nation": "North_Korea", "city": ["Pyongyang", 39.04, 125.76], "port": "home_prk_nampo"}
+   },
+   "divisions": [
+    ["blue", "infantry", 37.73, 126.8], ["blue", "mechanised", 37.87, 127.73], ["blue", "armour", 37.92, 128.5],
+    ["red", "infantry", 38.37, 126.4], ["red", "mechanised", 38.53, 127.4], ["red", "armour", 38.7, 128.1]
+   ]
+  },
+  "high-north": {
+   "name": "High North",
+   "gridOrigin": [69, 30],
+   "attacker": "red",
+   "area": [[68, 17], [71.5, 17], [71.5, 38], [68, 38]],
+   "startLine": {"points": [[67, 29], [69, 29.2], [69.7, 30.8], [72, 31]], "left": "blue", "right": "red"},
+   "sides": {
+    "blue": {"country": "Norway", "nation": "Norway", "city": ["Tromso", 69.65, 18.96], "port": "home_nor_haakonsvern"},
+    "red": {"country": "USSR", "nation": "Russia", "city": ["Murmansk", 68.97, 33.08], "port": "home_rus_severomorsk"}
+   },
+   "divisions": [
+    ["blue", "infantry", 69.73, 29.05], ["blue", "mechanised", 69.92, 28.05], ["blue", "armour", 70.18, 28.2],
+    ["red", "infantry", 69.41, 30.81], ["red", "mechanised", 69.3, 31.5], ["red", "armour", 68.96, 32.5]
+   ]
+  }
+ },
+ "campaigns": {
+  "dynamic_campaigns/sest-world-regions-2028/campaign.json": {"theatres": ["korea"]},
+  "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json": {"theatres": ["high-north"]},
+  "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json": {"theatres": ["high-north"], "ports": {"high-north": {"blue": "nor_nsr_ramsund"}}}
+ }
+}

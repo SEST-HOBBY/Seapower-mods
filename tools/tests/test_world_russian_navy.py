@@ -21,8 +21,7 @@ MOD = ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs"
 OPTIONS = (ROOT / "integration/runtime-fixes/sest_runtime.ini",
            ROOT / "integration/campaign/SEST_Campaign/plugins/sest_runtime.ini",
            ROOT / "integration/dist/SEST_Integration/plugins/sest_runtime.ini")
-CAMPAIGNS = (ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json",
-             ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json")
+CAMPAIGNS = (ROOT / "integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json",)
 
 
 class RussianNavy(unittest.TestCase):

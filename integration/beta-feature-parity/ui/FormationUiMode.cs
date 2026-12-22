@@ -132,6 +132,7 @@ namespace Sest.UiFixes
                 harmony.Patch(tools.GetMethod("RefreshAppearance", All),
                     prefix: new HarmonyMethod(typeof(FormationUiMode), nameof(KeepToolbarVisible)));
                 ContactsFix.Log("Formation UI mode control installed: cached Stock UI / Enhanced UI controls; mission/host/template invalidation, map grouping retained.");
+                FormationLandFilter.Install(controller, bar, tools);
             }
             catch (Exception error)
             {
@@ -306,6 +307,7 @@ namespace Sest.UiFixes
                     if (!toolbar.Margin.Equals(margin)) toolbar.Margin = margin;
                     if (toolbar.Opacity != 1) toolbar.Opacity = 1;
                     if (!toolbar.IsHitTestVisible) toolbar.IsHitTestVisible = true;
+                    FormationLandFilter.Attach(toolbar, bar);
                 }
                 else
                 {
@@ -335,7 +337,8 @@ namespace Sest.UiFixes
                         tools.Children.Insert(index, entry.Button);
                     }
                 }
-                bool compact = !mode.Stock && Valid(window.ActualWidth) && window.ActualWidth < 240;
+                // The two ground-unit and base filters take 42 px of the same row.
+                bool compact = !mode.Stock && Valid(window.ActualWidth) && window.ActualWidth < (FormationLandFilter.Active ? 282 : 240);
                 float buttonWidth = compact ? 32 : 88;
                 if (entry.Button.Width != buttonWidth) entry.Button.Width = buttonWidth;
                 string label = compact ? "UI" : (mode.Stock ? "Enhanced UI" : "Stock UI");
@@ -380,6 +383,7 @@ namespace Sest.UiFixes
         {
             entries = new ConditionalWeakTable<object, Entry>();
             nextUiTick = 0;
+            FormationLandFilter.Clear();
         }
 
         static GameWindow ResolveWindow(MainGameViewModel main, Entry entry, object bar)

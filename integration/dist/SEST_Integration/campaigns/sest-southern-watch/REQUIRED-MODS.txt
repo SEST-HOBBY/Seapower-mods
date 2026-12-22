@@ -34,12 +34,12 @@ across every campaign in the pack.
   3587877691    a unit the player can buy        Eurofighter Typhoon
   3630495619    a unit the player can buy        Euromod - Cold War Spanish Navy
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
-  3599752717    a hull variant in use            Euromod - Modern British Navy
+  3599752717    a unit the player can buy        Euromod - Modern British Navy
   3444379330    a unit the player can buy        Euromod - Modern Dutch navy
-  3575847216    a hull variant in use            Euromod - Modern German Navy
+  3575847216    a unit the player can buy        Euromod - Modern German Navy
   3488139470    a unit the player can buy        Euromod - Modern Italian Navy
   3695809489    a unit a mission places          Euromod - Modern Japanese Maritime Self Defence Force
-  3642656500    a hull variant in use            Euromod - Modern Nordic Navy
+  3642656500    a unit the player can buy        Euromod - Modern Nordic Navy
   3820759806    a unit a mission places          Euromod - Modern Royal Australian Navy Mod
   3731208477    a unit the player can buy        Euromod - Modern Spanish Navy
   3789208859    a unit a mission places          Euromod-South Korea Navy
@@ -94,13 +94,13 @@ across every campaign in the pack.
   3812111085    a unit a mission places          PLAAF Aircraft Pack
   3594891803    a unit a mission places          PLAN Submarines
   3774859959    a unit a mission places          PLAN Type 001 Aircraft Carrier Liaoning
-  3774572038    a hull variant in use            PLAN Type 071 Amphibious Transport Dock
+  3774572038    a unit a mission places          PLAN Type 071 Amphibious Transport Dock
   3399699218    a unit a mission places          Project 2498 Zyetseth Class Assault Vessel
   3605013271    a unit a mission places          RE-power: the resupply mod
   3769142422    a unit a mission places          Rebuilt J-16 / J-16D
   3413868677    a unit a mission places          Red Storm Arsenal
   3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
-  3597650470    a hull variant in use            Russian Navy 21
+  3597650470    a unit a mission places          Russian Navy 21
   3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
   3652906664    a unit a mission places          S-300PMU2
   3524446392    a unit a mission places          S-350 Vityaz
@@ -157,7 +157,7 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3558173926    a unit a mission places          David's Sling
   3448845252    a unit a mission places          F-117 Nighthawk
   3373960386    a unit a mission places          Flight Deck Ops
-  3406985435    a hull variant in use            Kirov-class (Pyotr Velikiy Upgrade)
+  3406985435    a unit a mission places          Kirov-class (Pyotr Velikiy Upgrade)
   3740293822    a unit a mission places          McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    a model a unit draws             MH-60R Seahawk
   3716049886    a unit a mission places          MORE SU-24M VARIANTS
@@ -165,7 +165,7 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3595014060    a model a unit draws             NATO E-3A Sentry
   3603367264    a unit a mission places          NATO Ground Enhancement Series 2: Artillery
   3752415457    a squadron a flight comes from   Philippines: The Luzon Line
-  3378409795    a hull variant in use            Royal Navy Type 23 'Duke Class' Frigate [OLD]
+  3378409795    a unit a mission places          Royal Navy Type 23 'Duke Class' Frigate [OLD]
   3373356293    a unit a mission places          Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
   3796113927    a unit a mission places          RQ-180 White Bat Airframe
   3603306548    a unit a mission places          Russian Ground Enhancement Series 1: Artillery
@@ -232,7 +232,7 @@ map, salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (35): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (34): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -241,7 +241,6 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3858095188    other campaigns                  Civil Airliners - VIP & State Transports
   3858093696    other campaigns                  Civil Airliners Mega Pack
   3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
-  3850035178    other campaigns                  Cruise Ships & Liners
   3555361900    other campaigns                  Etendard Family Jets
   3776730617    other campaigns                  EUROMOD-Armada de Chile
   3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
@@ -272,13 +271,14 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3709961172    other campaigns                  The Second Northern War
   3672072359    other campaigns                  Ultimate Missile Workshop
 
-4. NOT USED BY THIS CAMPAIGN (14): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (15): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3855256787    ADM-160-N MALD-N
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
+  3850035178    Cruise Ships & Liners
   3807164392    Euromod - Modern Indian Navy
   3812454152    Euromod-HD Hyundai Export Ships Mod
   3549377308    Iran Bell-212

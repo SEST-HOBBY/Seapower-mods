@@ -159,6 +159,15 @@ class WorldPoseidonModelTests(unittest.TestCase):
             if r["outcome"] == "converted" and r.get("unit") == CURRENT:
                 expected[r["base"]] += self.facts["quantity"][f"{r['node']} {r['asset_id']}"]
         self.assertTrue(expected)
+        # GCO's Arctic layer bases its own Poseidons at Nome (arctic_theatre.py);
+        # they are scenario forces, not register rows.
+        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        import arctic_theatre
+        arctic = Counter()
+        for f in arctic_theatre.FORCES:
+            if unit_counts(f)[CURRENT]:
+                arctic[f["base"]] += unit_counts(f)[CURRENT]
+        self.assertEqual(dict(arctic), {"us_nsr_nome_air": 2})
         for variant, (source, _) in self.campaigns.items():
             with self.subTest(campaign=variant):
                 fielded = Counter()
@@ -167,7 +176,8 @@ class WorldPoseidonModelTests(unittest.TestCase):
                     if n:
                         self.assertEqual(f["type"], "Air", f["name"])
                         fielded[f["base"]] += n
-                self.assertEqual(fielded, expected)
+                in_gco = any(b["id"] == "us_nsr_nome_air" for b in source["bases"])
+                self.assertEqual(fielded, expected + arctic if in_gco else expected)
 
 
 if __name__ == "__main__":

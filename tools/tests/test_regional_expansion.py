@@ -19,6 +19,10 @@ import fleet_detail  # noqa: E402
 
 DETAIL_FORCES = len(fleet_detail.NEW_FORCES)
 DETAIL_PATROLS = sum(bool(s.get("patrol")) for s in fleet_detail.NEW_FORCES)
+import arctic_theatre  # noqa: E402
+ARCTIC_BASES, ARCTIC_FORCES, ARCTIC_PATROLS = (len(arctic_theatre.BASES), len(arctic_theatre.FORCES),
+                                               len(arctic_theatre.PATROLS))
+ARCTIC_CARGO = sum(bool(f.get("cargo")) for f in arctic_theatre.FORCES)
 DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
 
 
@@ -51,17 +55,16 @@ class RegionalExpansionTest(unittest.TestCase):
         shipped = json.loads((DIST / VARIANT).read_text(encoding="utf-8"))
         self.assertEqual(self.variant, shipped)
         self.assertEqual(json.loads((DIST / ORIGINAL).read_text(encoding="utf-8")), self.original)
-        # GCO, and GCO: Northern Flank 2028 and Northern Sea Route 2028 cut from it.
+        # GCO is the one dynamic campaign (its two regional cuts left after 1.2.3).
         self.assertEqual(sorted(p.parent.name for p in PACK.glob("*/campaign.json")),
-                         ["sest-gco-northern-flank-2028", "sest-gco-northern-sea-route-2028",
-                          "sest-world-regions-2028"])
+                         ["sest-world-regions-2028"])
         self.assertEqual(self.variant["name"], "Global Command Operations (GCO)")
         self.assertNotEqual(self.original["id"], self.variant["id"])
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")
         self.assertEqual(self.variant["id"], "sest.world_sandbox_2028.regional")
-        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 55)
-        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26 + DETAIL_FORCES)
-        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS)
+        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 55 + ARCTIC_BASES)
+        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES)
+        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS)
         self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]))
         self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(self.original["forces"])]],
                          self.original["forces"], "Combined campaign must retain every original forces entry")
@@ -75,7 +78,8 @@ class RegionalExpansionTest(unittest.TestCase):
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}
         red_detail = sum(bases[s["base"]]["side"] == "red" for s in fleet_detail.NEW_FORCES)
-        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123 + red_detail)
+        red_arctic = sum(f["side"] == "red" for f in arctic_theatre.FORCES)
+        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123 + red_detail + red_arctic)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
         # The JSON is generated, never hand-patched: the same builder and
@@ -86,8 +90,10 @@ class RegionalExpansionTest(unittest.TestCase):
         # cable-tap order (world_distractions.py, world_cable_taps.py).
         import world_cable_taps
         import world_distractions
-        text = builder.render(world_cable_taps.apply(world_distractions.apply(
-            fleet_detail.apply(modernise(builder.build(self.original, self.cfg))))))
+        # arctic_theatre.py: the Arctic bases and forces, after the fleet detail.
+        import arctic_theatre
+        text = builder.render(world_cable_taps.apply(world_distractions.apply(arctic_theatre.apply(
+            fleet_detail.apply(modernise(builder.build(self.original, self.cfg)))))))
         self.assertEqual(text, (PACK / VARIANT).read_text(encoding="utf-8"))
 
     def test_regional_supply_ships_replenish_without_changing_the_original(self):
@@ -99,7 +105,7 @@ class RegionalExpansionTest(unittest.TestCase):
             self.assertEqual(self.variant["replenishment"][unit], load)
             self.assertNotIn(unit, self.original["replenishment"])
         cargo = [f for f in self.variant["forces"] if f.get("cargo")]
-        self.assertEqual(len(cargo), sum(bool(f.get("cargo")) for f in self.original["forces"]) + 4 + DETAIL_CARGO)
+        self.assertEqual(len(cargo), sum(bool(f.get("cargo")) for f in self.original["forces"]) + 4 + DETAIL_CARGO + ARCTIC_CARGO)
         for f in cargo:
             self.assertEqual(f["type"], "Surface")
             self.assertTrue(any(u.split()[0] in self.variant["replenishment"] for u in f["units"]), f["name"])
