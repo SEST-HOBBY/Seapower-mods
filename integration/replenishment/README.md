@@ -701,9 +701,9 @@ not gate depth and the restriction cannot be provided from data.
     does nothing: the 91 hulls have no size on that build, with MNO's copy or without it.
   - **For the 45 hulls with sizes in `[General]`** the game reads the author's numbers again
     once the copy is gone. On the beta they take the place of the newer measurement in MNO's
-    copy: the frontal area differs by 5 % at the median and the side area by 6 %, four hulls by
-    more than a fifth (`tha_cvl_chakri_naruebet` most, 42 % and 68 %), which moves the bow echo
-    by 1.3 decibels at most. On the default build they take the place of nothing, which is a
+    copy: the frontal area differs by 5 % at the median and the side area by 6 %, five hulls by
+    more than a fifth on one of the two (`tha_cvl_chakri_naruebet` most, 42 % and 68 %), which
+    moves the bow echo by 1.3 decibels at most. On the default build they take the place of nothing, which is a
     gain. They turn into `[Measured]` ones by themselves when the author next uploads on a
     build that writes that section. Keeping MNO's newer numbers over the author's would take an
     `#!extend` file that sets them in `[General]`, which would then also beat the author's next
