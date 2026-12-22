@@ -657,15 +657,34 @@ not gate depth and the restriction cannot be provided from data.
 
 ## Known gaps
 
+- **Removing a hull copy can take the hull's measured sizes with it (found 22 Dec 2026).** The
+  game reads `FrontalArea`, `SideArea`, `BottomArea` and `Volume` from `[General]` first and
+  from `[Measured]` second (`SeaPower.MeasuredData.Read`, game 261216). Its bake at a Workshop
+  upload moves those four keys out of `[General]` in every unit file of the item and writes its
+  own `[Measured]`. So each of the 326 copies in the published 1.2.2 item carried sizes the game
+  measured for MNO, whatever the author's file had. Against the authors' files on the owner's PC
+  that day, the game without the copy would have had no sizes for 91 hulls (the author's file
+  has none; the game logs that its area model is unavailable) and the author's own hand-set
+  `[General]` sizes, which differ from the measured ones, for 45. Three more copies set the
+  reload flag on a chaff launcher whose section the author names twice (`phl_fs_pohang`,
+  `ran_ffg_adelaide_ffg_upgrade`, `usn_ffg_oliver_hazard_perry_vls_refit`); read as one section
+  it has a magazine, so the rule leaves it. MNO 1.2.3 therefore removed 187 of the copies and
+  kept 139, while this builder already writes none of them: a release made from this tree alone
+  would drop the 139 as well. Before that, carry the measured sizes for hulls whose author gives
+  none in a patch of their own, and decide whether an author's hand-set sizes or the game's
+  measured ones should rule for the 45. The comparison is not reproducible from the repository
+  (it needs the installed item and the authors' current files); its scripts and results were
+  handed to the release with the 1.2.3 record.
 - **4 modern hulls still name a store nothing in the collection defines** — `plan_cv_type_003`
   (`plan_f3200a`), `rnn_ffg_Van_Galen` (`wp_deploy_mine`), and `usn_lha_tripoli` /
   `wp_bdk_ivan_rogov_90` (amphibious `_spawner_` ids). They are patched anyway; the weapon
   holding the store has no round with or without this pack. `tools/check_dependencies.py`
   and `tools/check_weapon_employment.py` both report such inherited references without
   failing, and fail any this repo introduces.
-- **About three hundred hulls are frozen at the export they were built from.** Every fork is a
-  whole-file override, so an upstream update to one of these hulls does not reach the game
-  until the pack is rebuilt. Rebuild after every export; see `docs/packaging-and-recovery.md`.
+- **The 12 hulls the pack still ships whole are frozen at the export they were built from.**
+  A whole file is a whole-file override, so an upstream update to one of them does not reach
+  the game until the pack is rebuilt. Rebuild after every export; see
+  `docs/packaging-and-recovery.md`.
 - **No shore-side counterpart.** All 40 vanilla `port_*.ini` objects and every dock have zero
   supply keys, and no mod adds a land supply source.
 - **A carrier still cannot rearm its air wing at sea.** There is no way to top up a

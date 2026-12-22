@@ -51,8 +51,11 @@ Replenishment carries the reload setting: 507 hulls get a patch
 (`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,947 launchers, 51 mods and two
 MNO packs) and 12 hulls the pack ships whole for another reason (its supply
 ships, hulls with a repair) carry the same 84 launchers in the copy. The 326
-hull copies MNO shipped for this one key are gone, so those authors' updates
-reach the player again.
+hull copies MNO shipped for this one key are gone from the build, so those
+authors' updates reach the player again. MNO 1.2.3 itself removed 187 of them
+and kept 139: a copy in the published item also carries hull sizes the game
+measured at upload, and for those 139 the author's file has none or other
+ones (SEST Replenishment's README, "Known gaps").
 
 Against the copies it replaced: every launcher they flagged still reloads.
 The rule's first form stopped at hulls out of service before 1990, which took
