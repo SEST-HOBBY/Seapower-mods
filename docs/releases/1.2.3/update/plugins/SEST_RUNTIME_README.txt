@@ -1,4 +1,4 @@
-MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.2)
+MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.3)
 Global Command Operations and its two regional campaigns start on the default public
 game version again. Their purchase list named the E-3C, which only the stable public
 beta has. The E-3A and E-3G remain on sale.
@@ -10,6 +10,8 @@ Contacts: the window closes when you leave a mission and no longer shows over th
 or the campaign map. Open it again in the next mission with its button.
 F11: with a Combat Cost Tracker version MNO has not reviewed, F11 keeps the tracker's own
 compact panel and Shift+F11 opens MNO's detailed costs in a separate window.
+That window reads the price lists once each time it opens, so it no longer slows the
+game while it is open. Shift+F11 or its X closes it.
 
 MNO 1.2.2 and later | MAP AND STORES CONTROLS
 Ctrl + Shift + D / N / A selects stock Light / Dark / Auto across stock map contexts.
@@ -22,7 +24,7 @@ Mission weather starts hidden. Use Layers to opt into the weather detail.
 When ship stores support a native information command, hover over the weapon name
 and click the underlined text. This never issues a quantity or purchase command.
 
-SEST Runtime 1.14.2 (Modern Naval Operations)
+SEST Runtime 1.14.3 (Modern Naval Operations)
 
 MNO 1.2 supports Sea Power 0.9.3 on Windows, default 261116 and stable public beta 261216b. Keel starts the plugins through MNO Loader. Check Keel's report for the installed versions. With RequireReviewedBuild=1 the Runtime stays off on an unreviewed build.
 

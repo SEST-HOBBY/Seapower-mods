@@ -9,10 +9,10 @@ Never publish this folder, the nine-file update or the development tree as a who
 - **GCO starts on the default game version again.** See below.
 - **Fewer weather posts.** With `MetocIntel=1` (the default) the Intel screen gets one short METOC brief per game hour. New fog, thunderstorms and sea state 6 still warn at once. A significant change forecast inside the hour is held and goes out with the next brief. `MetocIntel=all` brings back every post, `0` none.
 - **Contacts** closes when a mission is left and no longer runs over the menus and the campaign map. Its start-up no longer depends on the F11 costs window.
-- **F11 with a newer Combat Cost Tracker.** Only when the installed tracker is a version MNO has not reviewed, F11 keeps the tracker's own compact panel and Shift+F11 opens MNO's detailed costs. With the reviewed tracker nothing changes.
+- **F11 with a newer Combat Cost Tracker.** Only when the installed tracker is a version MNO has not reviewed, F11 keeps the tracker's own compact panel and Shift+F11 opens MNO's detailed costs. With the reviewed tracker nothing changes. That window reads the price lists once each time it opens. In the first play test (22 December, tracker 0.8.1, 231 mods) the earlier build read them twice a second and the game fell from about 39 to about 11 frames a second while the window was open.
 - The tracker scan after start-up is lighter.
 
-MNO Runtime is 1.14.2. Required Items, the load order, the profile name "MNO 1.2.2", `sest_runtime.ini` and the Gallery are unchanged, so the Gallery still shows 1,733 GCO prices.
+MNO Runtime is 1.14.3. Required Items, the load order, the profile name "MNO 1.2.2", `sest_runtime.ini` and the Gallery are unchanged, so the Gallery still shows 1,733 GCO prices.
 
 ## GCO campaigns start on the default game version again
 

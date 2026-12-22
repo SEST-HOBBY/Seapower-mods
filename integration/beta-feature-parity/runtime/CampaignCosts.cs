@@ -751,8 +751,14 @@ internal static class CampaignCosts
 
 	internal static CostView LiveView(CombatGameRecord game)
 	{
+		return PricedLiveView(game, Prices());
+	}
+
+	// The separate details window reuses one catalogue per visit, as the world
+	// map does; the window bound to an inspected tracker keeps LiveView.
+	internal static CostView PricedLiveView(CombatGameRecord game, CombatPrices combatPrices)
+	{
 		CostView costView = new CostView();
-		CombatPrices combatPrices = Prices();
 		if (combatPrices == null)
 		{
 			costView.AddSummary(CostLineKind.Body, "Enable Combat Cost Tracker and restart to load prices.");
