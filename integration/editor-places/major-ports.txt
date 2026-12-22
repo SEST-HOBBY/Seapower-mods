@@ -1,0 +1,321 @@
+# The world's major ports for the mission editor's map: one port per line,
+#
+#     Name shown @ Nation
+#     Name shown = Natural Earth's name | another of its names @ Nation
+#     Name shown @ Nation @ latitude, longitude     where a nation has two of the name
+#
+# select_world.py takes each port's position from Natural Earth (its 1:10m
+# ports, or failing that its 1:10m town of that name) and checks that the
+# position lies in the nation named here (Natural Earth draws borders as they
+# are held on the ground, and the nations here follow it); a port Natural
+# Earth does not know is reported and left out. Natural Earth ranks its ports by the traffic of
+# all ships, cruise calls included, so its own ranking is not used.
+#
+# Which ports: the fifty busiest container ports (Wikipedia, "List of busiest
+# container ports", read 22 December 2026), then MNO's own choice of the main
+# commercial, energy and fleet harbours of every coast.
+
+# The busiest container ports
+Shanghai @ China
+Singapore @ Singapore
+Ningbo @ China
+Shenzhen @ China
+Qingdao @ China
+Guangzhou @ China
+Busan = Busan | Pusan @ South Korea
+Tianjin @ China
+Dubai @ UAE
+Klang = Klang | Kelang | Port Klang @ Malaysia
+Johor Bahru @ Malaysia
+Rotterdam @ Netherlands
+Antwerp = Antwerp | Antwerpen @ Belgium
+Hong Kong @ China
+Xiamen @ China
+Tangier = Tangier | Tanger @ Morocco
+Laem Chabang @ Thailand
+Los Angeles @ US
+Long Beach @ US
+Ho Chi Minh City @ Vietnam
+New York @ US
+Kaohsiung @ Taiwan
+Mundra @ India
+Tanjung Priok @ Indonesia
+Hamburg @ Germany
+Colombo @ Sri Lanka
+Jawaharlal Nehru Port @ India
+Rizhao @ China
+Qinzhou @ China
+Lianyungang @ China
+Jeddah = Jeddah | Jiddah @ Saudi Arabia
+Haiphong = Haiphong | Hai Phong @ Vietnam
+Vung Tau @ Vietnam
+Yingkou @ China
+Manila @ Philippines
+Piraeus @ Greece
+Dalian @ China
+Savannah @ US
+Abu Dhabi @ UAE
+Colon @ Panama
+Valencia @ Spain
+Santos @ Brazil
+Algeciras @ Spain
+Yantai @ China
+Tokyo @ Japan
+Port Said @ Egypt
+Bremerhaven @ Germany
+Surabaya @ Indonesia
+Houston @ US
+Salalah @ Oman
+
+# Europe
+Wilhelmshaven @ Germany
+Kiel @ Germany
+Rostock @ Germany
+Amsterdam @ Netherlands
+Zeebrugge @ Belgium
+Le Havre @ France
+Dunkirk = Dunkerque | Dunkirk @ France
+Marseille @ France
+Brest @ France
+Toulon @ France
+Cherbourg @ France
+Southampton @ UK
+Portsmouth @ UK
+Plymouth @ UK
+Felixstowe @ UK
+London @ UK
+Liverpool @ UK
+Belfast @ UK
+Glasgow @ UK
+Aberdeen @ UK
+Dublin @ Ireland
+Cork @ Ireland
+Lisbon = Lisbon | Lisboa @ Portugal
+Sines @ Portugal
+Porto = Leixoes | Porto @ Portugal
+Bilbao @ Spain
+Barcelona @ Spain
+Cartagena @ Spain
+Cadiz @ Spain
+Las Palmas = Las Palmas | Las Palmas de Gran Canaria @ Spain
+Genoa = Genoa | Genova @ Italy
+La Spezia @ Italy
+Naples = Naples | Napoli @ Italy
+Taranto @ Italy
+Gioia Tauro @ Italy
+Trieste @ Italy
+Venice = Venice | Venezia @ Italy
+Koper @ Slovenia
+Rijeka @ Croatia
+Split @ Croatia
+Durres @ Albania
+Thessaloniki @ Greece
+Valletta @ Malta
+Istanbul @ Turkey
+Izmir @ Turkey
+Mersin @ Turkey
+Constanta @ Romania
+Varna @ Bulgaria
+Burgas @ Bulgaria
+Odesa = Odesa | Odessa @ Ukraine
+Sevastopol @ Russia
+Novorossiysk @ Russia
+Batumi @ Georgia
+Poti @ Georgia
+Gdansk @ Poland
+Gdynia @ Poland
+Szczecin @ Poland
+Klaipeda @ Lithuania
+Riga @ Latvia
+Tallinn @ Estonia
+Helsinki @ Finland
+St. Petersburg = St. Petersburg | Saint Petersburg | Sankt-Peterburg @ Russia
+Kaliningrad @ Russia
+Stockholm @ Sweden
+Gothenburg = Gothenburg | Goteborg @ Sweden
+Copenhagen = Copenhagen | Kobenhavn @ Denmark
+Aarhus @ Denmark
+Oslo @ Norway
+Bergen @ Norway
+Stavanger @ Norway
+Trondheim @ Norway
+Narvik @ Norway
+Tromso @ Norway
+Reykjavik @ Iceland
+Murmansk @ Russia
+Arkhangelsk = Arkhangelsk | Archangel @ Russia
+
+# Middle East and Africa
+Haifa @ Israel
+Ashdod @ Israel
+Beirut @ Lebanon
+Latakia = Latakia | Al Ladhiqiyah @ Syria
+Tartus @ Syria
+Alexandria @ Egypt
+Suez @ Egypt
+Damietta @ Egypt
+Benghazi = Benghazi | Banghazi @ Libya
+Tripoli @ Libya
+Tunis @ Tunisia
+Bizerte @ Tunisia
+Algiers @ Algeria
+Oran @ Algeria
+Casablanca @ Morocco
+Dakar @ Senegal
+Abidjan @ Ivory Coast
+Tema @ Ghana
+Lome @ Togo
+Lagos @ Nigeria
+Port Harcourt @ Nigeria
+Douala @ Cameroon
+Luanda @ Angola
+Walvis Bay @ Namibia
+Cape Town @ South Africa
+Port Elizabeth @ South Africa
+Durban @ South Africa
+Richards Bay @ South Africa
+Maputo @ Mozambique
+Beira @ Mozambique
+Dar es Salaam @ Tanzania
+Mombasa @ Kenya
+Mogadishu @ Somalia
+Berbera @ Somaliland
+Djibouti @ Djibouti
+Massawa @ Eritrea
+Port Sudan @ Sudan
+Yanbu = Yanbu | Yanbu al Bahr @ Saudi Arabia
+Aden @ Yemen
+Hodeidah = Hodeidah | Al Hudaydah @ Yemen
+Muscat @ Oman
+Fujairah = Fujairah | Al Fujayrah @ UAE
+Doha @ Qatar
+Manama @ Bahrain
+Dammam @ Saudi Arabia
+Jubail = Jubail | Al Jubayl @ Saudi Arabia
+Ras Tanura @ Saudi Arabia
+Basra @ Iraq
+Bandar Abbas @ Iran
+Bushehr @ Iran
+Chabahar @ Iran
+
+# South and East Asia, Oceania
+Karachi @ Pakistan
+Gwadar @ Pakistan
+Mumbai @ India
+Kandla @ India
+Kochi = Kochi | Cochin @ India
+Chennai @ India
+Visakhapatnam @ India
+Kolkata = Kolkata | Calcutta @ India
+Hambantota @ Sri Lanka
+Trincomalee @ Sri Lanka
+Chittagong @ Bangladesh
+Yangon = Yangon | Rangoon @ Myanmar
+Port Blair @ India
+Penang = Penang | George Town @ Malaysia
+Bangkok @ Thailand
+Sihanoukville = Sihanoukville | Kampong Saom @ Cambodia
+Da Nang @ Vietnam
+Cam Ranh @ Vietnam
+Zhanjiang @ China
+Sanya @ China
+Haikou @ China
+Fuzhou @ China
+Keelung @ Taiwan
+Taichung @ Taiwan
+Subic Bay @ Philippines
+Cebu @ Philippines
+Davao @ Philippines
+Balikpapan @ Indonesia
+Makassar @ Indonesia
+Port Moresby @ Papua New Guinea
+Incheon @ South Korea
+Ulsan @ South Korea
+Nampo @ North Korea
+Wonsan @ North Korea
+Vladivostok @ Russia
+Nakhodka @ Russia
+Petropavlovsk-Kamchatsky = Petropavlovsk-Kamchatskiy | Petropavlovsk-Kamchatsky @ Russia
+Magadan @ Russia
+Yokohama @ Japan
+Yokosuka @ Japan
+Nagoya @ Japan
+Osaka @ Japan
+Kobe @ Japan
+Sasebo @ Japan
+Kure @ Japan
+Naha @ Japan
+Darwin @ Australia
+Cairns @ Australia
+Townsville @ Australia
+Brisbane @ Australia
+Sydney @ Australia
+Melbourne @ Australia
+Adelaide @ Australia
+Fremantle @ Australia
+Port Hedland @ Australia
+Dampier @ Australia
+Hobart @ Australia
+Auckland @ New Zealand
+Wellington @ New Zealand
+Suva @ Fiji
+Noumea @ New Caledonia
+Papeete @ French Polynesia
+Honolulu @ US
+
+# The Americas
+Vancouver @ Canada
+Prince Rupert @ Canada
+Seattle @ US
+Tacoma @ US
+Portland @ US @ 45.6, -122.7
+Oakland @ US
+San Francisco @ US
+San Diego @ US
+Anchorage @ US
+Valdez @ US
+Dutch Harbor = Dutch Harbor | Unalaska @ US
+Halifax @ Canada
+St. John's @ Canada
+Montreal @ Canada
+Quebec @ Canada
+Boston @ US
+Philadelphia @ US
+Baltimore @ US
+Norfolk @ US
+Charleston @ US
+Jacksonville @ US
+Miami @ US
+Tampa @ US
+Mobile @ US
+New Orleans @ US
+Corpus Christi @ US
+Veracruz @ Mexico
+Manzanillo @ Mexico
+Lazaro Cardenas @ Mexico
+Havana = Havana | La Habana @ Cuba
+Kingston @ Jamaica
+San Juan @ Puerto Rico
+Balboa @ Panama
+Buenaventura @ Colombia
+La Guaira @ Venezuela
+Maracaibo @ Venezuela
+Port of Spain = Port of Spain | Port-of-Spain @ Trinidad and Tobago
+Georgetown @ Guyana
+Paramaribo @ Suriname
+Belem @ Brazil
+Fortaleza @ Brazil
+Recife @ Brazil
+Salvador @ Brazil
+Rio de Janeiro @ Brazil
+Paranagua @ Brazil
+Rio Grande @ Brazil
+Montevideo @ Uruguay
+Buenos Aires @ Argentina
+Bahia Blanca @ Argentina
+Punta Arenas @ Chile
+Ushuaia @ Argentina
+Valparaiso @ Chile
+Antofagasta @ Chile
+Callao @ Peru
+Guayaquil @ Ecuador

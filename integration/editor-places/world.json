@@ -1,12 +1,23 @@
 {
  "format": "mno-editor-world/1",
  "about": "Capitals, large cities, major ports and major airports of the world for the mission editor's map. Picked by select_world.py; build_places.py writes the lists and leaves out what the game or MNO's other lists already show.",
- "source": "Natural Earth (naturalearthdata.com), public domain: 1:50m populated places, 1:10m ports, 1:10m airports; countries of ports and airports from the nearest 1:10m populated place",
+ "source": "Natural Earth (naturalearthdata.com), public domain: 1:50m populated places, 1:10m ports, 1:10m airports, 1:10m populated places for a port it lists only as a town; the country of a port or airport from its 1:10m country outlines (borders as held on the ground). Which ports are major: major-ports.txt, MNO's own list",
  "picked": {
   "cities": "national capitals and cities of 1,000,000 people or more",
-  "ports": "scalerank 5 or better",
+  "ports": "the ports major-ports.txt names that Natural Earth knows",
   "airports": "type major, scalerank 4 or better"
  },
+ "not_in_natural_earth": [
+  "Ashdod",
+  "Dampier",
+  "Felixstowe",
+  "Gioia Tauro",
+  "Hambantota",
+  "Koper",
+  "Mundra",
+  "Ras Tanura",
+  "Sihanoukville"
+ ],
  "cities": [
   {
    "name": "Tokyo",
@@ -529,7 +540,7 @@
    "capital": true
   },
   {
-   "name": "Washington, D.C.",
+   "name": "Washington D.C.",
    "lat": 38.9015,
    "lon": -77.0114,
    "nation": "US",
@@ -2340,7 +2351,7 @@
    "name": "Dubai",
    "lat": 25.2149,
    "lon": 55.2869,
-   "nation": "United Arab Emirates",
+   "nation": "UAE",
    "people": 1379000,
    "capital": false
   },
@@ -3356,7 +3367,7 @@
    "name": "Abu Dhabi",
    "lat": 24.4667,
    "lon": 54.3666,
-   "nation": "United Arab Emirates",
+   "nation": "UAE",
    "people": 603492,
    "capital": true
   },
@@ -3436,7 +3447,7 @@
    "name": "Bissau",
    "lat": 11.865,
    "lon": -15.5984,
-   "nation": "Guinea Bissau",
+   "nation": "Guinea-Bissau",
    "people": 403339,
    "capital": true
   },
@@ -3915,2034 +3926,2006 @@
  ],
  "ports": [
   {
-   "name": "Amsterdam",
-   "lat": 52.4131,
-   "lon": 4.8241,
-   "nation": "Netherlands",
-   "rank": 3
-  },
-  {
-   "name": "Auckland",
-   "lat": -36.8364,
-   "lon": 174.7695,
-   "nation": "New Zealand",
-   "rank": 3
-  },
-  {
-   "name": "Baltimore",
-   "lat": 39.2325,
-   "lon": -76.5557,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Barcelona",
-   "lat": 41.3547,
-   "lon": 2.1688,
-   "nation": "Spain",
-   "rank": 3
-  },
-  {
-   "name": "Boston",
-   "lat": 42.3636,
-   "lon": -71.0355,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Bremerhaven",
-   "lat": 53.5636,
-   "lon": 8.553,
-   "nation": "Germany",
-   "rank": 3
-  },
-  {
-   "name": "Buenos Aires",
-   "lat": -34.5992,
-   "lon": -58.3697,
-   "nation": "Argentina",
-   "rank": 3
-  },
-  {
-   "name": "Cabo San Lucas",
-   "lat": 22.8839,
-   "lon": -109.9007,
-   "nation": "Mexico",
-   "rank": 3
-  },
-  {
-   "name": "Cape Town",
-   "lat": -33.9092,
-   "lon": 18.4353,
-   "nation": "South Africa",
-   "rank": 3
-  },
-  {
-   "name": "Chicago",
-   "lat": 41.88,
-   "lon": -87.6,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Civitavecchia",
-   "lat": 42.0989,
-   "lon": 11.7757,
-   "nation": "Italy",
-   "rank": 3
-  },
-  {
-   "name": "Colon",
-   "lat": 9.3733,
-   "lon": -79.8851,
-   "nation": "Panama",
-   "rank": 3
-  },
-  {
-   "name": "Cotonou",
-   "lat": 6.3467,
-   "lon": 2.4223,
-   "nation": "Benin",
-   "rank": 3
-  },
-  {
-   "name": "Dar es Salaam",
-   "lat": -6.8344,
-   "lon": 39.2934,
-   "nation": "Tanzania",
-   "rank": 3
-  },
-  {
-   "name": "Darwin",
-   "lat": -12.4703,
-   "lon": 130.8549,
-   "nation": "Australia",
-   "rank": 3
-  },
-  {
-   "name": "Dubai",
-   "lat": 25.2672,
-   "lon": 55.2693,
-   "nation": "United Arab Emirates",
-   "rank": 3
-  },
-  {
-   "name": "Dubrovnik",
-   "lat": 42.66,
-   "lon": 18.0764,
-   "nation": "Croatia",
-   "rank": 3
-  },
-  {
-   "name": "Galveston",
-   "lat": 29.3042,
-   "lon": -94.8179,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Guangzhou",
-   "lat": 23.0942,
-   "lon": 113.4094,
-   "nation": "China",
-   "rank": 3
-  },
-  {
-   "name": "Guayaquil",
-   "lat": -2.2842,
-   "lon": -79.9025,
-   "nation": "Ecuador",
-   "rank": 3
-  },
-  {
-   "name": "Gythion",
-   "lat": 36.76,
-   "lon": 22.5676,
-   "nation": "Greece",
-   "rank": 3
-  },
-  {
-   "name": "Honolulu",
-   "lat": 21.3094,
-   "lon": -157.8737,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Istanbul",
-   "lat": 41.0128,
-   "lon": 28.9934,
-   "nation": "Turkey",
-   "rank": 3
-  },
-  {
-   "name": "Karachi",
-   "lat": 24.835,
-   "lon": 66.9737,
-   "nation": "Pakistan",
-   "rank": 3
-  },
-  {
-   "name": "Le Havre",
-   "lat": 49.4669,
-   "lon": 0.1737,
-   "nation": "France",
-   "rank": 3
-  },
-  {
-   "name": "Liverpool",
-   "lat": 44.0433,
-   "lon": -64.7037,
-   "nation": "Canada",
-   "rank": 3
-  },
-  {
-   "name": "London",
-   "lat": 51.5028,
-   "lon": -0.0672,
-   "nation": "UK",
-   "rank": 3
-  },
-  {
-   "name": "Los Angeles",
-   "lat": 33.7319,
-   "lon": -118.2597,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Malaga",
-   "lat": 36.7094,
-   "lon": -4.4183,
-   "nation": "Spain",
-   "rank": 3
-  },
-  {
-   "name": "Manila",
-   "lat": 14.5242,
-   "lon": 120.9434,
-   "nation": "Philippines",
-   "rank": 3
-  },
-  {
-   "name": "Marghera",
-   "lat": 45.4531,
-   "lon": 12.2406,
-   "nation": "Italy",
-   "rank": 3
-  },
-  {
-   "name": "Marsaxlokk",
-   "lat": 35.8261,
-   "lon": 14.5413,
-   "nation": "Malta",
-   "rank": 3
-  },
-  {
-   "name": "Marseille",
-   "lat": 43.3294,
-   "lon": 5.3413,
-   "nation": "France",
-   "rank": 3
-  },
-  {
-   "name": "Melbourne",
-   "lat": -37.8328,
-   "lon": 144.9172,
-   "nation": "Australia",
-   "rank": 3
-  },
-  {
-   "name": "Miami",
-   "lat": 25.775,
-   "lon": -80.167,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Mobile",
-   "lat": 30.7114,
-   "lon": -88.0378,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Montego Bay",
-   "lat": 18.4675,
-   "lon": -77.9355,
-   "nation": "Jamaica",
-   "rank": 3
-  },
-  {
-   "name": "Nassau",
-   "lat": 25.0767,
-   "lon": -77.3213,
-   "nation": "Bahamas",
-   "rank": 3
-  },
-  {
-   "name": "New York",
-   "lat": 40.6883,
-   "lon": -74.0243,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Nice",
-   "lat": 43.6939,
-   "lon": 7.2856,
-   "nation": "France",
-   "rank": 3
-  },
-  {
-   "name": "Norfolk",
-   "lat": 36.9019,
-   "lon": -76.2925,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Oranjestad",
-   "lat": 12.52,
-   "lon": -70.0388,
-   "nation": "Aruba",
-   "rank": 3
-  },
-  {
-   "name": "Osaka",
-   "lat": 34.6358,
-   "lon": 135.4339,
-   "nation": "Japan",
-   "rank": 3
-  },
-  {
-   "name": "Oslo",
-   "lat": 59.8972,
-   "lon": 10.7346,
-   "nation": "Norway",
-   "rank": 3
-  },
-  {
-   "name": "Palermo",
-   "lat": 38.1308,
-   "lon": 13.3698,
-   "nation": "Italy",
-   "rank": 3
-  },
-  {
-   "name": "Palma de Mallorca",
-   "lat": 39.5511,
-   "lon": 2.6253,
-   "nation": "Spain",
-   "rank": 3
-  },
-  {
-   "name": "Perth",
-   "lat": -31.9653,
-   "lon": 115.8555,
-   "nation": "Australia",
-   "rank": 3
-  },
-  {
-   "name": "Port Said",
-   "lat": 31.2533,
-   "lon": 32.306,
-   "nation": "Egypt",
-   "rank": 3
-  },
-  {
-   "name": "Rhodes",
-   "lat": 36.4436,
-   "lon": 28.2335,
-   "nation": "Greece",
-   "rank": 3
-  },
-  {
-   "name": "Riga",
-   "lat": 57.0078,
-   "lon": 24.0881,
-   "nation": "Latvia",
-   "rank": 3
-  },
-  {
-   "name": "Rio de Janeiro",
-   "lat": -22.8831,
-   "lon": -43.1918,
-   "nation": "Brazil",
-   "rank": 3
-  },
-  {
-   "name": "Rostock",
-   "lat": 54.1525,
-   "lon": 12.1179,
-   "nation": "Germany",
-   "rank": 3
-  },
-  {
-   "name": "San Diego",
-   "lat": 32.6844,
-   "lon": -117.1572,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "San Francisco",
-   "lat": 37.7886,
-   "lon": -122.4009,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "San Juan",
-   "lat": 18.4361,
-   "lon": -66.0913,
-   "nation": "Puerto Rico",
-   "rank": 3
-  },
-  {
-   "name": "Savona",
-   "lat": 44.3117,
-   "lon": 8.4895,
-   "nation": "Italy",
-   "rank": 3
-  },
-  {
-   "name": "Seattle",
-   "lat": 47.6022,
-   "lon": -122.3597,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Sydney",
-   "lat": -33.8622,
-   "lon": 151.1892,
-   "nation": "Australia",
-   "rank": 3
-  },
-  {
-   "name": "Taipei",
-   "lat": 25.1519,
-   "lon": 121.3746,
-   "nation": "Taiwan",
-   "rank": 3
-  },
-  {
-   "name": "Tampa",
-   "lat": 27.93,
-   "lon": -82.4362,
-   "nation": "US",
-   "rank": 3
-  },
-  {
-   "name": "Tianjin",
-   "lat": 39.0094,
-   "lon": 117.4565,
-   "nation": "China",
-   "rank": 3
-  },
-  {
-   "name": "Toronto",
-   "lat": 43.61,
-   "lon": -79.38,
-   "nation": "Canada",
-   "rank": 3
-  },
-  {
-   "name": "Tuborg",
-   "lat": 55.7261,
-   "lon": 12.584,
+   "name": "Aarhus",
+   "lat": 56.1572,
+   "lon": 10.2107,
    "nation": "Denmark",
-   "rank": 3
+   "from": "town"
   },
   {
-   "name": "Valparaiso",
-   "lat": -33.0353,
-   "lon": -71.6191,
-   "nation": "Chile",
-   "rank": 3
-  },
-  {
-   "name": "Vancouver",
-   "lat": 49.2978,
-   "lon": -123.0714,
-   "nation": "Canada",
-   "rank": 3
-  },
-  {
-   "name": "Yokohama",
-   "lat": 35.4364,
-   "lon": 139.6674,
-   "nation": "Japan",
-   "rank": 3
-  },
-  {
-   "name": "Adelaide",
-   "lat": -34.7992,
-   "lon": 138.5079,
-   "nation": "Australia",
-   "rank": 4
-  },
-  {
-   "name": "Aden",
-   "lat": 12.7956,
-   "lon": 44.9897,
-   "nation": "Yemen",
-   "rank": 4
-  },
-  {
-   "name": "Anchorage",
-   "lat": 61.2356,
-   "lon": -149.8878,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Bangkok",
-   "lat": 13.6069,
-   "lon": 100.5691,
-   "nation": "Thailand",
-   "rank": 4
-  },
-  {
-   "name": "Beirut",
-   "lat": 33.905,
-   "lon": 35.5195,
-   "nation": "Lebanon",
-   "rank": 4
-  },
-  {
-   "name": "Bissau",
-   "lat": 11.8583,
-   "lon": -15.5727,
-   "nation": "Guinea Bissau",
-   "rank": 4
-  },
-  {
-   "name": "Bridgetown",
-   "lat": 13.1069,
-   "lon": -59.6241,
-   "nation": "Barbados",
-   "rank": 4
-  },
-  {
-   "name": "Brisbane",
-   "lat": -27.3825,
-   "lon": 153.1684,
-   "nation": "Australia",
-   "rank": 4
-  },
-  {
-   "name": "Canakkale",
-   "lat": 40.2647,
-   "lon": 26.522,
-   "nation": "Turkey",
-   "rank": 4
-  },
-  {
-   "name": "Canea",
-   "lat": 35.5181,
-   "lon": 24.0097,
-   "nation": "Greece",
-   "rank": 4
-  },
-  {
-   "name": "Cartagena",
-   "lat": 37.5894,
-   "lon": -0.986,
-   "nation": "Spain",
-   "rank": 4
-  },
-  {
-   "name": "Charleston",
-   "lat": 32.8222,
-   "lon": -79.9236,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Chittagong",
-   "lat": 22.2689,
-   "lon": 91.8259,
-   "nation": "Bangladesh",
-   "rank": 4
-  },
-  {
-   "name": "Conakry",
-   "lat": 9.5164,
-   "lon": -13.7099,
-   "nation": "Guinea",
-   "rank": 4
-  },
-  {
-   "name": "Dakar",
-   "lat": 14.6822,
-   "lon": -17.4251,
-   "nation": "Senegal",
-   "rank": 4
-  },
-  {
-   "name": "Dalian",
-   "lat": 38.9336,
-   "lon": 121.6504,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Detroit",
-   "lat": 42.33,
-   "lon": -83.03,
-   "nation": "Canada",
-   "rank": 4
-  },
-  {
-   "name": "Dublin",
-   "lat": 53.3444,
-   "lon": -6.206,
-   "nation": "Ireland",
-   "rank": 4
-  },
-  {
-   "name": "Durban",
-   "lat": -29.8811,
-   "lon": 31.0234,
-   "nation": "South Africa",
-   "rank": 4
-  },
-  {
-   "name": "Freetown",
-   "lat": 8.4942,
-   "lon": -13.208,
-   "nation": "Sierra Leone",
-   "rank": 4
-  },
-  {
-   "name": "Fuzhou",
-   "lat": 26.0475,
-   "lon": 119.3005,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Gibraltar",
-   "lat": 36.1369,
-   "lon": -5.3572,
-   "nation": "Gibraltar",
-   "rank": 4
-  },
-  {
-   "name": "Glasgow",
-   "lat": 55.8631,
-   "lon": -4.3032,
+   "name": "Aberdeen",
+   "lat": 57.1422,
+   "lon": -2.0746,
    "nation": "UK",
-   "rank": 4
-  },
-  {
-   "name": "Haifa",
-   "lat": 32.8225,
-   "lon": 35.0183,
-   "nation": "Israel",
-   "rank": 4
-  },
-  {
-   "name": "Helsinki",
-   "lat": 60.16,
-   "lon": 24.96,
-   "nation": "Finland",
-   "rank": 4
-  },
-  {
-   "name": "Ho Chi Minh City",
-   "lat": 10.7939,
-   "lon": 106.7218,
-   "nation": "Vietnam",
-   "rank": 4
-  },
-  {
-   "name": "Hong Kong",
-   "lat": 22.3211,
-   "lon": 114.1562,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Ischia",
-   "lat": 40.7453,
-   "lon": 13.9381,
-   "nation": "Italy",
-   "rank": 4
-  },
-  {
-   "name": "Jacksonville",
-   "lat": 30.3808,
-   "lon": -81.5592,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Jeddah",
-   "lat": 21.4586,
-   "lon": 39.159,
-   "nation": "Saudi Arabia",
-   "rank": 4
-  },
-  {
-   "name": "Katakolon",
-   "lat": 37.6464,
-   "lon": 21.3186,
-   "nation": "Greece",
-   "rank": 4
-  },
-  {
-   "name": "Kiel",
-   "lat": 54.3308,
-   "lon": 10.1569,
-   "nation": "Germany",
-   "rank": 4
-  },
-  {
-   "name": "Kingston",
-   "lat": 17.9817,
-   "lon": -76.8248,
-   "nation": "Jamaica",
-   "rank": 4
-  },
-  {
-   "name": "Kitakyushu",
-   "lat": 33.9225,
-   "lon": 130.8542,
-   "nation": "Japan",
-   "rank": 4
-  },
-  {
-   "name": "Kralendijk, Bonaire",
-   "lat": 12.1483,
-   "lon": -68.2736,
-   "nation": "Curacao",
-   "rank": 4
-  },
-  {
-   "name": "Livorno",
-   "lat": 43.5558,
-   "lon": 10.3019,
-   "nation": "Italy",
-   "rank": 4
-  },
-  {
-   "name": "Long Beach",
-   "lat": 33.7489,
-   "lon": -118.2007,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Luanda",
-   "lat": -8.7839,
-   "lon": 13.2509,
-   "nation": "Angola",
-   "rank": 4
-  },
-  {
-   "name": "Male",
-   "lat": 4.175,
-   "lon": 73.5071,
-   "nation": "Maldives",
-   "rank": 4
-  },
-  {
-   "name": "Mombasa",
-   "lat": -4.0531,
-   "lon": 39.6221,
-   "nation": "Kenya",
-   "rank": 4
-  },
-  {
-   "name": "Montreal",
-   "lat": 45.5436,
-   "lon": -73.5246,
-   "nation": "Canada",
-   "rank": 4
-  },
-  {
-   "name": "Newport",
-   "lat": 41.4825,
-   "lon": -71.3244,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Oakland",
-   "lat": 37.7994,
-   "lon": -122.3012,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Philadelphia",
-   "lat": 39.8953,
-   "lon": -75.1346,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Philipsburg",
-   "lat": 18.0144,
-   "lon": -63.0438,
-   "nation": "Saint Kitts and Nevis",
-   "rank": 4
-  },
-  {
-   "name": "Phnom Penh",
-   "lat": 11.5831,
-   "lon": 104.9209,
-   "nation": "Cambodia",
-   "rank": 4
-  },
-  {
-   "name": "Port Elizabeth",
-   "lat": -33.9614,
-   "lon": 25.6353,
-   "nation": "South Africa",
-   "rank": 4
-  },
-  {
-   "name": "Port Hedland",
-   "lat": -20.3175,
-   "lon": 118.5732,
-   "nation": "Australia",
-   "rank": 4
-  },
-  {
-   "name": "Port Of Memphis",
-   "lat": 35.06,
-   "lon": -90.16,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Port-au-Prince",
-   "lat": 18.5658,
-   "lon": -72.3397,
-   "nation": "Haiti",
-   "rank": 4
-  },
-  {
-   "name": "Punta Arenas",
-   "lat": -53.1683,
-   "lon": -70.9048,
-   "nation": "Chile",
-   "rank": 4
-  },
-  {
-   "name": "Puntarenas",
-   "lat": 9.9817,
-   "lon": -84.8042,
-   "nation": "Costa Rica",
-   "rank": 4
-  },
-  {
-   "name": "Qingdao",
-   "lat": 36.0958,
-   "lon": 120.317,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Roseau",
-   "lat": 15.2964,
-   "lon": -61.386,
-   "nation": "Dominica",
-   "rank": 4
-  },
-  {
-   "name": "Saint-Tropez",
-   "lat": 43.2706,
-   "lon": 6.6333,
-   "nation": "France",
-   "rank": 4
-  },
-  {
-   "name": "San Jose",
-   "lat": 13.9156,
-   "lon": -90.8413,
-   "nation": "Guatemala",
-   "rank": 4
-  },
-  {
-   "name": "Sankt-Peterburg",
-   "lat": 59.93,
-   "lon": 30.3,
-   "nation": "Russia",
-   "rank": 4
-  },
-  {
-   "name": "Santa Cruz de Tenerife",
-   "lat": 28.4747,
-   "lon": -16.2266,
-   "nation": "Spain",
-   "rank": 4
-  },
-  {
-   "name": "Santo Domingo",
-   "lat": 18.4753,
-   "lon": -69.8759,
-   "nation": "Dominican Republic",
-   "rank": 4
-  },
-  {
-   "name": "Shanghai",
-   "lat": 31.2219,
-   "lon": 121.4872,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Shantou",
-   "lat": 23.3547,
-   "lon": 116.7041,
-   "nation": "China",
-   "rank": 4
-  },
-  {
-   "name": "Singapore",
-   "lat": 1.2928,
-   "lon": 103.7221,
-   "nation": "Singapore",
-   "rank": 4
-  },
-  {
-   "name": "Southampton",
-   "lat": 50.9025,
-   "lon": -1.4244,
-   "nation": "UK",
-   "rank": 4
-  },
-  {
-   "name": "Stockholm",
-   "lat": 59.335,
-   "lon": 18.1094,
-   "nation": "Sweden",
-   "rank": 4
-  },
-  {
-   "name": "Suva",
-   "lat": -18.1325,
-   "lon": 178.4211,
-   "nation": "Fiji",
-   "rank": 4
-  },
-  {
-   "name": "Szczecin",
-   "lat": 53.4306,
-   "lon": 14.5858,
-   "nation": "Poland",
-   "rank": 4
-  },
-  {
-   "name": "Tallinn",
-   "lat": 59.46,
-   "lon": 24.6908,
-   "nation": "Estonia",
-   "rank": 4
-  },
-  {
-   "name": "Tri-City Port",
-   "lat": 38.71,
-   "lon": -90.2,
-   "nation": "US",
-   "rank": 4
-  },
-  {
-   "name": "Valdivia",
-   "lat": -39.8167,
-   "lon": -73.2266,
-   "nation": "Chile",
-   "rank": 4
-  },
-  {
-   "name": "Veracruz",
-   "lat": 19.2083,
-   "lon": -96.1337,
-   "nation": "Mexico",
-   "rank": 4
-  },
-  {
-   "name": "Vigo",
-   "lat": 42.2425,
-   "lon": -8.7262,
-   "nation": "Spain",
-   "rank": 4
-  },
-  {
-   "name": "Waterford",
-   "lat": 52.2664,
-   "lon": -7.1188,
-   "nation": "Ireland",
-   "rank": 4
-  },
-  {
-   "name": "Wellington",
-   "lat": -41.2775,
-   "lon": 174.7899,
-   "nation": "New Zealand",
-   "rank": 4
-  },
-  {
-   "name": "Yangon",
-   "lat": 16.7658,
-   "lon": 96.1688,
-   "nation": "Myanmar",
-   "rank": 4
-  },
-  {
-   "name": "Aalborg",
-   "lat": 57.0611,
-   "lon": 10.0053,
-   "nation": "Denmark",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Abidjan",
    "lat": 5.2331,
    "lon": -3.9667,
    "nation": "Ivory Coast",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Abu Dhabi",
    "lat": 24.525,
    "lon": 54.3727,
-   "nation": "United Arab Emirates",
-   "rank": 5
+   "nation": "UAE",
+   "from": "port"
   },
   {
-   "name": "Acapulco",
-   "lat": 16.8444,
-   "lon": -99.9025,
-   "nation": "Mexico",
-   "rank": 5
+   "name": "Adelaide",
+   "lat": -34.7992,
+   "lon": 138.5079,
+   "nation": "Australia",
+   "from": "port"
   },
   {
-   "name": "Ajaccio",
-   "lat": 41.92,
-   "lon": 8.7388,
-   "nation": "France",
-   "rank": 5
+   "name": "Aden",
+   "lat": 12.7956,
+   "lon": 44.9897,
+   "nation": "Yemen",
+   "from": "port"
   },
   {
-   "name": "Alicante",
-   "lat": 38.3353,
-   "lon": -0.4883,
+   "name": "Alexandria",
+   "lat": 31.3349,
+   "lon": 30.1677,
+   "nation": "Egypt",
+   "from": "port"
+  },
+  {
+   "name": "Algeciras",
+   "lat": 36.1478,
+   "lon": -5.4004,
    "nation": "Spain",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Algiers",
+   "lat": 36.765,
+   "lon": 3.0486,
+   "nation": "Algeria",
+   "from": "town"
+  },
+  {
+   "name": "Amsterdam",
+   "lat": 52.4131,
+   "lon": 4.8241,
+   "nation": "Netherlands",
+   "from": "port"
+  },
+  {
+   "name": "Anchorage",
+   "lat": 61.2356,
+   "lon": -149.8878,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Antofagasta",
    "lat": -23.6503,
    "lon": -70.4037,
    "nation": "Chile",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Antwerpen",
+   "name": "Antwerp",
    "lat": 51.2978,
    "lon": 4.2938,
    "nation": "Belgium",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Apia",
-   "lat": -13.8283,
-   "lon": -171.7579,
-   "nation": "Samoa",
-   "rank": 5
+   "name": "Arkhangelsk",
+   "lat": 64.5425,
+   "lon": 40.5564,
+   "nation": "Russia",
+   "from": "port"
+  },
+  {
+   "name": "Auckland",
+   "lat": -36.8364,
+   "lon": 174.7695,
+   "nation": "New Zealand",
+   "from": "port"
+  },
+  {
+   "name": "Bahia Blanca",
+   "lat": -38.7914,
+   "lon": -62.2709,
+   "nation": "Argentina",
+   "from": "port"
+  },
+  {
+   "name": "Balboa",
+   "lat": 8.9556,
+   "lon": -79.5688,
+   "nation": "Panama",
+   "from": "port"
+  },
+  {
+   "name": "Balikpapan",
+   "lat": -1.25,
+   "lon": 116.83,
+   "nation": "Indonesia",
+   "from": "town"
+  },
+  {
+   "name": "Baltimore",
+   "lat": 39.2325,
+   "lon": -76.5557,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Bandar Abbas",
    "lat": 27.1408,
    "lon": 56.2042,
    "nation": "Iran",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Banjul",
-   "lat": 13.4444,
-   "lon": -16.5704,
-   "nation": "Gambia",
-   "rank": 5
+   "name": "Bangkok",
+   "lat": 13.6958,
+   "lon": 100.5849,
+   "nation": "Thailand",
+   "from": "port"
   },
   {
-   "name": "Barranquilla",
-   "lat": 10.9672,
-   "lon": -74.7562,
-   "nation": "Colombia",
-   "rank": 5
+   "name": "Barcelona",
+   "lat": 41.3547,
+   "lon": 2.1688,
+   "nation": "Spain",
+   "from": "port"
   },
   {
-   "name": "Basse-Terre",
-   "lat": 15.9964,
-   "lon": -61.7271,
-   "nation": "France",
-   "rank": 5
+   "name": "Basra",
+   "lat": 30.5155,
+   "lon": 47.8116,
+   "nation": "Iraq",
+   "from": "town"
   },
   {
-   "name": "Bastia",
-   "lat": 42.7,
-   "lon": 9.4519,
-   "nation": "France",
-   "rank": 5
-  },
-  {
-   "name": "Bata",
-   "lat": 1.8242,
-   "lon": 9.7381,
-   "nation": "Equatorial Guinea",
-   "rank": 5
+   "name": "Batumi",
+   "lat": 41.6489,
+   "lon": 41.6505,
+   "nation": "Georgia",
+   "from": "port"
   },
   {
    "name": "Beira",
    "lat": -19.8192,
    "lon": 34.8335,
    "nation": "Mozambique",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Beirut",
+   "lat": 33.905,
+   "lon": 35.5195,
+   "nation": "Lebanon",
+   "from": "port"
   },
   {
    "name": "Belem",
    "lat": -1.4517,
    "lon": -48.4847,
    "nation": "Brazil",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Belfast",
    "lat": 54.6206,
    "lon": -5.8911,
    "nation": "UK",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Belize City",
-   "lat": 17.4797,
-   "lon": -88.2019,
-   "nation": "Belize",
-   "rank": 5
+   "name": "Benghazi",
+   "lat": 32.1187,
+   "lon": 20.0648,
+   "nation": "Libya",
+   "from": "town"
   },
   {
-   "name": "Bellingham",
-   "lat": 48.7406,
-   "lon": -122.5004,
-   "nation": "US",
-   "rank": 5
+   "name": "Berbera",
+   "lat": 10.4408,
+   "lon": 45,
+   "nation": "Somaliland",
+   "from": "port"
   },
   {
    "name": "Bergen",
    "lat": 60.3969,
    "lon": 5.3197,
    "nation": "Norway",
-   "rank": 5
-  },
-  {
-   "name": "Bhavnagar",
-   "lat": 21.77,
-   "lon": 72.206,
-   "nation": "India",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Bilbao",
    "lat": 43.3425,
    "lon": -3.0269,
    "nation": "Spain",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Bordeaux",
-   "lat": 44.8653,
-   "lon": -0.5532,
-   "nation": "France",
-   "rank": 5
+   "name": "Bizerte",
+   "lat": 37.2904,
+   "lon": 9.855,
+   "nation": "Tunisia",
+   "from": "town"
   },
   {
-   "name": "Bremen",
-   "lat": 53.0975,
-   "lon": 8.7511,
+   "name": "Boston",
+   "lat": 42.3636,
+   "lon": -71.0355,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Bremerhaven",
+   "lat": 53.5636,
+   "lon": 8.553,
    "nation": "Germany",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Broome",
-   "lat": -18.0025,
-   "lon": 122.2092,
+   "name": "Brest",
+   "lat": 48.3806,
+   "lon": -4.4714,
+   "nation": "France",
+   "from": "port"
+  },
+  {
+   "name": "Brisbane",
+   "lat": -27.3825,
+   "lon": 153.1684,
    "nation": "Australia",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Brownsville",
-   "lat": 25.9572,
-   "lon": -97.3846,
-   "nation": "US",
-   "rank": 5
+   "name": "Buenaventura",
+   "lat": 3.8831,
+   "lon": -77.0534,
+   "nation": "Colombia",
+   "from": "port"
   },
   {
-   "name": "Buffalo",
-   "lat": 42.88,
-   "lon": -78.88,
-   "nation": "US",
-   "rank": 5
+   "name": "Buenos Aires",
+   "lat": -34.5992,
+   "lon": -58.3697,
+   "nation": "Argentina",
+   "from": "port"
+  },
+  {
+   "name": "Burgas",
+   "lat": 42.47,
+   "lon": 27.4583,
+   "nation": "Bulgaria",
+   "from": "port"
+  },
+  {
+   "name": "Busan",
+   "lat": 35.097,
+   "lon": 129.0081,
+   "nation": "South Korea",
+   "from": "town"
+  },
+  {
+   "name": "Bushehr",
+   "lat": 28.9847,
+   "lon": 50.8369,
+   "nation": "Iran",
+   "from": "port"
+  },
+  {
+   "name": "Cadiz",
+   "lat": 36.52,
+   "lon": -6.2588,
+   "nation": "Spain",
+   "from": "port"
   },
   {
    "name": "Cairns",
    "lat": -16.9297,
    "lon": 145.7755,
    "nation": "Australia",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Calais",
-   "lat": 50.9658,
-   "lon": 1.8502,
-   "nation": "France",
-   "rank": 5
+   "name": "Callao",
+   "lat": -12.0453,
+   "lon": -77.1418,
+   "nation": "Peru",
+   "from": "port"
+  },
+  {
+   "name": "Cam Ranh",
+   "lat": 11.902,
+   "lon": 109.2207,
+   "nation": "Vietnam",
+   "from": "town"
+  },
+  {
+   "name": "Cape Town",
+   "lat": -33.9092,
+   "lon": 18.4353,
+   "nation": "South Africa",
+   "from": "port"
+  },
+  {
+   "name": "Cartagena",
+   "lat": 37.5894,
+   "lon": -0.986,
+   "nation": "Spain",
+   "from": "port"
   },
   {
    "name": "Casablanca",
    "lat": 33.6089,
    "lon": -7.6002,
    "nation": "Morocco",
-   "rank": 5
-  },
-  {
-   "name": "Cayenne",
-   "lat": 4.9353,
-   "lon": -52.3362,
-   "nation": "France",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Cebu",
    "lat": 10.3064,
    "lon": 123.9227,
    "nation": "Philippines",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Charlottetown",
-   "lat": 46.2317,
-   "lon": -63.119,
-   "nation": "Canada",
-   "rank": 5
+   "name": "Chabahar",
+   "lat": 25.3004,
+   "lon": 60.6299,
+   "nation": "Iran",
+   "from": "town"
   },
   {
-   "name": "Cleveland",
-   "lat": 41.5,
-   "lon": -81.71,
+   "name": "Charleston",
+   "lat": 32.8222,
+   "lon": -79.9236,
    "nation": "US",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Chennai",
+   "lat": 13.0919,
+   "lon": 80.2781,
+   "nation": "India",
+   "from": "town"
+  },
+  {
+   "name": "Cherbourg",
+   "lat": 49.6464,
+   "lon": -1.6204,
+   "nation": "France",
+   "from": "port"
+  },
+  {
+   "name": "Chittagong",
+   "lat": 22.2689,
+   "lon": 91.8259,
+   "nation": "Bangladesh",
+   "from": "port"
   },
   {
    "name": "Colombo",
    "lat": 6.9514,
    "lon": 79.8502,
    "nation": "Sri Lanka",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Comodoro Rivadavia",
-   "lat": -45.8558,
-   "lon": -67.4599,
-   "nation": "Argentina",
-   "rank": 5
+   "name": "Colon",
+   "lat": 9.3733,
+   "lon": -79.8851,
+   "nation": "Panama",
+   "from": "port"
   },
   {
-   "name": "Corinto",
-   "lat": 12.4819,
-   "lon": -87.1691,
-   "nation": "Nicaragua",
-   "rank": 5
+   "name": "Constanta",
+   "lat": 44.2027,
+   "lon": 28.61,
+   "nation": "Romania",
+   "from": "town"
+  },
+  {
+   "name": "Copenhagen",
+   "lat": 55.6805,
+   "lon": 12.5615,
+   "nation": "Denmark",
+   "from": "town"
+  },
+  {
+   "name": "Cork",
+   "lat": 51.9011,
+   "lon": -8.4244,
+   "nation": "Ireland",
+   "from": "port"
+  },
+  {
+   "name": "Corpus Christi",
+   "lat": 27.8128,
+   "lon": -97.4046,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Da Nang",
    "lat": 16.0822,
    "lon": 108.2232,
    "nation": "Vietnam",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Devonport",
-   "lat": -41.1678,
-   "lon": 146.3675,
+   "name": "Dakar",
+   "lat": 14.6822,
+   "lon": -17.4251,
+   "nation": "Senegal",
+   "from": "port"
+  },
+  {
+   "name": "Dalian",
+   "lat": 38.9336,
+   "lon": 121.6504,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Damietta",
+   "lat": 31.4667,
+   "lon": 31.7592,
+   "nation": "Egypt",
+   "from": "port"
+  },
+  {
+   "name": "Dammam",
+   "lat": 26.4301,
+   "lon": 50.0977,
+   "nation": "Saudi Arabia",
+   "from": "town"
+  },
+  {
+   "name": "Dar es Salaam",
+   "lat": -6.8344,
+   "lon": 39.2934,
+   "nation": "Tanzania",
+   "from": "port"
+  },
+  {
+   "name": "Darwin",
+   "lat": -12.4703,
+   "lon": 130.8549,
    "nation": "Australia",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Davao",
+   "lat": 7.06,
+   "lon": 125.61,
+   "nation": "Philippines",
+   "from": "port"
   },
   {
    "name": "Djibouti",
    "lat": 11.6019,
    "lon": 43.1356,
    "nation": "Djibouti",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Doha",
    "lat": 25.2981,
    "lon": 51.5557,
    "nation": "Qatar",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Douala",
    "lat": 4.055,
    "lon": 9.6856,
    "nation": "Cameroon",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Dover",
-   "lat": 51.1208,
-   "lon": 1.3221,
-   "nation": "UK",
-   "rank": 5
+   "name": "Dubai",
+   "lat": 25.2672,
+   "lon": 55.2693,
+   "nation": "UAE",
+   "from": "port"
   },
   {
-   "name": "Duluth",
-   "lat": 46.76,
-   "lon": -92.1,
-   "nation": "US",
-   "rank": 5
+   "name": "Dublin",
+   "lat": 53.3444,
+   "lon": -6.206,
+   "nation": "Ireland",
+   "from": "port"
   },
   {
-   "name": "Dunkerque",
+   "name": "Dunkirk",
    "lat": 51.0217,
    "lon": 2.1709,
    "nation": "France",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Eureka",
-   "lat": 40.8,
-   "lon": -124.18,
+   "name": "Durban",
+   "lat": -29.8811,
+   "lon": 31.0234,
+   "nation": "South Africa",
+   "from": "port"
+  },
+  {
+   "name": "Durres",
+   "lat": 41.3078,
+   "lon": 19.453,
+   "nation": "Albania",
+   "from": "port"
+  },
+  {
+   "name": "Dutch Harbor",
+   "lat": 53.8686,
+   "lon": -166.5316,
    "nation": "US",
-   "rank": 5
+   "from": "town"
   },
   {
-   "name": "Fort-de-France",
-   "lat": 14.5992,
-   "lon": -61.0569,
-   "nation": "France",
-   "rank": 5
+   "name": "Fortaleza",
+   "lat": -3.7175,
+   "lon": -38.5214,
+   "nation": "Brazil",
+   "from": "port"
   },
   {
-   "name": "Fox Bay",
-   "lat": -51.9556,
-   "lon": -60.0707,
-   "nation": "Falkland Islands",
-   "rank": 5
+   "name": "Fremantle",
+   "lat": -32.0475,
+   "lon": 115.7381,
+   "nation": "Australia",
+   "from": "port"
   },
   {
-   "name": "Fredericia",
-   "lat": 55.5581,
-   "lon": 9.7406,
-   "nation": "Denmark",
-   "rank": 5
+   "name": "Fujairah",
+   "lat": 25.1783,
+   "lon": 56.3565,
+   "nation": "UAE",
+   "from": "port"
+  },
+  {
+   "name": "Fuzhou",
+   "lat": 26.0475,
+   "lon": 119.3005,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Gdansk",
+   "lat": 54.3933,
+   "lon": 18.6688,
+   "nation": "Poland",
+   "from": "port"
+  },
+  {
+   "name": "Gdynia",
+   "lat": 54.5333,
+   "lon": 18.5385,
+   "nation": "Poland",
+   "from": "port"
+  },
+  {
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "nation": "Italy",
+   "from": "town"
   },
   {
    "name": "Georgetown",
    "lat": 6.8194,
    "lon": -58.1672,
    "nation": "Guyana",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Goteborg",
+   "name": "Glasgow",
+   "lat": 55.8631,
+   "lon": -4.3032,
+   "nation": "UK",
+   "from": "port"
+  },
+  {
+   "name": "Gothenburg",
    "lat": 57.6892,
    "lon": 11.87,
    "nation": "Sweden",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Green Bay",
-   "lat": 44.51,
-   "lon": -88.01,
-   "nation": "US",
-   "rank": 5
+   "name": "Guangzhou",
+   "lat": 23.0942,
+   "lon": 113.4094,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Guayaquil",
+   "lat": -2.2842,
+   "lon": -79.9025,
+   "nation": "Ecuador",
+   "from": "port"
+  },
+  {
+   "name": "Gwadar",
+   "lat": 25.1122,
+   "lon": 62.3386,
+   "nation": "Pakistan",
+   "from": "port"
+  },
+  {
+   "name": "Haifa",
+   "lat": 32.8225,
+   "lon": 35.0183,
+   "nation": "Israel",
+   "from": "port"
   },
   {
    "name": "Haikou",
    "lat": 20.0278,
    "lon": 110.275,
    "nation": "China",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Haiphong",
+   "lat": 20.8672,
+   "lon": 106.6751,
+   "nation": "Vietnam",
+   "from": "port"
   },
   {
    "name": "Halifax",
    "lat": 44.6569,
    "lon": -63.5744,
    "nation": "Canada",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Hamburg",
    "lat": 53.5247,
    "lon": 9.9585,
    "nation": "Germany",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Hamilton",
-   "lat": 32.2911,
-   "lon": -64.7764,
-   "nation": "Bermuda",
-   "rank": 5
+   "name": "Havana",
+   "lat": 23.1339,
+   "lon": -82.3661,
+   "nation": "Cuba",
+   "from": "town"
   },
   {
-   "name": "Hilo",
-   "lat": 19.7333,
-   "lon": -155.0686,
-   "nation": "US",
-   "rank": 5
+   "name": "Helsinki",
+   "lat": 60.16,
+   "lon": 24.96,
+   "nation": "Finland",
+   "from": "port"
   },
   {
-   "name": "Hiroshima",
-   "lat": 34.3653,
-   "lon": 132.4214,
-   "nation": "Japan",
-   "rank": 5
+   "name": "Ho Chi Minh City",
+   "lat": 10.7939,
+   "lon": 106.7218,
+   "nation": "Vietnam",
+   "from": "port"
   },
   {
    "name": "Hobart",
    "lat": -42.8803,
    "lon": 147.3358,
    "nation": "Australia",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Hodeidah",
    "lat": 14.8336,
    "lon": 42.9353,
    "nation": "Yemen",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Honfleur",
-   "lat": 49.4222,
-   "lon": 0.2351,
-   "nation": "France",
-   "rank": 5
+   "name": "Hong Kong",
+   "lat": 22.3211,
+   "lon": 114.1562,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Honolulu",
+   "lat": 21.3094,
+   "lon": -157.8737,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Houston",
    "lat": 29.7392,
    "lon": -95.2021,
    "nation": "US",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Inverness",
-   "lat": 57.4867,
-   "lon": -4.2347,
-   "nation": "UK",
-   "rank": 5
+   "name": "Incheon",
+   "lat": 37.4781,
+   "lon": 126.6403,
+   "nation": "South Korea",
+   "from": "town"
   },
   {
-   "name": "Iquique",
-   "lat": -20.2028,
-   "lon": -70.1518,
-   "nation": "Chile",
-   "rank": 5
-  },
-  {
-   "name": "Iraklion",
-   "lat": 35.3456,
-   "lon": 25.1411,
-   "nation": "Greece",
-   "rank": 5
+   "name": "Istanbul",
+   "lat": 41.0128,
+   "lon": 28.9934,
+   "nation": "Turkey",
+   "from": "port"
   },
   {
    "name": "Izmir",
    "lat": 38.4439,
    "lon": 27.1539,
    "nation": "Turkey",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Juneau",
-   "lat": 58.3792,
-   "lon": -134.67,
+   "name": "Jacksonville",
+   "lat": 30.3808,
+   "lon": -81.5592,
    "nation": "US",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Jawaharlal Nehru Port",
+   "lat": 18.95,
+   "lon": 72.93,
+   "nation": "India",
+   "from": "port"
+  },
+  {
+   "name": "Jeddah",
+   "lat": 21.4586,
+   "lon": 39.159,
+   "nation": "Saudi Arabia",
+   "from": "port"
+  },
+  {
+   "name": "Johor Bahru",
+   "lat": 1.482,
+   "lon": 103.7281,
+   "nation": "Malaysia",
+   "from": "town"
+  },
+  {
+   "name": "Jubail",
+   "lat": 27.0286,
+   "lon": 49.6709,
+   "nation": "Saudi Arabia",
+   "from": "port"
   },
   {
    "name": "Kaliningrad",
    "lat": 54.7,
    "lon": 20.4555,
    "nation": "Russia",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Kandla",
+   "lat": 23.0136,
+   "lon": 70.2223,
+   "nation": "India",
+   "from": "port"
   },
   {
    "name": "Kaohsiung",
    "lat": 22.5653,
    "lon": 120.3071,
    "nation": "Taiwan",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Kingstown",
-   "lat": 13.1692,
-   "lon": -61.2429,
-   "nation": "Saint Vincent and the Grenadines",
-   "rank": 5
+   "name": "Karachi",
+   "lat": 24.835,
+   "lon": 66.9737,
+   "nation": "Pakistan",
+   "from": "port"
+  },
+  {
+   "name": "Keelung",
+   "lat": 25.2208,
+   "lon": 121.7258,
+   "nation": "Taiwan",
+   "from": "port"
+  },
+  {
+   "name": "Kiel",
+   "lat": 54.3308,
+   "lon": 10.1569,
+   "nation": "Germany",
+   "from": "port"
+  },
+  {
+   "name": "Kingston",
+   "lat": 17.9817,
+   "lon": -76.8248,
+   "nation": "Jamaica",
+   "from": "port"
+  },
+  {
+   "name": "Klaipeda",
+   "lat": 55.6872,
+   "lon": 21.1342,
+   "nation": "Lithuania",
+   "from": "port"
+  },
+  {
+   "name": "Klang",
+   "lat": 3.0433,
+   "lon": 101.4471,
+   "nation": "Malaysia",
+   "from": "town"
   },
   {
    "name": "Kobe",
    "lat": 34.6842,
    "lon": 135.2381,
    "nation": "Japan",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Kourou",
-   "lat": 5.1589,
-   "lon": -52.6243,
-   "nation": "France",
-   "rank": 5
+   "name": "Kochi",
+   "lat": 9.96,
+   "lon": 76.23,
+   "nation": "India",
+   "from": "port"
+  },
+  {
+   "name": "Kolkata",
+   "lat": 22.55,
+   "lon": 88.31,
+   "nation": "India",
+   "from": "port"
+  },
+  {
+   "name": "Kure",
+   "lat": 34.251,
+   "lon": 132.5656,
+   "nation": "Japan",
+   "from": "town"
   },
   {
    "name": "La Guaira",
    "lat": 10.6028,
    "lon": -66.9402,
    "nation": "Venezuela",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Larnaca",
-   "lat": 34.9242,
-   "lon": 33.6393,
-   "nation": "Cyprus",
-   "rank": 5
+   "name": "La Spezia",
+   "lat": 44.0872,
+   "lon": 9.8504,
+   "nation": "Italy",
+   "from": "port"
   },
   {
-   "name": "Libreville",
-   "lat": 0.4008,
-   "lon": 9.4337,
-   "nation": "Gabon",
-   "rank": 5
+   "name": "Laem Chabang",
+   "lat": 13.0739,
+   "lon": 100.8909,
+   "nation": "Thailand",
+   "from": "port"
   },
   {
-   "name": "Limassol",
-   "lat": 34.65,
-   "lon": 33.0177,
-   "nation": "Cyprus",
-   "rank": 5
+   "name": "Lagos",
+   "lat": 6.4452,
+   "lon": 3.3896,
+   "nation": "Nigeria",
+   "from": "town"
   },
   {
-   "name": "Limerick",
-   "lat": 52.6628,
-   "lon": -8.6333,
-   "nation": "Ireland",
-   "rank": 5
+   "name": "Las Palmas",
+   "lat": 28.1,
+   "lon": -15.43,
+   "nation": "Spain",
+   "from": "town"
   },
   {
-   "name": "Lobito",
-   "lat": -12.3369,
-   "lon": 13.5693,
-   "nation": "Angola",
-   "rank": 5
+   "name": "Latakia",
+   "lat": 35.54,
+   "lon": 35.78,
+   "nation": "Syria",
+   "from": "town"
+  },
+  {
+   "name": "Lazaro Cardenas",
+   "lat": 17.9587,
+   "lon": -102.2,
+   "nation": "Mexico",
+   "from": "town"
+  },
+  {
+   "name": "Le Havre",
+   "lat": 49.4669,
+   "lon": 0.1737,
+   "nation": "France",
+   "from": "port"
+  },
+  {
+   "name": "Lianyungang",
+   "lat": 34.7453,
+   "lon": 119.4085,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Lisbon",
+   "lat": 38.7,
+   "lon": -9.16,
+   "nation": "Portugal",
+   "from": "port"
+  },
+  {
+   "name": "Liverpool",
+   "lat": 53.4364,
+   "lon": -3.0072,
+   "nation": "UK",
+   "from": "port"
   },
   {
    "name": "Lome",
    "lat": 6.1392,
    "lon": 1.2849,
    "nation": "Togo",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Longview",
-   "lat": 46.1128,
-   "lon": -122.967,
+   "name": "London",
+   "lat": 51.5028,
+   "lon": -0.0672,
+   "nation": "UK",
+   "from": "port"
+  },
+  {
+   "name": "Long Beach",
+   "lat": 33.7489,
+   "lon": -118.2007,
    "nation": "US",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Lulea",
-   "lat": 65.5789,
-   "lon": 22.1583,
-   "nation": "Sweden",
-   "rank": 5
+   "name": "Los Angeles",
+   "lat": 33.7319,
+   "lon": -118.2597,
+   "nation": "US",
+   "from": "port"
   },
   {
-   "name": "Manado",
-   "lat": 1.4819,
-   "lon": 124.8259,
+   "name": "Luanda",
+   "lat": -8.7839,
+   "lon": 13.2509,
+   "nation": "Angola",
+   "from": "port"
+  },
+  {
+   "name": "Magadan",
+   "lat": 59.575,
+   "lon": 150.81,
+   "nation": "Russia",
+   "from": "town"
+  },
+  {
+   "name": "Makassar",
+   "lat": -5.138,
+   "lon": 119.4301,
    "nation": "Indonesia",
-   "rank": 5
+   "from": "town"
+  },
+  {
+   "name": "Manama",
+   "lat": 26.2361,
+   "lon": 50.5831,
+   "nation": "Bahrain",
+   "from": "town"
+  },
+  {
+   "name": "Manila",
+   "lat": 14.5242,
+   "lon": 120.9434,
+   "nation": "Philippines",
+   "from": "port"
+  },
+  {
+   "name": "Manzanillo",
+   "lat": 19.0706,
+   "lon": -104.3009,
+   "nation": "Mexico",
+   "from": "port"
   },
   {
    "name": "Maputo",
    "lat": -25.9728,
    "lon": 32.5571,
    "nation": "Mozambique",
-   "rank": 5
-  },
-  {
-   "name": "Mar del Plata",
-   "lat": -38.0428,
-   "lon": -57.5333,
-   "nation": "Argentina",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Maracaibo",
    "lat": 10.6836,
    "lon": -71.5883,
    "nation": "Venezuela",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Mariel",
-   "lat": 23.0064,
-   "lon": -82.756,
-   "nation": "Cuba",
-   "rank": 5
+   "name": "Marseille",
+   "lat": 43.3294,
+   "lon": 5.3413,
+   "nation": "France",
+   "from": "port"
   },
   {
-   "name": "Mazatlan",
-   "lat": 23.1922,
-   "lon": -106.3934,
-   "nation": "Mexico",
-   "rank": 5
+   "name": "Massawa",
+   "lat": 15.61,
+   "lon": 39.46,
+   "nation": "Eritrea",
+   "from": "port"
+  },
+  {
+   "name": "Melbourne",
+   "lat": -37.8328,
+   "lon": 144.9172,
+   "nation": "Australia",
+   "from": "port"
+  },
+  {
+   "name": "Mersin",
+   "lat": 36.7969,
+   "lon": 34.6406,
+   "nation": "Turkey",
+   "from": "port"
+  },
+  {
+   "name": "Miami",
+   "lat": 25.775,
+   "lon": -80.167,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Mobile",
+   "lat": 30.7114,
+   "lon": -88.0378,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Mogadishu",
    "lat": 2.0289,
    "lon": 45.3409,
    "nation": "Somalia",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Monaco",
-   "lat": 43.7319,
-   "lon": 7.4209,
-   "nation": "Monaco",
-   "rank": 5
-  },
-  {
-   "name": "Monrovia",
-   "lat": 6.3456,
-   "lon": -10.7938,
-   "nation": "Liberia",
-   "rank": 5
+   "name": "Mombasa",
+   "lat": -4.0531,
+   "lon": 39.6221,
+   "nation": "Kenya",
+   "from": "port"
   },
   {
    "name": "Montevideo",
    "lat": -34.9006,
    "lon": -56.2042,
    "nation": "Uruguay",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Moroni",
-   "lat": -11.7014,
-   "lon": 43.2432,
-   "nation": "Comoros",
-   "rank": 5
+   "name": "Montreal",
+   "lat": 45.5436,
+   "lon": -73.5246,
+   "nation": "Canada",
+   "from": "port"
+  },
+  {
+   "name": "Mumbai",
+   "lat": 19.0684,
+   "lon": 72.8758,
+   "nation": "India",
+   "from": "town"
+  },
+  {
+   "name": "Murmansk",
+   "lat": 68.9725,
+   "lon": 33.0415,
+   "nation": "Russia",
+   "from": "port"
   },
   {
    "name": "Muscat",
    "lat": 23.6067,
    "lon": 58.409,
    "nation": "Oman",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Nagasaki",
-   "lat": 32.7403,
-   "lon": 129.8595,
+   "name": "Nagoya",
+   "lat": 35.1569,
+   "lon": 136.913,
    "nation": "Japan",
-   "rank": 5
+   "from": "town"
   },
   {
-   "name": "Nanaimo",
-   "lat": 49.1694,
-   "lon": -123.9264,
-   "nation": "Canada",
-   "rank": 5
+   "name": "Naha",
+   "lat": 26.2072,
+   "lon": 127.673,
+   "nation": "Japan",
+   "from": "town"
   },
   {
-   "name": "Nelson",
-   "lat": -41.2597,
-   "lon": 173.272,
-   "nation": "New Zealand",
-   "rank": 5
+   "name": "Nakhodka",
+   "lat": 42.8047,
+   "lon": 132.9076,
+   "nation": "Russia",
+   "from": "port"
+  },
+  {
+   "name": "Nampo",
+   "lat": 38.7689,
+   "lon": 125.4505,
+   "nation": "North Korea",
+   "from": "town"
+  },
+  {
+   "name": "Naples",
+   "lat": 40.842,
+   "lon": 14.2431,
+   "nation": "Italy",
+   "from": "town"
+  },
+  {
+   "name": "Narvik",
+   "lat": 68.4386,
+   "lon": 17.4186,
+   "nation": "Norway",
+   "from": "port"
+  },
+  {
+   "name": "New Orleans",
+   "lat": 29.9342,
+   "lon": -90.0564,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "New York",
+   "lat": 40.6883,
+   "lon": -74.0243,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Ningbo",
    "lat": 29.8667,
    "lon": 121.5534,
    "nation": "China",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Nome",
-   "lat": 64.4983,
-   "lon": -165.4251,
+   "name": "Norfolk",
+   "lat": 36.9019,
+   "lon": -76.2925,
    "nation": "US",
-   "rank": 5
-  },
-  {
-   "name": "Norrkoping",
-   "lat": 58.6103,
-   "lon": 16.2257,
-   "nation": "Sweden",
-   "rank": 5
-  },
-  {
-   "name": "Nouakchott",
-   "lat": 18.0353,
-   "lon": -16.0214,
-   "nation": "Mauritania",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Noumea",
    "lat": -22.2597,
    "lon": 166.4259,
    "nation": "New Caledonia",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Odessa",
+   "name": "Novorossiysk",
+   "lat": 44.715,
+   "lon": 37.8044,
+   "nation": "Russia",
+   "from": "port"
+  },
+  {
+   "name": "Oakland",
+   "lat": 37.7994,
+   "lon": -122.3012,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Odesa",
    "lat": 46.5011,
    "lon": 30.737,
    "nation": "Ukraine",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Otaru",
-   "lat": 43.1969,
-   "lon": 141.0167,
+   "name": "Oran",
+   "lat": 35.7125,
+   "lon": -0.6367,
+   "nation": "Algeria",
+   "from": "port"
+  },
+  {
+   "name": "Osaka",
+   "lat": 34.6358,
+   "lon": 135.4339,
    "nation": "Japan",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Ottawa",
-   "lat": 45.43,
-   "lon": -75.7,
-   "nation": "Canada",
-   "rank": 5
+   "name": "Oslo",
+   "lat": 59.8972,
+   "lon": 10.7346,
+   "nation": "Norway",
+   "from": "port"
   },
   {
    "name": "Papeete",
    "lat": -17.5311,
    "lon": -149.5697,
    "nation": "French Polynesia",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Paramaribo",
    "lat": 5.82,
    "lon": -55.139,
    "nation": "Suriname",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Paranagua",
    "lat": -25.5008,
    "lon": -48.5191,
    "nation": "Brazil",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Penang",
+   "lat": 5.4136,
+   "lon": 100.3294,
+   "nation": "Malaysia",
+   "from": "town"
+  },
+  {
+   "name": "Petropavlovsk-Kamchatsky",
+   "lat": 53.062,
+   "lon": 158.623,
+   "nation": "Russia",
+   "from": "town"
+  },
+  {
+   "name": "Philadelphia",
+   "lat": 39.8953,
+   "lon": -75.1346,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Piraeus",
+   "lat": 37.9372,
+   "lon": 23.6565,
+   "nation": "Greece",
+   "from": "port"
   },
   {
    "name": "Plymouth",
-   "lat": 16.7033,
-   "lon": -62.2198,
-   "nation": "Antigua and Barbuda",
-   "rank": 5
+   "lat": 50.3647,
+   "lon": -4.1541,
+   "nation": "UK",
+   "from": "port"
   },
   {
-   "name": "Pointe Noire",
-   "lat": -4.7844,
-   "lon": 11.8269,
-   "nation": "Congo",
-   "rank": 5
+   "name": "Port Blair",
+   "lat": 11.6722,
+   "lon": 92.7239,
+   "nation": "India",
+   "from": "port"
   },
   {
-   "name": "Pointe-a-Pitre",
-   "lat": 16.2339,
-   "lon": -61.5385,
-   "nation": "France",
-   "rank": 5
-  },
-  {
-   "name": "Ponta Delgada",
-   "lat": 37.7369,
-   "lon": -25.6588,
-   "nation": "Portugal",
-   "rank": 5
-  },
-  {
-   "name": "Port Gentil",
-   "lat": -0.7119,
-   "lon": 8.7853,
-   "nation": "Gabon",
-   "rank": 5
+   "name": "Port Elizabeth",
+   "lat": -33.9614,
+   "lon": 25.6353,
+   "nation": "South Africa",
+   "from": "port"
   },
   {
    "name": "Port Harcourt",
    "lat": 4.7692,
    "lon": 7.0032,
    "nation": "Nigeria",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Port Hedland",
+   "lat": -20.3175,
+   "lon": 118.5732,
+   "nation": "Australia",
+   "from": "port"
   },
   {
    "name": "Port Moresby",
    "lat": -9.4672,
    "lon": 147.1511,
    "nation": "Papua New Guinea",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Port Said",
+   "lat": 31.2533,
+   "lon": 32.306,
+   "nation": "Egypt",
+   "from": "port"
   },
   {
    "name": "Port Sudan",
    "lat": 19.6158,
    "lon": 37.2216,
    "nation": "Sudan",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Port Vila",
-   "lat": -17.7472,
-   "lon": 168.3058,
-   "nation": "Vanuatu",
-   "rank": 5
+   "name": "Port of Spain",
+   "lat": 10.652,
+   "lon": -61.517,
+   "nation": "Trinidad and Tobago",
+   "from": "town"
+  },
+  {
+   "name": "Portland",
+   "lat": 45.6058,
+   "lon": -122.7837,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Porto",
-   "lat": 41.1411,
-   "lon": -8.6186,
+   "lat": 41.185,
+   "lon": -8.6929,
    "nation": "Portugal",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Porto Alegre",
-   "lat": -30.0175,
-   "lon": -51.2241,
-   "nation": "Brazil",
-   "rank": 5
+   "name": "Portsmouth",
+   "lat": 50.8075,
+   "lon": -1.1,
+   "nation": "UK",
+   "from": "port"
+  },
+  {
+   "name": "Poti",
+   "lat": 42.155,
+   "lon": 41.6528,
+   "nation": "Georgia",
+   "from": "port"
   },
   {
    "name": "Prince Rupert",
    "lat": 54.3097,
    "lon": -130.337,
    "nation": "Canada",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Puerto Cortes",
-   "lat": 15.8333,
-   "lon": -87.9402,
-   "nation": "Honduras",
-   "rank": 5
-  },
-  {
-   "name": "Puerto Montt",
-   "lat": -41.4836,
-   "lon": -72.9544,
+   "name": "Punta Arenas",
+   "lat": -53.1683,
+   "lon": -70.9048,
    "nation": "Chile",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Qingdao",
+   "lat": 36.0958,
+   "lon": 120.317,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Qinzhou",
+   "lat": 21.9504,
+   "lon": 108.62,
+   "nation": "China",
+   "from": "town"
   },
   {
    "name": "Quebec",
    "lat": 46.8058,
    "lon": -71.209,
    "nation": "Canada",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Recife",
    "lat": -8.0536,
    "lon": -34.869,
    "nation": "Brazil",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Reykjavik",
    "lat": 64.1483,
    "lon": -21.8379,
    "nation": "Iceland",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Richards Bay",
+   "lat": -28.8047,
+   "lon": 32.0562,
+   "nation": "South Africa",
+   "from": "port"
+  },
+  {
+   "name": "Riga",
+   "lat": 57.0078,
+   "lon": 24.0881,
+   "nation": "Latvia",
+   "from": "port"
+  },
+  {
+   "name": "Rijeka",
+   "lat": 45.3275,
+   "lon": 14.4223,
+   "nation": "Croatia",
+   "from": "port"
+  },
+  {
+   "name": "Rio Grande",
+   "lat": -32.0561,
+   "lon": -52.0762,
+   "nation": "Brazil",
+   "from": "port"
+  },
+  {
+   "name": "Rio de Janeiro",
+   "lat": -22.8831,
+   "lon": -43.1918,
+   "nation": "Brazil",
+   "from": "port"
+  },
+  {
+   "name": "Rizhao",
+   "lat": 35.4304,
+   "lon": 119.45,
+   "nation": "China",
+   "from": "town"
+  },
+  {
+   "name": "Rostock",
+   "lat": 54.1525,
+   "lon": 12.1179,
+   "nation": "Germany",
+   "from": "port"
   },
   {
    "name": "Rotterdam",
    "lat": 51.9272,
    "lon": 4.2929,
    "nation": "Netherlands",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Saint-John",
-   "lat": 45.2678,
-   "lon": -66.0599,
-   "nation": "Canada",
-   "rank": 5
+   "name": "Salalah",
+   "lat": 16.9417,
+   "lon": 54.0032,
+   "nation": "Oman",
+   "from": "port"
   },
   {
    "name": "Salvador",
    "lat": -12.9586,
    "lon": -38.5048,
    "nation": "Brazil",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "San Diego",
+   "lat": 32.6844,
+   "lon": -117.1572,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "San Francisco",
+   "lat": 37.7886,
+   "lon": -122.4009,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "San Juan",
+   "lat": 18.4361,
+   "lon": -66.0913,
+   "nation": "Puerto Rico",
+   "from": "port"
   },
   {
    "name": "Santos",
    "lat": -23.9689,
    "lon": -46.3005,
    "nation": "Brazil",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Senipah",
-   "lat": -1.05,
-   "lon": 117.2167,
-   "nation": "Indonesia",
-   "rank": 5
+   "name": "Sanya",
+   "lat": 18.2397,
+   "lon": 109.5005,
+   "nation": "China",
+   "from": "port"
   },
   {
-   "name": "Seydisfjordur",
-   "lat": 65.2628,
-   "lon": -14.0042,
-   "nation": "Iceland",
-   "rank": 5
+   "name": "Sasebo",
+   "lat": 33.1569,
+   "lon": 129.7078,
+   "nation": "Japan",
+   "from": "port"
+  },
+  {
+   "name": "Savannah",
+   "lat": 32.1108,
+   "lon": -81.1225,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Seattle",
+   "lat": 47.6022,
+   "lon": -122.3597,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Sevastopol",
+   "lat": 44.6189,
+   "lon": 33.5415,
+   "nation": "Russia",
+   "from": "port"
+  },
+  {
+   "name": "Shanghai",
+   "lat": 31.2219,
+   "lon": 121.4872,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Shenzhen",
+   "lat": 22.5481,
+   "lon": 114.0612,
+   "nation": "China",
+   "from": "town"
+  },
+  {
+   "name": "Sines",
+   "lat": 37.9428,
+   "lon": -8.867,
+   "nation": "Portugal",
+   "from": "port"
+  },
+  {
+   "name": "Singapore",
+   "lat": 1.2928,
+   "lon": 103.7221,
+   "nation": "Singapore",
+   "from": "port"
+  },
+  {
+   "name": "Southampton",
+   "lat": 50.9025,
+   "lon": -1.4244,
+   "nation": "UK",
+   "from": "port"
+  },
+  {
+   "name": "Split",
+   "lat": 43.515,
+   "lon": 16.4255,
+   "nation": "Croatia",
+   "from": "port"
+  },
+  {
+   "name": "St. John's",
+   "lat": 47.585,
+   "lon": -52.681,
+   "nation": "Canada",
+   "from": "town"
+  },
+  {
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.3,
+   "nation": "Russia",
+   "from": "port"
+  },
+  {
+   "name": "Stavanger",
+   "lat": 58.9789,
+   "lon": 5.7372,
+   "nation": "Norway",
+   "from": "port"
+  },
+  {
+   "name": "Stockholm",
+   "lat": 59.335,
+   "lon": 18.1094,
+   "nation": "Sweden",
+   "from": "port"
+  },
+  {
+   "name": "Subic Bay",
+   "lat": 14.8083,
+   "lon": 120.2748,
+   "nation": "Philippines",
+   "from": "port"
+  },
+  {
+   "name": "Suez",
+   "lat": 30.005,
+   "lon": 32.5499,
+   "nation": "Egypt",
+   "from": "town"
   },
   {
    "name": "Surabaya",
-   "lat": -7.6167,
-   "lon": 113.9167,
+   "lat": -7.2064,
+   "lon": 112.7239,
    "nation": "Indonesia",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Suva",
+   "lat": -18.1325,
+   "lon": 178.4211,
+   "nation": "Fiji",
+   "from": "port"
+  },
+  {
+   "name": "Sydney",
+   "lat": -33.8622,
+   "lon": 151.1892,
+   "nation": "Australia",
+   "from": "port"
+  },
+  {
+   "name": "Szczecin",
+   "lat": 53.4306,
+   "lon": 14.5858,
+   "nation": "Poland",
+   "from": "port"
+  },
+  {
+   "name": "Tacoma",
+   "lat": 47.2672,
+   "lon": -122.4042,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Taichung",
    "lat": 24.2583,
    "lon": 120.5039,
    "nation": "Taiwan",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Takoradi",
-   "lat": 4.8842,
-   "lon": -1.7385,
+   "name": "Tallinn",
+   "lat": 59.46,
+   "lon": 24.6908,
+   "nation": "Estonia",
+   "from": "port"
+  },
+  {
+   "name": "Tampa",
+   "lat": 27.93,
+   "lon": -82.4362,
+   "nation": "US",
+   "from": "port"
+  },
+  {
+   "name": "Tangier",
+   "lat": 35.7961,
+   "lon": -5.825,
+   "nation": "Morocco",
+   "from": "port"
+  },
+  {
+   "name": "Tanjung Priok",
+   "lat": -6.1014,
+   "lon": 106.8904,
+   "nation": "Indonesia",
+   "from": "port"
+  },
+  {
+   "name": "Taranto",
+   "lat": 40.4881,
+   "lon": 17.189,
+   "nation": "Italy",
+   "from": "port"
+  },
+  {
+   "name": "Tartus",
+   "lat": 34.8846,
+   "lon": 35.8866,
+   "nation": "Syria",
+   "from": "town"
+  },
+  {
+   "name": "Tema",
+   "lat": 5.6319,
+   "lon": 0.0074,
    "nation": "Ghana",
-   "rank": 5
-  },
-  {
-   "name": "Tampico",
-   "lat": 22.2369,
-   "lon": -97.8337,
-   "nation": "Mexico",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Thessaloniki",
    "lat": 40.635,
    "lon": 22.9177,
    "nation": "Greece",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Tianjin",
+   "lat": 39.0094,
+   "lon": 117.4565,
+   "nation": "China",
+   "from": "port"
   },
   {
    "name": "Tokyo",
    "lat": 35.6247,
    "lon": 139.7885,
    "nation": "Japan",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Toulon",
+   "lat": 43.1106,
+   "lon": 5.9048,
+   "nation": "France",
+   "from": "port"
+  },
+  {
+   "name": "Townsville",
+   "lat": -19.2508,
+   "lon": 146.8248,
+   "nation": "Australia",
+   "from": "port"
   },
   {
    "name": "Trieste",
    "lat": 45.645,
    "lon": 13.7542,
    "nation": "Italy",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Trincomalee",
+   "lat": 8.5583,
+   "lon": 81.2039,
+   "nation": "Sri Lanka",
+   "from": "port"
+  },
+  {
+   "name": "Tripoli",
+   "lat": 32.9075,
+   "lon": 13.1936,
+   "nation": "Libya",
+   "from": "port"
   },
   {
    "name": "Tromso",
    "lat": 69.6558,
    "lon": 18.9688,
    "nation": "Norway",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Trondheim",
    "lat": 63.4378,
    "lon": 10.389,
    "nation": "Norway",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Tunis",
+   "lat": 36.8,
+   "lon": 10.25,
+   "nation": "Tunisia",
+   "from": "port"
+  },
+  {
+   "name": "Ulsan",
+   "lat": 35.4878,
+   "lon": 129.3856,
+   "nation": "South Korea",
+   "from": "port"
+  },
+  {
+   "name": "Ushuaia",
+   "lat": -54.8094,
+   "lon": -68.3009,
+   "nation": "Argentina",
+   "from": "port"
+  },
+  {
+   "name": "Valdez",
+   "lat": 61.1036,
+   "lon": -146.3571,
+   "nation": "US",
+   "from": "port"
   },
   {
    "name": "Valencia",
    "lat": 39.4442,
    "lon": -0.3184,
    "nation": "Spain",
-   "rank": 5
+   "from": "port"
+  },
+  {
+   "name": "Valletta",
+   "lat": 35.8997,
+   "lon": 14.5147,
+   "nation": "Malta",
+   "from": "town"
+  },
+  {
+   "name": "Valparaiso",
+   "lat": -33.0353,
+   "lon": -71.6191,
+   "nation": "Chile",
+   "from": "port"
+  },
+  {
+   "name": "Vancouver",
+   "lat": 49.2978,
+   "lon": -123.0714,
+   "nation": "Canada",
+   "from": "port"
   },
   {
    "name": "Varna",
    "lat": 43.1944,
    "lon": 27.8886,
    "nation": "Bulgaria",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Victoria",
-   "lat": 48.4311,
-   "lon": -123.4065,
-   "nation": "Canada",
-   "rank": 5
+   "name": "Venice",
+   "lat": 45.4387,
+   "lon": 12.335,
+   "nation": "Italy",
+   "from": "town"
+  },
+  {
+   "name": "Veracruz",
+   "lat": 19.2083,
+   "lon": -96.1337,
+   "nation": "Mexico",
+   "from": "port"
   },
   {
    "name": "Visakhapatnam",
    "lat": 17.6933,
    "lon": 83.2872,
    "nation": "India",
-   "rank": 5
+   "from": "port"
   },
   {
    "name": "Vladivostok",
    "lat": 43.0944,
    "lon": 131.8878,
    "nation": "Russia",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Vyborg",
-   "lat": 60.705,
-   "lon": 28.7264,
-   "nation": "Russia",
-   "rank": 5
+   "name": "Vung Tau",
+   "lat": 10.3554,
+   "lon": 107.085,
+   "nation": "Vietnam",
+   "from": "town"
   },
   {
-   "name": "Wewak",
-   "lat": -3.57,
-   "lon": 143.6505,
-   "nation": "Papua New Guinea",
-   "rank": 5
+   "name": "Walvis Bay",
+   "lat": -22.9406,
+   "lon": 14.5005,
+   "nation": "Namibia",
+   "from": "port"
+  },
+  {
+   "name": "Wellington",
+   "lat": -41.2775,
+   "lon": 174.7899,
+   "nation": "New Zealand",
+   "from": "port"
+  },
+  {
+   "name": "Wilhelmshaven",
+   "lat": 53.53,
+   "lon": 8.1221,
+   "nation": "Germany",
+   "from": "port"
+  },
+  {
+   "name": "Wonsan",
+   "lat": 39.1605,
+   "lon": 127.4308,
+   "nation": "North Korea",
+   "from": "town"
   },
   {
    "name": "Xiamen",
    "lat": 24.45,
    "lon": 118.02,
    "nation": "China",
-   "rank": 5
+   "from": "port"
   },
   {
-   "name": "Zadar",
-   "lat": 44.1175,
-   "lon": 15.2193,
-   "nation": "Croatia",
-   "rank": 5
+   "name": "Yanbu",
+   "lat": 24.0943,
+   "lon": 38.0493,
+   "nation": "Saudi Arabia",
+   "from": "town"
   },
   {
-   "name": "Zamboanga",
-   "lat": 6.9028,
-   "lon": 122.0714,
-   "nation": "Philippines",
-   "rank": 5
+   "name": "Yangon",
+   "lat": 16.7658,
+   "lon": 96.1688,
+   "nation": "Myanmar",
+   "from": "port"
+  },
+  {
+   "name": "Yantai",
+   "lat": 37.5711,
+   "lon": 121.389,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Yingkou",
+   "lat": 40.6958,
+   "lon": 122.2351,
+   "nation": "China",
+   "from": "port"
+  },
+  {
+   "name": "Yokohama",
+   "lat": 35.4364,
+   "lon": 139.6674,
+   "nation": "Japan",
+   "from": "port"
+  },
+  {
+   "name": "Yokosuka",
+   "lat": 35.3044,
+   "lon": 139.6544,
+   "nation": "Japan",
+   "from": "port"
+  },
+  {
+   "name": "Zeebrugge",
+   "lat": 51.3364,
+   "lon": 3.2046,
+   "nation": "Belgium",
+   "from": "port"
+  },
+  {
+   "name": "Zhanjiang",
+   "lat": 21.1697,
+   "lon": 110.4064,
+   "nation": "China",
+   "from": "port"
   }
  ],
  "airports": [
@@ -6094,7 +6077,7 @@
    "name": "Dubai Int'l",
    "lat": 25.2526,
    "lon": 55.3541,
-   "nation": "United Arab Emirates",
+   "nation": "UAE",
    "rank": 2,
    "code": "DXB"
   },
@@ -6238,7 +6221,7 @@
    "name": "Leonardo da Vinci Int'l",
    "lat": 41.7951,
    "lon": 12.2501,
-   "nation": "Vatican City",
+   "nation": "Italy",
    "rank": 2,
    "code": "FCO"
   },
