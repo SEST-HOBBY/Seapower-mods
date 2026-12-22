@@ -94,7 +94,33 @@ Steps 5 to 7 publish. They are the owner's decision each time.
 
 ## Play test of the full build
 
-To be recorded here after the test on the owner's PC.
+Played on the owner's PC by remote control on 22 December 2026 (UTC), with 231 Workshop mods, Keel 0.9.0 and Combat Cost Tracker 0.8.1. `0-Status.cmd` and `1-Test-Install.cmd` ran on Windows PowerShell 5.1 against the real item: 876 files written, 200 moved out. Afterwards every file of the installed item was hashed against the list `rebuild.py --item-list` writes: 6,540 expected, none missing, none different, and one extra, `Gallery/horizon-1920.jpg`, which staging leaves out. The logs are kept on that PC, not in this repository.
+
+The public beta was played in two sessions. The first ended at 21:26 UTC, when the PC's screens were lost three minutes into Northern Watch's first mission (Direct3D error 0x887A0005 in `Player.log`, after ordinary frame-rate lines; cause not known). The PC was restarted and the test went on.
+
+| List item | Result on the public beta 0.9.3 Build 261216b |
+| --- | --- |
+| 1. Start | Both sessions. Keel: 101 running, 1 with errors, 6 failed, 7 not started, the same as with 1.2.2. Runtime 1.15.0 runs; its start took 10.3 and 10.6 s. `Player.log` has `unit rules installed (mno-unit-rules/1, 08da0722)`, `mission editor date installed` and `mission editor world places installed`. No line names a `_SEST_stat` or `_Reload_SEST` file as an error, and the only exception is another mod's. |
+| 3. Northern Watch | Listed under Campaigns and, with its six missions, under Scenarios. From the campaign: the intro signal, the campaign map, the Task Force Builder (a Type 45, a Type 23 and a Tide-class tanker bought) and mission 1 with its briefing, at about 38 frames a second, with its METOC forecast and warning. Mission 6, North Cape, from Scenarios: the briefing with its photo card and chart, then the fight north of the Cape for some minutes with the cost panel counting both sides' missiles. No mission was played to its end. |
+| 4. Formation Manager and F11 | In mission 1 the bases button hid the "Banak air station" row and showed it again, and Ctrl + Alt + G did the same with both buttons following. In every mission and in the GCO battle the cost window opened as the compact panel with Details beside "Current mission". Details, Compact and the popped-out window were played with the first build of these changes (Runtime 1.14.4), not again with 1.15.0. |
+| 5. GCO | One [Dynamic] MNO entry, Global Command Operations; Northern Flank and Northern Sea Route are gone. The new-campaign page counts 10 fleets (345 ships), 143 bases and 1 front. A new game as Theatre Commander shows the Arctic bases, the patrols in the Barents and Chukchi Seas and the sea ice. The career page offers ten US Navy posts, among them a submarine in the Barents Sea north of the Kola Inlet, whose first order names Zaozersk, Severomorsk, Gadzhiyevo and Olenya. A career in the Gulf of Oman with two cruisers got its order to hold the Strait of Hormuz and a contact report 22 nm from Jask at once; the battle loaded with its photo card and chart, ran in the strait and was left through End battle; the campaign printed a victory report with its track chart and two awards. |
+| 6. Saved career | The owner's GCO career saved under 1.2.2 on 21 December loads. |
+| 7. Mission Editor | A new mission opens on 23 December 2026 at 10:00. The year list ends at 2040. At world zoom the map shows places across the Americas, Africa and the Arctic; over Europe and the United States their names overlap at that zoom. `Player.log`: the game's own lists of places 10, MNO's 7; "2 city lists from the mission, 15 more shown". |
+| 8. Reload beside a supply ship | A test mission ([playtest](playtest), copied into the game's `user/missions` folder) put six stopped ships within a mile of USNS Supply, three of them with one missile in each anti-ship launcher. `usn_ddg_burke_f1_051` and `fr_ddg_horizon`, both read from their authors' files now that MNO's copies are gone, went from 2 to 8 missiles within three minutes. `usn_lcs_freedom_suw_early` and `ae_cvl_dedalo` loaded. The game's own Long Beach went from 2 to 8 as well: [CT] TRAM, a Required Item, ships its own extension for that hull with the same key. MNO's rule left it alone (the Runtime logs no line for it). |
+| 9. Encyclopedia | Pictures show for the Type 052D, Shandong, the Kirov class, the Lada class and the WZ-7, each with its credit line. The Type 052D reads 30 knots. The Osa and the Su-30SM were not looked up. |
+| 10. AIM-120D-3 | In the same test mission an F/A-18E with the `MH_CAP_120` load carries 4 AIM-9X, 4 AIM-120D3 on the wing stations and 2 AIM-120D-3. |
+
+In that mission the Su-25 shows its corrected ceiling of 22,966 ft and the altitude steps of the stub. The beta marks an efficient altitude of its own in the height menu (22,000 ft for the Su-25 at that load, 33,500 ft for the F/A-18E), so the corrected cruise altitude cannot be read off that menu.
+
+Seen in the test and not changed:
+
+- The Runtime's log lines for the GCO side choice and commander name still name the two removed campaigns.
+- Dynamic Campaign Mod's warnings on GCO are the ones it gave with 1.2.2's world: the land cells "baked from an older campaign.json" (the grid still loads, 450 cells), 83 named ships "the game has no hull of", `usn_mh-60r_26` without a unit file, and no paper for the story `war_breaks_out`.
+
+### Checks before the test
+
+- The 21 mods were rechecked from the PC's Workshop record at 21:01 UTC. One had updated again since the snapshot: Modern US Navy, at 19:03 UTC. It changes 21 Burke hull files MNO neither copies nor patches, and gives the two Freedom-class LCS hulls a roll-up hangar. 1.2.2 still carries whole copies of those two hulls that name the old hangar door; 1.2.3 removes both copies, and every section their reload patches name still exists in the author's files.
+- The full test suite on the build: 887 passed and 6 failed. One was a real fault and is fixed: the corrected cruise altitude of the Su-25 and Su-25SM3 (16,400 ft) sat below an altitude step of 20,000 ft, which the game would have taken as the cruise altitude. The stat-fixes builder now drops altitude steps above a corrected cruise altitude. The other five are about the development tree, not about the update: the strict release-consistency check and the upload manifest, which fail on the 1.2.2 tree as well, and three that check the whole built edition in `integration/dist` (two on its battle briefing pictures, one on the file count its read-me promises). That edition is not rebuilt as a whole for 1.2.3; `rebuild.py` checks each file the update takes from it against the hash recorded in `update.json`.
 
 ## Play test of the first, nine-file build, 22 and 23 December 2026
 
