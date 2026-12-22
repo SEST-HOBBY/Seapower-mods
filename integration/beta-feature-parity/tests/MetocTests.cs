@@ -130,6 +130,25 @@ static class MetocTests
     {
         var k = MetocKind.DcmModel;
         var a = F(k, Clock, S(3), S(3), S(4), S(5), S(5), S(5));
+        Check(Metoc.BriefDue(null, Clock) && !Metoc.BriefDue(Clock, Clock.AddMinutes(15)) &&
+              !Metoc.BriefDue(Clock, Clock.AddMinutes(59)) && Metoc.BriefDue(Clock, Clock.AddMinutes(60)) &&
+              Metoc.BriefDue(Clock, Clock.AddMinutes(-1)), "brief Intel uses game time, resets on rewind");
+        bool held = false;
+        DateTime? last = null;
+        bool first = Metoc.BriefNow(true, ref held, last, Clock);
+        last = Clock;
+        bool inside = Metoc.BriefNow(true, ref held, last, Clock.AddMinutes(20));
+        bool stillHeld = held && !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(59));
+        bool noLog = !Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(61), ready: false) && held;
+        bool onTheHour = Metoc.BriefNow(false, ref held, last, Clock.AddMinutes(62)) && !held;
+        bool quiet = !Metoc.BriefNow(false, ref held, Clock.AddMinutes(62), Clock.AddMinutes(130));
+        Check(first && !inside && stillHeld && noLog && onTheHour && quiet,
+              "a significant forecast inside the hour is held and goes out when the hour is up (and the log exists), not dropped; a quiet hour posts nothing");
+        Check(!Metoc.NewHazard(S(4), S(5, rain: true)) && Metoc.NewHazard(S(5), S(6)) &&
+              Metoc.NewHazard(S(4), S(4, fog: true)) && Metoc.NewHazard(S(4), S(4, thunder: true)),
+              "ordinary squalls do not repeat warnings, new hazards do");
+        Check(Metoc.Brief(a, "Hobart").Contains("Hobart") && !Metoc.Brief(a, "Hobart").Contains("Expected"),
+              "brief format omits the full timetable");
         Check(Metoc.Significant(null, a), "the first forecast is issued");
         Check(!Metoc.Significant(a, F(k, Clock.AddMinutes(30), S(3), S(4), S(4), S(5), S(5), S(5))), "the same picture half an hour on: no new entry (a one-step drift)");
         Check(!Metoc.Significant(a, F(k, Clock.AddHours(1), S(3), S(4), S(5), S(5), S(5), S(5))), "an hour on, the old +3 h now at +2: compared at the same moment");
@@ -262,6 +281,17 @@ static class MetocTests
         Check(due == changes[1] && before.Rain && !after.Rain, "the clearing's warning, from the weather in play");
         string text = Metoc.WarningText(new DateTime(2028, 10, 18, 9, 23, 40), before, after, "Arafura Sea");
         Check(text == "METOC WARNING 0923 Arafura Sea (mission timetable): expected within 15 min: sea state easing 3 to 2, rain ends.", "warning text: " + text);
+
+        var compact = new MetocForecast();
+        var briefKeys = new HashSet<string>();
+        compact.Windows.Add(new MetocWindow { Key = "rain", LeadHours = 0.05 });
+        compact.Windows.Add(new MetocWindow { Key = "storm", LeadHours = 0.08 });
+        Metoc.MarkBriefCovered(compact, briefKeys);
+        Check(briefKeys.SetEquals(new[] { "rain" }), "second imminent hazard remains eligible");
+        compact.Windows.Clear();
+        compact.Windows.Add(new MetocWindow { Key = "later", LeadHours = 1 });
+        Metoc.MarkBriefCovered(compact, briefKeys);
+        Check(!briefKeys.Contains("later"), "later hazards retain their lead-time warnings");
 
         var covered = new HashSet<string>();
         Metoc.MarkCovered(1080 - 300, changes, covered);

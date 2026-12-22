@@ -698,6 +698,13 @@ class BuiltCampaigns(unittest.TestCase):
                 # with its own nation's awards, or with the fictional ribbons
                 # and the host's unit award only.
                 awarded, unit = awards.award_nations(slug)
+                if not awarded:
+                    # Northern Watch: four nations offered, fictional ribbons only.
+                    m = re.search(r"No commander here receives a national award; (.*?) "
+                                  r"commanders? receives? the fictional ribbons", page)
+                    self.assertTrue(m, slug)
+                    self.assertEqual(re.split(r", | and ", m[1]), [awards.ADJECTIVE[n][0] for n in offered])
+                    continue
                 m = re.search(r"commander can receive\. (.*?)(?: commanders? receives? their own "
                               r"nation's awards| awards go to an? [\w ]+ commander only); (.*?) "
                               r"commanders? receives? the fictional ribbons and the group's (.*?) only\.",

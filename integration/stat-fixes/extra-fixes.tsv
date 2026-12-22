@@ -1,0 +1,57 @@
+# Reviewed additions to the fix list, read by curate.py after its own EXTRA rows.
+# 22 Dec 2026: Russian, Chinese and Iranian units (red force review).
+target	key	value	published	source	note
+aircraft/wp_su-30sm.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	65,000 ft, above the published service ceiling; the same figure the pack already gives wp_su_30sm
+aircraft/wp_su-30sm2.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	65,000 ft, above the published service ceiling; the same figure the pack already gives wp_su_30sm
+aircraft/wp_su-30m.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	65,000 ft, above the published service ceiling; the same figure the pack already gives wp_su_30sm
+aircraft/wp_su-30mkk.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30MKK&oldid=1386955040	65,000 ft, above the published service ceiling
+aircraft/plaaf_j-16.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	above the published service ceiling
+aircraft/plaf_j16a.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	above the published service ceiling
+aircraft/plaaf_j16d.ini	Ceiling	56759	17,300 m (56,759 ft)	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	above the published service ceiling
+aircraft/wp_su-35s.ini	Ceiling	59055	18,000 m (59,055 ft)	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-35&oldid=1390685126	65,000 ft, above the published service ceiling
+aircraft/wp_su-30m.ini	PerEngineMaxThrust	74500	AL-31F: 74.5 kN dry	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	132.4 kN dry is more than the AL-31F gives in afterburner
+aircraft/wp_su-30mkk.ini	PerEngineMaxThrust	74500	AL-31F: 74.5 kN dry	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	132.4 kN dry is more than the AL-31F gives in afterburner
+aircraft/wp_su-30m.ini	PerEngineMaxAfterburnerThrust	122600	AL-31F: 122.58 kN with afterburner	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30&oldid=1392148248	145 kN is the Su-35 engine class, not the AL-31F
+aircraft/wp_su-30mkk.ini	PerEngineMaxAfterburnerThrust	122600	AL-31F: 122.6 kN with afterburner	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-30MKK&oldid=1386955040	145 kN is the Su-35 engine class, not the AL-31F
+aircraft/plaf_j16a.ini	PerEngineMaxThrust	89700	WS-10: 89.7 kN dry	https://en.wikipedia.org/w/index.php?title=Shenyang_WS-10&oldid=1392662563	152.4 kN dry is more than any WS-10 gives in afterburner
+aircraft/plaf_j16a.ini	PerEngineMaxAfterburnerThrust	135000	WS-10B: 135 kN with afterburner	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	185 kN is beyond every WS-10 model
+aircraft/plaf_j16a.ini	EmptyMass	18700	18,700 kg	https://en.wikipedia.org/w/index.php?title=Shenyang_J-16&oldid=1389302649	13,000 kg is 30% under the published empty weight; with 12,000 kg of fuel the aircraft stays under its 35,000 kg maximum take-off weight
+aircraft/plaaf_j-11bgh.ini	MaxFuel	9400	9,400 kg internal	https://en.wikipedia.org/w/index.php?title=Shenyang_J-11&oldid=1390158575	5,600 kg; the J-11BG and J-11A of the same mod already carry the published 9,400 kg
+aircraft/planaf_z-20j.ini	EmptyMass	5000	5,000 kg	https://en.wikipedia.org/w/index.php?title=Harbin_Z-20&oldid=1389448875	10,000 kg empty is the published maximum take-off weight, so the helicopter flew over it with any fuel; the Z-20F already has 5,000 kg
+aircraft/planaf_z-20j_pg.ini	EmptyMass	5000	5,000 kg	https://en.wikipedia.org/w/index.php?title=Harbin_Z-20&oldid=1389448875	10,000 kg empty is the published maximum take-off weight, so the helicopter flew over it with any fuel; the Z-20F already has 5,000 kg
+aircraft/iriaf_ah-1j.ini	Ceiling	10500	AH-1J: 10,500 ft	https://en.wikipedia.org/w/index.php?title=Bell_AH-1_SuperCobra&oldid=1390382224	21,000 ft is twice the published service ceiling
+aircraft/wp_su-25.ini	CruiseAltitude	16400	5,000 m (16,400 ft) with a full weapon load; 7,000 m clean	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	the unpressurised Su-25 cruised at 30,000 ft, which kept the published 7,000 m ceiling from applying
+aircraft/wp_su-25sm3.ini	CruiseAltitude	16400	5,000 m (16,400 ft) with a full weapon load; 7,000 m clean	https://en.wikipedia.org/w/index.php?title=Sukhoi_Su-25&oldid=1390776207	the unpressurised Su-25 cruised at 30,000 ft, which kept the published 7,000 m ceiling from applying
+aircraft/wp_ka-31.ini	MaxSpeedAtSeaLevel	135	250 km/h (135 kn)	https://en.wikipedia.org/w/index.php?title=Kamov_Ka-31&oldid=1347968195	157 kn; the radar-carrying Ka-31 is slower than the Ka-27 it was copied from
+aircraft/wp_ka-27rdl.ini	MaxSpeedAtSeaLevel	135	250 km/h (135 kn)	https://en.wikipedia.org/w/index.php?title=Kamov_Ka-31&oldid=1347968195	157 kn; the radar-carrying Ka-31 is slower than the Ka-27 it was copied from
+aircraft/plan_ka-31.ini	MaxSpeedAtSeaLevel	135	250 km/h (135 kn)	https://en.wikipedia.org/w/index.php?title=Kamov_Ka-31&oldid=1347968195	157 kn; the radar-carrying Ka-31 is slower than the Ka-27 it was copied from
+vessels/plan_type_054a_p1.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_type_054a_p2.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_type_054a_p3.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_type_054a_p4.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_type_054a_p5.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_ffg_type_054a_rsa.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_ffg_type_054a_late_rsa.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054A_frigate&oldid=1371367801	30 kn, +11% over the published speed
+vessels/plan_type_054_p1.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054_frigate&oldid=1347449679	30 kn, +11% over the published speed
+vessels/plan_type_054_p2.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054_frigate&oldid=1347449679	30 kn, +11% over the published speed
+vessels/plan_ffg_type_054_rsa.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054_frigate&oldid=1347449679	30 kn, +11% over the published speed
+vessels/plan_ffg_type_054_late_rsa.ini	MaxForwardVelocity	27	27 kn	https://en.wikipedia.org/w/index.php?title=Type_054_frigate&oldid=1347449679	30 kn, +11% over the published speed
+vessels/plan_type_056a.ini	MaxForwardVelocity	25	25 kn	https://en.wikipedia.org/w/index.php?title=Type_056_corvette&oldid=1390678603	28 kn, +12% over the published speed
+vessels/plan_type_052d_p1.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821	33 kn, +10% over the published speed
+vessels/plan_type_052d_p2_1.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821	33 kn, +10% over the published speed
+vessels/plan_type_052d_p2_2.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821	33 kn, +10% over the published speed
+vessels/plan_type_052d_p3.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821	33 kn, +10% over the published speed
+vessels/plan_type_052d_p4.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_052D_destroyer&oldid=1373995821	33 kn, +10% over the published speed
+vessels/plan_type_055_2020.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_055_destroyer&oldid=1389984142	35 kn, +17% over the published speed
+vessels/plan_type_055_2026.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_055_destroyer&oldid=1389984142	35 kn, +17% over the published speed
+vessels/plan_type_052c.ini	MaxForwardVelocity	29	29 kn	https://en.wikipedia.org/w/index.php?title=Type_052C_destroyer&oldid=1357522607	33 kn, +14% over the published speed
+vessels/plan_ddg_type_052c_rsa.ini	MaxForwardVelocity	29	29 kn	https://en.wikipedia.org/w/index.php?title=Type_052C_destroyer&oldid=1357522607	32 kn, +10% over the published speed
+vessels/plan_type_052b_2004.ini	MaxForwardVelocity	29	29 kn	https://en.wikipedia.org/w/index.php?title=Type_052B_destroyer&oldid=1374619244	32 kn, +10% over the published speed
+vessels/plan_type_052b_2019.ini	MaxForwardVelocity	29	29 kn	https://en.wikipedia.org/w/index.php?title=Type_052B_destroyer&oldid=1374619244	32 kn, +10% over the published speed
+vessels/plan_type_051b_1997.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_051C_destroyer&oldid=1364899080	33 kn, +10% over the published speed
+vessels/plan_type_051b_2017.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_051C_destroyer&oldid=1364899080	33 kn, +10% over the published speed
+vessels/plan_type_051c.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Type_051C_destroyer&oldid=1364899080	33 kn, +10% over the published speed
+vessels/wp_skr_admiral_grigorovich_rsa.ini	MaxForwardVelocity	30	30 kn	https://en.wikipedia.org/w/index.php?title=Admiral_Grigorovich-class_frigate&oldid=1376473050	25 kn, 5 kn under the published speed
+vessels/rfn_aor_pashin.ini	MaxForwardVelocity	16	16 kn	https://en.wikipedia.org/w/index.php?title=Project_23130_replenishment_oiler&oldid=1364100288	14 kn, under the published speed
+vessels/rfn_aor_pashin.ini	Displacement	14000	14000 t full load	https://en.wikipedia.org/w/index.php?title=Project_23130_replenishment_oiler&oldid=1364100288	16,250 t, over the published full load
+vessels/plan_aor_type903a.ini	MaxForwardVelocity	19	19 kn	https://en.wikipedia.org/w/index.php?title=Type_903_replenishment_ship&oldid=1369666328	16 kn, under the published speed

@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.14.1";
+	internal const string Version = "1.15.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -353,10 +353,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (default) applies a covering live file only to missions without
 			// scripted weather and outside DCM battles; force applies it to
 			// scripted missions too; 0 ignores live files (Metoc*.cs).
+			// WeatherGrids=1 (default) plays a gridded weather data set from
+			// LocalLow\...\SEST\weather-grids in the missions a live file would
+			// play in, and in its place: the weather then differs from place to
+			// place and changes through the data's hours, for the view, the
+			// sensors and the forecast (WeatherGrids.cs; needs MissionWeather=1);
+			// 0 ignores the files.
 			if (Policy.TextOption(lines, "Metoc", "1") == "1")
 			{
 				MetocService.Start(assembly, Policy.TextOption(lines, "LiveWeather", "1"),
-					Policy.TextOption(lines, "MetocIntel", "1"), fullName);
+					Policy.TextOption(lines, "MetocIntel", "1"), fullName, Policy.TextOption(lines, "WeatherGrids", "1"));
 			}
 			// 1.2, default on: MissionWeather=0 in [Runtime] keeps every
 			// mission's one map-wide weather. On, in missions that are not
@@ -370,10 +376,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map's "Mission weather" layer (showers, storms, fog banks, fronts).
 			// MissionWeatherDiagnostics=1 logs the view, the sensors and the map
 			// every 30 s (MissionWeather.cs, ZoneSensors.cs, MissionWeatherMap.cs).
+			// BattleZoneSensors=1 (default): in Dynamic Campaign Mod battles the
+			// same sensor checks read DCM's weather where each one happens
+			// instead of the weather under the camera (BattleZones.cs); 0 keeps
+			// the one weather for every sensor there.
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
-					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1");
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1");
 			}
 			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
 			// own Tacview recording exactly as it writes it. On (only when the
@@ -429,6 +439,22 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
 			// it to battles.
 			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
+			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
+			// first"): MNO's unit rules (integration/unit-rules/rules.json)
+			// reach every unit as the game reads it, including mods MNO has
+			// never seen, and only add keys a unit leaves unset (UnitRules.cs,
+			// UnitRulesRules.cs). UnitRules=0 leaves the build-time patches only.
+			UnitRules.Start(assembly, Policy.TextOption(lines, "UnitRules", "1") == "1");
+			// Default on (owner, 19 Dec 2026: in the mission editor "I want to
+			// see all of these bases, locations, strategic points across the
+			// globe, not just nicely shown in Europe. And the default time is
+			// modern day"): a new mission starts today instead of in 1985, and
+			// the editor's map also shows the game's other lists of places and
+			// MNO's own (EditorDefaults.cs, EditorDefaultsRules.cs).
+			// EditorModernDate=0 and EditorWorldPlaces=0 leave the editor as
+			// the game ships it.
+			EditorDefaults.Start(assembly, Policy.TextOption(lines, "EditorModernDate", "1"),
+				Policy.TextOption(lines, "EditorWorldPlaces", "1"), fullName);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
@@ -446,6 +472,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// From 0.9.3-261216 Contact Log's Contacts button covers its neighbour
 			// on the unit panel; ContactsBarSlot=0 keeps Contact Log's placement.
 			ContactBarSlot.Enabled = Policy.TextOption(lines, "ContactsBarSlot", "1") == "1";
+			try
+			{
+				ContactWindowBridge.InstallHostPoll(assembly);
+			}
+			catch (Exception error)
+			{
+				Api.LogFailure("Independent Contacts startup unavailable", error);
+			}
 			try
 			{
 				F11CombatCosts.Install(assembly, Path.Combine(Path.GetDirectoryName(path), "SEST", "combat-history-v1.txt"));

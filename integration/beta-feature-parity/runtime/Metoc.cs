@@ -23,7 +23,7 @@ namespace Sest.RuntimeFixes;
 //                   beforehand by tools/fetch_live_weather.py into a
 //                   cache file (the game itself never goes online);
 //   persistence     none of the above: the present weather, held.
-internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached, MissionModel }
+internal enum MetocKind { Persistence, MissionScript, DcmModel, LiveCached, MissionModel, DataSet }
 
 // The weather at one time, in the game's own terms (Environment's sea state
 // 0-12, CloudsManager's eight wind points, the four weather flags, a cloud
@@ -246,6 +246,16 @@ internal static class Metoc
         return null;
     }
 
+    // A compact bulletin shows only its first window. A second imminent
+    // hazard must remain eligible for its own warning.
+    internal static void MarkBriefCovered(MetocForecast forecast, ISet<string> warned)
+    {
+        if (forecast.Windows.Count == 0) return;
+        var first = forecast.Windows[0];
+        if (first.Key != null && first.LeadHours * 60 <= WarningMinutes(first.Key))
+            warned.Add(first.Key);
+    }
+
     // Marks every change whose warning time has already come at the first
     // forecast: that forecast gives them, so no warning follows straight after.
     internal static void MarkCovered(double elapsedSeconds, IEnumerable<ScriptedWeather> changes, ISet<string> warned)
@@ -275,6 +285,43 @@ internal static class Metoc
             f.Steps.Add(new MetocStep { LeadHours = lead, State = s });
         }
         return f;
+    }
+
+    // Gate only the default Intel feed. Never slow simulation, Tacview or API updates.
+    internal static bool BriefDue(DateTime? previous, DateTime clock) =>
+        !previous.HasValue || clock < previous.Value || (clock - previous.Value).TotalMinutes >= 60;
+
+    // A significant forecast that comes inside the hour is held, not dropped:
+    // the picture as it stands then goes out once the hour is up, so the
+    // Intel screen never keeps a forecast the weather has moved past.
+    // ready: the Intel log exists to take it (a held brief waits for it).
+    internal static bool BriefNow(bool significant, ref bool held, DateTime? previous, DateTime clock, bool ready = true)
+    {
+        if (significant) held = true;
+        if (!held || !ready || !BriefDue(previous, clock)) return false;
+        held = false;
+        return true;
+    }
+
+    internal static bool NewHazard(MetocState before, MetocState after) =>
+        (after.Thunder && !before.Thunder) || (after.Fog && !before.Fog) ||
+        (after.SeaState >= 6 && before.SeaState < 6);
+
+    internal static string Brief(MetocForecast forecast, string place)
+    {
+        string line = "METOC " + forecast.Issued.ToString("HHmm", CultureInfo.InvariantCulture)
+            + (string.IsNullOrEmpty(place) ? "" : " " + place) + ": " + Describe(forecast.Now) + ".";
+        if (forecast.Windows.Count > 0)
+        {
+            var w = forecast.Windows[0];
+            return line + " Next " + w.From.ToString("HHmm", CultureInfo.InvariantCulture)
+                + "-" + w.To.ToString("HHmm", CultureInfo.InvariantCulture) + ": " + Change(w.Before, w.After) + ".";
+        }
+        foreach (var step in forecast.Steps.Skip(1))
+            if (NewHazard(forecast.Now, step.State))
+                return line + " By " + forecast.Issued.AddHours(step.LeadHours).ToString("HHmm", CultureInfo.InvariantCulture)
+                    + ": " + Change(forecast.Now, step.State) + ".";
+        return line;
     }
 
     // ---- when to issue a new Intel entry ------------------------------------
@@ -364,6 +411,7 @@ internal static class Metoc
         MetocKind.MissionScript => "mission timetable",
         MetocKind.MissionModel => "mission weather",
         MetocKind.LiveCached => "real-world data",
+        MetocKind.DataSet => "weather data set",
         _ => "persistence",
     };
 
@@ -373,6 +421,7 @@ internal static class Metoc
         MetocKind.MissionScript => "mission-script",
         MetocKind.MissionModel => "mission-model",
         MetocKind.LiveCached => "live-cached",
+        MetocKind.DataSet => "data-set",
         _ => "persistence",
     };
 
@@ -479,7 +528,7 @@ internal static class Metoc
         }
         if (!any && f.Steps.Count > 1)
             sb.Append(" No significant change through +").Append(Lead(f.Steps[f.Steps.Count - 1].LeadHours)).Append(".");
-        if (f.Kind == MetocKind.LiveCached && !string.IsNullOrEmpty(f.Source)) sb.Append(" Source: ").Append(f.Source).Append(".");
+        if ((f.Kind == MetocKind.LiveCached || f.Kind == MetocKind.DataSet) && !string.IsNullOrEmpty(f.Source)) sb.Append(" Source: ").Append(f.Source).Append(".");
         if (f.Kind == MetocKind.Persistence) sb.Append(" No forecast source for this mission: present conditions held.");
         return sb.ToString();
     }

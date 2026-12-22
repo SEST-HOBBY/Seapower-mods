@@ -1,0 +1,22 @@
+{
+ "_comment": "The GCO campaign definitions of MNO 1.2.3, as edits to the published 1.2.2 files (docs/releases/1.2.2/update). campaigns.py reads this file; tools/tests/test_workshop_123.py checks it. base is the SHA-256 of the published 1.2.2 file, sha256 that of the 1.2.3 file. drop_units are purchase-list units left out because the default public game build does not have them: add a unit here when a game export take-in brings a unit file the default public build lacks, and remove it once that build has it.",
+ "format": 1,
+ "default_build": "0.9.3-261116",
+ "drop_units": {
+  "usaf_e-3c": "Sea Power added the E-3C in Build 261204, on the public beta. The default public build 261116 has no such unit, and Dynamic Campaign Mod refuses a campaign whose purchase list names a unit the game lacks. The E-3A and E-3G stay in the list at the same tier and price."
+ },
+ "campaigns": {
+  "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json": {
+   "base": "d96375e8dd85c39d3dc00e09f7772ebf0e6664b7bf4846da37a501c135d33cbd",
+   "sha256": "15666ba8fbed542187247d892d4950b49380101ab50eed2ed49b2a32ae9acaec"
+  },
+  "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json": {
+   "base": "4622fd9334a329a0d31c6488def105390972ec1c667959086cd6468b714d7ed4",
+   "sha256": "d4615438fc6db489207ea92365b3abb82922cd1bf597be5bb45f41a1a611337d"
+  },
+  "dynamic_campaigns/sest-world-regions-2028/campaign.json": {
+   "base": "ce36bfc9b7709d6717a0cc4d62467466714f9a36818b7f4e60807b5a24e552d6",
+   "sha256": "459281359e7b456df83b9d25ae1efef7f51e351a3a2b30dd9783874c41ad026a"
+  }
+ }
+}

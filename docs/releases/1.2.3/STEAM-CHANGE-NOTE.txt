@@ -1,0 +1,28 @@
+Modern Naval Operations 1.2.3 | Northern Watch, real land forces and weather data sets
+
+Campaigns
+- New Task Force campaign, Northern Watch - The Bear Gap. October 2028: a Royal Navy led task group with Norwegian, Danish and Dutch ships meets the Northern Fleet between the North Cape and Bear Island. Six missions: a submarine hunt in the gap, a cable repair west of Svalbard, a convoy into Hammerfest, a trail of a cruise-missile submarine with HMS Anson, and two surface actions off the North Cape. What you achieve in one mission changes the next.
+- Global Command Operations is now the only dynamic campaign. GCO: Northern Flank 2028 and GCO: Northern Sea Route 2028 are removed. A career saved in either can no longer be reached: the game shows no error and no message, the career is simply not offered any more. GCO careers keep loading. The Arctic bases, forces, patrols and sea lanes of the two, from the Kola to the Bering Strait, are now part of the GCO world, which starts with 232 bases, 345 forces and 64 patrols. A new career gets them.
+- GCO land forces: garrisons, air defences and troops ashore use each nation's own equipment, for 33 of GCO's 38 nations, with the closest type where the Workshop has no unit for it. A new career gets them.
+
+Units and data
+- Russian, Chinese and Iranian units: 54 figures corrected to published sources. Among them are the speeds of 26 Chinese destroyers, frigates and corvettes, which ran 3 to 5 knots fast, the ceilings of the Flanker family and the J-16's engines. The Gallery has 49 more credited photographs, and 76 encyclopedia pictures of these units are new or replaced (69 new).
+- Rearming from a supply ship: MNO now adds this with small rule patches instead of whole copies of other authors' ship files. 174 more ships can reload at sea, and MNO no longer replaces 187 hull files of other mods, so their authors' updates show again. 139 copies stay for now, because the game reads hull measurements from them that the author's file does not carry. On the Default Public Version [CT] UNREP handles replenishment, as it has since 1.2.
+
+Weather
+- Weather data sets: a mission can play real weather for its area, changing by place and by time. Make a file beforehand with tools/fetch_weather_grid.py from the GitHub repository (a forecast, past weather or your own table) and put it in the SEST\weather-grids folder. The weather you see is the weather where you look, the Intel forecast names the source, and the map's weather layer shows by itself in these missions. On the stable Public Beta sensors read the data along each line of sight. The game never goes online. Guide: docs/mno/WEATHER-DATA-SETS.md on GitHub.
+- GCO battles (stable Public Beta): each sensor check reads Dynamic Campaign Mod's weather where it happens, not the weather under the camera.
+
+Interface and editor
+- Group Manager (stable Public Beta): two new buttons beside its four filters, Ground units and Bases and installations. Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The shortcut for all land rows is now Ctrl+Alt+G, because Pop-Out Windows 2.1 uses Ctrl+Shift+G.
+- F11 combat costs (stable Public Beta): in a mission F11 opens MNO's costs as a compact panel in MNO's wording. Details opens the full MNO window and Compact goes back. Combat Cost Tracker 0.8.1, its author's update of 21 December, is accepted. Campaign totals keep the full window. The tracker's new land-unit prices are not in MNO's totals yet.
+- Mission editor: a new mission starts on today's date at 10:00 instead of 26 June 1985, and the year list runs to 2040. The editor's map shows 910 more places worldwide: naval bases, air bases, key cities, straits and other strategic points, and the world's main airports, cities and ports. A mission made this way opens without MNO. EditorModernDate=0 and EditorWorldPlaces=0 in plugins\sest_runtime.ini bring back the game's own behaviour.
+
+Fixes
+- Global Command Operations starts again on the Default Public Version (0.9.3-261116). The purchase list named the E-3C Sentry, which the game has only in the stable Public Beta, and Dynamic Campaign Mod refused the career with "this game has no usaf_e-3c". The E-3C is off the list. The E-3A and E-3G stay at the same tier and price.
+- Weather reports: the Intel screen gets at most one short METOC brief per game hour, and only when a significant change was forecast since the last one. New fog, thunderstorms and sea state 6 still warn at once. In plugins\sest_runtime.ini, MetocIntel=all brings back every post and MetocIntel=0 turns them off.
+- Contacts window: it goes away with the mission and no longer runs over the menus. If it was open when the mission ended, it opens by itself in the next one.
+- F/A-18E and F/A-18F loads work again. U.S. Navy 2027 Capabilities renamed its wing-mounted AIM-120D-3 on 20 December, and MNO's loads named the old one.
+- Removed an unused Gallery image.
+
+MNO Runtime 1.15.0. No new Required Items. Keep MNO Loader 1.2. The 229-entry order and the profile "MNO 1.2.2" stay valid. Running GCO and Task Force careers continue; careers in the two removed campaigns can no longer be reached. Thank you to Medicinal for the report.

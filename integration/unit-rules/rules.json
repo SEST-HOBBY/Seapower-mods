@@ -1,0 +1,29 @@
+{
+ "format": "mno-unit-rules/1",
+ "about": "What a unit should be able to do, said in terms of the unit's own data, never a file name. integration/unit-rules/unit_rules.py applies these at build time (small #!extend patches); MNO Runtime UnitRules applies them as the game reads each unit. A rule only sets keys the unit does not set itself.",
+ "rules": [
+  {
+   "id": "reload-at-sea",
+   "summary": "a launcher with ammunition, no magazine and no reload setting of its own can be reloaded alongside a supply ship",
+   "files": "vessels/*.ini",
+   "skip_files": "*_variants.ini",
+   "scope": {"game_units": false, "mno_units": true},
+   "sections": ["WeaponSystem\\d+([A-Za-z]\\w*)?"],
+   "skip_sections": ["WeaponSystems"],
+   "when": {"has": ["Ammunition\\d*"], "lacks": ["AssociatedMagazine", "ReloadableWithoutMagazine"]},
+   "set": {"ReloadableWithoutMagazine": "True"},
+   "why": "Replaces SEST Replenishment's 305 flag-only hull copies and reaches hulls from mods MNO never copied. The game's own units keep the developers' calibration. Hulls of every era: until 22 Dec 2026 the rule stopped at hulls out of service before 1990, which took the setting away from five hulls the copies had given it; an older ship takes ammunition alongside a supply ship the same way, so the line went."
+  },
+  {
+   "id": "deck-lists-add-up",
+   "kind": "merge_list",
+   "summary": "a flight deck takes every aircraft type any ticked mod's list for that hull names, so an author's later additions come through beside MNO's cross-deck list",
+   "files": "vessels/*.ini",
+   "skip_files": "*_variants.ini",
+   "scope": {"game_units": true},
+   "section": "FlightDeck",
+   "key": "AircraftSupported",
+   "why": "SEST Cross-Deck writes each deck's whole AircraftSupported list (one key: the highest patch's list is the whole list), which froze the author's list at MNO's build. Load time only: a build-time patch could only freeze it again. A deck with no list (takes anything) is left alone."
+  }
+ ]
+}

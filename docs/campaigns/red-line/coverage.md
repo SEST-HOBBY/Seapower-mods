@@ -10,8 +10,8 @@ This campaign reaches 56 of the enabled mods and packs; 8 more are required by a
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 30 |
-| `variant` | supplies the hull variant a placed or sold unit uses | 5 |
+| `unit` | places the unit; this mod wins its file | 32 |
+| `variant` | supplies the hull variant a placed or sold unit uses | 3 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 1 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 12 |
 | `asset` | supplies a model folder a placed or sold unit's file draws from | 8 |
@@ -46,8 +46,8 @@ Sea and land positions in 4 of the 9 missions are snapped to points already used
 | `merchants-expanded` | Merchants Expanded | `unit` | civ_ms_mairangi_bay | The Other Picture |
 | `mig-29-family` | MIG-29 Family | `store` | pla_airbase_modern deck / plaaf_j-11a / wp_aa-12 | Datum |
 | `modern-chinese-airbase` | Modern Chinese Airbase (Large) | `variant` | pla_airbase_modern | Datum |
-| `modern-plan-systems` | Modern PLAN Systems | `unit` | plan_type_054a_p5 deck / plan_z-9f | Trailing Contact |
-| `modern-us-navy` | Modern US Navy | `variant` | usn_ssn_virginia_block2 | Datum |
+| `modern-plan-systems` | Modern PLAN Systems | `unit` | plan_type_054a_p5 | Trailing Contact |
+| `modern-us-navy` | Modern US Navy | `unit` | usn_ssn_virginia_block2 | Datum |
 | `mogami-frigate` | Mogami-class Frigate | `variant` | js_ffg_mogami | The Ships from the North |
 | `mq-9-reaper` | General Atomics MQ-9 Reaper | `asset` | raaf_mq-4c_triton / assets/models/vechicle/aircraft/mq-9 | Trailing Contact |
 | `nato-e-3a-sentry` | NATO E-3A Sentry | `asset` | plan_j-15 / assets/aircraft/materials | The Ships from the North |
@@ -66,7 +66,7 @@ Sea and land positions in 4 of the 9 missions are snapped to points already used
 | `type-003-004-maneuverwarfare` | Type 003 Fujian / Type 004 CVN Aircraft Carriers | `unit` | pla_airbase_modern deck / plan_j-15 | Datum |
 | `us-naval-aviation` | United States Naval Aviation | `store` | js_ffg_mogami deck / jmsdf_sh-60k / usn_sh60_tank | The Ships from the North |
 | `us-navy-2027` | U.S. Navy 2027 Capabilities mod | `store` | usn_p8 / usn_haawc_p8 | Trailing Contact |
-| `us-submarines` | Virginia-, Seawolf-, and Ohio-class Submarines | `variant` | usn_ssn_virginia | Under the Convergence |
+| `us-submarines` | Virginia-, Seawolf-, and Ohio-class Submarines | `unit` | usn_ssn_virginia | Under the Convergence |
 | `SEST_ADF_Persistent_ISR` | SEST ADF Persistent ISR | `unit` | raaf_mq-4c_triton | Trailing Contact |
 | `SEST_Allied_Fixes` | SEST Allied Fixes | `unit` | usn_p8 | Trailing Contact |
 | `SEST_Collection_Fixes` | SEST Collection Fixes | `unit` | pla_airbase_modern | Datum |
@@ -75,7 +75,7 @@ Sea and land positions in 4 of the 9 missions are snapped to points already used
 | `SEST_RAAF_F-35A_JATM` | SEST RAAF F-35A JATM | `unit` | raaf_f-35a | The Other Picture |
 | `SEST_RAAF_Wedgetail` | SEST RAAF Wedgetail | `unit` | E7A_Wedgetail | Trailing Contact |
 | `SEST_RAN_Fleet` | SEST RAN Fleet | `unit` | ran_ssg_collins | Trailing Contact |
-| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | plan_type_054a_p5 | Trailing Contact |
+| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | civ_ms_roro_b | Trailing Contact |
 
 ## The reserve
 

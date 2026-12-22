@@ -28,6 +28,11 @@ requires byte equality:
              [CT] UNREP fittings (vessels_overwrite/*_UNREP_SEST.ini, MNO's
              own data from common/unrep_fittings.py) are generated from
              scratch, so they are re-rendered and compared whole
+  patches    the reload rule's key-level patches
+             (vessels_overwrite/*_Reload_SEST.ini) are worked out again from
+             integration/unit-rules/rules.json and compared whole; a hull
+             shipped whole for the reload flag alone, with no repair, fails
+             (the patch carries the flag and the hull stays its author's)
 
     python3 tools/check_pack_fidelity.py
 
@@ -74,6 +79,18 @@ def donor_path(clone):
     mod, donor = clone["donor"]
     base = builder.VANILLA if mod == "vanilla" else builder.MODS / mod
     return base / "vessels" / f"{donor}.ini"
+
+
+def rule_patches():
+    """{pack path: text} of the reload rule's patches as a fresh build writes
+    them: the rule on what the game reads with MNO's other packs installed,
+    for every hull this pack does not ship whole."""
+    rules_tool = builder.unit_rules
+    rules = [r for r in rules_tool.load_rules() if r["id"] == builder.RELOAD_RULE]
+    hits, _ = rules_tool.reach(rules, rules_tool.Layers(tops=builder.sibling_packs()))
+    whole = {f"vessels/{f.name}" for f in (PACK / "vessels").glob("*.ini")}
+    return {rules_tool.patch_name(rel, builder.RELOAD_PATCH_SUFFIX): rules_tool.patch_text(rules[0], rel, change)
+            for rel, change in hits[builder.RELOAD_RULE].items() if rel not in whole}
 
 
 def upstream_for(rel):
@@ -179,7 +196,10 @@ def main():
     # they are a pure function of the table, so each is re-rendered and must
     # match byte for byte: a hand edit to a shipped fitting fails here.
     fittings = {unrep_fittings.path(c): c for c in CLONES}
-    problems, checked, clone_files, fitting_files = [], 0, 0, 0
+    # The reload rule's patches: no upstream either, a pure function of the
+    # rule and the mods, so each is worked out again and must match.
+    patches = rule_patches()
+    problems, checked, clone_files, fitting_files, patch_files = [], 0, 0, 0, 0
 
     for f in sorted(PACK.rglob("*.ini")):
         rel = f.relative_to(PACK).as_posix()
@@ -193,6 +213,12 @@ def main():
             unit = fittings[rel]
             if f.read_bytes() != unrep_fittings.render(unit, CLONES[unit]).encode("utf-8"):
                 problems.append(f"{rel}: differs from common/unrep_fittings.render({unit!r})")
+            continue
+        if rel in patches:
+            patch_files += 1
+            if f.read_bytes() != patches[rel].encode("utf-8", "surrogateescape"):
+                problems.append(f"{rel}: differs from the patch integration/unit-rules/rules.json "
+                                f"gives for {builder.RELOAD_RULE} - rebuild the pack")
             continue
         src = upstream_for(rel)
         if src is None or not Path(src).exists():
@@ -211,6 +237,7 @@ def main():
             # the Gorshkov three real wp_ss_n_27 beside one wp_ss-n-27.
             # Mapping the new id back would have rewritten the upstream
             # author's own correct lines and called the result a match.
+            unrepaired = want
             want = apply_store_fix(
                 want.decode("utf-8", "surrogateescape"),
                 lambda prefs, *_: builder.resolve_system(prefs, "fidelity", "@x"),
@@ -220,6 +247,9 @@ def main():
             want = apply_airgroup_fix(want, Path(rel).stem)[0]
             # ... and HULL_REPAIRS, the same way.
             want = apply_hull_repair(want, Path(rel).stem)[0].encode("utf-8", "surrogateescape")
+            if want == unrepaired:
+                problems.append(f"{rel}: shipped whole with no repair - the reload flag is the "
+                                "rule's patch now, and a whole copy freezes the author's file")
         got = strip_insertions(rel, f.read_bytes())
         if Path(rel).stem in RESTORE_ROUNDS:
             # the upstream lacks the restored keys by definition; nothing to strip there
@@ -237,10 +267,14 @@ def main():
     if fitting_files != len(CLONES):
         problems.append(f"{fitting_files} [CT] UNREP fitting(s) shipped, expected "
                         f"{len(CLONES)}")
+    for rel in sorted(set(patches) - {f.relative_to(PACK).as_posix() for f in PACK.rglob("*.ini")}):
+        problems.append(f"{rel}: the reload rule reaches this hull and the pack ships no patch "
+                        "for it - rebuild the pack")
 
     print(f"checked {checked} shipped files against their load-order-winning upstream "
           f"({clone_files} generated _variants file(s) have none by design; "
-          f"{fitting_files} [CT] UNREP fitting(s) re-rendered and matched)")
+          f"{fitting_files} [CT] UNREP fitting(s) re-rendered and matched; "
+          f"{patch_files} reload patch(es) worked out again from the unit rule and matched)")
     if problems:
         print(f"\n{len(problems)} FIDELITY problem(s):")
         for p in problems:

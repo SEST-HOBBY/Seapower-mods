@@ -427,8 +427,13 @@ class CostList(unittest.TestCase):
         self.assertIn("- **tha_cvl_chakri_naruebet** (vessel, CVL): historical 285,000,000 "
                       "(published price, reference year 1993); current 660,000,000 "
                       "(CPI conversion, source year 1993).", section)
-        self.assertIn("| tha_cvl_chakri_naruebet | SEST_Replenishment | CVL | 285,000,000 | "
-                      "660,000,000 | SEST researched estimate |", self.md)
+        # A ship MNO ships whole shows its estimate in the table of MNO's own
+        # ships. Chakri Naruebet was the example until its copy gave way to
+        # the reload rule's patch (the hull is its author's file again);
+        # BRP Tarlac stays MNO's file, for its supply system.
+        self.assertIn("| phl_lpd_tarlac | SEST_Replenishment | LPD | 46,000,000 | "
+                      "65,956,607 | SEST researched estimate |", self.md)
+        self.assertNotIn("| tha_cvl_chakri_naruebet | SEST_Replenishment |", self.md)
 
     def test_next_batch_is_grouped_with_counts_first(self):
         batch = self.md[self.md.index("## Next batch"):]

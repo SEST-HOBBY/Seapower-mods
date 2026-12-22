@@ -87,17 +87,39 @@ from common.ras import (                                          # noqa: E402
 from common import unrep_fittings                                 # noqa: E402
 from refine_civ_traffic import winning_file                       # noqa: E402
 
+# Stage 4's rule (integration/unit-rules): the launcher fix as a rule about
+# what a unit is, written as key-level #!extend patches instead of whole-file
+# copies. The folder has a dash, so it is loaded by path.
+import importlib.util                                             # noqa: E402
+_spec = importlib.util.spec_from_file_location(
+    "mno_unit_rules", ROOT / "integration" / "unit-rules" / "unit_rules.py")
+unit_rules = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(unit_rules)
+RELOAD_RULE = "reload-at-sea"
+# vessels_overwrite/<hull>_Reload_SEST.ini, beside this pack's <hull>_UNREP_SEST.ini.
+RELOAD_PATCH_SUFFIX = "Reload_SEST"
+# rel -> [[round id, ...] per launcher] for the launchers the rule's patches
+# flag, so the reports that used to read the flag out of this pack's whole
+# copies still count them (free_to_replenish, the headline).
+RULE_FLAGGED = {}
+
 # Hulls whose supply block is emitted by ANOTHER pack's builder, from the same
 # shared table. Listed here so this builder can prove it is not about to ship a
 # colliding path: two packs shipping different bytes at one unit path is an
 # unconditional consolidation failure.
 FOREIGN_SUPPLIERS = {"ran_aor_supply"}
 
-# Stage 4 scope. Every mod in the collection that fields post-1990 surface
-# combatants or submarines, plus the Cold War Spanish pack because the Teide
-# oiler and the Galicia amphibs sail with the modern Spanish fleet. Cold War
-# only mods are deliberately left out: this is a modern-fleet integration and
-# every file listed here becomes a tier-0 whole-file override.
+# Stage 4's REPAIR scope. Until December 2026 this list was the whole
+# of stage 4: every hull of these mods with a bare launcher was shipped as a
+# tier-0 whole-file copy with the reload flag added, about 350 files, each
+# frozen at the day it was copied (an author's later update never reached the
+# player). The flag now comes from the unit rule "reload-at-sea"
+# (integration/unit-rules/rules.json: hulls of any mod and any era, listed
+# or not) as key-level #!extend patches, and MNO Runtime applies the
+# same rule at load time to hulls no patch names. What this list still decides
+# is where the hand-written REPAIRS are looked for (a mistyped store, a
+# dropped air group unit, the HULL_REPAIRS lines): a hull that needs one is
+# still shipped whole, flag included, because a repair replaces lines.
 MODERN_SOURCES = {
     "3390330875": "Modern US Navy",
     "3606774881": "U.S. Navy 2027 Capabilities",
@@ -656,6 +678,21 @@ def free_to_replenish():
                 if not seen[rid]:
                     launchers += 1
                     rounds.add(rid)
+    # ... and the launchers the rule's patches flag (stage_rule_patches).
+    for rel in sorted(RULE_FLAGGED):
+        for held in RULE_FLAGGED[rel]:
+            for rid in held:
+                if rid not in seen:
+                    own = OUT / "ammunition" / f"{rid}.ini"
+                    if own.exists() and re.search(r"^(AmmoPoints|SupplyCategory)\s*=",
+                                                  read(own), re.M):
+                        seen[rid] = True
+                    else:
+                        facts = ammo_facts(rid)
+                        seen[rid] = facts is None or bool(facts[0]) or bool(facts[3])
+                if not seen[rid]:
+                    launchers += 1
+                    rounds.add(rid)
     return launchers, sorted(rounds)
 
 
@@ -782,6 +819,12 @@ def validate():
 
     if problems:
         sys.exit("validation failed:\n  " + "\n  ".join(problems))
+
+
+def sibling_packs():
+    """The other SEST packs' build outputs (not the consolidated dist)."""
+    return sorted(p for p in (ROOT / "integration").glob("*/SEST_*")
+                  if p.is_dir() and p.parent.name != "dist" and p.name != OUT.name)
 
 
 def foreign_paths():
@@ -1060,10 +1103,15 @@ def live_ammunition(text):
 
 
 def stage_launchers(owned, already_written):
-    """`ReloadableWithoutMagazine=True` on every bare launcher of every modern
-    hull. This is the stage that makes the other three matter.
+    """The modern hulls that need a REPAIR, shipped whole with the repair and
+    `ReloadableWithoutMagazine=True` on every bare launcher. A hull that needs
+    no repair is not copied any more: its flag is stage_rule_patches' patch.
+
+    Returns the counts for the whole copies, the repair lists, and `by_rule`:
+    {rel: launchers} for the hulls the old whole-copy stage flagged and this
+    one leaves to the rule, so main() can say which of them the rule passes by.
     """
-    hulls, launchers, by_mod, fixed, unfixable, foreign = 0, 0, {}, [], [], []
+    hulls, launchers, by_mod, fixed, unfixable, foreign, by_rule = 0, 0, {}, [], [], [], {}
     for rel, mod, title in modern_hulls():
         if rel in already_written:
             continue
@@ -1104,11 +1152,64 @@ def stage_launchers(owned, already_written):
         if len(patched.splitlines()) - len(text.splitlines()) != n:
             sys.exit(f"{rel}: line delta {len(patched.splitlines()) - len(text.splitlines())} "
                      f"for {n} launchers - the transform is not a pure insertion")
+        if not (repaired or re_embarked or repaired_lines):
+            by_rule[rel] = n
+            continue
         write(rel, patched)
         hulls += 1
         launchers += n
         by_mod[title] = by_mod.get(title, 0) + n
-    return hulls, launchers, by_mod, fixed, unfixable, foreign
+    return hulls, launchers, by_mod, fixed, unfixable, foreign, by_rule
+
+
+def stage_rule_patches(owned, whole):
+    """`ReloadableWithoutMagazine=True` by the unit rule, as #!extend patches.
+
+    One small file per hull the rule reaches in the captured mods
+    (vessels_overwrite/<hull>_Reload_SEST.ini), naming only the launchers
+    that have ammunition, no magazine and no reload setting of their own.
+    Every other key of the hull stays its author's, so an update of theirs
+    reaches the player; MNO Runtime applies the same rule when the game
+    reads a hull no patch names (a mod MNO has never seen, a hull added
+    since this build).
+
+    The rule is worked out on what the game reads with MNO's other packs
+    installed (the sibling SEST packs laid on top of the mods), so a hull a
+    sibling ships whole is patched only where that copy leaves a launcher
+    bare, and MNO's own new hulls are reached like anyone's. Until the
+    December 2026 rule patches a sibling's hull was skipped and reported ("must
+    apply the launcher fix itself"); two packs never did (SEST Collection
+    Fixes' Barnegat, five hulls of the world campaign).
+
+    Skipped: a hull this pack ships whole (`whole`: suppliers, clones,
+    repaired hulls, flag included). Returns (hulls, launchers,
+    {mod or pack: launchers}, {rel: reason} for hulls with a bare launcher
+    that the rule's scope leaves alone).
+    """
+    rules = [r for r in unit_rules.load_rules() if r["id"] == RELOAD_RULE]
+    if len(rules) != 1:
+        sys.exit(f"integration/unit-rules/rules.json has no rule {RELOAD_RULE!r}")
+    layers = unit_rules.Layers(tops=sibling_packs())
+    hits, left = unit_rules.reach(rules, layers)
+    hulls, launchers, by_mod, names = 0, 0, {}, {}
+    RULE_FLAGGED.clear()
+    ammunition = re.compile(r"Ammunition\d*", re.I)
+    for rel, change in hits[RELOAD_RULE].items():
+        if rel in whole:
+            continue
+        name = unit_rules.patch_name(rel, RELOAD_PATCH_SUFFIX)
+        if name.lower() in names or name.lower() in owned:
+            sys.exit(f"{rel}: its patch {name} is also {names.get(name.lower()) or owned[name.lower()]}'s")
+        names[name.lower()] = rel
+        write(name, unit_rules.patch_text(rules[0], rel, change))
+        merged = layers.merged(rel)
+        RULE_FLAGGED[rel] = [[v.split()[0] for k, v in merged[sec].items() if ammunition.fullmatch(k) and v.strip()]
+                             for sec in change]
+        hulls += 1
+        launchers += len(change)
+        token = layers.whole(rel)[0]
+        by_mod[token] = by_mod.get(token, 0) + len(change)
+    return hulls, launchers, by_mod, left[RELOAD_RULE]
 
 
 def unused_rounds(ammo_ids):
@@ -1169,7 +1270,9 @@ def main():
     written = {f"vessels/{u}.ini" for u, _, _ in suppliers} | \
               {f"vessels/{u}.ini" for u, *_ in clones} | \
               {f"vessels/{u}_variants.ini" for u, *_ in clones}
-    hulls, launchers, by_mod, store_fixed, unfixable, foreign = stage_launchers(owned, written)
+    hulls, launchers, by_mod, store_fixed, unfixable, foreign, by_rule = stage_launchers(owned, written)
+    whole = written | {f.relative_to(OUT).as_posix() for f in OUT.glob("vessels/*.ini")}
+    rule_hulls, rule_launchers, rule_by_mod, rule_left = stage_rule_patches(owned, whole)
 
     free = free_round_check()
     if free:
@@ -1247,10 +1350,24 @@ def main():
     flagged = sum(1 for f in OUT.rglob("*.ini")
                   if f.parent.name in ("vessels", "submarines")
                   and RELOAD_LINE.strip() in read(f))
-    print(f"  {launchers + supplier_launchers} launchers made reloadable across "
-          f"{flagged} hulls, from {len(by_mod)} mods")
+    print(f"  {launchers + supplier_launchers + rule_launchers} launchers made reloadable across "
+          f"{flagged + rule_hulls} hulls:")
+    packs = sorted(t for t in rule_by_mod if t.startswith("SEST"))
+    print(f"      {rule_launchers:>5} on {rule_hulls} hulls of {len(rule_by_mod) - len(packs)} mods"
+          + (f" and {len(packs)} MNO pack(s) ({', '.join(packs)})" if packs else "")
+          + f" by the unit rule '{RELOAD_RULE}', as key-level patches "
+          f"(vessels_overwrite/*_{RELOAD_PATCH_SUFFIX}.ini); the hull files stay their authors'")
+    print(f"      {launchers + supplier_launchers:>5} on {flagged} hulls this pack ships whole "
+          "(its supply ships, and hulls with a repair)")
     for title, n in sorted(by_mod.items(), key=lambda kv: -kv[1])[:5]:
-        print(f"      {n:>5} {title}")
+        print(f"            {n:>5} {title}")
+    # A hull the whole-copy stage used to flag and the rule's scope passes by
+    # keeps its author's launchers as they are. Never silent.
+    passed = sorted(rel for rel in by_rule if rel not in RULE_FLAGGED)
+    if passed:
+        print(f"  {len(passed)} hull(s) with a bare launcher that the rule leaves to their authors:")
+        for rel in passed:
+            print(f"      {rel:<44} {rule_left.get(rel, 'no launcher the rule matches')}")
     orphans = unused_rounds([r for r, _, _ in tagged + by_sibling])
     if orphans:
         print(f"  {len(orphans)} metered round(s) no vessel in the collection carries "
@@ -1263,8 +1380,8 @@ def main():
         for i in range(0, len(free_rounds), 6):
             print("      " + ", ".join(free_rounds[i:i + 6]))
     if foreign:
-        print(f"  {len(foreign)} modern hull(s) owned by a sibling SEST pack, which must "
-              f"apply the launcher fix itself: {', '.join(foreign)}")
+        print(f"  {len(foreign)} modern hull(s) a sibling SEST pack ships whole; the rule's patch "
+              f"covers any launcher that copy leaves bare: {', '.join(foreign)}")
     if store_fixed:
         n = sum(len(r) for _, _, r in store_fixed)
         print(f"  {n} broken upstream store reference(s) repaired on "

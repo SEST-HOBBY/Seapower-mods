@@ -10,8 +10,8 @@ This campaign reaches 34 of the enabled mods and packs; 7 more are required by a
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 21 |
-| `variant` | supplies the hull variant a placed or sold unit uses | 3 |
+| `unit` | places the unit; this mod wins its file | 22 |
+| `variant` | supplies the hull variant a placed or sold unit uses | 2 |
 | `roster` | the requisition roster prices it, so the player can buy it | 1 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 7 |
 | `asset` | supplies a model folder a placed or sold unit's file draws from | 1 |
@@ -25,7 +25,7 @@ Sea and land positions in 7 of the 10 missions are snapped to points already use
 | `civil-aircraft-airbus` | Civil Aircraft Mod (Airbus Family) | `unit` | civ_a330 | Celebes Gate |
 | `civilian-as350` | Civilian AS350 Ecureuil/AStar MOD | `unit` | civ_as-350 | Night Market |
 | `euromod-main` | Euromod - Main Pack | `store` | pn_ffg-150 / fr_cal_76mm | The Island Road |
-| `euromod-philippines` | Euromod-HD Hyundai Export Ships Mod | `variant` | pn_ffg-150 | The Island Road |
+| `euromod-philippines` | Euromod-HD Hyundai Export Ships Mod | `unit` | pn_ffg-150 | The Island Road |
 | `euromod-ran` | Euromod - Modern Royal Australian Navy Mod | `variant` | ran_ssg_collins | Balabac Strait |
 | `euromod-south-korea` | Euromod-South Korea Navy | `store` | pn_ffg-150 / rok_ssm-700k | The Island Road |
 | `ground-upgrade-spaa` | Ground Upgrade: SPAA | `unit` | ru_spaa_mt-lb_sosna | Fire Mission Jolo |
@@ -42,7 +42,7 @@ Sea and land positions in 7 of the 10 missions are snapped to points already use
 | `plan-submarines` | PLAN Submarines | `unit` | plan_ss_type_039c | Balabac Strait |
 | `project-2498-zyetseth` | Project 2498 Zyetseth Class Assault Vessel | `unit` | civ_fv_okean_surprise | The Okean |
 | `re-power-resupply` | RE-power: the resupply mod | `unit` | civ_ms_super_p | The Okean |
-| `red-storm-arsenal` | Red Storm Arsenal | `unit` | _narco_narcosub_adv | Night Market |
+| `red-storm-arsenal` | Red Storm Arsenal | `unit` | ir_ptg_peykaap_3 | The Island Road |
 | `royal-australian-defence-forces` | Royal Australian Defence Forces | `asset` | phl_pt_jacinto / ships/Perth_parts | Night Market |
 | `sea-lynx` | Sea Lynx | `unit` | pn_ffg-150 deck / rn_sea_lynx | The Island Road |
 | `shahed-136-zero-two` | Shahed-136 Kamikaze Drone (Geran-2) | `unit` | shahed_tel_black | Fire Mission Jolo |
@@ -54,7 +54,7 @@ Sea and land positions in 7 of the 10 missions are snapped to points already use
 | `SEST_Collection_Fixes` | SEST Collection Fixes | `unit` | plaaf_jh7a | Balabac Strait |
 | `SEST_Cross_Deck` | SEST Cross-Deck | `deck` | pn_ffg-150 / phl_h-76 | The Island Road |
 | `SEST_RAN_Fleet` | SEST RAN Fleet | `unit` | ran_ssg_collins | Balabac Strait |
-| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | pn_ffg-150 | The Island Road |
+| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | civ_ms_roro_b | Night Market |
 
 ## Not reached, and required by a mod that is
 

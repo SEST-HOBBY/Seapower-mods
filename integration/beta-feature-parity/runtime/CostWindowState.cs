@@ -16,15 +16,42 @@ internal sealed class CostWindowState
 
 	internal bool Positioned;
 
+	// The compact mission panel keeps its own place and size (its own file),
+	// with smaller limits, and starts at the right edge as the tracker's does.
+	internal float DefaultWidth = 570f;
+
+	internal float DefaultHeight = 560f;
+
+	internal float MinWidth = 360f;
+
+	internal float MinHeight = 300f;
+
+	internal bool StartsRight;
+
+	internal static CostWindowState Compact()
+	{
+		return new CostWindowState
+		{
+			Y = 96f,
+			Width = 380f,
+			Height = 390f,
+			DefaultWidth = 380f,
+			DefaultHeight = 390f,
+			MinWidth = 260f,
+			MinHeight = 160f,
+			StartsRight = true
+		};
+	}
+
 	internal void Fit(CostBounds area, bool menu)
 	{
 		if (float.IsNaN(Width) || float.IsInfinity(Width))
 		{
-			Width = 570f;
+			Width = DefaultWidth;
 		}
 		if (float.IsNaN(Height) || float.IsInfinity(Height))
 		{
-			Height = 560f;
+			Height = DefaultHeight;
 		}
 		if (float.IsNaN(X) || float.IsInfinity(X))
 		{
@@ -34,11 +61,15 @@ internal sealed class CostWindowState
 		{
 			Y = area.Top;
 		}
-		Width = Math.Min(area.Width, Math.Max(Math.Min(360f, area.Width), Width));
-		Height = Math.Min(area.Height, Math.Max(Math.Min(300f, area.Height), Height));
+		Width = Math.Min(area.Width, Math.Max(Math.Min(MinWidth, area.Width), Width));
+		Height = Math.Min(area.Height, Math.Max(Math.Min(MinHeight, area.Height), Height));
 		if (menu && !Positioned)
 		{
 			Y = area.Top;
+		}
+		if (StartsRight && !Positioned)
+		{
+			X = area.Right - Width;
 		}
 		X = Math.Max(area.Left, Math.Min(X, area.Right - Width));
 		Y = Math.Max(area.Top, Math.Min(Y, area.Bottom - Height));
@@ -51,7 +82,12 @@ internal sealed class CostWindowState
 
 	internal static CostWindowState Parse(string text)
 	{
-		CostWindowState costWindowState = new CostWindowState();
+		return Parse(text, new CostWindowState());
+	}
+
+	// Fills the given defaults from a saved "1|X|Y|Width|Height" line.
+	internal static CostWindowState Parse(string text, CostWindowState costWindowState)
+	{
 		string[] array = (text ?? string.Empty).Trim().Split('|');
 		if (array.Length != 5 || array[0] != "1")
 		{

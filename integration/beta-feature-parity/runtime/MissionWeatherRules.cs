@@ -75,6 +75,16 @@ internal sealed class MissionWeatherSpec
     // Kept by a save (MissionWeatherSave), so a reload rebuilds the same
     // field whatever the weather is by then; NaN: derived as above.
     internal double TowardDeg = double.NaN, SpeedKn = double.NaN, ShowerCover = double.NaN, ThunderShare = double.NaN, FogCover = double.NaN;
+    // A gridded data set as the weather (WeatherGridRules.cs): every point
+    // and time reads the grid where it would read Baseline. The grid carries
+    // its own rain areas and their movement, so the field then makes no
+    // showers or fog banks of its own; whole-map changes still apply on top.
+    internal GridBackdrop Backdrop;
+    // From a save made under a data set: its file name and where on the
+    // lattice's steps field time 0 lies, so a reload continues the same
+    // weather while the file is still there (null: none).
+    internal string GridFile;
+    internal double GridStepAtZero = double.NaN;
 }
 
 internal struct MissionFront
@@ -185,6 +195,8 @@ internal sealed class MissionWeatherField
     private volatile TimelineEvent[] timeline = new TimelineEvent[0];
     // Where cells were made up to (mission seconds): sensors read nothing past it.
     internal double PreparedUntil => cellWindows * CellWindowHours * 3600;
+    // No showers or fog banks to make: every time is ready to read.
+    internal bool NoCells => ShowerCover <= 1e-6 && FogCover <= 1e-6;
 
     // Cloud base, tops and rain rates (MissionWeatherRules header, SENSORS).
     internal const double CloudBaseM = 1066.8;          // the game's own: 15.874985 Unity units (3,500 ft)
@@ -223,6 +235,7 @@ internal sealed class MissionWeatherField
         // DCM's own rule: fog fades out from 12 to 24 kn of wind.
         double calm = knots <= 12 ? 1 : knots >= 24 ? 0 : (24 - knots) / 12;
         FogCover = wet ? 0 : Math.Min(0.3, fog * calm);
+        if (spec.Backdrop != null) { ShowerCover = 0; ThunderShare = 0; FogCover = 0; }
         if (!double.IsNaN(spec.ShowerCover)) ShowerCover = Clamp01(spec.ShowerCover);
         if (!double.IsNaN(spec.ThunderShare)) ThunderShare = Clamp01(spec.ThunderShare);
         if (!double.IsNaN(spec.FogCover)) FogCover = Clamp01(spec.FogCover);
@@ -491,6 +504,7 @@ internal sealed class MissionWeatherField
             if (along <= FrontAlongNm(f, t) + 1e-9) parts.Add("behind " + (f.Change.Name ?? "front"));
         int made = Instants.Count(i => i.AtSeconds <= t + 1e-9);
         if (made > 0) parts.Add(made + " whole-map change" + (made == 1 ? "" : "s"));
+        if (Spec.Backdrop != null) parts.Add("the data set's weather there");
         if (p.InCell)
             parts.Add(p.Cell == MissionCellKind.Fog ? "in a fog bank" : p.Cell == MissionCellKind.Thunder && p.CellDepth >= 0.4 ? "in a thunderstorm cell" : "in a shower");
         why = parts.Count == 0 ? (cells ? "ahead of every front, no cell" : "ahead of every front") : string.Join(", ", parts);
@@ -509,6 +523,15 @@ internal sealed class MissionWeatherField
     internal ZonePoint Probe(double eastNm, double northNm, double t, ViewWeather baseline, bool cells = true)
     {
         var s = baseline;
+        var backdrop = Spec.Backdrop;
+        GridSample g = default;
+        if (backdrop != null)
+        {
+            g = backdrop.At(eastNm, northNm, t);
+            string clouds = s.Clouds;
+            s = g.Weather;
+            s.Clouds = clouds;   // the sky stays the mission's own
+        }
         double along = Along(eastNm, northNm);
         foreach (var e in timeline)
         {
@@ -516,9 +539,14 @@ internal sealed class MissionWeatherField
             s = Apply(e.Change, s);
         }
         var p = new ZonePoint { CellTopM = double.NaN };
-        if (s.Rain && !s.Snow) p.RainMmH = s.Lightning ? 12 : 3;
+        if (s.Rain && !s.Snow) p.RainMmH = backdrop != null && g.Weather.Rain ? g.RainMmH : s.Lightning ? 12 : 3;
+        if (backdrop != null && s.Lightning)
+        {
+            // A thunderstorm in the data: its cloud stands as a storm cell's does.
+            p.InCell = true; p.Cell = MissionCellKind.Thunder; p.CellDepth = 0.5; p.CellTopM = ThunderTopM;
+        }
         var ix = index;
-        if (cells && ix != null && ix.Deepest(eastNm, northNm, t, out var c, out double depth))
+        if (cells && backdrop == null && ix != null && ix.Deepest(eastNm, northNm, t, out var c, out double depth))
         {
             p.InCell = true; p.Cell = c.Kind; p.CellDepth = depth;
             if (c.Kind == MissionCellKind.Fog)
@@ -640,6 +668,7 @@ internal sealed class MissionWeatherField
     internal string Outlook()
     {
         var parts = new List<string>();
+        if (Spec.Backdrop != null) return "";
         if (ShowerCover > 0.005)
         {
             // The nearest of 1 in 2, 3, 4, 6 or 10.
@@ -658,7 +687,8 @@ internal sealed class MissionWeatherField
         Fronts.Count + " front" + (Fronts.Count == 1 ? "" : "s") + ", showers " + (ShowerCover * 100).ToString("0", CultureInfo.InvariantCulture) + " % cover (" +
         (ThunderShare * 100).ToString("0", CultureInfo.InvariantCulture) + " % thunder), fog " + (FogCover * 100).ToString("0", CultureInfo.InvariantCulture) + " %, " +
         Cells.Count + " cells so far, seed " + Spec.Seed.ToString(CultureInfo.InvariantCulture) +
-        (Spec.Regime.Known ? ", day's weather from " + Spec.Regime.Source : ", no day's weather (fronts only)");
+        (Spec.Backdrop != null ? ", weather from the data set " + Spec.Backdrop.Grid.SourceLine + " (" + Spec.Backdrop.HoursLeft(0).ToString("0", CultureInfo.InvariantCulture) + " h from the start)" :
+         Spec.Regime.Known ? ", day's weather from " + Spec.Regime.Source : ", no day's weather (fronts only)");
 
     // SplitMix64: the same numbers in every runtime.
     internal sealed class Rng
@@ -745,6 +775,8 @@ internal static class MissionWeatherSave
         Add("Baseline", "sea=" + b.SeaState.ToString(CultureInfo.InvariantCulture) + ";wind=" + (b.Wind ?? "") + ";rain=" + B(b.Rain) + ";thunder=" + B(b.Lightning) +
                         ";snow=" + B(b.Snow) + ";fog=" + B(b.Fog) + ";clouds=" + (b.Clouds ?? ""));
         Add("Regime", s.Regime.Known ? N(s.Regime.Rain) + "|" + N(s.Regime.Thunder) + "|" + N(s.Regime.Fog) + "|" + s.Regime.Source.Replace("|", "/") : "");
+        if (s.Backdrop != null && !string.IsNullOrEmpty(s.Backdrop.Grid.Path))
+            Add("Grid", System.IO.Path.GetFileName(s.Backdrop.Grid.Path).Replace("|", "/") + "|" + N(s.Backdrop.StepAtZero));
         Add("Fronts", f.Fronts.Count.ToString(CultureInfo.InvariantCulture));
         for (int i = 0; i < f.Fronts.Count; i++)
             Add("Front" + (i + 1).ToString(CultureInfo.InvariantCulture), Line(f.Fronts[i].Change, f.Fronts[i].AtSeconds));
@@ -821,6 +853,13 @@ internal static class MissionWeatherSave
         {
             var r = regime.Split(new[] { '|' }, 4);
             if (r.Length == 4) spec.Regime = new MissionWeatherRegime { Rain = D(r[0]), Thunder = D(r[1]), Fog = D(r[2]), Source = r[3] };
+        }
+        string grid = value("Grid");
+        if (!string.IsNullOrEmpty(grid))
+        {
+            int bar = grid.LastIndexOf('|');
+            double at = bar > 0 ? D(grid.Substring(bar + 1)) : double.NaN;
+            if (!double.IsNaN(at)) { spec.GridFile = grid.Substring(0, bar); spec.GridStepAtZero = at; }
         }
         if (!Changes(value, "Front", spec.Changes, out error)) return null;
         // Instants is optional: none when absent.

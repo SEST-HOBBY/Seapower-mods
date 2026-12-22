@@ -2910,6 +2910,36 @@
   "revision_time": "2026-12-06T08:02:00Z",
   "title": "Boeing Vertol CH-46 Sea Knight"
  },
+ "Boghammar": {
+  "fields": {
+   "beam": [
+    "{{convert|2.7|m|ftin|0|abbr=on}}"
+   ],
+   "complement": [
+    "6 (estimate)"
+   ],
+   "displacement": [
+    "7 tons full load"
+   ],
+   "draught": [
+    "{{convert|0.7|m|ftin|0|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|13|m|ftin|0|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|500|nmi|km|abbr=on}} at {{convert|46|kn|km/h|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|46|kn|km/h}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Taregh-class_speedboat&oldid=1348079655",
+  "retrieved": "2026-12-22",
+  "revision": 1348079655,
+  "revision_time": "2026-04-10T15:28:00Z",
+  "title": "Taregh-class speedboat"
+ },
  "Borei-class_submarine": {
   "fields": {
    "beam": [
@@ -4182,6 +4212,27 @@
   "revision_time": "2026-12-10T12:39:00Z",
   "title": "Chinese aircraft carrier Liaoning"
  },
+ "Chinese_aircraft_carrier_Shandong": {
+  "fields": {
+   "beam": [
+    "{{cvt|75|m|ftin}}"
+   ],
+   "displacement": [
+    "60,000 to 70,000 tons, full load"
+   ],
+   "length": [
+    "{{convert|305|m|ftin|abbr=on}}"
+   ],
+   "speed": [
+    "{{convert|31|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Chinese_aircraft_carrier_Shandong&oldid=1380055013",
+  "retrieved": "2026-12-22",
+  "revision": 1380055013,
+  "revision_time": "2026-10-13T14:19:00Z",
+  "title": "Chinese aircraft carrier Shandong"
+ },
  "Chungmugong_Yi_Sun-sin-class_destroyer": {
   "fields": {
    "beam": [
@@ -5039,6 +5090,36 @@
   "revision": 1371721145,
   "revision_time": "2026-08-28T02:21:00Z",
   "title": "Dokdo-class amphibious assault ship"
+ },
+ "Don-class_submarine_tender": {
+  "fields": {
+   "beam": [
+    "{{convert|17.7|m|abbr=on}}"
+   ],
+   "complement": [
+    "300"
+   ],
+   "displacement": [
+    "{{cvt|5030|t|LT|lk=on}} standard * {{cvt|7150|t|LT}} full load"
+   ],
+   "draught": [
+    "{{convert|6.4|m|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|140|m|abbr=on}}"
+   ],
+   "range": [
+    "{{convert|21,000|nmi|abbr=on}} at {{convert|10|kn}}"
+   ],
+   "speed": [
+    "{{convert|17|kn}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Don-class_submarine_tender&oldid=1387062796",
+  "retrieved": "2026-12-22",
+  "revision": 1387062796,
+  "revision_time": "2026-11-22T07:09:00Z",
+  "title": "Don-class submarine tender"
  },
  "Douglas_A-3_Skywarrior": {
   "fields": {
@@ -8911,6 +8992,43 @@
   "revision_time": "2026-10-26T20:08:00Z",
   "title": "Komar-class missile boat"
  },
+ "Kondor-class_minesweeper": {
+  "fields": {
+   "beam": [
+    "{{convert|7.12|m|ftin|abbr=on}}",
+    "{{convert|7.76|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "24",
+    "29"
+   ],
+   "displacement": [
+    "{{convert|339|t|LT}}",
+    "{{convert|449|t|LT}}"
+   ],
+   "draft": [
+    "{{convert|2.4|m|ftin|abbr=on}}",
+    "{{convert|2.22|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|51.98|m|ftin|abbr=on}} o/a",
+    "{{convert|59.52|m|ftin|abbr=on}} o/a"
+   ],
+   "range": [
+    "{{convert|1900|nmi|km|abbr=on|lk=in}}",
+    "{{convert|1900|nmi|km|abbr=on|lk=in}}"
+   ],
+   "speed": [
+    "{{convert|20|kn|lk=in}}",
+    "{{convert|18|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Kondor-class_minesweeper&oldid=1327186978",
+  "retrieved": "2026-12-22",
+  "revision": 1327186978,
+  "revision_time": "2025-12-13T02:21:00Z",
+  "title": "Kondor-class minesweeper"
+ },
  "Kongō-class_destroyer": {
   "fields": {
    "beam": [
@@ -9360,6 +9478,39 @@
   "revision": 1374251462,
   "revision_time": "2026-09-10T20:39:00Z",
   "title": "Lewis and Clark-class dry cargo ship"
+ },
+ "Libelle-class_torpedo_boat": {
+  "fields": {
+   "beam": [
+    "{{cvt|4.42|m|ftin}}"
+   ],
+   "complement": [
+    "5 (1 officer)"
+   ],
+   "displacement": [
+    "{{cvt|30|t|LT|lk=on}} standard * {{cvt|35|t|LT}} full load"
+   ],
+   "draught": [
+    "{{cvt|1.74|m|ftin}} (lower end of propeller)"
+   ],
+   "endurance": [
+    "750 hours"
+   ],
+   "length": [
+    "{{cvt|18.96|m|ftin}}"
+   ],
+   "range": [
+    "{{cvt|300|nmi}} at {{convert|34|kn}}"
+   ],
+   "speed": [
+    "{{convert|48|kn|lk=in}}"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Libelle-class_torpedo_boat&oldid=1327737615",
+  "retrieved": "2026-12-22",
+  "revision": 1327737615,
+  "revision_time": "2025-12-15T22:48:00Z",
+  "title": "Libelle-class torpedo boat"
  },
  "Lockheed_AC-130": {
   "fields": {
@@ -15762,6 +15913,36 @@
   "revision_time": "2026-12-17T19:30:00Z",
   "title": "Spruance-class destroyer"
  },
+ "Stenka-class_patrol_boat": {
+  "fields": {
+   "beam": [
+    "{{cvt|7.91|m|ftin}}"
+   ],
+   "complement": [
+    "31"
+   ],
+   "displacement": [
+    "{{cvt|211|t|lk=in}} standard * {{cvt|245|t}} full load"
+   ],
+   "draught": [
+    "{{cvt|1.96|m|ftin}}"
+   ],
+   "length": [
+    "{{cvt|39.98|m|ftin|lk=in}}"
+   ],
+   "range": [
+    "{{cvt|1910|nmi|lk=in}} at {{cvt|11.4|kn|lk=in}} * {{cvt|1560|nmi}} at {{cvt|12.3|kn}} * {{cvt|800|nmi}} at {{cvt|20|kn}}"
+   ],
+   "speed": [
+    "{{convert|34|kn|lk=in}} for boats with Zvezda M503 engines * {{convert|36|kn}} for boats with Zvezda M504 engines"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Stenka-class_patrol_boat&oldid=1387055494",
+  "retrieved": "2026-12-22",
+  "revision": 1387055494,
+  "revision_time": "2026-11-22T05:48:00Z",
+  "title": "Stenka-class patrol boat"
+ },
  "Steregushchiy-class_corvette": {
   "fields": {
    "beam": [
@@ -17152,6 +17333,45 @@
   "revision": 1375857340,
   "revision_time": "2026-09-20T14:24:00Z",
   "title": "Tughril-class frigate"
+ },
+ "Tupolev_Tu-142": {
+  "fields": {
+   "ceiling m": [
+    "12000"
+   ],
+   "combat range km": [
+    "6500"
+   ],
+   "cruise speed kmh": [
+    "711"
+   ],
+   "empty weight kg": [
+    "90000"
+   ],
+   "eng1 number": [
+    "4"
+   ],
+   "eng1 shp": [
+    "14795"
+   ],
+   "length m": [
+    "53.08"
+   ],
+   "max speed kmh": [
+    "925"
+   ],
+   "max takeoff weight kg": [
+    "185000"
+   ],
+   "span m": [
+    "50"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Tupolev_Tu-142&oldid=1381446679",
+  "retrieved": "2026-12-22",
+  "revision": 1381446679,
+  "revision_time": "2026-10-22T15:29:00Z",
+  "title": "Tupolev Tu-142"
  },
  "Tupolev_Tu-16": {
   "fields": {
@@ -19250,6 +19470,33 @@
   "revision": 1383252585,
   "revision_time": "2026-11-01T19:25:00Z",
   "title": "Visby-class corvette"
+ },
+ "Vishnya-class_intelligence_ship": {
+  "fields": {
+   "beam": [
+    "{{convert|14.6|m|ftin|abbr=on}}"
+   ],
+   "complement": [
+    "146 (= 6 passengers)"
+   ],
+   "displacement": [
+    "3,470 tons full load"
+   ],
+   "draught": [
+    "{{convert|4.5|m|ftin|abbr=on}}"
+   ],
+   "length": [
+    "{{convert|91.5|m|ftin|abbr=on}}"
+   ],
+   "speed": [
+    "16 knots (30 km/h)"
+   ]
+  },
+  "permalink": "https://en.wikipedia.org/w/index.php?title=Vishnya-class_intelligence_ship&oldid=1387243337",
+  "retrieved": "2026-12-22",
+  "revision": 1387243337,
+  "revision_time": "2026-11-23T03:39:00Z",
+  "title": "Vishnya-class intelligence ship"
  },
  "Vought_F-8_Crusader": {
   "fields": {

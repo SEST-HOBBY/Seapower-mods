@@ -39,6 +39,13 @@ namespace Sest.RuntimeFixes;
 // DCM battle (its local weather already follows DCM's model).
 // LiveWeather=force applies it there too; LiveWeather=0 ignores the files.
 //
+// Weather data sets: with a gridded file for the area (WeatherGrids.cs,
+// [Runtime] WeatherGrids=1, default) and moving mission weather running, the
+// same missions get the data set instead: the weather where the player looks
+// and where each sensor looks, changing through the hours (MissionWeather.cs
+// plays it; the forecast here is the data set's at the view). A data set
+// wins over a single-point live file; WeatherGrids=0 ignores the files.
+//
 // Other mods read the same forecast through MnoMetoc (public, below).
 // Never throws into the game: any fault stops METOC for the session with one
 // log line and leaves the game's weather as it is.
@@ -70,11 +77,15 @@ internal static class MetocService
     private static MetocForecast issued;
     private static MetocState? marked;
     private static double nextTick, nextIntel;
+    private static DateTime? lastBrief;
+    private static bool briefHeld;
     private static List<LiveWeatherFile> files;
     private static readonly HashSet<string> reported = new HashSet<string>();
     // This mission's timetable changes whose warning has gone out (ScriptedWeather.Key).
     private static readonly HashSet<string> warned = new HashSet<string>(StringComparer.Ordinal);
-    private static string folder;
+    private static string folder, gridFolder;
+    private static bool gridsEnabled;
+    private static WeatherGrid grid;        // the data set that plays in this mission (null: none)
 
     internal static MetocForecast Last => issued;
 
@@ -90,7 +101,7 @@ internal static class MetocService
         return true;
     }
 
-    // Which forecasts go to the Intel screen: "1" (default) every forecast
+    // Which forecasts go to the Intel screen: "1" (default) compact bulletins
     // with a source (DCM model, mission timetable, live data); "all" also the
     // persistence one a mission without any source gets at its start; "0" none.
     internal static bool ToIntel(string mode, MetocKind kind) => mode == "all" || (mode == "1" && kind != MetocKind.Persistence);
@@ -194,7 +205,7 @@ internal static class MetocService
         return true;
     }
 
-    internal static void Start(Assembly game, string liveOption, string intel, string pack)
+    internal static void Start(Assembly game, string liveOption, string intel, string pack, string gridOption = "1")
     {
         if (installed || stopped) return;
         try
@@ -203,11 +214,15 @@ internal static class MetocService
             liveEnabled = liveOption != "0";
             liveForce = liveOption == "force";
             intelMode = intel == "0" || intel == "all" ? intel : "1";
-            folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST", MetocLive.FolderName);
+            string sest = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST");
+            folder = Path.Combine(sest, MetocLive.FolderName);
+            gridFolder = Path.Combine(sest, WeatherGrids.FolderName);
+            gridsEnabled = gridOption != "0";
             Api.Postfix(M(Api.Type(game, "SeaPower.GameMain"), "Update", typeof(void), false), typeof(MetocService), nameof(Tick), HarmonyId);
             installed = true;
-            Api.Log("METOC installed: forecasts in the Intel screen " + (intelMode == "0" ? "off (MetocIntel=0; log, Tacview and MnoMetoc only)" : intelMode == "all" ? "(all, persistence too)" : "(those with a source)") +
-                    "; live weather " + (liveEnabled ? (liveForce ? "forced in every mission" : "from " + folder + " in missions without timed weather") : "off (LiveWeather=0)"));
+            Api.Log("METOC installed: forecasts in the Intel screen " + (intelMode == "0" ? "off (MetocIntel=0; log, Tacview and MnoMetoc only)" : intelMode == "all" ? "(all, persistence too)" : "(brief, at most hourly plus hazard warnings)") +
+                    "; live weather " + (liveEnabled ? (liveForce ? "forced in every mission" : "from " + folder + " in missions without timed weather") : "off (LiveWeather=0)") +
+                    "; weather data sets " + (gridsEnabled ? "from " + gridFolder : "off (WeatherGrids=0)"));
         }
         catch (Exception e) { Stop("METOC not installed; the game's weather and Intel screen are unchanged", e); }
     }
@@ -292,21 +307,36 @@ internal static class MetocService
                 nextIntel = now + 10;
                 string warning = Metoc.WarningText(clock, before, after, place, forecast.Kind);
                 Api.Log("METOC warning (" + (due.Name ?? "timed trigger") + " in " + Metoc.Minutes((due.AtSeconds - t) / 60) + "): " + warning);
-                Intel(clock, warning, forecast.Kind);
+                if (intelMode == "all" || Metoc.NewHazard(before, after))
+                    Intel(clock, warning, forecast.Kind);
                 TacviewBridge.Message(warning);
                 return;
             }
         }
 
-        if (!Metoc.Significant(issued, forecast)) return;
-        issued = forecast;
-        nextIntel = now + 10;
-        if (Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
-        string text = Metoc.IntelText(forecast, place);
-        Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
-        Intel(clock, text, forecast.Kind);
-        TacviewBridge.Message(text);
-        MnoMetoc.Publish(forecast);
+        bool significant = Metoc.Significant(issued, forecast);
+        if (significant)
+        {
+            issued = forecast;
+            nextIntel = now + 10;
+            if (intelMode != "1" && Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
+            string text = Metoc.IntelText(forecast, place);
+            Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
+            if (intelMode == "all") Intel(clock, text, forecast.Kind);
+            TacviewBridge.Message(text);
+            MnoMetoc.Publish(forecast);
+        }
+        // MetocIntel=1: at most one brief bulletin per game hour. A significant
+        // forecast inside the hour is held and the picture as it stands goes
+        // out when the hour is up (Metoc.BriefNow), never dropped.
+        if (intelMode == "1" && ToIntel(intelMode, forecast.Kind) &&
+            Metoc.BriefNow(significant, ref briefHeld, lastBrief, clock, Exists(logExists)))
+        {
+            Intel(clock, Metoc.Brief(forecast, place), forecast.Kind);
+            Metoc.MarkBriefCovered(forecast, warned);
+            lastBrief = clock;
+            nextIntel = now + 10;
+        }
     }
 
     private static void Intel(DateTime clock, string text, MetocKind kind)
@@ -331,6 +361,7 @@ internal static class MetocService
     private static void Begin(object ini, DateTime clock, double t)
     {
         mission = ini;
+        lastBrief = null; briefHeld = false;
         issued = null; marked = null; liveIndex = -1; nextIntel = 0;
         warned.Clear();
         MnoMetoc.Reset();
@@ -352,8 +383,17 @@ internal static class MetocService
             }
         }
         bool dcm = DcmBattle();
-        liveApplies = live != null && !dcm && (!scripted || liveForce);
+        // A gridded data set for the area plays through MissionWeather, in
+        // the missions a live file would play in, and in its place.
+        grid = null;
+        if (gridsEnabled && !dcm && (!scripted || liveForce) && !double.IsNaN(lat) && !double.IsNaN(lon) && MissionWeather.Active)
+            grid = WeatherGrids.For(gridFolder, lat, lon, ReportGrid);
+        liveApplies = live != null && !dcm && (!scripted || liveForce) && grid == null;
+        if (grid != null) Api.Log("METOC weather data set: " + Path.GetFileName(grid.Path) + " covers the mission (" + grid.SourceLine + "; " + grid.Rows + " x " + grid.Cols + " points every " +
+                                  grid.DLat.ToString("0.###", CultureInfo.InvariantCulture) + " x " + grid.DLon.ToString("0.###", CultureInfo.InvariantCulture) + " deg, " + grid.Steps + " steps of " +
+                                  grid.StepMinutes.ToString("0", CultureInfo.InvariantCulture) + " min from " + grid.Start.ToString("yyyy-MM-dd HH:mm'Z'", CultureInfo.InvariantCulture) + "); it plays through the mission's moving weather");
         if (live != null) place = string.IsNullOrEmpty(live.Name) ? null : live.Name;
+        if (grid != null) place = string.IsNullOrEmpty(grid.Name) ? null : grid.Name;
         Api.Log("METOC mission at " + (double.IsNaN(lat) ? "unknown centre" : lat.ToString("0.00", CultureInfo.InvariantCulture) + ", " + lon.ToString("0.00", CultureInfo.InvariantCulture)) +
                 ": " + (scripted ? "timed weather in the mission" : "no timed weather in the mission") +
                 (live == null ? (liveEnabled ? "; no cached live weather covers it" : "") :
@@ -373,6 +413,18 @@ internal static class MetocService
             var f = Metoc.FromSampler(MetocKind.DcmModel, "Dynamic Campaign Mod weather" + (source == null ? "" : " (" + source + ")"), clock, sampler);
             if (f.Steps.Count > 0) { f.Steps[0] = new MetocStep { LeadHours = 0, State = Merge(f.Steps[0].State, present) }; return f; }
         }
+        // A weather data set playing in the mission: its own hours ahead, where the player looks.
+        if (MissionWeather.GridForecast(out var gridSampler, out string gridSource, out string gridWhere))
+        {
+            var f = Metoc.FromSampler(MetocKind.DataSet, gridSource, clock, gridSampler);
+            if (f.Steps.Count > 0)
+            {
+                f.Steps[0] = new MetocStep { LeadHours = 0, State = Merge(f.Steps[0].State, present) };
+                return f;
+            }
+        }
+        // The data set is chosen but the mission's moving weather has not begun it yet: no forecast from another source meanwhile.
+        else if (grid != null && MissionWeather.WillPlay(mission)) return null;
         // Moving mission weather (MissionWeather.cs): its fronts where the player looks.
         if (MissionWeather.Forecast(out var arrivals, out var fronts, out string outlook, out string where))
         {
@@ -510,6 +562,27 @@ internal static class MetocService
     }
 
     internal static string IniValue(object ini, string section, string key) => Text(ini, section, key);
+
+    private static void ReportGrid(string line) { if (reported.Add("grid: " + line)) Api.Log("METOC weather data set: " + line); }
+
+    // The data set chosen for this mission (null: none plays in it).
+    internal static WeatherGrid MissionGrid(object ini) => installed && !stopped && ReferenceEquals(ini, mission) ? grid : null;
+
+    // A data set by its file name (a save's); null when it is gone or WeatherGrids=0.
+    internal static WeatherGrid GridNamed(string fileName) => gridsEnabled && installed && !stopped ? WeatherGrids.Named(gridFolder, fileName, ReportGrid) : null;
+
+    // The sky to a cover name, as a trigger's Set Clouds does; false when it is not one or already holds.
+    internal static bool SetClouds(string cover)
+    {
+        if (!installedOrBound || !Exists(envExists)) return false;
+        int i = LocalWeatherPolicy.CloudIndex(cover);
+        if (i < 0) return false;
+        object env = envInstance.Invoke(null, null);
+        if (string.Equals(Canon(getCloudsCover.Invoke(env, null) as string), LocalWeatherPolicy.CloudCovers[i], StringComparison.OrdinalIgnoreCase)) return false;
+        changeClouds.Invoke(env, new object[] { LocalWeatherPolicy.CloudCovers[i] });
+        if (Exists(skyExists)) skyUpdate.Invoke(skyInstance.Invoke(null, null), null);
+        return true;
+    }
 
     // METOC has begun this mission (its live-weather choice is made), and
     // whether a cached live file plays in it. True with no METOC running.

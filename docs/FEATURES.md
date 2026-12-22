@@ -1,23 +1,42 @@
-# Modern Naval Operations 1.2.2
+# Modern Naval Operations 1.2.3
 
-[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release record](releases/1.2.2/README.md) · [Previous feature catalogue](https://github.com/SEST-HOBBY/Seapower-mods/blob/cf9b92c868f19339611aea1bdb2946f7d914a18a/docs/FEATURES.md)
+[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release record](releases/1.2.3/README.md) · [Steam texts as published](releases/1.2.3/STEAM-PAGES.md) · [Player manual](mno/manual/MNO-MANUAL.md)
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 229 entries including both items. Keep Loader 1.2 for this release.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 229 entries including both items (profile "MNO 1.2.2"). MNO Loader is 1.2.
 
-To use land warfare, subscribe separately to [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699). Use the [231-entry land profile](releases/1.2.2/Optional-DCM-Land/DCM-LAND-PROFILES.ini) and follow the [setup instructions](releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt). Back up your saves and start a new Theatre Commander career with new rules. Check F11 for detection and the Keel report for active plugins.
+To use land warfare, subscribe separately to [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699). Use the [231-entry land profile](releases/1.2.2/Optional-DCM-Land/DCM-LAND-PROFILES.ini) and follow the [setup instructions](releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt). Back up your saves and start a new Theatre Commander career with new rules.
+
+## New in 1.2.3
+
+| Feature | What it does | Game version |
+| --- | --- | --- |
+| Northern Watch - The Bear Gap | Sixth Task Force campaign, six missions, Norwegian and Barents Seas, October to November 2028 | All |
+| One dynamic campaign | GCO: Northern Flank 2028 and GCO: Northern Sea Route 2028 removed; careers saved in them can no longer be reached (no error, no message); their Arctic bases, forces, patrols and lanes are in the GCO world | All |
+| Real land forces in GCO | Garrisons, air defences and troops use each nation's own equipment (33 of GCO's 38 nations); new careers | Both |
+| Red force accuracy | 54 sourced figures for Russian, Chinese and Iranian units; 49 new photographs, 76 more units pictured | All |
+| Weather data sets | Missions play gridded weather by place and time from a file; sensors read it along each line of sight on the beta. [Guide](mno/WEATHER-DATA-SETS.md) | All; sensors by sight line on Beta |
+| Weather by place in GCO battles | Sensors read Dynamic Campaign Mod's weather where each check happens | Beta |
+| Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default) |
+| Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
+| Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
+| F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
+| GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |
+| Quieter weather reports | At most one METOC brief per game hour, only after a significant forecast change | All |
+| Contacts window | Leaves with the mission and reopens in the next one | Beta |
 
 ## Campaign play
 
-Global Command Operations has 218 bases and a Korean front. Northern Flank and Northern Sea Route each open a High North front. Each front starts with six divisions. Construction queues, reinforcement behaviour and large-battle performance still need playtesting.
+Global Command Operations has 232 bases, 345 forces and 64 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
-| Set stock map lighting | Ctrl+Shift+D for day, N for night or A for automatic, keeping both modifiers held |
-| Set topographic lighting | Ctrl+Alt+D for day, N for night or A to follow stock, keeping both modifiers held |
-| Show mission weather | Open Layers and enable weather. Hover over a front for details. Weather effects continue when hidden. |
-| Toggle ground rows | Open Group Manager and press Ctrl+Shift+G or use Layers |
+| Set stock map lighting | Ctrl+Shift+D for day, N for night or A for automatic |
+| Set topographic lighting | Ctrl+Alt+D for day, N for night or A to follow stock |
+| Show mission weather | Open Layers and enable weather. Hover over a front for details. |
+| Filter land rows in Group Manager | Ground units and Bases and installations buttons (left-click toggles); Ctrl+Alt+G or Layers for all land rows |
+| Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 
-Lighting controls leave mission time unchanged. Open the offline encyclopedia from the Workshop folder with `Open MNO Encyclopedia.cmd` or open `Gallery/gallery.html` in a browser. Unit specifications and point prices reflect the release build.
+Open the offline encyclopedia from the Workshop folder with `Open MNO Encyclopedia.cmd` or open `Gallery/gallery.html` in a browser.

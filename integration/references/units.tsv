@@ -54,3 +54,66 @@ usn_lhd_wasp	vessel	Wasp-class_amphibious_assault_ship	LHD
 rn_ddg_type45	vessel	Type_45_destroyer	Type 45
 plan_type_055_2026	vessel	Type_055_destroyer	Type 055
 plan_cv_type_003	vessel	Chinese_aircraft_carrier_Fujian	Fujian
+# 22 Dec 2026: Russian, Chinese and Iranian units the search had not matched to an article
+wp_tu-142m	aircraft	Tupolev_Tu-142	Tu-142M
+wp_il-76md	aircraft	Ilyushin_Il-76	Il-76MD
+ir_il-76md	aircraft	Ilyushin_Il-76	Il-76MD
+wp_il-76mdg	aircraft	Ilyushin_Il-76	Il-76MD
+wp_su-30sm	aircraft	Sukhoi_Su-30	Su-30SM
+wp_su-30sm2	aircraft	Sukhoi_Su-30	Su-30SM2
+wp_su-30m	aircraft	Sukhoi_Su-30	Su-30
+wp_su-30mkk	aircraft	Sukhoi_Su-30MKK	Su-30MKK
+irinavy_bell-212	aircraft	Bell_212	Bell 212
+irh_bell-212	aircraft	Bell_212	Bell 212
+iriaa_bell-212	aircraft	Bell_212	Bell 212
+irina_sh-3d	aircraft	Sikorsky_SH-3_Sea_King	SH-3D
+wp_ka-27	aircraft	Kamov_Ka-27	Ka-27
+wp_ka-31	aircraft	Kamov_Ka-31	Ka-31
+wp_ka_25e	aircraft	Kamov_Ka-25	Ka-25
+wp_su-33	aircraft	Sukhoi_Su-33	Su-33
+plaaf_j-16	aircraft	Shenyang_J-16	J-16
+plaf_j16a	aircraft	Shenyang_J-16	J-16
+plaaf_j16d	aircraft	Shenyang_J-16	J-16D
+plaaf_j-11bgh	aircraft	Shenyang_J-11	J-11B
+wp_su-27	aircraft	Sukhoi_Su-27	Su-27
+wp_su-27sm	aircraft	Sukhoi_Su-27	Su-27SM
+wp_su-35s	aircraft	Sukhoi_Su-35	Su-35S
+wp_tu-95_bearg	aircraft	Tupolev_Tu-95	Tu-95
+wp_tu-16p	aircraft	Tupolev_Tu-16	Tu-16
+wp_il-38	aircraft	Ilyushin_Il-38	Il-38
+wp_mig-23p	aircraft	Mikoyan-Gurevich_MiG-23	MiG-23
+wp_tu-22m2b	aircraft	Tupolev_Tu-22M	Tu-22M
+plaaf_j-7iiia	aircraft	Chengdu_J-7	J-7
+plaaf_j-8e	aircraft	Shenyang_J-8	J-8
+plaaf_jz-8f	aircraft	Shenyang_J-8	J-8
+plan_kj-600a	aircraft	Xi'an_KJ-600	KJ-600
+plan_z-18fa	aircraft	Changhe_Z-18	Z-18
+plan_z-18ja	aircraft	Changhe_Z-18	Z-18
+plan_z-18y	aircraft	Changhe_Z-18	Z-18
+plan_z-18y_pg	aircraft	Changhe_Z-18	Z-18
+plan_z-9d_pg	aircraft	Harbin_Z-9	Z-9
+planaf_z-20j	aircraft	Harbin_Z-20	Z-20
+planaf_z-20j_pg	aircraft	Harbin_Z-20	Z-20
+plaaf_y-9lg	aircraft	Shaanxi_Y-9	Y-9
+plan_cv17_shandong	vessel	Chinese_aircraft_carrier_Shandong	Shandong
+plan_cv17_shandong_ly1	vessel	Chinese_aircraft_carrier_Shandong	Shandong
+plan_cv_liaoning	vessel	Chinese_aircraft_carrier_Liaoning	Liaoning
+plan_cv_fujian_rsa	vessel	Chinese_aircraft_carrier_Fujian	Fujian
+plan_ssbn_jin	vessel	Type_094_submarine	Type 094
+ru_cv_varyag	vessel	Kuznetsov-class_aircraft_carrier	Varyag
+wp_rkr_slavalu	vessel	Slava-class_cruiser	Project 1164
+wp_rkr_slavalv	vessel	Slava-class_cruiser	Project 1164
+wp_skr_petya3	vessel	Petya-class_frigate	Petya
+wp_ss_kilo_877v	vessel	Kilo-class_submarine	Project 877
+wp_pt_stenka	vessel	Stenka-class_patrol_boat	Stenka
+wp_ptg_tarantul_mr	vessel	Tarantul-class_corvette	Tarantul
+wp_pb_don	vessel	Don-class_submarine_tender	Don
+ir_fab_boghammar	vessel	Boghammar	Boghammar
+plan_pt_shanghai2b	vessel	Type_062_gunboat	Type 062
+wp_msc_kondor	vessel	Kondor-class_minesweeper	Kondor I
+wp_msc_kondor_ii	vessel	Kondor-class_minesweeper	Kondor II
+wp_msc_kondor_ii_85	vessel	Kondor-class_minesweeper	Kondor II
+wp_ssv_vishnya	vessel	Vishnya-class_intelligence_ship	Vishnya
+wp_pt_libelle	vessel	Libelle-class_torpedo_boat	Libelle
+wp_pt_shershen-er	vessel	Shershen-class_torpedo_boat	Shershen
+wp_projekt61m	vessel	Kashin-class_destroyer	Project 61M

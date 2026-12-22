@@ -31,11 +31,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(recipes), 4)
         for key, recipe in recipes.items():
             with self.subTest(key=key):
-                data = rebuild.campaign(rebuild.DIST / key, recipe)
+                data = rebuild.campaign(rebuild.BASE / key, recipe)
                 self.assertEqual(data, (rebuild.HERE / 'update' / key).read_bytes())
                 rebuild.check(data, self.files[key], key)
                 with self.assertRaises(ValueError):
-                    rebuild.campaign(rebuild.DIST / key, dict(recipe, base='0'*64))
+                    rebuild.campaign(rebuild.BASE / key, dict(recipe, base='0'*64))
 
     def test_published_profiles(self):
         root = rebuild.HERE / 'update'
