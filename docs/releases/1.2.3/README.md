@@ -96,7 +96,7 @@ Steps 5 to 7 publish. They are the owner's decision each time.
 
 Played on the owner's PC by remote control on 22 December 2026 (UTC), with 231 Workshop mods, Keel 0.9.0 and Combat Cost Tracker 0.8.1. `0-Status.cmd` and `1-Test-Install.cmd` ran on Windows PowerShell 5.1 against the real item: 876 files written, 200 moved out. Afterwards every file of the installed item was hashed against the list `rebuild.py --item-list` writes: 6,540 expected, none missing, none different, and one extra, `Gallery/horizon-1920.jpg`, which staging leaves out. The logs are kept on that PC, not in this repository.
 
-The public beta was played in two sessions. The first ended at 21:26 UTC, when the PC's screens were lost three minutes into Northern Watch's first mission (Direct3D error 0x887A0005 in `Player.log`, after ordinary frame-rate lines; cause not known). The PC was restarted and the test went on.
+The public beta was played in two sessions, the default public build in one. The first ended at 21:26 UTC, when the PC's screens were lost three minutes into Northern Watch's first mission (Direct3D error 0x887A0005 in `Player.log`, after ordinary frame-rate lines; cause not known). The PC was restarted and the test went on.
 
 | List item | Result on the public beta 0.9.3 Build 261216b |
 | --- | --- |
@@ -111,6 +111,23 @@ The public beta was played in two sessions. The first ended at 21:26 UTC, when t
 | 10. AIM-120D-3 | In the same test mission an F/A-18E with the `MH_CAP_120` load carries 4 AIM-9X, 4 AIM-120D3 on the wing stations and 2 AIM-120D-3. |
 
 In that mission the Su-25 shows its corrected ceiling of 22,966 ft and the altitude steps of the stub. The beta marks an efficient altitude of its own in the height menu (22,000 ft for the Su-25 at that load, 33,500 ft for the F/A-18E), so the corrected cruise altitude cannot be read off that menu.
+
+### The default public build
+
+Played after the beta, in one session on 0.9.3 Build 261116 (22 December 2026, 22:15 to 22:35 UTC).
+
+| List item | Result on the default public build 0.9.3 Build 261116 |
+| --- | --- |
+| 1. Start | Keel: 108 running, 5 failed, the same as with 1.2.2's world on this build. Runtime 1.15.0 runs; its start took 10.2 s. `Player.log` has the unit rules, the editor date and the editor's world places. The zoned weather sensors, the topographic layer on planning maps, the F11 totals and the UI follow-up log "not installed" or "inactive", as they did before: those parts need the beta. |
+| 3. Northern Watch | Listed under Campaigns and Scenarios. Mission 3, The Coast Road, from Scenarios: the briefing with its photo card and chart, the start message, and the convoy, its escorts and the aircraft under way. Left after two minutes of mission time. |
+| 5. GCO | One entry, with 10 fleets (345 ships), 143 bases and 1 front. A new career in the Luzon Strait bought two cruisers from the purchase list and reached the map with its opening message, its first order (find the Fujian carrier group) and a decision memo with its photograph. No "this game has no usaf_e-3c". No battle was fought on this build. |
+| 7. Mission Editor | A new mission opens on 23 December 2026 at 10:00, with the world's places on the map. |
+| 8. Reload beside a supply ship | The test mission's nine units load. Nothing refills beside the parked supply ship here, the game's own Long Beach included. [CT] UNREP's code runs on this build, and since 1.2 MNO hands the supply section of its supply ships to UNREP while that code runs; the Runtime logs `UNREP handoff: usn_taoe_supply takes [CT] UNREP's supply sections`. Replenishment by UNREP's own procedure was not played. |
+| 9. Encyclopedia | The Su-30SM shows its picture and credit. |
+| 10. AIM-120D-3 | The F/A-18E carries 4 AIM-9X, 4 AIM-120D3 and 2 AIM-120D-3. |
+| Su-25 | The height menu lists 22966, 16400, 10000, 6000, 3000, 1000 and 200 ft: the corrected ceiling and cruise altitude with the stub's steps. |
+
+Not played on either build: a Northern Watch mission to its end, the missions between the first and the last except the third, the campaign's carried-over losses, a GCO land front, a weather data set with this build of the Runtime (one played with 1.14.4), opening and saving an older mission in the editor, and the Osa in the encyclopedia. The Formation Manager buttons and the F11 panel exist on the beta only.
 
 Seen in the test and not changed:
 
