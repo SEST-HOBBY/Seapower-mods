@@ -1,11 +1,24 @@
-MNO 1.2.3 | WHAT CHANGED (Runtime 1.14.4)
-Global Command Operations and its two regional campaigns start on the default public
-game version again. Their purchase list named the E-3C, which only the stable public
-beta has. The E-3A and E-3G remain on sale.
+MNO 1.2.3 | WHAT CHANGED (Runtime 1.15.0)
+Global Command Operations starts on the default public game version again. Its
+purchase list named the E-3C, which only the stable public beta has. The E-3A and
+E-3G remain on sale.
+GCO is now the one dynamic campaign. GCO: Northern Flank 2028 and GCO: Northern Sea
+Route 2028 are removed, and a career saved in either of them no longer opens. Their
+Arctic bases and forces are in GCO, and the Arctic war is told as a standard campaign,
+Northern Watch, under Campaigns.
+GCO land forces: base garrisons, air defence and troops ashore now use each nation's
+own equipment where the mod list has it (33 of 38 nations).
 Weather: the Intel screen now gets one short METOC brief per game hour instead of a
 post for every forecast step. New fog, thunderstorms and sea state 6 still warn at once.
 A forecast that changes inside the hour is held and goes out with the next brief.
 sest_runtime.ini [Runtime] MetocIntel=all brings back every post, MetocIntel=0 none.
+Weather data sets: files in LocalLow\Triassic Games\Sea Power\SEST\weather-grids play
+weather that differs by place and changes by the hour (WeatherGrids=0 turns it off).
+A weather data set plays in missions that set no weather on a timer of their own;
+missions with scripted weather, which includes most MNO campaign missions, keep their
+own weather and forecast unless LiveWeather=force is set in sest_runtime.ini. Data sets
+do not play in GCO battles. In GCO battles on the stable public beta, sensors read the
+weather where each check happens (BattleZoneSensors=0 turns it off).
 Contacts: the window closes when you leave a mission and no longer shows over the menus
 or the campaign map. Open it again in the next mission with its button.
 F11 in a mission (stable public beta): MNO's cost window now opens as a compact panel at
@@ -26,6 +39,20 @@ installations, bridges and oil rigs count as bases; mobile units, AAA, SAM, miss
 sites and radars as ground units. The Layers entry Group Manager - Ground units still
 switches all land rows at once, on both game versions. Its shortcut is now Ctrl + Alt + G:
 Ctrl + Shift + G, the key of 1.2.2, is the glass mode key of Pop-Out Windows 2.1.
+Mission editor (EditorModernDate, EditorWorldPlaces in sest_runtime.ini, both on):
+a new mission starts on today's date at 10:00 instead of 26 June 1985, and the
+year list runs to 2040. A mission you open keeps its own date. The editor's map
+also shows the game's other lists of places (Oceania, Asia's ports, Russia, the
+US coasts) and MNO's lists in plugins/editor-places: the world campaigns' naval
+and air bases, key cities, straits and other strategic points, and the world's
+capitals, cities of a million people, ports and major airports (Natural Earth,
+public domain). Only the map changes; a mission made here opens without MNO.
+Set either to 0 for the game's own behaviour, or name the lists to show.
+Supply ships (UnitRules, on): a launcher with ammunition, no magazine and no
+reload setting of its own can be reloaded alongside a supply ship, on every
+ship from any mod. The game's own ships keep the developers' settings. MNO no
+longer ships copies of other authors' hull files for this where a small patch
+does the same, so those authors' updates reach you.
 
 MNO 1.2.2 and later | MAP AND STORES CONTROLS
 Ctrl + Shift + D / N / A selects stock Light / Dark / Auto across stock map contexts.
@@ -40,7 +67,7 @@ Mission weather starts hidden. Use Layers to opt into the weather detail.
 When ship stores support a native information command, hover over the weapon name
 and click the underlined text. This never issues a quantity or purchase command.
 
-SEST Runtime 1.14.4 (Modern Naval Operations)
+SEST Runtime 1.15.0 (Modern Naval Operations)
 
 MNO 1.2 supports Sea Power 0.9.3 on Windows, default 261116 and stable public beta 261216b. Keel starts the plugins through MNO Loader. Check Keel's report for the installed versions. With RequireReviewedBuild=1 the Runtime stays off on an unreviewed build.
 
@@ -51,7 +78,7 @@ Startup correction: native cost-window templates, input hooks and the pop-out br
 F11: CUMULATIVE COMBAT COSTS
 - Mission headings are bold with separators; side totals are larger with subtle colour accents. Pricing information, breakdowns and native completion dates have smaller secondary styles. Labels accompany every colour cue.
 - In a mission: read-only USD category totals, quantities and cost details.
-- From Runtime 1.14.4 the mission window opens as a compact panel: side totals and one line per kind of cost. Details opens every category and item; Compact goes back. Each view keeps its own place and size.
+- From Runtime 1.15.0 the mission window opens as a compact panel: side totals and one line per kind of cost. Details opens every category and item; Compact goes back. Each view keeps its own place and size.
 - Stable beta only, between missions in a Task Force campaign: cumulative totals and every completed mission, with authored mission labels and native completion dates.
 - The campaign window fits between the native upper unit bar and lower timeline.
 - Scroll inside the report. Its wheel input is consumed; the map does not zoom.

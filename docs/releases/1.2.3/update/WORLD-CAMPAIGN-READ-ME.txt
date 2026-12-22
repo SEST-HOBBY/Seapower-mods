@@ -1,7 +1,7 @@
 GLOBAL COMMAND OPERATIONS (GCO)
 
 One new-game entry combines the original World Sandbox and the complete
-regional expansion: 218 bases, 328 forces, 59 patrols and 1,732 buy entries.
+regional expansion: 232 bases, 345 forces, 64 patrols and 1,732 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
@@ -18,27 +18,27 @@ Casey and McMurdo appear as map references only. Southern ports and
 airfields use fictional wartime access and generic game facilities.
 See DCM-ADDONS.txt for optional building queues and ground divisions.
 
-GCO: NORTHERN FLANK 2028
-A second [Dynamic] entry is GCO cut down to the North Atlantic, the GIUK
-gap, the Norwegian and Barents Seas, the North Sea and the Baltic:
-34 bases, 51 forces, 5 patrols and 7 Career starts. It is rebuilt
-from GCO with every GCO build, so it keeps GCO's sides, shipyard, prices,
-ranks and rules. A US carrier strike group starts in the Norwegian Sea.
+THE ARCTIC
+GCO is the one [Dynamic] campaign. Its world now runs along the Russian
+Arctic from the Kola and the White Sea to the Bering Strait, with bases on
+real sites: Severodvinsk, Novaya Zemlya, Franz Josef Land, Sabetta, Dikson,
+Tiksi, Kotelny Island, Pevek, Anadyr and Provideniya for Russia; Ramsund,
+Nome and Eielson for the coalition. The route is clear of ice until about
+the middle of October; then the pack closes it from the Vilkitsky Strait
+east, and a ship without an ice class can barely move in it.
 
-GCO: NORTHERN SEA ROUTE 2028
-A third [Dynamic] entry is GCO along the Russian Arctic, from the Kola and
-the White Sea to the Bering Strait: 21 bases, 34 forces,
-7 patrols and 10 Career starts. It adds Arctic bases on real sites,
-from Severodvinsk, Novaya Zemlya and Franz Josef Land to Pevek and
-Provideniya, and Ramsund, Nome and Eielson for the coalition. The route is
-clear of ice until about the middle of October; then the pack closes it
-from the Vilkitsky Strait east, and a ship without an ice class can barely
-move in it. Arctic bases are supplied by convoy along the route, the
-islands by air. It is rebuilt from GCO with every GCO build.
+GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028
+These two regional entries have been removed, and a career saved in either
+of them no longer opens. What they held is in GCO, and the Arctic war is now
+told as a standard campaign, Northern Watch, under Campaigns.
 
-Russian officers use Dynamic Campaign Mod's Soviet navy in all three
-campaigns (WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini
-turns this off).
+LAND FORCES
+Base garrisons, air defence and troops ashore now use each nation's own
+equipment where the mod list has it (33 of 38 nations).
+
+Russian officers use Dynamic Campaign Mod's Soviet navy in GCO
+(WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini turns this
+off).
 
 REGIONAL EXPANSION SAVES
 The campaign ID sest.world_sandbox_2028.regional and its folder are retained.
