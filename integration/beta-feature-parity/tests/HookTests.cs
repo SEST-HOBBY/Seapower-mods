@@ -335,10 +335,10 @@ static class HookTests
         Check((bool)call("FollowAuthor", new object[] { 11 }) && mask() == 3, "Its repeat (all others) turns both on");
         Check(!(bool)call("FollowAuthor", new object[] { 5 }) && mask() == 3, "Any other author mask leaves MNO's two as they are");
         Check((bool)call("SetAll", new object[] { false }) && mask() == 0 && (bool)call("SetAll", new object[] { true }) && mask() == 3 && !(bool)call("SetAll", new object[] { true }),
-            "The Layers entry and Ctrl+Shift+G switch both at once");
+            "The Layers entry and Ctrl+Alt+G switch both at once");
     }
     // MNO 1.2.2's one switch for every land row lives in the Runtime (the
-    // Layers entry "Group Manager - Ground units" and Ctrl+Shift+G, a postfix
+    // Layers entry "Group Manager - Ground units" and Ctrl+Alt+G, a postfix
     // on the same row method). The buttons and that entry follow each other
     // through two Runtime members; the Runtime's postfix collapses through the
     // same override, so a row both hide is set once.

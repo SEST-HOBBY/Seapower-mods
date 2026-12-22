@@ -12,8 +12,9 @@ F11 in a mission (stable public beta): MNO's cost window now opens as a compact 
 the right edge, in MNO's wording: each side's total, then one line each for weapons
 expended, ships and submarines, aircraft, land units and stores lost. Its Details button
 opens the full MNO window with every category and item; Compact goes back. Each view
-keeps its own place and size, and MNO remembers which one you used last. Campaign and
-GCO totals still open in the full window.
+keeps its own place and size, and MNO remembers which one you used last. A window you
+popped out with Pop-Out Windows stays where that mod keeps it. Campaign and GCO totals
+still open in the full window.
 Combat Cost Tracker 0.8.1 (21 Dec) is accepted. With a tracker version MNO has not
 reviewed, F11 keeps the tracker's own panel and Shift+F11 opens MNO's details in a
 separate window. That window reads the price lists once each time it opens, so it no
@@ -22,14 +23,16 @@ Formation Manager (stable public beta): two new buttons beside Group Manager's f
 filters, Ground units and Bases and installations. Left click shows or hides those rows.
 Right click shows only them; right click again shows everything else. Air bases, ports,
 installations, bridges and oil rigs count as bases; mobile units, AAA, SAM, missile
-sites and radars as ground units. Ctrl + Shift + G and the Layers entry
-Group Manager - Ground units still switch all land rows at once, on both game versions.
+sites and radars as ground units. The Layers entry Group Manager - Ground units still
+switches all land rows at once, on both game versions. Its shortcut is now Ctrl + Alt + G:
+Ctrl + Shift + G, the key of 1.2.2, is the glass mode key of Pop-Out Windows 2.1.
 
 MNO 1.2.2 and later | MAP AND STORES CONTROLS
 Ctrl + Shift + D / N / A selects stock Light / Dark / Auto across stock map contexts.
 Ctrl + Alt + D / N / A selects Topographic Map day / night / follow stock.
 A pinned topographic choice is saved locally. The layer must be enabled.
-Ctrl + Shift + G toggles land rows after opening Group Manager. The same switch
+Ctrl + Alt + G toggles land rows after opening Group Manager (Ctrl + Shift + G in
+1.2.2, changed in 1.2.3 because Pop-Out Windows uses that key). The same switch
 is in tactical Layers under Group Manager - Ground units. It affects top-level
 land entries only. Ship, submarine, aircraft and helicopter filters are unchanged.
 From 1.2.3 the Formation Manager's Ground units and Bases buttons follow it.

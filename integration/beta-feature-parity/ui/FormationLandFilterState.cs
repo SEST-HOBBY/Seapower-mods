@@ -31,7 +31,7 @@ namespace Sest.UiFixes
             return true;
         }
 
-        // The Layers entry "Group Manager - Ground units" and Ctrl+Shift+G (MNO
+        // The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G (MNO
         // 1.2.2) switch every land row at once: both of these follow.
         public bool SetAll(bool shown) { return Set(Both, shown); }
 

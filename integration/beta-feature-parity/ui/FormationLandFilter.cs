@@ -36,7 +36,7 @@ namespace Sest.UiFixes
         static MethodInfo rowUnit, rowMember, overrideSet, getMask, setMask, setFilters, glyph;
         // MNO 1.2.2's one switch for every land row (SEST Runtime Fixes,
         // MapPreferences): the Layers entry "Group Manager - Ground units" and
-        // Ctrl+Shift+G. It stays, and the two buttons and it follow each other.
+        // Ctrl+Alt+G. It stays, and the two buttons and it follow each other.
         static MethodInfo layerGet, layerSet;
         static bool? lastLayer;
         static bool fresh;
@@ -137,7 +137,7 @@ namespace Sest.UiFixes
         }
 
         // The Layers entry is on while either button is on. When it changes by
-        // itself (the Layers menu or Ctrl+Shift+G), both buttons follow it. A
+        // itself (the Layers menu or Ctrl+Alt+G), both buttons follow it. A
         // player who never used the buttons keeps what the entry says.
         static void FollowLayer()
         {
