@@ -26,8 +26,8 @@ mission made with MNO opens without it.
 | `naval-bases.ini` | naval bases and ports | The three published GCO campaigns (`bases`, kinds NavalBase and Port) |
 | `air-bases.ini` | air bases | The same (`bases`, kind AirBase) |
 | `cities.ini` | key cities no game list shows | The same (`keyCities`), less any within 15 km of a place the game already lists |
-| `world-cities.ini` | 329 national capitals and cities of a million people or more | `world.json`: Natural Earth 1:50m populated places (public domain), less any city within 25 km of a place the game or the lists above already show. A city with a port within 15 km takes the port marker (56 do) |
-| `world-ports.ini` | 94 ports | `world.json`: Natural Earth 1:10m ports of its first five ranks (290), less any within 15 km of a place already shown, which leaves the ports away from the large cities |
+| `world-cities.ini` | 347 national capitals and cities of a million people or more | `world.json`: Natural Earth 1:50m populated places (public domain), less any city a list already names or shows as a town within 25 km under another spelling. A base or a strategic point beside a city does not stand for the city. A city with a major port within 15 km takes the port marker (49 do) |
+| `world-ports.ini` | 68 major ports | `world.json`: the 295 ports of `major-ports.txt` (the fifty busiest container ports, then MNO's choice of the main commercial, energy and fleet harbours of every coast), each placed where Natural Earth has it (286 of them; public domain), less any whose city, naval base or other marker within 15 km already shows the harbour |
 | `world-airports.ini` | 163 major airports | `world.json`: Natural Earth 1:10m airports of type major and its first three ranks (170), less any within 15 km of an air base above |
 | `points.ini` | 93 straits, canals, capes, islands and other strategic points | `places.json`: each point with where its coordinates come from, the English Wikipedia article of that name (65 points) or Natural Earth's 1:10m physical labels (28 points, public domain) where the article prints none |
 
@@ -41,10 +41,20 @@ Scarborough Shoal) has `International`. The game only stores the name: nothing i
 
 `world.json` is written by `select_world.py` from Natural Earth's GeoJSON files and committed, so the
 build needs neither those files nor the network. Natural Earth names no country for a port or an
-airport; each takes the country of the nearest town it lists within 200 km. The three world lists are
-for finding your way on a map that was empty outside Europe: they are not a statement of what matters
-militarily, and Natural Earth's port ranks follow traffic of every kind, cruise ships included.
-A player who finds the map too full can name the lists to show in `EditorWorldPlaces`.
+airport; each takes the country whose outline (Natural Earth 1:10m countries) it lies in, and a quay
+just off an outline the nearest one. Natural Earth draws borders as they are held on the ground, and
+the lists follow it: Sevastopol reads Russia and Berbera Somaliland for that reason alone.
+
+Which ports are major is MNO's own list, `major-ports.txt`, because Natural Earth ranks ports by the
+calls of all ships: by its ranks Saint-Tropez and Cabo San Lucas came before Savannah, Algeciras and
+Sevastopol. The list names a port and its nation, and the tool refuses a port whose Natural Earth
+position lies in another nation, so one Plymouth cannot stand in for the other. Nine listed ports are
+not in Natural Earth and are left out (`not_in_natural_earth` in `world.json`): Ashdod, Dampier,
+Felixstowe, Gioia Tauro, Hambantota, Koper, Mundra, Ras Tanura, Sihanoukville. To add a port, add a
+line to `major-ports.txt` and run `select_world.py`, then `build_places.py`.
+
+The three world lists are for finding your way on a map that was empty outside Europe. A player who
+finds the map too full can name the lists to show in `EditorWorldPlaces`.
 
 To add a point, add it to `places.json` with its source and run the tool. A player can add a list
 too: any `.ini` of the same form in `plugins/editor-places` is shown.
