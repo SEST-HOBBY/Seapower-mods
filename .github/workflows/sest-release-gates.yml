@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Checkout with full history (the drift check reads 1bda58a6)
+      - name: Checkout with full history (the drift check reads fab5dff0)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -71,7 +71,7 @@ jobs:
       - name: Game version
         run: python tools/check_game_version.py
       - name: Vanilla drift since the 22 Oct export
-        run: python tools/check_vanilla_drift.py --since 1bda58a6
+        run: python tools/check_vanilla_drift.py --since fab5dff0
       - name: Combat costs
         run: python tools/check_combat_costs.py
       # The original World Sandbox left the menu in R11 (it is kept under
