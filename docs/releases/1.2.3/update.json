@@ -5968,19 +5968,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "3945d14a1d5c48018f26f68ab765ce96ab6fdd755eba2eeab5194fd59aa670f3"
+   "sha256": "abb360225249a7817e0b452bfdb9130bde1609cc7300460c9270617309637b94"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "46ca08bfc863465d9f7af345fcf27bb1040615d67e42e9dbb0aa31ff6ec5f991"
+   "sha256": "09a2b4d1e59eadb98f6edd71a87488dc0d4a04f47f17cd1390989c1dbfba8662"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "8de0c2ab2e2fd1c614b4eb2c26234bb418056fcbce9af739b2cd4d9ab63881c7"
+   "sha256": "917cf3676de309ae1fc407cd64087ef72861f4db23a5d395410554c711a67e1d"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "0e61389cf49d44dbf23095fb987b8e1a307ccbb32e2e3b3459eda6ef2631fcb1"
+   "sha256": "f7004538b90413919c0722d20690862295d71dfca8c43a8829faf13d1e293d67"
   }
  ]
 }
