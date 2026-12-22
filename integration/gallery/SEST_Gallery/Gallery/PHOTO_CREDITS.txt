@@ -7430,3 +7430,83 @@ File: File:Z-20J helicopter 20241115.jpg
 Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
 Reference limits: Reviewed against the unit: same type. Z-20J at Airshow China 2024
 
+red_bykov_b — Project 22160 patrol ship Vasily Bykov
+Creator: Mil.ru
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Source: https://commons.wikimedia.org/wiki/File%3A%C2%AB%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%C2%BB.jpg
+File: File:«Василий Быков».jpg
+Changes: unmodified original
+Reference limits: Reviewed against the unit: same type. Vasily Bykov (368); Russian Ministry of Defence photo
+
+red_jianghu2 — Type 053H1 frigate (BNS Osman, ex-Xiangtan)
+Creator: U.S. Navy (Defense Visual Information Center)
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABNS_OSMAN_%28F-18%29.JPEG
+File: File:BNS OSMAN (F-18).JPEG
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. Bangladeshi BNS Osman; ex-Xiangtan of the Type 053H1
+
+red_kondor2 — Kondor II-class minesweeper
+Creator: f0rbe5 (Iain)
+Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+Source: https://commons.wikimedia.org/wiki/File%3AKondor_II_Class.jpg
+File: File:Kondor II Class.jpg
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. East German Kondor II Eilsleben (312)
+
+red_lada — Lada-class submarine B-585 Sankt-Peterburg
+Creator: Black leon at ru.wikipedia
+Licence: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+Source: https://commons.wikimedia.org/wiki/File%3AB-585_Sankt-Peterburg_in_2010.jpg
+File: File:B-585 Sankt-Peterburg in 2010.jpg
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. B-585 Sankt-Peterburg on the Neva in 2010
+
+red_osa1 — Osa I-class missile boat
+Creator: U.S. Navy, PH2 Beech (DoD image DN-SN-84-01770)
+Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+Source: https://commons.wikimedia.org/wiki/File%3AOsa-I_class_Project205_DN-SN-84-01770.jpg
+File: File:Osa-I class Project205 DN-SN-84-01770.jpg
+Changes: resized to 960 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. Soviet Osa I photographed by the US Navy
+
+red_osa2 — Osa II-class missile boat (Cuban Project 205ER)
+Creator: U.S. Department of Defense (Defense Visual Information Center)
+Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/)
+Source: https://commons.wikimedia.org/wiki/File%3AProject_205-ER_Cuban_missile_boat_in_1984.jpg
+File: File:Project 205-ER Cuban missile boat in 1984.jpg
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. Cuban Project 205ER (export Osa II) under way in 1984
+
+red_shandong — Aircraft carrier Shandong (CV-17)
+Creator: 日本防衛省・統合幕僚監部
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+Source: https://commons.wikimedia.org/wiki/File%3AA_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Shandong_%28CV-17%29_20230410.jpg
+File: File:A PLAN Shenyang J-15 carrier-based fighter aircraft is taking off from Chinese aircraft carrier PLANS Shandong (CV-17) 20230410.jpg
+Changes: resized to 1280 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same ship. Shandong (17) photographed by the Japanese Joint Staff in April 2023
+
+red_winglong2 — Wing Loong II
+Creator: Mztourist
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+Source: https://commons.wikimedia.org/wiki/File%3AWing_Loong_II_side_view.jpg
+File: File:Wing Loong II side view.jpg
+Changes: resized to 1280 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. Wing Loong II on static display with its weapons
+
+red_wz7_b — WZ-7 Soaring Dragon
+Creator: 颐园居
+Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+Source: https://commons.wikimedia.org/wiki/File%3AWZ-7_at_Changchun_Airshow_20250921.jpg
+File: File:WZ-7 at Changchun Airshow 20250921.jpg
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. PLA Air Force WZ-7 21077 at the Changchun air show 2025
+
+red_zhuk — Zhuk-class patrol boat
+Creator: George Chernilevsky
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABoat_U170_Skadovsk_2012_G1.jpg
+File: File:Boat U170 Skadovsk 2012 G1.jpg
+Changes: resized to 1920 px wide by the Wikimedia Commons thumbnail service
+Reference limits: Reviewed against the unit: same type. Ukrainian Project 1400M boat U170 Skadovsk at Sevastopol
+
