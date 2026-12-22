@@ -20,7 +20,9 @@ in different places, as in real life.
    - the Intel screen's forecast is the data's own hours ahead at the view,
      to the end of the data, and names the source and the kind of data;
    - the tactical map's Mission weather layer marks the data's rain, storm
-     and fog areas;
+     and fog areas, and starts shown in these missions only (owner's choice,
+     22 Dec 2026); it goes back to off when the mission ends, unless the
+     player switched it;
    - the sky's cover follows the data at the view (one change in 120 s at
      most);
    - a save names the file and where the mission stands in it; a load
@@ -113,4 +115,3 @@ Outside a mission with a data set and outside DCM battles nothing new runs.
   the forecast and the map, not the sensors.
 - Sea state stays one value for ship motion and flight decks (the view's),
   as before. Sonar does not read rain.
-- The map layer's default (shown or hidden) is the owner's open choice.
