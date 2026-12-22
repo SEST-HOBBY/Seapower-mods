@@ -8,13 +8,17 @@ overriding authors' updates wholesale. A rule says what a unit should be able
 to do in terms of its own data and sets only keys the unit leaves unset, so
 these checks pin three things:
 
-  * the merge model follows IniHandler.open (patches first and top first,
-    first value of a key wins, an alias file reads its target as shipped);
+  * the merge model follows the game's IniHandler line by line (patches first
+    and top first, then the file, what it copies, its prepends and its alias
+    targets as shipped; first value of a key wins; a section named twice in
+    one file is read once);
   * a rule never overrides a key the author set, even to False, and leaves the
     game's own units and out-of-service hulls alone;
   * the reload-at-sea rule's patches carry every launcher SEST
     Replenishment's whole copies used to flag (except the ones listed here
-    with the reason), and no hull is copied for the flag alone any more.
+    with the reason), and no hull is copied for the flag alone any more;
+  * a hull whose copy went keeps the sizes the game measured for it, by a
+    fill-in file that never beats a size its author gives.
 
 Run from the repository root:
     python3 -m unittest discover -s tools/tests -p 'test_unit_rules.py' -v
@@ -104,6 +108,137 @@ class MergeModel(unittest.TestCase):
             self.assertEqual(m["WeaponSystem1"].get("Ammunition"), "a")
             self.assertNotIn("X", m["WeaponSystem1"], "a patch on the alias target does not reach the alias")
             self.assertEqual(m["WeaponSystem2"].get("Y"), "1", "a patch on the alias path does")
+        finally:
+            t.close()
+
+    def test_a_prepend_fills_in_before_the_alias_target(self):
+        t = Tree([
+            ("mod", {"vessels/child.ini": "#!alias vessels/parent.ini\n[Measured]\nSideArea=1\n",
+                     "vessels/parent.ini": "[Measured]\nSideArea=9\nFrontalArea=9\nVolume=9\n",
+                     "vessels_overwrite/child_sizes.ini":
+                         "#!prepend vessels/child.ini\n[Measured]\nSideArea=5\nFrontalArea=5\n"}),
+        ])
+        try:
+            m = t.layers.merged("vessels/child.ini")["Measured"]
+            self.assertEqual(dict(m), {"SideArea": "1", "FrontalArea": "5", "Volume": "9"},
+                             "the unit's own value, then the prepend's, then the alias target's")
+        finally:
+            t.close()
+
+    def test_a_copy_source_is_read_after_the_file_as_shipped(self):
+        t = Tree([
+            ("mod", {"vessels/new.ini": "#!copy vessels/base.ini\n[SensorSystem2]\nSystemName=new\n",
+                     "vessels/base.ini": "#!copy vessels/root.ini\n[SensorSystem2]\nSystemName=old\n"
+                                         "[WeaponSystem3]\nAmmunition=a\n",
+                     "vessels/root.ini": "[WeaponSystem9]\nAmmunition=r\n",
+                     "vessels_overwrite/base_fix.ini": "#!extend vessels/base.ini\n[WeaponSystem3]\nX=1\n",
+                     "vessels_overwrite/new_pre.ini":
+                         "#!prepend vessels/new.ini\n[WeaponSystem3]\nAmmunition=pre\nZ=1\n"}),
+        ])
+        try:
+            m = t.layers.merged("vessels/new.ini")
+            self.assertEqual(m["SensorSystem2"]["SystemName"], "new")
+            self.assertEqual(dict(m["WeaponSystem3"]), {"Ammunition": "a", "Z": "1"},
+                             "the copied file comes before a prepend, and a patch on it does not come along")
+            self.assertEqual(m["WeaponSystem9"]["Ammunition"], "r", "a copied file's own copy source is read too")
+            self.assertEqual(t.layers.builds_on("vessels/new.ini"), ["vessels/base.ini", "vessels/root.ini"])
+        finally:
+            t.close()
+
+    def test_a_section_named_twice_in_one_file_is_read_once(self):
+        hull = ("[WeaponSystem9]\nType=Noisemaker\nAssociatedMagazine=M\n"
+                "[WeaponSystem9]\nType=Chaff\nAmmunition=chaff\n")
+        t = Tree([
+            ("mod", {"vessels/twice.ini": hull, "vessels/patched.ini": hull,
+                     "vessels_overwrite/patched_x.ini": "#!extend vessels/patched.ini\n[WeaponSystem9]\nX=1\n"}),
+        ])
+        try:
+            self.assertEqual(dict(t.layers.merged("vessels/twice.ini")["WeaponSystem9"]),
+                             {"Type": "Noisemaker", "AssociatedMagazine": "M"},
+                             "the game ignores the second [WeaponSystem9] of a file")
+            self.assertEqual(dict(t.layers.merged("vessels/patched.ini")["WeaponSystem9"]),
+                             {"X": "1", "Type": "Noisemaker", "AssociatedMagazine": "M", "Ammunition": "chaff"},
+                             "unless a patch read earlier opened the section: then both are laid onto it")
+        finally:
+            t.close()
+
+    def test_headers_keys_and_patch_lines_as_the_game_takes_them(self):
+        parsed = U.parse("stray=1\n[ ---- Takeoff ---- ]\nLost=1\n[S] trailing\nA=1\na=2\nB = x = y \n"
+                         "[=====]\nLost=2\n[T]\nC=1 // note\n")
+        self.assertEqual({k: dict(v) for k, v in parsed.items()},
+                         {"S": {"A": "1", "B": "x=y"}, "T": {"C": "1"}},
+                         "keys under a decoration header or outside a section are dropped; "
+                         "a key is one key whatever its case")
+        self.assertEqual(U.header("\ufeff// note\n#!extend vessels/a.ini, vessels\\b.ini\n"
+                                  "#!prepend vessels/c.ini\n#!copy vessels/d.ini\n[S]\n#!extend vessels/late.ini\n"),
+                         (["vessels/a.ini", "vessels/b.ini"], ["vessels/c.ini"], ["vessels/d.ini"]),
+                         "patch lines count anywhere before the first section, and may name several files")
+        t = Tree([
+            ("mod", {"vessels/a.ini": "[S]\nA=file\n", "vessels/b.ini": "[S]\nA=file\n",
+                     "patches/deep/both.ini": "// one patch for two hulls\n#!extend vessels/a.ini, vessels/b.ini\n[S]\nA=patch\n"}),
+        ])
+        try:
+            for rel in ("vessels/a.ini", "vessels/b.ini"):
+                self.assertEqual(t.layers.merged(rel)["S"]["A"], "patch",
+                                 "a patch file is found in any folder of a mod")
+        finally:
+            t.close()
+
+    def test_repeat_blocks_are_stamped_out(self):
+        parsed = U.parse("[A]\n#!repeat n=1-3 side=L|R|L\nCell{n}={side}\n#!end\n"
+                         "#!repeat k=7\n[W{k}]\nAmmunition=x\n#!end\n")
+        self.assertEqual(dict(parsed["A"]), {"Cell1": "L", "Cell2": "R", "Cell3": "L"})
+        self.assertEqual(dict(parsed["W7"]), {"Ammunition": "x"})
+
+
+class FillIn(unittest.TestCase):
+    """A fill-in (#!prepend) file and the game's order for measured sizes."""
+
+    SIZES = {"FrontalArea": "100", "SideArea": "900", "BottomArea": "800", "Volume": "5000"}
+
+    def tree(self, hull, extra=None):
+        files = {"vessels/h.ini": hull,
+                 "vessels_overwrite/h_Sizes_SEST.ini": U.fill_in_text("vessels/h.ini", "Measured", self.SIZES, ["test"])}
+        files.update(extra or {})
+        return Tree([("mod", files)])
+
+    def used(self, t, rel="vessels/h.ini"):
+        view = t.layers.merged(rel)
+        return {k: U.size_in_use(view, k) for k in U.SIZE_KEYS}
+
+    def test_it_gives_the_sizes_where_the_author_gives_none(self):
+        t = self.tree("[General]\nLength=120\n")
+        try:
+            self.assertEqual(self.used(t), {k: ("Measured", v) for k, v in self.SIZES.items()})
+            kind, target = U.directive(U.fill_in_text("vessels/h.ini", "Measured", self.SIZES, ["test"]))
+            self.assertEqual((kind, target), ("prepend", "vessels/h.ini"))
+        finally:
+            t.close()
+
+    def test_the_authors_own_measured_sizes_win(self):
+        t = self.tree("[General]\nLength=120\n[Measured]\nBakeVersion=8\nFrontalArea=111\nSideArea=999\nBottomArea=888\n")
+        try:
+            self.assertEqual(self.used(t), {"FrontalArea": ("Measured", "111"), "SideArea": ("Measured", "999"),
+                                            "BottomArea": ("Measured", "888"), "Volume": ("Measured", "5000")},
+                             "theirs where they have one, the fill-in only for what they leave out")
+        finally:
+            t.close()
+
+    def test_sizes_the_author_typed_by_hand_win(self):
+        t = self.tree("[General]\nFrontalArea=90\nSideArea=910\nBottomArea=0\n")
+        try:
+            used = self.used(t)
+            self.assertEqual(used["FrontalArea"], ("General", "90"))
+            self.assertEqual(used["SideArea"], ("General", "910"))
+            self.assertEqual(used["BottomArea"], ("Measured", "800"), "a typed zero is no size to the game")
+        finally:
+            t.close()
+
+    def test_a_hull_that_builds_on_another_needs_its_own_fill_in(self):
+        t = self.tree("[General]\nLength=120\n", {"vessels/child.ini": "#!alias vessels/h.ini\n[General]\nLength=130\n"})
+        try:
+            self.assertEqual(set(self.used(t, "vessels/child.ini").values()), {None},
+                             "the fill-in on the target's path does not reach the hull that builds on it")
         finally:
             t.close()
 
@@ -254,7 +389,7 @@ class ReloadParity(unittest.TestCase):
                 if fed is None:
                     continue            # another MNO pack ships this hull without that launcher
                 if any(k.lower() == "associatedmagazine" for k in fed):
-                    continue            # magazine-fed once the game has merged a repeated section
+                    continue            # the text was a second section of that name, which the game does not read
                 dropped.setdefault(rel, []).append(sec)
         self.assertGreater(checked, 2000)
         self.assertEqual(dropped, {}, dropped)
@@ -330,6 +465,77 @@ class ReloadParity(unittest.TestCase):
         rule = next(r for r in U.load_rules() if r["id"] == "deck-lists-add-up")
         hits, _left = U.reach([rule], self.shipped)
         self.assertEqual(dict(hits["deck-lists-add-up"]), {})
+
+
+@unittest.skipUnless((ROOT / "integration/replenishment/SEST_Replenishment/vessels_overwrite").is_dir()
+                     and (ROOT / "mods-source/_vanilla/original").is_dir(),
+                     "needs the built supply pack and the captured mods")
+class MeasuredSizes(unittest.TestCase):
+    """MNO 1.2.2 carried the hull sizes the game measured at upload inside
+    its whole hull copies. With the copies gone, a fill-in file per hull keeps
+    them for the hulls whose author gives none (measured-sizes.json)."""
+
+    PACK = ROOT / "integration/replenishment/SEST_Replenishment"
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "integration"))
+        sys.path.insert(0, str(ROOT / "integration/replenishment"))
+        import build_patch
+        import json
+        cls.builder = build_patch
+        cls.table = json.loads(build_patch.SIZES_FILE.read_text(encoding="utf-8"))
+        cls.plain = U.Layers(tops=build_patch.sibling_packs())               # the authors' files under MNO's other packs
+        cls.packed = U.Layers(tops=[cls.PACK] + build_patch.sibling_packs())  # with the supply pack on top
+        cls.files = sorted((cls.PACK / "vessels_overwrite").glob("*_Sizes_SEST.ini"))
+
+    def test_the_table_is_what_the_builder_reads(self):
+        self.assertEqual(self.table["format"], self.builder.SIZES_FORMAT)
+        self.assertEqual(tuple(self.table["keys"]), U.SIZE_KEYS)
+        self.assertGreater(len(self.table["hulls"]), 100)
+        for rel, sizes in self.table["hulls"].items():
+            self.assertRegex(rel, r"^vessels/[^/]+\.ini$")
+            self.assertEqual(list(sizes), list(U.SIZE_KEYS), rel)
+            for key, value in sizes.items():
+                self.assertGreater(float(value), 0, f"{rel} {key}")
+
+    def test_a_fill_in_file_holds_the_tables_sizes_and_nothing_else(self):
+        self.assertGreater(len(self.files), 50)
+        named = set()
+        for f in self.files:
+            text = U.read(f)
+            extend, prepend, copy = U.header(text)
+            self.assertEqual((extend, copy, len(prepend)), ([], [], 1), f.name)
+            self.assertIn(prepend[0], self.table["hulls"], f.name)
+            self.assertNotIn(prepend[0], named, f.name)
+            named.add(prepend[0])
+            self.assertEqual({sec: dict(kv) for sec, kv in U.parse(text).items()},
+                             {"Measured": self.table["hulls"][prepend[0]]}, f.name)
+
+    def test_every_hull_of_the_table_keeps_its_sizes(self):
+        """With the pack, the game reads all four sizes for every hull of the
+        table: the author's where the author gives one, else the measured one."""
+        written = {U.header(U.read(f))[1][0] for f in self.files}
+        for rel, sizes in self.table["hulls"].items():
+            before, after = self.plain.merged(rel), self.packed.merged(rel)
+            if before is None:
+                continue                # the hull's mod is not in this capture
+            for key in U.SIZE_KEYS:
+                theirs, now = U.size_in_use(before, key), U.size_in_use(after, key)
+                self.assertEqual(now, theirs or ("Measured", sizes[key]), f"{rel} {key}")
+            needs = any(U.size_in_use(before, key) is None for key in U.SIZE_KEYS)
+            self.assertEqual(rel in written, needs, f"{rel}: a fill-in file exactly where the author leaves a size out")
+
+    def test_no_fill_in_overrides_an_author(self):
+        """A fill-in is a prepend file in [Measured]: it can never beat a
+        size typed in [General] or measured into the author's own file."""
+        for f in self.files:
+            rel = U.header(U.read(f))[1][0]
+            before, after = self.plain.merged(rel), self.packed.merged(rel)
+            for key in U.SIZE_KEYS:
+                theirs = U.size_in_use(before, key)
+                if theirs is not None:
+                    self.assertEqual(U.size_in_use(after, key), theirs, f"{f.name} {key}")
 
 
 if __name__ == "__main__":

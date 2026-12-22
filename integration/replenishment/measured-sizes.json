@@ -1,0 +1,829 @@
+{
+ "format": "mno-measured-sizes/1",
+ "about": "Hull sizes the game measured from each hull's 3D model when MNO 1.2.2 was uploaded (the game's Workshop upload bake, version 8), in square metres and cubic metres. MNO 1.2.2 carried them inside its whole copies of these hulls. Listed here are the hulls whose author's own file gave no measured size for at least one of the four when this was read; SEST Replenishment turns them into fill-in files (build_patch.py, stage_measured_sizes).",
+ "source": "MNO 1.2.2 as published (Workshop item 3849057685), read 22 Dec 2026: the sizes the game reads for each hull with that item installed",
+ "keys": [
+  "FrontalArea",
+  "SideArea",
+  "BottomArea",
+  "Volume"
+ ],
+ "hulls": {
+  "vessels/ae_ffg_alvaro_bazan.ini": {
+   "FrontalArea": "522",
+   "SideArea": "2245",
+   "BottomArea": "2398",
+   "Volume": "25688"
+  },
+  "vessels/ae_ffg_bonifaz.ini": {
+   "FrontalArea": "524",
+   "SideArea": "2273",
+   "BottomArea": "2425",
+   "Volume": "27037"
+  },
+  "vessels/ae_ffg_cristobal_colon.ini": {
+   "FrontalArea": "530",
+   "SideArea": "2251",
+   "BottomArea": "2398",
+   "Volume": "25785"
+  },
+  "vessels/ae_lhd_juan_carlos.ini": {
+   "FrontalArea": "1164",
+   "SideArea": "6698",
+   "BottomArea": "7172",
+   "Volume": "153772"
+  },
+  "vessels/ae_lpd_galicia.ini": {
+   "FrontalArea": "891",
+   "SideArea": "3856",
+   "BottomArea": "4074",
+   "Volume": "72851"
+  },
+  "vessels/ae_opv_meteoro.ini": {
+   "FrontalArea": "292",
+   "SideArea": "1208",
+   "BottomArea": "1208",
+   "Volume": "11493"
+  },
+  "vessels/ger_ffg_f123_1994.ini": {
+   "FrontalArea": "364",
+   "SideArea": "2033",
+   "BottomArea": "1940",
+   "Volume": "21685"
+  },
+  "vessels/ger_ffg_f123_2007.ini": {
+   "FrontalArea": "368",
+   "SideArea": "2045",
+   "BottomArea": "1940",
+   "Volume": "21757"
+  },
+  "vessels/ger_ffg_f123_2012_MVP.ini": {
+   "FrontalArea": "368",
+   "SideArea": "2053",
+   "BottomArea": "1940",
+   "Volume": "21828"
+  },
+  "vessels/ger_ffg_f123_2015_essm.ini": {
+   "FrontalArea": "372",
+   "SideArea": "2057",
+   "BottomArea": "1941",
+   "Volume": "21857"
+  },
+  "vessels/ger_ffg_f123_2025_mlu.ini": {
+   "FrontalArea": "389",
+   "SideArea": "2059",
+   "BottomArea": "1941",
+   "Volume": "22004"
+  },
+  "vessels/ger_ffg_f123_2030_mlu_high.ini": {
+   "FrontalArea": "389",
+   "SideArea": "2059",
+   "BottomArea": "1941",
+   "Volume": "22005"
+  },
+  "vessels/ger_ffg_f124.ini": {
+   "FrontalArea": "441",
+   "SideArea": "2138",
+   "BottomArea": "2385",
+   "Volume": "26995"
+  },
+  "vessels/ger_ffg_f124_ASMD.ini": {
+   "FrontalArea": "441",
+   "SideArea": "2140",
+   "BottomArea": "2385",
+   "Volume": "27024"
+  },
+  "vessels/ger_ffg_f124_MLU.ini": {
+   "FrontalArea": "443",
+   "SideArea": "2163",
+   "BottomArea": "2385",
+   "Volume": "27090"
+  },
+  "vessels/ger_ffg_f125.ini": {
+   "FrontalArea": "579",
+   "SideArea": "2549",
+   "BottomArea": "3004",
+   "Volume": "39483"
+  },
+  "vessels/ger_ffg_f125_MLU.ini": {
+   "FrontalArea": "578",
+   "SideArea": "2568",
+   "BottomArea": "3004",
+   "Volume": "39564"
+  },
+  "vessels/ger_ffg_f126.ini": {
+   "FrontalArea": "549",
+   "SideArea": "3161",
+   "BottomArea": "3249",
+   "Volume": "44432"
+  },
+  "vessels/ger_ffg_f126_ffbnw.ini": {
+   "FrontalArea": "549",
+   "SideArea": "3173",
+   "BottomArea": "3256",
+   "Volume": "44784"
+  },
+  "vessels/ger_ffg_f127.ini": {
+   "FrontalArea": "606",
+   "SideArea": "3089",
+   "BottomArea": "3292",
+   "Volume": "44912"
+  },
+  "vessels/ger_ffg_f127_batch2.ini": {
+   "FrontalArea": "608",
+   "SideArea": "3096",
+   "BottomArea": "3292",
+   "Volume": "44913"
+  },
+  "vessels/ger_fsg_k130_batch1_early.ini": {
+   "FrontalArea": "228",
+   "SideArea": "975",
+   "BottomArea": "1035",
+   "Volume": "8308"
+  },
+  "vessels/ger_fsg_k130_batch1_late.ini": {
+   "FrontalArea": "233",
+   "SideArea": "984",
+   "BottomArea": "1035",
+   "Volume": "8324"
+  },
+  "vessels/ger_fsg_k130_batch2.ini": {
+   "FrontalArea": "233",
+   "SideArea": "980",
+   "BottomArea": "1035",
+   "Volume": "8400"
+  },
+  "vessels/ger_fsg_k130_batch2_late.ini": {
+   "FrontalArea": "233",
+   "SideArea": "980",
+   "BottomArea": "1035",
+   "Volume": "8403"
+  },
+  "vessels/hdms_iver_huitfeldt.ini": {
+   "FrontalArea": "471",
+   "SideArea": "2154",
+   "BottomArea": "2267",
+   "Volume": "27240"
+  },
+  "vessels/hdms_iver_huitfeldt_mlu.ini": {
+   "FrontalArea": "471",
+   "SideArea": "2154",
+   "BottomArea": "2267",
+   "Volume": "27245"
+  },
+  "vessels/ita_ddg_ddx.ini": {
+   "FrontalArea": "766",
+   "SideArea": "4087",
+   "BottomArea": "3692",
+   "Volume": "61692"
+  },
+  "vessels/ita_ddg_orizzonte.ini": {
+   "FrontalArea": "565",
+   "SideArea": "2650",
+   "BottomArea": "2561",
+   "Volume": "32536"
+  },
+  "vessels/ita_ddg_orizzonte_18.ini": {
+   "FrontalArea": "565",
+   "SideArea": "2649",
+   "BottomArea": "2561",
+   "Volume": "32540"
+  },
+  "vessels/ita_ffg_fremm.ini": {
+   "FrontalArea": "494",
+   "SideArea": "2496",
+   "BottomArea": "2564",
+   "Volume": "31629"
+  },
+  "vessels/ita_ffg_fremm_asw.ini": {
+   "FrontalArea": "494",
+   "SideArea": "2492",
+   "BottomArea": "2564",
+   "Volume": "31610"
+  },
+  "vessels/ita_ffg_ppa.ini": {
+   "FrontalArea": "440",
+   "SideArea": "2290",
+   "BottomArea": "2045",
+   "Volume": "24979"
+  },
+  "vessels/ita_ffg_ppa_evo.ini": {
+   "FrontalArea": "440",
+   "SideArea": "2308",
+   "BottomArea": "2045",
+   "Volume": "25343"
+  },
+  "vessels/ita_lhd_trieste.ini": {
+   "FrontalArea": "1434",
+   "SideArea": "7072",
+   "BottomArea": "10813",
+   "Volume": "197552"
+  },
+  "vessels/ita_lhd_trieste_saam16.ini": {
+   "FrontalArea": "1436",
+   "SideArea": "7074",
+   "BottomArea": "10813",
+   "Volume": "197564"
+  },
+  "vessels/ita_lhd_trieste_saam32.ini": {
+   "FrontalArea": "1436",
+   "SideArea": "7074",
+   "BottomArea": "10813",
+   "Volume": "197567"
+  },
+  "vessels/jmsdf_aoe_mashu.ini": {
+   "FrontalArea": "1088",
+   "SideArea": "5548",
+   "BottomArea": "5317",
+   "Volume": "109038"
+  },
+  "vessels/jmsdf_cvm_kaga.ini": {
+   "FrontalArea": "1008",
+   "SideArea": "6277",
+   "BottomArea": "9862",
+   "Volume": "148626"
+  },
+  "vessels/jmsdf_dd_akizuki.ini": {
+   "FrontalArea": "462",
+   "SideArea": "2274",
+   "BottomArea": "2360",
+   "Volume": "28171"
+  },
+  "vessels/jmsdf_ddg_kongo.ini": {
+   "FrontalArea": "539",
+   "SideArea": "2652",
+   "BottomArea": "2738",
+   "Volume": "34873"
+  },
+  "vessels/jmsdf_ddg_kongo_bmd.ini": {
+   "FrontalArea": "539",
+   "SideArea": "2652",
+   "BottomArea": "2738",
+   "Volume": "34873"
+  },
+  "vessels/jmsdf_ddh_hyuuga.ini": {
+   "FrontalArea": "812",
+   "SideArea": "4677",
+   "BottomArea": "6762",
+   "Volume": "101357"
+  },
+  "vessels/jmsdf_ddh_izumo.ini": {
+   "FrontalArea": "1009",
+   "SideArea": "6242",
+   "BottomArea": "9612",
+   "Volume": "146590"
+  },
+  "vessels/js_ffg_mogami_improved.ini": {
+   "FrontalArea": "370",
+   "SideArea": "2033",
+   "BottomArea": "2161",
+   "Volume": "23510"
+  },
+  "vessels/knm_cor_skjold.ini": {
+   "FrontalArea": "118",
+   "SideArea": "342",
+   "BottomArea": "580",
+   "Volume": "3601"
+  },
+  "vessels/ko_ffg-471.ini": {
+   "FrontalArea": "368",
+   "SideArea": "2048",
+   "BottomArea": "1962",
+   "Volume": "19817"
+  },
+  "vessels/ko_ffx-batch-IV.ini": {
+   "FrontalArea": "397",
+   "SideArea": "2061",
+   "BottomArea": "1979",
+   "Volume": "19505"
+  },
+  "vessels/ko_hdf-3600.ini": {
+   "FrontalArea": "398",
+   "SideArea": "2042",
+   "BottomArea": "1966",
+   "Volume": "19890"
+  },
+  "vessels/ko_kddx.ini": {
+   "FrontalArea": "503",
+   "SideArea": "2607",
+   "BottomArea": "2529",
+   "Volume": "29694"
+  },
+  "vessels/ko_ocean-4300.ini": {
+   "FrontalArea": "414",
+   "SideArea": "1955",
+   "BottomArea": "1987",
+   "Volume": "20543"
+  },
+  "vessels/ko_ocean-4300_pn.ini": {
+   "FrontalArea": "414",
+   "SideArea": "1951",
+   "BottomArea": "1987",
+   "Volume": "20540"
+  },
+  "vessels/ko_opv.ini": {
+   "FrontalArea": "251",
+   "SideArea": "1512",
+   "BottomArea": "1322",
+   "Volume": "12924"
+  },
+  "vessels/ko_pcc-756_pn.ini": {
+   "FrontalArea": "266",
+   "SideArea": "1462",
+   "BottomArea": "1186",
+   "Volume": "10846"
+  },
+  "vessels/ko_pkg-711_scl.ini": {
+   "FrontalArea": "112",
+   "SideArea": "513",
+   "BottomArea": "445",
+   "Volume": "2712"
+  },
+  "vessels/phl_ff_hamilton.ini": {
+   "FrontalArea": "351",
+   "SideArea": "2070",
+   "BottomArea": "1489",
+   "Volume": "17415"
+  },
+  "vessels/phl_fs_pohang.ini": {
+   "FrontalArea": "152",
+   "SideArea": "831",
+   "BottomArea": "681",
+   "Volume": "4754"
+  },
+  "vessels/phl_pt_jacinto.ini": {
+   "FrontalArea": "71.1",
+   "SideArea": "392",
+   "BottomArea": "396",
+   "Volume": "1842"
+  },
+  "vessels/plan_956e_2000.ini": {
+   "FrontalArea": "394",
+   "SideArea": "2466",
+   "BottomArea": "2303",
+   "Volume": "25063"
+  },
+  "vessels/plan_956e_2019.ini": {
+   "FrontalArea": "398",
+   "SideArea": "2459",
+   "BottomArea": "2303",
+   "Volume": "24903"
+  },
+  "vessels/plan_956em_2005.ini": {
+   "FrontalArea": "402",
+   "SideArea": "2516",
+   "BottomArea": "2302",
+   "Volume": "26105"
+  },
+  "vessels/plan_956em_2026.ini": {
+   "FrontalArea": "407",
+   "SideArea": "2498",
+   "BottomArea": "2303",
+   "Volume": "25898"
+  },
+  "vessels/plan_cv_fujian.ini": {
+   "FrontalArea": "2184",
+   "SideArea": "9714",
+   "BottomArea": "19542",
+   "Volume": "358885"
+  },
+  "vessels/plan_cvn_004.ini": {
+   "FrontalArea": "2203",
+   "SideArea": "10021",
+   "BottomArea": "20830",
+   "Volume": "366099"
+  },
+  "vessels/plan_ddg_luda_typ_051d.ini": {
+   "FrontalArea": "344",
+   "SideArea": "1861",
+   "BottomArea": "1451",
+   "Volume": "14761"
+  },
+  "vessels/plan_ddg_luda_typ_051dt.ini": {
+   "FrontalArea": "344",
+   "SideArea": "1861",
+   "BottomArea": "1451",
+   "Volume": "14796"
+  },
+  "vessels/plan_em_sovremenny.ini": {
+   "FrontalArea": "399",
+   "SideArea": "2486",
+   "BottomArea": "2303",
+   "Volume": "24986"
+  },
+  "vessels/plan_lpd_type_071.ini": {
+   "FrontalArea": "843",
+   "SideArea": "4547",
+   "BottomArea": "5680",
+   "Volume": "98967"
+  },
+  "vessels/pn_ffg-06.ini": {
+   "FrontalArea": "387",
+   "SideArea": "1820",
+   "BottomArea": "1889",
+   "Volume": "20556"
+  },
+  "vessels/pn_ffg-150.ini": {
+   "FrontalArea": "354",
+   "SideArea": "1733",
+   "BottomArea": "1686",
+   "Volume": "17906"
+  },
+  "vessels/pn_ffg-150_2.ini": {
+   "FrontalArea": "354",
+   "SideArea": "1733",
+   "BottomArea": "1686",
+   "Volume": "17908"
+  },
+  "vessels/rfn_cvt_20380_3-6.ini": {
+   "FrontalArea": "230",
+   "SideArea": "1205",
+   "BottomArea": "1126",
+   "Volume": "9069"
+  },
+  "vessels/rfn_cvt_20380_531.ini": {
+   "FrontalArea": "228",
+   "SideArea": "1205",
+   "BottomArea": "1125",
+   "Volume": "9060"
+  },
+  "vessels/rfn_cvt_20380_550.ini": {
+   "FrontalArea": "228",
+   "SideArea": "1208",
+   "BottomArea": "1125",
+   "Volume": "9068"
+  },
+  "vessels/rfn_cvt_20380_7-12.ini": {
+   "FrontalArea": "227",
+   "SideArea": "1184",
+   "BottomArea": "1126",
+   "Volume": "8971"
+  },
+  "vessels/rfn_cvt_20385.ini": {
+   "FrontalArea": "231",
+   "SideArea": "1202",
+   "BottomArea": "1147",
+   "Volume": "9300"
+  },
+  "vessels/rfn_cvt_21631.ini": {
+   "FrontalArea": "132",
+   "SideArea": "612",
+   "BottomArea": "685",
+   "Volume": "4057"
+  },
+  "vessels/rfn_ddg_21956_early.ini": {
+   "FrontalArea": "492",
+   "SideArea": "2667",
+   "BottomArea": "2674",
+   "Volume": "33035"
+  },
+  "vessels/rfn_ddg_21956_late.ini": {
+   "FrontalArea": "492",
+   "SideArea": "2681",
+   "BottomArea": "2674",
+   "Volume": "33125"
+  },
+  "vessels/rfn_ddg_21956m.ini": {
+   "FrontalArea": "510",
+   "SideArea": "2754",
+   "BottomArea": "2675",
+   "Volume": "33930"
+  },
+  "vessels/rfn_ffg_11356.ini": {
+   "FrontalArea": "289",
+   "SideArea": "1713",
+   "BottomArea": "1621",
+   "Volume": "15281"
+  },
+  "vessels/rfn_ffg_22350_1-4.ini": {
+   "FrontalArea": "368",
+   "SideArea": "1879",
+   "BottomArea": "1875",
+   "Volume": "19327"
+  },
+  "vessels/rfn_ffg_22350_5-8.ini": {
+   "FrontalArea": "368",
+   "SideArea": "1880",
+   "BottomArea": "1875",
+   "Volume": "19331"
+  },
+  "vessels/rn_ddg_type45.ini": {
+   "FrontalArea": "564",
+   "SideArea": "2806",
+   "BottomArea": "2719",
+   "Volume": "35652"
+  },
+  "vessels/rn_ddg_type45_22.ini": {
+   "FrontalArea": "564",
+   "SideArea": "2798",
+   "BottomArea": "2719",
+   "Volume": "35624"
+  },
+  "vessels/rn_ddg_type45_26.ini": {
+   "FrontalArea": "564",
+   "SideArea": "2811",
+   "BottomArea": "2719",
+   "Volume": "35678"
+  },
+  "vessels/rn_ff_type23.ini": {
+   "FrontalArea": "294",
+   "SideArea": "1659",
+   "BottomArea": "1731",
+   "Volume": "14990"
+  },
+  "vessels/rn_ff_type23_early.ini": {
+   "FrontalArea": "295",
+   "SideArea": "1648",
+   "BottomArea": "1731",
+   "Volume": "14994"
+  },
+  "vessels/rn_ff_type23_mlu.ini": {
+   "FrontalArea": "295",
+   "SideArea": "1649",
+   "BottomArea": "1731",
+   "Volume": "14993"
+  },
+  "vessels/rn_lph_ocean_09.ini": {
+   "FrontalArea": "743",
+   "SideArea": "4644",
+   "BottomArea": "6159",
+   "Volume": "86870"
+  },
+  "vessels/rn_lph_ocean_asw.ini": {
+   "FrontalArea": "743",
+   "SideArea": "4644",
+   "BottomArea": "6159",
+   "Volume": "86870"
+  },
+  "vessels/rn_lph_ocean_asw_00.ini": {
+   "FrontalArea": "743",
+   "SideArea": "4644",
+   "BottomArea": "6159",
+   "Volume": "86870"
+  },
+  "vessels/rn_lph_ocean_asw_13.ini": {
+   "FrontalArea": "743",
+   "SideArea": "4644",
+   "BottomArea": "6159",
+   "Volume": "86870"
+  },
+  "vessels/rn_opv_river_batch2.ini": {
+   "FrontalArea": "209",
+   "SideArea": "1048",
+   "BottomArea": "1053",
+   "Volume": "7813"
+  },
+  "vessels/rn_type23_refit.ini": {
+   "FrontalArea": "350",
+   "SideArea": "1965",
+   "BottomArea": "1480",
+   "Volume": "16547"
+  },
+  "vessels/rnn_ddg_zeven_mlu.ini": {
+   "FrontalArea": "506",
+   "SideArea": "2512",
+   "BottomArea": "2476",
+   "Volume": "32157"
+  },
+  "vessels/rnn_ffg_karel.ini": {
+   "FrontalArea": "328",
+   "SideArea": "1529",
+   "BottomArea": "1481",
+   "Volume": "13860"
+  },
+  "vessels/rnn_ffg_karel_eol.ini": {
+   "FrontalArea": "322",
+   "SideArea": "1541",
+   "BottomArea": "1521",
+   "Volume": "14047"
+  },
+  "vessels/rnn_ffg_karel_mlu.ini": {
+   "FrontalArea": "331",
+   "SideArea": "1565",
+   "BottomArea": "1522",
+   "Volume": "14132"
+  },
+  "vessels/rnn_ffg_Van_Galen.ini": {
+   "FrontalArea": "405",
+   "SideArea": "2332",
+   "BottomArea": "2298",
+   "Volume": "26574"
+  },
+  "vessels/rnn_usv_12m.ini": {
+   "FrontalArea": "7.02",
+   "SideArea": "25",
+   "BottomArea": "32.3",
+   "Volume": "46.2"
+  },
+  "vessels/ru_cv_kuznetsov.ini": {
+   "FrontalArea": "1995",
+   "SideArea": "9310",
+   "BottomArea": "17019",
+   "Volume": "288443"
+  },
+  "vessels/ru_cv_varyag.ini": {
+   "FrontalArea": "2031",
+   "SideArea": "9277",
+   "BottomArea": "17019",
+   "Volume": "283753"
+  },
+  "vessels/swe_fsg_visby_v5.ini": {
+   "FrontalArea": "120",
+   "SideArea": "674",
+   "BottomArea": "652",
+   "Volume": "4395"
+  },
+  "vessels/swe_fsg_visby_v6.ini": {
+   "FrontalArea": "120",
+   "SideArea": "674",
+   "BottomArea": "652",
+   "Volume": "4410"
+  },
+  "vessels/tha_cvl_chakri_naruebet.ini": {
+   "FrontalArea": "831",
+   "SideArea": "4205",
+   "BottomArea": "5658",
+   "Volume": "74945"
+  },
+  "vessels/tha_ff_053HT.ini": {
+   "FrontalArea": "166",
+   "SideArea": "1034",
+   "BottomArea": "909",
+   "Volume": "7027"
+  },
+  "vessels/tha_ff_053HT_H.ini": {
+   "FrontalArea": "166",
+   "SideArea": "1028",
+   "BottomArea": "909",
+   "Volume": "7371"
+  },
+  "vessels/tha_ff_knox_84.ini": {
+   "FrontalArea": "350",
+   "SideArea": "1998",
+   "BottomArea": "1484",
+   "Volume": "16681"
+  },
+  "vessels/tha_ff_makut_rajakumarn.ini": {
+   "FrontalArea": "180",
+   "SideArea": "1102",
+   "BottomArea": "878",
+   "Volume": "7371"
+  },
+  "vessels/tha_ff_makut_rajakumarn_88.ini": {
+   "FrontalArea": "180",
+   "SideArea": "1102",
+   "BottomArea": "878",
+   "Volume": "7406"
+  },
+  "vessels/tha_ffg_naresuan.ini": {
+   "FrontalArea": "173",
+   "SideArea": "1109",
+   "BottomArea": "911",
+   "Volume": "7975"
+  },
+  "vessels/tha_fs_khamronsin.ini": {
+   "FrontalArea": "73.7",
+   "SideArea": "404",
+   "BottomArea": "392",
+   "Volume": "1920"
+  },
+  "vessels/tha_fs_ratanakosin.ini": {
+   "FrontalArea": "118",
+   "SideArea": "681",
+   "BottomArea": "445",
+   "Volume": "3207"
+  },
+  "vessels/tha_fs_tapi.ini": {
+   "FrontalArea": "154",
+   "SideArea": "831",
+   "BottomArea": "680",
+   "Volume": "4816"
+  },
+  "vessels/tha_pt_chonburi.ini": {
+   "FrontalArea": "70.1",
+   "SideArea": "388",
+   "BottomArea": "394",
+   "Volume": "1764"
+  },
+  "vessels/tha_pt_hua_hin.ini": {
+   "FrontalArea": "69.9",
+   "SideArea": "397",
+   "BottomArea": "392",
+   "Volume": "1858"
+  },
+  "vessels/tha_ptg_prabrarapak.ini": {
+   "FrontalArea": "66.9",
+   "SideArea": "296",
+   "BottomArea": "287",
+   "Volume": "1196"
+  },
+  "vessels/tha_ptg_ratcharit.ini": {
+   "FrontalArea": "66.6",
+   "SideArea": "304",
+   "BottomArea": "287",
+   "Volume": "1267"
+  },
+  "vessels/usn_cg_ticonderoga_vls_2027.ini": {
+   "FrontalArea": "556",
+   "SideArea": "3124",
+   "BottomArea": "2429",
+   "Volume": "34570"
+  },
+  "vessels/usn_cvn_ford_legacy.ini": {
+   "FrontalArea": "1993",
+   "SideArea": "9533",
+   "BottomArea": "20903",
+   "Volume": "358212"
+  },
+  "vessels/usn_ssgn_virginia_blk5_ext.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1369",
+   "BottomArea": "1351",
+   "Volume": "9793"
+  },
+  "vessels/usn_ssn_virginia.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1093",
+   "BottomArea": "1093",
+   "Volume": "7741"
+  },
+  "vessels/usn_ssn_virginia_blk2.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1093",
+   "BottomArea": "1093",
+   "Volume": "7741"
+  },
+  "vessels/usn_ssn_virginia_blk3.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1093",
+   "BottomArea": "1093",
+   "Volume": "7741"
+  },
+  "vessels/usn_ssn_virginia_blk4.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1093",
+   "BottomArea": "1093",
+   "Volume": "7741"
+  },
+  "vessels/usn_ssn_virginia_blk5.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1093",
+   "BottomArea": "1093",
+   "Volume": "7741"
+  },
+  "vessels/usn_ssn_virginia_seal.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1125",
+   "BottomArea": "1093",
+   "Volume": "7813"
+  },
+  "vessels/usn_ssn_virginia_seal_2027.ini": {
+   "FrontalArea": "101",
+   "SideArea": "1125",
+   "BottomArea": "1093",
+   "Volume": "7813"
+  },
+  "vessels/wp_rkr_kirov_improved.ini": {
+   "FrontalArea": "1123",
+   "SideArea": "5738",
+   "BottomArea": "5854",
+   "Volume": "99765"
+  },
+  "vessels/wp_ssbn_redoctober.ini": {
+   "FrontalArea": "366",
+   "SideArea": "2698",
+   "BottomArea": "3480",
+   "Volume": "41636"
+  },
+  "vessels/wp_ssbn_typhoon.ini": {
+   "FrontalArea": "366",
+   "SideArea": "2698",
+   "BottomArea": "3480",
+   "Volume": "41595"
+  },
+  "vessels/wp_ssgn_oscar2.ini": {
+   "FrontalArea": "247",
+   "SideArea": "1957",
+   "BottomArea": "2320",
+   "Volume": "24329"
+  },
+  "vessels/wp_ssgn_yasen.ini": {
+   "FrontalArea": "162",
+   "SideArea": "1711",
+   "BottomArea": "1571",
+   "Volume": "14315"
+  },
+  "vessels/wp_ssgn_yasen_m.ini": {
+   "FrontalArea": "160",
+   "SideArea": "1585",
+   "BottomArea": "1440",
+   "Volume": "13174"
+  },
+  "vessels/yns_cv_kuznetsov.ini": {
+   "FrontalArea": "1995",
+   "SideArea": "9310",
+   "BottomArea": "17019",
+   "Volume": "288440"
+  }
+ }
+}

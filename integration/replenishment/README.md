@@ -192,9 +192,16 @@ on those launchers and nothing else. The hull file stays its author's, so their 
 reaches the player with the flag still on it, and MNO Runtime applies the same rule at load
 time to hulls of mods this build has never seen.
 
-On the 22 Dec 2026 export: **3 031 launchers on 519 hulls** - 2 947 on 507 hulls by patch
-(51 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
-and the hulls with a broken store reference, below). A hull is shipped whole only when it
+A copy carried one more thing than its author's file: the hull sizes the game measured when
+MNO was uploaded. `stage_measured_sizes()` keeps those for the hulls whose author gives none,
+as fill-in files `vessels_overwrite/<hull>_Sizes_SEST.ini` (109 at this capture) that never
+beat an author's own size; see "Known gaps" for why and for what stays open.
+
+On the 22 Dec 2026 export: **3 035 launchers on 520 hulls** - 2 951 on 508 hulls by patch
+(52 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
+and the hulls with a broken store reference, below). The 508th, `usn_cg_steelfin`, takes its
+launchers from the game's Bunker Hill with a `#!copy` line and has been reached since the
+model reads that line. A hull is shipped whole only when it
 needs more than the flag; `tools/check_pack_fidelity.py` fails a whole copy with no repair,
 and works every patch out again from the rule.
 
@@ -657,24 +664,46 @@ not gate depth and the restriction cannot be provided from data.
 
 ## Known gaps
 
-- **Removing a hull copy can take the hull's measured sizes with it (found 22 Dec 2026).** The
-  game reads `FrontalArea`, `SideArea`, `BottomArea` and `Volume` from `[General]` first and
-  from `[Measured]` second (`SeaPower.MeasuredData.Read`, game 261216). Its bake at a Workshop
-  upload moves those four keys out of `[General]` in every unit file of the item and writes its
-  own `[Measured]`. So each of the 326 copies in the published 1.2.2 item carried sizes the game
-  measured for MNO, whatever the author's file had. Against the authors' files on the owner's PC
-  that day, the game without the copy would have had no sizes for 91 hulls (the author's file
-  has none; the game logs that its area model is unavailable) and the author's own hand-set
-  `[General]` sizes, which differ from the measured ones, for 45. Three more copies set the
-  reload flag on a chaff launcher whose section the author names twice (`phl_fs_pohang`,
-  `ran_ffg_adelaide_ffg_upgrade`, `usn_ffg_oliver_hazard_perry_vls_refit`); read as one section
-  it has a magazine, so the rule leaves it. MNO 1.2.3 therefore removed 187 of the copies and
-  kept 139, while this builder already writes none of them: a release made from this tree alone
-  would drop the 139 as well. Before that, carry the measured sizes for hulls whose author gives
-  none in a patch of their own, and decide whether an author's hand-set sizes or the game's
-  measured ones should rule for the 45. The comparison is not reproducible from the repository
-  (it needs the installed item and the authors' current files); its scripts and results were
-  handed to the release with the 1.2.3 record.
+- **A hull copy in the published item also carries measured sizes; 139 copies stay in the item
+  until the fill-in files below have run in the game (found 22 Dec 2026).** The game reads
+  `FrontalArea`, `SideArea`, `BottomArea` and `Volume` from `[General]` first and from
+  `[Measured]` second (`SeaPower.MeasuredData.Read`). `[Measured]` is written by the game
+  itself when a mod is uploaded: it measures the 3D model of every unit file in the folders
+  `vessels`, `aircraft`, `land_units`, `biologic` and `ammunition`, and takes the hand-typed
+  `[General]` sizes out of a file it measures for the first time (`BakeFile`, bake version 8).
+  For a ship the areas set the bow-on sonar echo (side echo plus ten times the logarithm of
+  frontal over side area), the hull-area sonar model where the author defines an
+  `ActiveReturnCurve`, the area a gun sees, and the height a gun aims at. `Volume` is read for
+  rounds only.
+  So each of the 326 copies in the published 1.2.2 item carried sizes the game measured in
+  MNO's upload. For 136 of them the author's own file, as on the owner's PC that day, gave no
+  measured size for at least one of the four: 91 have none at all, and 45 have sizes their
+  author typed by hand in `[General]` (27 all four, 18 without the volume).
+  - **In this tree** those 136 sets of sizes are kept in `measured-sizes.json`, and
+    `stage_measured_sizes` writes a fill-in file `vessels_overwrite/<hull>_Sizes_SEST.ini` for
+    each hull that still needs one (109 at this capture). A fill-in is a `#!prepend` file: the
+    game reads it after the hull's own files and keeps the first value of a key, so it counts
+    only where the author gives no size, it stops counting by itself the day the author uploads
+    with measured sizes, and it never beats a size the author typed. `vessels_overwrite` is not
+    among the folders the upload measures, so the files reach the Workshop as written. This is
+    read from the game's code for builds 261216 and 261116 and tested against a model of it; it
+    has not run in the game.
+  - **For the 45 hulls with hand-typed sizes** this means the game reads the author's numbers
+    again, as it does without MNO (for `jmsdf_aoe_mashu` a frontal area of 903 against 1088
+    measured, about one decibel on the bow echo). They will turn into measured ones by
+    themselves when the author next uploads. Keeping MNO's measured numbers over the author's
+    would take an `#!extend` file that sets them in `[General]`; that is the owner's call and is
+    not built.
+  - **In the published item** MNO 1.2.3 removed 187 of the copies and kept 139: the 136 above,
+    the Wasp (replaced on purpose in 1.2.2), and two kept by a mistake of the model then in use
+    (`ran_ffg_adelaide_ffg_upgrade`, `usn_ffg_oliver_hazard_perry_vls_refit`: their author
+    names a chaff launcher's section twice, and the game ignores the second, with or without the
+    copy). Once the fill-in files have been seen to work on the PC, 93 more copies can leave the
+    item (the 91 and those two), and the 45 with the owner's answer. Eight of the kept copies
+    hide an update their author has made since.
+  The comparison with the installed item is not reproducible from the repository (it needs the
+  installed files and the authors' current ones); its scripts and results were handed to the
+  release with the 1.2.3 record.
 - **4 modern hulls still name a store nothing in the collection defines** — `plan_cv_type_003`
   (`plan_f3200a`), `rnn_ffg_Van_Galen` (`wp_deploy_mine`), and `usn_lha_tripoli` /
   `wp_bdk_ivan_rogov_90` (amphibious `_spawner_` ids). They are patched anyway; the weapon

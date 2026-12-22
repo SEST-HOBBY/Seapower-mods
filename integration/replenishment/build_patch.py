@@ -68,6 +68,7 @@ here checks the tags against the rule.
 Usage (repo root):  python3 integration/replenishment/build_patch.py
 """
 import collections
+import json
 import re
 import sys
 from pathlib import Path
@@ -98,6 +99,12 @@ _spec.loader.exec_module(unit_rules)
 RELOAD_RULE = "reload-at-sea"
 # vessels_overwrite/<hull>_Reload_SEST.ini, beside this pack's <hull>_UNREP_SEST.ini.
 RELOAD_PATCH_SUFFIX = "Reload_SEST"
+# The hull sizes the game measured for the hulls MNO 1.2.2 shipped as whole
+# copies (measured-sizes.json), written as fill-in files
+# vessels_overwrite/<hull>_Sizes_SEST.ini for the hulls whose author gives none.
+SIZES_FILE = Path(__file__).resolve().parent / "measured-sizes.json"
+SIZES_FORMAT = "mno-measured-sizes/1"
+SIZES_PATCH_SUFFIX = "Sizes_SEST"
 # rel -> [[round id, ...] per launcher] for the launchers the rule's patches
 # flag, so the reports that used to read the flag out of this pack's whole
 # copies still count them (free_to_replenish, the headline).
@@ -1162,7 +1169,7 @@ def stage_launchers(owned, already_written):
     return hulls, launchers, by_mod, fixed, unfixable, foreign, by_rule
 
 
-def stage_rule_patches(owned, whole):
+def stage_rule_patches(owned, whole, layers=None):
     """`ReloadableWithoutMagazine=True` by the unit rule, as #!extend patches.
 
     One small file per hull the rule reaches in the captured mods
@@ -1189,7 +1196,7 @@ def stage_rule_patches(owned, whole):
     rules = [r for r in unit_rules.load_rules() if r["id"] == RELOAD_RULE]
     if len(rules) != 1:
         sys.exit(f"integration/unit-rules/rules.json has no rule {RELOAD_RULE!r}")
-    layers = unit_rules.Layers(tops=sibling_packs())
+    layers = layers or unit_rules.Layers(tops=sibling_packs())
     hits, left = unit_rules.reach(rules, layers)
     hulls, launchers, by_mod, names = 0, 0, {}, {}
     RULE_FLAGGED.clear()
@@ -1210,6 +1217,80 @@ def stage_rule_patches(owned, whole):
         token = layers.whole(rel)[0]
         by_mod[token] = by_mod.get(token, 0) + len(change)
     return hulls, launchers, by_mod, left[RELOAD_RULE]
+
+
+def stage_measured_sizes(owned, whole, layers=None):
+    """Hull sizes for hulls whose author gives none, as fill-in files.
+
+    The game takes a hull's frontal, side and bottom area and its volume
+    from [General] if the author typed them there, else from [Measured],
+    which the game writes itself when a mod is uploaded: it measures the 3D
+    model of every unit file in the upload (and takes the typed [General]
+    numbers out of a file it measures for the first time). The areas set the
+    hull's sonar echo by aspect and how big a target it is for guns. An
+    author who has not uploaded since the measuring came in has neither
+    section, and the game then falls back to its older, coarser model.
+
+    MNO 1.2.2 shipped 326 of other mods' hulls as whole copies for the reload
+    flag, so the game measured them in MNO's upload, and for 136 of them
+    MNO's copy was the only place those sizes came from. Removing a copy
+    (stage_rule_patches) must not take the sizes away. measured-sizes.json
+    keeps them, and this stage writes one small "#!prepend" file per hull
+    that still needs them. The game reads a prepend file after the hull's own
+    files and keeps the first value of a key, so:
+
+      * the fill-in counts only where the author's file gives no size;
+      * the day the author uploads with their own measured sizes, theirs are
+        used and the fill-in does nothing, with no rebuild of MNO;
+      * a size the author typed by hand in [General] always wins. For those
+        hulls the game reads the author's numbers again, as it does without
+        MNO (the fill-in then adds only what the author left out).
+
+    The fill-in files sit in vessels_overwrite/, which the game's upload
+    measuring does not scan, so they reach the Workshop as written.
+
+    Skipped: a hull this pack ships whole (the upload measures it). Returns
+    ({rel: [sizes the author's files leave out]}, [hulls whose author gives
+    all four], [hulls no installed mod has any more]).
+    """
+    files, filled, own, gone = measured_fill_ins(whole, layers or unit_rules.Layers(tops=sibling_packs()))
+    names = {}
+    for name, (rel, text) in files.items():
+        if name.lower() in names or name.lower() in owned:
+            sys.exit(f"{rel}: its fill-in {name} is also {names.get(name.lower()) or owned[name.lower()]}'s")
+        names[name.lower()] = rel
+        write(name, text)
+    return filled, own, gone
+
+
+def measured_fill_ins(whole, layers):
+    """The fill-in files of stage_measured_sizes as a pure function of
+    measured-sizes.json and the mods: ({pack path: (rel, text)}, {rel:
+    [sizes the author's files leave out]}, [hulls needing none], [hulls
+    gone]). tools/check_pack_fidelity.py works them out again with this."""
+    table = json.loads(SIZES_FILE.read_text(encoding="utf-8"))
+    if table.get("format") != SIZES_FORMAT:
+        sys.exit(f"{SIZES_FILE}: format {table.get('format')!r}, expected {SIZES_FORMAT!r}")
+    keys = table["keys"]
+    files, filled, own, gone = {}, {}, [], []
+    about = ["MNO fill-in (integration/replenishment/measured-sizes.json): the sizes the game measured from this",
+             "hull's 3D model for MNO 1.2.2. The game reads this file after the hull's own files, so a value here",
+             "counts only while the hull's author gives none; the author's own sizes, typed or measured, always win."]
+    for rel, sizes in table["hulls"].items():
+        if rel in whole:
+            continue
+        view = layers.merged(rel)
+        if view is None:
+            gone.append(rel)
+            continue
+        missing = [k for k in keys if unit_rules.size_in_use(view, k) is None]
+        if not missing:
+            own.append(rel)
+            continue
+        name = unit_rules.fill_in_name(rel, SIZES_PATCH_SUFFIX)
+        files[name] = (rel, unit_rules.fill_in_text(rel, "Measured", {k: sizes[k] for k in keys}, about))
+        filled[rel] = missing
+    return files, filled, own, gone
 
 
 def unused_rounds(ammo_ids):
@@ -1272,7 +1353,9 @@ def main():
               {f"vessels/{u}_variants.ini" for u, *_ in clones}
     hulls, launchers, by_mod, store_fixed, unfixable, foreign, by_rule = stage_launchers(owned, written)
     whole = written | {f.relative_to(OUT).as_posix() for f in OUT.glob("vessels/*.ini")}
-    rule_hulls, rule_launchers, rule_by_mod, rule_left = stage_rule_patches(owned, whole)
+    layers = unit_rules.Layers(tops=sibling_packs())
+    rule_hulls, rule_launchers, rule_by_mod, rule_left = stage_rule_patches(owned, whole, layers)
+    sized, sized_by_author, sized_gone = stage_measured_sizes(owned, whole, layers)
 
     free = free_round_check()
     if free:
@@ -1368,6 +1451,18 @@ def main():
         print(f"  {len(passed)} hull(s) with a bare launcher that the rule leaves to their authors:")
         for rel in passed:
             print(f"      {rel:<44} {rule_left.get(rel, 'no launcher the rule matches')}")
+    partly = sorted(rel for rel, missing in sized.items() if len(missing) < 4)
+    print(f"  {len(sized)} hulls given the sizes the game measured for MNO 1.2.2, as fill-in files "
+          f"(vessels_overwrite/*_{SIZES_PATCH_SUFFIX}.ini) that count only where the author gives none")
+    if partly:
+        print(f"      {len(partly)} of them only for what the author leaves out; the sizes the author typed "
+              f"by hand are used: {', '.join(Path(r).stem for r in partly)}")
+    if sized_by_author:
+        print(f"      {len(sized_by_author)} more hull(s) of the table need none, the author's file gives all four: "
+              f"{', '.join(Path(r).stem for r in sorted(sized_by_author))}")
+    if sized_gone:
+        print(f"      {len(sized_gone)} hull(s) of the table are in no captured mod any more: "
+              f"{', '.join(Path(r).stem for r in sorted(sized_gone))}")
     orphans = unused_rounds([r for r, _, _ in tagged + by_sibling])
     if orphans:
         print(f"  {len(orphans)} metered round(s) no vessel in the collection carries "
