@@ -61,9 +61,10 @@ Steps 5 to 7 publish. They are the owner's decision each time.
 
 1. Default public build (0.9.3 Build 261116): start a new Global Command Operations career, and one of the two regional campaigns. Both must reach the campaign map. The purchase list offers the E-3A and E-3G and no E-3C.
 2. Public beta: the same start, then one battle. Open Contacts docked and detached, use Next, leave the mission and enter another: the window is closed and opens again with its button.
-3. F11 and Shift+F11 in a battle with the installed Combat Cost Tracker. Keel's log names the tracker version MNO found.
+3. F11 and Shift+F11 in a battle with the installed Combat Cost Tracker. `BepInEx\Keel-report.txt` names the installed tracker version.
 4. A mission with timed weather (Southern Watch 05): one METOC brief per game hour in Intel, and a warning at once for fog, thunderstorms or sea state 6.
 5. Keel's mod list: the same mods running as with 1.2.2.
+6. Public beta: load a GCO career saved under 1.2.2, if there is one that owns an E-3C. It loads and keeps the aircraft (Dynamic Campaign Mod checks saved units against the game, not the purchase list).
 
 ## Left out of this candidate
 
