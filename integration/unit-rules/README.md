@@ -46,12 +46,27 @@ setting of its own can be reloaded alongside a supply ship. Hulls in service
 in 1990 or later (or undated); the game's own ships keep the developers'
 calibration.
 
-Reach on the captured mods (19 Dec 2026): 469 hulls, 2,873 launchers. MNO's
-1.2 build flags 353 hulls through copies; the rule reaches 346 of them. The
-other 7: two are MNO's own hulls (they keep their own flag) and five left
-service before 1990 (Dédalo and Dédalo late, Pizarro, Descubierta, Makut
-Rajakumarn), which the rule leaves to their era. 123 hulls MNO never copied
-are reached too (French Navy, Modern RAN, RADF and others).
+Reach on the captured mods (22 Dec 2026, with MNO's other packs installed):
+496 hulls, 2,983 launchers. Since the update after 1.2.3 this rule is how SEST
+Replenishment carries the reload setting: 484 hulls get a patch
+(`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,899 launchers, 52 mods and two
+MNO packs) and 12 hulls the pack ships whole for another reason (its supply
+ships, hulls with a repair) carry the same 84 launchers in the copy. The 326
+hull copies MNO shipped for this one key are gone, so those authors' updates
+reach the player again.
+
+Against the copies it replaced: every launcher they flagged still reloads,
+except on five hulls that left service before 1990 (Dédalo and Dédalo late,
+Pizarro, Descubierta, Makut Rajakumarn), which the rule leaves to their era.
+Reached for the first time: 144 hulls of mods the copies never covered (French
+Navy, Italian Navy, REDFOR, Anduril, Taiwan, Brazil and others) and six hulls
+of MNO's own packs whose builders never set the flag. In
+`tools/check_reloadable.py` the rounds a supply ship can hand over go from 652
+to 675 of 702.
+
+The rule is worked out on what the game reads with MNO's other packs on top
+of the mods, so a hull another MNO pack ships whole is patched only where that
+copy leaves a launcher bare.
 
 `deck-lists-add-up` (load time only): a flight deck takes every aircraft type
 any ticked mod's list for that hull names. The game keeps the highest patch's
@@ -69,11 +84,12 @@ freeze the list again, so `patches` writes none for it.
     python3 integration/unit-rules/unit_rules.py csharp [--check] # MNO Runtime's copy of the rules
     python3 -m unittest discover -s tools/tests -p 'test_unit_rules.py' -v
 
-## Next (after 1.2 ships)
+## Next
 
-- SEST Replenishment's 305 flag-only hull copies give way to these patches,
-  so authors' updates to those hulls come through (the pack is being changed
-  by the UNREP work for 1.2, so not before).
+- SEST Replenishment's 15 supplier copies (a tuned `[SupplySystem1]` on an
+  author's hull) as patches, and the other packs' whole copies the same way.
+- Conditions test which keys a section has, not their values; a value test
+  (for example a land unit's type) is a small extension when a rule needs it.
 - Cross-Deck's families are fixed aircraft ids; matching a family by what an
   aircraft is (its airframe) would follow renamed and new ids.
 - The Workshop watch follows renamed units by fingerprint.

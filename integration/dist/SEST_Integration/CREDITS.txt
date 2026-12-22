@@ -109,23 +109,18 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-574 of the unit files here are another author's file with
+248 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 574 below
+every file of its kind in the collection, and the 248 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
 listed whatever the percentage: they are still that author's.
-
-  1143.5 Kuznetsov  (workshop 3438479626)
-      100%  vessels/ru_cv_kuznetsov.ini
-      100%  vessels/ru_cv_varyag.ini
-      100%  vessels/yns_cv_kuznetsov.ini
 
   A-10A Thunderbolt II  (workshop 3414146266)
        99%  aircraft/usa_a-10a.ini
@@ -173,24 +168,12 @@ listed whatever the percentage: they are still that author's.
 
   Chinese Navy (PLAN)  (workshop 3417801942)
       100%  vessels/plan_ddg_luda_typ_051.ini
-      100%  vessels/plan_ddg_luda_typ_051d.ini
-      100%  vessels/plan_ddg_luda_typ_051dt.ini
-      100%  vessels/plan_em_sovremenny.ini
 
   David's Sling  (workshop 3558173926)
        97%  ammunition/idf_stunner.ini
 
   Euromod - Cold War Spanish Navy  (workshop 3630495619)
        98%  vessels/ae_ao_teide.ini
-      100%  vessels/ae_cvl_dedalo.ini
-      100%  vessels/ae_cvl_dedalo_late.ini
-      100%  vessels/ae_cvl_principe_asturias.ini
-      100%  vessels/ae_f31_pizarro.ini
-      100%  vessels/ae_ffg_baleares_late.ini
-      100%  vessels/ae_ffg_descubierta.ini
-       98%  vessels/ae_ffg_descubierta_late.ini
-      100%  vessels/ae_ptm_lazaga.ini
-      100%  vessels/mor_ptm_lazaga.ini
        98%  vessels/ran_aor_supply.ini from ae_ao_teide.ini
        98%  vessels/usn_tao_kaiser.ini from ae_ao_teide.ini
 
@@ -225,48 +208,10 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_ugm-96a.ini
 
   Euromod - Modern British Navy  (workshop 3599752717)
-      100%  vessels/rn_ddg_type45.ini
-      100%  vessels/rn_ddg_type45_22.ini
-      100%  vessels/rn_ddg_type45_26.ini
-      100%  vessels/rn_ff_type23.ini
-      100%  vessels/rn_ff_type23_early.ini
-      100%  vessels/rn_ff_type23_mlu.ini
       100%  vessels/rn_lph_ocean.ini
-      100%  vessels/rn_lph_ocean_09.ini
-      100%  vessels/rn_lph_ocean_asw.ini
-      100%  vessels/rn_lph_ocean_asw_00.ini
-      100%  vessels/rn_lph_ocean_asw_13.ini
-      100%  vessels/rn_opv_river_batch2.ini
 
   Euromod - Modern Dutch navy  (workshop 3444379330)
       100%  vessels/rnn_ddg_zeven.ini
-      100%  vessels/rnn_ddg_zeven_mlu.ini
-      100%  vessels/rnn_ffg_Van_Galen.ini
-      100%  vessels/rnn_ffg_karel.ini
-      100%  vessels/rnn_ffg_karel_eol.ini
-      100%  vessels/rnn_ffg_karel_mlu.ini
-      100%  vessels/rnn_usv_12m.ini
-
-  Euromod - Modern German Navy  (workshop 3575847216)
-      100%  vessels/ger_ffg_f123_1994.ini
-      100%  vessels/ger_ffg_f123_2007.ini
-      100%  vessels/ger_ffg_f123_2012_MVP.ini
-      100%  vessels/ger_ffg_f123_2015_essm.ini
-      100%  vessels/ger_ffg_f123_2025_mlu.ini
-      100%  vessels/ger_ffg_f123_2030_mlu_high.ini
-      100%  vessels/ger_ffg_f124.ini
-      100%  vessels/ger_ffg_f124_ASMD.ini
-      100%  vessels/ger_ffg_f124_MLU.ini
-      100%  vessels/ger_ffg_f125.ini
-      100%  vessels/ger_ffg_f125_MLU.ini
-      100%  vessels/ger_ffg_f126.ini
-      100%  vessels/ger_ffg_f126_ffbnw.ini
-      100%  vessels/ger_ffg_f127.ini
-      100%  vessels/ger_ffg_f127_batch2.ini
-      100%  vessels/ger_fsg_k130_batch1_early.ini
-      100%  vessels/ger_fsg_k130_batch1_late.ini
-      100%  vessels/ger_fsg_k130_batch2.ini
-      100%  vessels/ger_fsg_k130_batch2_late.ini
 
   Euromod - Modern Indian Navy  (workshop 3807164392)
        99%  vessels/ins_F-33_variants.ini from ins_ffg_nilgiri_variants.ini
@@ -274,41 +219,9 @@ listed whatever the percentage: they are still that author's.
        99%  vessels/ins_d-63_variants.ini from ins_ddg_kolkata_variants.ini
        99%  vessels/ins_d-66_variants.ini from ins_ddg_visakhapatnam_variants.ini
 
-  Euromod - Modern Italian Navy  (workshop 3488139470)
-      100%  vessels/ita_ddg_ddx.ini
-      100%  vessels/ita_ddg_orizzonte.ini
-      100%  vessels/ita_ddg_orizzonte_18.ini
-      100%  vessels/ita_ffg_fremm.ini
-      100%  vessels/ita_ffg_fremm_asw.ini
-      100%  vessels/ita_ffg_ppa.ini
-      100%  vessels/ita_ffg_ppa_evo.ini
-      100%  vessels/ita_lhd_trieste.ini
-      100%  vessels/ita_lhd_trieste_saam16.ini
-      100%  vessels/ita_lhd_trieste_saam32.ini
-
   Euromod - Modern Japanese Maritime Self Defence Force  (workshop 3695809489)
       100%  ammunition/jmsdf_type23_asam.ini
       100%  ammunition/js_type23_asam.ini
-      100%  vessels/jmsdf_aoe_mashu.ini
-      100%  vessels/jmsdf_cg_asev.ini
-      100%  vessels/jmsdf_cvm_kaga.ini
-      100%  vessels/jmsdf_dd_akizuki.ini
-      100%  vessels/jmsdf_dd_asahi.ini
-      100%  vessels/jmsdf_ddg_atago.ini
-      100%  vessels/jmsdf_ddg_kongo.ini
-      100%  vessels/jmsdf_ddg_kongo_bmd.ini
-      100%  vessels/jmsdf_ddg_maya.ini
-      100%  vessels/jmsdf_ddh_hyuuga.ini
-      100%  vessels/jmsdf_ddh_izumo.ini
-      100%  vessels/jmsdf_ffg_mogami.ini
-      100%  vessels/jmsdf_ffg_mogami_improved.ini
-
-  Euromod - Modern Nordic Navy  (workshop 3642656500)
-      100%  vessels/hdms_iver_huitfeldt.ini
-      100%  vessels/hdms_iver_huitfeldt_mlu.ini
-      100%  vessels/knm_cor_skjold.ini
-      100%  vessels/swe_fsg_visby_v5.ini
-      100%  vessels/swe_fsg_visby_v6.ini
 
   Euromod - Modern Royal Australian Navy Mod  (workshop 3820759806)
        99%  aircraft/adf_ah-64e.ini
@@ -322,31 +235,11 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/ran_ssg_collins.ini
 
   Euromod - Modern Spanish Navy  (workshop 3731208477)
-      100%  vessels/ae_ffg_alvaro_bazan.ini
-      100%  vessels/ae_ffg_bonifaz.ini
-      100%  vessels/ae_ffg_cristobal_colon.ini
-      100%  vessels/ae_lhd_juan_carlos.ini
-      100%  vessels/ae_lpd_galicia.ini
-      100%  vessels/ae_opv_meteoro.ini
       100%  vessels/ran_lsd_choules.ini from ae_lpd_galicia.ini
       100%  vessels/ran_opv_arafura.ini from ae_opv_meteoro.ini
 
   EUROMOD-Armada de Chile  (workshop 3776730617)
        99%  vessels/ch_ffg_jvh_variants.ini from ch_ffg_jacob_van_heemskerck_variants.ini
-
-  Euromod-HD Hyundai Export Ships Mod  (workshop 3812454152)
-      100%  vessels/ko_ffg-471.ini
-      100%  vessels/ko_ffx-batch-IV.ini
-      100%  vessels/ko_hdf-3600.ini
-      100%  vessels/ko_kddx.ini
-      100%  vessels/ko_ocean-4300.ini
-      100%  vessels/ko_ocean-4300_pn.ini
-      100%  vessels/ko_opv.ini
-      100%  vessels/ko_pcc-756_pn.ini
-      100%  vessels/ko_pkg-711_scl.ini
-      100%  vessels/pn_ffg-06.ini
-      100%  vessels/pn_ffg-150.ini
-      100%  vessels/pn_ffg-150_2.ini
 
   Euromod-South Korea Navy  (workshop 3789208859)
       100%  ammunition/ko_Antiship_2.ini
@@ -354,18 +247,6 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/rok_harm-II.ini
       100%  ammunition/rok_hyunmoo_4_2.ini
        98%  ammunition/rok_k-sam-II.ini
-      100%  vessels/ko_ddg-991.ini
-      100%  vessels/ko_ddg-995.ini
-      100%  vessels/ko_ddh-971.ini
-      100%  vessels/ko_ddh-975_kvls.ini
-      100%  vessels/ko_ff-951.ini
-      100%  vessels/ko_ffg-811.ini
-      100%  vessels/ko_ffg-818.ini
-      100%  vessels/ko_ffg-828.ini
-      100%  vessels/ko_lph-6111.ini
-      100%  vessels/ko_lph-6112.ini
-      100%  vessels/ko_pcc-756.ini
-      100%  vessels/ko_pkg-711.ini
 
   F-15 EX Eagle II  (workshop 3636386513)
        92%  aircraft/usaf_f-15ex_SEII.ini
@@ -418,7 +299,6 @@ listed whatever the percentage: they are still that author's.
   Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)  (workshop 3461044389)
       100%  vessels/usn_cvn_ford.ini
       100%  vessels/usn_cvn_ford_jsf.ini
-      100%  vessels/usn_cvn_ford_legacy.ini
 
   Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor  (workshop 3856830765)
       100%  ammunition/usn_rgm-111e.ini
@@ -427,9 +307,6 @@ listed whatever the percentage: they are still that author's.
 
   J-20 (歼-20 威龙)  (workshop 3591563716)
       100%  aircraft/plaaf_j-20a.ini
-
-  Kirov-class (Pyotr Velikiy Upgrade)  (workshop 3406985435)
-      100%  vessels/wp_rkr_kirov_improved.ini
 
   Modern Chinese Airbase (Large)  (workshop 3631042692)
        99%  land_units/pla_airbase_modern.ini
@@ -448,79 +325,12 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/plan_yj-19.ini
       100%  ammunition/plan_yj-20.ini
       100%  ammunition/plan_yj-62.ini
-      100%  vessels/plan_956e_2000.ini
-      100%  vessels/plan_956e_2019.ini
-      100%  vessels/plan_956em_2005.ini
-      100%  vessels/plan_956em_2026.ini
-      100%  vessels/plan_type_051b_1997.ini
-      100%  vessels/plan_type_051b_2017.ini
-      100%  vessels/plan_type_051c.ini
-      100%  vessels/plan_type_052_2004.ini
-      100%  vessels/plan_type_052_2011.ini
-      100%  vessels/plan_type_052b_2004.ini
-      100%  vessels/plan_type_052b_2019.ini
-      100%  vessels/plan_type_052c.ini
-      100%  vessels/plan_type_052d_p1.ini
-      100%  vessels/plan_type_052d_p2_1.ini
-      100%  vessels/plan_type_052d_p2_2.ini
-      100%  vessels/plan_type_052d_p3.ini
-      100%  vessels/plan_type_052d_p4.ini
-      100%  vessels/plan_type_053h2g.ini
-      100%  vessels/plan_type_053h3_p1.ini
-      100%  vessels/plan_type_053h3_p2.ini
-      100%  vessels/plan_type_054_p1.ini
-      100%  vessels/plan_type_054_p2.ini
-      100%  vessels/plan_type_054a_p1.ini
-      100%  vessels/plan_type_054a_p2.ini
-      100%  vessels/plan_type_054a_p3.ini
-      100%  vessels/plan_type_054a_p4.ini
-      100%  vessels/plan_type_054a_p5.ini
-      100%  vessels/plan_type_054b_p1.ini
-      100%  vessels/plan_type_055_2020.ini
-      100%  vessels/plan_type_055_2026.ini
-      100%  vessels/plan_type_056a.ini
 
   Modern Russian Airbase (Large)  (workshop 3629269283)
        99%  land_units/wp_airbase_modern.ini
 
-  Modern US Navy  (workshop 3390330875)
-      100%  vessels/usn_cg_bunker_hill_vls_2004.ini
-      100%  vessels/usn_cvn_ford_easr.ini
-      100%  vessels/usn_cvn_nimitz_2025.ini
-      100%  vessels/usn_dd_spruance_mk71.ini
-      100%  vessels/usn_ddg_arleigh_concept.ini
-      100%  vessels/usn_ddg_burke_f1_051.ini
-      100%  vessels/usn_ddg_burke_f1_051_early.ini
-      100%  vessels/usn_ddg_burke_f1_051_late.ini
-      100%  vessels/usn_ddg_burke_f1_052.ini
-      100%  vessels/usn_ddg_burke_f1_052_early.ini
-      100%  vessels/usn_ddg_burke_f1_052_late.ini
-      100%  vessels/usn_ddg_burke_f1_054.ini
-      100%  vessels/usn_ddg_burke_f1_054_early.ini
-      100%  vessels/usn_ddg_burke_f1_054_late.ini
-      100%  vessels/usn_ddg_burke_f1_062_late.ini
-      100%  vessels/usn_ddg_burke_f1_064_late.ini
-      100%  vessels/usn_ddg_burke_f2_072_early.ini
-      100%  vessels/usn_ffg_ohp_longhull_sh60b.ini
-      100%  vessels/usn_ffg_oliver_hazard_perry_mlu.ini
-      100%  vessels/usn_lcs_freedom_suw_early.ini
-      100%  vessels/usn_lcs_freedom_suw_late.ini
-      100%  vessels/usn_lha_tarawa_y2k.ini
-      100%  vessels/usn_lhd_wasp.ini
-      100%  vessels/usn_lhd_wasp_early.ini
-      100%  vessels/usn_ssgn_virginia_blk5_vpm.ini
-      100%  vessels/usn_ssn_los_angeles_flt2_90.ini
-      100%  vessels/usn_ssn_los_angeles_flt3_2026.ini
-      100%  vessels/usn_ssn_los_angeles_flt3_90.ini
-      100%  vessels/usn_ssn_virginia_block1.ini
-      100%  vessels/usn_ssn_virginia_block2.ini
-      100%  vessels/usn_ssn_virginia_block3.ini
-      100%  vessels/usn_ssn_virginia_block4.ini
-      100%  vessels/usn_ssn_virginia_block5.ini
-
   Mogami-class Frigate  (workshop 3456859157)
       100%  vessels/js_ffg_mogami.ini
-      100%  vessels/js_ffg_mogami_improved.ini
 
   Nimitz Expanded  (workshop 3432592449)
        99%  vessels/usn_cvn_nimitz_variants.ini
@@ -530,16 +340,10 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/plan_yj-18e.ini
 
   Philippines: The Luzon Line  (workshop 3752415457)
-      100%  vessels/phl_ff_hamilton.ini
-      100%  vessels/phl_fs_pohang.ini
        99%  vessels/phl_lpd_tarlac.ini
-      100%  vessels/phl_pt_jacinto.ini
 
   PLAN Submarines  (workshop 3594891803)
       100%  ammunition/pla_yj-19_mw.ini
-
-  PLAN Type 071 Amphibious Transport Dock  (workshop 3774572038)
-      100%  vessels/plan_lpd_type_071.ini
 
   RAAF F-35A Lighting II  (workshop 3514484654, removed from the Workshop - this pack carries it)
        93%  aircraft/raaf_f-35a.ini
@@ -597,109 +401,12 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/wp_ss_n_14c.ini
        99%  land_units/china_large_airbase.ini
        99%  land_units/usa_airbase.ini
-      100%  vessels/ir_ffg_alvand_95.ini
-      100%  vessels/ir_ptg_peykaap_2.ini
-      100%  vessels/ir_ptg_peykaap_3.ini
-      100%  vessels/ir_ptg_peykaap_3_export.ini
-      100%  vessels/jmsdf_cv_shokaku_late.ini
-      100%  vessels/jmsdf_cvn_yamato.ini
-      100%  vessels/jmsdf_ddh_fuso.ini
-      100%  vessels/plan_cg_type045_early.ini
-      100%  vessels/plan_cg_type045_late.ini
-      100%  vessels/plan_cg_type1164e.ini
-      100%  vessels/plan_cv_fujian_rsa.ini
-      100%  vessels/plan_cv_liaoning.ini
       100%  vessels/plan_ddg_type051m.ini
-      100%  vessels/plan_ddg_type956e.ini
-      100%  vessels/plan_ddg_type956e_early.ini
-      100%  vessels/plan_ddg_type_052C_rsa.ini
-      100%  vessels/plan_ddg_type_052D_rsa.ini
-      100%  vessels/plan_ddg_type_055_late_rsa.ini
-      100%  vessels/plan_ddg_type_055_rsa.ini
-      100%  vessels/plan_ffg_type_054_late_rsa.ini
       100%  vessels/plan_ffg_type_054_rsa.ini
-      100%  vessels/plan_ffg_type_054a_late_rsa.ini
-      100%  vessels/plan_ffg_type_054a_rsa.ini
-      100%  vessels/plan_ffg_type_054b.ini
-      100%  vessels/plan_lha_type1143e.ini
-      100%  vessels/plan_ptg_type037IIE.ini
-      100%  vessels/plan_sshn_type_100.ini
-      100%  vessels/plan_ssn_type_093b_rsa.ini
-      100%  vessels/plan_ssn_type_095_rsa.ini
-      100%  vessels/ran_ddg_hobart_alt_early.ini
-      100%  vessels/ran_ddg_hobart_alt_late.ini
-      100%  vessels/ran_ffg_adelaide_ffg_upgrade.ini
-      100%  vessels/usn_aem_james_madison.ini
-      100%  vessels/usn_aem_nathan_hale.ini
-      100%  vessels/usn_bb_iowa_vls_refit.ini
-      100%  vessels/usn_bbg_trump.ini
-      100%  vessels/usn_bbg_ulysses_s_grant.ini
       100%  vessels/usn_cg_kansas_late.ini
-      100%  vessels/usn_cg_ticonderogaABL.ini
-      100%  vessels/usn_cg_ticonderogaVLS.ini
-      100%  vessels/usn_cg_ticonderogaVLS_early.ini
-      100%  vessels/usn_cgn_alaska_vls.ini
-      100%  vessels/usn_cgn_california_alt.ini
-      100%  vessels/usn_cgn_virginia_vls_refit.ini
       100%  vessels/usn_cvn_gerald_r_ford.ini
-      100%  vessels/usn_cvn_nimitz_alt.ini
-      100%  vessels/usn_cvn_united_states.ini
-      100%  vessels/usn_cvn_united_states_early.ini
-      100%  vessels/usn_cvn_united_states_late.ini
-      100%  vessels/usn_dd_spruance_1994.ini
-      100%  vessels/usn_dd_spruance_2003.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_1991.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_1997.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_2003.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_2013.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_2016.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight1_2025.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2_1998.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2_2003.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2_2013.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2_2016.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2_2025.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2000.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2003.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2013.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2019.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2026.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_2030.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight2a_HELIOS.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight3_2023.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight3_2027.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight3_2030.ini
-      100%  vessels/usn_ddg_arleigh_burke_flight3_HELIOS.ini
-      100%  vessels/usn_ddg_ddgx.ini
-      100%  vessels/usn_ddg_oldendorf.ini
       100%  vessels/usn_ddg_richard_morris.ini
-      100%  vessels/usn_ffg_constellation.ini
-      100%  vessels/usn_ffg_oliver_hazard_perry_vls_refit.ini
-      100%  vessels/usn_lha_tarawa_refit.ini
-      100%  vessels/usn_lha_tripoli.ini
-      100%  vessels/usn_phm_pegasus_rsa.ini
-      100%  vessels/usn_phm_pegasus_rsa_early.ini
-      100%  vessels/usn_ssn_los_angeles_flight2.ini
-      100%  vessels/usn_ssn_los_angeles_flight3.ini
-      100%  vessels/usn_ssn_seawolf_late_rsa.ini
-      100%  vessels/wp_bdk_ivan_rogov_90.ini
-      100%  vessels/wp_bpk_udaloy3.ini
-      100%  vessels/wp_bpk_udaloy_98.ini
-      100%  vessels/wp_em_sovremenny_98.ini
-      100%  vessels/wp_em_sovremenny_vls.ini
-      100%  vessels/wp_mrk_nanuchka3_rsa.ini
-      100%  vessels/wp_rkr_admiral_nakhimov_refit.ini
-      100%  vessels/wp_rkr_slava_16.ini
-      100%  vessels/wp_rkr_slava_98.ini
-      100%  vessels/wp_rkr_varyag_08.ini
-      100%  vessels/wp_rkr_varyag_12.ini
-      100%  vessels/wp_rkr_varyag_95.ini
-      100%  vessels/wp_skr_admiral_gorshkov_alt_rsa.ini
       100%  vessels/wp_skr_admiral_gorshkov_m_rsa.ini
-      100%  vessels/wp_skr_admiral_gorshkov_rsa.ini
-      100%  vessels/wp_skr_admiral_grigorovich_rsa.ini
-      100%  vessels/wp_tavkr_leningrad_98.ini
-      100%  vessels/wp_tavkr_ulyanovsk.ini
 
   Road Mobile ICBMs (Topol-M, DF-41)  (workshop 3571718093)
       100%  land_units/pla_df-41_tel.ini
@@ -727,49 +434,17 @@ listed whatever the percentage: they are still that author's.
 
   Royal Navy Type 23 'Duke Class' Frigate [OLD]  (workshop 3378409795)
       100%  vessels/rn_type23.ini
-      100%  vessels/rn_type23_refit.ini
 
   Russian Navy 21  (workshop 3597650470)
       100%  ammunition/rfn_3m14.ini
       100%  ammunition/rfn_3m54.ini
-      100%  vessels/rfn_cvt_20380_3-6.ini
-      100%  vessels/rfn_cvt_20380_531.ini
-      100%  vessels/rfn_cvt_20380_550.ini
-      100%  vessels/rfn_cvt_20380_7-12.ini
-      100%  vessels/rfn_cvt_20385.ini
-      100%  vessels/rfn_cvt_21631.ini
-      100%  vessels/rfn_ddg_21956_early.ini
-      100%  vessels/rfn_ddg_21956_late.ini
-      100%  vessels/rfn_ddg_21956m.ini
-      100%  vessels/rfn_ffg_11356.ini
-      100%  vessels/rfn_ffg_22350_1-4.ini
-      100%  vessels/rfn_ffg_22350_5-8.ini
 
   Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)  (workshop 3468260539)
       100%  ammunition/wp_3m14k_mw.ini
       100%  ammunition/wp_3m22_mw.ini
-      100%  vessels/wp_ssbn_redoctober.ini
-      100%  vessels/wp_ssbn_typhoon.ini
-      100%  vessels/wp_ssgn_oscar2.ini
-       99%  vessels/wp_ssgn_yasen.ini
-       99%  vessels/wp_ssgn_yasen_m.ini
 
   Thailand: The Siam Shield  (workshop 3711297532)
        98%  vessels/tha_aor_chula.ini
-      100%  vessels/tha_cvl_chakri_naruebet.ini
-      100%  vessels/tha_ff_053HT.ini
-      100%  vessels/tha_ff_053HT_H.ini
-      100%  vessels/tha_ff_knox_84.ini
-      100%  vessels/tha_ff_makut_rajakumarn.ini
-      100%  vessels/tha_ff_makut_rajakumarn_88.ini
-      100%  vessels/tha_ffg_naresuan.ini
-      100%  vessels/tha_fs_khamronsin.ini
-      100%  vessels/tha_fs_ratanakosin.ini
-      100%  vessels/tha_fs_tapi.ini
-      100%  vessels/tha_pt_chonburi.ini
-      100%  vessels/tha_pt_hua_hin.ini
-      100%  vessels/tha_ptg_prabrarapak.ini
-      100%  vessels/tha_ptg_ratcharit.ini
 
   Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)  (workshop 3395022688)
        91%  ammunition/damage.ini
@@ -778,8 +453,6 @@ listed whatever the percentage: they are still that author's.
 
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
        98%  ammunition/plaaf_kd-88.ini
-      100%  vessels/plan_cv_fujian.ini
-      100%  vessels/plan_cvn_004.ini
 
   U.S. Navy 2027 Capabilities mod  (workshop 3606774881)
        90%  aircraft/usn_ea-18g.ini
@@ -792,14 +465,6 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_rim-174c.ini
       100%  ammunition/usn_rim-66p.ini
        96%  ammunition/usn_ugm-109j.ini
-      100%  vessels/usn_cg_ticonderoga_vls_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt1_051_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt1_052_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt1_054_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt1_064_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt2_072_2027.ini
-      100%  vessels/usn_ddg_arleigh_flt2_075_2027.ini
-       96%  vessels/usn_ssn_virginia_seal_2027.ini
 
   United States Naval Aviation  (workshop 3737267013)
        95%  aircraft/usn_ea-18g_2020.ini
@@ -814,13 +479,6 @@ listed whatever the percentage: they are still that author's.
        93%  ammunition/usn_rgm-109c.ini from usn_rgm-109e_mw.ini
       100%  ammunition/usn_rgm-109e_mw.ini
       100%  ammunition/usn_rgm-109mst_mw.ini
-       99%  vessels/usn_ssgn_virginia_blk5_ext.ini
-      100%  vessels/usn_ssn_virginia.ini
-      100%  vessels/usn_ssn_virginia_blk2.ini
-      100%  vessels/usn_ssn_virginia_blk3.ini
-      100%  vessels/usn_ssn_virginia_blk4.ini
-      100%  vessels/usn_ssn_virginia_blk5.ini
-      100%  vessels/usn_ssn_virginia_seal.ini
 
   XIAN JH-7A (歼轰-7A 飞豹)  (workshop 3526982088)
        99%  aircraft/plaaf_jh7a.ini

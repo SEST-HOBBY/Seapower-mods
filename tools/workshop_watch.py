@@ -338,6 +338,7 @@ def build_index():
     ranked = [t for t in order if t in req_ids] + [t for t in req_ids if t not in order]
     refs = shipped_references()
     units = {}
+    used_by = {}
     unresolved = 0
     for uid in sorted(refs, key=str.lower):
         hit = supplier_at_capture(uid, ranked)
@@ -347,8 +348,13 @@ def build_index():
         kind, supplier, mno_copy = hit
         if supplier in ("MNO", "vanilla"):
             continue
-        used = sorted(refs[uid])
         name = uid.split("/", 1)[-1]
+        # One unit is named two ways: bare by a mission or a campaign, and with
+        # its folder by a patch ("#!extend vessels/x.ini"). One entry, every
+        # use: the patch's entry used to replace the missions' (a hull with a
+        # reload or cross-deck patch showed as used by that one file).
+        used_by.setdefault(f"{kind}/{name.lower()}", set()).update(refs[uid])
+        used = sorted(used_by[f"{kind}/{name.lower()}"])
         units[f"{kind}/{name.lower()}"] = {
             "unit": name,
             "supplier": supplier,

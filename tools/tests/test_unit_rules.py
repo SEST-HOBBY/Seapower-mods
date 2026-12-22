@@ -12,8 +12,9 @@ these checks pin three things:
     first value of a key wins, an alias file reads its target as shipped);
   * a rule never overrides a key the author set, even to False, and leaves the
     game's own units and out-of-service hulls alone;
-  * the reload-at-sea rule reaches every hull SEST Replenishment's copies
-    flag today, except the ones listed here with the reason.
+  * the reload-at-sea rule's patches carry every launcher SEST
+    Replenishment's whole copies used to flag (except the ones listed here
+    with the reason), and no hull is copied for the flag alone any more.
 
 Run from the repository root:
     python3 -m unittest discover -s tools/tests -p 'test_unit_rules.py' -v
@@ -189,37 +190,127 @@ class RuntimeData(unittest.TestCase):
 @unittest.skipUnless((DIST / "vessels").is_dir() and (ROOT / "mods-source/_vanilla/original").is_dir(),
                      "needs a build (integration/dist) and the captured mods")
 class ReloadParity(unittest.TestCase):
-    """The shipped rule against the flags MNO's copied hulls carry today."""
+    """The reload rule against what MNO ships: since the update after 1.2.3
+    SEST Replenishment no longer copies a hull to add the reload flag. The
+    rule's key-level patches carry it (vessels_overwrite/*_Reload_SEST.ini),
+    and a hull is shipped whole only where a repair replaces lines."""
 
-    # Flagged today, deliberately not by the rule: out of service before 1990.
+    # Flagged by the old copies, deliberately not by the rule: out of service before 1990.
     PRE_1990 = {"vessels/ae_cvl_dedalo.ini", "vessels/ae_cvl_dedalo_late.ini", "vessels/ae_f31_pizarro.ini",
                 "vessels/ae_ffg_descubierta.ini", "vessels/tha_ff_makut_rajakumarn.ini"}
-    # MNO's own hulls: they carry the flag in their own files.
-    MNO_OWN = {"vessels/ran_lsd_choules.ini", "vessels/ran_opv_arafura.ini"}
+    PACK = ROOT / "integration/replenishment/SEST_Replenishment"
 
     @classmethod
     def setUpClass(cls):
-        cls.plain = U.Layers()
-        cls.shipped = U.Layers(tops=[DIST])
-        rule = next(r for r in U.load_rules() if r["id"] == "reload-at-sea")
-        hits, cls.left = U.reach([rule], cls.plain)
-        cls.hits = hits["reload-at-sea"]
-        cls.flagged = {}
-        for rel in cls.shipped.units("vessels/*.ini"):
-            if rel.lower().endswith("_variants.ini"):
-                continue
-            mine, theirs = cls.shipped.merged(rel), cls.plain.merged(rel) or {}
-            for sec, kv in (mine or {}).items():
-                if kv.get("ReloadableWithoutMagazine", "").lower() == "true" \
-                        and "ReloadableWithoutMagazine" not in theirs.get(sec, {}):
-                    cls.flagged.setdefault(rel, set()).add(sec)
+        sys.path.insert(0, str(ROOT / "integration"))
+        sys.path.insert(0, str(ROOT / "integration/replenishment"))
+        import build_patch
+        from common import ras
+        cls.builder, cls.ras = build_patch, ras
+        cls.upstream = U.Layers()                                   # the mods and the game, no MNO
+        cls.plain = U.Layers(tops=build_patch.sibling_packs())      # with MNO's other packs: what the builder patches
+        cls.shipped = U.Layers(tops=[DIST])                         # with all of MNO
+        cls.rule = next(r for r in U.load_rules() if r["id"] == "reload-at-sea")
+        hits, cls.left = U.reach([cls.rule], cls.plain)
+        whole = {f"vessels/{f.name}" for f in (cls.PACK / "vessels").glob("*.ini")}
+        cls.hits = {rel: change for rel, change in hits["reload-at-sea"].items() if rel not in whole}
+        cls.patches = sorted((cls.PACK / "vessels_overwrite").glob("*_Reload_SEST.ini"))
 
-    def test_rule_reaches_every_hull_flagged_today(self):
-        missing = sorted(set(self.flagged) - set(self.hits) - self.PRE_1990 - self.MNO_OWN)
-        self.assertEqual(missing, [], "hulls MNO flags today that the rule would drop")
+    @staticmethod
+    def flag(view, sec):
+        got = next((kv for name, kv in (view or {}).items() if name.lower() == sec.lower()), {})
+        return next((v for k, v in got.items() if k.lower() == "reloadablewithoutmagazine"), None)
+
+    def test_every_launcher_the_rule_names_reloads_in_the_shipped_pack(self):
+        """Patch, repaired whole copy or a sibling pack's own copy: with MNO
+        on top, the game reads the flag on every launcher the rule names."""
+        self.assertGreater(len(self.hits), 400)
+        missing = [f"{rel} [{sec}]" for rel, change in self.hits.items() for sec in change
+                   if (self.flag(self.shipped.merged(rel), sec) or "").lower() != "true"]
+        self.assertEqual(missing, [])
+
+    def test_every_launcher_the_old_copies_flagged_still_reloads(self):
+        """The whole-copy stage flagged by the hull file's own text
+        (ras.make_reloadable). Each of those launchers still reloads, unless
+        the game's merged view shows what the text did not (a magazine, an
+        own reload setting) or the hull is out of the rule's scope."""
+        dropped, checked = {}, 0
+        for rel, mod, _title in self.builder.modern_hulls():
+            text = U.read(ROOT / "mods-source" / mod / rel)
+            _patched, n = self.ras.make_reloadable(text)
+            if not n:
+                continue
+            view, plain = self.shipped.merged(rel), self.plain.merged(rel)
+            for m in self.ras._WEAPON_BLOCK.finditer(text):
+                block = m.group(0)
+                if not self.ras._HAS_AMMO.search(block) or self.ras._HAS_MAGAZINE.search(block) or self.ras._HAS_FLAG.search(block):
+                    continue
+                sec = "WeaponSystem" + m.group(1) + (m.group(2) or "")
+                checked += 1
+                if (self.flag(view, sec) or "").lower() == "true":
+                    continue
+                fed = next((kv for name, kv in (plain or {}).items() if name.lower() == sec.lower()), None)
+                if fed is None:
+                    continue            # another MNO pack ships this hull without that launcher
+                if any(k.lower() == "associatedmagazine" for k in fed):
+                    continue            # magazine-fed once the game has merged a repeated section
+                dropped.setdefault(rel, []).append(sec)
+        self.assertGreater(checked, 2000)
+        self.assertEqual(set(dropped), self.PRE_1990, dropped)
         for rel in self.PRE_1990:
-            if rel in self.flagged:
-                self.assertTrue(self.left["reload-at-sea"].get(rel, "").startswith("out of service"), rel)
+            self.assertTrue(self.left["reload-at-sea"].get(rel, "").startswith("out of service"), rel)
+
+    def test_no_hull_is_copied_for_the_flag_alone(self):
+        """A whole copy freezes its author's file. One stays only where the
+        pack changes more than the flag: a supply ship, a clone, a repair."""
+        flag = self.ras.RELOAD_LINE.strip()
+        kept = []
+        for f in sorted((self.PACK / "vessels").glob("*.ini")):
+            hit = self.upstream.whole(f"vessels/{f.name}")
+            if hit is None:
+                continue                # a new MNO hull (a clone and its variants)
+            mine = [line for line in U.read(f).splitlines() if flag not in line]
+            if mine == U.read(hit[1]).splitlines():
+                kept.append(f.name)
+        self.assertEqual(kept, [])
+        self.assertLess(len(list((self.PACK / "vessels").glob("*.ini"))), 60)
+
+    def test_a_patch_sets_the_reload_flag_and_nothing_else(self):
+        self.assertGreater(len(self.patches), 400)
+        named = {}
+        for f in self.patches:
+            text = U.read(f)
+            kind, target = U.directive(text)
+            self.assertEqual(kind, "extend", f.name)
+            self.assertIn(target, self.hits, f.name)
+            self.assertNotIn(target, named, f"{f.name} and {named.get(target)} patch one hull")
+            named[target] = f.name
+            parsed = U.parse(text)
+            self.assertEqual({sec.lower() for sec in parsed}, {sec.lower() for sec in self.hits[target]}, f.name)
+            for sec, kv in parsed.items():
+                self.assertRegex(sec, r"(?i)^WeaponSystem\d+([A-Za-z]\w*)?$", f.name)
+                self.assertEqual(dict(kv), {"ReloadableWithoutMagazine": "True"}, f"{f.name} [{sec}]")
+            # The author's own value always wins the merge: the patch never names a key they set.
+            theirs = self.plain.merged(target)
+            for sec in parsed:
+                self.assertIsNone(self.flag(theirs, sec), f"{f.name} [{sec}]")
+
+    def test_the_rule_reaches_mods_the_old_list_never_named(self):
+        outside = [rel for rel in self.hits if self.plain.whole(rel)[0] not in self.builder.MODERN_SOURCES]
+        self.assertGreater(len(outside), 50, "hulls from mods MNO never copied should be reached too")
+        patched = {U.directive(U.read(f))[1] for f in self.patches}
+        self.assertGreater(len(patched & set(outside)), 50)
+
+    def test_a_hull_another_mno_pack_ships_is_reached_too(self):
+        """The old stage skipped a hull a sibling pack ships and trusted its
+        builder to flag it. Two packs never did."""
+        patched = {U.directive(U.read(f))[1] for f in self.patches}
+        for rel in ("vessels/usn_avp_barnegat_mod.ini", "vessels/ins_d-63.ini"):
+            self.assertTrue(self.plain.whole(rel)[0].startswith("SEST"), rel)
+            self.assertIn(rel, patched)
+        # ... and one whose builder does flag its copy gets no patch.
+        self.assertTrue(self.plain.whole("vessels/js_ffg_mogami.ini")[0].startswith("SEST"))
+        self.assertNotIn("vessels/js_ffg_mogami.ini", patched)
 
     def test_deck_lists_need_no_change_today(self):
         """MNO's cross-deck lists already hold every type the authors list, so
@@ -227,10 +318,6 @@ class ReloadParity(unittest.TestCase):
         rule = next(r for r in U.load_rules() if r["id"] == "deck-lists-add-up")
         hits, _left = U.reach([rule], self.shipped)
         self.assertEqual(dict(hits["deck-lists-add-up"]), {})
-
-    def test_rule_reaches_more_than_the_copies(self):
-        self.assertGreater(len(set(self.hits) - set(self.flagged)), 50,
-                           "hulls from mods MNO never copied should be reached too")
 
 
 if __name__ == "__main__":
