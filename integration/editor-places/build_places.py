@@ -48,6 +48,8 @@ PLACE_KEYS = {"location", "nation", "showas", "ports", "port", "airports", "airp
               "startinglogistics", "logisticsgrowthperday"}
 # A key city this close to a place a game list already shows is left out.
 SAME_PLACE_KM = 15.0
+WORLD_CITY_KM = 25.0            # a world city this near a place already shown is left out
+WORLD_FORMAT = "mno-editor-world/1"
 MARKER = {"NavalBase": "Port", "Port": "Port", "AirBase": "Airport"}
 
 
@@ -146,7 +148,7 @@ def east(lon):
 
 
 def gather():
-    """The four lists as {name: (title, [place])}, a place = (name, lat, lon, nation, marker)."""
+    """MNO's lists as {name: (title, [place])}, a place = (name, lat, lon, nation, marker)."""
     data = json.loads((HERE / "places.json").read_text(encoding="utf-8"))
     if data["format"] != FORMAT:
         raise SystemExit(f"places.json is {data['format']}, this tool reads {FORMAT}")
@@ -183,6 +185,7 @@ def gather():
         "cities": (f"Key cities of MNO's Global Command Operations campaigns that no list of the game shows (MNO {release}).", cities),
         "points": ("Straits, canals, capes and other strategic points.", points),
     }
+    lists.update(world_lists(lists, shown))
     names = {}
     for key, (_, places) in lists.items():
         for name, lat, lon, nation, _ in places:
@@ -194,6 +197,49 @@ def gather():
                 raise SystemExit(f"{name} is in both {names[name.lower()]} and {key}")
             names[name.lower()] = key
     return lists
+
+
+def world_lists(lists, shown):
+    """The three world lists from world.json (Natural Earth, picked by
+    select_world.py), less every place the game's lists or MNO's own lists
+    already show: by name anywhere, or by distance. A city with a port beside
+    it takes the port marker, as the game's Hamburg does."""
+    data = json.loads((HERE / "world.json").read_text(encoding="utf-8"))
+    if data["format"] != WORLD_FORMAT:
+        raise SystemExit(f"world.json is {data['format']}, this tool reads {WORLD_FORMAT}")
+    taken = list(shown) + [(name.lower(), lat, lon) for _, places in lists.values() for name, lat, lon, _, _ in places]
+    fields = [(lat, lon) for name, lat, lon, _, _ in lists["air-bases"][1]]
+
+    def free(name, lat, lon, radius, among=None):
+        if any(n == name.lower() for n, _, _ in taken):
+            return False
+        near = fields if among is not None else [(a, o) for _, a, o in taken]
+        return not any(abs(a - lat) < 1.0 and km(lat, lon, a, o) < radius for a, o in near)
+
+    cities, ports, airports = [], [], []
+    for c in data["cities"]:
+        if not free(c["name"], c["lat"], c["lon"], WORLD_CITY_KM):
+            continue
+        harbour = any(abs(p["lat"] - c["lat"]) < 1.0 and km(c["lat"], c["lon"], p["lat"], p["lon"]) < SAME_PLACE_KM for p in data["ports"])
+        cities.append((c["name"], c["lat"], c["lon"], c["nation"], "Port" if harbour else None))
+        taken.append((c["name"].lower(), c["lat"], c["lon"]))
+    for p in data["ports"]:
+        if not free(p["name"], p["lat"], p["lon"], SAME_PLACE_KM):
+            continue
+        ports.append((p["name"], p["lat"], p["lon"], p["nation"], "Port"))
+        taken.append((p["name"].lower(), p["lat"], p["lon"]))
+    for a in data["airports"]:
+        # An airport sits beside its city: only another airfield within reach leaves it out.
+        if not free(a["name"], a["lat"], a["lon"], SAME_PLACE_KM, among=fields):
+            continue
+        airports.append((a["name"], a["lat"], a["lon"], a["nation"], "Airport"))
+        taken.append((a["name"].lower(), a["lat"], a["lon"]))
+        fields.append((a["lat"], a["lon"]))
+    return {
+        "world-cities": ("National capitals and cities of a million people or more that no other list shows (Natural Earth, public domain).", cities),
+        "world-ports": ("Ports of the world that no other list shows (Natural Earth, public domain).", ports),
+        "world-airports": ("Major airports of the world away from the air bases MNO lists (Natural Earth, public domain).", airports),
+    }
 
 
 def text(key, title, places):

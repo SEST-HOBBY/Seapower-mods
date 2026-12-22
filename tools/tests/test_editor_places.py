@@ -1,7 +1,7 @@
 """MNO's lists of places for the mission editor's map (integration/editor-places).
 
 The lists are generated: from the GCO campaigns as the newest release record
-publishes them, and from places.json. These tests hold them to that source,
+publishes them, from places.json, and from world.json (Natural Earth). These tests hold them to that source,
 to the form the editor's city loader reads, and to the rule MNO Runtime uses
 to tell a list of places from the game's other lists (EditorDefaultsRules,
 whose own test runs in the review suite on the same game files).
@@ -97,6 +97,74 @@ class Lists(unittest.TestCase):
         for must in ("Strait of Hormuz", "Bab-el-Mandeb Strait", "Suez Canal", "Strait of Malacca", "Taiwan Strait", "Luzon Strait",
                      "Strait of Gibraltar", "Bosporus", "Panama Canal", "Bering Strait", "Denmark Strait", "Cape of Good Hope"):
             self.assertIn(must, {p["name"] for p in data["points"]})
+
+
+class World(unittest.TestCase):
+    """The three world lists: Natural Earth's capitals, large cities, ports
+    and major airports (world.json, picked by select_world.py), less what the
+    game's lists and MNO's other lists already show."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lists = build_places.gather()
+        cls.data = json.loads((build_places.HERE / "world.json").read_text(encoding="utf-8"))
+        cls.game = [(n.lower(), lat, lon) for rows in build_places.game_places().values() for n, lat, lon in rows]
+        cls.own = [(n.lower(), lat, lon) for key in ("naval-bases", "air-bases", "cities", "points") for n, lat, lon, _, _ in cls.lists[key][1]]
+
+    def near(self, lat, lon, places, radius):
+        return any(build_places.km(lat, lon, a, o) < radius for _, a, o in places)
+
+    def test_the_source_is_public_domain_and_named(self):
+        self.assertEqual(self.data["format"], build_places.WORLD_FORMAT)
+        self.assertIn("Natural Earth", self.data["source"])
+        self.assertIn("public domain", self.data["source"])
+        for key in ("cities", "ports", "airports"):
+            self.assertGreater(len(self.data[key]), 100, key)
+            for row in self.data[key]:
+                self.assertTrue(row["name"].isascii() and row["nation"].isascii(), row)
+                self.assertTrue(-90 <= row["lat"] <= 90 and -180 <= row["lon"] <= 180, row)
+
+    def test_every_world_place_is_one_that_was_picked(self):
+        for key, source in (("world-cities", "cities"), ("world-ports", "ports"), ("world-airports", "airports")):
+            picked = {r["name"]: r for r in self.data[source]}
+            self.assertGreater(len(self.lists[key][1]), 50, key)
+            for name, lat, lon, nation, marker in self.lists[key][1]:
+                row = picked[name]
+                self.assertEqual((lat, lon, nation), (row["lat"], row["lon"], row["nation"]), name)
+                if key != "world-cities":
+                    self.assertEqual(marker, "Port" if key == "world-ports" else "Airport", name)
+
+    def test_nothing_already_shown_is_shown_twice(self):
+        taken = self.game + self.own
+        names = {n for n, _, _ in taken}
+        for name, lat, lon, _, _ in self.lists["world-cities"][1]:
+            self.assertNotIn(name.lower(), names, name)
+            self.assertFalse(self.near(lat, lon, taken, build_places.WORLD_CITY_KM), name)
+        cities = [(n.lower(), lat, lon) for n, lat, lon, _, _ in self.lists["world-cities"][1]]
+        for name, lat, lon, _, _ in self.lists["world-ports"][1]:
+            self.assertNotIn(name.lower(), names | {n for n, _, _ in cities}, name)
+            self.assertFalse(self.near(lat, lon, taken + cities, build_places.SAME_PLACE_KM), name)
+        fields = [(n.lower(), lat, lon) for n, lat, lon, _, _ in self.lists["air-bases"][1]]
+        for name, lat, lon, _, _ in self.lists["world-airports"][1]:
+            self.assertFalse(self.near(lat, lon, fields, build_places.SAME_PLACE_KM), name)
+
+    def test_every_capital_and_large_city_is_on_the_map(self):
+        shown = self.game + self.own + [(n.lower(), lat, lon) for key in ("world-cities",) for n, lat, lon, _, _ in self.lists[key][1]]
+        names = {n for n, _, _ in shown}
+        capitals = [c for c in self.data["cities"] if c["capital"]]
+        self.assertGreater(len(capitals), 180)
+        for city in self.data["cities"]:
+            self.assertTrue(city["name"].lower() in names or self.near(city["lat"], city["lon"], shown, build_places.WORLD_CITY_KM), city["name"])
+        world = {n for n, *_ in self.lists["world-cities"][1]}
+        for must in ("Mexico City", "Lima", "Nairobi", "Lagos", "Dhaka", "Bogota", "Ottawa", "Montevideo"):
+            self.assertIn(must, world)
+        for elsewhere in ("Tokyo", "London", "Sydney", "Moscow", "Buenos Aires", "Cape Town"):       # the game's lists or MNO's key cities
+            self.assertNotIn(elsewhere, world)
+
+    def test_a_city_with_a_port_beside_it_shows_as_a_port(self):
+        marked = {n: m for n, _, _, _, m in self.lists["world-cities"][1]}
+        self.assertEqual(marked.get("Montevideo"), "Port")
+        self.assertIsNone(marked.get("Mexico City"))
 
 
 class Rule(unittest.TestCase):
