@@ -148,6 +148,19 @@ internal static class PatchCensus
             foreach (var e in g.OrderBy(e => e.Kind, StringComparer.Ordinal).ThenByDescending(e => e.Priority))
                 sb.AppendLine("      " + e.Kind + (e.Skips ? " (bool)" : "") + " priority " + e.Priority + "  " + e.Assembly + "  [" + e.Owner + "]");
         }
+        // P-7 (compatibility review G1): every Dynamic Campaign Mod method that two
+        // or more assemblies patch, MNO's own patches marked, so a profile with
+        // DCM Expanded Ground Forces or Construction Extension (G2) shows where
+        // an add-on and MNO meet on DCM's code.
+        var dcm = DcmTargetConflicts(entries);
+        sb.AppendLine();
+        sb.AppendLine("== DCM-target conflicts: Dynamic Campaign Mod methods two or more assemblies patch (" + dcm.Count + "; " + dcm.Count(g => g.Any(Ours)) + " with MNO's own; * = MNO patches it) ==");
+        foreach (var g in dcm)
+        {
+            sb.AppendLine((g.Any(Ours) ? "* " : "  ") + g.Key);
+            foreach (var e in g.OrderBy(e => e.Kind, StringComparer.Ordinal).ThenByDescending(e => e.Priority))
+                sb.AppendLine("      " + (Ours(e) ? "MNO " : "    ") + e.Kind + (e.Skips ? " (bool)" : "") + " priority " + e.Priority + "  " + e.Assembly + "  [" + e.Owner + "]");
+        }
         sb.AppendLine();
         sb.AppendLine("== Every patch, by method ==");
         foreach (var g in byMethod)
@@ -156,7 +169,14 @@ internal static class PatchCensus
             foreach (var e in g) sb.AppendLine("      " + e.Kind + (e.Skips ? " (bool)" : "") + " " + e.Priority + "  " + e.Assembly + "  [" + e.Owner + "]");
         }
         summary = byMethod.Count + " patched methods, " + shared.Count + " shared by two or more mods, " + risky.Count + " of them with a bool prefix or two transpilers" +
-                  (oursShared.Count == 0 ? "; MNO shares none" : "; MNO shares " + oursShared.Count + ": " + string.Join(", ", oursShared.Take(8).Select(g => g.Key.Split('(')[0])) + (oursShared.Count > 8 ? ", ..." : ""));
+                  (oursShared.Count == 0 ? "; MNO shares none" : "; MNO shares " + oursShared.Count + ": " + string.Join(", ", oursShared.Take(8).Select(g => g.Key.Split('(')[0])) + (oursShared.Count > 8 ? ", ..." : "")) +
+                  "; DCM-target conflicts " + dcm.Count;
         return sb.ToString();
     }
+
+    // The Dynamic Campaign Mod methods (declared in its namespace) that two or
+    // more assemblies patch, by method name.
+    internal static List<IGrouping<string, Entry>> DcmTargetConflicts(List<Entry> entries) =>
+        entries.Where(e => e.Method != null && e.Method.StartsWith("DynamicCampaignMod.", StringComparison.Ordinal)).GroupBy(e => e.Method)
+            .Where(g => g.Select(e => e.Assembly).Distinct().Count() > 1).OrderBy(g => g.Key, StringComparer.Ordinal).ToList();
 }

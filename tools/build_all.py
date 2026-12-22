@@ -33,6 +33,12 @@ ROOT = Path(__file__).resolve().parent.parent
 def ordered_packs():
     packs = json.loads((ROOT / "data" / "mod-catalog.json").read_text(encoding="utf-8"))["local_packs"]
     by_folder = {p["folder"]: p for p in packs}
+    # Gallery resolves display names from the generated Name Fixes pack.
+    gallery = by_folder.get("SEST_Gallery")
+    if gallery and "SEST_Name_Fixes" in by_folder:
+        dependencies = gallery.setdefault("build_after", [])
+        if "SEST_Name_Fixes" not in dependencies:
+            dependencies.append("SEST_Name_Fixes")
     done, out = set(), []
 
     def visit(pack, chain=()):
@@ -129,6 +135,16 @@ def main():
     run = subprocess.run([sys.executable, str(ROOT / "integration" / "combat-costs" / "build_pack.py"),
                           "--list"], cwd=ROOT, capture_output=True, text=True)
     print(("  ok      " if run.returncode == 0 else "  FAILED  ") + "combat cost list (docs/combat-costs)")
+    if run.returncode != 0:
+        sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
+
+    # The Gallery's spec sheet (SEST_Gallery/Gallery/specs.js) reads every
+    # pack's built units - SEST_Stat_Fixes' overwrite patches included, which
+    # build after SEST_Gallery - and the cost list just written, so it is
+    # written here, before consolidation copies SEST_Gallery into the dist.
+    run = subprocess.run([sys.executable, str(ROOT / "tools" / "build_encyclopedia_specs.py")],
+                         cwd=ROOT, capture_output=True, text=True)
+    print(("  ok      " if run.returncode == 0 else "  FAILED  ") + "Gallery spec sheet (specs.js)")
     if run.returncode != 0:
         sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
 

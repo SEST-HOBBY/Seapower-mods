@@ -120,9 +120,7 @@ internal static class PopOutBridge
 	// The reviewed images are data/author-images.json (AuthorImages.cs).
 	private static bool HashMatches(Assembly assembly, string[] reviewed)
 	{
-		using FileStream inputStream = File.OpenRead(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly));
-		using SHA256 sHA = SHA256.Create();
-		return Array.IndexOf(reviewed, BitConverter.ToString(sHA.ComputeHash(inputStream)).Replace("-", string.Empty).ToLowerInvariant()) >= 0;
+		return Array.IndexOf(reviewed, Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly))) >= 0;
 	}
 
 	internal static void EnsureBound()
@@ -137,28 +135,33 @@ internal static class PopOutBridge
 			return;
 		}
 		retry = num + 1.0;
-		Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-		foreach (Assembly assembly in assemblies)
+		// Once both decisions are final, keep the independent Contacts retry
+		// below without allocating the entire assembly list every second.
+		if ((screenType == null && !popRejected) || (!formationBound && !formationRejected))
 		{
-			if (!BindScreen(assembly))
+			Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+			foreach (Assembly assembly in assemblies)
 			{
-				continue;
-			}
-			if (!formationBound && !formationRejected && assembly.GetType("SeaPowerSquadPanel.SquadManagerController", throwOnError: false) != null)
-			{
-				if (!HashMatches(assembly, AuthorImages.SeaPowerSquadPanel))
+				if (!BindScreen(assembly))
 				{
-					formationRejected = true;
-					Api.Log("formation pop-out bridge inactive for an uninspected Group Manager DLL");
 					continue;
 				}
-				Type type = Api.Type(assembly, "SeaPowerSquadPanel.SquadManagerController");
-				Api.Hooks(Api.Method(type, "Tick", typeof(void), typeof(MainGameViewModel)), typeof(PopOutBridge), "BeforeFormation", "AfterFormation", "io.github.sest-hobby.formation-popout", "FinishFormation");
-				Api.Postfix(Api.Method(typeof(MainGameViewModel), "get_RootControl", typeof(FrameworkElement)), typeof(PopOutBridge), "RootForFormation", "io.github.sest-hobby.formation-popout");
-				Type type2 = Api.Type(assembly, "SeaPowerSquadPanel.SquadBarController");
-				Api.Hooks(Api.Method(type2, "UseState", typeof(void), Api.Type(assembly, "SeaPowerSquadPanel.SquadWindowState")), typeof(PopOutBridge), "StateForFormation", null, "io.github.sest-hobby.formation-popout");
-				formationBound = true;
-				Api.Log("Group Manager pop-out bridge installed for its reviewed image: original controls, scoped host lookup, separate placement");
+				if (!formationBound && !formationRejected && assembly.GetType("SeaPowerSquadPanel.SquadManagerController", throwOnError: false) != null)
+				{
+					if (!HashMatches(assembly, AuthorImages.SeaPowerSquadPanel))
+					{
+						formationRejected = true;
+						Api.Log("formation pop-out bridge inactive for an uninspected Group Manager DLL");
+						continue;
+					}
+					Type type = Api.Type(assembly, "SeaPowerSquadPanel.SquadManagerController");
+					Api.Hooks(Api.Method(type, "Tick", typeof(void), typeof(MainGameViewModel)), typeof(PopOutBridge), "BeforeFormation", "AfterFormation", "io.github.sest-hobby.formation-popout", "FinishFormation");
+					Api.Postfix(Api.Method(typeof(MainGameViewModel), "get_RootControl", typeof(FrameworkElement)), typeof(PopOutBridge), "RootForFormation", "io.github.sest-hobby.formation-popout");
+					Type type2 = Api.Type(assembly, "SeaPowerSquadPanel.SquadBarController");
+					Api.Hooks(Api.Method(type2, "UseState", typeof(void), Api.Type(assembly, "SeaPowerSquadPanel.SquadWindowState")), typeof(PopOutBridge), "StateForFormation", null, "io.github.sest-hobby.formation-popout");
+					formationBound = true;
+					Api.Log("Group Manager pop-out bridge installed for its reviewed image: original controls, scoped host lookup, separate placement");
+				}
 			}
 		}
 		try

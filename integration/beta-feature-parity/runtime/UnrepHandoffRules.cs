@@ -324,6 +324,12 @@ internal static class UnrepHandoffRules
 		{
 			return removals;
 		}
+		// A numbered cargo hold may inherit the count from the unit file.
+		bool hasHold = false;
+		foreach (string name in unrep.Keys)
+		{
+			if (SupplySection.IsMatch(name)) { hasHold = true; break; }
+		}
 		foreach (KeyValuePair<string, List<string>> section in merged)
 		{
 			if (!IsSupplySection(section.Key) || !mno.TryGetValue(section.Key, out HashSet<string> own))
@@ -334,6 +340,11 @@ internal static class UnrepHandoffRules
 			List<string> drop = new List<string>();
 			foreach (string key in section.Value)
 			{
+				if (hasHold && section.Key.Equals("SupplySystems", StringComparison.OrdinalIgnoreCase)
+					&& key.Equals("NumberOfSupplySystems", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
 				if (own.Contains(key) && (theirs == null || !theirs.Contains(key)))
 				{
 					drop.Add(key);

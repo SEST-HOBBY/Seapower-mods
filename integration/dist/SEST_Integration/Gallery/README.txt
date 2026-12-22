@@ -7,7 +7,8 @@ game, and an index of the units and weapons in the collection.
 HOW TO OPEN IT
 1. In Sea Power's Mod Manager, select Modern Naval Operations and press
    Open Folder (or browse to MNO's Workshop folder, 3849057685).
-2. Open the Gallery folder.
+2. Double-click Open MNO Encyclopedia.cmd in the mod root on Windows.
+   Alternatively, open the Gallery folder.
 3. Double-click gallery.html. It opens in your web browser and works offline.
 
 WHAT THE NUMBERS MEAN

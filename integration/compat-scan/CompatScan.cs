@@ -192,7 +192,8 @@ internal static class CompatScan
                 string name = mt.Name ?? classTarget.Name;
                 string mtype = mt.MethodType ?? classTarget.MethodType;
                 string targetName;
-                if (t.Methods.Any(x => x.Name == "TargetMethod" || x.Name == "TargetMethods" || x.CustomAttributes.Any(c => c.AttributeType.Name == "HarmonyTargetMethod" || c.AttributeType.Name == "HarmonyTargetMethods")))
+                bool dynamicTarget = t.Methods.Any(x => x.Name == "TargetMethod" || x.Name == "TargetMethods" || x.CustomAttributes.Any(c => c.AttributeType.Name == "HarmonyTargetMethod" || c.AttributeType.Name == "HarmonyTargetMethods"));
+                if (dynamicTarget)
                     targetName = (type ?? "dynamic") + "::<TargetMethod() in " + item + " " + t.FullName + ">";
                 else
                 {
@@ -208,7 +209,7 @@ internal static class CompatScan
                 patches.Add(new Patch { Item = item, Dll = rel, Target = targetName, Kind = kind, Priority = priority,
                     CanSkip = kind == "prefix" && m.ReturnType.FullName == "System.Boolean", Via = "attribute" });
                 mod.Patches++;
-                if (type != null && name != null && !targetName.EndsWith("<TargetMethod()>", StringComparison.Ordinal) && gameTypes.TryGetValue(type, out var gt) && !HasMember(gt, name))
+                if (type != null && name != null && !dynamicTarget && gameTypes.TryGetValue(type, out var gt) && !HasMember(gt, name))
                     missing.Add(new Missing { Item = item, Dll = rel, Kind = "patch target", Member = targetName });
             }
         }
@@ -217,13 +218,18 @@ internal static class CompatScan
         foreach (var t in AllTypes(module.Types))
             foreach (var m in t.Methods.Where(x => x.HasBody))
             {
-                TypeReference lastType = null; string lastString = null; int lastTypeAt = -100, lastStringAt = -100;
+                TypeReference lastType = null, lookupType = null; string lastString = null; int lastTypeAt = -100, lastStringAt = -100;
                 var ins = m.Body.Instructions;
                 for (int i = 0; i < ins.Count; i++)
                 {
                     var op = ins[i];
                     if (op.OpCode == OpCodes.Ldtoken && op.Operand is TypeReference tr) { lastType = tr; lastTypeAt = i; }
-                    else if (op.OpCode == OpCodes.Ldstr) { lastString = (string)op.Operand; lastStringAt = i; }
+                    else if (op.OpCode == OpCodes.Ldstr)
+                    {
+                        lastString = (string)op.Operand; lastStringAt = i;
+                        // Freeze the receiver before typeof() tokens for parameter types.
+                        lookupType = i - lastTypeAt <= 7 ? lastType : null;
+                    }
                     else if ((op.OpCode == OpCodes.Call || op.OpCode == OpCodes.Callvirt) && op.Operand is MethodReference mr)
                     {
                         string key = mr.DeclaringType.FullName + "::" + mr.Name;
@@ -234,10 +240,14 @@ internal static class CompatScan
                             lookups.Add(new Lookup { Item = item, Dll = rel, Type = lastString, Name = "(type)", Call = "AccessTools.TypeByName", Status = status });
                             mod.Lookups++; if (status == "MISSING") mod.LookupsMissing++;
                         }
-                        if (LookupCalls.Contains(key) && lastType != null && lastString != null && lastStringAt > lastTypeAt && i - lastTypeAt <= 8 && i - lastStringAt <= 6)
+                        if (LookupCalls.Contains(key) && lookupType != null && lastString != null &&
+                            ((lastStringAt > lastTypeAt && i - lastTypeAt <= 8 && i - lastStringAt <= 6) ||
+                             (mr.DeclaringType.FullName == "HarmonyLib.AccessTools" && mr.Parameters.Count >= 3 &&
+                              mr.Parameters[0].ParameterType.FullName == "System.Type" && mr.Parameters[1].ParameterType.FullName == "System.String" &&
+                              LiteralTypes(ins, lastStringAt + 1, i))))
                         {
-                            var baseType = lastType is GenericInstanceType git ? git.ElementType : lastType;
-                            string tn = lastType.FullName.Replace('/', '+');
+                            var baseType = lookupType is GenericInstanceType git ? git.ElementType : lookupType;
+                            string tn = lookupType.FullName.Replace('/', '+');
                             bool inGame = baseType.Scope != null && GameScopes.Contains(baseType.Scope.Name);
                             if (!inGame) continue;
                             string status = gameTypes.TryGetValue(baseType.FullName, out var gt2) ? (HasMember(gt2, lastString) ? "ok" : "MISSING") : "MISSING TYPE";
@@ -312,6 +322,23 @@ internal static class CompatScan
         return uses;
     }
 
+    // Recognise inline Type[] arguments without carrying a stale string across
+    // unrelated calls, branch boundaries or stores.
+    private static bool LiteralTypes(IList<Instruction> code, int start, int end)
+    {
+        bool array = false;
+        for (int i = start; i < end; i++)
+        {
+            var op = code[i];
+            if (op.OpCode == OpCodes.Newarr && op.Operand is TypeReference t && t.FullName == "System.Type") array = true;
+            else if (op.OpCode == OpCodes.Call && op.Operand is MethodReference method &&
+                     method.DeclaringType.FullName == "System.Type" && method.Name == "GetTypeFromHandle") continue;
+            else if (op.OpCode != OpCodes.Ldnull && op.OpCode != OpCodes.Dup && op.OpCode != OpCodes.Stelem_Ref &&
+                     op.OpCode != OpCodes.Ldtoken && !op.OpCode.Name.StartsWith("ldc.i4", StringComparison.Ordinal)) return false;
+        }
+        return array;
+    }
+
     private static bool HasMember(TypeDefinition t, string name)
     {
         for (var d = t; d != null; )
@@ -335,12 +362,21 @@ internal static class CompatScan
     {
         var r = new T3();
         foreach (var a in attrs)
-            foreach (var arg in a.ConstructorArguments)
+        {
+            var args = a.ConstructorArguments;
+            bool namedType = args.Count >= 2 && args[0].Value is string && args[1].Value is string;
+            for (int i = 0; i < args.Count; i++)
             {
-                if (arg.Value is TypeReference tr) r.Type = tr.FullName.Replace('/', '+') == tr.FullName ? tr.FullName : tr.FullName;
-                else if (arg.Value is string s) { if (r.Name == null) r.Name = s; else if (r.Type == null) r.Type = s; }
+                var arg = args[i];
+                if (arg.Value is TypeReference tr) r.Type = tr.FullName;
+                else if (arg.Value is string s)
+                {
+                    if (namedType && i == 0) r.Type = s.Replace('+', '/');
+                    else r.Name = s;
+                }
                 else if (arg.Type.Name == "MethodType") r.MethodType = MethodTypeName(Convert.ToInt32(arg.Value, CultureInfo.InvariantCulture));
             }
+        }
         return r;
     }
 

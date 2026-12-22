@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.14.0";
+	internal const string Version = "1.14.1";
 
 	public void TriggerEntryPoint()
 	{
@@ -46,6 +46,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				Api.Log("game build " + GameBuilds.Name(text) + " (reviewed)");
 			}
+            try { MapPreferences.Install(assembly); } catch (Exception e) { Api.LogFailure("map preferences inactive", e); }
 			// Beta only: both default to on when the pack's options file predates them.
 			if (Policy.TextOption(lines, "ModifierRegistry", "1") == "1")
 			{
@@ -384,6 +385,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				TacviewBridge.Start(assembly, Version);
 			}
+			AircraftFaultProbe.Install();
 			// 1.9, default on: PatchCensus=0 in [Runtime] skips the patch report.
 			// On, 20 s into the first mission it writes every Harmony patch in
 			// the game (owner, kind, priority, assembly) to
