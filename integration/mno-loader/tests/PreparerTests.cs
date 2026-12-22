@@ -167,6 +167,11 @@ static class PreparerTests
             "MNO's adapters are the fork's 13 plus its Keel-only " + String.Join(", ", keelOnlyNames));
         var keelOnlyAdapted = mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)))
             .SelectMany(a => (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
+        // Each Keel-only hash's adapter, asked for its audit on this build in 5c.
+        var keelAdapterOf = new Dictionary<string, object>(StringComparer.Ordinal);
+        foreach (var a in mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a))))
+            foreach (string h in (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)) keelAdapterOf[h] = a;
+        var keelAuditOn = mnoAdapterType.GetMethod("ExpectedAuditOn", BindingFlags.NonPublic | BindingFlags.Instance);
         var keelPins = ((IDictionary)mnoPolicy.GetField("KeelReviewedBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
         // MNO's own nested loader (src/Preparer/KeelReview.Clm.cs): Custom
         // Loadout Editor's LoadoutSelector and the LoadoutManagerBeta it loads.
@@ -176,12 +181,15 @@ static class PreparerTests
             keelNestedHashes.Add((string)e.Key);
             foreach (object c in (Array)e.Value) keelNestedHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
         }
-        Check(keelOnlyAdapted.Count == 3 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
-            keelOnlyAdapted.All(h => keelPins.Contains(h) ^ keelNestedHashes.Contains(h)) && keelOnlyAdapted.Count(keelPins.Contains) == 1 &&
+        // One Keel-only adapter fixes an image the fork starts as published,
+        // from its own pins: the Ghost Shark editor 0.6.12 (KeelReview.GhostShark.cs).
+        Check(keelOnlyAdapted.Count == 4 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
+            keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 3 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta), "
-            + "5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 4 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
@@ -221,16 +229,22 @@ static class PreparerTests
         // this build lacks (the part using them fails alone, and authors guard
         // it, as EC-2 Comms does), or a BepInEx plugin MNO has not reviewed
         // (Keel's own checks and crash guard apply).
+        // A third case since the Ghost Shark fix: an image the fork starts as
+        // published, which MNO starts from its own fixed copy (Keel-only adapter).
         var leftToKeel = new List<string>();
+        var fixedForKeel = new List<string>();
         foreach (string dll in dlls) {
             var row = rows[dll];
             string mine = MnoClass(row, dll), theirs = forkRows[dll];
             bool keelCall = theirs == "NotStarted" && mine == "Start" && row.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) ||
                 w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal));
+            bool keelFix = theirs == "Start" && mine == "AdaptedStart" && keelOnlyAdapted.Contains(shaOf[dll]);
             if (keelCall) leftToKeel.Add(Rel(dll));
-            Check(mine == theirs || keelCall, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
+            if (keelFix) fixedForKeel.Add(Rel(dll));
+            Check(mine == theirs || keelCall || keelFix, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
         }
         Console.WriteLine("held by the fork, started by Keel with MNO's note: " + String.Join(", ", leftToKeel));
+        Console.WriteLine("started as published by the fork, started from MNO's fixed copy under Keel: " + String.Join(", ", fixedForKeel));
         // 5b. Claimed hashes in the captured set.
         foreach (string dll in dlls) {
             string hash = shaOf[dll];
@@ -240,6 +254,7 @@ static class PreparerTests
             else if (companionHashes.Contains(hash)) Check(row.Decision == "Skip" && row.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal),
                 "adapted companion " + Rel(dll) + " is Skip as its own plugin entry (its entry loads it): " + row);
             else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
+            else if (keelOnlyAdapted.Contains(hash) && pins.Contains(hash)) Check(row.Decision == "Use", "fork pin with a Keel-only adapter " + Rel(dll) + " is Use: " + row);
             else if (entries.Contains(hash)) Check(row.Decision == "Unchanged" && row.LoadFirst.Length == 1, "entry " + Rel(dll) + " is Unchanged with one LoadFirst: " + row);
             else Check(row.Decision == "Unchanged", "pin " + Rel(dll) + " is Unchanged: " + row);
         }
@@ -258,7 +273,9 @@ static class PreparerTests
             string source = dlls.First(d => shaOf[d] == hash && Path.GetDirectoryName(d) == Path.GetDirectoryName(row.Dll));
             images.Add((first, source, Record(cacheRoot, hash)["audit"]));
         }
-        Check(images.Count == forkAudits.Count, images.Count + " adapted images, as the fork adapted " + forkAudits.Count);
+        int keelOnlyImages = images.Count(i => keelOnlyAdapted.Contains(shaOf[i.Source]));
+        Check(images.Count == forkAudits.Count + keelOnlyImages && keelOnlyImages == fixedForKeel.Count,
+            images.Count + " adapted images: the " + forkAudits.Count + " the fork adapted and " + keelOnlyImages + " only MNO adapts under Keel");
         foreach (var (image, source, audit) in images) {
             string hash = shaOf[source];
             using var imageResolver = new DefaultAssemblyResolver();
@@ -270,7 +287,11 @@ static class PreparerTests
                 string expected = (string)auditOn.Invoke(owner, new object[] { hash, game });
                 Check(audit == expected, name + " audit equals the fork's ExpectedAudit on this build: " + audit + " / " + expected);
             }
-            Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
+            if (keelAdapterOf.TryGetValue(hash, out object keelOwner)) {
+                string expected = (string)keelAuditOn.Invoke(keelOwner, new object[] { hash, game });
+                Check(audit == expected && !forkAudits.ContainsKey(name), name + " audit equals its Keel-only adapter's ExpectedAudit, and the fork wrote no image for it: " + audit + " / " + expected);
+            }
+            else Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
             var layout = (List<string>)inspect.Invoke(null, new object[] { module, game });
             Check(layout.Count == 0, name + " passes the native-field re-check (" + String.Join("; ", layout) + ")");
             var missing = (List<string>)members.Invoke(null, new object[] { module, game });

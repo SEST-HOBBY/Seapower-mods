@@ -43,6 +43,7 @@ static class KeelReviewTests
         ("3843495110/EchidnaRadarPower.dll", "f23da8a0ccdbd5ecee1bff0de066a40c61468db44a2efceea8ea5af5096c7734", "Unchanged", null),
     };
 
+    const string GhostShark = "be708ae173363bcb0d78e9bf139faa0a8fe4211ef1ef37ffc7141aa559dd4269";
     const string ClmSelector = "e2ea6a7f81d218f0da82139070e9d0ea402093b9185eca2e5ea6b7dafa751b76";
     const string ClmBeta = "694e86cfd3818f9b3496a9215aa2afa2d2ae387d41625031195dc8a3042e8bc5";
     // In Keel's order within the folder (by file name).
@@ -185,6 +186,48 @@ static class KeelReviewTests
                 "its only new references are MNO.Compat and the game's own Managed folder (" + String.Join(", ", added) + ")");
             Check(adapted.Assembly.Name.Name == original.Assembly.Name.Name && adapted.Assembly.Name.Version == original.Assembly.Name.Version,
                 "it keeps its assembly name and version");
+        }
+
+        // RAN Ghost Shark XL-AUV (3843501029): GhostSharkEditor.dll 0.6.12 is
+        // the fork's BepInEx pin, so the capture holds it in its library
+        // folder. On 261216 MNO fixes the one transpiler that no longer finds
+        // the game's launch-depth block (KeelReview.GhostShark.cs).
+        string ghost = Path.Combine(refs, "workshop", "library-1", "3843501029", "GhostSharkEditor.dll");
+        if (!File.Exists(ghost) || Sha(ghost) != GhostShark) {
+            Console.WriteLine("NOT RUN Ghost Shark checks: no workshop/library-1/3843501029/GhostSharkEditor.dll (be708ae1) in the references folder");
+        } else {
+            Check(claims.Contains(GhostShark), "MNO claims GhostSharkEditor.dll (be708ae1)");
+            var answer = Ask(ghost, GhostShark);
+            var warn = (string[])answer["Warn"];
+            Check((string)answer["Decision"] == "Use" && (string)answer["Audit"] == "launch-depth-guard=1",
+                "GhostSharkEditor is Use with audit launch-depth-guard=1: " + Show(answer));
+            Check(!warn.Any(w => w.Contains("has not reviewed") || w.StartsWith("MNO: names ", StringComparison.Ordinal)),
+                "it carries no 'not reviewed' note and names no missing game member: " + Show(answer));
+            string fixedGhost = answer["Path"] as string;
+            Check(fixedGhost != null && File.Exists(fixedGhost) && fixedGhost.StartsWith(cache, StringComparison.Ordinal) &&
+                Path.GetFileName(fixedGhost) == "GhostSharkEditor.dll", "the fixed image is in Keel's cache folder (" + fixedGhost + ")");
+            if (fixedGhost != null && File.Exists(fixedGhost)) {
+                using var resolver = new DefaultAssemblyResolver();
+                foreach (string folder in new[] { managed, core, mod }) resolver.AddSearchDirectory(folder);
+                var read = new ReaderParameters { AssemblyResolver = resolver };
+                using var original = ModuleDefinition.ReadModule(ghost, read);
+                using var written = ModuleDefinition.ReadModule(fixedGhost, read);
+                var changed = original.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)
+                    .Where(m => !SameBody(m, written.GetType(m.DeclaringType.FullName)?.Methods.SingleOrDefault(n => n.FullName == m.FullName))).ToList();
+                Check(changed.Count == 1 && changed[0].DeclaringType.FullName == "GhostShark.Editor.GhostSharkEditor" && changed[0].Name == "KeepLaunchDepth",
+                    "only the KeepLaunchDepth transpiler changed (" + String.Join("; ", changed.Select(m => m.FullName)) + ")");
+                var before = original.GetType("GhostShark.Editor.GhostSharkEditor").Methods.Single(m => m.Name == "KeepLaunchDepth").Body.Instructions;
+                var after = written.GetType("GhostShark.Editor.GhostSharkEditor").Methods.Single(m => m.Name == "KeepLaunchDepth").Body.Instructions;
+                var differs = Enumerable.Range(0, Math.Min(before.Count, after.Count)).Where(n => Op(before[n]) != Op(after[n])).ToList();
+                Check(before.Count == after.Count && differs.Count == 1 && before[differs[0]].OpCode == OpCodes.Ldc_I4_1 && after[differs[0]].OpCode == OpCodes.Ldc_I4_3 &&
+                    after[differs[0]].Next.OpCode == OpCodes.Add && ((MethodReference)after[differs[0]].Next.Next.Operand).Name == "get_Item",
+                    "by one operand: the instruction it tests for the branch is list[i + 3], not list[i + 1]");
+                var names = written.AssemblyReferences.Select(a => a.Name).ToList();
+                var added = names.Except(original.AssemblyReferences.Select(a => a.Name)).ToList();
+                Check(added.Count == 0 && !names.Contains("MNO.Preparer"), "it gains no assembly reference (" + String.Join(", ", added) + ")");
+                Check(written.Assembly.Name.Name == original.Assembly.Name.Name && written.Assembly.Name.Version == original.Assembly.Name.Version,
+                    "it keeps its assembly name and version");
+            }
         }
 
         // Custom Loadout Editor (3606134711, u8.25 of 12 Dec 2026, read from the

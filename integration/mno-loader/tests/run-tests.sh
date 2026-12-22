@@ -74,6 +74,7 @@ csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" 
 csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelReviewTests.exe" "${refargs[@]}" "$here/KeelReviewTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/ClmTranspilerProbe.exe" "${refargs[@]}" "$here/ClmTranspilerProbe.cs"
+csc "${switches[@]}" -target:exe "-out:$work/GhostSharkTranspilerProbe.exe" "${refargs[@]}" "$here/GhostSharkTranspilerProbe.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
 # Workshop Anchor Chain 1.3.0 and are never installed anywhere.
@@ -125,6 +126,18 @@ if [ -d "$refs/workshop/keel-review" ]; then
         else echo "FAIL clm-transpiler-fixed: keel-review wrote no fixed LoadoutManagerBeta"; status=1; fi
     else
         echo "NOT RUN clm-transpiler: no workshop/keel-review/3606134711 images in the references folder"
+    fi
+    # The Ghost Shark editor's own launch-depth transpiler on HarmonyX's
+    # reading of the game method: the published image fails as the game log
+    # shows, the image the review above wrote makes the intended swap.
+    ghost="$workshop/3843501029/GhostSharkEditor.dll"
+    fixedghost=$(ls "$work"/review-scratch/BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/be708ae1*/GhostSharkEditor.dll 2>/dev/null | head -1)
+    if [ -f "$ghost" ]; then
+        MONO_PATH="$deps:$build" t ghost-shark-transpiler-published mono "$work/GhostSharkTranspilerProbe.exe" "$ghost" published
+        if [ -n "$fixedghost" ]; then MONO_PATH="$deps:$build" t ghost-shark-transpiler-fixed mono "$work/GhostSharkTranspilerProbe.exe" "$fixedghost" fixed
+        else echo "FAIL ghost-shark-transpiler-fixed: keel-review wrote no fixed GhostSharkEditor"; status=1; fi
+    else
+        echo "NOT RUN ghost-shark-transpiler: no workshop/library-1/3843501029/GhostSharkEditor.dll in the references folder"
     fi
 else
     echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"
