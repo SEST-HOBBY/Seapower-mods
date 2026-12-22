@@ -1,12 +1,13 @@
 # Land warfare
 
-Land fronts, each nation's ground forces and a census of land units, for the
-update after MNO 1.2.3. Nothing here is installed or published, and nothing
+Land fronts, each nation's ground forces and a census of land units, handed in
+for MNO 1.2.3. Nothing here is installed or published, and nothing
 here has been played: the Global Command Operations fronts that MNO 1.2.2
 published are still recorded as compiled, not verified in play.
 
     python3 integration/land-warfare/land_warfare.py check
     python3 integration/land-warfare/land_warfare.py campaigns --out NEW_FOLDER
+    python3 integration/land-warfare/land_warfare.py apply CAMPAIGN.json --out NEW.json
     python3 integration/land-warfare/land_warfare.py census
     python3 integration/land-warfare/land_warfare.py sources
 
@@ -68,6 +69,29 @@ how Dynamic Campaign Mod makes them has not been read yet.
 with any enemy land unit, three with tanks or other ground units on either
 side. The three GCO campaigns have one front and six divisions each.
 
+Why those 70 missions have none: read one by one, their shores are the
+player's own (Pakistan's coast in Makran Line, Australia's and New Zealand's
+in Southern Reach and Tasman Shield), or there is no shore (the Southern
+Ocean, the open Tasman, the Banda Sea), or the mission is a no-fire encounter
+that an armed shore battery would break. The missions whose story has an enemy
+ashore (Jolo, the Drone Yard, the Aborlan battery, Rig Seventeen, the Open
+Door, Second Ring, Ballistic Shield) already place one. So no mission is
+changed here.
+
+## What Dynamic Campaign Mod checks about a land grid
+
+Read from the decompiled mod, version 1.0.4 (the published item needs 1.0.6,
+not read): `land_cells.bin` carries a hash of the campaign's bounds,
+`landGridOrigin`, straits, `landNations`, every base's id, kind and position,
+and the key cities. When campaign.json no longer gives that hash the mod logs
+`Land map: the land cells of '...' were baked from an older campaign.json` and
+goes on with the grid it has. The `ground` section and the divisions are not
+in the hash. Adding bases to a campaign therefore draws that warning until
+the grid is baked again. The baker (the mod author's `tools/LandBake`) is not
+in the mod, and the tool that made the 1.2.2 grids is not in this repository,
+so a front for a country the grid does not hold (Norway and Russia in the
+world campaign) cannot be added from here.
+
 ## Layers
 
 The two data files name nothing of Sea Power or Dynamic Campaign Mod except
@@ -83,4 +107,4 @@ is not copied here, only article names.
 
 ## Tests
 
-`tools/tests/test_land_warfare.py` (10 tests).
+`tools/tests/test_land_warfare.py` (11 tests).

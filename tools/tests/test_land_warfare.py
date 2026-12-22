@@ -60,6 +60,20 @@ class LandWarfareTests(unittest.TestCase):
                 for nation in KEPT:
                     self.assertEqual(value[nation], after['ground'][key][nation], f'{name} {key} {nation}')
 
+    def test_apply_works_on_a_campaign_other_threads_have_edited(self):
+        name = 'dynamic_campaigns/sest-world-regions-2028/campaign.json'
+        data = json.loads(land.release_123().build(name))
+        data['bases'].append({'id': 'another_threads_base', 'kind': 'Port', 'lat': 70.0, 'lon': 30.0})
+        grid = land.dcm_land_keys(self.theatres, self.theatres['campaigns'][name])
+        changed = land.apply(data)
+        self.assertEqual(len(changed), 33)
+        self.assertEqual(data['bases'][-1]['id'], 'another_threads_base')
+        self.assertEqual({key: data[key] for key in land.LAND_KEYS}, grid)
+        self.assertEqual(data['ground'], json.loads(land.campaign_bytes(name, self.forces))['ground'])
+        self.assertEqual(land.apply(data), [])
+        with self.assertRaises(ValueError):
+            land.apply({'ground': {'troops': {}}})
+
     def test_every_campaign_nation_is_listed_or_knowingly_kept(self):
         for name in self.theatres['campaigns']:
             data = json.loads((land.PUBLISHED / name).read_bytes())

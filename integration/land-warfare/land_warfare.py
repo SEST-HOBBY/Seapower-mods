@@ -3,6 +3,7 @@
 
     python3 integration/land-warfare/land_warfare.py check
     python3 integration/land-warfare/land_warfare.py campaigns --out NEW_FOLDER
+    python3 integration/land-warfare/land_warfare.py apply CAMPAIGN.json --out NEW.json
     python3 integration/land-warfare/land_warfare.py census [--json]
     python3 integration/land-warfare/land_warfare.py sources [--write]
 
@@ -14,6 +15,8 @@ check       every test this folder can make without the game: the fronts in
 campaigns   write the three GCO campaign definitions with forces.json applied.
             The source is the MNO 1.2.3 definition (docs/releases/1.2.3), which
             this folder reads and never changes.
+apply       the same change on one campaign.json as it stands, for an integrator
+            whose copy already carries other threads' edits.
 census      count the land units in every mission of the pack, by side and by
             what they are, and the land data of each GCO campaign.
 sources     look each 'in service' and 'closest type' entry of forces.json up
@@ -186,6 +189,27 @@ def dcm_ground(ground, forces):
             if nation in out[section]:
                 out[section][nation] = [entry['unit'] for entry in sections[section]]
     return out
+
+
+def apply(campaign, forces=None):
+    """Give a GCO campaign definition its nations' own ground forces, in place.
+
+    Works on the campaign as it stands, whatever other edits it has had: only
+    ground.garrisons, ground.airDefence and ground.troops of the nations the
+    campaign already lists are written. Returns the nations changed. Raises if
+    the campaign has no ground section to write to, or if a front would lose
+    its land grid: the keys Dynamic Campaign Mod hashes for the grid (bounds,
+    landGridOrigin, straits, landNations, bases, cities) are not touched.
+    """
+    forces = forces or read('forces.json')
+    ground = campaign.get('ground')
+    if not ground or any(section not in ground for section in SECTIONS):
+        raise ValueError('the campaign has no ground.garrisons, ground.airDefence and ground.troops')
+    after = dcm_ground(ground, forces)
+    changed = sorted({nation for section in SECTIONS for nation in ground[section]
+                      if ground[section][nation] != after[section][nation]})
+    campaign['ground'] = after
+    return changed
 
 
 def release_123():
@@ -409,6 +433,9 @@ def main():
     out = commands.add_parser('campaigns')
     out.add_argument('--out', type=Path, required=True, help='a new folder outside the checkout')
     out.add_argument('--record', action='store_true', help='also record the new SHA-256 in campaigns.json')
+    one = commands.add_parser('apply', help='apply forces.json to one campaign.json, whatever its other edits')
+    one.add_argument('campaign', type=Path)
+    one.add_argument('--out', type=Path, required=True)
     count = commands.add_parser('census')
     count.add_argument('--json', action='store_true')
     source = commands.add_parser('sources')
@@ -434,6 +461,14 @@ def main():
             rules = recipe()
             rules['campaigns'] = hashes
             (HERE / 'campaigns.json').write_text(json.dumps(rules, indent=1) + '\n', encoding='utf-8')
+        return 0
+    if args.command == 'apply':
+        if args.out.exists():
+            raise SystemExit(f'{args.out}: already there')
+        data = json.loads(args.campaign.read_bytes())
+        changed = apply(data)
+        args.out.write_bytes(json.dumps(data, indent=2).encode())
+        print(f'{len(changed)} nations changed: {", ".join(changed)}')
         return 0
     if args.command == 'census':
         result = census()
