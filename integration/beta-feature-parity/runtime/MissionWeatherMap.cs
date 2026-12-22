@@ -215,7 +215,8 @@ internal static class MissionWeatherMap
         var g = new GeoPicture();
         foreach (var s in picture.Shapes)
         {
-            if (s.Kind != MapShapeKind.Front) continue;
+            // Fronts only, except under a data set: its rain, storm and fog areas are the picture.
+            if (s.Kind != MapShapeKind.Front && field.Spec.Backdrop == null) continue;
             var pts = new List<double[]>(s.Points.Count);
             foreach (var p in s.Points)
                 pts.Add(MissionWeather.FieldToGeo(p[0], p[1], out double lat, out double lon) ? new[] { lat, lon } : new[] { double.NaN, double.NaN });
