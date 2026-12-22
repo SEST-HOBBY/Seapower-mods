@@ -168,7 +168,15 @@ internal static class F11CombatCosts
 	private static double refreshDetails;
 	private static int detailsScene;
 	private static CampaignCosts.CostView details;
-	private static readonly Action DismissDetails = () => { detailsShown = false; details = null; };
+	// One price catalogue per visit of the details window. A build reads eight
+	// merged catalogue files, hundreds of milliseconds on a large mod list, and
+	// the UI cache only covers tracker builds it has inspected. Closing the
+	// window drops the catalogue, so opening it again reads the files afresh.
+	private static CombatPrices detailsPrices;
+	// Constants, so the view model sees the same string object at every refresh.
+	private const string LiveDetailsSubtitle = "Current mission | Shift+F11 closes | Drag the title bar to move";
+	private const string CampaignDetailsSubtitle = "Campaign | Shift+F11 closes | Drag the title bar to move";
+	private static readonly Action DismissDetails = () => { detailsShown = false; details = null; detailsPrices = null; };
 
 	internal static bool DetailsChord(bool shift, bool ctrl, bool alt) => shift && !ctrl && !alt;
 
@@ -208,8 +216,10 @@ internal static class F11CombatCosts
 				if (!NativeCombatSurface.EnsureReady(live)) return;
 				detailsLive = live;
 				detailsScene = activeScene.handle;
-				details = live ? CampaignCosts.LiveView(CampaignCosts.CaptureLive("Current mission"))
-					: CampaignCosts.CampaignView(CampaignCosts.SavedGames());
+				if (detailsPrices == null) detailsPrices = CampaignCosts.Catalogue();
+				details = live ? CampaignCosts.PricedLiveView(CampaignCosts.CaptureLive("Current mission"), detailsPrices)
+					: CampaignCosts.PricedCampaignView(CampaignCosts.SavedGames(), detailsPrices);
+				if (details.Subtitle == null) details.Subtitle = live ? LiveDetailsSubtitle : CampaignDetailsSubtitle;
 				detailsShown = true;
 				refreshDetails = now + (live ? 0.5 : 2.0);
 			}
