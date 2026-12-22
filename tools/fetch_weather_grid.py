@@ -285,6 +285,15 @@ def dumps(doc):
     return text + ",\n".join(lines) + "\n }\n}\n"
 
 
+def out_for(out, name, kind):
+    """--out may name a file or an existing folder; none means the game's folder."""
+    default = default_out(name, kind)
+    if not out:
+        return default
+    out = pathlib.Path(out)
+    return out / pathlib.Path(default).name if out.is_dir() else out
+
+
 def default_out(name, kind):
     home = os.environ.get("USERPROFILE") or str(pathlib.Path.home())
     slug = re.sub(r"[^a-z0-9]+", "-", (name or "area").lower()).strip("-") or "area"
@@ -521,7 +530,7 @@ def main(argv=None):
             source = a.source
         doc = document(a.kind, source, a.licence, name, round(lat0, 4), round(lon0, 4), round(dlat, 4), round(dlon, 4), nrows, ncols,
                        start.strftime("%Y-%m-%dT%H:%M:%SZ"), step, steps, fields, now)
-        write(doc, a.out or default_out(name or pathlib.Path(a.csv).stem, a.kind))
+        write(doc, out_for(a.out, name or pathlib.Path(a.csv).stem, a.kind))
         return 0
 
     if lat is None:
@@ -555,7 +564,7 @@ def main(argv=None):
         raise SystemExit(str(e))
     source = "Open-Meteo " + ("historical weather (ERA5 reanalysis)" if kind == "reanalysis" else "forecast") + (" + marine waves" if m else "")
     doc = document(kind, source, LICENCE, name, lat0, lon0, a.step_deg, a.step_deg, nrows, ncols, start, step, steps, fields, now)
-    write(doc, a.out or default_out(name, kind))
+    write(doc, out_for(a.out, name, kind))
     return 0
 
 

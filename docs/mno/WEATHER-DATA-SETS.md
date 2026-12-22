@@ -115,3 +115,10 @@ Outside a mission with a data set and outside DCM battles nothing new runs.
   the forecast and the map, not the sensors.
 - Sea state stays one value for ship motion and flight decks (the view's),
   as before. Sonar does not read rain.
+
+## A ready test data set
+
+`tools/tests/arafura-exercise-squall-synthetic.json` is a made-up squall line
+(kind `synthetic`) that crosses the Southern Watch 01 map from the east at
+15 nm an hour. Copy it into the `weather-grids` folder and start the scenario
+"Southern Watch 01 - White Water" to see a data set play.
