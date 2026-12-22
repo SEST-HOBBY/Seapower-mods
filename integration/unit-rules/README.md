@@ -83,8 +83,8 @@ authors' updates reach the player again. MNO 1.2.3 itself removed 187 of them
 and kept 139: a copy in the published item also carries hull sizes the game
 measured at upload, and for 136 of those the author's file has none or other
 ones. The build now carries those sizes in fill-in files, so the rest can
-follow once that has run in the game (SEST Replenishment's README, "Known
-gaps").
+follow once that has run in the game. The two game builds store and read
+those sizes differently (SEST Replenishment's README, "Known gaps").
 
 Against the copies it replaced: every launcher they flagged still reloads.
 The rule's first form stopped at hulls out of service before 1990, which took

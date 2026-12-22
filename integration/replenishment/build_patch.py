@@ -1222,18 +1222,21 @@ def stage_rule_patches(owned, whole, layers=None):
 def stage_measured_sizes(owned, whole, layers=None):
     """Hull sizes for hulls whose author gives none, as fill-in files.
 
-    The game takes a hull's frontal, side and bottom area and its volume
-    from [General] if the author typed them there, else from [Measured],
-    which the game writes itself when a mod is uploaded: it measures the 3D
-    model of every unit file in the upload (and takes the typed [General]
-    numbers out of a file it measures for the first time). The areas set the
-    hull's sonar echo by aspect and how big a target it is for guns. An
-    author who has not uploaded since the measuring came in has neither
-    section, and the game then falls back to its older, coarser model.
+    When a mod is uploaded, the game measures the 3D model of every unit
+    file in it and writes the hull's frontal, side and bottom area and its
+    volume into the file. Build 261216 writes them to [Measured] (taking
+    [General] sizes out of a file it measures for the first time) and reads
+    [General] first, [Measured] second. Build 261116 writes them to
+    [General] and reads only [General]. The areas set the hull's sonar echo
+    by aspect and how big a target it is for guns, on 261116 also its
+    head-on radar size. An author who has not uploaded since the measuring
+    came in has neither, and the game then falls back to its older, coarser
+    model.
 
     MNO 1.2.2 shipped 326 of other mods' hulls as whole copies for the reload
-    flag, so the game measured them in MNO's upload, and for 136 of them
-    MNO's copy was the only place those sizes came from. Removing a copy
+    flag, so the game measured them in MNO's upload (on 261216, so into
+    [Measured]), and for 136 of them MNO's copy was the only place those
+    [Measured] sizes came from. Removing a copy
     (stage_rule_patches) must not take the sizes away. measured-sizes.json
     keeps them, and this stage writes one small "#!prepend" file per hull
     that still needs them. The game reads a prepend file after the hull's own
@@ -1242,9 +1245,13 @@ def stage_measured_sizes(owned, whole, layers=None):
       * the fill-in counts only where the author's file gives no size;
       * the day the author uploads with their own measured sizes, theirs are
         used and the fill-in does nothing, with no rebuild of MNO;
-      * a size the author typed by hand in [General] always wins. For those
-        hulls the game reads the author's numbers again, as it does without
-        MNO (the fill-in then adds only what the author left out).
+      * a size in the author's [General], typed or written by a 261116
+        upload, always wins. For those hulls the game reads the author's
+        numbers again, as it does without MNO (the fill-in then adds only
+        what the author left out);
+      * on 261116, which does not read [Measured], a fill-in does nothing.
+        MNO's copies gave that build no size either, and hid the author's
+        [General] ones, so nothing is lost there and those come back.
 
     The fill-in files sit in vessels_overwrite/, which the game's upload
     measuring does not scan, so they reach the Workshop as written.
@@ -1455,8 +1462,8 @@ def main():
     print(f"  {len(sized)} hulls given the sizes the game measured for MNO 1.2.2, as fill-in files "
           f"(vessels_overwrite/*_{SIZES_PATCH_SUFFIX}.ini) that count only where the author gives none")
     if partly:
-        print(f"      {len(partly)} of them only for what the author leaves out; the sizes the author typed "
-              f"by hand are used: {', '.join(Path(r).stem for r in partly)}")
+        print(f"      {len(partly)} of them only for what the author leaves out; the sizes in the author's "
+              f"own file are used: {', '.join(Path(r).stem for r in partly)}")
     if sized_by_author:
         print(f"      {len(sized_by_author)} more hull(s) of the table need none, the author's file gives all four: "
               f"{', '.join(Path(r).stem for r in sorted(sized_by_author))}")
