@@ -1,0 +1,33 @@
+SEST award artwork - Northern Watch
+
+Code-drawn strips (integration/campaign/service_awards.py). No AI imagery;
+nothing traced. Real-award strips follow the published stripe order and
+proportions closely enough to be recognised; they are representations.
+  sest_northern_watch_service.png - Northern Watch Service Ribbon: fictional SEST design
+  sest_high_north_security.png - High North Security Ribbon: fictional SEST design
+  sest_arctic_trail.png - Arctic Trail Ribbon: fictional SEST design
+
+Commander emblems in ui/campaign/navy_emblems/, each scaled to 256 px by build_pack.py
+from the Wikimedia Commons file named, under that file's own licence. No AI imagery;
+nothing redrawn or recoloured. Insignia are shown as the navy's mark in the commander
+picker only, with no suggestion of endorsement.
+  sest_rnon_emblem.png - Sjøforsvaret: the arms of the Royal Norwegian Navy.
+    Source: File:Coat of arms of the Royal Norwegian Navy.svg
+    Creator: Norwegian Armed Forces (Forsvarets visuelle profil, forsvaret.no heraldikk)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Royal_Norwegian_Navy.svg#Licensing
+    Restrictions: insignia
+  sest_rdn_emblem.png - Søværnet: the emblem of the Royal Danish Navy, a crowned anchor.
+    Source: File:Emblem of the Royal Danish Navy.svg
+    Creator: Fry1989 (14 December 2014)
+    Licence: Public domain
+      https://commons.wikimedia.org/wiki/File:Emblem_of_the_Royal_Danish_Navy.svg#Licensing
+  sest_km_emblem.png - Koninklijke Marine: the emblem of the Koninklijke Marine, a
+    crowned anchor.
+    Source: File:Embleem Koninklijke Marine.svg
+    Creator: Ministerie van Defensie (https://www.defensie.nl/onderwerpen/emblemen)
+    Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (this scaled
+      copy is shared under the same licence)
+
+Every real-award citation says it is a game award for a fictional operation,
+not a real honour.

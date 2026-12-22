@@ -373,9 +373,6 @@ EXCUSES = {
         "external", "fictional RGM-111E, UGM-111E and RIM-111E-A rounds on two fictional "
         "refits, Bunker Hill 111E and Los Angeles 111E (ServiceDate 2028-2048), with its "
         "own proving-ground mission; the authored missions field real fits only"),
-    "cruise-ships-liners": (
-        "external", "civilian cruise ships and liners (`civ_ms_` ids) for the mission "
-        "editor, and neutral shipping names; no authored mission places one"),
     # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
     # the kept unit mods and the two airliner packs; no authored mission places them yet.
     "ct-tram": (

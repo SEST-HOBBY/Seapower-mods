@@ -30,36 +30,24 @@ def campaign(folder, kind="dynamic_campaigns"):
 
 
 class GcoCampaignList(unittest.TestCase):
-    def test_ids_and_titles_are_the_shipped_campaigns(self):
-        world, flank = campaign("sest-world-regions-2028"), campaign("sest-gco-northern-flank-2028")
-        route = campaign("sest-gco-northern-sea-route-2028")
+    def test_ids_and_titles_are_the_shipped_campaign(self):
+        world = campaign("sest-world-regions-2028")
         self.assertEqual((constant("World"), constant("WorldTitle")), (world["id"], world["name"]))
-        self.assertEqual((constant("NorthernFlank"), constant("NorthernFlankTitle")), (flank["id"], flank["name"]))
-        self.assertEqual((constant("NorthernSeaRoute"), constant("NorthernSeaRouteTitle")), (route["id"], route["name"]))
 
-    def test_the_builders_write_those_ids(self):
-        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
-        try:
-            import build_northern_flank
-            import build_northern_sea_route
-        finally:
-            sys.path.pop(0)
-        self.assertEqual(build_northern_flank.CAMPAIGN_ID, constant("NorthernFlank"))
-        self.assertEqual(build_northern_flank.NAME, constant("NorthernFlankTitle"))
-        self.assertEqual(build_northern_sea_route.CAMPAIGN_ID, constant("NorthernSeaRoute"))
-        self.assertEqual(build_northern_sea_route.NAME, constant("NorthernSeaRouteTitle"))
-        self.assertEqual(build_northern_sea_route.GCO_ID, constant("World"))
-
-    def test_every_gco_campaign_in_the_menu_is_listed_and_nothing_else(self):
-        listed = {constant("World"), constant("NorthernFlank"), constant("NorthernSeaRoute")}
+    def test_gco_is_the_only_dynamic_gco_campaign_in_the_menu(self):
+        # GCO: Northern Flank 2028 and Northern Sea Route 2028 left the pack in
+        # the update after 1.2.3 (owner, 22 Dec 2026). The runtime still lists
+        # their ids until its next version; the menu must not offer them.
         menu = {}
         for path in sorted((DIST / "dynamic_campaigns").glob("*/campaign.json")):
             menu[path.parent.name] = json.loads(path.read_text(encoding="utf-8-sig"))["id"]
         gco = {i for i in menu.values() if i.startswith("sest.world_sandbox_2028")}
-        self.assertEqual(gco, listed, menu)
+        self.assertEqual(gco, {constant("World")}, menu)
+        self.assertNotIn(constant("NorthernFlank"), menu.values())
+        self.assertNotIn(constant("NorthernSeaRoute"), menu.values())
         # The original draft shares the id stem and stays outside the list.
         self.assertEqual(campaign("sest-world-sandbox", "legacy_campaigns")["id"], "sest.world_sandbox_2028")
-        self.assertNotIn("sest.world_sandbox_2028", listed)
+        self.assertNotIn("sest.world_sandbox_2028", gco)
 
     def test_the_ids_live_in_one_file(self):
         for path in sorted(RUNTIME.glob("*.cs")):

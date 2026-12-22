@@ -33,9 +33,10 @@ class WorldOperationsRealism(unittest.TestCase):
         self.assertEqual(len(self.spec['sites']),40)
         self.assertEqual(sum(b['id'].startswith('ops_') for b in self.world['bases']),40)
         # 293 forces before the 2028 order-of-battle layer, which adds its
-        # own (fleet_detail.NEW_FORCES); the operations layer adds none.
-        import sys; sys.path.insert(0,str(HERE)); import fleet_detail
-        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES))
+        # own (fleet_detail.NEW_FORCES), and the Arctic layer its seventeen
+        # (arctic_theatre.FORCES); the operations layer adds none.
+        import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre
+        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES))
         detail={s['name'] for s in fleet_detail.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]

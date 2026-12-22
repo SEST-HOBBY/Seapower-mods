@@ -577,63 +577,29 @@ hooked: ..." with the reason; then one line the first time a Russian lookup
 is answered with the Soviet navy. `BetaApiTests.WorldRussianNavy.cs` pins the
 method, its test, its nine callers and the readers of a navy's nations;
 `WorldRussianNavyTests.cs` runs DCM's own `NavyOfNation`, `Load` and
-`PlayerCommander.NavyOf` on the shipped GCO, Northern Flank and Northern Sea
-Route campaigns. It hooks Bungalow's DCM: permission
+`PlayerCommander.NavyOf` on the shipped GCO campaign and on the two retired
+regional cuts (see below). It hooks Bungalow's DCM: permission
 draft 42 asks for it, and it comes out if the author says no.
 
-## GCO: Northern Flank 2028 (`integration/world-sandbox/build_northern_flank.py`)
+## The two regional cuts of GCO are retired (`tests/fixtures/retired-gco-campaigns`)
 
-A second Dynamic Campaign Mod campaign in the pack, cut from GCO's generated
-`campaign.json` each time `build_regions.py` builds GCO, never edited by
-hand: id `sest.world_sandbox_2028.northern_flank`, folder
-`dynamic_campaigns/sest-gco-northern-flank-2028`, regions file
-`dynamic_campaigns/sea_regions_northern_flank.json`. Bounds 50-81N, 35W-60E
-at the scale of DCM's own Atlantic campaigns. GCO's 34 bases, 46 forces and 5
-patrols inside the bounds, and its whole buy list and prices (owner, 29 Nov
-2026), with five sea regions, five fleets (Royal Navy, Royal Norwegian Navy,
-German Navy; Northern and Baltic Fleets), seven Career starts (GCO's four
-inside plus Norway in Vestfjorden, Germany in the Fehmarn Belt and Russia in
-Gdansk Bay), seven sea lanes and six airways of its own, and a CVN-78 carrier
-strike group in the Norwegian Sea. Bases whose supply depot lies outside take
-the nearest depot of their side inside; every nation has a naval yard inside,
-so a purchase is never delivered to an air base. `runtime/GcoCampaigns.cs`
-lists its id beside GCO's, so SEST's GCO presentation applies to it as to GCO:
-the side choice, the opening brief (under its own name), the shipyard rows and
-the battle photo cards and charts (from the pack's `gco_briefing`, whose charts
-cover the whole GCO box). The original World Sandbox draft
-(`sest.world_sandbox_2028`) stays outside that list;
-`tools/tests/test_gco_campaigns.py` holds the list to the pack's campaigns.
-`tools/tests/test_northern_flank.py` holds it to the builder byte for byte,
-to GCO's prices and forces, and to DCM's rules on a 0.5-degree land grid;
-`WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
+GCO: Northern Flank 2028 (`sest.world_sandbox_2028.northern_flank`) and GCO:
+Northern Sea Route 2028 (`sest.world_sandbox_2028.northern_sea_route`) were
+second and third Dynamic Campaign Mod campaigns cut from GCO's generated
+`campaign.json`. Owner, 22 Dec 2026: GCO is the one dynamic campaign and both
+cuts leave in the update after 1.2.3. Their builders and pack folders are
+gone; the fourteen Arctic bases, seventeen forces, five patrols and twelve
+sea lanes Northern Sea Route added are in GCO itself
+(`integration/world-sandbox/arctic_theatre.py`, held by
+`tools/tests/test_arctic_theatre.py`), and the Arctic story is the standard
+campaign Northern Watch (`integration/campaign/northern_watch`).
 
-## GCO: Northern Sea Route 2028 (`integration/world-sandbox/build_northern_sea_route.py`)
-
-A third campaign cut from GCO the same way: id
-`sest.world_sandbox_2028.northern_sea_route`, folder
-`dynamic_campaigns/sest-gco-northern-sea-route-2028`, regions file
-`dynamic_campaigns/sea_regions_northern_sea_route.json`. Bounds 62-85N,
-15-215E in the campaign's continuous longitude (the Barents Sea to the
-Bering Strait), the globe view centred on the Laptev Sea. GCO has only the
-Kola bases and Evenes there, so the builder adds fourteen bases on real
-sites (Severodvinsk, Rogachevo, Nagurskoye, Sabetta, Dikson, Tiksi, Temp,
-Pevek, Anadyr and Provideniya for Russia; Ramsund, the Port of Nome, Nome
-Airport and Eielson for the coalition; runway headings from the charts),
-seventeen forces and five patrols for them, five sea regions that tile the
-bounds, four fleets (Royal Norwegian Navy, US 3rd Fleet; Northern and
-Pacific Fleets), ten Career starts (GCO's two inside plus eight), twelve sea
-lanes found by an A* search on the land mask and proved wet at 1 nm, and
-one airway. Supply runs along the route: convoys from Severomorsk to the
-Arctic bases west of the New Siberian Islands, from Provideniya Bay (a
-forward depot) to Pevek and Anadyr, airlifts from Olenya to the island air
-bases. The campaign is a race against the freeze: on GCO's 1 October start
-the route is clear, and the sea ice model closes the Vilkitsky Strait and
-the Laptev Sea around 20 October and the East Siberian Sea by 1 November,
-while `CampaignIce` caps a class-none surface group in heavy pack at a
-crawl. `tools/tests/test_northern_sea_route.py` holds the campaign to the
-builder, to GCO, to DCM's rules on a 0.5-degree grid, the lanes and patrols
-to the land mask, and the dates in its texts to `tools/sea_ice_model.py`;
-`WorldRussianNavyTests.cs` loads it with DCM's own `CampaignDefinition.Load`.
+Not yet done in the runtime: `runtime/GcoCampaigns.cs` still lists both ids,
+so SEST's GCO presentation would still apply to them, and the runtime tests
+that load a regional cut with DCM's own `CampaignDefinition.Load`
+(`WorldClimateTests`, `WorldRussianNavyTests`) read the last built copies
+kept under `tests/fixtures/retired-gco-campaigns`. Drop the ids, those test
+cases and the fixture together in the next runtime version.
 
 ## GCO's look for DCM's commanders (`runtime/WorldCommanders.cs`)
 
