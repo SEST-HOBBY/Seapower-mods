@@ -70,6 +70,7 @@ internal static class MetocService
     private static MetocForecast issued;
     private static MetocState? marked;
     private static double nextTick, nextIntel;
+    private static DateTime? lastBrief;
     private static List<LiveWeatherFile> files;
     private static readonly HashSet<string> reported = new HashSet<string>();
     // This mission's timetable changes whose warning has gone out (ScriptedWeather.Key).
@@ -90,7 +91,7 @@ internal static class MetocService
         return true;
     }
 
-    // Which forecasts go to the Intel screen: "1" (default) every forecast
+    // Which forecasts go to the Intel screen: "1" (default) compact bulletins
     // with a source (DCM model, mission timetable, live data); "all" also the
     // persistence one a mission without any source gets at its start; "0" none.
     internal static bool ToIntel(string mode, MetocKind kind) => mode == "all" || (mode == "1" && kind != MetocKind.Persistence);
@@ -206,7 +207,7 @@ internal static class MetocService
             folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "SEST", MetocLive.FolderName);
             Api.Postfix(M(Api.Type(game, "SeaPower.GameMain"), "Update", typeof(void), false), typeof(MetocService), nameof(Tick), HarmonyId);
             installed = true;
-            Api.Log("METOC installed: forecasts in the Intel screen " + (intelMode == "0" ? "off (MetocIntel=0; log, Tacview and MnoMetoc only)" : intelMode == "all" ? "(all, persistence too)" : "(those with a source)") +
+            Api.Log("METOC installed: forecasts in the Intel screen " + (intelMode == "0" ? "off (MetocIntel=0; log, Tacview and MnoMetoc only)" : intelMode == "all" ? "(all, persistence too)" : "(brief, at most hourly plus hazard warnings)") +
                     "; live weather " + (liveEnabled ? (liveForce ? "forced in every mission" : "from " + folder + " in missions without timed weather") : "off (LiveWeather=0)"));
         }
         catch (Exception e) { Stop("METOC not installed; the game's weather and Intel screen are unchanged", e); }
@@ -292,7 +293,8 @@ internal static class MetocService
                 nextIntel = now + 10;
                 string warning = Metoc.WarningText(clock, before, after, place, forecast.Kind);
                 Api.Log("METOC warning (" + (due.Name ?? "timed trigger") + " in " + Metoc.Minutes((due.AtSeconds - t) / 60) + "): " + warning);
-                Intel(clock, warning, forecast.Kind);
+                if (intelMode == "all" || Metoc.NewHazard(before, after))
+                    Intel(clock, warning, forecast.Kind);
                 TacviewBridge.Message(warning);
                 return;
             }
@@ -301,10 +303,16 @@ internal static class MetocService
         if (!Metoc.Significant(issued, forecast)) return;
         issued = forecast;
         nextIntel = now + 10;
-        if (Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
+        if (intelMode != "1" && Metoc.Timetabled(forecast.Kind)) Metoc.MarkCovered(t, model ? modelChanges : Script(), warned);
         string text = Metoc.IntelText(forecast, place);
         Api.Log("METOC " + Metoc.KindId(forecast.Kind) + ": " + text);
-        Intel(clock, text, forecast.Kind);
+        if (intelMode == "all") Intel(clock, text, forecast.Kind);
+        else if (ToIntel(intelMode, forecast.Kind) && Metoc.BriefDue(lastBrief, clock) && Exists(logExists))
+        {
+            Intel(clock, Metoc.Brief(forecast, place), forecast.Kind);
+            Metoc.MarkBriefCovered(forecast, warned);
+            lastBrief = clock;
+        }
         TacviewBridge.Message(text);
         MnoMetoc.Publish(forecast);
     }
@@ -331,6 +339,7 @@ internal static class MetocService
     private static void Begin(object ini, DateTime clock, double t)
     {
         mission = ini;
+        lastBrief = null;
         issued = null; marked = null; liveIndex = -1; nextIntel = 0;
         warned.Clear();
         MnoMetoc.Reset();

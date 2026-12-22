@@ -160,7 +160,7 @@ internal static class ContactWindowBridge
 			Api.Hooks(Api.Method(type, "EnsureWindow", typeof(bool), typeof(float)), typeof(ContactWindowBridge), "BeforeEnsureWindow", null, "io.github.sest-hobby.contacts-popout", "FinishMainLookup");
 			Api.Hooks(Api.Method(Api.Type(assembly, "ContactLog.NoesisBar"), "Step", typeof(void), typeof(float)), typeof(ContactWindowBridge), "BeforeMainLookup", null, "io.github.sest-hobby.contacts-popout", "FinishMainLookup");
 			Api.Hooks(Api.Method(Api.Type(assembly, "ContactLog.NoesisApi"), "Roots", typeof(List<object>)), typeof(ContactWindowBridge), "RootsForHost", null, "io.github.sest-hobby.contacts-popout");
-			Api.Postfix(Api.Method(type, "Tick", typeof(void), typeof(bool)), typeof(ContactWindowBridge), "AfterTick", "io.github.sest-hobby.contacts-popout");
+			Api.Hooks(Api.Method(type, "Tick", typeof(void), typeof(bool)), typeof(ContactWindowBridge), "BeforeTick", "AfterTick", "io.github.sest-hobby.contacts-popout");
 			Api.Hooks(saveGeometry, typeof(ContactWindowBridge), "BeforeSaveGeometry", null, "io.github.sest-hobby.contacts-popout");
 			MethodInfo[] array = new MethodInfo[3]
 			{
@@ -193,7 +193,8 @@ internal static class ContactWindowBridge
 					Api.LogFailure("Contacts bar button placement inactive; Contact Log's own placement retained", error);
 				}
 			}
-			Api.Hooks(Api.Method(type, "Reset", typeof(void)), typeof(ContactWindowBridge), "BeforeReset", null, "io.github.sest-hobby.contacts-popout");
+			resetWindow = Api.Method(type, "Reset", typeof(void));
+			Api.Hooks(resetWindow, typeof(ContactWindowBridge), "BeforeReset", null, "io.github.sest-hobby.contacts-popout");
 			bound = true;
 			Api.Log("Contact Log 1.0.1 bridge installed: main-view host lookup, shared Contacts/Rules pop-out and return, separate placement");
 			break;
@@ -280,9 +281,67 @@ internal static class ContactWindowBridge
 		return (mainRoot.FindName("OverlayCanvasNew") as Panel) ?? NativeCombatSurface.Walk(mainRoot).OfType<Panel>().FirstOrDefault((Panel p) => p.Name == "OverlayCanvasNew");
 	}
 
+	private static MethodInfo resetWindow;
+	private static WeakReference lastOwner;
+	private static bool inTaskForce, hostFailed;
+
+	private static double nextHostCheck, nextBindCheck;
+
+	// Both Southern Reach exits enter "background", even when the linear
+	// campaign view is not yet attached. Never infer a menu from a missing view.
+	internal static bool IsReturnScene(string scene) =>
+		scene == "background" || scene == "linear-campaign";
+
+	internal static void PollHost()
+	{
+		if (hostFailed || rejected || NoesisTeardown.InProgress) return;
+		try
+		{
+			double now = (double)System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
+			if (now < nextHostCheck) return;
+			nextHostCheck = now + 0.2;
+			string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+			inTaskForce = IsReturnScene(scene);
+			if (!bound)
+			{
+				if (scene != "mission" || !NativeCombatSurface.EnsureReady(true)) return;
+				if (now < nextBindCheck) return;
+				nextBindCheck = now + 1.0;
+				// Bind the reviewed Contacts image before probing optional pop-outs.
+				try { EnsureBound(); }
+				catch (Exception error) { Disable(error); return; }
+				if (!bound) return;
+				try { PopOutBridge.EnsureBound(); }
+				catch (Exception error) { Api.LogFailure("Contacts pop-out startup unavailable", error); }
+			}
+			if (!inTaskForce || lastOwner == null) return;
+			object owner = lastOwner.Target;
+			lastOwner = null;
+			if (owner != null && entries.TryGetValue(owner, out _))
+			{
+				resetWindow.Invoke(owner, null);
+				Api.Log("Contacts closed on leaving the mission");
+			}
+		}
+		catch (Exception error)
+		{
+			hostFailed = true;
+			inTaskForce = false;
+			Api.LogFailure("Contacts return-to-menu check disabled", error);
+		}
+	}
+
+	internal static bool BeforeTick()
+	{
+		// Contact Log can still tick after GameMain stops updating. Share
+		// PollHost's rate limit and reset guard with the GameMain postfix.
+		if (bound) PollHost();
+		return !bound || !inTaskForce;
+	}
+
 	internal static void AfterTick(object __instance, bool __0)
 	{
-		if (!NativeCombatSurface.Ready || NoesisTeardown.InProgress)
+		if ((bound && inTaskForce) || !NativeCombatSurface.Ready || NoesisTeardown.InProgress)
 		{
 			return;
 		}
@@ -293,6 +352,8 @@ internal static class ContactWindowBridge
 			{
 				return;
 			}
+			if (lastOwner == null || !object.ReferenceEquals(lastOwner.Target, __instance))
+				lastOwner = new WeakReference(__instance);
 			if (!entries.TryGetValue(__instance, out var value) || !object.ReferenceEquals(value.Window, window))
 			{
 				if (value != null)

@@ -246,6 +246,16 @@ internal static class Metoc
         return null;
     }
 
+    // A compact bulletin shows only its first window. A second imminent
+    // hazard must remain eligible for its own warning.
+    internal static void MarkBriefCovered(MetocForecast forecast, ISet<string> warned)
+    {
+        if (forecast.Windows.Count == 0) return;
+        var first = forecast.Windows[0];
+        if (first.Key != null && first.LeadHours * 60 <= WarningMinutes(first.Key))
+            warned.Add(first.Key);
+    }
+
     // Marks every change whose warning time has already come at the first
     // forecast: that forecast gives them, so no warning follows straight after.
     internal static void MarkCovered(double elapsedSeconds, IEnumerable<ScriptedWeather> changes, ISet<string> warned)
@@ -275,6 +285,31 @@ internal static class Metoc
             f.Steps.Add(new MetocStep { LeadHours = lead, State = s });
         }
         return f;
+    }
+
+    // Gate only the default Intel feed. Never slow simulation, Tacview or API updates.
+    internal static bool BriefDue(DateTime? previous, DateTime clock) =>
+        !previous.HasValue || clock < previous.Value || (clock - previous.Value).TotalMinutes >= 60;
+
+    internal static bool NewHazard(MetocState before, MetocState after) =>
+        (after.Thunder && !before.Thunder) || (after.Fog && !before.Fog) ||
+        (after.SeaState >= 6 && before.SeaState < 6);
+
+    internal static string Brief(MetocForecast forecast, string place)
+    {
+        string line = "METOC " + forecast.Issued.ToString("HHmm", CultureInfo.InvariantCulture)
+            + (string.IsNullOrEmpty(place) ? "" : " " + place) + ": " + Describe(forecast.Now) + ".";
+        if (forecast.Windows.Count > 0)
+        {
+            var w = forecast.Windows[0];
+            return line + " Next " + w.From.ToString("HHmm", CultureInfo.InvariantCulture)
+                + "-" + w.To.ToString("HHmm", CultureInfo.InvariantCulture) + ": " + Change(w.Before, w.After) + ".";
+        }
+        foreach (var step in forecast.Steps.Skip(1))
+            if (NewHazard(forecast.Now, step.State))
+                return line + " By " + forecast.Issued.AddHours(step.LeadHours).ToString("HHmm", CultureInfo.InvariantCulture)
+                    + ": " + Change(forecast.Now, step.State) + ".";
+        return line;
     }
 
     // ---- when to issue a new Intel entry ------------------------------------

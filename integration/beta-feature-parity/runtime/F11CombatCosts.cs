@@ -2,7 +2,10 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using System.Security.Cryptography;
+using Input = UnityEngine.Input;
+using KeyCode = UnityEngine.KeyCode;
 
 namespace Sest.RuntimeFixes;
 
@@ -38,7 +41,6 @@ internal static class F11CombatCosts
 
 	private static MethodInfo keyDown;
 
-	private static MethodInfo getKey;
 
 	private static CampaignCosts.CostView view;
 
@@ -77,8 +79,24 @@ internal static class F11CombatCosts
 			stopped = true;
 			throw;
 		}
+		// Poll() also runs on AssemblyLoad. Keep Noesis work on GameMain.Update only.
+		try
+		{
+			Api.Postfix(target, typeof(ContactWindowBridge), "PollHost", "io.github.sest-hobby.contacts-host");
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("Independent Contacts startup unavailable", error);
+		}
+		try
+		{
+			Api.Postfix(target, typeof(F11CombatCosts), "PollDetails", "io.github.sest-hobby.cost-details");
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("Cost details shortcut unavailable", error);
+		}
 		Api.Log("F11 campaign panel awaiting the enabled Combat Cost Tracker");
-		Poll();
 	}
 
 	internal static PropertyInfo BindMissionPath(Assembly native)
@@ -90,35 +108,26 @@ internal static class F11CombatCosts
 		return property;
 	}
 
+	// AssemblyLoad can run on a worker thread. Only signal here. Running
+	// Poll inline can re-enter campaign UI and Harmony while a DLL is loading.
+	private static int trackerPending;
+
 	private static void TrackerLoaded(object sender, AssemblyLoadEventArgs args)
 	{
-		if (attached || stopped)
-		{
-			return;
-		}
-		try
-		{
-			if (!(args.LoadedAssembly.GetType("WeaponCostsMod.Overlay", throwOnError: false) == null))
-			{
-				nextAttach = 0.0;
-				Poll();
-			}
-		}
-		catch (Exception error)
-		{
-			stopped = true;
-			Api.LogFailure("deferred F11 attachment unavailable", error);
-		}
+		if (string.Equals(args.LoadedAssembly.GetName().Name, "CombatCosts", StringComparison.OrdinalIgnoreCase))
+			Interlocked.Exchange(ref trackerPending, 1);
 	}
 
 	internal static void Poll()
 	{
         WorldOperations.Poll();
         CoordinatedStrikeRefinements.Poll();
-		if (attached || stopped || Now < nextAttach)
+		if (attached || stopped) return;
+		if (Now < nextAttach && Volatile.Read(ref trackerPending) == 0)
 		{
 			return;
 		}
+		Interlocked.Exchange(ref trackerPending, 0);
 		nextAttach = Now + 1.0;
 		Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
 		foreach (Assembly assembly in assemblies)
@@ -133,9 +142,12 @@ internal static class F11CombatCosts
 				if (Array.IndexOf(AuthorImages.CombatCosts, text) < 0)
 				{
 					stopped = true;
-					Api.Log("F11 campaign totals inactive: uninspected Combat Cost Tracker " + text);
+					AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
+					detailsAvailable = true;
+					Api.Log("Compact tracker retained, no hooks on uninspected Combat Cost Tracker " + text + ". Shift+F11 opens separate MNO details.");
 					break;
 				}
+				AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
 				Bind(assembly);
 				Type type = Api.Type(assembly, "WeaponCostsMod.Overlay");
 				Api.Postfix(Api.Method(type, "Update", typeof(void)), typeof(F11CombatCosts), "AfterUpdate", "io.github.sest-hobby.cumulative-combat-costs");
@@ -150,6 +162,69 @@ internal static class F11CombatCosts
 				Api.LogFailure("F11 campaign totals not installed; original tracker retained", error);
 				break;
 			}
+		}
+	}
+
+	// The fallback only reads MNO's own game/debrief records. No calls into
+	// the unreviewed tracker, no suppression of its UI and no idle inventory scans.
+	private static volatile bool detailsAvailable;
+	private static bool detailsShown, detailsLive;
+	private static double refreshDetails;
+	private static int detailsScene;
+	private static CampaignCosts.CostView details;
+	private static readonly Action DismissDetails = () => { detailsShown = false; details = null; };
+
+	internal static bool DetailsChord(bool shift, bool ctrl, bool alt) => shift && !ctrl && !alt;
+
+	internal static void PollDetails()
+	{
+		if (!detailsAvailable || attached) return;
+		try
+		{
+			if (NoesisTeardown.InProgress || WorldOperations.StrategicActive)
+			{
+				DismissDetails();
+				return;
+			}
+			bool pressed = Input.GetKeyDown(KeyCode.F11) && DetailsChord(
+				Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
+				Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl),
+				Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt));
+			if (!pressed && !detailsShown) return;
+			var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+			if (detailsShown && (pressed || activeScene.handle != detailsScene))
+			{
+				DismissDetails();
+				NativeCombatSurface.Close();
+				return;
+			}
+			double now = Now;
+			if (!detailsShown || now >= refreshDetails)
+			{
+				string scene = activeScene.name;
+				bool live = scene == "mission";
+				if (!live && (!ContactWindowBridge.IsReturnScene(scene) || !CampaignCosts.TaskForceMenuAvailable()))
+				{
+					if (detailsShown) NativeCombatSurface.Close();
+					DismissDetails();
+					return;
+				}
+				if (!NativeCombatSurface.EnsureReady(live)) return;
+				detailsLive = live;
+				detailsScene = activeScene.handle;
+				details = live ? CampaignCosts.LiveView(CampaignCosts.CaptureLive("Current mission"))
+					: CampaignCosts.CampaignView(CampaignCosts.SavedGames());
+				detailsShown = true;
+				refreshDetails = now + (live ? 0.5 : 2.0);
+			}
+			NativeCombatSurface.Tick(detailsLive, true, details, detailsLive ? "details-live" : "details-campaign", DismissDetails, now);
+		}
+		catch (Exception error)
+		{
+			detailsAvailable = false;
+			DismissDetails();
+			Api.LogFailure("Separate cost details disabled; original tracker retained", error);
+			try { NativeCombatSurface.Close(); } catch (Exception closeError) { Api.LogFailure("Cost details cleanup", closeError); }
 		}
 	}
 
@@ -182,7 +257,6 @@ internal static class F11CombatCosts
 		Type type2 = Api.FindType("UnityEngine.Input");
 		Type type3 = Api.FindType("UnityEngine.KeyCode");
 		keyDown = Api.Method(type2, "GetKeyDown", typeof(bool), type3);
-		getKey = Api.Method(type2, "GetKey", typeof(bool), type3);
 		NativeCombatSurface.Bind();
 		attached = true;
 		stopped = false;
@@ -193,19 +267,10 @@ internal static class F11CombatCosts
 		campaignScope = null;
 	}
 
-	private static bool Modified()
-	{
-		Type enumType = Api.FindType("UnityEngine.KeyCode");
-		string[] array = new string[6] { "LeftControl", "RightControl", "LeftAlt", "RightAlt", "LeftShift", "RightShift" };
-		foreach (string value in array)
-		{
-			if ((bool)getKey.Invoke(null, new object[1] { Enum.Parse(enumType, value) }))
-			{
-				return true;
-			}
-		}
-		return false;
-	}
+	private static bool Modified() =>
+		Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl) ||
+		Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt) ||
+		Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
 	internal static void AfterUpdate(object __instance)
 	{
@@ -230,7 +295,7 @@ internal static class F11CombatCosts
 				view = null;
 				NativeCombatSurface.Close();
 			}
-			if (!flag && CampaignCosts.TaskForceMenuAvailable() && !Modified() && (bool)keyDown.Invoke(null, new object[1] { toggle.GetValue(__instance) }))
+			if (!flag && (bool)keyDown.Invoke(null, new object[1] { toggle.GetValue(__instance) }) && !Modified() && CampaignCosts.TaskForceMenuAvailable())
 			{
 				menuShown = !menuShown;
 				nextLines = 0.0;

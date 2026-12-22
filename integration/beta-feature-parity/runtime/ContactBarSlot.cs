@@ -116,7 +116,7 @@ internal static class ContactBarSlot
 	}
 
 	// True when SEST places the button: the panel lays its children out in a
-	// row and Standing Orders has no star column to its left.
+	// row and Standing Orders has no free star column to its left.
 	private static bool Handles(Panel panel, FrameworkElement template)
 	{
 		if (panel == null || template == null || panel.IsItemsHost)
@@ -128,13 +128,27 @@ internal static class ContactBarSlot
 			ColumnDefinitionCollection columns = grid.ColumnDefinitions;
 			int column = Grid.GetColumn(template);
 			bool leftIsStar = column > 0 && column - 1 < columns.Count && columns[column - 1].Width.IsStar && !IsOurs(grid, columns[column - 1]);
-			return !KeepsShift(leftIsStar);
+			// Flexible width alone does not mean the Flight Orders slot is free.
+			if (!KeepsShift(leftIsStar)) return true;
+			int row = Grid.GetRow(template);
+			var children = grid.Children;
+			for (int i = 0; i < children.Count; i++)
+			{
+				UIElement child = children[i];
+				if (child == template || child.Visibility == Visibility.Collapsed) continue;
+				if (child is FrameworkElement e && (e.Name == "ContactLogButton" || e.Tag as string == "ContactLogButton")) continue;
+				if (Covers(Grid.GetRow(child), Grid.GetRowSpan(child), row) &&
+					Covers(Grid.GetColumn(child), Grid.GetColumnSpan(child), column - 1)) return true;
+			}
+			return false;
 		}
 		return panel is StackPanel || panel is WrapPanel || panel is DockPanel;
 	}
 
 	// Contact Log's own shift works where a star column to the left of
 	// Standing Orders leaves room (the unit panel up to 0.9.3-261204b).
+	internal static bool Covers(int start, int span, int index) => index >= start && index - start < Math.Max(1, span);
+
 	internal static bool KeepsShift(bool leftIsStar)
 	{
 		return leftIsStar;
