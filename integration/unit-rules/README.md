@@ -34,6 +34,14 @@ The same rules are applied two ways:
 `integration/beta-feature-parity/runtime/UnitRulesData.g.cs`;
 `tools/tests/test_unit_rules.py` fails when the two differ.
 
+The rules reach the units of MNO's own packs as well, so the patches are only
+complete once every pack is built. `tools/build_all.py` therefore runs SEST
+Replenishment's builder, which writes them, a second time after the last pack
+(`AFTER_EVERY_PACK`). On a clean tree its first turn comes before SEST World
+Campaign, which has to build later and adds five hull names old saves use.
+Each is an `#!alias` of a current hull, read without that hull's patches, so
+it needs a patch under its own name (`tools/tests/test_build_all.py`).
+
 The merge model in `unit_rules.py` follows the game's file reader
 (`SeaPower.IniHandler`), read line by line in the game's code for builds
 261216 and 261116 on 22 Dec 2026:
