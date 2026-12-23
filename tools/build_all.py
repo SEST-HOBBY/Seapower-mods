@@ -7,8 +7,9 @@ integration/*/SEST_*/aircraft/), so on a clean tree it must build after the
 packs it reads. That edge is declared in data/mod-catalog.json's local_packs
 registry as "build_after" — this script topologically sorts on it, so the
 ordering can never again be satisfied only by accident of alphabetical
-iteration. Once every pack is built it writes the combat cost list, which
-reads SEST_Campaign's missions, and then consolidates the dist.
+iteration. Once every pack is built it runs the steps that read all of them
+(AFTER_EVERY_PACK: the unit rules, the combat cost list, the Gallery's spec
+sheet) and then consolidates the dist.
 
     python3 tools/build_all.py               # rebuild every pack in order
     python3 tools/build_all.py --from-scratch  # delete pack output first, then
@@ -56,6 +57,41 @@ def ordered_packs():
     for pack in packs:
         visit(pack)
     return out
+
+
+# What runs once every pack is built, in this order. Each step reads output of
+# packs that build after its owner, so the owner's own turn cannot write it on
+# a clean tree: there, those packs do not exist yet.
+AFTER_EVERY_PACK = (
+    # The unit rules (integration/unit-rules) reach every unit of every pack,
+    # and SEST_Replenishment's builder writes their patches. Packs that build
+    # after it ship units too. SEST_World_Campaign has to build after it,
+    # because its fleets name units from every other pack, and it adds five
+    # hull names that old saves use (ch_ffg_jvh and four Indian Navy hulls).
+    # On --from-scratch those hulls did not exist in SEST_Replenishment's own
+    # turn, so the build came out five reload patches short of the committed
+    # pack (found 22 Dec 2026 by the gates job). Its builder therefore runs a
+    # second time here, with every pack in place. It has to come before the
+    # spec sheet, which reads the patches.
+    ("unit rules over every pack (SEST_Replenishment, built again)",
+     "integration/replenishment/build_patch.py"),
+    # The combat cost list (docs/combat-costs/cost-list.md and .csv) reads
+    # SEST_Campaign's built missions, and SEST_Campaign builds after
+    # SEST_Combat_Costs (its build_after names the cost pack), so the list is
+    # written here rather than by the cost pack's own turn - which on
+    # --from-scratch runs before any mission exists.
+    ("combat cost list (docs/combat-costs)",
+     "integration/combat-costs/build_pack.py", "--list"),
+    # The Gallery's spec sheet (SEST_Gallery/Gallery/specs.js) reads every
+    # pack's built units - SEST_Stat_Fixes' overwrite patches included, which
+    # build after SEST_Gallery - and the cost list just written, so it is
+    # written here, before consolidation copies SEST_Gallery into the dist.
+    ("Gallery spec sheet (specs.js)",
+     "tools/build_encyclopedia_specs.py"),
+    # Final stage: merge the per-pack outputs into the one deployable pack.
+    ("SEST_Integration (dist)",
+     "tools/consolidate_packs.py"),
+)
 
 
 # Generated output is committed, and .gitattributes pins every .ini in it to
@@ -127,33 +163,12 @@ def main():
     if failed:
         sys.exit(f"{len(failed)} builder(s) failed: {', '.join(failed)}")
 
-    # The combat cost list (docs/combat-costs/cost-list.md and .csv) reads
-    # SEST_Campaign's built missions, and SEST_Campaign builds after
-    # SEST_Combat_Costs (its build_after names the cost pack), so the list is
-    # written here, once every pack is built, rather than by the cost pack's
-    # own turn above - which on --from-scratch runs before any mission exists.
-    run = subprocess.run([sys.executable, str(ROOT / "integration" / "combat-costs" / "build_pack.py"),
-                          "--list"], cwd=ROOT, capture_output=True, text=True)
-    print(("  ok      " if run.returncode == 0 else "  FAILED  ") + "combat cost list (docs/combat-costs)")
-    if run.returncode != 0:
-        sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
-
-    # The Gallery's spec sheet (SEST_Gallery/Gallery/specs.js) reads every
-    # pack's built units - SEST_Stat_Fixes' overwrite patches included, which
-    # build after SEST_Gallery - and the cost list just written, so it is
-    # written here, before consolidation copies SEST_Gallery into the dist.
-    run = subprocess.run([sys.executable, str(ROOT / "tools" / "build_encyclopedia_specs.py")],
-                         cwd=ROOT, capture_output=True, text=True)
-    print(("  ok      " if run.returncode == 0 else "  FAILED  ") + "Gallery spec sheet (specs.js)")
-    if run.returncode != 0:
-        sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
-
-    # Final stage: merge the per-pack outputs into the one deployable pack.
-    run = subprocess.run([sys.executable, str(ROOT / "tools" / "consolidate_packs.py")],
-                         cwd=ROOT, capture_output=True, text=True)
-    print(("  ok      " if run.returncode == 0 else "  FAILED  ") + "SEST_Integration (dist)")
-    if run.returncode != 0:
-        sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
+    for label, script, *arguments in AFTER_EVERY_PACK:
+        run = subprocess.run([sys.executable, str(ROOT / script), *arguments],
+                             cwd=ROOT, capture_output=True, text=True)
+        print(("  ok      " if run.returncode == 0 else "  FAILED  ") + label)
+        if run.returncode != 0:
+            sys.exit("    " + (run.stdout + run.stderr).strip().replace("\n", "\n    "))
 
     fixed = normalise_newlines()
     if fixed:
