@@ -65,5 +65,19 @@ class TheHullWithSpacesInItsName(unittest.TestCase):
         self.assertEqual(cut, [])
 
 
+class TheReloadCheckReadsItTheSameWay(unittest.TestCase):
+    def test_the_patch_counts_for_the_hull_it_names(self):
+        """tools/check_reloadable.py took the same patch for a hull called
+        "Project", so two launchers of the real hull counted as unflagged."""
+        import check_reloadable as r
+        patched = r.patched_launchers()
+        if not any(hull == SPACED for _, hull in patched):
+            self.assertFalse((r.DIST / "vessels_overwrite" / f"{SPACED}_Reload_SEST.ini").is_file(),
+                             "the dist ships the patch and the check does not count it for its hull")
+            self.skipTest("the rule no longer reaches this hull")
+        self.assertTrue(patched[("vessels", SPACED)])
+        self.assertNotIn(("vessels", "Project"), patched)
+
+
 if __name__ == "__main__":
     unittest.main()
