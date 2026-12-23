@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (128): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (126): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a unit the player can buy        <<E-3G>>
   3459682829    a model a unit draws             A-10C
@@ -62,7 +62,6 @@ across every campaign in the pack.
   3384079999    a unit a mission places          Humpback Whale
   3717610332    a unit a mission places          IL-78 TANKER
   3686449681    a unit a mission places          Iran UAV Shahed 238
-  3681748718    a unit a mission places          ISKANDER-M
   3505420313    a unit the player can buy        Italian Navy Mod
   3591563716    a squadron a flight comes from   J-20 (歼-20 威龙)
   3801549552    a weapon a loadout hangs         J-36 Tailless Fighter
@@ -121,7 +120,7 @@ across every campaign in the pack.
   3503594612    a unit a mission places          SU-57 Felon (重刑犯)
   3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
   3683253079    a unit a mission places          Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
-  3732654992    a model a unit draws             THE REDFOR MOD
+  3732654992    a unit a mission places          THE REDFOR MOD
   3780118683    a unit a mission places          Tu-214R Family (图-214R家族)
   3395022688    a weapon a loadout hangs         Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
   3486502935    a unit a mission places          Type 003 Fujian / Type 004 CVN Aircraft Carriers
@@ -134,8 +133,6 @@ across every campaign in the pack.
                                                    asked for by: Anduril Maritime Drones, B-2 Spirit, B-21 Raider, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
   3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod, Modern US Navy
-  3408662804    required by another mod          Iskander TBM
-                                                   asked for by: ISKANDER-M
   3559495372    required by another mod          Lockheed AC-130 Pack
                                                    asked for by: FAMM and MACE Loadouts
   3470643173    required by another mod          Type 12 SSM-ER Anti-Ship Missile System
@@ -143,13 +140,11 @@ across every campaign in the pack.
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines
                                                    asked for by: U.S. Navy 2027 Capabilities mod
 
-1b. ONLY FOR THE DISPATCHES (33): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
+1b. ONLY FOR THE DISPATCHES (31): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
 itself never loads them. Keep them installed anyway: SETUP checks every
 mod in LOAD-ORDER.txt and stops if one is missing.
 
   3438479626    a unit a mission places          1143.5 Kuznetsov
-  3587091564    a unit a mission places          3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
-  3673908868    a unit a mission places          <<Tu-16N>>
   3414146266    a unit a mission places          A-10A Thunderbolt II
   3425450153    a squadron a flight comes from   AH-64 Apache
   3461091581    a unit a mission places          Air Deck Operations Upgrade - Nimitz (2000s)
@@ -158,6 +153,7 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3558173926    a unit a mission places          David's Sling
   3448845252    a unit a mission places          F-117 Nighthawk
   3373960386    a unit a mission places          Flight Deck Ops
+  3408662804    a unit a mission places          Iskander TBM
   3406985435    a unit a mission places          Kirov-class (Pyotr Velikiy Upgrade)
   3740293822    a unit a mission places          McDonnell Douglas KC-10A Extender - Strategic Tanker
   3716049886    a unit a mission places          MORE SU-24M VARIANTS
@@ -172,7 +168,6 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3461519690    a unit a mission places          SCUD-B
   3455931957    a unit a mission places          Sea Lynx
   3551676319    a unit a mission places          SEJJIL (Iran Ballistic Missiles)
-  3762023575    a unit a mission places          Su-30SM2
   3711297532    a squadron a flight comes from   Thailand: The Siam Shield
   3509329205    a unit a mission places          TU-160 Blackjack
   3411341227    a unit a mission places          Tu-95K-22 Bear G MOD
@@ -232,7 +227,7 @@ map, salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (34): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (29): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -256,17 +251,12 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3840530663    other campaigns                  Mil Mi-6 Hook
   3833955155    other campaigns                  Modern JMSDF Submarines
   3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
-  3853598658    other campaigns                  MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
   3779799226    other campaigns                  Operation STEADFAST LANTERN
   3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
   3731931836    other campaigns                  Prithvi TBM (大地弹道导弹)
-  3832576339    other campaigns                  RBS 15 KA - Swedish Coastal Missile Battery
-  3835631007    other campaigns                  Saab JAS 39 Gripen - JAS 39A and JAS 39C
   3628247436    other campaigns                  Sea Venom - Aquilon
   3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
-  3829171147    other campaigns                  Swedish Army Air Defence (Tridon Mk2)
-  3840452782    other campaigns                  Swedish Army Air Defence - Giraffe 4A
-  3836364774    other campaigns                  Swedish Army Radar UndE 23 (Giraffe AMB)
+  3836992660    other campaigns                  Swedish Armed Forces - Combined pack
   3491248180    other campaigns                  The Royal Navy
   3709961172    other campaigns                  The Second Northern War
   3672072359    other campaigns                  Ultimate Missile Workshop

@@ -1,6 +1,6 @@
 Southern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-161 items, in canonical load order. NOT the Workshop item's
+157 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -118,7 +118,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3716049886    # MORE SU-2
 https://steamcommunity.com/sharedfiles/filedetails/?id=3806466625    # V-22 Osprey / SV-22 2024 ASW prototype
 https://steamcommunity.com/sharedfiles/filedetails/?id=3810611344    # MV-75 Cheyenne II
 https://steamcommunity.com/sharedfiles/filedetails/?id=3551621846    # SOVIET/RUSSIAN MODERN RADARS
-https://steamcommunity.com/sharedfiles/filedetails/?id=3587091564    # 3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3681873198    # Pickup truck extension
 https://steamcommunity.com/sharedfiles/filedetails/?id=3729578404    # PLA Shenyang J-11BS
 https://steamcommunity.com/sharedfiles/filedetails/?id=3729579342    # PLA Sukhoi Su-27UBK
@@ -138,14 +137,12 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3493115616    # EMAD
 https://steamcommunity.com/sharedfiles/filedetails/?id=3673703427    # Fattah-1
 https://steamcommunity.com/sharedfiles/filedetails/?id=3672497668    # Fattah-2
 https://steamcommunity.com/sharedfiles/filedetails/?id=3451166840    # Su-25 Frogfoot
-https://steamcommunity.com/sharedfiles/filedetails/?id=3762023575    # Su-30SM2
 https://steamcommunity.com/sharedfiles/filedetails/?id=3503594612    # SU-57 Felon (重刑犯)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3434072450    # Sukhoi Flanker Family (苏霍伊侧卫家族)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3683253079    # Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3558173926    # David's Sling
 https://steamcommunity.com/sharedfiles/filedetails/?id=3502273861    # ARRW (AGM-183)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3509329205    # TU-160 Blackjack
-https://steamcommunity.com/sharedfiles/filedetails/?id=3673908868    # <<Tu-16N>>
 https://steamcommunity.com/sharedfiles/filedetails/?id=3780118683    # Tu-214R Family (图-214R家族)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3411341227    # Tu-95K-22 Bear G MOD
 https://steamcommunity.com/sharedfiles/filedetails/?id=3715323261    # Tu-95MS (X-101)
@@ -156,7 +153,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3782020901    # Y-20 / KJ
 https://steamcommunity.com/sharedfiles/filedetails/?id=3796349767    # YF-23 Black Widow II
 https://steamcommunity.com/sharedfiles/filedetails/?id=3601891050    # Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3408662804    # Iskander TBM
-https://steamcommunity.com/sharedfiles/filedetails/?id=3681748718    # ISKANDER-M
 https://steamcommunity.com/sharedfiles/filedetails/?id=3470643173    # Type 12 SSM-ER Anti-Ship Missile System
 https://steamcommunity.com/sharedfiles/filedetails/?id=3571718093    # Road Mobile ICBMs (Topol-M, DF-41)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3603306548    # Russian Ground Enhancement Series 1: Artillery

@@ -10133,6 +10133,10 @@
     "mm_sh-3_91": 39,
     "mr_gripen_jas39a": 46,
     "mr_gripen_jas39c": 46,
+    "mr_gripen_jas39e": 46,
+    "mr_viggen_aj37": 46,
+    "mr_viggen_ajs37": 46,
+    "mr_viggen_ja37": 46,
     "msdvd_tu-214_AEW": 242,
     "msdvd_tu-214r": 242,
     "msdvd_tu-214r_F": 39,
@@ -10397,7 +10401,14 @@
     "spa_sh-60bv1": 39,
     "spa_sh-60bv1_block1": 39,
     "sv22_2024_osprey": 39,
+    "swe_a32a": 78,
+    "swe_j29f": 46,
+    "swe_j32b": 46,
+    "swe_j32e": 46,
+    "swe_j35f": 46,
     "swe_loyaleye": 242,
+    "swe_s100b": 242,
+    "swe_s100d": 242,
     "tha_ab212": 39,
     "tha_S-70B-7_Seahawk": 39,
     "thai_a330_mrtt": 242,
@@ -11099,6 +11110,10 @@
     "rocn_ss_hai_shih": 96,
     "ru_cv_varyag": 910,
     "swe_fsg_visby_v5": 39,
+    "swe_goteborg": 28,
+    "swe_norrkoping": 19,
+    "swe_norrkoping_r": 21,
+    "swe_stockholm": 27,
     "tha_aor_chula": 19,
     "tha_ff_053HT_H": 83,
     "tha_ff_cannon": 73,
@@ -18110,6 +18125,30 @@
       "tier": 0
     },
     {
+      "unit": "swe_goteborg",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping_r",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_stockholm",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
       "unit": "mr_gripen_jas39a",
       "side": "blue",
       "nation": "Sweden",
@@ -18124,7 +18163,70 @@
       "aircraft": true
     },
     {
+      "unit": "mr_gripen_jas39e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_aj37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ajs37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ja37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "se_jas-39",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_a32a",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j29f",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j35f",
       "side": "blue",
       "nation": "Sweden",
       "tier": 0,
@@ -18139,6 +18241,20 @@
     },
     {
       "unit": "swe_loyaleye",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100d",
       "side": "blue",
       "nation": "Sweden",
       "tier": 3,
