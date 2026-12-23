@@ -1532,7 +1532,7 @@ MISSIONS.append(dict(
             "them within about five minutes, above fifty thousand feet and close, on a "
             "vector toward the tanker track. Their AEW aircraft is behind them and their own "
             "tanker is behind that, which tells you this was planned. A tanker with aircraft "
-            "on its hoses flies straight and slow.\\n\\nRECOVERY LINE: The blue circle marked "
+            "on its hoses flies straight and slow.\\n\\nRECOVERY LINE: The circle labelled "
             "RECOVERY LINE on your map, forty miles across, 170 miles south-south-west of "
             "TEXACO's station on the direct track to Darwin and beyond the interceptors' "
             "reach. The operation is complete when TEXACO 41 is inside that circle with at "
