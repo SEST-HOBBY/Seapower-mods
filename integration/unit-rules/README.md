@@ -34,10 +34,35 @@ The same rules are applied two ways:
 `integration/beta-feature-parity/runtime/UnitRulesData.g.cs`;
 `tools/tests/test_unit_rules.py` fails when the two differ.
 
-The merge model in `unit_rules.py` follows `SeaPower.IniHandler.open` (read
-for the loadout merge, 261216): patches first and top of the Mod Manager list
-first, the first value of a key wins, an `#!alias` file reads its target as
-shipped (a patch must name the alias path), prepends fill what is left.
+The rules reach the units of MNO's own packs as well, so the patches are only
+complete once every pack is built. `tools/build_all.py` therefore runs SEST
+Replenishment's builder, which writes them, a second time after the last pack
+(`AFTER_EVERY_PACK`). On a clean tree its first turn comes before SEST World
+Campaign, which has to build later and adds five hull names old saves use.
+Each is an `#!alias` of a current hull, read without that hull's patches, so
+it needs a patch under its own name (`tools/tests/test_build_all.py`).
+
+The merge model in `unit_rules.py` follows the game's file reader
+(`SeaPower.IniHandler`), read line by line in the game's code for builds
+261216 and 261116 on 22 Dec 2026:
+
+- Every `.ini` of every mod, in any folder, is scanned for `#!extend` and
+  `#!prepend` lines before its first section; a line may name several files.
+- A unit is read in this order and a key keeps the first value it meets:
+  its `#!extend` files (top of the Mod Manager list first), its own file, the
+  files that one copies with `#!copy`, its `#!prepend` files, then the target
+  of every `#!alias` line met on the way. A copied file or an alias target is
+  read as shipped, so a patch must name the unit's own path.
+- A section named twice in one file is read once (the second is ignored,
+  unless a patch read earlier opened that section), a header that starts with
+  a space, `=`, `-` or `*` is decoration, and `#!repeat` blocks are stamped
+  out first.
+
+The model's reading of a file was compared with the game's own two reading
+routines, compiled from a decompile outside the repository, on all 20,846
+`.ini` files of the capture and on the units that have patches, copies or
+prepend files: no difference. The game's container-grid and animation templates,
+which only add container and animation keys after reading, are not modelled.
 
 ## Rules
 
@@ -46,13 +71,20 @@ setting of its own can be reloaded alongside a supply ship. Hulls of any mod
 and any era; the game's own ships keep the developers' calibration.
 
 Reach on the captured mods (22 Dec 2026, with MNO's other packs installed):
-519 hulls, 3,031 launchers. Since December 2026 this rule is how SEST
-Replenishment carries the reload setting: 507 hulls get a patch
-(`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,947 launchers, 51 mods and two
+520 hulls, 3,035 launchers. Since December 2026 this rule is how SEST
+Replenishment carries the reload setting: 508 hulls get a patch
+(`vessels_overwrite/<hull>_Reload_SEST.ini`, 2,951 launchers, 52 mods and two
 MNO packs) and 12 hulls the pack ships whole for another reason (its supply
-ships, hulls with a repair) carry the same 84 launchers in the copy. The 326
-hull copies MNO shipped for this one key are gone, so those authors' updates
-reach the player again.
+ships, hulls with a repair) carry the same 84 launchers in the copy. (MNO
+1.2.3 has 506 of the patches: it leaves the Wasp as 1.2.2 had it, and
+`usn_cg_steelfin`, which copies the game's Bunker Hill with `#!copy`, was
+first reached when the model learnt that line; MNO Runtime reaches it in play
+either way.) The 326
+hull copies MNO shipped for this one key are gone from the build, so those
+authors' updates reach the player again. MNO 1.2.3 itself removed 187 of them
+and kept 139: a copy in the published item also carries hull sizes the game
+measured at upload, and for 136 of those the author's file has none or other
+ones.
 
 Against the copies it replaced: every launcher they flagged still reloads.
 The rule's first form stopped at hulls out of service before 1990, which took

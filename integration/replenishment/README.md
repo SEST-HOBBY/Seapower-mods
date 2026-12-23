@@ -192,9 +192,11 @@ on those launchers and nothing else. The hull file stays its author's, so their 
 reaches the player with the flag still on it, and MNO Runtime applies the same rule at load
 time to hulls of mods this build has never seen.
 
-On the 22 Dec 2026 export: **3 031 launchers on 519 hulls** - 2 947 on 507 hulls by patch
-(51 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
-and the hulls with a broken store reference, below). A hull is shipped whole only when it
+On the 22 Dec 2026 export: **3 035 launchers on 520 hulls** - 2 951 on 508 hulls by patch
+(52 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
+and the hulls with a broken store reference, below). The 508th, `usn_cg_steelfin`, takes its
+launchers from the game's Bunker Hill with a `#!copy` line and has been reached since the
+model reads that line. A hull is shipped whole only when it
 needs more than the flag; `tools/check_pack_fidelity.py` fails a whole copy with no repair,
 and works every patch out again from the rule.
 
@@ -663,9 +665,10 @@ not gate depth and the restriction cannot be provided from data.
   holding the store has no round with or without this pack. `tools/check_dependencies.py`
   and `tools/check_weapon_employment.py` both report such inherited references without
   failing, and fail any this repo introduces.
-- **About three hundred hulls are frozen at the export they were built from.** Every fork is a
-  whole-file override, so an upstream update to one of these hulls does not reach the game
-  until the pack is rebuilt. Rebuild after every export; see `docs/packaging-and-recovery.md`.
+- **The 12 hulls the pack still ships whole are frozen at the export they were built from.**
+  A whole file is a whole-file override, so an upstream update to one of them does not reach
+  the game until the pack is rebuilt. Rebuild after every export; see
+  `docs/packaging-and-recovery.md`.
 - **No shore-side counterpart.** All 40 vanilla `port_*.ini` objects and every dock have zero
   supply keys, and no mod adds a land supply source.
 - **A carrier still cannot rearm its air wing at sea.** There is no way to top up a
