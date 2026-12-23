@@ -1,4 +1,4 @@
-﻿# Combat Cost Tracker 0.8.0
+# Combat Cost Tracker 0.8.0
 
 Requires **AnchorChain**. Independent of AC Pack and DryDock.
 Install `Weapon Costs` in `Sea Power_Data/StreamingAssets`, enable it in the mod manager, and restart.
@@ -231,3 +231,7 @@ Civilian fishing boats, the Sampan and remaining merchant entries now have estim
 ## Number formatting
 
 The overlay uses English number formatting: `157,600,000 USD`, `1,234.5 US work-years` and `0.000001 x GDP`. Commas group thousands; dots separate decimals, regardless of system language. INI prices still use a decimal point without thousands separators.
+
+## PLAN and Russian mod review (December 2026)
+
+The review adds 16 vessel, 52 aircraft, 135 ammunition and 187 land prices. New game estimates include fictional units, prototypes and satellite objects represented as aircraft. Notes identify catalog comparisons and historical program costs. Export packages can include shared equipment and initial stores. The estimates are for gameplay comparisons.

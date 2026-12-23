@@ -7,7 +7,7 @@
 [quote]When making your own S-400/S-300PMU battery you need to place FCR radars within its datalink range.92H6E FCR Radar for s-400 with 5nm datalink range and 30N6E2 FCR radar for S-300PMU with 1nm datalink range[/quote]  
 [b]Unit list:[/b]
 [list]
-    [*]Tu-16N air tanker
+    [*]Tu-16N air tanker [*]Mig-29A&UB (9.12)
     [*]TU-95MA strategic bomber
     [*]1L269 jammer
     [*]S-300PMU2 complex 
@@ -68,7 +68,7 @@
 [h3]Buk-M3[/h3]
 [img]https://i.imgur.com/pmEitff.jpeg[/img]
 
-[b]UPDATE 0.1 "TOP PLATING"[/b]
+[b]UPDATE 0.1 "TOP PLATING"[/b] [b]UPDATE 0.9 "Fulcrum"[/b]
 [b]UPDATE 0.2 "COASTLINE SENTINEL"[/b]
 [b]UPDATE 0.3 "APEX PREDATOR"[/b]
 [b]UPDATE 0.4 "SHTURMOVIK"[/b]
