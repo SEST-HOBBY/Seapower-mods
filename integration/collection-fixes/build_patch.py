@@ -2193,8 +2193,11 @@ FLAG_DIR = "ui/flag/sest"
 # Operation STEADFAST LANTERN left MNO's Required Items in the update after
 # 1.2.3 (optional campaign), but its table stays the one SEST builds on: it is
 # the fullest copy (172 nation flags), and the next one in the order holds 83.
-# It is used only while it is out of the load order.
+# SEST keeps that copy as its own source file (taken from the 23 Dec 2026
+# capture), so the build needs no subscription to the campaign. It is used
+# only while the campaign is out of the load order.
 FLAG_TABLE_KEPT = "3779799226"
+FLAG_TABLE_KEPT_FILE = Path(__file__).resolve().parent / "sources" / "flag-table-3779799226.ini"
 FLAG_SIZE_W = 128
 
 
@@ -2203,11 +2206,10 @@ def build_nation_flags():
     rank = load_rank()
     copies = sorted((rank.get(p.parts[-4], 10**5), p) for p in MODS.glob("*/ui/Default/Settings_UI_General.ini")
                     if p.parts[-4] in rank)
-    kept = MODS / FLAG_TABLE_KEPT / rel
+    kept = FLAG_TABLE_KEPT_FILE
     if FLAG_TABLE_KEPT not in rank:
         if not kept.is_file():
-            sys.exit(f"{kept}: the kept flag table is not in mods-source - capture {FLAG_TABLE_KEPT} "
-                     "again or re-check the flag table")
+            sys.exit(f"{kept}: the kept flag table is missing - re-check the flag table")
         copies.insert(0, (-1, kept))
     if not copies:
         sys.exit("no Workshop mod ships Settings_UI_General.ini any more - re-check the flag table")
@@ -2230,7 +2232,7 @@ def build_nation_flags():
         if isinstance(val, tuple):
             target = have.get(val[1].lower())
             if not target:
-                sys.exit(f"flag alias {key}: {val[1]} has no entry in {src.parts[-4]}'s file")
+                sys.exit(f"flag alias {key}: {val[1]} has no entry in {src.name}")
             lines.append(f"{key}={target}")
         else:
             png = gallery / f"{val}.png"
@@ -2245,7 +2247,7 @@ def build_nation_flags():
         added.append(key)
     body = m.group(1).rstrip("\n") + "\n; SEST Collection Fixes: nations used by units in the collection that had no flag,\n" \
         "; and four misspelt nation keys pointed at the flag they mean.\n" + "\n".join(lines) + "\n\n"
-    header = (f"; SEST Collection Fixes: {src.parts[-4]}'s copy (the load-order winner) with\n"
+    header = (f"; SEST Collection Fixes: {FLAG_TABLE_KEPT if src == FLAG_TABLE_KEPT_FILE else src.parts[-4]}'s copy (the load-order winner) with\n"
               f"; {len(added)} [NationFlags] entries added at the end of that section.\n")
     (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
     (OUT / rel).write_text(header + text[:m.start(1)] + body + text[m.end(1):], encoding="utf-8")
