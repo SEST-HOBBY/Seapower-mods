@@ -84,33 +84,57 @@ def render(campaign):
     return json.dumps(campaign, indent=2, ensure_ascii=True) + "\n"
 
 
-def main():
-    cfg = json.loads(SPEC.read_text(encoding="utf-8"))
-    new = build(json.loads(ORIGINAL.read_text(encoding="utf-8")), cfg)
-    from modern_world import modernise, operations_manifest
+def world(original, cfg, resolves=None):
+    """The finished GCO world: every layer in the order of the published file."""
+    new = build(original, cfg)
+    from modern_world import modernise
     new = modernise(new)
     # 2028 order-of-battle detail: the new mod units in the existing fleets.
     import fleet_detail
-    sys.path.insert(0, str(ROOT / "integration" / "campaign"))
-    import build_pack as bp
-    new = fleet_detail.apply(new, resolves=lambda uid: bp.unit_file(uid)[1] is not None)
+    new = fleet_detail.apply(new, resolves=resolves) if resolves else fleet_detail.apply(new)
+    # DCM's own enemy feints and demonstrations, and its cable-tap recon
+    # order (16 Dec 2026); the cable for each side is in sest-cable-taps.json.
+    # They only set keys, and come first because the published file has their
+    # keys before the land keys of 1.2.2.
+    import world_distractions
+    import world_cable_taps
+    new = world_cable_taps.apply(world_distractions.apply(new))
+    # MNO 1.2.2: the southern bases, lanes and labels, the base helicopter
+    # forces that left, DCM's land keys. MNO 1.2.3: no purchase-list unit the
+    # default public game build lacks.
+    import southern_access
+    new = southern_access.leave_out(southern_access.apply(new))
     # The Arctic east of the Kola: the bases, forces and lanes the Northern Sea
     # Route campaign held until GCO became the one dynamic campaign.
     import arctic_theatre
     new = arctic_theatre.apply(new)
-    # DCM's own enemy feints and demonstrations, and its cable-tap recon
-    # order (16 Dec 2026); the cable for each side is in sest-cable-taps.json.
-    import world_distractions
+    # Real ground forces at the bases (garrisons, air defence, troops).
+    sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
+    import land_warfare
+    land_warfare.apply(new)
+    return new
+
+
+def main():
+    cfg = json.loads(SPEC.read_text(encoding="utf-8"))
+    from modern_world import operations_manifest
+    sys.path.insert(0, str(ROOT / "integration" / "campaign"))
+    import build_pack as bp
+    import southern_access
     import world_cable_taps
-    new = world_cable_taps.apply(world_distractions.apply(new))
+    new = world(json.loads(ORIGINAL.read_text(encoding="utf-8")), cfg,
+                resolves=lambda uid: bp.unit_file(uid)[1] is not None)
     # Shipyard service years for the SEST runtime (WorldShipyard.cs). DCM's
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
     service_years.write(new)
     output = PACK / cfg["campaign"]["folder"] / "campaign.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render(new), encoding="utf-8")
-    (output.parent / "sest_operations.json").write_text(render(operations_manifest(new)), encoding="utf-8")
+    # The published campaign.json ends without a line break (the 1.2.2 kit wrote
+    # it so); tools/tests/test_southern_access.py holds this file to those bytes.
+    output.write_text(render(new).rstrip("\n"), encoding="utf-8")
+    (output.parent / "sest_operations.json").write_text(
+        render(southern_access.operations(operations_manifest(new))), encoding="utf-8")
     # The cable a player of each side may tap, for the SEST runtime (WorldCableTap.cs).
     world_cable_taps.write(output.parent, new)
     # World weather for the SEST runtime (WorldClimate.cs); campaign.json is not changed.

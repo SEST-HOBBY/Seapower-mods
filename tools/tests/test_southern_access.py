@@ -1,0 +1,103 @@
+"""The world builder writes the Global Command Operations world that is on Steam.
+
+MNO 1.2.2 and 1.2.3 were published from kits, and for a time the builder still
+wrote the 1.2 world. These tests hold the builder's committed output to the
+published bytes, and the named 1.2.2 changes (sest-southern-access.json) to the
+positional record of that release.
+"""
+import hashlib
+import importlib.util
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORLD = ROOT / "integration/world-sandbox"
+BUILT = WORLD / "SEST_World_Campaign"
+GCO = "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+OPERATIONS = "dynamic_campaigns/sest-world-regions-2028/sest_operations.json"
+
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    loaded = importlib.util.module_from_spec(spec)
+    sys.modules[name] = loaded
+    spec.loader.exec_module(loaded)
+    return loaded
+
+
+class SouthernAccess(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "docs/releases/1.2.3"))
+        cls.rebuild = module("mno_123_rebuild_for_world", ROOT / "docs/releases/1.2.3/rebuild.py")
+        cls.southern = module("mno_southern_access", WORLD / "southern_access.py")
+        cls.spec = cls.southern.data()
+
+    def test_the_builder_output_is_the_published_campaign_plus_new_units(self):
+        """Key for key the published world; only the purchase list may have grown.
+
+        On the sources of 1.2.3 (feature/mno-r16 at 40ec2d207) the built file was
+        the published one byte for byte (sha256 a10f353e...). Authors' updates
+        since then add units, which the builder puts on sale: those may be added
+        to catalogue, values and yardChoices, and nothing else may differ.
+        """
+        raw = (BUILT / GCO).read_bytes()
+        self.assertFalse(raw.endswith(b"\n"))
+        built, published = json.loads(raw), json.loads(self.rebuild.payload(GCO))
+        self.assertEqual(list(built), list(published))
+        for key in published:
+            if key not in ("catalogue", "values", "yardChoices"):
+                self.assertEqual(built[key], published[key], key)
+        new = [entry["unit"] for entry in built["catalogue"]
+               if entry["unit"] not in {e["unit"] for e in published["catalogue"]}]
+        self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new], published["catalogue"])
+        self.assertEqual({u: v for u, v in built["values"].items() if u not in new}, published["values"])
+        self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
+
+    def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
+        built = json.loads((BUILT / OPERATIONS).read_bytes())
+        published = json.loads(self.rebuild.payload(OPERATIONS))
+        world = json.loads((BUILT / GCO).read_bytes())
+        self.assertEqual(built["counts"], {key: len(world[key]) for key in published["counts"]})
+        self.assertEqual(dict(built, counts=None), dict(published, counts=None))
+        self.assertEqual(list(built["geography"]), list(published["geography"]))
+
+    def test_the_named_changes_equal_the_positional_record_of_1_2_2(self):
+        """On the 1.2 world, apply() gives the published 1.2.2 file."""
+        recipe = json.loads((ROOT / "docs/releases/1.2.2/campaign-edits.json").read_bytes())[GCO]
+        world = json.loads((ROOT / "docs/releases/1.2.2/base" / GCO).read_bytes())
+        self.assertEqual(hashlib.sha256(json.dumps(world, sort_keys=True).encode()).hexdigest(), recipe["base"])
+        self.southern.apply(world, self.spec)
+        published = (ROOT / "docs/releases/1.2.2/update" / GCO).read_bytes()
+        self.assertEqual(json.dumps(world, indent=2).encode(), published)
+
+    def test_the_units_left_out_are_those_of_the_1_2_3_record(self):
+        recipe = json.loads((ROOT / "docs/releases/1.2.3/campaigns.json").read_bytes())
+        self.assertEqual(self.spec["default_build_lacks"], recipe["drop_units"])
+        world = json.loads((BUILT / GCO).read_bytes())
+        for unit in self.spec["default_build_lacks"]:
+            self.assertEqual(list(self.southern.uses(world, unit)), [])
+
+    def test_apply_stops_when_a_force_it_removes_is_gone(self):
+        world = json.loads((ROOT / "docs/releases/1.2.2/base" / GCO).read_bytes())
+        gone = self.spec["forces_removed"][0]
+        world["forces"] = [force for force in world["forces"] if force["name"] != gone]
+        with self.assertRaises(ValueError):
+            self.southern.apply(world, self.spec)
+
+    def test_apply_stops_on_a_base_the_world_already_has(self):
+        world = json.loads((ROOT / "docs/releases/1.2.2/base" / GCO).read_bytes())
+        world["bases"].append(dict(self.spec["bases"][0]))
+        with self.assertRaises(ValueError):
+            self.southern.apply(world, self.spec)
+
+    def test_the_career_start_is_the_published_3500(self):
+        world = json.loads((BUILT / GCO).read_bytes())
+        self.assertEqual(world["careerStarts"]["budget"], 3500)
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (232, 345, 64))
+        self.assertGreaterEqual(len(world["catalogue"]), 1732)
+
+if __name__ == "__main__":
+    unittest.main()
