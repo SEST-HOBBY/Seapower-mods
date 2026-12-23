@@ -93,15 +93,18 @@ def patched_launchers():
     for sub in ("vessels", "submarines"):
         for f in sorted((DIST / f"{sub}_overwrite").glob("*.ini")):
             text = read(f)
-            first = re.match(r"#!extend\s+(\S+)", text)
+            # The game reads the rest of the line as the path, spaces included,
+            # and a comma-separated list as several (tools/check_alias_bases.py).
+            first = re.match(r"#!extend[ \t]+([^\r\n]*)", text)
             if not first:
                 continue
-            target = Path(first.group(1).replace("\\", "/"))
-            if target.parent.as_posix() != sub:
-                continue
-            for name, body in SECTION.findall(text):
-                if FLAGGED.search(body):
-                    out[(sub, target.stem)].add(name.strip().lower())
+            for named in first.group(1).replace("\\", "/").split(","):
+                target = Path(named.strip())
+                if target.parent.as_posix() != sub:
+                    continue
+                for name, body in SECTION.findall(text):
+                    if FLAGGED.search(body):
+                        out[(sub, target.stem)].add(name.strip().lower())
     return out
 
 
