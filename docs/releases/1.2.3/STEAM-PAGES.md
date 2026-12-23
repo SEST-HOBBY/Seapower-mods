@@ -411,3 +411,11 @@ Thanks, that is exactly what we needed to know. You are right: 500 points bought
 
 One tip for the first week: the one-star posts off Cape Hatteras and west of Guam start in quiet waters, with nothing reported within 300 miles. The Luzon Strait post starts within reach of enemy aircraft.
 ```
+
+## 14 Follow-up reply to the player after two first battles
+
+Posted once on 23 December 2026 at 06:04 UTC in the same topic, with the owner's approval, after the two first battles at the default post recorded in the [README](README.md#play-test-of-the-steam-version). Block 13 had named four Flight IIA Burkes, and that group was the one lost in four minutes.
+
+```text
+One more thing, after fighting that first battle at the Luzon Strait ourselves: the weapon fits matter more than the number of ships. Four Flight IIA Burkes with 2000s weapons were sunk within four minutes by YJ-20s. Three Burkes with 2019 to 2025 weapons (SM-6, ESSM Block 2) were untouched after eight minutes of the same attack. So spend the 3,500 on the newest fits, or start at one of the quiet posts.
+```
