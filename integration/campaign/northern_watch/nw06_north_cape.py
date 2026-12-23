@@ -87,11 +87,13 @@ MISSION = dict(
         # 75 NM south-south-east, coming up from the Kola Inlet; the Yasen-M
         # is 36 NM ahead of her. Offsets are kept north-south: the mission
         # file counts an arcminute of longitude as a mile, three times the
-        # true distance at 72 N.
+        # true distance at 72 N. The Typhoons start 37 NM north-west of the
+        # group, 112 NM from Nakhimov: ahead of it, at 72.50 N, they were
+        # 59 NM off, inside her 108 NM missiles from the first second.
         "screen": S(72.95, 28.20, "Task group", heading=160),
         "flight": S(72.93, 28.26, "Ship's flight", heading=160, alt=500),
         "mpa": S(73.80, 27.60, "Poseidon", heading=160, alt=20000),
-        "cap": S(72.50, 27.20, "Typhoons", heading=120, alt=28000),
+        "cap": S(73.50, 27.20, "Typhoons", heading=120, alt=28000),
         "flag": S(71.75, 29.30, "Admiral Nakhimov", heading=340),
         "red_escort": S(71.84, 29.15, "Escorts", heading=340),
         "red_remnant": S(71.66, 29.42, "Gorshkov-class frigate", heading=340),
