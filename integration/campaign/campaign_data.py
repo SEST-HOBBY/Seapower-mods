@@ -234,18 +234,10 @@ EXCUSES = {
     # October 2026 subscriptions. "external": in the collection for a third-party
     # campaign or scenario, or content no SEST campaign places; still required,
     # because SETUP checks every mod in the order.
-    "swedish-army-tridon": (
-        "external", "Swedish Tridon Mk2 is available in the editor. The authored Task Force "
-        "missions do not place a Swedish ground detachment."),
-    "swedish-rbs-15-ka": (
-        "external", "The Swedish coastal battery is available in the editor. The Task Force "
-        "missions have no Swedish coastal battery assignment."),
-    "swedish-radar-unde-23": (
-        "external", "UndE 23 is an editor unit. The Task Force missions do not field its Swedish "
-        "radar detachment."),
-    "swedish-giraffe-4a": (
-        "external", "Giraffe 4A is an editor unit. The Task Force missions do not field its "
-        "Swedish radar detachment."),
+    "swedish-armed-forces": (
+        "external", "the Swedish Armed Forces combined pack: Gripens, the LoyalEye drone, "
+        "air defence, radars, coastal batteries and corvettes for the mission editor and "
+        "the world campaign; no authored mission places a Swedish unit"),
     "mil-mi-6-hook": (
         "external", "Mi-6A is available for historical scenarios in the editor. The Task Force "
         "transport assignments use other aircraft."),
@@ -387,15 +379,9 @@ EXCUSES = {
     "jmsdf-submarines": (
         "external", "JMSDF submarines for the mission editor and other campaigns "
         "(Pacific 2027 needs it); no authored mission names them"),
-    "saab-gripen-a-c": (
-        "external", "JAS 39A and 39C Gripens beside the JAS-39 Gripen mod SEST already "
-        "flies; no authored mission names them"),
     "plan-shandong": (
         "external", "the PLAN carrier Shandong and its deck helicopters; the authored "
         "missions' PLAN carriers are Liaoning and Fujian fits"),
-    "saab-loyaleye": (
-        "external", "a Swedish MQ-9B LoyalEye surveillance drone, outside every SEST "
-        "theatre; no authored mission names it"),
     "civil-airliners-mega-pack": (
         "external", "civilian airliners and freighters (`civ_` ids) for the mission editor; "
         "no authored mission places one"),
@@ -3281,7 +3267,7 @@ MISSIONS.append(dict(
         U("blue", "russian-navy-21", "rfn_ffg_11356", "escort",
           name="Admiral Grigorovich"),
         U("blue", "su-57", "wp_su-57", "cap", name="Felon 11"),
-        U("blue", "su-30sm2", "wp_su-30sm2", "cap", name="Flanker-H 12"),
+        U("blue", "the-redfor-mod", "wp_su-30sm2", "cap", name="Flanker-H 12"),
         U("blue", "mig-29-family", "wp_mig-29k", "cap", name="Fulcrum-D 13"),
         U("blue", "j-16a", "plaf_j16d", "cap", name="Lent escort"),
         U("blue", "tu-160", "wp_tu-160", "bomber", name="Blackjack 01",
@@ -3566,7 +3552,7 @@ MISSIONS.append(dict(
           route=_D6_HUNT, telegraph=3, enter=5),
         U("red", "j-50", "plan_j-50", "red_air", name="Silent 52",
           route=_D6_HUNT, telegraph=3, enter=5),
-        U("red", "3m25-meteorit", "wp_tu-95ma", "red_bomber", name="Meteorit 90",
+        U("red", "the-redfor-mod", "wp_tu-95ma", "red_bomber", name="Meteorit 90",
           loadout="AntiShip", enter=10),
         U("red", "pla-land-unit-pack", "pla_df-26b_tel", "complex",
           name="Relocatable launcher"),
@@ -3705,7 +3691,7 @@ MISSIONS.append(dict(
           route=[(-10.9, 130.1, 30000), (-6.5, 128.2, 30000)], telegraph=3),
         # Its own station: flying in the Bear's Vic took the out-of-play
         # tanker down to within 42 NM of weapons-free Tomcats.
-        U("red", "tu-16n", "wp_tu-16n", "tanker", name="Badger tanker",
+        U("red", "the-redfor-mod", "wp_tu-16n", "tanker", name="Badger tanker",
           weapons="Hold"),
         # Ahead of the Bear, then onto the strike detachment's station -
         # inside AA-7 reach of the CAP, which is where the sweep's job is.
@@ -4510,7 +4496,7 @@ MISSIONS.append(dict(
         # The radar mod's 17 Nov 2026 update replaced wp_nebou with wp_55zh6,
         # the 55Zh6-1 Nebo-UE.
         U("red", "nebo-u", "wp_55zh6", "nebo", name="Nebo-UE radar"),
-        U("red", "iskander-m", "wp_iskander_m", "tel", name="Iskander-M launcher"),
+        U("red", "the-redfor-mod", "wp_iskander_m", "tel", name="Iskander-M launcher"),
         U("red", "j-16-multirole", "plaaf_j16", "enclave", name="Enclave 21",
           loadout="AirToAir", alt=25000, route=[(-2.00, 136.40, 30000)], enter=10),
         U("red", "j-16-multirole", "plaaf_j16", "enclave", name="Enclave 22",

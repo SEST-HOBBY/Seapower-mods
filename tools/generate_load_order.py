@@ -152,7 +152,6 @@ NOTES = {
     "ground-upgrade-ifv": "below KC-135 so the game's [TOW_M2] holds",
     "s-500": "below S-400 SAM (the Flap Lid SEST places)",
     "s-300pmu2": "above S-400, S-500 and THE REDFOR MOD",
-    "iskander-m": "above THE REDFOR MOD (ss-26 mesh)",
 }
 
 # The canonical order this page explains but does not reproduce.
