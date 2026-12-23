@@ -4,10 +4,12 @@
 # features of SEST Runtime Fixes and UI Follow-up), R.A.T.S. Pop-Out Windows
 # and Group Manager (pop-out bridge, Contacts surface, Formation UI, compass,
 # Strike F8 window), Contact Log, Combat Cost Tracker, Identify Expanded and
-# R.A.T.S. Topographic Map with Rigging (topo on the planning maps); and MNO's
+# R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
+# mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
+# readout and MNO's own cursor notes kept off each other); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
-# ini save fix, loadout merge, unit rules, the mission editor's date and world
-# places, moving zoned weather (mission weather fronts, the sensors that see
+# ini save fix, loadout merge, unit rules, the mission editor's date, world
+# places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), gridded weather data sets and the
 # sensors' weather in DCM battles against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
@@ -101,6 +103,8 @@ t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampai
 t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
+t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
+t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
@@ -171,6 +175,7 @@ run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFi
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
+run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
@@ -179,6 +184,8 @@ run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$o
 python3 -I "$root/integration/generated-forces/forces.py" census --dump "$out/generated-forces-census.tsv" >/dev/null
 run generated-forces mono "$out/GeneratedForcesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/generated-forces-census.tsv" \
     "$root/integration/generated-forces/build-report.json" "$root/integration/generated-forces/missions"
+run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
+    "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
