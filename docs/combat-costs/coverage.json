@@ -875,16 +875,6 @@
         "CurrentYearCost": "50000",
         "Category": "Bomb"
       },
-      "ina_prithvi_ii": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "ina_prithvi_iii": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
       "iriaf_agm-23": {
         "WeaponCosts": "284211",
         "CurrentYearCost": "2000000",
@@ -2730,11 +2720,6 @@
         "CurrentYearCost": "5000",
         "Category": "Pod"
       },
-      "usaf_lgm-30g": {
-        "WeaponCosts": "232057",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
       "usaf_litening": {
         "WeaponCosts": "3000000",
         "CurrentYearCost": "3000000",
@@ -3478,11 +3463,6 @@
         "WeaponCosts": "1800",
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
-      },
-      "wp_rt-23": {
-        "WeaponCosts": "695036",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
       },
       "wp_s-13": {
         "WeaponCosts": "251",
@@ -6627,11 +6607,6 @@
         "CurrentYearCost": "12000000",
         "Category": "SAM platform"
       },
-      "ina_prithvi_tel": {
-        "LandCosts": "1000000",
-        "CurrentYearCost": "1000000",
-        "Category": "Vehicle"
-      },
       "iqa_mbt_t-55_70": {
         "LandCosts": "8000000",
         "CurrentYearCost": "8000000",
@@ -8187,11 +8162,6 @@
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
       },
-      "usaf_icbm_silo": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
       "warehouses_1": {
         "LandCosts": "200000000",
         "CurrentYearCost": "200000000",
@@ -8408,11 +8378,6 @@
         "Category": "Vehicle"
       },
       "wp_geran1_site": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
-      "wp_icbm_silo": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
@@ -24096,48 +24061,6 @@
     },
     {
       "kind": "land",
-      "target": "ina_prithvi_tel",
-      "origin": "completion",
-      "source": null,
-      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
-      "fields": {
-        "LandCosts": "1000000",
-        "CurrentYearCost": "1000000",
-        "Category": "Vehicle"
-      },
-      "completion": {
-        "model": "land_mobile",
-        "historical": "1000000",
-        "current": "1000000",
-        "category": "Vehicle",
-        "source": null,
-        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "500000",
-        "current_high": "2000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "land",
       "target": "iqa_mbt_t-55_70",
       "origin": "completion",
       "source": null,
@@ -37432,48 +37355,6 @@
     },
     {
       "kind": "land",
-      "target": "usaf_icbm_silo",
-      "origin": "completion",
-      "source": null,
-      "basis": "one missile launch platform/site, excluding separately costed missiles",
-      "fields": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
-      "completion": {
-        "model": "missile_site",
-        "historical": "20000000",
-        "current": "20000000",
-        "category": "Missile site",
-        "source": null,
-        "basis": "one missile launch platform/site, excluding separately costed missiles",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "10000000",
-        "current_high": "40000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "land",
       "target": "warehouses_1",
       "origin": "completion",
       "source": null,
@@ -39316,48 +39197,6 @@
     {
       "kind": "land",
       "target": "wp_geran1_site",
-      "origin": "completion",
-      "source": null,
-      "basis": "one missile launch platform/site, excluding separately costed missiles",
-      "fields": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
-      "completion": {
-        "model": "missile_site",
-        "historical": "20000000",
-        "current": "20000000",
-        "category": "Missile site",
-        "source": null,
-        "basis": "one missile launch platform/site, excluding separately costed missiles",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "10000000",
-        "current_high": "40000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "land",
-      "target": "wp_icbm_silo",
       "origin": "completion",
       "source": null,
       "basis": "one missile launch platform/site, excluding separately costed missiles",
@@ -54392,90 +54231,6 @@
         "confidence": "rough model",
         "current_low": "25000",
         "current_high": "100000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "ina_prithvi_ii",
-      "origin": "completion",
-      "source": null,
-      "basis": "tactical ballistic missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "5000000",
-        "current": "5000000",
-        "category": "Ballistic",
-        "source": null,
-        "basis": "tactical ballistic missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "ina_prithvi_iii",
-      "origin": "completion",
-      "source": null,
-      "basis": "tactical ballistic missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "5000000",
-        "CurrentYearCost": "5000000",
-        "Category": "Ballistic"
-      },
-      "completion": {
-        "model": "ballistic",
-        "historical": "5000000",
-        "current": "5000000",
-        "category": "Ballistic",
-        "source": null,
-        "basis": "tactical ballistic missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -70577,48 +70332,6 @@
     },
     {
       "kind": "weapon",
-      "target": "usaf_lgm-30g",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "232057",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "232057",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 1970,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "usaf_litening",
       "origin": "completion",
       "source": null,
@@ -77142,48 +76855,6 @@
     },
     {
       "kind": "weapon",
-      "target": "wp_rt-23",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "695036",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "695036",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 1987,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "wp_s-13",
       "origin": "completion",
       "source": null,
@@ -79237,9 +78908,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2587,
-      "historical_known": 2587,
-      "current_known": 2587,
+      "eligible": 2583,
+      "historical_known": 2583,
+      "current_known": 2583,
       "sest_eligible": 157,
       "sest_historical_known": 157,
       "sest_current_known": 157,
@@ -79264,9 +78935,9 @@
       "unknown": []
     },
     "land": {
-      "eligible": 585,
-      "historical_known": 585,
-      "current_known": 585,
+      "eligible": 582,
+      "historical_known": 582,
+      "current_known": 582,
       "sest_eligible": 27,
       "sest_historical_known": 27,
       "sest_current_known": 27,
@@ -89591,82 +89262,6 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "ina_prithvi_ii",
-        "owner": "3731931836",
-        "path": "mods-source/3731931836/ammunition/ina_prithvi_ii.ini",
-        "category": "Ballistic",
-        "type": "Missile",
-        "historical": "5000000",
-        "current": "5000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "tactical ballistic missile complete-round proxy",
-          "current": "tactical ballistic missile complete-round proxy"
-        },
-        "completion": {
-          "model": "ballistic",
-          "historical": "5000000",
-          "current": "5000000",
-          "category": "Ballistic",
-          "source": null,
-          "basis": "tactical ballistic missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "2500000",
-        "current_high": "10000000"
-      },
-      {
-        "kind": "weapon",
-        "id": "ina_prithvi_iii",
-        "owner": "3731931836",
-        "path": "mods-source/3731931836/ammunition/ina_prithvi_iii.ini",
-        "category": "Ballistic",
-        "type": "Missile",
-        "historical": "5000000",
-        "current": "5000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "tactical ballistic missile complete-round proxy",
-          "current": "tactical ballistic missile complete-round proxy"
-        },
-        "completion": {
-          "model": "ballistic",
-          "historical": "5000000",
-          "current": "5000000",
-          "category": "Ballistic",
-          "source": null,
-          "basis": "tactical ballistic missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "2500000",
-        "current_high": "10000000"
       },
       {
         "kind": "weapon",
@@ -124058,44 +123653,6 @@
       },
       {
         "kind": "weapon",
-        "id": "usaf_lgm-30g",
-        "owner": "3556629790",
-        "path": "mods-source/3556629790/ammunition/usaf_lgm-30g.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "232057",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "232057",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 1970,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 1970,
-        "current_low": "1000000",
-        "current_high": "4000000"
-      },
-      {
-        "kind": "weapon",
         "id": "usaf_litening",
         "owner": "3459682829",
         "path": "mods-source/3459682829/ammunition/usaf_litening.ini",
@@ -145715,44 +145272,6 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "wp_rt-23",
-        "owner": "3556629790",
-        "path": "mods-source/3556629790/ammunition/wp_rt-23.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "695036",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "695036",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 1987,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 1987,
-        "current_low": "1000000",
-        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -209466,44 +208985,6 @@
       },
       {
         "kind": "land",
-        "id": "ina_prithvi_tel",
-        "owner": "3731931836",
-        "path": "mods-source/3731931836/land_units/ina_prithvi_tel.ini",
-        "category": "Vehicle",
-        "type": "MobileUnit",
-        "historical": "1000000",
-        "current": "1000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
-          "current": "generic mobile military platform hardware proxy, excluding ammunition"
-        },
-        "completion": {
-          "model": "land_mobile",
-          "historical": "1000000",
-          "current": "1000000",
-          "category": "Vehicle",
-          "source": null,
-          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "500000",
-          "current_high": "2000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "500000",
-        "current_high": "2000000"
-      },
-      {
-        "kind": "land",
         "id": "iqa_mbt_t-55_70",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/iqa_mbt_t-55_70.ini",
@@ -221494,44 +220975,6 @@
       },
       {
         "kind": "land",
-        "id": "usaf_icbm_silo",
-        "owner": "3556629790",
-        "path": "mods-source/3556629790/land_units/usaf_icbm_silo.ini",
-        "category": "Missile site",
-        "type": "MissileSite",
-        "historical": "20000000",
-        "current": "20000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "one missile launch platform/site, excluding separately costed missiles",
-          "current": "one missile launch platform/site, excluding separately costed missiles"
-        },
-        "completion": {
-          "model": "missile_site",
-          "historical": "20000000",
-          "current": "20000000",
-          "category": "Missile site",
-          "source": null,
-          "basis": "one missile launch platform/site, excluding separately costed missiles",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "10000000",
-          "current_high": "40000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "10000000",
-        "current_high": "40000000"
-      },
-      {
-        "kind": "land",
         "id": "warehouses_1",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/warehouses_1.ini",
@@ -223193,44 +222636,6 @@
         "id": "wp_geran1_site",
         "owner": "3732654992",
         "path": "mods-source/3732654992/land_units/wp_geran1_site.ini",
-        "category": "Missile site",
-        "type": "MissileSite",
-        "historical": "20000000",
-        "current": "20000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "one missile launch platform/site, excluding separately costed missiles",
-          "current": "one missile launch platform/site, excluding separately costed missiles"
-        },
-        "completion": {
-          "model": "missile_site",
-          "historical": "20000000",
-          "current": "20000000",
-          "category": "Missile site",
-          "source": null,
-          "basis": "one missile launch platform/site, excluding separately costed missiles",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "10000000",
-          "current_high": "40000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "10000000",
-        "current_high": "40000000"
-      },
-      {
-        "kind": "land",
-        "id": "wp_icbm_silo",
-        "owner": "3556629790",
-        "path": "mods-source/3556629790/land_units/wp_icbm_silo.ini",
         "category": "Missile site",
         "type": "MissileSite",
         "historical": "20000000",
@@ -227028,17 +226433,17 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1339,
+      "weapon": 1331,
       "vessel": 198,
       "aircraft": 222,
-      "land": 1143
+      "land": 1137
     },
     "known_fields_preserved": 7714,
     "category_counts": {
-      "Ballistic": 29,
+      "Ballistic": 27,
       "Decoy": 73,
       "Gun": 255,
-      "ASM": 421,
+      "ASM": 419,
       "AAM": 274,
       "Rocket": 37,
       "Pod": 265,
@@ -227129,10 +226534,10 @@
       "AAA": 19,
       "Radar": 71,
       "Armour": 37,
-      "Vehicle": 113,
+      "Vehicle": 112,
       "SAM platform": 123,
       "Airbase": 54,
-      "Missile site": 63,
+      "Missile site": 61,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,

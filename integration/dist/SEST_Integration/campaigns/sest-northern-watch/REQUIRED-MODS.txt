@@ -57,7 +57,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (217): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (212): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -139,7 +139,6 @@ shared file wins for the mods above.
   3818251045    Group Manager
   3384079999    Humpback Whale
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
-  3556629790    ICBM silos
   3790594162    Identify Expanded
   3717610332    IL-78 TANKER
   3549377308    Iran Bell-212
@@ -155,7 +154,6 @@ shared file wins for the mods above.
   3854411880    Ka-52K Katran (alt-history 1985)
   3744475027    KC-46A Pegasus - Strategic Tanker
   3559495372    Lockheed AC-130 Pack
-  3759042728    Mare Nostrum '28
   3842721832    Marine Fauna Expansion
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    MH-60R Seahawk
@@ -180,7 +178,6 @@ shared file wins for the mods above.
   3595014060    NATO E-3A Sentry
   3603367264    NATO Ground Enhancement Series 2: Artillery
   3432592449    Nimitz Expanded
-  3779799226    Operation STEADFAST LANTERN
   3812140001    Pakistani Pack
   3752415457    Philippines: The Luzon Line
   3681873198    Pickup truck extension
@@ -193,7 +190,6 @@ shared file wins for the mods above.
   3774859959    PLAN Type 001 Aircraft Carrier Liaoning
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
-  3731931836    Prithvi TBM (大地弹道导弹)
   3399699218    Project 2498 Zyetseth Class Assault Vessel
   3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
@@ -263,7 +259,6 @@ shared file wins for the mods above.
   3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
   3711297532    Thailand: The Siam Shield
   3491248180    The Royal Navy
-  3709961172    The Second Northern War
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
   3411341227    Tu-95K-22 Bear G MOD

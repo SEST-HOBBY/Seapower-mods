@@ -116,7 +116,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (159): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (154): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -172,7 +172,6 @@ shared file wins for the mods above.
   3508275114    Ground Upgrade: SPAA
   3818251045    Group Manager
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
-  3556629790    ICBM silos
   3790594162    Identify Expanded
   3549377308    Iran Bell-212
   3686449681    Iran UAV Shahed 238
@@ -184,7 +183,6 @@ shared file wins for the mods above.
   3776340577    Ka-27RLD
   3854411880    Ka-52K Katran (alt-history 1985)
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)
-  3759042728    Mare Nostrum '28
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    MH-60R Seahawk
   3465256032    Mi-8 T/TV
@@ -205,14 +203,12 @@ shared file wins for the mods above.
   3810611344    MV-75 Cheyenne II
   3603367264    NATO Ground Enhancement Series 2: Artillery
   3432592449    Nimitz Expanded
-  3779799226    Operation STEADFAST LANTERN
   3812140001    Pakistani Pack
   3681873198    Pickup truck extension
   3729578404    PLA Shenyang J-11BS
   3729579342    PLA Sukhoi Su-27UBK
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
-  3731931836    Prithvi TBM (大地弹道导弹)
   3399699218    Project 2498 Zyetseth Class Assault Vessel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
@@ -265,7 +261,6 @@ shared file wins for the mods above.
   3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
   3711297532    Thailand: The Siam Shield
   3491248180    The Royal Navy
-  3709961172    The Second Northern War
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
   3411341227    Tu-95K-22 Bear G MOD
