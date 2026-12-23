@@ -99,6 +99,10 @@ Checked on 22 December 2026 in a clean checkout of that commit: identical. The r
 found the same three files in the item as Steam delivers it (`docs/releases/1.2.3/README.md`,
 "Publication").
 
+The item was updated once more on 23 December 2026 (commit `98e07de891e1e6e372087b8027bfc13cd70e6f0f`,
+four mission files of Northern Watch). No plugin source changed between the two commits and the build
+receipt is the same, so the three files above are still the ones in the item.
+
 ### SEST.MenuBackground.dll (last changed 18 December 2026, commit a3bb1c19)
 
 Shipped file: SHA-256 `f55378b840e55ee9ee5f371727bc2e8d602347a4f0fc91c1fd557115037805df`,
