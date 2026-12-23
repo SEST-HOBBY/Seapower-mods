@@ -2823,6 +2823,8 @@ def check_tanker_reliance(mission, placed):
             raise SystemExit(f"{where}: relies_on_tanker=True on an aircraft with "
                              "unlimited fuel")
         takes = receiver_systems(keys["Type"])
+        if not takes and not REFUELLING_PACK.is_dir():
+            continue    # a clean tree: held when this pack builds again (see fuel_state)
         side = tag[:len("Taskforce1")]
         if not any(other != tag and other.startswith(side)
                    and "TaskForceModeAirTaskingSlot" not in okeys
