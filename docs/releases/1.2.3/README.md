@@ -86,6 +86,45 @@ The fix went to the same Workshop item on 23 December 2026 at 02:39 UTC, on the 
 
 Not fixed here, for the next update. Counting the campaign and the Scenarios copy of a mission separately, the built missions hold 292 opposing units on Hold or Tight without `OverrideWeaponStatus` (229 on Hold, 63 on Tight) and 40 neutral units on Hold. By the code read above an opposing unit among them goes Free at its first contact; in play that was seen on mission 3's submarine only. Three other missions rely on a waypoint to release such a unit: Sulu Line 03A, The Okean; Southern Watch O6, The Second Convoy; and Tasman Shield 12, Southern Cross. The builder's opening gate reads `WeaponStatus` from the file, so it passes all of them, and it measures distance as the file writes it, where one minute of longitude counts as a mile: at 71 degrees north the played distance east to west is about a third of that. A builder-wide rule, the key wherever a mission says Hold or Tight and the release by the clock, changes how most missions open and needs its own play test.
 
+### Third small fix of 23 December 2026
+
+A player wrote on the Workshop page that a Global Command Operations Career starts with 500 points, that this buys a US cruiser of the 1980s or a Burke of the 1990s, and that his first battle was lost to hypersonic missiles. He is right.
+
+`careerStarts.budget` in the GCO definition is what a new Career has to buy its first force with. It was 500 in 1.2.2 and in 1.2.3 as first published. The world builder's comment beside that number calls it "about two Arleigh Burkes", which is what the `values` table of the same file says: 233 to 245 for a Burke. That is not what the player pays. Dynamic Campaign Mod's Task Force Builder charges a ship as her hull plus her weapons, and for a modern hull the weapons are nearly all of it. Read on the test PC, from the US Navy's list:
+
+| Ship | Hull, empty | With her standard weapons |
+|---|---|---|
+| Ticonderoga, 1983 | 123 | 484 |
+| Burke Flight I, 1991 and 1994 | 1 | 498 |
+| Burke Flight IIA, 2000 to 2005 | 1 | 832 |
+| Burke Flight IIA, 2011 | 1 | 885 |
+| Burke Flight III (USS Jack H. Lucas), 2023 | 1 | 1,281 |
+| Burke Flight IIA, 2022 fit | 1 | 1,773 |
+| Ticonderoga, 2024 | 1 | 1,879 |
+| Virginia Block V, 2030 | 1 | 1,144 |
+
+So 500 was one ship of the 1980s or 1990s, against a side that has its whole catalogue from the first day (`ai.startTier`).
+
+The first reading of the report was made from `values` alone and was wrong: it took 500 for two escorts and 1,000 for four, and the owner first chose 1,000 on it. The start screen showed the real prices before anything was uploaded. The corrected figures went back to the owner, who chose 3,500: four Flight IIA Burkes with their standard weapons.
+
+The fix is one number. `rebuild.py` composes the published GCO definition and now sets `careerStarts.budget` from `CAREER_START_POINTS`; the file differs from the one published before in that line only, and `update.json` carries its new hash. The change note is block 12 of [STEAM-PAGES.md](STEAM-PAGES.md) and the reply to the player block 13.
+
+| Step | Result |
+|---|---|
+| Cloud | `rebuild.py --check` passes. `tools/tests/test_workshop_123.py` now holds the start at 3,500 with the rest of `careerStarts` as 1.2.2 had it; with the four other GCO test files, 58 tests pass. |
+| Test PC, the new file in place of the delivered one | Dynamic Campaign Mod reads the file when the campaign is opened, so the game was not restarted. The Orders page says "a task force within 3500 pts" and the Task Force Builder "3500 pts left". Four Flight IIA Burkes of 2000 to 2002 with standard weapons: force value 3,328, 172 left, rated "a balanced group". Take Command started the Career, and the 172 points came along as yard points. Left without saving. |
+| The same with a 1,000-point file, before the owner's second choice | A Flight III Burke added empty for 1 point and given 32 SM-2MR for 208 could take command, and the 791 unspent points came along. A player can therefore take a modern hull with a part load. |
+| Publishing copy | Built by hand as for the first two small fixes. Hash check before and after the upload: 6,540 files, identical to the list `rebuild.py --item-list` writes except the 46 measured files. 872,891,224 bytes, one more than before. |
+| Upload | 23 December 2026 at 03:39 UTC, on the owner's answer to a decision card. Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` and changed no file. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam page | Read signed out two minutes after the upload: updated 23 December 03:39 UTC, twelve change notes with the new one on top. |
+
+Seen on the start screen and not changed here, for the next update:
+
+- Most modern hulls cost 1 point empty, so nearly the whole price of a modern ship is her weapons, and `values` (233 to 245 for a Burke) no longer says what she costs. The two need one scale. Until then the Career start is set against the Task Force Builder's prices.
+- Only the US Navy's list was read, and only a task force start was begun. The same 3,500 applies to every navy and to the submarine and air base starts, which were not opened.
+- The world builder (`integration/world-sandbox/command_structure.py`) still writes the 1.2 world and keeps `CAREER_BUDGET = 500`, with a note pointing here.
+
 ## What changes for players
 
 - **GCO starts on the default game version again.** Its purchase list named the E-3C, which only the public beta has ([detail](#gco-starts-on-the-default-game-version-again)).
@@ -225,12 +264,14 @@ Played after the upload, on 22 and 23 December 2026 (UTC), on the stable Public 
 - Northern Watch mission 2, Cable Ground, not opened in the earlier tests: the briefing with its photo card and chart, then HMS Richmond, HMS Sutherland and HMS Diamond under way. All three hulls are among the 46 files the game measured at the upload. The six Formation Manager filter buttons and the compact F11 panel are there.
 - Missions 1 and 2 left alone, as published and corrected: see [Small fix of 23 December 2026](#small-fix-of-23-december-2026).
 - Mission 3, The Coast Road, left alone as published: lost after 16 minutes. See [Second small fix of 23 December 2026](#second-small-fix-of-23-december-2026).
+- Mission 3 again after the second small fix had been delivered, left alone: all three convoy ships afloat through minute 40, the first torpedo hit and "Operation failed" at minute 47, as in the test copies. Two convoy ships lost, the escorts undamaged, four Su-24M shot down.
 - Mission 4, Under the Gap, left alone: nothing happens in the opening. "Operation failed" after 76 minutes, when a Russian unit classified HMS Anson, which had not moved. That is the mission's own rule ("no Russian unit may classify her"), not an opening fault. HMS Anson was undamaged.
 - Mission 5, The Bastion's Edge, left alone for 82 minutes and then ended by hand: the Russian group fires in the first minute, as the brief says it will, and the escorts shoot down what comes (HMS Diamond's Aster 30 on Moskit and Kalibr). At the end HMS Diamond and HMS Sutherland were undamaged and HMS Richmond damaged, one Typhoon and one Merlin were lost, and the Sovremenny, both Su-30SM and four Ka-27 were destroyed. "Objective Incomplete": nobody had gone after the other three ships.
 - Mission 6, North Cape, left alone for 29 minutes and then ended by hand: the fight starts in the first minutes, as the brief says ("Weapons are free on everything that sails or flies with her"). At the end HMS Diamond and HMS Sutherland were undamaged, HMS Richmond and all four Typhoons were lost, one Steregushchiy-class corvette, both Su-30SM and four Ka-27 were destroyed, and Admiral Nakhimov and the Sovremenny were damaged. "Objective Incomplete".
 - Modern US Navy's new USS Constellation, see [Mods that updated while 1.2.3 was built](#mods-that-updated-while-123-was-built): FFG-62 and her sister ships show in the Encyclopedia.
+- A GCO Career, begun twice for the [third small fix](#third-small-fix-of-23-december-2026) and left without saving: the commission pages, the Task Force Builder, Take Command and the campaign map with its opening brief.
 
-Not played from the Steam version: the default public build and a GCO career. No Northern Watch mission has been fought through by a player giving orders: missions 3 to 6 were watched from an untouched start only, to see that none of them is lost before the player can act.
+Not played from the Steam version: the default public build, and a GCO battle. No Northern Watch mission has been fought through by a player giving orders: missions 3 to 6 were watched from an untouched start only, to see that none of them is lost before the player can act.
 
 ### Checks before the test
 
@@ -266,4 +307,4 @@ Found in the test and not changed in 1.2.3:
 - Author changes hidden by MNO's remaining whole-file copies, listed above.
 - The Gallery's GCO price for the E-3C and its provider name for the 187 hulls (Gallery `specs.js` is unchanged).
 - A saved career that owns an E-3C: none exists on the test PC.
-- The world builders still write the 1.2 world. When they are brought up to the published campaigns, take `drop_units`, the Arctic and the land forces into the builder.
+- The world builders still write the 1.2 world. When they are brought up to the published campaigns, take `drop_units`, the Arctic, the land forces and the Career start points into the builder.

@@ -147,7 +147,11 @@ FLEETS = [
       "coral_tasman", "south_pacific", "southern_ocean"]),
 ]
 
-CAREER_BUDGET = 500     # about two Arleigh Burkes at GCO's prices; DCM's 1985 campaigns give 515
+CAREER_BUDGET = 500     # DCM's 1985 campaigns give 515
+# The published 1.2.3 gives 3,500 since its third small fix (CAREER_START_POINTS in
+# docs/releases/1.2.3/rebuild.py, which composes the published file and says why: the Task Force Builder
+# charges a ship with her weapons, so 500 is one 1991 Burke, not two). This builder still writes the 1.2
+# world: give it that value when it is brought up to 1.2.3.
 CAREER_SUBS_MOST = 1
 
 
