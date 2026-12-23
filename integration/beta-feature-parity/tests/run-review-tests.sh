@@ -4,7 +4,8 @@
 # features of SEST Runtime Fixes and UI Follow-up), R.A.T.S. Pop-Out Windows
 # and Group Manager (pop-out bridge, Contacts surface, Formation UI, compass,
 # Strike F8 window), Contact Log, Combat Cost Tracker, Identify Expanded and
-# R.A.T.S. Topographic Map with Rigging (topo on the planning maps); and MNO's
+# R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
+# mission editor's globe); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
 # ini save fix, loadout merge, unit rules, the mission editor's date and world
 # places, moving zoned weather (mission weather fronts, the sensors that see

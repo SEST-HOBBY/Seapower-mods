@@ -20,6 +20,10 @@ using UnityEngine.Rendering;
 // Topographic Map's guid made through Rigging's public RigMod.Create, bound by
 // BindTopo; planning sessions started and ended through Rigging's own
 // RaiseStarted/RaiseEnded, a battle's session told apart and never ended).
+// The mission editor (23 Dec 2026): the game builds the editor's map as a
+// globe named "Editor", Topographic Map still draws the editor with its flat
+// code (FlatMapRef), its session start takes that flat picture away, and the
+// editor's globe is a session map only while that is so.
 // Args: flat references, candidate SEST.RuntimeFixes.dll, Topographic Map's
 // Workshop folder (SeaPowerTopo.dll + SeaPowerRigging.dll), DynamicCampaignMod.dll.
 // No Unity: what the planning maps look like is the PC test's.
@@ -71,6 +75,21 @@ static class TopoCampaignMapTests
             Check(TopoCampaignRules.IsPlanningMap(n), "planning map: " + n);
         foreach (string n in new[] { "Main", "Display2", "Briefing", "EditorBriefing", "Editor", "GlobeTest", "", null })
             Check(!TopoCampaignRules.IsPlanningMap(n), "not a planning map: " + (n ?? "null"));
+        // The mission editor's globe: a session map while Topographic Map
+        // draws the editor flat, left alone otherwise; its briefing pane never.
+        foreach (string n in new[] { "Editor", "editor", " Editor " })
+        {
+            Check(TopoCampaignRules.IsEditorMap(n), "the editor's map: " + n);
+            Check(TopoCampaignRules.IsSessionMap(n, true), "a session map while Topographic Map draws the editor flat: " + n);
+            Check(!TopoCampaignRules.IsSessionMap(n, false), "left to Topographic Map when it draws the editor's globe itself: " + n);
+        }
+        foreach (string n in new[] { "EditorBriefing", "Briefing", "Main", "Display2", "GlobeTest", "", null })
+            Check(!TopoCampaignRules.IsEditorMap(n) && !TopoCampaignRules.IsSessionMap(n, true), "never a session map: " + (n ?? "null"));
+        foreach (string n in TopoCampaignRules.PlanningMaps)
+            Check(TopoCampaignRules.IsSessionMap(n, false) && TopoCampaignRules.IsSessionMap(n, true), "a planning map is a session map either way: " + n);
+        Check(TopoCampaignRules.TakesEditor(new[] { "MapSceneRef", "FlatMapRef", "Boolean" }), "a host with a flat editor target: the editor's globe is taken");
+        Check(!TopoCampaignRules.TakesEditor(new[] { "MapSceneRef", "Boolean", "flatmapref", "FlatMapRefs" }), "no flat editor target: the editor is left to Topographic Map");
+        Check(!TopoCampaignRules.TakesEditor(new string[0]) && !TopoCampaignRules.TakesEditor(null), "nothing known: left alone");
         var S = TopoCampaignRules.Step.Start; var E = TopoCampaignRules.Step.End; var R = TopoCampaignRules.Step.Release; var N = TopoCampaignRules.Step.None;
         // (ours, game, planning, battle) -> step, every combination.
         var table = new (bool, bool, bool, bool, TopoCampaignRules.Step, string)[]
@@ -137,6 +156,25 @@ static class TopoCampaignMapTests
             Check(main.Methods.Any(m => Loads(m, battleMap)), "the battle builds a SceneMapViewModel named " + battleMap);
             Check(!TopoCampaignRules.IsPlanningMap(battleMap), battleMap + " is Topographic Map's own battle session, not a planning map");
         }
+        // The mission editor builds its map as a globe and names it "Editor"
+        // (its briefing pane "EditorBriefing"), like the planning maps.
+        var editorMap = types.Single(x => x.FullName == "SeapowerUI.ViewModels.MissionEditorMapViewModel");
+        var generate = editorMap.Methods.Single(m => m.Name == "GenerateMap");
+        Check(Loads(generate, TopoCampaignRules.EditorMap) && Loads(generate, "EditorBriefing"), "the mission editor names its MapInstance Editor (EditorBriefing for the briefing pane)");
+        Check(generate.Body.Instructions.Any(i => i.OpCode == OpCodes.Newobj && ((MethodReference)i.Operand).DeclaringType.FullName == "MapControl.OrthographicProjection"),
+            "the editor's map is a globe (OrthographicProjection)");
+        Check(generate.Body.Instructions.Any(i => i.OpCode == OpCodes.Newobj && ((MethodReference)i.Operand).DeclaringType.FullName == "MapControl.MapInstance")
+            && generate.Body.Instructions.Any(i => i.OpCode == OpCodes.Newobj && ((MethodReference)i.Operand).DeclaringType.FullName == "MapControl.MapTerrainBackground"),
+            "built as a MapInstance with a MapTerrainBackground, which FindPlanner reads");
+        // A point of the view that is off the globe has no position: the
+        // game answers with the map's centre, which is what breaks a
+        // rectangle made from the view's corners.
+        var ortho = types.Single(x => x.FullName == "MapControl.OrthographicProjection");
+        var toGeo = ortho.Methods.Single(m => m.Name == "MapToGeoPosition");
+        Check(toGeo.Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "get_Center"), "off the globe, OrthographicProjection.MapToGeoPosition answers with the centre");
+        var mapBase = types.Single(x => x.FullName == "MapControl.MapBase");
+        Check(mapBase.Methods.Single(m => m.Name == "ViewToGeoPosition").Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "MapToGeoPosition"),
+            "MapBase.ViewToGeoPosition is that answer");
         // The globe's terrain is drawn BeforeForwardOpaque, so a queue in the
         // opaque pass still lies over it.
         var mapCamera = types.Single(x => x.FullName == "SeaPower.LiveMap.MapCamera");
@@ -194,6 +232,26 @@ static class TopoCampaignMapTests
             "parented to the map's MapScene, which sits on the map root beside the map camera");
         Check(!renderer.Methods.Where(m => m.HasBody).SelectMany(m => m.Body.Instructions).Any(i => i.Operand is MethodReference r && r.Name == "set_renderQueue"),
             "Topographic Map never sets a queue itself, so -1 restores exactly its own");
+        // The mission editor: Topographic Map draws it with its flat code,
+        // only outside a mission session, and a session start removes it.
+        var flat = types.Single(t => t.FullName == "SeaPowerTopo.Render." + TopoCampaignRules.FlatEditorTarget);
+        var view = flat.Methods.Single(m => m.Name == "TryView");
+        Check(view.Body.Instructions.Count(i => i.Operand is MethodReference r && r.Name == "ViewToGeoPosition" && r.DeclaringType.Name == "MapBase") == 2,
+            "its editor view is the rectangle between two corners of the view (MapBase.ViewToGeoPosition twice)");
+        Check(flat.Methods.Where(m => m.HasBody).SelectMany(m => m.Body.Instructions).Any(i => i.Operand is MethodReference r && r.Name == "SetBoundingBox" && r.DeclaringType.Name == "MapPanel"),
+            "drawn as one picture on a latitude/longitude box (MapPanel.SetBoundingBox): a flat map's drawing");
+        Check(TopoCampaignRules.TakesEditor(host.Fields.Where(f => !f.IsStatic).Select(f => f.FieldType.Name)),
+            "TopoHost keeps a " + TopoCampaignRules.FlatEditorTarget + " for the editor, so the editor's globe is a session map");
+        var tick = host.Methods.Single(m => m.Name == "Tick");
+        var tickCalls = tick.Body.Instructions.Where(i => i.Operand is MethodReference).Select(i => ((MethodReference)i.Operand).Name).ToList();
+        Check(tick.Body.Instructions.Any(i => i.OpCode == OpCodes.Ldfld && ((FieldReference)i.Operand).Name == gate.Name) && tickCalls.Contains("TickMission") && tickCalls.Contains("TickEditor"),
+            "its editor drawing runs only outside a mission session (Tick: missionActive, TickMission, else TickEditor)");
+        var leave = host.Methods.Single(m => m.Name == "LeaveEditor");
+        Check(ready.Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == leave.Name), "its session start takes the flat editor picture away (OnMissionReady calls LeaveEditor)");
+        var sceneRef = types.Single(t => t.FullName == "SeaPowerTopo.Render.MapSceneRef");
+        Check(sceneRef.Methods.Single(m => m.Name == "Offer").Parameters.Single().ParameterType.Name == "RenderedLayer"
+            && sceneRef.Methods.Single(m => m.Name == "Find").Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "GetComponentInParent"),
+            "in a session it draws on the globe of whichever map is rendered (MapSceneRef.Offer, the camera's MapScene): no map name is asked");
     }
 
     static void DcmPremises(string path)
@@ -237,6 +295,11 @@ static class TopoCampaignMapTests
         var raiseStarted = mission.GetType().GetMethod("RaiseStarted", All);
         var raiseEnded = mission.GetType().GetMethod("RaiseEnded", All);
 
+        // What a host keeps for the editor, read from its fields' types.
+        bool Flat(Type hostType) => (bool)feature.GetMethod("DrawsEditorFlat", All).Invoke(null, new object[] { hostType });
+        Check(Flat(typeof(HostWithFlatEditor)) && Flat(typeof(DerivedHost)), "a host (or its base) with a FlatMapRef field draws the editor flat");
+        Check(!Flat(typeof(HostWithoutFlatEditor)) && !Flat(typeof(object)), "a host without one does not: the editor is left to Topographic Map");
+
         // Campaign map opens: Topographic Map's host gets its session start.
         Call("StartSession", "LinearCampaign");
         Check(started == 1 && Ours() && !Game() && otherStarted == 0, "planning session started for Topographic Map only (" + started + "/" + otherStarted + ")");
@@ -264,5 +327,22 @@ static class TopoCampaignMapTests
         Call("StartSession", "InstantAction");
         Call("EndSession", "the map closed");
         Check(started == 5 && ended == 4 && !Ours() && !Game(), "planning session ended when the map closed");
+        // The mission editor: a session on its globe, a test mission from the
+        // editor (the battle's own session), and back in the editor.
+        Call("StartSession", TopoCampaignRules.EditorMap);
+        Check(started == 6 && Ours() && !Game(), "session on the editor's globe");
+        Call("BattleStarting");
+        raiseStarted.Invoke(mission, null);
+        Check(ended == 5 && started == 7 && Game() && !Ours(), "a test mission from the editor: ours ends first, the battle's own runs");
+        raiseEnded.Invoke(mission, null);
+        Check(TopoCampaignRules.Next(Ours(), Game(), true, false) == TopoCampaignRules.Step.Start, "back in the editor: start again");
+        Call("StartSession", TopoCampaignRules.EditorMap);
+        Call("EndSession", "the map closed");
+        Check(started == 8 && ended == 7 && !Ours() && !Game(), "editor closed: session ended");
     }
+
+    sealed class FlatMapRef { }
+    class HostWithFlatEditor { private readonly FlatMapRef editorMap = new FlatMapRef(); public object Unused() => editorMap; }
+    sealed class DerivedHost : HostWithFlatEditor { }
+    sealed class HostWithoutFlatEditor { private readonly object editorMap = new object(); public object Unused() => editorMap; }
 }

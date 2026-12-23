@@ -436,8 +436,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's
 			// campaign map, Instant Action setup) through its own mission session
-			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
-			// it to battles.
+			// (TopoCampaignMap.cs, TopoCampaignRules.cs), and since 23 Dec 2026 on
+			// the mission editor's globe, where its own flat drawing no longer
+			// fits (owner: "glitchy when zoomed out on the globe").
+			// TopoCampaignMap=0 keeps it to battles and its own editor drawing.
 			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
 			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
 			// first"): MNO's unit rules (integration/unit-rules/rules.json)
