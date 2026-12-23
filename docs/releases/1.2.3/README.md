@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.3
 
-An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. It was published on Steam on 22 December 2026 at 23:07 UTC ([record](#publication)). The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
+An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. It was published on Steam on 22 December 2026 at 23:07 UTC ([record](#publication)). A small fix to two Northern Watch missions followed on 23 December 2026 at 00:26 UTC ([record](#small-fix-of-23-december-2026)). The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
 
 For a later update: never publish this folder, the update files or the development tree as a whole Workshop item. `3-Stage.cmd` builds the publishing copy from the installed 1.2.2 item.
 
@@ -27,6 +27,108 @@ The three plugins in the item are the ones this checkout builds with .NET SDK 8.
 | `SEST.RuntimeFixes.dll` | `56cc4b714f16d4a63501bec7ccba96b6f5c9a0c5b5346b9c9a4c5829997fa358` |
 | `SEST.ContactsFix.dll` | `07db591d70a3adab0db83b2be0123b32f6d4e683b8111db91527e5c3748d3267` |
 | `SEST.IdentifyDataPaths.dll` | `ccc70469711b903b50124d911bbc9e6470b0d536a24470c80ae1bacdef17b57d` |
+
+### Small fix of 23 December 2026
+
+The [play test of the Steam version](#play-test-of-the-steam-version) found that Northern Watch's missions 1 and 2 were lost within minutes if the player gave no order. Both briefs free weapons on named targets only and make the loss of a Russian state ship a defeat, but the player's escorts, the Merlin and the Poseidon started on Weapons Free.
+
+| Mission as first published, left alone | Result |
+|---|---|
+| 1, The Bear Gap | "Operation failed" after 13 minutes of mission time: HMS Sutherland hit the intelligence ship with NSM. |
+| 2, Cable Ground | "Operation failed" after 11 minutes: HMS Diamond hit RV Akademik Lazarev with NSM. |
+
+The fix starts those units on Weapons Tight, as MNO's other missions with a "do not fire" objective do. `nw01_the_bear_gap.py` and `nw02_cable_ground.py` set it. The four mission files, the campaign and the Scenarios copy of each mission, differ from the first upload in the `WeaponStatus` line of those units and in nothing else. They were played from test copies on the stable Public Beta before the upload.
+
+| Corrected mission, left alone | Result |
+|---|---|
+| 1, The Bear Gap | 72 minutes of mission time: the intelligence ship is found and classified, nobody fires, no losses. Ended by hand, "Objective Incomplete", since nobody hunted the submarine. |
+| 2, Cable Ground | "Operation complete" after 45 minutes and a Victory in the report. The escorts shot down the submarine's missiles and held fire on the research vessel. The trawlers closed the repair ship and hit her with gunfire: the brief leaves that fight to the player. |
+
+The fix went to the same Workshop item on 23 December 2026 at 00:26 UTC, on the owner's answer to a decision card ("Publish the fix once it passes"). `update.json` lists the four corrected files, so `rebuild.py` and the PC scripts describe the item as it is on Steam now. The first upload's four hashes are in the history of that file.
+
+| Step | Result |
+|---|---|
+| Publishing copy | Built by hand from the item as Steam had delivered it, 6,540 files without the old local `Gallery/horizon-1920.jpg`, plus the four corrected files. `3-Stage.cmd` could not be used: it builds from an installed 1.2.2. Hash check: identical to the delivered item except those four files, and identical to the list `rebuild.py --item-list` writes except the 46 files the game measured at the first upload. |
+| Upload | Update Existing on Modern Naval Operations, the same description, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` again and changed no file in the publishing copy. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam | Change note and page showed the update within nine minutes (signed out: updated 23 December 00:26 UTC, ten change notes, the description and preview image as before). Delivered to the PC at 00:38 UTC, twelve minutes after the upload: 872,890,323 bytes (16 more than the first upload, one letter on each of sixteen lines), manifest 8722001730839634184. All 6,540 files hashed on the PC: the four corrected files match, and the only differences from the list are the 46 measured files. |
+| `5-Verify.cmd` | "Steam item 3849057685 contains all 1.2.3 changes." |
+
+### Second small fix of 23 December 2026
+
+The play test of the Steam version went on to mission 3, The Coast Road. Left alone it was lost after 16 minutes of mission time, with two of the three convoy ships torpedoed. A slower second run showed why: the Lada-class submarine's first torpedo was in the water in the first minute, fired from about 14 miles, although her section of the mission file reads `WeaponStatus=Hold` and her release to Free sat on a waypoint she had not reached.
+
+The cause is in the game, read from `Seapower-Scripts.dll` of the default public build. A computer-run unit that notices an enemy goes on alert, and on alert the game switches its active sensors on and sets its weapon status to Free. `OverrideWeaponStatus=<status>` in the unit's section sets the status and turns that step off. The mission builder wrote that key only for a unit with a scripted attack, so `weapons="Hold"` or `"Tight"` on any other opposing unit lasts until its first contact.
+
+Test copies of the Scenarios copy, each left alone on the stable Public Beta:
+
+| Copy | Change from the published file | Result |
+|---|---|---|
+| A | Her waypoint order removed, plain Hold | Torpedo track by minute 9. Hold alone does not hold her. |
+| B | `OverrideWeaponStatus=Hold`, no waypoint order | No torpedo and no loss in 26 minutes. The key holds her. |
+| C | `OverrideWeaponStatus=Hold`, the published waypoint order | No attack at all: "Operation complete" after 96 minutes, when the convoy arrived. |
+| D | As C, with the release waypoint half a mile from her start | No torpedo in 35 minutes. A `SetWeaponStatus` waypoint was not seen to release a pinned unit. |
+| E | As D, with `[Debug]` `AllowControlOfEnemyUnits=True` | The red units are not shown on the map. Ended at minute 15. |
+| F | The published file with two more triggers: her weapon systems disabled at mission start and enabled at 2,400 seconds | Quiet for 40 minutes. At minute 45 three torpedoes beside the convoy, fired from about five miles, and "Operation failed" at minute 47 with two ships lost. |
+| G | The file the builder writes with `arm=40`, below | As F: all three ships afloat at minute 40, "Operation failed" at minute 47. |
+
+The fix is F's pair of triggers, which is how the game's own 08 Defense of North Borneo starts a unit late (its Trigger4 and Trigger5). `build_pack.py` has a new key for it, `arm=<minute>` on an opposing unit, with tests, and `nw03_the_coast_road.py` sets `arm=40` on the submarine. She closes the convoy's track from the first second and can be found and hunted from the first second, and her weapons come on at minute 40. The two mission files, the campaign and the Scenarios copy, differ from the upload before in `NumberOfTriggers`, the two new triggers and the numbers of the triggers after them, and in nothing else. Left alone the mission is still lost, 47 minutes in instead of 16: the brief gives the player the helicopter and the Poseidon to find her first. No run with a player giving orders has been made.
+
+The fix went to the same Workshop item on 23 December 2026 at 02:39 UTC, on the owner's answer to a decision card ("Publish the fix once it passes"). `update.json` lists the two corrected files. The change note is block 11 of [STEAM-PAGES.md](STEAM-PAGES.md).
+
+| Step | Result |
+|---|---|
+| Publishing copy | Built by hand as for the first small fix, from the item as Steam had delivered it and the two corrected files. Hash check: 6,540 files, identical to the list `rebuild.py --item-list` writes except the 46 measured files. |
+| Upload | Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` and changed no file in the publishing copy, which was hashed again after the upload. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam | Read signed out seven minutes after the upload: updated 23 December 02:39 UTC, eleven change notes with the new one on top, the description word for word as before. Steam held the download back while the game was running on the test PC and delivered it within a minute of the game closing, at 03:04 UTC: 872,891,223 bytes (900 more than before, the two triggers in each of the two files), manifest 518044731279329310. All 6,540 files hashed on the PC: the two corrected files match, and the only differences from the list are the 46 measured files. |
+| `5-Verify.cmd` | Run at 03:06 UTC: "Steam item 3849057685 contains all 1.2.3 changes." |
+
+Not fixed here, for the next update. Counting the campaign and the Scenarios copy of a mission separately, the built missions hold 292 opposing units on Hold or Tight without `OverrideWeaponStatus` (229 on Hold, 63 on Tight) and 40 neutral units on Hold. By the code read above an opposing unit among them goes Free at its first contact; in play that was seen on mission 3's submarine only. Three other missions rely on a waypoint to release such a unit: Sulu Line 03A, The Okean; Southern Watch O6, The Second Convoy; and Tasman Shield 12, Southern Cross. The builder's opening gate reads `WeaponStatus` from the file, so it passes all of them, and it measures distance as the file writes it, where one minute of longitude counts as a mile: at 71 degrees north the played distance east to west is about a third of that. A builder-wide rule, the key wherever a mission says Hold or Tight and the release by the clock, changes how most missions open and needs its own play test.
+
+### Third small fix of 23 December 2026
+
+A player wrote on the Workshop page that a Global Command Operations Career starts with 500 points, that this buys a US cruiser of the 1980s or a Burke of the 1990s, and that his first battle was lost to hypersonic missiles. He is right.
+
+`careerStarts.budget` in the GCO definition is what a new Career has to buy its first force with. It was 500 in 1.2.2 and in 1.2.3 as first published. The world builder's comment beside that number calls it "about two Arleigh Burkes", which is what the `values` table of the same file says: 233 to 245 for a Burke. That is not what the player pays. Dynamic Campaign Mod's Task Force Builder charges a ship as her hull plus her weapons, and for a modern hull the weapons are nearly all of it. Read on the test PC, from the US Navy's list:
+
+| Ship | Hull, empty | With her standard weapons |
+|---|---|---|
+| Ticonderoga, 1983 | 123 | 484 |
+| Burke Flight I, 1991 and 1994 | 1 | 498 |
+| Burke Flight IIA, 2000 to 2005 | 1 | 832 |
+| Burke Flight IIA, 2011 | 1 | 885 |
+| Burke Flight III (USS Jack H. Lucas), 2023 | 1 | 1,281 |
+| Burke Flight IIA, 2022 fit | 1 | 1,773 |
+| Ticonderoga, 2024 | 1 | 1,879 |
+| Virginia Block V, 2030 | 1 | 1,144 |
+
+So 500 was one ship of the 1980s or 1990s, against a side that has its whole catalogue from the first day (`ai.startTier`).
+
+The first reading of the report was made from `values` alone and was wrong: it took 500 for two escorts and 1,000 for four, and the owner first chose 1,000 on it. The start screen showed the real prices before anything was uploaded. The corrected figures went back to the owner, who chose 3,500: four Flight IIA Burkes with their standard weapons.
+
+The fix is one number. `rebuild.py` composes the published GCO definition and now sets `careerStarts.budget` from `CAREER_START_POINTS`; the file differs from the one published before in that line only, and `update.json` carries its new hash. The change note is block 12 of [STEAM-PAGES.md](STEAM-PAGES.md) and the reply to the player block 13.
+
+| Step | Result |
+|---|---|
+| Cloud | `rebuild.py --check` passes. `tools/tests/test_workshop_123.py` now holds the start at 3,500 with the rest of `careerStarts` as 1.2.2 had it; with the four other GCO test files, 58 tests pass. |
+| Test PC, the new file in place of the delivered one | Dynamic Campaign Mod reads the file when the campaign is opened, so the game was not restarted. The Orders page says "a task force within 3500 pts" and the Task Force Builder "3500 pts left". Four Flight IIA Burkes of 2000 to 2002 with standard weapons: force value 3,328, 172 left, rated "a balanced group". Take Command started the Career, and the 172 points came along as yard points. Left without saving. |
+| The same with a 1,000-point file, before the owner's second choice | A Flight III Burke added empty for 1 point and given 32 SM-2MR for 208 could take command, and the 791 unspent points came along. A player can therefore take a modern hull with a part load. |
+| Publishing copy | Built by hand as for the first two small fixes. Hash check before and after the upload: 6,540 files, identical to the list `rebuild.py --item-list` writes except the 46 measured files. 872,891,224 bytes, one more than before. |
+| Upload | 23 December 2026 at 03:39 UTC, on the owner's answer to a decision card. Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` and changed no file. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam page | Read signed out two minutes after the upload: updated 23 December 03:39 UTC, twelve change notes with the new one on top. |
+| Delivery to the test PC | Slower than the first three uploads (3 to 25 minutes): for 44 minutes the Steam client on the test PC still listed the second small fix as the newest version, the game closed, and a start to the main menu and exit at 04:04 to 04:09 UTC changed nothing. The file arrived at 04:23 UTC, manifest 7085307333130293300. After the test the item's campaign file had been put back to the delivered 500-point bytes, so the hash shows the delivery itself: all 6,540 listed files present, none missing, the only extra the old local `Gallery/horizon-1920.jpg`, the 46 measured `vessels/` files different as they must be, `campaign.json` the 3,500-point file (`a10f353e…`, 637,887 bytes), 872,891,224 bytes in all. The game's log of the upload session holds the Steam result `k_EResultOK` for the item. |
+| `5-Verify.cmd` | 04:24 UTC: "Steam item 3849057685 contains all 1.2.3 changes. Start a fresh GCO campaign." |
+
+Seen on the start screen and not changed here, for the next update:
+
+- Most modern hulls cost 1 point empty, so nearly the whole price of a modern ship is her weapons, and `values` (233 to 245 for a Burke) no longer says what she costs. The two need one scale. Until then the Career start is set against the Task Force Builder's prices.
+- Only the US Navy's list was read, and only a task force start was begun. The same 3,500 applies to every navy and to the submarine and air base starts, which were not opened.
+- The world builder (`integration/world-sandbox/command_structure.py`) still writes the 1.2 world and keeps `CAREER_BUDGET = 500`, with a note pointing here.
+- The default post of a new US Navy Captain, Luzon Strait west of Batanes, puts a group of three or four destroyers in front of a Chinese carrier group within the first six hours, and the first order there, "Find the Fujian carrier group", cannot be declined. [Two first battles](#play-test-of-the-steam-version) fought after this fix show what that means: 3,500 points buy a group that holds or a group that is sunk in four minutes, depending on the weapon fits. A quiet post as the default, or a first order sized to the rank, is a design change with its own play test.
+- The YJ-20 that sank the first of those groups is `ammunition/plan_yj-20.ini` of the Required Item Modern PLAN Systems (3775128499): 6,600 knots, launched from 60 to 995 miles. MNO's copy adds one line, `SupplyCategory=SEST_LandAttack`, and changes nothing in its flight.
+- Small things seen in those battles: the contact report lists CV-16 Liaoning where the battle report calls the group "PLANS Shandong CV17 group", and the Task Force Builder gives the Burkes of the 2019 and 2023 fits two SH-2G Super Seasprite each, a helicopter the US Navy retired in 2001.
 
 ## What changes for players
 
@@ -88,6 +190,7 @@ On 22 December 2026 the current text files of the 21 Workshop items that had upd
 - Every unit the new GCO definition names (60 land unit types, 1,732 purchase list entries, 296 fleet unit types) is defined on that PC.
 - All 519 reload patches equal the ones worked out again from the PC's files, and all 46 red force figure files still apply.
 - MNO still ships whole copies of some files their authors changed. Hidden by those copies and not taken in: the new F/A-18E and F/A-18F loads of U.S. Navy 2027 Capabilities, the Hypersonic Waverider 1.0.7 flight profile, and small figures on `usn_rgm-109j`, `usn_rim-174a`, `usn_rim-174c`, `usn_rim-66p` and `usn_gbu-53`.
+- Modern US Navy updated once more at 22:35 UTC, 32 minutes before the upload and after the last check: v.694 adds a ship, `usn_ffg_constellation`, with eight named variants. Steam delivered it to the test PC at 23:09 UTC, so neither play test before the upload had it. Red Storm Arsenal already has a unit of that name, which GCO's purchase lists and the Gallery name, and in MNO's load order Modern US Navy's file now wins. MNO ships no copy of the hull, only the reload patch `vessels_overwrite/usn_ffg_constellation_Reload_SEST.ini`, written for Red Storm Arsenal's weapon layout. On the new layout it sets the key on launchers that have magazines, where it does nothing, and misses one NSM launcher, which the Runtime's reload rule adds at load (`unit rules usn_ffg_constellation: reload-at-sea on 1 section(s) the unit leaves unset` in `Player.log`). Nothing fails to load, and the ship shows in the Encyclopedia with its model, figures and weapons. The patch should be worked out again from the new file in the next update.
 
 ## On the PC
 
@@ -158,6 +261,30 @@ Seen in the test and not changed:
 - The Runtime's log lines for the GCO side choice and commander name still name the two removed campaigns.
 - Dynamic Campaign Mod's warnings on GCO are the ones it gave with 1.2.2's world: the land cells "baked from an older campaign.json" (the grid still loads, 450 cells), 83 named ships "the game has no hull of", `usn_mh-60r_26` without a unit file, and no paper for the story `war_breaks_out`.
 
+### Play test of the Steam version
+
+Played after the upload, on 22 and 23 December 2026 (UTC), on the stable Public Beta from the item as Steam delivered it, with the same mods.
+
+- Start: Keel shows 101 running, 1 with errors, 6 failed and 7 not started, as before the upload, and Runtime 1.15.0 runs. Keel's "What's new" names two updates since the last start, Modern Naval Operations and Euromod - Modern US Navy. The only exception in `Player.log` is another mod's.
+- Northern Watch mission 2, Cable Ground, not opened in the earlier tests: the briefing with its photo card and chart, then HMS Richmond, HMS Sutherland and HMS Diamond under way. All three hulls are among the 46 files the game measured at the upload. The six Formation Manager filter buttons and the compact F11 panel are there.
+- Missions 1 and 2 left alone, as published and corrected: see [Small fix of 23 December 2026](#small-fix-of-23-december-2026).
+- Mission 3, The Coast Road, left alone as published: lost after 16 minutes. See [Second small fix of 23 December 2026](#second-small-fix-of-23-december-2026).
+- Mission 3 again after the second small fix had been delivered, left alone: all three convoy ships afloat through minute 40, the first torpedo hit and "Operation failed" at minute 47, as in the test copies. Two convoy ships lost, the escorts undamaged, four Su-24M shot down.
+- Mission 4, Under the Gap, left alone: nothing happens in the opening. "Operation failed" after 76 minutes, when a Russian unit classified HMS Anson, which had not moved. That is the mission's own rule ("no Russian unit may classify her"), not an opening fault. HMS Anson was undamaged.
+- Mission 5, The Bastion's Edge, left alone for 82 minutes and then ended by hand: the Russian group fires in the first minute, as the brief says it will, and the escorts shoot down what comes (HMS Diamond's Aster 30 on Moskit and Kalibr). At the end HMS Diamond and HMS Sutherland were undamaged and HMS Richmond damaged, one Typhoon and one Merlin were lost, and the Sovremenny, both Su-30SM and four Ka-27 were destroyed. "Objective Incomplete": nobody had gone after the other three ships.
+- Mission 6, North Cape, left alone for 29 minutes and then ended by hand: the fight starts in the first minutes, as the brief says ("Weapons are free on everything that sails or flies with her"). At the end HMS Diamond and HMS Sutherland were undamaged, HMS Richmond and all four Typhoons were lost, one Steregushchiy-class corvette, both Su-30SM and four Ka-27 were destroyed, and Admiral Nakhimov and the Sovremenny were damaged. "Objective Incomplete".
+- Modern US Navy's new USS Constellation, see [Mods that updated while 1.2.3 was built](#mods-that-updated-while-123-was-built): FFG-62 and her sister ships show in the Encyclopedia.
+- A GCO Career, begun twice for the [third small fix](#third-small-fix-of-23-december-2026) and left without saving: the commission pages, the Task Force Builder, Take Command and the campaign map with its opening brief.
+- A first GCO battle at the default post, fought twice on the beta and left without saving. Both times a new US Navy Captain of the Surface Warfare branch took the default post, Luzon Strait west of Batanes, was ordered to find the Fujian carrier group (the order cannot be declined; ten promotion points either way) and was found first by a Chinese carrier group within six hours.
+  - Four Flight IIA Burkes with their 2000 to 2005 weapons (832 each, 3,328 of 3,500 points; SM-2MR Block IIIA and SM-2ER Block IV): contact at 02:10Z, "the enemy is closing to attack and has the initiative". All four ships and their six SH-60B were lost between 02:12Z and 02:14Z to YJ-20 missiles, with no enemy loss: "Crushing Defeat", score -310. The flagship, on Weapons Free with her radars on, fired one of her 48 SM-2MR. The other three were on Weapons Tight, and a stray click had put the flagship under direct helm.
+  - Three Burkes with newer weapons (Jack H. Lucas, Flight III with the 2023 fit, 1,281; Arleigh Burke with the 2025 fit, 1,193; Oscar Austin with the 2019 fit, 988; 3,462 of 3,500 points), all on Weapons Free with the air search radars on and no other order: contact at 05:53Z with two Type 055, two Type 052D, Liaoning, a Type 054B, a Type 054A and a supply ship 73 miles off. In the first minute the group fired about 45 SM-6 and 8 Harpoon at those ships, and the escorts' HHQ-9B shot them down. YJ-20 in pairs and YJ-18A came in throughout and were shot down with SM-2MR Block IIIB, ESSM Block 2 and the guns. Ended by hand after 7 minutes 48 seconds: "Draw", all three ships and their four helicopters undamaged, no enemy loss, the flagship with 19 of her 32 SM-2MR left. With more than 170 missiles in the air the game ran at about a quarter of real time for the first three minutes.
+  - On leaving that second battle with 20 enemy weapons in the air the campaign resolved the rest itself, as its Confirm Exit text says it will, and reported "Defeat, 3 ships lost for nothing in return" ("20 enemy weapons in flight, 4 hit"). A player who leaves under fire loses ships the battle had not cost.
+
+  So 3,500 points do not by themselves answer what the player met at this post: the weapon fit decides. The two runs differ in more than the ships (the escorts' weapon status, the stray helm order, a different contact), so this is one comparison and not a measurement. The player was told in a follow-up reply, block 14 of [STEAM-PAGES.md](STEAM-PAGES.md), posted on 23 December at 06:04 UTC with the owner's approval and read back signed out.
+- Two Required Items were updated by their authors while the test ran: United States Naval Aviation (3737267013) at 02:13 UTC and Real photos of airplanes and helicopters (3796706214) at 03:11 UTC. The game was started with each after it arrived and reached the main menu; mission 3 and the Career starts were played with the first.
+
+Not played from the Steam version: the default public build, a GCO battle fought to its end, a career beyond its first battle, the other navies' lists and the submarine and air base starts. No Northern Watch mission has been fought through by a player giving orders: missions 3 to 6 were watched from an untouched start only, to see that none of them is lost before the player can act.
+
 ### Checks before the test
 
 - The 21 mods were rechecked from the PC's Workshop record at 21:01 UTC. One had updated again since the snapshot: Modern US Navy, at 19:03 UTC. It changes 21 Burke hull files MNO neither copies nor patches, and gives the two Freedom-class LCS hulls a roll-up hangar. 1.2.2 still carries whole copies of those two hulls that name the old hangar door; 1.2.3 removes both copies, and every section their reload patches name still exists in the author's files.
@@ -192,4 +319,4 @@ Found in the test and not changed in 1.2.3:
 - Author changes hidden by MNO's remaining whole-file copies, listed above.
 - The Gallery's GCO price for the E-3C and its provider name for the 187 hulls (Gallery `specs.js` is unchanged).
 - A saved career that owns an E-3C: none exists on the test PC.
-- The world builders still write the 1.2 world. When they are brought up to the published campaigns, take `drop_units`, the Arctic and the land forces into the builder.
+- The world builders still write the 1.2 world. When they are brought up to the published campaigns, take `drop_units`, the Arctic, the land forces and the Career start points into the builder.

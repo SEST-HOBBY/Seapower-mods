@@ -1,0 +1,144 @@
+# Building MNO's code from source
+
+Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop. This page
+says which source each one is built from, how to build it, and which SHA-256 the build must give,
+so that anyone can check the Workshop files against this repository.
+
+State of 22 December 2026: Modern Naval Operations 1.2.3
+([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
+MNO Loader 1.2 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+Each release adds a block under "Expected results".
+
+## What ships
+
+| File | Workshop item | Built from | Script |
+|---|---|---|---|
+| `MNO.Compat.dll` | MNO Loader | `integration/mno-loader/src/Compat`, `integration/beta-anchorchain/source/BetaCompatibilityCalls*.cs` | `integration/mno-loader/build.sh` |
+| `MNO.Preparer.dll` | MNO Loader | `integration/mno-loader/src/Preparer`, and the policy and 12 adapter files of `integration/beta-anchorchain/source` that `build.sh` lists | `integration/mno-loader/build.sh` |
+| `plugins/SEST.RuntimeFixes.dll` | MNO | `integration/beta-feature-parity/runtime` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/SEST.ContactsFix.dll` | MNO | `integration/beta-feature-parity/ui` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/SEST.IdentifyDataPaths.dll` | MNO | `integration/beta-feature-parity/identify` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/SEST.MenuBackground.dll` | MNO | `integration/menu-background/SestMenuBackground.cs`, `stubs/AnchorChain.cs` | `integration/menu-background/build_plugin.py` |
+
+Each of the three Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`.
+`build-keel-mods.sh` copies the sources to a staging folder, adds one line above each plugin's
+`[ACPlugin]` (`[ACDependency("io.github.sest-hobby.mno-compat", "1.0.0", null)]`) and generates a
+one-line file that pins the Runtime's SHA-256 into the other two. It checks that the staged copy is
+the original plus exactly that line. Nothing else is generated.
+
+## What you need
+
+- Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
+  - MNO Loader 1.2 was built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
+  - The three Keel plugins of MNO 1.2.2 and 1.2.3 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+- The game's own assemblies, which are not in this repository and may not be redistributed: a
+  `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
+  captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
+  against the capture and the key ones against pinned hashes, and stop on any other file. The
+  build is for Sea Power 0.9.3-261216, `Seapower-Scripts.dll` SHA-256
+  `adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74` (`data/game-builds.json`).
+- Nothing from the game, BepInEx or another mod is compiled into the DLLs.
+
+## Commands
+
+```bash
+# MNO Loader (two DLLs)
+integration/mno-loader/build.sh  <out>/loader  <references>
+
+# The three Keel plugins; the second argument is the Loader build they call
+integration/mno-loader/build-keel-mods.sh  <out>/plugins  <out>/loader  <references>
+
+sha256sum <out>/loader/*.dll <out>/plugins/*.dll
+```
+
+The output folder must be outside the repository. Compiler switches, the same in both scripts:
+`-nostdlib -noconfig -deterministic -optimize+ -debug- -langversion:12 -platform:anycpu`. Two
+builds from the same inputs give the same bytes.
+
+## Expected results
+
+### MNO Loader 1.2 (published 19 December 2026)
+
+Commit `8f4bbde9f4512559476cf40144d2950d989f112c`, SDK 8.0.134.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7` |
+| `MNO.Preparer.dll` | `f6feaf494cca282787e2fd79427b5c3c907b720d37fe797db3c6bbaa27f21635` |
+
+Checked on 22 December 2026 in a clean machine: identical. The default branch after commit
+`b0d911f9` carries a later change to `AssemblyPolicy.cs` that is not in Loader 1.2, so the branch
+head gives another `MNO.Preparer.dll` until the next Loader release.
+
+### MNO 1.2.2 (published 20 December 2026, replaced by 1.2.3)
+
+Commit `df53acd60783e42957d6d9019642d4347e931987`, SDK 8.0.428, with the Loader 1.2 build above
+as the second argument. Record: `docs/releases/1.2.2/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `aae611b02d02d708794c7182271ba04135aeda3deae347a68224dd4f9d9ddff2` |
+| `plugins/SEST.ContactsFix.dll` | `16da1b45e9e0841f460306b936eed9eb4a0024592f3953e799395676312f8417` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `03f57db6469c6b83a118c8dd6114b8e9cbee1d9d5139264f5527df794bd8607f` |
+
+Checked on 22 December 2026 in a clean machine: identical.
+
+### MNO 1.2.3 (published 22 December 2026)
+
+Commit `155f23bbe1fb17f69aa9e679ab01809c06d1a032`, SDK 8.0.428, with the Loader 1.2 build above
+as the second argument. Record: `docs/releases/1.2.3/build-receipt.json`. MNO Runtime 1.15.0.
+MNO Loader was not updated and stays 1.2.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `56cc4b714f16d4a63501bec7ccba96b6f5c9a0c5b5346b9c9a4c5829997fa358` |
+| `plugins/SEST.ContactsFix.dll` | `07db591d70a3adab0db83b2be0123b32f6d4e683b8111db91527e5c3748d3267` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `ccc70469711b903b50124d911bbc9e6470b0d536a24470c80ae1bacdef17b57d` |
+
+Checked on 22 December 2026 in a clean checkout of that commit: identical. The release's own check
+found the same three files in the item as Steam delivers it (`docs/releases/1.2.3/README.md`,
+"Publication").
+
+The item was updated once more on 23 December 2026 (commit `98e07de891e1e6e372087b8027bfc13cd70e6f0f`,
+four mission files of Northern Watch). No plugin source changed between the two commits and the build
+receipt is the same, so the three files above are still the ones in the item.
+
+### SEST.MenuBackground.dll (last changed 18 December 2026, commit a3bb1c19)
+
+Shipped file: SHA-256 `f55378b840e55ee9ee5f371727bc2e8d602347a4f0fc91c1fd557115037805df`,
+committed in the repository as a binary. It was built with Mono's `mcs`, which writes a new module
+id into every build, so a rebuild has the same code and different bytes.
+
+MNO 1.2.3 still ships that file. A coming update builds it with Roslyn instead, which is
+deterministic:
+
+```bash
+# Unity reference assemblies: nuget.org UnityEngine.Modules 2021.3.33, lib/net45,
+# package SHA-256 d32d34526d89958c63220d3a5ce26c5c44c11bfd411a2e1fbc3200088ef160c4
+SW="-nostdlib -noconfig -deterministic -optimize+ -debug- -langversion:7 -platform:anycpu -nologo -warn:4 \
+    -r:<base>/mscorlib.dll -r:<base>/System.dll -r:<base>/System.Core.dll"
+csc $SW -target:library -out:<out>/AnchorChain.dll integration/menu-background/stubs/AnchorChain.cs
+csc $SW -target:library -out:<out>/SEST.MenuBackground.dll \
+    -r:<unity>/UnityEngine.CoreModule.dll -r:<unity>/UnityEngine.VideoModule.dll \
+    -r:<unity>/UnityEngine.ImageConversionModule.dll -r:<out>/AnchorChain.dll \
+    integration/menu-background/SestMenuBackground.cs
+```
+
+`csc` is `dotnet <sdk>/Roslyn/bincore/csc.dll`; `<base>` is Mono's 4.5 profile or the game's
+`managed` folder. With SDK 8.0.428 this gave SHA-256
+`b4ed9929080efce2935c4414980e2404696f77d995c73388f62b11550c72656a` (36,352 bytes) in three builds on
+22 December 2026, with either base library. That file has not been run in the game yet and is not
+the one on Steam.
+
+### Known differences between this repository and the Workshop files
+
+- `SEST.MenuBackground.dll` on the Workshop is the committed `mcs` build described above. It is
+  replaced by the deterministic build in a coming update.
+- MNO Loader on the Workshop is the build of commit `8f4bbde9`. The later change to
+  `AssemblyPolicy.cs` ships with the next MNO Loader release.
+
+## Licence
+
+MNO's own code is MIT, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files MNO
+Loader builds on keep their own MIT notice (`integration/beta-anchorchain/LICENSE.md`, shipped with
+MNO Loader as `LICENSE-beta-anchorchain.md`).

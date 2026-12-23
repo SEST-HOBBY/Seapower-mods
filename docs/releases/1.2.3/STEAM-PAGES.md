@@ -1,6 +1,8 @@
 # Steam Workshop texts · MNO 1.2.3
 
-The texts for the 1.2.3 update, as handed to the publisher. Each block is the whole text of its page, so this file and the live pages can be compared line by line. After publishing, note here the date and anything that was changed while pasting.
+The texts for the 1.2.3 update, as posted. Each block is the whole text of its page, so this file and the live pages can be compared line by line.
+
+Posted on 22 December 2026 (UTC), after the upload at 23:07: the description (02) and a short change note with the upload itself, then between 23:17 and 23:29 the full change note (01) in place of the short one, the pinned Known issues (03) and READ FIRST (04) edited in place with their new titles, the collection description (05), the MNO Loader description (06) and the announcement (07), posted once as topic 358763165797949587. Each page was read back signed out. One block differs from what was handed over: the MNO Loader page kept its own headings and links and got three changes only, and block 06 below is that page as saved. On 23 December 2026 at 00:26 UTC the change note of the small fix (09) went up with that upload, and at 00:31 the two replies to a player (10), which the owner had approved on a decision card. At 02:39 UTC the change note of the second small fix (11) went up with its upload. At 03:39 UTC the change note of the third small fix (12) went up with its upload, and at 03:44 UTC the reply on the Career start (13) was posted once.
 
 - [MNO](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [MNO Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985) · [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790)
 - [Pinned load order](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) · [READ FIRST](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/) · [Known issues](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/)
@@ -274,25 +276,28 @@ Banner photograph: USS Arleigh Burke (DDG 51) in the Mediterranean Sea. U.S. Nav
 
 ## 06 MNO Loader description
 
+The page as saved on 22 December 2026. Against the page of Loader 1.2 it changes three things: the version line now reads "1.2.2 and later", the beta build reads 261216b, and the last paragraph names the source on GitHub. MNO Loader itself was not updated.
+
 ```text
 [h1]MNO Loader[/h1]
 [b]Loader 1.2 | Companion for Modern Naval Operations 1.2.2 and later[/b]
-MNO Loader is the companion item for Modern Naval Operations. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
+MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
 
-[b]What you need[/b]
+[h2]What you need[/h2]
 [list]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459]Keel - Sea Power Mod Loader[/url] 0.9.0 or later.
 [*]Sea Power 0.9.3, the Default Public Version (261116) or the stable Public Beta (261216b). MNO is reviewed and tested on both; on the Default Public Version MNO Loader adapts nothing and the authors' mods run as they wrote them.
 [/list]
-[b]First start[/b]
-The first time the game starts with MNO Loader, Keel asks whether to trust MNO.Preparer.dll. Choose Trust. MNO Loader never trusts itself, and Keel asks again only if the file changes. At the main menu, Keel's panel and BepInEx\Keel-report.txt list what MNO Loader adapted and what it held, with a reason for each.
 
-[b]Load order[/b]
+[h2]First start[/h2]
+The first time the game starts with MNO Loader, Keel asks whether to trust MNO.Preparer.dll. Choose [b]Trust[/b]. MNO Loader never trusts itself, and Keel asks again only if the file changes. At the main menu, Keel's panel and BepInEx\Keel-report.txt list what MNO Loader adapted and what it held, with a reason for each.
+
+[h2]Load order and optional DCM extensions[/h2]
 Keep MNO Loader first, MNO second and Keel enabled. See [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.2[/url].
 
-The optional 231-entry DCM Land profile adds Expanded Ground Forces and Construction Extension. Subscribe separately and check Keel for Dynamic Campaign Mod, DCM: Expanded Ground Forces and DCM Buildings after restarting. Loader 1.2 stays in slot 1.
+The optional 231-entry DCM Land profile adds [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Subscribe separately and check Keel for Dynamic Campaign Mod, DCM: Expanded Ground Forces and DCM Buildings after restarting. Loader 1.2 stays in slot 1.
 
-[b]Good to know[/b]
+[h2]Good to know[/h2]
 [list]
 [*]MNO Loader changes nothing on disk. Keel keeps the adapted copies in its own cache, and the authors' files stay as they made them.
 [*]On a game build MNO has not reviewed, it adapts and holds nothing. Mods it would have adapted may then log errors until MNO Loader is updated for that build.
@@ -340,3 +345,77 @@ If something is wrong, check [url=https://steamcommunity.com/workshop/filedetail
 ## 08 Paste-in load order topic
 
 No change. 1.2.3 changes no Required Item, the order keeps 229 entries and the profile keeps the name "MNO 1.2.2". The title "Paste-in load order for MNO 1.2.2" stays, and every link to it stays valid.
+
+## 09 Change note of the small fix, 23 December 2026
+
+Posted with the second upload, 23 December 2026 at 00:26 UTC. See "Small fix of 23 December 2026" in [README.md](README.md).
+
+```text
+1.2.3, small fix of 23 December 2026
+
+Northern Watch, missions 1 (The Bear Gap) and 2 (Cable Ground): your frigates and destroyer, the Merlin and the Poseidon now start on Weapons Tight. They started on Weapons Free, found the Russian intelligence ship or research vessel within minutes and sank her. The orders forbid that, so the mission was lost before you had given an order.
+
+Four mission files change and nothing else: same load order, same Required Items, MNO Loader stays 1.2. The fix applies the next time either mission is started.
+```
+
+## 10 Replies to a player
+
+Posted once each on 23 December 2026 at 00:31 UTC, with the owner's approval of both texts.
+
+In [Bug reports](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126465917/), to the report that no campaign loads because "there is no E-3C":
+
+```text
+Medicinal, thank you: your report found a real fault. MNO's purchase lists for Global Command Operations named the E-3C Sentry, which the game only has in the stable Public Beta. On the Default Public Version, Dynamic Campaign Mod therefore refused to start Global Command Operations.
+
+MNO 1.2.3 is out and fixes it. Let Steam update MNO, then start the career again. Nothing changes in the load order. If it still stops, please post the exact message and your Keel-report.txt (Sea Power\BepInEx).
+```
+
+In [Suggestions and requests](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126465892/), to the request for more starting points:
+
+```text
+Thanks, Medicinal, noted for the next campaign pass. Which campaign did you mean: a Global Command Operations career, or one of the Task Force campaigns such as Southern Watch? And where did the opening feel too tight: the first purchase, or keeping ships supplied afterwards?
+
+In GCO every career start gives 500 points today. Knowing where it pinched tells us whether to raise that number or to offer a larger start as an option.
+```
+
+## 11 Change note of the second small fix, 23 December 2026
+
+Posted with the third upload, 23 December 2026 at 02:39 UTC. See "Second small fix of 23 December 2026" in [README.md](README.md).
+
+```text
+1.2.3, second small fix of 23 December 2026
+
+Northern Watch, mission 3 (The Coast Road): the Russian submarine can no longer fire in the first minute. The mission started her on Hold, but the game frees a computer-run unit's weapons as soon as it notices an enemy, so she torpedoed the convoy from 14 miles before you could act and the mission was lost about 16 minutes in. Her weapons are now off until minute 40. She closes the convoy's track from the start and can be found and hunted from the start. If she is still there at minute 40, she attacks.
+
+Two mission files change and nothing else: same load order, same Required Items, MNO Loader stays 1.2. The fix applies the next time the mission is started.
+```
+
+## 12 Change note of the third small fix, 23 December 2026
+
+Posted with the fourth upload, 23 December 2026 at 03:39 UTC. See "Third small fix of 23 December 2026" in [README.md](README.md).
+
+```text
+1.2.3, third small fix of 23 December 2026
+
+Global Command Operations: a new Career now starts with 3,500 points for its first force, up from 500. The Task Force Builder charges a ship together with her weapons, so in the US Navy's list 500 bought one Burke of 1991 or one cruiser of the 1980s, against a side that fields its newest ships from the first day. 3,500 buys four Flight IIA Burkes with their standard weapons. Points you do not spend stay with the Career as yard points.
+
+One file changes (the GCO campaign definition) and nothing else: same load order, same Required Items, MNO Loader stays 1.2. The new start applies when a new Career is begun.
+```
+
+## 13 Reply to the player on the Career start
+
+Posted once on 23 December 2026 at 03:44 UTC in [Suggestions and requests](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126465892/), with the owner's approval, after the player answered the question of block 10: a GCO Career, 500 points, one cruiser of the 1980s or one Burke of the 1990s, and a first battle lost to hypersonic missiles.
+
+```text
+Thanks, that is exactly what we needed to know. You are right: 500 points bought one 1990s Burke or one 1980s cruiser, and the other side fields its newest ships from the first day. The career start is now 3,500 points, enough for four Flight IIA Burkes with their standard weapons. It is live and applies to a new career.
+
+One tip for the first week: the one-star posts off Cape Hatteras and west of Guam start in quiet waters, with nothing reported within 300 miles. The Luzon Strait post starts within reach of enemy aircraft.
+```
+
+## 14 Follow-up reply to the player after two first battles
+
+Posted once on 23 December 2026 at 06:04 UTC in the same topic, with the owner's approval, after the two first battles at the default post recorded in the [README](README.md#play-test-of-the-steam-version). Block 13 had named four Flight IIA Burkes, and that group was the one lost in four minutes.
+
+```text
+One more thing, after fighting that first battle at the Luzon Strait ourselves: the weapon fits matter more than the number of ships. Four Flight IIA Burkes with 2000s weapons were sunk within four minutes by YJ-20s. Three Burkes with 2019 to 2025 weapons (SM-6, ESSM Block 2) were untouched after eight minutes of the same attack. So spend the 3,500 on the newest fits, or start at one of the quiet posts.
+```

@@ -16,7 +16,8 @@ Where a file's bytes come from, in this order:
                           (.NET SDK 8.0.428, the 1.2.2 reference set, MNO Loader 1.2)
   the GCO definition      composed here: the published 1.2.2 file without the E-3C (campaigns.py),
                           the Arctic bases and forces (integration/world-sandbox/arctic_theatre.py)
-                          and each nation's own land forces (integration/land-warfare/land_warfare.py)
+                          each nation's own land forces (integration/land-warfare/land_warfare.py)
+                          and the Career start points (CAREER_START_POINTS below)
   its operations manifest the published 1.2.2 file with the four counts of the new definition
   update/                 files worked out on the installed 1.2.2 bytes, which the builders do not
                           reproduce: texts, the Gallery's data files, the units a renamed weapon touches
@@ -44,6 +45,16 @@ OPERATIONS = 'dynamic_campaigns/sest-world-regions-2028/sest_operations.json'
 COUNTED = ('bases', 'forces', 'patrols', 'catalogue')
 # The game measured this hull when 1.2.2 was uploaded, so Steam's copy is not the release record's bytes.
 MEASURED_AT_UPLOAD = {'vessels/usn_lhd_wasp.ini'}
+# What a new GCO Career has to buy its first force with; what is left over stays with the Career as yard
+# points. Dynamic Campaign Mod's Task Force Builder charges a ship as her hull plus her weapons, and for a
+# modern hull the weapons are nearly all of it: read on the test PC on 23 December 2026, a 1991 Flight I
+# Burke with her standard weapons is 498, a 2000 to 2005 Flight IIA 832, a 2011 one 885, the Flight III
+# 1,281 and a 2022-fit Flight IIA 1,773. The "values" table of this file (233 to 245 for the same ships)
+# is not what the player pays. 1.2.2 gave 500, one ship of the 1980s or 1990s against a side that fields
+# its whole catalogue from the first day. The third small fix of 23 December 2026 raised it, after a
+# player's report and on the owner's choice, to four Flight IIA Burkes of 2000 to 2005.
+CAREER_START_POINTS_122 = 500
+CAREER_START_POINTS = 3500
 
 
 def sha(data):
@@ -116,11 +127,14 @@ def module(name, path):
 
 @functools.lru_cache(maxsize=1)
 def gco():
-    """The 1.2.3 GCO definition as a dict; see the module text for its three steps. Do not change the result."""
+    """The 1.2.3 GCO definition as a dict; see the module text for its four steps. Do not change the result."""
     arctic = module('mno_123_arctic', ROOT / 'integration/world-sandbox/arctic_theatre.py')
     land = module('mno_123_land', ROOT / 'integration/land-warfare/land_warfare.py')
     world = arctic.apply(json.loads(campaigns.build(GCO)))
     land.apply(world)
+    if world['careerStarts']['budget'] != CAREER_START_POINTS_122:
+        raise ValueError('careerStarts: the published 1.2.2 file no longer gives %d points' % CAREER_START_POINTS_122)
+    world['careerStarts']['budget'] = CAREER_START_POINTS
     return world
 
 

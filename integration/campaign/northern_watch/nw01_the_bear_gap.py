@@ -101,12 +101,15 @@ MISSION = dict(
         "home": S(70.069, 24.974, "Banak air station"),
     },
     units=[
+        # Tight, not Free: the brief frees weapons on named targets only, and at
+        # Free the escorts sank the ship the mission says to spare within eleven
+        # minutes of an untouched start (Steam-version play test, 23 Dec 2026).
         U("blue", "euromod-british", "rn_ff_type23", "screen", variant="Variant7",
-          air_group=[]),
+          air_group=[], weapons="Tight"),
         U("blue", "euromod-british", "rn_merlin_hm2", "flight", squadron="Squadron1",
-          alt=500, loadout="ASW", slot="HeloRecon"),
+          alt=500, loadout="ASW", slot="HeloRecon", weapons="Tight"),
         U("blue", "p-8-poseidon", "usn_p8", "mpa", squadron="Squadron4", alt=15000,
-          loadout="ASW", slot="Recon"),
+          loadout="ASW", slot="Recon", weapons="Tight"),
         U("blue", "_vanilla", "airfield_small_1", "home", name="Banak air station",
           nation="Norway", weapons="Hold", air_group=[]),
         U("red", "red-storm-arsenal", "wp_ss_improved_kilo", "red_sub",
