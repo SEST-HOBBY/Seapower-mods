@@ -1,5 +1,6 @@
-# The repository's own release gates, run on a pull request to the deploy
-# branch (data/deploy-branch.txt) and by hand from the Actions tab.
+# The repository's own release gates, run on a pull request to the release
+# branch (feature/mno-r16, which holds what Steam serves) or to the older
+# deploy branches, and by hand from the Actions tab.
 #
 # It reads the repository and nothing else: no secrets, no push, no
 # artifact upload, no release, no Workshop or Steam step, and no game is
@@ -13,6 +14,7 @@ name: SEST release gates
 on:
   pull_request:
     branches:
+      - feature/mno-r16
       - dev
       - beta
       - steam
@@ -30,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Checkout with full history (the drift check reads 1bda58a6)
+      - name: Checkout with full history (the drift check reads fab5dff0)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -69,7 +71,7 @@ jobs:
       - name: Game version
         run: python tools/check_game_version.py
       - name: Vanilla drift since the 22 Oct export
-        run: python tools/check_vanilla_drift.py --since 1bda58a6
+        run: python tools/check_vanilla_drift.py --since fab5dff0
       - name: Combat costs
         run: python tools/check_combat_costs.py
       # The original World Sandbox left the menu in R11 (it is kept under
