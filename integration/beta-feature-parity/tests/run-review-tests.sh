@@ -100,6 +100,7 @@ t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRule
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
 t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
+t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
@@ -173,6 +174,11 @@ run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.R
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
+# The census of every captured unit, for the lists in the built missions to
+# be worked out again by the Runtime's own code and compared.
+python3 -I "$root/integration/generated-forces/forces.py" census --dump "$out/generated-forces-census.tsv" >/dev/null
+run generated-forces mono "$out/GeneratedForcesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/generated-forces-census.tsv" \
+    "$root/integration/generated-forces/build-report.json" "$root/integration/generated-forces/missions"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
