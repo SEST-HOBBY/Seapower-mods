@@ -441,6 +441,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// fits (owner: "glitchy when zoomed out on the globe").
 			// TopoCampaignMap=0 keeps it to battles and its own editor drawing.
 			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
+			// Default on (owner's play test of 23 Dec 2026, a GCO battle: "ui
+			// overlapping"; Topographic Map's depth box lay on MNO's storm
+			// text). MNO's map layers now share one box beside the cursor
+			// (MapCursorNotes.cs, MapCursorRules.cs); with this on that box
+			// stands clear of R.A.T.S. Topographic Map's cursor height box,
+			// and on the campaign map Dynamic Campaign Mod's weather readout
+			// does too (MapReadouts.cs). MapReadoutsApart=0: MNO's box stands
+			// above the cursor whatever else shows, DCM's readout where it is.
+			MapReadouts.Start(assembly, Policy.TextOption(lines, "MapReadoutsApart", "1") == "1");
 			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
 			// first"): MNO's unit rules (integration/unit-rules/rules.json)
 			// reach every unit as the game reads it, including mods MNO has
