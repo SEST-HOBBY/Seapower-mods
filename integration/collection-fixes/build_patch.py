@@ -4001,10 +4001,8 @@ RU_LEFT_SOVIET = {
     # vessels/wp_mrk_nanuchka_3.ini, so the game never reads the file and a
     # stub would change nothing. When the hull ships, it moves to RU_BY_SECTION
     # as ("Default", "Variant1"): the 2017 fit on Smerch, the one ship the file
-    # offers (NumberOfVariants=1).
-    "wp_mrk_nanuchka_3": ("the REDFOR mod's 2017 fit on Smerch, which the rule registers, but "
-                          "the mod ships no vessels/wp_mrk_nanuchka_3.ini: the game never reads "
-                          "this variants file"),
+    # offered (NumberOfVariants=1). 23 Dec 2026: the mod's update removed that
+    # variants file too, so the entry has gone; nothing of the unit ships.
 }
 # Aircraft of a post-1991 Russian type or upgrade designation.
 #   uid -> (ALL_SOVIET or the squadrons, why, why the file's other Soviet
@@ -4128,6 +4126,10 @@ RU_AIRCRAFT_LEFT_SOVIET = {
     "wp_mig-31": "the MiG-31 (1981)",
     "wp_mig_23am_98": "Red Storm Arsenal's '98 world: fictional",
     "wp_mig-23p": "the MiG-23P interceptor, a Cold War type (its squadron 1982), added by THE REDFOR MOD on 24 Nov",
+    "wp_mig-29_9-12": ("the MiG-29 9.12 of 1983 in its Soviet regiments (Kubinka, Wittstock, Mary), "
+                       "a Cold War type, added by THE REDFOR MOD on 23 Dec"),
+    "wp_mig-29ub_9-51": ("the MiG-29UB 9.51 two-seat trainer (ServiceDate 1985) in the same Soviet "
+                         "regiments, a Cold War type, added by THE REDFOR MOD on 23 Dec"),
     "wp_p_42_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_p_42_rldn_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_perun_satellite": "a fictional orbital weapon (ServiceDate 2030)",

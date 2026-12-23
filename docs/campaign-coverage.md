@@ -10,11 +10,11 @@ This campaign reaches 231 of the enabled mods and packs; 1 more are required by 
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 145 |
+| `unit` | places the unit; this mod wins its file | 144 |
 | `variant` | supplies the hull variant a placed or sold unit uses | 5 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 8 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 10 |
-| `asset` | supplies a model folder a placed or sold unit's file draws from | 4 |
+| `asset` | supplies a model folder a placed or sold unit's file draws from | 5 |
 | `deck` | widens a placed or sold deck's AircraftSupported to an airframe the campaign flies from it | 1 |
 | `library` | ships no file a mission can name — systems, effects, UI or a bare dependency marker — and applies install-wide | 32 |
 | `shadowed` | every file it ships is outranked by something above it; nothing it contains can load | 1 |
@@ -135,7 +135,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `kuznetsov-1143-5` | 1143.5 Kuznetsov | `unit` | ru_cv_kuznetsov | Return Passage |
 | `liaoning-type-001` | PLAN Type 001 Aircraft Carrier Liaoning | `unit` | plan_lpd_type_071 deck / planaf_z-20j | Weapons Free |
 | `merchants-expanded` | Merchants Expanded | `unit` | civ_ms_mairangi_bay | White Water |
-| `mh-60r-2154545636` | MH-60R Seahawk | `unit` | airbase_raaf_darwin deck / usn_mh-60r | White Water |
+| `mh-60r-2154545636` | MH-60R Seahawk | `asset` | usn_cvn_nimitz_2000s_adou / assets/models/aircraft/usn_sh-60b | Flight Deck Day |
 | `mi-24` | Mil Mi-24 Hind | `unit` | wp_mi-24p | Rig Seventeen |
 | `mi-8-t-tv` | Mi-8 T/TV | `unit` | wp_mi-8tv | The Open Door |
 | `mi-8ew` | Mi-8EW | `unit` | wp_mi-8ew | The Open Door |

@@ -74,14 +74,20 @@ class CompleteCatalog(unittest.TestCase):
         self.assertNotIn('confirmed',self.rows['weapon','sest_aim-424']['field_methods']['current'])
 
     def test_expendables_have_countable_valid_categories(self):
-        for uid,category in [('usn_ssq-53h','Sonobuoy'),('all_air_chaff_standard','Decoy'),
+        # 'Sonobuoys' is the author's own category for the SSQ-53 since 23 Dec 2026.
+        for uid,category in [('usn_ssq-53h','Sonobuoys'),('all_air_chaff_standard','Decoy'),
                              ('usn_adc_mk2_noisemaker','Decoy'),('sest_agr-30_pod','Pod'),
                              ('usn_tank_610_f-18','Fuel tank')]:
             self.assertEqual(self.rows['weapon',uid]['category'],category)
             self.assertGreater(costs.price(self.rows['weapon',uid]['current']),0)
 
     def test_dummy_processes_are_explicitly_included_and_people_are_not_priced(self):
-        for uid in ['chaff_dircm','all_pilot','usaf_pilot_f-15c','usn_laser']:
+        # chaff_dircm and usn_laser left this list on 23 Dec 2026: the author now gives them a
+        # token price (10 and 5) in his own categories, and his entry stands.
+        for uid,category in [('chaff_dircm','Decoy'),('usn_laser','Gun')]:
+            row=self.rows['weapon',uid]
+            self.assertEqual((row['category'],row['field_sources']['current']),(category,'tracker author catalog'),uid)
+        for uid in ['all_pilot','usaf_pilot_f-15c']:
             row=self.rows['weapon',uid]
             self.assertEqual(row['category'],'Ignore',uid)
             self.assertEqual(row['disposition'],'included or non-procured',uid)
@@ -96,9 +102,11 @@ class CompleteCatalog(unittest.TestCase):
         # Role=Recon and no "uav" in its id, so the fighter proxy ($75M) took it.
         model,_=select_model('aircraft','fr_aliaca',{'general':{'unittype':'Aircraft','emptymass':'13.0','role':'Recon'}})
         self.assertEqual(model,'small_uav')
+        # Since 23 Dec 2026 the author prices the Aliaca himself (400,000), so no model fills it.
         row=self.rows['aircraft','fr_aliaca']
-        self.assertEqual(row['completion']['model'],'small_uav')
-        self.assertEqual(costs.price(row['current']),2000000)
+        self.assertIsNone(row['completion'])
+        self.assertEqual(row['field_sources']['current'],'tracker author catalog')
+        self.assertLess(costs.price(row['current']),2000000)
 
     def test_pod_is_hardware_not_seven_missiles(self):
         pod=self.rows['weapon','sest_agr-30_pod']
@@ -108,9 +116,12 @@ class CompleteCatalog(unittest.TestCase):
         self.assertNotEqual(costs.price(pod['current']),7*costs.price(missile['current']))
 
     def test_no_cross_name_mapping_for_modern_supply_and_anzac(self):
-        model=self.rows['vessel','ran_ffh_anzac']['completion']
-        self.assertIsNone(model['source'])
-        self.assertEqual(model['confidence'],'rough model')
+        # The Anzac took a labelled rough model until the author priced it on 23 Dec 2026;
+        # it is his own entry now, still no cross-name mapping of SEST's.
+        anzac=self.rows['vessel','ran_ffh_anzac']
+        self.assertIsNone(anzac['completion'])
+        self.assertEqual(anzac['field_sources']['current'],'tracker author catalog')
+        self.assertFalse([m for m in self.maps['vessel'] if m['target'].casefold()=='ran_ffh_anzac'])
         # Modern Supply now has its own sourced estimate, never the old HMAS Supply row.
         supply=self.rows['vessel','ran_aor_supply']
         self.assertEqual(supply['field_methods']['current'],'existing usable value preserved')
@@ -191,36 +202,41 @@ class CompleteCatalog(unittest.TestCase):
         # landing-ship rule under those names the merchant proxy ($75M) took Invincible, the
         # Veinticinco de Mayo, the Belgrano and the Round Table ships, and the generic destroyer,
         # frigate and submarine proxies took classes the tracker author's catalog already prices
-        # under The Royal Navy mod's ids.
-        for kind,uid,donor,category in [
-                ('vessel','rn_cvs_invincible','rn_cv_invincible','CVL'),
-                ('vessel','ara_cv_veinticinco_de_mayo','ran_majestic','CVL'),
-                ('vessel','ara_cl_belgrano','wp_kr_sverdlov','CL'),
-                ('vessel','rn_lsl_roundtable','ran_lsh_tobruk','LST'),
-                ('vessel','rn_ddg_sheffield','rn_ff_type42','DDG'),
-                ('vessel','rn_ff_broadsword','rn_type22b12','FF'),
-                ('vessel','rn_ssn_churchill','rn_churchill_class_ssn','SSN'),
-                ('vessel','usn_ss_balao_guppy_ii','ae_ss_s32','SS'),
-                ('aircraft','rn_sea_king_has5','rn_sea_king','Aircraft'),
-                ('aircraft','usn_s-2e','ran_s2','Aircraft'),
-                ('weapon','rn_seaslug_mk2','rn_seaslug_2','SAM')]:
-            row,source=self.rows[kind,uid],self.base['merged'][kind][donor.casefold()]
+        # under The Royal Navy mod's ids. SEST mapped each onto its class in his catalog until
+        # 23 Dec 2026, when the author priced all eleven under the game's own ids: the rows are
+        # his entries now, and still no proxy model fills a field.
+        for kind,uid,category in [
+                ('vessel','rn_cvs_invincible','CVL'),
+                ('vessel','ara_cv_veinticinco_de_mayo','CVL'),
+                ('vessel','ara_cl_belgrano','CL'),
+                ('vessel','rn_lsl_roundtable','LST'),
+                ('vessel','rn_ddg_sheffield','DDG'),
+                ('vessel','rn_ff_broadsword','FFG'),
+                ('vessel','rn_ssn_churchill','SSN'),
+                ('vessel','usn_ss_balao_guppy_ii','SS'),
+                ('aircraft','rn_sea_king_has5','Aircraft'),
+                ('aircraft','usn_s-2e','Aircraft'),
+                ('weapon','rn_seaslug_mk2','SAM')]:
+            row,source=self.rows[kind,uid],self.base['merged'][kind][uid]
             with self.subTest(item=uid):
                 self.assertEqual((row['historical'],row['current']),
                                  (source[info(kind)[2].casefold()],source['currentyearcost']))
-                self.assertEqual(row['field_sources']['current'],'reviewed catalog mapping: '+donor)
+                self.assertEqual(row['field_sources']['current'],'tracker author catalog')
                 self.assertEqual(row['category'],category)
                 self.assertIsNone(row['completion'])   # no proxy model had to fill a field
+                self.assertFalse([m for m in self.maps[kind] if m['target'].casefold()==uid])
 
     def test_a_copy_directive_unit_is_listed_and_priced(self):
         # 0.9.0 is the first game version whose own files use #!copy: the Leaf tanker, the Narwal
         # and the Victor K.2 have no [General] of their own, and until 13 Nov 2026 the inventory
         # passed over such a file, so the tracker had no price for them or for nine mod units.
-        for uid,source,category,price in [('rn_ao_leaf','civ_ms_sealift_pacific','AO','117000000'),
-                                          ('ara_agi_narwal','civ_fv_sterntrawler_b','AGI','15400000')]:
+        # The Leaf and the Narwal were SEST mappings onto their source hulls; the author lists
+        # both himself since 23 Dec 2026, at the same present-day figures.
+        for uid,category,price in [('rn_ao_leaf','AO','117000000'),
+                                   ('ara_agi_narwal','Fishing','15400000')]:
             row=self.rows['vessel',uid]
             self.assertEqual((row['current'],row['category']),(price,category),uid)
-            self.assertEqual(row['field_sources']['current'],'reviewed catalog mapping: '+source,uid)
+            self.assertEqual(row['field_sources']['current'],'tracker author catalog',uid)
         # A copy reads its source's type: the tanker Victor is the bomber's airframe.
         tanker,bomber=self.rows['aircraft','raf_victor_k2'],self.rows['aircraft','raf_victor']
         self.assertEqual((tanker['historical'],tanker['current']),(bomber['historical'],bomber['current']))
@@ -255,15 +271,25 @@ class CompleteCatalog(unittest.TestCase):
         # seven Harriers and AV-8As, the game's new GR.3 among them, cost what a Wessex costs.
         catalog=self.base['merged']['aircraft']
         self.assertIn('rn_harrier_gr3/rn_wessex',catalog)
-        self.assertFalse([key for key in catalog if re.search(r'harrier|av[-_]?8a',key.rsplit('/',1)[-1])])
         # rn_harrier_gr3 left with the RN Expansion Mod's 1.1.1 clean-up (Dec 2026).
+        # Until 23 Dec 2026 no catalog key was named for a Harrier and these took the labelled
+        # fighter model. The author prices Harriers and AV-8As under their own ids now
+        # (3,000,000 and 25,500,000): his entry, never the Wessex pair, and no model.
+        wessex=catalog['rn_harrier_gr3/rn_wessex']
         for uid in ('raf_gr3','rn_sea_harrier','rn_sea_harrier_early','ran_sea_harrier84','spa_av-8a','usmc_av-8a'):
             if ('aircraft',uid) not in self.rows and not list(ROOT.glob(f'mods-source/*/aircraft/{uid}.ini')):
                 continue      # a unit no mod ships any more has no row
             row=self.rows['aircraft',uid]
             with self.subTest(item=uid):
-                self.assertEqual((row['completion']['model'],row['field_methods']['current']),('fighter','rough model'))
-                self.assertIsNone(row['completion']['source'])
+                self.assertNotEqual((row['historical'],row['current']),
+                                    (wessex['aircraftcosts'],wessex['currentyearcost']))
+                if uid in catalog:
+                    self.assertEqual(row['field_sources']['current'],'tracker author catalog')
+                    self.assertIsNone(row['completion'])
+                else:   # a Harrier he does not list is compared with one he does
+                    self.assertEqual((row['completion']['model'],row['field_methods']['current']),
+                                     ('fighter','catalog comparator estimate'))
+                    self.assertRegex(row['completion']['source'],r'harrier|av-8a')
         # A folder still does not hide the file: the Seahawk family finds its donor as before.
         self.assertEqual(self.rows['aircraft','s-70b-2_seahawk']['field_sources']['current'],'reviewed catalog mapping: ran_s-70b-2_seahawk')
 
@@ -290,7 +316,10 @@ class CompleteCatalog(unittest.TestCase):
                 ('land','flk_stanley',{'general':{'landunitsubtype':'Airbase'}},'airbase')]:
             with self.subTest(item=uid):
                 self.assertEqual(select_model(kind,uid,sections)[0],model)
-        self.assertEqual(costs.price(self.rows['weapon','usn_mk13']['current']),250000)
+        # The rule still reads the Mark 13 as a wartime torpedo; the price shown is the
+        # author's own since 23 Dec 2026 (270,000), which stands over the model's 250,000.
+        self.assertEqual(self.rows['weapon','usn_mk13']['field_sources']['current'],'tracker author catalog')
+        self.assertEqual(costs.price(self.rows['weapon','usn_mk13']['current']),270000)
         self.assertEqual(costs.price(self.rows['land','flk_goose_green']['current']),50000000)
 
 

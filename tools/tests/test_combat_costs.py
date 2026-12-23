@@ -179,7 +179,23 @@ class CompatibilityBuild(unittest.TestCase):
         # 19 Dec 2026 (after 1.2): + 47 checked from the outside F11 review: 22 Boeing 747-400
         # and 15 757 liveries, C-17A, KC-10A (2 ids), E-3C, KC-46A (2), MQ-25A, Tarlac, Supply,
         # and the jmsdf_dd_akizuki copy of the Akizuki estimate.
-        self.assertEqual(count, 326)
+        # 23 Dec 2026: - 96. The tracker's author now prices those units himself, and an
+        # author's entry is never replaced: SEST's figures for them are kept beside his in
+        # integration/combat-costs/superseded-by-author.json.
+        self.assertEqual(count, 230)
+
+    def test_what_the_author_now_prices_left_the_mappings(self):
+        record = load(MAPPINGS.parent / "superseded-by-author.json")
+        self.assertEqual(len(record["items"]), 231)
+        mapped = {(kind, item["target"].casefold()) for kind in KINDS for item in self.mappings.get(kind, [])}
+        for item in record["items"]:
+            kind, uid = item["kind"], item["target"].casefold()
+            author = read_ini(ROOT / "mods-source/3807187341/systems" / (KINDS[kind][1] + ".ini"))
+            with self.subTest(item=uid):
+                self.assertIn(uid, author)
+                self.assertNotIn((kind, uid), mapped)
+                self.assertNotIn(uid, self.result["extensions"][kind])
+                self.assertTrue(item["sest"])
 
     def test_refuted_and_unshipped_research_carries_no_price(self):
         for item in self.research["items"]:
@@ -188,26 +204,28 @@ class CompatibilityBuild(unittest.TestCase):
             fields = self.result["extensions"][item["kind"]].get(item["target"].casefold(), {})
             for key in (KINDS[item["kind"]][2], "CurrentYearCost"):
                 self.assertFalse(fields.get(key), item["target"])
-        # A reviewed mapping onto a blank author entry adds nothing, so none is
-        # written; the spelling match still copies the author's blanks exactly.
+        # No reviewed mapping is written for the J-36: the spelling match copies the
+        # author's plaaf_j-36 pair exactly. It was blank until his 23 Dec 2026 update,
+        # which prices it, so the research record that kept it unknown has gone.
         self.assertFalse([m for m in self.mappings["aircraft"] if m["target"] == "plaaf_j36"])
+        self.assertFalse([i for i in self.research["items"] if i["target"] == "plaaf_j36"])
+        author = read_ini(ROOT / "mods-source/3807187341/systems/aircraftcosts.ini")["plaaf_j-36"]
         self.assertEqual(self.result["extensions"]["aircraft"]["plaaf_j36"],
-                         {"AircraftCosts": "", "CurrentYearCost": ""})
+                         {"AircraftCosts": author["aircraftcosts"], "CurrentYearCost": author["currentyearcost"]})
 
     def test_second_batch_mappings_and_estimates_24_oct(self):
         weapons = self.result["extensions"]["weapon"]
         # A reviewed mapping copies the author's pair; Category only where the source's is wrong.
-        self.assertEqual(weapons["plaaf_ls-500"], {"WeaponCosts": "28000", "CurrentYearCost": "45000",
-                                                   "Category": "Bomb"})
         self.assertEqual(weapons["wp_r-37"]["Category"], "AAM")
-        mk54 = {e["target"]: e for e in self.result["entries"] if e.get("estimate")}["usn_mk54_air"]
-        self.assertEqual((mk54["estimate"]["historical_method"], mk54["estimate"]["current_method"]),
-                         ("published price", "CPI conversion"))
-        self.assertEqual((weapons["usn_mk54_air"]["WeaponCosts"], weapons["usn_mk54_air"]["CurrentYearCost"]),
-                         ("1000000", "1190000"))
-        # A current-only estimate leaves the historical price unknown.
-        self.assertEqual((weapons["usn_mk46_air"]["WeaponCosts"], weapons["usn_mk46_air"]["CurrentYearCost"]),
-                         ("", "1190000"))
+        # The LS-500, the air-dropped Mk 54 and Mk 46 were SEST's mapping and estimates of
+        # 24 Oct. Since his 23 Dec 2026 update the author prices all three, so nothing of
+        # SEST's is shipped for them (former figures: superseded-by-author.json).
+        author = read_ini(ROOT / "mods-source/3807187341/systems/weaponcosts.ini")
+        estimates = {e["target"] for e in self.result["entries"] if e.get("estimate")}
+        for uid in ("plaaf_ls-500", "usn_mk54_air", "usn_mk46_air"):
+            self.assertTrue(price(author[uid]["currentyearcost"]), uid)
+            self.assertNotIn(uid, weapons)
+            self.assertNotIn(uid, estimates)
         # civ_a320 and civ_a330 keep their 23 Oct estimates: the new rows add no historical price.
         a320 = self.result["extensions"]["aircraft"]["civ_a320"]
         self.assertEqual((a320["AircraftCosts"], a320["CurrentYearCost"]), ("", "55000000"))
@@ -227,13 +245,19 @@ class CompatibilityBuild(unittest.TestCase):
         keys = [(i["kind"], i["target"].casefold()) for i in self.research["items"]]
         self.assertEqual(len(keys), len(set(keys)))
 
-    def test_custom_rounds_and_wrong_ran_names_stay_unknown(self):
-        for kind, uid in (("weapon", "sest_aim-424"),
-                          ("vessel", "ran_ffh_anzac"),
-                          ("vessel", "ran_ssg_collins")):
-            fields = self.result["extensions"][kind][uid]
-            self.assertEqual(fields[KINDS[kind][2]], "")
-            self.assertEqual(fields["CurrentYearCost"], "")
+    def test_custom_rounds_and_ran_names_follow_the_author(self):
+        # Until 23 Dec 2026 the author's usn_aim-424, ran_ffh_anzac and ran_ssg_collins were
+        # blank and these three stayed unknown. He prices them now: SEST's AIM-424 copies his
+        # pair through its reviewed mapping, and the two RAN hulls are his own entries.
+        author = read_ini(ROOT / "mods-source/3807187341/systems/weaponcosts.ini")["usn_aim-424"]
+        fields = self.result["extensions"]["weapon"]["sest_aim-424"]
+        self.assertEqual((fields["WeaponCosts"], fields["CurrentYearCost"]),
+                         (author["weaponcosts"], author["currentyearcost"]))
+        self.assertTrue(price(fields["CurrentYearCost"]))
+        vessels = read_ini(ROOT / "mods-source/3807187341/systems/vesselcosts.ini")
+        for uid in ("ran_ffh_anzac", "ran_ssg_collins"):
+            self.assertTrue(price(vessels[uid]["currentyearcost"]), uid)
+            self.assertNotIn(uid, self.result["extensions"]["vessel"])
 
     def test_modern_supply_has_its_own_price_not_the_old_hmas_supply_row(self):
         # The tracker's ran_oa_supply is the 1960s HMAS Supply (36M / 379M).
@@ -253,8 +277,10 @@ class CompatibilityBuild(unittest.TestCase):
         self.assertIn("model estimate, reference year 1998", block)
 
     def test_actual_ran_airframe_and_arrw_values(self):
-        ran = self.result["extensions"]["aircraft"]["ran_mh-60r"]
-        self.assertEqual((ran["AircraftCosts"], ran["CurrentYearCost"]), ("33800000", "56200000"))
+        # The author took the RAN Romeo's figures into his own list on 23 Dec 2026.
+        ran = read_ini(ROOT / "mods-source/3807187341/systems/aircraftcosts.ini")["ran_mh-60r"]
+        self.assertEqual((ran["aircraftcosts"], ran["currentyearcost"]), ("33800000", "56200000"))
+        self.assertNotIn("ran_mh-60r", self.result["extensions"]["aircraft"])
         arrw = self.result["extensions"]["weapon"]["usn_arrw"]
         self.assertEqual((arrw["WeaponCosts"], arrw["CurrentYearCost"]), ("6720000", "8700000"))
         self.assertEqual(arrw["Category"], "Land Attack")

@@ -957,8 +957,17 @@ def main():
         # modifier scan takes only a file with a #! header, which the copy
         # has not (Seapower-Scripts.dll eab2297b). This builder reads
         # mods-source/<mod>/aircraft/<file> only.
-        ("3606774881", "usn_mh-60r.ini", "AntiShipLateLongRange",
-         [("usa_agm-114l_mm", "pod", 2, "RedbackM299"), ("usa_agm-114k_hh", "pod", 2, "RedbackM299")],
+        #
+        # 23 Dec 2026: U.S. Navy 2027 stopped shipping usn_mh-60r, and the
+        # standalone MH-60R Seahawk mod (3590477166) then won the unit with
+        # its older SH-60.obj model, which Collection Fixes' 20-squadron
+        # table (Modex and Emblem submodels, the sh60 liveries) does not
+        # fit. The row now reads United States Naval Aviation's own file
+        # (3737267013): the same sh60 model and stations, the file U.S. Navy
+        # 2027's was a near copy of. Its long-range anti-ship fit hangs four
+        # AGM-114K where the 2027 file hung two L and two K.
+        ("3737267013", "usn_mh-60r.ini", "AntiShipLateLongRange",
+         [("usa_agm-114k_hh", "pod", 4, "RedbackM299")],
          dict(positions={"RedbackM299": "0.002461,-0.0004,0|-0.002405,-0.0004,0"})),
         ("3820759806", "ran_mh-60r.ini", "AntiShip",
          [("usa_agm-114l_mm", "pod", 2, "RedbackM299"), ("usa_agm-114k_hh", "pod", 2, "RedbackM299")],

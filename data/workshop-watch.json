@@ -15,19 +15,9 @@
    "title": "1143.5 Kuznetsov"
   },
   {
-   "id": "3587091564",
-   "supplies": "a unit a mission places",
-   "title": "3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)"
-  },
-  {
    "id": "3781062859",
    "supplies": "a unit a mission places",
    "title": "<<E-3G>>"
-  },
-  {
-   "id": "3673908868",
-   "supplies": "a unit a mission places",
-   "title": "<<Tu-16N>>"
   },
   {
    "id": "3414146266",
@@ -373,11 +363,6 @@
    "id": "3408662804",
    "supplies": "a unit a mission places",
    "title": "Iskander TBM"
-  },
-  {
-   "id": "3681748718",
-   "supplies": "a unit a mission places",
-   "title": "ISKANDER-M"
   },
   {
    "id": "3505420313",
@@ -760,11 +745,6 @@
    "title": "Su-25 Frogfoot"
   },
   {
-   "id": "3762023575",
-   "supplies": "a unit a mission places",
-   "title": "Su-30SM2"
-  },
-  {
    "id": "3503594612",
    "supplies": "a unit a mission places",
    "title": "SU-57 Felon (重刑犯)"
@@ -1045,11 +1025,6 @@
    "title": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)"
   },
   {
-   "id": "3556629790",
-   "supplies": "other campaigns",
-   "title": "ICBM silos"
-  },
-  {
    "id": "3814016483",
    "supplies": "other campaigns",
    "title": "JMSDF Destroyer Custom Model Pack (JMSDF Fleet)"
@@ -1058,11 +1033,6 @@
    "id": "3854411880",
    "supplies": "other campaigns",
    "title": "Ka-52K Katran (alt-history 1985)"
-  },
-  {
-   "id": "3759042728",
-   "supplies": "other campaigns",
-   "title": "Mare Nostrum '28"
   },
   {
    "id": "3840530663",
@@ -1080,34 +1050,9 @@
    "title": "Modern Republic of China (Taiwan) Navy"
   },
   {
-   "id": "3853598658",
-   "supplies": "other campaigns",
-   "title": "MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)"
-  },
-  {
-   "id": "3779799226",
-   "supplies": "other campaigns",
-   "title": "Operation STEADFAST LANTERN"
-  },
-  {
    "id": "3840865933",
    "supplies": "other campaigns",
    "title": "PLAN Type 001A Aircraft Carrier Shandong"
-  },
-  {
-   "id": "3731931836",
-   "supplies": "other campaigns",
-   "title": "Prithvi TBM (大地弹道导弹)"
-  },
-  {
-   "id": "3832576339",
-   "supplies": "other campaigns",
-   "title": "RBS 15 KA - Swedish Coastal Missile Battery"
-  },
-  {
-   "id": "3835631007",
-   "supplies": "other campaigns",
-   "title": "Saab JAS 39 Gripen - JAS 39A and JAS 39C"
   },
   {
    "id": "3628247436",
@@ -1120,24 +1065,9 @@
    "title": "Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)"
   },
   {
-   "id": "3829171147",
+   "id": "3836992660",
    "supplies": "other campaigns",
-   "title": "Swedish Army Air Defence (Tridon Mk2)"
-  },
-  {
-   "id": "3840452782",
-   "supplies": "other campaigns",
-   "title": "Swedish Army Air Defence - Giraffe 4A"
-  },
-  {
-   "id": "3836364774",
-   "supplies": "other campaigns",
-   "title": "Swedish Army Radar UndE 23 (Giraffe AMB)"
-  },
-  {
-   "id": "3709961172",
-   "supplies": "other campaigns",
-   "title": "The Second Northern War"
+   "title": "Swedish Armed Forces - Combined pack"
   },
   {
    "id": "3672072359",
@@ -2294,6 +2224,16 @@
     "aircraft_overwrite/ind_a400m_tankers_SEST_review.ini"
    ]
   },
+  "aircraft/iriaf_ah-1j": {
+   "unit": "iriaf_ah-1j",
+   "supplier": "3373960386",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/iriaf_ah-1j_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/jasdf_f-15j_peaceeagle": {
    "unit": "jasdf_f-15j_peaceeagle",
    "supplier": "3434693420",
@@ -2414,7 +2354,7 @@
   },
   "aircraft/mr_gripen_jas39a": {
    "unit": "mr_gripen_jas39a",
-   "supplier": "3835631007",
+   "supplier": "3836992660",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -2424,11 +2364,31 @@
   },
   "aircraft/mr_gripen_jas39c": {
    "unit": "mr_gripen_jas39c",
-   "supplier": "3835631007",
+   "supplier": "3836992660",
    "mno_copy": false,
    "uses": 2,
    "examples": [
     "aircraft_overwrite/mr_gripen_jas39c_SEST_review.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/mr_gripen_jas39e": {
+   "unit": "mr_gripen_jas39e",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/mr_gripen_jas39e_SEST_review.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/mr_viggen_ja37": {
+   "unit": "mr_viggen_ja37",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/mr_viggen_ja37_SEST_review.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -2681,6 +2641,16 @@
     "campaigns/sest-southern-watch/enemy_theater_roster.ini"
    ]
   },
+  "aircraft/plaaf_j-11bgh": {
+   "unit": "plaaf_j-11bgh",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/plaaf_j-11bgh_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/plaaf_j-11bh": {
    "unit": "plaaf_j-11bh",
    "supplier": "3812111085",
@@ -2688,6 +2658,16 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/plaaf_j-11bh_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/plaaf_j-16": {
+   "unit": "plaaf_j-16",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/plaaf_j-16_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -2729,6 +2709,16 @@
    "examples": [
     "aircraft_overwrite/plaaf_j16_SEST_stat.ini",
     "campaigns/sest-southern-watch/enemy_theater_roster.ini"
+   ]
+  },
+  "aircraft/plaaf_j16d": {
+   "unit": "plaaf_j16d",
+   "supplier": "3769142422",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/plaaf_j16d_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/plaaf_jiutian": {
@@ -2805,10 +2795,10 @@
    "unit": "plaf_j16a",
    "supplier": "3506979898",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/plaf_j16a_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/plaf_j16a_SEST_stat.ini"
    ]
   },
   "aircraft/plaf_j16d": {
@@ -2861,6 +2851,16 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/plan_ka-31": {
+   "unit": "plan_ka-31",
+   "supplier": "3775128499",
+   "mno_copy": false,
+   "uses": 21,
+   "examples": [
+    "aircraft_overwrite/plan_ka-31_SEST_stat.ini",
+    "campaigns/sest-southern-reach/enemy_theater_roster.ini"
+   ]
+  },
   "aircraft/plan_kj-600": {
    "unit": "plan_kj-600",
    "supplier": "3775128499",
@@ -2909,6 +2909,26 @@
    "examples": [
     "aircraft_overwrite/plan_z-20f_SEST_stat.ini",
     "campaigns/sest-southern-reach/enemy_theater_roster.ini"
+   ]
+  },
+  "aircraft/planaf_z-20j": {
+   "unit": "planaf_z-20j",
+   "supplier": "3774859959",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/planaf_z-20j_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/planaf_z-20j_pg": {
+   "unit": "planaf_z-20j_pg",
+   "supplier": "3840865933",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/planaf_z-20j_pg_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/pol_a330_mrtt": {
@@ -3522,7 +3542,7 @@
   },
   "aircraft/swe_loyaleye": {
    "unit": "swe_loyaleye",
-   "supplier": "3853598658",
+   "supplier": "3836992660",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -4091,7 +4111,7 @@
   },
   "aircraft/usn_ea-18g_2020": {
    "unit": "usn_ea-18g_2020",
-   "supplier": "3737267013",
+   "supplier": "3606774881",
    "mno_copy": true,
    "uses": 4,
    "examples": [
@@ -4649,6 +4669,16 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/wp_ka-27rdl": {
+   "unit": "wp_ka-27rdl",
+   "supplier": "3776340577",
+   "mno_copy": false,
+   "uses": 5,
+   "examples": [
+    "aircraft_overwrite/wp_ka-27rdl_SEST_stat.ini",
+    "campaigns/sest-southern-watch/enemy_theater_roster.ini"
+   ]
+  },
   "aircraft/wp_ka-27rdl_squadrons": {
    "unit": "wp_ka-27rdl_squadrons",
    "supplier": "3776340577",
@@ -4656,6 +4686,16 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_ka-27rdl_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_ka-31": {
+   "unit": "wp_ka-31",
+   "supplier": "3438479626",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/wp_ka-31_SEST_stat.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/wp_ka-31_squadrons": {
@@ -4925,6 +4965,16 @@
     "aircraft_overwrite/wp_su-27sm_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/wp_su-30m": {
+   "unit": "wp_su-30m",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 5,
+   "examples": [
+    "aircraft_overwrite/wp_su-30m_SEST_stat.ini",
+    "campaigns/sest-southern-watch/enemy_theater_roster.ini"
+   ]
+  },
   "aircraft/wp_su-30m_squadrons": {
    "unit": "wp_su-30m_squadrons",
    "supplier": "3434072450",
@@ -4932,6 +4982,15 @@
    "uses": 1,
    "examples": [
     "aircraft_overwrite/wp_su-30m_squadrons_RU_SEST.ini"
+   ]
+  },
+  "aircraft/wp_su-30mkk": {
+   "unit": "wp_su-30mkk",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/wp_su-30mkk_SEST_stat.ini"
    ]
   },
   "aircraft/wp_su-30mkk_squadrons": {
@@ -4943,19 +5002,29 @@
     "aircraft_overwrite/wp_su-30mkk_squadrons_RU_SEST.ini"
    ]
   },
+  "aircraft/wp_su-30sm": {
+   "unit": "wp_su-30sm",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 7,
+   "examples": [
+    "aircraft_overwrite/wp_su-30sm_SEST_stat.ini",
+    "campaigns/sest-northern-watch/enemy_theater_roster.ini"
+   ]
+  },
   "aircraft/wp_su-30sm2": {
    "unit": "wp_su-30sm2",
-   "supplier": "3762023575",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 3,
    "examples": [
-    "aircraft_overwrite/wp_su-30sm2_SEST_aar.ini",
+    "aircraft_overwrite/wp_su-30sm2_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/wp_su-30sm2_squadrons": {
    "unit": "wp_su-30sm2_squadrons",
-   "supplier": "3762023575",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -4994,10 +5063,10 @@
    "unit": "wp_su-35s",
    "supplier": "3434072450",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/wp_su-35s_SEST_review.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/wp_su-35s_SEST_stat.ini"
    ]
   },
   "aircraft/wp_su-35s_squadrons": {
@@ -5154,7 +5223,7 @@
   },
   "aircraft/wp_tu-95ma": {
    "unit": "wp_tu-95ma",
-   "supplier": "3587091564",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -6726,8 +6795,9 @@
    "unit": "usa_agm-114b_zz",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft/usn_mh-60r.ini",
     "ammunition_overwrite/usa_agm-114b_zz_SEST_stat.ini"
    ]
   },
@@ -6765,7 +6835,7 @@
    "unit": "usa_agm-114l_mm",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 3,
    "examples": [
     "aircraft/adf_ah-64e.ini",
     "aircraft/ran_mh-60r.ini"
@@ -7284,30 +7354,30 @@
    "unit": "usn_aim-120d-3",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 12,
+   "uses": 10,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_ea-18g_2020.ini"
    ]
   },
-  "ammunition/usn_aim-120d-3_w": {
-   "unit": "usn_aim-120d-3_w",
-   "supplier": "3606774881",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
-   ]
-  },
   "ammunition/usn_aim-120d3": {
    "unit": "usn_aim-120d3",
-   "supplier": "3737267013",
+   "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 6,
+   "uses": 7,
    "examples": [
     "aircraft/usn_ea-18g_2020.ini",
     "aircraft/usn_f-35c.ini"
+   ]
+  },
+  "ammunition/usn_aim-120d3_w": {
+   "unit": "usn_aim-120d3_w",
+   "supplier": "3606774881",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/usn_fa-18e.ini",
+    "aircraft/usn_fa-18f.ini"
    ]
   },
   "ammunition/usn_aim-174b": {
@@ -7320,13 +7390,24 @@
     "aircraft/usn_fa-18f.ini"
    ]
   },
-  "ammunition/usn_aim-260a": {
-   "unit": "usn_aim-260a",
+  "ammunition/usn_aim-260": {
+   "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 4,
    "examples": [
-    "aircraft/usn_f-35c.ini"
+    "aircraft/usn_f-35c.ini",
+    "aircraft/usn_fa-18e.ini"
+   ]
+  },
+  "ammunition/usn_aim-260_w": {
+   "unit": "usn_aim-260_w",
+   "supplier": "3606774881",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/usn_fa-18e.ini",
+    "aircraft/usn_fa-18f.ini"
    ]
   },
   "ammunition/usn_aim-424": {
@@ -7366,6 +7447,15 @@
    "examples": [
     "aircraft/raaf_f-35a.ini",
     "aircraft/raaf_fa-18f.ini"
+   ]
+  },
+  "ammunition/usn_aim-9x3": {
+   "unit": "usn_aim-9x3",
+   "supplier": "3607989779",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/usn_f-35c.ini"
    ]
   },
   "ammunition/usn_aim_120b": {
@@ -7594,9 +7684,10 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 4,
    "examples": [
-    "aircraft/usn_f-35c.ini"
+    "aircraft/usn_f-35c.ini",
+    "aircraft/usn_fa-18e.ini"
    ]
   },
   "ammunition/usn_jsm_land": {
@@ -7874,10 +7965,10 @@
    "unit": "usn_ssq-77c",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 2,
    "examples": [
-    "aircraft/usn_mh-60r.ini",
-    "aircraft/usn_p8.ini"
+    "aircraft/usn_p8.ini",
+    "aircraft_overwrite/usn_p8_SEST_review.ini"
    ]
   },
   "ammunition/usn_tank_1200_f-18": {
@@ -10010,15 +10101,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/iriaf_ah-1j": {
-   "unit": "iriaf_ah-1j",
-   "supplier": "3373960386",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "aircraft/irinavy_bell-212": {
    "unit": "irinavy_bell-212",
    "supplier": "3549377308",
@@ -11340,6 +11422,24 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/mr_viggen_aj37": {
+   "unit": "mr_viggen_aj37",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/mr_viggen_ajs37": {
+   "unit": "mr_viggen_ajs37",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/mv22b_osprey": {
    "unit": "mv22b_osprey",
    "supplier": "3806466625",
@@ -11372,6 +11472,24 @@
   "aircraft/nl_nh90_tth": {
    "unit": "nl_nh90_tth",
    "supplier": "3567228449",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/nl_ss_walrus": {
+   "unit": "nl_ss_walrus",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/nl_ss_walrus_iup": {
+   "unit": "nl_ss_walrus_iup",
+   "supplier": "3444379330",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -11626,15 +11744,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/plaaf_j-11bgh": {
-   "unit": "plaaf_j-11bgh",
-   "supplier": "3812111085",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "aircraft/plaaf_j-11bs": {
    "unit": "plaaf_j-11bs",
    "supplier": "3729578404",
@@ -11643,15 +11752,6 @@
    "examples": [
     "campaigns/sest-southern-watch/enemy_theater_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 10 - Common Sea.ini"
-   ]
-  },
-  "aircraft/plaaf_j-16": {
-   "unit": "plaaf_j-16",
-   "supplier": "3812111085",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/plaaf_j-7e": {
@@ -11707,15 +11807,6 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline.ini"
-   ]
-  },
-  "aircraft/plaaf_j16d": {
-   "unit": "plaaf_j16d",
-   "supplier": "3769142422",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/plaaf_j1f": {
@@ -12129,10 +12220,10 @@
    ]
   },
   "vessels/plan_ddg_type_052c_rsa": {
-   "unit": "plan_ddg_type_052C_rsa",
+   "unit": "plan_ddg_type_052c_rsa",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_ddg_type_052C_rsa_Reload_SEST.ini"
@@ -12182,7 +12273,7 @@
    "unit": "plan_ffg_type_054_late_rsa",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_ffg_type_054_late_rsa_Reload_SEST.ini"
@@ -12192,16 +12283,17 @@
    "unit": "plan_ffg_type_054_rsa",
    "supplier": "3413868677",
    "mno_copy": true,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/plan_ffg_type_054_rsa_SEST_stat.ini"
    ]
   },
   "vessels/plan_ffg_type_054a_late_rsa": {
    "unit": "plan_ffg_type_054a_late_rsa",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_ffg_type_054a_late_rsa_Reload_SEST.ini"
@@ -12211,7 +12303,7 @@
    "unit": "plan_ffg_type_054a_rsa",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_ffg_type_054a_rsa_Reload_SEST.ini"
@@ -12309,16 +12401,6 @@
    "uses": 1,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/plan_ka-31": {
-   "unit": "plan_ka-31",
-   "supplier": "3775128499",
-   "mno_copy": false,
-   "uses": 20,
-   "examples": [
-    "campaigns/sest-southern-reach/enemy_theater_roster.ini",
-    "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon.ini"
    ]
   },
   "aircraft/plan_ka_28": {
@@ -12634,7 +12716,7 @@
    "unit": "plan_type_051b_1997",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_051b_1997_Reload_SEST.ini"
@@ -12644,7 +12726,7 @@
    "unit": "plan_type_051b_2017",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_051b_2017_Reload_SEST.ini"
@@ -12654,7 +12736,7 @@
    "unit": "plan_type_051c",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_051c_Reload_SEST.ini"
@@ -12684,7 +12766,7 @@
    "unit": "plan_type_052b_2004",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052b_2004_Reload_SEST.ini"
@@ -12694,7 +12776,7 @@
    "unit": "plan_type_052b_2019",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052b_2019_Reload_SEST.ini"
@@ -12704,7 +12786,7 @@
    "unit": "plan_type_052c",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052c_Reload_SEST.ini"
@@ -12714,7 +12796,7 @@
    "unit": "plan_type_052d_p1",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052d_p1_Reload_SEST.ini"
@@ -12724,7 +12806,7 @@
    "unit": "plan_type_052d_p2_1",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052d_p2_1_Reload_SEST.ini"
@@ -12734,7 +12816,7 @@
    "unit": "plan_type_052d_p2_2",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052d_p2_2_Reload_SEST.ini"
@@ -12744,7 +12826,7 @@
    "unit": "plan_type_052d_p3",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 10,
+   "uses": 11,
    "examples": [
     "campaigns/sest-southern-reach/enemy_theater_roster.ini",
     "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy.ini"
@@ -12754,7 +12836,7 @@
    "unit": "plan_type_052d_p4",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_052d_p4_Reload_SEST.ini"
@@ -12794,7 +12876,7 @@
    "unit": "plan_type_054_p1",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054_p1_Reload_SEST.ini"
@@ -12804,7 +12886,7 @@
    "unit": "plan_type_054_p2",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054_p2_Reload_SEST.ini"
@@ -12814,7 +12896,7 @@
    "unit": "plan_type_054a_p1",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054a_p1_Reload_SEST.ini"
@@ -12824,7 +12906,7 @@
    "unit": "plan_type_054a_p2",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054a_p2_Reload_SEST.ini"
@@ -12834,7 +12916,7 @@
    "unit": "plan_type_054a_p3",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054a_p3_Reload_SEST.ini"
@@ -12844,7 +12926,7 @@
    "unit": "plan_type_054a_p4",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_054a_p4_Reload_SEST.ini"
@@ -12854,7 +12936,7 @@
    "unit": "plan_type_054a_p5",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 58,
+   "uses": 59,
    "examples": [
     "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact.ini",
     "campaigns/sest-red-line/missions/Red Line 02 - Routes They Can See.ini"
@@ -12874,7 +12956,7 @@
    "unit": "plan_type_055_2020",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_055_2020_Reload_SEST.ini"
@@ -12884,7 +12966,7 @@
    "unit": "plan_type_055_2026",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/plan_type_055_2026_Reload_SEST.ini"
@@ -13023,24 +13105,6 @@
   "aircraft/planaf_j-15": {
    "unit": "planaf_j-15",
    "supplier": "3774859959",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/planaf_z-20j": {
-   "unit": "planaf_z-20j",
-   "supplier": "3774859959",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/planaf_z-20j_pg": {
-   "unit": "planaf_z-20j_pg",
-   "supplier": "3840865933",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -14010,6 +14074,16 @@
     "vessels_overwrite/rn_cv_invincible_refit_late_Reload_SEST.ini"
    ]
   },
+  "vessels/rn_cvs_invincible": {
+   "unit": "rn_cvs_invincible",
+   "supplier": "3373960386",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rn_cvs_invincible_Reload_SEST.ini"
+   ]
+  },
   "vessels/rn_dd_type42_refit": {
    "unit": "rn_dd_type42_refit",
    "supplier": "3491248180",
@@ -14434,6 +14508,15 @@
   },
   "vessels/rnn_mcm_city": {
    "unit": "rnn_mcm_city",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/rnn_ssk_orka": {
+   "unit": "rnn_ssk_orka",
    "supplier": "3444379330",
    "mno_copy": false,
    "uses": 1,
@@ -14985,6 +15068,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/swe_a32a": {
+   "unit": "swe_a32a",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/swe_fsg_visby_v5": {
    "unit": "swe_fsg_visby_v5",
    "supplier": "3642656500",
@@ -15003,6 +15095,100 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/swe_fsg_visby_v6_Reload_SEST.ini"
+   ]
+  },
+  "vessels/swe_goteborg": {
+   "unit": "swe_goteborg",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/swe_goteborg_Reload_SEST.ini"
+   ]
+  },
+  "aircraft/swe_j29f": {
+   "unit": "swe_j29f",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/swe_j32b": {
+   "unit": "swe_j32b",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/swe_j32e": {
+   "unit": "swe_j32e",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/swe_j35f": {
+   "unit": "swe_j35f",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/swe_norrkoping": {
+   "unit": "swe_norrkoping",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/swe_norrkoping_Reload_SEST.ini"
+   ]
+  },
+  "vessels/swe_norrkoping_r": {
+   "unit": "swe_norrkoping_r",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/swe_norrkoping_r_Reload_SEST.ini"
+   ]
+  },
+  "aircraft/swe_s100b": {
+   "unit": "swe_s100b",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/swe_s100d": {
+   "unit": "swe_s100d",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/swe_stockholm": {
+   "unit": "swe_stockholm",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/swe_stockholm_Reload_SEST.ini"
    ]
   },
   "aircraft/tha_ab212": {
@@ -16079,17 +16265,16 @@
    "unit": "usn_ddg-1000",
    "supplier": "3390330875",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 1,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg-1000_CrossDeck_SEST.ini"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/usn_ddg-1000_cps": {
    "unit": "usn_ddg-1000_cps",
    "supplier": "3390330875",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 3,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -17029,10 +17214,9 @@
    "unit": "usn_ddg_burke_f3_concept",
    "supplier": "3390330875",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 1,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_burke_f3_concept_CrossDeck_SEST.ini"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/usn_ddg_ddgx": {
@@ -17157,7 +17341,7 @@
   },
   "vessels/usn_ffg_constellation": {
    "unit": "usn_ffg_constellation",
-   "supplier": "3413868677",
+   "supplier": "3390330875",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -17290,6 +17474,16 @@
     "vessels_overwrite/usn_lha_tarawa_Reload_SEST.ini"
    ]
   },
+  "vessels/usn_lha_tarawa_2014": {
+   "unit": "usn_lha_tarawa_2014",
+   "supplier": "3390330875",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_lha_tarawa_2014_Reload_SEST.ini"
+   ]
+  },
   "vessels/usn_lha_tarawa_refit": {
    "unit": "usn_lha_tarawa_refit",
    "supplier": "3413868677",
@@ -17342,7 +17536,7 @@
   },
   "aircraft/usn_mh-60r": {
    "unit": "usn_mh-60r",
-   "supplier": "3606774881",
+   "supplier": "3590477166",
    "mno_copy": true,
    "uses": 1,
    "examples": [
@@ -18132,6 +18326,16 @@
     "vessels_overwrite/usn_uuv_dive_xl_100m_Reload_SEST.ini"
    ]
   },
+  "vessels/wp_bdk_ivan_rogov90s": {
+   "unit": "wp_bdk_ivan_rogov90s",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_bdk_ivan_rogov90s_Reload_SEST.ini"
+   ]
+  },
   "vessels/wp_bdk_ivan_rogov_90": {
    "unit": "wp_bdk_ivan_rogov_90",
    "supplier": "3413868677",
@@ -18436,7 +18640,7 @@
    "unit": "wp_skr_admiral_grigorovich_rsa",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/wp_skr_admiral_grigorovich_rsa_Reload_SEST.ini"
@@ -18688,31 +18892,12 @@
   },
   "land_units/wp_iskander_m": {
    "unit": "wp_iskander_m",
-   "supplier": "3681748718",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 2,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini",
     "missions/Southern Watch/Southern Watch O7 - Second Ring.ini"
-   ]
-  },
-  "aircraft/wp_ka-27rdl": {
-   "unit": "wp_ka-27rdl",
-   "supplier": "3776340577",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
-    "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini"
-   ]
-  },
-  "aircraft/wp_ka-31": {
-   "unit": "wp_ka-31",
-   "supplier": "3438479626",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/wp_ka-52k": {
@@ -18825,6 +19010,24 @@
    "examples": [
     "campaigns/sest-southern-watch/enemy_theater_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 08 - The Open Door.ini"
+   ]
+  },
+  "aircraft/wp_mig-29_9-12": {
+   "unit": "wp_mig-29_9-12",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/wp_mig-29ub_9-51": {
+   "unit": "wp_mig-29ub_9-51",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/wp_mig-31": {
@@ -19134,26 +19337,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/wp_su-30m": {
-   "unit": "wp_su-30m",
-   "supplier": "3434072450",
-   "mno_copy": false,
-   "uses": 4,
-   "examples": [
-    "campaigns/sest-southern-watch/enemy_theater_roster.ini",
-    "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini"
-   ]
-  },
-  "aircraft/wp_su-30sm": {
-   "unit": "wp_su-30sm",
-   "supplier": "3434072450",
-   "mno_copy": false,
-   "uses": 6,
-   "examples": [
-    "campaigns/sest-northern-watch/enemy_theater_roster.ini",
-    "campaigns/sest-northern-watch/missions/Northern Watch 05 - The Bastion's Edge.ini"
-   ]
-  },
   "aircraft/wp_su_27p": {
    "unit": "wp_su_27p",
    "supplier": "3413868677",
@@ -19211,7 +19394,7 @@
   },
   "aircraft/wp_tu-16n": {
    "unit": "wp_tu-16n",
-   "supplier": "3673908868",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -19258,17 +19441,15 @@
   }
  },
  "stats": {
-  "required_items": 227,
-  "units_named": 3337,
-  "units_from_required_items": 1893,
+  "required_items": 213,
+  "units_named": 3380,
+  "units_from_required_items": 1919,
   "names_that_are_not_units": 194,
-  "suppliers": 193
+  "suppliers": 189
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
-  "3587091564": "3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)",
   "3781062859": "<<E-3G>>",
-  "3673908868": "<<Tu-16N>>",
   "3414146266": "A-10A Thunderbolt II",
   "3459682829": "A-10C",
   "3855256787": "ADM-160-N MALD-N",
@@ -19338,7 +19519,6 @@
   "3549377308": "Iran Bell-212",
   "3686449681": "Iran UAV Shahed 238",
   "3408662804": "Iskander TBM",
-  "3681748718": "ISKANDER-M",
   "3505420313": "Italian Navy Mod",
   "3591563716": "J-20 (歼-20 威龙)",
   "3801549552": "J-36 Tailless Fighter",
@@ -19415,7 +19595,6 @@
   "3551621846": "SOVIET/RUSSIAN MODERN RADARS",
   "3820576916": "Steelfin",
   "3451166840": "Su-25 Frogfoot",
-  "3762023575": "Su-30SM2",
   "3503594612": "SU-57 Felon (重刑犯)",
   "3434072450": "Sukhoi Flanker Family (苏霍伊侧卫家族)",
   "3683253079": "Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)",
@@ -19472,25 +19651,15 @@
   "3412480633": "Ground Upgrade: IFV",
   "3410473695": "Ground Upgrade: MBT",
   "3856830765": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)",
-  "3556629790": "ICBM silos",
   "3814016483": "JMSDF Destroyer Custom Model Pack (JMSDF Fleet)",
   "3854411880": "Ka-52K Katran (alt-history 1985)",
-  "3759042728": "Mare Nostrum '28",
   "3840530663": "Mil Mi-6 Hook",
   "3833955155": "Modern JMSDF Submarines",
   "3584490776": "Modern Republic of China (Taiwan) Navy",
-  "3853598658": "MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)",
-  "3779799226": "Operation STEADFAST LANTERN",
   "3840865933": "PLAN Type 001A Aircraft Carrier Shandong",
-  "3731931836": "Prithvi TBM (大地弹道导弹)",
-  "3832576339": "RBS 15 KA - Swedish Coastal Missile Battery",
-  "3835631007": "Saab JAS 39 Gripen - JAS 39A and JAS 39C",
   "3628247436": "Sea Venom - Aquilon",
   "3841609974": "Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)",
-  "3829171147": "Swedish Army Air Defence (Tridon Mk2)",
-  "3840452782": "Swedish Army Air Defence - Giraffe 4A",
-  "3836364774": "Swedish Army Radar UndE 23 (Giraffe AMB)",
-  "3709961172": "The Second Northern War",
+  "3836992660": "Swedish Armed Forces - Combined pack",
   "3672072359": "Ultimate Missile Workshop"
  }
 }

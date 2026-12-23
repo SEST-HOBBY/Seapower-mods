@@ -78929,9 +78929,9 @@
       "eligible": 1009,
       "historical_known": 1009,
       "current_known": 1009,
-      "sest_eligible": 38,
-      "sest_historical_known": 38,
-      "sest_current_known": 38,
+      "sest_eligible": 39,
+      "sest_historical_known": 39,
+      "sest_current_known": 39,
       "unknown": []
     },
     "land": {
@@ -200894,8 +200894,8 @@
       {
         "kind": "aircraft",
         "id": "usn_mh-60r",
-        "owner": "3590477166",
-        "path": "mods-source/3590477166/aircraft/usn_mh-60r.ini",
+        "owner": "SEST_Allied_Fixes",
+        "path": "integration/allied-fixes/SEST_Allied_Fixes/aircraft/usn_mh-60r.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "33800000",
