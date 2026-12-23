@@ -274,26 +274,14 @@ EXCUSES = {
         "library", "Sensor View's Euromod SATCOM add-on, code only"),
     "sensor-view-colour-blind-palette": (
         "library", "Sensor View's colour-blind palette add-on, code only"),
-    "second-northern-war": (
-        "external", "a third-party campaign: six Baltic missions from the Russian side "
-        "and a Russian name set, no unit, round or system of its own; it "
-        "plays from its own missions folder and needs its dependencies "
-        "present, not placed by SEST"),
-    "mare-nostrum-28": (
-        "external", "a third-party Task Force Mode campaign (11 missions, Mediterranean "
-        "2028) that ships no unit, round or system; its missions place "
-        "other mods' units, all of them in the order"),
-    "operation-steadfast-lantern": (
-        "external", "a third-party Task Force Mode campaign (4 missions) plus a nation- "
-        "flag table and one callsign key; nothing a SEST mission can name"),
     "ground-upgrade-mbt": (
-        "external", "MBT pack the Second Northern War places (Leopard 2A4, T-72B in "
-        "Tallinn Gate); the three game tank rounds it ships stale are "
-        "restored by SEST Collection Fixes"),
+        "external", "MBT pack (Leopard 2A4, M1A1HC, T-72, Challenger 2) that the world "
+        "campaign's land forces field; the three game tank rounds it ships "
+        "stale are restored by SEST Collection Fixes"),
     "ground-upgrade-ifv": (
-        "external", "IFV pack the Second Northern War places (Marder, BMP-2 in Tallinn "
-        "Gate); its stale 25 mm and TOW-1 game rounds are restored by SEST "
-        "Collection Fixes"),
+        "external", "IFV pack (Marder, BMP-1, BMP-2, Warrior) that the world campaign's "
+        "land forces field; its stale 25 mm and TOW-1 game rounds are "
+        "restored by SEST Collection Fixes"),
     "russian-ground-artillery": (
         "external", "standalone Russian artillery (2S19, 2S43) subscribed with the "
         "Second Northern War, which places neither; no SEST campaign fields "
@@ -344,13 +332,6 @@ EXCUSES = {
         "SEST's 2028 JASDF presence is the F-2A"),
     # The ten further October subscriptions (4 Oct export). In the collection
     # and the order; no SEST mission places them yet.
-    "prithvi-tbm": (
-        "external", "Indian Prithvi II/III TELs kept for scenarios; no SEST mission "
-        "places them, and the world campaign's India does not field them"),
-    "icbm-silos": (
-        "external", "US and Soviet ICBM silo fields kept for the mission editor; "
-        "their rounds are nuclear-scale (Power 10000) and no SEST campaign puts "
-        "nuclear weapons in a magazine"),
     # The B-21 Raider (28 Oct 2026 export), in the order on the owner's decision.
     # Four subscriptions of 18 Dec 2026, Required Items from MNO 1.1.1 on the
     # owner's decision; no authored mission places them yet.
