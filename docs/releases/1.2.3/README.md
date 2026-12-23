@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.3
 
-An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. It was published on Steam on 22 December 2026 at 23:07 UTC ([record](#publication)). The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
+An update over the published 1.2.2 Workshop item 3849057685: 847 files added, 29 replaced and 200 removed, which makes an item of 6,540 files. It was published on Steam on 22 December 2026 at 23:07 UTC ([record](#publication)). A small fix to two Northern Watch missions followed on 23 December 2026 at 00:26 UTC ([record](#small-fix-of-23-december-2026)). The plugins are compiled and pass the automated review suite, every other file is checked by script against this checkout, and the PC scripts were run against a full copy of the 1.2.2 item. Play test results are recorded [below](#play-test-of-the-full-build).
 
 For a later update: never publish this folder, the update files or the development tree as a whole Workshop item. `3-Stage.cmd` builds the publishing copy from the installed 1.2.2 item.
 
@@ -27,6 +27,32 @@ The three plugins in the item are the ones this checkout builds with .NET SDK 8.
 | `SEST.RuntimeFixes.dll` | `56cc4b714f16d4a63501bec7ccba96b6f5c9a0c5b5346b9c9a4c5829997fa358` |
 | `SEST.ContactsFix.dll` | `07db591d70a3adab0db83b2be0123b32f6d4e683b8111db91527e5c3748d3267` |
 | `SEST.IdentifyDataPaths.dll` | `ccc70469711b903b50124d911bbc9e6470b0d536a24470c80ae1bacdef17b57d` |
+
+### Small fix of 23 December 2026
+
+The [play test of the Steam version](#play-test-of-the-steam-version) found that Northern Watch's missions 1 and 2 were lost within minutes if the player gave no order. Both briefs free weapons on named targets only and make the loss of a Russian state ship a defeat, but the player's escorts, the Merlin and the Poseidon started on Weapons Free.
+
+| Mission as first published, left alone | Result |
+|---|---|
+| 1, The Bear Gap | "Operation failed" after 13 minutes of mission time: HMS Sutherland hit the intelligence ship with NSM. |
+| 2, Cable Ground | "Operation failed" after 11 minutes: HMS Diamond hit RV Akademik Lazarev with NSM. |
+
+The fix starts those units on Weapons Tight, as MNO's other missions with a "do not fire" objective do. `nw01_the_bear_gap.py` and `nw02_cable_ground.py` set it. The four mission files, the campaign and the Scenarios copy of each mission, differ from the first upload in the `WeaponStatus` line of those units and in nothing else. They were played from test copies on the stable Public Beta before the upload.
+
+| Corrected mission, left alone | Result |
+|---|---|
+| 1, The Bear Gap | 72 minutes of mission time: the intelligence ship is found and classified, nobody fires, no losses. Ended by hand, "Objective Incomplete", since nobody hunted the submarine. |
+| 2, Cable Ground | "Operation complete" after 45 minutes and a Victory in the report. The escorts shot down the submarine's missiles and held fire on the research vessel. The trawlers closed the repair ship and hit her with gunfire: the brief leaves that fight to the player. |
+
+The fix went to the same Workshop item on 23 December 2026 at 00:26 UTC, on the owner's answer to a decision card ("Publish the fix once it passes"). `update.json` lists the four corrected files, so `rebuild.py` and the PC scripts describe the item as it is on Steam now. The first upload's four hashes are in the history of that file.
+
+| Step | Result |
+|---|---|
+| Publishing copy | Built by hand from the item as Steam had delivered it, 6,540 files without the old local `Gallery/horizon-1920.jpg`, plus the four corrected files. `3-Stage.cmd` could not be used: it builds from an installed 1.2.2. Hash check: identical to the delivered item except those four files, and identical to the list `rebuild.py --item-list` writes except the 46 files the game measured at the first upload. |
+| Upload | Update Existing on Modern Naval Operations, the same description, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` again and changed no file in the publishing copy. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam | Change note and page showed the update within nine minutes (signed out: updated 23 December 00:26 UTC, ten change notes, the description and preview image as before). Delivered to the PC at 00:38 UTC, twelve minutes after the upload: 872,890,323 bytes (16 more than the first upload, one letter on each of sixteen lines), manifest 8722001730839634184. All 6,540 files hashed on the PC: the four corrected files match, and the only differences from the list are the 46 measured files. |
+| `5-Verify.cmd` | "Steam item 3849057685 contains all 1.2.3 changes." |
 
 ## What changes for players
 
@@ -88,6 +114,7 @@ On 22 December 2026 the current text files of the 21 Workshop items that had upd
 - Every unit the new GCO definition names (60 land unit types, 1,732 purchase list entries, 296 fleet unit types) is defined on that PC.
 - All 519 reload patches equal the ones worked out again from the PC's files, and all 46 red force figure files still apply.
 - MNO still ships whole copies of some files their authors changed. Hidden by those copies and not taken in: the new F/A-18E and F/A-18F loads of U.S. Navy 2027 Capabilities, the Hypersonic Waverider 1.0.7 flight profile, and small figures on `usn_rgm-109j`, `usn_rim-174a`, `usn_rim-174c`, `usn_rim-66p` and `usn_gbu-53`.
+- Modern US Navy updated once more at 22:35 UTC, 32 minutes before the upload and after the last check: v.694 adds a ship, `usn_ffg_constellation`, with eight named variants. Steam delivered it to the test PC at 23:09 UTC, so neither play test before the upload had it. Red Storm Arsenal already has a unit of that name, which GCO's purchase lists and the Gallery name, and in MNO's load order Modern US Navy's file now wins. MNO ships no copy of the hull, only the reload patch `vessels_overwrite/usn_ffg_constellation_Reload_SEST.ini`, written for Red Storm Arsenal's weapon layout. On the new layout it sets the key on launchers that have magazines, where it does nothing, and misses one NSM launcher, which the Runtime's reload rule adds at load (`unit rules usn_ffg_constellation: reload-at-sea on 1 section(s) the unit leaves unset` in `Player.log`). Nothing fails to load, and the ship shows in the Encyclopedia with its model, figures and weapons. The patch should be worked out again from the new file in the next update.
 
 ## On the PC
 
@@ -157,6 +184,17 @@ Seen in the test and not changed:
 
 - The Runtime's log lines for the GCO side choice and commander name still name the two removed campaigns.
 - Dynamic Campaign Mod's warnings on GCO are the ones it gave with 1.2.2's world: the land cells "baked from an older campaign.json" (the grid still loads, 450 cells), 83 named ships "the game has no hull of", `usn_mh-60r_26` without a unit file, and no paper for the story `war_breaks_out`.
+
+### Play test of the Steam version
+
+Played after the upload, on 22 and 23 December 2026 (UTC), on the stable Public Beta from the item as Steam delivered it, with the same mods.
+
+- Start: Keel shows 101 running, 1 with errors, 6 failed and 7 not started, as before the upload, and Runtime 1.15.0 runs. Keel's "What's new" names two updates since the last start, Modern Naval Operations and Euromod - Modern US Navy. The only exception in `Player.log` is another mod's.
+- Northern Watch mission 2, Cable Ground, not opened in the earlier tests: the briefing with its photo card and chart, then HMS Richmond, HMS Sutherland and HMS Diamond under way. All three hulls are among the 46 files the game measured at the upload. The six Formation Manager filter buttons and the compact F11 panel are there.
+- Missions 1 and 2 left alone, as published and corrected: see [Small fix of 23 December 2026](#small-fix-of-23-december-2026).
+- Modern US Navy's new USS Constellation, see [Mods that updated while 1.2.3 was built](#mods-that-updated-while-123-was-built): FFG-62 and her sister ships show in the Encyclopedia.
+
+Not played from the Steam version: the default public build, a GCO career, and Northern Watch missions 3 to 6. No Northern Watch mission has been fought through by a player giving orders.
 
 ### Checks before the test
 
