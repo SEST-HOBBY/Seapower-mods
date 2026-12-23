@@ -41,13 +41,22 @@ class WorldHullCompatibilityTests(unittest.TestCase):
             self.assertIn("Variant2=", match.group(1))
 
     def test_costs_preserved_for_both_ids(self):
+        # Until 23 Dec 2026 both ids were SEST entries. The Combat Cost Tracker's author now
+        # prices both himself, and an author's entry is never replaced: each id must be priced
+        # by exactly one of the two lists, and by MNO's figures wherever MNO still ships it.
+        author = (ROOT / "mods-source/3807187341/systems/vesselcosts.ini").read_text(encoding="utf-8", errors="replace")
         for pack in (Path("integration/combat-costs/SEST_Combat_Costs"), DIST):
             cfg = (ROOT / pack / "systems/sest_vessel_costs.ini").read_text(encoding="utf-8")
             for uid in (LEGACY, CURRENT):
                 block = re.search(rf"(?ms)^\[{uid}\]\n(.*?)(?=^\[|\Z)", cfg)
-                self.assertIsNotNone(block, uid)
-                self.assertIn(f"VesselCosts={HISTORICAL}", block.group(1))
-                self.assertIn(f"CurrentYearCost={PRESENT}", block.group(1))
+                theirs = re.search(rf"(?mis)^\[{uid}\]\n(.*?)(?=^\[|\Z)", author)
+                self.assertNotEqual(block is None, theirs is None, uid)
+                if block:
+                    self.assertIn(f"VesselCosts={HISTORICAL}", block.group(1))
+                    self.assertIn(f"CurrentYearCost={PRESENT}", block.group(1))
+                else:
+                    self.assertRegex(theirs.group(1), r"(?m)^VesselCosts=\d+")
+                    self.assertRegex(theirs.group(1), r"(?m)^CurrentYearCost=\d+")
 
     def test_renamed_hh60_in_new_campaigns_and_saves(self):
         # US Naval Aviation, 25 Oct 2026: usn_hh-60 -> usn_hh-60h.
