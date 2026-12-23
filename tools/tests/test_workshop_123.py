@@ -109,7 +109,7 @@ class UpdateTests(unittest.TestCase):
     def test_the_update_adds_replaces_and_removes_files_of_the_122_item(self):
         self.assertEqual(len(self.before), 5893)
         added = set(self.files) - set(self.before)
-        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (847, 29, 200))
+        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (847, 30, 200))
         self.assertEqual(len(self.manifest["known"]), 5893 - 200 + 847)
         self.assertEqual(self.manifest["known"], sorted(self.manifest["known"]))
         self.assertEqual(self.manifest["delete"], sorted(self.delete))
@@ -119,6 +119,17 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(set(rebuild.expected()), set(self.manifest["known"]))
         lower = [name.lower() for name in self.manifest["known"]]
         self.assertEqual(len(lower), len(set(lower)), "two paths differ only by case")
+
+    def test_the_f35c_asks_for_the_sidewinder_its_author_ships(self):
+        """Fourth small fix of 23 Dec 2026: F-35C Alt. Loadouts renamed usn_aim-9xb2+ to usn_aim-9x3 on 20 Dec."""
+        name = "aircraft/usn_f-35c.ini"
+        before = {x["path"]: x["sha256"] for x in self.manifest["baseline"]}[name]
+        self.assertEqual(before, self.before[name])
+        fixed = rebuild.payload(name)
+        self.assertEqual(hashlib.sha256(fixed).hexdigest(), self.files[name])
+        self.assertNotIn(b"usn_aim-9xb2+", fixed)
+        self.assertEqual(fixed.count(b"=usn_aim-9x3\n"), 46)
+        self.assertEqual(len(fixed), 43022)
 
     def test_the_published_list_is_the_122_record_but_for_the_hull_the_game_measured(self):
         differ = {x["path"] for x in self.published["files"] if self.before[x["path"]] != x["sha256"]}
@@ -142,6 +153,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(held, {
             "_info.ini", "CREDITS.txt", "WORLD-CAMPAIGN-READ-ME.txt", "plugins/README.txt", "plugins/SEST_RUNTIME_README.txt",
             "Gallery/catalogue.js", "Gallery/PHOTO_CREDITS.txt", "Gallery/data/unit_image_mapping.csv",
+            "aircraft/usn_f-35c.ini",
             "aircraft/usn_fa-18e.ini", "aircraft/usn_fa-18f.ini", "aircraft/usn_fa-18f_blk3.ini",
             "ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini", "systems/sest_weapon_costs.ini"})
         self.assertLessEqual(held, set(self.files))

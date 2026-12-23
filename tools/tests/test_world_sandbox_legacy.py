@@ -57,7 +57,12 @@ class WorldHullCompatibilityTests(unittest.TestCase):
                 data = json.loads((ROOT / pack / campaign).read_text(encoding="utf-8"))
                 placed = [u for f in data["forces"] for u in f["units"]]
                 self.assertFalse([u for u in placed if u.split(" x")[0] == "usn_hh-60"], campaign)
-                self.assertTrue([u for u in placed if u.split(" x")[0] == "usn_hh-60h"], campaign)
+                # GCO placed the HH-60H only in base helicopter forces, which MNO
+                # 1.2.2 took out of the world (southern_access.py); it still sells it.
+                if campaign == regional:
+                    self.assertIn("usn_hh-60h", data["values"])
+                else:
+                    self.assertTrue([u for u in placed if u.split(" x")[0] == "usn_hh-60h"], campaign)
                 self.assertNotIn("usn_hh-60", data["values"])
                 self.assertNotIn("usn_hh-60", [e["unit"] for e in data["catalogue"]])
             unit = (ROOT / pack / "aircraft/usn_hh-60.ini").read_text(encoding="utf-8")

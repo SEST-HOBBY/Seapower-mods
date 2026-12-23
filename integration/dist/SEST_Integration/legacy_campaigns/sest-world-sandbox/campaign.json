@@ -6488,6 +6488,7 @@
     "usn_takr_algol": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_trump": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_lha_tarawa_2014": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_refit": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_y2k": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tripoli": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
@@ -6796,6 +6797,7 @@
     "wp_takr_baku": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_takr_kiev": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_bdk_ivan_rogov90s": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov_90": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_kr_sverdlov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_pkr_moskva": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -7321,6 +7323,10 @@
     "mm_sh-3_91": 39,
     "mr_gripen_jas39a": 46,
     "mr_gripen_jas39c": 46,
+    "mr_gripen_jas39e": 46,
+    "mr_viggen_aj37": 46,
+    "mr_viggen_ajs37": 46,
+    "mr_viggen_ja37": 46,
     "msdvd_tu-214_AEW": 242,
     "msdvd_tu-214r": 242,
     "msdvd_tu-214r_F": 39,
@@ -7585,7 +7591,14 @@
     "spa_sh-60bv1": 39,
     "spa_sh-60bv1_block1": 39,
     "sv22_2024_osprey": 39,
+    "swe_a32a": 78,
+    "swe_j29f": 46,
+    "swe_j32b": 46,
+    "swe_j32e": 46,
+    "swe_j35f": 46,
     "swe_loyaleye": 242,
+    "swe_s100b": 242,
+    "swe_s100d": 242,
     "tha_ab212": 39,
     "tha_S-70B-7_Seahawk": 39,
     "thai_a330_mrtt": 242,
@@ -7805,12 +7818,14 @@
     "wp_mig-25rb": 28,
     "wp_mig-27": 78,
     "wp_mig-28": 46,
+    "wp_mig-29_9-12": 46,
     "wp_mig-29k": 46,
     "wp_mig-29k_947": 46,
     "wp_mig-29m2_967": 46,
     "wp_mig-29m_915": 46,
     "wp_mig-29m_961": 46,
     "wp_mig-29smt_918": 46,
+    "wp_mig-29ub_9-51": 46,
     "wp_mig-31": 46,
     "wp_mig-31k": 78,
     "wp_mig-35": 46,
@@ -8082,6 +8097,8 @@
     "mm_ssbn_archimede": 194,
     "mm_ssn_marconi": 120,
     "mm_ssn_marconi_78": 120,
+    "nl_ss_walrus": 106,
+    "nl_ss_walrus_iup": 106,
     "nrp_ssk_albacora": 54,
     "phl_ff_cannon": 73,
     "phl_fs_malvar": 49,
@@ -8266,6 +8283,7 @@
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
+    "rnn_ssk_orka": 118,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
     "rnzn_ff_leander_batch2": 115,
@@ -8283,6 +8301,10 @@
     "rocn_ss_hai_shih": 96,
     "ru_cv_varyag": 910,
     "swe_fsg_visby_v5": 39,
+    "swe_goteborg": 28,
+    "swe_norrkoping": 19,
+    "swe_norrkoping_r": 21,
+    "swe_stockholm": 27,
     "tha_aor_chula": 19,
     "tha_ff_053HT_H": 83,
     "tha_ff_cannon": 73,
@@ -8479,6 +8501,7 @@
     "usn_ffg_oliver_hazard_perry_vls_refit": 137,
     "usn_lcs_freedom_suw_early": 123,
     "usn_lha_tarawa": 628,
+    "usn_lha_tarawa_2014": 628,
     "usn_lha_tarawa_refit": 628,
     "usn_lha_tarawa_y2k": 628,
     "usn_lha_tripoli": 628,
@@ -8538,6 +8561,7 @@
     "usn_uuv_dive_xl": 5,
     "wp_bdk_alligator": 155,
     "wp_bdk_ivan_rogov": 278,
+    "wp_bdk_ivan_rogov90s": 278,
     "wp_bdk_ivan_rogov_90": 278,
     "wp_bpk_kanin": 145,
     "wp_bpk_kara": 224,
@@ -10050,6 +10074,12 @@
     },
     {
       "unit": "usn_lha_tarawa",
+      "side": "blue",
+      "nation": "US",
+      "tier": 3
+    },
+    {
+      "unit": "usn_lha_tarawa_2014",
       "side": "blue",
       "nation": "US",
       "tier": 3
@@ -15070,6 +15100,18 @@
       "aircraft": true
     },
     {
+      "unit": "nl_ss_walrus",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
+      "unit": "nl_ss_walrus_iup",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
       "unit": "rnn_ffg_karel",
       "side": "blue",
       "nation": "Netherlands",
@@ -15089,6 +15131,12 @@
     },
     {
       "unit": "rnn_mcm_city",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
+      "unit": "rnn_ssk_orka",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 0
@@ -15275,6 +15323,30 @@
       "tier": 0
     },
     {
+      "unit": "swe_goteborg",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping_r",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_stockholm",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
       "unit": "mr_gripen_jas39a",
       "side": "blue",
       "nation": "Sweden",
@@ -15289,7 +15361,70 @@
       "aircraft": true
     },
     {
+      "unit": "mr_gripen_jas39e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_aj37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ajs37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ja37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "se_jas-39",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_a32a",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j29f",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j35f",
       "side": "blue",
       "nation": "Sweden",
       "tier": 0,
@@ -15304,6 +15439,20 @@
     },
     {
       "unit": "swe_loyaleye",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100d",
       "side": "blue",
       "nation": "Sweden",
       "tier": 1,
@@ -18494,6 +18643,12 @@
       "tier": 2
     },
     {
+      "unit": "wp_bdk_ivan_rogov90s",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 2
+    },
+    {
       "unit": "wp_bdk_ivan_rogov_90",
       "side": "red",
       "nation": "Russia",
@@ -19026,6 +19181,13 @@
       "aircraft": true
     },
     {
+      "unit": "wp_mig-29_9-12",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "wp_mig-29a",
       "side": "red",
       "nation": "Russia",
@@ -19076,6 +19238,13 @@
     },
     {
       "unit": "wp_mig-29smt_918",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_mig-29ub_9-51",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

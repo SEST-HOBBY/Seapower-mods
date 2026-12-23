@@ -1,0 +1,1050 @@
+{
+ "_comment": "What MNO 1.2.2 changed in the Global Command Operations world, by name. southern_access.py reads this file and build_regions.py applies it, so the builder writes the published world. Until 23 Dec 2026 these changes lived only as positional edits in docs/releases/1.2.2/campaign-edits.json, which stays as the record of that release; tools/tests/test_southern_access.py holds the two equal.",
+ "format": 1,
+ "description": "October 2028. A war at sea between the United States and its partners and China, Russia and theirs, from the Arctic ice to the Antarctic coast.\n\nCommand either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and replenishment ships moving. F11 shows combat costs.\n\nA hypothetical scenario: alignments, access and forces are design assumptions. Requires the MNO collection.",
+ "bases": [
+  {
+   "id": "south_garden_island",
+   "name": "Fleet Base East (Garden Island)",
+   "side": "blue",
+   "nation": "Australia",
+   "kind": "NavalBase",
+   "lat": -33.859,
+   "lon": 151.2265,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling"
+  },
+  {
+   "id": "south_devonport",
+   "name": "Devonport Naval Base",
+   "side": "blue",
+   "nation": "NewZealand",
+   "kind": "NavalBase",
+   "lat": -36.84,
+   "lon": 174.81,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling"
+  },
+  {
+   "id": "south_ybtl",
+   "name": "RAAF Base Townsville",
+   "side": "blue",
+   "nation": "Australia",
+   "kind": "AirBase",
+   "lat": -19.2529,
+   "lon": 146.7665,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 23.9,
+    "lat": -19.2529,
+    "lon": 146.7665
+   }
+  },
+  {
+   "id": "south_nzwp",
+   "name": "RNZAF Base Auckland (Whenuapai)",
+   "side": "blue",
+   "nation": "NewZealand",
+   "kind": "AirBase",
+   "lat": -36.7878,
+   "lon": 174.63,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 53.4,
+    "lat": -36.7878,
+    "lon": 174.63
+   }
+  },
+  {
+   "id": "south_iquique",
+   "name": "Port of Iquique",
+   "side": "blue",
+   "nation": "Chile",
+   "kind": "Port",
+   "lat": -20.2,
+   "lon": -70.17,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_chl_talcahuano"
+  },
+  {
+   "id": "south_port_said",
+   "name": "Port Said",
+   "side": "blue",
+   "nation": "Egypt",
+   "kind": "Port",
+   "lat": 31.28,
+   "lon": 32.304,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_egy_alexandria"
+  },
+  {
+   "id": "south_reunion",
+   "name": "Le Port (Reunion)",
+   "side": "blue",
+   "nation": "France",
+   "kind": "Port",
+   "lat": -20.913,
+   "lon": 55.29,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_fra_toulon"
+  },
+  {
+   "id": "south_hobart",
+   "name": "Port of Hobart",
+   "side": "blue",
+   "nation": "Australia",
+   "kind": "Port",
+   "lat": -42.877867,
+   "lon": 147.347305,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling"
+  },
+  {
+   "id": "south_sbnt",
+   "name": "Natal Air Force Base",
+   "side": "blue",
+   "nation": "Brazil",
+   "kind": "AirBase",
+   "lat": -5.9114,
+   "lon": -35.2477,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_bra_rio",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 98.9,
+    "lat": -5.9114,
+    "lon": -35.2477
+   }
+  },
+  {
+   "id": "south_fmee",
+   "name": "Roland Garros Airport (Reunion)",
+   "side": "blue",
+   "nation": "France",
+   "kind": "AirBase",
+   "lat": -20.8901,
+   "lon": 55.5189,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_fra_toulon",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 102.5,
+    "lat": -20.8901,
+    "lon": 55.5189
+   }
+  },
+  {
+   "id": "access_salvador",
+   "name": "Port of Salvador",
+   "side": "blue",
+   "nation": "Brazil",
+   "kind": "Port",
+   "lat": -12.961,
+   "lon": -38.521,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_bra_rio"
+  },
+  {
+   "id": "access_rio_grande",
+   "name": "Port of Rio Grande",
+   "side": "blue",
+   "nation": "Brazil",
+   "kind": "Port",
+   "lat": -32.115,
+   "lon": -52.079,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_bra_rio"
+  },
+  {
+   "id": "access_sbrg",
+   "name": "Rio Grande Airport",
+   "side": "blue",
+   "nation": "Brazil",
+   "kind": "AirBase",
+   "lat": -32.0817,
+   "lon": -52.1633,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_bra_rio",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 60,
+    "lat": -32.0817,
+    "lon": -52.1633
+   }
+  },
+  {
+   "id": "access_valparaiso",
+   "name": "Port of Valparaiso",
+   "side": "blue",
+   "nation": "Chile",
+   "kind": "Port",
+   "lat": -33.025,
+   "lon": -71.615,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_chl_talcahuano"
+  },
+  {
+   "id": "access_scgz",
+   "name": "Guardiamarina Zanartu Airport",
+   "side": "blue",
+   "nation": "Chile",
+   "kind": "AirBase",
+   "lat": -54.9311,
+   "lon": -67.6263,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_chl_punta_arenas",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 80,
+    "lat": -54.9311,
+    "lon": -67.6263
+   }
+  },
+  {
+   "id": "access_suez",
+   "name": "Port of Suez",
+   "side": "blue",
+   "nation": "Egypt",
+   "kind": "Port",
+   "lat": 29.935,
+   "lon": 32.578,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_egy_alexandria"
+  },
+  {
+   "id": "access_safaga",
+   "name": "Port of Safaga",
+   "side": "blue",
+   "nation": "Egypt",
+   "kind": "Port",
+   "lat": 26.735,
+   "lon": 33.954,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_egy_alexandria"
+  },
+  {
+   "id": "access_hegn",
+   "name": "Hurghada International Airport",
+   "side": "blue",
+   "nation": "Egypt",
+   "kind": "AirBase",
+   "lat": 27.1783,
+   "lon": 33.7994,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "home_egy_alexandria",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 160,
+    "lat": 27.1783,
+    "lon": 33.7994
+   }
+  },
+  {
+   "id": "access_ymhb",
+   "name": "Hobart Airport",
+   "side": "blue",
+   "nation": "Australia",
+   "kind": "AirBase",
+   "lat": -42.8361,
+   "lon": 147.5103,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 120,
+    "lat": -42.8361,
+    "lon": 147.5103
+   }
+  },
+  {
+   "id": "access_lyttelton",
+   "name": "Port of Lyttelton",
+   "side": "blue",
+   "nation": "NewZealand",
+   "kind": "Port",
+   "lat": -43.617,
+   "lon": 172.724,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling"
+  },
+  {
+   "id": "access_nzch",
+   "name": "Christchurch Airport",
+   "side": "blue",
+   "nation": "NewZealand",
+   "kind": "AirBase",
+   "lat": -43.4894,
+   "lon": 172.5322,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 20,
+    "lat": -43.4894,
+    "lon": 172.5322
+   }
+  },
+  {
+   "id": "access_wilkins",
+   "name": "Wilkins Aerodrome",
+   "side": "blue",
+   "nation": "Australia",
+   "kind": "AirBase",
+   "lat": -66.6908,
+   "lon": 111.5236,
+   "income": 0,
+   "startShare": 0.25,
+   "supplyFrom": "aus_stirling_hmas_stirling",
+   "field": {
+    "unit": "nato_small_airbase",
+    "heading": 90,
+    "lat": -66.6908,
+    "lon": 111.5236
+   }
+  }
+ ],
+ "labels": [
+  {
+   "text": "Drake Passage",
+   "lat": -59,
+   "lon": -64
+  },
+  {
+   "text": "Scotia Sea",
+   "lat": -57,
+   "lon": -42
+  },
+  {
+   "text": "Southern Ocean",
+   "lat": -61,
+   "lon": 75
+  },
+  {
+   "text": "Mozambique Channel",
+   "lat": -18,
+   "lon": 41
+  },
+  {
+   "text": "Gulf of Guinea",
+   "lat": 1,
+   "lon": 3
+  },
+  {
+   "text": "Casey Station",
+   "lat": -66.2822,
+   "lon": 110.5266
+  },
+  {
+   "text": "McMurdo Station",
+   "lat": -77.85,
+   "lon": 166.6667
+  }
+ ],
+ "lanes": [
+  {
+   "name": "Tasman Sea to northern New Zealand",
+   "weight": 1,
+   "points": [
+    [
+     -33.9,
+     151.65
+    ],
+    [
+     -34.4,
+     155.3
+    ],
+    [
+     -34.1,
+     162.5
+    ],
+    [
+     -33.5,
+     171.8
+    ],
+    [
+     -33.65,
+     173.3
+    ],
+    [
+     -34.5,
+     175.2
+    ],
+    [
+     -36.0,
+     176.15
+    ]
+   ]
+  },
+  {
+   "name": "Brazil to the Cape approaches",
+   "weight": 1,
+   "points": [
+    [
+     -24,
+     -42
+    ],
+    [
+     -28,
+     -33
+    ],
+    [
+     -32,
+     -19
+    ],
+    [
+     -35,
+     0
+    ],
+    [
+     -36,
+     15
+    ],
+    [
+     -36.5,
+     21
+    ],
+    [
+     -35.5,
+     26
+    ]
+   ]
+  },
+  {
+   "name": "Cape to Mozambique Channel",
+   "weight": 1,
+   "points": [
+    [
+     -35.5,
+     26
+    ],
+    [
+     -33.5,
+     30
+    ],
+    [
+     -30,
+     32.5
+    ],
+    [
+     -26,
+     35
+    ],
+    [
+     -24,
+     37
+    ],
+    [
+     -20,
+     40
+    ],
+    [
+     -16,
+     42
+    ],
+    [
+     -12,
+     42
+    ],
+    [
+     -9,
+     42
+    ]
+   ]
+  },
+  {
+   "name": "Patagonia around Cape Horn",
+   "weight": 1,
+   "points": [
+    [
+     -43,
+     -62
+    ],
+    [
+     -48,
+     -63
+    ],
+    [
+     -53,
+     -63
+    ],
+    [
+     -55.6,
+     -63
+    ],
+    [
+     -56.8,
+     -66
+    ],
+    [
+     -57.2,
+     -70
+    ],
+    [
+     -55.8,
+     -75
+    ],
+    [
+     -51,
+     -77
+    ],
+    [
+     -46,
+     -78
+    ],
+    [
+     -40,
+     -76
+    ]
+   ]
+  }
+ ],
+ "intent": {
+  "before": "Begin each engagement paused",
+  "blue": [
+   "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget."
+  ],
+  "red": [
+   "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget."
+  ]
+ },
+ "_base_helicopters": "Helicopter forces at bases that 1.2.2 took out of the world, by force name, and one unit entry taken out of a force that stays.",
+ "forces_removed": [
+  "Naval Air Station North Island MH-60R",
+  "Naval Air Station North Island HH-60H",
+  "Naval Station Norfolk MH-60R",
+  "Naval Air Station Jacksonville MH-60R",
+  "Camp Lemonnier HH-60H",
+  "Base Aérienne 188 / Héron naval base (Djibouti) - report naming AS332M Super Puma",
+  "Base Aérienne 188 / Héron naval base (Djibouti) - report naming SA-342 Gazelle",
+  "RAF Akrotiri Merlin HM.2",
+  "Karup Air Base MH-60R Seahawk (Denmark)",
+  "Al-Khadim helicopter detachment",
+  "Bamako Africa Corps helicopters",
+  "Bamako Africa Corps transport helicopters",
+  "Niamey Africa Corps mobility",
+  "Bangui helicopter detachment",
+  "Bangui air support"
+ ],
+ "units_removed": {
+  "Pskov transport and helicopter group": [
+   "wp_mi-8tv x4"
+  ]
+ },
+ "_land": "Dynamic Campaign Mod's land keys as 1.2.2 published them. land_warfare.py adds garrisons, air defence and troops afterwards.",
+ "land": {
+  "keyCities": [
+   {
+    "name": "Canberra",
+    "lat": -35.28,
+    "lon": 149.13,
+    "tier": "capital"
+   },
+   {
+    "name": "Sydney",
+    "lat": -33.87,
+    "lon": 151.21,
+    "tier": "major"
+   },
+   {
+    "name": "Brisbane",
+    "lat": -27.47,
+    "lon": 153.03,
+    "tier": "major"
+   },
+   {
+    "name": "Darwin",
+    "lat": -12.46,
+    "lon": 130.84,
+    "tier": "minor"
+   },
+   {
+    "name": "Perth",
+    "lat": -31.95,
+    "lon": 115.86,
+    "tier": "major"
+   },
+   {
+    "name": "Tokyo",
+    "lat": 35.68,
+    "lon": 139.69,
+    "tier": "capital"
+   },
+   {
+    "name": "Beijing",
+    "lat": 39.9,
+    "lon": 116.4,
+    "tier": "capital"
+   },
+   {
+    "name": "Shanghai",
+    "lat": 31.23,
+    "lon": 121.47,
+    "tier": "major"
+   },
+   {
+    "name": "Washington",
+    "lat": 38.91,
+    "lon": -77.04,
+    "tier": "capital"
+   },
+   {
+    "name": "San Diego",
+    "lat": 32.72,
+    "lon": 242.84,
+    "tier": "major"
+   },
+   {
+    "name": "Honolulu",
+    "lat": 21.31,
+    "lon": 202.14,
+    "tier": "major"
+   },
+   {
+    "name": "Brasilia",
+    "lat": -15.79,
+    "lon": -47.88,
+    "tier": "capital"
+   },
+   {
+    "name": "Rio de Janeiro",
+    "lat": -22.91,
+    "lon": -43.17,
+    "tier": "major"
+   },
+   {
+    "name": "Santiago",
+    "lat": -33.45,
+    "lon": -70.67,
+    "tier": "capital"
+   },
+   {
+    "name": "Punta Arenas",
+    "lat": -53.16,
+    "lon": -70.91,
+    "tier": "minor"
+   },
+   {
+    "name": "Cairo",
+    "lat": 30.04,
+    "lon": 31.24,
+    "tier": "capital"
+   },
+   {
+    "name": "Alexandria",
+    "lat": 31.2,
+    "lon": 29.92,
+    "tier": "major"
+   },
+   {
+    "name": "New Delhi",
+    "lat": 28.61,
+    "lon": 77.21,
+    "tier": "capital"
+   },
+   {
+    "name": "Mumbai",
+    "lat": 19.08,
+    "lon": 72.88,
+    "tier": "major"
+   },
+   {
+    "name": "London",
+    "lat": 51.51,
+    "lon": -0.13,
+    "tier": "capital"
+   },
+   {
+    "name": "Oslo",
+    "lat": 59.91,
+    "lon": 10.75,
+    "tier": "capital"
+   },
+   {
+    "name": "Stockholm",
+    "lat": 59.33,
+    "lon": 18.07,
+    "tier": "capital"
+   },
+   {
+    "name": "Copenhagen",
+    "lat": 55.68,
+    "lon": 12.57,
+    "tier": "capital"
+   },
+   {
+    "name": "Moscow",
+    "lat": 55.75,
+    "lon": 37.62,
+    "tier": "capital"
+   },
+   {
+    "name": "Saint Petersburg",
+    "lat": 59.94,
+    "lon": 30.32,
+    "tier": "major"
+   },
+   {
+    "name": "Bergen",
+    "lat": 60.39,
+    "lon": 5.32,
+    "tier": "minor"
+   },
+   {
+    "name": "Tromso",
+    "lat": 69.65,
+    "lon": 18.96,
+    "tier": "minor"
+   },
+   {
+    "name": "Bodo",
+    "lat": 67.28,
+    "lon": 14.4,
+    "tier": "minor"
+   },
+   {
+    "name": "Murmansk",
+    "lat": 68.97,
+    "lon": 33.08,
+    "tier": "major"
+   },
+   {
+    "name": "Arkhangelsk",
+    "lat": 64.54,
+    "lon": 40.52,
+    "tier": "major"
+   },
+   {
+    "name": "Norilsk",
+    "lat": 69.35,
+    "lon": 88.2,
+    "tier": "minor"
+   },
+   {
+    "name": "Anadyr",
+    "lat": 64.73,
+    "lon": 177.52,
+    "tier": "minor"
+   }
+  ],
+  "landGridOrigin": [
+   38,
+   127
+  ],
+  "landNations": {
+   "South Korea": "blue",
+   "North Korea": "red"
+  },
+  "landWar": {
+   "pocketKm": 50,
+   "garrison": 3,
+   "landSupply": {
+    "blue": 1,
+    "red": 1
+   },
+   "countries": {
+    "South Korea": {
+     "nation": "South_Korea",
+     "landSupply": 1,
+     "supplyFrom": [
+      [
+       37.57,
+       126.98
+      ]
+     ]
+    },
+    "North Korea": {
+     "nation": "North_Korea",
+     "landSupply": 1,
+     "supplyFrom": [
+      [
+       39.04,
+       125.76
+      ]
+     ]
+    }
+   },
+   "mainland": [
+    [
+     37.57,
+     126.98
+    ],
+    [
+     39.04,
+     125.76
+    ]
+   ],
+   "corps": [
+    {
+     "id": "land_blue",
+     "name": "South Korea Regional Corps",
+     "side": "blue",
+     "nation": "South_Korea",
+     "echelon": "corps",
+     "parent": "Korea"
+    },
+    {
+     "id": "land_red",
+     "name": "North Korea Regional Corps",
+     "side": "red",
+     "nation": "North_Korea",
+     "echelon": "corps",
+     "parent": "Korea"
+    }
+   ],
+   "divisions": [],
+   "ends": [],
+   "pools": [],
+   "startCells": {},
+   "startAreas": [],
+   "regions": [
+    {
+     "id": "front01",
+     "name": "Korea",
+     "startFront": true,
+     "tempo": 30,
+     "attacker": "red",
+     "reinforcements": [
+      {
+       "name": "South_Korea Reserve",
+       "side": "blue",
+       "nation": "South_Korea",
+       "types": [
+        "infantry"
+       ],
+       "wave": true,
+       "count": 1,
+       "days": 7
+      },
+      {
+       "name": "North_Korea Reserve",
+       "side": "red",
+       "nation": "North_Korea",
+       "types": [
+        "infantry"
+       ],
+       "wave": true,
+       "count": 1,
+       "days": 7
+      }
+     ],
+     "area": [
+      [
+       34,
+       124
+      ],
+      [
+       42,
+       124
+      ],
+      [
+       42,
+       130
+      ],
+      [
+       34,
+       130
+      ]
+     ],
+     "startLine": {
+      "points": [
+       [
+        38,
+        123
+       ],
+       [
+        38,
+        126.5
+       ],
+       [
+        38.35,
+        129
+       ],
+       [
+        38.35,
+        131
+       ]
+      ],
+      "left": "red",
+      "right": "blue"
+     },
+     "pockets": [],
+     "cities": [
+      {
+       "name": "Seoul",
+       "lat": 37.57,
+       "lon": 126.98,
+       "weight": 3
+      },
+      {
+       "name": "Pyongyang",
+       "lat": 39.04,
+       "lon": 125.76,
+       "weight": 3
+      }
+     ],
+     "ports": {
+      "blue": [
+       "home_kor_jinhae"
+      ],
+      "red": [
+       "home_prk_nampo"
+      ]
+     },
+     "divisions": [
+      {
+       "name": "South Korea 1 Infantry",
+       "corps": "land_blue",
+       "side": "blue",
+       "nation": "South_Korea",
+       "type": "infantry",
+       "strength": 60,
+       "at": [
+        37.73,
+        126.8
+       ]
+      },
+      {
+       "name": "South Korea 2 Mechanised",
+       "corps": "land_blue",
+       "side": "blue",
+       "nation": "South_Korea",
+       "type": "mechanised",
+       "strength": 60,
+       "at": [
+        37.87,
+        127.73
+       ]
+      },
+      {
+       "name": "South Korea 3 Armour",
+       "corps": "land_blue",
+       "side": "blue",
+       "nation": "South_Korea",
+       "type": "armour",
+       "strength": 60,
+       "at": [
+        37.92,
+        128.5
+       ]
+      },
+      {
+       "name": "North Korea 1 Infantry",
+       "corps": "land_red",
+       "side": "red",
+       "nation": "North_Korea",
+       "type": "infantry",
+       "strength": 60,
+       "at": [
+        38.37,
+        126.4
+       ]
+      },
+      {
+       "name": "North Korea 2 Mechanised",
+       "corps": "land_red",
+       "side": "red",
+       "nation": "North_Korea",
+       "type": "mechanised",
+       "strength": 60,
+       "at": [
+        38.53,
+        127.4
+       ]
+      },
+      {
+       "name": "North Korea 3 Armour",
+       "corps": "land_red",
+       "side": "red",
+       "nation": "North_Korea",
+       "type": "armour",
+       "strength": 60,
+       "at": [
+        38.7,
+        128.1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "divisionTemplates": [
+   {
+    "nation": "South_Korea",
+    "type": "infantry",
+    "attack": 8,
+    "defence": 11,
+    "armour": 0.15,
+    "organisation": 70
+   },
+   {
+    "nation": "South_Korea",
+    "type": "mechanised",
+    "attack": 12,
+    "defence": 12,
+    "armour": 0.45,
+    "organisation": 70
+   },
+   {
+    "nation": "South_Korea",
+    "type": "armour",
+    "attack": 14,
+    "defence": 10,
+    "armour": 0.7,
+    "organisation": 70
+   },
+   {
+    "nation": "North_Korea",
+    "type": "infantry",
+    "attack": 8,
+    "defence": 11,
+    "armour": 0.15,
+    "organisation": 70
+   },
+   {
+    "nation": "North_Korea",
+    "type": "mechanised",
+    "attack": 12,
+    "defence": 12,
+    "armour": 0.45,
+    "organisation": 70
+   },
+   {
+    "nation": "North_Korea",
+    "type": "armour",
+    "attack": 14,
+    "defence": 10,
+    "armour": 0.7,
+    "organisation": 70
+   }
+  ]
+ },
+ "_default_build": "Purchase-list units the default public game build (0.9.3-261116) does not have. Dynamic Campaign Mod refuses a campaign whose list names a unit the game lacks. Remove a unit here once that build has it.",
+ "default_build_lacks": {
+  "usaf_e-3c": "Sea Power added the E-3C in Build 261204, on the public beta. The default public build 261116 has no such unit, and Dynamic Campaign Mod refuses a campaign whose purchase list names a unit the game lacks. The E-3A and E-3G stay in the list at the same tier and price."
+ }
+}

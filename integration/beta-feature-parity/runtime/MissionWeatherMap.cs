@@ -261,8 +261,7 @@ internal static class MissionWeatherMap
         private Noesis.Canvas canvas;
         private readonly Dictionary<MapShapeKind, Noesis.Path> paths = new Dictionary<MapShapeKind, Noesis.Path>();
         private readonly List<Noesis.TextBlock> labels = new List<Noesis.TextBlock>();
-        private Noesis.TextBlock hover;
-        private Noesis.MouseEventHandler moved, left;
+        private MapCursorNotes notes;
         private double probeX = double.NaN, probeY, probeX2, probeY2, width, height, originX, originY, lastProject = -1;
         private bool dirty = true;
 
@@ -294,13 +293,10 @@ internal static class MissionWeatherMap
                 o.paths[l.kind] = p;
             }
             for (int i = 0; i < MaxLabels; i++) o.labels.Add(o.Text(12));
-            o.hover = o.Text(12);
             o.host = TacticalMapHost.Attach(map, o.canvas, true, "mission weather map", out o.Placement);
             if (o.host == null) return null;
-            o.moved = o.OnMove;
-            o.left = (s, e) => o.hover.Visibility = Noesis.Visibility.Collapsed;
-            map.PreviewMouseMove += o.moved;
-            map.MouseLeave += o.left;
+            // the readout: a section of MNO's one box beside the cursor
+            o.notes = MapCursorNotes.Offer(map, MapCursorRules.Weather, o.Note);
             return o;
         }
 
@@ -318,8 +314,7 @@ internal static class MissionWeatherMap
         internal void Show(bool on)
         {
             var v = on ? Noesis.Visibility.Visible : Noesis.Visibility.Collapsed;
-            if (canvas.Visibility != v) { canvas.Visibility = v; if (on) dirty = true; }
-            if (!on && hover.Visibility != Noesis.Visibility.Collapsed) hover.Visibility = Noesis.Visibility.Collapsed;
+            if (canvas.Visibility != v) { canvas.Visibility = v; if (on) dirty = true; else notes?.Refresh(); }
         }
 
         internal void Invalidate() => dirty = true;
@@ -328,32 +323,23 @@ internal static class MissionWeatherMap
         {
             foreach (var p in paths.Values) p.Data = null;
             foreach (var t in labels) t.Visibility = Noesis.Visibility.Collapsed;
-            hover.Visibility = Noesis.Visibility.Collapsed;
+            notes?.Refresh();
         }
 
         internal void Detach()
         {
-            try { Map.PreviewMouseMove -= moved; Map.MouseLeave -= left; } catch { }
+            notes?.Withdraw(MapCursorRules.Weather);
+            notes = null;
             try { host.Children.Remove(canvas); } catch { }
         }
 
-        private void OnMove(object sender, Noesis.MouseEventArgs e)
+        // The readout at a point of the map (MapCursorNotes.Source): null
+        // while the layer is off or where there is no weather and no front.
+        private string Note(double x, double y)
         {
-            try
-            {
-                if (canvas.Visibility != Noesis.Visibility.Visible || !MissionWeather.MapState(out var f, out double t, out var baseline)) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var p = e.GetPosition(Map);
-                string text = null;
-                if (TacticalMapHost.ToGeo(Map, p.X, p.Y, out double lat, out double lon) && MissionWeather.GeoToField(lat, lon, out double fe, out double fn))
-                    text = MissionWeatherMapRules.Hover(f, t, fe, fn, baseline);
-                if (text == null) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var c = Map.TranslatePoint(p, canvas);
-                hover.Text = text;
-                Noesis.Canvas.SetLeft(hover, c.X + 16);
-                Noesis.Canvas.SetTop(hover, c.Y - 40);
-                hover.Visibility = Noesis.Visibility.Visible;
-            }
-            catch { hover.Visibility = Noesis.Visibility.Collapsed; }
+            if (canvas.Visibility != Noesis.Visibility.Visible || !MissionWeather.MapState(out var f, out double t, out var baseline)) return null;
+            if (!TacticalMapHost.ToGeo(Map, x, y, out double lat, out double lon) || !MissionWeather.GeoToField(lat, lon, out double fe, out double fn)) return null;
+            return MissionWeatherMapRules.Hover(f, t, fe, fn, baseline);
         }
 
         // Re-project when the picture changed or the map moved (the geo under

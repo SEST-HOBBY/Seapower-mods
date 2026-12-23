@@ -52,10 +52,24 @@ from refine_civ_traffic import winning_file, file_stack  # noqa: E402
 # #!alias is a whole-unit patch, #!extend merges a few keys onto the base; the
 # ammunition packs use #!extend heavily and nothing checked them until now.
 UNIT_DIRS = ("vessels", "submarines", "land_units", "aircraft", "ammunition")
-ALIAS = re.compile(r"^﻿?#!(alias|extend)\s+(\S+)")
+# The game takes the whole rest of the line as the path, spaces included:
+# "#!alias" names one file, "#!extend" one or more separated by commas, each
+# trimmed, with a backslash read as a slash (SeaPower.IniHandler, read in the
+# game's code for builds 261216 and 261116). Reading up to the first space cut
+# "vessels/Project 2498 Zyetseth Class Assault Vessel.ini" (3399699218) down
+# to "vessels/Project" and reported its patch as stale, and it dropped every
+# target after the first in a list written "a.ini, b.ini".
+ALIAS = re.compile(r"^\ufeff?#!(alias|extend)[ \t]+([^\r\n]*)")
 AIRGROUP = re.compile(r"^\[AirGroup\]", re.M)
 FLIGHTDECK = re.compile(r"^\[FlightDeck\]", re.M)
 AMMO = re.compile(r"^Ammunition\d*=([A-Za-z0-9_.\-]+)", re.M)
+
+
+def targets(match):
+    """The paths an ALIAS match names, as the game reads the line."""
+    rest = match.group(2).replace("\\", "/")
+    parts = rest.split(",") if match.group(1) == "extend" else [rest]
+    return [part.strip() for part in parts if part.strip()]
 
 
 def provider(path):
@@ -77,9 +91,9 @@ def resolve(path, depth=0):
     text = path.read_text(encoding="utf-8", errors="replace")
     names = [path.name]
     m = ALIAS.match(text)
-    if not m:
+    if not m or not targets(m):
         return text, names, None
-    target = m.group(2).replace("\\", "/")
+    target = targets(m)[0]
     if depth >= 8:
         return text, names, f"{target} (chain deeper than 8)"
     stack = file_stack(target)
@@ -115,7 +129,7 @@ def stale_overwrites():
             m = ALIAS.match(win.read_text(encoding="utf-8", errors="replace"))
             if not m:
                 continue
-            for target in filter(None, (t.strip() for t in m.group(2).replace("\\", "/").split(","))):
+            for target in targets(m):
                 kind = target.split("/", 1)[0].lower()
                 if kind not in UNIT_DIRS or winning_file(target) is not None:
                     continue
