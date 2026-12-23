@@ -54,6 +54,38 @@ The fix went to the same Workshop item on 23 December 2026 at 00:26 UTC, on the 
 | Steam | Change note and page showed the update within nine minutes (signed out: updated 23 December 00:26 UTC, ten change notes, the description and preview image as before). Delivered to the PC at 00:38 UTC, twelve minutes after the upload: 872,890,323 bytes (16 more than the first upload, one letter on each of sixteen lines), manifest 8722001730839634184. All 6,540 files hashed on the PC: the four corrected files match, and the only differences from the list are the 46 measured files. |
 | `5-Verify.cmd` | "Steam item 3849057685 contains all 1.2.3 changes." |
 
+### Second small fix of 23 December 2026
+
+The play test of the Steam version went on to mission 3, The Coast Road. Left alone it was lost after 16 minutes of mission time, with two of the three convoy ships torpedoed. A slower second run showed why: the Lada-class submarine's first torpedo was in the water in the first minute, fired from about 14 miles, although her section of the mission file reads `WeaponStatus=Hold` and her release to Free sat on a waypoint she had not reached.
+
+The cause is in the game, read from `Seapower-Scripts.dll` of the default public build. A computer-run unit that notices an enemy goes on alert, and on alert the game switches its active sensors on and sets its weapon status to Free. `OverrideWeaponStatus=<status>` in the unit's section sets the status and turns that step off. The mission builder wrote that key only for a unit with a scripted attack, so `weapons="Hold"` or `"Tight"` on any other opposing unit lasts until its first contact.
+
+Test copies of the Scenarios copy, each left alone on the stable Public Beta:
+
+| Copy | Change from the published file | Result |
+|---|---|---|
+| A | Her waypoint order removed, plain Hold | Torpedo track by minute 9. Hold alone does not hold her. |
+| B | `OverrideWeaponStatus=Hold`, no waypoint order | No torpedo and no loss in 26 minutes. The key holds her. |
+| C | `OverrideWeaponStatus=Hold`, the published waypoint order | No attack at all: "Operation complete" after 96 minutes, when the convoy arrived. |
+| D | As C, with the release waypoint half a mile from her start | No torpedo in 35 minutes. A `SetWeaponStatus` waypoint was not seen to release a pinned unit. |
+| E | As D, with `[Debug]` `AllowControlOfEnemyUnits=True` | The red units are not shown on the map. Ended at minute 15. |
+| F | The published file with two more triggers: her weapon systems disabled at mission start and enabled at 2,400 seconds | Quiet for 40 minutes. At minute 45 three torpedoes beside the convoy, fired from about five miles, and "Operation failed" at minute 47 with two ships lost. |
+| G | The file the builder writes with `arm=40`, below | As F: all three ships afloat at minute 40, "Operation failed" at minute 47. |
+
+The fix is F's pair of triggers, which is how the game's own 08 Defense of North Borneo starts a unit late (its Trigger4 and Trigger5). `build_pack.py` has a new key for it, `arm=<minute>` on an opposing unit, with tests, and `nw03_the_coast_road.py` sets `arm=40` on the submarine. She closes the convoy's track from the first second and can be found and hunted from the first second, and her weapons come on at minute 40. The two mission files, the campaign and the Scenarios copy, differ from the upload before in `NumberOfTriggers`, the two new triggers and the numbers of the triggers after them, and in nothing else. Left alone the mission is still lost, 47 minutes in instead of 16: the brief gives the player the helicopter and the Poseidon to find her first. No run with a player giving orders has been made.
+
+The fix went to the same Workshop item on 23 December 2026 at 02:39 UTC, on the owner's answer to a decision card ("Publish the fix once it passes"). `update.json` lists the two corrected files. The change note is block 11 of [STEAM-PAGES.md](STEAM-PAGES.md).
+
+| Step | Result |
+|---|---|
+| Publishing copy | Built by hand as for the first small fix, from the item as Steam had delivered it and the two corrected files. Hash check: 6,540 files, identical to the list `rebuild.py --item-list` writes except the 46 measured files. |
+| Upload | Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` and changed no file in the publishing copy, which was hashed again after the upload. |
+| `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
+| Steam | Read signed out seven minutes after the upload: updated 23 December 02:39 UTC, eleven change notes with the new one on top, the description word for word as before. Steam held the download back while the game was running on the test PC and delivered it within a minute of the game closing, at 03:04 UTC: 872,891,223 bytes (900 more than before, the two triggers in each of the two files), manifest 518044731279329310. All 6,540 files hashed on the PC: the two corrected files match, and the only differences from the list are the 46 measured files. |
+| `5-Verify.cmd` | Run at 03:06 UTC: "Steam item 3849057685 contains all 1.2.3 changes." |
+
+Not fixed here, for the next update. Counting the campaign and the Scenarios copy of a mission separately, the built missions hold 292 opposing units on Hold or Tight without `OverrideWeaponStatus` (229 on Hold, 63 on Tight) and 40 neutral units on Hold. By the code read above an opposing unit among them goes Free at its first contact; in play that was seen on mission 3's submarine only. Three other missions rely on a waypoint to release such a unit: Sulu Line 03A, The Okean; Southern Watch O6, The Second Convoy; and Tasman Shield 12, Southern Cross. The builder's opening gate reads `WeaponStatus` from the file, so it passes all of them, and it measures distance as the file writes it, where one minute of longitude counts as a mile: at 71 degrees north the played distance east to west is about a third of that. A builder-wide rule, the key wherever a mission says Hold or Tight and the release by the clock, changes how most missions open and needs its own play test.
+
 ## What changes for players
 
 - **GCO starts on the default game version again.** Its purchase list named the E-3C, which only the public beta has ([detail](#gco-starts-on-the-default-game-version-again)).
@@ -192,9 +224,13 @@ Played after the upload, on 22 and 23 December 2026 (UTC), on the stable Public 
 - Start: Keel shows 101 running, 1 with errors, 6 failed and 7 not started, as before the upload, and Runtime 1.15.0 runs. Keel's "What's new" names two updates since the last start, Modern Naval Operations and Euromod - Modern US Navy. The only exception in `Player.log` is another mod's.
 - Northern Watch mission 2, Cable Ground, not opened in the earlier tests: the briefing with its photo card and chart, then HMS Richmond, HMS Sutherland and HMS Diamond under way. All three hulls are among the 46 files the game measured at the upload. The six Formation Manager filter buttons and the compact F11 panel are there.
 - Missions 1 and 2 left alone, as published and corrected: see [Small fix of 23 December 2026](#small-fix-of-23-december-2026).
+- Mission 3, The Coast Road, left alone as published: lost after 16 minutes. See [Second small fix of 23 December 2026](#second-small-fix-of-23-december-2026).
+- Mission 4, Under the Gap, left alone: nothing happens in the opening. "Operation failed" after 76 minutes, when a Russian unit classified HMS Anson, which had not moved. That is the mission's own rule ("no Russian unit may classify her"), not an opening fault. HMS Anson was undamaged.
+- Mission 5, The Bastion's Edge, left alone for 82 minutes and then ended by hand: the Russian group fires in the first minute, as the brief says it will, and the escorts shoot down what comes (HMS Diamond's Aster 30 on Moskit and Kalibr). At the end HMS Diamond and HMS Sutherland were undamaged and HMS Richmond damaged, one Typhoon and one Merlin were lost, and the Sovremenny, both Su-30SM and four Ka-27 were destroyed. "Objective Incomplete": nobody had gone after the other three ships.
+- Mission 6, North Cape, left alone for 29 minutes and then ended by hand: the fight starts in the first minutes, as the brief says ("Weapons are free on everything that sails or flies with her"). At the end HMS Diamond and HMS Sutherland were undamaged, HMS Richmond and all four Typhoons were lost, one Steregushchiy-class corvette, both Su-30SM and four Ka-27 were destroyed, and Admiral Nakhimov and the Sovremenny were damaged. "Objective Incomplete".
 - Modern US Navy's new USS Constellation, see [Mods that updated while 1.2.3 was built](#mods-that-updated-while-123-was-built): FFG-62 and her sister ships show in the Encyclopedia.
 
-Not played from the Steam version: the default public build, a GCO career, and Northern Watch missions 3 to 6. No Northern Watch mission has been fought through by a player giving orders.
+Not played from the Steam version: the default public build and a GCO career. No Northern Watch mission has been fought through by a player giving orders: missions 3 to 6 were watched from an untouched start only, to see that none of them is lost before the player can act.
 
 ### Checks before the test
 

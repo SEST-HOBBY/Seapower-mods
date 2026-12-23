@@ -2765,6 +2765,7 @@ def place(mission, snapper):
     unlisted = set()                           # orbat=False, by tag
     pending = []                               # AttackAtWaypoint targets
     disabled = []                              # (tag, systems) off at start
+    armed = []                                 # (tag, minute) weapons on by the clock
     entering = []                              # (tag, minute) held back
 
     # The generated force forms on Taskforce1Vessel1: every stock Task Force
@@ -3160,6 +3161,35 @@ def place(mission, snapper):
                 sys.exit(f"{mission['key']}: {spec['type']} fills an air-tasking "
                          "slot; disable= cannot apply to a placeholder")
             disabled.append((tag, systems))
+        # Weapons off from the first second and on again by the clock:
+        # arm=<minute>. A computer-run unit does not keep WeaponStatus=Hold
+        # or Tight: the first time it notices an enemy it goes on alert and
+        # the game sets it Free (AI._goesActiveOnAlert, cleared only by
+        # OverrideWeaponStatus), and a unit pinned with that key was not
+        # seen to fire again after a SetWeaponStatus waypoint (PC play test,
+        # 23 December 2026: NW03's Lada fired in the first minute on Hold,
+        # and never when pinned). Stock's own timed release is the pair of
+        # triggers in 08 Defense of North Borneo - systems Disable at
+        # OnMissionStart, Enable at a Time - and this writes that pair for
+        # the weapon systems: the unit moves, listens and is hunted from the
+        # start, and cannot shoot before its minute.
+        if spec.get("arm") is not None:
+            minute = spec["arm"]
+            if (isinstance(minute, bool) or not isinstance(minute, (int, float))
+                    or not math.isfinite(minute)
+                    or not OPENING_QUIET_MIN <= minute < mission["minutes"]):
+                sys.exit(f"{mission['key']}: {spec['type']} arm={minute!r} - a minute "
+                         f"from {OPENING_QUIET_MIN} to the end of the window")
+            if spec["side"] != "red":
+                sys.exit(f"{mission['key']}: arm= is for an opposing unit; "
+                         f"{spec['type']} is {spec['side']}")
+            if "weapons" in (spec.get("disable") or ()):
+                sys.exit(f"{mission['key']}: {spec['type']} has both arm= and "
+                         "disable=('weapons',): the second never ends")
+            if spec.get("enter") is not None or spec.get("held"):
+                sys.exit(f"{mission['key']}: {spec['type']} has arm= and joins "
+                         "later (enter= or held=): one clock, not two")
+            armed.append((tag, minute))
         # A red unit held back: it is in the file from the start but switched
         # off, and a timed trigger switches it on - stock's own way of
         # launching a raid later (Pacific Strike 02's H-6Ds and 01A's
@@ -3248,6 +3278,7 @@ def place(mission, snapper):
     mission["_contact"] = contact
     mission["_unlisted"] = unlisted
     mission["_disabled"] = disabled
+    mission["_armed"] = armed
     mission["_enter"] = dict(entering)
     # held="<event>": switched off until its event (mission_events.py).
     mission_events.place(mission, placed, members)
@@ -6853,6 +6884,24 @@ def render(mission, placed, members):
             "ConditionsCompleted=<Condition1>",
             f"Action_Units={','.join(tags)}"]
             + [f"Action_EnableDisable{DISABLE_ACTIONS[s]}=Disable" for s in systems])
+    # arm=: weapons off from the first second, on at the unit's minute - 08
+    # Defense of North Borneo, Trigger4 and Trigger5, key for key.
+    arming = collections.defaultdict(list)
+    for tag, minute in mission.get("_armed", []):
+        arming[minute].append(tag)
+    if arming:
+        trigger("Weapons off at start", [
+            "Condition_Condition1_Type=OnMissionStart",
+            "ConditionsCompleted=<Condition1>",
+            f"Action_Units={','.join(t for _m, tags in sorted(arming.items()) for t in tags)}",
+            "Action_EnableDisableWeaponSystems=Disable"])
+    for minute, tags in sorted(arming.items()):
+        trigger(f"Weapons on at minute {minute:g}", [
+            "Condition_Condition1_Type=Time",
+            f"Condition_Condition1_Time={round(minute * 60)}",
+            "ConditionsCompleted=<Condition1>",
+            f"Action_Units={','.join(tags)}",
+            "Action_EnableDisableWeaponSystems=Enable"])
     # enter=: a held-back unit joins at its minute - 01A Senkaku Run Trigger4,
     # key for key.
     joining = collections.defaultdict(list)

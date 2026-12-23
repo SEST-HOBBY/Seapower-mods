@@ -7429,6 +7429,52 @@ class DefectorEscortFeatures(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.place(m)
 
+    def test_arm_emits_north_borneos_pair_of_triggers(self):
+        # Hold in the file does not hold a computer-run unit: on its first
+        # contact the game sets it Free. arm= keeps its weapons off until
+        # its minute with stock's own Disable / Enable pair (08 Defense of
+        # North Borneo, Trigger4 and Trigger5).
+        late = self.frigate(orders=[("SetWeaponStatus", "Free")], weapons="Hold", arm=20)
+        m = self.mission([self.ANZAC, self.CORVETTE, self.Z9, late])
+        placed, members, _c, _f = self.place(m)
+        self.assertEqual(m["_armed"], [("Taskforce2Vessel1", 20)])
+        triggers = rendered(m, placed, members)
+        self.assertEqual(triggers["Weapons off at start"], [
+            "Condition_Condition1_Type=OnMissionStart",
+            "ConditionsCompleted=<Condition1>",
+            "Action_Units=Taskforce2Vessel1",
+            "Action_EnableDisableWeaponSystems=Disable"])
+        self.assertEqual(triggers["Weapons on at minute 20"], [
+            "Condition_Condition1_Type=Time",
+            "Condition_Condition1_Time=1200",
+            "ConditionsCompleted=<Condition1>",
+            "Action_Units=Taskforce2Vessel1",
+            "Action_EnableDisableWeaponSystems=Enable"])
+        # Her section is as it was: the pair is the whole of the feature.
+        plain = self.mission([self.ANZAC, self.CORVETTE, self.Z9,
+                              self.frigate(orders=[("SetWeaponStatus", "Free")],
+                                           weapons="Hold")])
+        plain_placed, plain_members, _c, _f = self.place(plain)
+        self.assertEqual(self.sections(placed)["Taskforce2Vessel1"],
+                         self.sections(plain_placed)["Taskforce2Vessel1"])
+        self.assertNotIn("Weapons off at start", rendered(plain, plain_placed, plain_members))
+
+    def test_arm_is_refused_where_it_cannot_mean_anything(self):
+        free = [("SetWeaponStatus", "Free")]
+        for bad in (
+                self.frigate(orders=free, arm=2),            # inside the quiet opening
+                self.frigate(orders=free, arm=80),           # at the end of the window
+                self.frigate(orders=free, arm=True),
+                self.frigate(orders=free, arm="20"),
+                self.frigate(orders=free, arm=20, disable=("weapons",))):
+            m = self.mission([self.ANZAC, self.CORVETTE, self.Z9, bad])
+            with self.assertRaises(SystemExit, msg=bad):
+                self.place(m)
+        m = self.mission([self.ANZAC, dict(self.CORVETTE, disable=None, arm=20),
+                          self.frigate()])
+        with self.assertRaises(SystemExit):
+            self.place(m)
+
     def test_lift_switches_off_exactly_the_restraint_trigger(self):
         lift = [dict(objective="Restraint", units=["frigate"], at=(-37.42, 150.78),
                      radius=2.5, intel="BLUEFIN 31: Hostile intent.")]

@@ -128,9 +128,15 @@ MISSION = dict(
           nation="Norway", weapons="Hold", air_group=[]),
         U("red", "russian-submarines", "wp_ss_lada", "red_sub", name="Contact LADA",
           depth="belowlayer", radars="False", weapons="Hold",
-          # Hold until she is on the convoy's track; then Free.
+          # She closes the convoy's track from the first second and can be
+          # hunted from the first second, but her weapons are off until
+          # minute 40 (arm=). Hold alone did not hold her: as published on
+          # 22 December 2026 she heard the convoy, went Free and fired in the
+          # first minute from 14 miles, and two ships were lost by minute 16
+          # whatever the player did. At minute 40 she is about five miles
+          # off the track and fires from there.
           route=[(71.10, 22.86, 0, [("SetWeaponStatus", "Free")]), (71.04, 22.98, 0)],
-          telegraph=2),
+          telegraph=2, arm=40),
         *[U("red", "_vanilla", "wp_su-24m", "strike", squadron="Squadron1",
             name=f"Su-24M {n}", alt=1500, loadout="AntiShip",
             route=[(71.15, 25.00, 1500), (71.20, 23.00, 1500)])
