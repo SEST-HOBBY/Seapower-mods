@@ -7,8 +7,8 @@
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
 # mission editor's globe); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
-# ini save fix, loadout merge, unit rules, the mission editor's date and world
-# places, moving zoned weather (mission weather fronts, the sensors that see
+# ini save fix, loadout merge, unit rules, the mission editor's date, world
+# places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), gridded weather data sets and the
 # sensors' weather in DCM battles against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
@@ -101,6 +101,7 @@ t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRule
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
 t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
+t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
@@ -173,6 +174,8 @@ run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFi
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
+    "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
+run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"

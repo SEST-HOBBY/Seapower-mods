@@ -457,6 +457,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the game ships it.
 			EditorDefaults.Start(assembly, Policy.TextOption(lines, "EditorModernDate", "1"),
 				Policy.TextOption(lines, "EditorWorldPlaces", "1"), fullName);
+			// Default on (owner's play test of 23 Dec 2026: the editor opens on
+			// the whole globe with the names of 1,262 places in a heap): a
+			// place is shown from the zoom at which its name has room, the
+			// rest as the map is zoomed in (EditorPlaceZoom.cs,
+			// EditorPlaceZoomRules.cs). EditorPlacesByZoom=added thins only
+			// the places MNO adds, 0 shows every place at every zoom.
+			EditorPlaceZoom.Start(assembly, Policy.TextOption(lines, "EditorPlacesByZoom", "1"));
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
