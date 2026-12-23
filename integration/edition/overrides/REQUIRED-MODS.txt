@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.2 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.3 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-227 Workshop items. The first group each supply a file a mission or
+213 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -25,13 +25,19 @@ S-70B-2 Seahawk 3403661005) left in 1.2: MNO's E-7A now flies on
 Modern RAN's raaf_e-7a and its Seahawk draws RADF's model.
 ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) left
 in 1.2 too: THE REDFOR MOD ships every file they had.
+In 1.3 four more left for the same reason (ISKANDER-M, Tu-16N,
+Su-30SM2, 3M25 Meteorit: THE REDFOR MOD ships them), the six
+separate Swedish mods became their author's one Swedish Armed
+Forces - Combined pack (3836992660), and five items no MNO
+mission or campaign uses are no longer required: The Second
+Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN,
+Prithvi TBM and ICBM silos. Keep them subscribed if you play
+them; MNO works with or without them.
 
 Workshop id   supplies                         mod
 
 3438479626    a unit a mission places          1143.5 Kuznetsov
-3587091564    a unit a mission places          3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
 3781062859    a unit a mission places          <<E-3G>>
-3673908868    a unit a mission places          <<Tu-16N>>
 3414146266    a unit a mission places          A-10A Thunderbolt II
 3459682829    a weapon a loadout hangs         A-10C
 3855256787    a weapon a loadout hangs         ADM-160-N MALD-N
@@ -101,7 +107,6 @@ Workshop id   supplies                         mod
 3549377308    a unit a mission places          Iran Bell-212
 3686449681    a unit a mission places          Iran UAV Shahed 238
 3408662804    a unit a mission places          Iskander TBM
-3681748718    a unit a mission places          ISKANDER-M
 3505420313    a unit a mission places          Italian Navy Mod
 3591563716    a squadron a flight comes from   J-20 (歼-20 威龙)
 3801549552    a unit a mission places          J-36 Tailless Fighter
@@ -178,7 +183,6 @@ Workshop id   supplies                         mod
 3551621846    a unit a mission places          SOVIET/RUSSIAN MODERN RADARS
 3820576916    a unit a mission places          Steelfin
 3451166840    a unit a mission places          Su-25 Frogfoot
-3762023575    a unit a mission places          Su-30SM2
 3503594612    a unit a mission places          SU-57 Felon (重刑犯)
 3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
 3683253079    a unit a mission places          Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
@@ -247,7 +251,7 @@ there until UNREP is updated for that build.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (34):
+In the collection for other campaigns and scenarios (24):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt because 1.0 was tested with them enabled. The
@@ -267,25 +271,15 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3412480633    other campaigns                  Ground Upgrade: IFV
 3410473695    other campaigns                  Ground Upgrade: MBT
 3856830765    other campaigns                  Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)
-3556629790    other campaigns                  ICBM silos
 3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
-3759042728    other campaigns                  Mare Nostrum '28
 3840530663    other campaigns                  Mil Mi-6 Hook
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
-3853598658    other campaigns                  MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
-3779799226    other campaigns                  Operation STEADFAST LANTERN
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
-3731931836    other campaigns                  Prithvi TBM (大地弹道导弹)
-3832576339    other campaigns                  RBS 15 KA - Swedish Coastal Missile Battery
-3835631007    other campaigns                  Saab JAS 39 Gripen - JAS 39A and JAS 39C
 3628247436    other campaigns                  Sea Venom - Aquilon
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
-3829171147    other campaigns                  Swedish Army Air Defence (Tridon Mk2)
-3840452782    other campaigns                  Swedish Army Air Defence - Giraffe 4A
-3836364774    other campaigns                  Swedish Army Radar UndE 23 (Giraffe AMB)
-3709961172    other campaigns                  The Second Northern War
+3836992660    other campaigns                  Swedish Armed Forces - Combined pack
 3672072359    other campaigns                  Ultimate Missile Workshop
 
 --------------------------------------------------------------------------
