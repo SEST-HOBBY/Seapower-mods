@@ -1,8 +1,8 @@
 {
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
-    "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing. Extended 23 December 2026: ISKANDER-M (3681748718), Tu-16N (3673908868), Su-30SM2 (3762023575) and 3M25 Meteorit (3587091564) leave the Required Items on the owner's card: THE REDFOR MOD ships all their unit, round and model files, and its copies are now the ones read.",
-    "count": 249,
+    "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing. Extended 23 December 2026: ISKANDER-M (3681748718), Tu-16N (3673908868), Su-30SM2 (3762023575) and 3M25 Meteorit (3587091564) leave the Required Items on the owner's card: THE REDFOR MOD ships all their unit, round and model files, and its copies are now the ones read. Extended 23 December 2026 (later): Swedish Armed Forces - Combined pack (3836992660) becomes a Required Item in place of its author's six separate Swedish mods (owner's card).",
+    "count": 250,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -3085,8 +3085,8 @@
       "author": "Not identified in the export",
       "faction": "europe",
       "type": "land",
-      "status": "active",
-      "notes": "Adds the Swedish Tridon Mk2."
+      "status": "unsubscribed",
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. Adds the Swedish Tridon Mk2."
     },
     {
       "id": "swedish-rbs-15-ka",
@@ -3095,11 +3095,11 @@
       "author": "Not identified in the export",
       "faction": "europe",
       "type": "land",
-      "status": "active",
+      "status": "unsubscribed",
       "requires": [
         "euromod-main"
       ],
-      "notes": "Adds two RBS 15 KA launcher variants. Its credits identify Euromod Main Pack as the source of required assets."
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. Adds two RBS 15 KA launcher variants. Its credits identify Euromod Main Pack as the source of required assets."
     },
     {
       "id": "swedish-radar-unde-23",
@@ -3108,8 +3108,8 @@
       "author": "Not identified in the export",
       "faction": "europe",
       "type": "land",
-      "status": "active",
-      "notes": "Adds the Swedish UndE 23 radar."
+      "status": "unsubscribed",
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. Adds the Swedish UndE 23 radar."
     },
     {
       "id": "chinese-uav-fictional",
@@ -3134,8 +3134,8 @@
       "author": "Not identified in the export",
       "faction": "europe",
       "type": "land",
-      "status": "active",
-      "notes": "Adds the Swedish Giraffe 4A radar."
+      "status": "unsubscribed",
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. Adds the Swedish Giraffe 4A radar."
     },
     {
       "id": "mil-mi-6-hook",
@@ -3471,18 +3471,32 @@
       "notes": "Oyashio, Soryu, Oryu, Sekiryu and Taigei submarines (with 2018 fits). Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). Pacific 2027 requires it. No MNO mission places it yet."
     },
     {
+      "id": "swedish-armed-forces",
+      "workshop_id": "3836992660",
+      "title": "Swedish Armed Forces - Combined pack",
+      "author": "mrresident",
+      "faction": "europe",
+      "type": "land",
+      "status": "active",
+      "requires": [
+        "3629144864"
+      ],
+      "load_order": "Near the bottom of the list, in the slot the first of the six separate Swedish mods held; every mod above wins a same-named file. The only file it shares with another mod is ammunition/mr_gripen_meteor.ini, which loses to Euromod Main's alias to mbda_meteor, as the separate Gripen mod's did. All 69 of its systems files and its language files carry its own mr_ or swe_ prefixes.",
+      "notes": "All of mrresident's Swedish units in one mod (1.0 GB, 1,429 files, declares 0.9.3; Steam update of 22 Dec 2026). Required Item of MNO from the update after 1.2.3 on the owner's card of 23 Dec 2026, in place of the six separate mods (Gripen A/C 3835631007, LoyalEye 3853598658, Tridon Mk2 3829171147, RBS 15 KA 3832576339, UndE 23 3836364774, Giraffe 4A 3840452782). Its _info.ini says the unit ids are the same as in the separate mods and that the pack must not be enabled together with them. Read on the PC 23 Dec 2026: aircraft/mr_gripen_jas39a.ini, mr_gripen_jas39c.ini and swe_loyaleye.ini are present, the three units MNO's GCO rosters and review patches name; every file of the six is in the pack except their own previews and readmes, and the Tridon and RBS 15 KA's shared systems/sensors.ini, systems/weapons.ini and language_en/land_units_names.ini became prefixed files. Also adds: JAS 39E, AJ/AJS/JA 37 Viggen, J 35F Draken and Finnish 35FS, A 32A/J 32B/J 32E Lansen, J 29F, S 100B/D Argus; Göteborg, Stockholm and Norrköping classes; RBS 70/90, Swedish HAWK, RBS 68, LvS 103 Patriot, RBS 23, IRIS-T SLM, EldE 98, Lvkv 9040C, lvakan m/48, Tridon 57, MSHORAD, ASRAD-R, ItO 2005; PS-70/707/90/902, ArtE 740, ArtE 727, Giraffe 1X/8A, PJ-21/R; Strv 103C, Ikv 91, Pbv 302, Strf 9040B/C; KARIN, Robot 17. No MNO mission places these yet. Text capture into mods-source still to take."
+    },
+    {
       "id": "saab-gripen-a-c",
       "workshop_id": "3835631007",
       "title": "Saab JAS 39 Gripen - JAS 39A and JAS 39C",
       "author": "mrresident",
       "faction": "europe",
       "type": "fixed-wing",
-      "status": "active",
+      "status": "unsubscribed",
       "requires": [
         "euromod-main (3629144864)"
       ],
       "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. Its ammunition/mr_gripen_meteor.ini loses to Euromod Main's, which aliases it to mbda_meteor.",
-      "notes": "JAS 39A and JAS 39C (mr_gripen_jas39a, mr_gripen_jas39c) with squadrons; a separate mod from JAS-39 Gripen (3520352434, se_jas-39), no shared unit ids. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. JAS 39A and JAS 39C (mr_gripen_jas39a, mr_gripen_jas39c) with squadrons; a separate mod from JAS-39 Gripen (3520352434, se_jas-39), no shared unit ids. Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
     },
     {
       "id": "plan-shandong",
@@ -3507,10 +3521,10 @@
       "author": "mrresident",
       "faction": "europe",
       "type": "uav",
-      "status": "active",
+      "status": "unsubscribed",
       "requires": [],
       "load_order": "Bottom of the list with MNO 1.2's other new Required Items; every mod above wins a same-named file, so it changes nothing of theirs. No whole-file collision.",
-      "notes": "An MQ-9B with Saab LoyalEye radar and processing pods in Swedish Air Force markings; model CC BY 4.0 (TVHowell, credited in its CREDITS.txt). Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
+      "notes": "RETIRED FROM MNO IN THE UPDATE AFTER 1.2.3 (owner card, 23 Dec 2026: 'Swedish swap and REDFOR four'): replaced by its author's Swedish Armed Forces - Combined pack (3836992660), which ships the same unit ids and which its author says must not be enabled together with the separate mods. An MQ-9B with Saab LoyalEye radar and processing pods in Swedish Air Force markings; model CC BY 4.0 (TVHowell, credited in its CREDITS.txt). Added as a Required Item in MNO 1.2 at the owner's request (19 Dec 2026, decision card: kept unit mods become Required, campaign and DCM add-ons stay optional). No MNO mission places it yet."
     },
     {
       "id": "famm-mace-loadouts",
