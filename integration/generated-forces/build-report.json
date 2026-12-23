@@ -1,0 +1,1170 @@
+{
+ "format": "mno-generated-scenarios-report/1",
+ "year": 2028,
+ "built": {
+  "South China Sea - Surface action": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      4,
+      5
+     ],
+     "seed": "South China Sea|Surface action|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "South China Sea|Surface action|core",
+     "types_installed": 14,
+     "types_in_file": 14
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "South China Sea|Surface action|main",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel2": {
+     "draws": "second",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "South China Sea|Surface action|second",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "scout",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "South China Sea|Surface action|scout",
+     "types_installed": 6,
+     "types_in_file": 6
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "South China Sea|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "South China Sea - Convoy escort": {
+   "size": "fleet",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      5,
+      7
+     ],
+     "seed": "South China Sea|Convoy escort|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "South China Sea|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "South China Sea|Convoy escort|raiders",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Submarine1": {
+     "draws": "ambush",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "South China Sea|Convoy escort|ambush",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "South China Sea|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "South China Sea - Submarine barrier": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "South China Sea|Submarine barrier|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce2Submarine1": {
+     "draws": "first",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "South China Sea|Submarine barrier|first",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Submarine2": {
+     "draws": "second",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "South China Sea|Submarine barrier|second",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "South China Sea|Submarine barrier|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "South China Sea - Air raid": {
+   "size": "fleet",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "core",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "South China Sea|Air raid|core",
+     "types_installed": 17,
+     "types_in_file": 17
+    },
+    "Taskforce1Vessel2": {
+     "draws": "screen",
+     "units": [
+      5,
+      7
+     ],
+     "seed": "South China Sea|Air raid|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "left",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "South China Sea|Air raid|left",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft2": {
+     "draws": "right",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "South China Sea|Air raid|right",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft3": {
+     "draws": "cover",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "South China Sea|Air raid|cover",
+     "types_installed": 42,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Luzon Strait - Surface action": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Luzon Strait|Surface action|screen",
+     "types_installed": 97,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "Luzon Strait|Surface action|main",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "scout",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Luzon Strait|Surface action|scout",
+     "types_installed": 6,
+     "types_in_file": 6
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Luzon Strait|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Luzon Strait - Convoy escort": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      3,
+      5
+     ],
+     "seed": "Luzon Strait|Convoy escort|screen",
+     "types_installed": 97,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Luzon Strait|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Luzon Strait|Convoy escort|raiders",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Submarine1": {
+     "draws": "ambush",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Luzon Strait|Convoy escort|ambush",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Luzon Strait|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Luzon Strait - Submarine barrier": {
+   "size": "fleet",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "Luzon Strait|Submarine barrier|screen",
+     "types_installed": 97,
+     "types_in_file": 24
+    },
+    "Taskforce1Aircraft1": {
+     "draws": "patrol",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Luzon Strait|Submarine barrier|patrol",
+     "types_installed": 6,
+     "types_in_file": 6
+    },
+    "Taskforce2Submarine1": {
+     "draws": "first",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Luzon Strait|Submarine barrier|first",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Submarine2": {
+     "draws": "second",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Luzon Strait|Submarine barrier|second",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Luzon Strait|Submarine barrier|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Luzon Strait - Air raid": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Luzon Strait|Air raid|core",
+     "types_installed": 17,
+     "types_in_file": 17
+    },
+    "Taskforce1Vessel2": {
+     "draws": "screen",
+     "units": [
+      3,
+      5
+     ],
+     "seed": "Luzon Strait|Air raid|screen",
+     "types_installed": 97,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "left",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Luzon Strait|Air raid|left",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft2": {
+     "draws": "right",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "Luzon Strait|Air raid|right",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft3": {
+     "draws": "cover",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Luzon Strait|Air raid|cover",
+     "types_installed": 42,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Norwegian Sea - Surface action": {
+   "size": "fleet",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      6,
+      8
+     ],
+     "seed": "Norwegian Sea|Surface action|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "core",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "Norwegian Sea|Surface action|core",
+     "types_installed": 14,
+     "types_in_file": 14
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      6,
+      8
+     ],
+     "seed": "Norwegian Sea|Surface action|main",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel2": {
+     "draws": "second",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Norwegian Sea|Surface action|second",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "scout",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Norwegian Sea|Surface action|scout",
+     "types_installed": 8,
+     "types_in_file": 8
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Norwegian Sea|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Norwegian Sea - Convoy escort": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Norwegian Sea|Convoy escort|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      3,
+      3
+     ],
+     "seed": "Norwegian Sea|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Norwegian Sea|Convoy escort|raiders",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Norwegian Sea|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Norwegian Sea - Submarine barrier": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Norwegian Sea|Submarine barrier|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Aircraft1": {
+     "draws": "patrol",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Norwegian Sea|Submarine barrier|patrol",
+     "types_installed": 6,
+     "types_in_file": 6
+    },
+    "Taskforce2Submarine1": {
+     "draws": "first",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "Norwegian Sea|Submarine barrier|first",
+     "types_installed": 13,
+     "types_in_file": 13
+    },
+    "Taskforce2Submarine2": {
+     "draws": "second",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Norwegian Sea|Submarine barrier|second",
+     "types_installed": 13,
+     "types_in_file": 13
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Norwegian Sea|Submarine barrier|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Norwegian Sea - Air raid": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Norwegian Sea|Air raid|core",
+     "types_installed": 18,
+     "types_in_file": 18
+    },
+    "Taskforce1Vessel2": {
+     "draws": "screen",
+     "units": [
+      3,
+      5
+     ],
+     "seed": "Norwegian Sea|Air raid|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "left",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Norwegian Sea|Air raid|left",
+     "types_installed": 14,
+     "types_in_file": 14
+    },
+    "Taskforce2Aircraft2": {
+     "draws": "right",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "Norwegian Sea|Air raid|right",
+     "types_installed": 14,
+     "types_in_file": 14
+    },
+    "Taskforce2Aircraft3": {
+     "draws": "cover",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Norwegian Sea|Air raid|cover",
+     "types_installed": 27,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Persian Gulf - Surface action": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Persian Gulf|Surface action|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "Persian Gulf|Surface action|main",
+     "types_installed": 9,
+     "types_in_file": 9
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Persian Gulf|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Persian Gulf - Convoy escort": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      3,
+      5
+     ],
+     "seed": "Persian Gulf|Convoy escort|screen",
+     "types_installed": 93,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Persian Gulf|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Persian Gulf|Convoy escort|raiders",
+     "types_installed": 9,
+     "types_in_file": 9
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Persian Gulf|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Coral Sea - Surface action": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      4,
+      5
+     ],
+     "seed": "Coral Sea|Surface action|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Coral Sea|Surface action|core",
+     "types_installed": 17,
+     "types_in_file": 17
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "Coral Sea|Surface action|main",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel2": {
+     "draws": "second",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Surface action|second",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "scout",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Coral Sea|Surface action|scout",
+     "types_installed": 6,
+     "types_in_file": 6
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Coral Sea - Convoy escort": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Convoy escort|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      3,
+      3
+     ],
+     "seed": "Coral Sea|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Convoy escort|raiders",
+     "types_installed": 40,
+     "types_in_file": 24
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Coral Sea - Submarine barrier": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Coral Sea|Submarine barrier|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce1Aircraft1": {
+     "draws": "patrol",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Coral Sea|Submarine barrier|patrol",
+     "types_installed": 7,
+     "types_in_file": 7
+    },
+    "Taskforce2Submarine1": {
+     "draws": "first",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "Coral Sea|Submarine barrier|first",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Submarine2": {
+     "draws": "second",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Coral Sea|Submarine barrier|second",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Coral Sea|Submarine barrier|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Coral Sea - Air raid": {
+   "size": "fleet",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "core",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "Coral Sea|Air raid|core",
+     "types_installed": 21,
+     "types_in_file": 21
+    },
+    "Taskforce1Vessel2": {
+     "draws": "screen",
+     "units": [
+      5,
+      7
+     ],
+     "seed": "Coral Sea|Air raid|screen",
+     "types_installed": 100,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "left",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "Coral Sea|Air raid|left",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft2": {
+     "draws": "right",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "Coral Sea|Air raid|right",
+     "types_installed": 15,
+     "types_in_file": 15
+    },
+    "Taskforce2Aircraft3": {
+     "draws": "cover",
+     "units": [
+      2,
+      4
+     ],
+     "seed": "Coral Sea|Air raid|cover",
+     "types_installed": 42,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Eastern Mediterranean - Surface action": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      4,
+      5
+     ],
+     "seed": "Eastern Mediterranean|Surface action|screen",
+     "types_installed": 108,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Eastern Mediterranean|Surface action|core",
+     "types_installed": 31,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "main",
+     "units": [
+      4,
+      6
+     ],
+     "seed": "Eastern Mediterranean|Surface action|main",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel2": {
+     "draws": "second",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Surface action|second",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "scout",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Eastern Mediterranean|Surface action|scout",
+     "types_installed": 8,
+     "types_in_file": 8
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Surface action|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Eastern Mediterranean - Convoy escort": {
+   "size": "group",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      3,
+      5
+     ],
+     "seed": "Eastern Mediterranean|Convoy escort|screen",
+     "types_installed": 108,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "convoy",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Eastern Mediterranean|Convoy escort|convoy",
+     "types_installed": 32,
+     "types_in_file": 24
+    },
+    "Taskforce2Vessel1": {
+     "draws": "raiders",
+     "units": [
+      3,
+      4
+     ],
+     "seed": "Eastern Mediterranean|Convoy escort|raiders",
+     "types_installed": 41,
+     "types_in_file": 24
+    },
+    "Taskforce2Submarine1": {
+     "draws": "ambush",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Eastern Mediterranean|Convoy escort|ambush",
+     "types_installed": 13,
+     "types_in_file": 13
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Convoy escort|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Eastern Mediterranean - Submarine barrier": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Submarine barrier|screen",
+     "types_installed": 108,
+     "types_in_file": 24
+    },
+    "Taskforce2Submarine1": {
+     "draws": "first",
+     "units": [
+      1,
+      2
+     ],
+     "seed": "Eastern Mediterranean|Submarine barrier|first",
+     "types_installed": 13,
+     "types_in_file": 13
+    },
+    "Taskforce2Submarine2": {
+     "draws": "second",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Eastern Mediterranean|Submarine barrier|second",
+     "types_installed": 13,
+     "types_in_file": 13
+    },
+    "NeutralVessel1": {
+     "draws": "traffic",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Submarine barrier|traffic",
+     "types_installed": 32,
+     "types_in_file": 24
+    }
+   }
+  },
+  "Eastern Mediterranean - Air raid": {
+   "size": "patrol",
+   "slots": {
+    "Taskforce1Vessel1": {
+     "draws": "core",
+     "units": [
+      1,
+      1
+     ],
+     "seed": "Eastern Mediterranean|Air raid|core",
+     "types_installed": 34,
+     "types_in_file": 24
+    },
+    "Taskforce1Vessel2": {
+     "draws": "screen",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Air raid|screen",
+     "types_installed": 108,
+     "types_in_file": 24
+    },
+    "Taskforce2Aircraft1": {
+     "draws": "left",
+     "units": [
+      2,
+      3
+     ],
+     "seed": "Eastern Mediterranean|Air raid|left",
+     "types_installed": 14,
+     "types_in_file": 14
+    },
+    "Taskforce2Aircraft2": {
+     "draws": "right",
+     "units": [
+      2,
+      2
+     ],
+     "seed": "Eastern Mediterranean|Air raid|right",
+     "types_installed": 14,
+     "types_in_file": 14
+    }
+   }
+  }
+ },
+ "left_out": {
+  "Persian Gulf - Submarine barrier": "first: no AttackSubmarine in service in 2028 for Iran",
+  "Persian Gulf - Air raid": "left: no StrikeAircraft or HeavyBomber with the AntiShip loadout in service in 2028 for Iran"
+ }
+}

@@ -455,6 +455,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the game ships it.
 			EditorDefaults.Start(assembly, Policy.TextOption(lines, "EditorModernDate", "1"),
 				Policy.TextOption(lines, "EditorWorldPlaces", "1"), fullName);
+			// Default on (owner, 19 Dec 2026: the mission editor "fully capable
+			// of fully integrated custom-built dynamically created Scenarios",
+			// with every add-on's units and no list to keep by hand; card of
+			// 23 Dec 2026: the next update carries features too). A unit with
+			// DynamicGenerationMnoForce in its Campaign Values is drawn afresh
+			// at every mission start from the units loaded (GeneratedForces.cs,
+			// GeneratedForcesRules.cs). GeneratedForces=0 leaves each mission
+			// the list written into it.
+			GeneratedForces.Start(assembly, Policy.TextOption(lines, "GeneratedForces", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
