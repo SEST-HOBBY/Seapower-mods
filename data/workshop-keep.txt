@@ -12,3 +12,8 @@
 3847479552  # DCM Expanded Ground Forces: DCM add-on
 3853598658  # MQ-9B LoyalEye (Swedish AF): owner keeps it (19 Dec 2026)
 3849094699  # DCM Construction Extension - Hot War (Unborn): DCM add-on, owner keeps it (19 Dec 2026)
+3709961172  # The Second Northern War: other author's campaign, optional beside MNO since the update after 1.2.3
+3759042728  # Mare Nostrum '28: other author's campaign, optional beside MNO since the update after 1.2.3
+3779799226  # Operation STEADFAST LANTERN: other author's campaign, optional; MNO's flag table is built from its copy
+3731931836  # Prithvi II/III TBM: optional since the update after 1.2.3
+3556629790  # ICBM Silo Fields: optional since the update after 1.2.3

@@ -51,9 +51,6 @@ TIER1B = [
     ("coordinated-strike-tool", "code mod — time-on-target planner (F8); no game data, one _info.ini"),
     ("automatic-sar", "code mod — right-click SAR; the campaign pays for survivors"),
     ("identify-expanded", "code mod — identification and challenge orders; reads its own ini"),
-    ("operation-steadfast-lantern", "third-party campaign; its nation-flag table "
-     "(ui/Default/Settings_UI_General.ini) must outrank every other copy, and it is a "
-     "strict superset of the previous winner's"),
 ]
 TIER2 = [
     ("sam-pack", 'author: "top of TOE"'),
