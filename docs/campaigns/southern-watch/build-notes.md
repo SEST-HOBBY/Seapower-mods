@@ -4499,5 +4499,16 @@ alive against the Foxhound sweep is the open question: if they cannot, give
 TEXACO a waypoint at the line in the roster (she then leaves at once, as she
 did before, and her receivers chase her).
 
+**First run on the PC** (beta 261216b, test copy, 13 minutes, 23 December,
+by the next-update build): the briefing and its chart read as built; the
+package calls "Joker fuel, diverting to Texaco 41" in the first minute;
+TEXACO shows "Tanker anchor orbit" at 18,000 ft and 370 kt with a receiver
+waiting in line; with no orders given both MiG-31s were shot down by minute 8
+and nothing of the player's was lost by minute 13. The map circle carries
+its name, in the one colour the game gives every trigger area (red on that
+PC: `MapColor.OnMapAreaActive`, not the mission's to choose), so the brief no
+longer calls it blue. Still to see: fuel given and the 21 t stop, the win in
+the circle, an F-15EX on the hose, and the default build.
+
 Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
 the mission as built).
