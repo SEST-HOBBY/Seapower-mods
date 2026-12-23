@@ -9065,6 +9065,7 @@
     "usn_takr_algol": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_trump": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_lha_tarawa_2014": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_refit": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_y2k": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tripoli": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
@@ -9373,6 +9374,7 @@
     "wp_takr_baku": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_takr_kiev": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_bdk_ivan_rogov90s": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov_90": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_kr_sverdlov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_pkr_moskva": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -10390,12 +10392,14 @@
     "wp_mig-25rb": 28,
     "wp_mig-27": 78,
     "wp_mig-28": 46,
+    "wp_mig-29_9-12": 46,
     "wp_mig-29k": 46,
     "wp_mig-29k_947": 46,
     "wp_mig-29m2_967": 46,
     "wp_mig-29m_915": 46,
     "wp_mig-29m_961": 46,
     "wp_mig-29smt_918": 46,
+    "wp_mig-29ub_9-51": 46,
     "wp_mig-31": 46,
     "wp_mig-31k": 78,
     "wp_mig-35": 46,
@@ -10667,6 +10671,8 @@
     "mm_ssbn_archimede": 194,
     "mm_ssn_marconi": 120,
     "mm_ssn_marconi_78": 120,
+    "nl_ss_walrus": 106,
+    "nl_ss_walrus_iup": 106,
     "nrp_ssk_albacora": 54,
     "phl_ff_cannon": 73,
     "phl_fs_malvar": 49,
@@ -10851,6 +10857,7 @@
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
+    "rnn_ssk_orka": 118,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
     "rnzn_ff_leander_batch2": 115,
@@ -11064,6 +11071,7 @@
     "usn_ffg_oliver_hazard_perry_vls_refit": 137,
     "usn_lcs_freedom_suw_early": 123,
     "usn_lha_tarawa": 628,
+    "usn_lha_tarawa_2014": 628,
     "usn_lha_tarawa_refit": 628,
     "usn_lha_tarawa_y2k": 628,
     "usn_lha_tripoli": 628,
@@ -11123,6 +11131,7 @@
     "usn_uuv_dive_xl": 5,
     "wp_bdk_alligator": 155,
     "wp_bdk_ivan_rogov": 278,
+    "wp_bdk_ivan_rogov90s": 278,
     "wp_bdk_ivan_rogov_90": 278,
     "wp_bpk_kanin": 145,
     "wp_bpk_kara": 224,
@@ -12635,6 +12644,12 @@
     },
     {
       "unit": "usn_lha_tarawa",
+      "side": "blue",
+      "nation": "US",
+      "tier": 5
+    },
+    {
+      "unit": "usn_lha_tarawa_2014",
       "side": "blue",
       "nation": "US",
       "tier": 5
@@ -17655,6 +17670,18 @@
       "aircraft": true
     },
     {
+      "unit": "nl_ss_walrus",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "nl_ss_walrus_iup",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
       "unit": "rnn_ffg_karel",
       "side": "blue",
       "nation": "Netherlands",
@@ -17674,6 +17701,12 @@
     },
     {
       "unit": "rnn_mcm_city",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_ssk_orka",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 1
@@ -21079,6 +21112,12 @@
       "tier": 3
     },
     {
+      "unit": "wp_bdk_ivan_rogov90s",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 3
+    },
+    {
       "unit": "wp_bdk_ivan_rogov_90",
       "side": "red",
       "nation": "Russia",
@@ -21611,6 +21650,13 @@
       "aircraft": true
     },
     {
+      "unit": "wp_mig-29_9-12",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "wp_mig-29a",
       "side": "red",
       "nation": "Russia",
@@ -21661,6 +21707,13 @@
     },
     {
       "unit": "wp_mig-29smt_918",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_mig-29ub_9-51",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

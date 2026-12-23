@@ -15,9 +15,9 @@ across every campaign in the pack.
   3587877691    a unit a mission places          Eurofighter Typhoon
   3629144864    a weapon a loadout hangs         Euromod - Main Pack
   3599752717    a unit a mission places          Euromod - Modern British Navy
-  3444379330    a hull variant in use            Euromod - Modern Dutch navy
+  3444379330    a unit the player can buy        Euromod - Modern Dutch navy
   3695809489    a model a unit draws             Euromod - Modern Japanese Maritime Self Defence Force
-  3642656500    a hull variant in use            Euromod - Modern Nordic Navy
+  3642656500    a unit the player can buy        Euromod - Modern Nordic Navy
   3820759806    a weapon a loadout hangs         Euromod - Modern Royal Australian Navy Mod
   3722749887    a model a unit draws             KC-135 STRATOTANKER
   3406985435    a model a unit draws             Kirov-class (Pyotr Velikiy Upgrade)
@@ -27,7 +27,7 @@ across every campaign in the pack.
   3413868677    a unit a mission places          Red Storm Arsenal
   3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
   3373356293    a unit the player can buy        Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
-  3597650470    a hull variant in use            Russian Navy 21
+  3597650470    a unit a mission places          Russian Navy 21
   3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
   3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
   3732654992    a unit a mission places          THE REDFOR MOD

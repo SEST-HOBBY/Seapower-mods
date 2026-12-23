@@ -10,9 +10,9 @@ This campaign reaches 29 of the enabled mods and packs; 5 more are required by a
 
 | class | meaning | mods |
 |---|---|---|
-| `unit` | places the unit; this mod wins its file | 11 |
-| `variant` | supplies the hull variant a placed or sold unit uses | 4 |
-| `roster` | the requisition roster prices it, so the player can buy it | 1 |
+| `unit` | places the unit; this mod wins its file | 12 |
+| `variant` | supplies the hull variant a placed or sold unit uses | 1 |
+| `roster` | the requisition roster prices it, so the player can buy it | 3 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 6 |
 | `asset` | supplies a model folder a placed or sold unit's file draws from | 6 |
 | `deck` | widens a placed or sold deck's AircraftSupported to an airframe the campaign flies from it | 1 |
@@ -26,11 +26,11 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `cruise-ships-liners` | Cruise Ships & Liners | `unit` | civ_ms_trollfjord | The Coast Road |
 | `e-3g` | <<E-3G>> | `asset` | wp_il-38n / materials/ships | The Bear Gap |
 | `eurofighter-typhoon` | Eurofighter Typhoon | `unit` | raf_ef2000_fgr4_late | The Coast Road |
-| `euromod-british` | Euromod - Modern British Navy | `unit` | rn_merlin_hm2 | The Bear Gap |
-| `euromod-dutch` | Euromod - Modern Dutch navy | `variant` | rnn_ddg_zeven_mlu Variant1 | requisition roster |
+| `euromod-british` | Euromod - Modern British Navy | `unit` | rn_ff_type23 | The Bear Gap |
+| `euromod-dutch` | Euromod - Modern Dutch navy | `roster` | rnn_ffg_karel_eol at 240 points | requisition roster |
 | `euromod-jmsdf` | Euromod - Modern Japanese Maritime Self Defence Force | `asset` | rn_ddg_type45_26 / ships/materials/shared | requisition roster |
 | `euromod-main` | Euromod - Main Pack | `store` | rn_ff_type23 / eu_30mm_bushmaster | The Bear Gap |
-| `euromod-nordic` | Euromod - Modern Nordic Navy | `variant` | hdms_iver_huitfeldt Variant2 | requisition roster |
+| `euromod-nordic` | Euromod - Modern Nordic Navy | `roster` | knm_cor_skjold at 130 points | requisition roster |
 | `euromod-ran` | Euromod - Modern Royal Australian Navy Mod | `store` | raf_ef2000_fgr4_late / raf_aim-132 | The Coast Road |
 | `flanker-family` | Sukhoi Flanker Family (苏霍伊侧卫家族) | `unit` | wp_su-30sm | The Bastion's Edge |
 | `kc-135` | KC-135 STRATOTANKER | `asset` | wp_il-38n / materials/ships | The Bear Gap |
@@ -41,7 +41,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `red-storm-arsenal` | Red Storm Arsenal | `unit` | wp_ss_improved_kilo | The Bear Gap |
 | `rn-lynx-has3-old` | Royal Navy Westland Lynx HAS.3 Kitbash [OLD] | `roster` | rn_wildcat at 18 points | requisition roster |
 | `road-mobile-icbms` | Road Mobile ICBMs (Topol-M, DF-41) | `asset` | rn_ddg_type45_26 / ships/materials/shared | requisition roster |
-| `russian-navy-21` | Russian Navy 21 | `variant` | rfn_ffg_22350_1-4 | The Bastion's Edge |
+| `russian-navy-21` | Russian Navy 21 | `unit` | rfn_ffg_22350_1-4 | The Bastion's Edge |
 | `russian-submarines` | Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes) | `unit` | wp_ssn_akula | Cable Ground |
 | `the-redfor-mod` | THE REDFOR MOD | `unit` | wp_ssv_vishnya | The Bear Gap |
 | `tu-95-as-15` | Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke) | `store` | wp_ssn_akula / wp_65-76 | Cable Ground |
@@ -49,7 +49,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `SEST_Allied_Fixes` | SEST Allied Fixes | `unit` | usn_p8 | The Bear Gap |
 | `SEST_Collection_Fixes` | SEST Collection Fixes | `store` | civ_fv_okean_armed / usn_cal_40mm | Cable Ground |
 | `SEST_Cross_Deck` | SEST Cross-Deck | `deck` | rn_ddg_type45_26 / rn_wildcat | requisition roster |
-| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | rn_ff_type23 | The Bear Gap |
+| `SEST_Replenishment` | SEST Replenishment At Sea | `unit` | civ_ms_roro_b | The Coast Road |
 
 ## Not reached, and required by a mod that is
 

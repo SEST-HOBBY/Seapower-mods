@@ -51,7 +51,7 @@ Sea and land positions are used as authored and checked against the coastline ex
 | `f-15ex` | F-15 EX Eagle II | `store` | airbase_raaf_williamtown deck / usaf_f-15ex_SEII / dts_anaaq-13 | Tasman Crossing |
 | `f-16c-modern` | F-16C Fighting Falcon (modern) | `store` | usaf_f-15e_SE / usn_aim-7m | requisition roster |
 | `f-22` | F-22 Raptor | `roster` | usaf_f-22_s6 at 70 points | requisition roster |
-| `f-35c-alt-loadouts` | F-35C Lightning II Alt. Loadouts | `store` | usn_fa-18f_blk3 / usn_aim-120d-3 | The Southern Convoy |
+| `f-35c-alt-loadouts` | F-35C Lightning II Alt. Loadouts | `store` | usn_fa-18f_blk3 / usn_aim-120d3_w | The Southern Convoy |
 | `famm-mace-loadouts` | FAMM and MACE Loadouts | `store` | usn_fa-18f_blk3 / usn_agm-189a | requisition roster |
 | `flight-deck-ops` | Flight Deck Ops | `unit` | airfield_small_1 deck / usn_sh-2f | Southern Departure |
 | `french-army-vehicles` | French Army Vehicles | `asset` | fr_lhd_mistral / assets/models/land_units/caesar | requisition roster |
