@@ -1,0 +1,9 @@
+{
+ "_comment": "SHA-256 of each GCO campaign definition land_warfare.py writes: the MNO 1.2.3 definition with forces.json applied to its ground section. Re-record with: land_warfare.py campaigns --out NEW_FOLDER --record.",
+ "format": 1,
+ "campaigns": {
+  "dynamic_campaigns/sest-gco-northern-flank-2028/campaign.json": "64f02e2968c274475b0f14420674868a8e94d9c81933b80e30f11bf1bd1d4b1d",
+  "dynamic_campaigns/sest-gco-northern-sea-route-2028/campaign.json": "847b93c6939cc70e2b87373f9526dfd4579c939e429b791adb0d4fcccbf17a59",
+  "dynamic_campaigns/sest-world-regions-2028/campaign.json": "f78a6d3fd2ed8e09b4b95c3212c2e9c2ad35350b09b5cd6e9060147e0a727cc1"
+ }
+}

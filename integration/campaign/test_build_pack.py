@@ -544,12 +544,14 @@ class CampaignRegistry(unittest.TestCase):
         # back.
         self.saved_sl = sys.modules.get("sulu_line", _ABSENT)
         self.saved_ml = sys.modules.get("makran_line", _ABSENT)
+        self.saved_nw = sys.modules.get("northern_watch", _ABSENT)
         sys.modules["sulu_line"] = None
         sys.modules["makran_line"] = None
+        sys.modules["northern_watch"] = None
 
     def tearDown(self):
         for name, saved in (("red_line", self.saved), ("sulu_line", self.saved_sl),
-                            ("makran_line", self.saved_ml)):
+                            ("makran_line", self.saved_ml), ("northern_watch", self.saved_nw)):
             if saved is _ABSENT:
                 sys.modules.pop(name, None)
             else:
@@ -575,6 +577,18 @@ class CampaignRegistry(unittest.TestCase):
         self.assertEqual([s["SLUG"] for s in bp.campaign_specs()],
                          ["sest-southern-watch", "sest-southern-reach", "sest-red-line",
                           "sest-sulu-line", "sest-makran-line"])
+
+    def test_northern_watch_is_appended_after_makran_line_and_is_optional(self):
+        self.restore("sulu_line", self.saved_sl)
+        self.restore("makran_line", self.saved_ml)
+        sys.modules["red_line"] = self.fake_red_line()
+        five = ["sest-southern-watch", "sest-southern-reach", "sest-red-line", "sest-sulu-line",
+                "sest-makran-line"]
+        self.assertEqual([s["SLUG"] for s in bp.campaign_specs()], five)
+        sys.modules["northern_watch"] = types.ModuleType("northern_watch")      # no __file__
+        self.assertEqual([s["SLUG"] for s in bp.campaign_specs()], five)
+        self.restore("northern_watch", self.saved_nw)
+        self.assertEqual([s["SLUG"] for s in bp.campaign_specs()], five + ["sest-northern-watch"])
 
     def test_makran_line_is_optional(self):
         # Absent (the import raises, named makran_line), the four build as
@@ -4638,7 +4652,9 @@ class SameNationDiscount(unittest.TestCase):
                      "norway", "denmark", "japan", "south_korea"}
     PARTNER_NATIONS = {"sest-sulu-line": {"thailand", "australia", "us"},
                        "sest-southern-watch": ALLIED_NAVIES,
-                       "sest-southern-reach": ALLIED_NAVIES}
+                       "sest-southern-reach": ALLIED_NAVIES,
+                       # Task Group 331 is NATO: Danish, Dutch and Norwegian ships from NW02.
+                       "sest-northern-watch": {"denmark", "netherlands", "norway"}}
 
     def test_every_shipped_roster_is_the_commanders_own(self):
         for spec in bp.campaign_specs():
@@ -6056,9 +6072,10 @@ class OpenAllocationStandard(unittest.TestCase):
                                  bp.ini_text(story[code]["situation"])
                                  if story[code]["situation"] else None, (slug, code))
                 checked["buy" if story[code]["buy"] else "no builder"] += 1
-        # Southern Watch's three, Southern Reach's eight, Sulu Line's four and
-        # Makran Line's three buy windows; Red Line opens at its first.
-        self.assertEqual(checked["buy"], 3 + 8 + 4 + 3)
+        # Southern Watch's three, Southern Reach's eight, Sulu Line's four,
+        # Makran Line's three and Northern Watch's five buy windows; Red Line
+        # opens at its first.
+        self.assertEqual(checked["buy"], 3 + 8 + 4 + 3 + 5)
         self.assertTrue(checked["no builder"])
         self.assertIsNone(self.md.open_from(self.specs["sest-sulu-line"]))
         self.assertIsNone(self.md.open_from(self.specs["sest-makran-line"]))
@@ -7131,8 +7148,9 @@ class RulesPage(unittest.TestCase):
     def test_the_fixed_wing_line_follows_the_first_window(self):
         # Red Line's first window offers the whole roster since 21 Oct 2026,
         # its J-15s and Y-9 among it, so the stock "not available at the
-        # start" line would be false there; the other three sell no
-        # fixed-wing aircraft before their second window.
+        # start" line would be false there, and Northern Watch sells its Royal
+        # Air Force Poseidon for the opening submarine hunt; the others sell
+        # no fixed-wing aircraft before their second window.
         stock = "Fixed-wing aircraft are not available for purchase at the start"
         on_sale = "Fixed-wing aircraft are on sale from the first force allocation."
         import mission_depth
@@ -7144,7 +7162,8 @@ class RulesPage(unittest.TestCase):
             page = bp.campaign_rules(spec)
             self.assertEqual((stock in page, on_sale in page), (not fixed, bool(fixed)),
                              spec["SLUG"])
-            self.assertEqual(bool(fixed), spec["SLUG"] == "sest-red-line", spec["SLUG"])
+            self.assertEqual(bool(fixed), spec["SLUG"] in ("sest-red-line", "sest-northern-watch"),
+                             spec["SLUG"])
 
     def test_the_built_pages_count_what_the_built_rosters_sell(self):
         # The aircraft are judged in the build, so the counts are the built

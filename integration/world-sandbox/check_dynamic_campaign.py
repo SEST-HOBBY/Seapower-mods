@@ -380,7 +380,7 @@ def main():
     hulls = game_hull_names()
     for bid, adds in SUB_ADD.items():
         if bid not in bases:
-            continue        # a campaign cut from GCO (build_northern_flank.py) leaves the base out
+            continue        # a smaller campaign built from GCO may leave the base out
         for uid, _qty, names in adds:
             m = MAPPINGS.get((nation_of.get(bid), uid))
             if m is None:

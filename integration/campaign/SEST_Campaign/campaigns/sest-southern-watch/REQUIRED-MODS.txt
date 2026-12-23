@@ -232,7 +232,7 @@ map, salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (35): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (34): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -241,7 +241,6 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3858095188    other campaigns                  Civil Airliners - VIP & State Transports
   3858093696    other campaigns                  Civil Airliners Mega Pack
   3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
-  3850035178    other campaigns                  Cruise Ships & Liners
   3555361900    other campaigns                  Etendard Family Jets
   3776730617    other campaigns                  EUROMOD-Armada de Chile
   3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
@@ -272,13 +271,14 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3709961172    other campaigns                  The Second Northern War
   3672072359    other campaigns                  Ultimate Missile Workshop
 
-4. NOT USED BY THIS CAMPAIGN (14): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (15): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3855256787    ADM-160-N MALD-N
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
+  3850035178    Cruise Ships & Liners
   3807164392    Euromod - Modern Indian Navy
   3812454152    Euromod-HD Hyundai Export Ships Mod
   3549377308    Iran Bell-212

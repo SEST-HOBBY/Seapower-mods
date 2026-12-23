@@ -54,6 +54,10 @@ CAMPAIGNS = {
     # coast): a stripe may carry its own width, and this one does, so it does
     # not read as Sulu Line's five equal teal, cream and blue bands.
     'sest-makran-line': ('makran_line_service', 'Makran Line Service Ribbon', 'Makran Line', (('#01411C', 30), ('#F2F2EC', 8), ('#D2B98A', 24), ('#F2F2EC', 8), ('#01411C', 30))),
+    # Polar-night navy edges, an ice-white band and a narrow aurora-green
+    # centre (22 Dec 2026): widths of its own, so it reads as neither Southern
+    # Reach's equal blue and white bands nor Makran Line's green.
+    'sest-northern-watch': ('northern_watch_service', 'Northern Watch Service Ribbon', 'Northern Watch', (('#0F1E3C', 28), ('#EEF3F7', 16), ('#3FA37A', 12), ('#EEF3F7', 16), ('#0F1E3C', 28))),
 }
 
 # The missions that grant an award: code -> (title, date, how a citation
@@ -91,9 +95,15 @@ MISSIONS = {
         'MK03': ('Hangor', (2028, 11, 6), 'in Hangor'),
         'MK04': ('Port Qasim', (2028, 11, 14), 'during Makran Line, through Port Qasim'),
     },
+    'sest-northern-watch': {
+        'NW02': ('Cable Ground', (2028, 10, 21), 'in Cable Ground'),
+        'NW04': ('Under the Gap', (2028, 11, 4), 'in Under the Gap'),
+        'NW06': ('North Cape', (2028, 11, 18), 'during Northern Watch, through North Cape'),
+    },
 }
 FINAL = {'sest-southern-watch': 'SW12', 'sest-southern-reach': 'TS12',
-         'sest-red-line': 'RL06', 'sest-sulu-line': 'SL07', 'sest-makran-line': 'MK04'}
+         'sest-red-line': 'RL06', 'sest-sulu-line': 'SL07', 'sest-makran-line': 'MK04',
+         'sest-northern-watch': 'NW06'}
 # The first day of the authored operation, for the two 30-day service medals.
 FIRST = {'sest-southern-reach': 'SR01'}
 
@@ -119,6 +129,9 @@ NATIONS = {
     'sest-red-line': ('China',),
     'sest-sulu-line': ('Philippines', 'Thailand', 'Australia'),
     'sest-makran-line': ('Pakistan',),
+    # Northern Watch is a Royal Navy led NATO group; a Norwegian, Danish or
+    # Dutch officer, whose ships are in it, may be appointed to command it.
+    'sest-northern-watch': ('UK', 'Norway', 'Denmark', 'Netherlands'),
 }
 # Adjective and article for a citation, the rules page and RIBBONS.txt.
 ADJECTIVE = {'Australia': ('Australian', 'an'), 'US': ('American', 'an'), 'UK': ('British', 'a'),
@@ -516,6 +529,15 @@ MILESTONES = {
         'MK03': ('sest_trailing_operations', 'Trailing Operations Ribbon',
                  'For completing Hangor and its detached submarine trail in command of {TaskForceName}',
                  (('#01411C', 5), ('#F2F2EC', 2), ('#01411C', 2), ('#1F3A68', 10), ('#01411C', 2), ('#F2F2EC', 2), ('#01411C', 5))),
+    },
+    # Northern Watch's two (22 Dec 2026), fictional like every ribbon above.
+    'sest-northern-watch': {
+        'NW02': ('sest_high_north_security', 'High North Security Ribbon',
+                 'For completing Cable Ground and bringing the repair ship to the Svalbard cable in command of {TaskForceName}',
+                 (('#0F1E3C', 4), ('#EEF3F7', 3), ('#B8312F', 2), ('#5B8DB8', 10), ('#B8312F', 2), ('#EEF3F7', 3), ('#0F1E3C', 4))),
+        'NW04': ('sest_arctic_trail', 'Arctic Trail Ribbon',
+                 'For completing Under the Gap and its detached submarine trail in command of {TaskForceName}',
+                 (('#0F1E3C', 6), ('#3FA37A', 2), ('#0F1E3C', 2), ('#EEF3F7', 8), ('#0F1E3C', 2), ('#3FA37A', 2), ('#0F1E3C', 6))),
     },
 }
 # Runtime mission ribbons. SEST's beta runtime grants these, the game never

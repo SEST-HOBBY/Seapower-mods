@@ -1,4 +1,4 @@
-SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE - required Steam Workshop mods
+SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE / NORTHERN WATCH - required Steam Workshop mods
 
 TRY SETUP FIRST. "SETUP - double-click me.cmd" in this folder checks
 that every mod below is downloaded (and names the ones that are
@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-172 mods. Each supplies a file a mission names directly - by
+173 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -54,6 +54,7 @@ Workshop id   supplies                         mod
 3836566168    a unit a mission places          Chinese UAV Collection — Fictional
 3746453639    a unit a mission places          Civil Aircraft Mod (Airbus Family)
 3806197116    a unit a mission places          Civilian AS350 Ecureuil/AStar MOD
+3850035178    a unit a mission places          Cruise Ships & Liners
 3606134711    a weapon a loadout hangs         Custom Loadout Editor
 3558173926    a unit a mission places          David's Sling
 3760871384    a weapon a loadout hangs         Dingtools Weapon Pack
@@ -178,7 +179,7 @@ Workshop id   supplies                         mod
 3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
 3683253079    a unit a mission places          Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
 3711297532    a squadron a flight comes from   Thailand: The Siam Shield
-3732654992    a model a unit draws             THE REDFOR MOD
+3732654992    a unit a mission places          THE REDFOR MOD
 3509329205    a unit a mission places          TU-160 Blackjack
 3780118683    a unit a mission places          Tu-214R Family (图-214R家族)
 3395022688    a unit a mission places          Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
@@ -242,7 +243,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (34):
+In the collection for other campaigns and scenarios (33):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -252,7 +253,6 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3858095188    other campaigns                  Civil Airliners - VIP & State Transports
 3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
-3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)

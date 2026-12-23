@@ -103,6 +103,13 @@ EXTRA = [
      "the 3,600 kn the base game gives its Standard missiles"),
 ]
 
+# Later reviewed additions live in extra-fixes.tsv (same columns as EXTRA), so a review adds rows, not code.
+EXTRA_FILE = HERE / "extra-fixes.tsv"
+if EXTRA_FILE.is_file():
+    with EXTRA_FILE.open(encoding="utf-8", newline="") as _fh:
+        EXTRA += [tuple(r[c] for c in ("target", "key", "value", "published", "source", "note"))
+                  for r in csv.DictReader((line for line in _fh if not line.startswith("#")), delimiter="\t")]
+
 
 def main():
     rows = list(csv.DictReader((HERE / "proposed.tsv").open(encoding="utf-8"), delimiter="\t"))

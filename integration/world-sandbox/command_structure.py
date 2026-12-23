@@ -576,8 +576,7 @@ def check(world, is_water=None, step=1.0, regions=None, bounds=None, inland=None
           label="GCO command structure"):
     """DCM 1.0.4's own rules for these fields, plus SEST's coverage proof.
     Raises ValueError with every problem found. GCO's regions, bounds and
-    inland seas by default; a campaign cut from GCO (build_northern_flank.py)
-    passes its own."""
+    inland seas by default; a smaller campaign built from GCO passes its own."""
     regions = REGIONS if regions is None else regions
     lat_min, lat_max, lon_min, lon_max = (LAT_MIN, LAT_MAX, LON_MIN, LON_MAX) if bounds is None else bounds
     inland = INLAND if inland is None else inland
