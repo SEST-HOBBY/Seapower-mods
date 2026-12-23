@@ -148,7 +148,7 @@ internal static class SeaIceEffects
             if (!go.activeSelf) go.SetActive(true);
             var tr = go.transform;
             var pos = p0 + east * (float)(p.E - camE * 1000) + north * (float)(p.N - camN * 1000);
-            float y = ((i + frame) & 1) == 0 || p.Age < 0.1f ? SeaIceSheet.WaveAt(pos.x, pos.z) - IcePieceSim.SinkAt(p.Age, p.Life) * unitPerM : tr.position.y;
+            float y = ((i + frame) & 1) == 0 || p.Age < 0.1f ? SeaIceSheet.SeaAt(pos.x, pos.z) - IcePieceSim.SinkAt(p.Age, p.Life) * unitPerM : tr.position.y;
             tr.position = new Vector3(pos.x, y, pos.z);
             tr.rotation = Quaternion.Euler(p.Pitch, p.Yaw, p.Roll);
             float s = p.Size * IcePieceSim.ScaleAt(p.Age, p.Life) * unitPerM;
@@ -414,6 +414,15 @@ internal static class SeaIceEffects
 // the pack is never reported as clipped, which would switch Ceto's
 // UnderWaterPostEffect off there (disableOnClip). Drawing is unchanged: the
 // clip map takes every drawable overlay.
+// Calm sea (SeaIceCalm): the same overlay's HeightTex gets a mask and no height texture
+// (OverlayHeightTexture.mask, maskMode WAVES, maskAlpha 1). OverlayManager.QueryWaves multiplies the
+// wave height by 1 - the mask's alpha there (and Ceto's ocean shader does the same from the height
+// overlay map's mask channel), so the sea is flat where the mask is 1. ignoreQuerys is false only
+// on the one near mask (SeaIceSheet.CalmNear): the game's own wave queries (hull buoyancy) then see
+// the flat water that is drawn near the camera, for one overlay test per query; the chunks' own
+// masks are for drawing only, like their clip. A mask-only overlay adds no displacement (alpha only feeds MaxDisplacement when a height
+// texture is set; it is set to 0 here anyway). Bound apart from the clip: if any member is missing,
+// calm is off with one line and the clip works as before.
 internal static class CetoClip
 {
     internal static string State = "not bound";
@@ -425,10 +434,42 @@ internal static class CetoClip
     private static FieldInfo fClipSize;
     private static bool failed;
     internal static int Created, Killed;
+    private static Type heightType;
+    private static PropertyInfo pHeight;
+    private static FieldInfo hMask, hMaskMode, hMaskAlpha, hAlpha, hIgnore;
+    private static object maskWaves;
+    internal static string CalmState = "not bound";
+    internal static bool CalmBound => heightType != null && ctor != null;
+    internal static bool CalmReady => heightType != null && Ready;
 
     internal static bool Ready => ctor != null && !failed && SeaIceSheet.OceanNow() != null;
 
-    internal static void Bind()
+    internal static void Bind(bool calm = false)
+    {
+        BindClip();
+        if (!calm) { CalmState = "not asked for"; return; }
+        if (ctor == null) { CalmState = "the ocean clip is unavailable"; return; }
+        try
+        {
+            var asms = AppDomain.CurrentDomain.GetAssemblies();
+            Type T(string n) => asms.Select(a => a.GetType(n, false)).FirstOrDefault(t => t != null) ?? throw new TypeLoadException(n + " not loaded");
+            var overlay = T("Ceto.WaveOverlay");
+            var ht = T("Ceto.OverlayHeightTexture");
+            var mode = T("Ceto.OVERLAY_MASK_MODE");
+            const BindingFlags I = BindingFlags.Instance | BindingFlags.Public;
+            FieldInfo F(string n, Type want) { var f = ht.GetField(n, I); if (f == null || (want != null && f.FieldType != want)) throw new MissingFieldException("OverlayHeightTexture." + n); return f; }
+            pHeight = overlay.GetProperty("HeightTex", I) ?? throw new MissingMemberException("WaveOverlay.HeightTex");
+            if (pHeight.PropertyType != ht || !pHeight.CanWrite) throw new MissingMemberException("WaveOverlay.HeightTex : OverlayHeightTexture, settable");
+            hMask = F("mask", typeof(Texture)); hMaskMode = F("maskMode", mode); hMaskAlpha = F("maskAlpha", typeof(float)); hAlpha = F("alpha", typeof(float)); hIgnore = F("ignoreQuerys", typeof(bool));
+            if (!Enum.IsDefined(mode, "WAVES")) throw new MissingFieldException("OVERLAY_MASK_MODE.WAVES");
+            maskWaves = Enum.Parse(mode, "WAVES");
+            heightType = ht;
+            CalmState = "bound (OverlayHeightTexture.mask, mask mode WAVES)";
+        }
+        catch (Exception e) { heightType = null; CalmState = "unavailable: " + e.Message; Api.Log("sea ice calm sea: " + CalmState + "; the ocean clip and the level sheet stay"); }
+    }
+
+    private static void BindClip()
     {
         try
         {
@@ -456,17 +497,32 @@ internal static class CetoClip
         catch (Exception e) { ctor = null; State = "unavailable (" + e.Message + "); thickness and placement only"; Api.Log("sea ice ocean clip: " + State); }
     }
 
-    internal static object Create(Vector3 pos, float rotation, Vector2 halfSize, Texture tex)
+    // tex: the clip mask (null: none); calm: the wave damping mask (null: none).
+    // calmQueries: Ceto's wave queries read the calm mask (the one near mask only; see SeaIceSheet).
+    internal static object Create(Vector3 pos, float rotation, Vector2 halfSize, Texture tex, Texture calm = null, bool calmQueries = false)
     {
-        if (!Ready) return null;
+        if (!Ready || (tex == null && (calm == null || heightType == null))) return null;
         try
         {
             var o = ctor.Invoke(new object[] { pos, rotation, halfSize, 1e7f });
-            var c = Activator.CreateInstance(clipType);
-            clipIgnore.SetValue(c, true); // before ClipTex is assigned: wave queries never see this overlay
-            clipTex.SetValue(c, tex);
-            clipAlpha?.SetValue(c, 1f);
-            pClip.SetValue(o, c, null);
+            if (tex != null)
+            {
+                var c = Activator.CreateInstance(clipType);
+                clipIgnore.SetValue(c, true); // before ClipTex is assigned: wave queries never see this overlay
+                clipTex.SetValue(c, tex);
+                clipAlpha?.SetValue(c, 1f);
+                pClip.SetValue(o, c, null);
+            }
+            if (calm != null && heightType != null)
+            {
+                var h = Activator.CreateInstance(heightType);
+                hAlpha.SetValue(h, 0f);        // no height of its own
+                hMaskMode.SetValue(h, maskWaves);
+                hMaskAlpha.SetValue(h, 1f);
+                hIgnore.SetValue(h, !calmQueries);
+                hMask.SetValue(h, calm);
+                pHeight.SetValue(o, h, null);
+            }
             mUpdate.Invoke(o, null);
             var manager = pManager.GetValue(SeaIceSheet.OceanNow(), null);
             if (manager == null) return null;
@@ -511,6 +567,6 @@ internal static class CetoClip
             }
         }
         catch { }
-        return State + "; " + Created + " created, " + Killed + " killed" + extra;
+        return State + "; calm sea " + CalmState + "; " + Created + " created, " + Killed + " killed" + extra;
     }
 }

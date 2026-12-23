@@ -8,12 +8,14 @@ time is modern day."
 
 ## What the player gets
 
-Two settings in `plugins/sest_runtime.ini`, both on by default (MNO Runtime, `EditorDefaults.cs`):
+Three settings in `plugins/sest_runtime.ini`, all on by default (MNO Runtime, `EditorDefaults.cs` and
+`EditorPlaceZoom.cs`):
 
 | Setting | What it does | Values |
 | --- | --- | --- |
 | `EditorModernDate` | A new mission starts today at 10:00 instead of 26 June 1985, and the year list runs to 2040 (ten years past today once that is later). A mission you open keeps its own date. | `1` today, `YYYY-MM-DD` that day, `0` the game's 1985 |
 | `EditorWorldPlaces` | The editor's map also shows the game's other lists of places and MNO's lists. | `1` every list, `0` the game's map, or names with commas: `game,naval-bases,points` |
+| `EditorPlacesByZoom` | A place is shown from the zoom at which its marker and name have room, and more join as you zoom in. | `1` every place by zoom, `added` only the places MNO adds give way, `0` every place at every zoom |
 
 Only the map changes. The lists a mission records (its Background Data) stay the game's own, so a
 mission made with MNO opens without it.
@@ -55,6 +57,37 @@ line to `major-ports.txt` and run `select_world.py`, then `build_places.py`.
 
 The three world lists are for finding your way on a map that was empty outside Europe. A player who
 finds the map too full can name the lists to show in `EditorWorldPlaces`.
+
+## Places by zoom
+
+The editor draws every place of its lists at every zoom, each with a marker and its name, and it
+opens with the whole globe in view. With 1,262 places (175 in the game's own two lists, most of them
+in Europe and around the Gulf, and 1,087 added here) their names lay over each other in a heap: the
+owner's play test of 23 December 2026 showed it, and the 1.2.3 test had noted it over Europe and the
+USA. `EditorPlacesByZoom` shows a place from the zoom at which its marker and name have room beside
+the places already shown (`EditorPlaceZoomRules.ShownFrom`):
+
+| Zoom | Places shown |
+| --- | --- |
+| 3 | 124 |
+| 4 (the editor's opening view) | 268, about half of them on the side of the globe in view |
+| 5 | 479 |
+| 6 | 692 |
+| 7 | 862 |
+| 8 | 975 |
+| 9 and closer | all 1,262 |
+
+Who shows first where two would lie over each other: the lists the mission records, then a list of
+the player's own, MNO's naval bases, air bases and strategic points, the game's other lists, and
+last key cities, ports, capitals and airports. Zooming in only adds places and zooming out only takes
+them away, and it depends on the zoom alone, not on where the globe is turned, so nothing flickers.
+Towards the rim of the globe places draw closer together than the rule allows for, so names can
+still touch there.
+
+Nothing of the game is replaced. The map draws the places in `MissionEditorModel.Cities`, a list
+nothing else in the game reads; the Runtime takes the places with no room out of that list and puts
+them back, each in its old position, as the map's zoom changes. The lists a mission records are not
+touched.
 
 To add a point, add it to `places.json` with its source and run the tool. A player can add a list
 too: any `.ini` of the same form in `plugins/editor-places` is shown.

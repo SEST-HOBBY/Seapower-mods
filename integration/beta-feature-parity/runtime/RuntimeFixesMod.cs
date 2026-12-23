@@ -436,9 +436,20 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's
 			// campaign map, Instant Action setup) through its own mission session
-			// (TopoCampaignMap.cs, TopoCampaignRules.cs). TopoCampaignMap=0 keeps
-			// it to battles.
+			// (TopoCampaignMap.cs, TopoCampaignRules.cs), and since 23 Dec 2026 on
+			// the mission editor's globe, where its own flat drawing no longer
+			// fits (owner: "glitchy when zoomed out on the globe").
+			// TopoCampaignMap=0 keeps it to battles and its own editor drawing.
 			TopoCampaignMap.Start(assembly, Policy.TextOption(lines, "TopoCampaignMap", "1") == "1");
+			// Default on (owner's play test of 23 Dec 2026, a GCO battle: "ui
+			// overlapping"; Topographic Map's depth box lay on MNO's storm
+			// text). MNO's map layers now share one box beside the cursor
+			// (MapCursorNotes.cs, MapCursorRules.cs); with this on that box
+			// stands clear of R.A.T.S. Topographic Map's cursor height box,
+			// and on the campaign map Dynamic Campaign Mod's weather readout
+			// does too (MapReadouts.cs). MapReadoutsApart=0: MNO's box stands
+			// above the cursor whatever else shows, DCM's readout where it is.
+			MapReadouts.Start(assembly, Policy.TextOption(lines, "MapReadoutsApart", "1") == "1");
 			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
 			// first"): MNO's unit rules (integration/unit-rules/rules.json)
 			// reach every unit as the game reads it, including mods MNO has
@@ -455,6 +466,22 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the game ships it.
 			EditorDefaults.Start(assembly, Policy.TextOption(lines, "EditorModernDate", "1"),
 				Policy.TextOption(lines, "EditorWorldPlaces", "1"), fullName);
+			// Default on (owner, 19 Dec 2026: the mission editor "fully capable
+			// of fully integrated custom-built dynamically created Scenarios",
+			// with every add-on's units and no list to keep by hand; card of
+			// 23 Dec 2026: the next update carries features too). A unit with
+			// DynamicGenerationMnoForce in its Campaign Values is drawn afresh
+			// at every mission start from the units loaded (GeneratedForces.cs,
+			// GeneratedForcesRules.cs). GeneratedForces=0 leaves each mission
+			// the list written into it.
+			GeneratedForces.Start(assembly, Policy.TextOption(lines, "GeneratedForces", "1") == "1");
+			// Default on (owner's play test of 23 Dec 2026: the editor opens on
+			// the whole globe with the names of 1,262 places in a heap): a
+			// place is shown from the zoom at which its name has room, the
+			// rest as the map is zoomed in (EditorPlaceZoom.cs,
+			// EditorPlaceZoomRules.cs). EditorPlacesByZoom=added thins only
+			// the places MNO adds, 0 shows every place at every zoom.
+			EditorPlaceZoom.Start(assembly, Policy.TextOption(lines, "EditorPlacesByZoom", "1"));
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

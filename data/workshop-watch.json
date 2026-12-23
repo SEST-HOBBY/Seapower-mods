@@ -18069,6 +18069,15 @@
     "vessels_overwrite/usn_asv_saronic_corsair_steelfin_Reload_SEST.ini"
    ]
   },
+  "vessels/usn_cg_steelfin": {
+   "unit": "usn_cg_steelfin",
+   "supplier": "3820576916",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "vessels_overwrite/usn_cg_steelfin_Reload_SEST.ini"
+   ]
+  },
   "vessels/usn_ms_c4_armed": {
    "unit": "usn_ms_c4_armed",
    "supplier": "3485917612",
@@ -19250,8 +19259,8 @@
  },
  "stats": {
   "required_items": 227,
-  "units_named": 3336,
-  "units_from_required_items": 1892,
+  "units_named": 3337,
+  "units_from_required_items": 1893,
   "names_that_are_not_units": 194,
   "suppliers": 193
  },
