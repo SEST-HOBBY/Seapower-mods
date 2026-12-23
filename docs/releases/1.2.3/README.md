@@ -118,6 +118,8 @@ The fix is one number. `rebuild.py` composes the published GCO definition and no
 | Upload | 23 December 2026 at 03:39 UTC, on the owner's answer to a decision card. Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. The game showed its note on `rnn_ddg_zeven.ini` and changed no file. |
 | `4-Finish.cmd` | Checked the copy against the new `update.json` and moved it out of the game folder into the local archive. |
 | Steam page | Read signed out two minutes after the upload: updated 23 December 03:39 UTC, twelve change notes with the new one on top. |
+| Delivery to the test PC | Slower than the first three uploads (3 to 25 minutes): for 44 minutes the Steam client on the test PC still listed the second small fix as the newest version, the game closed, and a start to the main menu and exit at 04:04 to 04:09 UTC changed nothing. The file arrived at 04:23 UTC, manifest 7085307333130293300. After the test the item's campaign file had been put back to the delivered 500-point bytes, so the hash shows the delivery itself: all 6,540 listed files present, none missing, the only extra the old local `Gallery/horizon-1920.jpg`, the 46 measured `vessels/` files different as they must be, `campaign.json` the 3,500-point file (`a10f353e…`, 637,887 bytes), 872,891,224 bytes in all. The game's log of the upload session holds the Steam result `k_EResultOK` for the item. |
+| `5-Verify.cmd` | 04:24 UTC: "Steam item 3849057685 contains all 1.2.3 changes. Start a fresh GCO campaign." |
 
 Seen on the start screen and not changed here, for the next update:
 
@@ -270,6 +272,7 @@ Played after the upload, on 22 and 23 December 2026 (UTC), on the stable Public 
 - Mission 6, North Cape, left alone for 29 minutes and then ended by hand: the fight starts in the first minutes, as the brief says ("Weapons are free on everything that sails or flies with her"). At the end HMS Diamond and HMS Sutherland were undamaged, HMS Richmond and all four Typhoons were lost, one Steregushchiy-class corvette, both Su-30SM and four Ka-27 were destroyed, and Admiral Nakhimov and the Sovremenny were damaged. "Objective Incomplete".
 - Modern US Navy's new USS Constellation, see [Mods that updated while 1.2.3 was built](#mods-that-updated-while-123-was-built): FFG-62 and her sister ships show in the Encyclopedia.
 - A GCO Career, begun twice for the [third small fix](#third-small-fix-of-23-december-2026) and left without saving: the commission pages, the Task Force Builder, Take Command and the campaign map with its opening brief.
+- Two Required Items were updated by their authors while the test ran: United States Naval Aviation (3737267013) at 02:13 UTC and Real photos of airplanes and helicopters (3796706214) at 03:11 UTC. The game was started with each after it arrived and reached the main menu; mission 3 and the Career starts were played with the first.
 
 Not played from the Steam version: the default public build, and a GCO battle. No Northern Watch mission has been fought through by a player giving orders: missions 3 to 6 were watched from an untouched start only, to see that none of them is lost before the player can act.
 
