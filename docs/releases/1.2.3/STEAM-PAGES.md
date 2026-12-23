@@ -2,7 +2,7 @@
 
 The texts for the 1.2.3 update, as posted. Each block is the whole text of its page, so this file and the live pages can be compared line by line.
 
-Posted on 22 December 2026 (UTC), after the upload at 23:07: the description (02) and a short change note with the upload itself, then between 23:17 and 23:29 the full change note (01) in place of the short one, the pinned Known issues (03) and READ FIRST (04) edited in place with their new titles, the collection description (05), the MNO Loader description (06) and the announcement (07), posted once as topic 358763165797949587. Each page was read back signed out. One block differs from what was handed over: the MNO Loader page kept its own headings and links and got three changes only, and block 06 below is that page as saved. On 23 December 2026 at 00:26 UTC the change note of the small fix (09) went up with that upload, and at 00:31 the two replies to a player (10), which the owner had approved on a decision card. At 02:39 UTC the change note of the second small fix (11) went up with its upload.
+Posted on 22 December 2026 (UTC), after the upload at 23:07: the description (02) and a short change note with the upload itself, then between 23:17 and 23:29 the full change note (01) in place of the short one, the pinned Known issues (03) and READ FIRST (04) edited in place with their new titles, the collection description (05), the MNO Loader description (06) and the announcement (07), posted once as topic 358763165797949587. Each page was read back signed out. One block differs from what was handed over: the MNO Loader page kept its own headings and links and got three changes only, and block 06 below is that page as saved. On 23 December 2026 at 00:26 UTC the change note of the small fix (09) went up with that upload, and at 00:31 the two replies to a player (10), which the owner had approved on a decision card. At 02:39 UTC the change note of the second small fix (11) went up with its upload. At 03:39 UTC the change note of the third small fix (12) went up with its upload, and at 03:44 UTC the reply on the Career start (13) was posted once.
 
 - [MNO](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [MNO Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985) · [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790)
 - [Pinned load order](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) · [READ FIRST](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/) · [Known issues](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/)
@@ -388,4 +388,26 @@ Posted with the third upload, 23 December 2026 at 02:39 UTC. See "Second small f
 Northern Watch, mission 3 (The Coast Road): the Russian submarine can no longer fire in the first minute. The mission started her on Hold, but the game frees a computer-run unit's weapons as soon as it notices an enemy, so she torpedoed the convoy from 14 miles before you could act and the mission was lost about 16 minutes in. Her weapons are now off until minute 40. She closes the convoy's track from the start and can be found and hunted from the start. If she is still there at minute 40, she attacks.
 
 Two mission files change and nothing else: same load order, same Required Items, MNO Loader stays 1.2. The fix applies the next time the mission is started.
+```
+
+## 12 Change note of the third small fix, 23 December 2026
+
+Posted with the fourth upload, 23 December 2026 at 03:39 UTC. See "Third small fix of 23 December 2026" in [README.md](README.md).
+
+```text
+1.2.3, third small fix of 23 December 2026
+
+Global Command Operations: a new Career now starts with 3,500 points for its first force, up from 500. The Task Force Builder charges a ship together with her weapons, so in the US Navy's list 500 bought one Burke of 1991 or one cruiser of the 1980s, against a side that fields its newest ships from the first day. 3,500 buys four Flight IIA Burkes with their standard weapons. Points you do not spend stay with the Career as yard points.
+
+One file changes (the GCO campaign definition) and nothing else: same load order, same Required Items, MNO Loader stays 1.2. The new start applies when a new Career is begun.
+```
+
+## 13 Reply to the player on the Career start
+
+Posted once on 23 December 2026 at 03:44 UTC in [Suggestions and requests](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126465892/), with the owner's approval, after the player answered the question of block 10: a GCO Career, 500 points, one cruiser of the 1980s or one Burke of the 1990s, and a first battle lost to hypersonic missiles.
+
+```text
+Thanks, that is exactly what we needed to know. You are right: 500 points bought one 1990s Burke or one 1980s cruiser, and the other side fields its newest ships from the first day. The career start is now 3,500 points, enough for four Flight IIA Burkes with their standard weapons. It is live and applies to a new career.
+
+One tip for the first week: the one-star posts off Cape Hatteras and west of Guam start in quiet waters, with nothing reported within 300 miles. The Luzon Strait post starts within reach of enemy aircraft.
 ```

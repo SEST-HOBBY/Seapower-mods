@@ -186,6 +186,8 @@ class UpdateTests(unittest.TestCase):
                          (len(step["bases"]) + 14, len(step["forces"]) + 17, len(step["patrols"]) + 5))
         self.assertEqual(world["bases"][:len(step["bases"])], step["bases"])
         self.assertEqual(world["catalogue"], step["catalogue"])
+        self.assertEqual(step["careerStarts"]["budget"], 500)
+        self.assertEqual(world["careerStarts"], dict(step["careerStarts"], budget=3500))
         self.assertNotIn(b"usaf_e-3c", json.dumps(world).encode())
         changed = {nation for section in ("garrisons", "airDefence", "troops") for nation in step["ground"][section]
                    if step["ground"][section][nation] != world["ground"][section][nation]}
