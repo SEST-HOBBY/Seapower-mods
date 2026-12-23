@@ -2751,6 +2751,8 @@ def standalone_extra(campaign_text, browser_text):
 # on the unit's section, read by SaveLoadManager.LoadAdditionalUnitData for
 # every unit of a mission file.
 TANKER_RELIANCE = ("TacticalDoctrine_AircraftFuelRange", "AllowTankerReliance")
+REFUELLING_PACK = (Path(__file__).resolve().parent.parent / "aerial-refuelling"
+                   / "SEST_Aerial_Refuelling")
 
 
 def fuel_state(mission, spec, kind, keys):
@@ -2769,7 +2771,12 @@ def fuel_state(mission, spec, kind, keys):
     if spec.get("relies_on_tanker"):
         if kind != "air":
             raise SystemExit(f"{where}: relies_on_tanker= is for a fixed-wing aircraft")
-        if not receiver_systems(spec["type"]):
+        # The receiver fittings of some aircraft (the B-21) are written by
+        # SEST_Aerial_Refuelling, which builds after this pack. On a clean
+        # tree it does not exist yet in this pack's own turn, so the stop
+        # holds only once it is built; tools/build_all.py builds this pack a
+        # second time after every pack for that.
+        if not receiver_systems(spec["type"]) and REFUELLING_PACK.is_dir():
             raise SystemExit(f"{where}: relies_on_tanker=True, and {spec['type']} "
                              "cannot take fuel in the air")
         keys[TANKER_RELIANCE[0]] = TANKER_RELIANCE[1]

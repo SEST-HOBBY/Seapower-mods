@@ -1,3 +1,19 @@
+MNO 1.3 | WHAT CHANGED (Runtime 1.16.0)
+Sea ice in battles: the ice is one level sheet at the sea's level, the sea is cut away
+under it to its drawn edge and lies calm in and beside the ice. This answers the tiled
+look and the water washing over the ice in a seaway. sest_runtime.ini [Runtime]
+SeaIceLevelSheet, SeaIceClipTexels, SeaIceClipErode and SeaIceCalm each bring back the
+1.2.3 behaviour for their part.
+Mission editor: the globe draws with the topographic map (with R.A.T.S. Topographic Map
+loaded), and place names come in by zoom instead of lying over each other with the whole
+globe in view (EditorPlacesByZoom=0 turns it off, =added thins only MNO's places).
+Map cursor: MNO's sea ice, weather and storm texts share one box, which stands clear of
+Topographic Map's own box and of Dynamic Campaign Mod's weather readout
+(MapReadoutsApart=0 turns it off).
+Generated forces: scenarios made with the game's own random generation and MNO's
+mission editor marks draw their units from MNO's rules for each side and role
+(GeneratedForces=0 turns it off).
+
 MNO 1.2.3 | WHAT CHANGED (Runtime 1.15.0)
 Global Command Operations starts on the default public game version again. Its
 purchase list named the E-3C, which only the stable public beta has. The E-3A and
