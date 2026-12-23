@@ -58,10 +58,16 @@ The merge model in `unit_rules.py` follows the game's file reader
   a space, `=`, `-` or `*` is decoration, and `#!repeat` blocks are stamped
   out first.
 
+Two kinds of file follow from that order. A **patch** (`#!extend`) sets the
+keys it names for good. A **fill-in** (`#!prepend`, `fill_in_text`) gives a
+key only while the unit's author leaves it out, and stops counting by itself
+when the author adds it. SEST Replenishment uses fill-ins for the hull sizes
+the game measured for MNO's former hull copies (its README, "Known gaps").
+
 The model's reading of a file was compared with the game's own two reading
 routines, compiled from a decompile outside the repository, on all 20,846
-`.ini` files of the capture and on the units that have patches, copies or
-prepend files: no difference. The game's container-grid and animation templates,
+`.ini` files of the capture and on the 365 units that have patches, copies or
+fill-ins: no difference. The game's container-grid and animation templates,
 which only add container and animation keys after reading, are not modelled.
 
 ## Rules
@@ -84,7 +90,9 @@ hull copies MNO shipped for this one key are gone from the build, so those
 authors' updates reach the player again. MNO 1.2.3 itself removed 187 of them
 and kept 139: a copy in the published item also carries hull sizes the game
 measured at upload, and for 136 of those the author's file has none or other
-ones.
+ones. The build now carries those sizes in fill-in files, so the rest can
+follow once that has run in the game. The two game builds store and read
+those sizes differently (SEST Replenishment's README, "Known gaps").
 
 Against the copies it replaced: every launcher they flagged still reloads.
 The rule's first form stopped at hulls out of service before 1990, which took

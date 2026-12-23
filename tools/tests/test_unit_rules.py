@@ -16,7 +16,9 @@ these checks pin three things:
     game's own units and out-of-service hulls alone;
   * the reload-at-sea rule's patches carry every launcher SEST
     Replenishment's whole copies used to flag (except the ones listed here
-    with the reason), and no hull is copied for the flag alone any more.
+    with the reason), and no hull is copied for the flag alone any more;
+  * a hull whose copy went keeps the sizes the game measured for it, by a
+    fill-in file that never beats a size its author gives.
 
 Run from the repository root:
     python3 -m unittest discover -s tools/tests -p 'test_unit_rules.py' -v
@@ -187,6 +189,58 @@ class MergeModel(unittest.TestCase):
                          "#!repeat k=7\n[W{k}]\nAmmunition=x\n#!end\n")
         self.assertEqual(dict(parsed["A"]), {"Cell1": "L", "Cell2": "R", "Cell3": "L"})
         self.assertEqual(dict(parsed["W7"]), {"Ammunition": "x"})
+
+
+class FillIn(unittest.TestCase):
+    """A fill-in (#!prepend) file and the game's order for measured sizes."""
+
+    SIZES = {"FrontalArea": "100", "SideArea": "900", "BottomArea": "800", "Volume": "5000"}
+
+    def tree(self, hull, extra=None):
+        files = {"vessels/h.ini": hull,
+                 "vessels_overwrite/h_Sizes_SEST.ini": U.fill_in_text("vessels/h.ini", "Measured", self.SIZES, ["test"])}
+        files.update(extra or {})
+        return Tree([("mod", files)])
+
+    def used(self, t, rel="vessels/h.ini"):
+        view = t.layers.merged(rel)
+        return {k: U.size_in_use(view, k) for k in U.SIZE_KEYS}
+
+    def test_it_gives_the_sizes_where_the_author_gives_none(self):
+        t = self.tree("[General]\nLength=120\n")
+        try:
+            self.assertEqual(self.used(t), {k: ("Measured", v) for k, v in self.SIZES.items()})
+            kind, target = U.directive(U.fill_in_text("vessels/h.ini", "Measured", self.SIZES, ["test"]))
+            self.assertEqual((kind, target), ("prepend", "vessels/h.ini"))
+        finally:
+            t.close()
+
+    def test_the_authors_own_measured_sizes_win(self):
+        t = self.tree("[General]\nLength=120\n[Measured]\nBakeVersion=8\nFrontalArea=111\nSideArea=999\nBottomArea=888\n")
+        try:
+            self.assertEqual(self.used(t), {"FrontalArea": ("Measured", "111"), "SideArea": ("Measured", "999"),
+                                            "BottomArea": ("Measured", "888"), "Volume": ("Measured", "5000")},
+                             "theirs where they have one, the fill-in only for what they leave out")
+        finally:
+            t.close()
+
+    def test_sizes_the_author_typed_by_hand_win(self):
+        t = self.tree("[General]\nFrontalArea=90\nSideArea=910\nBottomArea=0\n")
+        try:
+            used = self.used(t)
+            self.assertEqual(used["FrontalArea"], ("General", "90"))
+            self.assertEqual(used["SideArea"], ("General", "910"))
+            self.assertEqual(used["BottomArea"], ("Measured", "800"), "a typed zero is no size to the game")
+        finally:
+            t.close()
+
+    def test_a_hull_that_builds_on_another_needs_its_own_fill_in(self):
+        t = self.tree("[General]\nLength=120\n", {"vessels/child.ini": "#!alias vessels/h.ini\n[General]\nLength=130\n"})
+        try:
+            self.assertEqual(set(self.used(t, "vessels/child.ini").values()), {None},
+                             "the fill-in on the target's path does not reach the hull that builds on it")
+        finally:
+            t.close()
 
 
 class RuleLimits(unittest.TestCase):
@@ -411,6 +465,77 @@ class ReloadParity(unittest.TestCase):
         rule = next(r for r in U.load_rules() if r["id"] == "deck-lists-add-up")
         hits, _left = U.reach([rule], self.shipped)
         self.assertEqual(dict(hits["deck-lists-add-up"]), {})
+
+
+@unittest.skipUnless((ROOT / "integration/replenishment/SEST_Replenishment/vessels_overwrite").is_dir()
+                     and (ROOT / "mods-source/_vanilla/original").is_dir(),
+                     "needs the built supply pack and the captured mods")
+class MeasuredSizes(unittest.TestCase):
+    """MNO 1.2.2 carried the hull sizes the game measured at upload inside
+    its whole hull copies. With the copies gone, a fill-in file per hull keeps
+    them for the hulls whose author gives none (measured-sizes.json)."""
+
+    PACK = ROOT / "integration/replenishment/SEST_Replenishment"
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "integration"))
+        sys.path.insert(0, str(ROOT / "integration/replenishment"))
+        import build_patch
+        import json
+        cls.builder = build_patch
+        cls.table = json.loads(build_patch.SIZES_FILE.read_text(encoding="utf-8"))
+        cls.plain = U.Layers(tops=build_patch.sibling_packs())               # the authors' files under MNO's other packs
+        cls.packed = U.Layers(tops=[cls.PACK] + build_patch.sibling_packs())  # with the supply pack on top
+        cls.files = sorted((cls.PACK / "vessels_overwrite").glob("*_Sizes_SEST.ini"))
+
+    def test_the_table_is_what_the_builder_reads(self):
+        self.assertEqual(self.table["format"], self.builder.SIZES_FORMAT)
+        self.assertEqual(tuple(self.table["keys"]), U.SIZE_KEYS)
+        self.assertGreater(len(self.table["hulls"]), 100)
+        for rel, sizes in self.table["hulls"].items():
+            self.assertRegex(rel, r"^vessels/[^/]+\.ini$")
+            self.assertEqual(list(sizes), list(U.SIZE_KEYS), rel)
+            for key, value in sizes.items():
+                self.assertGreater(float(value), 0, f"{rel} {key}")
+
+    def test_a_fill_in_file_holds_the_tables_sizes_and_nothing_else(self):
+        self.assertGreater(len(self.files), 50)
+        named = set()
+        for f in self.files:
+            text = U.read(f)
+            extend, prepend, copy = U.header(text)
+            self.assertEqual((extend, copy, len(prepend)), ([], [], 1), f.name)
+            self.assertIn(prepend[0], self.table["hulls"], f.name)
+            self.assertNotIn(prepend[0], named, f.name)
+            named.add(prepend[0])
+            self.assertEqual({sec: dict(kv) for sec, kv in U.parse(text).items()},
+                             {"Measured": self.table["hulls"][prepend[0]]}, f.name)
+
+    def test_every_hull_of_the_table_keeps_its_sizes(self):
+        """With the pack, the game reads all four sizes for every hull of the
+        table: the author's where the author gives one, else the measured one."""
+        written = {U.header(U.read(f))[1][0] for f in self.files}
+        for rel, sizes in self.table["hulls"].items():
+            before, after = self.plain.merged(rel), self.packed.merged(rel)
+            if before is None:
+                continue                # the hull's mod is not in this capture
+            for key in U.SIZE_KEYS:
+                theirs, now = U.size_in_use(before, key), U.size_in_use(after, key)
+                self.assertEqual(now, theirs or ("Measured", sizes[key]), f"{rel} {key}")
+            needs = any(U.size_in_use(before, key) is None for key in U.SIZE_KEYS)
+            self.assertEqual(rel in written, needs, f"{rel}: a fill-in file exactly where the author leaves a size out")
+
+    def test_no_fill_in_overrides_an_author(self):
+        """A fill-in is a prepend file in [Measured]: it can never beat a
+        size typed in [General] or measured into the author's own file."""
+        for f in self.files:
+            rel = U.header(U.read(f))[1][0]
+            before, after = self.plain.merged(rel), self.packed.merged(rel)
+            for key in U.SIZE_KEYS:
+                theirs = U.size_in_use(before, key)
+                if theirs is not None:
+                    self.assertEqual(U.size_in_use(after, key), theirs, f"{f.name} {key}")
 
 
 if __name__ == "__main__":

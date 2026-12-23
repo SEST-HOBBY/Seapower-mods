@@ -33,6 +33,10 @@ requires byte equality:
              integration/unit-rules/rules.json and compared whole; a hull
              shipped whole for the reload flag alone, with no repair, fails
              (the patch carries the flag and the hull stays its author's)
+  fill-ins   the measured hull sizes (vessels_overwrite/*_Sizes_SEST.ini)
+             are worked out again from replenishment/measured-sizes.json and
+             compared whole: one for each hull of the table whose author
+             gives no size, none where the author gives all four
 
     python3 tools/check_pack_fidelity.py
 
@@ -81,16 +85,23 @@ def donor_path(clone):
     return base / "vessels" / f"{donor}.ini"
 
 
-def rule_patches():
+def rule_patches(layers):
     """{pack path: text} of the reload rule's patches as a fresh build writes
     them: the rule on what the game reads with MNO's other packs installed,
     for every hull this pack does not ship whole."""
     rules_tool = builder.unit_rules
     rules = [r for r in rules_tool.load_rules() if r["id"] == builder.RELOAD_RULE]
-    hits, _ = rules_tool.reach(rules, rules_tool.Layers(tops=builder.sibling_packs()))
+    hits, _ = rules_tool.reach(rules, layers)
     whole = {f"vessels/{f.name}" for f in (PACK / "vessels").glob("*.ini")}
     return {rules_tool.patch_name(rel, builder.RELOAD_PATCH_SUFFIX): rules_tool.patch_text(rules[0], rel, change)
             for rel, change in hits[builder.RELOAD_RULE].items() if rel not in whole}
+
+
+def size_fill_ins(layers):
+    """{pack path: text} of the measured-size fill-in files as a fresh build
+    writes them (builder.measured_fill_ins)."""
+    whole = {f"vessels/{f.name}" for f in (PACK / "vessels").glob("*.ini")}
+    return {name: text for name, (_rel, text) in builder.measured_fill_ins(whole, layers)[0].items()}
 
 
 def upstream_for(rel):
@@ -198,8 +209,11 @@ def main():
     fittings = {unrep_fittings.path(c): c for c in CLONES}
     # The reload rule's patches: no upstream either, a pure function of the
     # rule and the mods, so each is worked out again and must match.
-    patches = rule_patches()
-    problems, checked, clone_files, fitting_files, patch_files = [], 0, 0, 0, 0
+    layers = builder.unit_rules.Layers(tops=builder.sibling_packs())
+    patches = rule_patches(layers)
+    # The measured-size fill-ins: a pure function of the table and the mods.
+    fill_ins = size_fill_ins(layers)
+    problems, checked, clone_files, fitting_files, patch_files, fill_in_files = [], 0, 0, 0, 0, 0
 
     for f in sorted(PACK.rglob("*.ini")):
         rel = f.relative_to(PACK).as_posix()
@@ -219,6 +233,12 @@ def main():
             if f.read_bytes() != patches[rel].encode("utf-8", "surrogateescape"):
                 problems.append(f"{rel}: differs from the patch integration/unit-rules/rules.json "
                                 f"gives for {builder.RELOAD_RULE} - rebuild the pack")
+            continue
+        if rel in fill_ins:
+            fill_in_files += 1
+            if f.read_bytes() != fill_ins[rel].encode("utf-8", "surrogateescape"):
+                problems.append(f"{rel}: differs from the fill-in replenishment/measured-sizes.json "
+                                "gives for this hull - rebuild the pack")
             continue
         src = upstream_for(rel)
         if src is None or not Path(src).exists():
@@ -267,14 +287,19 @@ def main():
     if fitting_files != len(CLONES):
         problems.append(f"{fitting_files} [CT] UNREP fitting(s) shipped, expected "
                         f"{len(CLONES)}")
-    for rel in sorted(set(patches) - {f.relative_to(PACK).as_posix() for f in PACK.rglob("*.ini")}):
+    shipped = {f.relative_to(PACK).as_posix() for f in PACK.rglob("*.ini")}
+    for rel in sorted(set(patches) - shipped):
         problems.append(f"{rel}: the reload rule reaches this hull and the pack ships no patch "
                         "for it - rebuild the pack")
+    for rel in sorted(set(fill_ins) - shipped):
+        problems.append(f"{rel}: the hull's author gives no measured size and the pack ships no "
+                        "fill-in for it - rebuild the pack")
 
     print(f"checked {checked} shipped files against their load-order-winning upstream "
           f"({clone_files} generated _variants file(s) have none by design; "
           f"{fitting_files} [CT] UNREP fitting(s) re-rendered and matched; "
-          f"{patch_files} reload patch(es) worked out again from the unit rule and matched)")
+          f"{patch_files} reload patch(es) worked out again from the unit rule and matched; "
+          f"{fill_in_files} measured-size fill-in(s) worked out again from the table and matched)")
     if problems:
         print(f"\n{len(problems)} FIDELITY problem(s):")
         for p in problems:
