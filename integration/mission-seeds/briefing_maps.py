@@ -132,8 +132,40 @@ def parse(path):
     time = re.search(r"^Time=(\d+),(\d+)", text, re.M)
     name = re.search(r"^Name=(.+)$", lang, re.M).group(1).strip()
     return {"name": name, "units": units,
+            "areas": named_areas(text, lang, clat, clon, player),
             "date": "{}-{:02d}-{:02d}".format(*map(int, date.groups())) if date else "",
             "time": "{:02d}{:02d}".format(*map(int, time.groups())) if time else ""}
+
+
+def named_areas(text, lang, clat, clon, player):
+    """The circles the mission names on the player's own map.
+
+    A trigger condition that carries an AreaLabel is drawn by the game with
+    that name beside it (SceneCreator.ReadCondition: the value is a key of
+    the mission's own [Language_en]), for the side AreaDisplaySide says. The
+    chart in the briefing shows the same circle under the same name, so the
+    player has seen where the recovery line is before the clock starts
+    (owner play test of Long Way Home, 23 Dec 2026: "the tankers recovery
+    line is not so clear")."""
+    words = dict(re.findall(r"^(\w+)=(.+)$", lang, re.M))
+    mine = {"both", "all", "", f"taskforce{player}", "blue" if player == "1" else "red"}
+    out = []
+    for chunk in re.split(r"(?=^\[)", text, flags=re.M):
+        if not chunk.startswith("[Trigger"):
+            continue
+        for cond, key in re.findall(r"^(Condition_Condition\d+_)AreaLabel=(\S+)\s*$", chunk, re.M):
+            pos = re.search(rf"^{cond}PositionNM=([-\d.]+),[^,\n]*,([-\d.]+)", chunk, re.M)
+            radius = re.search(rf"^{cond}AreaRadiusNM=([\d.]+)", chunk, re.M)
+            side = re.search(rf"^{cond}AreaDisplaySide=(\w*)", chunk, re.M)
+            label = words.get(key, "").strip()
+            if not (pos and radius and label):
+                continue
+            if (side.group(1) if side else "Both").lower() not in mine:
+                continue
+            out.append({"label": label, "radius_nm": float(radius.group(1)),
+                        "lat": clat + float(pos.group(2)) / 60.0,
+                        "lon": clon + float(pos.group(1)) / 60.0})
+    return out
 
 
 # --- geography ---------------------------------------------------------------
@@ -286,7 +318,10 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         units, offmap, far = off_chart(units, focus_nm)
         clat, clon = far.centre
         kk = math.cos(math.radians(clat))
-    shown = (units or mission["units"]) + [{"lat": la, "lon": lo} for _, la, lo, _c in marks]
+    areas = mission.get("areas", [])
+    shown = ((units or mission["units"]) + [{"lat": la, "lon": lo} for _, la, lo, _c in marks]
+             + [{"lat": a["lat"] + dy * a["radius_nm"] / 60, "lon": a["lon"] + dx * a["radius_nm"] / 60}
+                for a in areas for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1))])
     w, s, e, n = box = extent(shown)
     k = math.cos(math.radians((s + n) / 2))
 
@@ -391,6 +426,20 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
             ly, anchor = y1 + 6 * S, "ma"
         area_labels.append((lx, ly))
         _text(d, (lx, ly), text, label_f, HOSTILE, anchor=anchor)
+
+    # the circles the mission names on the player's map, under the same name
+    # (positions are plain arcminutes on both axes, as the game reads them)
+    for a in areas:
+        x0, y0 = to_px(a["lon"] - a["radius_nm"] / 60, a["lat"] + a["radius_nm"] / 60)
+        x1, y1 = to_px(a["lon"] + a["radius_nm"] / 60, a["lat"] - a["radius_nm"] / 60)
+        d.ellipse([x0, y0, x1, y1], fill=FRIEND + (40,))
+        _dashed_ellipse(d, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2,
+                        FRIEND, int(2 * S))
+        half = d.textlength(a["label"], font=label_f) / 2 + 3
+        mid = min(max((x0 + x1) / 2, half + 8 * S), PW - half - 8 * S)
+        above = y0 - 6 * S > 14 * S
+        _text(d, (mid, y0 - 6 * S if above else y1 + 6 * S), a["label"], label_f, FRIEND,
+              anchor="ms" if above else "ma")
 
     # player forces: every unit, one label per cluster ("VIPER x4")
     friends = [u for u in units if u["side"] == "friend"]

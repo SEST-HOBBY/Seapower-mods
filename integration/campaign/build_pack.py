@@ -2167,7 +2167,8 @@ def resolve(spec, year=None):
 BLOCK_ORDER = ("Type", "VariantReference", "SpawnDifficulty", "SpawnByVariableAND",
                "SquadronReference", "Disabled", "JoinTaskForce", "LoadoutVariant",
                "TaskForceModeAnchor", "TaskForceModeReplacedUnitIndex",
-               "TaskForceModeIgnoreUnit", "Nation", "UnlimitedFuel", "WeaponStatus",
+               "TaskForceModeIgnoreUnit", "Nation", "UnlimitedFuel", "OnboardFuelState",
+               "WeaponStatus",
                "RadarsActive", "CrewSkill", "Morale", "CampaignTag",
                "RelativePositionInNM", "RandomSpawnCenter", "RandomSpawnRange",
                "RandomSpawnDirection", "Heading", "Telegraph",
@@ -2731,6 +2732,99 @@ def standalone_extra(campaign_text, browser_text):
     return bad
 
 
+# Fuel at the start, and who is allowed to count on a tanker.
+#
+# Game 0.9.3 (beta 261216) reads `OnboardFuelState` on an aircraft's section:
+# whole per cent of its tanks, the loadout's drop tanks included
+# (SceneCreator.ApplyInitialAircraftFuel; the mission editor writes the same
+# key). Until 23 Dec 2026 no SEST mission wrote it, so every aircraft started
+# full - Long Way Home briefed three flights "coming home on somebody else's
+# fuel" and none of them needed its tanker (owner play test, 23 Dec). Build
+# 261116 does not know the key and starts the aircraft full, as before.
+#
+# An aircraft that cannot reach its base on what it carries goes "bingo" in
+# that game and flies home out of the player's hands, UNLESS its fuel-range
+# rule is "Allow reliance on tanker" - then the game sends it to a tanker
+# instead (Aircraft.IsBingo). The rule is the player's own option and
+# defaults to "Stay in base range", so a mission that starts an aircraft
+# short has to set it on that aircraft: `TacticalDoctrine_AircraftFuelRange`
+# on the unit's section, read by SaveLoadManager.LoadAdditionalUnitData for
+# every unit of a mission file.
+TANKER_RELIANCE = ("TacticalDoctrine_AircraftFuelRange", "AllowTankerReliance")
+
+
+def fuel_state(mission, spec, kind, keys):
+    """`fuel=<per cent>` and `relies_on_tanker=True` of a placed aircraft."""
+    where = f"{mission['key']}: {spec['type']} at {spec['station']}"
+    fuel = spec.get("fuel")
+    if fuel is not None:
+        if kind not in ("air", "heli"):
+            raise SystemExit(f"{where}: fuel= is the starting fuel of an aircraft")
+        if isinstance(fuel, bool) or not isinstance(fuel, int) or not 1 <= fuel <= 100:
+            raise SystemExit(f"{where}: fuel= is a whole per cent of the tanks, 1-100")
+        if spec.get("slot"):
+            raise SystemExit(f"{where}: fuel= on an air-tasking slot - the player's own "
+                             "aircraft arrives as the campaign holds it")
+        keys["OnboardFuelState"] = fuel
+    if spec.get("relies_on_tanker"):
+        if kind != "air":
+            raise SystemExit(f"{where}: relies_on_tanker= is for a fixed-wing aircraft")
+        if not receiver_systems(spec["type"]):
+            raise SystemExit(f"{where}: relies_on_tanker=True, and {spec['type']} "
+                             "cannot take fuel in the air")
+        keys[TANKER_RELIANCE[0]] = TANKER_RELIANCE[1]
+
+
+def _refuel_systems(uid, key, loadout=None):
+    """A key of [AerialRefueling], or of the loadout's own
+    [AerialRefueling<Loadout>] section when it has one (a Super Hornet gives
+    fuel only in its Tanker fit), as the game assembles the aircraft - the
+    SEST Aerial Refuelling stubs included."""
+    from common.effective_ini import effective
+    e = effective(f"aircraft/{uid}.ini")
+    if e is None:
+        return frozenset()
+    text = e.get(f"AerialRefueling{loadout}", key) if loadout else None
+    if text is None:
+        text = e.get("AerialRefueling", key) or ""
+    return frozenset(x.strip() for x in text.split("//")[0].split(",")
+                     if x.strip() and x.strip() != "None")
+
+
+@functools.lru_cache(maxsize=None)
+def receiver_systems(uid):
+    """How this aircraft takes fuel in the air."""
+    return _refuel_systems(uid, "ReceiverSystems")
+
+
+@functools.lru_cache(maxsize=None)
+def tanker_systems(uid, loadout=None):
+    """How this aircraft, in this fit, gives it."""
+    return _refuel_systems(uid, "TankerSystems", loadout)
+
+
+def check_tanker_reliance(mission, placed):
+    """An aircraft told to count on a tanker has one: an aircraft of its own
+    side, charged for fuel like it, that gives fuel the way it takes it."""
+    air = [(tag, keys) for family, entries in placed.items() if family.endswith("Aircraft")
+           for tag, keys, _n, _x in entries]
+    for tag, keys in air:
+        if keys.get(TANKER_RELIANCE[0]) != TANKER_RELIANCE[1]:
+            continue
+        where = f"{mission['key']}: {keys['Type']} at {tag}"
+        if keys.get("UnlimitedFuel") != "False":
+            raise SystemExit(f"{where}: relies_on_tanker=True on an aircraft with "
+                             "unlimited fuel")
+        takes = receiver_systems(keys["Type"])
+        side = tag[:len("Taskforce1")]
+        if not any(other != tag and other.startswith(side)
+                   and "TaskForceModeAirTaskingSlot" not in okeys
+                   and tanker_systems(okeys["Type"], okeys.get("LoadoutVariant")) & takes
+                   for other, okeys in air):
+            raise SystemExit(f"{where}: relies_on_tanker=True, and no aircraft of its "
+                             f"side gives fuel by {', '.join(sorted(takes))}")
+
+
 def place(mission, snapper):
     """Give every authored unit a section id, a position and its credits."""
     # In-mission events first: a held= naming no event, or a held group a
@@ -2897,6 +2991,7 @@ def place(mission, snapper):
                     WeaponStatus=spec.get("weapons", "Free"),
                     RadarsActive=spec.get("radars", "True"),
                     CrewSkill=spec.get("skill", "Trained"), Morale="3")
+        fuel_state(mission, spec, kind, keys)
         keys["RelativePositionInNM"] = (
             f"{(lon - centre[1]) * 60:.2f},{alt},{(lat - centre[0]) * 60:.2f}")
         # `random_spawn=dict(range=(min, max), bearing=(a, b))`: the game
@@ -3267,6 +3362,16 @@ def place(mission, snapper):
                                  landed=landed)
     if stranded:
         raise SystemExit(f"{mission['key']}: " + "; ".join(stranded))
+    # A fuel state means something only on an aircraft that is charged for
+    # fuel, and that is decided by where it can land.
+    for entries in placed.values():
+        for tag, keys, _n, _x in entries:
+            if "OnboardFuelState" in keys and keys.get("UnlimitedFuel") != "False":
+                raise SystemExit(f"{mission['key']}: {keys['Type']} at {tag} starts on "
+                                 f"{keys['OnboardFuelState']}% fuel and has nowhere to land, "
+                                 "so the game gives it unlimited fuel - give it a base or "
+                                 "drop fuel=")
+    check_tanker_reliance(mission, placed)
     # A flight homed on a ship only SEST Cross-Deck's stub lets it land on
     # (MK01's Z-9CE on the Tughril) is a deck the campaign reads that pack
     # for.
@@ -3484,11 +3589,21 @@ def refs(members, ref):
     return [group[int(idx) - 1]]
 
 
-def area_condition(n, centre, at, radius, units, minimum, side="Blue"):
+# The name the game writes beside an area's circle on the map: `AreaLabel` on
+# the condition names a [Language_xx] key (SceneCreator.ReadCondition, both
+# game builds). The win circle of an arrival carries one when its victory
+# gives `label=`; without it the circle is a blue ring with nothing to say
+# what it is ("the tanker's recovery line is not so clear", owner play test
+# of Long Way Home, 23 Dec 2026).
+ARRIVAL_LABEL_KEY = "ArrivalAreaLabel"
+
+
+def area_condition(n, centre, at, radius, units, minimum, side="Blue", label=None):
     return [f"Condition_Condition{n}_Type=UnitsInTheArea",
             f"Condition_Condition{n}_PositionNM="
             f"{(at[1] - centre[1]) * 60:.2f},0,{(at[0] - centre[0]) * 60:.2f}",
             f"Condition_Condition{n}_AreaRadiusNM={radius}",
+            *([f"Condition_Condition{n}_AreaLabel={label}"] if label else []),
             f"Condition_Condition{n}_AreaDisplaySide={side}",
             f"Condition_Condition{n}_Units={','.join(units)}",
             f"Condition_Condition{n}_MinimumUnits={minimum}"]
@@ -3551,7 +3666,7 @@ PATH_ONLY_TERMS = frozenset({"clear_of"})
 VICTORY_KEYS = frozenset({
     "kind", "station", "stations", "units", "at", "radius", "min_units",
     "objective", "also", "after", "bearing", "transit", "sets", "bonus",
-    "or_destroyed", "any_of"})
+    "or_destroyed", "any_of", "label"})
 STAGE_KEYS = frozenset({
     "kind", "units", "at", "at_unit", "radius", "min_units", "after_minutes",
     "hold_minutes", "per_unit", "intel", "held", "lost", "sets"})
@@ -3566,7 +3681,7 @@ def victory_keys_read(victory):
     per_unit stage has no hold (one chain per unit, no held trigger) and is
     the only one that reads `lost`."""
     keys = set(VICTORY_KEYS) - ({"stations"} if victory.get("kind") == "arrive"
-                                else {"station", "units", "bearing", "transit"})
+                                else {"station", "units", "bearing", "transit", "label"})
     stage = victory.get("after")
     skeys = set(STAGE_KEYS)
     if isinstance(stage, dict):
@@ -6668,6 +6783,8 @@ def render(mission, placed, members):
         for tag, _keys, unit_name, _x in placed.get(family, []):
             if unit_name and tag != mission.get("_anchor_tag"):
                 L.append(f"{tag}NameOverride={unit_name}")
+    if mission["victory"].get("label"):
+        L.append(f"{ARRIVAL_LABEL_KEY}={ini_text(mission['victory']['label'])}")
     zones = mission["_zones"] = deployment_zones(mission, placed, members)
     check_deployment_cover(mission, placed, zones)
     for i, z in enumerate(zones, 1):
@@ -6940,7 +7057,8 @@ def render(mission, placed, members):
         win_units = ([tag for r in victory["units"] for tag in refs(members, r)]
                      if victory.get("units") else refs(members, victory["station"]))
         cond = area_condition(1, centre, victory["at"], victory.get("radius", 20),
-                              win_units, victory.get("min_units", len(win_units)))
+                              win_units, victory.get("min_units", len(win_units)),
+                              label=ARRIVAL_LABEL_KEY if victory.get("label") else None)
     else:
         win_units = [tag for st in victory["stations"] for tag in refs(members, st)]
         cond = destroyed_condition(1, win_units, victory.get("min_units", len(win_units)))
