@@ -146,6 +146,7 @@ The fix is the published file with the 46 names changed and nothing else: 43,022
 | Publishing copy | Built by hand from the delivered item as for the first three small fixes: 6,540 files, identical to the item list with the new hash except the 46 measured files. |
 | Upload | 23 December 2026 at 11:24 UTC, on the owner's answer to a decision card. Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. Steam answered `k_EResultOK`. The game showed its note on `rnn_ddg_zeven.ini` and changed no file. |
 | Steam page | Read signed out two minutes later: the new change note is on top. Signed in, the item page showed Steam's notice that the item awaits its automated content check. |
+| Delivery to the test PC | Not there 25 minutes after the upload; there at 11:55 UTC, manifest 8144479454471034417. The delivered file had been put back in the item folder after the test, so the hash shows the delivery itself: all 6,540 listed files present, identical to the list except the 46 measured files. |
 
 Not done: no F-35C was flown or armed in a mission with the fixed file, on either game build; the check is the Encyclopedia's reading of the loadout. `4-Finish.cmd` and `5-Verify.cmd` were not run for this fix. The Gallery's data files still list the old name.
 
