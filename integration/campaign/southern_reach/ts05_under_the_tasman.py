@@ -71,20 +71,21 @@ MISSION = dict(
             "with the survey ship over her. She is in the Southern Convoy's "
             "water by the nineteenth.",
     stations={
-        # Farncomb on the corridor; the group 19 NM south-west coming up it
+        # Farncomb on the corridor; the group 26 NM south-west coming up it
         # at eight knots, the boat under the survey ship and the frigate
-        # over both; the Z-9 dipping 9 NM ahead of them; the bulker on the
+        # over both; the Z-9 dipping over the group; the bulker on the
         # Sydney-Auckland track, the whale on the layer.
         "farncomb": S(-36.50, 160.50, "HMAS Farncomb", heading=240),
-        # ROMEO starts 26 NM down the corridor (the furthest the destroy
-        # gate lets Collins still reach her), the frigate 42 and the Z-9
-        # dipping over the group 31. The Z-9 started 11 NM from Farncomb with
-        # a torpedo and ROMEO 22 NM away, weapons free - the hunt over before
-        # the periscope went up (first public report, Oct 2026).
-        "red_sub": S(-36.74, 160.14, "Contact ROMEO", heading=60),
-        "survey": S(-36.76, 160.12, "Austral Survey", heading=60),
+        # True distances: ROMEO starts 26 NM down the corridor, the frigate 36
+        # and the Z-9 30. The Z-9 once started 11 NM from Farncomb with a
+        # torpedo and ROMEO 22 NM away, weapons free - the hunt over before
+        # the periscope went up (first public report, Oct 2026) - and the
+        # first cure counted file miles, which are a fifth long here: it left
+        # ROMEO at 22.5 and the Z-9 at 27.
+        "red_sub": S(-36.77, 160.08, "Contact ROMEO", heading=60),
+        "survey": S(-36.79, 160.06, "Austral Survey", heading=60),
         "red_frig": S(-36.90, 159.93, "Type 054A", heading=60),
-        "red_dip": S(-36.78, 160.06, "Z-9 dip", heading=60, alt=1500),
+        "red_dip": S(-36.80, 160.01, "Z-9 dip", heading=60, alt=1500),
         "bulker": S(-36.20, 160.90, "Bulker", heading=250),
         "whale": S(-36.45, 160.70, "Biologic", heading=180),
     },

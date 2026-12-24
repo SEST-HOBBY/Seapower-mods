@@ -1,7 +1,7 @@
 {
   "id": "sest.world_sandbox_2028.regional",
   "name": "Global Command Operations (GCO)",
-  "description": "October 2028. A war at sea between the United States and its partners and China, Russia and theirs, from the Arctic ice to the Antarctic coast.\n\nCommand either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and replenishment ships moving. F11 shows combat costs.\n\nA hypothetical scenario: alignments, access and forces are design assumptions. Requires the SEST collection.",
+  "description": "October 2028. A war at sea between the United States and its partners and China, Russia and theirs, from the Arctic ice to the Antarctic coast.\n\nCommand either coalition's fleets as Theatre Commander, or start a Career as one officer of a navy you choose. Fuel, ammunition and losses carry from battle to battle: keep the convoys, airlifts and replenishment ships moving. F11 shows combat costs.\n\nA hypothetical scenario: alignments, access and forces are design assumptions. Requires the MNO collection.",
   "start": "2028-10-01T00:00:00Z",
   "bounds": {
     "latMin": -79.0,
@@ -3253,6 +3253,330 @@
       "supplyFrom": "home_prk_nampo"
     },
     {
+      "id": "south_garden_island",
+      "name": "Fleet Base East (Garden Island)",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "NavalBase",
+      "lat": -33.859,
+      "lon": 151.2265,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_devonport",
+      "name": "Devonport Naval Base",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "NavalBase",
+      "lat": -36.84,
+      "lon": 174.81,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_ybtl",
+      "name": "RAAF Base Townsville",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "AirBase",
+      "lat": -19.2529,
+      "lon": 146.7665,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 23.9,
+        "lat": -19.2529,
+        "lon": 146.7665
+      }
+    },
+    {
+      "id": "south_nzwp",
+      "name": "RNZAF Base Auckland (Whenuapai)",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "AirBase",
+      "lat": -36.7878,
+      "lon": 174.63,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 53.4,
+        "lat": -36.7878,
+        "lon": 174.63
+      }
+    },
+    {
+      "id": "south_iquique",
+      "name": "Port of Iquique",
+      "side": "blue",
+      "nation": "Chile",
+      "kind": "Port",
+      "lat": -20.2,
+      "lon": -70.17,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chl_talcahuano"
+    },
+    {
+      "id": "south_port_said",
+      "name": "Port Said",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "Port",
+      "lat": 31.28,
+      "lon": 32.304,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria"
+    },
+    {
+      "id": "south_reunion",
+      "name": "Le Port (Reunion)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "Port",
+      "lat": -20.913,
+      "lon": 55.29,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon"
+    },
+    {
+      "id": "south_hobart",
+      "name": "Port of Hobart",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "Port",
+      "lat": -42.877867,
+      "lon": 147.347305,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "south_sbnt",
+      "name": "Natal Air Force Base",
+      "side": "blue",
+      "nation": "Brazil",
+      "kind": "AirBase",
+      "lat": -5.9114,
+      "lon": -35.2477,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_bra_rio",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 98.9,
+        "lat": -5.9114,
+        "lon": -35.2477
+      }
+    },
+    {
+      "id": "south_fmee",
+      "name": "Roland Garros Airport (Reunion)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "AirBase",
+      "lat": -20.8901,
+      "lon": 55.5189,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 102.5,
+        "lat": -20.8901,
+        "lon": 55.5189
+      }
+    },
+    {
+      "id": "access_salvador",
+      "name": "Port of Salvador",
+      "side": "blue",
+      "nation": "Brazil",
+      "kind": "Port",
+      "lat": -12.961,
+      "lon": -38.521,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_bra_rio"
+    },
+    {
+      "id": "access_rio_grande",
+      "name": "Port of Rio Grande",
+      "side": "blue",
+      "nation": "Brazil",
+      "kind": "Port",
+      "lat": -32.115,
+      "lon": -52.079,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_bra_rio"
+    },
+    {
+      "id": "access_sbrg",
+      "name": "Rio Grande Airport",
+      "side": "blue",
+      "nation": "Brazil",
+      "kind": "AirBase",
+      "lat": -32.0817,
+      "lon": -52.1633,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_bra_rio",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 60,
+        "lat": -32.0817,
+        "lon": -52.1633
+      }
+    },
+    {
+      "id": "access_valparaiso",
+      "name": "Port of Valparaiso",
+      "side": "blue",
+      "nation": "Chile",
+      "kind": "Port",
+      "lat": -33.025,
+      "lon": -71.615,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chl_talcahuano"
+    },
+    {
+      "id": "access_scgz",
+      "name": "Guardiamarina Zanartu Airport",
+      "side": "blue",
+      "nation": "Chile",
+      "kind": "AirBase",
+      "lat": -54.9311,
+      "lon": -67.6263,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chl_punta_arenas",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 80,
+        "lat": -54.9311,
+        "lon": -67.6263
+      }
+    },
+    {
+      "id": "access_suez",
+      "name": "Port of Suez",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "Port",
+      "lat": 29.935,
+      "lon": 32.578,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria"
+    },
+    {
+      "id": "access_safaga",
+      "name": "Port of Safaga",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "Port",
+      "lat": 26.735,
+      "lon": 33.954,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria"
+    },
+    {
+      "id": "access_hegn",
+      "name": "Hurghada International Airport",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "AirBase",
+      "lat": 27.1783,
+      "lon": 33.7994,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 160,
+        "lat": 27.1783,
+        "lon": 33.7994
+      }
+    },
+    {
+      "id": "access_ymhb",
+      "name": "Hobart Airport",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "AirBase",
+      "lat": -42.8361,
+      "lon": 147.5103,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 120,
+        "lat": -42.8361,
+        "lon": 147.5103
+      }
+    },
+    {
+      "id": "access_lyttelton",
+      "name": "Port of Lyttelton",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "Port",
+      "lat": -43.617,
+      "lon": 172.724,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling"
+    },
+    {
+      "id": "access_nzch",
+      "name": "Christchurch Airport",
+      "side": "blue",
+      "nation": "NewZealand",
+      "kind": "AirBase",
+      "lat": -43.4894,
+      "lon": 172.5322,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 20,
+        "lat": -43.4894,
+        "lon": 172.5322
+      }
+    },
+    {
+      "id": "access_wilkins",
+      "name": "Wilkins Aerodrome",
+      "side": "blue",
+      "nation": "Australia",
+      "kind": "AirBase",
+      "lat": -66.6908,
+      "lon": 111.5236,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "aus_stirling_hmas_stirling",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 90,
+        "lat": -66.6908,
+        "lon": 111.5236
+      }
+    },
+    {
       "id": "rus_nsr_severodvinsk",
       "name": "Severodvinsk (Sevmash)",
       "side": "red",
@@ -3523,6 +3847,41 @@
       "text": "Tasman Sea",
       "lat": -38.0,
       "lon": 160.0
+    },
+    {
+      "text": "Drake Passage",
+      "lat": -59,
+      "lon": -64
+    },
+    {
+      "text": "Scotia Sea",
+      "lat": -57,
+      "lon": -42
+    },
+    {
+      "text": "Southern Ocean",
+      "lat": -61,
+      "lon": 75
+    },
+    {
+      "text": "Mozambique Channel",
+      "lat": -18,
+      "lon": 41
+    },
+    {
+      "text": "Gulf of Guinea",
+      "lat": 1,
+      "lon": 3
+    },
+    {
+      "text": "Casey Station",
+      "lat": -66.2822,
+      "lon": 110.5266
+    },
+    {
+      "text": "McMurdo Station",
+      "lat": -77.85,
+      "lon": 166.6667
     },
     {
       "text": "Barents Sea",
@@ -4104,33 +4463,6 @@
       "cargo": "full"
     },
     {
-      "name": "Naval Air Station North Island MH-60R",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x6"
-      ]
-    },
-    {
-      "name": "Naval Air Station North Island HH-60H",
-      "side": "blue",
-      "base": "usp_coronado_nas_north_island",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x4"
-      ]
-    },
-    {
-      "name": "Naval Station Norfolk MH-60R",
-      "side": "blue",
-      "base": "usa_norfolk_naval_station_norfolk_air",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x4"
-      ]
-    },
-    {
       "name": "Naval Station Norfolk E-2D",
       "side": "blue",
       "base": "usa_norfolk_naval_station_norfolk_air",
@@ -4146,15 +4478,6 @@
       "type": "Air",
       "units": [
         "usn_p8_2027 x4"
-      ]
-    },
-    {
-      "name": "Naval Air Station Jacksonville MH-60R",
-      "side": "blue",
-      "base": "usa_jacksonville_nas_jacksonville",
-      "type": "Air",
-      "units": [
-        "usn_mh-60r x3"
       ]
     },
     {
@@ -4266,39 +4589,12 @@
       ]
     },
     {
-      "name": "Camp Lemonnier HH-60H",
-      "side": "blue",
-      "base": "hoa_djibouti_camp_lemonnier",
-      "type": "Air",
-      "units": [
-        "usn_hh-60h x2"
-      ]
-    },
-    {
       "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming Mirage 2000-5F",
       "side": "blue",
       "base": "hoa_djibouti_fr_ba188_heron_air",
       "type": "Air",
       "units": [
         "fr_m2k-5f x2"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming AS332M Super Puma",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_as_332M"
-      ]
-    },
-    {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming SA-342 Gazelle",
-      "side": "blue",
-      "base": "hoa_djibouti_fr_ba188_heron_air",
-      "type": "Air",
-      "units": [
-        "fr_sa_342_gazelle"
       ]
     },
     {
@@ -4353,15 +4649,6 @@
       "type": "Air",
       "units": [
         "uk_a400m_airdroop-para"
-      ]
-    },
-    {
-      "name": "RAF Akrotiri Merlin HM.2",
-      "side": "blue",
-      "base": "med_akrotiri_raf",
-      "type": "Air",
-      "units": [
-        "rn_merlin_hm2"
       ]
     },
     {
@@ -4852,15 +5139,6 @@
       "type": "Surface",
       "units": [
         "hdms_iver_huitfeldt x3"
-      ]
-    },
-    {
-      "name": "Karup Air Base MH-60R Seahawk (Denmark)",
-      "side": "blue",
-      "base": "home_dnk_karup",
-      "type": "Air",
-      "units": [
-        "dk_mh-60r x4"
       ]
     },
     {
@@ -6438,8 +6716,7 @@
       "name": "Pskov transport and helicopter group",
       "type": "Air",
       "units": [
-        "wp_il-76md x2",
-        "wp_mi-8tv x4"
+        "wp_il-76md x2"
       ],
       "base": "reg_rus_pskov",
       "side": "red"
@@ -6477,15 +6754,6 @@
       "side": "red"
     },
     {
-      "name": "Al-Khadim helicopter detachment",
-      "type": "Air",
-      "units": [
-        "wp_mi-24p x4"
-      ],
-      "base": "reg_rus_alkhadim",
-      "side": "red"
-    },
-    {
       "name": "Al-Jufra strike detachment",
       "type": "Air",
       "units": [
@@ -6501,51 +6769,6 @@
         "wp_il-76md x2"
       ],
       "base": "reg_rus_aljufra",
-      "side": "red"
-    },
-    {
-      "name": "Bamako Africa Corps helicopters",
-      "type": "Air",
-      "units": [
-        "wp_mi-24v x3"
-      ],
-      "base": "reg_rus_bamako",
-      "side": "red"
-    },
-    {
-      "name": "Bamako Africa Corps transport helicopters",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x2"
-      ],
-      "base": "reg_rus_bamako",
-      "side": "red"
-    },
-    {
-      "name": "Niamey Africa Corps mobility",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x3"
-      ],
-      "base": "reg_rus_niamey",
-      "side": "red"
-    },
-    {
-      "name": "Bangui helicopter detachment",
-      "type": "Air",
-      "units": [
-        "wp_mi-24p x2"
-      ],
-      "base": "reg_rus_bangui",
-      "side": "red"
-    },
-    {
-      "name": "Bangui air support",
-      "type": "Air",
-      "units": [
-        "wp_mi-8tv x2"
-      ],
-      "base": "reg_rus_bangui",
       "side": "red"
     },
     {
@@ -7393,6 +7616,7 @@
           "Concentrate locally, retain a reserve and coordinate air cover with surface and submarine operations. Accept Admiralty assignments whose deadlines your force can meet.",
           "Check fuel, magazines and base stocks before sailing. Set supply priorities, escort exposed convoys and use airlift for urgent ammunition. Replenishment ships draw from port stocks.",
           "Renown records operational achievement and opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits without a fleet battle. Read the offered task's conditions and rewards; routine movement alone earns no task reward.",
+          "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget.",
           "Begin each engagement paused, prepare aircraft and issue initial orders, then unpause. To disengage, press Esc and choose End battle. Victory is not required; the campaign assesses survivors, losses and unresolved fighting on return."
         ]
       },
@@ -7408,6 +7632,7 @@
           "Concentrate locally, retain a reserve and coordinate air cover with surface and submarine operations. Accept Admiralty assignments whose deadlines your force can meet.",
           "Check fuel, magazines and base stocks before sailing. Set supply priorities, escort exposed convoys and use airlift for urgent ammunition. Replenishment ships draw from port stocks.",
           "Renown records operational achievement and opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits without a fleet battle. Read the offered task's conditions and rewards; routine movement alone earns no task reward.",
+          "With DCM Land enabled, use Buildings to queue base upgrades. Funding a division also funds the opposition. Check the front before spending your naval budget.",
           "Begin each engagement paused, prepare aircraft and issue initial orders, then unpause. To disengage, press Esc and choose End battle. Victory is not required; the campaign assesses survivors, losses and unresolved fighting on return."
         ]
       }
@@ -9065,6 +9290,7 @@
     "usn_takr_algol": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_trump": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_lha_tarawa_2014": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_refit": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tarawa_y2k": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lha_tripoli": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
@@ -9373,6 +9599,7 @@
     "wp_takr_baku": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_takr_kiev": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_bdk_ivan_rogov90s": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_bdk_ivan_rogov_90": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_kr_sverdlov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_pkr_moskva": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -9906,6 +10133,10 @@
     "mm_sh-3_91": 39,
     "mr_gripen_jas39a": 46,
     "mr_gripen_jas39c": 46,
+    "mr_gripen_jas39e": 46,
+    "mr_viggen_aj37": 46,
+    "mr_viggen_ajs37": 46,
+    "mr_viggen_ja37": 46,
     "msdvd_tu-214_AEW": 242,
     "msdvd_tu-214r": 242,
     "msdvd_tu-214r_F": 39,
@@ -10034,6 +10265,8 @@
     "raac_ah_mk_1": 39,
     "raac_lynx_ah7": 25,
     "raaf_ap-3c": 89,
+    "raaf_b707": 23,
+    "raaf_b707_tanker": 60,
     "raaf_e-7a": 242,
     "raaf_ea-18g": 46,
     "raaf_ea-18g_2026": 46,
@@ -10043,6 +10276,7 @@
     "raaf_f-4e": 46,
     "raaf_f-4e_79": 46,
     "raaf_fa-18a": 46,
+    "raaf_fa-18a_1990": 46,
     "raaf_fa-18a_2011": 46,
     "raaf_fa-18f": 46,
     "raaf_mq-28a": 40,
@@ -10170,7 +10404,14 @@
     "spa_sh-60bv1": 39,
     "spa_sh-60bv1_block1": 39,
     "sv22_2024_osprey": 39,
+    "swe_a32a": 78,
+    "swe_j29f": 46,
+    "swe_j32b": 46,
+    "swe_j32e": 46,
+    "swe_j35f": 46,
     "swe_loyaleye": 242,
+    "swe_s100b": 242,
+    "swe_s100d": 242,
     "tha_ab212": 39,
     "tha_S-70B-7_Seahawk": 39,
     "thai_a330_mrtt": 242,
@@ -10206,7 +10447,6 @@
     "usaf_c-141b": 23,
     "usaf_c-17a_rd": 25,
     "usaf_e-3a": 242,
-    "usaf_e-3c": 242,
     "usaf_e-3g": 242,
     "usaf_f-117": 78,
     "usaf_f-15a": 46,
@@ -10343,7 +10583,7 @@
     "usn_sh-3h": 39,
     "usn_sh-3j": 39,
     "usn_sh-60b": 39,
-    "usn_sh-60b_late": 39,
+    "usn_sh-60b_y2k": 39,
     "usn_sh-60f": 39,
     "usn_sh_3h": 39,
     "usn_v-19a": 39,
@@ -10390,12 +10630,14 @@
     "wp_mig-25rb": 28,
     "wp_mig-27": 78,
     "wp_mig-28": 46,
+    "wp_mig-29_9-12": 46,
     "wp_mig-29k": 46,
     "wp_mig-29k_947": 46,
     "wp_mig-29m2_967": 46,
     "wp_mig-29m_915": 46,
     "wp_mig-29m_961": 46,
     "wp_mig-29smt_918": 46,
+    "wp_mig-29ub_9-51": 46,
     "wp_mig-31": 46,
     "wp_mig-31k": 78,
     "wp_mig-35": 46,
@@ -10445,6 +10687,7 @@
     "ae_cvl_dedalo": 349,
     "ae_cvl_dedalo_late": 349,
     "ae_cvl_principe_asturias": 360,
+    "ae_d31_audaz_mod": 71,
     "ae_dd_churruca_fram_i": 124,
     "ae_dd_churruca_fram_ib": 124,
     "ae_f31_pizarro": 91,
@@ -10667,6 +10910,8 @@
     "mm_ssbn_archimede": 194,
     "mm_ssn_marconi": 120,
     "mm_ssn_marconi_78": 120,
+    "nl_ss_walrus": 106,
+    "nl_ss_walrus_iup": 106,
     "nrp_ssk_albacora": 54,
     "phl_ff_cannon": 73,
     "phl_fs_malvar": 49,
@@ -10851,6 +11096,7 @@
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
+    "rnn_ssk_orka": 118,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
     "rnzn_ff_leander_batch2": 115,
@@ -10868,6 +11114,10 @@
     "rocn_ss_hai_shih": 96,
     "ru_cv_varyag": 910,
     "swe_fsg_visby_v5": 39,
+    "swe_goteborg": 28,
+    "swe_norrkoping": 19,
+    "swe_norrkoping_r": 21,
+    "swe_stockholm": 27,
     "tha_aor_chula": 19,
     "tha_ff_053HT_H": 83,
     "tha_ff_cannon": 73,
@@ -11064,6 +11314,7 @@
     "usn_ffg_oliver_hazard_perry_vls_refit": 137,
     "usn_lcs_freedom_suw_early": 123,
     "usn_lha_tarawa": 628,
+    "usn_lha_tarawa_2014": 628,
     "usn_lha_tarawa_refit": 628,
     "usn_lha_tarawa_y2k": 628,
     "usn_lha_tripoli": 628,
@@ -11123,6 +11374,7 @@
     "usn_uuv_dive_xl": 5,
     "wp_bdk_alligator": 155,
     "wp_bdk_ivan_rogov": 278,
+    "wp_bdk_ivan_rogov90s": 278,
     "wp_bdk_ivan_rogov_90": 278,
     "wp_bpk_kanin": 145,
     "wp_bpk_kara": 224,
@@ -12640,6 +12892,12 @@
       "tier": 5
     },
     {
+      "unit": "usn_lha_tarawa_2014",
+      "side": "blue",
+      "nation": "US",
+      "tier": 5
+    },
+    {
       "unit": "usn_lha_tarawa_refit",
       "side": "blue",
       "nation": "US",
@@ -13965,7 +14223,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_sh-60b_late",
+      "unit": "usn_sh-60b_y2k",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -14050,13 +14308,6 @@
     },
     {
       "unit": "usaf_e-3a",
-      "side": "blue",
-      "nation": "US",
-      "tier": 3,
-      "aircraft": true
-    },
-    {
-      "unit": "usaf_e-3c",
       "side": "blue",
       "nation": "US",
       "tier": 3,
@@ -14456,6 +14707,20 @@
       "aircraft": true
     },
     {
+      "unit": "raaf_b707",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_b707_tanker",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "raaf_ea-18g",
       "side": "blue",
       "nation": "Australia",
@@ -14513,6 +14778,13 @@
     },
     {
       "unit": "raaf_fa-18a",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_fa-18a_1990",
       "side": "blue",
       "nation": "Australia",
       "tier": 0,
@@ -16979,6 +17251,12 @@
       "tier": 1
     },
     {
+      "unit": "ae_d31_audaz_mod",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 1
+    },
+    {
       "unit": "ae_f31_pizarro",
       "side": "blue",
       "nation": "Spain",
@@ -17655,6 +17933,18 @@
       "aircraft": true
     },
     {
+      "unit": "nl_ss_walrus",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "nl_ss_walrus_iup",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
       "unit": "rnn_ffg_karel",
       "side": "blue",
       "nation": "Netherlands",
@@ -17674,6 +17964,12 @@
     },
     {
       "unit": "rnn_mcm_city",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_ssk_orka",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 1
@@ -17860,6 +18156,30 @@
       "tier": 0
     },
     {
+      "unit": "swe_goteborg",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_norrkoping_r",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
+      "unit": "swe_stockholm",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0
+    },
+    {
       "unit": "mr_gripen_jas39a",
       "side": "blue",
       "nation": "Sweden",
@@ -17874,7 +18194,70 @@
       "aircraft": true
     },
     {
+      "unit": "mr_gripen_jas39e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_aj37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ajs37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "mr_viggen_ja37",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "se_jas-39",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_a32a",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j29f",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j32e",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_j35f",
       "side": "blue",
       "nation": "Sweden",
       "tier": 0,
@@ -17889,6 +18272,20 @@
     },
     {
       "unit": "swe_loyaleye",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100b",
+      "side": "blue",
+      "nation": "Sweden",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "swe_s100d",
       "side": "blue",
       "nation": "Sweden",
       "tier": 3,
@@ -21079,6 +21476,12 @@
       "tier": 3
     },
     {
+      "unit": "wp_bdk_ivan_rogov90s",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 3
+    },
+    {
       "unit": "wp_bdk_ivan_rogov_90",
       "side": "red",
       "nation": "Russia",
@@ -21611,6 +22014,13 @@
       "aircraft": true
     },
     {
+      "unit": "wp_mig-29_9-12",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "wp_mig-29a",
       "side": "red",
       "nation": "Russia",
@@ -21661,6 +22071,13 @@
     },
     {
       "unit": "wp_mig-29smt_918",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "wp_mig-29ub_9-51",
       "side": "red",
       "nation": "Russia",
       "tier": 0,
@@ -22477,7 +22894,7 @@
         "usa_spa_m109a2"
       ],
       "India": [
-        "usa_spa_m109a2"
+        "wp_mlrs_bm-21"
       ],
       "Israel": [
         "usa_spa_m109a2"
@@ -22504,7 +22921,7 @@
         "usa_spa_m109a2"
       ],
       "Poland": [
-        "usa_spa_m109a2"
+        "wp_mlrs_bm-21"
       ],
       "Qatar": [
         "usa_spa_m109a2"
@@ -22528,7 +22945,7 @@
         "usa_spa_m109a2"
       ],
       "Turkey": [
-        "usa_spa_m109a2"
+        "usa_spa_m110a1"
       ],
       "UAE": [
         "usa_spa_m109a2"
@@ -22543,45 +22960,47 @@
         "pla_spa_plz-83"
       ],
       "Indonesia": [
-        "pla_spa_plz-83"
+        "usa_spa_m109a2"
       ],
       "Iran": [
-        "pla_spa_plz-83"
+        "wp_mlrs_bm-21"
       ],
       "North_Korea": [
-        "pla_spa_plz-83"
+        "wp_mlrs_bm-21"
       ],
       "Pakistan": [
-        "pla_spa_plz-83"
+        "usa_spa_m109a2"
       ],
       "Russia": [
-        "wp_mbt_t-72a"
+        "wp_spa_2s3"
       ],
       "Vietnam": [
-        "pla_spa_plz-83"
+        "wp_mlrs_bm-21"
       ]
     },
     "airDefence": {
       "Australia": [
-        "usa_sam_site_pac-3_small"
+        "adf_nasams_launcher",
+        "adf_ceaops"
       ],
       "Belgium": [
         "usa_sam_site_pac-3_small"
       ],
       "Brazil": [
-        "usa_sam_site_pac-3_small"
+        "brd_spaa_gepard1a2"
       ],
       "Canada": [
         "usa_sam_site_pac-3_small"
       ],
       "Chile": [
-        "usa_sam_site_pac-3_small"
+        "nor_nasams_launcher",
+        "nor_mpq64f1_sentinel"
       ],
       "Denmark": [
         "usa_sam_site_pac-3_small"
       ],
       "Egypt": [
-        "usa_sam_site_pac-3_small"
+        "wp_sam_site_sa-17"
       ],
       "France": [
         "fr_sam_site_samp-t_small"
@@ -22593,15 +23012,17 @@
         "usa_sam_site_pac-3_small"
       ],
       "India": [
-        "usa_sam_site_pac-3_small"
+        "wp_sam_site_sa-21"
       ],
       "Israel": [
-        "usa_sam_site_pac-3_small"
+        "idf_dsws",
+        "idf_dsws_radar"
       ],
       "Italy": [
-        "usa_sam_site_pac-3_small"
+        "fr_sam_site_samp-t_small"
       ],
       "Japan": [
+        "usa_sam_site_pac-3_small",
         "jsdf_sam_type81"
       ],
       "Kuwait": [
@@ -22614,8 +23035,8 @@
         "usa_sam_site_pac-3_small"
       ],
       "Norway": [
-        "usa_SLAMRAAM_launcher",
-        "usa_SLAMRAAM_radar"
+        "nor_nasams_launcher",
+        "nor_mpq64f1_sentinel"
       ],
       "Philippines": [
         "usa_sam_site_pac-3_small"
@@ -22636,7 +23057,7 @@
         "usa_sam_site_pac-3_small"
       ],
       "Spain": [
-        "usa_sam_site_pac-3_small"
+        "usa_sam_site_pac-2_small"
       ],
       "Sweden": [
         "usa_sam_site_pac-3_small"
@@ -22645,7 +23066,7 @@
         "usa_sam_site_pac-3_small"
       ],
       "Turkey": [
-        "usa_sam_site_pac-3_small"
+        "wp_sam_site_sa-21"
       ],
       "UAE": [
         "usa_sam_site_pac-3_small"
@@ -22657,91 +23078,87 @@
         "usa_sam_site_pac-3_small"
       ],
       "China": [
-        "pla_sam_site_hq-9"
+        "pla_sam_site_hq-9_morden"
       ],
       "Indonesia": [
-        "pla_sam_site_hq-9"
+        "nor_nasams_launcher",
+        "nor_mpq64f1_sentinel"
       ],
       "Iran": [
-        "pla_sam_site_hq-9"
+        "wp_sam_site_sa_20b"
       ],
       "North_Korea": [
-        "pla_sam_site_hq-9"
+        "wp_sam_site_sa-5",
+        "wp_sam_site_sa-2"
       ],
       "Pakistan": [
-        "pla_sam_site_hq-9"
+        "pla_sam_site_hq-9be",
+        "pla_sam_site_hq-16ae"
       ],
       "Russia": [
         "wp_sam_site_sa-21"
       ],
       "Vietnam": [
-        "pla_sam_site_hq-9"
+        "wp_sam_site_sa_20a"
       ]
     },
     "troops": {
       "Australia": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_mbt_m1a1hc",
+        "usa_apc_m113"
       ],
       "Belgium": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "fr_apc_griffon"
       ],
       "Brazil": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "adf_mbt_leopard1",
+        "usa_mbt_m60",
+        "usa_apc_m113"
       ],
       "Canada": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_apc_m113"
       ],
       "Chile": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "brd_ifv_marder_1a3",
+        "usa_apc_m113"
       ],
       "Denmark": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_apc_m113"
       ],
       "Egypt": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_mbt_m1a1hc",
+        "usa_mbt_m60",
+        "usa_apc_m113"
       ],
       "France": [
         "fr_mbt_leclerc",
         "fr_ifv_vbci"
       ],
       "Germany": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "brd_ifv_marder_1a3",
+        "brd_spaa_gepard1a2"
       ],
       "Greece": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_apc_m113"
       ],
       "India": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "wp_mbt_t-72m1",
+        "wp_ifv_bmp-2",
+        "wp_spaa_sa-19"
       ],
       "Israel": [
         "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_apc_m113"
       ],
       "Italy": [
         "usa_mbt_abrams",
         "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "it_spaa_sidam_25"
       ],
       "Japan": [
         "jsdf_mbt_type74",
@@ -22749,13 +23166,11 @@
       ],
       "Kuwait": [
         "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_ifv_bradley"
       ],
       "Netherlands": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_ifv_bradley"
       ],
       "NewZealand": [
         "usa_mbt_abrams",
@@ -22763,29 +23178,26 @@
         "usa_aaa_vulcan"
       ],
       "Norway": [
-        "usa_mbt_abrams",
+        "brd_mbt_leo2a4",
         "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_apc_m113"
       ],
       "Philippines": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_apc_m113"
       ],
       "Poland": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "ko_mbt_k2",
+        "brd_mbt_leo2a4",
+        "wp_ifv_bmp-1"
       ],
       "Qatar": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_ifv_bradley"
       ],
       "RoC": [
+        "usa_mbt_m60",
         "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "usa_apc_m113"
       ],
       "Saudi": [
         "usa_mbt_abrams",
@@ -22793,34 +23205,31 @@
         "usa_aaa_vulcan"
       ],
       "South_Korea": [
-        "usa_mbt_abrams",
+        "ko_mbt_k2",
         "usa_ifv_bradley",
         "usa_aaa_vulcan"
       ],
       "Spain": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_apc_m113"
       ],
       "Sweden": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_ifv_bradley"
       ],
       "Thailand": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
+        "usa_mbt_m60",
+        "usa_apc_m113",
         "usa_aaa_vulcan"
       ],
       "Turkey": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "brd_mbt_leo2a4",
+        "usa_mbt_m60",
+        "usa_apc_m113"
       ],
       "UAE": [
-        "usa_mbt_abrams",
-        "usa_ifv_bradley",
-        "usa_aaa_vulcan"
+        "fr_mbt_leclerc",
+        "usa_ifv_bradley"
       ],
       "UK": [
         "uk_mbt_fv4030_4",
@@ -22837,33 +23246,34 @@
         "pla_spaa_pgz-09"
       ],
       "Indonesia": [
-        "pla_mbt_ztz-99a",
-        "pla_ifv_zbd-04a",
-        "pla_spaa_pgz-09"
+        "brd_mbt_leo2a4",
+        "brd_ifv_marder_1a3",
+        "usa_apc_m113"
       ],
       "Iran": [
-        "pla_mbt_ztz-99a",
-        "pla_ifv_zbd-04a",
-        "pla_spaa_pgz-09"
+        "wp_mbt_t-72m1",
+        "wp_ifv_bmp-2",
+        "wp_spaa_zsu-23-4"
       ],
       "North_Korea": [
-        "pla_mbt_ztz-99a",
-        "pla_ifv_zbd-04a",
-        "pla_spaa_pgz-09"
+        "wp_mbt_t-55",
+        "pla_apc_type63",
+        "wp_aaa_ural_zu-23"
       ],
       "Pakistan": [
-        "pla_mbt_ztz-99a",
-        "pla_ifv_zbd-04a",
-        "pla_spaa_pgz-09"
+        "pla_mbt_ztz-96",
+        "usa_apc_m113",
+        "pla_aaa_type65"
       ],
       "Russia": [
-        "wp_mbt_t-72a",
+        "wp_mbt_t-72b-1989",
+        "wp_ifv_bmp-2",
         "ru_spaa_mt-lb_sosna"
       ],
       "Vietnam": [
-        "pla_mbt_ztz-99a",
-        "pla_ifv_zbd-04a",
-        "pla_spaa_pgz-09"
+        "wp_mbt_t-55",
+        "wp_ifv_bmp-1",
+        "wp_spaa_zsu-23-4"
       ]
     },
     "garrisonSize": {
@@ -23623,6 +24033,162 @@
         ]
       },
       {
+        "name": "Tasman Sea to northern New Zealand",
+        "weight": 1,
+        "points": [
+          [
+            -33.9,
+            151.65
+          ],
+          [
+            -34.4,
+            155.3
+          ],
+          [
+            -34.1,
+            162.5
+          ],
+          [
+            -33.5,
+            171.8
+          ],
+          [
+            -33.65,
+            173.3
+          ],
+          [
+            -34.5,
+            175.2
+          ],
+          [
+            -36.0,
+            176.15
+          ]
+        ]
+      },
+      {
+        "name": "Brazil to the Cape approaches",
+        "weight": 1,
+        "points": [
+          [
+            -24,
+            -42
+          ],
+          [
+            -28,
+            -33
+          ],
+          [
+            -32,
+            -19
+          ],
+          [
+            -35,
+            0
+          ],
+          [
+            -36,
+            15
+          ],
+          [
+            -36.5,
+            21
+          ],
+          [
+            -35.5,
+            26
+          ]
+        ]
+      },
+      {
+        "name": "Cape to Mozambique Channel",
+        "weight": 1,
+        "points": [
+          [
+            -35.5,
+            26
+          ],
+          [
+            -33.5,
+            30
+          ],
+          [
+            -30,
+            32.5
+          ],
+          [
+            -26,
+            35
+          ],
+          [
+            -24,
+            37
+          ],
+          [
+            -20,
+            40
+          ],
+          [
+            -16,
+            42
+          ],
+          [
+            -12,
+            42
+          ],
+          [
+            -9,
+            42
+          ]
+        ]
+      },
+      {
+        "name": "Patagonia around Cape Horn",
+        "weight": 1,
+        "points": [
+          [
+            -43,
+            -62
+          ],
+          [
+            -48,
+            -63
+          ],
+          [
+            -53,
+            -63
+          ],
+          [
+            -55.6,
+            -63
+          ],
+          [
+            -56.8,
+            -66
+          ],
+          [
+            -57.2,
+            -70
+          ],
+          [
+            -55.8,
+            -75
+          ],
+          [
+            -51,
+            -77
+          ],
+          [
+            -46,
+            -78
+          ],
+          [
+            -40,
+            -76
+          ]
+        ]
+      },
+      {
         "name": "Norwegian coast to the Kola",
         "weight": 2,
         "points": [
@@ -24300,7 +24866,7 @@
     }
   ],
   "careerStarts": {
-    "budget": 500,
+    "budget": 3500,
     "subsMost": 1,
     "starts": [
       {
@@ -25670,5 +26236,490 @@
     "story": "The fibre from Hainan to Woody Island carries the Southern Theater Navy's traffic between Yulin and its Paracels garrison. A tap on it, laid unseen, reads that traffic for a week.",
     "lat": 17.55,
     "lon": 110.95
-  }
+  },
+  "keyCities": [
+    {
+      "name": "Canberra",
+      "lat": -35.28,
+      "lon": 149.13,
+      "tier": "capital"
+    },
+    {
+      "name": "Sydney",
+      "lat": -33.87,
+      "lon": 151.21,
+      "tier": "major"
+    },
+    {
+      "name": "Brisbane",
+      "lat": -27.47,
+      "lon": 153.03,
+      "tier": "major"
+    },
+    {
+      "name": "Darwin",
+      "lat": -12.46,
+      "lon": 130.84,
+      "tier": "minor"
+    },
+    {
+      "name": "Perth",
+      "lat": -31.95,
+      "lon": 115.86,
+      "tier": "major"
+    },
+    {
+      "name": "Tokyo",
+      "lat": 35.68,
+      "lon": 139.69,
+      "tier": "capital"
+    },
+    {
+      "name": "Beijing",
+      "lat": 39.9,
+      "lon": 116.4,
+      "tier": "capital"
+    },
+    {
+      "name": "Shanghai",
+      "lat": 31.23,
+      "lon": 121.47,
+      "tier": "major"
+    },
+    {
+      "name": "Washington",
+      "lat": 38.91,
+      "lon": -77.04,
+      "tier": "capital"
+    },
+    {
+      "name": "San Diego",
+      "lat": 32.72,
+      "lon": 242.84,
+      "tier": "major"
+    },
+    {
+      "name": "Honolulu",
+      "lat": 21.31,
+      "lon": 202.14,
+      "tier": "major"
+    },
+    {
+      "name": "Brasilia",
+      "lat": -15.79,
+      "lon": -47.88,
+      "tier": "capital"
+    },
+    {
+      "name": "Rio de Janeiro",
+      "lat": -22.91,
+      "lon": -43.17,
+      "tier": "major"
+    },
+    {
+      "name": "Santiago",
+      "lat": -33.45,
+      "lon": -70.67,
+      "tier": "capital"
+    },
+    {
+      "name": "Punta Arenas",
+      "lat": -53.16,
+      "lon": -70.91,
+      "tier": "minor"
+    },
+    {
+      "name": "Cairo",
+      "lat": 30.04,
+      "lon": 31.24,
+      "tier": "capital"
+    },
+    {
+      "name": "Alexandria",
+      "lat": 31.2,
+      "lon": 29.92,
+      "tier": "major"
+    },
+    {
+      "name": "New Delhi",
+      "lat": 28.61,
+      "lon": 77.21,
+      "tier": "capital"
+    },
+    {
+      "name": "Mumbai",
+      "lat": 19.08,
+      "lon": 72.88,
+      "tier": "major"
+    },
+    {
+      "name": "London",
+      "lat": 51.51,
+      "lon": -0.13,
+      "tier": "capital"
+    },
+    {
+      "name": "Oslo",
+      "lat": 59.91,
+      "lon": 10.75,
+      "tier": "capital"
+    },
+    {
+      "name": "Stockholm",
+      "lat": 59.33,
+      "lon": 18.07,
+      "tier": "capital"
+    },
+    {
+      "name": "Copenhagen",
+      "lat": 55.68,
+      "lon": 12.57,
+      "tier": "capital"
+    },
+    {
+      "name": "Moscow",
+      "lat": 55.75,
+      "lon": 37.62,
+      "tier": "capital"
+    },
+    {
+      "name": "Saint Petersburg",
+      "lat": 59.94,
+      "lon": 30.32,
+      "tier": "major"
+    },
+    {
+      "name": "Bergen",
+      "lat": 60.39,
+      "lon": 5.32,
+      "tier": "minor"
+    },
+    {
+      "name": "Tromso",
+      "lat": 69.65,
+      "lon": 18.96,
+      "tier": "minor"
+    },
+    {
+      "name": "Bodo",
+      "lat": 67.28,
+      "lon": 14.4,
+      "tier": "minor"
+    },
+    {
+      "name": "Murmansk",
+      "lat": 68.97,
+      "lon": 33.08,
+      "tier": "major"
+    },
+    {
+      "name": "Arkhangelsk",
+      "lat": 64.54,
+      "lon": 40.52,
+      "tier": "major"
+    },
+    {
+      "name": "Norilsk",
+      "lat": 69.35,
+      "lon": 88.2,
+      "tier": "minor"
+    },
+    {
+      "name": "Anadyr",
+      "lat": 64.73,
+      "lon": 177.52,
+      "tier": "minor"
+    }
+  ],
+  "landGridOrigin": [
+    38,
+    127
+  ],
+  "landNations": {
+    "South Korea": "blue",
+    "North Korea": "red"
+  },
+  "landWar": {
+    "pocketKm": 50,
+    "garrison": 3,
+    "landSupply": {
+      "blue": 1,
+      "red": 1
+    },
+    "countries": {
+      "South Korea": {
+        "nation": "South_Korea",
+        "landSupply": 1,
+        "supplyFrom": [
+          [
+            37.57,
+            126.98
+          ]
+        ]
+      },
+      "North Korea": {
+        "nation": "North_Korea",
+        "landSupply": 1,
+        "supplyFrom": [
+          [
+            39.04,
+            125.76
+          ]
+        ]
+      }
+    },
+    "mainland": [
+      [
+        37.57,
+        126.98
+      ],
+      [
+        39.04,
+        125.76
+      ]
+    ],
+    "corps": [
+      {
+        "id": "land_blue",
+        "name": "South Korea Regional Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "Korea"
+      },
+      {
+        "id": "land_red",
+        "name": "North Korea Regional Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "Korea"
+      }
+    ],
+    "divisions": [],
+    "ends": [],
+    "pools": [],
+    "startCells": {},
+    "startAreas": [],
+    "regions": [
+      {
+        "id": "front01",
+        "name": "Korea",
+        "startFront": true,
+        "tempo": 30,
+        "attacker": "red",
+        "reinforcements": [
+          {
+            "name": "South_Korea Reserve",
+            "side": "blue",
+            "nation": "South_Korea",
+            "types": [
+              "infantry"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 7
+          },
+          {
+            "name": "North_Korea Reserve",
+            "side": "red",
+            "nation": "North_Korea",
+            "types": [
+              "infantry"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 7
+          }
+        ],
+        "area": [
+          [
+            34,
+            124
+          ],
+          [
+            42,
+            124
+          ],
+          [
+            42,
+            130
+          ],
+          [
+            34,
+            130
+          ]
+        ],
+        "startLine": {
+          "points": [
+            [
+              38,
+              123
+            ],
+            [
+              38,
+              126.5
+            ],
+            [
+              38.35,
+              129
+            ],
+            [
+              38.35,
+              131
+            ]
+          ],
+          "left": "red",
+          "right": "blue"
+        },
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Seoul",
+            "lat": 37.57,
+            "lon": 126.98,
+            "weight": 3
+          },
+          {
+            "name": "Pyongyang",
+            "lat": 39.04,
+            "lon": 125.76,
+            "weight": 3
+          }
+        ],
+        "ports": {
+          "blue": [
+            "home_kor_jinhae"
+          ],
+          "red": [
+            "home_prk_nampo"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "South Korea 1 Infantry",
+            "corps": "land_blue",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 60,
+            "at": [
+              37.73,
+              126.8
+            ]
+          },
+          {
+            "name": "South Korea 2 Mechanised",
+            "corps": "land_blue",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "mechanised",
+            "strength": 60,
+            "at": [
+              37.87,
+              127.73
+            ]
+          },
+          {
+            "name": "South Korea 3 Armour",
+            "corps": "land_blue",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 60,
+            "at": [
+              37.92,
+              128.5
+            ]
+          },
+          {
+            "name": "North Korea 1 Infantry",
+            "corps": "land_red",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 60,
+            "at": [
+              38.37,
+              126.4
+            ]
+          },
+          {
+            "name": "North Korea 2 Mechanised",
+            "corps": "land_red",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 60,
+            "at": [
+              38.53,
+              127.4
+            ]
+          },
+          {
+            "name": "North Korea 3 Armour",
+            "corps": "land_red",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "armour",
+            "strength": 60,
+            "at": [
+              38.7,
+              128.1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "divisionTemplates": [
+    {
+      "nation": "South_Korea",
+      "type": "infantry",
+      "attack": 8,
+      "defence": 11,
+      "armour": 0.15,
+      "organisation": 70
+    },
+    {
+      "nation": "South_Korea",
+      "type": "mechanised",
+      "attack": 12,
+      "defence": 12,
+      "armour": 0.45,
+      "organisation": 70
+    },
+    {
+      "nation": "South_Korea",
+      "type": "armour",
+      "attack": 14,
+      "defence": 10,
+      "armour": 0.7,
+      "organisation": 70
+    },
+    {
+      "nation": "North_Korea",
+      "type": "infantry",
+      "attack": 8,
+      "defence": 11,
+      "armour": 0.15,
+      "organisation": 70
+    },
+    {
+      "nation": "North_Korea",
+      "type": "mechanised",
+      "attack": 12,
+      "defence": 12,
+      "armour": 0.45,
+      "organisation": 70
+    },
+    {
+      "nation": "North_Korea",
+      "type": "armour",
+      "attack": 14,
+      "defence": 10,
+      "armour": 0.7,
+      "organisation": 70
+    }
+  ]
 }

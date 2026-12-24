@@ -1783,6 +1783,97 @@ back the full sampling and the 2 s re-placing; the pooling stays. The
 diagnostics line (`SeaIceDiagnostics=1`) reports the pass, the Ceto samples a
 frame and the pooled buffers.
 
+**Level sheet, clip to the edge, calm sea (23 Dec 2026).** The owner's look at
+a Global Command Operations battle in the Weddell Sea in sea state 5 to 7:
+"the tile like sections and the water overlapping so much". All three causes
+were this sheet's own, none the game's.
+
+- *Tiles.* Every chunk rode its own wave samples, so in a seaway neighbours
+  sat metres apart and each chunk border showed as a straight step.
+  `SeaIceLevelSheet=1` (default) puts every chunk at one height, the ocean's
+  own level (`Ceto.Ocean.level`) plus the lift (`IceSheetRule.SheetY`), makes
+  the slab 6 m thick on every level, and draws each chunk 0.1 % larger so its
+  top laps over its neighbours'. Only the 1 km chunks next to a surface unit
+  still go down to its waterline. The sheet no longer samples the waves at
+  all. `SeaIceLevelSheet=0` is the 1.2.3 behaviour.
+- *Water over the ice.* The ocean clip covered only cells whose neighbours
+  were solid too: 23 % of the drawn ice of a 1 km chunk of 75 % pack had sea
+  drawn over it, 65 % of a 4 km chunk, and all of a 16 km chunk (no clip
+  there). The mesher now rasters the drawn outline itself
+  (`SeaIceClipTexels`, default 128 a side; a texel clips when all of it is
+  under the top), eroded by `SeaIceClipErode` texels (default 1) for the clip
+  map's own blur, on all three levels: 4 %, 14 % and 38 %.
+  `SeaIceClipTexels=0` is the old cell mask.
+- *The sea itself.* `SeaIceCalm=1` (**off by default since the PC test of
+  24 Dec 2026**: the leads were exactly as rough with it as without, so
+  Ceto's ocean shader does not honour the height mask; with 0 the sheet lifts
+  up to 3 m and the floes stood clear of the sea): the pack damps the swell. The
+  overlays carry a Ceto height mask (`OverlayHeightTexture.mask`, mask mode
+  `WAVES`: `OverlayManager.QueryWaves` scales the wave height by 1 - mask, and
+  the height overlay pass hands the same mask to the ocean shader), 1 on the
+  ice and at its edge, easing off outside, and rising with the concentration
+  between floes (`IceMesher.CalmAt`). The lift is then capped at 1 m (3 m
+  without the mask). The 4 km and 16 km chunks' masks are for drawing only;
+  the 8 km square of 1 km chunks round the camera shares one mask
+  (`CalmNear`, 31 m texels) that also answers wave queries, so hulls and bow
+  pieces near the camera ride the flat water that is drawn, for one overlay
+  test per query.
+
+Not changed: the outline itself. The 4 km and 16 km chunks contour the lead
+field on 125 m and 500 m cells, so their holes are polygons, and where two
+levels meet (4 km and 32 km from the camera) the shapes do not line up.
+
+**PC check (not run: written while the owner was playing).** In an ice battle
+in sea state 5 or more, from a high view and from a ship's deck: no straight
+steps between chunks; no teal sea over the ice away from the edge; the sea
+flat inside the pack and rough outside it; a ship at the ice edge sits in the
+water that is drawn; frame time next to ice no worse (the `SeaIceDiagnostics=1`
+line reports the level, the clip texels and the calm masks). If the sea is NOT
+flat in the ice although the log says the calm sea is on, the ocean shader
+does not honour the mask: set `SeaIceCalm=0` (the lift cap goes back to 3 m).
+
+**Smooth edge, rounded far ice, surface picture (24 Dec 2026, for the update
+after 1.2.4).** Three more `[Runtime]` switches, each default on and each `0` =
+the look before it:
+
+- `SeaIceSmoothField`: the sheet (and the hull contact test, which must read
+  the drawn ice) reads the concentration bilinearly between the 0.05-degree
+  tiles (`SeaIceTileCache.Smooth`). Before, the ice edge and the ice share
+  stepped along tile borders: straight lines 5.6 km long north-south. Speed,
+  submarines and the map keep the tile value.
+- `SeaIceFarSmooth`: 4 km and 16 km chunks contour two octaves of value noise
+  at 5.5 and 3 cells a wavelength on lattices turned off the grid, with their
+  own quantile table (the ice share is kept within 3 points). Before, they
+  sampled the pack field's 160 m detail every 125 m or 500 m and every lead
+  came out as a polygon. Measured on a 75 % chunk: outline 417 -> 211 wall
+  pieces (4 km), 709 -> 227 (16 km); build 1.35 -> 1.05 ms and 1.99 -> 1.04 ms.
+- `SeaIceSurface`: a 512-texel picture of plates, cracks, thin grey patches
+  and snow drift (`IceLook.SurfaceTexture`, repeats without a seam, mean
+  brightness divided out so `SeaIceAlbedo` keeps its meaning) replaces the
+  faint 128-texel noise; 256 / 1024 / 4096 m a repeat by level, UVs anchored
+  in the battle frame so it runs on across chunk borders. Cost: one 512 x 512
+  texture with mip maps (1.4 MB) and about 0.4 s once when the first battle
+  with ice makes the material; nothing per frame.
+
+- `SeaIceEdgeSlope` (added after the first PC look, where near floes showed
+  straight box sides and the sea and its foam lay over the near half of a
+  floe): every outline point lies 0.3 m under the level sea, whatever the
+  lift, and the top slopes down to it over the outline's cell (15 m on a floe
+  chunk). No vertical white side stands out of the sea, and what the sea
+  covers is the foot of a slope. Seen from above the mesh, the clip and the
+  hull contact are unchanged. `0` = vertical sides.
+- `SeaIceFacets=1` brings back the per-cell shading of 1.2.3 (a checkerboard
+  in heavy pack; default 0). `SeaIceCalm` is off by default (see above).
+
+PC results of 24 Dec (beta, missions "MNO Ice Test A/B"): smooth field, far
+field and surface picture seen and judged a clear gain; the checkerboard gone;
+`SeaIceEdgeSlope` not yet seen. Earlier check list: the start-up log
+line "sea ice sheet look: ..."; a high view over 70 to 90 % ice (leads with
+rounded outlines out to the horizon, cracks and plates on the ice); a deck
+view (the picture must not look stretched or swim when the camera moves); the
+frame rate against the three switches at 0; a ship entering the pack still
+slows where ice is drawn at its bow.
+
 **Channels (`IceCarve`, `SeaIceCarve=1`).** The speed postfix records every
 surface ship moving at 1 kn or more through ice at or above the sheet's edge
 (10 %), five times a second, as segments every 25 m in the battle's geo frame

@@ -41,13 +41,22 @@ class WorldHullCompatibilityTests(unittest.TestCase):
             self.assertIn("Variant2=", match.group(1))
 
     def test_costs_preserved_for_both_ids(self):
+        # Until 23 Dec 2026 both ids were SEST entries. The Combat Cost Tracker's author now
+        # prices both himself, and an author's entry is never replaced: each id must be priced
+        # by exactly one of the two lists, and by MNO's figures wherever MNO still ships it.
+        author = (ROOT / "mods-source/3807187341/systems/vesselcosts.ini").read_text(encoding="utf-8", errors="replace")
         for pack in (Path("integration/combat-costs/SEST_Combat_Costs"), DIST):
             cfg = (ROOT / pack / "systems/sest_vessel_costs.ini").read_text(encoding="utf-8")
             for uid in (LEGACY, CURRENT):
                 block = re.search(rf"(?ms)^\[{uid}\]\n(.*?)(?=^\[|\Z)", cfg)
-                self.assertIsNotNone(block, uid)
-                self.assertIn(f"VesselCosts={HISTORICAL}", block.group(1))
-                self.assertIn(f"CurrentYearCost={PRESENT}", block.group(1))
+                theirs = re.search(rf"(?mis)^\[{uid}\]\n(.*?)(?=^\[|\Z)", author)
+                self.assertNotEqual(block is None, theirs is None, uid)
+                if block:
+                    self.assertIn(f"VesselCosts={HISTORICAL}", block.group(1))
+                    self.assertIn(f"CurrentYearCost={PRESENT}", block.group(1))
+                else:
+                    self.assertRegex(theirs.group(1), r"(?m)^VesselCosts=\d+")
+                    self.assertRegex(theirs.group(1), r"(?m)^CurrentYearCost=\d+")
 
     def test_renamed_hh60_in_new_campaigns_and_saves(self):
         # US Naval Aviation, 25 Oct 2026: usn_hh-60 -> usn_hh-60h.
@@ -57,7 +66,12 @@ class WorldHullCompatibilityTests(unittest.TestCase):
                 data = json.loads((ROOT / pack / campaign).read_text(encoding="utf-8"))
                 placed = [u for f in data["forces"] for u in f["units"]]
                 self.assertFalse([u for u in placed if u.split(" x")[0] == "usn_hh-60"], campaign)
-                self.assertTrue([u for u in placed if u.split(" x")[0] == "usn_hh-60h"], campaign)
+                # GCO placed the HH-60H only in base helicopter forces, which MNO
+                # 1.2.2 took out of the world (southern_access.py); it still sells it.
+                if campaign == regional:
+                    self.assertIn("usn_hh-60h", data["values"])
+                else:
+                    self.assertTrue([u for u in placed if u.split(" x")[0] == "usn_hh-60h"], campaign)
                 self.assertNotIn("usn_hh-60", data["values"])
                 self.assertNotIn("usn_hh-60", [e["unit"] for e in data["catalogue"]])
             unit = (ROOT / pack / "aircraft/usn_hh-60.ini").read_text(encoding="utf-8")

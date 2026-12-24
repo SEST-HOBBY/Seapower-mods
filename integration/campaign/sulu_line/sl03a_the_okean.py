@@ -123,12 +123,13 @@ MISSION = dict(
           name="Tawi 22", alt=800, loadout="CAS"),
         U("blue", "_vanilla", "airfield_small_1", "home",
           name="Sanga-Sanga (Bongao)", nation="Philippines", weapons="Hold", air_group=[]),
-        # Hold until she is at the boats; then her tube is Free, the "fights
-        # back" of the brief.
+        # Her tube is off for the first half hour, while the patrol finds out
+        # which trawler she is, and live from then on: the brief's "do not
+        # give her the chance". It was a waypoint order at the boats, a point
+        # she reaches after the mission has already ended on her arrival.
         U("red", "project-2498-zyetseth", "civ_fv_okean_surprise", "okean",
-          name="Hai Xing 7", nation="Panama", weapons="Hold",
-          route=[(4.80, 119.24, 0), (4.98, 119.30, 0, [("SetWeaponStatus", "Free")])],
-          telegraph=4),
+          name="Hai Xing 7", nation="Panama", weapons="Hold", arm=30,
+          route=[(4.80, 119.24, 0), (4.98, 119.30, 0)], telegraph=4),
         U("red", "red-storm-arsenal", "_narco_speedboat", "boats", name="Fast boat 1",
           weapons="Hold", route=[(4.98, 119.30, 0)], telegraph=2),
         U("red", "red-storm-arsenal", "_narco_speedboat", "boats", name="Fast boat 2",

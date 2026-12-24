@@ -2190,6 +2190,14 @@ FLAG_ADDITIONS = {
     flags.MERIDIAN[0]: flags.MERIDIAN[2],
 }
 FLAG_DIR = "ui/flag/sest"
+# Operation STEADFAST LANTERN left MNO's Required Items in the update after
+# 1.2.3 (optional campaign), but its table stays the one SEST builds on: it is
+# the fullest copy (172 nation flags), and the next one in the order holds 83.
+# SEST keeps that copy as its own source file (taken from the 23 Dec 2026
+# capture), so the build needs no subscription to the campaign. It is used
+# only while the campaign is out of the load order.
+FLAG_TABLE_KEPT = "3779799226"
+FLAG_TABLE_KEPT_FILE = Path(__file__).resolve().parent / "sources" / "flag-table-3779799226.ini"
 FLAG_SIZE_W = 128
 
 
@@ -2198,6 +2206,11 @@ def build_nation_flags():
     rank = load_rank()
     copies = sorted((rank.get(p.parts[-4], 10**5), p) for p in MODS.glob("*/ui/Default/Settings_UI_General.ini")
                     if p.parts[-4] in rank)
+    kept = FLAG_TABLE_KEPT_FILE
+    if FLAG_TABLE_KEPT not in rank:
+        if not kept.is_file():
+            sys.exit(f"{kept}: the kept flag table is missing - re-check the flag table")
+        copies.insert(0, (-1, kept))
     if not copies:
         sys.exit("no Workshop mod ships Settings_UI_General.ini any more - re-check the flag table")
     src = copies[0][1]
@@ -2219,7 +2232,7 @@ def build_nation_flags():
         if isinstance(val, tuple):
             target = have.get(val[1].lower())
             if not target:
-                sys.exit(f"flag alias {key}: {val[1]} has no entry in {src.parts[-4]}'s file")
+                sys.exit(f"flag alias {key}: {val[1]} has no entry in {src.name}")
             lines.append(f"{key}={target}")
         else:
             png = gallery / f"{val}.png"
@@ -2234,7 +2247,7 @@ def build_nation_flags():
         added.append(key)
     body = m.group(1).rstrip("\n") + "\n; SEST Collection Fixes: nations used by units in the collection that had no flag,\n" \
         "; and four misspelt nation keys pointed at the flag they mean.\n" + "\n".join(lines) + "\n\n"
-    header = (f"; SEST Collection Fixes: {src.parts[-4]}'s copy (the load-order winner) with\n"
+    header = (f"; SEST Collection Fixes: {FLAG_TABLE_KEPT if src == FLAG_TABLE_KEPT_FILE else src.parts[-4]}'s copy (the load-order winner) with\n"
               f"; {len(added)} [NationFlags] entries added at the end of that section.\n")
     (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
     (OUT / rel).write_text(header + text[:m.start(1)] + body + text[m.end(1):], encoding="utf-8")
@@ -3988,10 +4001,8 @@ RU_LEFT_SOVIET = {
     # vessels/wp_mrk_nanuchka_3.ini, so the game never reads the file and a
     # stub would change nothing. When the hull ships, it moves to RU_BY_SECTION
     # as ("Default", "Variant1"): the 2017 fit on Smerch, the one ship the file
-    # offers (NumberOfVariants=1).
-    "wp_mrk_nanuchka_3": ("the REDFOR mod's 2017 fit on Smerch, which the rule registers, but "
-                          "the mod ships no vessels/wp_mrk_nanuchka_3.ini: the game never reads "
-                          "this variants file"),
+    # offered (NumberOfVariants=1). 23 Dec 2026: the mod's update removed that
+    # variants file too, so the entry has gone; nothing of the unit ships.
 }
 # Aircraft of a post-1991 Russian type or upgrade designation.
 #   uid -> (ALL_SOVIET or the squadrons, why, why the file's other Soviet
@@ -4115,6 +4126,10 @@ RU_AIRCRAFT_LEFT_SOVIET = {
     "wp_mig-31": "the MiG-31 (1981)",
     "wp_mig_23am_98": "Red Storm Arsenal's '98 world: fictional",
     "wp_mig-23p": "the MiG-23P interceptor, a Cold War type (its squadron 1982), added by THE REDFOR MOD on 24 Nov",
+    "wp_mig-29_9-12": ("the MiG-29 9.12 of 1983 in its Soviet regiments (Kubinka, Wittstock, Mary), "
+                       "a Cold War type, added by THE REDFOR MOD on 23 Dec"),
+    "wp_mig-29ub_9-51": ("the MiG-29UB 9.51 two-seat trainer (ServiceDate 1985) in the same Soviet "
+                         "regiments, a Cold War type, added by THE REDFOR MOD on 23 Dec"),
     "wp_p_42_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_p_42_rldn_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_perun_satellite": "a fictional orbital weapon (ServiceDate 2030)",

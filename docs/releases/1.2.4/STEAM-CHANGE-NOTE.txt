@@ -1,0 +1,26 @@
+Modern Naval Operations 1.2.4 | Generated Forces, sea ice, a shorter Required Items list
+
+Scenarios
+- New scenario group, MNO Generated Forces: 22 scenarios in six seas whose forces are drawn afresh at every start, from every installed unit that fits the side, the role and the year. In the mission editor, DynamicGenerationMnoForce=Same in a unit's Campaign Values box does the same for any unit you place. GeneratedForces=0 in plugins\sest_runtime.ini turns it off.
+- Southern Watch 7, Long Way Home: the strike package now starts with the fuel it would have after the transit and has to meet the tanker, TEXACO holds its track at 18,000 ft, and the brief and chart name the recovery line.
+- Opening orders hold: units the mission sets to hold fire or to fire only at identified targets now keep that order until the mission's own events release them, in every MNO campaign mission.
+- Generated Forces no longer draws alternate-history or never-built ships unless a scenario asks for them.
+
+Map and sea
+- Sea ice in battles is one level sheet at the sea's level with plates, cracks and snow drift on it, and the sea is cut away under it. This answers the tiled look and the water washing over the ice in a seaway. Switches in plugins\sest_runtime.ini bring back the old look.
+- Mission editor: the relief of Topographic Map now shows on the editor's globe, and place names thin out as you zoom out.
+- The text at the cursor: MNO's weather and ice readout and Topographic Map's depth box no longer sit on top of each other.
+
+Required Items: 228 to 214
+- The six Swedish mods are replaced by their author's Swedish Armed Forces - Combined pack.
+- ISKANDER-M, Tu-16N, Su-30SM2 and 3M25 Meteorit leave: THE REDFOR MOD ships their units.
+- Five mods that only other campaigns and scenarios used become optional.
+- LOAD-ORDER.txt and REQUIRED-MODS.txt in the mod's folder carry the new 215-entry order. Unsubscribing from the old mods is up to you: MNO does not need them any more and still loads with them.
+
+Units and data
+- Follows the authors' updates up to 23 December 2026. U.S. Navy 2027 Capabilities no longer ships the MH-60R: MNO builds it from United States Naval Aviation's file, so it keeps its model, squadrons and Redback fit.
+- F-15EX: seven MNO fits no longer draw a doubled fuselage part.
+- Combat costs: Combat Cost Tracker's author now prices several thousand units himself. MNO's lists step back wherever he has a price and keep MNO's figures for the rest.
+- Seven more units can be bought in Global Command Operations (1,754 entries).
+
+MNO Runtime 1.16.0. Keep MNO Loader 1.2. Running careers continue.

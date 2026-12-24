@@ -75,6 +75,14 @@ AFTER_EVERY_PACK = (
     # spec sheet, which reads the patches.
     ("unit rules over every pack (SEST_Replenishment, built again)",
      "integration/replenishment/build_patch.py"),
+    # SEST_Campaign stops a mission whose aircraft counts on a tanker and
+    # cannot take fuel in the air. The receiver fittings of some aircraft come
+    # from SEST_Aerial_Refuelling, which builds after SEST_Campaign (it reads
+    # the built missions), so on --from-scratch that stop cannot hold in the
+    # campaign pack's own turn (found 23 Dec 2026: Southern Watch 07 and the
+    # B-21). Its builder runs again here, with the refuelling pack in place.
+    ("missions checked against every pack (SEST_Campaign, built again)",
+     "integration/campaign/build_pack.py"),
     # The combat cost list (docs/combat-costs/cost-list.md and .csv) reads
     # SEST_Campaign's built missions, and SEST_Campaign builds after
     # SEST_Combat_Costs (its build_after names the cost pack), so the list is

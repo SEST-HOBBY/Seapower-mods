@@ -4455,3 +4455,60 @@ candidate is built; whether to build one now is the owner's decision 6.
 build: the Mission Editor look of RU.2 (are `#!extend` files applied on
 0.9?), and the start of a new campaign, where the game should show "Points
 Based" and its sentence as it does for Pacific Strike.
+
+## Long Way Home after the 23 December play test (23 December 2026)
+
+The owner played Southern Watch 07 on the Steam copy of MNO 1.2.3 (game
+0.9.3, beta 261216b) and reported three things: the B-21 had too much fuel
+to need the tanker, an F-15EX with a MALICE intercept fit kept dropping off
+the tanker and flew nose-high, and the tanker's recovery line was not clear.
+Everything below is read from the game's code (both builds decompiled) and
+from the installed files, run through the game's own flight and fuel code
+outside the game. None of it has been played yet.
+
+| Found | Changed |
+| --- | --- |
+| Every aircraft started with full tanks. The game reads `OnboardFuelState` (whole per cent, drop tanks included) on an aircraft's section and no SEST mission wrote it, so "everybody is coming home on somebody else's fuel" was a sentence: the package and the B-21 could all reach Darwin untouched | `fuel=` on a unit in the roster. TEXACO 41 40 % (44.0 t: less her 10 t recovery reserve and the 12.6 t the game books for her own trip home, 21 t to give). Rhino 40 % (2,760 kg; home takes 2,250 and the reserve is 820: 300 short). Grizzly 25 % (2,410 kg; 1,830 and 910: 330 short). RAIDER 21 10 % (4,500 kg; 2,000 and 3,660: 1,150 short). Each is short of home with its reserve and can still land there on it. The Raptors and the Wedgetail stay full |
+| An aircraft that cannot reach its base goes "bingo" and flies home out of the player's hands, because the fuel-range rule defaults to "Stay in base range" | `relies_on_tanker=True` on a unit writes `TacticalDoctrine_AircraftFuelRange=AllowTankerReliance` on its section. The game then books a short aircraft on the nearest tanker of its side that it can reach and raises a joker call (`Aircraft.IsBingo`, `TryStartEmergencyRefuel`). The builder refuses the key on an aircraft that cannot take fuel in the air, on one with unlimited fuel, and where no aircraft of its side gives fuel the way it takes it |
+| TEXACO held 26,000 ft. There she flies about 297 KIAS, and a heavy receiver's top speed on dry thrust falls below that as it fills: the F-15EX's two heaviest MALICE fits cannot hold her speed in a turn above 18,000 to 24,000 ft. The mission's own receivers only just hold 26,000 ft | 18,000 ft, where every receiver in the mission and the heaviest F-15EX fit hold her speed in a turn |
+| The recovery circle had no name, and lay at 190 degrees from the tanker, 38 NM east of the direct track to Darwin | `label=` on an arrive victory writes `Condition_Condition1_AreaLabel` and its text, which both builds draw beside the circle. Bearing 202, the Darwin track; the builder solves the distance at 170 NM. The briefing chart draws the same circle under the same name (`briefing_maps.named_areas`). Brief, objectives and a report from TEXACO at minute 2 name it and say where it is |
+| With receivers booked and no orders of her own, a tanker flies an anchor where she is and stays in it (`Aircraft.TankerNeedsAnchor`, 40 km legs along the heading she had). Until the package started short, nothing was ever booked on TEXACO and she flew off down her heading | Left as the game has it: this is the mission's own choice, "a tanker that leaves at once is never in reach; one that lingers is". The brief and TEXACO's report now say that she holds for her receivers until she is sent |
+
+**Not taken: the strike.** The owner's other idea was to send the B-21 north
+against the reported ground forces so that she comes back needing the tanker.
+Her JASSM-ER reaches 500 NM in the game's data and the only ground force in
+the mission, the S-500 at Biak, is about 360 NM from where she starts: she
+could fire from her station, and the strike would cost her neither fuel nor
+time. It would also turn "a recovery, not a sweep" into a sweep. Fuel is what
+the mission says it is about, and now it is.
+
+**The two builds.** Build 261116 does not read `OnboardFuelState` or the
+fuel-range rule (its loader only asks for the settings it knows), so there
+the aircraft start full and the mission plays as it did; the brief's FUEL
+paragraph describes a state that build does not apply. It reads the circle's
+name exactly as the beta does.
+
+**To see on the PC** (test folder refreshed from this build, beta first):
+the package and RAIDER 21 call joker in the first minute and turn for
+TEXACO, and stay under the player's orders; TEXACO shows "anchor" and holds
+near her station; all four take fuel at 18,000 ft without dropping off;
+TEXACO stops giving near 21 t; the RECOVERY LINE name is on the map circle
+and on the briefing chart; the win comes with TEXACO and two of the three
+package jets inside it. Whether the Raptors can keep a lingering tanker
+alive against the Foxhound sweep is the open question: if they cannot, give
+TEXACO a waypoint at the line in the roster (she then leaves at once, as she
+did before, and her receivers chase her).
+
+**First run on the PC** (beta 261216b, test copy, 13 minutes, 23 December,
+by the next-update build): the briefing and its chart read as built; the
+package calls "Joker fuel, diverting to Texaco 41" in the first minute;
+TEXACO shows "Tanker anchor orbit" at 18,000 ft and 370 kt with a receiver
+waiting in line; with no orders given both MiG-31s were shot down by minute 8
+and nothing of the player's was lost by minute 13. The map circle carries
+its name, in the one colour the game gives every trigger area (red on that
+PC: `MapColor.OnMapAreaActive`, not the mission's to choose), so the brief no
+longer calls it blue. Still to see: fuel given and the 21 t stop, the win in
+the circle, an F-15EX on the hose, and the default build.
+
+Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
+the mission as built).

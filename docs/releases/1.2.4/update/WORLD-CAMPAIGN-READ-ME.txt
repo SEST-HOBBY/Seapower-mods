@@ -1,0 +1,102 @@
+GLOBAL COMMAND OPERATIONS (GCO)
+
+One new-game entry combines the original World Sandbox and the complete
+regional expansion: 232 bases, 345 forces, 64 patrols and 1,758 buy entries.
+This is a fictional scenario; deployments and alliances are design choices.
+Open Campaigns and choose the [Dynamic] entry. The world begins in October
+2028 and uses Bungalow's Dynamic Campaign Mod.
+Use a new game for the full revised layout. 1.0 was tested on new games
+with Dynamic Campaign Mod 1.0.5; 1.1.1 runs with 1.0.5 and 1.0.6. Worlds
+from 0.25 and earlier need a new game.
+
+REGIONAL WATCH
+In a new global game open F11 on the campaign map. Overview shows up to
+four recent contact, intelligence warning or supply dispatches addressed
+to your side from the last 24 campaign hours. Open Admiralty to accept
+rescue, supply and escort orders when offered. DCM controls assignments.
+Casey and McMurdo appear as map references only. Southern ports and
+airfields use fictional wartime access and generic game facilities.
+See DCM-ADDONS.txt for optional building queues and ground divisions.
+
+THE ARCTIC
+GCO is the one [Dynamic] campaign. Its world now runs along the Russian
+Arctic from the Kola and the White Sea to the Bering Strait, with bases on
+real sites: Severodvinsk, Novaya Zemlya, Franz Josef Land, Sabetta, Dikson,
+Tiksi, Kotelny Island, Pevek, Anadyr and Provideniya for Russia; Ramsund,
+Nome and Eielson for the coalition. The route is clear of ice until about
+the middle of October; then the pack closes it from the Vilkitsky Strait
+east, and a ship without an ice class can barely move in it.
+
+GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028
+These two regional entries have been removed, and a career saved in either
+of them no longer opens. What they held is in GCO, and the Arctic war is now
+told as a standard campaign, Northern Watch, under Campaigns.
+
+LAND FORCES
+Base garrisons, air defence and troops ashore now use each nation's own
+equipment where the mod list has it (33 of 38 nations).
+
+Russian officers use Dynamic Campaign Mod's Soviet navy in GCO
+(WorldRussianNavy=0 under [Runtime] in plugins\sest_runtime.ini turns this
+off).
+
+REGIONAL EXPANSION SAVES
+The campaign ID sest.world_sandbox_2028.regional and its folder are retained.
+Your existing regional campaign uses that identity. No conversion is run.
+
+ORIGINAL WORLD SANDBOX SAVES
+The original definition is retained under legacy_campaigns/sest-world-sandbox.
+It is outside the new-game menu so there is one primary world campaign.
+To expose the original entry for an old original save, close the game, open
+PowerShell in this Workshop item folder and paste:
+
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\select-legacy-world.ps1 -PackPath .
+
+To remove that optional original entry again, with the game closed:
+
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\select-legacy-world.ps1 -PackPath . -Disable
+
+The helper only copies/removes the matching definition. It refuses to remove
+a locally edited definition and never edits native save files. Steam may
+restore the default single-entry layout when the mod receives an update.
+
+UI AND COSTS
+Native campaign credits remain separate from estimated USD combat prices.
+Under Keel on Sea Power 0.9.3 Build 261216, use F11 World Operations
+for Overview, Forces, Combat Costs and Service. Combat Costs uses recorded
+manual engagements in the loaded save. Service keeps ribbon progress per
+playthrough: every save of one campaign start shares it, and a new start
+begins a new record.
+Native completion ribbons for the five authored campaigns use Service Record.
+
+COMMAND PROGRESS AND SUPPLY
+Eight command stages use one renown total: 0, 300, 800, 1,600, 2,800,
+4,500, 7,000 and 10,500. New-game recruitment bands follow these stages.
+F11 Overview shows the next milestone and live Admiralty rewards. Accept
+assignments in Admiralty: escort, shadowing, area control and operations
+can reward renown and credits when their stated conditions are completed.
+Availability depends on the operational situation. Routine sailing and
+leaving a battle do not grant task rewards.
+
+Fuel and ammunition are physical stocks. Depots produce them, convoys move
+them, airlift carries ammunition and replenishment ships support forces
+at sea. Raise an exposed base's supply priority and escort its deliveries.
+The 40 additional airfields start at quarter stock and add no income,
+production depots or extra aircraft. Existing forces remain available.
+
+INTELLIGENCE AND ENEMY MOVES
+Fog of war is on: enemy forces show as your sensors, satellite passes and
+intelligence reports find them. From the second day of the war the
+Admiralty may ask for a submarine to tap an enemy cable for 24 hours
+(Blue: Hainan-Paracels; Red: Okinawa-Guam); a week of daily reports on
+the enemy's groups, bases and intentions follows. The side the computer
+plays also feints with landing forces toward your bases and shows its
+capital ships off your coasts, to draw your ships away from its real blow.
+
+GEOGRAPHY
+37 airfield positions or orientations were reviewed against public airport
+data, including Muharraq, Chambers Field, Souda and Diego Garcia. Small
+reclaimed-island airfields remain explicit terrain exceptions. Geographic
+checks cannot certify the game's coastlines; check tactical placement on PC.
+
+1.2.2 adds supply links for six ports and six airfields including Wilkins. The airfield uses a generic game model. Strategic city data requires in-game checks. The new locations need a fresh campaign. Start a fresh career with new rules for the Korea front in global GCO or High North in either northern campaign.

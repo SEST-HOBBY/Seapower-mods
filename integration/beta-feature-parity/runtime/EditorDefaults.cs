@@ -53,6 +53,12 @@ internal static class EditorDefaults
     private static PropertyInfo dateTimeMission, years;
     private static FieldInfo dateTimeUsed;
 
+    // The lists the mission itself named in the last load of the editor's
+    // places, before more were added to them (by EditorDefaultsRules.Key);
+    // null until then. EditorPlaceZoom tells the mission's own places from
+    // the added ones by it.
+    internal static HashSet<string> MissionLists;
+
     private static string dateOption, placesFolder;
     private static HashSet<string> wanted;
     private static string[] more;
@@ -204,6 +210,10 @@ internal static class EditorDefaults
     {
         try
         {
+            var own = new HashSet<string>(StringComparer.Ordinal);
+            if (__0 != null)
+                foreach (string reference in __0) own.Add(EditorDefaultsRules.Key(reference));
+            MissionLists = own;
             if (more == null) more = Find(Path.Combine(Application.streamingAssetsPath, "original"), placesFolder, wanted, Api.Log);
             int before = __0 == null ? 0 : __0.Length;
             __0 = EditorDefaultsRules.Extend(__0, more);

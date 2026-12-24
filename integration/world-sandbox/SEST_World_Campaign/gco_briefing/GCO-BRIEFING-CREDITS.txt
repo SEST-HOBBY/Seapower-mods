@@ -1419,12 +1419,6 @@ Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
 Source: https://commons.wikimedia.org/wiki/File:Ilyushin_Il-76MD,_Russia_-_Air_Force_AN1368852.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-il78 - Il-78 tanker
-Creator: Dmitry Terekhov from Odintsovo, Russian Federation
-Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-Source: https://commons.wikimedia.org/wiki/File:IL-78_(36497269701).jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 incheon - Incheon Class
 Creator: Roakr
 Licence: Public domain
@@ -1615,12 +1609,6 @@ kf21 - ROKAF KF-21 Boramae
 Creator: AnShmat
 Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
 Source: https://commons.wikimedia.org/wiki/File:KF21ADEX-20.10.2023_1.jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
-kiev - Kiev class carrier
-Creator: Yaohua2000
-Licence: CC BY-SA 3.0 - http://creativecommons.org/licenses/by-sa/3.0/
-Source: https://commons.wikimedia.org/wiki/File:20040501090106_-_Soviet_aircraft_carrier_Kiev.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 kilauea - Kilauea class ammunition ship
@@ -2077,6 +2065,282 @@ rc135 - RC-135 Rivet Joint
 Creator: USAF
 Licence: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Boeing_RC-135V_Rivet_Joint_64-14842.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_be12 - Beriev Be-12
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class John Herman
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUkrainian_Beriev_Be-12_in_flight_over_the_Black_Sea_in_September_2014_%28cropped%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_bykov_b - Project 22160 patrol ship Vasily Bykov
+Creator: Mil.ru
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3A%C2%AB%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%C2%BB.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_charlie1 - Charlie I-class submarine
+Creator: U.S. Department of Defense (VIRIN DN-ST-91-00404)
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ASoviet_Charlie_I_class_nuclear-powered_missile_submarine.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_delvar - Delvar-class support ship Chiroo
+Creator: U.S. Navy photo by Mass Communication Specialist 2nd Class Kilho Park
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AUS_Navy_100820-N-6003P-637_Eight_mariners_board_the_Iranian_navy_ship_Chiroo_from_a_rigid-hull_inflatable_boat_from_the_aircraft_carrier_USS_Harry_S._Truman_%28CVN_75%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_grisha3 - Grisha III-class corvette
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AAerial_starboard_quarter_view_of_the_Russian_Navy_Northern_Fleet_Grisha_III_class_corvette_underway_-_DPLA_-_50ac7e36c44c245a6fa75f74a219a1d8.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_heku - Type 024 Heku missile boat
+Creator: Tyg728
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AMissile_boat_in_Military_Museum_of_the_Chinese_People%27s_Revolution.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_il78_b - Ilyushin Il-78 tanker
+Creator: Petebutt
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AFAIRFORD_52.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_jianghu2 - Type 053H1 frigate (BNS Osman, ex-Xiangtan)
+Creator: U.S. Navy (Defense Visual Information Center)
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABNS_OSMAN_%28F-18%29.JPEG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_jianghu_huaian - Type 053H Jianghu I frigate Huai'an (513)
+Creator: Charles W Clark
+Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+Source: https://commons.wikimedia.org/wiki/File%3APLANS_Huai%27an_%28FFG-513%29_20121019.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_ka52k - Kamov Ka-52K Katran
+Creator: Alan Wilson from Stilton, Peterborough, Cambs, UK
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AKamov_Ka-52K_%28unmarked_%E2%80%93_c-n_35382001001%29_%2838458512832%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_kaman - Kaman-class fast attack craft
+Creator: Fars Media Corporation
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AZolfaghar_1401_-_Naval_review_%28115%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_kashin_mod - Kashin Mod (Project 61MP) destroyer Stroyny
+Creator: US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AKashin_Mod_Underway.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_kiev_minsk - Kiev-class aircraft cruiser Minsk
+Creator: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AAn_aerial_port_beam_view_of_the_Soviet_Kiev_class_aircraft_carrier_MINSK_underway_-_DPLA_-_b950ad6f5dc603bb448fe4b14e2ea5bf.jpeg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_kirov - Kirov-class battlecruiser Frunze
+Creator: Camera Operator: MITSUO SHIBATA
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AKirov-class_battlecruiser.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_kq200 - KQ-200 (Y-8Q) maritime patrol aircraft
+Creator: Japan Ministry of Defense (日本防衛省・統合幕僚監部)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3APLANAF_GX-6_20210404.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_lada - Lada-class submarine B-585 Sankt-Peterburg
+Creator: Black leon at ru.wikipedia
+Licence: CC BY 3.0 - https://creativecommons.org/licenses/by/3.0
+Source: https://commons.wikimedia.org/wiki/File%3AB-585_Sankt-Peterburg_in_2010.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_liaoning - Aircraft carrier Liaoning (CV-16)
+Creator: Baycrest
+Licence: CC BY-SA 2.5 - https://creativecommons.org/licenses/by-sa/2.5
+Source: https://commons.wikimedia.org/wiki/File%3AAircraft_Carrier_Liaoning_CV-16_%28cropped%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_mi6 - Mil Mi-6
+Creator: FOTO:FORTEPAN / Beyer Norbert
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3AD%C3%B3zsa_Gy%C3%B6rgy_%C3%BAt_a_Damjanich_utc%C3%A1n%C3%A1l._Mi-6_t%C3%ADpus%C3%BA_szovjet_helikopter._Fortepan_12261.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_mi8t - Mil Mi-8T
+Creator: Alan Wilson from Stilton, Peterborough, Cambs, UK
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3AMil_Mi-8T_%E2%80%9910_yellow%E2%80%99_%2837660501695%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_mig29k_941 - MiG-29KUB 941, Russian Navy
+Creator: Anna Zvereva from Tallinn, Estonia
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ARussian_Navy%2C_941%2C_Mikoyan-Gurevich_MiG-29K_%2837374132935%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_mike - Mike-class submarine K-278 Komsomolets
+Creator: U.S. Department of Defense (DN-SN-87-07042)
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ADN-SN-87-07042-Mike_class_submarine-1_Jan_1986.JPEG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_nanuchka1 - Nanuchka I-class corvette
+Creator: US military
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ANanuchka-I_DN-SC-88-09637.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_osa1 - Osa I-class missile boat
+Creator: U.S. Navy, PH2 Beech (DoD image DN-SN-84-01770)
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AOsa-I_class_Project205_DN-SN-84-01770.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_osa2 - Osa II-class missile boat (Cuban Project 205ER)
+Creator: U.S. Department of Defense (Defense Visual Information Center)
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AProject_205-ER_Cuban_missile_boat_in_1984.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_papa - Papa-class submarine K-222
+Creator: U.S. Department of Defense (DN-SN-86-00737)
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ADN-SN-86-00737-Papa_class_submarine-1_Oct_1985.JPEG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_shandong - Aircraft carrier Shandong (CV-17)
+Creator: Japan Ministry of Defense (日本防衛省・統合幕僚監部)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AA_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Shandong_%28CV-17%29_20230410.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_shanghai2 - Type 062 Shanghai II gunboat
+Creator: Zzkak47
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E6%B5%B7%E5%86%9B611%E8%89%87.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_shershen_e - Shershen-class torpedo boat (Egypt)
+Creator: U.S. Navy (DN-SN-89-09160)
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AProject206_Shershen_Egypt_1989_DN-SN-89-09160.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_song - Type 039 Song-class submarine
+Creator: SteKrueBe
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3ASong-class_Submarine_5.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_stenka - Stenka-class patrol boat (BG57, ex PSKR-722)
+Creator: George Chernilevsky
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABG57_Patrol_boat_2012_G2.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_su24mp - Sukhoi Su-24MP
+Creator: Alan Wilson from Stilton, Peterborough, Cambs, UK
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ASukhoi_Su-24MP_%E2%80%9953_blue%E2%80%99_%2826373394549%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_su25sm3 - Sukhoi Su-25SM3
+Creator: Anna Zvereva
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ARussian_Air_Force%2C_RF-91974%2C_Sukhoi_Su-25SM3_%2851528658500%29.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_su27sm - Sukhoi Su-27SM
+Creator: Fedor Leukhin
+Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+Source: https://commons.wikimedia.org/wiki/File%3ASukhoi_Su-27SM_in_flight_15.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_su30mkk - Sukhoi Su-30MKK
+Creator: Alex Snow
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3ASukhoi_Su-30MKK_inflight.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_su30sm - Sukhoi Su-30SM
+Creator: Alex Beltyukov
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3ASukhoi_Su-30SM_in_flight_2014.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_t43_alb - T43-class minesweeper (Albanian M-111)
+Creator: The original uploader was Gerd 72 at English Wikipedia .
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AAlbanian_Minesweeper_M-111.JPG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_turya - Turya-class hydrofoil torpedo boat
+Creator: US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3ABTK_pr.206M2.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_type021 - Type 021 missile boat
+Creator: originally taken by ---=XEON=--- , extracted by StefanTsingtauer
+Licence: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+Source: https://commons.wikimedia.org/wiki/File%3A%E9%9D%92%E5%B2%9B%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%863101%E5%8F%B7%E5%AF%BC%E5%BC%B9%E8%89%87.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_type053h2g - Type 053H2G frigate Huainan (540)
+Creator: US Navy
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AA_port_bow_view_of_PRC_Huiman_%28F-540%29.JPEG
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_victor3 - Victor III-class submarine
+Creator: U.S. Navy (DoD image DN-SC-96-00531)
+Licence: Public domain - https://creativecommons.org/publicdomain/mark/1.0/
+Source: https://commons.wikimedia.org/wiki/File%3AVictor_III_class_submarine.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_victor_b - Victor II-class submarine
+Creator: DoD
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3AVictor2.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_winglong2 - Wing Loong II
+Creator: Mztourist
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AWing_Loong_II_side_view.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_yankee - Yankee I-class submarine
+Creator: U.S. Department of Defense (defenseimagery.mil)
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ASubmarine_Yankee_I_class.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_z20f - Harbin Z-20F
+Creator: China News Service (中国新闻社)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+Source: https://commons.wikimedia.org/wiki/File%3AZ-20F_helicopter.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_z20j - Harbin Z-20J
+Creator: Z3144228
+Licence: CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+Source: https://commons.wikimedia.org/wiki/File%3AZ-20J_helicopter_20241115.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
+red_zhuk - Zhuk-class patrol boat
+Creator: George Chernilevsky
+Licence: Public domain
+Source: https://commons.wikimedia.org/wiki/File%3ABoat_U170_Skadovsk_2012_G1.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 riachuelo - Riachuelo class submarine
@@ -2673,12 +2937,6 @@ Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
 Source: https://commons.wikimedia.org/wiki/File:Y-20_at_Airshow_China_2016.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
-y8 - Y-8 special mission family
-Creator: kevinmcgill from Den Bosch, Netherlands
-Licence: CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-Source: https://commons.wikimedia.org/wiki/File:Shaanxi_Y-8_(6161610759).jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
 y9 - Y-9 special mission family
 Creator: Alert5
 Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
@@ -2719,12 +2977,6 @@ z18 - Z-18 helicopter
 Creator: Z3144228
 Licence: CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
 Source: https://commons.wikimedia.org/wiki/File:Z-18_China_Navy_(cropped).jpg
-Changes: resized, cropped to 900x320 and re-encoded as JPEG.
-
-z20 - Z-20 helicopter
-Creator: China News Service
-Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
-Source: https://commons.wikimedia.org/wiki/File:Z-20_Airshow_China_2022_fly.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
 z9 - Z-9 helicopter

@@ -65,6 +65,8 @@ internal static class SeaIceMap
 
     private static object layer;
     private static WeakReference mapRef, lastRejected, attachFor;
+    private static volatile int heldRendered;   // System.Environment.TickCount of the held map's last render
+    private const int HeldRenderedMs = 2000;
     private static Overlay overlay;
     // grid: the one drawn (with edgeLines, heavyLines, fillBands; the hover
     // reads it); pending: the next one, land mask being sampled, swapped in
@@ -73,6 +75,7 @@ internal static class SeaIceMap
     private static IceMapGrid grid, pending;
     private static DateTime gridDate, pendingDate;
     private static readonly IceLandCache landCache = new IceLandCache();
+    private static int maskLand, maskAsked;
     private static double projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs, nextAttach;
     private static int attachTries;
     private static int maskNext;
@@ -176,10 +179,17 @@ internal static class SeaIceMap
         try
         {
             object map = parentMap.Invoke(__instance, null);
-            if (map == null || ReferenceEquals(map, mapRef?.Target) || ReferenceEquals(map, lastRejected?.Target)) return;
+            if (map == null) return;
+            if (ReferenceEquals(map, mapRef?.Target)) { heldRendered = System.Environment.TickCount; return; }
+            if (ReferenceEquals(map, lastRejected?.Target)) return;
             bool tactical = IsTactical(map);
             var current = mapRef?.Target as Noesis.UIElement;
-            if (IceMapStyle.Adopt(tactical, current != null, current != null && current.IsVisible)) mapRef = new WeakReference(map);
+            // The held map counts as shown only while it is still being rendered: an earlier battle's
+            // map can stay alive and "visible" after its battle (24 Dec PC test: three missions in one
+            // session, one attach, no ice on the third mission's map), and the next battle's map must
+            // take over. A popped-out second map renders every frame beside the held one and does not.
+            bool shown = current != null && current.IsVisible && unchecked(System.Environment.TickCount - heldRendered) < HeldRenderedMs;
+            if (IceMapStyle.Adopt(tactical, current != null, shown)) { mapRef = new WeakReference(map); heldRendered = System.Environment.TickCount; }
             else if (!tactical) lastRejected = new WeakReference(map);
         }
         catch (Exception ex) { Stop("sea ice map layer stopped; the ice in battles is unchanged", ex); }
@@ -365,6 +375,8 @@ internal static class SeaIceMap
                             if (h > -9999f) landCache.Put(key, land);
                         }
                         g.Land[maskNext] = land;
+                        if (land) maskLand++;
+                        maskAsked++;
                     }
                     maskNext++;
                 }
@@ -376,6 +388,14 @@ internal static class SeaIceMap
                 Api.LogFailure("sea ice map: land mask off (the ice is drawn over land too)", ex);
             }
             if (g.Land != null && maskNext < g.Land.Length) return;
+            if (Diagnostics && g.Land != null)
+            {
+                // what the game answers under the view's middle: a hole in the fill over open sea is a height above 0 there
+                double mlat = g.LatOf(g.Rows / 2) + g.CellLat / 2, mlon = StormMapGeometry.NormalLon(g.LonOf(g.Cols / 2) + g.CellLon / 2);
+                float mh = TerrainUtils.GetHeightAt(new GeoPosition { _latitude = mlat, _longitude = mlon, _height = 0 }, false, false, false);
+                Api.Log("sea ice map: land mask " + maskLand + " of " + maskAsked + " ice cells are land (TerrainUtils.GetHeightAt > 0); at the grid's middle " + mlat.ToString("0.00", CultureInfo.InvariantCulture) + ", " + mlon.ToString("0.00", CultureInfo.InvariantCulture) + " the height is " + mh.ToString("0.0", CultureInfo.InvariantCulture));
+            }
+            maskLand = maskAsked = 0;
         }
         var sw2 = Stopwatch.StartNew();
         var edges = IceMapGeometry.Contour(g, SeaIceBattle.EdgePercent);
@@ -410,8 +430,7 @@ internal static class SeaIceMap
         private Noesis.Canvas canvas;
         private readonly Noesis.Path[] fill = new Noesis.Path[IceMapStyle.BandFloors.Length];
         private Noesis.Path edge, heavy;
-        private Noesis.TextBlock hover;
-        private Noesis.MouseEventHandler moved, left;
+        private MapCursorNotes notes;
         private double probeX = double.NaN, probeY, probeX2, probeY2, width, height, originX, originY, lastProject = -1;
         private bool dirty = true, empty = true;
 
@@ -425,12 +444,6 @@ internal static class SeaIceMap
                 o.fill[i] = o.Path(null, 0, C(CampaignIceStyle.Fill, IceMapStyle.BandAlpha(i, SeaIceBattle.EdgePercent, Opacity)));
             o.heavy = o.Path(CampaignIceStyle.HeavyLine, IceMapStyle.LineHeavyPx, default);
             o.edge = o.Path(CampaignIceStyle.EdgeLine, IceMapStyle.LineEdgePx, default);
-            o.hover = new Noesis.TextBlock
-            {
-                Foreground = new Noesis.SolidColorBrush(Noesis.Color.FromArgb(255, 225, 245, 255)), FontSize = 12, IsHitTestVisible = false,
-                Stroke = new Noesis.SolidColorBrush(Noesis.Color.FromArgb(220, 10, 14, 20)), StrokeThickness = 2.5f, Visibility = Noesis.Visibility.Collapsed
-            };
-            o.canvas.Children.Add(o.hover);
             if (underUnits)
             {
                 // the first RenderedLayer child of the map: the globe texture
@@ -458,10 +471,8 @@ internal static class SeaIceMap
                 o.host = parent;
                 o.Placement = "over the map in " + parent.GetType().Name;
             }
-            o.moved = o.OnMove;
-            o.left = (s, e) => o.hover.Visibility = Noesis.Visibility.Collapsed;
-            map.PreviewMouseMove += o.moved;
-            map.MouseLeave += o.left;
+            // the readout: a section of MNO's one box beside the cursor
+            o.notes = MapCursorNotes.Offer(map, MapCursorRules.Ice, o.Note);
             return o;
         }
 
@@ -477,8 +488,7 @@ internal static class SeaIceMap
         internal void Show(bool on)
         {
             var v = on ? Noesis.Visibility.Visible : Noesis.Visibility.Collapsed;
-            if (canvas.Visibility != v) { canvas.Visibility = v; if (on) dirty = true; }
-            if (!on && hover.Visibility != Noesis.Visibility.Collapsed) hover.Visibility = Noesis.Visibility.Collapsed;
+            if (canvas.Visibility != v) { canvas.Visibility = v; if (on) dirty = true; else notes?.Refresh(); }
         }
 
         internal void Invalidate() { dirty = true; empty = false; }
@@ -489,34 +499,25 @@ internal static class SeaIceMap
             empty = true;
             foreach (var p in fill) p.Data = null;
             edge.Data = heavy.Data = null;
-            hover.Visibility = Noesis.Visibility.Collapsed;
+            notes?.Refresh();
         }
 
         internal void Detach()
         {
-            try { Map.PreviewMouseMove -= moved; Map.MouseLeave -= left; } catch { }
+            notes?.Withdraw(MapCursorRules.Ice);
+            notes = null;
             try { host.Children.Remove(canvas); } catch { }
         }
 
-        private void OnMove(object sender, Noesis.MouseEventArgs e)
+        // The readout at a point of the map (MapCursorNotes.Source): null
+        // while the layer is off, has no grid yet, or over land or open water.
+        private string Note(double x, double y)
         {
-            try
-            {
-                var g = grid;
-                if (canvas.Visibility != Noesis.Visibility.Visible || g == null || !geometryReady) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var p = e.GetPosition(Map);
-                string text = null;
-                // the battle's own value at the cursor (its 0.05-degree tile), not the drawn grid
-                if (ToGeo(Map, p.X, p.Y, out double lat, out double lon) && !IceMapGeometry.LandAt(g, lat, lon))
-                    text = IceMapStyle.Hover(IceMapStyle.BattlePercent(lat, lon, gridDate), SeaIceBattle.HeavyPercent, SeaIceBattle.KeelMeters, SeaIceBattle.ShipsOn, SeaIceBattle.SubsOn);
-                if (text == null) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var c = Map.TranslatePoint(p, canvas);
-                hover.Text = text;
-                Noesis.Canvas.SetLeft(hover, c.X + 16);
-                Noesis.Canvas.SetTop(hover, c.Y - 40);
-                hover.Visibility = Noesis.Visibility.Visible;
-            }
-            catch { hover.Visibility = Noesis.Visibility.Collapsed; }
+            var g = grid;
+            if (canvas.Visibility != Noesis.Visibility.Visible || g == null || !geometryReady) return null;
+            // the battle's own value at the cursor (its 0.05-degree tile), not the drawn grid
+            if (!ToGeo(Map, x, y, out double lat, out double lon) || IceMapGeometry.LandAt(g, lat, lon)) return null;
+            return IceMapStyle.Hover(IceMapStyle.BattlePercent(lat, lon, gridDate), SeaIceBattle.HeavyPercent, SeaIceBattle.KeelMeters, SeaIceBattle.ShipsOn, SeaIceBattle.SubsOn);
         }
 
         // Re-project when the geometry changed or the map moved (the geo

@@ -188,6 +188,15 @@ MISSING_NAMES = {
         "Liaoning carrier mod fits it: dipping sonar, torpedoes and rockets, now flown mostly "
         "for search and rescue. " + NOTE,
         "Squadron1=Ka-28 PLAN,Ka-28"]),
+    # THE REDFOR MOD's update of 21 Dec 2026 (3732654992) adds an S-200 site
+    # with newer radars, wp_sam_site_sa-5_modernized, and no name section for
+    # it (capture of 23 Dec 2026). Named from the unit file's own first lines.
+    "wp_sam_site_sa-5_modernized": ("land_units_names.ini", [
+        "Type=SAM Site", "Default=S-200 Vega site (modernised radars),SA-5 site",
+        "DefaultDescription=S-200 (SA-5 Gammon) long-range surface-to-air missile site with a newer "
+        "radar fit: 64N6E Big Bird and 36D6 Tin Shield for search, two 30N6 Flap Lid for "
+        "engagement. " + NOTE,
+        "Variant1=S-200 Vega site (modernised radars),SA-5 site"]),
     "wp_airbase_57": ("land_units_names.ini", [
         "Type=Airbase", "Default=Su-57 Airbase,Airbase",
         "DefaultDescription=Airbase laid out for the Su-57 mod. " + NOTE,

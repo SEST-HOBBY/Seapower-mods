@@ -1,6 +1,18 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
-v3.82 - 202612xx
+v3.84 - 20261223
+	NEW UNITS: 	- D31 Audaz-modernized class fast frigates (former destroyers)
+
+v3.83 - 20261219
+
+	- F104: Verification of FiringArcs values.
+	- R11: Verification of FiringArcs values.
+	- F80: HIFR capability added.HIFR capability added.
+	- L31: Verification of FiringArcs values.
+	- L40: Verification of FiringArcs values.
+	- Lazaga: Verification of FiringArcs values.
+
+v3.82 - 20261218
 
 	- The ';' character has been removed throughout the entire mod to avoid potential issues, regardless of where it might have appeared.
 	- Vessels: The "Automatic=True" option has been removed for light weapons that lack remote or autonomous control.
@@ -10,7 +22,6 @@ v3.82 - 202612xx
 	- LSM: Fixed the angle to which the 40mm gun returns when at rest—an issue stemming from the LSM game version, as we are using an alias for the LSM ship version found in the game.
 	- LSM: Adjusted FiringArcs and colliders.
 	- P10 Barceló: 3d model fixes.
-
 
 v3.81 - 20261215
 	- P11 Barceló class: lights positions, and minor 3d fixes

@@ -1,6 +1,21 @@
+v1.66 - 20261219
+
+	- The ';' character has been removed throughout the entire mod to avoid potential issues, regardless of where it might have appeared.
+	- Vessels: The "Automatic=True" option has been removed for light weapons that lack remote or autonomous control.
+	- C.15: Verification of FiringArcs values.
+	- C.16: Verification of FiringArcs values.
+	- SH-60B: HIFR capability added.
+	- SH-60B: New low-altitude levels, introduced in the latest version of the game.
+	- SH-60B: Updated AN/ASQ-81V2 values, introduced in the latest version of the game.
+	- F100: Added missing radar to AssociatedSearchSensors in the Mk141 weapon system.
+	- F110: Verification of FiringArcs values.
+	- L50: Verification of FiringArcs values.
+	- L61: Verification of FiringArcs values.
+	- Meteoro: Verification of FiringArcs values.
+
 v1.65 - 20261208
 
-	- AV-8B+: Convert the .ini file into alias format.
+	- AV-8B+: Convert the .ini file into aliAN/ASQ-81V2s format.
 	- SH-60B: Fixed the deactivation of the MAD sensor based on the selected loadout.
 	- SH-60B block 1: Convert the .ini file into alias format.
 	- F105: Convert the .ini file into alias format.

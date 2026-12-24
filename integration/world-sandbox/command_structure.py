@@ -147,11 +147,10 @@ FLEETS = [
       "coral_tasman", "south_pacific", "southern_ocean"]),
 ]
 
-CAREER_BUDGET = 500     # DCM's 1985 campaigns give 515
-# The published 1.2.3 gives 3,500 since its third small fix (CAREER_START_POINTS in
-# docs/releases/1.2.3/rebuild.py, which composes the published file and says why: the Task Force Builder
-# charges a ship with her weapons, so 500 is one 1991 Burke, not two). This builder still writes the 1.2
-# world: give it that value when it is brought up to 1.2.3.
+CAREER_BUDGET = 3500
+# DCM's 1985 campaigns give 515, and MNO gave 500 until the third small fix of 1.2.3 (23 Dec 2026). The
+# Task Force Builder charges a ship with her weapons, so 500 was one 1991 Burke, not two; 3,500 is four
+# Flight IIA destroyers with their standard load. docs/releases/1.2.3/rebuild.py records that change.
 CAREER_SUBS_MOST = 1
 
 

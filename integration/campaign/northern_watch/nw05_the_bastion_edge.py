@@ -87,10 +87,13 @@ MISSION = dict(
         # surface group is 75 NM south-south-east, coming up from the Kola
         # coast. Offsets are kept north-south: the mission file counts an
         # arcminute of longitude as a mile, three times the true distance.
+        # The Typhoons start abeam of the group, 84 NM from the Gorshkovs:
+        # ahead of it, at 72.50 N, they were 63 NM off, inside an 81 NM
+        # missile from the first second.
         "screen": S(72.90, 26.60, "Task group", heading=160),
         "flight": S(72.88, 26.66, "Ship's flight", heading=160, alt=500),
         "mpa": S(73.20, 26.00, "Poseidon", heading=160, alt=20000),
-        "cap": S(72.50, 25.60, "Typhoons", heading=120, alt=28000),
+        "cap": S(72.95, 25.60, "Typhoons", heading=120, alt=28000),
         "red_sag": S(71.70, 27.80, "Surface action group", heading=340),
         "red_helo": S(71.90, 27.70, "Ka-27", heading=340, alt=600),
         "red_cap": S(71.40, 28.40, "Su-30SM", heading=340, alt=30000),
