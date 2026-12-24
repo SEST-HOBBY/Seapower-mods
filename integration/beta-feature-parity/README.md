@@ -1829,6 +1829,36 @@ line reports the level, the clip texels and the calm masks). If the sea is NOT
 flat in the ice although the log says the calm sea is on, the ocean shader
 does not honour the mask: set `SeaIceCalm=0` (the lift cap goes back to 3 m).
 
+**Smooth edge, rounded far ice, surface picture (24 Dec 2026, for the update
+after 1.3).** Three more `[Runtime]` switches, each default on and each `0` =
+the look before it:
+
+- `SeaIceSmoothField`: the sheet (and the hull contact test, which must read
+  the drawn ice) reads the concentration bilinearly between the 0.05-degree
+  tiles (`SeaIceTileCache.Smooth`). Before, the ice edge and the ice share
+  stepped along tile borders: straight lines 5.6 km long north-south. Speed,
+  submarines and the map keep the tile value.
+- `SeaIceFarSmooth`: 4 km and 16 km chunks contour two octaves of value noise
+  at 5.5 and 3 cells a wavelength on lattices turned off the grid, with their
+  own quantile table (the ice share is kept within 3 points). Before, they
+  sampled the pack field's 160 m detail every 125 m or 500 m and every lead
+  came out as a polygon. Measured on a 75 % chunk: outline 417 -> 211 wall
+  pieces (4 km), 709 -> 227 (16 km); build 1.35 -> 1.05 ms and 1.99 -> 1.04 ms.
+- `SeaIceSurface`: a 512-texel picture of plates, cracks, thin grey patches
+  and snow drift (`IceLook.SurfaceTexture`, repeats without a seam, mean
+  brightness divided out so `SeaIceAlbedo` keeps its meaning) replaces the
+  faint 128-texel noise; 256 / 1024 / 4096 m a repeat by level, UVs anchored
+  in the battle frame so it runs on across chunk borders. Cost: one 512 x 512
+  texture with mip maps (1.4 MB) and about 0.4 s once when the first battle
+  with ice makes the material; nothing per frame.
+
+PC check (not run: none of this has been seen in the game): the start-up log
+line "sea ice sheet look: ..."; a high view over 70 to 90 % ice (leads with
+rounded outlines out to the horizon, cracks and plates on the ice); a deck
+view (the picture must not look stretched or swim when the camera moves); the
+frame rate against the three switches at 0; a ship entering the pack still
+slows where ice is drawn at its bow.
+
 **Channels (`IceCarve`, `SeaIceCarve=1`).** The speed postfix records every
 surface ship moving at 1 kn or more through ice at or above the sheet's edge
 (10 %), five times a second, as segments every 25 m in the battle's geo frame

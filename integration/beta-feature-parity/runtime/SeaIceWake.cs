@@ -48,6 +48,81 @@ internal static class IceLook
         r = Math.Min(1, k * Tint[0]); g = Math.Min(1, k * Tint[1]); b = Math.Min(1, k * Tint[2]);
     }
 
+    internal static void Colour(double albedo, double textureMean, out double r, out double g, out double b)
+    {
+        double k = albedo / Math.Max(0.3, textureMean);
+        r = Math.Min(1, k * Tint[0]); g = Math.Min(1, k * Tint[1]); b = Math.Min(1, k * Tint[2]);
+    }
+
+    // The surface picture (SeaIceSurface): n x n texels RGB, repeating without a seam. A mosaic of
+    // plates (a jittered grid of SurfacePlates a side, each a shade of its own, some thin grey ice)
+    // parted by dark blue-grey cracks, under snow-drift mottling. mean: its mean brightness
+    // (the material colour is divided by it, so SeaIceAlbedo keeps its meaning).
+    internal const int SurfaceTexels = 512, SurfacePlates = 7;
+    internal const double SurfaceCrack = 0.52, SurfaceThin = 0.74, SurfaceThinShare = 0.08;
+    private static double SurfaceHash(int ix, int iy, int period, uint salt)
+    {
+        unchecked
+        {
+            ix = ((ix % period) + period) % period; iy = ((iy % period) + period) % period;
+            uint h = (uint)ix * 0x8da6b343u ^ (uint)iy * 0xd8163841u ^ salt * 0xcb1ab31fu;
+            h ^= h >> 13; h *= 0x85ebca6bu; h ^= h >> 16; h *= 0xc2b2ae35u; h ^= h >> 16;
+            return (h & 0xFFFFFF) / 16777216.0;
+        }
+    }
+    private static double SurfaceValue(double x, double y, int period, uint salt)
+    {
+        double fx = Math.Floor(x), fy = Math.Floor(y);
+        int ix = (int)fx, iy = (int)fy;
+        double tx = x - fx, ty = y - fy;
+        tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        double a = SurfaceHash(ix, iy, period, salt), b = SurfaceHash(ix + 1, iy, period, salt), c = SurfaceHash(ix, iy + 1, period, salt), d = SurfaceHash(ix + 1, iy + 1, period, salt);
+        return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+    }
+    internal static byte[] SurfaceTexture(int n, out double mean)
+    {
+        var px = new byte[n * n * 3];
+        double sum = 0;
+        int P = SurfacePlates;
+        for (int j = 0; j < n; j++)
+            for (int i = 0; i < n; i++)
+            {
+                double u = (i + 0.5) / n, v = (j + 0.5) / n;
+                // the plate mosaic: nearest and second nearest of the scattered points, wrapped; the
+                // position is warped first, so the lines between plates wander
+                double gx = u * P + 0.55 * (SurfaceValue(u * 6, v * 6, 6, 71) - 0.5) + 0.22 * (SurfaceValue(u * 24, v * 24, 24, 73) - 0.5);
+                double gy = v * P + 0.55 * (SurfaceValue(u * 6, v * 6, 6, 77) - 0.5) + 0.22 * (SurfaceValue(u * 24, v * 24, 24, 79) - 0.5);
+                int cx = (int)Math.Floor(gx), cy = (int)Math.Floor(gy);
+                double d1 = 9, d2 = 9; int bx = 0, by = 0;
+                for (int b = -2; b <= 2; b++)
+                    for (int a = -2; a <= 2; a++)
+                    {
+                        double px0 = cx + a + SurfaceHash(cx + a, cy + b, P, 11), py0 = cy + b + SurfaceHash(cx + a, cy + b, P, 23);
+                        double d = Math.Sqrt((gx - px0) * (gx - px0) + (gy - py0) * (gy - py0));
+                        if (d < d1) { d2 = d1; d1 = d; bx = cx + a; by = cy + b; } else if (d < d2) d2 = d;
+                    }
+                double plate = SurfaceHash(bx, by, P, 37);
+                double drift = 0.45 * SurfaceValue(u * 4, v * 4, 4, 51) + 0.3 * SurfaceValue(u * 16, v * 16, 16, 53) + 0.15 * SurfaceValue(u * 64, v * 64, 64, 57) + 0.1 * SurfaceValue(u * 256, v * 256, 256, 59);
+                double w = 0.80 + 0.03 * plate + 0.17 * drift;
+                // thin grey ice: soft patches, not whole plates
+                double patch = 0.6 * SurfaceValue(u * 5, v * 5, 5, 83) + 0.4 * SurfaceValue(u * 20, v * 20, 20, 87);
+                double thin = Math.Max(0, Math.Min(1, (patch - (1 - SurfaceThinShare * 3.2)) / 0.06));
+                w += (SurfaceThin + 0.05 * drift - w) * thin;
+                // the crack: about a texel wide along the line between two plates, and only along parts of it
+                double edge = (d2 - d1) * n / P, width = 0.7 + 1.1 * SurfaceValue(u * 48, v * 48, 48, 61);
+                double there = Math.Max(0, Math.Min(1, (SurfaceValue(u * 7, v * 7, 7, 67) * 0.6 + SurfaceValue(u * 28, v * 28, 28, 69) * 0.4 - 0.42) / 0.12));
+                double crack = there * Math.Max(0, Math.Min(1, (width - edge) / 1.2));
+                w = w + (SurfaceCrack - w) * crack;
+                w = Math.Max(0, Math.Min(1, w));
+                double r = w * (0.84 + 0.16 * w), g = w * (0.94 + 0.06 * w), bl = w;
+                int k = (j * n + i) * 3;
+                px[k] = (byte)Math.Round(255 * r); px[k + 1] = (byte)Math.Round(255 * g); px[k + 2] = (byte)Math.Round(255 * bl);
+                sum += (r + g + bl) / 3;
+            }
+        mean = sum / (n * n);
+        return px;
+    }
+
     // Unlit shaders cannot follow the sun: drawn at the scene's ambient share instead of full albedo.
     internal static bool IsUnlit(string shader) => shader != null && (shader.StartsWith("Unlit/", StringComparison.Ordinal) || shader == "Hidden/Internal-Colored");
     internal const double UnlitScale = 0.6;

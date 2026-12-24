@@ -333,7 +333,7 @@ internal static class SeaIceBattle
         bool floes = SeaIceSheet.FloesDrawn, floeField = SeaIceFloes.On;
         if (b.Surface == null || b.SurfaceDate != dk || b.SurfaceFloes != floes || b.SurfaceFloeField != floeField)
         {
-            b.Surface = new IceSurface((e, n) => { frame.ToGeo(e, n, out double lat, out double lon); return Cache.Percent(lat, lon, date); }, Seed(env), EdgePercent, floes, HeavyPercent);
+            b.Surface = new IceSurface((e, n) => { frame.ToGeo(e, n, out double lat, out double lon); return SeaIceSheet.PercentAt(lat, lon, date); }, Seed(env), EdgePercent, floes, HeavyPercent);
             b.SurfaceDate = dk;
             b.SurfaceFloes = floes;
             b.SurfaceFloeField = floeField;

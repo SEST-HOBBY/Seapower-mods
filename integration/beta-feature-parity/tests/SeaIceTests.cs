@@ -80,6 +80,7 @@ static class SeaIceTests
             Look();
             Slab();
             LevelSheet();
+            NaturalLook();
             Channels();
             Pieces();
             MapLayer();
@@ -981,6 +982,101 @@ static class SeaIceTests
     }
 
     // The level sheet, the clip to the drawn edge and the calm sea (23 Dec 2026).
+    // 24 Dec 2026: the look. Smooth concentration, a far field the far grids can follow, the surface picture.
+    static void NaturalLook()
+    {
+        var date = new DateTime(2029, 10, 21);
+        var cache = new SeaIceTileCache();
+        const double T = SeaIceTileCache.TileDegrees;
+        // at a tile centre the smooth value is the tile's; across a tile border it does not step
+        double worstCentre = 0, worstStep = 0, tileStep = 0;
+        for (int k = 0; k < 400; k++)
+        {
+            double lat = 80.0 + (k % 20) * T + T / 2, lon = 10.0 + (k / 20) * T + T / 2;
+            lat = Math.Round((lat + 90) / T - 0.5) * T + T / 2 - 90; lon = Math.Round((lon + 180) / T - 0.5) * T + T / 2 - 180;
+            worstCentre = Math.Max(worstCentre, Math.Abs(cache.Smooth(lat, lon, date) - cache.Percent(lat, lon, date)));
+            double border = lat + T / 2;
+            worstStep = Math.Max(worstStep, Math.Abs(cache.Smooth(border - 1e-7, lon, date) - cache.Smooth(border + 1e-7, lon, date)));
+            tileStep = Math.Max(tileStep, Math.Abs(cache.Percent(border - 1e-7, lon, date) - cache.Percent(border + 1e-7, lon, date)));
+            double mid = cache.Smooth(lat + T / 2, lon + T / 2, date);
+            double a = cache.Percent(lat, lon, date), b = cache.Percent(lat, lon + T, date), c = cache.Percent(lat + T, lon, date), d = cache.Percent(lat + T, lon + T, date);
+            Check(Math.Abs(mid - (a + b + c + d) / 4) < 1e-6, "smooth concentration: the mean of the four tiles where they meet");
+        }
+        Check(worstCentre < 1e-6, "smooth concentration: the tile's own value at its centre (worst " + worstCentre + ")");
+        Check(worstStep < 1e-4 && tileStep > 0.1, "smooth concentration: no step across a tile border (" + worstStep + ") where the tiles step " + F(tileStep) + " points");
+        Check(cache.Smooth(double.NaN, 0, date) == 0 && cache.Smooth(10, 10, date) == 0 && cache.Smooth(89.999, 179.99, date) >= 0 && cache.Smooth(-89.999, -179.99, date) >= 0, "smooth concentration: NaN, low latitudes, the poles and the date line");
+
+        // the far field: keeps the ice share, and its outline is far shorter than the pack field's on the same grid
+        uint seed = SeaIceField.SeedOf(20291021);
+        Check(Math.Abs(IceSheetRule.FarFieldKm(4, 32) - 0.6875) < 1e-12 && Math.Abs(IceSheetRule.FarFieldKm(16, 32) - 2.75) < 1e-12, "far field: 5.5 cells a wavelength (0.69 km and 2.75 km)");
+        Check(IceSheetRule.FarFieldKm(4, 32) * SeaIceField.SmoothSecond >= 3 * 0.125 - 1e-9, "far field: the second octave is at least 3 cells a wavelength");
+        foreach (double fr in new[] { 0.15, 0.3, 0.5, 0.75, 0.9 })
+            foreach (double scale in new[] { 0.6875, 2.75 })
+            {
+                int ice = 0, all = 0;
+                for (int j = 0; j < 300; j++)
+                    for (int i = 0; i < 300; i++, all++)
+                        if (SeaIceField.SmoothInside(i * scale * 0.37 + 0.01, j * scale * 0.41 + 0.02, fr, seed, scale) > 0) ice++;
+                Check(Math.Abs((double)ice / all - fr) < 0.03, "far field: ice share " + F((double)ice / all) + " for " + fr + " at " + scale + " km");
+            }
+        Check(SeaIceField.SmoothInside(1, 1, 0, seed, 1) < 0 && SeaIceField.SmoothInside(1, 1, 1, seed, 1) > 0 && SeaIceField.SmoothInside(1, 1, 1.5, seed, 1) > 0, "far field: no ice at 0, all ice at 1");
+        foreach (double size in new[] { 4.0, 16.0 })
+        {
+            var spec = new IceChunkSpec { CentreEastKm = 40, CentreNorthKm = -24, SizeKm = size, Cells = 32, Underside = true, FlatNormals = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 0.3, EdgePercent = 10, Seed = seed, ClipTexels = 128 };
+            var pack = IceMesher.Build(spec, (e, n) => 75);
+            spec.FieldKm = IceSheetRule.FarFieldKm(size, 32);
+            var far = IceMesher.Build(spec, (e, n) => 75);
+            var again = IceMesher.Build(spec, (e, n) => 75);
+            Check(far.VertexCount == again.VertexCount && far.ContourWalls == again.ContourWalls, "far field: the same chunk twice");
+            Check(far.ContourWalls > 0 && far.ContourWalls < pack.ContourWalls * 0.6, "far field, " + size + " km chunk at 75 %: outline " + far.ContourWalls + " wall pieces against " + pack.ContourWalls + " (rounded leads, not polygons)");
+            Check(far.VertexCount < pack.VertexCount, "far field: fewer vertices (" + far.VertexCount + " against " + pack.VertexCount + ")");
+            double share = (double)far.RasterTexels / (far.ClipN * far.ClipN);
+            Check(share > 0.5 && share < 0.95, "far field: the chunk is still mostly ice (" + F(share) + ")");
+            Console.WriteLine("far field " + size + " km chunk, 75 %: outline " + pack.ContourWalls + " -> " + far.ContourWalls + " wall pieces, vertices " + pack.VertexCount + " -> " + far.VertexCount);
+            // detail chunks are not touched by it
+            var near = new IceChunkSpec { CentreEastKm = 0.5, CentreNorthKm = 0.5, SizeKm = 1, Cells = 32, Underside = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 0.6, EdgePercent = 10, Seed = seed, Detail = true, FloeCells = 64 };
+            var n0 = IceMesher.Build(near, (e, n) => 35);
+            near.FieldKm = 0.6875;
+            var n1 = IceMesher.Build(near, (e, n) => 35);
+            Check(n0.Floes && n1.Floes && n0.VertexCount == n1.VertexCount, "far field: a floe chunk keeps its floes");
+        }
+
+        // the surface picture
+        var tex = IceLook.SurfaceTexture(IceLook.SurfaceTexels, out double mean);
+        var tex2 = IceLook.SurfaceTexture(IceLook.SurfaceTexels, out double mean2);
+        int tn = IceLook.SurfaceTexels;
+        Check(tex.Length == tn * tn * 3 && mean == mean2 && tex.SequenceEqual(tex2), "surface picture: the same every time");
+        Check(mean > 0.84 && mean < 0.93, "surface picture: mean brightness " + F(mean));
+        int lo = 255, hi = 0; long dark = 0;
+        for (int i = 0; i < tn * tn; i++) { int g = tex[i * 3 + 1]; lo = Math.Min(lo, g); hi = Math.Max(hi, g); if (g < 175) dark++; Check(tex[i * 3] <= tex[i * 3 + 1] && tex[i * 3 + 1] <= tex[i * 3 + 2], "surface picture: never warmer than white (blue >= green >= red)"); }
+        Check(lo >= 100 && lo < 170 && hi > 240, "surface picture: cracks down to " + lo + ", snow up to " + hi);
+        Check(dark > tn * tn / 400 && dark < tn * tn / 12, "surface picture: cracks and thin ice are a small share (" + F(100.0 * dark / (tn * tn)) + " %)");
+        // no seam where it repeats: the step across the wrap is like the step between any two neighbours
+        double wrap = 0, inner = 0;
+        for (int j = 0; j < tn; j++)
+        {
+            wrap += Math.Abs(tex[(j * tn) * 3 + 1] - tex[(j * tn + tn - 1) * 3 + 1]) + Math.Abs(tex[j * 3 + 1] - tex[((tn - 1) * tn + j) * 3 + 1]);
+            inner += Math.Abs(tex[(j * tn + 200) * 3 + 1] - tex[(j * tn + 201) * 3 + 1]) + Math.Abs(tex[(200 * tn + j) * 3 + 1] - tex[(201 * tn + j) * 3 + 1]);
+        }
+        Check(wrap < inner * 2 + tn, "surface picture: no seam where it repeats (step " + F(wrap / (2 * tn)) + " across the wrap, " + F(inner / (2 * tn)) + " inside)");
+        IceLook.Colour(0.8, mean, out double cr, out double cg, out double cb);
+        Check(Math.Abs(cg * mean - 0.8 * IceLook.Tint[1]) < 1e-9 && cr <= 1 && cb <= 1, "surface picture: its mean is divided out of the material colour");
+        // anchored in the battle frame: neighbours agree on the picture along their shared border
+        for (int level = 0; level < 3; level++)
+        {
+            double tile = IceSheetRule.SurfaceTileM(level), size = level == 0 ? 1.0 : level == 1 ? 4.0 : 16.0;
+            foreach (double c in new[] { -37.5 * size, 0.5 * size, 12.5 * size, 80.5 * size })
+            {
+                double right = IceSheetRule.SurfaceOffset(c, tile) + size * 500 / tile, left = IceSheetRule.SurfaceOffset(c + size, tile) - size * 500 / tile;
+                double d = right - left;
+                Check(Math.Abs(d - Math.Round(d)) < 1e-6, "surface picture: level " + level + " chunks at " + c + " and " + (c + size) + " km meet on the same texel (whole repeats apart: " + d + ")");
+                Check(IceSheetRule.SurfaceOffset(c, tile) >= 0 && IceSheetRule.SurfaceOffset(c, tile) < 1, "surface picture: offset within one repeat (float precision at 100 km)");
+            }
+        }
+        Check(IceSheetRule.SurfaceTileM(0) == 256 && IceSheetRule.SurfaceTileM(1) == 1024 && IceSheetRule.SurfaceTileM(2) == 4096, "surface picture: 256 / 1024 / 4096 m a repeat");
+        Console.WriteLine("look: smooth concentration (tile step " + F(tileStep) + " points gone), surface picture mean " + F(mean) + ", cracks and thin ice " + F(100.0 * dark / (tn * tn)) + " %");
+    }
+
     static void LevelSheet()
     {
         uint seed = SeaIceField.SeedOf(20290112);
@@ -2188,7 +2284,7 @@ static class SeaIceTests
             Check(Index(floeInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         Check(Index(install, i => i.OpCode.Code == Code.Call && i.Operand is MethodReference mr && mr.Name == "InstallFloes") > Index(install, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "SeaIceSubHeavyPercent"), "floes configured after the heavy-ice percent (the pack field is capped at it)");
         var sheetInstall = rt.GetType("Sest.RuntimeFixes.SeaIceSheet").Methods.Single(m => m.Name == "Install");
-        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceFacets" })
+        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceSmoothField", "SeaIceFarSmooth", "SeaIceSurface", "SeaIceFacets" })
             Check(Index(sheetInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         foreach (var nm in new[] { "mask", "maskMode", "maskAlpha", "HeightTex", "WAVES" })
             Check(Index(bind, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm) >= 0 || rt.GetType("Sest.RuntimeFixes.CetoClip").NestedTypes.SelectMany(t => t.Methods).Where(m => m.HasBody).Any(m => m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm)), "the calm sea binds Ceto's " + nm);
@@ -2215,8 +2311,7 @@ static class SeaIceTests
         Check(Index(tick, i => Calls(i, "Sest.RuntimeFixes.SeaIceMap", "TryEnsureLayer")) >= 0, "the Layers menu entry is retried from every tick, not only on a grid rebuild");
         Check(tick.Body.Instructions.Count(i => Field(i, Code.Stsfld, "Sest.RuntimeFixes.SeaIceMap", "attachTries") && i.Previous != null && i.Previous.OpCode.Code == Code.Ldc_I4_0) >= 2,
               "the attach retry count starts again for each tactical map and after an attach succeeds (ten tries per map, not per session)");
-        // The readout is the layer's section of MNO's one box beside the cursor (MapCursorNotes): Overlay.Note(x, y).
-        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "Note");
+        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "OnMove");
         Check(Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapStyle", "BattlePercent")) >= 0 && Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapGeometry", "Sample")) < 0, "the readout reads the battle's tile value, not the drawn grid");
         Check(Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "ShipsOn")) >= 0 && Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "SubsOn")) >= 0, "the readout follows SeaIceShips / SeaIceSubmarines");
         var render = map.Methods.Single(m => m.Name == "AfterMapRender");
