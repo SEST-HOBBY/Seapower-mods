@@ -47,7 +47,11 @@ class SouthernAccess(unittest.TestCase):
         """
         raw = (BUILT / GCO).read_bytes()
         self.assertFalse(raw.endswith(b"\n"))
-        built, published = json.loads(raw), json.loads(self.rebuild.payload(GCO))
+        # Africa and Antarctica (africa_antarctica.py) came after 1.2.4: the built
+        # file is the published one with that layer applied, and nothing else.
+        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        import africa_antarctica
+        built, published = json.loads(raw), africa_antarctica.apply(json.loads(self.rebuild.payload(GCO)))
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
@@ -104,7 +108,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (232, 345, 64))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (268, 378, 66))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":

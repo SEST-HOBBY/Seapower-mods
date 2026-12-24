@@ -2188,7 +2188,17 @@ FLAG_ADDITIONS = {
     # company flag drawn for SEST (integration/common/flags.py says which
     # units fly it). nations.ini names it below the table.
     flags.MERIDIAN[0]: flags.MERIDIAN[2],
+    # Kenya joins Global Command Operations with the African navies
+    # (integration/world-sandbox/africa_antarctica.py); no mod has its flag.
+    "Kenya": "kenya",
 }
+# Flags the kept table names by path whose picture no mod in the collection
+# ships: path in the table -> gallery flag file written there. Nigeria (GCO,
+# africa_antarctica.py) has Nigeria=ui/bottom/flag_nigeria.png in the table
+# and no such file anywhere in the order, so its bases showed "flag missing".
+FLAG_PICTURES_MISSING = {"ui/bottom/flag_nigeria.png": "nigeria"}
+# Display names for nation keys the game's nations.ini does not name.
+NATION_NAMES = {"Nigeria": "Nigeria", "Kenya": "Kenya"}
 FLAG_DIR = "ui/flag/sest"
 # Operation STEADFAST LANTERN left MNO's Required Items in the update after
 # 1.2.3 (optional campaign), but its table stays the one SEST builds on: it is
@@ -2245,6 +2255,16 @@ def build_nation_flags():
                 im.convert("RGBA").resize((FLAG_SIZE_W, h), Image.LANCZOS).save(out)
             lines.append(f"{key}={FLAG_DIR}/{val}.png")
         added.append(key)
+    for rel_png, flag in FLAG_PICTURES_MISSING.items():
+        if rel_png.lower() not in {v.lower() for v in have.values()}:
+            sys.exit(f"{rel_png}: the flag table no longer names this picture - drop it from FLAG_PICTURES_MISSING")
+        if any(MODS.glob(f"*/{rel_png}")):
+            continue                    # a mod ships the picture now: theirs stands
+        out = OUT / rel_png
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(gallery / f"{flag}.png") as im:
+            h = round(im.height * FLAG_SIZE_W / im.width)
+            im.convert("RGBA").resize((FLAG_SIZE_W, h), Image.LANCZOS).save(out)
     body = m.group(1).rstrip("\n") + "\n; SEST Collection Fixes: nations used by units in the collection that had no flag,\n" \
         "; and four misspelt nation keys pointed at the flag they mean.\n" + "\n".join(lines) + "\n\n"
     header = (f"; SEST Collection Fixes: {FLAG_TABLE_KEPT if src == FLAG_TABLE_KEPT_FILE else src.parts[-4]}'s copy (the load-order winner) with\n"
@@ -2259,7 +2279,9 @@ def build_nation_flags():
         "# flags for that the game's nations.ini does not name: the Russian Federation\n"
         "# (the flag table carries Russia=; the game names only Soviet=USSR) and the\n"
         "# campaigns' antagonist (integration/common/flags.py).\n"
-        f"[Nations]\nRussia=Russian Federation\n{flags.MERIDIAN[0]}={flags.MERIDIAN[1]}\n",
+        f"[Nations]\nRussia=Russian Federation\n{flags.MERIDIAN[0]}={flags.MERIDIAN[1]}\n"
+        "# Nations of Global Command Operations the game does not name.\n"
+        + "".join(f"{key}={name}\n" for key, name in NATION_NAMES.items()),
         encoding="utf-8")
     return added
 

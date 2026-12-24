@@ -108,6 +108,10 @@ def world(original, cfg, resolves=None):
     # Route campaign held until GCO became the one dynamic campaign.
     import arctic_theatre
     new = arctic_theatre.apply(new)
+    # Africa and Antarctica: five African navies, the real foreign footprint
+    # round the continent, its sea lanes, and the Antarctic logistics airfields.
+    import africa_antarctica
+    new = africa_antarctica.apply(new)
     # Real ground forces at the bases (garrisons, air defence, troops).
     sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
     import land_warfare

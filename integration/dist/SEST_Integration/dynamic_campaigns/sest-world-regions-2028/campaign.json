@@ -49,7 +49,10 @@
         "Brazil",
         "India",
         "Egypt",
-        "Chile"
+        "Chile",
+        "Morocco",
+        "Nigeria",
+        "Kenya"
       ],
       "hq": "Coalition Maritime Headquarters",
       "command": "Maritime Component Command",
@@ -66,7 +69,9 @@
         "North_Korea",
         "Vietnam",
         "Indonesia",
-        "Pakistan"
+        "Pakistan",
+        "Algeria",
+        "South_Africa"
       ],
       "hq": "Coalition Maritime Headquarters",
       "command": "Maritime Component Command",
@@ -3795,6 +3800,586 @@
       "depot": true,
       "production": 1,
       "airlifts": 10
+    },
+    {
+      "id": "afr_dza_mers_el_kebir",
+      "name": "Mers El Kebir Naval Base",
+      "side": "red",
+      "nation": "Algeria",
+      "kind": "NavalBase",
+      "lat": 35.741,
+      "lon": -0.7,
+      "income": 6,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "afr_dza_oum_el_bouaghi",
+      "name": "Oum El Bouaghi Air Base",
+      "side": "red",
+      "nation": "Algeria",
+      "kind": "AirBase",
+      "lat": 35.879,
+      "lon": 7.27,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_1",
+        "heading": 120,
+        "lat": 35.879,
+        "lon": 7.27
+      },
+      "supplyFrom": "afr_dza_mers_el_kebir"
+    },
+    {
+      "id": "afr_dza_tamanrasset",
+      "name": "Tamanrasset Air Base",
+      "side": "red",
+      "nation": "Algeria",
+      "kind": "AirBase",
+      "lat": 22.811,
+      "lon": 5.451,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 20,
+        "lat": 22.811,
+        "lon": 5.451
+      },
+      "supplyFrom": "afr_dza_mers_el_kebir"
+    },
+    {
+      "id": "afr_mar_ksar_sghir",
+      "name": "Ksar Sghir Naval Base",
+      "side": "blue",
+      "nation": "Morocco",
+      "kind": "NavalBase",
+      "lat": 35.853,
+      "lon": -5.56,
+      "income": 6,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "afr_mar_casablanca",
+      "name": "Casablanca Naval Base",
+      "side": "blue",
+      "nation": "Morocco",
+      "kind": "NavalBase",
+      "lat": 33.624,
+      "lon": -7.61,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "afr_mar_ksar_sghir"
+    },
+    {
+      "id": "afr_mar_ben_guerir",
+      "name": "Ben Guerir Air Base",
+      "side": "blue",
+      "nation": "Morocco",
+      "kind": "AirBase",
+      "lat": 32.131,
+      "lon": -7.911,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 180,
+        "lat": 32.131,
+        "lon": -7.911
+      },
+      "supplyFrom": "afr_mar_ksar_sghir"
+    },
+    {
+      "id": "afr_mar_meknes",
+      "name": "Meknes Air Base (Bassatine)",
+      "side": "blue",
+      "nation": "Morocco",
+      "kind": "AirBase",
+      "lat": 33.879,
+      "lon": -5.515,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 90,
+        "lat": 33.879,
+        "lon": -5.515
+      },
+      "supplyFrom": "afr_mar_ksar_sghir"
+    },
+    {
+      "id": "afr_zaf_simons_town",
+      "name": "Naval Base Simon's Town",
+      "side": "red",
+      "nation": "South_Africa",
+      "kind": "NavalBase",
+      "lat": -34.182,
+      "lon": 18.435,
+      "income": 6,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "afr_zaf_durban",
+      "name": "Naval Base Durban (Salisbury Island)",
+      "side": "red",
+      "nation": "South_Africa",
+      "kind": "NavalBase",
+      "lat": -29.877,
+      "lon": 31.03,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "afr_zaf_simons_town"
+    },
+    {
+      "id": "afr_zaf_makhado",
+      "name": "Air Force Base Makhado",
+      "side": "red",
+      "nation": "South_Africa",
+      "kind": "AirBase",
+      "lat": -23.16,
+      "lon": 29.697,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 100,
+        "lat": -23.16,
+        "lon": 29.697
+      },
+      "supplyFrom": "afr_zaf_simons_town"
+    },
+    {
+      "id": "afr_zaf_waterkloof",
+      "name": "Air Force Base Waterkloof",
+      "side": "red",
+      "nation": "South_Africa",
+      "kind": "AirBase",
+      "lat": -25.83,
+      "lon": 28.2225,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 10,
+        "lat": -25.83,
+        "lon": 28.2225
+      },
+      "supplyFrom": "afr_zaf_simons_town"
+    },
+    {
+      "id": "afr_nga_lagos",
+      "name": "Western Naval Command (Lagos)",
+      "side": "blue",
+      "nation": "Nigeria",
+      "kind": "NavalBase",
+      "lat": 6.404,
+      "lon": 3.421,
+      "income": 6,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "afr_nga_makurdi",
+      "name": "Makurdi Air Base",
+      "side": "blue",
+      "nation": "Nigeria",
+      "kind": "AirBase",
+      "lat": 7.7028,
+      "lon": 8.6125,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 50,
+        "lat": 7.7028,
+        "lon": 8.6125
+      },
+      "supplyFrom": "afr_nga_lagos"
+    },
+    {
+      "id": "afr_ken_mombasa",
+      "name": "Mtongwe Naval Base (Mombasa)",
+      "side": "blue",
+      "nation": "Kenya",
+      "kind": "NavalBase",
+      "lat": -4.071,
+      "lon": 39.652,
+      "income": 6,
+      "homeland": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "afr_ken_laikipia",
+      "name": "Laikipia Air Base",
+      "side": "blue",
+      "nation": "Kenya",
+      "kind": "AirBase",
+      "lat": 0.0308,
+      "lon": 37.0253,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 20,
+        "lat": 0.0308,
+        "lon": 37.0253
+      },
+      "supplyFrom": "afr_ken_mombasa"
+    },
+    {
+      "id": "afr_us_manda_bay",
+      "name": "Camp Simba (Manda Bay)",
+      "side": "blue",
+      "nation": "US",
+      "kind": "AirBase",
+      "lat": -2.238,
+      "lon": 40.91,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "me_bahrain_nsa_bahrain",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 160,
+        "lat": -2.238,
+        "lon": 40.91
+      }
+    },
+    {
+      "id": "afr_uk_ascension",
+      "name": "RAF Ascension Island (Wideawake)",
+      "side": "blue",
+      "nation": "UK",
+      "kind": "AirBase",
+      "lat": -7.9694,
+      "lon": -14.3939,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "satl_falklands_mare_harbour",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 130,
+        "lat": -7.9694,
+        "lon": -14.3939
+      }
+    },
+    {
+      "id": "afr_esp_las_palmas",
+      "name": "Las Palmas Naval Base",
+      "side": "blue",
+      "nation": "Spain",
+      "kind": "NavalBase",
+      "lat": 28.14,
+      "lon": -15.42,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_esp_ferrol"
+    },
+    {
+      "id": "afr_esp_gando",
+      "name": "Gando Air Base (Gran Canaria)",
+      "side": "blue",
+      "nation": "Spain",
+      "kind": "AirBase",
+      "lat": 27.9319,
+      "lon": -15.3867,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_esp_ferrol",
+      "field": {
+        "unit": "nato_small_airbase",
+        "heading": 30,
+        "lat": 27.9319,
+        "lon": -15.3867
+      }
+    },
+    {
+      "id": "afr_fra_mayotte",
+      "name": "Dzaoudzi Naval Base (Mayotte)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "Port",
+      "lat": -12.78,
+      "lon": 45.26,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon"
+    },
+    {
+      "id": "afr_fra_dzaoudzi",
+      "name": "Dzaoudzi-Pamandzi Airport (Mayotte)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "AirBase",
+      "lat": -12.8047,
+      "lon": 45.2811,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 160,
+        "lat": -12.8047,
+        "lon": 45.2811
+      }
+    },
+    {
+      "id": "afr_ind_agalega",
+      "name": "Agalega Airfield",
+      "side": "blue",
+      "nation": "India",
+      "kind": "AirBase",
+      "lat": -10.373,
+      "lon": 56.61,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_ind_mumbai",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 140,
+        "lat": -10.373,
+        "lon": 56.61
+      }
+    },
+    {
+      "id": "afr_tur_mogadishu",
+      "name": "Camp TURKSOM (Mogadishu)",
+      "side": "blue",
+      "nation": "Turkey",
+      "kind": "AirBase",
+      "lat": 2.0136,
+      "lon": 45.3047,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_tur_golcuk",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 50,
+        "lat": 2.0136,
+        "lon": 45.3047
+      }
+    },
+    {
+      "id": "afr_egy_berenice",
+      "name": "Berenice Naval Base",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "NavalBase",
+      "lat": 23.957,
+      "lon": 35.502,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria"
+    },
+    {
+      "id": "afr_egy_berenice_air",
+      "name": "Berenice Air Base (Ras Banas)",
+      "side": "blue",
+      "nation": "Egypt",
+      "kind": "AirBase",
+      "lat": 23.989,
+      "lon": 35.466,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_egy_alexandria",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 50,
+        "lat": 23.989,
+        "lon": 35.466
+      }
+    },
+    {
+      "id": "afr_rus_maaten_al_sarra",
+      "name": "Maaten al-Sarra Russian Expeditionary Detachment",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 21.6889,
+      "lon": 21.8306,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_rus_novorossiysk",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 10,
+        "lat": 21.6889,
+        "lon": 21.8306
+      }
+    },
+    {
+      "id": "afr_rus_ouagadougou",
+      "name": "Ouagadougou Air Detachment",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": 12.3531,
+      "lon": -1.5122,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_rus_novorossiysk",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 40,
+        "lat": 12.3531,
+        "lon": -1.5122
+      }
+    },
+    {
+      "id": "afr_rus_port_sudan",
+      "name": "Port Sudan Russian Logistics Point",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "Port",
+      "lat": 19.614,
+      "lon": 37.228,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_rus_novorossiysk"
+    },
+    {
+      "id": "ant_uk_king_edward_point",
+      "name": "King Edward Point (South Georgia)",
+      "side": "blue",
+      "nation": "UK",
+      "kind": "Port",
+      "lat": -54.283,
+      "lon": -36.494,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "satl_falklands_mare_harbour"
+    },
+    {
+      "id": "ant_fra_kerguelen",
+      "name": "Port-aux-Francais (Kerguelen)",
+      "side": "blue",
+      "nation": "France",
+      "kind": "Port",
+      "lat": -49.359,
+      "lon": 70.225,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_fra_toulon"
+    },
+    {
+      "id": "ant_us_phoenix",
+      "name": "McMurdo Station (Phoenix Airfield)",
+      "side": "blue",
+      "nation": "US",
+      "kind": "AirBase",
+      "lat": -77.824,
+      "lon": 166.754,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "wpac_guam_naval_base_apra_harbor",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 150,
+        "lat": -77.824,
+        "lon": 166.754
+      }
+    },
+    {
+      "id": "ant_uk_rothera",
+      "name": "Rothera Air Facility",
+      "side": "blue",
+      "nation": "UK",
+      "kind": "AirBase",
+      "lat": -67.565,
+      "lon": -68.144,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "satl_falklands_mare_harbour",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 180,
+        "lat": -67.565,
+        "lon": -68.144
+      }
+    },
+    {
+      "id": "ant_chl_marsh",
+      "name": "Teniente Marsh Airfield (King George Island)",
+      "side": "blue",
+      "nation": "Chile",
+      "kind": "AirBase",
+      "lat": -62.183,
+      "lon": -58.955,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chl_punta_arenas",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 110,
+        "lat": -62.183,
+        "lon": -58.955
+      }
+    },
+    {
+      "id": "ant_nor_troll",
+      "name": "Troll Airfield",
+      "side": "blue",
+      "nation": "Norway",
+      "kind": "AirBase",
+      "lat": -71.957,
+      "lon": 2.453,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_nor_haakonsvern",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 120,
+        "lat": -71.957,
+        "lon": 2.453
+      }
+    },
+    {
+      "id": "ant_rus_novo",
+      "name": "Novolazarevskaya Airfield",
+      "side": "red",
+      "nation": "Russia",
+      "kind": "AirBase",
+      "lat": -70.846,
+      "lon": 11.846,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_rus_severomorsk",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 100,
+        "lat": -70.846,
+        "lon": 11.846
+      }
+    },
+    {
+      "id": "ant_chn_zhongshan",
+      "name": "Zhongshan Ice Airfield",
+      "side": "red",
+      "nation": "China",
+      "kind": "AirBase",
+      "lat": -69.399,
+      "lon": 76.372,
+      "income": 0,
+      "startShare": 0.25,
+      "supplyFrom": "home_chn_zhanjiang",
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 120,
+        "lat": -69.399,
+        "lon": 76.372
+      }
     }
   ],
   "labels": [
@@ -3957,6 +4542,46 @@
       "text": "Vilkitsky Strait",
       "lat": 78.3,
       "lon": 106.5
+    },
+    {
+      "text": "Cape of Good Hope",
+      "lat": -36.0,
+      "lon": 18.5
+    },
+    {
+      "text": "Gulf of Aden",
+      "lat": 12.5,
+      "lon": 48.0
+    },
+    {
+      "text": "Canary Islands",
+      "lat": 29.5,
+      "lon": -17.5
+    },
+    {
+      "text": "Ascension Island",
+      "lat": -7.2,
+      "lon": -14.4
+    },
+    {
+      "text": "South Georgia",
+      "lat": -55.3,
+      "lon": -36.5
+    },
+    {
+      "text": "Kerguelen",
+      "lat": -50.3,
+      "lon": 69.5
+    },
+    {
+      "text": "Weddell Sea",
+      "lat": -72.0,
+      "lon": -45.0
+    },
+    {
+      "text": "Ross Sea",
+      "lat": -75.5,
+      "lon": 178.0
     }
   ],
   "forces": [
@@ -7593,6 +8218,315 @@
       "units": [
         "usaf_stratotanker x2"
       ]
+    },
+    {
+      "name": "Mers El Kebir Naval Base harbour",
+      "side": "red",
+      "base": "afr_dza_mers_el_kebir",
+      "type": "Surface",
+      "units": [
+        "plan_type_056a named El Moutassadi (940)",
+        "wp_mrk_nanuchka x2 named Rais Hamidou (801); Salah Rais (802)"
+      ]
+    },
+    {
+      "name": "Mers El Kebir Naval Base submarines",
+      "side": "red",
+      "base": "afr_dza_mers_el_kebir",
+      "type": "Surface",
+      "units": [
+        "wp_ss_improved_kilo named Messali El Hadj (021)",
+        "wp_ss_kilo x2 named Rais Hadj Mubarek (012); El Hadj Slimane (013)"
+      ]
+    },
+    {
+      "name": "Algerian Kilo, Alboran Sea",
+      "side": "red",
+      "base": "afr_dza_mers_el_kebir",
+      "type": "Surface",
+      "at": [
+        36.3,
+        -1.6
+      ],
+      "units": [
+        "wp_ss_improved_kilo named Akram Pacha (022)"
+      ]
+    },
+    {
+      "name": "Oum El Bouaghi Air Base Su-30MKA",
+      "side": "red",
+      "base": "afr_dza_oum_el_bouaghi",
+      "type": "Air",
+      "units": [
+        "wp_su-30sm x12"
+      ]
+    },
+    {
+      "name": "Tamanrasset Air Base Mi-24 Superhind",
+      "side": "red",
+      "base": "afr_dza_tamanrasset",
+      "type": "Air",
+      "units": [
+        "wp_mi-24vp x4"
+      ]
+    },
+    {
+      "name": "Ksar Sghir Naval Base harbour",
+      "side": "blue",
+      "base": "afr_mar_ksar_sghir",
+      "type": "Surface",
+      "units": [
+        "fr_ffg_aquitaine_asw named Mohammed VI (701)",
+        "ae_ffg_descubierta named Lieutenant Colonel Errhamani (501)"
+      ]
+    },
+    {
+      "name": "Casablanca Naval Base harbour",
+      "side": "blue",
+      "base": "afr_mar_casablanca",
+      "type": "Surface",
+      "units": [
+        "fr_ffg_lafayette_version_opv x2 named Mohammed V (611); Hassan II (612)"
+      ]
+    },
+    {
+      "name": "Ben Guerir Air Base F-16C Block 52+",
+      "side": "blue",
+      "base": "afr_mar_ben_guerir",
+      "type": "Air",
+      "units": [
+        "usaf_f-16cm-bl52d x12"
+      ]
+    },
+    {
+      "name": "Meknes Air Base F-5E Tiger II",
+      "side": "blue",
+      "base": "afr_mar_meknes",
+      "type": "Air",
+      "units": [
+        "usaf_f-5e x8"
+      ]
+    },
+    {
+      "name": "Naval Base Simon's Town harbour",
+      "side": "red",
+      "base": "afr_zaf_simons_town",
+      "type": "Surface",
+      "units": [
+        "ran_ffh_anzac x2 named SAS Amatola (F145); SAS Spioenkop (F147)"
+      ]
+    },
+    {
+      "name": "Naval Base Simon's Town submarines",
+      "side": "red",
+      "base": "afr_zaf_simons_town",
+      "type": "Surface",
+      "units": [
+        "ch_ss_thomson_mlu named SAS Manthatisi (S101)"
+      ]
+    },
+    {
+      "name": "South African Cape patrol",
+      "side": "red",
+      "base": "afr_zaf_simons_town",
+      "type": "Surface",
+      "at": [
+        -35.3,
+        18.9
+      ],
+      "units": [
+        "ran_ffh_anzac named SAS Mendi (F148)"
+      ]
+    },
+    {
+      "name": "Naval Base Durban harbour",
+      "side": "red",
+      "base": "afr_zaf_durban",
+      "type": "Surface",
+      "units": [
+        "ran_ffh_anzac named SAS Isandlwana (F146)"
+      ]
+    },
+    {
+      "name": "Air Force Base Makhado Gripen C",
+      "side": "red",
+      "base": "afr_zaf_makhado",
+      "type": "Air",
+      "units": [
+        "mr_gripen_jas39c x10"
+      ]
+    },
+    {
+      "name": "Air Force Base Waterkloof C-130BZ",
+      "side": "red",
+      "base": "afr_zaf_waterkloof",
+      "type": "Air",
+      "units": [
+        "usaf_c-130 x2"
+      ]
+    },
+    {
+      "name": "Western Naval Command (Lagos) harbour",
+      "side": "blue",
+      "base": "afr_nga_lagos",
+      "type": "Surface",
+      "units": [
+        "phl_ff_hamilton x2 named NNS Thunder (F90); NNS Okpabana (F93)"
+      ]
+    },
+    {
+      "name": "Makurdi Air Base JF-17 Thunder",
+      "side": "blue",
+      "base": "afr_nga_makurdi",
+      "type": "Air",
+      "units": [
+        "paf_jf-17_blk_ii x3"
+      ]
+    },
+    {
+      "name": "Mtongwe Naval Base (Mombasa) harbour",
+      "side": "blue",
+      "base": "afr_ken_mombasa",
+      "type": "Surface",
+      "units": [
+        "rn_opv_river_batch2 named KNS Jasiri (P3124)"
+      ]
+    },
+    {
+      "name": "Laikipia Air Base F-5E Tiger II",
+      "side": "blue",
+      "base": "afr_ken_laikipia",
+      "type": "Air",
+      "units": [
+        "usaf_f-5e x8"
+      ]
+    },
+    {
+      "name": "Camp Simba (Manda Bay) MQ-9A",
+      "side": "blue",
+      "base": "afr_us_manda_bay",
+      "type": "Air",
+      "units": [
+        "usaf_mq-9a x2"
+      ]
+    },
+    {
+      "name": "RAF Ascension Island A400M Atlas",
+      "side": "blue",
+      "base": "afr_uk_ascension",
+      "type": "Air",
+      "units": [
+        "uk_a400m_airdroop-para"
+      ]
+    },
+    {
+      "name": "RAF Ascension Island Voyager",
+      "side": "blue",
+      "base": "afr_uk_ascension",
+      "type": "Air",
+      "units": [
+        "uk_a330_mrtt"
+      ]
+    },
+    {
+      "name": "Las Palmas Naval Base harbour",
+      "side": "blue",
+      "base": "afr_esp_las_palmas",
+      "type": "Surface",
+      "units": [
+        "ae_opv_meteoro x2 named Rayo (P-42); Tornado (P-44)"
+      ]
+    },
+    {
+      "name": "Gando Air Base Eurofighter",
+      "side": "blue",
+      "base": "afr_esp_gando",
+      "type": "Air",
+      "units": [
+        "spa_ef2000 x8"
+      ]
+    },
+    {
+      "name": "Le Port (Reunion) frigates",
+      "side": "blue",
+      "base": "south_reunion",
+      "type": "Surface",
+      "units": [
+        "fr_ffg_lafayette_version_opv x2 named Floreal (F730); Nivose (F732)"
+      ]
+    },
+    {
+      "name": "Agalega Airfield P-8I Neptune",
+      "side": "blue",
+      "base": "afr_ind_agalega",
+      "type": "Air",
+      "units": [
+        "usn_p8"
+      ]
+    },
+    {
+      "name": "Camp TURKSOM (Mogadishu) A400M",
+      "side": "blue",
+      "base": "afr_tur_mogadishu",
+      "type": "Air",
+      "units": [
+        "tur_a400m_airdroop-para"
+      ]
+    },
+    {
+      "name": "Berenice Naval Base harbour",
+      "side": "blue",
+      "base": "afr_egy_berenice",
+      "type": "Surface",
+      "units": [
+        "fr_lhd_mistral named Anwar El Sadat (L1020)",
+        "fr_ffg_aquitaine_asw named Tahya Misr (FFG-1001)"
+      ]
+    },
+    {
+      "name": "Berenice Air Base Rafale EM",
+      "side": "blue",
+      "base": "afr_egy_berenice_air",
+      "type": "Air",
+      "units": [
+        "exp_rafale_c_l x6"
+      ]
+    },
+    {
+      "name": "Maaten al-Sarra Mi-24",
+      "side": "red",
+      "base": "afr_rus_maaten_al_sarra",
+      "type": "Air",
+      "units": [
+        "wp_mi-24vp x2"
+      ]
+    },
+    {
+      "name": "Maaten al-Sarra Il-76MD",
+      "side": "red",
+      "base": "afr_rus_maaten_al_sarra",
+      "type": "Air",
+      "units": [
+        "wp_il-76md"
+      ]
+    },
+    {
+      "name": "Ouagadougou Mi-8",
+      "side": "red",
+      "base": "afr_rus_ouagadougou",
+      "type": "Air",
+      "units": [
+        "wp_mi-8tv x2"
+      ]
+    },
+    {
+      "name": "Russian Red Sea detachment",
+      "side": "red",
+      "base": "afr_rus_port_sudan",
+      "type": "Surface",
+      "units": [
+        "rfn_cvt_20380_3-6"
+      ]
     }
   ],
   "fogOfWar": true,
@@ -8949,6 +9883,49 @@
         [
           70.991,
           184.21
+        ]
+      ]
+    },
+    {
+      "force": "Algerian Kilo, Alboran Sea",
+      "hold": true,
+      "points": [
+        [
+          36.883,
+          -1.6
+        ],
+        [
+          36.298,
+          -0.877
+        ],
+        [
+          35.717,
+          -1.6
+        ],
+        [
+          36.298,
+          -2.323
+        ]
+      ]
+    },
+    {
+      "force": "South African Cape patrol",
+      "points": [
+        [
+          -34.717,
+          18.9
+        ],
+        [
+          -35.298,
+          19.614
+        ],
+        [
+          -35.883,
+          18.9
+        ],
+        [
+          -35.298,
+          18.186
         ]
       ]
     }
@@ -22976,6 +23953,21 @@
       ],
       "Vietnam": [
         "wp_mlrs_bm-21"
+      ],
+      "Morocco": [
+        "usa_spa_m109a2"
+      ],
+      "Nigeria": [
+        "wp_mlrs_bm-21"
+      ],
+      "Kenya": [
+        "usa_spa_m109a2"
+      ],
+      "Algeria": [
+        "wp_spa_2s3"
+      ],
+      "South_Africa": [
+        "usa_spa_m109a2"
       ]
     },
     "airDefence": {
@@ -23100,6 +24092,21 @@
       ],
       "Vietnam": [
         "wp_sam_site_sa_20a"
+      ],
+      "Morocco": [
+        "usa_aaa_vulcan"
+      ],
+      "Nigeria": [
+        "fr_sam_roland_launcher"
+      ],
+      "Kenya": [
+        "nato_aaa_gdf"
+      ],
+      "Algeria": [
+        "wp_sam_site_sa_20b"
+      ],
+      "South_Africa": [
+        "nato_aaa_gdf"
       ]
     },
     "troops": {
@@ -23274,6 +24281,27 @@
         "wp_mbt_t-55",
         "wp_ifv_bmp-1",
         "wp_spaa_zsu-23-4"
+      ],
+      "Morocco": [
+        "usa_mbt_m1a1hc",
+        "usa_mbt_m60",
+        "usa_apc_m113"
+      ],
+      "Nigeria": [
+        "wp_mbt_t-72a",
+        "wp_mbt_t-55"
+      ],
+      "Kenya": [
+        "rn_mbt_mk13",
+        "usa_apc_m113"
+      ],
+      "Algeria": [
+        "wp_mbt_t-72a",
+        "wp_ifv_bmp-2"
+      ],
+      "South_Africa": [
+        "rn_mbt_mk13",
+        "uk_ifv_fv510"
       ]
     },
     "garrisonSize": {
@@ -23482,6 +24510,29 @@
       "Vietnam": [
         "civ_ms_bulk",
         "civ_ms_freighter_a"
+      ],
+      "Morocco": [
+        "civ_ms_sealift_pacific",
+        "civ_ms_c8",
+        "civ_ms_roro_a"
+      ],
+      "Nigeria": [
+        "civ_ms_sealift_pacific",
+        "civ_ms_c8",
+        "civ_ms_roro_a"
+      ],
+      "Kenya": [
+        "civ_ms_sealift_pacific",
+        "civ_ms_c8",
+        "civ_ms_roro_a"
+      ],
+      "Algeria": [
+        "civ_ms_bulk",
+        "civ_ms_freighter_a"
+      ],
+      "South_Africa": [
+        "civ_ms_bulk",
+        "civ_ms_freighter_a"
       ]
     },
     "escorts": {
@@ -23522,7 +24573,12 @@
       "North_Korea": "plan_type_054a_p5",
       "Pakistan": "plan_type_054a_p5",
       "Russia": "rfn_ffg_22350_1-4",
-      "Vietnam": "plan_type_054a_p5"
+      "Vietnam": "plan_type_054a_p5",
+      "Morocco": "ae_ffg_descubierta",
+      "Nigeria": "phl_ff_hamilton",
+      "Kenya": "rn_opv_river_batch2",
+      "Algeria": "plan_type_056a",
+      "South_Africa": "ran_ffh_anzac"
     },
     "airlifts": {
       "Australia": "usmc_kc-130j",
@@ -23562,7 +24618,12 @@
       "North_Korea": "plaaf_y-20a",
       "Pakistan": "plaaf_y-20a",
       "Russia": "wp_il-76md",
-      "Vietnam": "plaaf_y-20a"
+      "Vietnam": "plaaf_y-20a",
+      "Morocco": "usaf_c-130",
+      "Nigeria": "usaf_c-130",
+      "Kenya": "usaf_c-130",
+      "Algeria": "wp_il-76md",
+      "South_Africa": "usaf_c-130"
     }
   },
   "spyShips": {
@@ -24449,6 +25510,130 @@
           [
             64.45,
             194.5
+          ]
+        ]
+      },
+      {
+        "name": "West Africa: Strait of Gibraltar to Dakar",
+        "weight": 2,
+        "points": [
+          [
+            35.9,
+            -6.3
+          ],
+          [
+            33.5,
+            -9.5
+          ],
+          [
+            28.6,
+            -13.2
+          ],
+          [
+            24.0,
+            -17.0
+          ],
+          [
+            20.5,
+            -18.2
+          ],
+          [
+            15.0,
+            -18.2
+          ]
+        ]
+      },
+      {
+        "name": "Gulf of Guinea: Dakar to Lagos",
+        "weight": 2,
+        "points": [
+          [
+            15.0,
+            -18.2
+          ],
+          [
+            9.0,
+            -15.5
+          ],
+          [
+            4.0,
+            -9.0
+          ],
+          [
+            4.0,
+            -3.0
+          ],
+          [
+            5.6,
+            2.5
+          ],
+          [
+            6.2,
+            3.4
+          ]
+        ]
+      },
+      {
+        "name": "Gulf of Guinea to the Cape",
+        "weight": 2,
+        "points": [
+          [
+            5.6,
+            2.5
+          ],
+          [
+            0.0,
+            5.0
+          ],
+          [
+            -8.0,
+            11.5
+          ],
+          [
+            -17.0,
+            10.5
+          ],
+          [
+            -28.0,
+            14.0
+          ],
+          [
+            -34.5,
+            17.5
+          ],
+          [
+            -36.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        "name": "East Africa: Mozambique Channel to Mombasa and the Gulf of Aden",
+        "weight": 2,
+        "points": [
+          [
+            -9.0,
+            42.0
+          ],
+          [
+            -4.2,
+            40.0
+          ],
+          [
+            1.5,
+            46.5
+          ],
+          [
+            7.0,
+            51.0
+          ],
+          [
+            12.2,
+            52.0
+          ],
+          [
+            12.5,
+            50.5
           ]
         ]
       }

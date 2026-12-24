@@ -23,6 +23,9 @@ import arctic_theatre  # noqa: E402
 ARCTIC_BASES, ARCTIC_FORCES, ARCTIC_PATROLS = (len(arctic_theatre.BASES), len(arctic_theatre.FORCES),
                                                len(arctic_theatre.PATROLS))
 ARCTIC_CARGO = sum(bool(f.get("cargo")) for f in arctic_theatre.FORCES)
+import africa_antarctica  # noqa: E402
+AFRICA_BASES, AFRICA_FORCES, AFRICA_PATROLS = (len(africa_antarctica.BASES), len(africa_antarctica.FORCES),
+                                               len(africa_antarctica.PATROLS))
 DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
 
 
@@ -74,10 +77,11 @@ class RegionalExpansionTest(unittest.TestCase):
         south = southern_access.data()
         left, lacks = set(south["forces_removed"]), set(south["default_build_lacks"])
         self.assertEqual(len(self.variant["bases"]),
-                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]))
+                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]) + AFRICA_BASES)
         self.assertEqual(len(self.variant["forces"]),
-                         len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES - len(left))
-        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS)
+                         len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES + AFRICA_FORCES - len(left))
+        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS
+                         + AFRICA_PATROLS)
         self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks))
         kept = []
         for force in self.original["forces"]:
@@ -100,9 +104,10 @@ class RegionalExpansionTest(unittest.TestCase):
         bases = {b["id"]: b for b in self.variant["bases"]}
         red_detail = sum(bases[s["base"]]["side"] == "red" for s in fleet_detail.NEW_FORCES)
         red_arctic = sum(f["side"] == "red" for f in arctic_theatre.FORCES)
+        red_africa = sum(bases[f["base"]]["side"] == "red" for f in africa_antarctica.FORCES)
         red_left = sum(f["side"] == "red" and f["name"] in left for f in builder_world_before_122(self))
         self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]),
-                         123 + red_detail + red_arctic - red_left)
+                         123 + red_detail + red_arctic + red_africa - red_left)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
         # The JSON is generated, never hand-patched: the same builder and

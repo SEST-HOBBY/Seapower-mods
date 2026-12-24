@@ -102,9 +102,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 232 |
-| Force groups | 345 |
-| Patrol routes | 64 |
+| Bases | 268 |
+| Force groups | 378 |
+| Patrol routes | 66 |
 | Recruitment (shipyard) entries | 1,758 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
@@ -115,8 +115,10 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 **The two sides.**
 
-- **Blue: "United States and partners"** (31 nations, including Australia, Japan, the UK, France and others).
-- **Red: "China, Russia and their partners"** (China, Russia, Iran, North Korea, Vietnam, Indonesia and Pakistan).
+- **Blue: "United States and partners"** (34 nations, including Australia, Japan, the UK, France and others; in Africa: Egypt, Morocco, Nigeria and Kenya).
+- **Red: "China, Russia and their partners"** (China, Russia, Iran, North Korea, Vietnam, Indonesia, Pakistan, Algeria and South Africa).
+
+**Africa and Antarctica.** Five African navies are in the world: Morocco, Nigeria and Kenya with the coalition, Algeria and South Africa with Red. The sides are a design choice, as all of GCO's are: the game has two sides and no neutrals, Algeria is armed almost wholly from Russia, and South Africa, which is non-aligned, exercises at sea with Russia and China. The collection has no ships or aircraft of these five nations, so each force uses the type the nation operates where another navy's copy exists (Algeria's Kilos, Morocco's FREMM, South Africa's Gripens and Type 209 boats, Nigeria's ex-US cutters and JF-17s) and the closest type where none does (an Anzac frigate for South Africa's Valour class). Around them are the real foreign bases: Ascension Island, the Canary Islands, Mayotte, Manda Bay, Agalega, Mogadishu and Berenice for the coalition, and Russia's detachments in Libya and the Sahel. Port Sudan as a Russian logistics point is an assumption: that agreement has not opened. Antarctica has the logistics airfields of nations already in the war (McMurdo, Rothera, Teniente Marsh, Troll, Novolazarevskaya, Zhongshan) and no forces: the Antarctic Treaty forbids military bases there, and on 1 October the sea ice is at its widest.
 
 **How to start it.**
 
