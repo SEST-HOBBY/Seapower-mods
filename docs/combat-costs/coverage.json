@@ -940,6 +940,16 @@
         "CurrentYearCost": "1500000",
         "Category": "Torpedo"
       },
+      "jp_12ssm_705": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "jp_88ssm_705": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "jp_aam-3": {
         "WeaponCosts": "59000",
         "CurrentYearCost": "200000",
@@ -964,6 +974,61 @@
         "WeaponCosts": "1500000",
         "CurrentYearCost": "3650000",
         "Category": "ASM"
+      },
+      "jp_cal_105mm_705": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "jp_cal_12.7mm_705": {
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
+        "Category": "Gun"
+      },
+      "jp_cal_120mm_705": {
+        "WeaponCosts": "4000",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
+      },
+      "jp_cal_120mmmortar_705": {
+        "WeaponCosts": "4000",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
+      },
+      "jp_cal_155mm_705": {
+        "WeaponCosts": "8000",
+        "CurrentYearCost": "8000",
+        "Category": "Gun"
+      },
+      "jp_cal_25mm_705": {
+        "WeaponCosts": "65",
+        "CurrentYearCost": "65",
+        "Category": "Gun"
+      },
+      "jp_cal_30mm_705": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "jp_cal_40mm_705": {
+        "WeaponCosts": "250",
+        "CurrentYearCost": "250",
+        "Category": "Gun"
+      },
+      "jp_cal_81mm_705": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "jp_cal_81mmsmoke_705": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "jp_chusam_705": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
       },
       "jp_jaaq-2": {
         "WeaponCosts": "3000000",
@@ -6668,6 +6733,96 @@
         "CurrentYearCost": "1000000",
         "Category": "Vehicle"
       },
+      "jp_12ssmhtfixed": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "jp_88ssm74": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_88ssm74fixed": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "jp_chusam_aesa_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_chusam_aesafixed_705": {
+        "LandCosts": "25000000",
+        "CurrentYearCost": "25000000",
+        "Category": "Radar"
+      },
+      "jp_chusam_launcher_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_chusam_launcherfixed_705": {
+        "LandCosts": "5000000",
+        "CurrentYearCost": "5000000",
+        "Category": "SAM platform"
+      },
+      "jp_hmv_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_hmvcv_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_hmvrec_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_sam_site_jp_chusam_705": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
+      },
+      "jp_type10_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type16_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type25rec_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type87_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type90_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type96_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type99_705": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
       "jsdf_apc_type60": {
         "LandCosts": "3000000",
         "CurrentYearCost": "3000000",
@@ -7967,6 +8122,16 @@
         "LandCosts": "3000000",
         "CurrentYearCost": "3000000",
         "Category": "Armour"
+      },
+      "usa_m1064a3_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "usa_m125a1_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
       },
       "usa_mbt_abrams": {
         "LandCosts": "8000000",
@@ -24582,6 +24747,762 @@
     },
     {
       "kind": "land",
+      "target": "jp_12ssmhtfixed",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_88ssm74",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_88ssm74fixed",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_chusam_aesa_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_chusam_aesafixed_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "one radar installation/vehicle hardware proxy, not the whole defence system",
+      "fields": {
+        "LandCosts": "25000000",
+        "CurrentYearCost": "25000000",
+        "Category": "Radar"
+      },
+      "completion": {
+        "model": "radar",
+        "historical": "25000000",
+        "current": "25000000",
+        "category": "Radar",
+        "source": null,
+        "basis": "one radar installation/vehicle hardware proxy, not the whole defence system",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500000",
+        "current_high": "50000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_chusam_launcher_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_chusam_launcherfixed_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+      "fields": {
+        "LandCosts": "5000000",
+        "CurrentYearCost": "5000000",
+        "Category": "SAM platform"
+      },
+      "completion": {
+        "model": "sam_launcher",
+        "historical": "5000000",
+        "current": "5000000",
+        "category": "SAM platform",
+        "source": null,
+        "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500000",
+        "current_high": "10000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_hmv_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_hmvcv_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_hmvrec_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_sam_site_jp_chusam_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+      "fields": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
+      },
+      "completion": {
+        "model": "land_sam",
+        "historical": "12000000",
+        "current": "12000000",
+        "category": "SAM platform",
+        "source": null,
+        "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "6000000",
+        "current_high": "24000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type10_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type16_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type25rec_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type87_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type90_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type96_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type99_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
+      "completion": {
+        "model": "tank",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Armour",
+        "source": null,
+        "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "jsdf_apc_type60",
       "origin": "completion",
       "source": null,
@@ -35714,6 +36635,90 @@
         "confidence": "rough model",
         "current_low": "1500000",
         "current_high": "6000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "usa_m1064a3_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "usa_m125a1_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -55120,6 +56125,90 @@
     },
     {
       "kind": "weapon",
+      "target": "jp_12ssm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_88ssm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2000000",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "jp_aam-3",
       "origin": "completion",
       "source": "dts_aim-9m",
@@ -55321,6 +56410,468 @@
         {
           "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_105mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "3000",
+        "current": "3000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1500",
+        "current_high": "6000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_12.7mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "5",
+        "current": "5",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "3",
+        "current_high": "10",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_120mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "4000",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "4000",
+        "current": "4000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2000",
+        "current_high": "8000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_120mmmortar_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "4000",
+        "CurrentYearCost": "4000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "4000",
+        "current": "4000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2000",
+        "current_high": "8000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_155mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "8000",
+        "CurrentYearCost": "8000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "8000",
+        "current": "8000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000",
+        "current_high": "16000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_25mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "65",
+        "CurrentYearCost": "65",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "65",
+        "current": "65",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "33",
+        "current_high": "130",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_30mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_40mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "250",
+        "CurrentYearCost": "250",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "250",
+        "current": "250",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "125",
+        "current_high": "500",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_81mm_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "3000",
+        "current": "3000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1500",
+        "current_high": "6000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_cal_81mmsmoke_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "3000",
+        "CurrentYearCost": "3000",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "3000",
+        "current": "3000",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1500",
+        "current_high": "6000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "jp_chusam_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "2500000",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -79135,9 +80686,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2583,
-      "historical_known": 2583,
-      "current_known": 2583,
+      "eligible": 2595,
+      "historical_known": 2595,
+      "current_known": 2595,
       "sest_eligible": 157,
       "sest_historical_known": 157,
       "sest_current_known": 157,
@@ -79162,9 +80713,9 @@
       "unknown": []
     },
     "land": {
-      "eligible": 582,
-      "historical_known": 582,
-      "current_known": 582,
+      "eligible": 602,
+      "historical_known": 602,
+      "current_known": 602,
       "sest_eligible": 27,
       "sest_historical_known": 27,
       "sest_current_known": 27,
@@ -91498,27 +93049,79 @@
       },
       {
         "kind": "weapon",
-        "id": "jp_12ssm",
+        "id": "jp_12ssm_705",
         "owner": "3470643173",
-        "path": "mods-source/3470643173/ammunition/jp_12ssm.ini",
+        "path": "mods-source/3470643173/ammunition/jp_12ssm_705.ini",
         "category": "ASM",
         "type": "Missile",
-        "historical": "985000",
-        "current": "3070000",
+        "historical": "2000000",
+        "current": "2000000",
         "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
+          "historical": "rough model",
+          "current": "rough model"
         },
         "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
         },
-        "completion": null,
+        "completion": {
+          "model": "asm",
+          "historical": "2000000",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
         "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000",
+        "current_high": "4000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_88ssm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_88ssm_705.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "2000000",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -91709,6 +93312,424 @@
         "historical_reference_year": null,
         "current_low": "1825000",
         "current_high": "7300000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_105mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_105mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "3000",
+        "current": "3000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "3000",
+          "current": "3000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1500",
+          "current_high": "6000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1500",
+        "current_high": "6000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_12.7mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_12.7mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "5",
+        "current": "5",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "5",
+          "current": "5",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "3",
+          "current_high": "10",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "3",
+        "current_high": "10"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_120mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_120mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "4000",
+        "current": "4000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "4000",
+          "current": "4000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2000",
+          "current_high": "8000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2000",
+        "current_high": "8000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_120mmmortar_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_120mmmortar_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "4000",
+        "current": "4000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "4000",
+          "current": "4000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2000",
+          "current_high": "8000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2000",
+        "current_high": "8000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_155mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_155mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "8000",
+        "current": "8000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "8000",
+          "current": "8000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000",
+          "current_high": "16000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000",
+        "current_high": "16000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_25mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_25mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "65",
+        "current": "65",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "65",
+          "current": "65",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "33",
+          "current_high": "130",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "33",
+        "current_high": "130"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_30mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_30mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_40mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_40mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "250",
+        "current": "250",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "250",
+          "current": "250",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "125",
+          "current_high": "500",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "125",
+        "current_high": "500"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_81mm_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_81mm_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "3000",
+        "current": "3000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "3000",
+          "current": "3000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1500",
+          "current_high": "6000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1500",
+        "current_high": "6000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_cal_81mmsmoke_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_cal_81mmsmoke_705.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "3000",
+        "current": "3000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "3000",
+          "current": "3000",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1500",
+          "current_high": "6000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1500",
+        "current_high": "6000"
+      },
+      {
+        "kind": "weapon",
+        "id": "jp_chusam_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/ammunition/jp_chusam_705.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "2500000",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "2500000",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1250000",
+        "current_high": "5000000"
       },
       {
         "kind": "weapon",
@@ -209682,6 +211703,690 @@
       },
       {
         "kind": "land",
+        "id": "jp_12ssmhtfixed",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_12ssmhtfixed.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_88ssm74",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_88ssm74.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_88ssm74fixed",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_88ssm74fixed.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_chusam_aesa_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_chusam_aesa_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_chusam_aesafixed_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_chusam_aesafixed_705.ini",
+        "category": "Radar",
+        "type": "Radar",
+        "historical": "25000000",
+        "current": "25000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one radar installation/vehicle hardware proxy, not the whole defence system",
+          "current": "one radar installation/vehicle hardware proxy, not the whole defence system"
+        },
+        "completion": {
+          "model": "radar",
+          "historical": "25000000",
+          "current": "25000000",
+          "category": "Radar",
+          "source": null,
+          "basis": "one radar installation/vehicle hardware proxy, not the whole defence system",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500000",
+          "current_high": "50000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500000",
+        "current_high": "50000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_chusam_launcher_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_chusam_launcher_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_chusam_launcherfixed_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_chusam_launcherfixed_705.ini",
+        "category": "SAM platform",
+        "type": "SAM",
+        "historical": "5000000",
+        "current": "5000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+          "current": "one separate SAM launcher vehicle/trailer, ammunition excluded"
+        },
+        "completion": {
+          "model": "sam_launcher",
+          "historical": "5000000",
+          "current": "5000000",
+          "category": "SAM platform",
+          "source": null,
+          "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500000",
+          "current_high": "10000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500000",
+        "current_high": "10000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_hmv_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_hmv_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_hmvcv_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_hmvcv_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_hmvrec_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_hmvrec_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_sam_site_jp_chusam_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_sam_site_jp_chusam_705.ini",
+        "category": "SAM platform",
+        "type": "SAM",
+        "historical": "12000000",
+        "current": "12000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "current": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded"
+        },
+        "completion": {
+          "model": "land_sam",
+          "historical": "12000000",
+          "current": "12000000",
+          "category": "SAM platform",
+          "source": null,
+          "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "6000000",
+          "current_high": "24000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "6000000",
+        "current_high": "24000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type10_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type10_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type16_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type16_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type25rec_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type25rec_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type87_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type87_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type90_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type90_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type96_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type96_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type99_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/jp_type99_705.ini",
+        "category": "Armour",
+        "type": "MobileUnit",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "current": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "tank",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Armour",
+          "source": null,
+          "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
+      },
+      {
+        "kind": "land",
         "id": "jsdf_apc_type60",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/jsdf_apc_type60.ini",
@@ -219734,6 +222439,82 @@
       },
       {
         "kind": "land",
+        "id": "usa_m1064a3_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/usa_m1064a3_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "usa_m125a1_705",
+        "owner": "3470643173",
+        "path": "mods-source/3470643173/land_units/usa_m125a1_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
         "id": "usa_mbt_abrams",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/usa_mbt_abrams.ini",
@@ -226826,21 +229607,21 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1331,
+      "weapon": 1357,
       "vessel": 200,
       "aircraft": 230,
-      "land": 1137
+      "land": 1177
     },
-    "known_fields_preserved": 7712,
+    "known_fields_preserved": 7710,
     "category_counts": {
       "Ballistic": 27,
       "Decoy": 73,
-      "Gun": 255,
-      "ASM": 419,
+      "Gun": 265,
+      "ASM": 420,
       "AAM": 274,
       "Rocket": 37,
       "Pod": 265,
-      "SAM": 338,
+      "SAM": 339,
       "ATGM": 45,
       "Ignore": 32,
       "Other": 79,
@@ -226925,12 +229706,12 @@
       "Aircraft": 1010,
       "Installation": 42,
       "AAA": 19,
-      "Radar": 71,
-      "Armour": 37,
-      "Vehicle": 112,
-      "SAM platform": 123,
+      "Radar": 72,
+      "Armour": 38,
+      "Vehicle": 126,
+      "SAM platform": 125,
       "Airbase": 54,
-      "Missile site": 61,
+      "Missile site": 63,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,
