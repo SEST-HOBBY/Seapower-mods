@@ -6,7 +6,8 @@
 # Strike F8 window), Contact Log, Combat Cost Tracker, Identify Expanded and
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
-# readout and MNO's own cursor notes kept off each other); and MNO's
+# readout and MNO's own cursor notes kept off each other); the pilot rest memo
+# for crewed squadrons only (DCM's worn-out trigger); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
 # ini save fix, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
@@ -92,6 +93,7 @@ printf 'namespace DynamicCampaignModFork { public static class StandIn {} }\n' >
 mkdir -p "$out/p2027"
 csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dll" "${refargs[@]}" "$out/generated/Pacific2027StandIn.cs"
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
+t PilotRestTests "$here/PilotRestTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
 t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
@@ -167,6 +169,8 @@ run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" 
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run deck-stock-costs mono "$out/DeckStockTests.exe"
