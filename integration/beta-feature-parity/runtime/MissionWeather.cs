@@ -280,6 +280,14 @@ internal static class MissionWeather
             return true;
         }
 
+        public bool Infrared(Vector3 a, Vector3 b, double micron, out double lossDb, out double cloudFactor)
+        {
+            lossDb = 0; cloudFactor = 1;
+            if (!Ready(out double t) || !ToField(a, out double e1, out double n1, out double h1) || !ToField(b, out double e2, out double n2, out double h2)) return false;
+            lossDb = Field.InfraredLossDb(e1, n1, h1, e2, n2, h2, t, Baseline, micron, out cloudFactor);
+            return true;
+        }
+
         public bool Map(out ViewWeather weather)
         {
             weather = default;
@@ -386,7 +394,7 @@ internal static class MissionWeather
         if (now >= nextReport)
         {
             if (nextReport > 0 && (diagnostics || ZoneSensors.Live))
-                Api.Log("mission weather: view " + where + ", now " + d.Applied + "; sensors: " + ZoneSensors.Report() + (diagnostics ? "; " + field.Summary() : ""));
+                Api.Log("mission weather: view " + where + ", now " + d.Applied + "; sensors: " + ZoneSensors.Report() + "; " + SensorWeather.Report() + (diagnostics ? "; " + field.Summary() : ""));
             nextReport = now + report;
         }
     }

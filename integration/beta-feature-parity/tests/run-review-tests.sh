@@ -11,7 +11,8 @@
 # ini save fix, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), gridded weather data sets and the
-# sensors' weather in DCM battles against the game.
+# sensors' weather in DCM battles, and weather for infrared seekers and
+# sonars against the game.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
 # or data/author-images.json (tools/sync_game_builds.py writes both into the
 # plugins), and the features run on it.
@@ -111,6 +112,8 @@ t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeath
 t ZoneSensorTests "$here/ZoneSensorTests.cs"
 t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
 t BattleZonesTests "$here/BattleZonesTests.cs"
+t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+    "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -192,6 +195,7 @@ run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.Run
 run weather-data-sets mono "$out/WeatherGridTests.exe" "$root/tools/tests/weather_grid_sample.json"
 run battle-zone-sensors mono "$out/BattleZonesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$hormuz" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run sensor-weather mono "$out/SensorWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"
