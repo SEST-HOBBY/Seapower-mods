@@ -175,6 +175,11 @@ internal static class SeaIceSheet
     internal static bool SmoothField = true, FarSmooth = true, Surface = true;
     // The concentration the sheet draws from, and the hull contact test with it.
     internal static double PercentAt(double lat, double lon, DateTime date) => SmoothField ? SeaIceBattle.Cache.Smooth(lat, lon, date) : SeaIceBattle.Cache.Percent(lat, lon, date);
+    // SeaIceFacets=1: near chunks shade every 31 m cell by its own face normal, as up to 1.2.3. Seen on
+    // the PC (24 Dec 2026, heavy pack) as a checkerboard of rectangles in different greys, so the
+    // default is now one upward normal, as the 4 km and 16 km chunks always had; the ridge relief
+    // stays in the geometry.
+    internal static bool Facets;
     private static string shaderName = "", mode = "off";
     private static bool started, failed, floeMode;
     // Floes are what is drawn (SeaIceSheetMode=floes or the fallback): the hull contact test reads them.
@@ -304,6 +309,7 @@ internal static class SeaIceSheet
         SmoothField = Policy.TextOption(lines, "SeaIceSmoothField", "1").Trim() != "0";
         FarSmooth = Policy.TextOption(lines, "SeaIceFarSmooth", "1").Trim() != "0";
         Surface = Policy.TextOption(lines, "SeaIceSurface", "1").Trim() != "0";
+        Facets = Policy.TextOption(lines, "SeaIceFacets", "0").Trim() == "1";
         if (int.TryParse(Policy.TextOption(lines, "SeaIceClipTexels", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int ct) && (ct == 0 || (ct >= 32 && ct <= 256))) ClipTexels = ct;
         if (int.TryParse(Policy.TextOption(lines, "SeaIceClipErode", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int ce) && ce >= 0 && ce <= 4) ClipErode = ce;
         root = new GameObject("SEST sea ice");
@@ -631,7 +637,7 @@ internal static class SeaIceSheet
         bool cut = carve != null && carve.Touches(k.I, k.J);
         // a channel next door can push out a floe that straddles the border: the carve goes along (cells unchanged)
         if (carve != null && !cut && !(SeaIceFloes.PushReachM > 0 && carve.TouchesNear(k.I, k.J))) carve = null;
-        var spec = new IceChunkSpec { CentreEastKm = c.East, CentreNorthKm = c.North, SizeKm = size, Cells = cut ? CarveCells : Cells, Underside = true, FlatNormals = k.Level > 0, FreeboardM = FreeboardM, DraftM = Draft(k.Level), RidgeM = k.Level == 0 ? RidgeM : RidgeM * 0.5, EdgePercent = SeaIceBattle.EdgePercent, Seed = seed, Carve = carve, Detail = k.Level == 0, FloeCells = FloeCells };
+        var spec = new IceChunkSpec { CentreEastKm = c.East, CentreNorthKm = c.North, SizeKm = size, Cells = cut ? CarveCells : Cells, Underside = true, FlatNormals = k.Level > 0 || !Facets, FreeboardM = FreeboardM, DraftM = Draft(k.Level), RidgeM = k.Level == 0 ? RidgeM : RidgeM * 0.5, EdgePercent = SeaIceBattle.EdgePercent, Seed = seed, Carve = carve, Detail = k.Level == 0, FloeCells = FloeCells };
         if (FarSmooth && k.Level > 0) spec.FieldKm = IceSheetRule.FarFieldKm(size, Cells);
         int gen = generation;
         float tiling = 1f / (k.Level == 0 ? 60f : k.Level == 1 ? 240f : 960f), offU = 0f, offV = 0f;

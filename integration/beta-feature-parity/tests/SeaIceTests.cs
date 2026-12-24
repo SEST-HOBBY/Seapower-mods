@@ -1706,6 +1706,18 @@ static class SeaIceTests
 
         // Fill.
         var bands = IceMapGeometry.Fill(g, 15);
+        {
+            // 24 Dec 2026: no fill ring runs on for more than MaxRunDegrees of longitude (a ring is drawn only
+            // when all of it projects, so a ring along a whole row of heavy pack was left out), and cutting
+            // the runs loses no cell: the March pack north of Svalbard, as in the PC test at 81.5N 38E
+            var wide = IceMapGrid.For(73.4, 82.4, -4, 80, new DateTime(2029, 3, 10));
+            var wb = IceMapGeometry.Fill(wide, 10);
+            double longest = 0, area = 0;
+            foreach (var band in wb) foreach (var ring in band) { double lo = ring.Min(q => q[1]), hi = ring.Max(q => q[1]); longest = Math.Max(longest, hi - lo); if (ring.Count >= 5 && ring.All(q => q[0] == ring.Min(z => z[0]) || q[0] == ring.Max(z => z[0]))) area += (hi - lo) * (ring.Max(q => q[0]) - ring.Min(q => q[0])); }
+            Check(longest <= IceMapGeometry.MaxRunDegrees + wide.CellLon + 1e-9 && longest >= 1, "map fill: no ring longer than " + IceMapGeometry.MaxRunDegrees + " degrees of longitude (longest " + F(longest) + ")");
+            Check(wb[4].Count > 20, "map fill: the heavy pack (80 % and more) is filled in pieces (" + wb[4].Count + " rings)");
+            Console.WriteLine("map fill, March pack 73-82N: longest ring " + F(longest) + " deg, top band " + wb[4].Count + " rings, " + wide.IceCells + " ice cells");
+        }
         Check(bands.Length == IceMapStyle.BandFloors.Length && bands.Sum(b => b.Count) > 0 && g.IceCells > 100, "fill rings in " + bands.Count(b => b.Count > 0) + " bands, " + g.IceCells + " ice cells");
         foreach (var ring in bands.SelectMany(b => b))
         {
@@ -2272,7 +2284,7 @@ static class SeaIceTests
             Check(Index(floeInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         Check(Index(install, i => i.OpCode.Code == Code.Call && i.Operand is MethodReference mr && mr.Name == "InstallFloes") > Index(install, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "SeaIceSubHeavyPercent"), "floes configured after the heavy-ice percent (the pack field is capped at it)");
         var sheetInstall = rt.GetType("Sest.RuntimeFixes.SeaIceSheet").Methods.Single(m => m.Name == "Install");
-        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceSmoothField", "SeaIceFarSmooth", "SeaIceSurface" })
+        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceSmoothField", "SeaIceFarSmooth", "SeaIceSurface", "SeaIceFacets" })
             Check(Index(sheetInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         foreach (var nm in new[] { "mask", "maskMode", "maskAlpha", "HeightTex", "WAVES" })
             Check(Index(bind, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm) >= 0 || rt.GetType("Sest.RuntimeFixes.CetoClip").NestedTypes.SelectMany(t => t.Methods).Where(m => m.HasBody).Any(m => m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm)), "the calm sea binds Ceto's " + nm);
