@@ -28,6 +28,26 @@ class GcoSectorMapTests(unittest.TestCase):
     def test_both_copies_are_the_same_bake(self):
         self.assertEqual(*[(folder / sectors.FILE).read_bytes() for folder in FOLDERS])
 
+    def test_the_build_brings_it_back_after_a_from_scratch_delete(self):
+        # tools/build_all.py --from-scratch removes the pack folders; the
+        # builder then installs the committed bake (1.2.5 lost the file this way).
+        import shutil
+        import tempfile
+        self.assertEqual((sectors.BAKED / FOLDERS[0].name / sectors.FILE).read_bytes(),
+                         (FOLDERS[0] / sectors.FILE).read_bytes())
+        with tempfile.TemporaryDirectory() as scratch:
+            folder = Path(scratch) / 'dynamic_campaigns' / FOLDERS[0].name
+            folder.mkdir(parents=True)
+            shutil.copy(FOLDERS[0] / 'campaign.json', folder)
+            shutil.copy(FOLDERS[0].parent / 'sea_regions_world.json', folder.parent)
+            made = sectors.install(folder)
+            self.assertEqual(made.read_bytes(), (FOLDERS[0] / sectors.FILE).read_bytes())
+            campaign = json.loads((folder / 'campaign.json').read_text(encoding='utf-8-sig'))
+            campaign['bounds']['latMax'] -= 1
+            (folder / 'campaign.json').write_text(json.dumps(campaign), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Bake again'):
+                sectors.install(folder)
+
     def test_every_fleet_region_is_a_sector(self):
         folder = FOLDERS[0]
         campaign = json.loads((folder / 'campaign.json').read_text(encoding='utf-8-sig'))

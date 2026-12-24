@@ -63,6 +63,13 @@ def ordered_packs():
 # packs that build after its owner, so the owner's own turn cannot write it on
 # a clean tree: there, those packs do not exist yet.
 AFTER_EVERY_PACK = (
+    # GCO's aircraft values (integration/world-sandbox/aircraft_values.py)
+    # read SEST_Combat_Costs' aircraft price list, and SEST_Combat_Costs builds
+    # after SEST_World_Campaign. On --from-scratch that list does not exist in
+    # the world pack's own turn (found 24 Dec 2026 by the gates job), so its
+    # builder runs again here, before the steps that read the built campaign.
+    ("aircraft values from the built price list (SEST_World_Campaign, built again)",
+     "integration/world-sandbox/build_dynamic_campaign.py"),
     # The unit rules (integration/unit-rules) reach every unit of every pack,
     # and SEST_Replenishment's builder writes their patches. Packs that build
     # after it ship units too. SEST_World_Campaign has to build after it,

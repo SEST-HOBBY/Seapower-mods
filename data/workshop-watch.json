@@ -5425,7 +5425,7 @@
    "unit": "dts_agm-158c-3",
    "supplier": "3760871384",
    "mno_copy": false,
-   "uses": 8,
+   "uses": 9,
    "examples": [
     "aircraft/dts_b-52h.ini",
     "aircraft/fr_rafale_b_l.ini"
@@ -5672,9 +5672,10 @@
    "unit": "f16_agm-158c-3",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "ammunition_overwrite/f16_agm-158c-3_SEST_stat.ini"
    ]
   },
   "ammunition/f16_anaaq-33": {
@@ -7028,6 +7029,15 @@
     "aircraft/usaf_f-16cm-bl52d.ini"
    ]
   },
+  "ammunition/usaf_b21_agm-158c": {
+   "unit": "usaf_b21_agm-158c",
+   "supplier": "3821992229",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usaf_b21_agm-158c_SEST_stat.ini"
+   ]
+  },
   "ammunition/usaf_gbu-24": {
    "unit": "usaf_gbu-24",
    "supplier": "3606774881",
@@ -7121,6 +7131,15 @@
    "examples": [
     "aircraft/ran_S-70B-2_Seahawk.ini",
     "aircraft/usn_mh-60r.ini"
+   ]
+  },
+  "ammunition/usn_agm-158c-3": {
+   "unit": "usn_agm-158c-3",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usn_agm-158c-3_SEST_stat.ini"
    ]
   },
   "ammunition/usn_agm-176": {
@@ -19477,8 +19496,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3383,
-  "units_from_required_items": 1923,
+  "units_named": 3385,
+  "units_from_required_items": 1925,
   "names_that_are_not_units": 194,
   "suppliers": 189
  },
