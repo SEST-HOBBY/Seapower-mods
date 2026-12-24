@@ -104,6 +104,56 @@ class Era(unittest.TestCase):
         self.assertEqual(F.years_of(RULES, u, u.variants[1]), (2012, 0))
 
 
+class WhatIf(unittest.TestCase):
+    """A present-day force leaves out the units of an alternate-history mod
+    and designs that were never built, whatever years their files give
+    (seen on the PC, 24 Dec 2026: Arkansas CGN-41, Thomas S. Gates CG-51 and
+    an Alaska-class cruiser drawn for 2028)."""
+
+    MOD = RULES["what_if"]["mods"][0]["id"]
+
+    def test_the_rules_name_the_mod_by_id_and_name(self):
+        for mod in RULES["what_if"]["mods"]:
+            self.assertTrue(str(mod["id"]).isdigit() and mod["name"].strip(), mod)
+
+    def test_a_unit_of_that_mod_is_set_aside_and_its_real_ones_are_not(self):
+        self.assertTrue(F.what_if(RULES, unit("usn_cgn_alaska_vls", origin=self.MOD)))
+        self.assertFalse(F.what_if(RULES, unit("usn_cgn_alaska_vls", origin="3390330875")))
+        self.assertFalse(F.what_if(RULES, unit("ir_ptg_peykaap_2", origin=self.MOD)))        # real, by the rules
+
+    def test_an_mno_copy_is_still_the_mods_unit(self):
+        copy = unit("usn_cg_kansas_late", source="SEST_Replenishment", origin=self.MOD)
+        self.assertTrue(F.what_if(RULES, copy))
+
+    def test_a_design_that_was_never_built_is_set_aside_by_name(self):
+        self.assertTrue(F.what_if(RULES, unit("wp_cv_orel_1991", origin="3417446309")))
+        self.assertFalse(F.what_if(RULES, unit("wp_cv_kuznetsov", origin="_vanilla")))
+
+    def test_a_draw_leaves_them_out_unless_asked(self):
+        units = [unit("usn_ddg_real", origin="3390330875"), unit("usn_cgn_alaska_vls", origin=self.MOD),
+                 unit("usn_ddg_arleigh_concept", origin="3390330875")]
+        us = F.side(RULES, "United States")
+        self.assertEqual({u.name for u, _ in F.eligible(RULES, units, "Vessel", ["Escort"], us, 2028)}, {"usn_ddg_real"})
+        self.assertEqual(len(F.eligible(RULES, units, "Vessel", ["Escort"], us, 2028, with_what_if=True)), 3)
+
+    def test_a_slot_can_ask_for_them(self):
+        units = [unit("usn_ddg_real", origin="3390330875"), unit("usn_cgn_alaska_vls", origin=self.MOD)]
+        keys = {"Type": "usn_ddg_real", "DynamicGenerationMnoForce": "Escort"}
+        req, _ = F.request(RULES, units, "Taskforce1Vessel1", keys, 2028)
+        self.assertFalse(req.what_if)
+        self.assertEqual({u.name for u, _ in F.resolve(RULES, units, req)}, {"usn_ddg_real"})
+        req, _ = F.request(RULES, units, "Taskforce1Vessel1", dict(keys, DynamicGenerationMnoWhatIf="Yes"), 2028)
+        self.assertTrue(req.what_if)
+        self.assertEqual(len(F.resolve(RULES, units, req)), 2)
+
+    def test_same_placed_as_one_of_them_draws_them(self):
+        units = [unit("usn_ddg_real", origin="3390330875"), unit("usn_cgn_alaska_vls", origin=self.MOD)]
+        req, _ = F.request(RULES, units, "Taskforce1Vessel1",
+                           {"Type": "usn_cgn_alaska_vls", "DynamicGenerationMnoForce": "Same"}, 2028)
+        self.assertTrue(req.what_if)
+        self.assertIn("usn_cgn_alaska_vls", {u.name for u, _ in F.resolve(RULES, units, req)})
+
+
 class Sides(unittest.TestCase):
     def test_russia_takes_in_units_still_registered_as_soviet(self):
         self.assertIn("Soviet", F.side(RULES, "Russia"))
@@ -325,6 +375,66 @@ class BuiltMissions(unittest.TestCase):
                 for target in re.findall(r"AttackAtWaypoint,Auto,([^,|]+),", keys.get("Waypoints", "")):
                     self.assertIn(target, ini, f"{path.name} {name}")
                     self.assertNotEqual(target[:10], name[:10])
+
+
+@unittest.skipUnless((ROOT / "mods-source" / "_vanilla" / "original").is_dir(), "needs the captured mods")
+class WhatIfInTheCapture(unittest.TestCase):
+    """The rule over the captured mods and the scenarios as built."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.units = F.census()
+        cls.by_name = {u.name.lower(): u for u in cls.units}
+
+    def test_the_ships_seen_on_the_pc_are_set_aside(self):
+        for name in ("usn_cgn_virginia_vls_refit", "usn_cgn_alaska_vls", "usn_cg_ticonderogaVLS_early"):
+            self.assertTrue(F.what_if(RULES, self.by_name[name.lower()]), name)
+
+    def test_a_unit_another_mod_also_ships_stays_real(self):
+        """The mod holds a file of that name, but the game reads another mod's."""
+        mod = RULES["what_if"]["mods"][0]["id"]
+        for name in ("usn_ffg_constellation", "usn_ssbn_columbia"):
+            self.assertTrue((ROOT / "mods-source" / mod / "vessels" / f"{name}.ini").is_file(), name)
+            self.assertFalse(F.what_if(RULES, self.by_name[name]), name)
+
+    def test_every_real_pattern_and_unit_pattern_still_names_a_unit(self):
+        import fnmatch
+        names = [u.name.lower() for u in self.units]
+        patterns = list(RULES["what_if"]["units"]) + [p for m in RULES["what_if"]["mods"] for p in m.get("real", ())]
+        for pattern in patterns:
+            self.assertTrue(fnmatch.filter(names, pattern.lower()), f"{pattern} matches no captured unit")
+
+    def test_no_built_scenario_lists_one(self):
+        listed = set()
+        for path in MISSIONS.rglob("*.ini"):
+            for row in re.findall(r"^DynamicGenerationAllowedTypes=(.*)$", path.read_text(encoding="utf-8"), re.M):
+                listed.update(entry.split(",")[0].lower() for entry in row.split("|") if entry)
+        self.assertGreater(len(listed), 100)
+        odd = sorted(n for n in listed if n in self.by_name and F.what_if(RULES, self.by_name[n]))
+        self.assertEqual(odd, [])
+
+    def test_the_rule_costs_no_scenario(self):
+        """The same 22 missions are built with the rule as without it."""
+        report = json.loads((HOME / "build-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(report["built"]), 22)
+        self.assertEqual(sorted(report["left_out"]), ["Persian Gulf - Air raid", "Persian Gulf - Submarine barrier"])
+
+    def test_units_of_fiction_are_set_aside(self):
+        for name in ("wp_mig-28", "usaf_f-2a", "ace_f-2a"):
+            self.assertTrue(F.what_if(RULES, self.by_name[name]), name)
+        self.assertFalse(F.what_if(RULES, self.by_name["jp_f-2a"]), "Japan's own F-2A is real")
+
+    def test_retired_aircraft_dated_from_public_records(self):
+        """Viggen left service in 2007, the Greek Mirage 2000EG/BG in 2022; the
+        Greek Mirage 2000-5 flies on."""
+        def serving(name, year):
+            unit = self.by_name[name]
+            return any(F.in_service(RULES, unit, v, year) for v in unit.variants)
+        for name in ("mr_viggen_aj37", "mr_viggen_ajs37", "mr_viggen_ja37", "gre_m2keg", "gre_m2kbg"):
+            self.assertFalse(serving(name, 2028), name)
+        self.assertTrue(serving("mr_viggen_ja37", 2000))
+        self.assertTrue(serving("gre_m2keg", 2020))
+        self.assertTrue(serving("gre_m2k-5_mk2", 2028))
 
 
 @unittest.skipUnless((ROOT / "mods-source" / "_vanilla" / "original").is_dir(), "needs the captured mods")

@@ -1,5 +1,5 @@
 {
- "format": "mno-force-rules/1",
+ "format": "mno-force-rules/2",
  "about": "What kind of force a unit can stand in for, by what the unit says about itself: the roles in its [AI] Role, its nation and the years in its ServiceDate. No file name appears in a group. Read by integration/generated-forces/forces.py and, at mission start, by MNO Runtime (GeneratedForces.cs).",
  "never_about": "A unit with one of these roles is in no group.",
  "never": ["Deco", "LifeRaft", "SeaMine", "Target", "Airfield", "Port", "Gun", "SAM", "ASM", "Radar"],
@@ -36,7 +36,7 @@
  ],
  "same_about": "Same also keeps a ship or submarine within this factor of the placed unit's displacement, when both give one.",
  "same": {"displacement_factor": 2.0},
- "era_about": "A variant is in service in a year when its ServiceDate says so. A variant with a first year and no last year is taken to serve assumed_service_years, by kind (civilian units: civilian_service_years). A variant with no years at all is taken as a present-day unit, in service from undated_from on. A hint fills a year the unit leaves out and never replaces one it gives: [pattern on the unit's file name, first year, last year], 0 for an end left as it is; the first hint that matches is used. Hint years are from public service records, to the year, read 23 Dec 2026.",
+ "era_about": "A variant is in service in a year when its ServiceDate says so. A variant with a first year and no last year is taken to serve assumed_service_years, by kind (civilian units: civilian_service_years). A variant with no years at all is taken as a present-day unit, in service from undated_from on. A hint fills a year the unit leaves out and never replaces one it gives: [pattern on the unit's file name, first year, last year], 0 for an end left as it is; the first hint that matches is used. Hint years are from public service records, to the year, read 23 and 24 Dec 2026.",
  "era": {
   "assumed_service_years": {"Vessel": 40, "Submarine": 35, "Aircraft": 45, "Helicopter": 45},
   "civilian_service_years": 80,
@@ -69,6 +69,8 @@
    ["fr_m2k-5f", 1999, 0],
    ["bre_m2k*", 2006, 2013],
    ["qeaf_m2k-5*", 1997, 2021],
+   ["gre_m2keg", 1988, 2022],
+   ["gre_m2kbg", 1988, 2022],
    ["gre_m2k*", 1988, 0],
    ["iaf_m2k*", 1985, 0],
    ["eaf_m2k*", 1986, 0],
@@ -206,8 +208,16 @@
    ["tha_fs_tapi", 0, 2030],
    ["tha_pt_chonburi", 0, 2035],
    ["tha_ptg_ratcharit", 0, 2030],
-   ["tha_aor_chula", 0, 2030]
+   ["tha_aor_chula", 0, 2030],
+   ["mr_viggen*", 0, 2007]
   ]
+ },
+ "what_if_about": "A drawn force holds what could be at sea or in the air in its year. The years in a unit's files cannot always say that: an alternate-history mod dates its units by its own story, so a ship that left service long ago, or was never built, reads as in service today. mods lists such mods by Workshop id and name. A unit that comes from one of them is left out of a draw, except those matching real: units of that mod that are real and in service, by public record, read 24 Dec 2026. units lists single units of other mods that their own description calls never built, cancelled, or a hypothetical refit of a class that has left service, and units of fiction (the MiG-28 of a film, a United States F-2, the Yuktobanian navy of a game). A slot with DynamicGenerationMnoWhatIf=Yes draws them too, and so does a Same slot placed as one of them. Units that imagine a near-future fit of something in service or on order are not listed: 2025 to 2035 is MNO's own setting.",
+ "what_if": {
+  "mods": [
+   {"id": "3413868677", "name": "Red Storm Arsenal", "real": ["ir_ptg_peykaap_*"]}
+  ],
+  "units": ["wp_cv_orel*", "rn_ssn_warspite", "rfn_ddg_21956*", "usn_ddg_arleigh_concept", "usn_ffg_oliver_hazard_perry_mlu", "usaf_yf-23_black_widow_ii", "ger_ffg_f126*", "wp_mig-28", "usaf_f-2a*", "ace_f-2a", "yns_*"]
  },
  "nations_about": "A side is a list of the nation names units carry. A nation in no list is a side of its own. Russia includes units registered as Soviet: the years in service keep the old ones out of a present-day mission.",
  "nations": {

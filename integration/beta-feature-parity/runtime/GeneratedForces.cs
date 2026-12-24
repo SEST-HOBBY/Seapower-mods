@@ -29,7 +29,10 @@ namespace Sest.RuntimeFixes;
 // no more), shared between the sides a request names. A slot with a roster
 // file of its own (DynamicGenerationRoster) belongs to its author and is
 // left alone; so is a slot nothing fits, which then keeps whatever list its
-// mission file gave it. Binds on its own and fails closed with one log line;
+// mission file gave it. Each unit also brings the path of the file the game
+// read for it, where the game keeps one, so that the rules can tell a unit of
+// an alternate-history mod by the folder it lies in (ForceRules.WhatIf).
+// Binds on its own and fails closed with one log line;
 // GeneratedForces=0 in [Runtime] turns it off, and missions then draw from
 // the lists written into them when they were built.
 internal static class GeneratedForces
@@ -47,6 +50,10 @@ internal static class GeneratedForces
 	private static MethodInfo providerUnits;
 
 	private static FieldInfo objectType, hiddenIn, isCivilian, displacement, defaultNation, variants, unitRoles, loadouts;
+
+	// Optional: the unit's own file reader and the path it opened. Without
+	// them a unit is told from an alternate-history mod by its name alone.
+	private static FieldInfo unitIni, iniPath;
 
 	private static PropertyInfo isLoadoutUnit, variantNation, variantEntry, variantExit;
 
@@ -114,7 +121,16 @@ internal static class GeneratedForces
 		variantNation = Property(variant, "Nation");
 		variantEntry = Property(variant, "ServiceEntryYear");
 		variantExit = Property(variant, "ServiceExitYear");
+		unitIni = sop.GetField("_ini", Api.All);
+		iniPath = ini.GetField("_filePath", Api.All);
+		if (unitIni == null || iniPath == null || iniPath.FieldType != typeof(string) || !ini.IsAssignableFrom(unitIni.FieldType))
+		{
+			unitIni = null;
+			iniPath = null;
+		}
 	}
+
+	internal static bool ReadsPaths => unitIni != null && iniPath != null;
 
 	private static FieldInfo Field(Type type, string name)
 	{
@@ -139,7 +155,8 @@ internal static class GeneratedForces
 			Bind(game);
 			Api.Hooks(Target(game), typeof(GeneratedForces), "Before", null, HarmonyId);
 			Api.Log("generated forces installed (" + GeneratedForcesData.Format + ", " + GeneratedForcesData.RulesSha256.Substring(0, 8) + "): "
-				+ rules.Groups.Length + " force groups, " + rules.Sides.Length + " sides; a unit with " + ForceRules.KeyForce
+				+ rules.Groups.Length + " force groups, " + rules.Sides.Length + " sides, " + rules.WhatIfMods.Length
+				+ " alternate-history mod(s) told by " + (ReadsPaths ? "name and folder" : "name") + "; a unit with " + ForceRules.KeyForce
 				+ " in its Campaign Values is drawn afresh at every start from the units loaded");
 		}
 		catch (Exception error)
@@ -224,6 +241,8 @@ internal static class GeneratedForces
 			return null;
 		}
 		ForceUnit read = new ForceUnit { Name = name, Kind = kind, Civilian = (bool)isCivilian.GetValue(unit), Displacement = Convert.ToDouble(displacement.GetValue(unit)) };
+		object file = (unitIni != null) ? unitIni.GetValue(unit) : null;
+		read.Path = (file != null) ? (iniPath.GetValue(file) as string ?? string.Empty) : string.Empty;
 		foreach (object where in (IEnumerable)hiddenIn.GetValue(unit) ?? new object[0])
 		{
 			read.Hidden |= Convert.ToString(where) == "MissionEditor";
