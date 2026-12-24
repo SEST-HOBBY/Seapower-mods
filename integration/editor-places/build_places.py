@@ -23,6 +23,7 @@ when a release changes them and the lists were not rebuilt. Nothing here is
 copied from the game: its own lists are read on the player's PC.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import math
@@ -63,6 +64,8 @@ def version(folder):
 def published(name):
     """(bytes, release) of a campaign file as the newest release record has it."""
     records = sorted((v, f) for f in RELEASES.iterdir() for v in [version(f)] if v)
+    # A file the newest record does not change is still what that release publishes.
+    newest = records[-1][1].name
     for _, folder in reversed(records):
         recipe = folder / "campaigns.py"
         if recipe.is_file():
@@ -72,9 +75,16 @@ def published(name):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             if name in module.recipe()["campaigns"]:
-                return module.build(name), folder.name
+                return module.build(name), newest
         if (folder / "update" / name).is_file():
-            return (folder / "update" / name).read_bytes(), folder.name
+            return (folder / "update" / name).read_bytes(), newest
+        # A record whose builders reproduce the file lists its bytes and where they are built.
+        manifest = json.loads((folder / "update.json").read_bytes())
+        digest = {entry["path"]: entry["sha256"] for entry in manifest.get("files", [])}.get(name)
+        for source in manifest.get("sources", []) if digest else []:
+            built = ROOT / source / name
+            if built.is_file() and hashlib.sha256(built.read_bytes()).hexdigest() == digest:
+                return built.read_bytes(), newest
     raise SystemExit(f"no release record under docs/releases has {name}")
 
 

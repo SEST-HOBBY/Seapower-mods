@@ -1,0 +1,3 @@
+[h1]MIG-29[/h1]
+[b]Author: Bohmerang MiG-29 - Fighter Jet - Free License: CC Attribution-NonCommercial-ShareAlike from Sketchfab[/b]
+[b]Changes made: Edited model to make landing gear working,removed refueling probe,added another cockpit in UB variant, converted to SEA POWER format (moving control surfaces)[/b] 

@@ -35,8 +35,10 @@ class WorldOperationsRealism(unittest.TestCase):
         # 293 forces before the 2028 order-of-battle layer, which adds its
         # own (fleet_detail.NEW_FORCES), and the Arctic layer its seventeen
         # (arctic_theatre.FORCES); the operations layer adds none.
-        import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre
-        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES))
+        # MNO 1.2.2 took fifteen base helicopter forces out (southern_access.py).
+        import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre; import southern_access
+        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES)
+                         -len(southern_access.data()['forces_removed']))
         detail={s['name'] for s in fleet_detail.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]

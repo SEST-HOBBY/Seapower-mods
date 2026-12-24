@@ -66,13 +66,11 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (219): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (205): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
-  3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
   3781062859    <<E-3G>>
-  3673908868    <<Tu-16N>>
   3851022357    [CT] TRAM
   3817593145    [CT] UNREP
   3414146266    A-10A Thunderbolt II
@@ -151,11 +149,9 @@ shared file wins for the mods above.
   3818251045    Group Manager
   3384079999    Humpback Whale
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
-  3556629790    ICBM silos
   3790594162    Identify Expanded
   3717610332    IL-78 TANKER
   3408662804    Iskander TBM
-  3681748718    ISKANDER-M
   3505420313    Italian Navy Mod
   3591563716    J-20 (歼-20 威龙)
   3801549552    J-36 Tailless Fighter
@@ -167,7 +163,6 @@ shared file wins for the mods above.
   3744475027    KC-46A Pegasus - Strategic Tanker
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)
   3559495372    Lockheed AC-130 Pack
-  3759042728    Mare Nostrum '28
   3842721832    Marine Fauna Expansion
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    MH-60R Seahawk
@@ -188,12 +183,10 @@ shared file wins for the mods above.
   3456859157    Mogami-class Frigate
   3485917612    Moloti's Armed Merchantmen
   3716049886    MORE SU-24M VARIANTS
-  3853598658    MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
   3810611344    MV-75 Cheyenne II
   3595014060    NATO E-3A Sentry
   3603367264    NATO Ground Enhancement Series 2: Artillery
   3432592449    Nimitz Expanded
-  3779799226    Operation STEADFAST LANTERN
   3812140001    Pakistani Pack
   3729578404    PLA Shenyang J-11BS
   3729579342    PLA Sukhoi Su-27UBK
@@ -201,13 +194,11 @@ shared file wins for the mods above.
   3774859959    PLAN Type 001 Aircraft Carrier Liaoning
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
-  3731931836    Prithvi TBM (大地弹道导弹)
   3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01
   3843501029    RAN Ghost Shark XL-AUV
-  3832576339    RBS 15 KA - Swedish Coastal Missile Battery
   3808882954    RC-135V/W Rivet Joint
   3796706214    Real photos of airplanes and helicopters
   3769142422    Rebuilt J-16 / J-16D
@@ -223,7 +214,6 @@ shared file wins for the mods above.
   3496055699    S-500
   3392434750    SA-21/S-400 SAM
   3673250557    SAAB AEW&C PACK
-  3835631007    Saab JAS 39 Gripen - JAS 39A and JAS 39C
   3766210676    Saronic Corsair ASV
   3461519690    SCUD-B
   3826396311    Sea Power Pop-Out Windows
@@ -265,15 +255,11 @@ shared file wins for the mods above.
   3551621846    SOVIET/RUSSIAN MODERN RADARS
   3820576916    Steelfin
   3451166840    Su-25 Frogfoot
-  3762023575    Su-30SM2
   3503594612    SU-57 Felon (重刑犯)
   3434072450    Sukhoi Flanker Family (苏霍伊侧卫家族)
-  3829171147    Swedish Army Air Defence (Tridon Mk2)
-  3840452782    Swedish Army Air Defence - Giraffe 4A
-  3836364774    Swedish Army Radar UndE 23 (Giraffe AMB)
+  3836992660    Swedish Armed Forces - Combined pack
   3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
   3732654992    THE REDFOR MOD
-  3709961172    The Second Northern War
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
   3395022688    Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)

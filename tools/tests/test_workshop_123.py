@@ -93,7 +93,14 @@ class CampaignTests(unittest.TestCase):
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.3 update over the published 1.2.2 item: files added, replaced and removed."""
+    """The 1.2.3 update over the published 1.2.2 item: files added, replaced and removed.
+
+    1.2.3 is published and the sources have moved on to 1.3, so this class holds the record
+    only. The checks that tie a release to the checkout (every file rebuilds from it, the
+    README names the compiled Runtime, the build receipt describes its sources) are made for
+    1.3 in test_workshop_13.py; rebuild.py --check of 1.2.3 passes on commit 155f23bbe and
+    the record commits of its four small fixes, not here.
+    """
 
     GCO = "dynamic_campaigns/sest-world-regions-2028/campaign.json"
     REGIONAL = ("dynamic_campaigns/sest-gco-northern-flank-2028/", "dynamic_campaigns/sest-gco-northern-sea-route-2028/",
@@ -109,7 +116,7 @@ class UpdateTests(unittest.TestCase):
     def test_the_update_adds_replaces_and_removes_files_of_the_122_item(self):
         self.assertEqual(len(self.before), 5893)
         added = set(self.files) - set(self.before)
-        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (847, 29, 200))
+        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (847, 30, 200))
         self.assertEqual(len(self.manifest["known"]), 5893 - 200 + 847)
         self.assertEqual(self.manifest["known"], sorted(self.manifest["known"]))
         self.assertEqual(self.manifest["delete"], sorted(self.delete))
@@ -120,28 +127,29 @@ class UpdateTests(unittest.TestCase):
         lower = [name.lower() for name in self.manifest["known"]]
         self.assertEqual(len(lower), len(set(lower)), "two paths differ only by case")
 
+    def test_the_f35c_asks_for_the_sidewinder_its_author_ships(self):
+        """Fourth small fix of 23 Dec 2026: F-35C Alt. Loadouts renamed usn_aim-9xb2+ to usn_aim-9x3 on 20 Dec."""
+        name = "aircraft/usn_f-35c.ini"
+        before = {x["path"]: x["sha256"] for x in self.manifest["baseline"]}[name]
+        self.assertEqual(before, self.before[name])
+        fixed = rebuild.payload(name)
+        self.assertEqual(hashlib.sha256(fixed).hexdigest(), self.files[name])
+        self.assertNotIn(b"usn_aim-9xb2+", fixed)
+        self.assertEqual(fixed.count(b"=usn_aim-9x3\n"), 46)
+        self.assertEqual(len(fixed), 43022)
+
     def test_the_published_list_is_the_122_record_but_for_the_hull_the_game_measured(self):
         differ = {x["path"] for x in self.published["files"] if self.before[x["path"]] != x["sha256"]}
         self.assertEqual(differ, rebuild.MEASURED_AT_UPLOAD)
         self.assertNotIn("Gallery/horizon-1920.jpg", self.before)
         self.assertNotIn("Gallery/horizon-1920.jpg", self.manifest["known"])
 
-    def test_every_file_but_the_plugins_rebuilds_from_this_checkout(self):
-        made = 0
-        for name, digest in self.files.items():
-            data = rebuild.payload(name, digest=digest, sources=self.manifest["sources"])
-            if data is None:
-                self.assertIn(Path(name).name, rebuild.PLUGINS)
-                continue
-            made += 1
-            self.assertEqual(hashlib.sha256(data).hexdigest(), digest, name)
-        self.assertEqual(made, len(self.files) - 3)
-
     def test_the_update_folder_holds_only_what_the_builders_do_not_reproduce(self):
         held = {p.relative_to(RELEASE / "update").as_posix() for p in (RELEASE / "update").rglob("*") if p.is_file()}
         self.assertEqual(held, {
             "_info.ini", "CREDITS.txt", "WORLD-CAMPAIGN-READ-ME.txt", "plugins/README.txt", "plugins/SEST_RUNTIME_README.txt",
             "Gallery/catalogue.js", "Gallery/PHOTO_CREDITS.txt", "Gallery/data/unit_image_mapping.csv",
+            "aircraft/usn_f-35c.ini",
             "aircraft/usn_fa-18e.ini", "aircraft/usn_fa-18f.ini", "aircraft/usn_fa-18f_blk3.ini",
             "ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini", "systems/sest_weapon_costs.ini"})
         self.assertLessEqual(held, set(self.files))
@@ -157,17 +165,13 @@ class UpdateTests(unittest.TestCase):
         new = RELEASE / "update"
         self.assertEqual((old / "_info.ini").read_text().replace("Description=MNO 1.2.2. ", "Description=MNO 1.2.3. ")
                          .replace("five Task Force campaigns", "six Task Force campaigns"), (new / "_info.ini").read_text())
-        world = rebuild.gco()
         text = (new / "WORLD-CAMPAIGN-READ-ME.txt").read_text()
-        self.assertIn("%d bases, %d forces, %d patrols and 1,732 buy entries." % (
-            len(world["bases"]), len(world["forces"]), len(world["patrols"])), text)
-        self.assertEqual(len(world["catalogue"]), 1732)
+        self.assertIn("232 bases, 345 forces, 64 patrols and 1,732 buy entries.", text)
         for line in ("THE ARCTIC", "GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028", "LAND FORCES",
                      "no longer opens", "Northern Watch, under Campaigns"):
             self.assertIn(line, text)
         self.assertNotIn("A second [Dynamic] entry", text)
-        self.assertEqual((new / "plugins/SEST_RUNTIME_README.txt").read_bytes(),
-                         (ROOT / "integration/edition/overrides/plugins/SEST_RUNTIME_README.txt").read_bytes())
+        self.assertIn("MNO 1.2.3 | WHAT CHANGED (Runtime 1.15.0)", (new / "plugins/SEST_RUNTIME_README.txt").read_text())
         self.assertIn("editor-places", (new / "plugins/README.txt").read_text())
 
     def test_the_credits_count_what_the_item_holds(self):
@@ -229,20 +233,6 @@ class UpdateTests(unittest.TestCase):
         self.assertIn(f"ammunition_overwrite/{old}_SEST_stat.ini", self.delete)
         stub = (RELEASE / f"update/ammunition_overwrite/{new}_SEST_stat.ini").read_text(encoding="utf-8")
         self.assertTrue(stub.startswith(f"#!extend ammunition/{new}.ini"))
-
-    def test_the_readme_names_the_runtime_that_is_compiled(self):
-        source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
-        version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
-        text = (RELEASE / "update/plugins/SEST_RUNTIME_README.txt").read_text()
-        self.assertIn(f"SEST Runtime {version} (Modern Naval Operations)", text)
-        self.assertIn(f"MNO 1.2.3 | WHAT CHANGED (Runtime {version})", text)
-        self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", (RELEASE / "update/plugins/README.txt").read_text())
-
-    def test_the_build_receipt_describes_this_checkout(self):
-        receipt = rebuild.receipt()
-        self.assertEqual(receipt["status"], "compiled-not-gameplay-verified")
-        self.assertIn("dotnet SDK 8.0.428", receipt["compiler"])
-        self.assertEqual(set(receipt["files"]), set(rebuild.PLUGINS))
 
     def test_a_changed_manifest_is_refused(self):
         saved = rebuild.HERE

@@ -234,18 +234,10 @@ EXCUSES = {
     # October 2026 subscriptions. "external": in the collection for a third-party
     # campaign or scenario, or content no SEST campaign places; still required,
     # because SETUP checks every mod in the order.
-    "swedish-army-tridon": (
-        "external", "Swedish Tridon Mk2 is available in the editor. The authored Task Force "
-        "missions do not place a Swedish ground detachment."),
-    "swedish-rbs-15-ka": (
-        "external", "The Swedish coastal battery is available in the editor. The Task Force "
-        "missions have no Swedish coastal battery assignment."),
-    "swedish-radar-unde-23": (
-        "external", "UndE 23 is an editor unit. The Task Force missions do not field its Swedish "
-        "radar detachment."),
-    "swedish-giraffe-4a": (
-        "external", "Giraffe 4A is an editor unit. The Task Force missions do not field its "
-        "Swedish radar detachment."),
+    "swedish-armed-forces": (
+        "external", "the Swedish Armed Forces combined pack: Gripens, the LoyalEye drone, "
+        "air defence, radars, coastal batteries and corvettes for the mission editor and "
+        "the world campaign; no authored mission places a Swedish unit"),
     "mil-mi-6-hook": (
         "external", "Mi-6A is available for historical scenarios in the editor. The Task Force "
         "transport assignments use other aircraft."),
@@ -282,26 +274,14 @@ EXCUSES = {
         "library", "Sensor View's Euromod SATCOM add-on, code only"),
     "sensor-view-colour-blind-palette": (
         "library", "Sensor View's colour-blind palette add-on, code only"),
-    "second-northern-war": (
-        "external", "a third-party campaign: six Baltic missions from the Russian side "
-        "and a Russian name set, no unit, round or system of its own; it "
-        "plays from its own missions folder and needs its dependencies "
-        "present, not placed by SEST"),
-    "mare-nostrum-28": (
-        "external", "a third-party Task Force Mode campaign (11 missions, Mediterranean "
-        "2028) that ships no unit, round or system; its missions place "
-        "other mods' units, all of them in the order"),
-    "operation-steadfast-lantern": (
-        "external", "a third-party Task Force Mode campaign (4 missions) plus a nation- "
-        "flag table and one callsign key; nothing a SEST mission can name"),
     "ground-upgrade-mbt": (
-        "external", "MBT pack the Second Northern War places (Leopard 2A4, T-72B in "
-        "Tallinn Gate); the three game tank rounds it ships stale are "
-        "restored by SEST Collection Fixes"),
+        "external", "MBT pack (Leopard 2A4, M1A1HC, T-72, Challenger 2) that the world "
+        "campaign's land forces field; the three game tank rounds it ships "
+        "stale are restored by SEST Collection Fixes"),
     "ground-upgrade-ifv": (
-        "external", "IFV pack the Second Northern War places (Marder, BMP-2 in Tallinn "
-        "Gate); its stale 25 mm and TOW-1 game rounds are restored by SEST "
-        "Collection Fixes"),
+        "external", "IFV pack (Marder, BMP-1, BMP-2, Warrior) that the world campaign's "
+        "land forces field; its stale 25 mm and TOW-1 game rounds are "
+        "restored by SEST Collection Fixes"),
     "russian-ground-artillery": (
         "external", "standalone Russian artillery (2S19, 2S43) subscribed with the "
         "Second Northern War, which places neither; no SEST campaign fields "
@@ -352,13 +332,6 @@ EXCUSES = {
         "SEST's 2028 JASDF presence is the F-2A"),
     # The ten further October subscriptions (4 Oct export). In the collection
     # and the order; no SEST mission places them yet.
-    "prithvi-tbm": (
-        "external", "Indian Prithvi II/III TELs kept for scenarios; no SEST mission "
-        "places them, and the world campaign's India does not field them"),
-    "icbm-silos": (
-        "external", "US and Soviet ICBM silo fields kept for the mission editor; "
-        "their rounds are nuclear-scale (Power 10000) and no SEST campaign puts "
-        "nuclear weapons in a magazine"),
     # The B-21 Raider (28 Oct 2026 export), in the order on the owner's decision.
     # Four subscriptions of 18 Dec 2026, Required Items from MNO 1.1.1 on the
     # owner's decision; no authored mission places them yet.
@@ -387,15 +360,9 @@ EXCUSES = {
     "jmsdf-submarines": (
         "external", "JMSDF submarines for the mission editor and other campaigns "
         "(Pacific 2027 needs it); no authored mission names them"),
-    "saab-gripen-a-c": (
-        "external", "JAS 39A and 39C Gripens beside the JAS-39 Gripen mod SEST already "
-        "flies; no authored mission names them"),
     "plan-shandong": (
         "external", "the PLAN carrier Shandong and its deck helicopters; the authored "
         "missions' PLAN carriers are Liaoning and Fujian fits"),
-    "saab-loyaleye": (
-        "external", "a Swedish MQ-9B LoyalEye surveillance drone, outside every SEST "
-        "theatre; no authored mission names it"),
     "civil-airliners-mega-pack": (
         "external", "civilian airliners and freighters (`civ_` ids) for the mission editor; "
         "no authored mission places one"),
@@ -1549,21 +1516,34 @@ MISSIONS.append(dict(
             "HIGH OVER THE BANDA ARC. Weather over the enclave pushed the morning package forty"
             " minutes long and everybody is coming home on somebody else's fuel. TEXACO 41 is "
             "the only tanker in the corridor and three different flights are booked on "
-            "it.\\n\\nThe Russian expeditionary detachment supporting the enclave has put two "
+            "it.\\n\\nFUEL: The returning Super Hornets and their Growler cannot reach Darwin "
+            "with a reserve on what they carry. Nor can RAIDER 21, the USAF B-21 coming back "
+            "from the enclave strike out of Tindal and the third flight on TEXACO's book; it "
+            "is stealthy and it will make its own way once it has fuel. Expect their fuel "
+            "calls in the first minutes; with receivers booked, TEXACO holds an anchor orbit "
+            "where she is and waits for them. You decide who plugs in first and when each has "
+            "had enough. TEXACO holds 18,000 feet so that a heavy receiver can stay on the boom, "
+            "and has about twenty tonnes left to give. RAIDER 21 alone could take all of it. "
+            "A receiver with enough to get home is a receiver you can send home.\\n\\nTHREAT: "
+            "The Russian expeditionary detachment supporting the enclave has put two "
             "MiG-31s up out of the enclave field, where it has also set up an S-500 battery; "
             "the battery covers the field, four hundred miles north, not the corridor. "
             "Wedgetail does not hold the MiGs yet: expect "
             "them within about five minutes, above fifty thousand feet and close, on a "
             "vector toward the tanker track. Their AEW aircraft is behind them and their own "
-            "tanker is behind that, which tells you this was planned.\\n\\nYou have a USAF Raptor"
-            " pair and a Growler with the returning Super Hornets. RAIDER 21, a USAF B-21 "
-            "coming back from the enclave strike out of Tindal, is the third flight on "
-            "TEXACO's book; it is stealthy and it will make its own way, but it is short "
-            "of fuel too. The MiG-31s have an altitude"
+            "tanker is behind that, which tells you this was planned. A tanker with aircraft "
+            "on its hoses flies straight and slow.\\n\\nRECOVERY LINE: The circle labelled "
+            "RECOVERY LINE on your map, forty miles across, 170 miles south-south-west of "
+            "TEXACO's station on the direct track to Darwin and beyond the interceptors' "
+            "reach. The operation is complete when TEXACO 41 is inside that circle with at "
+            "least two of the three returning jets, before the window closes. TEXACO will not "
+            "leave her anchor for the line while receivers are booked on her: send her "
+            "yourself, and choose the moment. Every minute she stays to give fuel is a minute "
+            "inside the interceptors' reach.\\n\\nYou have "
+            "a USAF Raptor pair on station. The MiG-31s have an altitude"
             " and speed advantage on this approach. A stern chase would draw you away from the "
-            "tanker and consume the recovery margin. The tanker must cross the recovery line "
-            "before the agreed window closes. Break the shot, not the aircraft. Bring the "
-            "tanker home."
+            "tanker and consume the recovery margin. Break the shot, not the aircraft. Bring "
+            "the tanker home."
         )),
     forces="Two F-22 on station, one EA-18G, two returning F/A-18F, a returning "
            "B-21, a Wedgetail "
@@ -1571,13 +1551,18 @@ MISSIONS.append(dict(
            "on picket near the track. Opposing: two MiG-31BM, one A-50U, one Il-78, "
            "and an S-500 battery at the enclave field.",
     objectives=[
-        ("Tanker", "TEXACO 41 must reach the recovery line", "35,-35,Fail,Main"),
-        ("Package", "Bring the returning flight home", "20,-25,Complete"),
+        ("Tanker", "Bring TEXACO 41 into the RECOVERY LINE circle, 170 miles "
+                   "south-south-west on the Darwin track", "35,-35,Fail,Main"),
+        ("Package", "Bring the returning three home: none lost, and two inside the "
+                    "circle with TEXACO", "20,-25,Complete"),
         ("Raptors", "Do not trade the Raptors for the interceptors",
          "10,-10,Complete"),
     ],
     victory=dict(kind="arrive", station="tanker", at=(-9.4, 132.6), radius=35,
                  min_units=1, objective="Tanker",
+                 # The name written beside the circle on the map (owner play
+                 # test, 23 Dec: "the tankers recovery line is not so clear").
+                 label="RECOVERY LINE - TEXACO 41",
                  # "Bring the returning flight home" is a win condition now,
                  # not a tripwire: two of the three have to be at the
                  # recovery line with the tanker.
@@ -1586,6 +1571,19 @@ MISSIONS.append(dict(
     # used to end the mission with a message saying the tanker was gone.
     fatal=[F("Tanker", ["tanker"]), F("Package", ["package"], 2)],
     neutral_objective="Package",
+    # TEXACO's own word on where the line is and what she has, two minutes in,
+    # ahead of the standing report at minute eight. "Until you send me": in
+    # game 0.9.3 a tanker with receivers booked and no orders of her own flies
+    # an anchor (Aircraft.TankerNeedsAnchor: 40 km legs along the heading she
+    # had, here the Darwin track) and stays in it until she is given a
+    # waypoint or a course. That is the mission's choice - "a tanker that
+    # leaves at once is never in reach; one that lingers is" - and until the
+    # package started short of fuel (23 Dec 2026) nothing made her linger.
+    reports=[dict(minute=2, intel=(
+        "TEXACO 41: My recovery line is the circle marked on your map, bearing 202 for "
+        "170 miles on the Darwin track. I am level at eighteen thousand with about twenty "
+        "tonnes to give. I hold this anchor for my receivers until you send me to the "
+        "line. Do not leave it late."))],
     win=(
         "The tanker and required returning aircraft have reached the recovery line. Account for"
         " the remaining package and pass the current interceptor picture to air control."
@@ -1594,7 +1592,18 @@ MISSIONS.append(dict(
          "the north tomorrow gets shorter, and the ones over the enclave do "
          "not happen at all.",
     stations={
-        "tanker": S(-7.2, 133.0, "Texaco 41", heading=200, alt=26000),
+        # 18,000 ft, not 26,000 (23 Dec 2026, owner play test: an F-15EX with a
+        # MALICE fit "kept disconnecting" and flew nose-high). The game's own
+        # refuelling envelope, run on the installed files: at 26,000 ft the
+        # KC-30A flies about 297 KIAS and a heavy receiver's top speed on dry
+        # thrust falls below that as it fills; this mission's own receivers
+        # only just hold it there (Super Hornet and Growler to 26,000 ft, not
+        # 28,000). At 18,000 ft every one of them and the heaviest F-15EX fit
+        # hold her speed in a turn with thrust in hand; at 20,000 ft that fit
+        # no longer does. Heading 202 is the track to Darwin: the anchor she
+        # flies with receivers booked lies along it, south of her station,
+        # and on build 261116 (no bookings, full tanks) she flies it.
+        "tanker": S(-7.2, 133.0, "Texaco 41", heading=202, alt=18000),
         "package": S(-6.6, 133.2, "Returning package", heading=200, alt=28000),
         # The third flight on TEXACO's book: a B-21 recovering on Tindal,
         # behind the package and above it. Not in "package", so the
@@ -1618,21 +1627,45 @@ MISSIONS.append(dict(
         "red_sam": S(-1.17, 136.08, "Enclave air defence"),
     },
     units=[
+        # FUEL (game 0.9.3; build 261116 ignores both keys and starts everything
+        # full, as every SEST mission did until 23 Dec 2026). "Everybody is
+        # coming home on somebody else's fuel" was only a sentence: the owner's
+        # play test found the B-21 with too much fuel to need the tanker, and
+        # the same was true of the package. The figures are the game's own
+        # (FuelPlanning, on the installed files), for the trip to Darwin from
+        # where each starts:
+        #   TEXACO 41   40 % = 44.0 t: less her 10 t recovery reserve and the
+        #               12.6 t the game books for her own trip home, 21 t to give
+        #   Rhino       40 % = 2,760 kg: home takes 2,250 + 820 reserve (300 short)
+        #   Grizzly     25 % = 2,410 kg: home takes 1,830 + 910 reserve (330 short)
+        #   RAIDER 21   10 % = 4,500 kg: home takes 2,000 + 3,660 reserve (1,150 short)
+        # Each is short of home WITH its reserve and still has the fuel to land
+        # there on it, so a lost tanker is a bad day and not three ditchings.
+        # relies_on_tanker: the game then sends a short aircraft to the tanker
+        # ("joker") instead of flying it home out of the player's hands.
         U("blue", "french-air-force", "aus_a330_mrtt", "tanker", name="Texaco 41",
-          weapons="Hold"),
+          weapons="Hold", fuel=40),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 11"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 12"),
         # The conventional fit (rule 3): every other usn_ea-18g fit hangs
         # the AIM-260.
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_ea-18g", "package",
-          squadron="Squadron6", name="Grizzly 31", loadout="SEST_SEAD120D"),
+          squadron="Squadron6", name="Grizzly 31", loadout="SEST_SEAD120D",
+          fuel=25, relies_on_tanker=True),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 21"),
+          squadron="Squadron8", name="Rhino 21", fuel=40, relies_on_tanker=True),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 22"),
+          squadron="Squadron8", name="Rhino 22", fuel=40, relies_on_tanker=True),
         # B-21 Raider (3821992229), RSG: placed as the game reads it, no patch.
+        # Short of fuel, not sent back north to strike (the owner's other idea,
+        # 23 Dec): her JASSM-ER reaches 500 NM in the game's data and the only
+        # ground force in the mission, the S-500 at Biak, is 360 NM from where
+        # she starts, so a strike would cost her neither fuel nor time and
+        # would put no load on the tanker. Fuel does, and it is what the
+        # mission says it is about.
         U("blue", "b-21-raider", "usaf_b-21_raider", "bomber", name="Raider 21",
           alt=38000, loadout="B21LandAttack", weapons="Hold",
+          fuel=10, relies_on_tanker=True,
           route=[(-7.4, 132.9, 38000), (-14.52, 132.38, 38000)]),
         # Not Perth: she is Variant8, on sale from the first window, and can be
         # lost in Weapons Free or Blind Horizon three days earlier - a blank
@@ -3281,7 +3314,7 @@ MISSIONS.append(dict(
         U("blue", "russian-navy-21", "rfn_ffg_11356", "escort",
           name="Admiral Grigorovich"),
         U("blue", "su-57", "wp_su-57", "cap", name="Felon 11"),
-        U("blue", "su-30sm2", "wp_su-30sm2", "cap", name="Flanker-H 12"),
+        U("blue", "the-redfor-mod", "wp_su-30sm2", "cap", name="Flanker-H 12"),
         U("blue", "mig-29-family", "wp_mig-29k", "cap", name="Fulcrum-D 13"),
         U("blue", "j-16a", "plaf_j16d", "cap", name="Lent escort"),
         U("blue", "tu-160", "wp_tu-160", "bomber", name="Blackjack 01",
@@ -3566,7 +3599,7 @@ MISSIONS.append(dict(
           route=_D6_HUNT, telegraph=3, enter=5),
         U("red", "j-50", "plan_j-50", "red_air", name="Silent 52",
           route=_D6_HUNT, telegraph=3, enter=5),
-        U("red", "3m25-meteorit", "wp_tu-95ma", "red_bomber", name="Meteorit 90",
+        U("red", "the-redfor-mod", "wp_tu-95ma", "red_bomber", name="Meteorit 90",
           loadout="AntiShip", enter=10),
         U("red", "pla-land-unit-pack", "pla_df-26b_tel", "complex",
           name="Relocatable launcher"),
@@ -3705,7 +3738,7 @@ MISSIONS.append(dict(
           route=[(-10.9, 130.1, 30000), (-6.5, 128.2, 30000)], telegraph=3),
         # Its own station: flying in the Bear's Vic took the out-of-play
         # tanker down to within 42 NM of weapons-free Tomcats.
-        U("red", "tu-16n", "wp_tu-16n", "tanker", name="Badger tanker",
+        U("red", "the-redfor-mod", "wp_tu-16n", "tanker", name="Badger tanker",
           weapons="Hold"),
         # Ahead of the Bear, then onto the strike detachment's station -
         # inside AA-7 reach of the CAP, which is where the sweep's job is.
@@ -4510,7 +4543,7 @@ MISSIONS.append(dict(
         # The radar mod's 17 Nov 2026 update replaced wp_nebou with wp_55zh6,
         # the 55Zh6-1 Nebo-UE.
         U("red", "nebo-u", "wp_55zh6", "nebo", name="Nebo-UE radar"),
-        U("red", "iskander-m", "wp_iskander_m", "tel", name="Iskander-M launcher"),
+        U("red", "the-redfor-mod", "wp_iskander_m", "tel", name="Iskander-M launcher"),
         U("red", "j-16-multirole", "plaaf_j16", "enclave", name="Enclave 21",
           loadout="AirToAir", alt=25000, route=[(-2.00, 136.40, 30000)], enter=10),
         U("red", "j-16-multirole", "plaaf_j16", "enclave", name="Enclave 22",
@@ -5659,7 +5692,10 @@ ARRIVALS = {
     "02": (70, 12),
     "04": (-177, 12),
     "06": (-131, 12),
-    "07": (-170, 20),
+    # On the track from TEXACO's station to Darwin (202), where "going home"
+    # and "reaching the recovery line" are the same thing. On 190 until
+    # 23 Dec 2026 the circle lay 38 NM east of that track with no name on it.
+    "07": (-158, 20),
     "O3": (90, 12),
     # O4 has an authored anchorage on the Langgur approach, not a box solved
     # along a bearing which can end on Kai Kecil. Its route is coast-checked.

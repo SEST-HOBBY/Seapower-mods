@@ -130,6 +130,26 @@ Seen on the start screen and not changed here, for the next update:
 - The YJ-20 that sank the first of those groups is `ammunition/plan_yj-20.ini` of the Required Item Modern PLAN Systems (3775128499): 6,600 knots, launched from 60 to 995 miles. MNO's copy adds one line, `SupplyCategory=SEST_LandAttack`, and changes nothing in its flight.
 - Small things seen in those battles: the contact report lists CV-16 Liaoning where the battle report calls the group "PLANS Shandong CV17 group", and the Task Force Builder gives the Burkes of the 2019 and 2023 fits two SH-2G Super Seasprite each, a helicopter the US Navy retired in 2001.
 
+### Fourth small fix of 23 December 2026
+
+F-35C Lightning II Alt. Loadouts (3607989779) renamed its AIM-9X Block II+ from `usn_aim-9xb2+` to `usn_aim-9x3` on 20 December 2026 and no longer ships a file of the old name. MNO's `aircraft/usn_f-35c.ini`, built on the capture of 19 December, still named the old one on stations 1 and 2 of 23 loadouts, 46 lines. No installed mod and no game file defines that name any more, so those loadouts carried no Sidewinder.
+
+It was found on 23 December, when the owner reported that mods had updated. A fresh capture of the test PC's 230 mods showed 19 changed since 19 December. Every `Station` and `Ammunition` name in MNO's aircraft, vessel and land unit files on Steam was then checked on the PC against every ammunition file of the installed mods and of the game. `usn_aim-9xb2+` is the only name these updates took away. Three older names have no file either and are not part of this fix: `wp_sa_n_28b` and `wp_sa-21` in `vessels/wp_skr_admiral_gorshkov_m_rsa.ini`, and `wp_deploy_mine` in `vessels/rnn_ffg_Van_Galen.ini`.
+
+The fix is the published file with the 46 names changed and nothing else: 43,022 bytes, held in [update/aircraft/usn_f-35c.ini](update/aircraft/usn_f-35c.ini) because the builders still work from the capture of 19 December. `update.json` carries its hash and the 1.2.2 hash it replaces. The change note is block 15 of [STEAM-PAGES.md](STEAM-PAGES.md).
+
+| Step | Result |
+|---|---|
+| Cloud | `rebuild.py --check` passes with 874 of 877 update files. `tools/tests/test_workshop_123.py` holds the file to 46 lines of `usn_aim-9x3` and none of the old name. |
+| Test PC, the file as on Steam (beta 261216b) | Encyclopedia, F-35C (source Modern Naval Operations), loadout "AA 120D3": six AIM-120D-3 and no Sidewinder. |
+| Test PC, the fixed file, after a restart of the game | The same loadout: six AIM-120D-3 and two AIM-9X-3 (34 nm, heat seeking). The list of all the aircraft's rounds gains the row AIM-9X-3. Replacing the file while the game ran did not show; the game reads the unit at its start. |
+| Publishing copy | Built by hand from the delivered item as for the first three small fixes: 6,540 files, identical to the item list with the new hash except the 46 measured files. |
+| Upload | 23 December 2026 at 11:24 UTC, on the owner's answer to a decision card. Update Existing on Modern Naval Operations, the description as the form filled it in from Steam, a short change note, Submit pressed once. Steam answered `k_EResultOK`. The game showed its note on `rnn_ddg_zeven.ini` and changed no file. |
+| Steam page | Read signed out two minutes later: the new change note is on top. Signed in, the item page showed Steam's notice that the item awaits its automated content check. |
+| Delivery to the test PC | Not there 25 minutes after the upload; there at 11:55 UTC, manifest 8144479454471034417. The delivered file had been put back in the item folder after the test, so the hash shows the delivery itself: all 6,540 listed files present, identical to the list except the 46 measured files. |
+
+Not done: no F-35C was flown or armed in a mission with the fixed file, on either game build; the check is the Encyclopedia's reading of the loadout. `4-Finish.cmd` and `5-Verify.cmd` were not run for this fix. The Gallery's data files still list the old name.
+
 ## What changes for players
 
 - **GCO starts on the default game version again.** Its purchase list named the E-3C, which only the public beta has ([detail](#gco-starts-on-the-default-game-version-again)).

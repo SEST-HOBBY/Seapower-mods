@@ -35,6 +35,12 @@ using Sest.RuntimeFixes;
 //   the breaking intensity, sound rate limit, time-compression muting and
 //   added noise;
 // 9 the battle-map ice layer's pure part (SeaIceMapRules.cs; SeaIceMap.cs
+//   8b the level sheet (owner's 23 Dec look at a GCO battle in sea state 5 to 7:
+//   tile seams and water over the ice): one height for every chunk, the clip
+//   rastered to the drawn outline (inside the top everywhere, a narrower
+//   unclipped band than the cell mask), the wave damping (flat on the ice,
+//   continuous across chunk borders) and the near mask's blocks; the Ceto
+//   members it rests on are in 6, its switches in 7;
 //   draws it): grid, plan, rebuild decision, view box, lines, fill, land,
 //   readout and opacity; its game members are in 6 and its install in 7;
 // 10 hull contact (SeaIceRules.cs IceSurface, IceHullContact, IceContactState;
@@ -73,6 +79,7 @@ static class SeaIceTests
             LightPass();
             Look();
             Slab();
+            LevelSheet();
             Channels();
             Pieces();
             MapLayer();
@@ -955,6 +962,121 @@ static class SeaIceTests
         Normals(pv, pn, pt, "bow piece prism", 0.99);
         Check(pv.Where((x, i) => i % 3 == 1).Max() == IcePieceMesh.Top && pv.Where((x, i) => i % 3 == 1).Min() == IcePieceMesh.Bottom, "piece floats a fifth above the water");
         Console.WriteLine("slab: " + checkedChunks + " near chunks, an edge chunk, a far chunk and the piece mesh are closed with consistent normals");
+    }
+
+    // Is (x, z) metres from the chunk centre under one of the mesh's top triangles (normal up)?
+    static bool UnderTop(float[] v, float[] nrm, int[] t, double x, double z)
+    {
+        for (int k = 0; k < t.Length; k += 3)
+        {
+            int a = t[k] * 3, b = t[k + 1] * 3, c = t[k + 2] * 3;
+            if (!(nrm[a + 1] > 0.5f && nrm[b + 1] > 0.5f && nrm[c + 1] > 0.5f)) continue;
+            double d1 = (x - v[b]) * (v[a + 2] - v[b + 2]) - (v[a] - v[b]) * (z - v[b + 2]);
+            double d2 = (x - v[c]) * (v[b + 2] - v[c + 2]) - (v[b] - v[c]) * (z - v[c + 2]);
+            double d3 = (x - v[a]) * (v[c + 2] - v[a + 2]) - (v[c] - v[a]) * (z - v[a + 2]);
+            const double eps = 1e-3;
+            if (!((d1 < -eps || d2 < -eps || d3 < -eps) && (d1 > eps || d2 > eps || d3 > eps))) return true;
+        }
+        return false;
+    }
+
+    // The level sheet, the clip to the drawn edge and the calm sea (23 Dec 2026).
+    static void LevelSheet()
+    {
+        uint seed = SeaIceField.SeedOf(20290112);
+        // one height: the ocean's level plus the lift, whatever the chunk; only 1 km chunks go down to a waterline
+        foreach (double hs in new[] { 0, 0.3, 1.875, 3.25, 5.0, 7.5, 14 })
+            foreach (bool calm in new[] { false, true })
+            {
+                double lift = IceSheetRule.LevelLift(hs, double.NaN, calm);
+                Check(lift >= 0 && lift <= (calm ? IceSheetRule.LevelLiftCalmM : IceSheetRule.LevelLiftM) && (lift == 0.5 * hs || lift == (calm ? IceSheetRule.LevelLiftCalmM : IceSheetRule.LevelLiftM)), "level lift: half Hs, capped (Hs " + hs + ")");
+                foreach (double sea in new[] { 0.0, -0.4, 1.2 })
+                {
+                    double y = IceSheetRule.SheetY(sea, lift, 0.5, double.NaN, 0);
+                    Check(y == IceSheetRule.SheetY(sea, lift, 0.5, double.NaN, 1) && y == IceSheetRule.SheetY(sea, lift, 0.5, sea - 2, 2), "every chunk of every level at one height (a waterline moves only the 1 km chunks)");
+                    Check(y - IceSheetRule.LevelDraftM <= sea - 3.0 + 1e-9, "underside at least 3 m under the ocean's level");
+                    Check(IceSheetRule.SheetY(sea, lift, 0.5, sea - 1, 0) + 0.5 <= sea - 1 + 1e-9, "a 1 km chunk's top never above a nearby ship's waterline");
+                }
+            }
+        Check(IceSheetRule.LevelLift(7.5, double.NaN, false) == 3.0 && IceSheetRule.LevelLift(7.5, double.NaN, true) == 1.0 && IceSheetRule.LevelLift(5, 0.4, true) == 0.4 && IceSheetRule.SheetY(double.NaN, 1, 0.5, double.NaN, 0) == 1.0, "lift caps 3 m and 1 m; SeaIceSheetLiftM inside them; no Ceto: sea level 0");
+        Check(IceSheetRule.OverlapScale > 1.0005 && IceSheetRule.OverlapScale < 1.003, "chunks overlap by a fraction of a cell");
+
+        // the clip raster: inside the drawn top at every clipped texel, on every level and regime, and a narrower band than the cell mask
+        var cases = new (string name, double centreE, double centreN, double size, int cells, bool detail, Func<double, double, double> pct)[]
+        {
+            ("1 km pack 75 %", 0.5, 0.5, 1, 32, true, (e, n) => 75),
+            ("1 km drift ice 35 % (floes, 64 cells)", 2.5, 1.5, 1, 32, true, (e, n) => 35),
+            ("1 km ice edge", 0.5, 0.5, 1, 32, true, (e, n) => e < 0.4 ? 5 : 90),
+            ("4 km pack 75 %", 2, 6, 4, 32, false, (e, n) => 75),
+            ("16 km pack 60 %", 8, 24, 16, 32, false, (e, n) => 60),
+        };
+        foreach (var c in cases)
+        {
+            var spec = new IceChunkSpec { CentreEastKm = c.centreE, CentreNorthKm = c.centreN, SizeKm = c.size, Cells = c.cells, Underside = true, FlatNormals = !c.detail, FreeboardM = 0.5, DraftM = IceSheetRule.LevelDraftM, RidgeM = 1.2, EdgePercent = 10, Seed = seed, Detail = c.detail, FloeCells = 64, ClipTexels = 128, Calm = true };
+            var m = IceMesher.Build(spec, c.pct);
+            var plain = spec; plain.ClipTexels = 0; plain.Calm = false;
+            var m0 = IceMesher.Build(plain, c.pct);
+            Check(m.Vertices.SequenceEqual(m0.Vertices) && m.Triangles.SequenceEqual(m0.Triangles) && m0.Raster == null && m0.Calm == null, c.name + ": the raster changes no geometry");
+            int N = m.ClipN;
+            Check(N == 128 && m.Raster.Length == N * N && m.Calm != null && m.Calm.Length == N * N && m.RasterTexels == m.Raster.Count(x => x), c.name + ": 128 x 128 raster and damping");
+            float minY = m.Vertices.Where((x, i) => i % 3 == 1).Min();
+            Check(Math.Abs(minY + IceSheetRule.LevelDraftM) < 1e-4, c.name + ": slab 6 m under the top's origin");
+            double texM = c.size * 1000 / N;
+            int off = 0, tested = 0;
+            for (int b = 0; b < N; b += 1)
+                for (int a = (b * 7) % 3; a < N; a += 3)
+                {
+                    if (!m.Raster[b * N + a]) continue;
+                    tested++;
+                    for (int q = 0; q < 5; q++)
+                    {
+                        double fx = q == 0 ? 0.5 : q == 1 || q == 4 ? 0.02 : 0.98, fz = q == 0 ? 0.5 : q == 1 || q == 2 ? 0.02 : 0.98;
+                        if (!UnderTop(m.Vertices, m.Normals, m.Triangles, (a + fx) * texM - c.size * 500, (b + fz) * texM - c.size * 500)) { off++; break; }
+                    }
+                }
+            Check(tested > 300 && off == 0, c.name + ": every clipped texel is under the drawn top (" + off + " of " + tested + " are not)");
+            // against the old mask: solid cells eroded by one cell (two at 64 cells)
+            var old = IceMesher.ClipMask(m.Solid, m.Grid, m.Grid >= 64 ? 2 : 1);
+            var now = IceMesher.ClipMask(m.Raster, N, 1);
+            int per = N / m.Grid;
+            double ice = m.Raster.Count(x => x) / (double)(N * N), oldShare = old.Count(x => x) / (double)(m.Grid * m.Grid), nowShare = now.Count(x => x) / (double)(N * N);
+            for (int i = 0; i < N * N; i++) if (now[i]) Check(m.Raster[i], c.name + ": the eroded clip lies inside the raster");
+            for (int j = 0; j < m.Grid; j++) for (int i = 0; i < m.Grid; i++) if (old[j * m.Grid + i]) Check(now[(j * per + per / 2) * N + i * per + per / 2], c.name + ": everything the old mask clipped is still clipped");
+            Check(nowShare > oldShare && nowShare <= ice + 1e-12, c.name + ": more of the ice is clipped than before");
+            Console.WriteLine("  clip, " + c.name + ": drawn ice " + F(ice * 100) + " % of the chunk; sea left over it " + F((ice - oldShare) * 100) + " % -> " + F((ice - nowShare) * 100) + " % of the chunk (unclipped band " + F((ice - oldShare) / ice * 100) + " % -> " + F((ice - nowShare) / ice * 100) + " % of the ice)");
+            // calm: flat on the ice, nothing damped without ice
+            int notFlat = 0;
+            for (int i = 0; i < N * N; i++) if (m.Raster[i] && m.Calm[i] != 255) notFlat++;
+            Check(notFlat == 0 && m.CalmTexels >= m.RasterTexels, c.name + ": the sea is flat under the drawn ice");
+        }
+        Check(IceMesher.CalmAt(0.5, 0.5) == 1 && IceMesher.CalmAt(0, 0.2) == 1 && IceMesher.CalmAt(-1, 0) == 0 && IceMesher.CalmAt(-1, 0.9) == 1 && Math.Abs(IceMesher.CalmAt(-0.04, 0.1) - 0.5) < 1e-9 && Math.Abs(IceMesher.CalmAt(-1, 0.3) - 0.45) < 1e-9, "calm: 1 on the ice and at its edge, easing off outside; by concentration between floes, flat from two thirds; none without ice");
+        var water = IceMesher.Build(new IceChunkSpec { CentreEastKm = 0.5, CentreNorthKm = 0.5, SizeKm = 1, Cells = 32, Underside = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 1.2, EdgePercent = 10, Seed = seed, Detail = true, FloeCells = 64, ClipTexels = 128, Calm = true }, (e, n) => 4);
+        Check(water.IndexCount == 0 && water.RasterTexels == 0 && water.Calm == null, "open sea: no clip, no damping");
+        // the damping is continuous from one chunk to the next (same level): texel centres either side of a border differ by one texel's change
+        Func<double, double, double> ramp = (e, n) => 20 + 12 * e + 5 * n;
+        IceChunkMesh West(int level) { double sz = level == 0 ? 1 : 4; return IceMesher.Build(new IceChunkSpec { CentreEastKm = sz / 2, CentreNorthKm = sz / 2, SizeKm = sz, Cells = level == 0 ? 64 : 32, Underside = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 1.2, EdgePercent = 10, Seed = seed, ClipTexels = 128, Calm = true }, ramp); }
+        IceChunkMesh East(int level) { double sz = level == 0 ? 1 : 4; return IceMesher.Build(new IceChunkSpec { CentreEastKm = sz * 1.5, CentreNorthKm = sz / 2, SizeKm = sz, Cells = level == 0 ? 64 : 32, Underside = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 1.2, EdgePercent = 10, Seed = seed, ClipTexels = 128, Calm = true }, ramp); }
+        for (int level = 0; level < 2; level++)
+        {
+            var w = West(level); var ea = East(level);
+            int n2 = w.ClipN; double jump = 0, inner = 0;
+            for (int b = 0; b < n2; b++)
+            {
+                jump += Math.Abs(w.Calm[b * n2 + n2 - 1] - ea.Calm[b * n2]);
+                inner += Math.Abs(w.Calm[b * n2 + n2 - 2] - w.Calm[b * n2 + n2 - 1]);
+            }
+            Check(jump <= inner * 1.5 + n2, "calm mask continuous across a chunk border (level " + level + ": mean step " + F(jump / n2) + " across, " + F(inner / n2) + " inside, of 255)");
+        }
+        // the near mask's block: the strongest value of each texel's part of the chunk, any raster size
+        var mask = new byte[128 * 128];
+        mask[5 * 128 + 6] = 200; mask[127 * 128 + 127] = 90;
+        var pic = new byte[256 * 256];
+        int set = IceSheetRule.CalmBlock(mask, 128, pic, 256, 32, 64, 32);
+        Check(set == 2 && pic[(64 + 1) * 256 + 32 + 1] == 200 && pic[(64 + 31) * 256 + 32 + 31] == 90 && pic.Count(x => x != 0) == 2, "near mask block: a chunk's damping lands in its own 32 x 32 block");
+        var full = Enumerable.Repeat((byte)255, 96 * 96).ToArray();
+        Array.Clear(pic, 0, pic.Length);
+        Check(IceSheetRule.CalmBlock(full, 96, pic, 256, 0, 0, 32) == 1024 && pic[31 * 256 + 31] == 255 && pic[32 * 256] == 0 && pic[32] == 0, "near mask block: a 96-texel raster fills exactly its block");
+        Console.WriteLine("level sheet: one height, clip to the drawn edge, calm mask and near mask blocks checked");
     }
 
     static void Channels()
@@ -1962,6 +2084,24 @@ static class SeaIceTests
         Fd(oct, "tex", "UnityEngine.Texture"); Fd(oct, "alpha", "System.Single");
         var ign = Fd(oct, "ignoreQuerys", "System.Boolean");
         Check(ign.IsPublic, "OverlayClipTexture.ignoreQuerys public");
+        // the level sheet and the calm sea (23 Dec 2026): the ocean's level, and Ceto's own wave mask
+        Check(Fd(ocean, "level", "System.Single").IsPublic, "Ceto.Ocean.level public");
+        var qw3 = ocean.Methods.Single(x => x.Name == "QueryWaves" && Sig(x) == "System.Single(System.Single,System.Single,System.Boolean)");
+        Check(Index(qw3, i => Field(i, Code.Ldfld, "Ceto.Ocean", "level")) >= 0 && qw3.Parameters[2].Name == "ignoreOverlays", "Ocean.QueryWaves(x, z, ignoreOverlays) returns the wave height plus Ocean.level");
+        var oht = T(assets, "Ceto.OverlayHeightTexture");
+        Check(Fd(oht, "mask", "UnityEngine.Texture").IsPublic && Fd(oht, "maskMode", "Ceto.OVERLAY_MASK_MODE").IsPublic && Fd(oht, "maskAlpha", "System.Single").IsPublic && Fd(oht, "alpha", "System.Single").IsPublic && Fd(oht, "ignoreQuerys", "System.Boolean").IsPublic, "OverlayHeightTexture.mask, maskMode, maskAlpha, alpha, ignoreQuerys");
+        Check(wo.Properties.Any(p => p.Name == "HeightTex" && p.PropertyType.FullName == "Ceto.OverlayHeightTexture" && p.SetMethod != null && p.SetMethod.IsPublic), "WaveOverlay.HeightTex settable");
+        var mm = T(assets, "Ceto.OVERLAY_MASK_MODE");
+        Check(mm.Fields.Any(f => f.Name == "WAVES" && f.HasConstant && Convert.ToInt32(f.Constant) == 0), "OVERLAY_MASK_MODE.WAVES = 0");
+        var drawable = oht.Properties.Single(p => p.Name == "IsDrawable").GetMethod;
+        Check(Index(drawable, i => Field(i, Code.Ldfld, "Ceto.OverlayHeightTexture", "mask")) >= 0 && Index(drawable, i => Field(i, Code.Ldfld, "Ceto.OverlayHeightTexture", "maskAlpha")) >= 0, "a height overlay with only a mask is drawable");
+        var omq = om.Methods.Single(x => x.Name == "QueryWaves" && Sig(x) == "System.Void(Ceto.WaveQuery)");
+        int maskRead = Index(omq, i => Field(i, Code.Ldfld, "Ceto.OverlayHeightTexture", "mask"));
+        Check(maskRead >= 0 && Index(omq, i => Calls(i, "UnityEngine.Texture2D", "GetPixelBilinear"), maskRead) > maskRead && Index(omq, i => i.OpCode.Code == Code.Mul, Index(omq, i => Field(i, Code.Ldfld, "Ceto.QueryResult", "height") || (i.OpCode.Code == Code.Ldflda && i.Operand is FieldReference fr && fr.Name == "height"), maskRead)) > maskRead, "OverlayManager.QueryWaves reads the mask (GetPixelBilinear) and scales the wave height by it");
+        var rho = om.Methods.Single(x => x.Name == "RenderHeightOverlays");
+        Check(new[] { "Ceto_Overlay_HeightMask", "Ceto_Overlay_MaskMode", "Ceto_Overlay_MaskAlpha" }.All(n => Index(rho, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == n) >= 0), "the height overlay pass hands the mask, its mode and alpha to Ceto's overlay shader");
+        var gqh = om.Methods.Single(x => x.Name == "GetQueryableContaining");
+        Check(Index(gqh, i => Field(i, Code.Ldfld, "Ceto.OverlayHeightTexture", "ignoreQuerys")) >= 0, "GetQueryableContaining skips a height overlay with ignoreQuerys (the chunks' own masks cost a query nothing)");
         var gqc = om.Methods.Single(x => x.Name == "GetQueryableContaining");
         Check(Index(gqc, i => Field(i, Code.Ldfld, "Ceto.OverlayClipTexture", "ignoreQuerys")) >= 0 && Index(gqc, i => Calls(i, "Ceto.WaveOverlay", "Contains")) > Index(gqc, i => Field(i, Code.Ldfld, "Ceto.OverlayClipTexture", "ignoreQuerys")), "OverlayManager.GetQueryableContaining skips a clip overlay with ignoreQuerys before WaveOverlay.Contains (no Cos/Sin, no texture read)");
         var uwp = T(assets, "Ceto.UnderWaterPostEffect");
@@ -2036,8 +2176,11 @@ static class SeaIceTests
             Check(Index(floeInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         Check(Index(install, i => i.OpCode.Code == Code.Call && i.Operand is MethodReference mr && mr.Name == "InstallFloes") > Index(install, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "SeaIceSubHeavyPercent"), "floes configured after the heavy-ice percent (the pack field is capped at it)");
         var sheetInstall = rt.GetType("Sest.RuntimeFixes.SeaIceSheet").Methods.Single(m => m.Name == "Install");
-        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells" })
+        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode" })
             Check(Index(sheetInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
+        foreach (var nm in new[] { "mask", "maskMode", "maskAlpha", "HeightTex", "WAVES" })
+            Check(Index(bind, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm) >= 0 || rt.GetType("Sest.RuntimeFixes.CetoClip").NestedTypes.SelectMany(t => t.Methods).Where(m => m.HasBody).Any(m => m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm)), "the calm sea binds Ceto's " + nm);
+        Check(Index(create, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.CetoClip", "hIgnore")) > 0 && create.Parameters.Any(p => p.Name == "calmQueries"), "Create sets the calm mask's ignoreQuerys from calmQueries (only the near mask answers wave queries)");
         var fx = rt.GetType("Sest.RuntimeFixes.SeaIceEffects");
         Check(fx != null && rt.GetType("Sest.RuntimeFixes.CetoClip") != null, "runtime has the effects driver and the Ceto clip binding");
         var fxInstall = fx.Methods.Single(m => m.Name == "Install");

@@ -44,6 +44,11 @@ def load_builder():
     return module
 
 
+def builder_world_before_122(case):
+    """The forces of the 1.2 world: the base the 1.2.2 changes were recorded against."""
+    return json.loads((ROOT / "docs/releases/1.2.2/base/dynamic_campaigns" / VARIANT).read_bytes())["forces"]
+
+
 class RegionalExpansionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -62,38 +67,50 @@ class RegionalExpansionTest(unittest.TestCase):
         self.assertNotEqual(self.original["id"], self.variant["id"])
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")
         self.assertEqual(self.variant["id"], "sest.world_sandbox_2028.regional")
-        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 55 + ARCTIC_BASES)
-        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES)
+        # MNO 1.2.2 (southern_access.py): 22 southern bases; the base helicopter
+        # forces that left and one unit entry of a force that stays. MNO 1.2.3:
+        # no purchase-list unit the default public game build lacks.
+        import southern_access
+        south = southern_access.data()
+        left, lacks = set(south["forces_removed"]), set(south["default_build_lacks"])
+        self.assertEqual(len(self.variant["bases"]),
+                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]))
+        self.assertEqual(len(self.variant["forces"]),
+                         len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES - len(left))
         self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS)
-        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]))
-        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(self.original["forces"])]],
-                         self.original["forces"], "Combined campaign must retain every original forces entry")
+        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks))
+        kept = []
+        for force in self.original["forces"]:
+            if force["name"] in left:
+                continue
+            gone = south["units_removed"].get(force["name"], [])
+            kept.append(dict(force, units=[u for u in force["units"] if u not in gone]))
+        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(kept)]], kept,
+                         "Combined campaign must retain every original forces entry but those 1.2.2 took out")
         self.assertEqual(self.variant["patrols"][:len(self.original["patrols"])], self.original["patrols"],
                          "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})
         self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]],
-                         [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]])
-        self.assertEqual(self.variant["values"], self.original["values"])
+                         [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]
+                          if r["unit"] not in lacks])
+        self.assertEqual(self.variant["values"],
+                         {unit: value for unit, value in self.original["values"].items() if unit not in lacks})
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}
         red_detail = sum(bases[s["base"]]["side"] == "red" for s in fleet_detail.NEW_FORCES)
         red_arctic = sum(f["side"] == "red" for f in arctic_theatre.FORCES)
-        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123 + red_detail + red_arctic)
+        red_left = sum(f["side"] == "red" and f["name"] in left for f in builder_world_before_122(self))
+        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]),
+                         123 + red_detail + red_arctic - red_left)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
         # The JSON is generated, never hand-patched: the same builder and
         # serialisation on the same inputs give the same bytes.
         builder = load_builder()
-        from modern_world import modernise
-        # The last layers: DCM's enemy feints and demonstrations and the
-        # cable-tap order (world_distractions.py, world_cable_taps.py).
-        import world_cable_taps
-        import world_distractions
-        # arctic_theatre.py: the Arctic bases and forces, after the fleet detail.
-        import arctic_theatre
-        text = builder.render(world_cable_taps.apply(world_distractions.apply(arctic_theatre.apply(
-            fleet_detail.apply(modernise(builder.build(self.original, self.cfg)))))))
+        # world() is every layer main() applies, in the order of the published
+        # file; campaign.json ends without a line break, as published.
+        text = builder.render(builder.world(self.original, self.cfg)).rstrip("\n")
         self.assertEqual(text, (PACK / VARIANT).read_text(encoding="utf-8"))
 
     def test_regional_supply_ships_replenish_without_changing_the_original(self):

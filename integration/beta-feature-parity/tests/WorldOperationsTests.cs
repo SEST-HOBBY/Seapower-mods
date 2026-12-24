@@ -368,7 +368,9 @@ static class WorldOperationsTests
             var json = Assembly.LoadFrom(Path.Combine(args[0], "Newtonsoft.Json.dll")).GetType("Newtonsoft.Json.JsonConvert", true);
             object revised = json.GetMethod("DeserializeObject", new[] { typeof(string), typeof(Type) }).Invoke(null, new object[] {
                 File.ReadAllText("integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json"), def.GetType() });
-            Check(((IList)Field(revised, "bases")).Count == 210, "Captured DCM deserializes all 210 revised world bases (196 and the 14 Arctic bases of 1.2.3)");
+            // 232 since the world builder makes the published world (1.3): the 196 bases, the 14
+            // Arctic bases of 1.2.3 and the 22 southern bases added on the published file in 1.2.2.
+            Check(((IList)Field(revised, "bases")).Count == 232, "Captured DCM deserializes all 232 world bases of the published world (196, 14 Arctic, 22 southern)");
             var stages = (IList)((IDictionary)Field(revised, "ranks"))["blue"];
             Check(stages.Count == 8 && (int)Field(stages[7], "renown") == 10500, "Captured native rank definitions accept all eight reachable command stages");
             // Admiralty fixtures come from DCM's own completion path: Admiralty.End

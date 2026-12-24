@@ -249,6 +249,10 @@
    "sha256": "82ffcacd3038c444aeba5c4193c0888629000728380f30b7132eaac93cdd147e"
   },
   {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "3935a4d2affb7c3acb47d1e308f7d4eee461cde98b14c9a46ea53be15b83d1fb"
+  },
+  {
    "path": "aircraft/usn_fa-18e.ini",
    "sha256": "76a3a0d2ab3bde86513c5ef4f662782e6c407e2cac3f8d58ee8cb8863b5e1770"
   },
@@ -1361,6 +1365,10 @@
   {
    "path": "_info.ini",
    "sha256": "58658a269c0046a61c996a201ecdb44c11a105225238ca9e008f4c06a8a18096"
+  },
+  {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "90e52f23cea1209149c3eac2551e4366261854305f3fde834e14c27363c99611"
   },
   {
    "path": "aircraft/usn_fa-18e.ini",

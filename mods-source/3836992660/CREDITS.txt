@@ -1,0 +1,740 @@
+SWEDISH ARMED FORCES - Sea Power mod pack by Thomas Bengtsson
+================================================================
+
+This pack combines the author's separate Swedish mods into one folder. Each part keeps its own
+credits and licence below; the credits apply to their own contribution, not to the whole pack.
+Some parts use Creative Commons Attribution-NonCommercial models (IRIS-T in EldE 98 and Gripen,
+the Viggen airframe). The 40 mm lvakan m/48 guns use a CGTrader model by Milan Mor, included with his
+written permission (12 Nov 2026) on condition that the pack stays free and non-commercial.
+The pack is free and must not be sold or used in any paid or monetised product.
+Euromod - Main Pack (Euromod team) is required: the RBS 15 missile models are loaded from it at run time.
+The only Euromod file included is a copy of its RBS 15 texture with the stencil changed to Mk4
+(JAS 39E Gripen, RBS 15 Mk4). The JAS 39E Gripen airframe is a CGTrader model by pixelcgstudio2025,
+included with the seller's written permission (13 Nov 2026) for a free Sea Power Workshop mod.
+The RBS 68 (Bloodhound Mk2) uses a CGTrader model by flower-3dart, included with the seller's written
+permission (23 Nov 2026), which covers this pack; not for resale, not for AI training.
+The LvS 103 Patriot launcher is VincentNordlander's CGTrader model "Medium Poly Patriot System", included
+with the author's permission (18 Dec 2026) for a free Sea Power mod.
+
+
+################################################################
+PS-70 and PS-707 (Swedish Giraffe 40 radars)  (from swe_ps70)
+################################################################
+Two early Swedish Giraffe radars on a Scania Tgb 40/45 6x6 with a 13 m mast. PS-70 (swe_ps70, M90 camouflage): the first Giraffe, forward search radar for RBS 70 and 40 mm lvakan m/48, 40 km, Sweden 1977-2010. PS-707 (swe_ps707, dark olive green): the 60 kW Super Giraffe, search radar for the RBS 77 HAWK battery, 40 km, Sweden 1978-2005. Both are 2D air search radars (aircraft and helicopters, 10 km altitude) and share tracks by datalink with units in the same group. No other mods required; can be installed next to the PS-90 (swe_ps90). Model based on the PS-90 mod, made with Meshy AI (CC BY 4.0).
+
+################################################################
+PS-90 (Swedish Giraffe 75 air search radar)  (from swe_ps90)
+################################################################
+Swedish PS-90 / Spaningsradar 90 (Saab/Ericsson Giraffe 75) on a Volvo Tgb 45 6x6 in M90 camouflage. 2D air surveillance radar for Swedish air defence: aircraft and helicopters, 50 km range, 10 km altitude, 20 tracks, 60 rpm, C-band, radar height 13 m. Shares its tracks by datalink with units in the same group, for example the BAMSE (swe_lvs23) and RBS 90 (swe_rbs90) mods. Sweden 1991-2035. No other mods required. Model made with Meshy AI (CC BY 4.0).
+
+################################################################
+PS-902 (Giraffe 75 surface search radar)  (from swe_ps902)
+################################################################
+PS-902 surface search radar on a Volvo Tgb 45 6x6 (swe_ps902): the Giraffe 75 (PS-90) modified for sea targets, used by Tungt kustrobotbatteri 90 (1995-2000). Surface search only, 50 km, working radar 13 m up; shares its tracks by datalink with the coastal missile launchers in its group (e.g. RBS 15 KA in swe_kustrobot). Vehicle model generated with Meshy AI (CC BY 4.0, credit: Meshy). No other mods required.
+
+################################################################
+ArtE 740 (Swedish coastal Giraffe radar)  (from swe_arte740)
+################################################################
+ArtE 740 (swe_arte740) - Sea Power mod by Thomas Bengtsson
+
+3D model
+- MOWAG Piranha IIIC 10x10 with ArtE 740 Giraffe antenna: generated with Meshy AI (https://www.meshy.ai),
+  licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Meshy.
+- Changes: upper mast straightened to vertical, antenna head split off as a rotating part,
+  mesh reduced (about 64 000 triangles), scaled to the real 9.6 m length, hull narrowed to the real width,
+  texture weathered (faded paint, grime streaks, mud and dust), exported for Sea Power.
+
+Sources for the radar and vehicle data
+- Marinen, "ArtE 740" (fht.nu/Dokument/Marinen/marin_publ_dok_arte_740.pdf)
+- FMV Aktuellt 1/2003, "UndE23 - radarspaning i varldsklass"
+- Jane's Armour and Artillery 2002-2003 (via armedconflicts.com), Piranha IIIC 10x10 ASV / ArtE 740
+- GlobalSecurity, "Piranha 10x10"
+- Wikipedia, "Giraffe radar"
+
+################################################################
+Swedish Army Radar UndE 23 (Giraffe AMB)  (from swe_unde23)
+################################################################
+UndE 23 (Giraffe AMB) - Sea Power mod (swe_unde23)
+
+3D model
+  "Sky Sabre (TADS) (War Thunder) Tusk Force" by KojfDiscord
+  https://sketchfab.com/3d-models/sky-sabre-tads-war-thunder-tusk-force-339a522c0b0748158b3a2d6cf9105da2
+  Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+  Changes: repainted in Swedish three-colour camouflage, textures combined, mesh reduced,
+  scaled and split into body and rotating antenna for Sea Power.
+
+Radar values
+  Saab Giraffe AMB product data; FMV Aktuellt 1/2003 (UndE 23).
+  Based on the Euromod eu_SeaGiraffe_AMB_3D sensor, changed to land Giraffe AMB values.
+
+################################################################
+PJ-21/R (Swedish fighter-control radar station, 1950-1986)  (from swe_pj21r)
+################################################################
+Swedish Air Force radar station PJ-21/R as one site: the PS-141/R search radar (Marconi AMES-14 with the Swedish type 262 antenna) and the PH-13/R height finder (AMES-13), each on its rotating cabin and hydraulic jack frame, 15 m apart. S-band, 500 kW, 200 km, coverage to about 18 km, no MTI. Shares its picture by datalink with units in the same group. Sweden 1950-1986. No other mods required. Models made with Meshy AI (CC BY 4.0).
+
+- Mod: Thomas Bengtsson
+- Models: generated with Meshy AI (CC BY 4.0, credit: Meshy); PS-141/R antenna rebuilt in Blender
+- Sources: Markradarstation PJ-21, Historik och erfarenheter (FHT/Telub TR-911506, https://www.aef.se/FHT-dokument/Markradar_PJ21.pdf)
+
+################################################################
+Giraffe 4A (Saab multifunction radar on Volvo FMX, from 2020)  (from swe_giraffe4a)
+################################################################
+Giraffe 4A (swe_giraffe4a) - credits
+
+Truck: "Volvo FMX Day Cab Chassis Truck 4-axle 2022" by niev (Sketchfab), CC BY 4.0.
+  https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf
+  Reduced to 58,000 triangles, flatbed and outrigger jacks added, repainted dark olive green (from the Tridon 57 mod).
+Radar module (container, antenna arm, antenna): generated with Meshy AI, CC BY 4.0, credit: Meshy.
+  Scaled to a 20 ft container, antenna split off as a rotating part, repainted dark olive green.
+Set-up: unit and radar layout from the UndE 23 (Giraffe AMB) and Tridon 57 mods; detection set on the same basis as the Giraffe 8A mod.
+Data: Saab Giraffe 4A brochure (June 2014) and product page, Shephard (Dec 2020), FMV, Artilleri & Luftvarn 1/2020.
+Mod, ini files and textures: Thomas (mrresident).
+Licence text: https://creativecommons.org/licenses/by/4.0/
+
+################################################################
+Giraffe 8A (Saab long-range radar on 8x8, fixed sector, from 2025)  (from swe_giraffe8a)
+################################################################
+Giraffe 8A (swe_giraffe8a) - credits
+
+Model
+- 8x8 truck with Giraffe 8A antenna: made with Meshy AI (CC BY 4.0, credit: Meshy).
+  Remeshed to 100 000 triangles, adapted for Sea Power and painted dark olive green by Thomas.
+
+Game data
+- Sensor values built from the Sea Power base game entries AN/TPS-43 and AN/FPS-108 (Cobra Dane),
+  with range, sector, elevation and track capacity from the Saab Giraffe 8A brochure (June 2014, ver 2).
+
+Sources
+- Saab: Giraffe 8A - AESA 3D long range radar (brochure, June 2014, ver 2)
+  https://www.radartutorial.eu/19.kartei/02.surv/pubs/giraffe_8a.pdf
+- Wikipedia - Giraffe radar: https://en.wikipedia.org/wiki/Giraffe_radar
+
+Mod by Thomas (Halmstad, Sweden). Free to use in Sea Power missions and mod packs with credit.
+
+################################################################
+Saab MSHORAD + Giraffe 1X (Oshkosh M-ATV)  (from swe_mshorad)
+################################################################
+Saab MSHORAD mobile short-range air defence: RBS 70 NG turret with three ready Bolide missiles on an Oshkosh M-ATV 4x4, plus a Giraffe 1X radar vehicle on the same M-ATV that shares its tracks over datalink. Launcher and radar centred on the roof hatch. Oshkosh M-ATV vehicle: "Oshkosh M-ATV Woodland" from Sketchfab (CC BY 4.0), repainted dark olive green. Turret/launcher and Bolide missile models created with Meshy (meshy.ai, CC BY 4.0), radar model generated with Tripo AI (tripo3d.ai), all adapted for Sea Power; dark olive green vehicles, dark grey launcher with yellow tube bands. Sea Power has no laser beam-riding, so the Bolide is guided by radio command from the turret sight. The MSHORAD needs a search radar or optics for target acquisition - pair it with the Giraffe 1X. No other mods required.
+
+################################################################
+ASRAD-R (RBS 70 + HARD on M113)  (from swe_asrad)
+################################################################
+ASRAD-R (RBS 70 / HARD on M113) - Sea Power mod
+
+3D model: "ASRAD-R" by KojfDiscord
+https://sketchfab.com/3d-models/asrad-r-e84814aa71274bf8a16d5e83ca6e1600
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+
+Changes for Sea Power: split into hull, tracks, turret, radar and launcher parts,
+rescaled, faces and normals fixed, mirrored to the correct orientation, textures
+combined into an atlas, missile tubes repainted olive green with BOLIDE markings.
+
+Bolide missile model: reused from the MSHORAD mod by the same mod author.
+Unit layout based on the base game SA-8 by Triassic Games.
+Preview images: in-game screenshot, AI-enhanced.
+
+################################################################
+RBS 90 (Robotsystem 90) - firing unit  (from swe_rbs90)
+################################################################
+Swedish Robotsystem 90 firing unit (eldenhet): the ground-emplaced tripod with the TV/thermal sight and two RBS 70 Mk2 missiles (7 km, 4 km altitude). Night-capable successor to RBS 70, in Swedish service 1993-2004 and again from 2019. The launcher has no radar of its own: place it in a group with a search radar that shares tracks (PS-90, Giraffe, HARD). Includes the Lvstribv 2081: a Bv 208 with the PS-91 (HARD) radar that shares its tracks with the launchers. Launcher, Bv 208 and PS-91 models created with Meshy (meshy.ai, CC BY 4.0). Stand-alone, no other mods needed.
+
+################################################################
+RBS 70 (Swedish man-portable SAM on its stand)  (from swe_rbs70)
+################################################################
+RBS 70 (Swedish man-portable SAM on its stand) - Sea Power mod
+
+3D model of the RBS 70 fire unit and gunner: made with Meshy AI (https://www.meshy.ai)
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/ - credit: Meshy
+
+Changes for Sea Power: split into tripod, traversing seat/gunner and elevating sight + missile container,
+scaled to a 1.75 m container, levelled to 0 degrees elevation, mirrored to the game's orientation,
+texture reduced to 2048 x 2048.
+
+Missile container, its end caps and the folded-wing launch model: from the RBS 90 mod by the same mod author
+(Meshy AI, CC BY 4.0). The Meshy RBS 70 container was cut away and replaced by one RBS 90 tube with a dark inner liner.
+Missile model: the Bolide model from the MSHORAD / ASRAD-R mods by the same mod author (used for all four missiles).
+Unit layout based on the mod author's ASRAD-R and 40 mm lvakan m/48 mods.
+
+Sources: Saab - RBS 70 NG (https://www.saab.com/products/rbs-70-ng),
+Missile Defense Advocacy Alliance - RBS 70 (https://missiledefenseadvocacy.org/defense-systems/robot-system-70),
+Wikipedia - RBS 70 (https://en.wikipedia.org/wiki/RBS_70).
+
+################################################################
+Swedish HAWK (RBS 67 / RBS 77 / RBS 97)  (from swe_hawk)
+################################################################
+Swedish HAWK (RBS 67 / RBS 77 / RBS 97) - Sea Power mod
+
+3D model: "Mim-23 Hawk SAM air defence system (game-ready)" by Dominik Biały
+  https://skfb.ly/6xLy7
+  https://sketchfab.com/3d-models/mim-23-hawk-sam-air-defence-system-game-ready-8728909b6ce24ef8baeffabbf5bae8f4
+  Licence: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
+  Changes for Sea Power: split into trailer, turntable, launcher beam and missile; launcher turned back
+  to straight ahead and the beam lowered level (the source is posed); rescaled so the missile is 5.08 m;
+  mirrored to the game's orientation; the four texture sets combined into one atlas; desert-sand paint
+  repainted in two-tone green (RBS 67/77) and Swedish M90 splinter camouflage (RBS 97), missile bodies in
+  plain green; the US stencils on the missiles replaced with small Swedish flags; ambient occlusion baked
+  into the colour map.
+Historical sources: Stril 60 ver 2.0 (FHT, 2016) - Rb 67 / RBS 77 / RBS 97 and PS-707/R; FV-nytt 1/63
+  "Luftvärnsrobot Hawk Rb 367"; Radiolänkutveckling i Armén, bilaga 14 (fht.nu) - PS-51/R, PS-52/R, PE-55/R;
+  Saab/AerotechTelub press release 28 May 2003 (RBS 77 rebuilt to RBS 97).
+Unit layout: ASRAD-R and PS-90 mods by the same author; base game land units by Triassic Games.
+Mod, weapon data and integration: Thomas.
+
+Please keep these credits if you build on this mod.
+
+################################################################
+EldE 98 (IRIS-T SLS)  (from swe_lvrb98)
+################################################################
+EldE 98 (IRIS-T SLS) for Sea Power - third-party model credits
+
+1. "Eldenhet 98 SAM system" by Jeyhun1985
+   https://sketchfab.com/3d-models/eldenhet-98-sam-system-5fe0a985f4ec41c38f25d514d1a1f450
+   Licence: Creative Commons Attribution (CC BY) - https://creativecommons.org/licenses/by/4.0/
+   Changes: converted to OBJ, split into body and radar antenna, launcher frame merged into the body,
+   textures baked into one atlas, game units and colliders added.
+
+2. "IRIS-T" by Rodrigo Lhamas Venancio
+   https://sketchfab.com/3d-models/iris-t-3c163ca5569a49abaffb4092414c7f0b
+   Licence: Creative Commons Attribution-NonCommercial (CC BY-NC) - https://creativecommons.org/licenses/by-nc/4.0/
+   Changes: display platform removed, parts merged into one mesh and one texture,
+   blue band recoloured red, seeker window darkened, converted to OBJ in game units.
+
+This mod is free and non-commercial. Because of the CC BY-NC licence of the IRIS-T model,
+it must not be sold or used in any paid or monetised product.
+
+################################################################
+RBS 23 BAMSE - Eldenhet 23 (EldE 23)  (from swe_lvs23)
+################################################################
+Eldenhet 23 (RBS 23 BAMSE fire unit) as the towed trailer: Ka-band tracking radar and IR camera on an 8 m mast, two hinged pods with six Lvrb 23 missiles (radar command to line of sight). Own Meshy AI model - no Currenthill assets. Has no search radar of its own: put a search radar with datalink in the same group, for example the PS-90 (swe_ps90) or UndE 23 mod, and the fire unit engages on its shared tracks.
+
+3D model and textures: the mod author's own model, made with Meshy AI (https://www.meshy.ai) and finished in Blender.
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/ - credit: Meshy. No Currenthill assets.
+Missile settings based on the author's Bolide missile from the Swedish Army air defence mod (swe_gbad),
+which in turn is based on the base game SA-N-4 and SA-N-9.
+
+################################################################
+IRIS-T SLM launcher (IRIS-T SL missile, from 2028)  (from swe_iristslm)
+################################################################
+IRIS-T SLM (swe_iristslm) - Sea Power mod by Thomas Bengtsson - credits
+
+3D models
+- Truck: "Volvo FMX Day Cab Chassis Truck 4-axle 2022" by niev, Sketchfab, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/)
+  https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf
+  Reduced, equipment box removed, outrigger jacks lowered, repainted dark olive green (via the Tridon 57 mod).
+- Launcher module: own model made with Meshy AI (CC BY 4.0, credit: Meshy). Legs removed, scaled to size,
+  repainted dark olive green.
+- IRIS-T SL missile: own model made with Meshy AI (CC BY 4.0, credit: Meshy). Scaled to 3.45 m, body slimmed
+  to about 152 mm.
+
+Unit and missile set-up
+- Missile values start from the Lvrb 98 in the author's EldE 98 (IRIS-T SLS) mod.
+- Vertical launcher containers follow the stock SA-N-6 cells (Kirov); the missile datalink uplink follows the
+  stock SYR-1.
+
+Data
+- Diehl Defence (IRIS-T SLM / GBAD brochure and press releases), FMV and the Swedish government
+  (order of seven fire units, June 2025), Wikipedia (IRIS-T SL), Army Recognition, Militär Aktuell.
+- Some values are not public and are set for the game: motor burn time, seeker range, minimum range,
+  kill probability.
+
+################################################################
+Lvkv 9040C (40 mm L/70 + PS-95 on CV9040)  (from swe_lvkv90c)
+################################################################
+Lvkv 9040C (40 mm L/70 / PS-95 on CV9040) - Sea Power mod
+
+3D model: user-supplied, generated with Meshy AI.
+Changes for Sea Power (v17 model, user remesh): cut into hull, turret, gun cradle and barrel; hull split in four pieces and
+reduced so the model is 137,462 triangles (from 297,000), rear whip antennas rebuilt, rotated so the front faces +z,
+scaled to 6.55 m (1 unit = 68 m), mirrored for Unity's axes, gun lowered from 33 deg to level, and a hidden PS-95
+antenna plate added inside the radar housing.
+
+40 mm 3P round: copy of the Tridon Mk2 round (swe_gbad). PS-95 radar: started from the ASRAD-R HARD radar.
+UTAAS sight: copy of the Tridon CEROS 200 TV/IR/laser channel. Unit layout based on the ASRAD-R and Tridon Mk2 mods.
+
+################################################################
+40 mm lvakan m/48 (Bofors 40 mm L/70 towed AA gun)  (from swe_lvakan48)
+################################################################
+40 mm lvakan m/48 (Bofors 40 mm L/70 towed) - Sea Power mod
+
+3D model: the original 3D model "Bofors 40 mm Automatic Gun L-60" was created by Milan Mor.
+CGTrader product page: https://www.cgtrader.com/3d-models/aircraft/military-aircraft/bofors-40-mm-automatic-gun-l-60-low-poly-3d-model
+Used with the creator's written permission (30 Oct 2026 for the separate mod, 12 Nov 2026 for the free
+"Swedish Armed Forces" pack) in free, non-commercial mods only. The model files here are a reduced, re-posed
+game conversion and may only be used as part of these mods.
+Anyone interested in the original model should purchase it directly from CGTrader: https://www.cgtrader.com/3d-models/aircraft/military-aircraft/bofors-40-mm-automatic-gun-l-60-low-poly-3d-model
+
+Changes for Sea Power: reduced from 262,894 to 22,237 triangles (hidden inner mechanism cut the most);
+split into carriage, traversing mount (shield, racks, mechanism), elevating gun (cradle, breech, recuperators)
+and barrel; barrel lowered from 29.5 deg to 0 deg about the trunnion; scaled so the trunnion is 1.72 m above
+ground (1 unit = 68 m); the four source materials packed into one colour atlas (the source textures are plain colours).
+
+Unit layout and 40 mm round structure based on the Lvkv 90C mod (swe_lvkv90c).
+Data: grkf.se (40 mm lvakan m/48), Wikipedia (Bofors 40 mm L/70), Italian Army 40/70 technical sheet.
+
+################################################################
+40 mm lvakan m/48 DIRSI (Bofors 40 mm L/70 with laser fire-control sight)  (from swe_lvakan48d)
+################################################################
+40 mm lvakan m/48 DIRSI (Bofors 40 mm L/70 towed, laser fire-control sight) - Sea Power mod
+
+3D model: the original 3D model "Bofors 40 mm Automatic Gun L-60" was created by Milan Mor.
+CGTrader product page: https://www.cgtrader.com/3d-models/aircraft/military-aircraft/bofors-40-mm-automatic-gun-l-60-low-poly-3d-model
+Used with the creator's written permission (30 Oct 2026 for the separate mod, 12 Nov 2026 for the free
+"Swedish Armed Forces" pack) in free, non-commercial mods only. The model files here are a reduced, re-posed
+game conversion and may only be used as part of these mods.
+Anyone interested in the original model should purchase it directly from CGTrader: https://www.cgtrader.com/3d-models/aircraft/military-aircraft/bofors-40-mm-automatic-gun-l-60-low-poly-3d-model
+
+Changes for Sea Power: reduced from 262,894 to 22,237 triangles (hidden inner mechanism cut the most);
+split into carriage, traversing mount (shield, racks, mechanism), elevating gun (cradle, breech, recuperators)
+and barrel; barrel lowered from 29.5 deg to 0 deg about the trunnion; scaled so the trunnion is 1.72 m above
+ground (1 unit = 68 m); the four source materials packed into one colour atlas (the source textures are plain colours).
+
+DIRSI sight values: estimates between the m/48 reflex sight and the Lvkv 90C UTAAS.
+Unit layout and 40 mm round structure based on the Lvkv 90C mod (swe_lvkv90c).
+Data: grkf.se (40 mm lvakan m/48), Wikipedia (Bofors 40 mm L/70), Italian Army 40/70 technical sheet.
+
+################################################################
+Swedish Army Air Defence (Tridon Mk2)  (from swe_gbad)
+################################################################
+Tridon Mk2 (Bofors 40 Mk4 + Safran PASEO sight on the gun housing on a Scania P310 crew cab, with the CEROS 200 radar/TV/IR fire-control function kept). Stand-alone unit; a Giraffe 1X radar vehicle is available in the separate Saab MSHORAD mod (swe_mshorad). Tridon truck: "Scania P310 Crew Cab Chassis Truck 2011" by niev, Sketchfab, CC BY 4.0 (https://sketchfab.com/3d-models/scania-p310-crew-cab-chassis-truck-2011-9ce3c9393c084db8b2c6acf6b4d41ff9), reduced and repainted in M90 splinter camouflage. Requires Euromod, load after Euromod.
+
+################################################################
+Swedish Army Air Defence - Tridon 57 (Bofors 57 Mk3 on Volvo FMX)  (from swe_tridon57)
+################################################################
+Hypothetical Tridon with a Bofors 57 Mk3 in the stealth gun house (own Meshy AI model) and 3P ammunition on a Volvo FMX 4-axle truck, with Safran PASEO sight on the gun housing (keeps the CEROS 200 radar/TV/IR fire-control function), its own 57 mm 3P round (fires at air targets inside 5 km) and lowered outrigger jacks (firing position). Truck: "Volvo FMX Day Cab Chassis Truck 4-axle 2022" by niev, Sketchfab, CC BY 4.0 (https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf), reduced and repainted in M90 splinter camouflage. No Euromod models or materials are used any more; loading after Euromod is still fine.
+
+################################################################
+RBS 15 KA - Swedish Coastal Missile Battery  (from swe_kustrobot)
+################################################################
+RBS 15 KA Coastal Missile Battery for Sea Power - credits
+
+Truck: "Volvo FMX Day Cab Chassis Truck 4-axle 2022" by niev (Sketchfab),
+  https://sketchfab.com/3d-models/volvo-fmx-day-cab-chassis-truck-4-axle-2022-7e314e16c92d485f863525e8d8be3cbf
+  licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Changes: reduced for the game, repainted (JA 37 splinter camouflage and plain dark green), weathered,
+  taken over from the Tridon 57 mod.
+RBS 15 missile models (flight model and folded-wing launch model): the Euromod team, from Euromod - Main Pack.
+  Referenced from Euromod, not included in this mod. Euromod - Main Pack is required.
+Missile textures: per-mark recolours of the Euromod RBS 15 texture (Euromod team), carried over from the earlier version of this mod.
+Box launcher (RBS 15 KA Mk2) and twin-canister launchers (RBS 15 KA Mk3): Thomas, made with Meshy AI.
+  The Mk3 pack sits on the box launcher's lift mechanism; the tube end caps are cut from the canister model as hatches.
+Camouflage colours: JA 37 Viggen paint chart (mid green 322, dark green 326, brown 507, black 093).
+Hatch animations: set up the same way as the base game's Rubezh coastal missile launcher.
+Mod, weapon data and integration: Thomas.
+
+Please keep these credits if you build on this mod.
+
+################################################################
+Swedish Robot 17 (RBS 17 Hellfire Shore Defence)  (from swe_rbs17)
+################################################################
+Robotsystem 17 (RBS 17 / HSDS) of the Swedish Amphibious Corps, in service from the early 1990s. Eldenhet 17 is a man-portable fire unit with a lavett 17 tripod launcher and a Laserbelysare 17 laser designator with IR sight. The Rb 17 is a laser-guided Hellfire derivative that leaves the rail at 20 degrees, climbs and dives onto the target, reaching about 8 km. 6 missiles per unit, with a 150 s reload between shots. Stand-alone, no other mods needed. Models made with Meshy AI.
+
+Mod, launcher, missile and designator models: Thomas Bengtsson (models made with Meshy AI).
+Background: Robotmuseet (robotmuseum.se/robotar/rbs-17-hellfire/), GRKF (grkf.se/vapen/4-80.htm),
+            SoldF (soldf.com/rb17.html, via web.archive.org).
+
+################################################################
+Göteborg-class corvettes (K21-K24)  (from swe_goteborg)
+################################################################
+Göteborg-class corvettes (K21-K24) - swe_goteborg - credits
+
+3D model
+- Hull, superstructure, mast, Sea Giraffe 150, directors, RBS 15 canisters, torpedo tubes, deck gear, railings,
+  waterjets and textures: made for this mod by Thomas with Claude (Blender scripts), from the 1998 general-arrangement
+  drawing of the class and photographs of K22 and K24.
+- Bofors 57 mm Mk2 turret: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy) - the same model as in his
+  Tridon 57 mod; the Mk3 barrel sight removed, barrel rebuilt.
+- CEROS 200 directors: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy); rear rod removed.
+- Bofors 40 mm L/70 turret: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy); base ring removed, barrel rebuilt.
+- RBS 15 Mk2: missile model and material from Euromod - Main Pack (Steam Workshop 3629144864); required. Values from Thomas's
+  swe_rbs15ka_mk2. An RBS 15 Mk1 entry with the Euromod values is included but not carried.
+- Elma LLS-920 launchers: the launcher model from Thomas's swe_stockholm mod (made from photographs of the real launcher).
+- Sister ships K22-K24: the same model with their own hull paint and bow numbers (variants of the one unit).
+- Torped 43: the 400 mm torpedo model from Thomas's swe_gotland (HMS Halland) mod, copied in.
+- VDS: crane, winch and sonar body from Thomas's swe_stockholm mod (sonar body: Thomas's Meshy model, CC BY 4.0, credit:
+  Meshy); sensor values after the Stockholm class in the
+  'Swedish Navy (82-85)' Workshop mod (3560954782). Elma grenades use the stock Hedgehog projectile mesh.
+- Tp 43: 7.4 km and passive homing after the public Tp 431 figures (CMO database); wire-break speed from that mod's Tp 42.
+
+Data
+- Wikipedia, Göteborg-class corvette and HSwMS Göteborg (K21); seaforces.org, Göteborg class; navypedia.org.
+- Elma: sv.wikipedia, Elma (antiubåtsgranatkastare); kriegsschiffe.net, ASW-600 Elma. CEROS 200: en.wikipedia.
+- Ship-unit setup follows the stock Type 148 Tiger and Thomas's Strb 90 CX and Gotland-class mods.
+
+################################################################
+Stockholm-class corvettes (K11, K12)  (from swe_stockholm)
+################################################################
+Stockholm-class corvettes, HMS Stockholm (K11) and HMS Malmö (K12) - swe_stockholm - credits
+
+3D model
+- Hull, superstructure, masts, radars, director, guns, RBS 15 canisters, torpedo tubes, Elma launchers, VDS gear, deck gear,
+  railings and textures: made for this mod by Thomas with Claude (Python/Blender scripts), from a general-arrangement
+  drawing of the class as built and photographs of the ship before her 1999-2000 refit.
+- Bofors 40 mm L/70 turret: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy); barrel split off and laid level,
+  door panels closed, front window glazed. Bofors 57 mm Mk2 turret: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy), the gun of his swe_goteborg
+  and Tridon 57 mods, here at 0.8 scale.
+- RBS 15 Mk1: missile model, material and values from Euromod - Main Pack (Steam Workshop 3629144864, swe_rbs15_mk1); required.
+- Fire-control director on the bridge roof: generated by Thomas with Meshy AI ('CEROS 200 naval radar', CC BY 4.0, credit: Meshy); stray rod removed,
+  base pod fixed and the head split off to turn.
+- Elma grenades use the stock Hedgehog projectile mesh. VDS: own stern crane; towed body generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy).
+
+Data
+- Wikipedia (English and Swedish): Stockholm-class corvette, CEROS 200, Elma LLS-920 / ASW-600; seaforces.org, Stockholm class;
+  soldf.com, Patrullfartyg Stockholm-klass; kriegsschiffe.net (Elma).
+- Torped 613 model from Thomas's HMS Halland (Gotland class) mod.
+- Ship-unit set-up follows Thomas's swe_goteborg (HMS Goteborg K21) mod, which follows the stock Type 148 Tiger.
+
+################################################################
+Saab 29 Tunnan  (from Saab 29 Tunnan)
+################################################################
+Saab J 29F Tunnan for Sea Power - credits
+
+Aircraft 3D model: made with Meshy AI (CC BY 4.0, credit: Meshy), reworked for Sea Power by Thomas:
+  separate control surfaces and flaps, retracting gear, cockpit tub, canopy glass, intake and jet pipe,
+  gun ports, side panels, natural-metal livery, canopy sill and frame, per-aircraft side numbers.
+Drop tank model and Rb 24 pylon model: made with Meshy AI (CC BY 4.0, credit: Meshy), cleaned, reduced and fitted by Thomas.
+Landing gear, wheel wells, doors, canopy glass, gun ports and tank pylons: modelled for this mod from photos
+  and drawings of the J 29.
+Pilot and ejection seat: the base game JASDF T-2 seat and pilot, referenced from the game, not redistributed.
+Side numbers: set in Barlow Semi Condensed SemiBold, Copyright 2017 The Barlow Project Authors (SIL Open Font License 1.1).
+Rb 24: the game's own AIM-9B.
+Mod, flight model, weapon data and integration: Thomas.
+
+Please keep these credits if you build on this mod.
+
+################################################################
+SAAB 32 Lansen mod  (from swe_a32a)
+################################################################
+SAAB 32 Lansen mod for Sea Power (swe_a32a): A 32A, J 32B and J 32E
+Release 1.0.7, tested on Sea Power v0.8.7-261021
+
+Airframe
+  Lansen model, textures, material and animations: Thomas (own model made with Meshy AI and reworked by hand, swe_a32a.obj).
+
+Store models
+  Rb 04C / Rb 04D: own Rb 04 model by Thomas, made with Meshy AI and reworked by hand, white livery (swe_ls_rb04e.obj), on a launch cradle (swe_ls_rb04_adapter.obj).
+  Adrian, MERA, Petrus and Box 3 pods for the J 32E: models built from reference drawings (swe_lansen_stores/pods).
+  100, 250, 500 and 600 kg bombs, 14.5, 15 and 18 cm rockets and rocket rails: own models by Thomas (swe_lansen_stores).
+  sb m/47 and sb m/61: the game's own meshes, referenced from the base game (not redistributed).
+  Crew and ejection seats: the game's own JASDF T-2 crew and seat meshes, referenced from the base game (not redistributed).
+  The 600 l centreline tank is part of the Lansen airframe mesh.
+
+Data
+  Rb 04 versions: sv.wikipedia.org/wiki/RB_04
+  A 32A performance: de.wikipedia.org/wiki/Saab_Lansen
+  A 32A stores and beams: sv.wikipedia.org/wiki/A_32, migflug.com/aircraft/saab-32-lansen/,
+    ipmsstockholm.se/home/bevapningsalternativ-for-a32a-lansen/
+  Store masses: wiki.warthunder.com/unit/saab_a32a
+  Gun ammunition (90 rounds per gun): aeroseum.se/en/exhibitions-objects/lansen-swedens-speartip/
+
+################################################################
+Saab 35 Draken  (from swe_j35)
+################################################################
+Saab 35 Draken for Sea Power - credits
+
+Aircraft 3D model: "Saab 35 Draken fighter jet" by Muhamad Mirza Arrafi (Sketchfab),
+  licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Changes: scaled and span-corrected to 9.42 m, retextured, separate moving elevons and rudder,
+  retractable gear with doors, fixed belly tanks, painted markings replaced by decals.
+Rb 27 and Rb 28 Falcon models: Thomas (made with Meshy AI), simplified for the game.
+Pilot and ejection seat: the base game JASDF T-2 seat and pilot, referenced from the game, not redistributed.
+Fin number digits: same glyphs as the Saab 32 Lansen mod.
+DK codes: rendered with DejaVu Sans Condensed Bold.
+Mod, flight model, weapon data and integration: Thomas.
+
+Please keep these credits if you build on this mod.
+
+################################################################
+Saab Viggen - AJ 37, AJS 37 and JA 37  (from mr_viggen)
+################################################################
+# Viggen credits and asset licences
+
+This package combines assets with different permissions. The credits below apply to their respective contributions, not a blanket licence over the whole package.
+
+## Aircraft model
+
+The source listing is [Saab 37 Viggen](https://sketchfab.com/3d-models/saab-37-viggen-c9f7b7de9d104d78b0e4a209d3628720), uploaded by 42manako and explicitly credited there to **Anders Lejczak**. The listing links [Creative Commons Attribution-NonCommercial 4.0](http://creativecommons.org/licenses/by-nc/4.0/); the page attribution and licence link were verified on 31 October 2026. ([Model listing](https://sketchfab.com/3d-models/saab-37-viggen-c9f7b7de9d104d78b0e4a209d3628720))
+
+Modifications include Sea Power conversion/integration, mesh separation and repairs, revised pylons/attachments, interior closures, adapted JA geometry and cannon housing, textures, camouflage, grey livery and aircraft-number decals. Preserve attribution and the noncommercial restriction for this aircraft material; the listing is evidence of its declared licence, not independent proof of the uploader's chain of title.
+
+## Permitted weapon models
+
+Weapon-model credit: **sebase11**, [Deprecated SAAB AJ37 VIGGEN](https://steamcommunity.com/sharedfiles/filedetails/?id=3437968350&tscn=1792932818). The user's reuse permission is restricted to weapon models and requires unique weapon INI names; it does not cover the donor aircraft or grant blanket reuse of unrelated configuration files. ([Permission thread](https://steamcommunity.com/sharedfiles/filedetails/?id=3437968350&tscn=1792932818))
+
+The supplied models include Rb 04E, Rb 05A, BK 90, m/71 bombs/racks, m/70 rockets/pods and Akan m/55 pods. Adaptations include resource integration and attachment/fit adjustments. Custom ammunition uses the `mr_viggen_*` namespace to avoid replacing the donor definitions.
+
+## Rb 71 visual model
+
+“[Sky Flash Missle](https://sketchfab.com/3d-models/sky-flash-missle-4a5ca7ad65ad457bbfd95a8915d9c62f)” by **Lame3D models / Lame3dModels**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The listing identifies the model and author and declares Creative Commons Attribution. ([Model listing](https://sketchfab.com/3d-models/sky-flash-missle-4a5ca7ad65ad457bbfd95a8915d9c62f))
+
+Changes: GLB-to-OBJ conversion, scale and axis/origin adjustment, UV-origin conversion, material conversion and Sea Power integration. The creator is not responsible for missile-performance settings and no endorsement is implied.
+
+Keep the attribution, source/licence links and modification notice with this adapted asset. Do not apply the aircraft's noncommercial condition as an additional restriction to this separately CC BY-licensed contribution.
+
+## Other contributions and references
+
+- **User artwork and integration:** Grey JA repaint and markings supplied by the mod author; splinter/blue-grey scheme developed from the user's references. Red number artwork comes from the user's Lansen assets.
+- **Euromod team:** The AJS Rb 15F model remains an external reference to [Euromod - Main Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864). No Euromod meshes or textures are embedded.
+- **Sea Power stock assets:** Sidewinder/Maverick resources, crew, effects and other stock helpers remain game references. Stock pilot and missile models are not redistributed as copied source assets.
+
+This release preserves the supplied permissions and attribution; it does not grant permission to redistribute third-party assets beyond their own terms. Publish without charging for the aircraft-model contribution unless a separate permission permits otherwise.
+
+################################################################
+Saab JAS 39 Gripen - JAS 39A and JAS 39C  (from mr_gripen)
+################################################################
+# Gripen credits and asset licences
+
+This package combines assets with different permissions. Each credit applies to its own contribution, not as a blanket licence over the whole package.
+
+## Aircraft model
+
+"[JAS39 Gripen](https://sketchfab.com/3d-models/jas39-gripen-a2b70c2f92af45d18d95f02b60621dbf)" by **helijah**. The listing declares Creative Commons Attribution but gives no licence version. The texture credit in the source archive reads "Lionel ADAM 2009, Emmanuel BARANGER 2019", and the model may come from the FlightGear community. The listing is evidence of the licence it declares, not independent proof of the uploader's chain of title.
+
+Changes: OBJ conversion to Unity axes and scale; the six source weapons removed; the mesh split into control surfaces, gear, doors, canopy and afterburner; gear and doors re-posed to retracted with hinge animation; nav-light sides corrected; damage-state copies, fin-number decals and Sea Power integration added. The creators did not set the weapon or flight-performance values and do not endorse this mod.
+
+## Rb 99 visual model
+
+This is the AMRAAM-type store from the same helijah archive (`weapon2`), under the same Creative Commons Attribution terms, re-pivoted for a Sea Power station. Its body is re-UV'd and repainted by the mod author (blue-grey with a white radome and a yellow warhead band).
+
+## Rb 98 visual model
+
+"[IRIS-T](https://sketchfab.com/3d-models/iris-t-3c163ca5569a49abaffb4092414c7f0b)" by **Rodrigo Lhamas Venancio**, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). It comes from the EldE 98 (IRIS-T SLS) package, where the display platform was removed, the parts were merged, the blue band was recoloured red, the seeker window was darkened and the model was converted to OBJ in game units. For this package the mesh and textures were only renamed into the `mr_gripen` namespace. Because of the NonCommercial licence, this model must not be sold or used in a paid or monetised product.
+
+## GBU-49 visual model
+
+The GBU-49 model was made by the mod author with Meshy AI. For this package it was rescaled to 3.33 m, converted to Unity axes and pivoted between its suspension lugs. The in-flight mesh has its tail wings stretched outward to the deployed span. Its flight and warhead data come from the stock game weapon `usn_gbu-12`.
+
+## Taurus KEPD 350 visual model
+
+Made by the mod author with Meshy AI. For this package it was scaled to 5.10 m, converted to Unity axes and centred on the body. The wings were cut from the body at their roots and the root openings capped, shortened by 25 % outboard of the root, and set on one scissor pivot: folded aft on top for the carried mesh, swung out 48 degrees for the in-flight mesh. Texture downsized to 1024 px.
+
+## GBU-39 SDB visual model
+
+"[BOEING SDB - GBU-39](https://3dwarehouse.sketchup.com/model/u7ca1d428-0dab-4f57-9ff2-c868c4674b88/BOEING-SDB-GBU-39)" by **Joel B.** on SketchUp 3D Warehouse (2015), marked "Free to use, unrestricted" and distributed under the 3D Warehouse General Model License; it is included here modified and as part of a larger work, not as a standalone model. For this package it was converted from Collada to Unity axes (1.76 m), pivoted between the suspension lugs and given a small colour palette from its materials. Its folded wing and fin set is used for the carried mesh; its deployed set, rolled 180 degrees, for the in-flight mesh. A spare third copy in the file is not used. The BRU-61/A carriage is a model supplied by the mod author as a Rhino NURBS file, tessellated to triangles with OpenCASCADE for this package. The Litening III pod was made by the mod author with Meshy AI (scaled to 2.30 m, texture downsized to 1024 px); its fuselage adapter is the mod author's own procedural model.
+
+## Brimstone launcher and missile
+
+The triple-rail launcher was made by the mod author with Meshy AI. For this package it was scaled to 1.90 m, converted to Unity axes and given a mount point on top. The Brimstone missile was also made by the mod author with Meshy AI, scaled to 1.80 m and converted to Unity axes, with its texture downsized to 1024 px.
+
+## Low-visibility roundel
+
+Drawn by the mod author (grey three-crowns roundel, swe_roundel_lowvis.svg), rendered to a 512 px decal texture. The old painted roundels were removed from the helijah skin by inpainting.
+
+## Stencils and wing numbers
+
+FARA chevrons, ejection-seat warning boxes, grilles, NO STEP texts and the wing numbers redrawn as vector art by the mod author (DejaVu fonts), replacing the low-resolution stencils of the helijah skin.
+
+## SPK 39 recce pod
+
+Made by the mod author with Meshy AI. For this package it was scaled to 3.80 m, converted to Unity axes and centred on the pod axis; texture downsized to 1024 px.
+
+## Meteor visual model
+
+Made by the mod author with Meshy AI. For this package it was scaled to 3.65 m, converted to Unity axes and centred on the body axis; texture downsized to 1024 px.
+
+## BK 90 visual model
+
+Made by the mod author with Meshy AI (grey with black wingtips). For this package it was scaled to 3.45 m, converted to Unity axes and centred on the body; texture downsized to 1024 px. It replaces the sebase11 BK 90 used up to 0.1.14.
+
+## 1100 l drop tank visual model
+
+Made by the mod author with Meshy AI (FBX, converted with Assimp). For this package it was scaled to 4.40 m, converted to Unity axes and centred on its axis; texture downsized to 1024 px.
+
+## m/70 rocket pod and rocket visual models
+
+Made by the mod author with Meshy AI. The pod is scaled to 0.50 m x 3.25 m and the rocket to 1.22 m x 0.135 m (13.5 cm calibre), both converted to Unity axes. They replace the sebase11 models used up to 0.1.15; with this change the package no longer contains any sebase11 assets. Thanks to sebase11 for the permission that covered the earlier test builds.
+
+## Workshop preview
+
+Rendered by the mod author from the mod's own models and textures.
+
+## External and stock references
+
+- **Euromod team:** the Rb 15F uses the RBS 15 model and texture from [Euromod - Main Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864), loaded from that mod at run time. No Euromod files are included.
+- **Sea Power stock assets:** Sidewinder (Rb 74), Maverick (Rb 75), GBU-12 (referenced directly by the laser-bomb loadouts), the AN/AVQ-23 laser-designator sensor used inside the Litening pod, pilot, effects and sounds are game references and are not redistributed.
+
+Do not charge for this package unless separate permission allows it, and keep all attribution with the adapted assets.
+
+################################################################
+Saab JAS 39E Gripen (F 7, from 2025)  (from mr_gripen_e)
+################################################################
+Credits - JAS 39E Gripen (mr_gripen_e)
+
+- Aircraft model and textures: "Saab JAS 39 Gripen - Fighter Jet" by pixelcgstudio2025 on CGTrader,
+  https://www.cgtrader.com/3d-models/military/military-vehicle/saab-jas-39-gripen-fighter-jet-3d-model-aviation-game-asset
+  Used with the seller's written permission (CGTrader conversation 33643036, 13 Nov 2026): permission to modify,
+  optimize, retexture and animate the model and to distribute the modified model and textures in a free Steam Workshop
+  mod for Sea Power, on condition that the model has been purchased. Purchased 15 Nov 2026 (CGTrader model ID 7715648,
+  Royalty Free licence). Credit is not required but is given here with thanks.
+- Adapted for Sea Power: scale (x1.078 to 15.2 m), split into moving parts (canards, elevons, rudder, gear, doors),
+  retractable gear, LODs, wreck models, game textures.
+- Fin numbers: set in DINish Regular, a DIN 1451 Mittelschrift revival (https://github.com/playbeing/dinish),
+  SIL Open Font License 1.1. Only rendered number images are included, not the font.
+- Weapons and stores: from the JAS 39A/C Gripen mod (mr_gripen), see its CREDITS.md. RBS 15 Mk4 uses Euromod's RBS 15 model;
+  its texture is a copy of Euromod's RBS 15 texture (normal and specular maps unchanged) with the stencil changed from Mk3 to Mk4.
+- Stock Sea Power assets: pilot, glass and afterburner materials, effects and sounds.
+- Thomas: mod, testing.
+
+
+################################################################
+Swedish Army ground units: Strv 103C, Ikv 91, Pbv 302, Strf 9040B, Strf 9040C  (from swe_ground_units)
+################################################################
+Swedish ground units (swe_strv103c, swe_ikv91, swe_pbv302, swe_strf9040b, swe_strf9040c) - credits
+
+Stridsvagn 103C (swe_strv103c)
+  3D model and textures: modelled by Thomas for this mod (own geometry, built by script from a four-view drawing of the
+  Strv 103C; no third-party mesh or texture is included).
+  Data: English Wikipedia (Stridsvagn 103), army-guide.com (Strv 103C), hhogman.se (Swedish tanks).
+
+Infanterikanonvagn 91 (swe_ikv91)
+  3D model and textures: modelled by Thomas for this mod (own geometry, built by script from a three-view drawing of the
+  Ikv 91; reference photos and renders were used for shapes only, no third-party mesh or texture is included).
+  Data: ointres.se (Ikv 91), The Tank Museum (Bovington) collection page, Swedish Wikipedia.
+
+Pansarbandvagn 302 (swe_pbv302)
+  3D model and textures: modelled by Thomas for this mod (own geometry, built by script from a four-view drawing of the
+  Pbv 302; photos of a painted scale model were used for shapes only, no third-party mesh or texture is included).
+  Gun, sight and unit layout: after the Strf 9040C / Lvkv 9040C mods.
+  Data: English Wikipedia (Pansarbandvagn 302), hhogman.se, War Thunder forum data sheets (Jane's 1979-80 and the 1968
+  vehicle manual), defence24.pl.
+
+Stridsfordon 9040C (swe_strf9040c)
+  3D model and texture: the Lvkv 9040C model from the Lvkv 9040C mod (swe_lvkv90c) - user-supplied, generated with Meshy AI
+  (CC BY 4.0, credit: Meshy). Changes for the Strf 9040C: the PS-95 radar housing on the turret roof pressed down into a low
+  round hatch plate, the hidden radar antenna plate removed, objects renamed.
+  40 mm 3P round, gun, UTAAS sight and unit layout: copies of the Lvkv 9040C mod parts under their own names.
+
+Stridsfordon 9040B (swe_strf9040b)
+  Vehicle model and texture: "STRIDSFORDON (CV-90)" (https://skfb.ly/psuwu) by Muhamad Mirza Arrafi, licensed under Creative
+  Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/).
+  https://sketchfab.com/3d-models/stridsfordon-cv-90-1e3e8f5df84d47a69a3a74103dc62cb4
+  Changes: split into hull, tracks, turret, gun cradle and barrel so the turret traverses and the gun elevates; scaled to
+  6.55 x 3.17 m, converted to the Sea Power axes; texture brightened (gamma) and converted to the game's material set.
+  No geometry was added.
+  Gun, UTAAS sight and unit layout: copies of the Lvkv 9040C mod parts under their own names. 40 mm kulsgr 90 round: based on
+  its 3P round.
+
+All five: unit class and role follow the stock M2 Bradley and the stock tanks (base game). Gun effects, shell models and
+sounds: base game, referenced, not redistributed.
+Mod and integration: Thomas.
+
+
+################################################################
+12 cm KARIN coastal artillery, ArtE 727 and KARIN battery  (from swe_karin)
+################################################################
+12 cm KARIN coastal artillery (swe_karin) - credits
+
+3D models and textures: modelled by Thomas for this mod (own geometry, built by script; proportions scaled from
+  photographs of KARIN guns, of the Haubits 77 B whose carriage the KARIN shares, and of the ArtE 727 sensor trailer
+  MRKA.000048 at the Museum för rörligt kustartilleri, Aspö; no third-party mesh or texture is included).
+Gun effects, shell model: base game, referenced, not redistributed.
+Data: Museum för rörligt kustartilleri (Aspö) and Marinmuseum object records, Försvarets Historiska Telesamlingar,
+  Swedish Wikipedia, published articles on the 12/80 system.
+Unit layouts: after the ArtE 740, RBS 70 and lvakan m/48 mods by the same author.
+Mod and integration: Thomas.
+
+
+################################################################
+RBS 68 (Bloodhound Mk2) and PE-44/R  (from swe_rbs68)
+################################################################
+RBS 68 (Bloodhound Mk2) for Sea Power - credits
+Version 1.0 (9 Dec 2026)
+
+Model
+  "Bloodhound Mk2 Missile" by flower-3dart (CGTrader, model #6325263).
+  Split into base, turntable, launcher arm and missile, levelled, scaled, decimated, re-UV-mapped and repainted.
+  Licence: CGTrader Royalty Free (no AI). Modified and published in this free mod with flower-3dart's written permission
+  (CGTrader message, 23 Nov 2026). Not for resale; do not use for AI training.
+
+  PE-44/R (Type 86 Firelight) illuminator trailer: modelled for this mod from photos.
+  The battery unit combines the two models above. Textures are baked for this mod.
+  Conversion and unit data built with Claude (Anthropic).
+
+Base-game content used by reference (not included in this mod)
+  Engine sounds: audio/aircraft/J79_AB, jet_rear_1, jet_far_2.
+  Effects: booster flame, dark sustainer trail, launcher smoke, explosions and fires from the game's own effect library.
+
+Sources for the unit data
+  Dag N H Malmstrom, "Luftvarnsrobotsystem 68" (Arboga Robotmuseum, 2008).
+  N-O Karlberg / Dag N H Malmstrom, "Belysningsradar PE-44/R" (Arboga Robotmuseum, 2011).
+  Dag N H Malmstrom, "Luftvarnsrobotsystem 68 - RB 68 Bloodhound Mk II", TIFF 3/2009 and 2/2010 (FHT).
+  bmpg.org.uk, "Sweden's Robotsystem 68, Bloodhound Mk II".
+
+################################################################
+MQ-9B LoyalEye (Swedish Air Force)  (from swe_loyaleye)
+################################################################
+MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye) for Sea Power, standalone
+
+3D model and textures: "MQ-9 Reaper" by Tyler V Howell (TVHowell) on Sketchfab
+  https://sketchfab.com/3d-models/mq-9-reaper-eff549610fee4f20904f7b388a3a0830
+  licensed under Creative Commons Attribution 4.0 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Changed for this mod: rescaled to a 24 m span and the fuselage lengthened 12 %, all weapons, launchers and US markings (including the
+"MQ-9 Reaper" text) removed, MQ-9B winglets added, repainted darker with Swedish Air Force markings, control-surface
+pivots, propeller disc and levels of detail added, converted to the Sea Power format.
+LoyalEye radar and processing pods: Thomas's own model (Blender), matched to GA-ASI photographs.
+Game conversion, configuration and research: Thomas, built with Claude (Anthropic).
+Uses base-game content by reference: the E-2C turboprop sounds, the N22 Nomad kill effect, the A-7E exhaust smoke, the Il-38 propeller disc material,
+the generic 3rd generation FLIR sensor.
+LoyalEye is a Saab / GA-ASI product name; this mod is not affiliated with either company.
+
+
+################################################################
+Norrköping class (T131-T142 / R131-R142)  (from swe_norrkoping)
+################################################################
+Norrköping-class torpedo and missile boats - swe_norrkoping / swe_norrkoping_r - credits
+
+3D model
+- Hull, superstructure, mast, deck gear and fittings: Thomas's own Norrköping-class model (v29).
+- Bofors 57 mm Mk1 turret and the 533 mm torpedo tubes: generated by Thomas with Meshy AI (CC BY 4.0, credit: Meshy).
+- 9LV 200 director: Thomas's CEROS 200 model from his Göteborg-class mod, on the pilot-house roof, generated with Meshy AI (CC BY 4.0, credit: Meshy).
+- RBS 15 twin launchers: from Thomas's swe_stockholm mod.
+- Search antenna (both units): the Giraffe antenna from Thomas's PS-70 mod (swe_ps70), repainted; the Sea Giraffe 50HC on
+  the missile boat, and standing in for the 9LV 200 search antenna on the torpedo boat.
+- Propellers (both units): the propeller of "Submarine" by Shivansh Singh on Sketchfab, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), via Thomas's sov_piranha mod; scaled to the Norrköping's
+  propeller diameter and coloured bronze.
+- Sailors in the pilot house and the clear window glass: base-game assets (knm_ffg_oslo sailor, aircraft cockpit glass),
+  referenced, not copied.
+- Sea Giraffe column, aft masts, pilot-house interior, deck details from photos (wave break, life-raft canisters,
+  lifebuoys, hatches, plates), game split, waterline, textures and weathering, hull-number decals and unit files: made for
+  this mod by Thomas with Claude (Python/Blender scripts), from photographs of HMS Ystad (R142), HMS Norrköping
+  (R131/T131) and HMS Norrtälje (T133) on seaforces.org and Wikimedia Commons, and of the builder's model.
+- Torped 613 mesh: from Thomas's swe_stockholm mod.
+- RBS 15 Mk1: missile model and material from Euromod - Main Pack (Steam Workshop 3629144864); required. Flight values
+  as Thomas's swe_stockholm_rbs15mk1.
+
+Data
+- SHK report S-1992:2 (HMS Nynäshamn / HMS Luleå): 43.6 x 7.1 m, 230 t, 3 x 4,300 hp Proteus, ~40 kn, 6-7 deg/s turns.
+- seaforces.org Norrköping class; Hans Högman, Svenska örlogsfartyg; Marinmuseum (HMS Västervik); museumships.us (Ystad);
+  navweaps (Bofors 57 mm Mk1); FHT 9LV history.
+
+
+################################################################
+LvS 103 Patriot (Lavett 103 launchers, AN/MPQ-65 radar, battery)  (from swe_lvs103)
+################################################################
+LvS 103 Patriot for Sea Power - credits (version 1.0, 22 Dec 2026)
+
+Launcher model (trailer, launcher and the four-canister PAC-2 pack): "Medium Poly Patriot System [Without Textures]" by
+  VincentNordlander, CGTrader - https://www.cgtrader.com/designers/vincentnordlander - used with the author's permission
+  (free mod). Rescaled, UV-unwrapped, painted olive and converted to the game's format for this mod.
+PAC-3 module of the Lavett 103B (twelve canisters): modelled by Thomas (own geometry, built by script), fitted onto Vincent's launcher.
+AN/MPQ-65 radar: modelled by Thomas (own geometry, built by script; proportions measured from the painting and marking guide
+  of a published 1/35 plastic kit of the MPQ-53 radar; no third-party mesh or texture is included). M90 camouflage.
+Missile models (Robot 103A GEM-T, Robot 103B PAC-3 MSE): generated by Thomas with Meshy AI (CC BY 4.0), scaled,
+  re-oriented and repainted for this mod.
+Data: FMV (Luftvärnssystem 103 project page), soldf.com (Luftvärnssystem 103), Försvarsmakten (2021),
+  radartutorial.eu (AN/MPQ-53 / AN/MPQ-65).
+Mod and integration: Thomas.
+
+Please keep these credits if you build on this mod.
+
+
+################################################################
+S 100 Argus (Saab 340 AEW: S 100B, S 100D / ASC 890)  (from swe_s100_argus)
+################################################################
+S 100 Argus (Saab 340 AEW) for Sea Power - version 1.0
+Model, textures and configuration: Thomas, built with Claude (Anthropic). The model is original work, built by script from published
+three-view drawings and a colour profile; no third-party mesh or texture is included.
+Uses base-game content by reference: the E-2C sounds, smoke and kill effects, the Il-38 propeller disc material, the ATDS_E2 combat system.
+Fin number lettering rendered into the texture with the Octin Sports font (Typodermic Fonts, free desktop licence); the font file is not included.
+Export liveries: national insignia from public-domain flag and roundel artwork; Thai lettering rendered with the Loma font (TLWG, Thai Linux Working Group), the Polish anchor with DejaVu Sans. No font files are included.

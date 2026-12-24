@@ -929,10 +929,12 @@ class RussianRegistration(unittest.TestCase):
         self.assertEqual(self.left_out("sest_no_such_hull"), ["sest_no_such_hull"])
         self.assertIn("writes vessels/", self.refused(
             hull, sest_writers=lambda rel: ["SEST_Some_Pack"]))
-        # The REDFOR mod's 2017 Nanuchka III ships a variants file and no hull.
-        with mock.patch.dict(self.b.RU_LEFT_SOVIET):
-            del self.b.RU_LEFT_SOVIET["wp_mrk_nanuchka_3"]
-            self.assertIn("never reads", self.refused("wp_mrk_nanuchka_3"))
+        # A variants file with no hull: the REDFOR mod's 2017 Nanuchka III shipped so until
+        # its 23 Dec 2026 update removed the variants file as well, so the case is staged.
+        self.assertNotIn("wp_mrk_nanuchka_3", self.b.RU_LEFT_SOVIET)
+        self.assertIn("never reads", self.refused(
+            "wp_mrk_nanuchka_3",
+            top_provider=lambda rel: "3732654992" if rel.endswith("_variants.ini") else "_vanilla/original"))
 
     def test_the_aircraft_guards_stop_the_build(self):
         su57 = "wp_su-57"
