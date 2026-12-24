@@ -75,6 +75,7 @@ internal static class SeaIceMap
     private static IceMapGrid grid, pending;
     private static DateTime gridDate, pendingDate;
     private static readonly IceLandCache landCache = new IceLandCache();
+    private static int maskLand, maskAsked;
     private static double projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs, nextAttach;
     private static int attachTries;
     private static int maskNext;
@@ -374,6 +375,8 @@ internal static class SeaIceMap
                             if (h > -9999f) landCache.Put(key, land);
                         }
                         g.Land[maskNext] = land;
+                        if (land) maskLand++;
+                        maskAsked++;
                     }
                     maskNext++;
                 }
@@ -385,6 +388,14 @@ internal static class SeaIceMap
                 Api.LogFailure("sea ice map: land mask off (the ice is drawn over land too)", ex);
             }
             if (g.Land != null && maskNext < g.Land.Length) return;
+            if (Diagnostics && g.Land != null)
+            {
+                // what the game answers under the view's middle: a hole in the fill over open sea is a height above 0 there
+                double mlat = g.LatOf(g.Rows / 2) + g.CellLat / 2, mlon = StormMapGeometry.NormalLon(g.LonOf(g.Cols / 2) + g.CellLon / 2);
+                float mh = TerrainUtils.GetHeightAt(new GeoPosition { _latitude = mlat, _longitude = mlon, _height = 0 }, false, false, false);
+                Api.Log("sea ice map: land mask " + maskLand + " of " + maskAsked + " ice cells are land (TerrainUtils.GetHeightAt > 0); at the grid's middle " + mlat.ToString("0.00", CultureInfo.InvariantCulture) + ", " + mlon.ToString("0.00", CultureInfo.InvariantCulture) + " the height is " + mh.ToString("0.0", CultureInfo.InvariantCulture));
+            }
+            maskLand = maskAsked = 0;
         }
         var sw2 = Stopwatch.StartNew();
         var edges = IceMapGeometry.Contour(g, SeaIceBattle.EdgePercent);
