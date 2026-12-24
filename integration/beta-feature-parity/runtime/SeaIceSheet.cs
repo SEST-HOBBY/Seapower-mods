@@ -160,7 +160,7 @@ internal static class SeaIceSheet
     private static readonly HashSet<IceMesher.ChunkKey> rebuildLater = new HashSet<IceMesher.ChunkKey>();
     internal static double Draft(int level) => LevelActive ? IceSheetRule.LevelDraftM : level == 0 ? DraftM : DraftFarM;
     // SeaIceLevelSheet, SeaIceCalm, SeaIceClipTexels, SeaIceClipErode (see the header)
-    internal static bool LevelSheet = true, Calm = true;
+    internal static bool LevelSheet = true, Calm = false; // SeaIceCalm: off by default since the PC test of 24 Dec 2026 (Ceto's ocean shader does not honour the height mask)
     internal static int ClipTexels = 128, ClipErode = 1;
     private static FieldInfo oceanLevel;      // Ceto.Ocean.level (float, Unity units)
     private static float levelUnity;          // read once a frame
@@ -305,7 +305,7 @@ internal static class SeaIceSheet
         if (int.TryParse(Policy.TextOption(lines, "SeaIceFloeCells", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int fc) && fc >= MinFloeCells && fc <= CarveCells) FloeCells = fc;
         LightPass = Policy.TextOption(lines, "SeaIceLightPass", "1").Trim() != "0";
         LevelSheet = Policy.TextOption(lines, "SeaIceLevelSheet", "1").Trim() != "0";
-        Calm = Policy.TextOption(lines, "SeaIceCalm", "1").Trim() != "0";
+        Calm = Policy.TextOption(lines, "SeaIceCalm", "0").Trim() == "1";
         SmoothField = Policy.TextOption(lines, "SeaIceSmoothField", "1").Trim() != "0";
         FarSmooth = Policy.TextOption(lines, "SeaIceFarSmooth", "1").Trim() != "0";
         Surface = Policy.TextOption(lines, "SeaIceSurface", "1").Trim() != "0";
@@ -321,7 +321,7 @@ internal static class SeaIceSheet
         SeaIceEffects.Install(lines, root);
         Api.Log("sea ice sheet: " + (LevelActive ? "one level sheet at the ocean's level (" + (oceanLevel != null ? "Ceto Ocean.level" : "no Ceto: sea level 0") + "), slab " + IceSheetRule.LevelDraftM.ToString("0.#", CultureInfo.InvariantCulture) + " m" : LevelSheet ? "each chunk on its own wave samples (SeaIceLevelSheet=1, but Ceto's Ocean.level was not found)" : "each chunk on its own wave samples (SeaIceLevelSheet=0)") +
             "; ocean clip " + (!OceanClip ? "off" : ClipTexels > 0 ? "to the drawn edge on every level (" + ClipTexels + " texels a side, eroded by " + ClipErode + ")" : "by solid cells, 1 km and 4 km chunks (SeaIceClipTexels=0)") +
-            "; calm sea in the ice " + (Calm && OceanClip && ClipTexels > 0 && CetoClip.CalmBound ? "on (Ceto height mask, mask mode WAVES)" : !Calm ? "off (SeaIceCalm=0)" : "off (" + (OceanClip && ClipTexels > 0 ? CetoClip.CalmState : "it rides the ocean clip's raster") + ")"));
+            "; calm sea in the ice " + (Calm && OceanClip && ClipTexels > 0 && CetoClip.CalmBound ? "on (Ceto height mask, mask mode WAVES)" : !Calm ? "off (SeaIceCalm=0, the default: Ceto's ocean shader does not honour the mask; the sheet lifts up to 3 m)" : "off (" + (OceanClip && ClipTexels > 0 ? CetoClip.CalmState : "it rides the ocean clip's raster") + ")"));
         Api.Log("sea ice sheet look: concentration " + (SmoothField ? "read smoothly between the 0.05-degree tiles" : "per 0.05-degree tile (SeaIceSmoothField=0)") +
             "; far chunks " + (FarSmooth ? "contour a field their grid can follow (4 km chunks " + F(IceSheetRule.FarFieldKm(Sizes[1], Cells)) + " km, 16 km chunks " + F(IceSheetRule.FarFieldKm(Sizes[2], Cells)) + " km)" : "contour the pack field (SeaIceFarSmooth=0)") +
             "; surface " + (Surface ? "picture of plates, cracks and snow drift, " + IceLook.SurfaceTexels + " texels, " + IceSheetRule.SurfaceTileM(0).ToString("0", CultureInfo.InvariantCulture) + " / " + IceSheetRule.SurfaceTileM(1).ToString("0", CultureInfo.InvariantCulture) + " / " + IceSheetRule.SurfaceTileM(2).ToString("0", CultureInfo.InvariantCulture) + " m a repeat, anchored in the battle frame" : "plain noise (SeaIceSurface=0)"));

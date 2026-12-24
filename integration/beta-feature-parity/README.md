@@ -1804,7 +1804,10 @@ were this sheet's own, none the game's.
   under the top), eroded by `SeaIceClipErode` texels (default 1) for the clip
   map's own blur, on all three levels: 4 %, 14 % and 38 %.
   `SeaIceClipTexels=0` is the old cell mask.
-- *The sea itself.* `SeaIceCalm=1` (default): the pack damps the swell. The
+- *The sea itself.* `SeaIceCalm=1` (**off by default since the PC test of
+  24 Dec 2026**: the leads were exactly as rough with it as without, so
+  Ceto's ocean shader does not honour the height mask; with 0 the sheet lifts
+  up to 3 m and the floes stood clear of the sea): the pack damps the swell. The
   overlays carry a Ceto height mask (`OverlayHeightTexture.mask`, mask mode
   `WAVES`: `OverlayManager.QueryWaves` scales the wave height by 1 - mask, and
   the height overlay pass hands the same mask to the ocean shader), 1 on the
