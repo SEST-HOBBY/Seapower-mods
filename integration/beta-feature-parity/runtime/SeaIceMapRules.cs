@@ -388,6 +388,7 @@ internal static class IceMapGeometry
     // longitude so they follow the globe), and the cells the edge line crosses
     // clipped to the ice side of it (the lowest band), so the fill ends exactly
     // on the edge line. Cells on land are left out.
+    internal const double MaxRunDegrees = 4.0;
     internal static List<List<double[]>>[] Fill(IceMapGrid g, double edge)
     {
         var bands = new List<List<double[]>>[IceMapStyle.BandFloors.Length];
@@ -407,7 +408,10 @@ internal static class IceMapGeometry
                     if (all) band = IceMapStyle.Band(g.CellMean(r, c), edge);
                     else if (any) clipped = true;
                 }
-                if (band != runBand)
+                // a run is cut every MaxRunDegrees of longitude: a ring is drawn only when every point of it
+                // projects (AppendRing), so one ring along a whole row of unbroken heavy pack, tens of degrees
+                // past the view on both sides, was left out and the heavy pack round the ship stayed unfilled
+                if (band != runBand || (runBand >= 0 && (c - runStart) * g.CellLon >= MaxRunDegrees - 1e-9))
                 {
                     if (runBand >= 0) bands[runBand].Add(Run(g, r, runStart, c));
                     runBand = band; runStart = c;
