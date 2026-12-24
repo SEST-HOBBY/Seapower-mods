@@ -23,7 +23,15 @@ Here the list is worked out instead, from what each unit says about itself:
   * the years each variant is in service (ServiceDate), against the date of
     the mission.
 
-The rules are data (force-rules.json, format mno-force-rules/1) with no file
+A present-day force should also hold only what could be at sea in its year.
+The years cannot always say that: an alternate-history mod dates its units by
+its own story (Red Storm Arsenal keeps the cruiser Arkansas, retired in 1998,
+and builds an Alaska class that never was). The rules therefore name such
+mods, and a unit that comes from one is left out of a draw unless the slot
+asks for them (what_if in the rules, DynamicGenerationMnoWhatIf=Yes on a
+slot). Seen on the PC on 24 Dec 2026, in the first scenario played.
+
+The rules are data (force-rules.json, format mno-force-rules/2) with no file
 name in a group. They are applied two ways, as MNO's unit rules are:
 
   * by MNO Runtime as a mission starts (GeneratedForces.cs), over the units
@@ -75,7 +83,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RULES_FILE = HERE / "force-rules.json"
-FORMAT = "mno-force-rules/1"
+FORMAT = "mno-force-rules/2"
 DATA_CS = ROOT / "integration" / "beta-feature-parity" / "runtime" / "GeneratedForcesData.g.cs"
 
 # SeaPower.ObjectBaseParameters.UnitRoles, as the game spells them.
@@ -109,6 +117,10 @@ def load_rules(path=RULES_FILE):
     for role in data["never"]:
         if role.lower() not in _ROLE:
             raise SystemExit(f"{path}: never: {role!r} is not a role the game knows")
+    what_if = data.get("what_if") or {}
+    for mod in what_if.get("mods", ()):
+        if not str(mod.get("id") or "").isdigit() or not str(mod.get("name") or "").strip():
+            raise SystemExit(f"{path}: what_if: a mod needs its Workshop id and its name, got {dict(mod)!r}")
     return data
 
 
@@ -152,14 +164,18 @@ class Variant:
 
 class Unit:
     """What a unit says about itself, as far as the rules ask."""
-    __slots__ = ("name", "kind", "roles", "civilian", "hidden", "displacement", "loadouts", "variants", "source")
+    __slots__ = ("name", "kind", "roles", "civilian", "hidden", "displacement", "loadouts", "variants", "source",
+                 "origin")
 
     def __init__(self, name, kind, roles=(), civilian=None, hidden=False, displacement=0.0, loadouts=(),
-                 variants=(), source=""):
+                 variants=(), source="", origin=None):
         self.name, self.kind, self.roles = name, kind, list(roles)
         self.civilian = name.lower().startswith("civ_") if civilian is None else bool(civilian)
         self.hidden, self.displacement = bool(hidden), float(displacement or 0)
         self.loadouts, self.variants, self.source = list(loadouts), list(variants), source
+        # The mod the unit comes from: the one whose file the game reads, or,
+        # where that file is an MNO pack's copy, the mod the copy was made of.
+        self.origin = source if origin is None else origin
 
 
 def in_group(rules, group, unit):
@@ -237,6 +253,25 @@ def in_service(rules, unit, variant, year):
     return year - entry <= life
 
 
+def what_if_mod(rules, unit):
+    """The alternate-history mod of the rules a unit comes from, or None."""
+    for mod in (rules.get("what_if") or {}).get("mods", ()):
+        if str(unit.origin) == str(mod["id"]):
+            return mod
+    return None
+
+
+def what_if(rules, unit):
+    """Whether a unit is left out of a draw as alternate history or never
+    built: it comes from a mod the rules name and is not one of that mod's
+    real units, or the rules name the unit itself."""
+    name = unit.name.lower()
+    mod = what_if_mod(rules, unit)
+    if mod is not None:
+        return not any(fnmatch.fnmatchcase(name, p.lower()) for p in mod.get("real", ()))
+    return any(fnmatch.fnmatchcase(name, p.lower()) for p in (rules.get("what_if") or {}).get("units", ()))
+
+
 def side(rules, names):
     """The nation names of a side. `names` is a side of the rules, or nation
     names divided by commas; each nation brings the side it belongs to."""
@@ -256,18 +291,21 @@ def side(rules, names):
     return out
 
 
-def eligible(rules, units, kind, groups, nations, year, loadout="", like=None):
+def eligible(rules, units, kind, groups, nations, year, loadout="", like=None, with_what_if=False):
     """Every (unit, variant) a slot may draw, sorted by name then variant
     number. `groups` are group names (a unit in any of them counts);
     `nations` the side's nation names, empty for any nation; `loadout` the
     loadout an aircraft must have; `like` the placed unit Same compares
-    displacement with."""
+    displacement with; `with_what_if` lets alternate-history and never-built
+    units in."""
     chosen = [g for g in (group_named(rules, n) for n in groups) if g]
     wanted = {n.lower() for n in nations}
     factor = float(rules.get("same", {}).get("displacement_factor") or 0)
     out = []
     for unit in units:
         if unit.kind != kind or not any(in_group(rules, g, unit) for g in chosen):
+            continue
+        if not with_what_if and what_if(rules, unit):
             continue
         if loadout and kind in ("Aircraft", "Helicopter") \
                 and loadout.lower() not in (name.lower() for name in unit.loadouts):
@@ -340,11 +378,11 @@ def unit_named(units, name):
 
 class Request:
     """What a slot asks for: resolved from the keys on its section."""
-    __slots__ = ("kind", "groups", "nations", "year", "loadout", "like", "note")
+    __slots__ = ("kind", "groups", "nations", "year", "loadout", "like", "note", "what_if")
 
-    def __init__(self, kind, groups, nations, year, loadout="", like=None, note=""):
+    def __init__(self, kind, groups, nations, year, loadout="", like=None, note="", what_if=False):
         self.kind, self.groups, self.nations, self.year = kind, list(groups), list(nations), int(year)
-        self.loadout, self.like, self.note = loadout, like, note
+        self.loadout, self.like, self.note, self.what_if = loadout, like, note, bool(what_if)
 
 
 def request(rules, units, section, keys, mission_year):
@@ -358,6 +396,9 @@ def request(rules, units, section, keys, mission_year):
                                    or Any; left out, the placed unit's own side
       DynamicGenerationMnoYear     the year to be in service in; left out,
                                    the mission's
+      DynamicGenerationMnoWhatIf   Yes to draw alternate-history and
+                                   never-built units too; left out, they are
+                                   drawn only by a Same slot placed as one
     """
     keys = {k.lower(): v for k, v in keys.items()}
     force = (keys.get("dynamicgenerationmnoforce") or "").strip()
@@ -392,7 +433,9 @@ def request(rules, units, section, keys, mission_year):
         nation = placed_nation(placed, keys)
         nations = side(rules, nation) if nation else []
     loadout = (keys.get("loadoutvariant") or "").strip() if kind in ("Aircraft", "Helicopter") else ""
-    return Request(kind, [group_named(rules, n)["name"] for n in names], nations, year, loadout, like), None
+    asked = (keys.get("dynamicgenerationmnowhatif") or "").strip().lower() in ("yes", "true", "1")
+    return Request(kind, [group_named(rules, n)["name"] for n in names], nations, year, loadout, like,
+                   what_if=asked or (like is not None and what_if(rules, like))), None
 
 
 def placed_nation(placed, keys):
@@ -413,7 +456,7 @@ def placed_nation(placed, keys):
 
 
 def resolve(rules, units, req):
-    return eligible(rules, units, req.kind, req.groups, req.nations, req.year, req.loadout, req.like)
+    return eligible(rules, units, req.kind, req.groups, req.nations, req.year, req.loadout, req.like, req.what_if)
 
 
 # ---------------------------------------------------------------- the census
@@ -426,7 +469,25 @@ def census(layers=None):
     if layers is None:
         packs = sorted(p for p in (ROOT / "integration").glob("*/SEST_*") if p.is_dir() and p.parent.name != "dist")
         layers = unit_rules.Layers(tops=packs)
-    units = []
+    units, held = [], {}
+
+    def origin(rel, winner):
+        """The mod a unit comes from: the layer whose file the game reads,
+        or, where that is an MNO pack's copy, the first mod below that holds
+        the file (the pack's own units stay the pack's)."""
+        if not str(winner).startswith("SEST_"):
+            return winner
+        folder, name = rel.lower().split("/", 1)
+        for token, base in layers.layers:
+            if str(token).startswith("SEST_"):
+                continue
+            key = (token, folder)
+            if key not in held:
+                held[key] = {f.name.lower() for f in (base / folder).glob("*.ini")} if (base / folder).is_dir() else set()
+            if name in held[key]:
+                return token
+        return winner
+
     for folder in ("vessels", "aircraft"):
         for rel in layers.units(folder + "/*.ini"):
             stem = rel.split("/", 1)[1][:-4]
@@ -452,12 +513,13 @@ def census(layers=None):
                 first, last = service_years(row.get("servicedate") or default.get("servicedate"))
                 variants.append(Variant(section, row.get("nation") or default.get("nation") or "", first, last))
             weapons = _lower(merged.get("WeaponSystems"))
+            winner = layers.whole(rel)[0]
             units.append(Unit(
                 stem, kind_of(general.get("unittype"), folder), roles_of(_lower(merged.get("AI")).get("role")),
                 hidden="missioneditor" in [p.strip().lower() for p in general.get("hidein", "").split(",")],
                 displacement=_float(_lower(merged.get("Physics")).get("displacement")),
                 loadouts=[n.strip() for n in weapons.get("availableloadouts", "").split(",") if n.strip()],
-                variants=variants, source=layers.whole(rel)[0]))
+                variants=variants, source=winner, origin=origin(rel, winner)))
     units.sort(key=lambda u: u.name.lower())
     return units
 
@@ -488,11 +550,12 @@ def summary(rules, units, year):
     out["variants"] = sum(len(u.variants) for u in units)
     out["in_no_group"] = sorted(u.name for u in units if not groups_of(rules, u))
     out["undated_units"] = sum(1 for u in units if u.variants and all(years_of(rules, u, v)[0] == 0 for v in u.variants))
+    out["what_if"] = sum(1 for u in units if what_if(rules, u))
     out["year"] = year
     out["in_service"] = OrderedDict()
     for group in rules["groups"]:
         members = [u for u in units if in_group(rules, group, u)]
-        serving = [u for u in members if any(in_service(rules, u, v, year) for v in u.variants)]
+        serving = [u for u in members if not what_if(rules, u) and any(in_service(rules, u, v, year) for v in u.variants)]
         out["in_service"][group["name"]] = [len(serving), len(members)]
     return out
 
@@ -518,13 +581,27 @@ def _cs_list(items):
     return "new string[] { " + ", ".join(_cs(i) for i in items) + " }" if items else "new string[0]"
 
 
-def csharp(rules, source=RULES_FILE):
-    """GeneratedForcesData.g.cs: the rules as MNO Runtime reads them."""
+def what_if_names(rules, units):
+    """{mod id: [the names of every unit that comes from it]} for the mods
+    the rules name. MNO Runtime carries these names: in the game a unit's
+    file can be an MNO copy, which no longer says whose unit it is."""
+    out = OrderedDict()
+    for mod in (rules.get("what_if") or {}).get("mods", ()):
+        out[str(mod["id"])] = sorted((u.name for u in units if str(u.origin) == str(mod["id"])), key=str.lower)
+    return out
+
+
+def csharp(rules, units, source=RULES_FILE):
+    """GeneratedForcesData.g.cs: the rules as MNO Runtime reads them, with
+    the names of the units of each alternate-history mod (`units` is the
+    census)."""
     digest = hashlib.sha256(Path(source).read_bytes()).hexdigest()
     era = rules["era"]
+    names = what_if_names(rules, units)
     lines = [
         "// <auto-generated>",
-        "// From integration/generated-forces/force-rules.json by integration/generated-forces/forces.py csharp.",
+        "// From integration/generated-forces/force-rules.json and the captured mods by",
+        "// integration/generated-forces/forces.py csharp.",
         "// Do not edit: change force-rules.json and run the command again (tools/tests/test_generated_forces.py checks).",
         "// </auto-generated>",
         "using System;",
@@ -567,7 +644,17 @@ def csharp(rules, source=RULES_FILE):
     sides = list(rules["nations"].items())
     for i, (title, nations) in enumerate(sides):
         lines.append(f"\t\t\t\tnew ForceSide({_cs(title)}, {_cs_list(nations)})" + ("," if i + 1 < len(sides) else ""))
-    lines += ["\t\t\t});", "\t}", "}", ""]
+    lines += ["\t\t\t},", "\t\t\tnew ForceWhatIfMod[]", "\t\t\t{"]
+    mods = list((rules.get("what_if") or {}).get("mods", ()))
+    for i, mod in enumerate(mods):
+        lines.append(f"\t\t\t\tnew ForceWhatIfMod({_cs(str(mod['id']))}, {_cs(mod['name'])}, {_cs_list(mod.get('real', ()))}, new string[]")
+        lines.append("\t\t\t\t{")
+        own = names[str(mod["id"])]
+        for start in range(0, len(own), 4):
+            row = ", ".join(_cs(n) for n in own[start:start + 4])
+            lines.append("\t\t\t\t\t" + row + ("," if start + 4 < len(own) else ""))
+        lines.append("\t\t\t\t})" + ("," if i + 1 < len(mods) else ""))
+    lines += ["\t\t\t},", f"\t\t\t{_cs_list((rules.get('what_if') or {}).get('units', ()))});", "\t}", "}", ""]
     return "\n".join(lines)
 
 
@@ -586,21 +673,23 @@ def main(argv=None):
     e.add_argument("--side", default="", help="a side or nation names, divided by commas; empty for any")
     e.add_argument("--year", type=int, default=2028)
     e.add_argument("--loadout", default="")
+    e.add_argument("--what-if", action="store_true", help="alternate-history and never-built units too")
     s = sub.add_parser("csharp", help="write GeneratedForcesData.g.cs")
     s.add_argument("--check", action="store_true", help="fail if the committed file differs")
     args = ap.parse_args(argv)
     rules = load_rules()
+    units = census()
     if args.cmd == "csharp":
-        text = csharp(rules)
+        text = csharp(rules, units)
         if args.check:
             if not DATA_CS.is_file() or DATA_CS.read_text(encoding="utf-8") != text:
-                print(f"{DATA_CS.relative_to(ROOT)} is out of step with force-rules.json; run forces.py csharp")
+                print(f"{DATA_CS.relative_to(ROOT)} is out of step with force-rules.json or the captured mods; "
+                      "run forces.py csharp")
                 return 1
             return 0
         DATA_CS.write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote {DATA_CS.relative_to(ROOT)}")
         return 0
-    units = census()
     if args.cmd == "census":
         report = summary(rules, units, args.year)
         if args.dump:
@@ -609,13 +698,13 @@ def main(argv=None):
             args.json.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
         print(f"{report['units']} units ({', '.join(f'{v} {k}' for k, v in report['by_kind'].items())}), "
               f"{report['variants']} variants; {report['undated_units']} units give no years; "
-              f"{len(report['in_no_group'])} in no group")
+              f"{len(report['in_no_group'])} in no group; {report['what_if']} alternate history or never built")
         print(f"in service in {args.year}, of all in the group:")
         for name, (serving, members) in report["in_service"].items():
             print(f"  {name:24} {serving:4} of {members}")
         return 0
     pairs = eligible(rules, units, args.kind, [n for n in args.group.split("|") if n.strip()],
-                     side(rules, args.side), args.year, args.loadout)
+                     side(rules, args.side), args.year, args.loadout, with_what_if=args.what_if)
     for unit in sorted({u.name: u for u, _ in pairs}.values(), key=lambda u: u.name.lower()):
         mine = [v.key for u, v in pairs if u is unit]
         print(f"{unit.name:44} {','.join(unit.roles):28} {unit.source:14} {' '.join(mine)}")

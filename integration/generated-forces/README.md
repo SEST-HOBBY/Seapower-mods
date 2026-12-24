@@ -25,6 +25,7 @@ exactly:
 | `DynamicGenerationMnoForce` | `Same`, or force groups by name with `\|` between, for example `Escort\|FastAttack` |
 | `DynamicGenerationMnoNations` | a side or nations with commas between (`China`, `Taiwan,United States`), or `Any`. Left out: the placed unit's own side |
 | `DynamicGenerationMnoYear` | the year to be in service in. Left out: the mission's date |
+| `DynamicGenerationMnoWhatIf` | `Yes` also draws alternate-history and never-built units (see below). Left out: they are not drawn, unless the slot is `Same` and the placed unit is one of them |
 | `DynamicGenerationMinUnits`, `DynamicGenerationMaxUnits` | the game's own keys: draw a group of that many instead of one unit |
 | `DynamicGenerationSpawnZone` | the game's own key: start somewhere inside a zone of type Spawn |
 
@@ -49,6 +50,32 @@ Force groups (`force-rules.json`):
 Sides are lists of the nation names units carry (38 of them; Russia takes in
 units still registered as Soviet, and the years in service keep the old ones
 out of a present-day mission). A nation in no list is a side of its own.
+
+### Alternate history and ships that were never built
+
+A drawn force holds what could be at sea or in the air in its year. Some mods
+tell another history: Red Storm Arsenal (Workshop 3413868677) keeps the Soviet
+Union and gives the US Navy a VLS refit of the nuclear cruisers, an
+Alaska-class cruiser and aircraft that were cancelled, all with the service
+years of its own story. No year rule can sort those, so the rules name such a
+mod (`what_if.mods` in `force-rules.json`) and its units are drawn only where
+a slot asks for them with `DynamicGenerationMnoWhatIf=Yes`, or where a `Same`
+slot was placed as one of them. `real` lists the units of such a mod that
+exist all the same. `what_if.units` names single units of other mods that
+their own description calls never built, cancelled or fiction (Project 1153
+Orel, the YF-23, the MiG-28 of a film).
+
+A unit is of a named mod when the file the game reads comes from it. Where
+MNO ships its own whole copy of a mod's file, the mod below it counts. In the
+game the Runtime tells this two ways: by the unit's name (the list the build
+made from the captured mods) and by the folder the unit's file was read from
+(the mod's Workshop id, or its name in `_info.ini` for a copy kept elsewhere),
+so a unit the mod adds after MNO's build is set aside too.
+
+Near-future units that are planned or imagined but fit the present world
+(a new unmanned boat, a design study in a real navy's colours) are not on the
+list: 2025 to 2035 is MNO's own setting. Add a pattern to `what_if.units` to
+keep one out.
 
 ## The scenarios
 
@@ -88,7 +115,7 @@ used.
 
 | File | What it is |
 | --- | --- |
-| `force-rules.json` | the rules: force groups by role, sides, years in service (format `mno-force-rules/1`) |
+| `force-rules.json` | the rules: force groups by role, sides, years in service alternate history (format `mno-force-rules/2`) |
 | `forces.py` | the rules applied to every captured mod; writes the Runtime's copy of the rules |
 | `scenarios.json` | theatres, layout and mission types |
 | `build_scenarios.py` | builds `missions/` and `build-report.json` |
@@ -97,6 +124,7 @@ used.
 
     python3 integration/generated-forces/forces.py census
     python3 integration/generated-forces/forces.py eligible --kind Vessel --group Escort --side China --year 2028
+    python3 integration/generated-forces/forces.py eligible --kind Vessel --group AirDefenceShip --side "United States" --year 2028 --what-if
     python3 integration/generated-forces/forces.py csharp
     python3 integration/generated-forces/build_scenarios.py
     python3 integration/generated-forces/build_scenarios.py --layout
@@ -127,8 +155,13 @@ both game builds, a unit read from the game's own unit type, and that the
 Runtime works out the same list as the builder for every slot of every built
 mission.
 
-Not yet run in the game: a start of any of these missions. Open points for
-that test are how the game's AI handles a drawn group's orders (the attack
+Seen in the game (beta 261216b, 24 December 2026, the first build of these
+missions): the folder shows under Scenarios, Coral Sea - Surface action loads
+with 6 of 6 slots set, and Restart Mission draws another force. That start
+also drew Red Storm Arsenal's cruisers for 2028, which is why the rule on
+alternate history above was added; the rule itself has not been run in the
+game yet. Not yet looked at: the enemy side, the default build 261116, and
+how the game's AI handles a drawn group's orders (the attack
 order of an air raid's wingmen, a convoy's formation speed), whether two
 forces drawn at random are a fair fight, and the Deployment zone with a drawn
 force. Forces are drawn by count, not by points, so the balance of a mission
@@ -136,7 +169,7 @@ varies from start to start; that is the intended variety, and it is also the
 first thing to tune after play.
 
 The years in service lean on each mod author's `ServiceDate`. Where an author
-gives none, 165 hints in `force-rules.json` fill in the years of well-known
+gives none, 168 hints in `force-rules.json` fill in the years of well-known
 classes (year only, from public records), an undated name in a dated class
 takes the class's years, and a unit with no years at all is taken as a
 present-day unit (most are recent mod units).
