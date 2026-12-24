@@ -49,7 +49,11 @@ The three plugins, compiled with .NET SDK 8.0.428 (`build-receipt.json`), the re
 
 ## Publication
 
-@PUBLICATION@
+Uploaded through the game's own uploader on the test PC on 24 December 2026 at 21:35 UTC (25 December, 7:35 am, for the owner), from a copy of the installed 1.2.4 item with the 22 files laid over it and `Gallery/horizon-1920.jpg` left out: 6,574 files. The copy equalled `rebuild.py --item-list` except for 53 unit files (46 vessels, six aircraft, one drop tank) that carry the measurements the game's uploader wrote at earlier uploads. The uploader again reported that De Zeven Provinciën's hull could not be measured. Steam shows 17 change notes.
+
+With it, on Steam: the item description (set in the uploader) and the pinned topic "Known issues in 1.2.5" (edited in place, formerly "Known issues in 1.2.4"); texts in `STEAM-PAGES.md`. Unchanged: Required Items (214), the collection (215), the pinned load-order topic and "READ FIRST".
+
+Checked right before the upload: no mod of the Workshop folder had updated since the capture of 15:42 UTC, and each of the 1,758 units the GCO `campaign.json` prices or sells has a unit file among the installed mods.
 
 ## Play test
 
@@ -57,11 +61,11 @@ The three plugins, compiled with .NET SDK 8.0.428 (`build-receipt.json`), the re
 
 | Check | Stable Public Beta 0.9.3-261216b | Default Public Version 0.9.3-261116 |
 |---|---|---|
-| Start | Runtime 1.17.0 runs; the log shows the pilot rest rule installed; the only error is the known one of XQ-58 Shadow. | @DEFAULT_START@ |
-| GCO opens | No missing-unit message. A new Career at Kadena reaches the Task Force Builder. | @DEFAULT_GCO@ |
-| Aircraft points | Squadrons of four at the builder's half price: F-5A 60, F-16A 150, F/A-18A to D 190, F-16C and F-15C 220, F/A-18E/F 250, F/A-18E Block III and F-15EX 290, F-35B/C 370, F-22A 480. Command taken with two F-15EX squadrons; the career ran and strike reports came. | @DEFAULT_POINTS@ |
-| Combat costs (F11) | Southern Watch 5 to its own end: both headings at the totals' size; under the enemy side Type 071 x1 at $300,000,000, Sovremenny x1 at $205,000,000, Peykaap III x1, JH-7A x2 at $75,000,000, Ka-27 x1. Rows show unit ids. | @DEFAULT_F11@ |
+| Start | Runtime 1.17.0 runs; the log shows the pilot rest rule installed; the only error is the known one of XQ-58 Shadow. | Starts; Keel shows 108 running and 5 with problems, as in earlier passes. |
+| GCO opens | No missing-unit message. A new Career at Kadena reaches the Task Force Builder. | No missing-unit message. A new Career at Kadena reaches the Task Force Builder. This is also the first run of the two 1.2.4 hotfixes on this build. |
+| Aircraft points | Squadrons of four at the builder's half price: F-5A 60, F-16A 150, F/A-18A to D 190, F-16C and F-15C 220, F/A-18E/F 250, F/A-18E Block III and F-15EX 290, F-35B/C 370, F-22A 480. Command taken with two F-15EX squadrons; the career ran and strike reports came. | F-35C 370, F-22A 480, F-47A 600 at the builder. |
+| Combat costs (F11) | Southern Watch 5 to its own end: both headings at the totals' size; under the enemy side Type 071 x1 at $300,000,000, Sovremenny x1 at $205,000,000, Peykaap III x1, JH-7A x2 at $75,000,000, Ka-27 x1. Rows show unit ids. | Southern Watch 5 to its own end. This build shows Combat Cost Tracker's own panel; the F11 window is for the Public Beta. |
 
 Not done in the game: an AGM-158C shot from long range at a group that turns (the change is four data files and has a file test), and a career in which an uncrewed squadron reaches the rest limit (the rule has 39 review tests and its hook shows as installed).
 
-Automated: `pytest tools/tests` @PYTEST@; the Runtime review suite passed 39 of 39 on the branch that brought the pilot rest rule.
+Automated: `pytest tools/tests` 987 passed, 2 failed before the release records were finished (the editor place lists of the campaign pack, fixed, and `test_release_consistency_strict`, which also fails on 1.2.4); the Runtime review suite passed 39 of 39 on the branch that brought the pilot rest rule.

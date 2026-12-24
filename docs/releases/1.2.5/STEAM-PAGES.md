@@ -282,12 +282,10 @@ Topic 358762728126549070. The `[code]` block is the profile at the end of `LOAD-
     [*][b]MNO Generated Forces[/b]: 22 scenarios whose forces are drawn afresh at every start.
     [*]Sea ice in battles is one level sheet with plates, cracks and snow drift.
     [*]Hold fire and Weapons Tight opening orders now hold in every MNO campaign mission.
-    [*]Southern Watch 7, Long Way Home, reworked around fuel and the tanker.
-    [*]Mission editor: relief on the globe, place names by zoom.
     [*]GCO Career: a requested ship now sails to join you.
     [*]Required Items 228 to 214: the Swedish combined pack replaces six mods; nine others leave.
     [/list]
-    Since 1.2.3: Northern Watch, GCO as the one dynamic campaign with the Arctic bases, each nation's own land forces, weather data sets, Group Manager filters and the compact F11 panel (stable Public Beta).
+    Since 1.2.3: Northern Watch, GCO as the one dynamic campaign, each nation's own land forces, weather data sets, Group Manager filters, compact F11 panel (stable Public Beta).
 
     [b]Keys:[/b] Ctrl+Shift+D/N/A sets day, night or automatic map lighting, Ctrl+Alt+D/N/A the topographic one. Ctrl+Alt+G toggles land rows in Group Manager.
 
@@ -355,10 +353,8 @@ Topic 358762728126466003.
     [b]Fixed in 1.2.4 and its two hotfixes (24 December)[/b]
     [list]
     [*][b]GCO would not load, "SH-60B Late" missing:[/b] Modern US Navy renamed its SH-60B on 24 December. Hotfix 1 follows the new name. Let Steam update MNO and Modern US Navy, then start the game again.
-    [*][b]GCO Career, requested ship stays in harbour:[/b] hotfix 2 adds the sector map Dynamic Campaign Mod reads, so a sector commander gives the new ship her order to follow your task force. A ship already stuck in a running career should get her order when the save loads; that was not tried.
+    [*][b]GCO Career, requested ship stays in harbour:[/b] hotfix 2 adds the sector map Dynamic Campaign Mod reads, so a sector commander gives the new ship her order to follow your task force.
     [*][b]Hold fire and Weapons Tight:[/b] opposing forces set to hold fire or Weapons Tight at the start of an MNO campaign mission now keep that order until the mission changes it.
-    [*][b]Cursor readouts:[/b] MNO's ice, storm and weather text shares one box and no longer sits under Topographic Map's depth box.
-    [*][b]Mission editor:[/b] relief is drawn on the zoomed-out globe, and place names thin out by zoom instead of piling up.
     [*][b]Generated Forces:[/b] alternate-history and never-built hulls are drawn only where a scenario asks for them.
     [/list]
 
