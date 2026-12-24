@@ -128,6 +128,26 @@ class StatFixes(unittest.TestCase):
                               f"{max(steps) if steps else '-'}")
         self.assertEqual(broken, [], "Cruise and Ceiling presets would swap (Altitudes gets both appended)")
 
+    def test_infrared_lrasm_seekers_can_find_a_group_that_moved(self):
+        # 24 Dec 2026, owner's GCO battle: 48 dts_agm-158c-3 fired at 170 nmi all flew past a
+        # group that had reversed course. The game aims an unlinked missile at launch position
+        # plus launch velocity and switches an infrared seeker on TerminalApproachDist from that
+        # point, looking at most SeekerGimbalFOV/2 off the nose out to SeekerPassiveRange.
+        # The stubs set only those seeker keys; the authors' guidance type, link and
+        # TargetMemory (which keeps it off neutral ships) stay theirs.
+        for unit in ("dts_agm-158c-3", "f16_agm-158c-3", "usn_agm-158c-3", "usaf_b21_agm-158c"):
+            e = effective(f"ammunition/{unit}.ini")
+            self.assertIsNotNone(e, unit)
+            self.assertEqual(e.get("Guidance", "GuidanceType"), "1", unit)
+            reach = float(e.get("Guidance", "SeekerPassiveRange"))
+            self.assertGreaterEqual(reach, 25, unit)
+            self.assertGreaterEqual(float(e.get("Guidance", "TerminalApproachDist")), reach, unit)
+            self.assertGreaterEqual(float(e.get("Guidance", "SeekerGimbalFOV") or 90), 90, unit)
+            stub = OUT / "ammunition_overwrite" / f"{unit}_SEST_stat.ini"
+            keys = {k for _, k, _ in stub_values(stub)}
+            self.assertLessEqual(keys, {"SeekerPassiveRange", "SeekerFOV", "SeekerGimbalFOV",
+                                        "TerminalApproachDist", "Power"}, unit)
+
 
 if __name__ == "__main__":
     unittest.main()
