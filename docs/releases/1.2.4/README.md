@@ -46,9 +46,9 @@ The three plugins, compiled with .NET SDK 8.0.428 (`build-receipt.json`), the re
 
 | Plugin | SHA-256 |
 |---|---|
-| `SEST.RuntimeFixes.dll` | `9ba31abd16bb75ac7ad83448e33b960374e887961b173fb7d6cdabd6dc8f0162` |
-| `SEST.ContactsFix.dll` | `e72593b7aafee7e2136f4d377f42af7a409e014409de2eb882a5caa6522e5fd4` |
-| `SEST.IdentifyDataPaths.dll` | `87c253262b69a3900cbddd6722936ce9ad22e673ce9934de75490f119d8a7d68` |
+| `SEST.RuntimeFixes.dll` | `730e019d5094f98d2890bab637e29365cb362c1930cc0ca98b90d0ef26574147` |
+| `SEST.ContactsFix.dll` | `53e69ca4740866106044d3245b5de43dd2d7cd5db618a3b0223948665df161c1` |
+| `SEST.IdentifyDataPaths.dll` | `032867ebea9fa5bff8074d851e082d3dcfb9b0ae93da228f93078ebcf57fbd40` |
 
 ## Play test
 
