@@ -109,6 +109,11 @@ def _prices():
     if _PRICES is None:
         _PRICES = {}
         for path in PRICE_LISTS:
+            # SEST_Combat_Costs builds after this pack; on a clean tree its
+            # list is not there yet and tools/build_all.py builds this pack
+            # again once it is.
+            if not path.is_file():
+                continue
             section = None
             for raw in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
                 line = raw.split("//", 1)[0].strip()
