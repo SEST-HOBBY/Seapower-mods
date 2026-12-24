@@ -65,6 +65,8 @@ internal static class SeaIceMap
 
     private static object layer;
     private static WeakReference mapRef, lastRejected, attachFor;
+    private static volatile int heldRendered;   // System.Environment.TickCount of the held map's last render
+    private const int HeldRenderedMs = 2000;
     private static Overlay overlay;
     // grid: the one drawn (with edgeLines, heavyLines, fillBands; the hover
     // reads it); pending: the next one, land mask being sampled, swapped in
@@ -176,10 +178,17 @@ internal static class SeaIceMap
         try
         {
             object map = parentMap.Invoke(__instance, null);
-            if (map == null || ReferenceEquals(map, mapRef?.Target) || ReferenceEquals(map, lastRejected?.Target)) return;
+            if (map == null) return;
+            if (ReferenceEquals(map, mapRef?.Target)) { heldRendered = System.Environment.TickCount; return; }
+            if (ReferenceEquals(map, lastRejected?.Target)) return;
             bool tactical = IsTactical(map);
             var current = mapRef?.Target as Noesis.UIElement;
-            if (IceMapStyle.Adopt(tactical, current != null, current != null && current.IsVisible)) mapRef = new WeakReference(map);
+            // The held map counts as shown only while it is still being rendered: an earlier battle's
+            // map can stay alive and "visible" after its battle (24 Dec PC test: three missions in one
+            // session, one attach, no ice on the third mission's map), and the next battle's map must
+            // take over. A popped-out second map renders every frame beside the held one and does not.
+            bool shown = current != null && current.IsVisible && unchecked(System.Environment.TickCount - heldRendered) < HeldRenderedMs;
+            if (IceMapStyle.Adopt(tactical, current != null, shown)) { mapRef = new WeakReference(map); heldRendered = System.Environment.TickCount; }
             else if (!tactical) lastRejected = new WeakReference(map);
         }
         catch (Exception ex) { Stop("sea ice map layer stopped; the ice in battles is unchanged", ex); }
