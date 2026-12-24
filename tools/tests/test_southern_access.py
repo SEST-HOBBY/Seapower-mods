@@ -41,7 +41,9 @@ class SouthernAccess(unittest.TestCase):
         On the sources of 1.2.3 (feature/mno-r16 at 40ec2d207) the built file was
         the published one byte for byte (sha256 a10f353e...). Authors' updates
         since then add units, which the builder puts on sale: those may be added
-        to catalogue, values and yardChoices, and nothing else may differ.
+        to catalogue, values and yardChoices, and nothing else may differ. A unit
+        may leave the list only when no captured mod ships it any more (Modern US
+        Navy renamed usn_sh-60b_late to usn_sh-60b_y2k on 24 December 2026).
         """
         raw = (BUILT / GCO).read_bytes()
         self.assertFalse(raw.endswith(b"\n"))
@@ -52,8 +54,14 @@ class SouthernAccess(unittest.TestCase):
                 self.assertEqual(built[key], published[key], key)
         new = [entry["unit"] for entry in built["catalogue"]
                if entry["unit"] not in {e["unit"] for e in published["catalogue"]}]
-        self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new], published["catalogue"])
-        self.assertEqual({u: v for u, v in built["values"].items() if u not in new}, published["values"])
+        gone = {e["unit"] for e in published["catalogue"]} - {e["unit"] for e in built["catalogue"]}
+        for unit in sorted(gone):
+            self.assertFalse(list((ROOT / "mods-source").glob(f"*/*/{unit}.ini")), f"{unit} is still shipped")
+        self.assertLessEqual(len(gone), 3)
+        self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new],
+                         [e for e in published["catalogue"] if e["unit"] not in gone])
+        self.assertEqual({u: v for u, v in built["values"].items() if u not in new},
+                         {u: v for u, v in published["values"].items() if u not in gone})
         self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):

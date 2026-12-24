@@ -7374,6 +7374,8 @@
     "raac_ah_mk_1": 39,
     "raac_lynx_ah7": 25,
     "raaf_ap-3c": 89,
+    "raaf_b707": 23,
+    "raaf_b707_tanker": 60,
     "raaf_e-7a": 242,
     "raaf_ea-18g": 46,
     "raaf_ea-18g_2026": 46,
@@ -7383,6 +7385,7 @@
     "raaf_f-4e": 46,
     "raaf_f-4e_79": 46,
     "raaf_fa-18a": 46,
+    "raaf_fa-18a_1990": 46,
     "raaf_fa-18a_2011": 46,
     "raaf_fa-18f": 46,
     "raaf_mq-28a": 40,
@@ -7690,7 +7693,7 @@
     "usn_sh-3h": 39,
     "usn_sh-3j": 39,
     "usn_sh-60b": 39,
-    "usn_sh-60b_late": 39,
+    "usn_sh-60b_y2k": 39,
     "usn_sh-60f": 39,
     "usn_sh_3h": 39,
     "usn_v-19a": 39,
@@ -7794,6 +7797,7 @@
     "ae_cvl_dedalo": 349,
     "ae_cvl_dedalo_late": 349,
     "ae_cvl_principe_asturias": 360,
+    "ae_d31_audaz_mod": 71,
     "ae_dd_churruca_fram_i": 124,
     "ae_dd_churruca_fram_ib": 124,
     "ae_f31_pizarro": 91,
@@ -11329,7 +11333,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_sh-60b_late",
+      "unit": "usn_sh-60b_y2k",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -11820,6 +11824,20 @@
       "aircraft": true
     },
     {
+      "unit": "raaf_b707",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_b707_tanker",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "raaf_ea-18g",
       "side": "blue",
       "nation": "Australia",
@@ -11877,6 +11895,13 @@
     },
     {
       "unit": "raaf_fa-18a",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raaf_fa-18a_1990",
       "side": "blue",
       "nation": "Australia",
       "tier": 0,
@@ -14338,6 +14363,12 @@
     },
     {
       "unit": "ae_ao_teide",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0
+    },
+    {
+      "unit": "ae_d31_audaz_mod",
       "side": "blue",
       "nation": "Spain",
       "tier": 0

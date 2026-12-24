@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "730e019d5094f98d2890bab637e29365cb362c1930cc0ca98b90d0ef26574147",
-    "SEST.ContactsFix.dll": "53e69ca4740866106044d3245b5de43dd2d7cd5db618a3b0223948665df161c1",
-    "SEST.IdentifyDataPaths.dll": "032867ebea9fa5bff8074d851e082d3dcfb9b0ae93da228f93078ebcf57fbd40"
+    "SEST.RuntimeFixes.dll": "1604c653d55b44cb5bda1bb543cbf8759c8f6dd50674345a544647fb0d36b17d",
+    "SEST.ContactsFix.dll": "e297a10f71d227934bf03a1f18d8426d77a205be22311c71bc53e34f8980e617",
+    "SEST.IdentifyDataPaths.dll": "f7bee6830b2031ae5d8914c23f6f418600210a3028358369604cb7ba6ade760a"
   },
   "mno_compat_sha256": "9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7",
   "references": {
@@ -163,7 +163,7 @@
     "integration/beta-feature-parity/runtime/WorldRussianNavy.cs": "f37c0579aa5d540bcd1d757e24feaa41d5d2e67827fbc5351a0f861a08c66671",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "ed3c93e155a6cfb4817267e64456ed42e62084b6fa4bd87167653305d5024955",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "a997f0d60111df1e99b98d4cacb72da7172fdf04b1c1cd06fd58962662ac0be2",
-    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "1e1f01a5a34767d57f471ff4ccc8d75cbf9e176e57fde51cc51906c2fc998a72",
+    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "51e13208a3dcb3cfb3c381314d4856bc6a5110873ad8ebb2278b21428e4ec804",
     "integration/beta-feature-parity/runtime/WorldSideChoice.cs": "2bff587f480c821cc9e57ca3fe8d56560956f687a7fe4b0005d42b7537537b77",
     "integration/beta-feature-parity/runtime/WorldStartChart.cs": "9d0dfa6c011e0d7b9024d4c5bf7052cb9c1aa317d8eef62529c757acc027d7f5",
     "integration/beta-feature-parity/runtime/WorldStorms.cs": "daf366db1c114fa0b8a97ba038ae0048162f765daa618d45ecaecb1badb1aa3a",

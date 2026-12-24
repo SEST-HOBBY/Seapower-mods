@@ -1153,6 +1153,15 @@
     "vessels_overwrite/ae_cvl_principe_asturias_CrossDeck_SEST.ini"
    ]
   },
+  "vessels/ae_d31_audaz_mod": {
+   "unit": "ae_d31_audaz_mod",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/ae_dd_churruca_fram_i": {
    "unit": "ae_dd_churruca_fram_i",
    "supplier": "3630495619",
@@ -4126,16 +4135,6 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/usn_ea_18g_rsa_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_es-3a": {
-   "unit": "usn_es-3a",
-   "supplier": "3737267013",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/usn_es-3a_SEST_aar.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -13217,6 +13216,24 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/raaf_b707": {
+   "unit": "raaf_b707",
+   "supplier": "3455404959",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/raaf_b707_tanker": {
+   "unit": "raaf_b707_tanker",
+   "supplier": "3455404959",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/raaf_e-7a": {
    "unit": "raaf_e-7a",
    "supplier": "3820759806",
@@ -13229,6 +13246,15 @@
   "aircraft/raaf_fa-18a": {
    "unit": "raaf_fa-18a",
    "supplier": "3820759806",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/raaf_fa-18a_1990": {
+   "unit": "raaf_fa-18a_1990",
+   "supplier": "3455404959",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -17303,6 +17329,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/usn_es-3a": {
+   "unit": "usn_es-3a",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_f-14b": {
    "unit": "usn_f-14b",
    "supplier": "3737267013",
@@ -17653,8 +17688,8 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usn_sh-60b_late": {
-   "unit": "usn_sh-60b_late",
+  "aircraft/usn_sh-60b_y2k": {
+   "unit": "usn_sh-60b_y2k",
    "supplier": "3390330875",
    "mno_copy": false,
    "uses": 1,
@@ -19442,8 +19477,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3380,
-  "units_from_required_items": 1919,
+  "units_named": 3383,
+  "units_from_required_items": 1923,
   "names_that_are_not_units": 194,
   "suppliers": 189
  },

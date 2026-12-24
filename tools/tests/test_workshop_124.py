@@ -24,7 +24,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
                          (2, "1.2.4", "3849057685", "1.2.3"))
         added = set(self.files) - set(self.before)
-        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (34, 236, 4))
+        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (36, 238, 6))
         self.assertEqual(len(self.manifest["known"]), len(self.before) + len(added) - len(self.delete))
         self.assertEqual(len(rebuild.expected()), 6570)
 
