@@ -149,8 +149,11 @@ MISSION = dict(
           weapons="Tight", loadout="ASW", slot="Recon"),
         U("neutral", "_vanilla", "civ_radiostation", "station",
           name="Macquarie Island station"),
+        # Hold, not Tight: a Tight boat still fires her anti-ship missiles at
+        # a ship the rest of her side has classified, and the Bear is up to
+        # do that. The first shot in the south is Broken Supply Line's.
         U("red", "russian-submarines", "wp_ssn_akula", "red_sub", name="Contact VICTOR",
-          depth="belowlayer", weapons="Tight",
+          depth="belowlayer", weapons="Hold",
           route=[(-54.60, 158.60, "belowlayer"), (-54.42, 158.80, "belowlayer"),
                  (-54.45, 159.00, "belowlayer")],
           telegraph=4),

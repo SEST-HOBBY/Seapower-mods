@@ -90,14 +90,17 @@ MISSION = dict(
         # mouth of Isfjorden (78.1 N, 13.5 E). The repair ship starts 14 NM
         # south of it with the group a mile off her bow. Offsets are kept
         # north-south: the mission file counts an arcminute of longitude as a
-        # mile, which at 78 N is nearly five times the true distance.
+        # mile, which at 78 N is nearly five times the true distance. The
+        # submarine starts 26 NM west-south-west of the repair ship, true
+        # distance, and closes the fault from there: at 77.50 N, 10.15 E she
+        # was 16 NM astern of her, weapons free.
         "escort": S(77.78, 10.62, "Task group", heading=5),
         "flight": S(77.80, 10.66, "Ship's flight", heading=5, alt=500),
         "mpa": S(77.40, 10.80, "Poseidon", heading=0, alt=15000),
         "cable_ship": S(77.76, 10.55, "CS Nordkabel", heading=5),
         "research": S(78.01, 10.66, "Research vessel", heading=200),
         "trawlers": S(78.12, 10.78, "Trawlers in company", heading=185),
-        "red_sub": S(77.50, 10.15, "Submarine datum", heading=15),
+        "red_sub": S(77.66, 8.60, "Submarine datum", heading=50),
         "supply": S(78.08, 11.60, "Supply ship", heading=200),
         "fisher": S(77.55, 11.10, "Norwegian trawler", heading=330),
         "home": S(70.069, 24.974, "Banak air station"),
@@ -127,7 +130,7 @@ MISSION = dict(
           route=[(77.90, 10.60, 0)], telegraph=3),
         U("red", "russian-submarines", "wp_ssn_akula", "red_sub", name="Contact VICTOR",
           depth="belowlayer", radars="False",
-          route=[(77.70, 10.40, 0), (77.88, 10.52, 0)], telegraph=2),
+          route=[(77.84, 9.70, 0), (77.92, 10.40, 0)], telegraph=2),
         U("neutral", "re-power-resupply", "civ_ms_freighter_a", "supply",
           name="MV Isfjord Supplier (Longyearbyen for Tromso)", nation="Norway",
           route=[(77.60, 11.50, 0), (77.00, 11.80, 0)], telegraph=3),
