@@ -1,3 +1,14 @@
+MNO 1.2.5 | WHAT CHANGED (Runtime 1.17.0)
+Combat costs (F11): the Player and Enemy headings are set like the totals, and every
+lost ship, submarine, aircraft and land unit is listed by type under its side with the
+number lost, the unit price and the line total.
+GCO pilot rest: the memorandum "The pilots are worn out" no longer comes for a squadron
+of uncrewed aircraft (sest_runtime.ini [Runtime] PilotRestCrewedOnly=0 brings it back).
+AGM-158C LRASM with the infrared seeker (four rounds from other mods): the seeker now
+switches on 25 nm from the aim point, sees 25 nm and looks 45 degrees wide, so a salvo
+fired from long range still finds a group that turned after launch. The figures are
+estimates; each is named in its SEST Stat Fixes file.
+
 MNO 1.2.4 | WHAT CHANGED (Runtime 1.16.0)
 Sea ice in battles: the ice is one level sheet at the sea's level with plates, cracks
 and snow drift drawn on it, and the sea is cut away under it to its drawn edge. This
