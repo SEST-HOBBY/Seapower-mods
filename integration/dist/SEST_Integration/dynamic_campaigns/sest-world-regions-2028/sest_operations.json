@@ -15,9 +15,9 @@
     "combat_catalogue": "USD estimates; catalogue basis shown in UI"
   },
   "counts": {
-    "bases": 232,
-    "forces": 345,
-    "patrols": 64,
+    "bases": 268,
+    "forces": 378,
+    "patrols": 66,
     "catalogue": 1758
   },
   "bounds": {

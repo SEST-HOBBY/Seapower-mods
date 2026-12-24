@@ -41,7 +41,10 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_folder_holds_only_what_the_builders_do_not_reproduce(self):
         held = {p.relative_to(RELEASE / "update").as_posix() for p in (RELEASE / "update").rglob("*") if p.is_file()}
-        self.assertEqual(len(held), 20)
+        # 20 at publication; three more since, whose builders moved on after 1.2.5 went up (GCO's
+        # campaign.json and sest_operations.json and the Gallery's specs.js, when Africa and
+        # Antarctica joined GCO on 24 December 2026).
+        self.assertEqual(len(held), 23)
         self.assertLessEqual(held, set(self.files))
         for name in held:
             for source in self.manifest["sources"]:

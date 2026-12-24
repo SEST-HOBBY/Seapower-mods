@@ -28,7 +28,7 @@ To use land warfare, subscribe separately to [Expanded Ground Forces](https://st
 
 ## Campaign play
 
-Global Command Operations has 232 bases, 345 forces and 64 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+Global Command Operations has 268 bases, 378 forces and 66 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
