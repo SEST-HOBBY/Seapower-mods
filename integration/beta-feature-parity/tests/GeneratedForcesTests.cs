@@ -22,7 +22,10 @@ using Sest.RuntimeFixes;
 // census file and the built missions (optional args 3 to 5), the lists in
 // every mission MNO ships are worked out again here and must match what the
 // Python builder wrote: the two implementations are kept in step on the real
-// units. Args: flat references, candidate SEST.RuntimeFixes.dll, [census
+// units. Alternate history: a unit of a mod the rules name, told by its name
+// or by the folder of the file the game read, is drawn only where a slot
+// asks; the game keeps that file's path (SimpleObjectParameters._ini,
+// IniHandler._filePath) on both builds. Args: flat references, candidate SEST.RuntimeFixes.dll, [census
 // from forces.py census --dump, build-report.json, missions folder].
 // No Unity: what a start draws and how it plays is the PC test's.
 static class GeneratedForcesTests
@@ -54,7 +57,7 @@ static class GeneratedForcesTests
     static void Rules()
     {
         ForceRules R = GeneratedForcesData.Rules();
-        Check(GeneratedForcesData.Format == "mno-force-rules/1" && R.Groups.Length >= 20 && R.Sides.Length >= 20 && R.Hints.Length >= 100, "the rules are there");
+        Check(GeneratedForcesData.Format == "mno-force-rules/2" && R.Groups.Length >= 20 && R.Sides.Length >= 20 && R.Hints.Length >= 100, "the rules are there");
         Check(R.Groups.Select(g => g.Name.ToLowerInvariant()).Distinct().Count() == R.Groups.Length && R.Group("same") == null, "group names are unique and none is Same");
 
         Check(ForceRules.Fits("civ_ms_roro_b_armed", "*_armed") && !ForceRules.Fits("civ_ms_roro_b", "*_armed") && ForceRules.Fits("USN_CVN_68", "usn_cv?_6*")
@@ -189,6 +192,91 @@ static class GeneratedForcesTests
         reads = 0;
         var plain = new Dictionary<string, Dictionary<string, string>> { { "Taskforce1Vessel1", new Dictionary<string, string> { { "Type", "us00" } } } };
         Check(ForceRules.Apply(R, plain, () => { reads++; return fleet; }, new Random(1)).Count == 0 && reads == 0, "a mission that asks for nothing costs nothing");
+        Check(log[0].EndsWith("; 0 alternate-history or never-built unit(s) drawn only where a slot asks"), "the log's first line counts the units kept for slots that ask: " + log[0]);
+    }
+
+    // Alternate history and never-built units: left out of a draw unless the
+    // slot asks. A unit is of a named mod by its name (the build's list, which
+    // also covers MNO's own copies of that mod's files) or by where the file
+    // the game read lies.
+    static void WhatIf()
+    {
+        ForceRules R = GeneratedForcesData.Rules();
+        ForceWhatIfMod mod = R.WhatIfMods.Single(m => m.Id == "3413868677");
+        Check(mod.Name == "Red Storm Arsenal" && mod.Units.Count > 100 && mod.Real.Length >= 1 && R.WhatIfUnits.Length >= 5, "the rules name the alternate-history mod, its real units and single never-built units");
+        foreach (string seen in new[] { "usn_cgn_virginia_vls_refit", "usn_cgn_alaska_vls", "usn_cg_ticonderogaVLS_early" })
+            Check(R.WhatIf(Unit(seen)), "a ship the PC test drew for 2028 is set aside: " + seen);
+        string realOne = mod.Units.First(n => mod.Real.Any(p => ForceRules.Fits(n, p)));
+        Check(!R.WhatIf(Unit(realOne)) && !R.WhatIf(Unit("usn_ffg_constellation")) && !R.WhatIf(Unit("usn_ddg_arleigh_burke_iia")),
+            "a real unit of that mod and units of other mods stay in the draw");
+        Check(R.WhatIf(Unit("wp_cv_orel_1991")) && R.WhatIf(Unit("WP_MiG-28")) && !R.WhatIf(Unit("wp_mig-29")), "a never-built or fictional unit is told by its name, case ignored");
+
+        // by the file the game read: the Workshop folder is the mod's id
+        ForceUnit At(string name, string path) { ForceUnit u = Unit(name); u.Path = path; return u; }
+        int asked = 0;
+        R.ModName = root => { asked++; return root.EndsWith("/Red Storm copy") ? " red storm arsenal " : "Another mod"; };
+        Check(R.WhatIf(At("rsa_new_cruiser", "D:\\SteamLibrary\\steamapps\\workshop\\content\\1286220\\3413868677\\vessels\\rsa_new_cruiser.ini"))
+            && R.WhatIf(At("rsa_new_jet", "/home/deck/.steam/steamapps/workshop/content/1286220/3413868677/aircraft/rsa_new_jet.ini")),
+            "a unit the mod adds after MNO's build is told by the folder its file lies in, either slash");
+        Check(!R.WhatIf(At("other_new_cruiser", "D:/SteamLibrary/steamapps/workshop/content/1286220/3400000001/vessels/other_new_cruiser.ini")) && asked == 0,
+            "another Workshop item's unit is not, and a numbered folder is not opened to ask its name");
+        Check(!R.WhatIf(At("ir_ptg_peykaap_9", "D:/SteamLibrary/steamapps/workshop/content/1286220/3413868677/vessels/ir_ptg_peykaap_9.ini")), "the mod's real units stay real there too");
+        Check(R.WhatIf(At("rsa_local_a", "D:/Sea Power/Mods/Red Storm copy/vessels/rsa_local_a.ini")) && R.WhatIf(At("rsa_local_b", "D:/Sea Power/Mods/Red Storm copy/aircraft/rsa_local_b.ini"))
+            && !R.WhatIf(At("local_c", "D:/Sea Power/Mods/My pack/vessels/local_c.ini")) && asked == 2,
+            "a copy kept under another folder name is told by the name in its _info.ini, read once a folder: asked " + asked);
+        Check(!R.WhatIf(At("stray", "D:/Sea Power/original/stray.ini")) && !R.WhatIf(At("nowhere", "")) && R.ModOfFile(null) == null, "a path outside a unit folder, or none, says nothing");
+
+        // the name really is the first Name= line of the folder's _info.ini
+        string temp = Path.Combine(Path.GetTempPath(), "mno-whatif-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(temp, "RSA local", "vessels"));
+            File.WriteAllLines(Path.Combine(temp, "RSA local", "_info.ini"), new[] { "[Language_en]", ";Name=not this", "LongName=nor this", " Name = Red Storm Arsenal ", "Description=Name=x", "[Language_de]", "Name=Anders" });
+            Directory.CreateDirectory(Path.Combine(temp, "Empty", "vessels"));
+            ForceRules disk = GeneratedForcesData.Rules();
+            Check(ForceRules.InfoName(Path.Combine(temp, "RSA local")) == "Red Storm Arsenal" && ForceRules.InfoName(Path.Combine(temp, "Empty")) == "" && ForceRules.InfoName(Path.Combine(temp, "gone")) == "",
+                "a mod folder's name is read from its _info.ini, and a folder without one has none");
+            Check(disk.WhatIf(At("rsa_disk", Path.Combine(temp, "RSA local", "vessels", "rsa_disk.ini"))) && !disk.WhatIf(At("plain_disk", Path.Combine(temp, "Empty", "vessels", "plain_disk.ini"))),
+                "and the rules use it as they are set up in the game");
+        }
+        finally
+        {
+            Directory.Delete(temp, true);
+        }
+
+        // the draw
+        ForceRules D = GeneratedForcesData.Rules();
+        var units = new List<ForceUnit>
+        {
+            Unit("usn_ddg_real", displacement: 9000), Unit("usn_cgn_virginia_vls_refit", displacement: 11000), Unit("usn_cgn_alaska_vls", displacement: 12000),
+            Unit("wp_cv_orel", roles: "Carrier", variants: "Variant1~Soviet~1990~0"),
+        };
+        ForceRequest ask = new ForceRequest { Kind = "Vessel", Groups = new List<string> { "AirDefenceShip" }, Nations = D.Side(new[] { "United States" }), Year = 2028 };
+        Check(ForceRules.Selectors(D.Eligible(units, ask)) == "usn_ddg_real,Variant1", "a draw leaves the alternate-history ships out");
+        ask.WhatIf = true;
+        Check(D.Eligible(units, ask).Select(p => p.Unit.Name).Distinct().Count() == 3, "a slot that asks draws them too");
+        string why;
+        ForceRequest keyed = D.Request(units, "Taskforce1Vessel1", new Dictionary<string, string> { { "Type", "usn_ddg_real" }, { "DynamicGenerationMnoForce", "AirDefenceShip" },
+            { "dynamicgenerationmnowhatif", "yes" } }, 2028, out why);
+        ForceRequest plain = D.Request(units, "Taskforce1Vessel1", new Dictionary<string, string> { { "Type", "usn_ddg_real" }, { "DynamicGenerationMnoForce", "AirDefenceShip" },
+            { "DynamicGenerationMnoWhatIf", "No" } }, 2028, out why);
+        Check(keyed != null && keyed.WhatIf && plain != null && !plain.WhatIf && ForceRules.KeyWhatIf == "DynamicGenerationMnoWhatIf" && ForceRules.Describe(keyed).EndsWith("; what-if units too"),
+            "the editor key asks for them, whatever its case");
+        ForceRequest like = D.Request(units, "Taskforce1Vessel2", new Dictionary<string, string> { { "Type", "usn_cgn_virginia_vls_refit" }, { "DynamicGenerationMnoForce", "Same" } }, 2028, out why);
+        ForceRequest likeReal = D.Request(units, "Taskforce1Vessel3", new Dictionary<string, string> { { "Type", "usn_ddg_real" }, { "DynamicGenerationMnoForce", "Same" } }, 2028, out why);
+        Check(like != null && like.WhatIf && D.Eligible(units, like).Any(p => p.Unit.Name == "usn_cgn_alaska_vls") && likeReal != null && !likeReal.WhatIf
+            && D.Eligible(units, likeReal).All(p => p.Unit.Name == "usn_ddg_real"), "a Same slot placed as such a ship draws its like; one placed as a real ship does not");
+
+        var mission = new Dictionary<string, Dictionary<string, string>>
+        {
+            { "Environment", new Dictionary<string, string> { { "Date", "2028,5,14" } } },
+            { "Taskforce1Vessel1", new Dictionary<string, string> { { "Type", "usn_ddg_real" }, { "DynamicGenerationMnoForce", "AirDefenceShip" } } },
+            { "Taskforce1Vessel2", new Dictionary<string, string> { { "Type", "usn_ddg_real" }, { "DynamicGenerationMnoForce", "AirDefenceShip" }, { "DynamicGenerationMnoWhatIf", "True" } } },
+        };
+        List<string> log = ForceRules.Apply(D, mission, () => units, new Random(3));
+        Check(mission["Taskforce1Vessel1"]["DynamicGenerationAllowedTypes"] == "usn_ddg_real,Variant1" && mission["Taskforce1Vessel2"]["DynamicGenerationAllowedTypes"].Split('|').Length == 3
+            && log[0] == "2 of 2 slot(s) set from 4 unit(s) loaded, year 2028; 3 alternate-history or never-built unit(s) drawn only where a slot asks",
+            "a whole mission: one slot without them, one with, and the log counts them: " + log[0]);
     }
 
     static IEnumerable<string> Literals(TypeDefinition type)
@@ -222,6 +310,15 @@ static class GeneratedForcesTests
             Check(callers >= 1, "the mission-load path calls it");
             var editor = all.Single(t => t.Name == "MissionEditorCampaignValues");
             Check(Literals(editor).Any(s => s == "DynamicGeneration"), "the editor's Campaign Values keep keys that start with DynamicGeneration");
+            // where a unit's file came from: the unit keeps its file, the file its path
+            var unitFile = all.Single(t => t.Name == "SimpleObjectParameters").Fields.Single(f => f.Name == "_ini");
+            var handler = all.Single(t => t.Name == "IniHandler" && t.Namespace == "SeaPower");
+            var pathField = handler.Fields.Single(f => f.Name == "_filePath");
+            Check(unitFile.FieldType.FullName == "SeaPower.IniHandler" && !unitFile.IsStatic && pathField.FieldType.FullName == "System.String" && !pathField.IsStatic,
+                "a unit keeps the file it was read from (_ini) and that file its path (_filePath)");
+            var opener = handler.Methods.Where(m => m.HasBody && m.Body.Instructions.Any(i => i.OpCode == OpCodes.Stfld && i.Operand is FieldReference f && f.Name == "_filePath")).ToList();
+            Check(opener.Any(m => m.Body.Instructions.Any(i => (i.OpCode == OpCodes.Call || i.OpCode == OpCodes.Callvirt) && i.Operand is MethodReference r && r.DeclaringType.Name == "FileManager")),
+                "the path is the one the game's file search gave when the file was opened");
         }
     }
 
@@ -280,6 +377,19 @@ static class GeneratedForcesTests
 
         hidden.GetType().GetMethod("Add").Invoke(hidden, new object[] { Enum.Parse(F("_hiddenIn").FieldType.GetGenericArguments()[0], "MissionEditor") });
         Check((bool)Get(readUnit.Invoke(null, new object[] { "test_ddg", sop }), "Hidden"), "hidden in the editor is read");
+        // the path of the file the game read comes with the unit
+        Check((bool)feature.GetProperty("ReadsPaths", All).GetValue(null) && (string)Get(unit, "Path") == "", "the unit file's path binds on this build; a unit without a file has none");
+        Type handlerType = F("_ini").FieldType;
+        object handler = FormatterServices.GetUninitializedObject(handlerType);
+        string where = "D:/SteamLibrary/steamapps/workshop/content/1286220/3413868677/vessels/test_ddg.ini";
+        handlerType.GetField("_filePath", All).SetValue(handler, where);
+        Put("_ini", handler);
+        object placed = readUnit.Invoke(null, new object[] { "test_ddg", sop });
+        ForceRules R = GeneratedForcesData.Rules();
+        Check((string)Get(placed, "Path") == where && R.ModOfFile((string)Get(placed, "Path")) != null && R.ModOfFile((string)Get(placed, "Path")).Name == "Red Storm Arsenal",
+            "a unit read from the game's own type carries its file's path, and the rules know the mod by it");
+        Put("_ini", null);
+
         Put("_objectType", Enum.Parse(F("_objectType").FieldType, "LandUnit"));
         Check(readUnit.Invoke(null, new object[] { "test_site", sop }) == null, "a land unit is no unit of a force");
         Put("_objectType", Enum.Parse(F("_objectType").FieldType, "Aircraft"));
@@ -350,13 +460,14 @@ static class GeneratedForcesTests
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Rules();
+        WhatIf();
         GamePremises(Path.Combine(refs, "Seapower-Scripts.dll"));
         Native(rt, game);
         int slots = (args.Length >= 5) ? Parity(args[2], args[3], args[4]) : 0;
         string sha;
         using (var h = SHA256.Create()) sha = BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(game.Location))).Replace("-", "").ToLowerInvariant();
-        Console.WriteLine("Generated forces: " + checks + " checks passed (force groups, years in service, sides, requests, the bounded draw, a whole mission; "
-            + "the generator's entry, keys and selectors and the editor's kept keys on Seapower-Scripts " + sha.Substring(0, 8) + "; the binding and a unit read from the game's own type"
+        Console.WriteLine("Generated forces: " + checks + " checks passed (force groups, years in service, sides, requests, the bounded draw, a whole mission, alternate-history units by name and by folder; "
+            + "the generator's entry, keys and selectors and the editor's kept keys on Seapower-Scripts " + sha.Substring(0, 8) + "; the binding, a unit and its file's path read from the game's own type"
             + (slots > 0 ? "; " + slots + " slots of the built missions worked out again and equal to the builder's lists" : "; built missions not compared")
             + "); no Unity, no PC gameplay claim.");
     }

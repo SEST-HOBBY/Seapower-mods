@@ -1424,6 +1424,13 @@ def civil_reach_nm(mission):
     return CIVIL_CRUISE_KN * mission.get("minutes", 60) / 60.0
 
 
+def position(mission, x, z):
+    """The (lat, lon) of a RelativePositionInNM: plain arcminutes from the
+    map centre on both axes, which is how the game reads it back."""
+    lat, lon = mission["centre"]
+    return lat + z / 60.0, lon + x / 60.0
+
+
 def nm_between(a, b):
     dlat = (a[0] - b[0]) * 60.0
     dlon = (a[1] - b[1]) * 60.0 * math.cos(math.radians((a[0] + b[0]) / 2.0))
@@ -2168,7 +2175,7 @@ BLOCK_ORDER = ("Type", "VariantReference", "SpawnDifficulty", "SpawnByVariableAN
                "SquadronReference", "Disabled", "JoinTaskForce", "LoadoutVariant",
                "TaskForceModeAnchor", "TaskForceModeReplacedUnitIndex",
                "TaskForceModeIgnoreUnit", "Nation", "UnlimitedFuel", "OnboardFuelState",
-               "WeaponStatus",
+               "WeaponStatus", "OverrideWeaponStatus",
                "RadarsActive", "CrewSkill", "Morale", "CampaignTag",
                "RelativePositionInNM", "RandomSpawnCenter", "RandomSpawnRange",
                "RandomSpawnDirection", "Heading", "Telegraph",
@@ -2422,6 +2429,34 @@ def timed_attacks(mission, spec, keys, pending, tag):
         keys["OverrideWeaponStatus"] = keys["WeaponStatus"]
 
 
+def pin_weapon_status(spec, keys):
+    """Make a computer-run unit keep its weapons="Hold" or "Tight".
+
+    The game reads WeaponStatus for the player's own units only. Every other
+    unit, opposing or neutral, is set Free as the mission loads
+    (SceneCreator: `if (taskforce != Globals._playerTaskforce)`), and set
+    Free again on its first alert. OverrideWeaponStatus is read after that
+    and switches the alert's change off; stock pins 223 units this way (Raid
+    on Lombok's Osa at Tight). Read in both supported builds, 0.9.3-261116
+    and 261216b.
+
+    A pinned Hold unit fires at nothing. A pinned Tight one fires at weapons
+    coming at it and at a ship or boat attacking it from inside 10 NM, with
+    two exceptions the game makes itself: an aircraft also shoots at aircraft
+    inside its own missile range, and a submarine still fires her anti-ship
+    missiles at a ship the rest of her side has classified. A boat that must
+    not fire first is therefore Hold, not Tight (check_opening() counts both).
+
+    The pin also stops the alert from switching the unit's radars on, so
+    radars= is what it keeps. A unit released by the clock (arm=) is left
+    unpinned: its weapon systems are off until its minute, and Free is the
+    status it is to have after it.
+    """
+    status = spec.get("weapons", "Free")
+    if spec["side"] != "blue" and status != "Free" and spec.get("arm") is None:
+        keys["OverrideWeaponStatus"] = status
+
+
 def waypoint_orders(mission, spec, kind, keys, orders, pending, tag, n):
     """The "/Order,..." suffix of one waypoint, validated against the files.
 
@@ -2447,6 +2482,12 @@ def waypoint_orders(mission, spec, kind, keys, orders, pending, tag, n):
         elif verb == "SetWeaponStatus":
             if len(order) != 2 or order[1] not in ("Hold", "Tight", "Free"):
                 raise SystemExit(f"{where}: SetWeaponStatus takes Hold, Tight or Free")
+            if spec["side"] != "blue":
+                raise SystemExit(f"{where}: SetWeaponStatus is for the player's own units. "
+                                 "The game starts every other unit weapons Free unless its "
+                                 "order is pinned, and a pinned unit was not seen to fire "
+                                 "after this order; weapons='Hold' or 'Tight' holds it for "
+                                 "the whole mission and arm=<minute> releases it by the clock")
             out.append(f"SetWeaponStatus,{order[1]}")
         else:
             if len(order) != 4:
@@ -3000,6 +3041,7 @@ def place(mission, snapper):
                     WeaponStatus=spec.get("weapons", "Free"),
                     RadarsActive=spec.get("radars", "True"),
                     CrewSkill=spec.get("skill", "Trained"), Morale="3")
+        pin_weapon_status(spec, keys)
         fuel_state(mission, spec, kind, keys)
         keys["RelativePositionInNM"] = (
             f"{(lon - centre[1]) * 60:.2f},{alt},{(lat - centre[0]) * 60:.2f}")
@@ -3266,17 +3308,14 @@ def place(mission, snapper):
                          "slot; disable= cannot apply to a placeholder")
             disabled.append((tag, systems))
         # Weapons off from the first second and on again by the clock:
-        # arm=<minute>. A computer-run unit does not keep WeaponStatus=Hold
-        # or Tight: the first time it notices an enemy it goes on alert and
-        # the game sets it Free (AI._goesActiveOnAlert, cleared only by
-        # OverrideWeaponStatus), and a unit pinned with that key was not
-        # seen to fire again after a SetWeaponStatus waypoint (PC play test,
-        # 23 December 2026: NW03's Lada fired in the first minute on Hold,
-        # and never when pinned). Stock's own timed release is the pair of
-        # triggers in 08 Defense of North Borneo - systems Disable at
-        # OnMissionStart, Enable at a Time - and this writes that pair for
-        # the weapon systems: the unit moves, listens and is hunted from the
-        # start, and cannot shoot before its minute.
+        # arm=<minute>. A unit pinned on Hold or Tight (pin_weapon_status)
+        # was not seen to fire again after a SetWeaponStatus waypoint (PC
+        # play test, 23 December 2026: NW03's Lada fired in the first minute
+        # on an unpinned Hold, and never when pinned). Stock's own timed
+        # release is the pair of triggers in 08 Defense of North Borneo -
+        # systems Disable at OnMissionStart, Enable at a Time - and this
+        # writes that pair for the weapon systems: the unit moves, listens
+        # and is hunted from the start, and cannot shoot before its minute.
         if spec.get("arm") is not None:
             minute = spec["arm"]
             if (isinstance(minute, bool) or not isinstance(minute, (int, float))
@@ -3293,6 +3332,10 @@ def place(mission, snapper):
             if spec.get("enter") is not None or spec.get("held"):
                 sys.exit(f"{mission['key']}: {spec['type']} has arm= and joins "
                          "later (enter= or held=): one clock, not two")
+            if "OverrideWeaponStatus" in keys:
+                sys.exit(f"{mission['key']}: {spec['type']} has arm= and a scripted "
+                         "attack: the attack pins its weapon status, so it would "
+                         "not be Free after its minute")
             armed.append((tag, minute))
         # A red unit held back: it is in the file from the start but switched
         # off, and a timed trigger switches it on - stock's own way of
@@ -4925,6 +4968,40 @@ def ammo_range(store, depth=0):
     return best
 
 
+_ROUND_KIND = {}
+
+
+def round_kind(store, depth=0):
+    """(Type, TargetType) of one round - ("Missile", "AAW") - down the
+    extend/alias chain, None for what no copy states.
+
+    Read from [General] only. A motor or a control jet has a Type= of its
+    own, and a stub that adds one comes first: from 1 Dec 2026 the PLA AEP's
+    HQ-16C and HHQ-9B/C overlays opened with [Launch_MainMotor]
+    Type=StageExhaust, so a check that took the first Type= in the text
+    counted a 265 NM missile as no missile at all.
+    """
+    if store in _ROUND_KIND:
+        return _ROUND_KIND[store]
+    kind = aim = None
+    for f in all_copies(f"ammunition/{store}.ini"):
+        text = read(f)
+        general = re.search(r"^\[General\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.M | re.S)
+        if general:
+            m = re.search(r"^Type=(\w+)", general.group(1), re.M)
+            kind = kind or (m and m.group(1))
+            m = re.search(r"^TargetType=(\w+)", general.group(1), re.M)
+            aim = aim or (m and m.group(1))
+        a = re.search(r"#!alias\s+(\S+)", text)
+        if a and depth < 4 and not (kind and aim):
+            base_kind, base_aim = round_kind(Path(a.group(1)).stem, depth + 1)
+            kind, aim = kind or base_kind, aim or base_aim
+        if kind and aim:
+            break
+    _ROUND_KIND[store] = (kind, aim)
+    return kind, aim
+
+
 _RANGE = {}
 
 # What fraction of an airframe's total range is usable as a sortie radius.
@@ -5169,11 +5246,12 @@ OPENING_PROBLEMS = []
 _SHIP_REACH = {}
 
 
-def ship_reach(uid, fit):
+def ship_reach(uid, fit, torpedoes=True):
     """How far this unit can hit a SHIP, in NM: its anti-ship missiles and
     its torpedoes, not its SAMs, its air-to-air rounds or its sonobuoys -
-    the three that made reach() read a Ka-28 as a 100 NM threat."""
-    key = (uid, fit)
+    the three that made reach() read a Ka-28 as a 100 NM threat.
+    torpedoes=False counts the missiles alone."""
+    key = (uid, fit, torpedoes)
     if key in _SHIP_REACH:
         return _SHIP_REACH[key]
     kind_dir, path = unit_file(uid)
@@ -5192,12 +5270,8 @@ def ship_reach(uid, fit):
             if sec:
                 held |= set(re.findall(r"^Ammunition\d*=([^\s#/|]+)", sec.group(1), re.M))
         for store in sorted(held):
-            text = "".join(read(f) for f in all_copies(f"ammunition/{store}.ini"))
-            kind = re.search(r"^Type=(\w+)", text, re.M)
-            aim = re.search(r"^TargetType=(\w+)", text, re.M)
-            if kind and (kind.group(1) == "Torpedo" or
-                         (kind.group(1) == "Missile" and aim
-                          and aim.group(1) == "ASuW")):
+            kind, aim = round_kind(store)
+            if (torpedoes and kind == "Torpedo") or (kind, aim) == ("Missile", "ASuW"):
                 best = max(best, ammo_range(store))
     _SHIP_REACH[key] = best
     return best
@@ -5223,10 +5297,7 @@ def air_reach(uid, fit):
             if sec:
                 held |= set(re.findall(r"^Ammunition\d*=([^\s#/|]+)", sec.group(1), re.M))
         for store in sorted(held):
-            text = "".join(read(f) for f in all_copies(f"ammunition/{store}.ini"))
-            kind = re.search(r"^Type=(\w+)", text, re.M)
-            aim = re.search(r"^TargetType=(\w+)", text, re.M)
-            if kind and kind.group(1) == "Missile" and aim and aim.group(1) == "AAW":
+            if round_kind(store) == ("Missile", "AAW"):
                 best = max(best, ammo_range(store))
     _AIR_REACH[key] = best
     return best
@@ -5261,8 +5332,7 @@ def check_opening(mission, placed):
 
     So the opening is now OPENING_QUIET_MIN minutes in which nothing red can
     fire. A red unit in the mission then - from the start, or joining
-    before that minute (enter=) - whose weapons are FREE (Tight and Hold do
-    not fire first) is refused when:
+    before that minute (enter=) - whose weapons are Free is refused when:
 
       - it is a surface ship inside OPENING_SURFACE_NM, or a boat inside
         OPENING_SUB_NM, of the player's nearest hull;
@@ -5287,6 +5357,19 @@ def check_opening(mission, placed):
     at most, and a ship or boat outside the 25 NM rings - measured from
     where it joins.
 
+    The status is the one the game gives the unit, not the one the file asks
+    for: a computer-run unit is Free from the first second unless
+    OverrideWeaponStatus pins it (pin_weapon_status) or its weapon systems
+    are off (arm=, disable=). A pinned Hold unit does not fire. A pinned
+    Tight one does not fire first, except where the game lets it: a boat
+    with anti-ship missiles is held to the track rule for those, and an
+    aircraft to the air-to-air rule without the lead - it does not close to
+    shoot, it shoots what is in range.
+
+    Distances are true ones. RelativePositionInNM is plain arcminutes on
+    both axes, so a mile of longitude in the file is cos(latitude) of a mile
+    in the game: 0.33 at 71 N, 0.5 at 60 S.
+
     A unit the story puts in contact on purpose says so with contact="why".
     The player's own units are not measured: the player sets their weapons
     before the clock starts.
@@ -5294,6 +5377,9 @@ def check_opening(mission, placed):
     # A group an event releases (held=) joins no earlier than the event can
     # fire, and is measured as a raid from there, like enter=.
     joins = {**mission.get("_enter", {}), **mission.get("_held_joins", {})}
+    silent = ({tag for tag, _minute in mission.get("_armed", [])}
+              | {tag for tag, systems in mission.get("_disabled", [])
+                 if "weapons" in systems})
 
     def rows(prefix):
         out = []
@@ -5313,9 +5399,11 @@ def check_opening(mission, placed):
                     alt = float(bits[1])
                 except ValueError:
                     alt = 0.0
-                out.append(dict(tag=tag, uid=keys["Type"], x=x, z=z, kind=kind,
+                out.append(dict(tag=tag, uid=keys["Type"], kind=kind,
+                                at=position(mission, x, z),
                                 alt=alt, depth=bits[1].lower(), name=name,
-                                free=keys.get("WeaponStatus") == "Free",
+                                status=("Hold" if tag in silent else
+                                        keys.get("OverrideWeaponStatus", "Free")),
                                 fit=keys.get("LoadoutVariant"),
                                 joins=joins.get(tag)))
         return out
@@ -5327,7 +5415,7 @@ def check_opening(mission, placed):
     excused = mission.get("_contact", set())
 
     def gap(a, b):
-        return math.hypot(a["x"] - b["x"], a["z"] - b["z"])
+        return nm_between(a["at"], b["at"])
 
     def nearest(u, among):
         h = min(among, key=lambda b: gap(b, u))
@@ -5342,7 +5430,8 @@ def check_opening(mission, placed):
     def flag(u, text):
         when = ("starts" if u["joins"] is None
                 else f"joins at minute {u['joins']:g} and")
-        OPENING_PROBLEMS.append(f"{mission['key']}: {who(u)} {when} weapons free {text}")
+        OPENING_PROBLEMS.append(f"{mission['key']}: {who(u)} {when} weapons "
+                                f"{u['status'].lower()} {text}")
 
     # Who gives a red shooter its track at the start: anything red flying
     # within OPENING_SPOTTER_NM of the target, or a red radar aircraft whose
@@ -5365,10 +5454,29 @@ def check_opening(mission, placed):
         return None
 
     for r in red:
-        if not r["free"] or r["tag"] in excused:
+        if r["status"] == "Hold" or r["tag"] in excused:
+            continue
+        start = opening(r)
+        if r["status"] == "Tight":
+            hits = (ship_reach(r["uid"], r["fit"], torpedoes=False)
+                    if r["kind"] == "sub" else 0.0)
+            if start and hulls and hits:
+                hull, d = nearest(r, hulls)
+                eye = track(hull) if d <= hits else None
+                if eye:
+                    flag(r, f"{d:.0f} NM from {hull['tag']} ({hull['uid']}) - a boat on "
+                            f"Tight still fires her {hits:.0f} NM missiles at a ship her "
+                            f"side has classified, with {eye} giving the track; Hold keeps "
+                            "her quiet")
+            aa = air_reach(r["uid"], r["fit"]) if r["kind"] == "air" else 0.0
+            if start and flying and aa:
+                plane, d = nearest(r, flying)
+                if d < aa:
+                    flag(r, f"{d:.0f} NM from {plane['tag']} ({plane['uid']}) - an aircraft "
+                            f"on Tight still fires at aircraft inside its {aa:.0f} NM "
+                            "air-to-air reach")
             continue
         hits = ship_reach(r["uid"], r["fit"])
-        start = opening(r)
         if hulls and hits:
             hull, d = nearest(r, hulls)
             to = f"{d:.0f} NM from {hull['tag']} ({hull['uid']})"
@@ -5403,10 +5511,16 @@ def check_opening(mission, placed):
             flag(r, f"{to} - its air-to-air reach is {aa:.0f} NM; it needs "
                     f"{aa + OPENING_AIR_LEAD_NM:.0f} NM (or enter= at minute "
                     f"{OPENING_QUIET_MIN} or later)")
-        elif (r["kind"] in ("sea", "land")
-              and d <= min(aa, radar_horizon(plane["alt"], OPENING_SAM_MAST_FT))):
-            flag(r, f"{to} - inside its {aa:.0f} NM SAM reach and its radar's "
-                    "line of sight from the first second")
+        elif r["kind"] in ("sea", "land"):
+            # The nearest one it can see: a helicopter below its horizon does
+            # not hide the patrol aircraft behind her.
+            seen = [p for p in flying
+                    if gap(p, r) <= min(aa, radar_horizon(p["alt"], OPENING_SAM_MAST_FT))]
+            if seen:
+                plane, d = nearest(r, seen)
+                flag(r, f"{d:.0f} NM from {plane['tag']} ({plane['uid']}) - inside its "
+                        f"{aa:.0f} NM SAM reach and its radar's line of sight from the "
+                        "first second")
 
 
 def deck_size(uid):
@@ -5483,8 +5597,13 @@ def check_reach(mission, placed, members):
     Distance is straight-line at spawn plus what the slowest sensible transit
     adds over the mission clock - 24 knots for a surface group, which is the
     figure the campaign's own escorts are written around. Aircraft are not
-    given a transit allowance here because their own reach dwarfs it.
+    given a transit allowance here because their own reach dwarfs it. The
+    distance is the true one, as in check_opening: the file's arcminutes of
+    longitude are long miles everywhere off the equator.
     """
+    def apart(x, z, bx, bz):
+        return nm_between(position(mission, x, z), position(mission, bx, bz))
+
     def positions(family_prefix):
         out = []
         for family, entries in placed.items():
@@ -5529,7 +5648,7 @@ def check_reach(mission, placed, members):
         targets = [r for r in red if r[0] in want]
         for tag, uid, x, z, _a, _f, _fl, _mv in targets:
             closest = min(
-                (math.hypot(x - bx, z - bz) - armed(buid, bfit) - steam, buid)
+                (apart(x, z, bx, bz) - armed(buid, bfit) - steam, buid)
                 for _bt, buid, bx, bz, _ba, bfit, _bfl, _mv in blue)
             if closest[0] > 0:
                 problems.append(
@@ -5542,7 +5661,7 @@ def check_reach(mission, placed, members):
 
     if not (blue and red):
         return None
-    gap = min(math.hypot(x - bx, z - bz) for _t, _u, x, z, _a, _f, _fl, _mv in red
+    gap = min(apart(x, z, bx, bz) for _t, _u, x, z, _a, _f, _fl, _mv in red
               for _bt, _bu, bx, bz, _ba, _bf, _bfl, _mv in blue)
     longest = max([armed(u, f) for _t, u, _x, _z, _a, f, _fl, _mv in red] or [0.0])
     # What red can actually cross: its longest round PLUS what the unit that
@@ -5556,7 +5675,7 @@ def check_reach(mission, placed, members):
             # one without stays where it is put.
             return mission["minutes"] / 60.0 * TRANSIT["LandUnit"] if moves else 0.0
         return mission["minutes"] / 60.0 * (300.0 if flies else 24.0)
-    short = min([min(math.hypot(x - bx, z - bz) for _bt, _bu, bx, bz, _ba, _bf, _bfl, _bmv in blue)
+    short = min([min(apart(x, z, bx, bz) for _bt, _bu, bx, bz, _ba, _bf, _bfl, _bmv in blue)
                  - armed(u, f) - transit(a, fl, mv)
                  for _t, u, x, z, a, f, fl, mv in red] or [0.0])
     # The standoff rule is about an engagement the player is dropped into
@@ -5572,7 +5691,7 @@ def check_reach(mission, placed, members):
                if family.startswith("Taskforce2")
                for tag, keys, _n, _x in entries
                if keys.get("WeaponStatus") == "Hold" and is_passive(keys["Type"])}
-    afloat = [math.hypot(x - bx, z - bz)
+    afloat = [apart(x, z, bx, bz)
               for t, _u, x, z, ashore, _f, _fl, _mv in red if t not in passive
               for _bt, _bu, bx, bz, bashore, _bf, _bfl, _mv in blue
               if not (ashore and bashore)]

@@ -278,7 +278,7 @@ def approaches(m):
     commander's temperament studied in Pacific 2027). On Veteran a fourth
     pair joins the first strike. Showers over the approaches."""
     strike_pair(m, "red_air_two", (-40.55, 152.75), 65, "SecondStrike")
-    m["stations"]["red_air_vet"] = S(-40.66, 152.60, "Strike flight, second section", 300,
+    m["stations"]["red_air_vet"] = S(-40.84, 152.95, "Strike flight, second section", 300,
                                      25000)
     for n in (67, 68):
         m["units"].append(like(m, "red_air#1", "red_air_vet", name=f"Flying Shark {n}",

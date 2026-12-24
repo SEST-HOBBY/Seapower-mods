@@ -124,8 +124,11 @@ MISSION = dict(
           route=[(-46.30, 165.70, 0), (-46.45, 165.95, 0)], telegraph=2),
         U("red", "_vanilla", "wp_agi_okean", "agi", name="Research trawler Nan Hai 27",
           weapons="Hold", route=[(-46.50, 166.60, 0)], telegraph=2),
+        # Hold, not Tight: a Tight boat still fires her anti-ship missiles at
+        # a ship the rest of her side has classified. She is here to be
+        # left alone.
         U("red", "plan-submarines", "plan_ss_type_039c", "red_sub", name="Contact TANGO",
-          depth="belowlayer", weapons="Tight",
+          depth="belowlayer", weapons="Hold",
           route=[(-46.60, 165.20, "belowlayer")], telegraph=2),
         U("neutral", "_vanilla", "civ_ms_ivan_franko", "cruise",
           name="MV Fiordland Sovereign (Milford cruise)",

@@ -1198,12 +1198,13 @@ MISSIONS.append(dict(
         U("blue", "p-8-poseidon", "usn_p8", "mpa", squadron="Squadron3", alt=15000, weapons="Tight"),
         U("red", "red-storm-arsenal", "_narco_narcosub_adv", "passenger",
           name="Contact WHISKEY"),
-        # Tight, not free: this is the week before Weapons Free, and a boat
-        # that has been quiet for eleven hours is watching, not hunting. She
-        # fires on what she has identified as hostile; she started 18 NM from
-        # a lone patrol ship with YJ-18 and torpedoes free, and the first
-        # public report named the result.
-        U("red", "plan-submarines", "plan_ss_type_039", "sub", weapons="Tight",
+        # Held: this is the week before Weapons Free, and a boat that has
+        # been quiet for eleven hours is watching, not hunting. She started
+        # 18 NM from a lone patrol ship with missiles and torpedoes free, and
+        # the first public report named the result. Hold, not Tight: a Tight
+        # boat still fires her anti-ship missiles at a ship the rest of her
+        # side has classified, and Dragon Eye 03 is overhead to do that.
+        U("red", "plan-submarines", "plan_ss_type_039", "sub", weapons="Hold",
           name="Contact SIERRA", depth="belowlayer",
           route=[(-6.3, 130.3, "belowlayer")], telegraph=2),
         U("red", "modern-plan-systems", "plaaf_kj-500", "red_air",
@@ -1454,10 +1455,12 @@ MISSIONS.append(dict(
         # coast, low and slow, east of the J-16s' field and outside the
         # Airlift objective (which stays the Y-20's).
         "red_helo": S(-8.2, 134.6, "Heavy-lift helicopter", heading=300, alt=4000),
-        # 104 NM from Hobart and steaming for the convoy: YJ-83 reach plus an
+        # 99 NM from Hobart and steaming for the convoy: YJ-83 reach plus an
         # hour at 24 kn is 109. It was 204 NM away and stationary, so the
-        # "launch basket" the defeat text talks about did not exist.
-        "red_sag": S(-9.1, 132.7, "Opposing surface group", heading=235),
+        # "launch basket" the defeat text talks about did not exist. And 51 NM
+        # from the Triton's orbit: at 46 the 054A had her inside its HQ-16C
+        # from the first second.
+        "red_sag": S(-9.02, 132.74, "Opposing surface group", heading=235),
     },
     units=[
         U("blue", "SEST_RAN_Fleet", "ran_ddg_hobart", "hobart"),
@@ -4409,12 +4412,11 @@ MISSIONS.append(dict(
           nation="Panama", route=[(-6.10, 132.10, 0)], telegraph=3),
         U("red", "_vanilla", "wp_ms_mercur_decoy", "decoy", name="MV Meridian Assurance II",
           nation="Panama", weapons="Hold", route=[(-6.15, 132.30, 0)], telegraph=3),
-        # Hold until the convoy is half-way to the Banda entrance; then her
-        # tube is Free.
+        # Her tube is off until the convoy is half-way to the Banda entrance,
+        # about minute 45, and live from then on.
         U("red", "project-2498-zyetseth", "civ_fv_okean_surprise", "trawler",
-          name="FV Sea Lantern", nation="Panama", weapons="Hold",
-          route=[(-6.35, 132.40, 0, [("SetWeaponStatus", "Free")]), (-6.10, 132.25, 0)],
-          telegraph=3),
+          name="FV Sea Lantern", nation="Panama", weapons="Hold", arm=45,
+          route=[(-6.35, 132.40, 0), (-6.10, 132.25, 0)], telegraph=3),
         U("neutral", "_vanilla", "civ_fv_fishingboat_a", "fishing",
           name="KM Bintang Laut", route=[(-6.25, 132.45, 0)], telegraph=1),
         U("neutral", "_vanilla", "civ_fv_fishingboat_b", "fishing",

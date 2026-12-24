@@ -1,10 +1,10 @@
-"""Write and check the files of the MNO 1.3 update. Touches no installation.
+"""Write and check the files of the MNO 1.2.4 update. Touches no installation.
 
-    python3 docs/releases/1.3/rebuild.py --check
-    python3 docs/releases/1.3/rebuild.py --plugins BUILT_PLUGINS --out NEW_FOLDER
-    python3 docs/releases/1.3/rebuild.py --item-list FILE
+    python3 docs/releases/1.2.4/rebuild.py --check
+    python3 docs/releases/1.2.4/rebuild.py --plugins BUILT_PLUGINS --out NEW_FOLDER
+    python3 docs/releases/1.2.4/rebuild.py --item-list FILE
 
-1.3 is an update of the installed MNO 1.2.3 Workshop item with its four small
+1.2.4 is an update of the installed MNO 1.2.3 Workshop item with its four small
 fixes of 23 December 2026: it adds files, replaces files and removes files.
 update.json lists all three with their SHA-256, and published-1.2.3.sha256
 lists the whole 1.2.3 item as Steam delivers it. Never publish the output
@@ -21,7 +21,7 @@ Where a file's bytes come from, in this order:
 
 --check needs no plugins: it checks every other file, the manifest and that
 build-receipt.json describes this checkout's sources. --item-list writes the
-whole 1.3 item as "sha256  path" lines, for checking a publishing copy.
+whole 1.2.4 item as "sha256  path" lines, for checking a publishing copy.
 """
 import argparse
 import hashlib
@@ -70,20 +70,20 @@ def manifest():
     if len(differ) > MEASURED_AT_UPLOAD or not all(path.startswith('vessels/') for path in differ):
         raise ValueError('published-1.2.3.sha256 differs from the 1.2.3 release record')
     if not delete <= set(before) or delete & set(files):
-        raise ValueError('delete must name 1.2.3 files that 1.3 does not write')
+        raise ValueError('delete must name 1.2.3 files that 1.2.4 does not write')
     if set(data['known']) != (set(before) - delete) | set(files):
-        raise ValueError('known is not the path list of the 1.3 item')
+        raise ValueError('known is not the path list of the 1.2.4 item')
     if set(baseline) != (set(files) & set(before)) | delete or any(before[path] != digest for path, digest in baseline.items()):
         raise ValueError('baseline is not the 1.2.3 bytes of the files this update replaces or removes')
     if not set(data['essential']) <= set(data['known']):
-        raise ValueError('an essential file is not a path of the 1.3 item')
+        raise ValueError('an essential file is not a path of the 1.2.4 item')
     if any(files[path] == baseline.get(path) for path in files):
         raise ValueError('an update file equals its 1.2.3 bytes')
     return data, files
 
 
 def expected():
-    """The whole 1.3 item: path -> SHA-256."""
+    """The whole 1.2.4 item: path -> SHA-256."""
     data, files = manifest()
     item = {path: digest for path, digest in published().items() if path not in set(data['delete'])}
     item.update(files)
@@ -131,7 +131,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='check everything that needs no compiled plugins')
     parser.add_argument('--plugins', type=Path, help='folder with the three built plugins')
     parser.add_argument('--out', type=Path, help='a new folder outside the checkout for the update files')
-    parser.add_argument('--item-list', type=Path, help='write the whole 1.3 item as "sha256  path" lines')
+    parser.add_argument('--item-list', type=Path, help='write the whole 1.2.4 item as "sha256  path" lines')
     args = parser.parse_args()
     if not args.check and not (args.plugins and args.out) and not args.item_list:
         parser.error('give --check, or --plugins and --out, or --item-list')

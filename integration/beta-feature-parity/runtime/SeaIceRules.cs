@@ -322,6 +322,20 @@ internal sealed class SeaIceTileCache
         return c;
     }
 
+    // The same tiles read smoothly: bilinear between the four nearest tile centres. The sheet draws
+    // from this (SeaIceSmoothField), so its edge and its ice share do not step along tile borders
+    // (0.05 degrees: 5.6 km north-south); the rules that act per position keep Percent.
+    internal double Smooth(double lat, double lon, DateTime date)
+    {
+        if (double.IsNaN(lat) || double.IsNaN(lon) || double.IsInfinity(lat) || double.IsInfinity(lon)) return 0.0;
+        double y = (lat + 90.0) / TileDegrees - 0.5, x = (SeaIceModel.WrapLon(lon) + 180.0) / TileDegrees - 0.5;
+        double fy = Math.Floor(y), fx = Math.Floor(x), ty = y - fy, tx = x - fx;
+        double la0 = Math.Max(-89.99, Math.Min(89.99, (fy + 0.5) * TileDegrees - 90.0)), la1 = Math.Max(-89.99, Math.Min(89.99, (fy + 1.5) * TileDegrees - 90.0));
+        double lo0 = (fx + 0.5) * TileDegrees - 180.0, lo1 = (fx + 1.5) * TileDegrees - 180.0;
+        double a = Percent(la0, lo0, date), b = Percent(la0, lo1, date), c = Percent(la1, lo0, date), d = Percent(la1, lo1, date);
+        return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+    }
+
     internal int Count { get { lock (gate) return tiles.Count; } }
 }
 
@@ -474,6 +488,44 @@ internal static class SeaIceField
     internal static double PackInside(double eastKm, double northKm, double fraction, uint seed) => Quantile(fraction) - Noise(eastKm, northKm, seed);
 
     internal static bool IsIce(double eastKm, double northKm, double fraction, uint seed) => Inside(eastKm, northKm, fraction, seed) > 0;
+
+    // The far chunks' field with SeaIceFarSmooth: two octaves of the same value noise at scales the
+    // chunk's grid can follow (IceSheetRule.FarFieldKm: 5.5 and 3 cells a wavelength), so a far chunk
+    // contours rounded leads and polynyas in place of the pack field's 160 m detail sampled every
+    // 125 m or 500 m, which came out as polygons. The ice share is kept by its own quantile table.
+    private static readonly double[] valueQuantiles = BuildValueQuantiles();
+    internal static double SmoothNoise(double eastKm, double northKm, uint seed, double scaleKm)
+    {
+        // two octaves on lattices turned 31 and 67 degrees, so no outline follows the chunk grid's axes
+        double x1 = (0.8572 * eastKm - 0.5150 * northKm) / scaleKm, y1 = (0.5150 * eastKm + 0.8572 * northKm) / scaleKm;
+        double s2 = scaleKm * SmoothSecond, x2 = (0.3907 * eastKm - 0.9205 * northKm) / s2, y2 = (0.9205 * eastKm + 0.3907 * northKm) / s2;
+        return 0.62 * Value(x1 + 3.7, y1 - 5.9, seed ^ 0x51ED270Bu) + 0.38 * Value(x2 - 11.3, y2 + 7.1, seed ^ 0x7F4A7C15u);
+    }
+    internal const double SmoothSecond = 0.55; // the second octave's scale, a share of the first
+    private static double[] BuildValueQuantiles()
+    {
+        const int n = 65536;
+        var s = new double[n];
+        uint seed = SeedOf(20290310);
+        for (int k = 0; k < n; k++)
+        {
+            int i = k & 255, j = k >> 8;
+            s[k] = SmoothNoise(i * 0.0731 + j * 0.0113, j * 0.0697 + i * 0.0071, seed, 0.25);
+        }
+        Array.Sort(s);
+        var q = new double[257];
+        for (int k = 0; k <= 256; k++) q[k] = s[Math.Min(n - 1, (int)((long)k * (n - 1) / 256))];
+        q[0] = -1e-9; q[256] = 1.0 + 1e-9;
+        return q;
+    }
+    internal static double SmoothInside(double eastKm, double northKm, double fraction, uint seed, double scaleKm)
+    {
+        if (!(fraction > 0)) return -1.0;
+        if (fraction >= 1) return 1.0;
+        double f = fraction * 256, k = Math.Floor(f);
+        int i = (int)k;
+        return valueQuantiles[i] + (valueQuantiles[i + 1] - valueQuantiles[i]) * (f - k) - SmoothNoise(eastKm, northKm, seed, scaleKm);
+    }
 
     // Open water at the centre and FootprintMeters fore, aft and abeam.
     internal static bool FootprintOpen(double eastKm, double northKm, double fraction, uint seed, double footprintMeters)
@@ -1167,6 +1219,8 @@ internal struct IceChunkSpec
     internal IceCarveSnapshot Carve; // ship channels cut into the field (null: none)
     internal bool Detail;         // near chunk: draw discrete floes (SeaIceFloes) where the ice is drift ice; false: the pack field only
     internal int FloeCells;       // with Detail: cells per side when any of the chunk is drift ice (0: Cells)
+    internal double EdgeDropM;    // > 0 (SeaIceEdgeSlope): outline points lie this far below the freeboard, so floes have no vertical side above the sea
+    internal double FieldKm;      // > 0 (far chunks, SeaIceFarSmooth): contour the one-octave field at this scale, not the pack field
     internal int ClipTexels;      // raster the drawn ice at about this many texels per side for the ocean clip (0: no raster)
     internal bool Calm;           // with ClipTexels: also the wave damping per texel
 }
@@ -1226,7 +1280,7 @@ internal static class IceMesher
                 double p = LatticePercent(lattice, 4.0 * i / n, 4.0 * j / n);
                 double fr = SeaIceField.DrawnFraction(p, s.EdgePercent);
                 sum += fr;
-                double v0 = NodeInside(e0 + i * h, n0 + j * h, fr, s.Seed, floes, push);
+                double v0 = s.FieldKm > 0 && !floes ? SeaIceField.SmoothInside(e0 + i * h, n0 + j * h, fr, s.Seed, s.FieldKm) : NodeInside(e0 + i * h, n0 + j * h, fr, s.Seed, floes, push);
                 if (v0 > 0 && s.Carve != null)
                 {
                     double g = s.Carve.Field(e0 + i * h, n0 + j * h);
@@ -1274,7 +1328,8 @@ internal static class IceMesher
                 for (int k = 0; k < count; k++)
                 {
                     double ek = e0 + poly[k * 3] * h, nk = n0 + poly[k * 3 + 1] * h;
-                    double y = s.FreeboardM + (poly[k * 3 + 2] > 0 ? s.RidgeM * SeaIceField.Ridge(ek, nk, s.Seed) : 0);
+                    // a point on the outline lies EdgeDropM lower (SeaIceEdgeSlope): the top slopes into the sea over the outline's cell
+                    double y = s.FreeboardM + (poly[k * 3 + 2] > 0 ? s.RidgeM * SeaIceField.Ridge(ek, nk, s.Seed) : -s.EdgeDropM);
                     Add(verts, (ek - s.CentreEastKm) * 1000, y, (nk - s.CentreNorthKm) * 1000);
                 }
                 // the top polygon's face normal (Newell; the corner walk is counter-clockwise seen from above)
@@ -1550,6 +1605,19 @@ internal static class IceSheetRule
     // level and the lift is capped at LevelLiftCalmM where the pack damps the sea (SeaIceCalm) and at
     // LevelLiftM where it does not, so the underside is always at least 3 m under the ocean's level.
     // Only the 1 km chunks next to a surface unit still go down to its waterline.
+    // SeaIceFarSmooth: the far field's scale for a chunk grid, 5.5 cells a wavelength and 3 for its
+    // second octave (the 4 km chunk's 125 m cells: 0.69 and 0.38 km; the 16 km chunk's 500 m cells:
+    // 2.75 and 1.5 km).
+    internal const double FarFieldCells = 5.5;
+    internal static double FarFieldKm(double sizeKm, int cells) => FarFieldCells * sizeKm / Math.Max(1, cells);
+    // SeaIceSurface: metres a repeat of the surface picture covers on a chunk of this level, and the
+    // offset (0..1) that anchors the picture in the battle frame, so it runs on across chunk borders.
+    internal static double SurfaceTileM(int level) => level <= 0 ? 256.0 : level == 1 ? 1024.0 : 4096.0;
+    internal static double SurfaceOffset(double centreKm, double tileM) { double t = centreKm * 1000.0 / tileM; return t - Math.Floor(t); }
+    // SeaIceEdgeSlope: how far an outline point lies below the freeboard: down to EdgeUnderM under the
+    // level sea, whatever the lift, and never below the slab's underside.
+    internal const double EdgeUnderM = 0.3;
+    internal static double EdgeDrop(double freeboardM, double liftM, double draftM) => Math.Max(0.0, Math.Min(freeboardM + (liftM > 0 ? liftM : 0.0) + EdgeUnderM, freeboardM + draftM - 0.5));
     internal const double LevelDraftM = 6.0, LevelLiftM = 3.0, LevelLiftCalmM = 1.0;
     internal const double OverlapScale = 1.001; // chunks drawn 0.1 % larger: 0.5, 2 and 8 m over each neighbour, no hairline of sea between two tops
     internal static double LevelLift(double hsM, double overrideM, bool calm)

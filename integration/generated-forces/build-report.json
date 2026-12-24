@@ -12,7 +12,7 @@
       5
      ],
      "seed": "South China Sea|Surface action|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -22,8 +22,8 @@
       1
      ],
      "seed": "South China Sea|Surface action|core",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 8,
+     "types_in_file": 8
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -32,7 +32,7 @@
       6
      ],
      "seed": "South China Sea|Surface action|main",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Vessel2": {
@@ -42,7 +42,7 @@
       3
      ],
      "seed": "South China Sea|Surface action|second",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -52,8 +52,8 @@
       1
      ],
      "seed": "South China Sea|Surface action|scout",
-     "types_installed": 6,
-     "types_in_file": 6
+     "types_installed": 3,
+     "types_in_file": 3
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -77,7 +77,7 @@
       7
      ],
      "seed": "South China Sea|Convoy escort|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -97,7 +97,7 @@
       6
      ],
      "seed": "South China Sea|Convoy escort|raiders",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Submarine1": {
@@ -107,8 +107,8 @@
       2
      ],
      "seed": "South China Sea|Convoy escort|ambush",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -132,7 +132,7 @@
       3
      ],
      "seed": "South China Sea|Submarine barrier|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce2Submarine1": {
@@ -142,8 +142,8 @@
       2
      ],
      "seed": "South China Sea|Submarine barrier|first",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -152,8 +152,8 @@
       1
      ],
      "seed": "South China Sea|Submarine barrier|second",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -177,8 +177,8 @@
       2
      ],
      "seed": "South China Sea|Air raid|core",
-     "types_installed": 17,
-     "types_in_file": 17
+     "types_installed": 11,
+     "types_in_file": 11
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -187,7 +187,7 @@
       7
      ],
      "seed": "South China Sea|Air raid|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -197,8 +197,8 @@
       6
      ],
      "seed": "South China Sea|Air raid|left",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft2": {
      "draws": "right",
@@ -207,8 +207,8 @@
       6
      ],
      "seed": "South China Sea|Air raid|right",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft3": {
      "draws": "cover",
@@ -217,7 +217,7 @@
       4
      ],
      "seed": "South China Sea|Air raid|cover",
-     "types_installed": 42,
+     "types_installed": 29,
      "types_in_file": 24
     }
    }
@@ -232,7 +232,7 @@
       3
      ],
      "seed": "Luzon Strait|Surface action|screen",
-     "types_installed": 97,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce2Vessel1": {
@@ -242,7 +242,7 @@
       4
      ],
      "seed": "Luzon Strait|Surface action|main",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -252,8 +252,8 @@
       1
      ],
      "seed": "Luzon Strait|Surface action|scout",
-     "types_installed": 6,
-     "types_in_file": 6
+     "types_installed": 3,
+     "types_in_file": 3
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -277,7 +277,7 @@
       5
      ],
      "seed": "Luzon Strait|Convoy escort|screen",
-     "types_installed": 97,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -297,7 +297,7 @@
       4
      ],
      "seed": "Luzon Strait|Convoy escort|raiders",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Submarine1": {
@@ -307,8 +307,8 @@
       1
      ],
      "seed": "Luzon Strait|Convoy escort|ambush",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -332,7 +332,7 @@
       6
      ],
      "seed": "Luzon Strait|Submarine barrier|screen",
-     "types_installed": 97,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce1Aircraft1": {
@@ -342,8 +342,8 @@
       1
      ],
      "seed": "Luzon Strait|Submarine barrier|patrol",
-     "types_installed": 6,
-     "types_in_file": 6
+     "types_installed": 3,
+     "types_in_file": 3
     },
     "Taskforce2Submarine1": {
      "draws": "first",
@@ -352,8 +352,8 @@
       2
      ],
      "seed": "Luzon Strait|Submarine barrier|first",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -362,8 +362,8 @@
       3
      ],
      "seed": "Luzon Strait|Submarine barrier|second",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -387,8 +387,8 @@
       1
      ],
      "seed": "Luzon Strait|Air raid|core",
-     "types_installed": 17,
-     "types_in_file": 17
+     "types_installed": 11,
+     "types_in_file": 11
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -397,7 +397,7 @@
       5
      ],
      "seed": "Luzon Strait|Air raid|screen",
-     "types_installed": 97,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -407,8 +407,8 @@
       4
      ],
      "seed": "Luzon Strait|Air raid|left",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft2": {
      "draws": "right",
@@ -417,8 +417,8 @@
       4
      ],
      "seed": "Luzon Strait|Air raid|right",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft3": {
      "draws": "cover",
@@ -427,7 +427,7 @@
       2
      ],
      "seed": "Luzon Strait|Air raid|cover",
-     "types_installed": 42,
+     "types_installed": 29,
      "types_in_file": 24
     }
    }
@@ -442,7 +442,7 @@
       8
      ],
      "seed": "Norwegian Sea|Surface action|screen",
-     "types_installed": 100,
+     "types_installed": 65,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -452,8 +452,8 @@
       2
      ],
      "seed": "Norwegian Sea|Surface action|core",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 8,
+     "types_in_file": 8
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -462,8 +462,8 @@
       8
      ],
      "seed": "Norwegian Sea|Surface action|main",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Vessel2": {
      "draws": "second",
@@ -472,8 +472,8 @@
       4
      ],
      "seed": "Norwegian Sea|Surface action|second",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Aircraft1": {
      "draws": "scout",
@@ -482,8 +482,8 @@
       1
      ],
      "seed": "Norwegian Sea|Surface action|scout",
-     "types_installed": 8,
-     "types_in_file": 8
+     "types_installed": 6,
+     "types_in_file": 6
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -507,7 +507,7 @@
       3
      ],
      "seed": "Norwegian Sea|Convoy escort|screen",
-     "types_installed": 100,
+     "types_installed": 65,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -527,8 +527,8 @@
       3
      ],
      "seed": "Norwegian Sea|Convoy escort|raiders",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -552,7 +552,7 @@
       4
      ],
      "seed": "Norwegian Sea|Submarine barrier|screen",
-     "types_installed": 100,
+     "types_installed": 65,
      "types_in_file": 24
     },
     "Taskforce1Aircraft1": {
@@ -562,8 +562,8 @@
       1
      ],
      "seed": "Norwegian Sea|Submarine barrier|patrol",
-     "types_installed": 6,
-     "types_in_file": 6
+     "types_installed": 3,
+     "types_in_file": 3
     },
     "Taskforce2Submarine1": {
      "draws": "first",
@@ -572,8 +572,8 @@
       2
      ],
      "seed": "Norwegian Sea|Submarine barrier|first",
-     "types_installed": 13,
-     "types_in_file": 13
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -582,8 +582,8 @@
       2
      ],
      "seed": "Norwegian Sea|Submarine barrier|second",
-     "types_installed": 13,
-     "types_in_file": 13
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -607,8 +607,8 @@
       1
      ],
      "seed": "Norwegian Sea|Air raid|core",
-     "types_installed": 18,
-     "types_in_file": 18
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -617,7 +617,7 @@
       5
      ],
      "seed": "Norwegian Sea|Air raid|screen",
-     "types_installed": 100,
+     "types_installed": 65,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -627,8 +627,8 @@
       4
      ],
      "seed": "Norwegian Sea|Air raid|left",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce2Aircraft2": {
      "draws": "right",
@@ -637,8 +637,8 @@
       4
      ],
      "seed": "Norwegian Sea|Air raid|right",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce2Aircraft3": {
      "draws": "cover",
@@ -647,8 +647,8 @@
       2
      ],
      "seed": "Norwegian Sea|Air raid|cover",
-     "types_installed": 29,
-     "types_in_file": 24
+     "types_installed": 21,
+     "types_in_file": 21
     }
    }
   },
@@ -662,7 +662,7 @@
       3
      ],
      "seed": "Persian Gulf|Surface action|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce2Vessel1": {
@@ -697,7 +697,7 @@
       5
      ],
      "seed": "Persian Gulf|Convoy escort|screen",
-     "types_installed": 93,
+     "types_installed": 58,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -742,7 +742,7 @@
       5
      ],
      "seed": "Coral Sea|Surface action|screen",
-     "types_installed": 100,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -752,8 +752,8 @@
       1
      ],
      "seed": "Coral Sea|Surface action|core",
-     "types_installed": 17,
-     "types_in_file": 17
+     "types_installed": 11,
+     "types_in_file": 11
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -762,7 +762,7 @@
       6
      ],
      "seed": "Coral Sea|Surface action|main",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Vessel2": {
@@ -772,7 +772,7 @@
       3
      ],
      "seed": "Coral Sea|Surface action|second",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -782,8 +782,8 @@
       1
      ],
      "seed": "Coral Sea|Surface action|scout",
-     "types_installed": 6,
-     "types_in_file": 6
+     "types_installed": 3,
+     "types_in_file": 3
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -807,7 +807,7 @@
       3
      ],
      "seed": "Coral Sea|Convoy escort|screen",
-     "types_installed": 100,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -827,7 +827,7 @@
       3
      ],
      "seed": "Coral Sea|Convoy escort|raiders",
-     "types_installed": 40,
+     "types_installed": 24,
      "types_in_file": 24
     },
     "NeutralVessel1": {
@@ -852,7 +852,7 @@
       4
      ],
      "seed": "Coral Sea|Submarine barrier|screen",
-     "types_installed": 100,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce1Aircraft1": {
@@ -862,8 +862,8 @@
       1
      ],
      "seed": "Coral Sea|Submarine barrier|patrol",
-     "types_installed": 7,
-     "types_in_file": 7
+     "types_installed": 4,
+     "types_in_file": 4
     },
     "Taskforce2Submarine1": {
      "draws": "first",
@@ -872,8 +872,8 @@
       2
      ],
      "seed": "Coral Sea|Submarine barrier|first",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -882,8 +882,8 @@
       2
      ],
      "seed": "Coral Sea|Submarine barrier|second",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -907,8 +907,8 @@
       2
      ],
      "seed": "Coral Sea|Air raid|core",
-     "types_installed": 21,
-     "types_in_file": 21
+     "types_installed": 15,
+     "types_in_file": 15
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -917,7 +917,7 @@
       7
      ],
      "seed": "Coral Sea|Air raid|screen",
-     "types_installed": 100,
+     "types_installed": 62,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -927,8 +927,8 @@
       6
      ],
      "seed": "Coral Sea|Air raid|left",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft2": {
      "draws": "right",
@@ -937,8 +937,8 @@
       6
      ],
      "seed": "Coral Sea|Air raid|right",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 9,
+     "types_in_file": 9
     },
     "Taskforce2Aircraft3": {
      "draws": "cover",
@@ -947,7 +947,7 @@
       4
      ],
      "seed": "Coral Sea|Air raid|cover",
-     "types_installed": 42,
+     "types_installed": 29,
      "types_in_file": 24
     }
    }
@@ -962,7 +962,7 @@
       5
      ],
      "seed": "Eastern Mediterranean|Surface action|screen",
-     "types_installed": 108,
+     "types_installed": 73,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -972,7 +972,7 @@
       1
      ],
      "seed": "Eastern Mediterranean|Surface action|core",
-     "types_installed": 31,
+     "types_installed": 25,
      "types_in_file": 24
     },
     "Taskforce2Vessel1": {
@@ -982,8 +982,8 @@
       6
      ],
      "seed": "Eastern Mediterranean|Surface action|main",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Vessel2": {
      "draws": "second",
@@ -992,8 +992,8 @@
       3
      ],
      "seed": "Eastern Mediterranean|Surface action|second",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Aircraft1": {
      "draws": "scout",
@@ -1002,8 +1002,8 @@
       1
      ],
      "seed": "Eastern Mediterranean|Surface action|scout",
-     "types_installed": 8,
-     "types_in_file": 8
+     "types_installed": 6,
+     "types_in_file": 6
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -1027,7 +1027,7 @@
       5
      ],
      "seed": "Eastern Mediterranean|Convoy escort|screen",
-     "types_installed": 108,
+     "types_installed": 73,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -1047,8 +1047,8 @@
       4
      ],
      "seed": "Eastern Mediterranean|Convoy escort|raiders",
-     "types_installed": 41,
-     "types_in_file": 24
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Submarine1": {
      "draws": "ambush",
@@ -1057,8 +1057,8 @@
       1
      ],
      "seed": "Eastern Mediterranean|Convoy escort|ambush",
-     "types_installed": 13,
-     "types_in_file": 13
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -1082,7 +1082,7 @@
       3
      ],
      "seed": "Eastern Mediterranean|Submarine barrier|screen",
-     "types_installed": 108,
+     "types_installed": 73,
      "types_in_file": 24
     },
     "Taskforce2Submarine1": {
@@ -1092,8 +1092,8 @@
       2
      ],
      "seed": "Eastern Mediterranean|Submarine barrier|first",
-     "types_installed": 13,
-     "types_in_file": 13
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -1102,8 +1102,8 @@
       1
      ],
      "seed": "Eastern Mediterranean|Submarine barrier|second",
-     "types_installed": 13,
-     "types_in_file": 13
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -1127,7 +1127,7 @@
       1
      ],
      "seed": "Eastern Mediterranean|Air raid|core",
-     "types_installed": 34,
+     "types_installed": 28,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -1137,7 +1137,7 @@
       3
      ],
      "seed": "Eastern Mediterranean|Air raid|screen",
-     "types_installed": 108,
+     "types_installed": 73,
      "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
@@ -1147,8 +1147,8 @@
       3
      ],
      "seed": "Eastern Mediterranean|Air raid|left",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 12,
+     "types_in_file": 12
     },
     "Taskforce2Aircraft2": {
      "draws": "right",
@@ -1157,8 +1157,8 @@
       2
      ],
      "seed": "Eastern Mediterranean|Air raid|right",
-     "types_installed": 14,
-     "types_in_file": 14
+     "types_installed": 12,
+     "types_in_file": 12
     }
    }
   }
