@@ -1,4 +1,4 @@
-"""MNO 1.2.4: an update of the published 1.2.3 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.5: an update of the published 1.2.3 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -6,14 +6,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RELEASE = ROOT / "docs/releases/1.2.4"
+RELEASE = ROOT / "docs/releases/1.2.5"
 spec = importlib.util.spec_from_file_location("mno_13_rebuild", RELEASE / "rebuild.py")
 rebuild = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rebuild)
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.4 update over the published 1.2.3 item: files added, replaced and removed."""
+    """The 1.2.5 update over the published 1.2.3 item: files added, replaced and removed."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
@@ -22,11 +22,11 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_adds_replaces_and_removes_files_of_the_123_item(self):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
-                         (2, "1.2.4", "3849057685", "1.2.3"))
+                         (2, "1.2.5", "3849057685", "1.2.3"))
         added = set(self.files) - set(self.before)
-        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (36, 238, 6))
+        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (40, 238, 6))
         self.assertEqual(len(self.manifest["known"]), len(self.before) + len(added) - len(self.delete))
-        self.assertEqual(len(rebuild.expected()), 6570)
+        self.assertEqual(len(rebuild.expected()), 6574)
 
     def test_every_file_but_the_plugins_rebuilds_from_this_checkout(self):
         made = 0
@@ -41,8 +41,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_folder_holds_only_what_the_builders_do_not_reproduce(self):
         held = {p.relative_to(RELEASE / "update").as_posix() for p in (RELEASE / "update").rglob("*") if p.is_file()}
-        # 21 since the update after 1.2.4 reprices aircraft: the GCO campaign as published is held.
-        self.assertEqual(len(held), 21)
+        self.assertEqual(len(held), 20)
         self.assertLessEqual(held, set(self.files))
         for name in held:
             for source in self.manifest["sources"]:
@@ -63,7 +62,7 @@ class UpdateTests(unittest.TestCase):
     def test_the_lists_name_the_mods_of_this_update(self):
         order = rebuild.payload("LOAD-ORDER.txt").decode("utf-8")
         required = rebuild.payload("REQUIRED-MODS.txt").decode("utf-8")
-        self.assertIn("MNO 1.2.4", order)
+        self.assertIn("MNO 1.2.4", order)                  # the load order did not change in 1.2.5
         for text in (order, required):
             self.assertIn("3836992660", text)              # Swedish Armed Forces - Combined pack
             for gone in ("3829171147", "3681748718", "3673908868", "3762023575", "3587091564"):
@@ -83,18 +82,27 @@ class UpdateTests(unittest.TestCase):
     def test_the_texts_say_what_13_changes(self):
         old = ROOT / "docs/releases/1.2.3/update"
         new = RELEASE / "update"
-        self.assertEqual((old / "_info.ini").read_text().replace("Description=MNO 1.2.3. ", "Description=MNO 1.2.4. "),
+        self.assertEqual((old / "_info.ini").read_text().replace("Description=MNO 1.2.3. ", "Description=MNO 1.2.5. "),
                          rebuild.payload("_info.ini").decode("utf-8"))
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
         self.assertIn("%s buy entries." % format(len(world["catalogue"]), ","),
                       (new / "WORLD-CAMPAIGN-READ-ME.txt").read_text())
-        self.assertEqual(world["careerStarts"]["budget"], 3500)   # the price change is not in this update
+        self.assertEqual(world["careerStarts"]["budget"], 3500)
+        values = world["values"]                           # aircraft priced by type; ships as before
+        self.assertLess(values["usn_fa-18e_blk3"], values["usn_f-35c"])
+        self.assertLess(values["usn_f-35c"], values["usaf_f-22a"] if "usaf_f-22a" in values else 240)
+        self.assertEqual(values["usn_cg_ticonderoga"], 243)
+
+    def test_the_lrasm_seeker_files_join_the_item(self):
+        for name in ("dts_agm-158c-3", "f16_agm-158c-3", "usaf_b21_agm-158c", "usn_agm-158c-3"):
+            text = rebuild.payload(f"ammunition_overwrite/{name}_SEST_stat.ini").decode("utf-8")
+            self.assertIn("SeekerPassiveRange=25", text.replace(" ", ""))
 
     def test_the_readme_names_the_runtime_that_is_compiled(self):
         source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
         version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
         text = rebuild.payload("plugins/SEST_RUNTIME_README.txt").decode("utf-8")
-        self.assertIn(f"MNO 1.2.4 | WHAT CHANGED (Runtime {version})", text)
+        self.assertIn(f"MNO 1.2.5 | WHAT CHANGED (Runtime {version})", text)
         self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", (RELEASE / "update/plugins/README.txt").read_text())
 
     def test_the_build_receipt_describes_this_checkout(self):
