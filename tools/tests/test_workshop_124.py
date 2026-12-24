@@ -41,7 +41,8 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_folder_holds_only_what_the_builders_do_not_reproduce(self):
         held = {p.relative_to(RELEASE / "update").as_posix() for p in (RELEASE / "update").rglob("*") if p.is_file()}
-        self.assertEqual(len(held), 20)
+        # 21 since the update after 1.2.4 reprices aircraft: the GCO campaign as published is held.
+        self.assertEqual(len(held), 21)
         self.assertLessEqual(held, set(self.files))
         for name in held:
             for source in self.manifest["sources"]:
