@@ -1227,7 +1227,7 @@ usn_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
 usn_phm_pegasus	pegasus	same_type	[1.1] Pegasus class hydrofoil
 usn_phm_pegasus_rsa	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
 usn_phm_pegasus_rsa_early	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
-usn_sh-60b_late	sh60b	same_type	[1.1] SH-60B Seahawk
+usn_sh-60b_y2k	sh60b	same_type	[1.1] SH-60B Seahawk
 usn_ssbn_james_madison	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssbn_james_madison_late	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssgn_virginia_blk5_ext	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)

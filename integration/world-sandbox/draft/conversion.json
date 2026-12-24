@@ -8507,7 +8507,7 @@
    },
    "blue Australia": {
     "ships": 48,
-    "aircraft": 49
+    "aircraft": 52
    },
    "blue Japan": {
     "ships": 62,
@@ -8530,7 +8530,7 @@
     "aircraft": 0
    },
    "blue Spain": {
-    "ships": 42,
+    "ships": 43,
     "aircraft": 32
    },
    "blue Germany": {
@@ -9211,6 +9211,8 @@
   "raac_ah_mk_1": "Role ASuW",
   "raac_lynx_ah7": "Role Attack",
   "raaf_ap-3c": "Role MPA",
+  "raaf_b707": "Role Transport",
+  "raaf_b707_tanker": "Role Tanker",
   "raaf_e-7a": "Role AEW",
   "raaf_ea-18g": "Role Fighter",
   "raaf_ea-18g_2026": "Role Fighter",
@@ -9220,6 +9222,7 @@
   "raaf_f-4e": "Role Fighter",
   "raaf_f-4e_79": "Role Fighter",
   "raaf_fa-18a": "Role Fighter",
+  "raaf_fa-18a_1990": "Role Fighter",
   "raaf_fa-18a_2011": "Role Fighter",
   "raaf_fa-18f": "Role Fighter",
   "raaf_mq-28a": "Role AirSuperiority",
@@ -9527,7 +9530,7 @@
   "usn_sh-3h": "Role ASW",
   "usn_sh-3j": "Role ASW",
   "usn_sh-60b": "Role ASW",
-  "usn_sh-60b_late": "Role ASW",
+  "usn_sh-60b_y2k": "Role ASW",
   "usn_sh-60f": "Role ASW",
   "usn_sh_3h": "Role ASW",
   "usn_v-19a": "Role ASW",
@@ -9631,6 +9634,7 @@
   "ae_cvl_dedalo": "Displacement 16416 t",
   "ae_cvl_dedalo_late": "Displacement 16416 t",
   "ae_cvl_principe_asturias": "Displacement 17188 t",
+  "ae_d31_audaz_mod": "Displacement 1552 t",
   "ae_dd_churruca_fram_i": "Displacement 3550 t",
   "ae_dd_churruca_fram_ib": "Displacement 3550 t",
   "ae_f31_pizarro": "Displacement 2246 t",
@@ -10436,8 +10440,8 @@
    "Air": 107
   },
   "patrols": 49,
-  "catalogue": 1755,
-  "values": 1755,
+  "catalogue": 1759,
+  "values": 1759,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

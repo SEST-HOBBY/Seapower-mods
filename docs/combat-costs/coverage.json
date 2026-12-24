@@ -4256,6 +4256,11 @@
         "CurrentYearCost": "3020000000",
         "Category": "CGN"
       },
+      "ae_d31_audaz_mod": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
       "civ_fv_fishingboat_c_armed_mg": {
         "VesselCosts": "50000000",
         "CurrentYearCost": "50000000",
@@ -5769,6 +5774,18 @@
         "AircraftCosts": "0",
         "CurrentYearCost": "0"
       },
+      "raaf_b707": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "raaf_b707_tanker": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "raaf_fa-18a_1990": {
+        "AircraftCosts": "16100000",
+        "CurrentYearCost": "54200000"
+      },
       "raaf_mq-28a": {
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
@@ -5936,6 +5953,10 @@
       "usn_mq-28n": {
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
+      },
+      "usn_sh-60b_y2k": {
+        "AircraftCosts": "5000000",
+        "CurrentYearCost": "40000000"
       },
       "wp_ka-31": {
         "AircraftCosts": "30000000",
@@ -16447,6 +16468,129 @@
     },
     {
       "kind": "aircraft",
+      "target": "raaf_b707",
+      "origin": "completion",
+      "source": null,
+      "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+      "fields": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "raaf_b707_tanker",
+      "origin": "completion",
+      "source": null,
+      "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+      "fields": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "75000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "raaf_fa-18a_1990",
+      "origin": "completion",
+      "source": "spa_f-18a",
+      "basis": "design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "16100000",
+        "CurrentYearCost": "54200000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "16100000",
+        "current": "54200000",
+        "category": "Aircraft",
+        "source": "spa_f-18a",
+        "basis": "design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "27100000",
+        "current_high": "108400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "raaf_mq-28a",
       "origin": "completion",
       "source": null,
@@ -18607,6 +18751,47 @@
         "AircraftCosts": "148000000",
         "CurrentYearCost": "170000000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "usn_sh-60b_y2k",
+      "origin": "completion",
+      "source": "pla_h-6a",
+      "basis": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "5000000",
+        "CurrentYearCost": "40000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "5000000",
+        "current": "40000000",
+        "category": "Aircraft",
+        "source": "pla_h-6a",
+        "basis": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "20000000",
+        "current_high": "80000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -43376,6 +43561,48 @@
         "confidence": "rough model",
         "current_low": "1250000",
         "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "ae_d31_audaz_mod",
+      "origin": "completion",
+      "source": null,
+      "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+      "fields": {
+        "VesselCosts": "75000000",
+        "CurrentYearCost": "75000000",
+        "Category": "Merchant"
+      },
+      "completion": {
+        "model": "merchant",
+        "historical": "75000000",
+        "current": "75000000",
+        "category": "Merchant",
+        "source": null,
+        "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "37500000",
+        "current_high": "150000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -78917,18 +79144,18 @@
       "unknown": []
     },
     "vessel": {
-      "eligible": 1127,
-      "historical_known": 1127,
-      "current_known": 1127,
+      "eligible": 1128,
+      "historical_known": 1128,
+      "current_known": 1128,
       "sest_eligible": 51,
       "sest_historical_known": 51,
       "sest_current_known": 51,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1009,
-      "historical_known": 1009,
-      "current_known": 1009,
+      "eligible": 1012,
+      "historical_known": 1012,
+      "current_known": 1012,
       "sest_eligible": 39,
       "sest_historical_known": 39,
       "sest_current_known": 39,
@@ -150411,6 +150638,44 @@
       },
       {
         "kind": "vessel",
+        "id": "ae_d31_audaz_mod",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/vessels/ae_d31_audaz_mod.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "current": "merchant hull and fixed machinery replacement proxy, excluding cargo"
+        },
+        "completion": {
+          "model": "merchant",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Merchant",
+          "source": null,
+          "basis": "merchant hull and fixed machinery replacement proxy, excluding cargo",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "vessel",
         "id": "ae_dd_churruca_fram_i",
         "owner": "3630495619",
         "path": "mods-source/3630495619/vessels/ae_dd_churruca_fram_i.ini",
@@ -192615,6 +192880,82 @@
       },
       {
         "kind": "aircraft",
+        "id": "raaf_b707",
+        "owner": "3455404959",
+        "path": "mods-source/3455404959/aircraft/raaf_b707.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "current": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "raaf_b707_tanker",
+        "owner": "3455404959",
+        "path": "mods-source/3455404959/aircraft/raaf_b707_tanker.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "75000000",
+        "current": "75000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "current": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "75000000",
+          "current": "75000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "37500000",
+          "current_high": "150000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "37500000",
+        "current_high": "150000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "raaf_e-7a",
         "owner": "3820759806",
         "path": "mods-source/3820759806/aircraft/raaf_e-7a.ini",
@@ -192852,6 +193193,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "raaf_fa-18a_1990",
+        "owner": "3455404959",
+        "path": "mods-source/3455404959/aircraft/raaf_fa-18a_1990.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "16100000",
+        "current": "54200000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "16100000",
+          "current": "54200000",
+          "category": "Aircraft",
+          "source": "spa_f-18a",
+          "basis": "design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "27100000",
+          "current_high": "108400000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "27100000",
+        "current_high": "108400000"
       },
       {
         "kind": "aircraft",
@@ -201603,27 +201982,41 @@
       },
       {
         "kind": "aircraft",
-        "id": "usn_sh-60b_late",
+        "id": "usn_sh-60b_y2k",
         "owner": "3390330875",
-        "path": "mods-source/3390330875/aircraft/usn_sh-60b_late.ini",
+        "path": "mods-source/3390330875/aircraft/usn_sh-60b_y2k.ini",
         "category": "Aircraft",
         "type": "Helicopter",
-        "historical": "11300000",
-        "current": "36500000",
+        "historical": "5000000",
+        "current": "40000000",
         "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
+          "historical": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote"
         },
-        "completion": null,
+        "completion": {
+          "model": "helo",
+          "historical": "5000000",
+          "current": "40000000",
+          "category": "Aircraft",
+          "source": "pla_h-6a",
+          "basis": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "20000000",
+          "current_high": "80000000",
+          "disposition": "counted"
+        },
         "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_basis": "donor reference year",
         "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
+        "current_low": "20000000",
+        "current_high": "80000000"
       },
       {
         "kind": "aircraft",
@@ -226434,11 +226827,11 @@
     ],
     "filled_fields": {
       "weapon": 1331,
-      "vessel": 198,
-      "aircraft": 222,
+      "vessel": 200,
+      "aircraft": 230,
       "land": 1137
     },
-    "known_fields_preserved": 7714,
+    "known_fields_preserved": 7712,
     "category_counts": {
       "Ballistic": 27,
       "Decoy": 73,
@@ -226464,6 +226857,7 @@
       "Fishing": 23,
       "AO": 16,
       "CVL": 20,
+      "Merchant": 79,
       "DD": 37,
       "FF": 45,
       "FS": 19,
@@ -226482,7 +226876,6 @@
       "PTM": 1,
       "SSK": 32,
       "RAFT": 8,
-      "Merchant": 78,
       "CL": 3,
       "DDH": 11,
       "DDG": 218,
@@ -226529,7 +226922,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1007,
+      "Aircraft": 1010,
       "Installation": 42,
       "AAA": 19,
       "Radar": 71,

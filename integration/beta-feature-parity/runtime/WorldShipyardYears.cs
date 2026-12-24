@@ -15,6 +15,7 @@ internal static class WorldShipyardYears
         { "ae_cvl_dedalo", (1967, 1980) },
         { "ae_cvl_dedalo_late", (1981, 1989) },
         { "ae_cvl_principe_asturias", (1988, 2013) },
+        { "ae_d31_audaz_mod", (1960, 1982) },
         { "ae_dd_churruca_fram_i", (1972, 1989) },
         { "ae_dd_churruca_fram_ib", (1967, 1989) },
         { "ae_f31_pizarro", (1946, 1974) },

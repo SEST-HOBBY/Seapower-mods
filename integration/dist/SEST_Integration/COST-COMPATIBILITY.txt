@@ -14,8 +14,8 @@ Ammunition, aircraft, ground losses and remaining inventories have separate acco
 See docs/combat-costs/README.md for runtime support and PC acceptance; a data audit is not a gameplay test.
 
 weapon: 2583 references, 2583 historical and 2583 current prices
-vessel: 1127 references, 1127 historical and 1127 current prices
-aircraft: 1009 references, 1009 historical and 1009 current prices
+vessel: 1128 references, 1128 historical and 1128 current prices
+aircraft: 1012 references, 1012 historical and 1012 current prices
 land: 582 references, 582 historical and 582 current prices
 
 The generated cost-list.md, cost-list.csv and coverage.json give every reference, price and provenance.

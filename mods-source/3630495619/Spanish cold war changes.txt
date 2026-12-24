@@ -1,5 +1,8 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
+v3.84 - 20261223
+	NEW UNITS: 	- D31 Audaz-modernized class fast frigates (former destroyers)
+
 v3.83 - 20261219
 
 	- F104: Verification of FiringArcs values.

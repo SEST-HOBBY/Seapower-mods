@@ -9,11 +9,11 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
 | weapon | 2583 | 2583 | 2583 |
-| vessel | 1127 | 1127 | 1127 |
-| aircraft | 1009 | 1009 | 1009 |
+| vessel | 1128 | 1128 | 1128 |
+| aircraft | 1012 | 1012 | 1012 |
 | land | 582 | 582 | 582 |
 
-Preserved 7714 pre-existing usable price fields. Filled 2888 missing fields. No acquisition-point field was used as USD.
+Preserved 7712 pre-existing usable price fields. Filled 2898 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -2613,6 +2613,7 @@ Preserved 7714 pre-existing usable price fields. Filled 2888 missing fields. No 
 | `ae_cvl_dedalo` | CVL | 71000000 | 806000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ae_cvl_dedalo_late` | CVL | 71000000 | 806000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ae_cvl_principe_asturias` | CVL | 460000000 | 1433000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ae_d31_audaz_mod` | Merchant | 75000000 | 75000000 | historical: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo); current: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo) | counted |
 | `ae_dd_churruca_fram_i` | DD | 17000000 | 217000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ae_dd_churruca_fram_ib` | DD | 17000000 | 217000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ae_f31_pizarro` | FF | 4000000 | 75000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4282,6 +4283,8 @@ Preserved 7714 pre-existing usable price fields. Filled 2888 missing fields. No 
 | `raac_ah_mk_1` | Aircraft | 12000000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raac_lynx_ah7` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_ap-3c` | Aircraft | 36000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `raaf_b707` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
+| `raaf_b707_tanker` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
 | `raaf_e-7a` | Aircraft | 410000000 | 670000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_ea-18g` | Aircraft | 69400000 | 108300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_ea-18g_2026` | Aircraft | 69400000 | 108300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4292,6 +4295,7 @@ Preserved 7714 pre-existing usable price fields. Filled 2888 missing fields. No 
 | `raaf_f-4e` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_f-4e_79` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_fa-18a` | Aircraft | 16100000 | 54200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `raaf_fa-18a_1990` | Aircraft | 16100000 | 54200000 | historical: catalog comparator estimate (design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator spa_f-18a; donor reference-year series retained; not a class-specific quote) | counted |
 | `raaf_fa-18a_2011` | Aircraft | 16100000 | 54200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_fa-18f` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raaf_mq-28a` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |
@@ -4632,7 +4636,7 @@ Preserved 7714 pre-existing usable price fields. Filled 2888 missing fields. No 
 | `usn_sh-3h` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh-3j` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh-60b` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `usn_sh-60b_late` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_sh-60b_y2k` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
 | `usn_sh-60f` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh_3h` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_v-19a` | Aircraft | 6000000 | 63000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
