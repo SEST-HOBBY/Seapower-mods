@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.4 as an update of the installed MNO 1.2.3 Workshop item 3849057685 (with its four small fixes of 23 December 2026). known: every path of the 1.2.4 item. files: every file 1.3 adds or replaces, with its SHA-256. delete: the 1.2.3 files 1.3 removes. baseline: the 1.2.3 bytes of the files 1.3 replaces or removes. sources: where rebuild.py looks for a file that is neither compiled nor in update/. published-1.2.3.sha256 beside this file lists the whole 1.2.3 item as Steam delivers it.",
+ "_comment": "MNO 1.2.4 as an update of the installed MNO 1.2.3 Workshop item 3849057685 (with its four small fixes of 23 December 2026). known: every path of the 1.2.4 item. files: every file 1.2.4 adds or replaces, with its SHA-256. delete: the 1.2.3 files 1.2.4 removes. baseline: the 1.2.3 bytes of the files 1.2.4 replaces or removes. sources: where rebuild.py looks for a file that is neither compiled nor in update/. published-1.2.3.sha256 beside this file lists the whole 1.2.3 item as Steam delivers it.",
  "format": 2,
  "release": "1.2.4",
  "item": "3849057685",
@@ -177,12 +177,108 @@
    "sha256": "e4785bbc776a88553719efd25ec76e2e7603bd15db15def1e1d95e9b9006ce65"
   },
   {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 01 - The Fuel Road.ini",
+   "sha256": "f496967a32f7c683a2c4ec2bfe2ab35099c368fd015ce001e329d0603da1d9aa"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads.ini",
+   "sha256": "3a20bddd5ab61c80f6ea4c203a6f0123d352c34cc7961e2e5c7c23d74befd6ac"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads_briefing/sest_gwadar_roads_map.png",
+   "sha256": "3efdc501b0227a5be16ec62120e17ec823544b16467247b8c06b42432a042c15"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 03 - Hangor.ini",
+   "sha256": "dac6aded66681a422d31ca8cb0bc21641250bdbc0ce26097eb1ceb9e33ac632c"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 04 - Port Qasim.ini",
+   "sha256": "73a8095b0277330b59e22038cd81f30b4659db2eff295025de06e93c5ba30561"
+  },
+  {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
    "sha256": "9a89068e2b6ca331d082e7a027baefc5745f0c327515ab51ce47304a7552fd1e"
   },
   {
+   "path": "campaigns/sest-northern-watch/art/northern_watch_nw05_sheet.png",
+   "sha256": "554c13e19ae2643b9c2e88d3a428004f566e75a769b32050590d80f34ed03a0b"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/art/northern_watch_nw06_sheet.png",
+   "sha256": "e3a4ebd58d830d49504b884bfe5b2eb591f269326a16a6f639280d04e2bd96db"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 01 - The Bear Gap.ini",
+   "sha256": "1dba74e63776485ccf6953457532f5c03d1df2a1869f6f4b1e1d25da5bbee3c3"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 02 - Cable Ground.ini",
+   "sha256": "c768847e42ee60cd08a0ec39083bdefa9f4ce8ef121428b10d038ca951feb501"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 03 - The Coast Road.ini",
+   "sha256": "a5460040d60989478c16aae18674889aa249bcb41255b2709f91f194683e199c"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 04 - Under the Gap.ini",
+   "sha256": "2585294e5e32ba13e8871421743cb168b3708bb7611bd08351e6a38f05d6936f"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 05 - The Bastion's Edge.ini",
+   "sha256": "1c026fcddae65db629ef822534313d745b6f7cdafbd6636634c599947a60b9e8"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 05 - The Bastion's Edge_briefing/sest_the_bastion_s_edge_map.png",
+   "sha256": "9cafa7913e3710ca8adbf5b056ed006532851c55b16ff20bb58c136dac6b0008"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape.ini",
+   "sha256": "908244291471a58318810c52e9ab87bd495241b5b65f3ec99cd176cf3a532420"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape_briefing/sest_north_cape_map.png",
+   "sha256": "0e64123b804e09887d8d2790e583777045a51f4ba67075c31e9cec2b78db994f"
+  },
+  {
    "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
    "sha256": "68df4b60973f450fa708fbf370f87e0caec877a9ddf282dcc28d5e4739b73cfb"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact.ini",
+   "sha256": "44ae2e17bb3945e223e92332611df65b918e2d3a105bb252b2ecf05127765b82"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 02 - Routes They Can See.ini",
+   "sha256": "d43690f8c84263d0673caa666120614b370882e99017c37c89d866220a879ab1"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture.ini",
+   "sha256": "405027d4e90d55a97051f82acca1cf90ba8efe7b5697fe7e8a0efec651bdfafc"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 04 - The Order to Withdraw.ini",
+   "sha256": "0bd08db5bcd5d41f5c25ae0fe6fbf179b4a66733d0514ca7cd1a7f01b0f01fe3"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 05 - Under the Convergence.ini",
+   "sha256": "dbc28eb15f963079aa088d61b2fb44716b99d51e8a6ad92fc47d95feaa9373db"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 06 - The Quiet Side.ini",
+   "sha256": "90178bb9005efa874328b01000593e76fab6463be6bf7947f66ede3149eb942d"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line C1 - Pilot in the Water.ini",
+   "sha256": "9169d0a232b2246cd849de7ca667eca1a912c8c69a4fd402e2a01b065a63c28e"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line O1 - Datum.ini",
+   "sha256": "61e61705f36a56b1e23873b2abd7bd0a3f21b5713e01da0d20d174bdf829ff0e"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North.ini",
+   "sha256": "f7ff5c47dba15fd876d805bc27e59a8e9b37cefc705e7217a849acfb954bad48"
   },
   {
    "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
@@ -191,6 +287,134 @@
   {
    "path": "campaigns/sest-southern-reach/campaign.ini",
    "sha256": "e14ee6b6000bc90d296a6c463ef4d3b3cad6b85e0aa344502b90d7f5b118827c"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 01 - Southern Departure.ini",
+   "sha256": "24912094bf58b2af9907cd286c6d1338afb4d7ad1315e64e8825da6f92a943a8"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 02 - Silent Track.ini",
+   "sha256": "e68e19eb6b90fcd981b5a1fe530c32b059379f65d96939ada0382a69e913c1ca"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 03 - Search Datum.ini",
+   "sha256": "7ae0a5fa0c3be8645cddee21f1d6a8cf9c381b4527ce794a9633c644e5dbb796"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 04 - Macquarie Passage.ini",
+   "sha256": "bdf5cef34b8bf22aee06fb359576563cd44fa44a34dec0b726c789b289c4fbd2"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon.ini",
+   "sha256": "a5c54c7e339896cd856d0129f2de9791d2ddc912281f141acf8d4b28e0b0a8d5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 06 - Broken Supply Line.ini",
+   "sha256": "7352dae041870f8a553e203ddf314b290da40f27ff80ddcd0856206788423ac5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 07 - Beneath the South.ini",
+   "sha256": "4e2484230f88018f3dbdaf48b0064b8e8475e9a0b523b143dc8734821c9c181e"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway.ini",
+   "sha256": "f397e110d12ea41f04a43ddb1587e12fd6f59176f90fdc7873844a4f621de6cc"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route.ini",
+   "sha256": "e9a89bf6b27a710ed5336a38f0b2efa71f0e1429926b6c837b5603b438b6c56c"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line.ini",
+   "sha256": "681e496487dc74cc7b0290cbaa12221fce01e6dce05f33d7e316caf4985df58b"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South.ini",
+   "sha256": "95623cac0f447b4442843aaf2b75c7bb1968fc5ce313d9c1e32b4fec8f2b977e"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/sest_last_ship_south_map.png",
+   "sha256": "45330b7f97e54d50f34241c1510ff8b7d2a98d96678b534c4d250006915d3666"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North.ini",
+   "sha256": "df8758c2b7f8d1c5a33cf1ae66abcdde195780c842aebf7395a115d7e81a66c5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 01 - Home Waters.ini",
+   "sha256": "760acb826dc780519c5bdc9c43dba9a543c060dbbd0cd205f23be49a318564aa"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait.ini",
+   "sha256": "59af259c355b102dca47f4d3e5ef53ff70fa16c18249e3a0bcf410244b3d6adc"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 03 - Chatham Watch.ini",
+   "sha256": "73b3fc81d063c2023397173fc8bbace7d768eac4e7811b479096566821eb95f8"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing.ini",
+   "sha256": "ce0c0c2f8fd0cec70ee962600dd0cb41f25f8584fe646294db7fda6b4ebc8d3f"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+   "sha256": "fa1ccac36f3c023eb5a9f401f703d973a5199742e9a3e1ee53ce1e0d4542fe00"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 05 - Under the Tasman.ini",
+   "sha256": "81f777a010dee9120380b980e9af027643d8eacc76e63667f3028f4b1a95893a"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 05 - Under the Tasman_briefing/sest_under_the_tasman_map.png",
+   "sha256": "5cb9b4243220ff963894822f1dcbf886d43ec60402440fc4a617338053599726"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait.ini",
+   "sha256": "68810e9b8a9abf2ed052fe5198d6cfaec03e0b1aa47b24d9237fa2d6c30ad3b9"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/sest_bass_strait_map.png",
+   "sha256": "853a643416e8ca834050d8de48b4950250cd4f246dd773df6088b9a4f47bb89e"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge.ini",
+   "sha256": "9c0762822dd1bd1b019a95555289773184874136b5a5df40ca3894940fd14c95"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_southern_air_bridge_map.png",
+   "sha256": "2dbde41bde3479c0886d6678450c9e812fb475b08f5a11db416ef1541bd345d1"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 08 - Great Australian Bight.ini",
+   "sha256": "a528b4b8cf83645c26361ee1361b96744a7d54b30e3bf85295df78a36333d6f8"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy.ini",
+   "sha256": "120f910243b6f02679736c6c1f2df6ce525eb1a81ff2e7a555093e62dfc622d5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority.ini",
+   "sha256": "b77188d9b350c8206b10ae7c74f439e6f1a4dfb9b77e13efcc6c06f13819d19d"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority.ini",
+   "sha256": "76ab437fb130280c65b2d6158361821f7707efb2b5e4a13bb5697c786bb9dd10"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches.ini",
+   "sha256": "d1582021269f5baad8c5317f1070746cfc11bef6fdcefb5b62b284562cfc7caf"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line.ini",
+   "sha256": "a47183fa96110a141ce897470a0be6cfb5e815b65dcc11b4a9906b4fb756cc0f"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 12 - Southern Cross.ini",
+   "sha256": "b97a2e6a80bd18962ad25f8d9c7631905a3aa76df064274026034736b5d1cb2b"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 12 - Southern Cross_briefing/sest_southern_cross_map.png",
+   "sha256": "9adb93dc3daa36543f33e27dbe59faf93f549ebe05c1575184ee7c1a8f4723a0"
   },
   {
    "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
@@ -205,6 +429,26 @@
    "sha256": "c01b4c7f80bdfbab94d9c2802c3a3059c17e7f2cfdbd67a232db33e3c22db2fc"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway.ini",
+   "sha256": "5cdf7115ec8b56982f073f4fa8ba0de7779e3c48a16cb3d497a4b8bafc5c746e"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 04 - The Quiet Passenger.ini",
+   "sha256": "2ab9fac3bfe1bdc9c8f86655c26b81097f856fb122806f8bd5fe5fa3f0dc327b"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "ad22b9c69c21c8afe351f53f46a190eb046ca252453b8efc6d7f35d05ab36e31"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon.ini",
+   "sha256": "7a5bdd0607d90e729d1b26c49c8250b640ec110ee1c6a0bd19fcadfdbd27aed1"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon_briefing/sest_blind_horizon_map.png",
+   "sha256": "56d3ad9cce442219436b0306f02d7746cb4f276a5f994b5558900765e8250c08"
+  },
+  {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
    "sha256": "511a08cb5715e6c0a47f5ce406339e26390d53112564eb78d586efd016fd3f4c"
   },
@@ -217,8 +461,72 @@
    "sha256": "29127a393945b80672296a99a19cab023ea0a9151308216da5313f252daf9f1f"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini",
+   "sha256": "e32985f21e3d4532ec419b7303197422523ea798e07a04d44def65a18484bcc7"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini",
+   "sha256": "a9259e9a21d9bf36d11718d1f50458e6fc15fa4b3d529c2c774196cba8bf90d7"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch C1 - After the Wake.ini",
+   "sha256": "36ca26dc9725618703071b0c183ca2e7ed7065ecc7797db00e3d8ce4965426c1"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O1 - The Missing Beacon.ini",
+   "sha256": "57f9e6275752131cc4a0f4ed1aa61664f508bbf754aecf9512279a2886cfeabd"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O10 - Ballistic Shield.ini",
+   "sha256": "d1d3fb5e06f4f8f1c77af487590b84cb1b6b09cf6487f282c854a51138cc76de"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O2 - Southern Cross.ini",
+   "sha256": "14f255f84e54eeb3c5d1be9971d3853f418a2c12d29ca3680e0f7f41aedd73cd"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O5 - Paper Trail.ini",
+   "sha256": "78b207398618fc8fe2d8ccc30153ba245e2a813f59a60f345a4502262a69c9dd"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O6 - The Second Convoy.ini",
+   "sha256": "3122bf1a9441b71f44785148feb8dd449fd5643ef2dffb584df29a83af143499"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini",
+   "sha256": "2632de03eca2f2d189d8b2c5622c0cc56c29c200721d2b819ddf5ec5a0a645b0"
+  },
+  {
    "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
    "sha256": "e9956a39f794185ad7ea9be38c7ead0661bff25bc11b76826e0d48a7c0711d3f"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 01 - The Island Road.ini",
+   "sha256": "f861ed2c5adafcfc82cb3fa02effe286561309c554001fb26047da850392e336"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 01A - Night Market.ini",
+   "sha256": "c494287ec67703145a69745bd654c9c7472d7a2c2472f8e97813924e359f790f"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 03 - Ayungin.ini",
+   "sha256": "58e11bb7a5707986b30c3cb5c1ab96a68a55121d3d9000d3cd38cafcfe021ebf"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 03A - The Okean.ini",
+   "sha256": "7784daae1d9cf4cf147cfa5cf79d3f305516817ea75536f50705e93a66206362"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 04 - Service at Sea.ini",
+   "sha256": "8b6b8f7aafff13e289155fd7f7271d5290fe3b95e787023c259a66ebfda7914a"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 05 - Celebes Gate.ini",
+   "sha256": "35cc84570c40e06d1ca4021a422a2f803437187d107836220999b8e56c01990e"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 05A - The Drone Yard.ini",
+   "sha256": "9ea5779c4c87292c345be1c2c5626a243274698ff3438f68a6fc1e7638deb158"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
@@ -249,6 +557,190 @@
    "sha256": "3b7f8455512f91381ae65e2e6eb8f26cafb8b4c34ee7a06e9fa124cd897732ca"
   },
   {
+   "path": "missions/Makran Line/Makran Line 01 - The Fuel Road.ini",
+   "sha256": "ce457fa58023cd27b94f67c08564eaf74c0c9ebf01e6c6ae9d17ef622f942254"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 02 - Gwadar Roads.ini",
+   "sha256": "8686c3e9460a9a9e7b02ac07b93c967d083b225cb51eb0422c5cd4649000adad"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 02 - Gwadar Roads_briefing/sest_gwadar_roads_map.png",
+   "sha256": "3efdc501b0227a5be16ec62120e17ec823544b16467247b8c06b42432a042c15"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 03 - Hangor.ini",
+   "sha256": "80701b50b0a6eb84658d9ca0fdb3977d894aa025ac5edad5ca1a427cc9e1eb3c"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 04 - Port Qasim.ini",
+   "sha256": "6b0674e8f5bb241c04cd7aed3112d6bd24288a5462dca8e82aac1d40c09d11a4"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 01 - The Bear Gap.ini",
+   "sha256": "8454f99d458c8ed00d6f5343a7a06bdac57170c90e55cb6586ecc2b7a16430aa"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 02 - Cable Ground.ini",
+   "sha256": "7de441d2216ba391a9fcf091743e9a360f77f7049b73998506ad0ab3f85ba1a2"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 03 - The Coast Road.ini",
+   "sha256": "25e448aa4d5945b037517a1caadd5e965008d966b92ddf06ecedfe4d3cfa7a9a"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 04 - Under the Gap.ini",
+   "sha256": "f75cbc6ed1a33d2f49eb92684c2b6142c32b58c3138d99a6c14abd66c19c798b"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 05 - The Bastion's Edge.ini",
+   "sha256": "5491ff22189eac9c098d7874fc62c3d09f801bce728242593ea76c0ac042fc2d"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 05 - The Bastion's Edge_briefing/sest_the_bastion_s_edge_map.png",
+   "sha256": "9cafa7913e3710ca8adbf5b056ed006532851c55b16ff20bb58c136dac6b0008"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 06 - North Cape.ini",
+   "sha256": "05fad7cd83e967f0937be6bbedbbb3e247152b34023955933f11250819081eee"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 06 - North Cape_briefing/sest_north_cape_map.png",
+   "sha256": "0e64123b804e09887d8d2790e583777045a51f4ba67075c31e9cec2b78db994f"
+  },
+  {
+   "path": "missions/Red Line/Red Line 01 - Trailing Contact.ini",
+   "sha256": "a43cf8fc6b1a58c86664b0d9e9034e509c255d75f3c8911aeb124bb7295a870e"
+  },
+  {
+   "path": "missions/Red Line/Red Line 02 - Routes They Can See.ini",
+   "sha256": "fa99810ef1ab63b3ebafb2dbbfbf8cfd99c983508f1a565411a2b66ed6c20fc6"
+  },
+  {
+   "path": "missions/Red Line/Red Line 03 - The Other Picture.ini",
+   "sha256": "b4ca288eebfdbe10688b9f8d1ff7c349341adcdedf8177a2cab002753c1b9b24"
+  },
+  {
+   "path": "missions/Red Line/Red Line 04 - The Order to Withdraw.ini",
+   "sha256": "705c85d341a3397fb0fb41bc65aef60836415245fe35195e0f8f24c93ff43fac"
+  },
+  {
+   "path": "missions/Red Line/Red Line 05 - Under the Convergence.ini",
+   "sha256": "ee98821262db1d4c1c2f48b1d975b63452dd12271653e5015603a9b454260463"
+  },
+  {
+   "path": "missions/Red Line/Red Line 06 - The Quiet Side.ini",
+   "sha256": "fb2c76752e2419c7465cc59c2722b5e0b86b3b3188724480ae33ef0182468803"
+  },
+  {
+   "path": "missions/Red Line/Red Line C1 - Pilot in the Water.ini",
+   "sha256": "8a04cab3bb7e9c33ce17e9c56e7c2192cfd2b00c1e1c86c10e170da049f757a2"
+  },
+  {
+   "path": "missions/Red Line/Red Line O1 - Datum.ini",
+   "sha256": "6a51a149b3c48cae1202ae9384ceb4a892e40e4a2fea7c2129f93880e1fc55dc"
+  },
+  {
+   "path": "missions/Red Line/Red Line O2 - The Ships from the North.ini",
+   "sha256": "c210ff678e305036e79f472961587256e7e640b26194af3ba56674f8cb9a73f1"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 01 - Southern Departure.ini",
+   "sha256": "ba2c18562a60d7cef2da4da2cff9196fa5e687c3f6bbe555549a954a4f3119ae"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 02 - Silent Track.ini",
+   "sha256": "2549ef9c20035699a18ed55928e30128ae21cf312e1bf1dfdf9ec29b1a1bd49e"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 03 - Search Datum.ini",
+   "sha256": "969c624a126e0929ceee38b95715a8991f19b3469b6275d8226aebdf823cb215"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 04 - Macquarie Passage.ini",
+   "sha256": "b53baf695089bfb26eaa19396b0709c7c32a5a73f374693df4cd9a446913e0e1"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon.ini",
+   "sha256": "42d08e4959dad1ba9631505bdde873d9bfaa3b21f334cd827d83d753918363f0"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 06 - Broken Supply Line.ini",
+   "sha256": "6325dd1b939d7edc1059a325c137c2906e456e17b23b42b656b373d67f8068bd"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 07 - Beneath the South.ini",
+   "sha256": "53ca02b5a8b8fcdf4ac5830af839af9c6f4f59fcb9d5fbb1aa200f421421ad7e"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 08 - The Gateway.ini",
+   "sha256": "198f8ebca98bf05e30904e2c1e40d8834c56fabc713aeb9d5783ec3af3b23b76"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 09 - Cold Route.ini",
+   "sha256": "2c33e4e999a3bd021e6bf5de4ae2b0ab2ed415718a4e44c9a725f6e31d09b23a"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 10 - Southern Line.ini",
+   "sha256": "341d79cda19ee72d5ddcb8288a220539dbeda7586ebb64750b86f0bb7eb2c826"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South.ini",
+   "sha256": "9170df360bcb37769e49cf9f10ebce5430db9d776dfb16edaa8d3871aeecda8a"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/sest_last_ship_south_map.png",
+   "sha256": "45330b7f97e54d50f34241c1510ff8b7d2a98d96678b534c4d250006915d3666"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 12 - Turning North.ini",
+   "sha256": "6ab639f05ac3ba900b8c710d258951c9ccebf637ba4fc1fe755cc102f45cc199"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+   "sha256": "b7d1e465c45c5dd44a3078ccaaa6bf77ef0cf93527c932e9bed49bbe1a6312f9"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D10 - The Far Picture - Clear.ini",
+   "sha256": "c2093b90393fd0aabbaa325d68ef1b267cc184a41bd743650424168b1089defc"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D11 - The Far Picture - Contested.ini",
+   "sha256": "fb9f9ffed7144f0984339d81114120514f4c3e6c23ec1548e80a3f2924fba0b5"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini",
+   "sha256": "0ef8016ce41f58aa547b8a614998b40653e214b1bde0ad18e0889a03592d7213"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D6 - Long Reach.ini",
+   "sha256": "9545ce85a9aca43602ad6526fd3a9c9fd9b216d12f60a298af1ad2e9295f2728"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline.ini",
+   "sha256": "57b642bf35ffa7affec19dbd4a8e97870232176ea16c111f82656eb9e4c6e9fd"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway.ini",
+   "sha256": "c3689bb375e771d384cbaa86d2c721525f9150dd6c25d88cb07bc83d623d3f41"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 04 - The Quiet Passenger.ini",
+   "sha256": "b76f7105c39f08e3b0f235cc108b8d217417ebeb699de302d147fc820948eea8"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "f1032efd4b9eec15ce056b8e2f06e9b3608d2db8865e6b05aa9761ed656a0f4a"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 06 - Blind Horizon.ini",
+   "sha256": "62fce43920cd6dad83e799be760d320fd869534b1aafa1f8743624c551f1ca4c"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 06 - Blind Horizon_briefing/sest_blind_horizon_map.png",
+   "sha256": "56d3ad9cce442219436b0306f02d7746cb4f276a5f994b5558900765e8250c08"
+  },
+  {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
    "sha256": "01db1746c8e216344891e25a4f25bb53536f2e61752113518374260283b597e5"
   },
@@ -259,6 +751,146 @@
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/sest_long_way_home_map.png",
    "sha256": "29127a393945b80672296a99a19cab023ea0a9151308216da5313f252daf9f1f"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 09 - Southern Lifeline.ini",
+   "sha256": "97836d40b0964bc169ccf09db6d1f1816d493d3ac3710687940094aee693673e"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 11 - Fujian's Shadow.ini",
+   "sha256": "b875da9abb7464efa1fbaa5d77d1327ab0940435909104740052fb8274449e09"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch C1 - After the Wake.ini",
+   "sha256": "dbb41d93e50151c4a066107b03a81dd4ed45d7afdbad1d5104763a370cc496cd"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O1 - The Missing Beacon.ini",
+   "sha256": "f0d88a87e03957d549638be27f8928bebd95728b877f9c5c75476206cc384943"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O10 - Ballistic Shield.ini",
+   "sha256": "1dbfbdf73e08b4b47fb50a5b760abd44c56c6d801880a05fd391d7346385deaa"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O2 - Southern Cross.ini",
+   "sha256": "3e83bc39ac941d5a9f056f0977279497befe60482db7736b02e53268c45aab90"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O5 - Paper Trail.ini",
+   "sha256": "0189164fcb50f1beac4c6740c4e90ea02810fb68a971cebbf5225a3ab1a0021e"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O6 - The Second Convoy.ini",
+   "sha256": "7d02d90dfbc1136de0ff26cc2d011b0cecee0659b93d1e4cbba8d8765e56f150"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O7 - Second Ring.ini",
+   "sha256": "493c05da4421b07cac1b04a7194471beb234ebd772c647c21a6244a9c69851e7"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 01 - The Island Road.ini",
+   "sha256": "2ebf41d76d88e708c3d699f09d1f32fcf3c6b22f94754491b5372bf4185ebdfb"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 01A - Night Market.ini",
+   "sha256": "487a902b2822108fca22508a1d865ef9ce7eeb9223e748a5a2340835e993f2c0"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 03 - Ayungin.ini",
+   "sha256": "bd67c83cb64128e6e3cd96ba9906f305eac50ad55ad1dd3e90a0365a714d5b28"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 03A - The Okean.ini",
+   "sha256": "e30574265ecefec0a0a6b6009d87cd4462fb8d1fcee129d3f0a19e089465d5e5"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 04 - Service at Sea.ini",
+   "sha256": "8360cdd5fcbd36488b1c8773c2b5670b77ac750bf8434fec05b3d954884f996b"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 05 - Celebes Gate.ini",
+   "sha256": "9dea563382183982ee4ef984a1551417fee50dde82078395630664e665f6bcc1"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 05A - The Drone Yard.ini",
+   "sha256": "52ee4e30273f021b2e5db6c587725f98260b4b366f5cf94a47c2cf6c12b7fbaa"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 01 - Home Waters.ini",
+   "sha256": "9ccde559ea0c879bd0e5ba792ad9589191b74775e1a32904dab07e146f6c04d3"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 02 - Cook Strait.ini",
+   "sha256": "957d101fde46ddd4ad2430212c04e832b376eaf9a87b751a6c4f7bc6644095bd"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 03 - Chatham Watch.ini",
+   "sha256": "3984ccbf8a66770dde236d566e7d63eea8148be7ff9042845c5297753afc522d"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing.ini",
+   "sha256": "2b9d50b661f5eae9cd1dfc4cd2dd84555d0c88bc58957c07bff98274ddf08a60"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+   "sha256": "0ce0316baf04d64e034112ccdd75b76225d9e2638295818c15ec499cb37363e2"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 05 - Under the Tasman.ini",
+   "sha256": "e81659c4329d12de89d3fd9001a20c19b201a649d0d32effa3f3e4bd8e21b82b"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 05 - Under the Tasman_briefing/sest_under_the_tasman_map.png",
+   "sha256": "5cb9b4243220ff963894822f1dcbf886d43ec60402440fc4a617338053599726"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait.ini",
+   "sha256": "41a250209b79be55f26d2a7677dbfd28100942ca8411764dfc7ba7f18883acf4"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/sest_bass_strait_map.png",
+   "sha256": "853a643416e8ca834050d8de48b4950250cd4f246dd773df6088b9a4f47bb89e"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge.ini",
+   "sha256": "0cae8c61ed5e0a678ad5990202d155b5ea9ec247c9e25989621ac5a717e57044"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_southern_air_bridge_map.png",
+   "sha256": "2dbde41bde3479c0886d6678450c9e812fb475b08f5a11db416ef1541bd345d1"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 08 - Great Australian Bight.ini",
+   "sha256": "d0c58d7bec73b52e2fede09632f379e93c5be62795366d4328bed3996cc1401e"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy.ini",
+   "sha256": "c229d8cae53868d6658ab38e1d1930da3b8984140df9892f33212599f83f9a95"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority.ini",
+   "sha256": "1989faf77628a9295a7acd47804562fe332ba9fafb32c9dea54f1a52882b48dc"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority.ini",
+   "sha256": "00020ec332a090659b67252942ee859ba8fae6a92a4fe268acbd84b223b4620d"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches.ini",
+   "sha256": "8223a0863cd47d88a19dc15abda545882c02bc8171bd5c9b6b1f273876e1416e"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line.ini",
+   "sha256": "7581206b08e10d61fb7a11f095aeaea310e8598d6207ed9b044ca52f87c3e7d4"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 12 - Southern Cross.ini",
+   "sha256": "4c55c1f351f55f1077ef4c62ca0780033df72da739c307f1e13cc74d55302faa"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 12 - Southern Cross_briefing/sest_southern_cross_map.png",
+   "sha256": "9adb93dc3daa36543f33e27dbe59faf93f549ebe05c1575184ee7c1a8f4723a0"
   },
   {
    "path": "plugins/README.txt",
@@ -376,11 +1008,11 @@
   },
   {
    "path": "LOAD-ORDER.txt",
-   "sha256": "06b92062eb1e62749727a8d38996bb6b791964a18828987e336c4d8151c9f85f"
+   "sha256": "0623da5d136a66b7d3693e486f1b8931db323fa253104f1289e56f839d322d17"
   },
   {
    "path": "REQUIRED-MODS.txt",
-   "sha256": "f2879a49fdeb79d98ba3a42d4b69b134698b2bbf8eaca549e504787dd1c36bb5"
+   "sha256": "107591249df928d359ec9a7ca5a7af6901ca579137d80c5d87bebfaa2502580e"
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
@@ -388,7 +1020,7 @@
   },
   {
    "path": "_info.ini",
-   "sha256": "c9e7024d73038b410b7d45f4fcf849c3c20d28f1a8495474b260e3c4913824c0"
+   "sha256": "15cf7c0c0e3668d05da742d04c5b61df2a15f956a723b526681644172db0d6c3"
   },
   {
    "path": "aircraft/usaf_f-15ex_SEII.ini",
@@ -515,12 +1147,108 @@
    "sha256": "3401c7eab0d7c162bffe7a283f2740fc91d6d4873cddc90bff29a46e03ee16d8"
   },
   {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 01 - The Fuel Road.ini",
+   "sha256": "6bdd1ffe757138e98f17287b176660defbe2527490dc68175987c8057c905c84"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads.ini",
+   "sha256": "ff91b2be928bf2f83832cc40e718b8241e3fdf5979ee55f1a4595cf886608d90"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads_briefing/sest_gwadar_roads_map.png",
+   "sha256": "6ed5b629300aeceda50b9ba5e3010679adf51ba9da2b0a895f13e80f5c60c93f"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 03 - Hangor.ini",
+   "sha256": "6b841a070a71d50fcdebec27c5d0cd045e51f68c4a0f1452f462c3e2689bc51e"
+  },
+  {
+   "path": "campaigns/sest-makran-line/missions/Makran Line 04 - Port Qasim.ini",
+   "sha256": "94ef6dd6ec4f88f764aa4aba016fbd04efedaff1410a674e3d8ae0df0b3eaa4d"
+  },
+  {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
    "sha256": "f81724e28b41585550847e4fa972fc981625cf87e8c57924f9ed89ad5400c60b"
   },
   {
+   "path": "campaigns/sest-northern-watch/art/northern_watch_nw05_sheet.png",
+   "sha256": "1732721d5320d0202511a13769d390573f12201245060017b1b7f5f6069841f6"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/art/northern_watch_nw06_sheet.png",
+   "sha256": "64582b9e3bd8b0b872b19345af4a0e254083aa2d309c13b3b003db10a53b4805"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 01 - The Bear Gap.ini",
+   "sha256": "866aecd3356bdaf78e9ccd700c07aed539e259df51d55c2fc0565ba7395b3db9"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 02 - Cable Ground.ini",
+   "sha256": "36a25bf0a2fd3d00a07f8f3ee187d0261585902297e55bd991e5601dbc62d9b4"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 03 - The Coast Road.ini",
+   "sha256": "347f1de834eb03d089adaefac87e173969e9e1a2d700dae4ef9bfcc3ce37f0e0"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 04 - Under the Gap.ini",
+   "sha256": "e0e9187ba7d035a128b9762bf4e15a0344dcf1edd2ec817a39d109ff24c2ca65"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 05 - The Bastion's Edge.ini",
+   "sha256": "8a8736f086cf0716dd5743e6933d081495360cee0076181e494e31c52f56c6cf"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 05 - The Bastion's Edge_briefing/sest_the_bastion_s_edge_map.png",
+   "sha256": "3bf950514ac8b18c40db588cd5c8c1fda9928b0be0bb037d5072dae1782f96b6"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape.ini",
+   "sha256": "f7e39b9bdb122cdbf3a649bec16dd03421dc2fd2b935cccc04cdbb91bdc3b813"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape_briefing/sest_north_cape_map.png",
+   "sha256": "6dec9956b6426d3b924f0c12b8a040042cf1d435ddc864ac63f48aaefb0e19fc"
+  },
+  {
    "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
    "sha256": "d8ef583b9b9658b09b422aeedd65fc5978f7d8369345babc4d70cbed3199a28f"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact.ini",
+   "sha256": "e3e8fb87b05dec64386ec24a77d62e2286ef95486c15df541c8ad8357c75791a"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 02 - Routes They Can See.ini",
+   "sha256": "c857ab32ea45953dcae5e00627261d4a65c9cc288628c95ca99636720df9e7c7"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture.ini",
+   "sha256": "062b93db1d9c6d1e98511218e4cd12f7cdf76250707a0526f74b98bcea9395d8"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 04 - The Order to Withdraw.ini",
+   "sha256": "cad4dc2bf08cdd351143e8371a620ea68e126985025a48b5211f0cc91b668861"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 05 - Under the Convergence.ini",
+   "sha256": "d8a4c7cb7b3b5d83c4b9171d88c5371dac2806887a6f632147a58c276a9f6f54"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line 06 - The Quiet Side.ini",
+   "sha256": "d78ca1eec484a3d8a5d8716400984de79c1a2253344553efdcfe13ae86e9beee"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line C1 - Pilot in the Water.ini",
+   "sha256": "9762824251856da880e221f980931812bcb1233d9b7795be6b1ef4a0115eac29"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line O1 - Datum.ini",
+   "sha256": "8c0f1d9a34e0544ca24343ec29f7cf302c1d49e2c5f957f88709ae041e56f082"
+  },
+  {
+   "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North.ini",
+   "sha256": "7cd5ad898b3f9002bf780e67c31d1a7accf074ff8972d643d8133cfecb931243"
   },
   {
    "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
@@ -529,6 +1257,134 @@
   {
    "path": "campaigns/sest-southern-reach/campaign.ini",
    "sha256": "e03792ba66c3f16423f4dcda61157743b414159766d6ce8403f12fc2c0ba4746"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 01 - Southern Departure.ini",
+   "sha256": "0b29549bbe4047ea23e4437458555af5874d8bd4b6f9d822d180e253d4ed9017"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 02 - Silent Track.ini",
+   "sha256": "425a68cf367d2ecebc7176dc4cbf2950c899a07227e05c2f259ca250611862d8"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 03 - Search Datum.ini",
+   "sha256": "1eceafd48421a25751c4adec014b3268cefcf12d14ea01f3f645f092838068e0"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 04 - Macquarie Passage.ini",
+   "sha256": "a96716bdabbc2cbb4c2d975a332237a94cd3d7533e4f6bf55208752e20346d14"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon.ini",
+   "sha256": "abbe0a7bf3964d00c9d05903942eb978d7546e65f1a762d4ac992eff4145b069"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 06 - Broken Supply Line.ini",
+   "sha256": "f24db82e4d82cc605430b6b0f78d313e6a251862cff8a02f34bae46a340a0c81"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 07 - Beneath the South.ini",
+   "sha256": "9cbb1693cabfb92a0685b1d0a7cea73f0ed5d35977e8d7bdf3eb931505ec4195"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway.ini",
+   "sha256": "9f987a8f287fc48432e15d8038077ad68f2bcb04016b64bfd10231f743081e2e"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route.ini",
+   "sha256": "f82ae1b8f59ee7cb0de5ac8558cd5b2497f905881467e6d061d1ae4e3da988b1"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line.ini",
+   "sha256": "681b53ad58da9e812b13a89e5028173a10c2077b4198cb367e685b3c596116a0"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South.ini",
+   "sha256": "c1f9f6ed94cd47ecb95255bff43359cab330aa32fa269efefdf8fc8ee916b257"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/sest_last_ship_south_map.png",
+   "sha256": "def8faf71cc0163b8ec008b858e984075583aa99781bea3d299eb2e0e214cb97"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North.ini",
+   "sha256": "613332f56c11ba5fe3d3f7ba005f35024696f5a864de259ecee5df157cb1e81d"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 01 - Home Waters.ini",
+   "sha256": "2e50e6b9b201bde5af09cdd5e2b7cc6812f2ecc1f98da222cbaa302e8b45dfd2"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait.ini",
+   "sha256": "d4c93f36e4b5d7c9254d27e0be37285d3e7b66afdd0aa4542bf2418ce3e88aa7"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 03 - Chatham Watch.ini",
+   "sha256": "0cbc73460835106f7bd8d6189cfc272915c4020754ef38a03cb2cf3273777c36"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing.ini",
+   "sha256": "75eefdf1df5ce6af2419cb38f6a9a2b8be2f5c94cdcc00129725e511bc5ea5a5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+   "sha256": "5992d575562f4c5d40969f8a48e6803a32fc354d99ad5d4f7be3bc66fd604b1b"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 05 - Under the Tasman.ini",
+   "sha256": "470554b3413bb98fad1f9e54e1b12b86de6e44e44e371f008aa28a07e91877c9"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 05 - Under the Tasman_briefing/sest_under_the_tasman_map.png",
+   "sha256": "c5d3a600f05fd663a94c43949c3d87601392a7b7d227abed57cfb13848125ae0"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait.ini",
+   "sha256": "4b1c165045770015d97b5885d328276f7daeb9267130aac47642ec13501de492"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/sest_bass_strait_map.png",
+   "sha256": "37c36911258af1c916f24fbedfc7927f1f2d2a57d0888eded2eb7be12e2873ec"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge.ini",
+   "sha256": "06a60004acfe424717cba462805719224a9c301451723e22de8b667d6deaa71d"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_southern_air_bridge_map.png",
+   "sha256": "11c43b4d1e6ccd46f2d33a9812b1c09bb5c3250e6206b0e7ecc129bda99c63c5"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 08 - Great Australian Bight.ini",
+   "sha256": "6010d40ef1074a7ba4c4e797af3dbe9e9a25c912171ec314bd5a0aeaf2dc33c8"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy.ini",
+   "sha256": "4bc33487bead0ac2c3c23f5a42f8bdc4b60d1950d5620f12d78efae5c6f40ded"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority.ini",
+   "sha256": "ed9eb683ca5a8ce3095313d3d8f2726ca969c3406eec3042af0aab20295ea9ec"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority.ini",
+   "sha256": "fe0a897d264669acab34f345c305b6ddb8e4c0e57f4736720fc4986580aef066"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches.ini",
+   "sha256": "9e6b3ad73cff47e7a38532094e57f028d55eb0070ab34d3c7f0ac04252bb5c1a"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line.ini",
+   "sha256": "bca4bd2dc3f1d8eaf9778d7ae90e9b253e75b9066b7c6d8c131c970dd65d17c6"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 12 - Southern Cross.ini",
+   "sha256": "54d1bdac6181dc0c72ce1ea85a907f2cc90073246d5a42abf736beb6dd775498"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/missions/Tasman Shield 12 - Southern Cross_briefing/sest_southern_cross_map.png",
+   "sha256": "b63a72992d31b81ca921357aca8755e3b9b4db44845a80ceb14e2ed70e6c2d3e"
   },
   {
    "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
@@ -543,8 +1399,28 @@
    "sha256": "7a78fded80dd7f027e75ff010bce384e8adc66425b36aab62473922b0d247f93"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway.ini",
+   "sha256": "23120b6fddd3c893dcce2c0d66aa4fa030e3ad5dc4906c7767132d60031f902e"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 04 - The Quiet Passenger.ini",
+   "sha256": "fc88c79b78793656277e00ffbceb29d8491ae814831363790256887586ce0ef4"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "e92e63fd8ec27c0f88a8bed382a203121b78d1ae72b751a3b09ec2821ec72da7"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon.ini",
+   "sha256": "0ec1dba87eee114cb4c056c97fb96e5d5e0dee424436f37ba7308d4f11e8d1e3"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon_briefing/sest_blind_horizon_map.png",
+   "sha256": "6fc48fcad0a66753146e8609a44aad2a846cf5c61e05c399fa81209648d87c4a"
+  },
+  {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
-   "sha256": "6dc352c2d89428f9b6e4d72251bbe95258ce11f2797af3b9d0119b8517c78d13"
+   "sha256": "f068b2c5a11ee7f9cb1e23716e79cdd02fb15cb291ec5d86612a1e1ea7c519d8"
   },
   {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
@@ -555,8 +1431,72 @@
    "sha256": "c1b68b5132021ca39470a87e353d4011576644a6ba30060205f421bbb072ad74"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 09 - Southern Lifeline.ini",
+   "sha256": "0904997edcf06a7306b8ab629ae52dca5f9421046c0aa22868c868f578a89e89"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini",
+   "sha256": "f5bd1d6a4c14902870da79e27078f119215581999f5cb69cbff1a573c96ff3fc"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch C1 - After the Wake.ini",
+   "sha256": "f030f2dabb8001325b1dc0f5dcee3b2f8be5565d25275c38d93a1b104848abde"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O1 - The Missing Beacon.ini",
+   "sha256": "8d4064112dfac545f264a74aee37dcf263a009a0fc526a9a227203df9cfe338c"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O10 - Ballistic Shield.ini",
+   "sha256": "167d3f01c8410be0f0d860cafb1d7110f3a7c5ad401f0bbaf3e03c8e0a3cc986"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O2 - Southern Cross.ini",
+   "sha256": "5c17b56e73378124410596c4d1b33160d0df8ea16cf96e25d9344c20378dd68f"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O5 - Paper Trail.ini",
+   "sha256": "f7bccdb64d882ca0b8c74b179d9e990edbbe9eda7c5ce22f6e50f0fc8e388d46"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O6 - The Second Convoy.ini",
+   "sha256": "8516256192f57b7fcbbba911c92b9deb1d8582c273aa71d3a5cf8bea2942fad2"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini",
+   "sha256": "ea12c5d4ae0a4deb11964eeb744e7cb26997ff98e49f5bcd48e59444941adf8e"
+  },
+  {
    "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
    "sha256": "002bdc161848e80520aa5de6ea79651d8aebce2085849e249a1aa4f5a6737fb0"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 01 - The Island Road.ini",
+   "sha256": "34974c45f969f4aa4a4d6b9b66008d322cd7adc6dbeb75dabdb56a6bc57cacbd"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 01A - Night Market.ini",
+   "sha256": "83623aee00011a5986c244f405b0532148be040f1e73bfbe98fe28c1a6fa8108"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 03 - Ayungin.ini",
+   "sha256": "18fd7acad94b605298089ed3da99ebf3e5c2ce3168488b1055f2c0a132f82616"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 03A - The Okean.ini",
+   "sha256": "6f7b60c01b9a67bf70e323c73172d010312080599aa55f142865ccea43388b8c"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 04 - Service at Sea.ini",
+   "sha256": "3ceef0111c82c05ef5fe3d14d2593d36530d54f58654c9c39f0161765a597446"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 05 - Celebes Gate.ini",
+   "sha256": "d0a4226be001e246056082c9e5c7773381134c4b682e3cf3da5abfb36b81c547"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/missions/Sulu Line 05A - The Drone Yard.ini",
+   "sha256": "ca77f6c3b7d8f81507371f9627b9b40dcaef5c1ab586408244d18e5f791c7db5"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
@@ -588,99 +1528,283 @@
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
-   "sha256": "1c8007ef0e2641d005bc0a6269c9c64764293781921f8ce4d450c4e1f7e2ed2d"
+   "sha256": "e9edc660dc180d6740b1afae38d46aaeea89294bcc7205b930c50a9240cc12fa"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Convoy escort.ini",
-   "sha256": "7b40862154c7c9cd435fc283f6cea4981ae0936880599436c667a1f2b1fea4ee"
+   "sha256": "79c9b73379779a895398d60b580e1e8b74b7cffd027e4277be0e56eb297b1d91"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Submarine barrier.ini",
-   "sha256": "b81633bc2b9240697e63fec2353d953e0f67f56e517603e804b7bd4e30ca6db7"
+   "sha256": "f0f113a086e9a1c5b168610b2943f00fe40fd2a8315c15227e7e6b6d52129eb5"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Surface action.ini",
-   "sha256": "fb5c26633cf18c02f4e46aa4cceaf66458ee39b7a153ca60b034eda005f60086"
+   "sha256": "3ea86ba52801b5de5cb652bdbdd52d8fd5018dc867006f6907249c7b963371ef"
   },
   {
    "path": "missions/MNO Generated Forces/Eastern Mediterranean - Air raid.ini",
-   "sha256": "c1515cf62362c2161db2f76ce5ea1758fe8a9c5459217a7fe43b66db412aec3e"
+   "sha256": "61134bf01004f7acd2c6cf865e5185a951a4862232bd16ed335f3749279df939"
   },
   {
    "path": "missions/MNO Generated Forces/Eastern Mediterranean - Convoy escort.ini",
-   "sha256": "69a6c249490060c93335647e8bddc555bbca90d7cd8920c71b54a1733510e36e"
+   "sha256": "22a8b6ca9fea35cbc2fd6fbaab98a48aed8db66cdf9bc39ce04c38935a683a5a"
   },
   {
    "path": "missions/MNO Generated Forces/Eastern Mediterranean - Submarine barrier.ini",
-   "sha256": "46b424f7cfcfcc8aefd763a669682a2297e451f0ef3086fcc18fdf2731bb6aca"
+   "sha256": "56cdf52bd2b07b182220e7cbf1702cba6fcc61726adbda3102e78cac12fc36d7"
   },
   {
    "path": "missions/MNO Generated Forces/Eastern Mediterranean - Surface action.ini",
-   "sha256": "8e64730e490d4ea2be0164ec05e9bdf84a9e551f9603b223317c334522ba311b"
+   "sha256": "424fc489484306d8d2a103f95d77de0edcaa092fe431bd5aa1035a555af26cab"
   },
   {
    "path": "missions/MNO Generated Forces/Luzon Strait - Air raid.ini",
-   "sha256": "69f9fec1218afb41263346fa7f8114ffe5009881f6521baebb15a5ee0bf50e22"
+   "sha256": "4709674fafa03ae93d735b3507b59c896aceed2bb50106bb5d9d4fc9649ac92b"
   },
   {
    "path": "missions/MNO Generated Forces/Luzon Strait - Convoy escort.ini",
-   "sha256": "b50e1b3eb43561587cabddc203472c9eaf235837c0b960f6d62517f83f30a4de"
+   "sha256": "2c3857d1c1a70fe27e16470c5a8694c56f3e5ed356b514e91c2dc964dfffb11d"
   },
   {
    "path": "missions/MNO Generated Forces/Luzon Strait - Submarine barrier.ini",
-   "sha256": "555f2515352b31ee7444f4561c88927bd3dd73adc4fc4f52db168cb46d91e49b"
+   "sha256": "f183ce00358059b56a6c2d08d586c7e768ae83b9864fcefbcbc8f0e198f11870"
   },
   {
    "path": "missions/MNO Generated Forces/Luzon Strait - Surface action.ini",
-   "sha256": "1bdf4cecc73c68e0f086e260530c9a32869acb558c972be4340dc60ef6e7d08d"
+   "sha256": "220e9bb3237db01d1cea8ea92df01cc2f59e58b2c5b33865ff6c1ebe63fd4c88"
   },
   {
    "path": "missions/MNO Generated Forces/Norwegian Sea - Air raid.ini",
-   "sha256": "afc21ed3188f86949c595c400eecf415cd4fa3776969580c700c319eebbde913"
+   "sha256": "1579cacee8fa1c84d52e83d572c8c1f8d201ce163f1c7a195862aa60a1876792"
   },
   {
    "path": "missions/MNO Generated Forces/Norwegian Sea - Convoy escort.ini",
-   "sha256": "5d8bec1fe138a2ff6976e24c4801cdb54e4414c58f65f7aa203cd5292b63ed0f"
+   "sha256": "44e46dfe97990de351437fd2bc383d2201a00d12d7b7c5a61e1de39f892a97f0"
   },
   {
    "path": "missions/MNO Generated Forces/Norwegian Sea - Submarine barrier.ini",
-   "sha256": "584cc01dcf10f2d1410f6393fbd9bd0229c2c098bfdb18c63002e4ddebf322d0"
+   "sha256": "29a135000f1722731b144d63c38f7e06a576a03346238c85c9a76e5b617d70c1"
   },
   {
    "path": "missions/MNO Generated Forces/Norwegian Sea - Surface action.ini",
-   "sha256": "4fa32d5c7942596f160dd9379dbe88514b3f326ef2dafec5f82eae516c68448c"
+   "sha256": "950530cd8f159583c8efbe2b73f6c48a6656967bd6068e19cf54d31133799efa"
   },
   {
    "path": "missions/MNO Generated Forces/Persian Gulf - Convoy escort.ini",
-   "sha256": "f5308abeb787ad4d944b023115cd0fbb9ccba8ebd6b7783673d94a2e8fea108d"
+   "sha256": "e86dbba9457ceff50f47d0402df835ef97f2e5b826dd5b1c5c9eae7ad9a4c316"
   },
   {
    "path": "missions/MNO Generated Forces/Persian Gulf - Surface action.ini",
-   "sha256": "52f8a2564294f43b8ae9f4dd34a295681cf28a1f6365252c69fee790bc5d2e98"
+   "sha256": "1432da079a713db9fbd02071b29a7762aaa092dc2a876b6354189785e4fd234f"
   },
   {
    "path": "missions/MNO Generated Forces/South China Sea - Air raid.ini",
-   "sha256": "91abf10ea4f65a648a5d31de4c260a8aaad7d39bce0d608c4c0a9fbd8b9d1438"
+   "sha256": "6ee8cd7be338fc78f6ee5255f527f6571867c430b50826a352601b0d2b200274"
   },
   {
    "path": "missions/MNO Generated Forces/South China Sea - Convoy escort.ini",
-   "sha256": "3035dea080c1fe85502f11c5fe753f7d840c6068e509bacea21a4c7b01d87e90"
+   "sha256": "7f8a4b3604fdb927f91b949228231b763ce374797119af766628946cf09a323e"
   },
   {
    "path": "missions/MNO Generated Forces/South China Sea - Submarine barrier.ini",
-   "sha256": "fe8dcf8e6dd7b228973e9a5bf160ab5f7840f68e72ea0b31a15bc93054de3369"
+   "sha256": "d34f16de188a31c04482039bbc39e8a933539385a7c8d7327cd24c68144979d0"
   },
   {
    "path": "missions/MNO Generated Forces/South China Sea - Surface action.ini",
-   "sha256": "e0db1726bf68b9a5c4fe8679d73ada85734fc5e51abc86e93885186fbb6428c0"
+   "sha256": "06c54714b05b9ecb4a66088ce16e64306e919ba63d615a08c1fac6638f6aef42"
   },
   {
    "path": "missions/MNO Generated Forces/_info.ini",
    "sha256": "4b0403e6bb6ae9a60ff2abb7668b554166c7569671bcd3f893a0767f4bc92a1b"
   },
   {
+   "path": "missions/Makran Line/Makran Line 01 - The Fuel Road.ini",
+   "sha256": "2d71338056794d588ff97cf55b00c4213c34ba1c9d63095f9fe22e454e91ad0d"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 02 - Gwadar Roads.ini",
+   "sha256": "74c63a620891d10154e8c469fa5b94298946a78706bfe947918afb9e36aae621"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 02 - Gwadar Roads_briefing/sest_gwadar_roads_map.png",
+   "sha256": "6ed5b629300aeceda50b9ba5e3010679adf51ba9da2b0a895f13e80f5c60c93f"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 03 - Hangor.ini",
+   "sha256": "ff997a954ef341ad7267907e40f72a38af677a22e41036efd77bd6f565bf612c"
+  },
+  {
+   "path": "missions/Makran Line/Makran Line 04 - Port Qasim.ini",
+   "sha256": "d32a7edce7a78b60058d4f0663842c89fca76f7b9cf0d0ccd26ad37adb31ecf9"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 01 - The Bear Gap.ini",
+   "sha256": "04fa5265949b49f0a42971c7a7c481999be3a457206cc5e66cda8285d5f4351b"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 02 - Cable Ground.ini",
+   "sha256": "e0fe2534eca7c4ef7f6226353c24c4fd061b654b06467a29b39437fdec229c0a"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 03 - The Coast Road.ini",
+   "sha256": "aae0190bed1e2c2fe0033569630912bbfb06a54ae7bcc1f8d615e1fff2f40bdc"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 04 - Under the Gap.ini",
+   "sha256": "b62ad4a3c1cf7abb136dbc528eb46a20036db4e117c450976ee642a4d9ffb407"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 05 - The Bastion's Edge.ini",
+   "sha256": "704fd23d73bf34747d0faecc24f612a806a2eac8ec88235858b652014618e28f"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 05 - The Bastion's Edge_briefing/sest_the_bastion_s_edge_map.png",
+   "sha256": "3bf950514ac8b18c40db588cd5c8c1fda9928b0be0bb037d5072dae1782f96b6"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 06 - North Cape.ini",
+   "sha256": "c8d92a250315a9e90c06629ae20de8e8b4706b3c29d94d277c579be50685b312"
+  },
+  {
+   "path": "missions/Northern Watch/Northern Watch 06 - North Cape_briefing/sest_north_cape_map.png",
+   "sha256": "6dec9956b6426d3b924f0c12b8a040042cf1d435ddc864ac63f48aaefb0e19fc"
+  },
+  {
+   "path": "missions/Red Line/Red Line 01 - Trailing Contact.ini",
+   "sha256": "295fe8275112f49b94f8c82f9a3f950be023a9e3768018d256ddf730439172e3"
+  },
+  {
+   "path": "missions/Red Line/Red Line 02 - Routes They Can See.ini",
+   "sha256": "75d1bf5f92d3a8f72a5c4167b8c1705679021bf851c3091c59a9be5e8aad98f5"
+  },
+  {
+   "path": "missions/Red Line/Red Line 03 - The Other Picture.ini",
+   "sha256": "ee29916f289d77af65a6cb737fe8440aad26abc2f829e9942aeb77f7703fb90a"
+  },
+  {
+   "path": "missions/Red Line/Red Line 04 - The Order to Withdraw.ini",
+   "sha256": "65cf07c546320529d25df075dab08c0907e68c184740975a5e14905eb939a365"
+  },
+  {
+   "path": "missions/Red Line/Red Line 05 - Under the Convergence.ini",
+   "sha256": "76db92ca1d6841b3c5507fd0bb1ece0264f6792f8b5a73201d42942bf09184da"
+  },
+  {
+   "path": "missions/Red Line/Red Line 06 - The Quiet Side.ini",
+   "sha256": "62ab86d14a5b31826145bbdfb34d06eb324e374bb28fdfa81cc32501b975bf91"
+  },
+  {
+   "path": "missions/Red Line/Red Line C1 - Pilot in the Water.ini",
+   "sha256": "dc70ffbbdd7c3cea6ca64daa6683b10c2912184ee66cbfd1054289ab45323d9e"
+  },
+  {
+   "path": "missions/Red Line/Red Line O1 - Datum.ini",
+   "sha256": "dd8644e1cc1a43f42a0cffc1344adb7604cd214555a84c41136e07d7860505ee"
+  },
+  {
+   "path": "missions/Red Line/Red Line O2 - The Ships from the North.ini",
+   "sha256": "5ec51ff5cd939d8334b87fb6f1fde188c34de731ee25c85a9deefafb8f28b7ab"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 01 - Southern Departure.ini",
+   "sha256": "865e16f474a13083949ab9a1c73857e6c5994aa03a5898f452d6a45f358231aa"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 02 - Silent Track.ini",
+   "sha256": "7a8fd791593a313c4eb50cc4db6ee76bab68d105cb7182a49a028dc8af76f3ee"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 03 - Search Datum.ini",
+   "sha256": "90d866badbc50b83525327c49423ecab0a6942fb6480a8d6e63b1a214526eeb1"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 04 - Macquarie Passage.ini",
+   "sha256": "fa8236f48aaf74959a8301b256aedb4c816f857c1d6c90a7241eaf7e8c802a28"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon.ini",
+   "sha256": "4a65e0107a163954d7f3ad431477e7d9e428d5b5b33f00f32724ff4e467c6f6e"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 06 - Broken Supply Line.ini",
+   "sha256": "11b3ebb6aad3f65808de7078a17c064611341d8f353cc75a5a8c180d76070731"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 07 - Beneath the South.ini",
+   "sha256": "84d217d405d8f709ac15cd80bfb9c94323716300418a23217d09963814c75d89"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 08 - The Gateway.ini",
+   "sha256": "54088411b60ba9740e1861570a0da7dbf167d2a28737c55b18216024ab7f7ca4"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 09 - Cold Route.ini",
+   "sha256": "93a8fabbf1dfc3eafb0fbf4acb53bdd93b507ac689acc5662ee696f654a4a165"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 10 - Southern Line.ini",
+   "sha256": "387eb936e7df18029280b38fb88d3c59e5b39f14db581fa0c73648ee45a8c4c4"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South.ini",
+   "sha256": "abb14ef9f9fdc2d457d63dbd07d22ae9cafaea9bd2091953da965be49330ea51"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/sest_last_ship_south_map.png",
+   "sha256": "def8faf71cc0163b8ec008b858e984075583aa99781bea3d299eb2e0e214cb97"
+  },
+  {
+   "path": "missions/Southern Reach/Southern Reach 12 - Turning North.ini",
+   "sha256": "9939d87eb458dafc73ed43a80ff385404068e16624d27c5c57095788b5bbc91f"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+   "sha256": "fc8443cb173f63a139067e456b0402bf0e25583772517eff0638a019f8cd4a30"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D10 - The Far Picture - Clear.ini",
+   "sha256": "ae88a94494a8e90b7c08fc5449611c1e37997303a29d20809223bb45bfa4316f"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D11 - The Far Picture - Contested.ini",
+   "sha256": "929b32c86c65ebc4a5ad64e8e8b963be6a995be89659ce17e6d0fd8e0783da7b"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini",
+   "sha256": "4c27aed2689ef8b96c84a19fbc6787207558d74d79bd5dcd9291d0624466cca3"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D6 - Long Reach.ini",
+   "sha256": "50ab201708a7f4f1162188bafebcee3200d5336563bcf1dfe8d38b9f0a28f9d7"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline.ini",
+   "sha256": "9841b8d980495d29195ede92f6b97106d83882771a8cedb12f183cc29e745509"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway.ini",
+   "sha256": "450ab98a3b9b835cc6f084f5eb240d17c7cc3c7105993d742bab02a68f5fd140"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 04 - The Quiet Passenger.ini",
+   "sha256": "13f7b2b7889914673bace530f888911f05c737c93c4e88191f4f4a2d07eab455"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "ee2d071d0ff130bfaeb56370e8a914bf8064400d4c794e28076569b464f88302"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 06 - Blind Horizon.ini",
+   "sha256": "df67cdc638ebf28069d21611013287bb9b44a2d10fde7093d7a1bdb5cae73273"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 06 - Blind Horizon_briefing/sest_blind_horizon_map.png",
+   "sha256": "6fc48fcad0a66753146e8609a44aad2a846cf5c61e05c399fa81209648d87c4a"
+  },
+  {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
-   "sha256": "4a823f4a9d57fb0b3880d570a8bb483f3539ff00a6e4eab06ea6b6264a19313f"
+   "sha256": "966d2930ff77784d39dd0880a6b9e1f8da2269c808a9657b26173fc4af6a0b92"
   },
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
@@ -691,24 +1815,164 @@
    "sha256": "c1b68b5132021ca39470a87e353d4011576644a6ba30060205f421bbb072ad74"
   },
   {
+   "path": "missions/Southern Watch/Southern Watch 09 - Southern Lifeline.ini",
+   "sha256": "83d1a0b08f0a9d1c2e9ab744434232e5c9d6e3b144dfae075c3be5e78dfddcd6"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 11 - Fujian's Shadow.ini",
+   "sha256": "fd6a69769257f4777b4ba1847b2ee9f92edd3ac55e4c2a8b332de094baa7a3a0"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch C1 - After the Wake.ini",
+   "sha256": "a5b463f08367cd6ceed50e5b88d8ec6942c3eb5d384eac6cc963330f2ebcb23c"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O1 - The Missing Beacon.ini",
+   "sha256": "029acb78fa42667a529f2e56f06662c24066c5cba7859991912e55bdb76c894e"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O10 - Ballistic Shield.ini",
+   "sha256": "15d43259dcab7b3d5f0925287040ee9e35753319a51d09518a100775e2f9f267"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O2 - Southern Cross.ini",
+   "sha256": "43655c30e60fcb296e8f10b12c6a4e1320c2b1db078bffff6d864ebc9ae06994"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O5 - Paper Trail.ini",
+   "sha256": "12c5f22e182d5adcd5b10b15bfc2df1c697a8908532dab7e1291eae2ba780cf0"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O6 - The Second Convoy.ini",
+   "sha256": "a59401d64d508e9e5e04716214bb3369da247da24161fa739cea4c3d42d8baf1"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch O7 - Second Ring.ini",
+   "sha256": "1b1d1bdaaa6023de8900e2c89d0fae335cf5fa969e961f0d19bf86b29b5e7ee2"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 01 - The Island Road.ini",
+   "sha256": "a03e9188b6f5696a4082f88d2e48c049f4983f4be5750544554c53116cd61cc2"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 01A - Night Market.ini",
+   "sha256": "e516efa49669da65ea516a8117cf2910eb37569ba1390913ae7895d939b07c80"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 03 - Ayungin.ini",
+   "sha256": "3d704f3df66d0fecc25c1191e824e57ee22e9a40a394636eda142aa2592d4421"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 03A - The Okean.ini",
+   "sha256": "10c1cd15f63ef6f2e43e75b68f30299b7774e196998a201860529f87acb52dfb"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 04 - Service at Sea.ini",
+   "sha256": "5d2580e6523a9ca4afac439af7a0884c8de48036d5a30cf11e2ab45101b683f7"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 05 - Celebes Gate.ini",
+   "sha256": "7ceb15a7534b66152fc1b61bf08691039c07a700e9eef81f8465e2f6b73d615f"
+  },
+  {
+   "path": "missions/Sulu Line/Sulu Line 05A - The Drone Yard.ini",
+   "sha256": "efb5039b814e5820a1cc19d00c5d87f7e71d9c879afe27a9dc352cefb8a48176"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 01 - Home Waters.ini",
+   "sha256": "9b69d46c40c5be3fcfb314f121d0a2e02bf19fbb913193ef3536fabdf155bbc8"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 02 - Cook Strait.ini",
+   "sha256": "1c2b469b41ba2ca3bc8aeeb9c17fee6af7c5e3bd3335cd2cd96ec13dcac881a1"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 03 - Chatham Watch.ini",
+   "sha256": "8086825bfbdbcb44e3164f35ddf04cd1087784b76f284fe30d74e76ba64531ce"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing.ini",
+   "sha256": "c311bec4950a9e77c16129352e1c262461102f2c0e1da1644e59c8fd281f187f"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+   "sha256": "9636283e394932468d4aad5542b4a71b51dd88e4b671b209dced9d064747dd5b"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 05 - Under the Tasman.ini",
+   "sha256": "ada3e34f2eb04450e1bba7cee883b022a623cff952f1714d4b90b0525f6f405c"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 05 - Under the Tasman_briefing/sest_under_the_tasman_map.png",
+   "sha256": "c5d3a600f05fd663a94c43949c3d87601392a7b7d227abed57cfb13848125ae0"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait.ini",
+   "sha256": "9a905bde374777ba8da761520618f2011eba5495006fa9d806b3dc54b04a355c"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/sest_bass_strait_map.png",
+   "sha256": "37c36911258af1c916f24fbedfc7927f1f2d2a57d0888eded2eb7be12e2873ec"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge.ini",
+   "sha256": "b6526e1312870788f2cecd9ef5af80233d13211d390a142ecffa401c04d62696"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_southern_air_bridge_map.png",
+   "sha256": "11c43b4d1e6ccd46f2d33a9812b1c09bb5c3250e6206b0e7ecc129bda99c63c5"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 08 - Great Australian Bight.ini",
+   "sha256": "16b1c7dc05930f9d59df13614144bb13711ecb8e8021094185e89dd67135044e"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy.ini",
+   "sha256": "fad090e383b5de0a5eb8b8ab457b0da389bee25e944fd8c48efc6757cd23f1ae"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority.ini",
+   "sha256": "82f7f079dfab8b123c8f8d4c207a56c8007e5ccd1e4e7784a01c767521044074"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority.ini",
+   "sha256": "72ba304d0a0a384483bc2db0af86a35d2c4041a6bcf278f084a5130705d01c0d"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches.ini",
+   "sha256": "aa62b6f2f3d28a6976635f9492eb44d1c8844a53264479a5446185e643ec363b"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line.ini",
+   "sha256": "e59c563f4fb4697655cc542c4aff4d72587d4f37264f70d01beff6605bb92744"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 12 - Southern Cross.ini",
+   "sha256": "f8c443122ebed5963b6e5dee7c24bea5ca1abcc6be766a1ff943ec8ab1190b0a"
+  },
+  {
+   "path": "missions/Tasman Shield/Tasman Shield 12 - Southern Cross_briefing/sest_southern_cross_map.png",
+   "sha256": "b63a72992d31b81ca921357aca8755e3b9b4db44845a80ceb14e2ed70e6c2d3e"
+  },
+  {
    "path": "plugins/README.txt",
    "sha256": "200e12f54e0fb6c022039f56da0974772ee73e45248825784725386ccb95863e"
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "fd61d22ca302514b506b89fa8695585f29f910aeaec3fc7daab1b003879a0ee6"
+   "sha256": "e72593b7aafee7e2136f4d377f42af7a409e014409de2eb882a5caa6522e5fd4"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "f374959632e34a63980572e59adc4e00df58a61d975540fb6a25a581f15afd8c"
+   "sha256": "87c253262b69a3900cbddd6722936ce9ad22e673ce9934de75490f119d8a7d68"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "34e5b88bcb16b466725099065495bf1821d6e8fe956d58ac65032d19e5944d1e"
+   "sha256": "9ba31abd16bb75ac7ad83448e33b960374e887961b173fb7d6cdabd6dc8f0162"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "f5d8467292d951275191e02cf5152472aa4e0af057eec9bbc0265d09c4599d57"
+   "sha256": "0b01a82833f8429e3829f51cffe361ec028b92cb0b31bb18c0e6327eb992ce27"
   },
   {
    "path": "plugins/editor-places/air-bases.ini",
@@ -724,7 +1988,7 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "b104ca04437049480d47c53a52de4c455030804c6ac8d9c9de0a888b26826d1a"
+   "sha256": "f18a50688ad8381800b220a9c5c1b4b18b29e1295d8b2083a259d4ccecfaf5b9"
   },
   {
    "path": "systems/sensors.ini",

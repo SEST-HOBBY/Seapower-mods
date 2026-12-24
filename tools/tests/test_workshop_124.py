@@ -24,7 +24,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
                          (2, "1.2.4", "3849057685", "1.2.3"))
         added = set(self.files) - set(self.before)
-        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (34, 78, 4))
+        self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (34, 236, 4))
         self.assertEqual(len(self.manifest["known"]), len(self.before) + len(added) - len(self.delete))
         self.assertEqual(len(rebuild.expected()), 6570)
 
@@ -41,7 +41,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_folder_holds_only_what_the_builders_do_not_reproduce(self):
         held = {p.relative_to(RELEASE / "update").as_posix() for p in (RELEASE / "update").rglob("*") if p.is_file()}
-        self.assertEqual(len(held), 18)
+        self.assertEqual(len(held), 20)
         self.assertLessEqual(held, set(self.files))
         for name in held:
             for source in self.manifest["sources"]:
