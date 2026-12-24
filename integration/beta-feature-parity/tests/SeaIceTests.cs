@@ -1041,6 +1041,25 @@ static class SeaIceTests
             Check(n0.Floes && n1.Floes && n0.VertexCount == n1.VertexCount, "far field: a floe chunk keeps its floes");
         }
 
+        // sloping floe edges: the outline lies under the sea, the inside is unchanged, the mesh has the same shape seen from above
+        {
+            var es = new IceChunkSpec { CentreEastKm = 0.5, CentreNorthKm = 0.5, SizeKm = 1, Cells = 32, Underside = true, FlatNormals = true, FreeboardM = 0.5, DraftM = 6, RidgeM = 0.6, EdgePercent = 10, Seed = seed, Detail = true, FloeCells = 64, ClipTexels = 128 };
+            var box = IceMesher.Build(es, (e, n) => 50);
+            Check(Math.Abs(IceSheetRule.EdgeDrop(0.5, 1.5, 6) - 2.3) < 1e-12 && IceSheetRule.EdgeDrop(0.5, 0, 6) == 0.8 && IceSheetRule.EdgeDrop(0.5, 50, 6) == 6.0 && IceSheetRule.EdgeDrop(0.5, double.NaN, 6) == 0.8, "edge slope: the outline 0.3 m under the level sea for any lift, never below the underside");
+            es.EdgeDropM = IceSheetRule.EdgeDrop(0.5, 1.5, 6);
+            var slope = IceMesher.Build(es, (e, n) => 50);
+            Check(box.VertexCount == slope.VertexCount && box.IndexCount == slope.IndexCount && box.RasterTexels == slope.RasterTexels && box.ContourWalls == slope.ContourWalls, "edge slope: the same mesh seen from above, the same clip");
+            int lower = 0, same = 0, wrong = 0;
+            for (int i = 0; i < box.VertexCount; i++)
+            {
+                double xb = box.Vertices[i * 3], yb = box.Vertices[i * 3 + 1], zb = box.Vertices[i * 3 + 2], ys = slope.Vertices[i * 3 + 1];
+                if (xb != slope.Vertices[i * 3] || zb != slope.Vertices[i * 3 + 2]) wrong++;
+                if (ys == yb) same++; else if (Math.Abs(yb - 0.5) < 1e-6 && Math.Abs(ys - (0.5 - 2.3)) < 1e-6) lower++; else wrong++;
+            }
+            Check(wrong == 0 && lower > 100 && same > lower, "edge slope: only outline points move, each 2.3 m down (" + lower + " of " + box.VertexCount + ")");
+            Console.WriteLine("edge slope: " + lower + " outline points of " + box.VertexCount + " lie under the sea");
+        }
+
         // the surface picture
         var tex = IceLook.SurfaceTexture(IceLook.SurfaceTexels, out double mean);
         var tex2 = IceLook.SurfaceTexture(IceLook.SurfaceTexels, out double mean2);
@@ -2284,7 +2303,7 @@ static class SeaIceTests
             Check(Index(floeInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         Check(Index(install, i => i.OpCode.Code == Code.Call && i.Operand is MethodReference mr && mr.Name == "InstallFloes") > Index(install, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "SeaIceSubHeavyPercent"), "floes configured after the heavy-ice percent (the pack field is capped at it)");
         var sheetInstall = rt.GetType("Sest.RuntimeFixes.SeaIceSheet").Methods.Single(m => m.Name == "Install");
-        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceSmoothField", "SeaIceFarSmooth", "SeaIceSurface", "SeaIceFacets" })
+        foreach (var sw in new[] { "SeaIceAlbedo", "SeaIceSmoothness", "SeaIceShader", "SeaIceOceanClip", "SeaIceFloeCells", "SeaIceLevelSheet", "SeaIceCalm", "SeaIceClipTexels", "SeaIceClipErode", "SeaIceSmoothField", "SeaIceFarSmooth", "SeaIceSurface", "SeaIceFacets", "SeaIceEdgeSlope" })
             Check(Index(sheetInstall, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == sw) >= 0, sw + " option read");
         foreach (var nm in new[] { "mask", "maskMode", "maskAlpha", "HeightTex", "WAVES" })
             Check(Index(bind, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm) >= 0 || rt.GetType("Sest.RuntimeFixes.CetoClip").NestedTypes.SelectMany(t => t.Methods).Where(m => m.HasBody).Any(m => m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == nm)), "the calm sea binds Ceto's " + nm);

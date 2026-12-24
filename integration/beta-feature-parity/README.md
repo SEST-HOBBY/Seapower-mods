@@ -1855,7 +1855,19 @@ the look before it:
   texture with mip maps (1.4 MB) and about 0.4 s once when the first battle
   with ice makes the material; nothing per frame.
 
-PC check (not run: none of this has been seen in the game): the start-up log
+- `SeaIceEdgeSlope` (added after the first PC look, where near floes showed
+  straight box sides and the sea and its foam lay over the near half of a
+  floe): every outline point lies 0.3 m under the level sea, whatever the
+  lift, and the top slopes down to it over the outline's cell (15 m on a floe
+  chunk). No vertical white side stands out of the sea, and what the sea
+  covers is the foot of a slope. Seen from above the mesh, the clip and the
+  hull contact are unchanged. `0` = vertical sides.
+- `SeaIceFacets=1` brings back the per-cell shading of 1.2.3 (a checkerboard
+  in heavy pack; default 0). `SeaIceCalm` is off by default (see above).
+
+PC results of 24 Dec (beta, missions "MNO Ice Test A/B"): smooth field, far
+field and surface picture seen and judged a clear gain; the checkerboard gone;
+`SeaIceEdgeSlope` not yet seen. Earlier check list: the start-up log
 line "sea ice sheet look: ..."; a high view over 70 to 90 % ice (leads with
 rounded outlines out to the horizon, cracks and plates on the ice); a deck
 view (the picture must not look stretched or swim when the camera moves); the

@@ -180,6 +180,11 @@ internal static class SeaIceSheet
     // default is now one upward normal, as the 4 km and 16 km chunks always had; the ridge relief
     // stays in the geometry.
     internal static bool Facets;
+    // SeaIceEdgeSlope (default on, with the level sheet): the outline of every floe and lead lies 0.3 m
+    // under the level sea and the top slopes down to it over the outline's cell, so no floe shows a
+    // vertical white side and the sea washes the edge of a slope, not the top of a box (PC test of
+    // 24 Dec 2026: "straight, blocky sides", sea and foam over the near half of a floe). 0: vertical sides.
+    internal static bool EdgeSlope = true;
     private static string shaderName = "", mode = "off";
     private static bool started, failed, floeMode;
     // Floes are what is drawn (SeaIceSheetMode=floes or the fallback): the hull contact test reads them.
@@ -310,6 +315,7 @@ internal static class SeaIceSheet
         FarSmooth = Policy.TextOption(lines, "SeaIceFarSmooth", "1").Trim() != "0";
         Surface = Policy.TextOption(lines, "SeaIceSurface", "1").Trim() != "0";
         Facets = Policy.TextOption(lines, "SeaIceFacets", "0").Trim() == "1";
+        EdgeSlope = Policy.TextOption(lines, "SeaIceEdgeSlope", "1").Trim() != "0";
         if (int.TryParse(Policy.TextOption(lines, "SeaIceClipTexels", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int ct) && (ct == 0 || (ct >= 32 && ct <= 256))) ClipTexels = ct;
         if (int.TryParse(Policy.TextOption(lines, "SeaIceClipErode", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int ce) && ce >= 0 && ce <= 4) ClipErode = ce;
         root = new GameObject("SEST sea ice");
@@ -324,6 +330,7 @@ internal static class SeaIceSheet
             "; calm sea in the ice " + (Calm && OceanClip && ClipTexels > 0 && CetoClip.CalmBound ? "on (Ceto height mask, mask mode WAVES)" : !Calm ? "off (SeaIceCalm=0, the default: Ceto's ocean shader does not honour the mask; the sheet lifts up to 3 m)" : "off (" + (OceanClip && ClipTexels > 0 ? CetoClip.CalmState : "it rides the ocean clip's raster") + ")"));
         Api.Log("sea ice sheet look: concentration " + (SmoothField ? "read smoothly between the 0.05-degree tiles" : "per 0.05-degree tile (SeaIceSmoothField=0)") +
             "; far chunks " + (FarSmooth ? "contour a field their grid can follow (4 km chunks " + F(IceSheetRule.FarFieldKm(Sizes[1], Cells)) + " km, 16 km chunks " + F(IceSheetRule.FarFieldKm(Sizes[2], Cells)) + " km)" : "contour the pack field (SeaIceFarSmooth=0)") +
+            "; floe edges " + (EdgeSlope && LevelActive ? "slope into the sea (outline " + IceSheetRule.EdgeUnderM.ToString("0.0", CultureInfo.InvariantCulture) + " m under it)" : "vertical (SeaIceEdgeSlope=0)") +
             "; surface " + (Surface ? "picture of plates, cracks and snow drift, " + IceLook.SurfaceTexels + " texels, " + IceSheetRule.SurfaceTileM(0).ToString("0", CultureInfo.InvariantCulture) + " / " + IceSheetRule.SurfaceTileM(1).ToString("0", CultureInfo.InvariantCulture) + " / " + IceSheetRule.SurfaceTileM(2).ToString("0", CultureInfo.InvariantCulture) + " m a repeat, anchored in the battle frame" : "plain noise (SeaIceSurface=0)"));
         Api.Log("sea ice sheet driver installed (" + (floeMode ? "floes by SeaIceSheetMode=floes" : "continuous sheet, floe fallback") + "); Ceto: " + cetoState + "; ocean clip: " + CetoClip.State + "; albedo " + Albedo.ToString("0.00", CultureInfo.InvariantCulture) + ", smoothness " + Smoothness.ToString("0.00", CultureInfo.InvariantCulture) + "; " + (LightPass ? "light pass (SeaIceLightPass=0 for the full pass)" : "full pass (SeaIceLightPass=0)") + ", pooled chunk buffers");
     }
@@ -639,6 +646,7 @@ internal static class SeaIceSheet
         if (carve != null && !cut && !(SeaIceFloes.PushReachM > 0 && carve.TouchesNear(k.I, k.J))) carve = null;
         var spec = new IceChunkSpec { CentreEastKm = c.East, CentreNorthKm = c.North, SizeKm = size, Cells = cut ? CarveCells : Cells, Underside = true, FlatNormals = k.Level > 0 || !Facets, FreeboardM = FreeboardM, DraftM = Draft(k.Level), RidgeM = k.Level == 0 ? RidgeM : RidgeM * 0.5, EdgePercent = SeaIceBattle.EdgePercent, Seed = seed, Carve = carve, Detail = k.Level == 0, FloeCells = FloeCells };
         if (FarSmooth && k.Level > 0) spec.FieldKm = IceSheetRule.FarFieldKm(size, Cells);
+        if (EdgeSlope && LevelActive) spec.EdgeDropM = IceSheetRule.EdgeDrop(FreeboardM, LiftMeters(env, Draft(k.Level)), Draft(k.Level));
         int gen = generation;
         float tiling = 1f / (k.Level == 0 ? 60f : k.Level == 1 ? 240f : 960f), offU = 0f, offV = 0f;
         if (Surface)
