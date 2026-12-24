@@ -39,6 +39,8 @@ internal static class MissionWeatherMap
     private static bool installed, stopped, diagnostics;
     private static object layer;
     private static WeakReference mapRef, lastRejected, attachFor;
+    private static volatile int heldRendered;   // System.Environment.TickCount of the held map's last render
+    private const int HeldRenderedMs = 2000;
     private static Overlay overlay;
     private static double nextCheck, nextRegister, nextAttach, nextReport, projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs;
     private static int attachTries, layerFailures, pictures, redraws;
@@ -105,10 +107,15 @@ internal static class MissionWeatherMap
         try
         {
             object map = TacticalMapHost.ParentMap(__instance);
-            if (map == null || ReferenceEquals(map, mapRef?.Target) || ReferenceEquals(map, lastRejected?.Target)) return;
+            if (map == null) return;
+            if (ReferenceEquals(map, mapRef?.Target)) { heldRendered = System.Environment.TickCount; return; }
+            if (ReferenceEquals(map, lastRejected?.Target)) return;
             bool tactical = TacticalMapHost.IsTactical(map);
             var current = mapRef?.Target as Noesis.UIElement;
-            if (IceMapStyle.Adopt(tactical, current != null, current != null && current.IsVisible)) mapRef = new WeakReference(map);
+            // As in SeaIceMap: an earlier battle's map can stay alive and "visible" after its battle,
+            // so the held map counts as shown only while it has rendered in the last 2 s.
+            bool shown = current != null && current.IsVisible && unchecked(System.Environment.TickCount - heldRendered) < HeldRenderedMs;
+            if (IceMapStyle.Adopt(tactical, current != null, shown)) { mapRef = new WeakReference(map); heldRendered = System.Environment.TickCount; }
             else if (!tactical) lastRejected = new WeakReference(map);
         }
         catch (Exception ex) { Stop("mission weather map layer stopped; the weather itself is unchanged", ex); }
