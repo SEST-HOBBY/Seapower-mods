@@ -21,6 +21,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CAMPAIGN = HERE / "SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028"
 FILE = "sectors.bin"
+# The committed bake. It lives outside the pack folder because
+# tools/build_all.py --from-scratch deletes that folder, and the bake itself
+# needs Dynamic Campaign Mod's code and the game's heightmap.
+BAKED = HERE / "sector-bake/baked"
 MAGIC = b"DCMSECT1"
 FORMAT, RULES, PIXEL = 1, 1, 0.1
 SEA_BIT = 0x80
@@ -154,6 +158,20 @@ def check(folder: Path = CAMPAIGN) -> list[str]:
               if start.get("lat") is not None and start.get("lon") is not None
               and made.sector_at(start["lat"], start["lon"]) is None]
     return wrong
+
+
+def install(folder: Path = CAMPAIGN) -> Path:
+    """Copy the committed bake beside the campaign just built, and refuse a
+    bake that no longer fits it. Called by build_regions.py."""
+    source = BAKED / folder.name / FILE
+    if not source.is_file():
+        raise ValueError(f"{source} is missing: bake it (sector-bake/README.md)")
+    (folder / FILE).write_bytes(source.read_bytes())
+    wrong = check(folder)
+    if wrong:
+        raise ValueError(f"{source} does not fit the campaign built into {folder}: " + "; ".join(wrong)
+                         + ". Bake again into sector-bake/baked (sector-bake/README.md).")
+    return folder / FILE
 
 
 def main(argv: list[str]) -> int:
