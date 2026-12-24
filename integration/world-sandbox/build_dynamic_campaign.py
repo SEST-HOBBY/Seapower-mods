@@ -54,6 +54,7 @@ from retarget_units import RETARGET           # noqa: E402  ids the collection r
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from home_bases import BLUE_ADDED, HOME_BASES, RED_ADDED   # noqa: E402  scenario additions
 import yard_choices                           # noqa: E402  where a purchase may be delivered
+import aircraft_values                        # noqa: E402  what an aircraft costs
 from submarines import (MAPPINGS, MISSING, PATROL_CENTRE, PATROL_FROM, SQUADRON_NAME,   # noqa: E402
                         SUB_ADD, SUB_BASES, UNUSABLE)                                  # scenario additions
 
@@ -543,6 +544,11 @@ def is_carrier(uid):
     return bool(cap and cap >= 20 and bp.unit_type(uid) == "Vessel")
 
 
+def role_value(uid):
+    """An aircraft's figure by role alone: what its purchase tier goes by."""
+    return AIR_ROLE_VALUE.get(AIR_ROLE_OVERRIDE.get(uid) or role(uid), AIR_DEFAULT_VALUE)
+
+
 def value_of(uid):
     ty = bp.unit_type(uid)
     if ty in ("Vessel", "Submarine"):
@@ -558,9 +564,11 @@ def value_of(uid):
         r = role(uid)
         if uid in AIR_ROLE_OVERRIDE:
             fixed = AIR_ROLE_OVERRIDE[uid]
-            return AIR_ROLE_VALUE[fixed], \
-                f"Role {fixed}, SEST choice (the winning file says Role {r or 'none'})"
-        return AIR_ROLE_VALUE.get(r, AIR_DEFAULT_VALUE), f"Role {r or 'none'}"
+            v, basis = aircraft_values.value(uid, fixed, AIR_ROLE_VALUE[fixed])
+            return v, f"{basis}, SEST choice (the winning file says Role {r or 'none'})"
+        fixed = aircraft_values.role_for(uid, r)
+        v, basis = aircraft_values.value(uid, fixed, AIR_ROLE_VALUE.get(fixed, AIR_DEFAULT_VALUE))
+        return v, basis if fixed == r else f"{basis}, SEST choice (the winning file says Role {r or 'none'})"
     return 10, "default"
 
 
@@ -1332,11 +1340,14 @@ def compose():
         if u not in values:
             values[u], value_basis[u] = value_of(u)
     is_air = lambda u: bp.unit_type(u) in ("Aircraft", "Helicopter", "VTOL")   # noqa: E731
+    # An aircraft's tier stays the one its role gave it: aircraft_values.py spreads
+    # the prices, and no aircraft moves to another tier of the purchase list by it.
+    tier_value = lambda u: role_value(u) if is_air(u) else values[u]   # noqa: E731
     catalogue = []
     for u in sorted(buyable, key=lambda u: (buyable[u][0] != "blue", SIDE_ORDER[buyable[u][1]],
-                                            is_air(u), tier(values[u]), u)):
+                                            is_air(u), tier(tier_value(u)), u)):
         side, nat = buyable[u]
-        e = {"unit": u, "side": side, "nation": nat, "tier": tier(values[u])}
+        e = {"unit": u, "side": side, "nation": nat, "tier": tier(tier_value(u))}
         if is_air(u):
             e["aircraft"] = True
         elif values[u] > 800:

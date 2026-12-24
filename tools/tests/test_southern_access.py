@@ -44,6 +44,10 @@ class SouthernAccess(unittest.TestCase):
         to catalogue, values and yardChoices, and nothing else may differ. A unit
         may leave the list only when no captured mod ships it any more (Modern US
         Navy renamed usn_sh-60b_late to usn_sh-60b_y2k on 24 December 2026).
+
+        The update after 1.2.4 reprices aircraft (aircraft_values.py): the value
+        of a purchase-list aircraft may differ from the published one, and no
+        ship's value may.
         """
         raw = (BUILT / GCO).read_bytes()
         self.assertFalse(raw.endswith(b"\n"))
@@ -60,8 +64,10 @@ class SouthernAccess(unittest.TestCase):
         self.assertLessEqual(len(gone), 3)
         self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new],
                          [e for e in published["catalogue"] if e["unit"] not in gone])
-        self.assertEqual({u: v for u, v in built["values"].items() if u not in new},
-                         {u: v for u, v in published["values"].items() if u not in gone})
+        aircraft = {e["unit"] for e in built["catalogue"] if e.get("aircraft")}
+        self.assertEqual({u: v for u, v in built["values"].items() if u not in new and u not in aircraft},
+                         {u: v for u, v in published["values"].items()
+                          if u not in gone and u not in aircraft})
         self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
