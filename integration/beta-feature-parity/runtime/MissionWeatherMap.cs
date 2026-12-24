@@ -38,7 +38,9 @@ internal static class MissionWeatherMap
 
     private static bool installed, stopped, diagnostics;
     private static object layer;
-    private static WeakReference mapRef, lastRejected, attachFor;
+    private static WeakReference mapRef, lastRejected, attachFor, heldChecked;
+    private static double nextHeldCheck;
+    private static bool heldTactical;
     private static Overlay overlay;
     private static double nextCheck, nextRegister, nextAttach, nextReport, projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs;
     private static int attachTries, layerFailures, pictures, redraws;
@@ -108,10 +110,31 @@ internal static class MissionWeatherMap
             if (map == null || ReferenceEquals(map, mapRef?.Target) || ReferenceEquals(map, lastRejected?.Target)) return;
             bool tactical = TacticalMapHost.IsTactical(map);
             var current = mapRef?.Target as Noesis.UIElement;
-            if (IceMapStyle.Adopt(tactical, current != null, current != null && current.IsVisible)) mapRef = new WeakReference(map);
+            // The held map counts as shown only while it is still the tactical map. The map of a
+            // mission that has ended lives on while this layer holds it and still reports itself
+            // visible, so by IsVisible alone the layer stayed on the session's first mission map
+            // (PC test of 24 Dec 2026, seen on the sea ice layer, which had the same rule). A
+            // popped-out copy of this mission's map is tactical like the held one and does not take it.
+            bool shown = current != null && current.IsVisible && (!tactical || TacticalMapHost.IsTactical(current));
+            if (IceMapStyle.Adopt(tactical, current != null, shown)) mapRef = new WeakReference(map);
             else if (!tactical) lastRejected = new WeakReference(map);
         }
         catch (Exception ex) { Stop("mission weather map layer stopped; the weather itself is unchanged", ex); }
+    }
+
+    // Is the held map still this mission's tactical map? Asked a few times a
+    // second. The map of a mission that has ended is held until the next
+    // one's map renders; nothing is worked out or drawn on it meanwhile.
+    private static bool HeldIsTactical(object map, double now)
+    {
+        bool another = !ReferenceEquals(heldChecked?.Target, map);
+        if (another || now >= nextHeldCheck)
+        {
+            if (another) heldChecked = new WeakReference(map);
+            nextHeldCheck = now + CheckEvery;
+            heldTactical = TacticalMapHost.IsTactical(map);
+        }
+        return heldTactical;
     }
 
     private static void TryEnsureLayer(double now)
@@ -138,6 +161,7 @@ internal static class MissionWeatherMap
         {
             double now = Now;
             var map = mapRef?.Target as MapControl.MapBase;
+            if (map != null && !HeldIsTactical(map, now)) map = null;
             bool running = MissionWeather.MapState(out var field, out double t, out _);
             if (!running && drawnField != null) { drawnField = null; geo = null; last = null; overlay?.Clear(); }
             if (shownFor != null && !ReferenceEquals(running ? field.Spec.Backdrop?.Grid : null, shownFor))
@@ -166,7 +190,8 @@ internal static class MissionWeatherMap
                     return;
                 }
                 attachTries = 0;
-                if (diagnostics) Api.Log("mission weather map: drawing on the tactical map (" + overlay.Placement + ")");
+                // once a mission: the proof in the log that the layer went to this mission's map
+                Api.Log("mission weather map: on this mission's tactical map (" + overlay.Placement + ")");
             }
             TryEnsureLayer(now);
             var data = field.Spec.Backdrop;

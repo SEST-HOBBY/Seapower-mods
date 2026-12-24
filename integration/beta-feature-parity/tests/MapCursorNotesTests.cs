@@ -58,8 +58,9 @@ static class MapCursorNotesTests
         CampaignPremises(dcmPath);
         CampaignBinding(rt, game, dcmPath);
         OwnPlugin(Path.GetFullPath(args[1]), rt, game);
+        EachBattlesMap(Path.GetFullPath(args[1]), rt);
         Console.WriteLine("Map cursor boxes: " + checks + " checks passed (rules; MNO's box and DCM's readout against Topographic Map's box at every cursor height, " + placements + " placements; Topographic Map "
-            + Sha(Path.Combine(topoFolder, "SeaPowerTopo.dll")).Substring(0, 8) + " and DCM " + Sha(dcmPath).Substring(0, 8) + " premises and bindings; no layer of MNO's follows the mouse itself); no Unity, no PC gameplay claim.");
+            + Sha(Path.Combine(topoFolder, "SeaPowerTopo.dll")).Substring(0, 8) + " and DCM " + Sha(dcmPath).Substring(0, 8) + " premises and bindings; no layer of MNO's follows the mouse itself; the mission weather layer goes to each mission's own map); no Unity, no PC gameplay claim.");
     }
 
     static string Sha(string path)
@@ -404,6 +405,57 @@ static class MapCursorNotesTests
             yield return type;
             foreach (TypeDefinition nested in Every(type.NestedTypes)) yield return nested;
         }
+    }
+
+    // The mission weather layer draws on each mission's own map. PC test of 24 Dec 2026 (Northern Watch 02
+    // played after a tropical mission in one game session): the sea ice layer was still on the first mission's
+    // map, so the Arctic mission had no ice on its map and no ice text for MNO's box. That map lives on while a
+    // layer holds it and still reports itself visible, and the rule took a new map only when the held one was
+    // gone or hidden. The sea ice layer's own fix is the sea ice thread's (the held map must still be
+    // rendering); the mission weather layer had the same rule and is fixed here: its held map counts as shown
+    // only while it is still the tactical map.
+    static void EachBattlesMap(string path, Assembly rt)
+    {
+        Type style = rt.GetType("Sest.RuntimeFixes.IceMapStyle", true);
+        MethodInfo adopt = style.GetMethod("Adopt", BindingFlags.NonPublic | BindingFlags.Static);
+        Check(adopt != null && adopt.GetParameters().Length == 3, "the rule both layers use: is the candidate tactical, is a map held, is it shown");
+        Func<bool, bool, bool, bool> rule = (candidate, held, shown) => (bool)adopt.Invoke(null, new object[] { candidate, held, shown });
+
+        // A game session as on the PC. A map: { visible, tactical }. "Shown" as 1.2.3 had it, and as it is now.
+        bool[] first = { true, true }, second = { true, true }, poppedOut = { true, true };
+        bool[] heldNow = null, heldBy123 = null;
+        Action<bool[]> renders = map =>
+        {
+            if (!ReferenceEquals(map, heldNow) && rule(map[1], heldNow != null, heldNow != null && heldNow[0] && (!map[1] || heldNow[1]))) heldNow = map;
+            if (!ReferenceEquals(map, heldBy123) && rule(map[1], heldBy123 != null, heldBy123 != null && heldBy123[0])) heldBy123 = map;
+        };
+        renders(first);
+        Check(ReferenceEquals(heldNow, first) && ReferenceEquals(heldBy123, first), "the first mission's map is taken");
+        first[1] = false;                       // its mission is over: no longer the tactical map, still "visible"
+        for (int frame = 0; frame < 600; frame++) renders(second);
+        Check(ReferenceEquals(heldBy123, first), "the fault: by visibility alone the layer stays on the first mission's map for the rest of the session");
+        Check(ReferenceEquals(heldNow, second), "now the next mission's map takes the layer");
+        for (int frame = 0; frame < 600; frame++) { renders(poppedOut); renders(second); }
+        Check(ReferenceEquals(heldNow, second), "a popped-out copy of the same mission's map does not take it while the main map shows");
+        second[0] = false;
+        renders(poppedOut);
+        Check(ReferenceEquals(heldNow, poppedOut), "it does when the main map is hidden");
+        bool[] other = { true, false };
+        renders(other);
+        Check(ReferenceEquals(heldNow, poppedOut), "a map that is not tactical never takes it");
+
+        using var assembly = AssemblyDefinition.ReadAssembly(path);
+        TypeDefinition layer = T(assembly.MainModule, "Sest.RuntimeFixes.MissionWeatherMap");
+        MethodDefinition render = M(layer, "AfterMapRender");
+        int asked = render.Body.Instructions.Count(i => (i.OpCode == OpCodes.Call || i.OpCode == OpCodes.Callvirt) && i.Operand is MethodReference m && m.Name == "IsTactical");
+        Check(Calls(render, "IceMapStyle", "Adopt") && Calls(render, "UIElement", "get_IsVisible") && asked >= 2,
+            "the mission weather layer asks whether its held map is still the tactical one (" + asked + " questions)");
+        MethodDefinition tick = M(layer, "MapTick");
+        Check(Calls(tick, "MissionWeatherMap", "HeldIsTactical"), "and works nothing out on a map that is no longer the mission's");
+        Check(tick.Body.Instructions.Any(i => i.OpCode == OpCodes.Ldstr && ((string)i.Operand).Contains("on this mission's tactical map (")), "and says in the log, once a mission, that it is on that mission's map");
+        // The storms layer takes every tactical map as it renders (no "held and shown" rule), so it never had the fault.
+        MethodDefinition storms = M(T(assembly.MainModule, "Sest.RuntimeFixes.WorldStorms"), "AfterMapRender");
+        Check(!Calls(storms, "IceMapStyle", "Adopt") && !Calls(storms, "UIElement", "get_IsVisible"), "the storms layer takes each battle's tactical map as it renders");
     }
 
     static void OwnPlugin(string path, Assembly rt, Assembly game)
