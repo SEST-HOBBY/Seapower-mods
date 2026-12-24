@@ -1,9 +1,9 @@
 MNO 1.2.4 | WHAT CHANGED (Runtime 1.16.0)
-Sea ice in battles: the ice is one level sheet at the sea's level, the sea is cut away
-under it to its drawn edge and lies calm in and beside the ice. This answers the tiled
-look and the water washing over the ice in a seaway. sest_runtime.ini [Runtime]
-SeaIceLevelSheet, SeaIceClipTexels, SeaIceClipErode and SeaIceCalm each bring back the
-1.2.3 behaviour for their part.
+Sea ice in battles: the ice is one level sheet at the sea's level with plates, cracks
+and snow drift drawn on it, and the sea is cut away under it to its drawn edge. This
+answers the tiled look and the water washing over the ice in a seaway. sest_runtime.ini
+[Runtime] SeaIceLevelSheet, SeaIceClipTexels and SeaIceClipErode each bring back the
+1.2.3 behaviour for their part; SeaIceSurface=0 gives plain white ice.
 Mission editor: the globe draws with the topographic map (with R.A.T.S. Topographic Map
 loaded), and place names come in by zoom instead of lying over each other with the whole
 globe in view (EditorPlacesByZoom=0 turns it off, =added thins only MNO's places).
