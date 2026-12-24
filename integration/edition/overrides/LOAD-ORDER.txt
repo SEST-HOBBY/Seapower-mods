@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.3 - standard load order
+MODERN NAVAL OPERATIONS 1.2.4 - standard load order
 
 215 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
@@ -244,7 +244,7 @@ PASTE-IN VERSION FOR USERSETTINGS.INI
 
 The Mod Manager's Mod Profiles can set the whole list above in
 one go. The lines at the end of this file are that list as a
-profile named MNO 1.3. To add it:
+profile named MNO 1.2.4. To add it:
 
 1. Let Steam finish downloading, start Sea Power once to the main
    menu, then quit.
@@ -253,10 +253,10 @@ profile named MNO 1.3. To add it:
    and press Enter. Right-click usersettings.ini (it may appear as
    usersettings) and choose Open with > Notepad.
 3. Go to the very end of usersettings.ini, start a new line, and
-   paste everything from [LoadOrderProfile_MNO 1.3] to the last
+   paste everything from [LoadOrderProfile_MNO 1.2.4] to the last
    line of this file. Change nothing else. Save and close.
 4. Start the game and open the Mod Manager. Under Mod Profiles,
-   press Load next to MNO 1.3: MNO Loader and Modern Naval
+   press Load next to MNO 1.2.4: MNO Loader and Modern Naval
    Operations move to the top and the list falls into this order.
    Optional Pacific 2027 portraits in GCO: subscribe to the main
    Pacific 2027 campaign (3820272150). Steam lists Pacific 2027
@@ -289,13 +289,13 @@ the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
 
 The same steps are pinned on MNO's Steam page as the discussion
-"Paste-in load order for MNO 1.3".
+"Paste-in load order for MNO 1.2.4".
 
 Pasted it twice, or an older MNO profile is in the file? The game
 reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
-[LoadOrderProfile_MNO 1.3]
+[LoadOrderProfile_MNO 1.2.4]
 NumberOfModFiles=215
 Mod1Directory=3857664985
 Mod2Directory=3849057685

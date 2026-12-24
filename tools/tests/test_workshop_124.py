@@ -1,4 +1,4 @@
-"""MNO 1.3: an update of the published 1.2.3 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.4: an update of the published 1.2.3 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -6,14 +6,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RELEASE = ROOT / "docs/releases/1.3"
+RELEASE = ROOT / "docs/releases/1.2.4"
 spec = importlib.util.spec_from_file_location("mno_13_rebuild", RELEASE / "rebuild.py")
 rebuild = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rebuild)
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.3 update over the published 1.2.3 item: files added, replaced and removed."""
+    """The 1.2.4 update over the published 1.2.3 item: files added, replaced and removed."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
@@ -22,7 +22,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_update_adds_replaces_and_removes_files_of_the_123_item(self):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
-                         (2, "1.3", "3849057685", "1.2.3"))
+                         (2, "1.2.4", "3849057685", "1.2.3"))
         added = set(self.files) - set(self.before)
         self.assertEqual((len(added), len(set(self.files) & set(self.before)), len(self.delete)), (34, 78, 4))
         self.assertEqual(len(self.manifest["known"]), len(self.before) + len(added) - len(self.delete))
@@ -62,7 +62,7 @@ class UpdateTests(unittest.TestCase):
     def test_the_lists_name_the_mods_of_this_update(self):
         order = rebuild.payload("LOAD-ORDER.txt").decode("utf-8")
         required = rebuild.payload("REQUIRED-MODS.txt").decode("utf-8")
-        self.assertIn("MNO 1.3", order)
+        self.assertIn("MNO 1.2.4", order)
         for text in (order, required):
             self.assertIn("3836992660", text)              # Swedish Armed Forces - Combined pack
             for gone in ("3829171147", "3681748718", "3673908868", "3762023575", "3587091564"):
@@ -82,7 +82,7 @@ class UpdateTests(unittest.TestCase):
     def test_the_texts_say_what_13_changes(self):
         old = ROOT / "docs/releases/1.2.3/update"
         new = RELEASE / "update"
-        self.assertEqual((old / "_info.ini").read_text().replace("Description=MNO 1.2.3. ", "Description=MNO 1.3. "),
+        self.assertEqual((old / "_info.ini").read_text().replace("Description=MNO 1.2.3. ", "Description=MNO 1.2.4. "),
                          rebuild.payload("_info.ini").decode("utf-8"))
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
         self.assertIn("%s buy entries." % format(len(world["catalogue"]), ","),
@@ -93,7 +93,7 @@ class UpdateTests(unittest.TestCase):
         source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
         version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
         text = rebuild.payload("plugins/SEST_RUNTIME_README.txt").decode("utf-8")
-        self.assertIn(f"MNO 1.3 | WHAT CHANGED (Runtime {version})", text)
+        self.assertIn(f"MNO 1.2.4 | WHAT CHANGED (Runtime {version})", text)
         self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", (RELEASE / "update/plugins/README.txt").read_text())
 
     def test_the_build_receipt_describes_this_checkout(self):

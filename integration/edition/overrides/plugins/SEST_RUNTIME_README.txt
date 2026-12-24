@@ -1,4 +1,4 @@
-MNO 1.3 | WHAT CHANGED (Runtime 1.16.0)
+MNO 1.2.4 | WHAT CHANGED (Runtime 1.16.0)
 Sea ice in battles: the ice is one level sheet at the sea's level, the sea is cut away
 under it to its drawn edge and lies calm in and beside the ice. This answers the tiled
 look and the water washing over the ice in a seaway. sest_runtime.ini [Runtime]

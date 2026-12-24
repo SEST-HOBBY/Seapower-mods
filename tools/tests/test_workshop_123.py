@@ -95,10 +95,10 @@ class CampaignTests(unittest.TestCase):
 class UpdateTests(unittest.TestCase):
     """The 1.2.3 update over the published 1.2.2 item: files added, replaced and removed.
 
-    1.2.3 is published and the sources have moved on to 1.3, so this class holds the record
+    1.2.3 is published and the sources have moved on to 1.2.4, so this class holds the record
     only. The checks that tie a release to the checkout (every file rebuilds from it, the
     README names the compiled Runtime, the build receipt describes its sources) are made for
-    1.3 in test_workshop_13.py; rebuild.py --check of 1.2.3 passes on commit 155f23bbe and
+    1.2.4 in test_workshop_124.py; rebuild.py --check of 1.2.3 passes on commit 155f23bbe and
     the record commits of its four small fixes, not here.
     """
 

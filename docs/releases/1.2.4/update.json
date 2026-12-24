@@ -1,7 +1,7 @@
 {
- "_comment": "MNO 1.3 as an update of the installed MNO 1.2.3 Workshop item 3849057685 (with its four small fixes of 23 December 2026). known: every path of the 1.3 item. files: every file 1.3 adds or replaces, with its SHA-256. delete: the 1.2.3 files 1.3 removes. baseline: the 1.2.3 bytes of the files 1.3 replaces or removes. sources: where rebuild.py looks for a file that is neither compiled nor in update/. published-1.2.3.sha256 beside this file lists the whole 1.2.3 item as Steam delivers it.",
+ "_comment": "MNO 1.2.4 as an update of the installed MNO 1.2.3 Workshop item 3849057685 (with its four small fixes of 23 December 2026). known: every path of the 1.2.4 item. files: every file 1.3 adds or replaces, with its SHA-256. delete: the 1.2.3 files 1.3 removes. baseline: the 1.2.3 bytes of the files 1.3 replaces or removes. sources: where rebuild.py looks for a file that is neither compiled nor in update/. published-1.2.3.sha256 beside this file lists the whole 1.2.3 item as Steam delivers it.",
  "format": 2,
- "release": "1.3",
+ "release": "1.2.4",
  "item": "3849057685",
  "over": "1.2.3",
  "sources": [

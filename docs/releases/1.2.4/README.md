@@ -1,4 +1,4 @@
-# Modern Naval Operations 1.3
+# Modern Naval Operations 1.2.4
 
 An update over the published 1.2.3 Workshop item 3849057685 and its four small fixes of 23 December 2026: 34 files added, 78 replaced and 4 removed, which makes an item of 6,570 files. **It is a candidate. It has not been published**, and the play test below is not complete.
 
@@ -17,11 +17,11 @@ For a later update: never publish this folder, the update files or the developme
 | Combat costs after Combat Cost Tracker's 23 December price list | `integration/combat-costs`, `superseded-by-author.json` |
 | The US Navy MH-60R built from United States Naval Aviation's file | `integration/allied-fixes/build_patch.py` |
 
-Left out on purpose: the price scale for Global Command Operations (the owner's choice is open; a career still starts with 3,500 points), the hull size files and the hold-fire change in the mission builder.
+Left out on purpose: the price scale for Global Command Operations (the owner's choice is open; a career still starts with 3,500 points), and the hull size files.
 
 ## Files
 
-`update.json` (format 2) lists every file the update adds or replaces with its SHA-256, the files it removes, the 1.2.3 bytes of both, and every path of the 1.3 item. `published-1.2.3.sha256` lists the published 1.2.3 item. The game's uploader measured 46 vessel files again when 1.2.3 went up; for the files this update replaces the list carries the bytes read from the installed item on 23 December 2026, for the others the bytes of the 1.2.3 record.
+`update.json` (format 2) lists every file the update adds or replaces with its SHA-256, the files it removes, the 1.2.3 bytes of both, and every path of the 1.2.4 item. `published-1.2.3.sha256` lists the published 1.2.3 item. The game's uploader measured 46 vessel files again when 1.2.3 went up; for the files this update replaces the list carries the bytes read from the installed item on 23 December 2026, for the others the bytes of the 1.2.3 record.
 
 `update/` holds the 18 files the builders do not reproduce, each worked out on the published bytes:
 
@@ -33,9 +33,9 @@ Left out on purpose: the price scale for Global Command Operations (the owner's 
 
 Every other file is the builders' output (`integration/dist/SEST_Integration`), a Generated Forces scenario (`integration/generated-forces`) or one of the edition's own texts (`integration/edition/overrides`): the Runtime's readme, `_info.ini`, and `LOAD-ORDER.txt` and `REQUIRED-MODS.txt`, which are the published texts with the list changes applied (14 entries out, the Swedish combined pack in the old Tridon slot).
 
-    python3 docs/releases/1.3/rebuild.py --check
-    python3 docs/releases/1.3/rebuild.py --plugins BUILT_PLUGINS --out NEW_FOLDER
-    python3 docs/releases/1.3/rebuild.py --item-list FILE
+    python3 docs/releases/1.2.4/rebuild.py --check
+    python3 docs/releases/1.2.4/rebuild.py --plugins BUILT_PLUGINS --out NEW_FOLDER
+    python3 docs/releases/1.2.4/rebuild.py --item-list FILE
 
 `docs/releases/1.2.3/rebuild.py --check` no longer passes on this checkout, by design: its receipt names the sources 1.2.3 was compiled from.
 

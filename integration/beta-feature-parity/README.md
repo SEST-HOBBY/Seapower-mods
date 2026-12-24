@@ -1833,7 +1833,7 @@ flat in the ice although the log says the calm sea is on, the ocean shader
 does not honour the mask: set `SeaIceCalm=0` (the lift cap goes back to 3 m).
 
 **Smooth edge, rounded far ice, surface picture (24 Dec 2026, for the update
-after 1.3).** Three more `[Runtime]` switches, each default on and each `0` =
+after 1.2.4).** Three more `[Runtime]` switches, each default on and each `0` =
 the look before it:
 
 - `SeaIceSmoothField`: the sheet (and the hull contact test, which must read
