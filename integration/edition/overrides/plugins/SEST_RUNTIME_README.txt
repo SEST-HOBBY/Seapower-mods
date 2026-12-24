@@ -1,3 +1,14 @@
+MNO 1.2.5 | WHAT CHANGED (Runtime 1.17.0)
+Combat costs (F11): the Player and Enemy headings are set like the totals, and every
+lost ship, submarine, aircraft and land unit is listed by type under its side with the
+number lost, the unit price and the line total.
+GCO pilot rest: the memorandum "The pilots are worn out" no longer comes for a squadron
+of uncrewed aircraft (sest_runtime.ini [Runtime] PilotRestCrewedOnly=0 brings it back).
+AGM-158C LRASM with the infrared seeker (four rounds from other mods): the seeker now
+switches on 25 nm from the aim point, sees 25 nm and looks 45 degrees wide, so a salvo
+fired from long range still finds a group that turned after launch. The figures are
+estimates; each is named in its SEST Stat Fixes file.
+
 MNO 1.2.4 | WHAT CHANGED (Runtime 1.16.0)
 Sea ice in battles: the ice is one level sheet at the sea's level with plates, cracks
 and snow drift drawn on it, and the sea is cut away under it to its drawn edge. This
@@ -152,6 +163,11 @@ Global Command Operations recon order
 - Dynamic Campaign Mod's Admiralty offers a cable-tap order from the second day of the war: a submarine holds a 30 NM ring at an enemy cable for 24 hours, then for seven days a daily "Cable tap" report covers the enemy's groups at sea, bases, commanders and intentions.
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
+
+Pilot rest memos for crewed squadrons only
+- Dynamic Campaign Mod sends a decision memo, "The pilots are worn out", when a squadron at one of your fields has flown three missions in a day: rest the squadron, rest two pilots or keep flying. MNO leaves that memo out for a squadron whose main aircraft type is uncrewed (an MQ-25 Stingray, MQ-28 Ghost Bat or MQ-9 squadron, for example). Crewed squadrons get it as before, with Dynamic Campaign Mod's own text and choices.
+- MNO tells an uncrewed type by its unit id, its name and its type line: a word for it (UAV, UCAV, CCA, drone, unmanned...), a designation that says so (MQ-, RQ-, XQ-, FQ-, QF-; WZ-, GJ-, BZK-, WJ-) or a name only uncrewed aircraft carry (Reaper, Global Hawk, Bayraktar...). No list of units is kept, so aircraft from any mod are covered in any Dynamic Campaign Mod campaign. Player.log says once per squadron when a memo is left out.
+- Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] PilotRestCrewedOnly=0, the memo comes for any squadron. If a type is told wrong, name its unit id in UncrewedAircraft or CrewedAircraft there.
 
 Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
 - [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry MNO's own fittings in its format and are handed over the same way; everything else MNO does for replenishment stays: the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").

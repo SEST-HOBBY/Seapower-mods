@@ -42,6 +42,12 @@ note). Run with DCM 1.0.6 on DCM's own campaigns it gives their published
         "<Sea Power>/Sea Power_Data/StreamingAssets/original/terrain/data/lowres.raw" \
         <campaign folder>
 
+Then copy the new file to `baked/sest-world-regions-2028/sectors.bin` in this
+folder and commit it. That copy is the source: `build_regions.py` copies it
+beside the campaign on every build (`sector_map.install`) and stops the build
+when it no longer fits, so `tools/build_all.py --from-scratch`, which deletes
+the pack folders, brings it back by itself.
+
 `sea_regions_world.json` must sit beside the campaign folder, as in the item.
 DCM's DLL and the game's heightmap are not ours and are never committed: read
 them from an installed game. The tool hash `e12854ceab6e9f3b` is the one DCM

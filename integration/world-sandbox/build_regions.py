@@ -147,6 +147,11 @@ def main():
     # Dynamic Campaign Mod 1.0.4 reads "seaRegions" from beside the campaign folders.
     import command_structure
     (PACK / command_structure.REGIONS_FILE).write_text(render(command_structure.regions_file()), encoding="utf-8")
+    # Dynamic Campaign Mod's baked sector map. Without it a Career has no fleet
+    # or sector commanders; the bake is committed, checked here against the
+    # bounds and regions just written (sector_map.py, sector-bake/README.md).
+    import sector_map
+    sector_map.install(output.parent)
     # Remove only our superseded generated menu entry. Never touch player saves.
     old_entry = PACK / "sest-world-sandbox" / "campaign.json"
     if old_entry.exists():

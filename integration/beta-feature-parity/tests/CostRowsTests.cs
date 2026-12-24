@@ -56,6 +56,70 @@ static class CostRowsTests
     // The compact mission panel: the same live report without its category and
     // item rows, MNO's wording, a Details button to the full window and back,
     // its own place and size, and the choice kept in a file of its own.
+    // Lost ships, aircraft and land units are listed by type under their count:
+    // how many, the unit price, the line total and the price's source; dearest
+    // first; a unit with no price shows "?" and still appears.
+    static void LossRows(Assembly runtime, Type ledgerType)
+    {
+        var lists = new Dictionary<string, Dictionary<string, Dictionary<string, string>>> {
+            ["weapon"] = Ini(Section("Costs")),
+            ["vessel"] = Ini(Section("Costs"), Section("plan_type_052d", "VesselCosts", "600000000"), Section("plan_type_054a", "VesselCosts", "340000000")),
+            ["aircraft"] = Ini(Section("Costs"), Section("plaaf_j-16", "AircraftCosts", "70000000")),
+            ["land"] = Ini(Section("Costs")),
+        };
+        var own = new Dictionary<string, Dictionary<string, Dictionary<string, string>>> {
+            ["weapon"] = Ini(), ["vessel"] = Ini(), ["aircraft"] = Ini(Section("plan_j-15", "AircraftCosts", "61000000")),
+        };
+        Func<string, string, Dictionary<string, string>> unit = (folder, reference) => new Dictionary<string, string>();
+        Type priceType = runtime.GetType("Sest.RuntimeFixes.CombatPrices", true);
+        object prices = priceType.GetConstructors(All).Single(c => c.GetParameters().Length == 4).Invoke(new object[] { lists, Ini(Section("Costs")), unit, own });
+        Type costs = runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true);
+        Type gameType = runtime.GetType("Sest.RuntimeFixes.CombatGameRecord", true), sideType = runtime.GetType("Sest.RuntimeFixes.CombatSideRecord", true);
+        object game = Activator.CreateInstance(gameType, true);
+        var sides = (IList)gameType.GetField("Sides", All).GetValue(game);
+        foreach (string name in new[] { "Player", "Enemy" })
+        {
+            object side = Activator.CreateInstance(sideType, true);
+            sideType.GetField("Name", All).SetValue(side, name);
+            if (name == "Enemy")
+            {
+                var lost = (Dictionary<string, long>)ledgerType.GetField("Ammo", All).GetValue(sideType.GetField("Platforms", All).GetValue(side));
+                lost["vessel:plan_type_054a"] = 1; lost["vessel:plan_type_052d"] = 1;
+                lost["aircraft:plaaf_j-16"] = 6; lost["aircraft:plan_j-15"] = 1; lost["aircraft:no_price_drone"] = 1;
+            }
+            sides.Add(side);
+        }
+        object view = costs.GetMethod("PricedLiveView", All).Invoke(null, new object[] { game, prices });
+        var rows = ((IEnumerable)view.GetType().GetField("DetailRows", All).GetValue(view)).Cast<object>().ToList();
+        var texts = rows.Select(r => Get<string>(r, "Text").Trim()).ToList();
+        Func<object, string> kindOf = r => Get<object>(r, "Kind").ToString();
+        int enemy = texts.IndexOf("Enemy - expenditure and losses");
+        int ships = texts.FindIndex(enemy, t => t.StartsWith("Ships & submarines destroyed: 2 | $940,000,000"));
+        int air = texts.FindIndex(enemy, t => t.StartsWith("Aircraft destroyed: 8 | $481,000,000 + ?"));
+        int land = texts.FindIndex(enemy, t => t.StartsWith("Land units destroyed: 0"));
+        Check(enemy >= 0 && ships > enemy && air == ships + 3 && land == air + 4, "Loss rows sit under their own count: " + string.Join(" / ", texts.Skip(Math.Max(enemy, 0))));
+        Check(texts[ships + 1] == "plan_type_052d ×1 @ $600,000,000 = $600,000,000 | vesselcosts.ini [plan_type_052d]" &&
+              texts[ships + 2] == "plan_type_054a ×1 @ $340,000,000 = $340,000,000 | vesselcosts.ini [plan_type_054a]", "Ships, dearest first, with price and source: " + texts[ships + 1] + " / " + texts[ships + 2]);
+        Check(texts[air + 1] == "plaaf_j-16 ×6 @ $70,000,000 = $420,000,000 | aircraftcosts.ini [plaaf_j-16]" &&
+              texts[air + 2] == "plan_j-15 ×1 @ $61,000,000 = $61,000,000 | sest_aircraft_costs.ini [plan_j-15]" &&
+              texts[air + 3].StartsWith("no_price_drone ×1 @ ? = ? | no "), "Aircraft by type; an unpriced one is still listed: " + texts[air + 1] + " / " + texts[air + 2] + " / " + texts[air + 3]);
+        Check(Enumerable.Range(1, 2).All(i => kindOf(rows[ships + i]) == "Item") && Enumerable.Range(1, 3).All(i => kindOf(rows[air + i]) == "Item"), "Loss rows are item rows (full window only)");
+        int player = texts.IndexOf("Player - expenditure and losses");
+        Check(texts.Skip(player + 1).Take(enemy - player - 1).All(t => !t.Contains(" ×")), "A side with no losses gets no rows");
+        var rules = runtime.GetType("Sest.RuntimeFixes.CostCompactRules", true);
+        var compact = ((IEnumerable)rules.GetMethod("Rows", All).Invoke(null, new object[] { view.GetType().GetField("DetailRows", All).GetValue(view) })).Cast<object>().ToList();
+        Check(compact.All(r => !Get<string>(r, "Text").Contains(" ×")), "The compact panel leaves the loss rows to the full window");
+
+        // The campaign report names each completed mission's losses too.
+        gameType.GetField("Name", All).SetValue(game, "Test mission");
+        var games = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(gameType));
+        games.Add(game);
+        object campaign = costs.GetMethod("PricedCampaignView", All).Invoke(null, new object[] { games, prices });
+        var campaignTexts = ((IEnumerable)campaign.GetType().GetField("DetailRows", All).GetValue(campaign)).Cast<object>().Select(r => Get<string>(r, "Text").Trim()).ToList();
+        int lostShips = campaignTexts.IndexOf("Enemy ships & submarines lost"), lostAir = campaignTexts.IndexOf("Enemy aircraft lost");
+        Check(lostShips > 0 && campaignTexts[lostShips + 1].StartsWith("plan_type_052d ×1") && lostAir == lostShips + 3 && campaignTexts[lostAir + 1].StartsWith("plaaf_j-16 ×6") &&
+              !campaignTexts.Contains("Enemy land units lost") && !campaignTexts.Contains("Player aircraft lost"), "Campaign report lists losses per mission: " + string.Join(" / ", campaignTexts));
+    }
     static void CompactPanel(Assembly runtime, Type ledgerType, object prices)
     {
         Type costs = runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true), rules = runtime.GetType("Sest.RuntimeFixes.CostCompactRules", true);
@@ -75,13 +139,18 @@ static class CostRowsTests
         Func<object, string> kindOf = r => Get<object>(r, "Kind").ToString();
         Check(full.Any(r => kindOf(r) == "Category") && full.Any(r => kindOf(r) == "Item"), "The full report has category and item rows");
         var compact = ((IEnumerable)rules.GetMethod("Rows", All).Invoke(null, new object[] { view.GetType().GetField("DetailRows", All).GetValue(view) })).Cast<object>().ToList();
-        Check(compact.All(r => kindOf(r) == "Section" || kindOf(r) == "Body" || kindOf(r) == "Spacer") && kindOf(compact.Last()) != "Spacer",
+        Check(compact.All(r => kindOf(r) == "PlayerSection" || kindOf(r) == "EnemySection" || kindOf(r) == "Body" || kindOf(r) == "Spacer") && kindOf(compact.Last()) != "Spacer",
             "The compact panel keeps headings and one-line amounts only, with no trailing gap");
         var texts = compact.Where(r => kindOf(r) != "Spacer").Select(r => Get<string>(r, "Text")).ToList();
         Check(texts.Count == 12 && texts[0] == "Player - expenditure and losses" && texts[1] == "Weapons expended: $540,000" &&
             texts[2].StartsWith("Ships & submarines destroyed: 0") && texts[3].StartsWith("Aircraft destroyed: 0") && texts[4].StartsWith("Land units destroyed: 0") &&
             texts[5].StartsWith("Stores lost with destroyed units:") && texts[6] == "Enemy - expenditure and losses" && texts[7] == "Weapons expended: $240,000",
             "Each side: its heading and five amounts in MNO's wording: " + string.Join(" / ", texts));
+        // Each side's heading is set like that side's total, not like a plain section.
+        var headings = full.Where(r => Get<string>(r, "Text").EndsWith(" - expenditure and losses")).Select(kindOf).ToList();
+        Check(headings.Count == 2 && headings[0] == "PlayerSection" && headings[1] == "EnemySection", "Side headings carry their side's kind: " + string.Join(", ", headings));
+        var summaryKinds = ((IEnumerable)view.GetType().GetField("SummaryRows", All).GetValue(view)).Cast<object>().Select(kindOf).ToList();
+        Check(summaryKinds[1] == "PlayerTotal" && summaryKinds[2] == "EnemyTotal", "Totals keep their kinds");
         var summary = ((IEnumerable)view.GetType().GetField("SummaryRows", All).GetValue(view)).Cast<object>().Select(r => Get<string>(r, "Text")).ToList();
         Check(summary.Count == 3 && summary[1].StartsWith("Player total  ") && summary[2].StartsWith("Enemy total  "), "Side totals stay above them in both layouts");
 
@@ -183,6 +252,7 @@ static class CostRowsTests
         Check(deckRows.Count == 3 && deckRows[1] == "usn_agm-114l (deck stock, est.) ×2 @ $100,000 = $200,000 | weaponcosts.ini [usn_agm-114l]", "A deck stock row prices the round itself and says it is deck stock: " + string.Join(" / ", deckRows));
         Check(deckRows[2] == "usn_agm-114l ×1 @ $100,000 = $100,000 | weaponcosts.ini [usn_agm-114l]", "The same round carried aboard stays its own row: " + string.Join(" / ", deckRows));
         CompactPanel(runtime, ledgerType, reference);
+        LossRows(runtime, ledgerType);
         Console.WriteLine("Cost row and SEST catalog fallback checks passed: " + checks + " assertions on in-memory catalogs; no game execution.");
     }
 }

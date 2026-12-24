@@ -70,6 +70,13 @@ internal static class NativeCostTypography
 				textBlock2.Foreground = Ink((row.Kind != CostLineKind.PlayerTotal) ? "#E3C4B0" : "#B7DEC5");
 				textBlock2.Margin = new Thickness(0f, 6f, 0f, 3f);
 				break;
+			case CostLineKind.PlayerSection:
+			case CostLineKind.EnemySection:
+				textBlock2.FontSize = 16f;
+				textBlock2.FontWeight = FontWeight.DemiBold;
+				textBlock2.Foreground = Ink((row.Kind != CostLineKind.PlayerSection) ? "#E3C4B0" : "#B7DEC5");
+				textBlock2.Margin = new Thickness(0f, 10f, 0f, 5f);
+				break;
 			case CostLineKind.Breakdown:
 				textBlock2.FontSize = 12f;
 				textBlock2.Foreground = Ink("#B6C4CE");
@@ -120,6 +127,11 @@ internal static class NativeCostTypography
 				case CostLineKind.Amount:
 					textBlock2.FontSize = 14f;
 					textBlock2.Margin = new Thickness(0f, 2f, 0f, 2f);
+					break;
+				case CostLineKind.PlayerSection:
+				case CostLineKind.EnemySection:
+					textBlock2.FontSize = 14f;
+					textBlock2.Margin = new Thickness(0f, 6f, 0f, 3f);
 					break;
 				case CostLineKind.Section:
 					textBlock2.Margin = new Thickness(0f, 6f, 0f, 3f);

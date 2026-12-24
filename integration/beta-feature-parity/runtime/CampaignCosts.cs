@@ -592,6 +592,11 @@ internal static class CampaignCosts
 		return (name == "Player") ? CostLineKind.PlayerTotal : ((!(name == "Enemy")) ? CostLineKind.Amount : CostLineKind.EnemyTotal);
 	}
 
+	private static CostLineKind SectionKind(string name)
+	{
+		return (name == "Player") ? CostLineKind.PlayerSection : ((!(name == "Enemy")) ? CostLineKind.Section : CostLineKind.EnemySection);
+	}
+
 	private static void Summary(CostView view, string name, Side side)
 	{
 		view.AddSummary(TotalKind(name), name + " total  " + side.Total.Text);
@@ -642,6 +647,9 @@ internal static class CampaignCosts
 				if (side4.Name == "Player" || side4.Name == "Enemy")
 				{
 					list.AddRange(Items(side4.Name + " weapons expended", side4.Spent, combatPrices));
+					list.AddRange(Losses(side4.Name + " ships & submarines lost", "vessel", side4.Platforms, combatPrices));
+					list.AddRange(Losses(side4.Name + " aircraft lost", "aircraft", side4.Platforms, combatPrices));
+					list.AddRange(Losses(side4.Name + " land units lost", "land", side4.Platforms, combatPrices));
 				}
 			}
 			list.Add(new CostReportLine(CostLineKind.Time, "   Completed: " + ((!item.CompletedAt.HasValue) ? "Not recorded" : item.CompletedAt.Value.ToString("d MMM yyyy HH:mm'Z'", CultureInfo.InvariantCulture))));
@@ -723,6 +731,50 @@ internal static class CampaignCosts
 		return list;
 	}
 
+	// One row per lost unit type of one kind ("vessel", "aircraft" or "land"):
+	// how many, the unit price, the line total and where the price came from.
+	// The platform ledger keys are "kind:reference", as PriceRaw reads them.
+	internal static List<CostReportLine> Losses(string label, string kind, InventoryLedger ledger, CombatPrices prices)
+	{
+		List<KeyValuePair<decimal, string>> rows = new List<KeyValuePair<decimal, string>>();
+		string folder = (kind == "vessel") ? "vessels" : ((!(kind == "aircraft")) ? "land_units" : "aircraft");
+		foreach (KeyValuePair<string, long> item in ledger.Ammo)
+		{
+			if (item.Value <= 0 || !item.Key.StartsWith(kind + ":", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			string reference = item.Key.Substring(kind.Length + 1);
+			CombatPrice combatPrice = Price(prices, kind, reference, folder);
+			if (combatPrice.Ignored)
+			{
+				continue;
+			}
+			decimal total = ((!combatPrice.Amount.HasValue) ? (-1m) : (combatPrice.Amount.Value * (decimal)item.Value));
+			string text = "      " + reference + " ×" + item.Value.ToString("N0", CultureInfo.InvariantCulture) + " @ " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(combatPrice.Amount.Value)) + " = " + ((!combatPrice.Amount.HasValue) ? "?" : Exact(total)) + " | " + (combatPrice.Source ?? "no price");
+			rows.Add(new KeyValuePair<decimal, string>(total, text));
+		}
+		List<CostReportLine> list = new List<CostReportLine>();
+		if (rows.Count == 0)
+		{
+			return list;
+		}
+		rows.Sort(delegate(KeyValuePair<decimal, string> a, KeyValuePair<decimal, string> b)
+		{
+			int num = b.Key.CompareTo(a.Key);
+			return (num != 0) ? num : string.Compare(a.Value, b.Value, StringComparison.OrdinalIgnoreCase);
+		});
+		if (label != null)
+		{
+			list.Add(new CostReportLine(CostLineKind.Category, "   " + label));
+		}
+		foreach (KeyValuePair<decimal, string> row in rows)
+		{
+			list.Add(new CostReportLine(CostLineKind.Item, row.Value));
+		}
+		return list;
+	}
+
 	private static void Categories(CostView view, InventoryLedger ledger, CombatPrices prices, string noun)
 	{
 		SortedDictionary<string, CombatAmount> sortedDictionary = new SortedDictionary<string, CombatAmount>(StringComparer.OrdinalIgnoreCase);
@@ -771,7 +823,7 @@ internal static class CampaignCosts
 			if (!(side2.Name != "Player") || !(side2.Name != "Enemy") || side.Total.Count != 0 || !(side.Total.Known == 0m))
 			{
 				costView.AddSummary(TotalKind(side2.Name), side2.Name + " total  " + side.Total.Text);
-				costView.AddDetail(CostLineKind.Section, side2.Name + " - expenditure and losses");
+				costView.AddDetail(SectionKind(side2.Name), side2.Name + " - expenditure and losses");
 				costView.AddDetail(CostLineKind.Body, "Weapons expended: " + Full(side.Weapons));
 				Categories(costView, side2.Spent, combatPrices, "expended");
 				foreach (CostReportLine row in Items("Items", side2.Spent, combatPrices))
@@ -779,8 +831,20 @@ internal static class CampaignCosts
 					costView.AddDetail(row.Kind, row.Text);
 				}
 				costView.AddDetail(CostLineKind.Body, "Ships & submarines destroyed: " + side.Ships.Count + " | " + Full(side.Ships));
+				foreach (CostReportLine lost in Losses(null, "vessel", side2.Platforms, combatPrices))
+				{
+					costView.AddDetail(lost.Kind, lost.Text);
+				}
 				costView.AddDetail(CostLineKind.Body, "Aircraft destroyed: " + side.Air.Count + " | " + Full(side.Air));
+				foreach (CostReportLine lost in Losses(null, "aircraft", side2.Platforms, combatPrices))
+				{
+					costView.AddDetail(lost.Kind, lost.Text);
+				}
 				costView.AddDetail(CostLineKind.Body, "Land units destroyed: " + side.Land.Count + " | " + Full(side.Land));
+				foreach (CostReportLine lost in Losses(null, "land", side2.Platforms, combatPrices))
+				{
+					costView.AddDetail(lost.Kind, lost.Text);
+				}
 				costView.AddDetail(CostLineKind.Body, "Stores lost with destroyed units: " + Full(side.Stores));
 				Categories(costView, side2.Stores, combatPrices, "lost");
 				foreach (CostReportLine row2 in Items("Items", side2.Stores, combatPrices))

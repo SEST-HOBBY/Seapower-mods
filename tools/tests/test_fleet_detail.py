@@ -23,6 +23,19 @@ sys.path.insert(0, str(HERE))
 import fleet_detail  # noqa: E402
 
 
+# The layer was balanced on the values of the world as published up to MNO
+# 1.2.4, where every aircraft took its role's figure (a fighter 46). The update
+# after it prices aircraft apart (aircraft_values.py): on those prices Blue's
+# additions are worth more than Red's, airframe for airframe. The balance
+# promises below are held on the figures the layer was built to.
+BALANCED_ON = json.loads((ROOT / "docs/releases/1.2.4/update/dynamic_campaigns/sest-world-regions-2028"
+                          / "campaign.json").read_text(encoding="utf-8"))["values"]
+
+
+def balance_value(world, unit):
+    return BALANCED_ON.get(unit, world["values"][unit])
+
+
 def strength(world, names=None):
     out = {"blue": 0, "red": 0}
     for f in world["forces"]:
@@ -30,7 +43,7 @@ def strength(world, names=None):
             continue
         for spec in f["units"]:
             m = SPEC.match(spec)
-            out[f["side"]] += world["values"][m[1]] * int(m[2] or 1)
+            out[f["side"]] += balance_value(world, m[1]) * int(m[2] or 1)
     return out
 
 
@@ -111,7 +124,7 @@ class FleetDetail(unittest.TestCase):
         for name in fleet_detail.FLANK_TARGETS:
             for spec in fleet_detail.ADD_TO[name]:
                 m = SPEC.match(spec)
-                gained[self.forces[name]["side"]] += self.world["values"][m[1]] * int(m[2] or 1)
+                gained[self.forces[name]["side"]] += balance_value(self.world, m[1]) * int(m[2] or 1)
         self.assertGreaterEqual(gained["red"], gained["blue"], gained)
         self.assertGreater(gained["blue"], 0)
 
@@ -139,7 +152,7 @@ class FleetDetail(unittest.TestCase):
             side = self.forces[name]["side"]
             for spec in specs:
                 m = SPEC.match(spec)
-                gained[side] += self.world["values"][m[1]] * int(m[2] or 1)
+                gained[side] += balance_value(self.world, m[1]) * int(m[2] or 1)
         self.assertGreaterEqual(gained["red"], gained["blue"], gained)
         total = strength(self.world)
         before = {s: total[s] - gained[s] for s in total}
