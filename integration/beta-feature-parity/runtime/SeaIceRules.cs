@@ -1219,6 +1219,7 @@ internal struct IceChunkSpec
     internal IceCarveSnapshot Carve; // ship channels cut into the field (null: none)
     internal bool Detail;         // near chunk: draw discrete floes (SeaIceFloes) where the ice is drift ice; false: the pack field only
     internal int FloeCells;       // with Detail: cells per side when any of the chunk is drift ice (0: Cells)
+    internal double EdgeDropM;    // > 0 (SeaIceEdgeSlope): outline points lie this far below the freeboard, so floes have no vertical side above the sea
     internal double FieldKm;      // > 0 (far chunks, SeaIceFarSmooth): contour the one-octave field at this scale, not the pack field
     internal int ClipTexels;      // raster the drawn ice at about this many texels per side for the ocean clip (0: no raster)
     internal bool Calm;           // with ClipTexels: also the wave damping per texel
@@ -1327,7 +1328,8 @@ internal static class IceMesher
                 for (int k = 0; k < count; k++)
                 {
                     double ek = e0 + poly[k * 3] * h, nk = n0 + poly[k * 3 + 1] * h;
-                    double y = s.FreeboardM + (poly[k * 3 + 2] > 0 ? s.RidgeM * SeaIceField.Ridge(ek, nk, s.Seed) : 0);
+                    // a point on the outline lies EdgeDropM lower (SeaIceEdgeSlope): the top slopes into the sea over the outline's cell
+                    double y = s.FreeboardM + (poly[k * 3 + 2] > 0 ? s.RidgeM * SeaIceField.Ridge(ek, nk, s.Seed) : -s.EdgeDropM);
                     Add(verts, (ek - s.CentreEastKm) * 1000, y, (nk - s.CentreNorthKm) * 1000);
                 }
                 // the top polygon's face normal (Newell; the corner walk is counter-clockwise seen from above)
@@ -1612,6 +1614,10 @@ internal static class IceSheetRule
     // offset (0..1) that anchors the picture in the battle frame, so it runs on across chunk borders.
     internal static double SurfaceTileM(int level) => level <= 0 ? 256.0 : level == 1 ? 1024.0 : 4096.0;
     internal static double SurfaceOffset(double centreKm, double tileM) { double t = centreKm * 1000.0 / tileM; return t - Math.Floor(t); }
+    // SeaIceEdgeSlope: how far an outline point lies below the freeboard: down to EdgeUnderM under the
+    // level sea, whatever the lift, and never below the slab's underside.
+    internal const double EdgeUnderM = 0.3;
+    internal static double EdgeDrop(double freeboardM, double liftM, double draftM) => Math.Max(0.0, Math.Min(freeboardM + (liftM > 0 ? liftM : 0.0) + EdgeUnderM, freeboardM + draftM - 0.5));
     internal const double LevelDraftM = 6.0, LevelLiftM = 3.0, LevelLiftCalmM = 1.0;
     internal const double OverlapScale = 1.001; // chunks drawn 0.1 % larger: 0.5, 2 and 8 m over each neighbour, no hairline of sea between two tops
     internal static double LevelLift(double hsM, double overrideM, bool calm)
