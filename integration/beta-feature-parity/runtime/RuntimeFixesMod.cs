@@ -224,6 +224,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// player the enemy's cable for the side taken (Global Command Operations:
 			// Blue or Red; WorldCableTap.cs). Binds DCM on its own, never throws.
 			WorldCableTap.Start(assembly, Policy.TextOption(lines, "WorldCableTap", "1") == "1");
+			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
+			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
+			// On, a squadron whose main aircraft type is uncrewed gets none
+			// (PilotRest.cs; the type's id, name and type line decide,
+			// UncrewedRules.cs). UncrewedAircraft and CrewedAircraft name unit ids
+			// the rule gets wrong. Any DCM campaign; binds DCM on its own, never
+			// throws.
+			PilotRest.Start(assembly, Policy.TextOption(lines, "PilotRestCrewedOnly", "1") == "1",
+				Policy.TextOption(lines, "UncrewedAircraft", ""), Policy.TextOption(lines, "CrewedAircraft", ""));
 			// Beta only, default on: WorldCommanders=0 in [Runtime] shows this
 			// pack's campaigns Dynamic Campaign Mod's commander book exactly as
 			// DCM gives it. On, the book DCM attaches to a campaign of this pack
