@@ -2203,7 +2203,8 @@ static class SeaIceTests
         Check(Index(tick, i => Calls(i, "Sest.RuntimeFixes.SeaIceMap", "TryEnsureLayer")) >= 0, "the Layers menu entry is retried from every tick, not only on a grid rebuild");
         Check(tick.Body.Instructions.Count(i => Field(i, Code.Stsfld, "Sest.RuntimeFixes.SeaIceMap", "attachTries") && i.Previous != null && i.Previous.OpCode.Code == Code.Ldc_I4_0) >= 2,
               "the attach retry count starts again for each tactical map and after an attach succeeds (ten tries per map, not per session)");
-        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "OnMove");
+        // The readout is the layer's section of MNO's one box beside the cursor (MapCursorNotes): Overlay.Note(x, y).
+        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "Note");
         Check(Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapStyle", "BattlePercent")) >= 0 && Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapGeometry", "Sample")) < 0, "the readout reads the battle's tile value, not the drawn grid");
         Check(Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "ShipsOn")) >= 0 && Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "SubsOn")) >= 0, "the readout follows SeaIceShips / SeaIceSubmarines");
         var render = map.Methods.Single(m => m.Name == "AfterMapRender");
