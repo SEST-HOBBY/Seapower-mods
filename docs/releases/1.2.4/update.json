@@ -1976,15 +1976,15 @@
   },
   {
    "path": "plugins/editor-places/air-bases.ini",
-   "sha256": "ed8903a3898409203dceaf4aea2823498eeaba7918fb69bc0b6b1ca39d109bb3"
+   "sha256": "2f4e8dc368d53000d28a724c6e98b835cc6a38534c1ff84e180bf61d1cca85e0"
   },
   {
    "path": "plugins/editor-places/cities.ini",
-   "sha256": "7e36bec26638b81eb6795a1bd7afd2f0871da3a51640628f8663a7ea5bd743cb"
+   "sha256": "9ff74745c989424cd7314f6686113ea0693d0f881fd0a67f48f6ee0b5904e014"
   },
   {
    "path": "plugins/editor-places/naval-bases.ini",
-   "sha256": "366cee99637f11822acec1a77872ed059bc5a6ddceb9c992464115afe42d2fb5"
+   "sha256": "d7c40990e2e3984cc1a11033d586d811752567098eca19c997746e969d36cd9a"
   },
   {
    "path": "plugins/sest_runtime.ini",
