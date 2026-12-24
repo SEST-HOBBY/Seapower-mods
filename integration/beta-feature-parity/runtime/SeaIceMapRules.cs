@@ -467,13 +467,17 @@ internal static class IceMapGeometry
     // A fill ring in Path mini-language, only when every point projects and
     // no step jumps (a ring cut by the globe's limb or a wrap would fill a
     // wrong wedge, so it is left out). True when appended.
+    // A point that "projects" to infinity or millions of pixels away is not on the map: two such points
+    // in a row passed the jump test (infinity - infinity is NaN, and NaN > jump is false) and their
+    // text would spoil the whole band's geometry, so the ring is left out.
+    internal const double MaxViewCoordinate = 1e7;
     internal static bool AppendRing(StringBuilder data, IList<double[]> ring, StormMapGeometry.Project project, double maxJump)
     {
         if (ring == null || ring.Count < 4) return false;
         var xs = new double[ring.Count]; var ys = new double[ring.Count];
         for (int i = 0; i < ring.Count; i++)
         {
-            if (!project(ring[i][0], ring[i][1], out xs[i], out ys[i]) || double.IsNaN(xs[i]) || double.IsNaN(ys[i])) return false;
+            if (!project(ring[i][0], ring[i][1], out xs[i], out ys[i]) || !(Math.Abs(xs[i]) <= MaxViewCoordinate) || !(Math.Abs(ys[i]) <= MaxViewCoordinate)) return false;
             if (i > 0 && (Math.Abs(xs[i] - xs[i - 1]) > maxJump || Math.Abs(ys[i] - ys[i - 1]) > maxJump)) return false;
         }
         for (int i = 0; i < ring.Count - 1; i++)

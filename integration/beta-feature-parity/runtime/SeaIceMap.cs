@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -76,6 +77,8 @@ internal static class SeaIceMap
     private static DateTime gridDate, pendingDate;
     private static readonly IceLandCache landCache = new IceLandCache();
     private static int maskLand, maskAsked;
+    // per fill band at the last redraw: rings drawn, rings in the band, length of the geometry text (diagnostics)
+    internal static readonly int[] FillKept = new int[IceMapStyle.BandFloors.Length], FillRings = new int[IceMapStyle.BandFloors.Length], FillChars = new int[IceMapStyle.BandFloors.Length];
     private static double projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs, nextAttach;
     private static int attachTries;
     private static int maskNext;
@@ -317,6 +320,7 @@ internal static class SeaIceMap
                     "grid " + grid.Rows + " x " + grid.Cols + " at " + grid.CellLat.ToString("0.##", CultureInfo.InvariantCulture) + " x " + grid.CellLon.ToString("0.##", CultureInfo.InvariantCulture) + " deg, " +
                     grid.South.ToString("0.0", CultureInfo.InvariantCulture) + " to " + grid.North.ToString("0.0", CultureInfo.InvariantCulture) + "N, max " + Pct(grid.MaxPercent) + ", " + grid.IceCells + " ice cells" +
                     (grid.Land == null ? "" : ", land mask")) + (pending == null ? "" : "; next grid " + pending.Rows + " x " + pending.Cols + (pending.Land == null ? "" : ", mask " + maskNext + " of " + pending.Land.Length)) +
+                    "; fill rings drawn of made by band " + string.Join(", ", Enumerable.Range(0, FillKept.Length).Select(i => FillKept[i] + "/" + FillRings[i] + " (" + FillChars[i] + " chars)")) +
                     "; " + rebuilds + " grid(s), " + redraws + " redraw(s), last " + lastRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms, max " + maxRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms; land cache " + landCache.Count + " (hits " + landCache.Hits + ", misses " + landCache.Misses + ")");
             }
         }
@@ -570,7 +574,9 @@ internal static class SeaIceMap
             {
                 if (bands == null) { fill[i].Data = null; continue; }
                 var data = new StringBuilder();
-                foreach (var ring in bands[i]) IceMapGeometry.AppendRing(data, ring, project, jump);
+                int kept = 0;
+                foreach (var ring in bands[i]) if (IceMapGeometry.AppendRing(data, ring, project, jump)) kept++;
+                FillKept[i] = kept; FillRings[i] = bands[i].Count; FillChars[i] = data.Length;
                 fill[i].Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString());
             }
             var ed = new StringBuilder();

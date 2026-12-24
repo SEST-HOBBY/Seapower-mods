@@ -1726,6 +1726,14 @@ static class SeaIceTests
         // Fill.
         var bands = IceMapGeometry.Fill(g, 15);
         {
+            // a ring whose points "project" to infinity is left out and writes nothing (two infinities in a row pass the jump test)
+            var far = new List<double[]> { new[] { 80.0, 10.0 }, new[] { 80.0, 11.0 }, new[] { 80.2, 11.0 }, new[] { 80.2, 10.0 }, new[] { 80.0, 10.0 } };
+            var text = new System.Text.StringBuilder();
+            Check(!IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = double.PositiveInfinity; y = 5; return true; }, 500) && text.Length == 0, "map fill: a ring at infinity is left out");
+            Check(!IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = 3e7; y = 5; return true; }, 500) && text.Length == 0, "map fill: a ring millions of pixels away is left out");
+            Check(IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = lo * 20; y = -la * 20; return true; }, 500) && text.Length > 0 && !text.ToString().Contains("Infinity") && !text.ToString().Contains("NaN"), "map fill: an ordinary ring is drawn");
+        }
+        {
             // 24 Dec 2026: no fill ring runs on for more than MaxRunDegrees of longitude (a ring is drawn only
             // when all of it projects, so a ring along a whole row of heavy pack was left out), and cutting
             // the runs loses no cell: the March pack north of Svalbard, as in the PC test at 81.5N 38E
