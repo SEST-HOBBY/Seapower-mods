@@ -9,7 +9,7 @@
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
-# ini save fix, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# ini save fix, terrain lookup, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), gridded weather data sets and the sensors' weather in DCM
@@ -107,6 +107,7 @@ t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
 t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
+t TerrainLookupTests "$here/TerrainLookupTests.cs"
 t LoadOrderOfferTests "$here/LoadOrderOfferTests.cs" "$beta/runtime/LoadOrderOfferRules.cs"
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
@@ -190,6 +191,7 @@ run deck-stock-costs mono "$out/DeckStockTests.exe"
 run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
 run load-order-entry mono "$out/LoadOrderOfferTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/edition/overrides/LOAD-ORDER.txt"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"

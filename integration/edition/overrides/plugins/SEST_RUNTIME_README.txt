@@ -19,6 +19,10 @@ Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended
 Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
 of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0
 turns it off).
+Frame rate: with R.A.T.S. Topographic Map loaded, the game searched every ticked mod's
+folder on disk for one height file in every frame. MNO now has it look only in the
+folders that hold terrain files; the file it finds is the same (TerrainLookup=0 turns
+it off).
 
 MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
 Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command

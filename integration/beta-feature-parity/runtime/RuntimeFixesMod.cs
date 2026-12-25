@@ -466,6 +466,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
 			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
 			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
+			// Default on (owner, 25 Dec 2026: work on the stuttering): a terrain
+			// file is no longer looked for in every mod folder each time, which
+			// R.A.T.S. Topographic Map asks for on every frame (TerrainLookup.cs).
+			// TerrainLookup=0 keeps the game's own search.
+			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
 			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
 			// loadouts"): an aircraft offers every load any ticked mod lists
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
