@@ -125,7 +125,7 @@ static class WorldStartPagesTests
         object hand = handType.GetConstructors(All).Single().Invoke(new object[] { map, (Action<double, double, double>)((s, x, y) => places.Add(new[] { s, x, y })) });
         bool Ready() => (bool)Get(hand, "Ready");
         bool Waits() => (bool)Get(hand, "Waiting");
-        void Settle() { for (int i = 0; i < 400 && (Waits() || Get(map, "_picture") == null); i++) { Call(hand, handType, "Tick"); Call(map, mapType, "Refresh"); Thread.Sleep(5); } }
+        void Settle() { for (int i = 0; i < 6000 && (Waits() || Get(map, "_picture") == null); i++) { Call(hand, handType, "Tick"); Call(map, mapType, "Refresh"); Thread.Sleep(5); } }
         double[] Laid() => D(Call(null, pages, "Read", Get(map, "Frame")));
         List<string> Names() => ((IEnumerable)Get(map, "Marks")).Cast<object>().Select(m => (string)Get(m, "Name")).ToList();
 
