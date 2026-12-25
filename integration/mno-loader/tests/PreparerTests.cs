@@ -183,13 +183,15 @@ static class PreparerTests
         }
         // One Keel-only adapter fixes an image the fork starts as published,
         // from its own pins: the Ghost Shark editor 0.6.12 (KeelReview.GhostShark.cs).
-        Check(keelOnlyAdapted.Count == 4 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
-            keelOnlyAdapted.All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
+        // The four JMSDF Fleet plugins (KeelReview.Jmsdf.cs) are in no other table.
+        var keelOnlyNew = keelOnlyAdapted.Where(h => !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
+        Check(keelOnlyAdapted.Count == 8 && keelOnlyNew.Count == 4 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.Except(keelOnlyNew).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
             keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 4 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
-            + "the Ghost Shark editor 0.6.12, one of the fork's pins), 5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 8 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");

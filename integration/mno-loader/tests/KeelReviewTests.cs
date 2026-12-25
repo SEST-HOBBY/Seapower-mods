@@ -46,6 +46,13 @@ static class KeelReviewTests
     const string GhostShark = "be708ae173363bcb0d78e9bf139faa0a8fe4211ef1ef37ffc7141aa559dd4269";
     const string ClmSelector = "e2ea6a7f81d218f0da82139070e9d0ea402093b9185eca2e5ea6b7dafa751b76";
     const string ClmBeta = "694e86cfd3818f9b3496a9215aa2afa2d2ae387d41625031195dc8a3042e8bc5";
+    static readonly (string File, string Sha, string Audit)[] Jmsdf = {
+        ("jmsdf_akizuki_faj.dll", "0625e871c9bb73c5a1921fdaa57a12e57c75d610df4f585165101b348aa80d4c", null),
+        ("js_soryu_sonar_variant.dll", "d60ceb59ae4fb7449ff83acf5028e9e59ecc170a5bef8ff32be1babc0466ca61", "museum-lookup=1"),
+        ("js_soryu_tcm.dll", "fe16f359eac25f0032064036ce6cfe9b39abd32cbf9589912604e09288aa3de4", "launch-lookup=1, launch-state-names=2"),
+        ("js_taigei_bow.dll", "88355f3c8e3c3f1ec047de59a37bf2249e347d01186d10b582b3bff788e9a09c", "launch-lookup=1, launch-state-names=2"),
+        ("js_taigei_fittings.dll", "ceeef70982b6467475361b097dc7a78b430950edb72add8558a122a91945918d", "launch-lookup=1, launch-state-names=2"),
+    };
     // In Keel's order within the folder (by file name).
     static readonly (string File, string Sha)[] Clm = {
         ("LoadoutManager.dll", "4b33fd669740b2c9a56c90366d81f64cf896a8b0a97da9c9a12a907c45a38ddc"),
@@ -227,6 +234,39 @@ static class KeelReviewTests
                 Check(added.Count == 0 && !names.Contains("MNO.Preparer"), "it gains no assembly reference (" + String.Join(", ", added) + ")");
                 Check(written.Assembly.Name.Name == original.Assembly.Name.Name && written.Assembly.Name.Version == original.Assembly.Name.Version,
                     "it keeps its assembly name and version");
+            }
+        }
+
+        // JMSDF Fleet v1.4.3 (3814016483, read from the PC on 26 Dec 2026): four
+        // plugins whose lookups MNO completes (KeelReview.Jmsdf.cs), and the
+        // Akizuki launcher, which loads as published.
+        // tests/JmsdfLookupProbe.cs runs the plugins' own start on both images.
+        string jmsdf = Path.Combine(images, "3814016483");
+        if (!Directory.Exists(jmsdf)) {
+            Console.WriteLine("NOT RUN JMSDF Fleet checks: no workshop/keel-review/3814016483 images in the references folder");
+        } else {
+            foreach (var x in Jmsdf) {
+                string path = Path.Combine(jmsdf, x.File);
+                Check(File.Exists(path) && Sha(path) == x.Sha, "captured JMSDF Fleet image " + x.File + " is " + x.Sha.Substring(0, 8));
+                Check(claims.Contains(x.Sha) == (x.Audit != null), "MNO " + (x.Audit != null ? "claims " : "does not claim ") + x.File);
+                var answer = Ask(path, x.Sha);
+                Check((string)answer["Decision"] == (x.Audit == null ? "Unchanged" : "Use") && (string)answer["Audit"] == x.Audit,
+                    x.File + " is " + (x.Audit == null ? "Unchanged" : "Use with audit " + x.Audit) + ": " + Show(answer));
+                if (x.Audit == null || answer["Path"] is not string fixedPath) continue;
+                Check(!((string[])answer["Warn"]).Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal)), x.File + " names no missing game member: " + Show(answer));
+                Check(fixedPath.StartsWith(cache, StringComparison.Ordinal) && Path.GetFileName(fixedPath) == x.File, "its fixed image is in Keel's cache folder (" + fixedPath + ")");
+                using var resolver = new DefaultAssemblyResolver();
+                foreach (string folder in new[] { managed, core, mod }) resolver.AddSearchDirectory(folder);
+                var read = new ReaderParameters { AssemblyResolver = resolver };
+                using var original = ModuleDefinition.ReadModule(path, read);
+                using var written = ModuleDefinition.ReadModule(fixedPath, read);
+                var changed = original.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)
+                    .Where(m => !SameBody(m, written.GetType(m.DeclaringType.FullName)?.Methods.SingleOrDefault(n => n.FullName == m.FullName))).ToList();
+                Check(changed.Count == 1 && changed[0].DeclaringType.Name == "Entry" && changed[0].Name == "TriggerEntryPoint",
+                    "only its start, which looks the game's methods up, changed (" + String.Join("; ", changed.Select(m => m.FullName)) + ")");
+                Check(written.Assembly.Name.FullName == original.Assembly.Name.FullName &&
+                    written.AssemblyReferences.Select(a => a.Name).All(n => original.AssemblyReferences.Any(a => a.Name == n)),
+                    "it keeps its name and version and names no new assembly");
             }
         }
 

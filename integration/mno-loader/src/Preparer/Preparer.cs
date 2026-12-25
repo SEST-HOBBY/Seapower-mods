@@ -26,6 +26,7 @@ public sealed class Preparer
     private readonly object gate = new();
     private MnoPass pass;
     private PassTiming timing;
+    private WorkerRoom room;
 
     public Preparer() { }
 
@@ -90,6 +91,8 @@ public sealed class Preparer
             // Touch the claim table here, on the main thread.
             _ = BetaAssemblyPolicy.MnoClaims();
             pass = next;
+            room?.Restore();
+            room = WorkerRoom.Make((Get(info, "Dlls") as ICollection)?.Count ?? 0);
             timing = PassTiming.Begin(next.CacheRoot, clock.ElapsedMilliseconds, next.NativeFileSha256);
         }
     }
@@ -111,6 +114,7 @@ public sealed class Preparer
                 decision = MnoDecision.Make(MnoDecision.KeepOut, "MNO Loader could not check this DLL (" + e.GetType().Name + ": " + e.Message + ")");
             }
             timing?.Prepared(clock.ElapsedMilliseconds, decision.Decision, path);
+            room?.Answered();
             return new Dictionary<string, object>(StringComparer.Ordinal) {
                 ["Decision"] = decision.Decision,
                 ["Path"] = decision.Decision == MnoDecision.Use ? decision.Path : null,
