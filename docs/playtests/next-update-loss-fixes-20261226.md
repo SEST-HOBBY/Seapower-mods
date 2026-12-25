@@ -10,7 +10,7 @@ the game yet**.
 | Start window section 1: the map moves (drag), zooms (wheel) and resets (right-click) | `runtime/WorldStartPages.cs` | `WorldStartPages=0` |
 | Start window section 2: a line on what each strength and flaw says about the officer. They are role-play only in Dynamic Campaign Mod | the same | the same |
 | Main menu warning when MNO Loader did not finish its pass | `runtime/LoaderCheck.cs` | `LoaderCheck=0` |
-| MNO Loader: Ghost Shark editor and four JMSDF Fleet plugins start on the beta (a fifth with them); more room for a late answer | `integration/mno-loader` | none |
+| MNO Loader: Ghost Shark editor and four JMSDF Fleet plugins start on the beta (a fifth with them); a pass holds its own thread-pool places, so Keel's 30 s limit is not missed while the game loads its files | `integration/mno-loader` | none |
 | Release check of two game starts | `tools/compare_starts.py` | none |
 
 The start chart labels are not carried over: 1.0.7 keeps base names apart itself.
@@ -19,6 +19,7 @@ The start chart labels are not carried over: 1.0.7 keeps base names apart itself
 
 - Rebuild the Runtime and the UI plugin (`DcmImages.cs`, `DcmContracts.cs` and the ini changed), and MNO Loader. A new Loader makes Keel ask its Trust question once more, so ship every Loader change together.
 - `tools/tests/test_workshop_127.py` fails in three tests on this branch, as on any branch with changes after 1.2.7: they pin that release's ini, receipt and version.
+- MNO Loader and Keel's 30 s limit: the first PC start with the first version (minimum raised by 32) missed it again; `src/Preparer/WorkerRoom.cs` was rewritten after that and has not run in the game yet. Do two or three starts, since the old version also passed some. Good: no "did not finish the pass" in `Keel-log.txt`. For the figures see "MNO Loader] Pass:" there and `BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/mno-timing.txt` (last two columns: when a call came in, and the gap before it, in ms).
 - `beta-api-regressions` in the Loader's tests fails at "held set is exactly the reviewed 18 images", and fails the same way on the 1.2.7 base.
 - Release gate: play the published MNO and the candidate once each on both game versions, the same way, then `python3 tools/compare_starts.py <old Keel-log.txt> <new Keel-log.txt>`. Anything it lists as LOST is fixed or named in the known issues.
 
