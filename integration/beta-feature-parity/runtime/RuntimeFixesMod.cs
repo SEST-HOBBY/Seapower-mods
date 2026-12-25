@@ -389,10 +389,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// same sensor checks read DCM's weather where each one happens
 			// instead of the weather under the camera (BattleZones.cs); 0 keeps
 			// the one weather for every sensor there.
+			// PlacedWeather=1 (default): weather a mission's author draws in the
+			// mission editor plays in the mission: a map symbol labelled "WX ..."
+			// (a circle, oval, rectangle, polygon or line) is a rain area, a
+			// storm, fog, snow or an area of scattered showers that moves as its
+			// label says, and "WX detailed", "WX historical" and "WX single"
+			// switch the mission's weather (PlacedWeatherRules.cs); 0 ignores them.
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
-					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1");
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1",
+					Policy.TextOption(lines, "PlacedWeather", "1") == "1");
 			}
 			// Default on: InfraredSeekerWeather=0 in [Runtime] leaves every
 			// infrared missile seeker locking at its clear-air range in any
