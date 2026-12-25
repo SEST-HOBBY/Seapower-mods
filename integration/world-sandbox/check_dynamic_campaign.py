@@ -375,6 +375,28 @@ def main():
     # Submarines added by submarines.py: every (nation, unit) says how well it
     # stands for the real class, and a boat named on an "exact" mapping must be
     # a hull the game has, or Dynamic Campaign Mod sails the class default.
+    # Every named ship is a hull the game has in service that year, spelled the
+    # game's way, or is declared in "standIns" (hull_name_match.py). Anything
+    # else Dynamic Campaign Mod logs at every start as a ship it has no hull of.
+    # The pass runs with the region layers (build_regions.world), so the
+    # source campaign they start from is not held to it.
+    import hull_name_match
+    for uid, n, force_name, _type in (hull_name_match.unmatched(d) if d.get("seaRegions") else []):
+        sest.append(f"{force_name}: {uid} '{n}' is neither a hull the game has in service "
+                    "nor declared in \"standIns\"")
+    surface_named = set()
+    for f in d.get("forces", []):
+        if f.get("type", "Surface") != "Surface":
+            continue
+        for u in f.get("units", []):
+            m = SPEC.match(u)
+            if m and m.group("names"):
+                surface_named.update(f"{m.group('uid')} named {n}".lower()
+                                     for n in m.group("names").split("; "))
+    for entry in d.get("standIns", []):
+        if entry.lower() not in surface_named:
+            sest.append(f"standIns: \"{entry}\" is not a ship a surface force names "
+                        "(Dynamic Campaign Mod refuses the campaign)")
     from submarines import MAPPINGS, SUB_ADD, SUB_BASES
     nation_of = {k: b.get("nation") for k, b in bases.items()}
     hulls = game_hull_names()

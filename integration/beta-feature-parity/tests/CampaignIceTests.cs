@@ -435,10 +435,17 @@ static class CampaignIceTests
         Check(Index(Method(effects2, "Update"), i => Calls(i, ns + "Core.Sim.WeatherEffects", "UpdateCaps")) >= 0 &&
               Index(stepTo, i => Calls(i, ns + "Core.Sim.WeatherEffects", "Update")) >= 0 && Index(stepTo, i => Calls(i, ns + "Core.Sim.WeatherEffects", "UpdateCaps")) >= 0,
               "StepTo runs UpdateCaps twice a step (WeatherEffects.Update, then before Movement): the postfix runs twice, so it caches per group");
-        var line = Method(mod.GetType(ns + "UI.Strategy.FleetViewModel"), "Line");
+        // 1.0.4 to 1.0.6: FleetViewModel.Line. 1.0.7: FleetViewModel.Texts, which hands the speed text to FleetLines.AtSea.
+        bool hasLine = mod.GetType(ns + "UI.Strategy.FleetViewModel").Methods.Any(x => x.Name == "Line");
+        var line = Method(mod.GetType(ns + "UI.Strategy.FleetViewModel"), hasLine ? "Line" : "Texts");
+        if (!hasLine)
+            Check(Index(line, i => Calls(i, ns + "Core.Sim.FleetLines", "AtSea")) > Index(line, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "{0:0} kn (out of fuel, heavy seas)") &&
+                  Method(mod.GetType(ns + "Core.Sim.FleetLines"), "AtSea").Parameters.Select(p => p.Name).SequenceEqual(new[] { "leaving", "port", "eta", "speed", "mission" }) &&
+                  line.Parameters[0].ParameterType.FullName == ns + "UI.Strategy.FleetGroupRow",
+                  "1.0.7: Texts(FleetGroupRow, ...) formats the out-of-fuel speed, then FleetLines.AtSea(leaving, port, eta, speed, mission) writes the line");
         Check(Index(line, i => i.OpCode.Code == Code.Ldstr && (string)i.Operand == "{0:0} kn (out of fuel, heavy seas)") > Index(line, i => Calls(i, ns + "Core.Sim.Movement", "HeldByWeather")) &&
               Index(line, i => Calls(i, ns + "Core.Sim.Movement", "SpeedText")) > 0 && line.Body.CodeSize > 100,
-              "FleetViewModel.Line formats an out-of-fuel group's \"(out of fuel, heavy seas)\" itself (SpeedText only otherwise; 437 bytes, not inlined)");
+              "the fleet list formats an out-of-fuel group's \"(out of fuel, heavy seas)\" itself (SpeedText only otherwise; not inlined)");
         Check(mod.Types.SelectMany(t => new[] { t }.Concat(t.NestedTypes)).SelectMany(t => t.Methods)
                  .Count(m => m.HasBody && m.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldstr && ((string)i.Operand).Contains("out of fuel, heavy seas"))) == 1,
               "no other DCM text says \"out of fuel, heavy seas\"");
@@ -477,7 +484,8 @@ static class CampaignIceTests
         bool ok = (bool)Call(ci, "Bind", new[] { typeof(Assembly), typeof(Assembly) }, dcm, game);
         Check(ok, "CampaignIce.Bind binds the reviewed Dynamic Campaign Mod: " + LastLines(3));
         Check(Lines("campaign ice bind: Logistics.SpeedOf(TaskForce, IUnitCatalog) : Double ok") == 1 && Lines("campaign ice bind: MapPerf.HideWeather : Boolean ok") == 1 &&
-              Lines("campaign ice bind: FleetViewModel.Line(TaskForce, Int64) : String ok") + Lines("campaign ice bind: FleetViewModel.Line(TaskForce, String) : String ok") == 1 &&
+              Lines("campaign ice bind: FleetViewModel.Line(TaskForce, Int64) : String ok") + Lines("campaign ice bind: FleetViewModel.Line(TaskForce, String) : String ok") +
+              Math.Min(Lines("campaign ice bind: FleetViewModel.Texts(FleetGroupRow, ...) : Void ok"), Lines("campaign ice bind: FleetLines.AtSea(String, String, String, String, String) : String ok")) == 1 &&
               Lines("campaign ice bind: movement delegates compiled ok") == 1,
               "the full-speed source, the weather toggle, the fleet line and the compiled delegates bind");
         Check(Lines("campaign ice bind: ") >= 64 && Lines(" MISSING") == 0 && Lines("all members of the reviewed Dynamic Campaign Mod bound") == 1,
@@ -799,12 +807,31 @@ static class CampaignIceTests
             var api = ci.Assembly.GetType("Sest.RuntimeFixes.Api", true);
             Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) },
                  movement.GetMethod("SpeedText", All, null, new[] { moverType }, null), ci, "AfterSpeedText", "sest.test.campaign-ice-speed");
-            Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) },
-                 T(dcm, "UI.Strategy.FleetViewModel").GetMethod("Line", All, null, new[] { tfType, typeof(string) }, null) ??
-                 T(dcm, "UI.Strategy.FleetViewModel").GetMethod("Line", All, null, new[] { tfType, typeof(long) }, null), ci, "AfterFleetLine", "sest.test.campaign-ice-speed");
+            var fleetView = T(dcm, "UI.Strategy.FleetViewModel");
+            var oldLine = fleetView.GetMethod("Line", All, null, new[] { tfType, typeof(string) }, null) ?? fleetView.GetMethod("Line", All, null, new[] { tfType, typeof(long) }, null);
+            if (oldLine != null)
+                Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) }, oldLine, ci, "AfterFleetLine", "sest.test.campaign-ice-speed");
+            else
+            {
+                // 1.0.7: the real FleetLines.AtSea, patched, for the group Texts is writing.
+                var atSea = T(dcm, "Core.Sim.FleetLines").GetMethod("AtSea", All, null, new[] { typeof(string), typeof(string), typeof(string), typeof(string), typeof(string) }, null);
+                Call(api, "Postfix", new[] { typeof(MethodInfo), typeof(Type), typeof(string), typeof(string) }, atSea, ci, "AfterFleetAtSea", "sest.test.campaign-ice-speed");
+                var rowType = T(dcm, "UI.Strategy.FleetGroupRow");
+                object rowOf(object tf) { var r = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(rowType); rowType.GetField("Group", All).SetValue(r, tf); return r; }
+                string AtSea(object tf, string speed)
+                {
+                    if (tf != null) ci.GetMethod("BeforeFleetTexts", All).Invoke(null, new[] { rowOf(tf) });
+                    try { return (string)atSea.Invoke(null, new object[] { null, null, null, speed, null }); }
+                    finally { ci.GetMethod("FleetTextsDone", All).Invoke(null, null); }
+                }
+                string heavy = string.Format(CultureInfo.InvariantCulture, "{0:0} kn (out of fuel, heavy seas)", Speed(dry));
+                Check(AtSea(dry, heavy).Contains("2 kn (out of fuel, ice)") && !AtSea(dry, heavy).Contains("heavy seas"), "1.0.7: the fleet list's line for an out-of-fuel group the ice holds reads " + AtSea(dry, heavy));
+                Check(AtSea(open, "5 kn (out of fuel, heavy seas)").Contains("(out of fuel, heavy seas)"), "1.0.7: a group the ice does not hold keeps DCM's out-of-fuel text");
+                Check(AtSea(null, heavy).Contains("heavy seas"), "1.0.7: outside Texts (no group taken) AtSea's line is DCM's own");
+            }
         }
         catch (Exception e) { error = e.GetType().Name + ": " + e.Message; }
-        Check(error == null, "the runtime's SpeedText and FleetViewModel.Line postfixes patch under Harmony (" + error + ")");
+        Check(error == null, "the runtime's SpeedText and fleet-list postfixes patch under Harmony (" + error + ")");
         Apply(edge);
         Check((string)Call(movement, "SpeedText", new[] { moverType }, edge) == "14 kn (ice)" && (string)Call(movement, "SpeedText", new[] { moverType }, open) == "20 kn",
               "DCM's own SpeedText, patched, reads \"14 kn (ice)\" in ice and \"20 kn\" in open water");

@@ -370,7 +370,8 @@ static class WorldOperationsTests
                 File.ReadAllText("integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json"), def.GetType() });
             // 232 since the world builder makes the published world (1.3): the 196 bases, the 14
             // Arctic bases of 1.2.3 and the 22 southern bases added on the published file in 1.2.2.
-            Check(((IList)Field(revised, "bases")).Count == 232, "Captured DCM deserializes all 232 world bases of the published world (196, 14 Arctic, 22 southern)");
+            // 268 with the 36 bases of Africa and Antarctica (25 Dec 2026, after 1.2.5).
+            Check(((IList)Field(revised, "bases")).Count == 268, "Captured DCM deserializes all 268 world bases (196, 14 Arctic, 22 southern, 36 in Africa and Antarctica)");
             var stages = (IList)((IDictionary)Field(revised, "ranks"))["blue"];
             Check(stages.Count == 8 && (int)Field(stages[7], "renown") == 10500, "Captured native rank definitions accept all eight reachable command stages");
             // Admiralty fixtures come from DCM's own completion path: Admiralty.End

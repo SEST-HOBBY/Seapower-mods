@@ -56,13 +56,13 @@ ADD_TO = {
     # JMSDF: the Taigei class (SS-513 to SS-517 by 2028) and the last Soryus
     # with lithium batteries, Oryu and Toryu.
     "2nd Submarine Flotilla": [
-        "jmsdf_ss_taigei x3 named SS-513 Taigei; SS-514 Hakugei; SS-515 Jingei"],
+        "jmsdf_ss_taigei x3 named Taigei SS-513; Hakugei SS-514; Jingei SS-515"],
     "1st Submarine Flotilla": [
-        "jmsdf_ss_taigei x2 named SS-516 Raigei; SS-517 Chogei",
-        "jmsdf_ss_oryu x2 named SS-511 Oryu; SS-512 Toryu"],
+        "jmsdf_ss_taigei x2 named Raigei SS-516; Chōgei SS-517",
+        "jmsdf_ss_oryu x2 named Ōryū SS-511; Tōryū SS-512"],
     # The first ASEV, due in commission in 2028, and the Kongos' sister ships.
     "JMSDF Kure District harbour": [
-        "jmsdf_cg_asev", "jmsdf_ddg_kongo_bmd named DDG-174 Kirishima"],
+        "jmsdf_cg_asev", "jmsdf_ddg_kongo_bmd named Kirishima DDG-174"],
     # US: Virginia Block IV boats at Groton and Pearl Harbor.
     "Submarine Squadrons 4 and 12": ["usn_ssn_virginia_block4 x2"],
     "Submarine Squadrons 1 and 7": ["usn_ssn_virginia_block4"],
@@ -82,12 +82,12 @@ ADD_TO = {
         "wp_ssbn_borei_a x2 named K-552 Knyaz Oleg; K-553 Generalissimus Suvorov"],
         # Black Sea Fleet: the Project 22160 patrol ships.
     "Novorossiysk (Black Sea Fleet) harbour": [
-        "wp_pk_bykov x2 named Vasily Bykov (368); Dmitry Rogachev (375)"],
+        "wp_pk_bykov x2 named Vasily Bykov 368; Dmitry Rogachev 375"],
     "Russian Eastern Mediterranean detachment": [
-        "wp_skr_admiral_grigorovich_rsa named Admiral Essen (751)"],
+        "wp_skr_admiral_grigorovich_rsa named Admiral Essen"],
     # Allies: India's first Project 17A frigates, Korea's newer frigates,
     # the Philippine Navy's Pohang-class transfers.
-    "Mumbai (Western Naval Command) harbour": ["ins_ffg_nilgiri x2 named INS Nilgiri; INS Udaygiri"],
+    "Mumbai (Western Naval Command) harbour": ["ins_ffg_nilgiri x2 named (F33) Nilgiri; (F35) Udaygiri"],
     "Jinhae Naval Base harbour": ["ko_ffg-811 x2"],
     "Subic Bay Naval Base harbour": [
         "pn_ffg-150 named FF-150 BRP Jose Rizal", "ko_pcc-756_pn named PS-39 BRP Conrado Yap"],
@@ -105,7 +105,7 @@ NEW_FORCES = [
     # --- Blue: United States -------------------------------------------------
     dict(name="CVN-78 Gerald R. Ford group", base="usa_norfolk_naval_station_norfolk",
          type="Surface", at=[34.5, 19.5],
-         units=["usn_cvn_gerald_r_ford named CVN-78 Gerald R. Ford",
+         units=["usn_cvn_gerald_r_ford named Gerald R. Ford CVN-78",
                 "usn_ddg_burke_f1_062_late named DDG-61 Ramage",
                 "usn_ddg_burke_f2_075_late named DDG-74 McFaul",
                 "usn_ddg_burke_f2a_113 named DDG-116 Thomas Hudner",
@@ -146,14 +146,14 @@ NEW_FORCES = [
     # so the group is at sea off Sydney.
     dict(name="HMAS Hobart task group", base="aus_stirling_hmas_stirling", type="Surface",
          at=[-34.3, 151.6],
-         units=["ran_ddg_hobart_alt_late x3 named DDG 39 HMAS Hobart; DDG 41 HMAS Brisbane; "
-                "DDG 42 HMAS Sydney",
-                "ran_ffh_anzac named FFH 153 HMAS Stuart",
+         units=["ran_ddg_hobart_alt_late x3 named Hobart DDG 39; Brisbane DDG 41; "
+                "Sydney DDG 42",
+                "ran_ffh_anzac named Stuart (MH-60R) FFH-153",
                 "ran_aor_supply named A195 HMAS Supply"], cargo="full"),
     dict(name="HMAS Canberra amphibious group", base="aus_stirling_hmas_stirling",
          type="Surface", at=[-11.9, 129.6],
-         units=["ran_lhd_canberra_late named L02 HMAS Canberra",
-                "ran_ffh_anzac named FFH 155 HMAS Ballarat"]),
+         units=["ran_lhd_canberra_late named Canberra (Amphibious) L02",
+                "ran_ffh_anzac named Ballarat (MH-60R) FFH-155"]),
     dict(name="Ghost Shark XL-AUV flotilla", base="aus_stirling_hmas_stirling", type="Surface",
          at=[-31.6, 114.9],
          units=["ran_ghost_shark_torpedo2_esm x3 named Ghost Shark GS-01; Ghost Shark GS-03; "
@@ -176,17 +176,17 @@ NEW_FORCES = [
     # --- Blue: Japan -------------------------------------------------------------
     dict(name="JS Kaga escort flotilla", base="home_jpn_kure", type="Surface", at=[33.2, 133.9],
          units=["jmsdf_cvm_kaga named DDH-184 Kaga",
-                "jmsdf_ddg_kongo_bmd named DDG-176 Chokai",
-                "jmsdf_dd_akizuki x2 named DD-115 Akizuki; DD-118 Fuyuzuki"]),
+                "jmsdf_ddg_kongo_bmd named Chōkai DDG-176",
+                "jmsdf_dd_akizuki x2 named Akizuki DD-115; Fuyuzuki DD-118"]),
     dict(name="JS Izumo escort flotilla", base="home_jpn_yokosuka", type="Surface",
          at=[34.4, 139.9],
-         units=["jmsdf_ddh_izumo named DDH-183 Izumo",
-                "jmsdf_ddg_kongo_bmd named DDG-175 Myoko",
-                "jmsdf_dd_akizuki x2 named DD-116 Teruzuki; DD-117 Suzutsuki",
-                "jmsdf_aoe_mashu named AOE-426 Oumi"]),
+         units=["jmsdf_ddh_izumo named JS Izumo DDH-183",
+                "jmsdf_ddg_kongo_bmd named Myōkō DDG-175",
+                "jmsdf_dd_akizuki x2 named Teruzuki DD-116; Suzutsuki DD-117",
+                "jmsdf_aoe_mashu named Ōmi AOE-426"]),
     dict(name="Mogami-class frigate division", base="home_jpn_kure", type="Surface",
          at=[37.0, 133.5],
-         units=["jmsdf_ffg_mogami x4 named FFM-5 Yubetsu; FFM-6 Natori; FFM-7 Niyodo; FFM-8 Agano"],
+         units=["jmsdf_ffg_mogami x4 named Yūbetsu FFM-8; Natori FFM-9; Niyodo FFM-7; Agano FFM-6"],
          patrol=[[37.0, 133.5], [38.6, 135.8], [36.6, 136.4]]),
     dict(name="Iwakuni Air Base F-35B (JASDF)", base="ops_jpn_iwakuni", type="Air",
          units=["jasdf_f-35b x8"]),
@@ -241,8 +241,8 @@ NEW_FORCES = [
     # --- Red: Russia (outside the Northern Flank box) -----------------------------------
     dict(name="Pacific Fleet surface action group", base="home_rus_vladivostok", type="Surface",
          at=[41.6, 133.8],
-         units=["wp_bpk_udaloy_98 named Admiral Panteleyev (548)",
-                "rfn_cvt_20380_7-12 x2", "rfn_cvt_20385 named Gremyashchiy (337)"],
+         units=["wp_bpk_udaloy_98 named Admiral Panteleyev BPK-461",
+                "rfn_cvt_20380_7-12 x2", "rfn_cvt_20385 named Gremyashchiy 337"],
          patrol=[[41.6, 133.8], [40.2, 135.6], [39.0, 134.0]]),
     dict(name="Knevichi Airfield Su-30SM2", base="ops_rus_knevichi", type="Air",
          units=["wp_su-30sm2 x12"]),

@@ -12,13 +12,31 @@ internal static class DcmImages
         "b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25", // 1.0.4 (played 2026-11-28)
         "c6b7b7b112b7547baf9498688c41cdb102aa1008a3d0c2ee8421062ebd4ae30c", // 1.0.5 (reviewed 2026-12-15)
         "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e", // 1.0.6 (reviewed 2026-12-18)
+        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce", // 1.0.7 (reviewed 2026-12-25)
     };
 
     internal static readonly string[] ReviewedVersions = {
         "1.0.4",
         "1.0.5",
         "1.0.6",
+        "1.0.7",
     };
+
+    // "hash|feature|reason": features not carried over to an image that is
+    // otherwise reviewed. Dynamic Campaign Mod keeps its own behaviour there.
+    internal static readonly string[] Withheld = {
+        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce|the GCO side choice|its start pages were rebuilt; the Blue or Red choice has not been fitted to them yet",
+        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce|the GCO start chart labels|its new Start page draws its own map of the starts",
+    };
+
+    // The reason a feature is withheld on this image, or null.
+    internal static string WithheldReason(string sha256, string feature)
+    {
+        string start = (sha256 ?? "").Trim().ToLowerInvariant() + "|" + feature + "|";
+        foreach (string row in Withheld)
+            if (row.StartsWith(start, StringComparison.Ordinal)) return row.Substring(start.Length);
+        return null;
+    }
 
     internal static bool IsReviewed(string sha256) =>
         Array.IndexOf(ReviewedHashes, (sha256 ?? "").Trim().ToLowerInvariant()) >= 0;
@@ -36,7 +54,10 @@ internal static class DcmImages
             i => ReviewedVersions[i] + " (" + ReviewedHashes[i].Substring(0, 8) + ")"));
 
     // Null when the image is reviewed, else the reason a feature stays off.
-    internal static string Refusal(string sha256, string feature) => IsReviewed(sha256) ? null
-        : feature + " requires a reviewed Dynamic Campaign Mod image (" + Listed() + "); this one is " + Name(sha256)
-          + ", so Dynamic Campaign Mod runs as its author ships it";
+    internal static string Refusal(string sha256, string feature) => !IsReviewed(sha256)
+        ? feature + " requires a reviewed Dynamic Campaign Mod image (" + Listed() + "); this one is " + Name(sha256)
+          + ", so Dynamic Campaign Mod runs as its author ships it"
+        : WithheldReason(sha256, feature) is string reason
+            ? feature + " is not carried over to Dynamic Campaign Mod " + Name(sha256) + " (" + reason + ")"
+            : null;
 }

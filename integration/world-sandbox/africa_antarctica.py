@@ -285,7 +285,7 @@ FORCES = [
     _force("RAF Ascension Island A400M Atlas", "afr_uk_ascension", "Air", ["uk_a400m_airdroop-para"]),
     _force("RAF Ascension Island Voyager", "afr_uk_ascension", "Air", ["uk_a330_mrtt"]),
     _force("Las Palmas Naval Base harbour", "afr_esp_las_palmas", "Surface",
-           ["ae_opv_meteoro x2 named Rayo (P-42); Tornado (P-44)"]),
+           ["ae_opv_meteoro x2 named P42 Rayo; P44 Tornado"]),
     _force("Gando Air Base Eurofighter", "afr_esp_gando", "Air", ["spa_ef2000 x8"]),
     _force("Le Port (Reunion) frigates", "south_reunion", "Surface",
            ["fr_ffg_lafayette_version_opv x2 named Floreal (F730); Nivose (F732)"]),

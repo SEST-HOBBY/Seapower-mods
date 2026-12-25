@@ -1,3 +1,15 @@
+MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
+Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command
+Operations run on it again: weather, storms and sea ice on the campaign map, restationing
+by Fly Out, the commanders and their names, the battle briefing, pilot rest for crewed
+squadrons only and the rest. On 1.0.7 the sea-ice speed note is written into its new
+fleet list. Two additions stand down on 1.0.7 and say so in the log, because it rebuilt
+the pages they belonged to: the Blue or Red side choice (a new GCO career starts on the
+Blue side) and MNO's labels on the old start chart (its new Start page draws its own
+map). Both still run on 1.0.4 to 1.0.6.
+On the stable public beta, MNO Loader 1.2.1 is needed as well: without it Dynamic
+Campaign Mod 1.0.7 cannot draw task groups on the campaign map.
+
 MNO 1.2.5 | WHAT CHANGED (Runtime 1.17.0)
 Combat costs (F11): the Player and Enemy headings are set like the totals, and every
 lost ship, submarine, aircraft and land unit is listed by type under its side with the

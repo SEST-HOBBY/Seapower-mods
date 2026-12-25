@@ -1,0 +1,56 @@
+# Land grid bake for Global Command Operations
+
+Dynamic Campaign Mod (DCM, Workshop 3813157776) reads three baked files beside
+a campaign's `campaign.json` for its land war: `land_cells.bin`,
+`land_raster.bin` and `land_borders.bin`. Its Campaign Editor writes them on
+save. MNO builds `campaign.json` with Python, so they are baked here.
+
+`land_cells.bin` stores a hash of what it was baked from. When `campaign.json`
+no longer gives that hash, DCM logs at every campaign start
+
+    Land map: the land cells of 'Global Command Operations (GCO)' were baked
+    from an older campaign.json (its land, bases, cities or straits)
+
+and goes on with the old grid. MNO 1.2.2 to 1.2.5 shipped the 1.2.2 grid
+(campaign hash `96d69ed91b3dd941`) while bases were added, so every log had
+that line (play test of 25 December 2026).
+
+## When to bake again
+
+Bake again when any of these changes in `campaign.json`:
+
+- `bounds` or `landGridOrigin`
+- a strait that is not a land link
+- `landNations`
+- a base's `id`, `kind`, `lat` or `lon`, or the order or number of bases
+- a key city (`keyCities`, or the cities of a `landWar` region)
+
+Forces, fleets, prices, the `ground` section and the divisions are not inputs.
+`land_map.py` computes the same hash in Python: `build_regions.py` stops the
+build when the committed bake no longer fits, and
+`tools/tests/test_gco_land_map.py` fails.
+
+## How
+
+The program calls DCM's own `LandBaker.BakeCampaign` by reflection, with the
+arguments its Campaign Editor passes on save. Run with DCM 1.0.6 on the MNO
+1.2.2 `campaign.json` it gives the three published 1.2.2 files byte for byte
+(checked 25 December 2026).
+
+    dotnet build -c Release integration/world-sandbox/land-bake
+    dotnet integration/world-sandbox/land-bake/bin/Release/net8.0/land-bake.dll \
+        <Workshop>/3813157776/DynamicCampaignMod.dll \
+        <campaign folder>/campaign.json \
+        "<Sea Power>/Sea Power_Data/StreamingAssets/original/terrain/data/lowres.raw" \
+        <Workshop>/3813157776/editor/world \
+        integration/world-sandbox/land-bake/baked/sest-world-regions-2028
+
+`--hash <DynamicCampaignMod.dll> <campaign.json>` prints the hash DCM wants,
+without baking. The world folder holds DCM's `countries.json` and its Natural
+Earth 1:50m country borders. DCM's DLL, that folder and the game's heightmap
+are not ours and are never committed: read them from an installed game.
+`sea_regions_world.json` must sit beside the campaign folder, as in the item.
+
+Baked 25 December 2026 for the campaign with the Africa and Antarctica bases
+(268 bases): 450 cells, campaign hash `9cff49090f773622`, heightmap hash
+`abaf775e0a098ddb`.
