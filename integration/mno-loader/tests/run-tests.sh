@@ -113,7 +113,7 @@ t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain
 MONO_PATH="$deps" t keel-mods mono "$work/KeelModTests.exe" "$work/keel-mods" "$build" "$fork/AnchorChain.dll" "$refs" "$forkmods" \
     "$root/integration/beta-feature-parity/candidates/R16-20261125" "$work/keel-scratch" \
     "$work/scratch/BepInEx/cache/Keel-prepared/io.github.sest-hobby.mno-loader" ${ac110:+"$ac110"}
-for mode in plain pass; do
+for mode in plain during before calm; do
     MONO_PATH="$deps:$build" t "worker-room-$mode" mono "$work/WorkerRoomTests.exe" "$build" "$refs" "$work/worker-room" "$mode"
 done
 # MNO's Keel-only review needs the authors' own images, which only a PC

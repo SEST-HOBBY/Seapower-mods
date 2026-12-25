@@ -218,10 +218,10 @@ static class PreparerTests
         // in Keel's order with the decision Keel got; diagnostics only.
         var timing = File.ReadAllLines(Path.Combine(cacheRoot, "mno-timing.txt"));
         var called = dlls.Where(d => rows[d].Called).ToArray();
-        Check(timing.Length == 3 + called.Length && timing[0] == "format=1" && timing[1].StartsWith("begin-pass-ms=", StringComparison.Ordinal)
+        Check(timing.Length == 3 + called.Length && timing[0] == "format=2" && timing[1].StartsWith("begin-pass-ms=", StringComparison.Ordinal)
             && long.TryParse(timing[1].Substring("begin-pass-ms=".Length), out _) && timing[2] == "native=" + nativeSha.Substring(0, 8),
             "mno-timing.txt: format, BeginPass ms, game build, then one line per Prepare (" + (timing.Length - 3) + " for " + called.Length + ")");
-        Check(timing.Length == 3 + called.Length && called.Select((dll, i) => timing[3 + i].Split('\t')).Zip(called, (f, dll) => f.Length == 4 && long.TryParse(f[0], out long ms) && ms >= 0
+        Check(timing.Length == 3 + called.Length && called.Select((dll, i) => timing[3 + i].Split('\t')).Zip(called, (f, dll) => f.Length == 6 && long.TryParse(f[4], out _) && long.TryParse(f[5], out _) && long.TryParse(f[0], out long ms) && ms >= 0
             && f[1] == rows[dll].Decision && f[2] == new FileInfo(dll).Directory.Name && f[3] == Path.GetFileName(dll)).All(ok => ok),
             "each timing line: ms, the decision Keel got, folder and file, in Keel's order");
 
