@@ -4526,8 +4526,37 @@ way home (3,070 kg and 3,670 reserve against 5,400 on board). A replica of the
 game's join rules, run on the game's own drag, thrust and speed functions,
 repeats the play test with the old figures (never behind the tanker in 60
 minutes from this mission's start) and joins with the new ones from all 18
-starting points tried round this one, in 13 to 17 minutes. Not yet flown in
-the game.
+starting points tried round this one, in 13 to 17 minutes.
+
+**Second PC run** (25 December 2026, 1.2.7 build, beta 261216b): the bomber
+now slows down and settles beside TEXACO in 14 minutes, but it never takes
+fuel. For 13 minutes its status read "Pre-contact" while it moved between 0.13
+and 0.35 NM from her at 354 to 385 kt against her 357, then it left her by
+5 NM. The three Navy jets waited all that time behind it. The cause is not
+found. What was ruled out:
+
+| Checked | Result |
+| --- | --- |
+| The same replica, taken on through wing, astern, pre-contact and contact with the game's roll, path, throttle and control-power rules | The B-21 takes fuel from every one of 48 random starts, on anchors with 20, 40 and 60 km legs, from every holding slot, at 30 and 60 steps a second, and with its thrust setting at 0.325, 0.4, 1 and its own 3.25. The replica does not show the fault. |
+| The game's fuel and bingo rules | They do not take an aircraft off a tanker it relies on. |
+| The eleven installed code files that name the game's flight or refuelling classes, or ship with the B-21 | By their code, none changes a B-21 behind a KC-30A: the V-22's and the MQ-28's act on their own aircraft, the AC-130's on an orbit the player has ordered, J-15 Systems leaves the station to the game on this build, and the B-21's own three act on formations, lights and ejection. |
+
+So the mission no longer depends on it:
+
+- **TEXACO flies a route.** Without one a tanker with receivers booked flies
+  the game's anchor (40 km legs), and turns for nearly half of the time. She
+  now goes 12 NM north to meet the package, turns in front of it, and flies
+  about 180 NM straight and level to the middle of the recovery circle. If
+  the turns are what keeps the bomber off the boom, there are none left.
+- **RAIDER 21 joins at minute 3** (`enter=3`, now allowed for a blue aircraft
+  that relies on a tanker), so the Navy jets ask first and it can no longer
+  hold them up. The win needs TEXACO and two Navy jets, not the bomber.
+- RAIDER 21 starts on 14 per cent: 380 kg short of Darwin with its reserve,
+  and enough to wait about 20 minutes for its turn without going below it.
+
+In the replica the Navy jets take fuel from about minute 9, the bomber about a
+minute after its turn comes, and TEXACO reaches the circle at about minute 30
+of 50. Not yet flown in the game.
 
 Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
 the mission as built).

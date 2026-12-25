@@ -88,7 +88,7 @@ class BuilderRules(unittest.TestCase):
 
     def test_fuel_is_written_as_the_games_own_key(self):
         keys = self.row(long_way_home(), "Raider 21")
-        self.assertEqual(keys["OnboardFuelState"], 12)
+        self.assertEqual(keys["OnboardFuelState"], 14)
         self.assertLess(bp.BLOCK_ORDER.index("UnlimitedFuel"),
                         bp.BLOCK_ORDER.index("OnboardFuelState"))
 
@@ -177,13 +177,44 @@ class LongWayHomeAsBuilt(unittest.TestCase):
         tanker = self.unit("Texaco 41")
         self.assertEqual(tanker["Type"], "aus_a330_mrtt")
         self.assertEqual(tanker["RelativePositionInNM"].split(",")[1], "18000")
-        self.assertNotIn("Waypoints", tanker)      # she holds it until she is sent
+        for point in tanker["Waypoints"].split("|"):
+            self.assertEqual(point.split(",")[1], "18000")
+
+    def test_the_tanker_meets_the_package_then_flies_straight_to_the_circle(self):
+        """With no route she flies the game's anchor and turns for nearly half
+        of the time; the bomber never got from her wing to the boom in it (PC
+        run, 25 Dec 2026)."""
+        tanker = self.unit("Texaco 41")
+        points = [(float(p.split(",")[2]), float(p.split(",")[0]))
+                  for p in [tanker["RelativePositionInNM"], *tanker["Waypoints"].split("|")]]
+        self.assertEqual(len(points), 3)
+        start, north, last = [(z / 60, x / 60) for z, x in points]
+        out, miles = bearing_and_range(start, north)
+        self.assertAlmostEqual(out, 22, delta=1.5)
+        self.assertAlmostEqual(miles, 12, delta=1)
+        self.assertAlmostEqual(int(tanker["Heading"]), out, delta=1.5)  # no turn to begin with
+        back, leg = bearing_and_range(north, last)
+        self.assertAlmostEqual(back, 202, delta=1.5)
+        self.assertGreater(leg, 170)              # half an hour with no turn in it
+        x, _height, z = map(float, self.win()["Condition_Condition1_PositionNM"].split(","))
+        self.assertLess(math.hypot(last[1] * 60 - x, last[0] * 60 - z), 1)  # the circle's centre
+
+    def test_the_bomber_asks_last(self):
+        """The tanker serves receivers in the order they ask, boom or hoses but
+        never both: a bomber that asked first held three jets off the hoses."""
+        tag = next(t for t, k in self.ini.items() if k is self.unit("Raider 21"))
+        self.assertEqual(self.ini[tag]["Disabled"], "True")
+        joins = [k for t, k in self.ini.items() if t.startswith("Trigger")
+                 and k.get("Action_SetEnabledStatus") == "True" and k.get("Action_Units") == tag]
+        self.assertEqual([k["Condition_Condition1_Time"] for k in joins], ["180"])
+        for callsign in ("Grizzly 31", "Rhino 21", "Rhino 22", "Texaco 41"):
+            self.assertNotIn("Disabled", self.unit(callsign), callsign)
 
     def test_the_tanker_has_fuel_to_give_and_not_enough_for_everyone(self):
         self.assertEqual(self.unit("Texaco 41")["OnboardFuelState"], "40")
 
     def test_the_returning_aircraft_start_short_and_count_on_the_tanker(self):
-        for callsign, fuel in (("Raider 21", "12"), ("Grizzly 31", "25"),
+        for callsign, fuel in (("Raider 21", "14"), ("Grizzly 31", "25"),
                                ("Rhino 21", "40"), ("Rhino 22", "40")):
             keys = self.unit(callsign)
             self.assertEqual(keys.get("OnboardFuelState"), fuel, callsign)
@@ -192,12 +223,14 @@ class LongWayHomeAsBuilt(unittest.TestCase):
             self.assertEqual(keys.get("UnlimitedFuel"), "False", callsign)
 
     def test_the_bomber_starts_at_the_height_it_can_join_from(self):
-        """30,000 ft: from 38,000 it needs about 20 minutes to settle behind the
-        tanker, and the Hornets wait for as long as it holds the turn."""
+        """30,000 ft: from 38,000 it needs about 20 minutes to settle beside the
+        tanker."""
         self.assertIn(",30000,", self.unit("Raider 21")["RelativePositionInNM"])
 
     def test_the_brief_says_the_boom_and_the_hoses_take_turns(self):
-        self.assertIn("never both at once", long_way_home()["brief"])
+        brief = long_way_home()["brief"]
+        self.assertIn("never both at once", brief)
+        self.assertIn("The Navy jets call first and go first", brief)
 
     def test_the_escort_and_the_picture_start_full(self):
         for callsign in ("Raptor 11", "Raptor 12", "Wedgetail"):
