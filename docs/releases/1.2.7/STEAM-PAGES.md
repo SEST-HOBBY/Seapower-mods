@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.7
 
-DRAFT, nothing here is posted. Post it together with the item, after the owner's OK. The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: the Required Items, the collection's 215 items, the load order and MNO Loader 1.2.1 (its page needs nothing).
+Posted on 25 December 2026 after the upload, and read back from the public pages. The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: the Required Items, the collection's 215 items, the load order and MNO Loader 1.2.1 (its page needs nothing).
 
 ## 01 Item description, 3849057685
 
@@ -57,7 +57,7 @@ DRAFT, nothing here is posted. Post it together with the item, after the owner's
     Keel asks at the main menu whether to trust the changed MNO Loader: choose [b]Trust[/b]. Until you answer, no code mod starts and Keel's panel at the top right says it is waiting. If you see no question, close the News window and start any scenario: it then shows on the loading screen. Choose Trust, then exit and start the game again.
 
     [h2]Optional DCM Land profile[/h2]
-    Subscribe separately to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Load "MNO recommended order", then tick both at the bottom of the standard 215 entries (DCM-LAND-PROFILES.ini in the item still holds the 1.2.2 order and is not for 1.2.4). With Dynamic Campaign Mod 1.0.7, Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank, so leave it off if you want to request ships. Restart and check Keel for both. Back up saves and start a fresh Theatre Commander career with new rules. Keep both enabled for that save.
+    Subscribe separately to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Load "MNO recommended order", then tick both at the bottom of the standard 215 entries (not from DCM-LAND-PROFILES.ini, which holds an old order). With Dynamic Campaign Mod 1.0.7, Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank, so leave it off if you want to request ships. Restart and check Keel for both. Back up saves and start a fresh Theatre Commander career with new rules. Keep both enabled for that save.
 
     [b]From R12–R16?[/b] Switch off the old SEST Integration Pack (3812461539). A GCO world from 0.25 or earlier needs a new game.
 
@@ -116,7 +116,7 @@ Topic 358762728126466003.
     [list]
     [*][b]Ship deployment:[/b] if a battle fails after leaving port, keep the save and the generated mission and note your departure base and ships.
     [*][b]Time compression:[/b] in slow battles, compare 30 real seconds at 1x and 5x and give the location and overlays in use.
-    [*][b]Missing hull or gun:[/b] report it with a screenshot and the variant (Type 055 (2020) and De Zeven Provinciën were not measured at upload).
+    [*][b]Missing hull or gun:[/b] report it with a screenshot and the variant.
     [*][b]Optional DCM Land:[/b] please test construction queues and division assignments after saving and reloading, with both extensions running in Keel.
     [/list]
 
@@ -188,7 +188,7 @@ Topic 358762728126466068.
     Steam delivers MNO 1.2.7 automatically. MNO Loader is still 1.2.1; if you have not started the game since 25 December, Keel asks once more: choose Trust at the main menu. If the question is not there, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again. Coming from 1.2.3 or earlier: subscribe to the Swedish Armed Forces - Combined pack (Subscribe to all on the collection does it) and load "MNO recommended order"; it leaves the six separate Swedish mods and the four mods THE REDFOR MOD covers unticked. Running GCO and Task Force careers continue. Back up campaign saves before changing profiles.
 
     [b]Optional DCM Land[/b]
-    Subscribe separately to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Load "MNO recommended order", then tick both at the bottom (DCM-LAND-PROFILES.ini in the item still holds the 1.2.2 order and is not for 1.2.4). Restart and check Keel for both. Back up saves and start a fresh Theatre Commander career with new rules. Keep both enabled for that save.
+    Subscribe separately to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Load "MNO recommended order", then tick both at the bottom (not from DCM-LAND-PROFILES.ini, which holds an old order). Restart and check Keel for both. Back up saves and start a fresh Theatre Commander career with new rules. Keep both enabled for that save.
 
     [b]Offline encyclopedia[/b]
     Open the installed MNO folder and run Open MNO Encyclopedia.cmd or open Gallery/gallery.html directly. No server or setup required.
@@ -280,11 +280,11 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [*][b]No Keel card at the bottom left of the main menu:[/b] KeelSetup.exe has not been run, see step 3.
     [*][b]Missing units, or a unit marked MISSING:[/b] a mod is not downloaded or not switched on. [b]REQUIRED-MODS.txt[/b] in MNO's folder lists every required mod with its link.
     [*][b]MNO's changes don't seem to apply, or Keel shows load-order warnings:[/b] MNO Loader and Modern Naval Operations are not the top two, in that order, or MNO Loader or Keel is switched off.
-    [*][b]Keel says it is waiting, and no code mod runs:[/b] the Trust question is still open, see step 6.
+    [*][b]Keel says it is waiting, and no code mod runs:[/b] the Trust question is still open, see step 4.
     [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.7[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
     [/list]
 
-## 07 New topic on the MNO page: MNO 1.2.7 is live
+## 07 New topic on the MNO page (358763441346935053): MNO 1.2.7 is live | Africa and Antarctica, weather for sensors, easier setup
 
     MNO 1.2.7 is out. Steam updates it by itself; the load order and MNO Loader have not changed.
 

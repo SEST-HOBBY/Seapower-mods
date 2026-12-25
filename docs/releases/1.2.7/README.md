@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.6. It carries the features that waited while 1.2.4 to 1.2.6 went out as fixes. 32 files of the item change and six are added, none is removed: 6,580 files. The load order and the Required Items do not change, and MNO Loader stays at 1.2.1.
 
-**Not published.** The play test list is `docs/playtests/mno-1.2.7-play-test-list.md`; what has been played is under "Play test" below.
+Published on Steam on 25 December 2026, 18:08 UTC. The play test list is `docs/playtests/mno-1.2.7-play-test-list.md`; what has been played is under "Play test" below.
 
 For a later update: never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed item with the changed files laid over it.
 
@@ -33,7 +33,11 @@ On the stable Public Beta a new Dynamic Campaign Mod version still needs an MNO 
 
 `build-receipt.json` names the sources and the three plugins as built (.NET SDK 8.0.428, game Build 261216, the reference set with Dynamic Campaign Mod 1.0.7). The published bytes this checkout no longer builds are kept in `docs/releases/1.2.5/update` and `docs/releases/1.2.6/update`.
 
-Before publishing: the 53 unit files that carry the uploader's measurements stay as installed, `Gallery/horizon-1920.jpg` stays out, and the authors' mods are checked for updates since the capture of 24 December 2026 15:42 UTC.
+## Publication
+
+Uploaded through the game's own uploader on the test PC on 25 December 2026 at 18:08 UTC; Steam answered `k_EResultOK`. The publishing copy equalled `rebuild.py --item-list` except for the 53 unit files (46 vessels, six aircraft, one drop tank) that carry the measurements the uploader wrote at earlier uploads. It again could not measure De Zeven Provinciën's hull. `Gallery/horizon-1920.jpg` stays out.
+
+Texts: `STEAM-PAGES.md`, posted the same evening and read back from the public pages. Checked right before the upload: since the capture of 24 December 15:42 UTC three mods had updated. An encyclopedia photo mod (3796706214) and Dynamic Campaign Mod were already covered; the PLA missile pack (3789188689, four `ammunition_overwrite` files) does not touch anything MNO changes.
 
 ## Play test
 
