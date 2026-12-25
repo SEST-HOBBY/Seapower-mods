@@ -45,8 +45,8 @@ On the stable Public Beta (261216b), 25 December 2026, 215 mods in the recommend
 | Terrain lookup | The three R.A.T.S. map mods cost about 2 ms a frame, 8 to 11 before |
 | Weather placed in the editor | All five areas play and show on the map, with the readout under the cursor |
 | Southern Watch 7 | Left without a single order it ends by itself at 36:54, mission complete, both MiG-31s down, nobody lost; all three Navy jets and the B-21 take fuel |
-| Map Layers menu | Still runs past the bottom edge with the first three attempts at `MenuFit`; the fourth has not been seen in the game |
+| Map Layers menu (default version) | All 37 entries fit: drawn at 91 % in a window 1440 high |
 
-On the default version (261116) the game starts with 105 code mods running; the five that fail are other authors' (MV-22 Deck Operations and four of the JMSDF pack). A career battle there has not been played with 1.2.7.
+On the default version (261116) the game starts with 105 code mods running; the five that fail are other authors' (MV-22 Deck Operations and four of the JMSDF pack). Southern Watch 7 ends by itself there too, Decisive Victory, score 665, nobody lost. A new Gulf of Oman career, its orders and memo, the briefing with its picture and map, the first battle and the battle report work. MNO's frame rate counter does not run on that version.
 
 A Gulf of Oman career battle with Weapons Free, at normal speed on two 2560 x 1440 screens (map and 3D view), ran at 27 to 31 frames a second in its first four minutes, 23 to 25 at minute 5 and 16 to 20 after minute 8. Hiding R.A.T.S. Sensor Views' "Sensor lines" layer brought it from about 18 to 21 to 25.
