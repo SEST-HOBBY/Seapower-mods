@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "9c7ded53e45e7e8336913d3568f0b6a52c2bf2d9b80630970c6bc7010bf19a3d",
-    "SEST.ContactsFix.dll": "c90f76d89dae61df915b1ab5b543f0148c661d05f81399ee8144eebf619a7301",
-    "SEST.IdentifyDataPaths.dll": "d7a124993045768fb2fea711dc821afc44c9909c8542f121377ff4979b21087d"
+    "SEST.RuntimeFixes.dll": "548313eed6777b544c18875a9ebb4074391e5bce76c8d49ff5a6d130eaeb53bc",
+    "SEST.ContactsFix.dll": "436020fdc5c5024096b447e5762536c3252f63e016e0cba8f975dfe7dc3d24ce",
+    "SEST.IdentifyDataPaths.dll": "902004097b6a58de423755bd8254abf3459eb586f5645a1bb5cdee99b034134f"
   },
   "mno_compat_sha256": "9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7",
   "references": {
@@ -102,7 +102,7 @@
     "integration/beta-feature-parity/runtime/MapCursorRules.cs": "5c7a2a5730529be7a543f0fd5d06e5182c88b090dcc5e593919a35f53c5a1e70",
     "integration/beta-feature-parity/runtime/MapPreferences.cs": "0961352639284dc6e28884dc3f4e83aff619c6cb2a48ace1837a3f7aa921ddbf",
     "integration/beta-feature-parity/runtime/MapReadouts.cs": "c1e9c1beb5dd62ea952f305d8556983f81c99dd8cf1700044cf21b6ceda9d9bf",
-    "integration/beta-feature-parity/runtime/MenuFit.cs": "9837f545a11b63cf91684df274e285b2d4b79a7b01a7df0e258b4786fffd7281",
+    "integration/beta-feature-parity/runtime/MenuFit.cs": "93213e63fb7bb8b56c998d9ff62285aa35b96ec23195c98c4b1c1dc966eed260",
     "integration/beta-feature-parity/runtime/Metoc.cs": "dfd316a941396ffc68795833af60adcc22d9eb05b93c3b763d7ad99b93c9463f",
     "integration/beta-feature-parity/runtime/MetocLive.cs": "b9dfb47c334a0da5c4291915738ca2fc96db8c31029f566908ff666457f147f9",
     "integration/beta-feature-parity/runtime/MetocService.cs": "7ed876d2e7494729833f8176d6935fd87c6f898fa6a601135f6f7759260e32b6",
@@ -110,7 +110,7 @@
     "integration/beta-feature-parity/runtime/MissionEndChoice.cs": "0bc6b4f87934136c924fd67d1aef8b0ef9a036df6c7342e55c7ff253639287fb",
     "integration/beta-feature-parity/runtime/MissionEndRules.cs": "fad156810925d587547c5815d9beeafa3b6a04eed526e7133fc759056196125c",
     "integration/beta-feature-parity/runtime/MissionWeather.cs": "38970cad67a2915a3e8db39cad0178356e650827363127ce45fef82a59966d5a",
-    "integration/beta-feature-parity/runtime/MissionWeatherMap.cs": "3beee13211f444d7f379e3ce0fe88e9f1adc16af98ac4ba7d8c1bb16965163ef",
+    "integration/beta-feature-parity/runtime/MissionWeatherMap.cs": "6c6bb4c9db5511a00e9867e8d277bb140e8d30e804e9cd3afb5ca0cd636cf94f",
     "integration/beta-feature-parity/runtime/MissionWeatherMapRules.cs": "ed54be0219c45b97e48296f5d34a0d554342e2dba70423654cf8d261d9bea3ae",
     "integration/beta-feature-parity/runtime/MissionWeatherRules.cs": "158ea51b097cce27ab1bc6959107f48313ab4056ed4c8d4944297179b0e50b7c",
     "integration/beta-feature-parity/runtime/ModifierRegistry.cs": "cd343b723f56d0b486e2a744ff33907ce71c73196d56ab611a58636ee095ca4c",

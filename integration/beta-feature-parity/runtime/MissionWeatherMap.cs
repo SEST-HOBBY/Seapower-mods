@@ -143,6 +143,9 @@ internal static class MissionWeatherMap
         }
     }
 
+    // The tactical map of the battle being played, for MenuFit; null outside a battle.
+    internal static MapControl.MapBase Map => mapRef?.Target as MapControl.MapBase;
+
     // Postfix on GameMain.Update: everything the layer changes happens here.
     internal static void MapTick()
     {
