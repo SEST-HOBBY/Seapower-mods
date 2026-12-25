@@ -21,8 +21,7 @@ internal static class MenuFit
 
     internal static void Install()
     {
-        // The game's map menu opens its submenus by hover and does not always report it, so an entry the
-        // pointer enters is watched as well.
+        // By the open event and by the pointer entering an entry: whichever comes first.
         EventManager.RegisterClassHandler(typeof(MenuItem), MenuItem.SubmenuOpenedEvent, new RoutedEventHandler(Opened), true);
         EventManager.RegisterClassHandler(typeof(MenuItem), UIElement.MouseEnterEvent, new MouseEventHandler(Entered), true);
         Api.Log("menu fit: a submenu taller than the window is drawn smaller to fit it");
@@ -65,6 +64,8 @@ internal static class MenuFit
     internal static float Scale(float menu, float window) =>
         !(menu > 0) || !(window > 0) || menu <= window ? 1f : Math.Max(Smallest, window / menu);
 
+    private static float OnScreen(FrameworkElement e) => e.PointToScreen(new Point(0, e.ActualHeight)).Y - e.PointToScreen(new Point(0, 0)).Y;
+
     // True when done with this menu; false to look again next frame (not laid out yet).
     private static bool Fit(MenuItem item)
     {
@@ -72,27 +73,38 @@ internal static class MenuFit
         int count = item.Items.Count;
         // The entries' own height: the popup itself may already be cut to the window.
         float entries = 0;
-        FrameworkElement panel = null;
+        FrameworkElement panel = null, first = null;
         for (int i = 0; i < count; i++)
         {
             if (!(item.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement e) || !(e.ActualHeight > 0)) { waiting = "entry " + i + " is not laid out"; return false; }
             entries += e.ActualHeight + e.Margin.Top + e.Margin.Bottom;
+            if (first == null) first = e;
             if (panel == null) panel = VisualTreeHelper.GetParent(e) as FrameworkElement;
         }
         float window = item.View?.Content?.ActualHeight ?? 0;
         if (panel == null || !(window > 0)) { waiting = panel == null ? "its panel was not found" : "the window's height is unknown"; return false; }
-        // Entries keep their own height under the panel's scale, so an earlier fit does not count twice.
-        float scale = Scale(entries + Chrome, window);
+        // The game's UI scale sits between the window and the menu, so the entries' height is taken to the
+        // window's units by one entry's height on screen. Entries keep their own height under the panel's
+        // scale; its part in the height on screen is taken out, so an earlier fit does not count twice.
+        float own = first.ActualHeight, shown = OnScreen(first) / OnScreen(item.View.Content) * window;
+        float earlier = panel.LayoutTransform is ScaleTransform set ? set.ScaleY : 1f;
+        float units = shown / own / earlier;
+        if (!(units > 0) || float.IsInfinity(units)) { waiting = "its size on screen is unknown"; return false; }
+        float scale = Scale((entries + Chrome) * units, window);
         if (scale < 1f)
         {
             panel.LayoutTransform = new ScaleTransform(scale, scale);
             if (!told)
             {
                 told = true;
-                Api.Log("menu fit: a menu of " + count + " entries (" + entries.ToString("0") + " high) drawn at " + (scale * 100).ToString("0") + " % to fit the window (" + window.ToString("0") + ")");
+                Api.Log("menu fit: a menu of " + count + " entries (" + ((entries + Chrome) * units).ToString("0") + " high) drawn at " + (scale * 100).ToString("0") + " % to fit the window (" + window.ToString("0") + ")");
             }
         }
-        else if (panel.LayoutTransform is ScaleTransform old && old.ScaleY != 1f) panel.LayoutTransform = new ScaleTransform(1f, 1f);
+        else
+        {
+            if (earlier != 1f) panel.LayoutTransform = new ScaleTransform(1f, 1f);
+            if (count >= 20 && reports < 4) { reports++; Api.Log("menu fit: a menu of " + count + " entries (" + ((entries + Chrome) * units).ToString("0") + " high) fits the window (" + window.ToString("0") + ")"); }
+        }
         return true;
     }
 }
