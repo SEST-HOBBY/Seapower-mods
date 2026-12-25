@@ -91,12 +91,24 @@ class Probe {
    Check(!(bool)hash.Invoke(null,new object[]{group,new[]{new string('0',64)}}),"formation pop-out bridge still rejects any other hash");
    string campaign=Path.Combine(args[2],"3813157776","DynamicCampaignMod.dll");
    string adapted=AnchorChain.BetaAssemblyPolicy.Prepare(campaign,native,cache,log.Add);
+   // The fork adapts the Dynamic Campaign Mod images it has inspected (1.0.4 to 1.0.6, for the
+   // 261130 game API). A later image has no adapter: the fork must leave it as published, which
+   // is how Keel runs it. Dynamic Campaign Mod 1.0.7 is such an image (25 Dec 2026).
+   var forkAdapts=(string[])typeof(AnchorChain.BetaAssemblyPolicy).GetField("CampaignHashes",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
+   if(Array.IndexOf(forkAdapts,Sha(campaign))>=0){
    Check(adapted!=null && adapted!=campaign && Sha(adapted)!=Sha(campaign) && log.Exists(l=>l.Contains("ADAPTED DynamicCampaignMod")),
     "an adapted author image runs from the private cache with bytes of its own");
    var cached=Assembly.LoadFile(adapted);
    Check(AnchorChain.BetaAssemblyPolicy.OriginalLocation(cached)==Path.GetFullPath(campaign),"loader records the adapted image's Workshop provenance");
    Check((bool)hash.Invoke(null,new object[]{cached,new[]{Sha(campaign)}}) && !(bool)hash.Invoke(null,new object[]{cached,new[]{Sha(adapted)}}),
     "an adapted image is hashed at its Workshop file, not at the cached copy");
+   } else {
+   Check((adapted==null || Path.GetFullPath(adapted)==Path.GetFullPath(campaign)) && !log.Exists(l=>l.Contains("ADAPTED DynamicCampaignMod")),
+    "a Dynamic Campaign Mod image the fork has no adapter for is not rewritten: it runs as published");
+   var own=Assembly.LoadFile(Path.GetFullPath(campaign));
+   Check((bool)hash.Invoke(null,new object[]{own,new[]{Sha(campaign)}}) && !(bool)hash.Invoke(null,new object[]{own,groups}),
+    "an image left as published is hashed at its Workshop file");
+   }
    var popAssembly=Assembly.LoadFrom(pop);
    Check((bool)hash.Invoke(null,new object[]{popAssembly,pops}) && !(bool)hash.Invoke(null,new object[]{popAssembly,groups}),
     "unadapted Pop-Out image is hashed at its own location");

@@ -96,7 +96,10 @@ public static partial class BetaAssemblyPolicy
     // Dynamic Campaign Mod 1.0.6 (18 Dec 2026, 16:49 UTC Workshop update): campaign events and
     // newspapers; it still names the same members at the same sites as 1.0.5.
     internal const string Campaign106Hash = "b0d6664babd10a8d38868713ef8bc46a09a23370b49ee34f8a51a7942ca6db5e";
-    internal static readonly string[] CampaignHashes = { CampaignHash, Campaign105Hash, Campaign106Hash };
+    // Dynamic Campaign Mod 1.0.7 (24 Dec 2026, 23:31 UTC Workshop update): rebuilt start pages and
+    // fleet list, more career rules; the members it names in the game are those 1.0.6 names.
+    internal const string Campaign107Hash = "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce";
+    internal static readonly string[] CampaignHashes = { CampaignHash, Campaign105Hash, Campaign106Hash, Campaign107Hash };
     internal const string StrikeHash = "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941";
 
     private static string AdaptCapturedImage(ModuleDefinition module, ModuleDefinition native, string hash)
