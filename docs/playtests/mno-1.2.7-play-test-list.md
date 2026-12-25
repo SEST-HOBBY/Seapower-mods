@@ -9,6 +9,9 @@ Before: game closed, a backup of the item folder, the play records and `sest_run
 - [ ] (D) The log names Runtime 1.18.0, and no code mod that ran under 1.2.6 is missing.
 - [ ] The log has "infrared seeker weather installed", "sonar weather noise installed", and "weather drawn in the mission editor (map symbols labelled WX) plays".
 - [ ] (D) On 261116 the infrared part says "not installed" and nothing else changes.
+- [ ] (D) Mod Manager, Mod Profiles: "MNO recommended order" is listed first and the player's own profiles are still there. Load puts MNO Loader and Modern Naval Operations on top and ticks the 215 mods; Accept and a restart keep it.
+- [ ] After that, `usersettings.ini` differs from its backup only in `[LoadOrder]` and the one new section `[LoadOrderProfile_MNO recommended order]`. Delete removes the section, and the entry can be loaded again.
+- [ ] As a new player: with `[LoadOrder]` empty and Keel set up, the entry is there on the very first start.
 
 ## 2. Weather in the mission editor
 

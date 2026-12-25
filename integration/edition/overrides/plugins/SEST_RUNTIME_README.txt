@@ -15,6 +15,10 @@ the parts of Dynamic Campaign Mod it uses: it keeps running when they are unchan
 only an addition that no longer fits stands down, with the reason in the log
 (DcmNewVersions=0 brings back the old rule). On the stable public beta the campaign map
 can still miss its task groups after such an update until MNO Loader is updated too.
+Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended order".
+Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
+of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0
+turns it off).
 
 MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
 Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command

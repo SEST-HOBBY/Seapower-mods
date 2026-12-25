@@ -22,12 +22,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			string text = Api.FileSha256Hex(assembly.Location);
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
+			string[] lines = File.ReadAllLines(Path.Combine(fullName, "plugins", "sest_runtime.ini"));
+			// 1.18, default on: the Mod Manager offers MNO's load order as a
+			// profile (LoadOrderOffer.cs, LoadOrderOfferRules.cs). Before the
+			// check below, because a new subscriber's mods are not in
+			// usersettings.ini until they press Accept. LoadOrderOffer=0: off.
+			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName);
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
 			{
 				Api.Log("inactive: owning pack is not enabled in usersettings.ini; restart after enabling it");
 				return;
 			}
-			string[] lines = File.ReadAllLines(Path.Combine(fullName, "plugins", "sest_runtime.ini"));
 			// The reviewed builds are data/game-builds.json (GameBuilds.cs). On
 			// any other build every feature still starts, each behind its own
 			// try/catch below and Keel's checks, so a game update no longer

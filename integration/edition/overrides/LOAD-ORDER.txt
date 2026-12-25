@@ -240,6 +240,24 @@ named here.
  215. 3817593145    [CT] UNREP
 
 
+THE EASY WAY: LOAD IT IN THE MOD MANAGER
+
+1. Let Steam finish downloading. Start Sea Power, open the Mod
+   Manager, click Keel, then Open Folder. Close the game.
+2. In that folder run KeelSetup.exe once and click Install. Keel
+   starts the code mods, MNO's among them; subscribing only
+   downloads it.
+3. Start the game and open the Mod Manager. Under Mod Profiles press
+   Load next to "MNO recommended order", then Accept, and restart.
+4. When Keel asks about MNO Loader, press Trust, then restart the
+   game once more.
+
+MNO puts that entry there itself, and it is always the list of the
+MNO you have installed. Not there? Keel is not running (step 2: its
+card should be at the bottom left of the main menu), or use the
+paste-in version below.
+
+
 PASTE-IN VERSION FOR USERSETTINGS.INI
 
 The Mod Manager's Mod Profiles can set the whole list above in
@@ -248,11 +266,10 @@ profile named MNO 1.2.4. To add it:
 
 1. Let Steam finish downloading, start Sea Power once to the main
    menu, then quit.
-2. With the game closed, press Windows key + R, paste
-   %USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power
-   and press Enter. Right-click usersettings.ini (it may appear as
-   usersettings) and choose Open with > Notepad.
-3. Go to the very end of usersettings.ini, start a new line, and
+2. With the game closed, press Windows key + R, paste this line and
+   press Enter; the settings open in Notepad:
+notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"
+3. Go to the very end of the file, start a new line, and
    paste everything from [LoadOrderProfile_MNO 1.2.4] to the last
    line of this file. Change nothing else. Save and close.
 4. Start the game and open the Mod Manager. Under Mod Profiles,
