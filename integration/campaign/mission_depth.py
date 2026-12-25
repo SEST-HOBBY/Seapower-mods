@@ -26,7 +26,7 @@ REPORTS = {
     "SW04": "PRASETYO: Harbour Light's papers and the underwater contact are different investigations. Keep somebody with the passenger while the flight checks the datum. A radar return alone does not establish intent.",
     "SW05": "MERCER: One ship can hold the merchant lane while another works the shooters. Do not let a pursuit of a missile boat leave the transport group uncovered.",
     "SW06": "WARD: An emission bearing is a line, not a ship. Extend the picture with the Triton while the surface screen stays with the convoy. Record the observation time before chasing the next transmission.",
-    "SW07": "TEXACO 41: The queue is real, the fuel is finite, and the north side of my orbit is not a fighter sweep. Break their firing solution and leave an escort with the tanker.",
+    "SW07": "TEXACO 41: The queue is real, the fuel is finite, and the north end of my track is not a fighter sweep. Break their firing solution and leave an escort with the tanker.",
     "SW08": "ROURKE / DOOM: The military runway and dispersal are separate aimpoints. Launch the opening ARRWs early, then assess. Another salvo into a civilian shelter will not buy the relief aircraft another minute.",
     "SW09": "KILA: Put a surface screen between the hose and the corvette. VICTOR remains the flight's problem. At the service signal, give both ships their withdrawal orders; Collins will not dive herself for the story.",
     "SW10": "ARAI: Keep the Japanese screen connected to the convoy picture. Sharing a bearing does not mean sharing a positive identification. The submarine and the aircraft must be solved at the same time.",
