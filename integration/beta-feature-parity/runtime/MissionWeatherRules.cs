@@ -623,6 +623,37 @@ internal sealed class MissionWeatherField
         return 2 * sum;
     }
 
+    // One-way loss (dB) for an infrared seeker at `micron` looking from one
+    // point to another at t (ZoneSensorRules: rain, snow and fog where the
+    // line runs through them), and the cloud of a shower or thunderstorm on
+    // the line (cloudFactor, as Optical gives it). Safe from any thread.
+    internal double InfraredLossDb(double e1, double n1, double h1, double e2, double n2, double h2, double t, ViewWeather baseline, double micron, out double cloudFactor)
+    {
+        cloudFactor = 1;
+        int n = Samples(e1, n1, e2, n2);
+        double dh = (h2 - h1) / 1000;
+        double flat = Math.Sqrt((e2 - e1) * (e2 - e1) + (n2 - n1) * (n2 - n1)) * 1.852;
+        double km = Math.Sqrt(flat * flat + dh * dh);
+        double seg = n > 1 ? km / (n - 1) : 0, sum = 0, last = 0;
+        double fogDb = ZoneSensorRules.FogDbPerKm(micron), snowDb = ZoneSensorRules.InfraredSnowDbPerKm(micron);
+        for (int i = 0; i < n; i++)
+        {
+            double a = n == 1 ? 0 : (double)i / (n - 1);
+            double h = h1 + (h2 - h1) * a;
+            var p = Probe(e1 + (e2 - e1) * a, n1 + (n2 - n1) * a, t, baseline);
+            bool cell = p.InCell && p.Cell != MissionCellKind.Fog;
+            double g = 0;
+            if (h < (cell ? LiquidTopM : FrontRainTopM))
+                g = p.Weather.Snow ? snowDb : ZoneSensorRules.InfraredRainDbPerKm(p.RainMmH);
+            if (p.Weather.Fog && h < ZoneSensorRules.FogTopM) g += fogDb;
+            if (cell && h >= CloudBaseM && h <= p.CellTopM)
+                cloudFactor = Math.Min(cloudFactor, p.Cell == MissionCellKind.Thunder ? 0.001 : 0.25);
+            if (i > 0) sum += (g + last) / 2 * seg;   // trapezoid
+            last = g;
+        }
+        return sum;
+    }
+
     private static int Samples(double e1, double n1, double e2, double n2)
     {
         double nm = Math.Sqrt((e2 - e1) * (e2 - e1) + (n2 - n1) * (n2 - n1));
