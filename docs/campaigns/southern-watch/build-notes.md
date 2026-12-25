@@ -4554,9 +4554,25 @@ So the mission no longer depends on it:
 - RAIDER 21 starts on 14 per cent: 380 kg short of Darwin with its reserve,
   and enough to wait about 20 minutes for its turn without going below it.
 
-In the replica the Navy jets take fuel from about minute 9, the bomber about a
-minute after its turn comes, and TEXACO reaches the circle at about minute 30
-of 50. Not yet flown in the game.
+**Third PC run** (25 December 2026, same build with this change, no orders
+given, mostly at 3x): every receiver got fuel.
+
+| Minute | Seen |
+| --- | --- |
+| 3 | RAIDER 21 on the map |
+| 10 to 11 | Two Navy jets receiving |
+| 13 | The third receiving |
+| 17 to 18 | RAIDER 21 behind the boom at 355 kt, then connected at 60 kg/s |
+| 21 | RAIDER 21 off the boom |
+| 37 | TEXACO at the circle, untouched |
+
+So the bomber takes fuel from a tanker that flies straight, and the turns of
+the anchor are the likely cause of the second run's fault. Two loose ends
+after the fuel, both corrected here and not flown yet: the Navy jets had no
+route, loitered 105 NM north of the circle and left the mission waiting for an
+order (they now fly on to the middle of the circle and wait there), and RAIDER
+21 went back north-east to its first waypoint for eight minutes (it now has one
+leg, to Tindal).
 
 Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
 the mission as built).
