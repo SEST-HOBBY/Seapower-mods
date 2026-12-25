@@ -157,7 +157,7 @@ static class WorldCommanderBookTests
         }
         int before = SeaPower.GameMain.Updates;
         new SeaPower.GameMain().Update();
-        Check(SeaPower.GameMain.Updates == before + 1 && Lines("commander book: ") == 3, "The GameMain.Update fallback runs and does nothing once the field is set");
+        Check(SeaPower.GameMain.Updates == before + 1 && Lines("] commander book: ") == 3, "The GameMain.Update fallback runs and does nothing once the field is set");
 
         // GCO is outside DCM's folder and its mod has no commanders folder.
         string gcoRoot = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(gco)));
