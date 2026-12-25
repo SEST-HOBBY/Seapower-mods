@@ -91,19 +91,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "7f0106355fff559569e2c46200ba55bae1705477aed0fb0032c74327297ad2cd"
+   "sha256": "75e8b286463196cf9be185f1d293f6a6b375cb5e1f19f0e50340be6904046e5a"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "7dac4e441f60d40abc738fd592f58eba7e57796ea164099e1cce18e4caf4f422"
+   "sha256": "7bdd1d760aedc7c8de93342244e07453d978a3d74f64342fb18ba60551edf37c"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "c399f9b10e7e625e6d01ce7e981c35b51f76975a837eb5ab82f9d2e12fb5e303"
+   "sha256": "4ef908d739f2b54f609b98cf95eeb2b8be4380fa753437c463efd2a516827c75"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "748f6a857c17312fb339501dcc1a0e3f756e4d056047c5f46b911159a5f6b60d"
+   "sha256": "1180b5a437281bed9ee0c5562bc1d93759d6dec3c6fa0be3860162762149dffa"
   },
   {
    "path": "plugins/editor-places/air-bases.ini",

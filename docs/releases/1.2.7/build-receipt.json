@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "c399f9b10e7e625e6d01ce7e981c35b51f76975a837eb5ab82f9d2e12fb5e303",
-    "SEST.ContactsFix.dll": "7f0106355fff559569e2c46200ba55bae1705477aed0fb0032c74327297ad2cd",
-    "SEST.IdentifyDataPaths.dll": "7dac4e441f60d40abc738fd592f58eba7e57796ea164099e1cce18e4caf4f422"
+    "SEST.RuntimeFixes.dll": "4ef908d739f2b54f609b98cf95eeb2b8be4380fa753437c463efd2a516827c75",
+    "SEST.ContactsFix.dll": "75e8b286463196cf9be185f1d293f6a6b375cb5e1f19f0e50340be6904046e5a",
+    "SEST.IdentifyDataPaths.dll": "7bdd1d760aedc7c8de93342244e07453d978a3d74f64342fb18ba60551edf37c"
   },
   "mno_compat_sha256": "9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7",
   "references": {
@@ -100,8 +100,9 @@
     "integration/beta-feature-parity/runtime/LocalWeatherView.cs": "772c53f4a501b63472d2b2539af6a35108dbfa26dddfb87b24f5008ac48854d7",
     "integration/beta-feature-parity/runtime/MapCursorNotes.cs": "6d875eb45df053972b1c0ba67aa6820048413dcb18b529292a9fc780473b6d44",
     "integration/beta-feature-parity/runtime/MapCursorRules.cs": "5c7a2a5730529be7a543f0fd5d06e5182c88b090dcc5e593919a35f53c5a1e70",
-    "integration/beta-feature-parity/runtime/MapPreferences.cs": "9e0e1fce85e62d3230a0bcbbb40b38e43896a952895472da98f851d19e6dc0bf",
+    "integration/beta-feature-parity/runtime/MapPreferences.cs": "0961352639284dc6e28884dc3f4e83aff619c6cb2a48ace1837a3f7aa921ddbf",
     "integration/beta-feature-parity/runtime/MapReadouts.cs": "c1e9c1beb5dd62ea952f305d8556983f81c99dd8cf1700044cf21b6ceda9d9bf",
+    "integration/beta-feature-parity/runtime/MenuFit.cs": "13f2bb477b65cbc7d2f834377474b9ef1c766c228ef40019a4340da64fe22fca",
     "integration/beta-feature-parity/runtime/Metoc.cs": "dfd316a941396ffc68795833af60adcc22d9eb05b93c3b763d7ad99b93c9463f",
     "integration/beta-feature-parity/runtime/MetocLive.cs": "b9dfb47c334a0da5c4291915738ca2fc96db8c31029f566908ff666457f147f9",
     "integration/beta-feature-parity/runtime/MetocService.cs": "7ed876d2e7494729833f8176d6935fd87c6f898fa6a601135f6f7759260e32b6",
@@ -109,7 +110,7 @@
     "integration/beta-feature-parity/runtime/MissionEndChoice.cs": "0bc6b4f87934136c924fd67d1aef8b0ef9a036df6c7342e55c7ff253639287fb",
     "integration/beta-feature-parity/runtime/MissionEndRules.cs": "fad156810925d587547c5815d9beeafa3b6a04eed526e7133fc759056196125c",
     "integration/beta-feature-parity/runtime/MissionWeather.cs": "38970cad67a2915a3e8db39cad0178356e650827363127ce45fef82a59966d5a",
-    "integration/beta-feature-parity/runtime/MissionWeatherMap.cs": "a8610ac58e7eb820c830aa71a4a597f67a879c610a91d0be4bed6b67e37cea38",
+    "integration/beta-feature-parity/runtime/MissionWeatherMap.cs": "3beee13211f444d7f379e3ce0fe88e9f1adc16af98ac4ba7d8c1bb16965163ef",
     "integration/beta-feature-parity/runtime/MissionWeatherMapRules.cs": "ed54be0219c45b97e48296f5d34a0d554342e2dba70423654cf8d261d9bea3ae",
     "integration/beta-feature-parity/runtime/MissionWeatherRules.cs": "158ea51b097cce27ab1bc6959107f48313ab4056ed4c8d4944297179b0e50b7c",
     "integration/beta-feature-parity/runtime/ModifierRegistry.cs": "cd343b723f56d0b486e2a744ff33907ce71c73196d56ab611a58636ee095ca4c",

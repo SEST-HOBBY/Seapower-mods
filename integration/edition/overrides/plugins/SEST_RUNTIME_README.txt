@@ -4,6 +4,9 @@ weather. Draw a circle, oval, box, polygon or line and label it, for example
 "WX thunderstorm moving 070 at 15 kn" or "WX fog stays". "WX detailed" gives the mission
 moving weather made for its day, "WX historical" uses a weather data set, "WX single" keeps the game's
 one weather. Missions without a WX symbol play as before (PlacedWeather=0 turns it off).
+Placed weather shows on the tactical map from the start; Map Layers > Mission weather hides it.
+Map Layers: with several mods' layers added, the list ran off the bottom of the screen and its
+last entries could not be reached. A menu taller than the window is now drawn smaller to fit.
 Infrared missile seekers: rain, snow, fog and cloud on the line to the target shorten the
 range at which the seeker locks, on the stable public beta. An AGM-158C with the infrared
 seeker locks at about 4 nm in steady rain instead of 25 (InfraredSeekerWeather=0 turns it off).
@@ -236,7 +239,7 @@ Topographic Map on planning maps (stable beta only)
 Weather that differs across the map (Runtime 1.14.0)
 - In missions (not Dynamic Campaign Mod battles), the mission's timed weather now crosses the map as a front moving with the wind, with showers, thunderstorms and fog banks drifting across the sea. The weather you see and feel is the weather where the camera is, and a change arrives about when the Intel forecast said.
 - On the stable beta, sensors see the weather along each line of sight: visual and infrared detection drop through rain, cloud and fog between two units, and radar fades in heavy rain, so a ship can hide behind a squall and find it again when the storm moves on.
-- Mission weather starts hidden. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
+- Mission weather starts hidden, except in a mission with a weather data set or weather placed in the editor. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
 - sest_runtime.ini [Runtime] MissionWeather=0 brings back the game's one map-wide weather; MissionWeatherMapLayer=0 leaves out the map layer.
 
 Startup timing
