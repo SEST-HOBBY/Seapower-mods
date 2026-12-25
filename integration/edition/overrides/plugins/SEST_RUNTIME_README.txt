@@ -9,6 +9,10 @@ range at which the seeker locks, on the stable public beta. An AGM-158C with the
 seeker locks at about 4 nm in steady rain instead of 25 (InfraredSeekerWeather=0 turns it off).
 Sonar: rain adds to the sea's noise, and each sonar hears the sea state where it is
 (SonarWeatherNoise=0 turns it off).
+Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended order".
+Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
+of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0
+turns it off).
 
 MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
 Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command
