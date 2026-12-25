@@ -99,6 +99,10 @@ def U(side, mod, type, station, **kw):
 # leader lost does not leave its wingman circling a spawn point.
 _SW05_STRIKE = [(-8.8, 130.7, 24000), (-10.2, 131.7, 24000), (-8.6, 131.9, 24000)]
 _SW07_SWEEP = [(-7.2, 133.0, 52000), (-4.6, 132.45, 52000)]
+# The middle of SW07's recovery circle. Without a route the returning jets
+# stopped where they had taken their fuel, 105 NM short of it, and the mission
+# waited for an order (third PC run, 25 Dec 2026).
+_SW07_RECOVERY = [(-9.827, 131.93, 28000)]
 _SW09_RAID = [(-14.5, 147.0, 30000), (-13.5, 148.4, 30000), (-11.0, 148.05, 30000)]
 _D6_HUNT = [(-3.3, 130.48, 42000), (-4.4, 130.1, 42000)]
 _D7_SWEEP = [(-10.9, 130.1, 30000), (-11.6, 129.9, 30000)]
@@ -1544,8 +1548,9 @@ MISSIONS.append(dict(
             "reach. The operation is complete when TEXACO 41 is inside that circle with at "
             "least two of the three returning jets, before the window closes. TEXACO runs north "
             "for two minutes to meet her receivers, turns in front of them and flies the Darwin "
-            "track straight to the line, giving fuel on the way: half an hour if nobody stops "
-            "her. If she still has receivers when she gets there, she orbits at the line until "
+            "track straight to the line, giving fuel on the way: under forty minutes if nobody "
+            "stops her. The Navy jets carry on down the same track once they have fuel and wait "
+            "for her there. If she still has receivers when she gets there, she orbits at the line until "
             "they are done. The north end of that run is inside the interceptors' reach; turn "
             "her back early and the package has to chase her.\\n\\nYou have "
             "a USAF Raptor pair on station. The MiG-31s have an altitude"
@@ -1656,9 +1661,9 @@ MISSIONS.append(dict(
         # of the time), and the bomber never got from her wing to the boom in
         # it. With one she flies it: 12 NM up the track to meet the package, a
         # turn in front of it, then 180 NM straight and level to the middle of
-        # the recovery circle. In a replica of the game's join rules the three
-        # Navy jets take fuel from minute 8 to 9, the bomber after them, and
-        # she reaches the circle at about minute 30 of 50. Still booked there,
+        # the recovery circle. On the PC (third run, same day) two Navy jets
+        # took fuel from minute 10, the third by 13, the bomber at 18, and she
+        # was at the circle at about minute 37 of 50. Still booked there,
         # with no waypoint left, she anchors on it. She turns at about the
         # latitude she started from, so the Foxhounds still find her in the
         # north ("a tanker that leaves at once is never in reach").
@@ -1671,11 +1676,13 @@ MISSIONS.append(dict(
         # the AIM-260.
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_ea-18g", "package",
           squadron="Squadron6", name="Grizzly 31", loadout="SEST_SEAD120D",
-          fuel=25, relies_on_tanker=True),
+          fuel=25, relies_on_tanker=True, route=_SW07_RECOVERY),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 21", fuel=40, relies_on_tanker=True),
+          squadron="Squadron8", name="Rhino 21", fuel=40, relies_on_tanker=True,
+          route=_SW07_RECOVERY),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 22", fuel=40, relies_on_tanker=True),
+          squadron="Squadron8", name="Rhino 22", fuel=40, relies_on_tanker=True,
+          route=_SW07_RECOVERY),
         # B-21 Raider (3821992229), RSG: placed as the game reads it, no patch.
         # Short of fuel, not sent back north to strike (the owner's other idea,
         # 23 Dec): her JASSM-ER reaches 500 NM in the game's data and the only
@@ -1691,7 +1698,10 @@ MISSIONS.append(dict(
           # jets off the hoses for as long as it needed. Last in the queue it
           # can hold up nobody, and the win does not need it.
           enter=3, fuel=14, relies_on_tanker=True,
-          route=[(-7.4, 132.9, 30000), (-14.52, 132.38, 30000)]),
+          # One leg, to Tindal: a receiver goes back to its next waypoint
+          # after the boom, and one on TEXACO's old station turned it
+          # north-east for eight minutes (third PC run).
+          route=[(-14.52, 132.38, 30000)]),
         # Not Perth: she is Variant8, on sale from the first window, and can be
         # lost in Weapons Free or Blind Horizon three days earlier - a blank
         # mission would sail her again, undamaged. Arunta is never sold and

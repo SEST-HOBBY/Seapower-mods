@@ -199,6 +199,19 @@ class LongWayHomeAsBuilt(unittest.TestCase):
         x, _height, z = map(float, self.win()["Condition_Condition1_PositionNM"].split(","))
         self.assertLess(math.hypot(last[1] * 60 - x, last[0] * 60 - z), 1)  # the circle's centre
 
+    def test_the_jets_fly_on_to_the_circle_after_their_fuel(self):
+        """A receiver goes back to its route after the tanker. With none the
+        Navy jets stopped 105 NM short of the circle (PC run, 25 Dec 2026)."""
+        x, _height, z = map(float, self.win()["Condition_Condition1_PositionNM"].split(","))
+        for callsign in ("Grizzly 31", "Rhino 21", "Rhino 22"):
+            last = self.unit(callsign)["Waypoints"].split("|")[-1].split(",")
+            self.assertLess(math.hypot(float(last[0]) - x, float(last[2]) - z), 1, callsign)
+
+    def test_the_bomber_does_not_turn_back_north_after_the_boom(self):
+        points = self.unit("Raider 21")["Waypoints"].split("|")
+        self.assertEqual(len(points), 1)
+        self.assertLess(float(points[0].split(",")[2]), -400)      # Tindal
+
     def test_the_bomber_asks_last(self):
         """The tanker serves receivers in the order they ask, boom or hoses but
         never both: a bomber that asked first held three jets off the hoses."""
