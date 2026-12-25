@@ -13,6 +13,26 @@ tests. A game build not in the list no longer switches MNO off: every
 feature starts behind its own checks and logs what it could not do
 (`RequireReviewedBuild=1` in `plugins/sest_runtime.ini` restores the old stop).
 
+Since 25 December 2026 a Dynamic Campaign Mod version not in the list no longer
+switches the GCO features off either. `data/dcm-contracts.json` names, for each
+feature, the DCM methods whose code it relies on; on an unlisted version the
+feature runs when that code is the same as in one reviewed version
+(`runtime/DcmFit.cs`, by the fingerprints of `runtime/DcmFingerprint.cs`), and
+stands down alone, with the method named in the log, when it is not. The
+members a feature binds are still checked by the feature. `DcmNewVersions=0`
+restores the old stop. For a new DCM version:
+
+1. `python3 tools/dcm_contracts.py <references> <DynamicCampaignMod.dll>` says
+   which features run on it as MNO stands. Those need no MNO update.
+2. To review it, run `tests/run-review-tests.sh` on it, add it to
+   `data/dcm-images.json`, run the first command again with `--write`, then
+   `tools/sync_game_builds.py`.
+3. On the public beta the campaign map also needs an MNO Loader that names the
+   new DLL: Keel lets a loader adapt only the hashes it claims.
+
+When a feature starts to rely on the inside of another DCM method, add the
+method to its `unchanged` list and run `--write` on every reviewed DLL.
+
 - Keel 0.9.0 loads the SEST plugins through the MNO Loader compat pack
   (`integration/mno-loader`), one claim per adapted image; the player trusts
   the pack in game.
@@ -566,8 +586,7 @@ dossier show the Soviet navy's first nation for these officers, as they
 already do for GCO's Russian fleets (whose `navy` is `soviet`).
 
 It binds as DCM's assembly loads, or at once when DCM is already loaded, with
-`GameMain.Update` every 2 s as the fallback, and only on a reviewed DCM image
-(`data/dcm-images.json`: 1.0.4 b816459d, 1.0.5 c6b7b7b1) whose `NavyOfNation`,
+`GameMain.Update` every 2 s as the fallback, and only on a DCM image whose `NavyOfNation`,
 `CommanderBook.navies` and `NavyDefinition.nations` are as captured.
 `WorldRussianNavy=0` under `[Runtime]` leaves DCM's choice in place. One line
 per launch, each starting "Russian navy: ": "switched off
@@ -639,7 +658,7 @@ against DCM's book in `mods-source/3813157776` and ships it as
 Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
 whose wording names a trait its book lacks, so a DCM update that renamed one
 would stop GCO from loading; here an unknown id is reported and skipped, and
-on an image not in `data/dcm-images.json` GCO keeps DCM's book as shipped.
+on an image that does not fit (`data/dcm-contracts.json`) GCO keeps DCM's book as shipped.
 Portraits have no wording at all.
 
 How: a postfix on `CampaignDefinition.FromText` (the campaign menu's listing,
@@ -860,8 +879,8 @@ seed; everything downstream (lows, gales, cyclone seasons, battle
 WorldStorms (postfix on `For`) and LocalWeatherView work on top unchanged.
 
 `WorldClimate=0` under `[Runtime]` turns it off (on when absent);
-`WorldClimateDiagnostics=1` logs every bound member. Hash-locked to
-`DcmImages`; any member mismatch, any fault building a theatre stops the
+`WorldClimateDiagnostics=1` logs every bound member. Runs on a listed or
+fitting DCM image (`DcmFit`); any member mismatch, any fault building a theatre stops the
 feature with one line (later `Of` calls return DCM's theatre); a rejected
 file is logged once ("world climate: ... not used (reason)") and its campaign
 keeps DCM's theatre. Log line per campaign file: "world climate: <file> gives

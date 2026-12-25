@@ -4510,5 +4510,24 @@ PC: `MapColor.OnMapAreaActive`, not the mission's to choose), so the brief no
 longer calls it blue. Still to see: fuel given and the 21 t stop, the win in
 the circle, an F-15EX on the hose, and the default build.
 
+**The bomber that never joined** (25 December 2026, 55-minute run by the
+next-update build, beta 261216b, no orders given): RAIDER 21 flew round TEXACO
+at 620 to 695 kt for about 45 minutes and was lost, and the Hornets showed
+"Waiting to refuel (1 in line)" for more than 25 minutes. Two causes, both
+read from the game's code and the installed files:
+
+| Cause | Change |
+| --- | --- |
+| The B-21's own file (3821992229) makes it supersonic: Mach 1.25, cruise at Mach 1.21 on dry thrust. The game works out drag from those keys, so the bomber loses 0.10 m/s2 at idle at 380 kt (P-8A 0.63, Super Hornet 1.4), and the game keeps the speed brake shut while an aircraft joins (`FixedWingFlightPhysics.UpdateSpeedbrake`). It cannot slow down behind a tanker. | `integration/modern-aircraft/review_data.py` gives it the B-2's published speeds as a stand-in (550 kt, Mach 0.95, cruise Mach 0.85): 0.59 m/s2. The aircraft is the only one of MNO's 107 receivers with this fault; a test now stops the next one. |
+| The KC-30A works one system at a time, and the game gives the turn to whoever asked first, still inbound or not (`SupplySystem.UpdateActiveAerialRefuelReceiver`). The bomber on the boom held up every jet on the hoses. | RAIDER 21 starts at 30,000 ft, not 38,000, so it settles in about as long as the Hornets need. The brief says that the boom and the hoses take turns. |
+
+RAIDER 21 now starts on 12 per cent, not 10: subsonic, it burns more on the
+way home (3,070 kg and 3,670 reserve against 5,400 on board). A replica of the
+game's join rules, run on the game's own drag, thrust and speed functions,
+repeats the play test with the old figures (never behind the tanker in 60
+minutes from this mission's start) and joins with the new ones from all 18
+starting points tried round this one, in 13 to 17 minutes. Not yet flown in
+the game.
+
 Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
 the mission as built).

@@ -1,3 +1,21 @@
+MNO 1.2.7 | WHAT CHANGED (Runtime 1.18.0)
+Weather in the mission editor: a map symbol whose label starts with WX plays as moving
+weather. Draw a circle, oval, box, polygon or line and label it, for example
+"WX thunderstorm moving 070 at 15 kn" or "WX fog stays". "WX detailed" gives the mission
+moving weather made for its day, "WX historical" uses a weather data set, "WX single" keeps the game's
+one weather. Missions without a WX symbol play as before (PlacedWeather=0 turns it off).
+Infrared missile seekers: rain, snow, fog and cloud on the line to the target shorten the
+range at which the seeker locks, on the stable public beta. An AGM-158C with the infrared
+seeker locks at about 4 nm in steady rain instead of 25 (InfraredSeekerWeather=0 turns it off).
+Sonar: rain adds to the sea's noise, and each sonar hears the sea state where it is
+(SonarWeatherNoise=0 turns it off).
+New versions of Dynamic Campaign Mod: an update of that mod no longer switches off all of
+MNO's additions to Global Command Operations until MNO follows. Each addition now checks
+the parts of Dynamic Campaign Mod it uses: it keeps running when they are unchanged, and
+only an addition that no longer fits stands down, with the reason in the log
+(DcmNewVersions=0 brings back the old rule). On the stable public beta the campaign map
+can still miss its task groups after such an update until MNO Loader is updated too.
+
 MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
 Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command
 Operations run on it again: weather, storms and sea ice on the campaign map, restationing

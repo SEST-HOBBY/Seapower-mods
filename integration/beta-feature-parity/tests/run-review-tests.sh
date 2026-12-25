@@ -11,8 +11,9 @@
 # METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
 # ini save fix, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
-# them and the tactical map's layer), gridded weather data sets and the
-# sensors' weather in DCM battles against the game.
+# them and the tactical map's layer), weather placed in the mission editor (WX
+# map symbols), gridded weather data sets and the sensors' weather in DCM
+# battles, and weather for infrared seekers and sonars against the game.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
 # down fail their tests here with the reason. tools/dcm_contracts.py gives the
@@ -114,11 +115,15 @@ t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedF
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
-t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+    "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
+t PlacedWeatherTests "$here/PlacedWeatherTests.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 t ZoneSensorTests "$here/ZoneSensorTests.cs"
-t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
+t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
 t BattleZonesTests "$here/BattleZonesTests.cs"
+t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+    "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -199,10 +204,12 @@ run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SES
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
+run placed-weather mono "$out/PlacedWeatherTests.exe"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run weather-data-sets mono "$out/WeatherGridTests.exe" "$root/tools/tests/weather_grid_sample.json"
 run battle-zone-sensors mono "$out/BattleZonesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$hormuz" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run sensor-weather mono "$out/SensorWeatherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 # Other authors' mods as captured: Pop-Out Windows, Group Manager, Contact Log,
 # Combat Cost Tracker, Identify Expanded.
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"

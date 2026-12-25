@@ -56,7 +56,35 @@ F15EX_WIKI = ("Boeing F-15EX Eagle II, specifications (Wikipedia): F110-GE-129, 
               "three 600 gal tanks, ceiling 60,000 ft",
               "https://en.wikipedia.org/wiki/F-15EX")
 
+B21_WIKI = ("Northrop Grumman B-21 Raider (Wikipedia): a subsonic stealth strategic bomber; "
+            "no speed figure is published",
+            "https://en.wikipedia.org/wiki/Northrop_Grumman_B-21_Raider")
+B2_WIKI = ("Northrop B-2 Spirit, specifications (Wikipedia): maximum speed 550 kn / Mach 0.95, "
+           "cruise 487 kn at 40,000 ft (Mach 0.85)",
+           "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit")
+
 FLIGHT_DATA = {
+    # 25 Dec 2026: the B-21 that never joined the tanker in Long Way Home.
+    "usaf_b-21_raider": {
+        "set": {
+            "MachLimit": "0.95",
+            "MaxSpeedAtSeaLevel": "550",
+            "SpeedAndRange_Cruise": "0.85,5000",
+            "SpeedAndRange_Max": "0.95,0.8",
+        },
+        "why": (
+            "The file makes the Raider supersonic (Mach 1.25, cruise at Mach 1.21, 695 kn "
+            "at sea level) on two engines without reheat. The B-21 is subsonic; its figures "
+            "are not published, so the B-2's stand in: 550 kn, Mach 0.95, cruise Mach 0.85 "
+            "(an estimate, not a B-21 figure). It matters beyond the top speed: the game "
+            "works out an aircraft's drag from these keys, and at Mach 1.21 on dry thrust it "
+            "got so little that the bomber lost only 0.10 m/s2 at idle at 380 kn (the "
+            "corrected figures give 0.59, a P-8A 0.63, a Super Hornet 1.4). It could not "
+            "slow to a tanker's speed, overshot for 45 minutes in a play test and ran dry, "
+            "holding the tanker's turn while others waited. Its 5,000 nmi range stays the "
+            "author's."),
+        "sources": [B21_WIKI, B2_WIKI],
+    },
     "usaf_f-15e_SE": {
         "set": {
             "EmptyMass": "17690",
