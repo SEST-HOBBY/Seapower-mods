@@ -63,6 +63,19 @@ B2_WIKI = ("Northrop B-2 Spirit, specifications (Wikipedia): maximum speed 550 k
            "cruise 487 kn at 40,000 ft (Mach 0.85)",
            "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit")
 
+# Model parts hidden with the game's own IsVisible key (the Aircraft Editor's
+# "Visible"; a hidden part still animates).
+HIDDEN_PARTS = {
+    "usaf_b-21_raider": {
+        "parts": ["B21_Port_position_light_upper", "B21_Port_position_light_lower",
+                  "B21_Starboard_position_light_upper", "B21_Starboard_position_light_lower",
+                  "B21_Tail_position_light", "B21_Dorsal_beacon", "B21_Ventral_beacon"],
+        "why": "its position lights and beacons are model parts that always glow, in combat "
+               "too; a stealth bomber flies a mission with them off. The landing lamps stay "
+               "the author's.",
+    },
+}
+
 FLIGHT_DATA = {
     # 25 Dec 2026: the B-21 that never joined the tanker in Long Way Home.
     "usaf_b-21_raider": {

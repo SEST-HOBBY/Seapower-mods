@@ -56,7 +56,7 @@ sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(HERE))
 from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # noqa: E402
                                   provider_of, winning)
-from review_data import FLIGHT_DATA, LOADOUTS  # noqa: E402
+from review_data import FLIGHT_DATA, HIDDEN_PARTS, LOADOUTS  # noqa: E402
 
 STUB_DIR = "aircraft_overwrite"
 STUB_SUFFIX = "_SEST_review"
@@ -311,6 +311,15 @@ def review_unit(rel, recipes, problems):
     for r in recipes:
         extra += build_loadout(eff, r, problems)
         notes.append(f"Loadout {r['key']} \"{r['name']}\": {r['why']}")
+
+    # 5. model parts left out of sight
+    hidden = HIDDEN_PARTS.get(aid) if rel.startswith("aircraft/") else None
+    if hidden:
+        for part in hidden["parts"]:
+            if not eff.get(part, "Mesh"):
+                problems.append(f"{aid}: no model part {part}")
+            extra.append((part, [("IsVisible", "False")]))
+        notes.append("Lights: " + hidden["why"])
 
     if not (ws_keys or perf or extra):
         return None, None
