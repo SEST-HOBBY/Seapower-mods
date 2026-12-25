@@ -2652,14 +2652,14 @@
       "nation": "US",
       "kind": "AirBase",
       "lat": 26.351667,
-      "lon": 127.769444,
+      "lon": 127.76944,
       "income": 0,
       "startShare": 0.25,
       "field": {
         "unit": "nato_small_airbase",
         "heading": 51.0,
         "lat": 26.351667,
-        "lon": 127.769444
+        "lon": 127.76944
       },
       "supplyFrom": "wpac_yokosuka_naval_base"
     },

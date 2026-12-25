@@ -52,5 +52,15 @@ are not ours and are never committed: read them from an installed game.
 `sea_regions_world.json` must sit beside the campaign folder, as in the item.
 
 Baked 25 December 2026 for the campaign with the Africa and Antarctica bases
-(268 bases): 450 cells, campaign hash `9cff49090f773622`, heightmap hash
+(268 bases): 450 cells, campaign hash `d46f760d391b12d2`, heightmap hash
 `abaf775e0a098ddb`.
+
+## Check it in the game
+
+The game's Mono reads a few decimals one step away from .NET 8 and then writes
+them with 17 digits, so the hash made here can differ from the one the game
+makes. Kadena's longitude 127.769444 did that (game 127.76944399999999, hash
+`7a9218a4edb4280b` against `9cff49090f773622` here); it is 127.76944 since, and
+Mono and .NET 8 agree. After a bake, start a new Global Command Operations game:
+the log must hold no "baked from an older campaign.json" line. Seen clean on
+25 December 2026 (Public Beta 261216b, Dynamic Campaign Mod 1.0.7).
