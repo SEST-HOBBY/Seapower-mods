@@ -10,24 +10,33 @@ namespace Sest.RuntimeFixes;
 // fits is never touched. Any failure leaves the menus as the game made them.
 internal static class MenuFit
 {
-    private const int Frames = 4;          // the popup is laid out a frame or two after it opens
+    private const int Frames = 90;         // a hovered entry opens its submenu after a short delay; its popup is laid out later still
     private const float Smallest = 0.5f;
     private static MenuItem opened;
     private static int framesLeft;
     private const float Chrome = 12f;      // the popup's border and padding
     private static bool stopped, told;
+    private static string waiting = "";
+    private static int reports;
 
     internal static void Install()
     {
-        EventManager.RegisterClassHandler(typeof(MenuItem), MenuItem.SubmenuOpenedEvent, new RoutedEventHandler(Opened));
+        // The game's map menu opens its submenus by hover and does not always report it, so an entry the
+        // pointer enters is watched as well.
+        EventManager.RegisterClassHandler(typeof(MenuItem), MenuItem.SubmenuOpenedEvent, new RoutedEventHandler(Opened), true);
+        EventManager.RegisterClassHandler(typeof(MenuItem), UIElement.MouseEnterEvent, new MouseEventHandler(Entered), true);
         Api.Log("menu fit: a submenu taller than the window is drawn smaller to fit it");
     }
 
-    private static void Opened(object sender, RoutedEventArgs args)
+    private static void Opened(object sender, RoutedEventArgs args) => Watch(sender);
+    private static void Entered(object sender, MouseEventArgs args) => Watch(sender);
+
+    private static void Watch(object sender)
     {
-        if (stopped || NoesisTeardown.InProgress || !(sender is MenuItem item)) return;
+        if (stopped || NoesisTeardown.InProgress || !(sender is MenuItem item) || !item.HasItems) return;
         opened = item;
         framesLeft = Frames;
+        waiting = "it did not open";
     }
 
     // Main thread, once a frame.
@@ -37,7 +46,12 @@ internal static class MenuFit
         if (NoesisTeardown.InProgress) { opened = null; return; }
         try
         {
-            if (Fit(opened) || --framesLeft <= 0) opened = null;
+            if (Fit(opened)) opened = null;
+            else if (--framesLeft <= 0)
+            {
+                if (reports < 4 && waiting != "it did not open") { reports++; Api.Log("menu fit: a menu of " + opened.Items.Count + " entries was left as it is: " + waiting); }
+                opened = null;
+            }
         }
         catch (Exception ex)
         {
@@ -54,20 +68,19 @@ internal static class MenuFit
     // True when done with this menu; false to look again next frame (not laid out yet).
     private static bool Fit(MenuItem item)
     {
-        if (!item.IsSubmenuOpen) return true;
+        if (!item.IsSubmenuOpen) return false;
         int count = item.Items.Count;
-        if (count == 0) return true;
         // The entries' own height: the popup itself may already be cut to the window.
         float entries = 0;
         FrameworkElement panel = null;
         for (int i = 0; i < count; i++)
         {
-            if (!(item.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement e) || !(e.ActualHeight > 0)) return false;
+            if (!(item.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement e) || !(e.ActualHeight > 0)) { waiting = "entry " + i + " is not laid out"; return false; }
             entries += e.ActualHeight + e.Margin.Top + e.Margin.Bottom;
             if (panel == null) panel = VisualTreeHelper.GetParent(e) as FrameworkElement;
         }
         float window = item.View?.Content?.ActualHeight ?? 0;
-        if (panel == null || !(window > 0)) return false;
+        if (panel == null || !(window > 0)) { waiting = panel == null ? "its panel was not found" : "the window's height is unknown"; return false; }
         // Entries keep their own height under the panel's scale, so an earlier fit does not count twice.
         float scale = Scale(entries + Chrome, window);
         if (scale < 1f)

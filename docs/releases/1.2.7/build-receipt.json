@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "4ef908d739f2b54f609b98cf95eeb2b8be4380fa753437c463efd2a516827c75",
-    "SEST.ContactsFix.dll": "75e8b286463196cf9be185f1d293f6a6b375cb5e1f19f0e50340be6904046e5a",
-    "SEST.IdentifyDataPaths.dll": "7bdd1d760aedc7c8de93342244e07453d978a3d74f64342fb18ba60551edf37c"
+    "SEST.RuntimeFixes.dll": "d6dce8b7dd4d2ec349bc37ec52469688ca40d17cd39edf49fc4ea463471f453a",
+    "SEST.ContactsFix.dll": "7bf9439dfd1ca98af334e00d990c8985e1ce141e5f275314f74a8b8079252058",
+    "SEST.IdentifyDataPaths.dll": "b3aa4e56f32055cd5073d38eda03ce2be206b273e347ac4b6c2ce60f612ad2bf"
   },
   "mno_compat_sha256": "9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7",
   "references": {
@@ -102,7 +102,7 @@
     "integration/beta-feature-parity/runtime/MapCursorRules.cs": "5c7a2a5730529be7a543f0fd5d06e5182c88b090dcc5e593919a35f53c5a1e70",
     "integration/beta-feature-parity/runtime/MapPreferences.cs": "0961352639284dc6e28884dc3f4e83aff619c6cb2a48ace1837a3f7aa921ddbf",
     "integration/beta-feature-parity/runtime/MapReadouts.cs": "c1e9c1beb5dd62ea952f305d8556983f81c99dd8cf1700044cf21b6ceda9d9bf",
-    "integration/beta-feature-parity/runtime/MenuFit.cs": "13f2bb477b65cbc7d2f834377474b9ef1c766c228ef40019a4340da64fe22fca",
+    "integration/beta-feature-parity/runtime/MenuFit.cs": "68fa751f61f0297dd3ca16353bcbbae1799b390b887dc7475199eb2a40b03d2a",
     "integration/beta-feature-parity/runtime/Metoc.cs": "dfd316a941396ffc68795833af60adcc22d9eb05b93c3b763d7ad99b93c9463f",
     "integration/beta-feature-parity/runtime/MetocLive.cs": "b9dfb47c334a0da5c4291915738ca2fc96db8c31029f566908ff666457f147f9",
     "integration/beta-feature-parity/runtime/MetocService.cs": "7ed876d2e7494729833f8176d6935fd87c6f898fa6a601135f6f7759260e32b6",

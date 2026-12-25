@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.7 as an update of the published MNO 1.2.6 Workshop item 3849057685. files: the 32 files 1.2.7 writes (6 of them new), with their SHA-256. baseline: the 1.2.6 bytes of the ones it replaces. No file is removed.",
+ "_comment": "MNO 1.2.7 as an update of the published MNO 1.2.6 Workshop item 3849057685. files: the 34 files 1.2.7 writes (6 of them new), with their SHA-256. baseline: the 1.2.6 bytes of the ones it replaces. No file is removed.",
  "format": 3,
  "release": "1.2.7",
  "item": "3849057685",
@@ -47,11 +47,15 @@
   },
   {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
-   "sha256": "48bf45d8941fb2d34c14e0f350576e273029ee17061f5531d2bed310d9ed7499"
+   "sha256": "718205aed011eb262f1029eb3e998a9b4a9535721233a2536707d96a43b8b2d6"
   },
   {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
-   "sha256": "60e8c0485c62bde73ea36dd8e01b0a326c500074d1acf01b9743601007abe4fd"
+   "sha256": "9b18945e0e8030fbd87ff1574f49e71deaff77b667a5fa974e918fc46e687751"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/sest_long_way_home_map.png",
+   "sha256": "7354d98cd22c033ace5231d5d5c6a24b9d15e65238dd1576d75e06eaf60a9896"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
@@ -79,11 +83,15 @@
   },
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
-   "sha256": "cec1f8f3f5e06901b7a27977354bd0207079826763c68ac3872b74a048665f0e"
+   "sha256": "6ec441d3eec378613619d7cf7775d9c611085031e71ed44621f2c8ef899b20ba"
   },
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
-   "sha256": "60e8c0485c62bde73ea36dd8e01b0a326c500074d1acf01b9743601007abe4fd"
+   "sha256": "9b18945e0e8030fbd87ff1574f49e71deaff77b667a5fa974e918fc46e687751"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/sest_long_way_home_map.png",
+   "sha256": "7354d98cd22c033ace5231d5d5c6a24b9d15e65238dd1576d75e06eaf60a9896"
   },
   {
    "path": "plugins/README.txt",
@@ -91,15 +99,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "75e8b286463196cf9be185f1d293f6a6b375cb5e1f19f0e50340be6904046e5a"
+   "sha256": "7bf9439dfd1ca98af334e00d990c8985e1ce141e5f275314f74a8b8079252058"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "7bdd1d760aedc7c8de93342244e07453d978a3d74f64342fb18ba60551edf37c"
+   "sha256": "b3aa4e56f32055cd5073d38eda03ce2be206b273e347ac4b6c2ce60f612ad2bf"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "4ef908d739f2b54f609b98cf95eeb2b8be4380fa753437c463efd2a516827c75"
+   "sha256": "d6dce8b7dd4d2ec349bc37ec52469688ca40d17cd39edf49fc4ea463471f453a"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
@@ -168,6 +176,10 @@
    "sha256": "c1e79b867e217576962558533d03f0f48152ec30f2a4405917f832582dc21ade"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/sest_long_way_home_map.png",
+   "sha256": "c1b68b5132021ca39470a87e353d4011576644a6ba30060205f421bbb072ad74"
+  },
+  {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
    "sha256": "a51243ee85bffacae04e84fd213ddaf867227e2d373434f331542988b3e002f5"
   },
@@ -198,6 +210,10 @@
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
    "sha256": "c1e79b867e217576962558533d03f0f48152ec30f2a4405917f832582dc21ade"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/sest_long_way_home_map.png",
+   "sha256": "c1b68b5132021ca39470a87e353d4011576644a6ba30060205f421bbb072ad74"
   },
   {
    "path": "plugins/README.txt",
