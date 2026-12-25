@@ -67,7 +67,7 @@ The last figure, 26 to 29 frames a second in GCO on 25 December, may be off: ano
 
 ## 6. Missions through to the end
 
-- [ ] Southern Watch 05, played to its own end.
+- [x] Southern Watch 05, played to its own end (25 December, Public Beta: Decisive Victory; the frigate now starts on Weapons Tight).
 - [ ] Southern Watch 07 with the tanker fix, once it is in: the B-21 joins, then the Hornets take fuel.
 - [ ] One mission of each other campaign that has not been finished since 1.2.4.
 - [ ] Each time: result, combat costs (F11) and Service Record agree, and the log has no new error.

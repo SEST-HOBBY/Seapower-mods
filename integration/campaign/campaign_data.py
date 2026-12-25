@@ -1234,7 +1234,9 @@ MISSIONS.append(dict(
     intent=("Your ship has the shot. The Sovremenny fired on a protected "
             "convoy in daylight, and that changes what you may do to her. "
             "The convoy behind you is what the shot is for; the Type 071 "
-            "transport is not. If she turns north, let her. Come out with "
+            "transport is not. If she turns north, let her. Your ship starts "
+            "on Weapons Tight: she defends herself, and the anti-ship "
+            "missiles go when you order them. Come out with "
             "rounds left - there is no reload before Monday's convoy."),
     date=(2028, 10, 30), time=(14, 10), sea=4, clouds="Overcast", wind="SE",
     difficulty=3, minutes=55, centre=(-9.0, 131.0),
@@ -1306,8 +1308,11 @@ MISSIONS.append(dict(
         "home": S(-12.409, 130.8665, "RAAF Base Darwin"),
     },
     units=[
+        # Tight: on Free she fires all eight NSM by herself in the first
+        # twenty seconds, and "with anti-ship rounds left" failed before the
+        # player could act (play test, 25 Dec 2026).
         U("blue", "SEST_RAN_Fleet", "ran_ffh_anzac", "warramunga",
-          variant="Variant3"),
+          variant="Variant3", weapons="Tight"),
         U("blue", "SEST_Allied_Fixes", "ran_mh-60r", "air", alt=3000),
         U("red", "chinese-navy-plan", "plan_em_sovremenny", "sag",
           name="Opposing escort", route=[(-10.3, 131.85, 0)], telegraph=3),

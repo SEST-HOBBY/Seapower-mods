@@ -6,6 +6,7 @@ Modern Naval Operations 1.2.7 | Africa and Antarctica, weather that sensors feel
 - Infrared missile seekers lock at shorter range through rain, snow, fog and cloud (stable Public Beta).
 - Sonar: rain adds noise, and each sonar hears the sea state where it is.
 - Southern Watch 7: the tanker flies a straight track, the Navy jets refuel first and the B-21 slows down to join. Everyone now gets home.
+- Southern Watch 5: your frigate starts on Weapons Tight and keeps her eight anti-ship missiles until you order the shot. Before, she fired them all in the first seconds and lost you an objective.
 - Tactical map: the Map Layers menu fits on the screen, so its last entries can be reached.
 - When Dynamic Campaign Mod updates, MNO's additions to Global Command Operations stay on where the new version still fits. Until now every update switched all of them off.
 - The load order and Required Items are unchanged. MNO Loader is unchanged, so Keel does not ask for Trust again.

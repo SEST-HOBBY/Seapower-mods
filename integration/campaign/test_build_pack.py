@@ -4422,6 +4422,12 @@ class StandalonePlay(unittest.TestCase):
             strike = [t for t, k in solo.items()
                       if k.get("TaskForceModeAirTaskingRole") == "Attack"]
             self.assertEqual(len(strike), 2)
+            # On Free the frigate empties her deck launchers by herself in
+            # the first seconds, and "with anti-ship rounds left" is lost
+            # before the player can act (play test, 25 Dec 2026).
+            for ini in (solo, camp):
+                self.assertEqual(ini["Taskforce1Vessel1"]["Type"], "ran_ffh_anzac")
+                self.assertEqual(ini["Taskforce1Vessel1"]["WeaponStatus"], "Tight")
             for t in strike:
                 self.assertEqual(solo[t]["LoadoutVariant"], "AntiShip", t)
                 self.assertEqual(camp[t]["LoadoutVariant"], "AirToAirStealth", t)

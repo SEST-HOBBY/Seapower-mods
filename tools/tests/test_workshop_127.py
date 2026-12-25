@@ -1,4 +1,4 @@
-"""MNO 1.2.7: 34 files over the published 1.2.6 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.7: 38 files over the published 1.2.6 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -34,7 +34,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual({name for name in self.files if name not in published},
                          {"ui/bottom/flag_nigeria.png", "ui/flag/sest/kenya.png",
                           *(f"Gallery/visuals/flags/{kind}" for kind in ("png/kenya.png", "png/nigeria.png", "source/kenya.svg", "source/nigeria.svg"))})
-        self.assertEqual((len(self.files), len(rebuild.expected())), (34, 6580))
+        self.assertEqual((len(self.files), len(rebuild.expected())), (38, 6580))
 
     def test_every_change_of_the_pack_since_126_is_in_the_update(self):
         # A pack file that differs from the published one and is not listed would go up stale or

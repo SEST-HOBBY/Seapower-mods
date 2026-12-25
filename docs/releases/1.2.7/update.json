@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.7 as an update of the published MNO 1.2.6 Workshop item 3849057685. files: the 34 files 1.2.7 writes (6 of them new), with their SHA-256. baseline: the 1.2.6 bytes of the ones it replaces. No file is removed.",
+ "_comment": "MNO 1.2.7 as an update of the published MNO 1.2.6 Workshop item 3849057685. files: the 38 files 1.2.7 writes (6 of them new), with their SHA-256. baseline: the 1.2.6 bytes of the ones it replaces. No file is removed.",
  "format": 3,
  "release": "1.2.7",
  "item": "3849057685",
@@ -46,6 +46,14 @@
    "sha256": "b7820a3da5acfb78a2b00104fe3c4a3d3fd035574a4b04dc7b2df6e31b3922af"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "515170b7c0fa0794b75bd3977e4b65ef7de8f99ddb4b2588985f675fb4a6e8de"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free_briefing/BriefingText_en.xml",
+   "sha256": "09ccad90b143b897d9be59ee3ee74943b7a6aeaec381cb2cdb04892fff19fef6"
+  },
+  {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
    "sha256": "0e5c8f443cfb1524326f71c30a7eeeb04a22584ffe510306da596dd6258aa42e"
   },
@@ -80,6 +88,14 @@
   {
    "path": "language_en/nations.ini",
    "sha256": "13a6954c9ad66de7d4d8ef8142d38f02a4600dc3f69a0a7330f6a8e3c4ba831c"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "4f76ab7b82bc62d58271329a96af387b8c80109f897a8e1ec5ec7bccea17bb37"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free_briefing/BriefingText_en.xml",
+   "sha256": "c8800887ad2f489980b07bfc3b731496e5cbc9b87a73f5f123482eca1ce7f529"
   },
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
@@ -168,6 +184,14 @@
    "sha256": "aa86815d9392e92d88820084bba14d16e03d4847d7826c60e5696b321f1dc73a"
   },
   {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "e92e63fd8ec27c0f88a8bed382a203121b78d1ae72b751a3b09ec2821ec72da7"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free_briefing/BriefingText_en.xml",
+   "sha256": "48213ccd69382b0f1ec662bbc10ee3498c88c20635ebe65d806f1b20b152cf97"
+  },
+  {
    "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
    "sha256": "f068b2c5a11ee7f9cb1e23716e79cdd02fb15cb291ec5d86612a1e1ea7c519d8"
   },
@@ -202,6 +226,14 @@
   {
    "path": "language_en/nations.ini",
    "sha256": "2695e7e59ba972f3e573bcbead4fce33b94f563501a60d088ff1d9f6c859b707"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini",
+   "sha256": "ee2d071d0ff130bfaeb56370e8a914bf8064400d4c794e28076569b464f88302"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 05 - Weapons Free_briefing/BriefingText_en.xml",
+   "sha256": "abcba8ac7454e11b02dac3cbd818ba2caf0c956eb09c709d00354a9034d888c5"
   },
   {
    "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",

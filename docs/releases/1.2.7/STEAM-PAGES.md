@@ -82,9 +82,10 @@ Topic 358762728126466003.
     [b]Changed in 1.2.7[/b]
     [list]
     [*][b]Map Layers menu ran off the bottom of the screen:[/b] it is now drawn a little smaller so that every entry shows.
-    [*][b]Southern Watch 7:[/b] the tanker and the refuelling order are reworked. Left without orders on 25 December it ended in a victory with nobody lost, on both game versions.
+    [*][b]Southern Watch 7:[/b] the tanker and the refuelling order are reworked. Everyone gets home.
+    [*][b]Southern Watch 5:[/b] the frigate starts on Weapons Tight, so "anti-ship rounds left" no longer fails in the first seconds. Order her shot yourself, or set her to Weapons Free.
     [*][b]New bases in GCO:[/b] only a new career has them; a running one keeps its own world.
-    [*][b]Slow battles:[/b] in large battles the map's "Sensor lines" (R.A.T.S. Sensor Views) cost the most. Switch the layer off, or set Options > Sensor Views > Units shown to "Selected only".
+    [*][b]Slow battles:[/b] in large battles the map's "Sensor lines" (R.A.T.S. Sensor Views) cost frames. Switching the layer off helped most in our test (about 18 to between 21 and 25 a second); Options > Sensor Views > Units shown > "Selected only" helps a little.
     [/list]
 
     [b]1.2.6 and MNO Loader 1.2.1 (25 December)[/b]
@@ -99,7 +100,6 @@ Topic 358762728126466003.
     [list]
     [*][b]GCO aircraft all cost the same:[/b] points now follow the type (F-22A 240, F-35 185, Block III Super Hornet and F-15EX 145, F/A-18E/F 125, F-16C 110). Ship points are unchanged.
     [*][b]LRASM salvo flies past a group that turned:[/b] the infrared-seeker AGM-158C rounds switch the seeker on 25 nm out and look 45 degrees wide. Fired at long range on 25 December: most found the ships, about one in five still flew past.
-    [*][b]Combat costs (F11), no detail for losses:[/b] the full window lists every lost unit by type with number and price (by file name).
     [/list]
 
     [b]New in 1.2.4: what to know and what to report[/b]
@@ -110,7 +110,6 @@ Topic 358762728126466003.
     [*][b]Sea ice:[/b] in 3D the pack is one level sheet. On the tactical map the fill is missing where the pack is heaviest (north of about 80 N); the cursor text is right there. The ice is very bright in daylight. Four switches in plugins\sest_runtime.ini (SeaIceLevelSheet, SeaIceClipTexels, SeaIceClipErode, SeaIceCalm) are described in that file.
     [*][b]GCO Career with fleets and sectors:[/b] since hotfix 2 the command list shows fleets and sector commanders, and your orders come from your sector commander. Report anything odd in orders, battle offers or time advance speed since 24 December.
     [*][b]Northern Watch:[/b] report any mission that starts with forces out of reach of each other. Mission 1 was run for 30 game minutes; none was played to its end.
-    [*][b]Southern Watch 5:[/b] left alone at high time compression it can end by itself within minutes with an objective failed: the enemy does not wait.
     [/list]
 
     [b]Still open from earlier versions[/b]
