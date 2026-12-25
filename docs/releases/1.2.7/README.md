@@ -15,7 +15,7 @@ For a later update: never publish this folder, the update files or the developme
 | GCO features run on a Dynamic Campaign Mod version MNO does not know, each only where the code it relies on is unchanged | Runtime, `DcmNewVersions` (1), `data/dcm-contracts.json` |
 | Weather drawn in the mission editor with map symbols whose label starts with WX | Runtime, `PlacedWeather` (1) |
 | Weather on infrared missile seekers (stable Public Beta) and on sonar | Runtime, `InfraredSeekerWeather` (1), `SonarWeatherNoise` (1) |
-| Southern Watch 7: the tanker flies a straight track, the Navy jets refuel first; the B-21's subsonic figures, and its position lights and beacons off | `integration/campaign`, `aircraft_overwrite/usaf_b-21_raider_SEST_review.ini` |
+| Southern Watch 7: the tanker flies a straight track, the Navy jets refuel first; the B-21's subsonic figures | `integration/campaign`, `aircraft_overwrite/usaf_b-21_raider_SEST_review.ini` |
 | R.A.T.S. Topographic Map's height file is looked for only in the folders that hold terrain files | Runtime, `TerrainLookup` (1) |
 | Map menus taller than the window (Map Layers) are drawn smaller to fit; placed weather starts shown on the map | Runtime, `MenuFit.cs`, `MissionWeatherMap.cs` |
 | `LOAD-ORDER.txt`: KeelSetup.exe, the Mod Manager entry, the line that opens `usersettings.ini` | `integration/edition/overrides`, `tools/make_load_order_profile.py` |

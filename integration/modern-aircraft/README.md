@@ -16,7 +16,6 @@ every build, so don't edit it by hand.
 | Altitude steps above the cruise altitude | worked out from the collection on every build | `build_pack.py` |
 | Flight data corrected to public figures | reviewed, with sources | `review_data.FLIGHT_DATA` |
 | New modern loadouts | reviewed, with sources | `review_data.LOADOUTS` |
-| Model parts hidden (the B-21's lights) | reviewed | `review_data.HIDDEN_PARTS` |
 
 ## Why the first two happen
 
