@@ -71,6 +71,9 @@ internal static class MissionWeather
     internal const double TickSeconds = 2;
 
     private static bool installed, stopped, diagnostics;
+    // [Runtime] PlacedWeather: the mission editor's WX map symbols count (PlacedWeatherRules.cs).
+    private static bool placedWeather = true;
+    internal static bool PlacedWeatherOn => placedWeather;
     private static string pack;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
     private static FieldInfo saveTypeField;
@@ -99,10 +102,11 @@ internal static class MissionWeather
         public int GetHashCode(object o) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(o);
     }
 
-    internal static void Start(Assembly game, bool diag, string packFolder, bool mapLayer = true, bool battleZones = true)
+    internal static void Start(Assembly game, bool diag, string packFolder, bool mapLayer = true, bool battleZones = true, bool placed = true)
     {
         if (installed || stopped) return;
         diagnostics = diag;
+        placedWeather = placed;
         BattleZones.Configure(battleZones, diag);
         pack = packFolder;
         try
@@ -115,6 +119,7 @@ internal static class MissionWeather
                     "showers, thunderstorms and fog banks drift with the wind, the weather follows the view, and " +
                     (ZoneSensors.Live ? "sensors see the weather where they look" + (battleZones ? ", in Dynamic Campaign Mod battles too" : " (not in Dynamic Campaign Mod battles: BattleZoneSensors=0)")
                                       : "sensors read the one weather (zoned sensors not installed)") +
+                    (placedWeather ? "; weather drawn in the mission editor (map symbols labelled WX) plays" : "; WX map symbols ignored (PlacedWeather=0)") +
                     (diagnostics ? "; diagnostics on" : ""));
         }
         catch (Exception ex)
@@ -439,6 +444,21 @@ internal static class MissionWeather
         centreLon = double.TryParse(Iv(ini, "Environment", "MapCenterLongitude"), NumberStyles.Float, CultureInfo.InvariantCulture, out var o) ? o : double.NaN;
         if (double.IsNaN(centreLat) || double.IsNaN(centreLon)) { Quiet("no map centre in its [Environment]"); return; }
 
+        // Weather the author placed in the editor (WX map symbols, PlacedWeatherRules.cs).
+        PlacedWeatherPlan plan = null;
+        if (placedWeather)
+        {
+            try
+            {
+                RefreshFrame();
+                plan = PlacedWeatherReader.Read((s, k) => Iv(ini, s, k), (la, lo) => GeoToField(la, lo, out double fe, out double fn) ? new[] { fe, fn } : null);
+                if (plan.WeatherSymbols > 0) Api.Log("mission weather: placed weather: " + plan.Summary());
+                foreach (string note in plan.Notes.Take(12)) Api.Log("mission weather: placed weather: " + note);
+            }
+            catch (Exception ex) { plan = null; Api.LogFailure("mission weather: the mission's WX map symbols do not read; the mission plays without them", ex); }
+            if (plan != null && plan.Mode == PlacedMode.Single) { Quiet("its author's \"WX single\" map symbol asks for one weather over the whole map"); return; }
+        }
+
         MissionWeatherSpec spec = null;
         string resumed = null;
         bool saved = string.Equals(Iv(ini, "File", "SaveFile").Trim(), "true", StringComparison.OrdinalIgnoreCase);
@@ -482,6 +502,12 @@ internal static class MissionWeather
             foreach (var p in timed) if (p.Value.Any && !(saved && p.Value.AtSeconds <= 0)) spec.Changes.Add(p.Value);
         }
         foreach (var p in timed) Hand(p.Key);
+        if (plan != null && plan.Any)
+        {
+            // A save's cover numbers were worked out from the same symbols and day: again from those.
+            if (plan.Areas.Count > 0 || plan.DetailedDensityWritten) spec.ShowerCover = spec.ThunderShare = spec.FogCover = double.NaN;
+            plan.ApplyTo(spec);
+        }
 
         field = new MissionWeatherField(spec);
         zones = new Zones { Field = field, Baseline = spec.Baseline };
@@ -491,7 +517,7 @@ internal static class MissionWeather
         RefreshFrame();
         regime = null;
         // (A data set carries its own rain and fog: no day's weather is worked out for it.)
-        if (spec.Backdrop == null && !spec.Regime.Known && double.IsNaN(spec.ShowerCover)) regime = DayRegime(centreLat, centreLon, clock.AddSeconds(-t), spec.Seed);
+        if (spec.Backdrop == null && !spec.Regime.Known && double.IsNaN(spec.ShowerCover) && (spec.Placed.Count == 0 || spec.KeepDay)) regime = DayRegime(centreLat, centreLon, clock.AddSeconds(-t), spec.Seed);
         ZoneSensors.Provider = ZoneSensors.Live ? zones : null;
         Api.Log("mission weather: mission at " + N(centreLat, "0.00") + ", " + N(centreLon, "0.00") + " " + (resumed ?? "started") + ": baseline " + spec.Baseline + "; " +
                 field.Fronts.Count + " timed weather change" + (field.Fronts.Count == 1 ? "" : "s") + " moving as fronts (" + handed.Count + " trigger" + (handed.Count == 1 ? "" : "s") +

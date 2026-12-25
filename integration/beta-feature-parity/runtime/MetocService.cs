@@ -385,10 +385,19 @@ internal static class MetocService
         bool dcm = DcmBattle();
         // A gridded data set for the area plays through MissionWeather, in
         // the missions a live file would play in, and in its place.
+        // The author's switch (a map symbol labelled "WX historical" or "WX
+        // single", PlacedWeatherRules.cs): historical plays a data set even
+        // over the mission's own timed weather; single plays none.
+        var wx = PlacedMode.None;
+        if (MissionWeather.PlacedWeatherOn)
+            try { wx = PlacedWeatherReader.Mode((s, k) => Text(ini, s, k)); } catch { }
         grid = null;
-        if (gridsEnabled && !dcm && (!scripted || liveForce) && !double.IsNaN(lat) && !double.IsNaN(lon) && MissionWeather.Active)
+        if (gridsEnabled && !dcm && wx != PlacedMode.Single && (!scripted || liveForce || wx == PlacedMode.Historical) && !double.IsNaN(lat) && !double.IsNaN(lon) && MissionWeather.Active)
             grid = WeatherGrids.For(gridFolder, lat, lon, ReportGrid);
-        liveApplies = live != null && !dcm && (!scripted || liveForce) && grid == null;
+        liveApplies = live != null && !dcm && wx != PlacedMode.Single && (!scripted || liveForce) && grid == null;
+        if (wx == PlacedMode.Historical && grid == null && !dcm)
+            Api.Log("METOC: the mission asks for historical weather (WX historical) and no data set in " + (gridsEnabled ? gridFolder : "the weather-grids folder (WeatherGrids=0)") +
+                    " covers it: the day's weather comes from the world climate for its region and date");
         if (grid != null) Api.Log("METOC weather data set: " + Path.GetFileName(grid.Path) + " covers the mission (" + grid.SourceLine + "; " + grid.Rows + " x " + grid.Cols + " points every " +
                                   grid.DLat.ToString("0.###", CultureInfo.InvariantCulture) + " x " + grid.DLon.ToString("0.###", CultureInfo.InvariantCulture) + " deg, " + grid.Steps + " steps of " +
                                   grid.StepMinutes.ToString("0", CultureInfo.InvariantCulture) + " min from " + grid.Start.ToString("yyyy-MM-dd HH:mm'Z'", CultureInfo.InvariantCulture) + "); it plays through the mission's moving weather");

@@ -122,7 +122,7 @@ internal static class MissionWeatherMapRules
             foreach (var c in f.Cells)
             {
                 double r = c.RadiusAt(t);
-                if (r <= 0) continue;
+                if (r <= 0 || !f.Allowed(c, t)) continue;
                 f.CellAt(c, t, out double e, out double n);
                 if (e + r < e0 || e - r > e1 || n + r < n0 || n - r > n1) continue;
                 live.Add((c, e, n, r, Math.Sqrt((e - ce) * (e - ce) + (n - cn) * (n - cn))));
@@ -145,6 +145,36 @@ internal static class MissionWeatherMapRules
             }
 
         }
+        // Weather the mission's author placed (PlacedWeatherRules.cs): each
+        // solid area's outline as it stands now, a storm with its core, and
+        // its name with where it goes; an area of scattered cells shows as
+        // its cells do.
+        if (!frontsOnly)
+            foreach (var a in f.Solids)
+            {
+                if (a.Kind == PlacedKind.None) continue;
+                var ring = a.Outline(t);
+                if (ring.Count < 3) continue;
+                if (ring.Max(q => q[0]) < e0 || ring.Min(q => q[0]) > e1 || ring.Max(q => q[1]) < n0 || ring.Min(q => q[1]) > n1) continue;
+                var kind = a.Kind == PlacedKind.Fog ? MapShapeKind.Fog : a.Kind == PlacedKind.Thunderstorm ? MapShapeKind.Thunder : MapShapeKind.Shower;
+                var shape = new MapShape { Kind = kind, Closed = true };
+                shape.Points.AddRange(ring);
+                p.Shapes.Add(shape);
+                if (kind == MapShapeKind.Fog) p.Fog++; else if (kind == MapShapeKind.Thunder) p.Thunderstorms++; else p.Showers++;
+                if (a.Kind == PlacedKind.Thunderstorm)
+                {
+                    var core = new MapShape { Kind = MapShapeKind.ThunderCore, Closed = true };
+                    core.Points.AddRange(a.Outline(t, 1 - CoreDepth));
+                    p.Shapes.Add(core);
+                }
+                a.CentreAt(t, out double le, out double ln);
+                double kn = Math.Sqrt(a.Vx * a.Vx + a.Vy * a.Vy) * 3600;
+                p.Labels.Add(new MapLabel
+                {
+                    Kind = kind, EastNm = le, NorthNm = ln,
+                    Text = a.Words() + "\n" + (kn < 0.5 ? "stationary" : "moving " + MissionWeatherField.Compass(Math.Atan2(a.Vx, a.Vy) * 180 / Math.PI) + " at " + N(kn) + " kn"),
+                });
+            }
         // Fronts whose line crosses the box (a later whole-map change may
         // have taken over what one sets: only what it still brings counts).
         Axes(f, out double ux, out double uy, out double vx, out double vy);
@@ -265,7 +295,10 @@ internal static class MissionWeatherMapRules
         if (!wx && !(nearest <= NearFrontNm)) return null;
 
         var lines = new List<string>();
-        string what = z.InCell
+        var placed = f.PlacedOver(e, n, t, out double placedDepth);
+        string what = placed != null && placed.Kind != PlacedKind.None
+            ? placed.Words() + (placed.Kind == PlacedKind.Thunderstorm && placedDepth >= CoreDepth ? " core" : "") + " (placed by the mission)"
+            : z.InCell
             ? (z.Cell == MissionCellKind.Thunder ? (z.CellDepth >= CoreDepth ? "Thunderstorm core" : "Thunderstorm") : z.Cell == MissionCellKind.Shower ? "Shower" : "Fog bank")
             : z.Weather.Rain ? "Rain" : z.Weather.Snow ? "Snow" : z.Weather.Fog ? "Fog" : "Front";
         if (nearest <= NearFrontNm) what += wx ? " (front " + N(nearest, "0.#") + " nm away)" : " " + N(nearest, "0.#") + " nm away";
