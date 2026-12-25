@@ -60,6 +60,9 @@ One battle with at least 40 units, the same save, camera and window size for eve
 
 - [ ] Note VSync, the frame limit and the frame rate while paused for each run. Paused frame rate near the running one means drawing, not simulation, is the limit.
 
+- [ ] (D) The log has "terrain lookup installed" and "terrain lookup: N of M folders are checked for terrain files" with a small N. The topographic map, the coast and the sea floor look as before.
+- [ ] Terrain search: run A against `TerrainLookup=0`, paused and running. Compare the `RigHost.Update` cost and the line "Stutter cost a frame".
+
 The last figure, 26 to 29 frames a second in GCO on 25 December, may be off: another game was found running afterwards.
 
 ## 6. Missions through to the end

@@ -35,15 +35,15 @@ namespace Sest.UiFixes
             internal string Name;
             internal ProfilerMarkerDataUnit Unit;
             internal ProfilerRecorder Recorder;
-            internal long Count, Total, Maximum, Last;
+            internal long Count, Nonzero, Total, Maximum, Last;
             internal void Tick()
             {
                 if (!Recorder.Valid || !Recorder.IsRunning) return;
                 long value = Recorder.LastValue;
                 if (value < 0) return;
-                Count++; Total += value; Maximum = Math.Max(Maximum, value); Last = value;
+                Count++; if (value > 0) Nonzero++; Total += value; Maximum = Math.Max(Maximum, value); Last = value;
             }
-            internal void Clear() { Count = Total = Maximum = Last = 0; }
+            internal void Clear() { Count = Nonzero = Total = Maximum = Last = 0; }
         }
         static readonly Dictionary<MethodBase, MethodSample> methods = new Dictionary<MethodBase, MethodSample>();
         static readonly List<Counter> counters = new List<Counter>();
@@ -96,7 +96,7 @@ namespace Sest.UiFixes
                                 foreach (var method in type.GetMethods(ContactsFix.All | BindingFlags.DeclaredOnly))
                                     if (!method.IsStatic && !method.ContainsGenericParameters && !method.IsAbstract &&
                                         method.ReturnType == typeof(void) && method.GetParameters().Length == 0 &&
-                                        (method.Name == "Update" || method.Name == "LateUpdate" || method.Name == "FixedUpdate" || method.Name == "OnGUI"))
+                                        (method.Name == "Update" || method.Name == "LateUpdate" || method.Name == "FixedUpdate" || method.Name == "OnGUI" || RigTick(method)))
                                         Watch(hooks, method);
                         if (known[0] == "SEST.RuntimeFixes")
                             foreach (var pair in new[] { "F11CombatCosts.AfterTick", "F11CombatCosts.SyncWindow", "CampaignCosts.Prices", "CampaignCosts.LiveView", "NativeCombatSurface.Tick", "PopOutBridge.EnsureBound" })
@@ -114,6 +114,7 @@ namespace Sest.UiFixes
                             (method.Name == "Update" || method.Name == "LateUpdate" || method.Name == "FixedUpdate" ||
                              method.Name == "OnUpdate" || method.Name == "OnLateUpdate"))
                             Watch(hooks, method);
+                WatchRuntimeHooks(hooks);
                 foreach (var method in typeof(NoesisView).GetMethods(ContactsFix.All | BindingFlags.DeclaredOnly))
                     if (method.Name == "RenderOffscreen") Watch(hooks, method);
                 installed = true;
@@ -127,6 +128,25 @@ namespace Sest.UiFixes
                 hooks.UnpatchSelf(); methods.Clear(); riggingMethod = null;
                 ContactsFix.Log("Stutter observations inactive: " + e.Message);
             }
+        }
+        // The R.A.T.S. mods share one Update (Rats.Rigging.RigHost), so its time
+        // says nothing about which of them used it; each one's work is its Tick.
+        static bool RigTick(MethodInfo method)
+        {
+            return method.Name == "Tick" && method.GetBaseDefinition().DeclaringType.FullName == RiggingType && method.DeclaringType.FullName != RiggingType;
+        }
+        // SeaPower.GameMain.Update is timed with every hook on it, so MNO's own
+        // hooks would read as the game's time. Time each of them as well.
+        static void WatchRuntimeHooks(Harmony hooks)
+        {
+            try
+            {
+                var info = Harmony.GetPatchInfo(typeof(SeaPower.GameMain).GetMethod("Update", ContactsFix.All));
+                if (info == null) return;
+                foreach (var patch in info.Prefixes.Concat(info.Postfixes))
+                    if (patch.PatchMethod.DeclaringType.Assembly.GetName().Name == "SEST.RuntimeFixes") Watch(hooks, patch.PatchMethod);
+            }
+            catch (Exception e) { ContactsFix.Log("Stutter observations: MNO's own GameMain.Update hooks are not timed: " + e.Message); }
         }
         static void Watch(Harmony hooks, MethodInfo method)
         {
@@ -318,11 +338,14 @@ namespace Sest.UiFixes
                 var measured = methods.Values.Where(s => s.Count != 0).ToArray();
                 ContactsFix.Log("Stutter UI methods (elapsed; nested; do not add): " + string.Join(" | ", measured.OrderByDescending(s => s.Maximum).Take(10).Select(s =>
                     s.Name + " " + s.Count + "x avg " + (s.Ticks * ms / s.Count).ToString("F3", CultureInfo.InvariantCulture) + " max " + (s.Maximum * ms).ToString("F2") + " ms")));
+                if (frames > 0)
+                    ContactsFix.Log("Stutter cost a frame (elapsed; nested; do not add): " + string.Join(" | ", measured.OrderByDescending(s => s.Ticks).Take(14).Select(s =>
+                        s.Name + " " + (s.Ticks * ms / frames).ToString("F2", CultureInfo.InvariantCulture) + " ms")));
                 if (allocated != null)
                     ContactsFix.Log("Stutter UI allocations (nested; main thread): " + string.Join(" | ", measured.OrderByDescending(s => s.Bytes).Take(6).Select(s => s.Name + " " + (s.Bytes / 1048576.0).ToString("F2") + " MiB")));
                 foreach (var counter in counters.Where(c => c.Count != 0))
                     ContactsFix.Log("Stutter native counter: " + counter.Name + "; unit=" + counter.Unit + "; polls=" + counter.Count +
-                        "; last=" + counter.Last + "; max=" + counter.Maximum + ". Marker values may persist between events; waits are not CPU/GPU attribution.");
+                        "; last=" + counter.Last + "; max=" + counter.Maximum + "; nonzero=" + counter.Nonzero + "; nonzero_avg=" + (counter.Nonzero == 0 ? 0 : counter.Total / counter.Nonzero) + ". Marker values may persist between events; waits are not CPU/GPU attribution.");
                 if (rigging != null && rigging.Enabled && !riggingFailed)
                     try { ReportRigging(ms); }
                     catch (Exception e) { StopRigging(e); }
