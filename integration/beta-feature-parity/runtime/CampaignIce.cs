@@ -230,14 +230,14 @@ internal static class CampaignIce
         return m;
     }
 
-    // Hash-locked, every member checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), every member checked; false (one log line) on any mismatch.
     // game: Seapower-Scripts (MapBase.TryViewToGeoPosition, GeoPosition) for
     // the hover; null finds it among the loaded assemblies.
     internal static bool Bind(Assembly a, Assembly game = null)
     {
         try
         {
-            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "campaign ice") is string refused)
+            if (DcmAttach.Refusal(a, "campaign ice") is string refused)
                 throw new InvalidOperationException(refused);
             dcm = a;
             const string ns = "DynamicCampaignMod.";
@@ -317,20 +317,13 @@ internal static class CampaignIce
             // the same text and hands it to the static FleetLines.AtSea(leaving,
             // port, eta, speed, mission), which is not told the group. There the
             // group is taken as Texts starts and AtSea's line is reworded.
-            var fleetModel = T("UI.Strategy.FleetViewModel");
-            fleetLine = fleetTexts = fleetAtSea = null; fleetRowGroup = null;
-            if (fleetModel.GetMethods(Api.All).Any(m => m.Name == "Line"))
-                fleetLine = fleetModel.GetMethod("Line", Api.All, null, new[] { taskForceType, typeof(string) }, null) != null
-                    ? M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(string))
-                    : M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(long));
-            else
+            // The list was rebuilt twice in three versions; when it is rebuilt
+            // again only its wording is left to DCM, not the ice.
+            try { BindFleetList(T); }
+            catch (Exception ex)
             {
-                var row = T("UI.Strategy.FleetGroupRow");
-                fleetRowGroup = F(row, "Group", taskForceType);
-                fleetTexts = fleetModel.GetMethods(Api.All).SingleOrDefault(m => m.Name == "Texts" && !m.IsStatic && m.ReturnType == typeof(void) &&
-                                                                              m.GetParameters().Length > 0 && m.GetParameters()[0].ParameterType == row);
-                Member("FleetViewModel.Texts(FleetGroupRow, ...) : Void", fleetTexts != null);
-                fleetAtSea = M(T("Core.Sim.FleetLines"), "AtSea", typeof(string), true, typeof(string), typeof(string), typeof(string), typeof(string), typeof(string));
+                fleetLine = fleetTexts = fleetAtSea = null; fleetRowGroup = null;
+                Api.LogFailure("campaign ice: the fleet list keeps Dynamic Campaign Mod's own words; the ice on the map and the groups' speed in it are unaffected", ex);
             }
             hideWeather = F(T("UI.Map.MapPerf"), "HideWeather", typeof(bool), true);
             Compile();
@@ -344,6 +337,25 @@ internal static class CampaignIce
             bound = false;
             Stop("campaign ice unavailable; " + Unchanged, ex);
             return false;
+        }
+    }
+
+    private static void BindFleetList(Func<string, Type> T)
+    {
+        var fleetModel = T("UI.Strategy.FleetViewModel");
+        fleetLine = fleetTexts = fleetAtSea = null; fleetRowGroup = null;
+        if (fleetModel.GetMethods(Api.All).Any(m => m.Name == "Line"))
+            fleetLine = fleetModel.GetMethod("Line", Api.All, null, new[] { taskForceType, typeof(string) }, null) != null
+                ? M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(string))
+                : M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(long));
+        else
+        {
+            var row = T("UI.Strategy.FleetGroupRow");
+            fleetRowGroup = F(row, "Group", taskForceType);
+            fleetTexts = fleetModel.GetMethods(Api.All).SingleOrDefault(m => m.Name == "Texts" && !m.IsStatic && m.ReturnType == typeof(void) &&
+                                                                          m.GetParameters().Length > 0 && m.GetParameters()[0].ParameterType == row);
+            Member("FleetViewModel.Texts(FleetGroupRow, ...) : Void", fleetTexts != null);
+            fleetAtSea = M(T("Core.Sim.FleetLines"), "AtSea", typeof(string), true, typeof(string), typeof(string), typeof(string), typeof(string), typeof(string));
         }
     }
 
@@ -452,7 +464,7 @@ internal static class CampaignIce
                 Api.Postfix(updateCaps, typeof(CampaignIce), nameof(AfterUpdateCaps), HarmonyId + ".movement");
                 Api.Postfix(speedText, typeof(CampaignIce), nameof(AfterSpeedText), HarmonyId + ".movement");
                 if (fleetLine != null) Api.Postfix(fleetLine, typeof(CampaignIce), nameof(AfterFleetLine), HarmonyId + ".movement");
-                else
+                else if (fleetTexts != null)
                 {
                     Api.Hooks(fleetTexts, typeof(CampaignIce), nameof(BeforeFleetTexts), null, HarmonyId + ".movement", nameof(FleetTextsDone));
                     Api.Postfix(fleetAtSea, typeof(CampaignIce), nameof(AfterFleetAtSea), HarmonyId + ".movement");

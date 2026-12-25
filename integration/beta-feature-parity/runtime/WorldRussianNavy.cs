@@ -99,12 +99,12 @@ internal static class WorldRussianNavy
         if (first) Api.LogFailure("Russian navy unavailable; " + Retained, ex);
     }
 
-    // Hash-locked; the method and both fields are checked before the hook.
+    // Reviewed or fitting image only (DcmAttach.Refusal); the method and both fields are checked before the hook.
     // Returns the one line that says what was done.
     internal static string Apply(Assembly a)
     {
         string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
-        if (DcmImages.Refusal(sha, "the Russian navy") is string refused)
+        if (DcmAttach.Refusal(a, "the Russian navy") is string refused)
             return "not hooked: " + refused + "; " + Retained;
         var book = a.GetType(BookType, false);
         var navy = a.GetType(NavyType, false);

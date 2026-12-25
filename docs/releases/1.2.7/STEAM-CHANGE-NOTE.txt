@@ -1,0 +1,12 @@
+Modern Naval Operations 1.2.7 | Africa and Antarctica, weather that sensors feel, easier setup
+- Setup is easier: the Mod Manager lists "MNO recommended order" under Mod Profiles by itself. Press Load, then Accept. Nothing to paste into usersettings any more. KeelSetup.exe still has to be run once.
+- Global Command Operations: Africa and Antarctica have bases (268 in all, 36 more), with Morocco, Nigeria and Kenya on the coalition's side and Algeria and South Africa on the other. The land map is new, and ships carry the names the game knows.
+- Start a new career for the new bases. A career you are playing keeps its own world.
+- Mission editor: draw a map symbol, start its label with WX (for example "WX thunderstorm moving 070 at 15 kn") and it plays as moving weather.
+- Infrared missile seekers lock at shorter range through rain, snow, fog and cloud (stable Public Beta).
+- Sonar: rain adds noise, and each sonar hears the sea state where it is.
+- Southern Watch 7: the tanker flies a straight track, the Navy jets refuel first and the B-21 slows down to join. Everyone now gets home.
+- Southern Watch 5: your frigate starts on Weapons Tight and keeps her eight anti-ship missiles until you order the shot. Before, she fired them all in the first seconds and lost you an objective.
+- Tactical map: the Map Layers menu fits on the screen, so its last entries can be reached.
+- When Dynamic Campaign Mod updates, MNO's additions to Global Command Operations stay on where the new version still fits. Until now every update switched all of them off.
+- The load order and Required Items are unchanged. MNO Loader is unchanged, so Keel does not ask for Trust again.

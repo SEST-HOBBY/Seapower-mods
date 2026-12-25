@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "tools"))
 import build_pack as bp  # noqa: E402
 import check_campaign_coverage as coverage_check  # noqa: E402
-from campaign_data import F, S, U  # noqa: E402
+from campaign_data import MISSIONS, F, S, U  # noqa: E402
 try:
     import make_art  # noqa: E402
 except ImportError:          # Pillow missing: the art tests are skipped
@@ -1975,6 +1975,22 @@ class QuietOpening(OpeningRanges):
                     dict(self.BOMBER, enter=80), dict(self.BOMBER, enter=True)):
             with self.assertRaises(SystemExit, msg=repr(bad)):
                 self.placed([self.TENDER, bad] if bad["side"] == "red" else [bad])
+
+    def test_a_blue_receiver_that_relies_on_a_tanker_may_join_late(self):
+        # its minute is its place in the tanker's queue; any other blue
+        # aircraft may not (test above, and the small-UAV rule)
+        m = next(m for m in MISSIONS if m["num"] == "07" and m["key"] == "Long Way Home")
+        for reliant in (True, False):
+            mission = copy.deepcopy(m)
+            bomber = next(u for u in mission["units"] if u.get("name") == "Raider 21")
+            bomber["enter"], bomber["relies_on_tanker"] = 3, reliant
+            place = lambda: bp.place(mission, bp.CoastPlacer(bp.coast_data(mission), mission))
+            if reliant:
+                place()
+                self.assertIn(3, mission["_enter"].values())
+            else:
+                with self.assertRaisesRegex(SystemExit, "rely on a tanker"):
+                    place()
 
 
 class JoiningTrigger(unittest.TestCase):
@@ -4406,6 +4422,12 @@ class StandalonePlay(unittest.TestCase):
             strike = [t for t, k in solo.items()
                       if k.get("TaskForceModeAirTaskingRole") == "Attack"]
             self.assertEqual(len(strike), 2)
+            # On Free the frigate empties her deck launchers by herself in
+            # the first seconds, and "with anti-ship rounds left" is lost
+            # before the player can act (play test, 25 Dec 2026).
+            for ini in (solo, camp):
+                self.assertEqual(ini["Taskforce1Vessel1"]["Type"], "ran_ffh_anzac")
+                self.assertEqual(ini["Taskforce1Vessel1"]["WeaponStatus"], "Tight")
             for t in strike:
                 self.assertEqual(solo[t]["LoadoutVariant"], "AntiShip", t)
                 self.assertEqual(camp[t]["LoadoutVariant"], "AirToAirStealth", t)

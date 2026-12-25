@@ -46,7 +46,8 @@ internal static class MissionWeatherMap
     private static int attachTries, layerFailures, pictures, redraws;
     // Owner, 22 Dec 2026: the layer starts shown only when a weather data set
     // plays. The data set it was switched on for (once: the player's own
-    // click after that stands), and whether it is still on by that switch.
+    // click after that stands), and whether it is still on by that switch. Weather
+    // placed in the mission editor counts the same.
     private static object shownFor;
     private static bool shownByData;
     private static MissionWeatherField drawnField;
@@ -54,6 +55,11 @@ internal static class MissionWeatherMap
     private static double[] drawnBox;              // e0, n0, e1, n1 (padded)
     private static GeoPicture geo;
     private static MissionWeatherPicture last;
+
+    // What the layer starts shown for: a weather data set, or weather the
+    // mission's author placed in the editor (WX symbols); null for neither.
+    private static object ShowsFor(MissionWeatherField f) =>
+        f == null ? null : f.Spec.Backdrop != null ? f.Spec.Backdrop.Grid : f.Spec.Placed.Count > 0 ? (object)f.Spec : null;
 
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
@@ -137,6 +143,9 @@ internal static class MissionWeatherMap
         }
     }
 
+    // The tactical map of the battle being played, for MenuFit; null outside a battle.
+    internal static MapControl.MapBase Map => mapRef?.Target as MapControl.MapBase;
+
     // Postfix on GameMain.Update: everything the layer changes happens here.
     internal static void MapTick()
     {
@@ -147,9 +156,9 @@ internal static class MissionWeatherMap
             var map = mapRef?.Target as MapControl.MapBase;
             bool running = MissionWeather.MapState(out var field, out double t, out _);
             if (!running && drawnField != null) { drawnField = null; geo = null; last = null; overlay?.Clear(); }
-            if (shownFor != null && !ReferenceEquals(running ? field.Spec.Backdrop?.Grid : null, shownFor))
+            if (shownFor != null && !ReferenceEquals(running ? ShowsFor(field) : null, shownFor))
             {
-                // The data set's mission is over: the layer goes back to off, unless the player switched it since.
+                // That mission is over: the layer goes back to off, unless the player switched it since.
                 if (shownByData && TacticalMapHost.Visible(layer)) TacticalMapHost.SetVisible(layer, false);
                 shownFor = null; shownByData = false;
             }
@@ -176,12 +185,12 @@ internal static class MissionWeatherMap
                 if (diagnostics) Api.Log("mission weather map: drawing on the tactical map (" + overlay.Placement + ")");
             }
             TryEnsureLayer(now);
-            var data = field.Spec.Backdrop;
-            if (layer != null && data != null && !ReferenceEquals(shownFor, data.Grid))
+            object data = ShowsFor(field);
+            if (layer != null && data != null && !ReferenceEquals(shownFor, data))
             {
-                shownFor = data.Grid;
+                shownFor = data;
                 shownByData = !TacticalMapHost.Visible(layer) && TacticalMapHost.SetVisible(layer, true);
-                if (shownByData) Api.Log("mission weather map: a weather data set plays in this mission: the layer starts shown (its rain, storm and fog areas); the Layers menu switches it off");
+                if (shownByData) Api.Log("mission weather map: " + (field.Spec.Backdrop != null ? "a weather data set plays" : "weather is placed") + " in this mission: the layer starts shown (its rain, storm and fog areas); the Layers menu switches it off");
             }
             else if (shownByData && !TacticalMapHost.Visible(layer)) shownByData = false;   // the player switched it off
             bool on = layer != null && TacticalMapHost.Visible(layer);
@@ -237,12 +246,13 @@ internal static class MissionWeatherMap
 
         double pad = Pad * Math.Max(w, h);
         var box = new[] { e0 - pad, n0 - pad, e1 + pad, n1 + pad };
-        var picture = MissionWeatherMapRules.Picture(field, t, box[0], box[1], box[2], box[3], frontsOnly: true);
+        var picture = MissionWeatherMapRules.Picture(field, t, box[0], box[1], box[2], box[3], frontsOnly: field.Spec.Placed.Count == 0);
         var g = new GeoPicture();
         foreach (var s in picture.Shapes)
         {
-            // Fronts only, except under a data set: its rain, storm and fog areas are the picture.
-            if (s.Kind != MapShapeKind.Front && field.Spec.Backdrop == null) continue;
+            // Fronts only, except under a data set or placed weather: the rain, storm and fog areas are the picture.
+            if (s.Kind != MapShapeKind.Front && ShowsFor(field) == null) continue;
+            if (s.Kind == MapShapeKind.FrontAhead || s.Kind == MapShapeKind.FrontPips) continue;
             var pts = new List<double[]>(s.Points.Count);
             foreach (var p in s.Points)
                 pts.Add(MissionWeather.FieldToGeo(p[0], p[1], out double lat, out double lon) ? new[] { lat, lon } : new[] { double.NaN, double.NaN });

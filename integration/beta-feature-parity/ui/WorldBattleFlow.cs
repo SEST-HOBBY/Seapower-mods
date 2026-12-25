@@ -73,10 +73,11 @@ namespace Sest.UiFixes
 
         internal static bool Bind(Assembly campaign)
         {
-            // ContactsFix.Sha256: the session's one hash of the 14 MB DCM image.
-            if (!DcmImages.IsReviewed(ContactsFix.Sha256(BetaAssemblyPolicy.OriginalLocation(campaign))))
-                return false;
-            Type battle = campaign.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);
+            // A version MNO has not reviewed is used too: this reads two flags
+            // and words one question, and each member is checked below. Every
+            // hook falls back to the original screens on a fault.
+            Type battle = campaign.GetType("DynamicCampaignMod.Game.Battle.BattleSession", false);
+            if (battle == null) return false;
             active = battle.GetProperty("Active", ContactsFix.All);
             ownsMission = battle.GetProperty("IsOurMission", ContactsFix.All)?.GetGetMethod(true);
             var question = battle.GetMethod("LeaveConfirmation", ContactsFix.All, null, new[] { typeof(bool) }, null);
@@ -109,7 +110,11 @@ namespace Sest.UiFixes
             var hooks = new Harmony("io.github.sest-hobby.world-battle-presentation");
             try
             {
-                if (!Bind(campaign)) throw new InvalidOperationException("uninspected Dynamic Campaign Mod image");
+                if (!Bind(campaign)) throw new InvalidOperationException("no Dynamic Campaign Mod battle session");
+                // ContactsFix.Sha256: the session's one hash of the 14 MB DCM image.
+                string image = ContactsFix.Sha256(BetaAssemblyPolicy.OriginalLocation(campaign));
+                if (!DcmImages.IsReviewed(image))
+                    ContactsFix.Log("World battles: Dynamic Campaign Mod " + DcmImages.Name(image) + " is newer than this MNO; every member used here is as captured.");
                 hooks.Patch(typeof(PauseMenuViewModel).GetMethod("InitialiseMissionPause", ContactsFix.All),
                     postfix: new HarmonyMethod(typeof(WorldBattleFlow), nameof(AfterPauseMenu)));
                 hooks.Patch(typeof(PauseMenuButton).GetMethod("Button_LanguageChanged", ContactsFix.All),

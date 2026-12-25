@@ -84,10 +84,10 @@ internal static class WorldSideChoice
         return true;
     }
 
-    // Hash-locked; every member is checked before anything is patched.
+    // Reviewed or fitting image only (DcmAttach.Refusal); every member is checked before anything is patched.
     internal static void Bind(Assembly a)
     {
-        if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "the GCO side choice") is string refused)
+        if (DcmAttach.Refusal(a, "the GCO side choice") is string refused)
             throw new InvalidOperationException(refused);
         var definition = a.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         var side = a.GetType("DynamicCampaignMod.Core.Data.SideDefinition", true);

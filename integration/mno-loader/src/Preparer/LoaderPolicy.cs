@@ -162,8 +162,13 @@ public static partial class BetaAssemblyPolicy
                     + String.Join("; ", missing.Take(4)) + ". Data retained");
             // Keel warns about these too and starts the DLL; the part that
             // uses them fails alone (Pop-Out 2.1.0 and IsPipSource, Dec 2026).
-            if (missing.Count != 0)
+            if (missing.Count != 0) {
                 notes.Add("names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4)));
+                // Keel lets MNO change only the images MNO Loader names by
+                // hash, so a new Dynamic Campaign Mod version loads as its
+                // author ships it. Say what the player will see.
+                if (name == CampaignAssembly && !adapt) notes.Add(NewCampaignNote);
+            }
         }
         var companions = new List<CompanionImage>();
         try {
@@ -204,6 +209,10 @@ public static partial class BetaAssemblyPolicy
             foreach (var companion in companions) { companion.Module?.Dispose(); companion.Resolver?.Dispose(); }
         }
     }
+
+    private const string CampaignAssembly = "DynamicCampaignMod";
+    internal const string NewCampaignNote = "this Dynamic Campaign Mod version is newer than this MNO Loader, which prepares it for this game build: "
+        + "until MNO Loader is updated, task groups may be missing from its campaign map. The default game version is not affected";
 
     private static MnoDecision WithNotes(MnoDecision decision, List<string> notes)
     {

@@ -133,7 +133,7 @@ internal static class WorldOperations
         var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return;
         string campaignSha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
-        if (DcmImages.Refusal(campaignSha, "World Operations") is string refused)
+        if (DcmAttach.Refusal(a, "World Operations") is string refused)
             throw new InvalidOperationException(refused);
         session = a.GetType("DynamicCampaignMod.Game.Session.CampaignSession", true);
         battle = a.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);

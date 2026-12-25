@@ -99,6 +99,10 @@ def U(side, mod, type, station, **kw):
 # leader lost does not leave its wingman circling a spawn point.
 _SW05_STRIKE = [(-8.8, 130.7, 24000), (-10.2, 131.7, 24000), (-8.6, 131.9, 24000)]
 _SW07_SWEEP = [(-7.2, 133.0, 52000), (-4.6, 132.45, 52000)]
+# The middle of SW07's recovery circle. Without a route the returning jets
+# stopped where they had taken their fuel, 105 NM short of it, and the mission
+# waited for an order (third PC run, 25 Dec 2026).
+_SW07_RECOVERY = [(-9.827, 131.93, 28000)]
 _SW09_RAID = [(-14.5, 147.0, 30000), (-13.5, 148.4, 30000), (-11.0, 148.05, 30000)]
 _D6_HUNT = [(-3.3, 130.48, 42000), (-4.4, 130.1, 42000)]
 _D7_SWEEP = [(-10.9, 130.1, 30000), (-11.6, 129.9, 30000)]
@@ -1230,7 +1234,9 @@ MISSIONS.append(dict(
     intent=("Your ship has the shot. The Sovremenny fired on a protected "
             "convoy in daylight, and that changes what you may do to her. "
             "The convoy behind you is what the shot is for; the Type 071 "
-            "transport is not. If she turns north, let her. Come out with "
+            "transport is not. If she turns north, let her. Your ship starts "
+            "on Weapons Tight: she defends herself, and the anti-ship "
+            "missiles go when you order them. Come out with "
             "rounds left - there is no reload before Monday's convoy."),
     date=(2028, 10, 30), time=(14, 10), sea=4, clouds="Overcast", wind="SE",
     difficulty=3, minutes=55, centre=(-9.0, 131.0),
@@ -1302,8 +1308,11 @@ MISSIONS.append(dict(
         "home": S(-12.409, 130.8665, "RAAF Base Darwin"),
     },
     units=[
+        # Tight: on Free she fires all eight NSM by herself in the first
+        # twenty seconds, and "with anti-ship rounds left" failed before the
+        # player could act (play test, 25 Dec 2026).
         U("blue", "SEST_RAN_Fleet", "ran_ffh_anzac", "warramunga",
-          variant="Variant3"),
+          variant="Variant3", weapons="Tight"),
         U("blue", "SEST_Allied_Fixes", "ran_mh-60r", "air", alt=3000),
         U("red", "chinese-navy-plan", "plan_em_sovremenny", "sag",
           name="Opposing escort", route=[(-10.3, 131.85, 0)], telegraph=3),
@@ -1522,12 +1531,15 @@ MISSIONS.append(dict(
             "it.\\n\\nFUEL: The returning Super Hornets and their Growler cannot reach Darwin "
             "with a reserve on what they carry. Nor can RAIDER 21, the USAF B-21 coming back "
             "from the enclave strike out of Tindal and the third flight on TEXACO's book; it "
-            "is stealthy and it will make its own way once it has fuel. Expect their fuel "
-            "calls in the first minutes; with receivers booked, TEXACO holds an anchor orbit "
-            "where she is and waits for them. You decide who plugs in first and when each has "
-            "had enough. TEXACO holds 18,000 feet so that a heavy receiver can stay on the boom, "
+            "is stealthy, it checks in about three minutes from now, and it will make its own "
+            "way once it has fuel. TEXACO works her boom or her two hoses, never both at once, "
+            "and takes receivers in the order they call. The Navy jets call first and go first, "
+            "two on the hoses and one waiting; RAIDER 21 waits off her wing and takes the boom "
+            "when the hoses are clear. TEXACO holds 18,000 feet so "
+            "that a heavy receiver can stay on the boom, "
             "and has about twenty tonnes left to give. RAIDER 21 alone could take all of it. "
-            "A receiver with enough to get home is a receiver you can send home.\\n\\nTHREAT: "
+            "A receiver with enough to get home is a receiver you can send home, and the sooner "
+            "you do, the sooner the next one plugs in.\\n\\nTHREAT: "
             "The Russian expeditionary detachment supporting the enclave has put two "
             "MiG-31s up out of the enclave field, where it has also set up an S-500 battery; "
             "the battery covers the field, four hundred miles north, not the corridor. "
@@ -1539,10 +1551,13 @@ MISSIONS.append(dict(
             "RECOVERY LINE on your map, forty miles across, 170 miles south-south-west of "
             "TEXACO's station on the direct track to Darwin and beyond the interceptors' "
             "reach. The operation is complete when TEXACO 41 is inside that circle with at "
-            "least two of the three returning jets, before the window closes. TEXACO will not "
-            "leave her anchor for the line while receivers are booked on her: send her "
-            "yourself, and choose the moment. Every minute she stays to give fuel is a minute "
-            "inside the interceptors' reach.\\n\\nYou have "
+            "least two of the three returning jets, before the window closes. TEXACO runs north "
+            "for two minutes to meet her receivers, turns in front of them and flies the Darwin "
+            "track straight to the line, giving fuel on the way: under forty minutes if nobody "
+            "stops her. The Navy jets carry on down the same track once they have fuel and wait "
+            "for her there. If she still has receivers when she gets there, she orbits at the line until "
+            "they are done. The north end of that run is inside the interceptors' reach; turn "
+            "her back early and the package has to chase her.\\n\\nYou have "
             "a USAF Raptor pair on station. The MiG-31s have an altitude"
             " and speed advantage on this approach. A stern chase would draw you away from the "
             "tanker and consume the recovery margin. Break the shot, not the aircraft. Bring "
@@ -1574,19 +1589,14 @@ MISSIONS.append(dict(
     # used to end the mission with a message saying the tanker was gone.
     fatal=[F("Tanker", ["tanker"]), F("Package", ["package"], 2)],
     neutral_objective="Package",
-    # TEXACO's own word on where the line is and what she has, two minutes in,
-    # ahead of the standing report at minute eight. "Until you send me": in
-    # game 0.9.3 a tanker with receivers booked and no orders of her own flies
-    # an anchor (Aircraft.TankerNeedsAnchor: 40 km legs along the heading she
-    # had, here the Darwin track) and stays in it until she is given a
-    # waypoint or a course. That is the mission's choice - "a tanker that
-    # leaves at once is never in reach; one that lingers is" - and until the
-    # package started short of fuel (23 Dec 2026) nothing made her linger.
+    # TEXACO's own word on where the line is, what she has and who goes first,
+    # as she turns, ahead of the standing report at minute eight.
     reports=[dict(minute=2, intel=(
-        "TEXACO 41: My recovery line is the circle marked on your map, bearing 202 for "
-        "170 miles on the Darwin track. I am level at eighteen thousand with about twenty "
-        "tonnes to give. I hold this anchor for my receivers until you send me to the "
-        "line. Do not leave it late."))],
+        "TEXACO 41: Turning south in front of the package. My recovery line is the circle "
+        "marked on your map, bearing 202 from my station for 170 miles on the Darwin track, "
+        "and I fly straight to it at eighteen thousand with about twenty tonnes to give. "
+        "Navy on the hoses first. RAIDER 21 checks in behind them in a minute and takes the "
+        "boom last."))],
     win=(
         "The tanker and required returning aircraft have reached the recovery line. Account for"
         " the remaining package and pass the current interceptor picture to air control."
@@ -1603,15 +1613,16 @@ MISSIONS.append(dict(
         # only just hold it there (Super Hornet and Growler to 26,000 ft, not
         # 28,000). At 18,000 ft every one of them and the heaviest F-15EX fit
         # hold her speed in a turn with thrust in hand; at 20,000 ft that fit
-        # no longer does. Heading 202 is the track to Darwin: the anchor she
-        # flies with receivers booked lies along it, south of her station,
-        # and on build 261116 (no bookings, full tanks) she flies it.
-        "tanker": S(-7.2, 133.0, "Texaco 41", heading=202, alt=18000),
+        # no longer does. Heading 22 is the first leg of her route, towards
+        # the receivers (see her unit below).
+        "tanker": S(-7.2, 133.0, "Texaco 41", heading=22, alt=18000),
         "package": S(-6.6, 133.2, "Returning package", heading=200, alt=28000),
         # The third flight on TEXACO's book: a B-21 recovering on Tindal,
         # behind the package and above it. Not in "package", so the
-        # package's two-lost fatal is unchanged.
-        "bomber": S(-6.3, 133.0, "Raider 21", heading=200, alt=38000),
+        # package's two-lost fatal is unchanged. 30,000 ft, not 38,000
+        # (25 Dec 2026): it settles beside the tanker in about 8 minutes from
+        # here. In the mission from minute 3 (enter= below).
+        "bomber": S(-6.6, 132.9, "Raider 21", heading=200, alt=30000),
         "cap": S(-6.9, 133.4, "Raptor pair", heading=20, alt=40000),
         "red_air": S(-5.6, 132.6, "Interceptor pair", heading=170, alt=52000),
         # On the Foxhounds' back-bearing, as the brief says - "their AEW
@@ -1641,24 +1652,42 @@ MISSIONS.append(dict(
         #               12.6 t the game books for her own trip home, 21 t to give
         #   Rhino       40 % = 2,760 kg: home takes 2,250 + 820 reserve (300 short)
         #   Grizzly     25 % = 2,410 kg: home takes 1,830 + 910 reserve (330 short)
-        #   RAIDER 21   10 % = 4,500 kg: home takes 2,000 + 3,660 reserve (1,150 short)
+        #   RAIDER 21   14 % = 6,300 kg: home takes 3,000 + 3,670 reserve (380 short;
+        #               it burns about 1,900 waiting for its turn, so 12 % would
+        #               have put it on the boom below its reserve)
         # Each is short of home WITH its reserve and still has the fuel to land
         # there on it, so a lost tanker is a bad day and not three ditchings.
         # relies_on_tanker: the game then sends a short aircraft to the tanker
         # ("joker") instead of flying it home out of the player's hands.
+        #
+        # THE TRACK (25 Dec 2026, after two PC runs). Without a route a tanker
+        # with receivers booked flies the game's own anchor
+        # (Aircraft.TankerNeedsAnchor: 40 km legs, so she turns for nearly half
+        # of the time), and the bomber never got from her wing to the boom in
+        # it. With one she flies it: 12 NM up the track to meet the package, a
+        # turn in front of it, then 180 NM straight and level to the middle of
+        # the recovery circle. On the PC (third run, same day) two Navy jets
+        # took fuel from minute 10, the third by 13, the bomber at 18, and she
+        # was at the circle at about minute 37 of 50. Still booked there,
+        # with no waypoint left, she anchors on it. She turns at about the
+        # latitude she started from, so the Foxhounds still find her in the
+        # north ("a tanker that leaves at once is never in reach").
         U("blue", "french-air-force", "aus_a330_mrtt", "tanker", name="Texaco 41",
-          weapons="Hold", fuel=40),
+          weapons="Hold", fuel=40,
+          route=[(-7.015, 133.075, 18000), (-9.827, 131.93, 18000)]),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 11"),
         U("blue", "f-22", "usaf_f-22_s6", "cap", name="Raptor 12"),
         # The conventional fit (rule 3): every other usn_ea-18g fit hangs
         # the AIM-260.
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_ea-18g", "package",
           squadron="Squadron6", name="Grizzly 31", loadout="SEST_SEAD120D",
-          fuel=25, relies_on_tanker=True),
+          fuel=25, relies_on_tanker=True, route=_SW07_RECOVERY),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 21", fuel=40, relies_on_tanker=True),
+          squadron="Squadron8", name="Rhino 21", fuel=40, relies_on_tanker=True,
+          route=_SW07_RECOVERY),
         U("blue", "SEST_Growler_NGJ_MALICE", "usn_fa-18f_blk3", "package",
-          squadron="Squadron8", name="Rhino 22", fuel=40, relies_on_tanker=True),
+          squadron="Squadron8", name="Rhino 22", fuel=40, relies_on_tanker=True,
+          route=_SW07_RECOVERY),
         # B-21 Raider (3821992229), RSG: placed as the game reads it, no patch.
         # Short of fuel, not sent back north to strike (the owner's other idea,
         # 23 Dec): her JASSM-ER reaches 500 NM in the game's data and the only
@@ -1667,9 +1696,17 @@ MISSIONS.append(dict(
         # would put no load on the tanker. Fuel does, and it is what the
         # mission says it is about.
         U("blue", "b-21-raider", "usaf_b-21_raider", "bomber", name="Raider 21",
-          alt=38000, loadout="B21LandAttack", weapons="Hold",
-          fuel=10, relies_on_tanker=True,
-          route=[(-7.4, 132.9, 38000), (-14.52, 132.38, 38000)]),
+          alt=30000, loadout="B21LandAttack", weapons="Hold",
+          # Minute 3, behind the package's fuel calls: the tanker takes
+          # receivers in the order they ask, boom or hoses but never both, so
+          # a bomber that asked first (25 Dec 2026, both PC runs) kept three
+          # jets off the hoses for as long as it needed. Last in the queue it
+          # can hold up nobody, and the win does not need it.
+          enter=3, fuel=14, relies_on_tanker=True,
+          # One leg, to Tindal: a receiver goes back to its next waypoint
+          # after the boom, and one on TEXACO's old station turned it
+          # north-east for eight minutes (third PC run).
+          route=[(-14.52, 132.38, 30000)]),
         # Not Perth: she is Variant8, on sale from the first window, and can be
         # lost in Weapons Free or Blind Horizon three days earlier - a blank
         # mission would sail her again, undamaged. Arunta is never sold and

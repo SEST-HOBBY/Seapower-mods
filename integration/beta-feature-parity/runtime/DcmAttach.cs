@@ -127,10 +127,13 @@ internal static class DcmAttach
         foreach (var w in ready) Run(w, a);
     }
 
-    // Null when the loaded DCM image is a reviewed one (data/dcm-images.json).
+    // Null when the feature may run on the loaded DCM image: a reviewed one
+    // (data/dcm-images.json), or a newer one that still fits the feature
+    // (DcmFit.cs, data/dcm-contracts.json). Every GCO feature asks here.
     internal static string Refusal(Assembly a, string feature)
     {
-        return DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), feature);
+        string path = BetaAssemblyPolicy.OriginalLocation(a);
+        return DcmFit.Refusal(path, Api.FileSha256Hex(path), feature);
     }
 
     internal static string Version(Assembly a)

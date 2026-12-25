@@ -50,7 +50,7 @@ class RussianNavy(unittest.TestCase):
 
     def test_switch_and_hash_lock(self):
         hook = HOOK.read_text(encoding="utf-8")
-        self.assertIn('DcmImages.Refusal(sha, "the Russian navy")', hook)
+        self.assertIn('DcmAttach.Refusal(a, "the Russian navy")', hook)
         self.assertIn('"Russia"', hook)
         self.assertIn('"Soviet"', hook)
         self.assertIn("WorldRussianNavy=0", hook)

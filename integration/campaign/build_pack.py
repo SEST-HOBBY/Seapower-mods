@@ -3354,8 +3354,13 @@ def place(mission, snapper):
                          f"({spec['side']}) has {minute!r}")
             if spec.get("slot") or spec.get("join") or tag == mission.get("_anchor_section"):
                 sys.exit(f"{mission['key']}: enter= cannot defer a purchased or granted unit")
-            if spec["side"] == "blue" and spec["type"] not in SMALL_UAV_TYPES:
-                sys.exit(f"{mission['key']}: delayed blue support is restricted to small reconnaissance UAVs")
+            # A receiver that counts on a tanker may join late too: the tanker
+            # serves receivers in the order they ask, so its minute is its
+            # place in the queue (Long Way Home's bomber behind the Navy jets).
+            if (spec["side"] == "blue" and spec["type"] not in SMALL_UAV_TYPES
+                    and not spec.get("relies_on_tanker")):
+                sys.exit(f"{mission['key']}: delayed blue support is restricted to small "
+                         "reconnaissance UAVs and to aircraft that rely on a tanker")
             keys["Disabled"] = "True"
             entering.append((tag, minute))
         for token, why in credit.items():

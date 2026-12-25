@@ -467,5 +467,13 @@ static class MapCursorNotesTests
         MethodDefinition topo = M(readouts, "Topo");
         Check(Calls(topo, "Canvas", "GetTop") && Calls(topo, "UIElement", "get_Visibility"), "Topographic Map's box is read where it is, and only while it shows");
         Check(typeof(MulticastDelegate).IsAssignableFrom(rt.GetType("Sest.RuntimeFixes.MapCursorNotes+Source", true)), "a layer's section is a function of the point");
+        // The map's Layers menu: made smaller only when it runs past the window's edge, and never below half size.
+        MethodInfo scale = rt.GetType("Sest.RuntimeFixes.MenuFit", true).GetMethod("Scale", BindingFlags.Static | BindingFlags.NonPublic);
+        Func<float, float, float, float, float> fit = (now, top, bottom, window) => (float)scale.Invoke(null, new object[] { now, top, bottom, window });
+        Check(fit(1f, 40, 900, 1440) == 1f, "a menu that fits keeps its size");
+        float tall = fit(1f, 40, 1840, 1440);
+        Check(tall < 1f && 40 + 1800 * tall < 1440, "a menu past the edge is drawn to end inside the window");
+        Check(fit(tall, 40, 40 + 1800 * tall, 1440) == tall, "and is then left alone");
+        Check(fit(1f, 0, 9000, 1440) == 0.5f && fit(1f, float.NaN, 100, 1440) == 1f, "never below half size, and never changed on a size that is not known");
     }
 }

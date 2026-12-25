@@ -183,9 +183,9 @@ static class WorldRussianNavyTests
         soviet.Add("Soviet");
         Check(ofNation("Russia") == "soviet", "With the book as shipped, Russia gets the Soviet navy again");
 
-        // Not a reviewed image: nothing is hooked.
+        // Not Dynamic Campaign Mod at all: nothing is hooked.
         string said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, rt);
-        Check(said.StartsWith("not hooked: the Russian navy requires a reviewed Dynamic Campaign Mod image"), "An image that is not on the reviewed list is refused: " + said);
+        Check(said.StartsWith("not hooked: CommanderBook.NavyOfNation, CommanderBook.navies and NavyDefinition.nations are not as captured"), "An image without the members is refused: " + said);
         // A second Apply on the same image does not hook twice.
         said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
         Check(said.StartsWith("already hooked"), "A second Apply leaves the one hook: " + said);

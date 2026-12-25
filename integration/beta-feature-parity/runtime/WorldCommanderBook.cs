@@ -103,13 +103,13 @@ internal static class WorldCommanderBook
         if (first) Api.LogFailure("commander book unavailable; " + Retained, ex);
     }
 
-    // Hash-locked; the field and both lookups are checked before the write,
+    // Reviewed or fitting image only (DcmAttach.Refusal); the field and both lookups are checked before the write,
     // and the write is taken back when DCM cannot read its own book through
     // it. Returns the one line that says what was done.
     internal static string Apply(Assembly a)
     {
         string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
-        if (DcmImages.Refusal(sha, "the commander book") is string refused)
+        if (DcmAttach.Refusal(a, "the commander book") is string refused)
             return "not set: " + refused + "; " + Retained;
         var book = a.GetType(BookType, false);
         var awards = a.GetType("DynamicCampaignMod.Core.Data.AwardBook", false);

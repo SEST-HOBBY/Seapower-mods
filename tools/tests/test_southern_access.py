@@ -59,6 +59,13 @@ class SouthernAccess(unittest.TestCase):
         import hull_name_match
         built = json.loads(raw)
         published = hull_name_match.apply(africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))[0]
+        # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
+        # 127.769444 as another number than .NET does, which made the baked land map
+        # look out of date in the game (land-bake/README.md).
+        for base in published["bases"]:
+            for place in (base, base.get("field") or {}):
+                if place.get("lon") == 127.769444:
+                    place["lon"] = 127.76944
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):

@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.6 and MNO Loader 1.2.1
 
-As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOTE.txt`. Not changed, and recorded in `docs/releases/1.2.5/STEAM-PAGES.md`: the Required Items, the collection's 215 items, the pinned topic "Paste-in load order for MNO 1.2.4".
+As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOTE.txt`. Not changed, and recorded in `docs/releases/1.2.5/STEAM-PAGES.md`: the Required Items, the collection's 215 items. The load order itself did not change; its topic got new install steps (08).
 
 ## 01 Item description, 3849057685
 
@@ -18,8 +18,8 @@ As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOT
     [*]On 1.0.7 the Blue or Red side choice for a new GCO career is off for now.
     [/list]
     [b]New in 1.2.5:[/b] GCO aircraft points by type, every lost unit priced in Combat costs (F11), a wider LRASM infrared seeker.
-    [b]New in 1.2.4:[/b] 22 MNO Generated Forces scenarios, level sea ice, hold fire orders that hold, Required Items 228 to 214.
-    Since 1.2.3: Northern Watch, GCO as the one dynamic campaign, each nation's own land forces, weather data sets, Group Manager filters, compact F11 panel (stable Public Beta).
+    [b]New in 1.2.4:[/b] 22 MNO Generated Forces scenarios, level sea ice, hold fire orders that hold.
+    Since 1.2.3: Northern Watch, GCO as the one dynamic campaign, each nation's own land forces, weather data sets.
 
     [b]Keys:[/b] Ctrl+Shift+D/N/A sets day, night or automatic map lighting, Ctrl+Alt+D/N/A the topographic one. Ctrl+Alt+G toggles land rows in Group Manager.
 
@@ -45,6 +45,7 @@ As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOT
     [*][b]Default Public Version (0.9.3-261116):[/b] the weather still moves, but sensors read the weather at the camera and those extras stay off. [b][CT] UNREP[/b] and [b][CT] TRAM[/b] run only here (on the beta MNO keeps its own replenishment).[/list]
     [b]New install[/b]
     [olist][*]Open the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Modern Naval Operations collection[/url], press [b]Subscribe to all[/b] and let Steam finish downloading.
+    [*]Run [b]KeelSetup.exe[/b] once: Mod Manager > Keel > Open Folder, close the game, run it, Install.
     [*]Set the load order in one go: follow the pinned discussion [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url]. By hand: [b]MNO Loader[/b] at the very top, Modern Naval Operations right below it, every other mod below them, Keel ticked.
     [*]Start the game and choose [b]Trust[/b] when Keel asks about MNO Loader.[/olist]
     [b]Updating from 1.2.3[/b]
@@ -156,13 +157,22 @@ Topic 358762728126466068.
 
     [h1]READ FIRST: install, update, report a problem (1.2.6)[/h1]
 
-    [b]Install[/b]
-    [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url] (unchanged for 1.2.6)
-    [list]
-    [*]Press Subscribe to all on the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Modern Naval Operations | Required Mods[/url] collection, or subscribe to this item and its Required Items. Let Steam finish downloading.
-    [*]In the Mod Manager, put MNO Loader at the very top and Modern Naval Operations right below it, above every other mod, with Keel switched on. LOAD-ORDER.txt in this item's folder gives the tested order.
-    [*]Start the game. Keel asks once whether to trust MNO Loader: choose Trust.
-    [/list]
+    [b]Install in 6 steps[/b]
+    [olist]
+    [*]On the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url], press [b]Subscribe to all[/b]. Wait until Steam has finished downloading.
+    [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
+    [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
+    [*]Press [b]Windows key + R[/b], paste this line and press Enter:
+    [code]notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"[/code]
+    Go to the very end of the file, paste the whole list from [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]this post[/url], save, close.
+    [*]Start the game. [b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to MNO 1.2.4 > [b]Accept[/b]. Restart the game.
+    [*]Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game once more.
+    [/olist]
+    [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
+    [b]No Keel card?[/b] Do step 3 again. [b]No question about Trust?[/b] Close News and start any scenario: it shows on the loading screen.
+    Keel setup on video, by its author: [url=https://youtu.be/2_3t80ni4OE]youtu.be/2_3t80ni4OE[/url]
+
+    [b]Game versions[/b]
     MNO 1.2.6 targets Sea Power 0.9.3 on Windows, both the Default Public Version (261116) and the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7.
     [list]
     [*]On Default (261116), MNO Loader adapts nothing and the authors' mods run as written.
@@ -246,38 +256,28 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [h1]Installing Modern Naval Operations 1.2.6 from this collection[/h1]
     Updated for MNO 1.2.6 and MNO Loader 1.2.1 (25 December 2026).
 
-    [h2]Before you start[/h2]
-    [list]
-    [*][b]Sea Power 0.9.3 on Windows[/b], either the [b]Default Public Version (261116)[/b] or the [b]stable Public Beta (261216b)[/b] (Steam > Sea Power > Properties > Game Versions & Betas if you want the beta).
-    [*]The game closed while Steam downloads.
-    [/list]
-
-    [h2]1. Subscribe[/h2]
-    Press [b]Subscribe to all[/b] on this collection and wait until Steam has finished downloading. That gives you [b]Modern Naval Operations[/b], [b]MNO Loader[/b], [b]R.A.T.S. Keel[/b] and the rest of the Workshop mods MNO requires: 215 items.
-
-    [h2]2. Set the load order[/h2]
-    The quick way: follow [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url]. The order has not changed since, so the profile "MNO 1.2.4" is the right one for 1.2.6.
-
-    By hand:
+    [h2]Install in 6 steps[/h2]
     [olist]
-    [*]Start Sea Power, open the Mod Manager and switch on every mod from the collection.
-    [*]Put [b]MNO Loader[/b] at the very top and [b]Modern Naval Operations[/b] right below it, above every other mod. Make sure [b]Keel[/b] is switched on.
-    [*][b]LOAD-ORDER.txt[/b] in MNO's folder (Mod Manager > Modern Naval Operations > Open Folder) gives the tested order for the rest.
-    [*]Any other mods or optional add-ons go at the bottom. Keep them off for your first run, and use separate save slots if you test them.
+    [*]Press [b]Subscribe to all[/b] on this collection. Wait until Steam has finished downloading.
+    [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
+    [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
+    [*]Press [b]Windows key + R[/b], paste this line and press Enter:
+    [code]notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"[/code]
+    Go to the very end of the file, paste the whole list from [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]this post[/url], save, close.
+    [*]Start the game. [b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to MNO 1.2.4 > [b]Accept[/b]. Restart the game.
+    [*]Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game once more.
     [/olist]
+    [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
+    [b]No Keel card?[/b] Do step 3 again. [b]No question about Trust?[/b] Close News and start any scenario: it shows on the loading screen.
+    Keel setup on video, by its author: [url=https://youtu.be/2_3t80ni4OE]youtu.be/2_3t80ni4OE[/url]
 
-    [h2]3. First start: press Trust[/h2]
-    Restart the game. Keel asks whether to trust MNO Loader: choose [b]Trust[/b]. No code mod starts until you answer. If the question is not on the main menu, close the News window and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
-    [list]
-    [*]On [b]Default (261116)[/b], MNO Loader adapts nothing and the authors' mods run as written.
-    [*]On the [b]stable Public Beta (261216b)[/b], Keel's panel at the main menu lists what MNO Loader adapted or held and why.
-    [/list]
+    You need [b]Sea Power 0.9.3 on Windows[/b]: the [b]Default Public Version (261116)[/b] or the [b]stable Public Beta (261216b)[/b]. The list has 215 mods. Other mods go below them; keep them off for your first run.
 
-    [h2]4. Play[/h2]
+    [h2]Play[/h2]
     [b]Campaigns[/b] > Global Command Operations, or one of the six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch. The MNO Generated Forces scenarios are under [b]Scenarios[/b].
 
     [h2]After an update[/h2]
-    Steam updates the mods by itself. After an MNO Loader update Keel asks for Trust again, as in step 3; the last one was on 25 December. If mods join the collection, press [b]Subscribe to all[/b] again. [b]MNO Loader[/b] and [b]Modern Naval Operations[/b] must stay the top two, in that order. Back up campaign saves before changing profiles.
+    Steam updates the mods by itself. After an MNO Loader update Keel asks for Trust again, as in step 6; the last one was on 25 December. If mods join the collection, press [b]Subscribe to all[/b] again. [b]MNO Loader[/b] and [b]Modern Naval Operations[/b] must stay the top two, in that order. Back up campaign saves before changing profiles.
 
     Coming from 1.2.3 or earlier: the Swedish Armed Forces - Combined pack replaces six separate Swedish mods, and nine other mods have left this collection. Load the new order and leave the old ones unticked.
 
@@ -286,9 +286,10 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
 
     [h2]If something is wrong[/h2]
     [list]
+    [*][b]No Keel card at the bottom left of the main menu:[/b] KeelSetup.exe has not been run, see step 3.
     [*][b]Missing units, or a unit marked MISSING:[/b] a mod is not downloaded or not switched on. [b]REQUIRED-MODS.txt[/b] in MNO's folder lists every required mod with its link.
     [*][b]MNO's changes don't seem to apply, or Keel shows load-order warnings:[/b] MNO Loader and Modern Naval Operations are not the top two, in that order, or MNO Loader or Keel is switched off.
-    [*][b]Keel says it is waiting, and no code mod runs:[/b] the Trust question is still open, see step 3.
+    [*][b]Keel says it is waiting, and no code mod runs:[/b] the Trust question is still open, see step 6.
     [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.6[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
     [/list]
 
@@ -303,3 +304,246 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [*]The load order has not changed. Keep the profile "MNO 1.2.4".
     [/list]
     Off for now with Dynamic Campaign Mod 1.0.7: the Blue or Red side choice for a new career. More in the pinned topic Known issues in 1.2.6.
+
+## 08 Pinned topic 358762728126549070: Paste-in load order for MNO 1.2.4
+
+The six install steps went in at 08:57 UTC on 25 December, with KeelSetup.exe, which no MNO text had named. The list is unchanged.
+
+    [b]Install in 6 steps[/b] (the list is the same for MNO 1.2.4, 1.2.5 and 1.2.6)
+    [olist]
+    [*]On the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url], press [b]Subscribe to all[/b]. Wait until Steam has finished downloading.
+    [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
+    [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
+    [*]Press [b]Windows key + R[/b], paste this line and press Enter:
+    [code]notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"[/code]
+    Go to the very end of the file, paste the whole list below, save, close.
+    [*]Start the game. [b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to MNO 1.2.4 > [b]Accept[/b]. Restart the game.
+    [*]Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game once more.
+    [/olist]
+    [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
+    [b]No Keel card?[/b] Do step 3 again. [b]No question about Trust?[/b] Close News and start any scenario: it shows on the loading screen.
+    Keel setup on video, by its author: [url=https://youtu.be/2_3t80ni4OE]youtu.be/2_3t80ni4OE[/url]
+
+    The profile switches off every mod it does not list. Want others too? Tick them at the bottom before you press Accept.
+    Then leave the order alone: ignore the red [b]![/b] beside MNO and never press [b]Sort[/b]. The fix behind the ! and Sort both put other mods above MNO.
+
+    [b]Copy everything in this box:[/b]
+    [code]
+    [LoadOrderProfile_MNO 1.2.4]
+    NumberOfModFiles=215
+    Mod1Directory=3857664985
+    Mod2Directory=3849057685
+    Mod3Directory=3380210757
+    Mod4Directory=3784474738
+    Mod5Directory=3789188689
+    Mod6Directory=3606134711
+    Mod7Directory=3768036424
+    Mod8Directory=3818251045
+    Mod9Directory=3819427362
+    Mod10Directory=3843688859
+    Mod11Directory=3835527459
+    Mod12Directory=3826122523
+    Mod13Directory=3826396311
+    Mod14Directory=3833019654
+    Mod15Directory=3807187341
+    Mod16Directory=3806686336
+    Mod17Directory=3774105087
+    Mod18Directory=3790594162
+    Mod19Directory=3813157776
+    Mod20Directory=3437105712
+    Mod21Directory=3733719765
+    Mod22Directory=3760871384
+    Mod23Directory=3606774881
+    Mod24Directory=3629144864
+    Mod25Directory=3775128499
+    Mod26Directory=3607989779
+    Mod27Directory=3430135740
+    Mod28Directory=3394781441
+    Mod29Directory=3395022688
+    Mod30Directory=3373960386
+    Mod31Directory=3461091581
+    Mod32Directory=3508275114
+    Mod33Directory=3438479626
+    Mod34Directory=3820759806
+    Mod35Directory=3432668460
+    Mod36Directory=3567256221
+    Mod37Directory=3628201887
+    Mod38Directory=3695809489
+    Mod39Directory=3575847216
+    Mod40Directory=3444379330
+    Mod41Directory=3789208859
+    Mod42Directory=3642656500
+    Mod43Directory=3461044389
+    Mod44Directory=3384079999
+    Mod45Directory=3505420313
+    Mod46Directory=3406985435
+    Mod47Directory=3430106996
+    Mod48Directory=3485917612
+    Mod49Directory=3417446309
+    Mod50Directory=3599752717
+    Mod51Directory=3488139470
+    Mod52Directory=3390330875
+    Mod53Directory=3456859157
+    Mod54Directory=3802216383
+    Mod55Directory=3432592449
+    Mod56Directory=3594891803
+    Mod57Directory=3774859959
+    Mod58Directory=3774572038
+    Mod59Directory=3486502935
+    Mod60Directory=3417801942
+    Mod61Directory=3597650470
+    Mod62Directory=3399699218
+    Mod63Directory=3468260539
+    Mod64Directory=3820576916
+    Mod65Directory=3766210676
+    Mod66Directory=3819522350
+    Mod67Directory=3843495110
+    Mod68Directory=3843501029
+    Mod69Directory=3630495619
+    Mod70Directory=3731208477
+    Mod71Directory=3678767059
+    Mod72Directory=3807164392
+    Mod73Directory=3812454152
+    Mod74Directory=3378409795
+    Mod75Directory=3590477166
+    Mod76Directory=3737267013
+    Mod77Directory=3433957933
+    Mod78Directory=3602046770
+    Mod79Directory=3414146266
+    Mod80Directory=3459682829
+    Mod81Directory=3425450153
+    Mod82Directory=3804868806
+    Mod83Directory=3403993583
+    Mod84Directory=3652097318
+    Mod85Directory=3480965706
+    Mod86Directory=3821992229
+    Mod87Directory=3741944366
+    Mod88Directory=3524112296
+    Mod89Directory=3744475027
+    Mod90Directory=3600788156
+    Mod91Directory=3801363152
+    Mod92Directory=3746453639
+    Mod93Directory=3806197116
+    Mod94Directory=3781062859
+    Mod95Directory=3595014060
+    Mod96Directory=3808882954
+    Mod97Directory=3813033771
+    Mod98Directory=3587877691
+    Mod99Directory=3448845252
+    Mod100Directory=3636386513
+    Mod101Directory=3553116604
+    Mod102Directory=3434693420
+    Mod103Directory=3758320372
+    Mod104Directory=3418252667
+    Mod105Directory=3755769170
+    Mod106Directory=3736147136
+    Mod107Directory=3567228449
+    Mod108Directory=3503670861
+    Mod109Directory=3717610332
+    Mod110Directory=3506979898
+    Mod111Directory=3769142422
+    Mod112Directory=3591563716
+    Mod113Directory=3801549552
+    Mod114Directory=3670643788
+    Mod115Directory=3481228992
+    Mod116Directory=3526982088
+    Mod117Directory=3776340577
+    Mod118Directory=3740293822
+    Mod119Directory=3722749887
+    Mod120Directory=3559495372
+    Mod121Directory=3458148344
+    Mod122Directory=3465256032
+    Mod123Directory=3410473695
+    Mod124Directory=3416372890
+    Mod125Directory=3799742828
+    Mod126Directory=3659742367
+    Mod127Directory=3513571010
+    Mod128Directory=3716049886
+    Mod129Directory=3806466625
+    Mod130Directory=3810611344
+    Mod131Directory=3551621846
+    Mod132Directory=3681873198
+    Mod133Directory=3412480633
+    Mod134Directory=3729578404
+    Mod135Directory=3729579342
+    Mod136Directory=3796113927
+    Mod137Directory=3652906664
+    Mod138Directory=3392434750
+    Mod139Directory=3496055699
+    Mod140Directory=3524446392
+    Mod141Directory=3564792549
+    Mod142Directory=3673250557
+    Mod143Directory=3461519690
+    Mod144Directory=3455931957
+    Mod145Directory=3551676319
+    Mod146Directory=3497601759
+    Mod147Directory=3686449681
+    Mod148Directory=3493115616
+    Mod149Directory=3673703427
+    Mod150Directory=3672497668
+    Mod151Directory=3549377308
+    Mod152Directory=3451166840
+    Mod153Directory=3503594612
+    Mod154Directory=3434072450
+    Mod155Directory=3683253079
+    Mod156Directory=3558173926
+    Mod157Directory=3502273861
+    Mod158Directory=3509329205
+    Mod159Directory=3780118683
+    Mod160Directory=3411341227
+    Mod161Directory=3715323261
+    Mod162Directory=3468959181
+    Mod163Directory=3478767194
+    Mod164Directory=3373356293
+    Mod165Directory=3782020901
+    Mod166Directory=3796349767
+    Mod167Directory=3601891050
+    Mod168Directory=3408662804
+    Mod169Directory=3470643173
+    Mod170Directory=3571718093
+    Mod171Directory=3603306548
+    Mod172Directory=3603367264
+    Mod173Directory=3631042692
+    Mod174Directory=3629269283
+    Mod175Directory=3592460366
+    Mod176Directory=3732654992
+    Mod177Directory=3758943352
+    Mod178Directory=3555361900
+    Mod179Directory=3591820675
+    Mod180Directory=3520352434
+    Mod181Directory=3812111085
+    Mod182Directory=3672072359
+    Mod183Directory=3413868677
+    Mod184Directory=3812140001
+    Mod185Directory=3455404959
+    Mod186Directory=3491248180
+    Mod187Directory=3628203171
+    Mod188Directory=3628247436
+    Mod189Directory=3776730617
+    Mod190Directory=3752415457
+    Mod191Directory=3711297532
+    Mod192Directory=3605013271
+    Mod193Directory=3836992660
+    Mod194Directory=3836566168
+    Mod195Directory=3840530663
+    Mod196Directory=3841089493
+    Mod197Directory=3841609974
+    Mod198Directory=3842721832
+    Mod199Directory=3796706214
+    Mod200Directory=3855033344
+    Mod201Directory=3855256787
+    Mod202Directory=3856830765
+    Mod203Directory=3851166726
+    Mod204Directory=3854411880
+    Mod205Directory=3850035178
+    Mod206Directory=3584490776
+    Mod207Directory=3814016483
+    Mod208Directory=3833955155
+    Mod209Directory=3840865933
+    Mod210Directory=3849836588
+    Mod211Directory=3858095188
+    Mod212Directory=3858093696
+    Mod213Directory=3851022357
+    Mod214Directory=3839698527
+    Mod215Directory=3817593145
+    [/code]
