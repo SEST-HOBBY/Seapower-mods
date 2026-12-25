@@ -100,14 +100,15 @@ static class WorldRestationTests
         // Dynamic Campaign Mod 1.0.7 rebuilt its start pages: the Start page
         // draws its own map of the starts (StartChart, StartPainter) and the
         // list this fix thinned (CareerSetupViewModel.ChartBases) is gone. The
-        // fix is withheld there by name (data/dcm-images.json) and must say so
+        // fix is withheld there by name (data/dcm-images.json), or on a version not
+        // listed by its contract (data/dcm-contracts.json), and must say so
         // before it looks for any member.
         if (dcm.GetType("DynamicCampaignMod.UI.Start.ChartBase", false) == null)
         {
             string refused = null;
             try { Call(chart, "Bind", new[] { typeof(Assembly) }, dcm); }
             catch (InvalidOperationException e) { refused = e.Message; }
-            Check(refused != null && refused.StartsWith("the GCO start chart labels is not carried over to Dynamic Campaign Mod ") &&
+            Check(refused != null && (refused.StartsWith("the GCO start chart labels is not carried over to Dynamic Campaign Mod ") || refused.Contains(" and does not fit it: ")) &&
                   dcm.GetType("DynamicCampaignMod.UI.Start.StartChart", false) != null,
                   "On an image without ChartBase the start chart fix stands down by name and DCM's own StartChart is there: " + refused);
             return "8 declutter rules; start chart fix withheld on this image (DCM draws its own start map)";

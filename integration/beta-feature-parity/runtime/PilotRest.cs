@@ -128,13 +128,12 @@ internal static class PilotRest
         return f;
     }
 
-    // Hash-locked, all members checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), all members checked; false (one log line) on any mismatch.
     internal static bool Bind(Assembly a)
     {
         try
         {
-            string sha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
-            if (DcmImages.Refusal(sha, "pilot rest") is string refused)
+            if (DcmAttach.Refusal(a, "pilot rest") is string refused)
             {
                 Api.Log("pilot rest not installed: " + refused + "; " + Retained);
                 return false;

@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.17.1";
+	internal const string Version = "1.18.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -22,12 +22,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			string text = Api.FileSha256Hex(assembly.Location);
 			string fullName = Directory.GetParent(typeof(RuntimeFixesMod).Assembly.Location).Parent.FullName;
 			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AppData", "LocalLow", "Triassic Games", "Sea Power", "usersettings.ini");
+			string[] lines = File.ReadAllLines(Path.Combine(fullName, "plugins", "sest_runtime.ini"));
+			// 1.18, default on: the Mod Manager offers MNO's load order as a
+			// profile (LoadOrderOffer.cs, LoadOrderOfferRules.cs). Before the
+			// check below, because a new subscriber's mods are not in
+			// usersettings.ini until they press Accept. LoadOrderOffer=0: off.
+			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName);
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
 			{
 				Api.Log("inactive: owning pack is not enabled in usersettings.ini; restart after enabling it");
 				return;
 			}
-			string[] lines = File.ReadAllLines(Path.Combine(fullName, "plugins", "sest_runtime.ini"));
 			// The reviewed builds are data/game-builds.json (GameBuilds.cs). On
 			// any other build every feature still starts, each behind its own
 			// try/catch below and Keel's checks, so a game update no longer
@@ -172,6 +177,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 					}
 				}
 			}
+			// Default on: a Dynamic Campaign Mod version newer than this MNO keeps
+			// every GCO feature whose code in it is unchanged (DcmFit.cs).
+			// DcmNewVersions=0 in [Runtime] switches them all off until MNO has
+			// reviewed the version, as before 1.2.7. Set before any of them binds.
+			DcmFit.Enabled = Policy.TextOption(lines, "DcmNewVersions", "1") == "1";
 			// Beta only, default on: WorldSideChoice=0 in [Runtime] leaves
 			// Global Command Operations' start page as Dynamic Campaign Mod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.
@@ -389,11 +399,31 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// same sensor checks read DCM's weather where each one happens
 			// instead of the weather under the camera (BattleZones.cs); 0 keeps
 			// the one weather for every sensor there.
+			// PlacedWeather=1 (default): weather a mission's author draws in the
+			// mission editor plays in the mission: a map symbol labelled "WX ..."
+			// (a circle, oval, rectangle, polygon or line) is a rain area, a
+			// storm, fog, snow or an area of scattered showers that moves as its
+			// label says, and "WX detailed", "WX historical" and "WX single"
+			// switch the mission's weather (PlacedWeatherRules.cs); 0 ignores them.
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
-					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1");
+					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1",
+					Policy.TextOption(lines, "PlacedWeather", "1") == "1");
 			}
+			// Default on: InfraredSeekerWeather=0 in [Runtime] leaves every
+			// infrared missile seeker locking at its clear-air range in any
+			// weather, as the game has it. On, the lock range falls with the
+			// rain, snow, fog and cloud on the line from the seeker to its target
+			// (the weather along that line where a zoned weather runs, the map's
+			// one weather elsewhere). Needs the beta build's seeker code; on the
+			// default build it logs one line and stays out.
+			// SonarWeatherNoise=0 leaves the sea's noise as the game computes it
+			// (one sea state for every sonar; rain adds nothing). On, rain adds
+			// to the sea's noise at each sonar's and homing torpedo's own
+			// frequency, never more than environment.ini's RainNoise, and each
+			// hears the sea state where it is (SensorWeather.cs).
+			SensorWeather.Install(Policy.TextOption(lines, "InfraredSeekerWeather", "1") == "1", Policy.TextOption(lines, "SonarWeatherNoise", "1") == "1");
 			// 1.9, default on: TacviewMetadata=0 in [Runtime] leaves the game's
 			// own Tacview recording exactly as it writes it. On (only when the
 			// player has Tacview turned on in the game's options), the .acmi file
@@ -436,6 +466,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// scores; IniSaveFix rewrites the value only (IniSaveFix.cs,
 			// IniSaveRules.cs). IniSaveFix=0 keeps the game's own writer.
 			IniSaveFix.Start(assembly, Policy.TextOption(lines, "IniSaveFix", "1") == "1");
+			// Default on (owner, 25 Dec 2026: work on the stuttering): a terrain
+			// file is no longer looked for in every mod folder each time, which
+			// R.A.T.S. Topographic Map asks for on every frame (TerrainLookup.cs).
+			// TerrainLookup=0 keeps the game's own search.
+			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
 			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
 			// loadouts"): an aircraft offers every load any ticked mod lists
 			// for it, not only the highest mod's list (LoadoutMerge.cs,

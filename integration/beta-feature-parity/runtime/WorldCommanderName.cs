@@ -93,7 +93,7 @@ internal static class WorldCommanderName
         // Api.FileSha256Hex: the session's one hash of the 14 MB DCM image (the
         // other DCM features have read it by now); this read it again, 0.24 s
         // of the 9.33 s start on the 19 Dec PC run.
-        if (hashLock && DcmImages.Refusal(Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(a)), "the GCO commander name") is string refused)
+        if (hashLock && DcmAttach.Refusal(a, "the GCO commander name") is string refused)
             throw new InvalidOperationException(refused);
         var setup = a.GetType(SetupType, true);
         var definition = a.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);

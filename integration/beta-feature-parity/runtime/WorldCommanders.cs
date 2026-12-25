@@ -193,7 +193,7 @@ internal static class WorldCommanders
     internal static string Bind(Assembly a)
     {
         string image = BetaAssemblyPolicy.OriginalLocation(a), sha = Api.FileSha256Hex(image);
-        if (DcmImages.Refusal(sha, "GCO's commander look") is string refused) return refused;
+        if (DcmAttach.Refusal(a, "GCO's commander look") is string refused) return refused;
         const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         var def = a.GetType(DefinitionType, false);
         bookType = a.GetType(BookType, false);

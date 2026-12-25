@@ -51,7 +51,7 @@ internal static class WorldStartChart
         if (first) Api.LogFailure("GCO start chart labels unavailable; " + Retained, ex);
     }
 
-    // Hash-locked; every member is checked before anything is patched.
+    // Reviewed or fitting image only (DcmAttach.Refusal); every member is checked before anything is patched.
     internal static void Bind(Assembly a)
     {
         if (DcmAttach.Refusal(a, "the GCO start chart labels") is string refused) throw new InvalidOperationException(refused);

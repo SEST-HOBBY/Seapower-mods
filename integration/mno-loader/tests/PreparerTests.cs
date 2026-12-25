@@ -396,6 +396,17 @@ static class PreparerTests
         var pinAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(reupload, Sha(reupload), claims, nativeSha) }));
         Check(pinAnswer["Decision"] as string == "Unchanged" && ((string[])pinAnswer["Warn"]).Any(w => w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal)),
             "an unpinned BepInEx-only plugin (a re-upload of a pin at a new hash) runs under Keel's checks, with MNO's note: " + String.Join(" | ", (string[])pinAnswer["Warn"]));
+        // A Dynamic Campaign Mod version MNO Loader does not name: Keel would
+        // refuse a changed copy of it, so it starts as published, and Keel's
+        // report says what the player may miss on this game build.
+        string newDcm = Path.Combine(scratch, "mods", "3813157776", "DynamicCampaignMod.dll");
+        Directory.CreateDirectory(Path.GetDirectoryName(newDcm));
+        File.Copy(Path.Combine(workshop, "3813157776", "DynamicCampaignMod.dll"), newDcm);
+        using (var stream = new FileStream(newDcm, FileMode.Append)) stream.Write(new byte[16], 0, 16);
+        var dcmAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(newDcm, Sha(newDcm), claims, nativeSha) }));
+        Check(dcmAnswer["Decision"] as string == "Unchanged" && ((string[])dcmAnswer["Warn"]).Any(w => w.StartsWith("MNO: this Dynamic Campaign Mod version is newer than this MNO Loader", StringComparison.Ordinal)),
+            "a new Dynamic Campaign Mod version starts as published, with MNO's note: " + dcmAnswer["Decision"] + " " + String.Join(" | ", (string[])dcmAnswer["Warn"]));
+        Check(!rows.Values.Any(r => r.Warn.Any(w => w.Contains("newer than this MNO Loader"))), "no DLL of the capture gets that note: its Dynamic Campaign Mod is adapted");
         var echidna = rows.Values.Single(r => Path.GetFileName(r.Dll) == "EchidnaRadarPower.dll");
         Check(echidna.Decision == "Unchanged", "the reviewed pin itself is Unchanged: " + echidna);
         foreach (string own in new[] { "MNO.Preparer.dll", "MNO.Compat.dll" }) {

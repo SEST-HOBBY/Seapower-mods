@@ -36,3 +36,11 @@ def test_both_copies_are_the_committed_bake():
         baked = (land_map.BAKED / "sest-world-regions-2028" / name).read_bytes()
         for folder in FOLDERS:
             assert (folder / name).read_bytes() == baked, (folder, name)
+
+
+def test_no_coordinate_the_game_reads_differently():
+    # The game's Mono turned Kadena's 127.769444 into 127.76944399999999, so its
+    # hash was not the baked one (play test of 25 December 2026).
+    for folder in FOLDERS:
+        text = (folder / "campaign.json").read_text(encoding="utf-8-sig")
+        assert "127.769444" not in text, folder
