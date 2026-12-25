@@ -8,7 +8,8 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); and MNO's
-# METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
+# METOC, Tacview additions, patch census, mission end choice, airfields' own
+# aircraft in campaign mission planning, UNREP handoff,
 # ini save fix, terrain lookup, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
@@ -105,6 +106,7 @@ t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
+t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
 t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
 t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
@@ -194,6 +196,7 @@ run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.Run
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"
 run deck-stock-costs mono "$out/DeckStockTests.exe"
 run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

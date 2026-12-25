@@ -467,6 +467,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// 1.19, default on (owner, 25 Dec 2026): AirfieldPreparation=0 in
+			// [Runtime] leaves a campaign mission's planning screen as the game
+			// makes it. On, the aircraft a mission gives the player's airfields
+			// can be loaded and readied there (AirfieldPreparation.cs,
+			// AirfieldPreparationRules.cs). Binds the game on its own.
+			AirfieldPreparation.Start(assembly, Policy.TextOption(lines, "AirfieldPreparation", "1") == "1");
 			// UNREP handoff (on in MNO 1.2, where [CT] UNREP is a Required Item):
 			// while AGM-114's [CT] UNREP (3817593145) is running, a ship it fits
 			// out as a supplier loads with its supply sections only; MNO's extra
