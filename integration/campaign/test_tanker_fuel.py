@@ -88,7 +88,7 @@ class BuilderRules(unittest.TestCase):
 
     def test_fuel_is_written_as_the_games_own_key(self):
         keys = self.row(long_way_home(), "Raider 21")
-        self.assertEqual(keys["OnboardFuelState"], 10)
+        self.assertEqual(keys["OnboardFuelState"], 12)
         self.assertLess(bp.BLOCK_ORDER.index("UnlimitedFuel"),
                         bp.BLOCK_ORDER.index("OnboardFuelState"))
 
@@ -183,13 +183,21 @@ class LongWayHomeAsBuilt(unittest.TestCase):
         self.assertEqual(self.unit("Texaco 41")["OnboardFuelState"], "40")
 
     def test_the_returning_aircraft_start_short_and_count_on_the_tanker(self):
-        for callsign, fuel in (("Raider 21", "10"), ("Grizzly 31", "25"),
+        for callsign, fuel in (("Raider 21", "12"), ("Grizzly 31", "25"),
                                ("Rhino 21", "40"), ("Rhino 22", "40")):
             keys = self.unit(callsign)
             self.assertEqual(keys.get("OnboardFuelState"), fuel, callsign)
             self.assertEqual(keys.get("TacticalDoctrine_AircraftFuelRange"),
                              "AllowTankerReliance", callsign)
             self.assertEqual(keys.get("UnlimitedFuel"), "False", callsign)
+
+    def test_the_bomber_starts_at_the_height_it_can_join_from(self):
+        """30,000 ft: from 38,000 it needs about 20 minutes to settle behind the
+        tanker, and the Hornets wait for as long as it holds the turn."""
+        self.assertIn(",30000,", self.unit("Raider 21")["RelativePositionInNM"])
+
+    def test_the_brief_says_the_boom_and_the_hoses_take_turns(self):
+        self.assertIn("never both at once", long_way_home()["brief"])
 
     def test_the_escort_and_the_picture_start_full(self):
         for callsign in ("Raptor 11", "Raptor 12", "Wedgetail"):

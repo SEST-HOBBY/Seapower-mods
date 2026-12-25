@@ -1525,7 +1525,9 @@ MISSIONS.append(dict(
             "is stealthy and it will make its own way once it has fuel. Expect their fuel "
             "calls in the first minutes; with receivers booked, TEXACO holds an anchor orbit "
             "where she is and waits for them. You decide who plugs in first and when each has "
-            "had enough. TEXACO holds 18,000 feet so that a heavy receiver can stay on the boom, "
+            "had enough. She works her boom or her two hoses, never both at once, so RAIDER 21 on "
+            "the boom and the Navy jets on the hoses take turns. TEXACO holds 18,000 feet so "
+            "that a heavy receiver can stay on the boom, "
             "and has about twenty tonnes left to give. RAIDER 21 alone could take all of it. "
             "A receiver with enough to get home is a receiver you can send home.\\n\\nTHREAT: "
             "The Russian expeditionary detachment supporting the enclave has put two "
@@ -1610,8 +1612,12 @@ MISSIONS.append(dict(
         "package": S(-6.6, 133.2, "Returning package", heading=200, alt=28000),
         # The third flight on TEXACO's book: a B-21 recovering on Tindal,
         # behind the package and above it. Not in "package", so the
-        # package's two-lost fatal is unchanged.
-        "bomber": S(-6.3, 133.0, "Raider 21", heading=200, alt=38000),
+        # package's two-lost fatal is unchanged. 30,000 ft, not 38,000
+        # (25 Dec 2026): the tanker works one system at a time, so whoever
+        # calls first keeps the others waiting until it has joined. From
+        # 38,000 ft that takes the bomber about 20 minutes, from 30,000 about
+        # 13 to 17, as long as the Hornets need (12 to 14).
+        "bomber": S(-6.3, 133.0, "Raider 21", heading=200, alt=30000),
         "cap": S(-6.9, 133.4, "Raptor pair", heading=20, alt=40000),
         "red_air": S(-5.6, 132.6, "Interceptor pair", heading=170, alt=52000),
         # On the Foxhounds' back-bearing, as the brief says - "their AEW
@@ -1641,7 +1647,9 @@ MISSIONS.append(dict(
         #               12.6 t the game books for her own trip home, 21 t to give
         #   Rhino       40 % = 2,760 kg: home takes 2,250 + 820 reserve (300 short)
         #   Grizzly     25 % = 2,410 kg: home takes 1,830 + 910 reserve (330 short)
-        #   RAIDER 21   10 % = 4,500 kg: home takes 2,000 + 3,660 reserve (1,150 short)
+        #   RAIDER 21   12 % = 5,400 kg: home takes 3,070 + 3,670 reserve (1,340 short;
+        #               10 % until 25 Dec 2026, when MNO's B-21 became subsonic and
+        #               burns more on the way home)
         # Each is short of home WITH its reserve and still has the fuel to land
         # there on it, so a lost tanker is a bad day and not three ditchings.
         # relies_on_tanker: the game then sends a short aircraft to the tanker
@@ -1667,9 +1675,9 @@ MISSIONS.append(dict(
         # would put no load on the tanker. Fuel does, and it is what the
         # mission says it is about.
         U("blue", "b-21-raider", "usaf_b-21_raider", "bomber", name="Raider 21",
-          alt=38000, loadout="B21LandAttack", weapons="Hold",
-          fuel=10, relies_on_tanker=True,
-          route=[(-7.4, 132.9, 38000), (-14.52, 132.38, 38000)]),
+          alt=30000, loadout="B21LandAttack", weapons="Hold",
+          fuel=12, relies_on_tanker=True,
+          route=[(-7.4, 132.9, 30000), (-14.52, 132.38, 30000)]),
         # Not Perth: she is Variant8, on sale from the first window, and can be
         # lost in Weapons Free or Blind Horizon three days earlier - a blank
         # mission would sail her again, undamaged. Arunta is never sold and
