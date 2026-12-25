@@ -83,7 +83,7 @@ Topic 358762728126466003.
     [list]
     [*][b]Map Layers menu ran off the bottom of the screen:[/b] it is now drawn a little smaller so that every entry shows.
     [*][b]Southern Watch 7:[/b] the tanker and the refuelling order are reworked. Everyone gets home.
-    [*][b]Southern Watch 5:[/b] the frigate starts on Weapons Tight, so "anti-ship rounds left" no longer fails in the first seconds. Order her shot yourself, or set her to Weapons Free.
+    [*][b]Southern Watch 5:[/b] the frigate starts on Weapons Tight, so "anti-ship rounds left" no longer fails in the first seconds. You order her shot.
     [*][b]New bases in GCO:[/b] only a new career has them; a running one keeps its own world.
     [*][b]Slow battles:[/b] in large battles the map's "Sensor lines" (R.A.T.S. Sensor Views) cost frames. Switching the layer off helped most in our test (about 18 to between 21 and 25 a second); Options > Sensor Views > Units shown > "Selected only" helps a little.
     [/list]
