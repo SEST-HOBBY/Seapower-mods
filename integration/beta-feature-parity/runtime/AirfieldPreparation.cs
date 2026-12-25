@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Serialization;
 using SeaPower;
 using SeapowerUI.ViewModels;
 
@@ -57,14 +59,14 @@ internal static class AirfieldPreparation
 	// The game's code this uses. Most of it is internal, so it is reached by name.
 	private static Type mapType, windowType, storeType, rulesType;
 
-	private static FieldInfo selectedMission, missionIndex, landAirbase, windowBase, windowRules, openPreviewCommand;
+	private static FieldInfo selectedMission, missionIndex, landAirbase, windowBase, windowRules, windowBudget, openPreviewCommand;
 
-	private static PropertyInfo landSection, landSummary, isUnlocked, isComplete, isAttemptUsed, rulesAvailable, rulesReady, rulesTotal, unitIsAirbase, unitKey;
+	private static PropertyInfo landSection, landSummary, isUnlocked, isComplete, isAttemptUsed, rulesAvailable, rulesReady, rulesTotal, unitIsAirbase, unitKey, windowLoadouts;
 
 	private static ConstructorInfo newRules;
 
 	private static MethodInfo openCampaignIni, openAuthored, existingState, taskForceSnapshot, deploymentSnapshot, reservations, generationType, configuredAirbase, stagingAirbase, airbaseName,
-		spawnFails, readRules, openWindow, refreshStatuses, notifySlots, text, notifyMap, readPlan, clampPlan, clampCargo, transportCapacity, loadoutAvailable, clearTasks, writeTask, halfWay;
+		spawnFails, readRules, openWindow, refreshStatuses, notifySlots, text, notifyMap, readPlan, clampPlan, clampCargo, transportCapacity, loadoutAvailable, clearTasks, writeTask, halfWay, addCost, notifyWindow;
 
 	internal static void Start(Assembly game, bool enabled)
 	{
@@ -100,7 +102,8 @@ internal static class AirfieldPreparation
 			(Api.Method(mapType, "OpenSelectedMissionAirbasePrep", typeof(void), text, text), "BeforeOpen", null, null),
 			(Api.Method(mapType, "CanOpenPreviewAirbasePrep", typeof(bool), typeof(object)), null, "AfterCanOpen", null),
 			(Api.Method(windowType, "LoadCampaignAirbase", typeof(void), mission, ini, text, typeof(LinearCampaignAirfieldAssessmentDefinition)), null, "AfterLoad", null),
-			(Api.Method(windowType, "RefreshCampaignAirbaseAmmunition", typeof(void)), "BeforeAmmunition", null, null),
+			(Api.Method(windowType, "RefreshCampaignAirbaseAmmunition", typeof(void)), null, "AfterAmmunition", null),
+			(Api.Method(windowType, "RefreshLoadouts", typeof(void)), null, "AfterLoadouts", null),
 			(Api.Method(windowType, "Save", typeof(void)), null, "AfterSave", null),
 			(Api.Method(typeof(LinearCampaignAirbaseRuntime), "Prepare", typeof(bool), ini, ini, ini, texts, texts, typeof(int), typeof(bool), typeof(bool)), null, "AfterPrepare", null),
 			(Api.Method(generator, "TryPrepareAuthoredMissionLaunchCopy", typeof(bool), text, mission, ini, texts, texts, texts), "BeforeAuthoredLaunch", null, "EndAuthoredLaunch"),
@@ -128,6 +131,12 @@ internal static class AirfieldPreparation
 		missionIndex = Field(mission, "_index", i);
 		windowBase = Field(windowType, "_campaignPreparationBase", typeof(CampaignAirbaseDefinition));
 		windowRules = Field(windowType, "_prepRules", rulesType);
+		windowBudget = Field(windowType, "_preparationAmmoBudget", typeof(Dictionary<string, double>));
+		windowLoadouts = Property(windowType, "DisplayedLoadouts", typeof(ObservableCollection<LinearCampaignTaskForceAirbasePrepLoadout>));
+		if (windowLoadouts.GetSetMethod(true) == null) throw new MissingMethodException(windowType.FullName, "set_DisplayedLoadouts");
+		notifyWindow = Api.Method(windowType, "NotifyPropertyChanged", typeof(void), s);
+		addCost = Api.Method(Api.Type(game, Models + "CampaignAirbaseAmmunitionPreview"), "Add", typeof(void), typeof(Dictionary<string, double>), s, s, i);
+		Api.Method(typeof(FlightDeck), "LoadFlightDeckMagazine", typeof(void), ini, s);
 		landSection = Property(staging, "SectionName", s);
 		landSummary = Property(mapType, "LandPreparationSummary", s);
 		if (landSummary.GetSetMethod(true) == null) throw new MissingMethodException(mapType.FullName, "set_LandPreparationSummary");
@@ -294,6 +303,7 @@ internal static class AirfieldPreparation
 					Name = (string)airbaseName.Invoke(null, new object[] { authored, host.Section }),
 					CampaignBase = new CampaignAirbaseDefinition { Id = AirfieldPreparationRules.BaseId(host.Section) }
 				};
+				if (copy != null) AddStock(copy, authored, host.Section, definition.CampaignBase);
 				shown.Add(definition);
 				list.Add(new KeyValuePair<LinearCampaignAirfieldAssessmentDefinition, string>(definition, host.Section));
 			}
@@ -375,16 +385,85 @@ internal static class AirfieldPreparation
 
 	private static bool IsOurs(LinearCampaignTaskForceAirbasePrepViewModel window) => AirfieldPreparationRules.IsOurs((windowBase.GetValue(window) as CampaignAirbaseDefinition)?.Id);
 
-	// These airfields have no campaign ammunition stock: without this the window
-	// reads an empty one and lets nothing be readied.
-	private static bool BeforeAmmunition(LinearCampaignTaskForceAirbasePrepViewModel __instance)
+	// The window refuses what the airfield's stock can't arm by itself; it is
+	// given the stock the airfield will have in the mission. The loadouts it
+	// can't arm once more are not offered either, as they show (0) in the
+	// mission's Flight Deck window and the game drops such a flight.
+	private static void AfterAmmunition(LinearCampaignTaskForceAirbasePrepViewModel __instance) => Offer(__instance, false);
+
+	private static void AfterLoadouts(LinearCampaignTaskForceAirbasePrepViewModel __instance) => Offer(__instance, true);
+
+	private static void Offer(LinearCampaignTaskForceAirbasePrepViewModel window, bool newAircraft)
 	{
-		try { return !IsOurs(__instance); }
-		catch (Exception error)
+		if (!active) return;
+		try
 		{
-			Stop(error);
-			return true;
+			var type = window.SelectedAircraftType;
+			if (type == null || type.Loadouts.Count == 0 || !IsOurs(window)) return;
+			var budget = (Dictionary<string, double>)windowBudget.GetValue(window);
+			var costs = new Dictionary<string, Dictionary<string, double>>();
+			foreach (var loadout in type.Loadouts)
+			{
+				var cost = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+				addCost.Invoke(null, new object[] { cost, type.UnitType, loadout.Name, 1 });
+				costs[loadout.Name] = cost;
+			}
+			var offered = type.Loadouts.Where(l => budget == null || AirfieldPreparationRules.CanArm(costs[l.Name], budget)).ToList();
+			// With nothing left at all the list stays, and the window says why Ready is off.
+			if (offered.Count == 0) offered = type.Loadouts.ToList();
+			var selected = window.SelectedLoadout;
+			bool changed = !offered.SequenceEqual(window.DisplayedLoadouts);
+			if (newAircraft || !offered.Contains(selected))
+			{
+				Func<LinearCampaignTaskForceAirbasePrepLoadout, bool> armed = l => l != null && AirfieldPreparationRules.IsArmed(l.Name, costs[l.Name]);
+				if (!offered.Contains(selected) || !armed(selected)) selected = offered.FirstOrDefault(armed) ?? (offered.Contains(selected) ? selected : offered[0]);
+			}
+			if (changed)
+			{
+				windowLoadouts.SetValue(window, new ObservableCollection<LinearCampaignTaskForceAirbasePrepLoadout>(offered));
+				notifyWindow.Invoke(window, new object[] { "DisplayedLoadouts" });
+			}
+			window.SelectedLoadout = selected;
 		}
+		catch (Exception error) { Stop(error); }
+	}
+
+	// What the airfield has in store when the mission starts, found where the
+	// game looks for it: the mission, the airfield's variant, its unit file, and
+	// with none of them a stock made from its aircraft.
+	private static void AddStock(IniHandler copy, IniHandler mission, string section, CampaignAirbaseDefinition definition)
+	{
+		var unit = mission.Data[section];
+		var deck = (FlightDeck)FormatterServices.GetUninitializedObject(typeof(FlightDeck));
+		deck._accountableAmmunition = new Dictionary<string, int>();
+		deck._accountableAmmunitionCapacity = new Dictionary<string, int>();
+		if (!mission.readValue(section, "FlightDeck_AutocalculateAmmo", defaultValue: false))
+		{
+			const string Capacity = "FlightDeck_AmmoCapacity";
+			string type = unit["Type"].Trim();
+			unit.TryGetValue("VariantReference", out string variant);
+			variant = string.IsNullOrWhiteSpace(variant) ? "Default" : variant.Trim();
+			if (unit.ContainsKey(Capacity)) deck.LoadFlightDeckMagazine(mission, section);
+			else if (Utils.openIniFile("/land_units", "/" + type + "_variants.ini", logErrors: false) is IniHandler variants && variants.doesKeyExist(variant, Capacity)) deck.LoadFlightDeckMagazine(variants, variant);
+			else if (Utils.openIniFile("/land_units", "/" + type + ".ini", logErrors: false) is IniHandler own) deck.LoadFlightDeckMagazine(own, "FlightDeck");
+		}
+		if (deck._ammoCapacity == 0f && deck._accountableAmmunitionCapacity.Count == 0)
+		{
+			// Aircraft the mission adds to the group come after the count.
+			var group = unit.Where(line => !line.Key.Equals("AddAircraft", StringComparison.OrdinalIgnoreCase)).ToDictionary(line => line.Key, line => line.Value, StringComparer.OrdinalIgnoreCase);
+			var made = AirfieldPreparationRules.StockFor(AirfieldPreparationRules.Aircraft(group, AirfieldPreparationRules.HasOwnGroup(group) ? null : UnitFileGroup(group), IsAircraft)
+				.GroupBy(a => a.Key.Split('|')[0], StringComparer.OrdinalIgnoreCase)
+				.Select(a => (a.Sum(x => x.Value), Utils.GetLoadouts(Utils.openIniFile("/aircraft", "/" + a.Key + ".ini", logErrors: false)).Values.Select(l => (l.Name, l._ammoPoints, (IDictionary<string, int>)l._accountableAmmunition)))));
+			deck._currentAmmo = deck._ammoCapacity = made.points;
+			deck._accountableAmmunition = deck._accountableAmmunitionCapacity = made.counted;
+		}
+		Action<string, double, double> add = (id, now, full) =>
+		{
+			definition.Ammo.Add(new CampaignAirbaseResource { Id = id, Initial = now, Capacity = full });
+			copy.writeValue("CampaignAirbaseLaunch_" + definition.Id, "LaunchAmmo:" + id, now.ToString("R", CultureInfo.InvariantCulture));
+		};
+		add("AmmoPoints", deck._currentAmmo, deck._ammoCapacity);
+		foreach (var row in deck._accountableAmmunition) add(row.Key, row.Value, deck._accountableAmmunitionCapacity[row.Key]);
 	}
 
 	private static void AfterSave(LinearCampaignTaskForceAirbasePrepViewModel __instance)

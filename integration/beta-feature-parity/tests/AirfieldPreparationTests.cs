@@ -13,7 +13,7 @@ using Sest.RuntimeFixes;
 // Runtime 1.19 AirfieldPreparation: an airfield's own aircraft in a campaign
 // mission's planning screen.
 // 1. The rules (AirfieldPreparationRules), every case.
-// 2. The binding and the ten hooks against the game assembly given, each
+// 2. The binding and the eleven hooks against the game assembly given, each
 //    injected parameter matched by Harmony's rules.
 // 3. Every mission of MNO's standard campaigns: which player airfields have
 //    aircraft of their own, and that the game's own code counts the same.
@@ -70,8 +70,10 @@ static class AirfieldPreparationStart
                 foreach (var code in codes) il.Emit(code);
                 il.Emit(Mono.Cecil.Cil.OpCodes.Ret);
             };
-            // Every other engine call answers nothing.
-            foreach (var native in module.GetTypes().SelectMany(t => t.Methods).Where(m => m.IsInternalCall && !m.IsConstructor && !m.ReturnType.IsByReference))
+            // Every other engine call answers nothing, nor do the wrappers that
+            // hand it text, which this Mono can't compile.
+            foreach (var native in module.GetTypes().SelectMany(t => t.Methods).Where(m => (m.IsInternalCall || (m.HasBody && m.Body.Instructions.Any(i => i.Operand is Mono.Cecil.MethodReference r && r.Name == "GetPinnableReference")))
+                && !m.IsConstructor && !m.ReturnType.IsByReference).ToList())
             {
                 native.IsInternalCall = false;
                 native.Body = new Mono.Cecil.Cil.MethodBody(native) { InitLocals = true };
@@ -124,7 +126,7 @@ static class AirfieldPreparationTests
         Fixture();
         string census = Missions(Path.GetFullPath(args[2]));
         Whole(Path.GetFullPath(args[2]));
-        Console.WriteLine("Airfield preparation: " + checks + " checks passed (rules; ten hooks and the game's members on Seapower-Scripts " + Sha(Path.Combine(refs, "Seapower-Scripts.dll")).Substring(0, 8) + "; " + census
+        Console.WriteLine("Airfield preparation: " + checks + " checks passed (rules; eleven hooks and the game's members on Seapower-Scripts " + Sha(Path.Combine(refs, "Seapower-Scripts.dll")).Substring(0, 8) + "; " + census
             + "; the game's own window, saved plan and mission writer on Southern Watch O7); stand-in unit library, no Unity, nothing drawn, no PC gameplay claim.");
     }
 
@@ -184,7 +186,7 @@ static class AirfieldPreparationTests
     {
         Call("Bind", game);
         var targets = (Array)Call("Targets", game);
-        Check(targets.Length == 10, "ten hooks");
+        Check(targets.Length == 11, "eleven hooks");
         foreach (object row in targets)
         {
             var target = (MethodInfo)row.GetType().GetField("Item1").GetValue(row);
@@ -215,7 +217,7 @@ static class AirfieldPreparationTests
     static IniHandler campaignIni, stateIni, authoredIni;
     static LinearCampaignTaskForceSnapshot force = LinearCampaignTaskForceSnapshot.Empty;
     static IReadOnlyDictionary<string, int> reserved = new Dictionary<string, int>();
-    static readonly string[] Loads = { "Default", "Strike" };
+    static string[] LoadsOf(string type) => type == "usaf_f-16cm-bl52d" ? new[] { "Empty", "AirToAir", "SEAD", "Strike", "Default" } : new[] { "Default", "Strike" };
 
     static void Replace(MethodBase target, string with) => fixture.Patch(target ?? throw new Exception("no target for " + with), prefix: new HarmonyMethod(typeof(AirfieldPreparationTests).GetMethod(with, All)));
     static MethodInfo M(string type, string name, int count = -1) => game.GetType(type, true).GetMethods(All).Single(m => m.Name == name && (count < 0 || m.GetParameters().Length == count));
@@ -235,9 +237,9 @@ static class AirfieldPreparationTests
         serviceEntryYear = serviceExitYear = 0;
         return false;
     }
-    static bool LoadoutsAre(ref System.Collections.ObjectModel.ReadOnlyCollection<LinearCampaignTaskForceLoadoutOption> __result)
+    static bool LoadoutsAre(string unitType, ref System.Collections.ObjectModel.ReadOnlyCollection<LinearCampaignTaskForceLoadoutOption> __result)
     {
-        __result = Loads.Select(n => { var o = (LinearCampaignTaskForceLoadoutOption)FormatterServices.GetUninitializedObject(typeof(LinearCampaignTaskForceLoadoutOption)); Set(o, "Reference", n); Set(o, "DisplayName", n); return o; }).ToList().AsReadOnly();
+        __result = LoadsOf(unitType).Select(n => { var o = (LinearCampaignTaskForceLoadoutOption)FormatterServices.GetUninitializedObject(typeof(LinearCampaignTaskForceLoadoutOption)); Set(o, "Reference", n); Set(o, "DisplayName", n); return o; }).ToList().AsReadOnly();
         return false;
     }
     static bool CallsignsAre(ref IEnumerable<string> __result) { __result = new[] { "VIPER" }; return false; }
@@ -288,6 +290,8 @@ static class AirfieldPreparationTests
         Set(provider, "UnitData", units);
         Set(typeof(Singleton<UnitMetadataProvider>), "_instance", provider);
         var language = Bare<LanguageResourceHandler>();
+        Set(typeof(Singleton<FileManager>), "_instance", Bare<FileManager>());
+        Replace(typeof(Utils).GetMethod("openIniFile", new[] { typeof(string), typeof(string), typeof(bool), typeof(bool) }), "FromTheFolder");
         Set(typeof(Singleton<LanguageResourceHandler>), "_instance", language);
         foreach (var get in typeof(LanguageResourceHandler).GetMethods(All).Where(m => m.Name == "getText" && m.ReturnType == typeof(string) && m.GetParameters().Any(p => p.Name == "key"))) Replace(get, "Text");
         Type campaign = game.GetType("SeaPower.LinearCampaign", true);
@@ -420,15 +424,112 @@ static class AirfieldPreparationTests
             Call("Start", game, false);
             Check(!(bool)Feature.GetField("active", All).GetValue(null) && !Harmony.GetAllPatchedMethods().Any(m => Harmony.GetPatchInfo(m).Owners.Contains("io.github.sest-hobby.airfield-preparation")) && log.ToString().Contains("AirfieldPreparation=0"), "switched off: nothing patched, one line says so: " + log);
             Call("Start", game, true);
-            Check((bool)Feature.GetField("active", All).GetValue(null), "installed, the ten hooks applied by Harmony: " + log);
+            Check((bool)Feature.GetField("active", All).GetValue(null), "installed, the eleven hooks applied by Harmony: " + log);
             Way(map, mission, index, path);
         }
         finally { Console.SetOut(console); }
         Check(!log.ToString().Contains((string)Feature.GetField("StoppedText", All).GetRawConstantValue()), "nothing stopped: " + log);
     }
 
+    static void WriteFile(string path, params string[] lines)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(temp, path)));
+        File.WriteAllLines(Path.Combine(temp, path), lines);
+    }
+    // The game's paths start with a slash, which off Windows is a full path.
+    static bool FromTheFolder(ref string rootPath, string name, ref IniHandler __result)
+    {
+        rootPath = temp + rootPath;
+        return File.Exists(rootPath + name);
+    }
+
+    // Stand-in files, read by the game's own loadout and magazine readers: a
+    // strip with 900 points and two torpedoes and no anti-radar missiles.
+    static void Arms()
+    {
+        WriteFile("land_units/airfield_small_1.ini", "[FlightDeck]", "FlightDeck_AmmoCapacity=900/1000   // points", "FlightDeck_NumberOfAccountableAmmunitionCategories=1", "FlightDeck_AccountableAmmunitionCategory_1=AirTorpedo,2/4");
+        WriteFile("land_units/airfield_small_1_variants.ini", "[Default]", "Nation=US");
+        WriteFile("ammunition/test_aam.ini", "[General]", "Type=Missile", "AmmoPoints=100");
+        WriteFile("ammunition/test_bomb.ini", "[General]", "Type=Bomb", "AmmoPoints=50");
+        WriteFile("ammunition/test_arm.ini", "[General]", "Type=Missile", "SupplyCategory=ARM");
+        WriteFile("aircraft/usaf_f-16cm-bl52d.ini", "[WeaponSystems]", "NumberOfWeaponSystems=1", "AvailableLoadouts=Empty,AirToAir,SEAD,Strike,Default", "[WeaponSystem1]", "Type=Hardpoint", "NumberOfStations=2",
+            "[WeaponSystem1Empty]", "ReadyUpTime=30", "[WeaponSystem1Default]", "ReadyUpTime=30", "[WeaponSystem1AirToAir]", "Station1=test_aam", "Station2=test_aam", "[WeaponSystem1SEAD]", "Station1=test_aam", "Station2=test_arm", "[WeaponSystem1Strike]", "Station1=test_bomb", "Station2=test_bomb");
+        WriteFile("aircraft/raaf_f-35a.ini", "[WeaponSystems]", "NumberOfWeaponSystems=1", "AvailableLoadouts=Default,Strike", "[WeaponSystem1]", "Type=Hardpoint", "NumberOfStations=2", "[WeaponSystem1Default]", "ReadyUpTime=30", "[WeaponSystem1Strike]", "Station1=test_aam", "Station2=test_bomb");
+    }
+
+    static FlightDeck Deck()
+    {
+        var deck = Bare<FlightDeck>();
+        deck._accountableAmmunition = new Dictionary<string, int>();
+        deck._accountableAmmunitionCapacity = new Dictionary<string, int>();
+        return deck;
+    }
+    static Dictionary<string, Loadout> LoadoutsOf(string type) => Utils.GetLoadouts(Utils.openIniFile("/aircraft", "/" + type + ".ini"));
+
+    // What the window lets the player ready is what the mission's flight deck
+    // can launch, flight by flight.
+    static void Stock(LinearCampaignTaskForceAirbasePrepViewModel window, Action<string, string, int> ready)
+    {
+        Func<string, LinearCampaignTaskForceAirbasePrepAircraftType> pick = type => window.SelectedAircraftType = window.AircraftTypes.First(t => t.UnitType == type);
+        Func<string> offered = () => string.Join(",", window.DisplayedLoadouts.Select(l => l.Name));
+        var deck = Deck();
+        deck.LoadFlightDeckMagazine(Utils.openIniFile("/land_units", "/airfield_small_1.ini"), "FlightDeck");
+        Check(deck._currentAmmo == 900 && deck._accountableAmmunition["AirTorpedo"] == 2, "the game reads the strip's stock: " + deck._currentAmmo + "/" + deck._ammoCapacity + " " + string.Join(",", deck._accountableAmmunition));
+        Action<string> same = when =>
+        {
+            foreach (string type in new[] { "usaf_f-16cm-bl52d", "raaf_f-35a" })
+            {
+                pick(type);
+                foreach (var loadout in LoadoutsOf(type).Values)
+                {
+                    var shown = window.DisplayedLoadouts.FirstOrDefault(l => l.Name == loadout.Name);
+                    Check((shown != null) == deck.CanLaunchVehicle(loadout, 1), when + ": " + type + " " + loadout.Name + " is offered when the flight deck can arm it");
+                    if (shown == null) continue;
+                    window.SelectedLoadout = shown;
+                    foreach (int n in window.AssignedVariants.ToList()) { window.Assigned = n; Check(window.ReadyAirVehicle.CanExecute(null) == deck.CanLaunchVehicle(loadout, n), when + ": " + n + " " + type + " " + loadout.Name); }
+                }
+            }
+        };
+        Action<string, string, int> take = (type, name, n) => { ready(type, name, n); deck._currentAmmo -= LoadoutsOf(type)[name]._ammoPoints * n; };
+        pick("raaf_f-35a"); pick("usaf_f-16cm-bl52d");
+        Check(offered() == "Empty,AirToAir,Strike,Default" && window.SelectedLoadout.Name == "AirToAir", "no anti-radar loadout where there are no such missiles, and the first armed one is chosen: " + offered() + " / " + window.SelectedLoadout.Name);
+        Check(window.HasAmmunitionBases && window.AmmunitionBases[0].Ammunition.Count == 2, "the airfield's stock is in the window");
+        same("nothing readied");
+        take("usaf_f-16cm-bl52d", "Strike", 4);
+        same("four with bombs");
+        pick("raaf_f-35a"); pick("usaf_f-16cm-bl52d");
+        window.SelectedLoadout = window.DisplayedLoadouts.First(l => l.Name == "Empty");
+        take("raaf_f-35a", "Strike", 2);
+        same("200 points left");
+        take("raaf_f-35a", "Strike", 1);
+        same("50 points left");
+        pick("usaf_f-16cm-bl52d");
+        Check(offered() == "Empty,Default", "with the stock gone only the unarmed ones are left: " + offered());
+        window.FlightDeckStatus[0].RemoveGroupFromFlightDeckCommand.Execute(null);
+        deck._currentAmmo += 400;
+        same("the bombs given back");
+
+        // An airfield whose files name no stock gets the game's made-up one.
+        var vehicles = new TrulyObservableCollection<VehicleTypeOnBoard>();
+        foreach (var row in new[] { ("usaf_f-16cm-bl52d", 8), ("raaf_f-35a", 4) })
+        {
+            var vehicle = Bare<VehicleTypeOnBoard>();
+            Set(vehicle, "_loadouts", new System.Collections.ObjectModel.ObservableCollection<Loadout>(LoadoutsOf(row.Item1).Values));
+            Set(vehicle, "_numbers", row.Item2);
+            vehicles.Add(vehicle);
+        }
+        var made = Deck();
+        made._vehiclesOnBoard = vehicles;
+        Set(made, "_elevators", new List<Elevator>());
+        // It goes on to the airfield's roles, which are not there.
+        try { made.CheckForEmptyHangars(); } catch (NullReferenceException) { }
+        var mine = AirfieldPreparationRules.StockFor(new[] { "usaf_f-16cm-bl52d", "raaf_f-35a" }.Select((t, i) => (i == 0 ? 8 : 4, LoadoutsOf(t).Values.Select(l => (l.Name, l._ammoPoints, (IDictionary<string, int>)l._accountableAmmunition)))));
+        Check(made._ammoCapacity > 0 && made._ammoCapacity == mine.points && made._accountableAmmunitionCapacity["ARM"] == 8 && mine.counted.Count == 1 && mine.counted["ARM"] == 8, "the same made-up stock: " + made._ammoCapacity + " / " + mine.points);
+    }
+
     static void Way(LinearCampaignMapViewModel map, object mission, int index, string path)
     {
+        Arms();
         // The map asks first, then the window opens.
         Feature.GetField("asking", All).SetValue(null, true);
         var asked = Resolve(map);
@@ -510,6 +611,16 @@ static class AirfieldPreparationTests
         var cleared = Open(path);
         Launch(cleared, index);
         Check(stateIni.Data[plan]["ReadyUpTasks"] == "0" && cleared.Data["Taskforce1LandUnit2"]["FlightDeck_ReadyUpTasks"] == "0", "cleared means none ready, as in the game's own window");
+
+        Stock(second, (type, loadout, n) =>
+        {
+            second.SelectedAircraftType = second.AircraftTypes.First(t => t.UnitType == type);
+            second.SelectedLoadout = second.DisplayedLoadouts.First(l => l.Name == loadout);
+            second.Assigned = n;
+            Check(second.ReadyAirVehicle.CanExecute(null), "Ready can be pressed for " + n + " " + type + " " + loadout);
+            second.ReadyAirVehicle.Execute(null);
+        });
+        Check(!log.ToString().Contains("stopped"), "no fault on the way: " + log);
     }
 
     // The game's own preparation of a starting mission, with MNO's hook on it.
