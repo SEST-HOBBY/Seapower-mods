@@ -13,9 +13,14 @@
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), gridded weather data sets and the
 # sensors' weather in DCM battles against the game.
+# A Dynamic Campaign Mod version that is not on the list can be reviewed too:
+# its features decide for themselves (runtime/DcmFit.cs), and those that stand
+# down fail their tests here with the reason. tools/dcm_contracts.py gives the
+# same verdict in a second.
 # When it passes for a new image, its SHA-256 goes into data/dcm-images.json
 # or data/author-images.json (tools/sync_game_builds.py writes both into the
-# plugins), and the features run on it.
+# plugins; for DCM run tools/dcm_contracts.py --write first), and the features
+# run on it.
 #
 #   integration/beta-feature-parity/tests/run-review-tests.sh <scratch folder> <references folder> [DynamicCampaignMod.dll]
 #
@@ -87,6 +92,7 @@ t WorldRestationTests "$here/WorldRestationTests.cs"
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
 t DcmForkTests "$here/DcmForkTests.cs"
+t DcmFitTests "$here/DcmFitTests.cs"
 # Stand-in for Pacific 2027's assembly (DynamicCampaignMod.Fork, its own
 # namespace): world-commanders reads its portraits in place while it is loaded.
 printf 'namespace DynamicCampaignModFork { public static class StandIn {} }\n' > "$out/generated/Pacific2027StandIn.cs"
@@ -167,6 +173,7 @@ run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST
 run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
+run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

@@ -111,7 +111,7 @@ class CommanderBookNavies(unittest.TestCase):
         hook = HOOK.read_text(encoding="utf-8")
         # The lock is the reviewed list (data/dcm-images.json, generated into
         # DcmImages.cs); the book these navies are checked against is 1.0.4's.
-        self.assertIn('DcmImages.Refusal(sha, "the commander book")', hook)
+        self.assertIn('DcmAttach.Refusal(a, "the commander book")', hook)
         listed = {row["sha256"]: row["version"] for row in json.loads((ROOT / "data/dcm-images.json").read_text(encoding="utf-8"))["images"]}
         self.assertEqual(listed.get("b816459dba7fb76b56460006aeabd4e5cce0fe930f8025a72b040af039d07c25"), "1.0.4")
         generated = (ROOT / "integration/beta-feature-parity/runtime/DcmImages.cs").read_text(encoding="utf-8")

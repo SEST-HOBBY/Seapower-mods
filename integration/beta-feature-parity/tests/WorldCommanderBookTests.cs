@@ -55,7 +55,7 @@ static class WorldCommanderBookTests
         catch (TargetInvocationException e) { throw e.InnerException; }
     }
     static int Lines(string text) => log.ToString().Split('\n').Count(l => l.Contains(text));
-    static string version = "?", mode = "?";
+    static string version = "?", named = "?", mode = "?";
     // Every string literal a method loads (ldstr, 0x72 and a 0x70 token).
     static HashSet<string> Literals(MethodInfo method)
     {
@@ -132,6 +132,8 @@ static class WorldCommanderBookTests
         var definition = dcm.GetType("DynamicCampaignMod.Core.Data.CampaignDefinition", true);
         object builtin = Get(book, "Builtin"), builtinAwards = Get(awards, "Builtin");
         version = dcm.GetName().Version.ToString(3);
+        // What the log calls it: the version, or the short hash of one MNO has not reviewed.
+        named = (string)Call(rt.GetType("Sest.RuntimeFixes.DcmImages", true), "Name", new[] { typeof(string) }, Call(rt.GetType("Sest.RuntimeFixes.Api", true), "FileSha256Hex", new[] { typeof(string) }, image));
         var own = dcm.GetType("DynamicCampaignMod.Game.Session.GameFiles", false)?.GetMethod("UseModFolderFallback", All, null, Type.EmptyTypes, null);
         bool native = own != null;
         mode = native ? "Dynamic Campaign Mod sets the fallback itself; the runtime stands down" : "the runtime sets the fallback";
@@ -148,7 +150,7 @@ static class WorldCommanderBookTests
             var folder = dcm.GetType("DynamicCampaignMod.Game.Session.GameFiles", true).GetMethod("ModFolder", All, null, Type.EmptyTypes, null);
             Check(folder?.ReturnType == typeof(string) && Literals(folder).Contains("commanders/navies.json"), "GameFiles.ModFolder finds the mod's folder by its commanders/navies.json");
             Check(Get(book, "Fallback") == null, "Loading Dynamic Campaign Mod " + version + " leaves CommanderBook.Fallback to Dynamic Campaign Mod");
-            Check(Lines("commander book: left to Dynamic Campaign Mod " + version) == 1 && Lines("nothing set here") == 1, "Standing down logs one line that names the image");
+            Check(Lines("commander book: left to Dynamic Campaign Mod " + named) == 1 && Lines("nothing set here") == 1, "Standing down logs one line that names the image");
             // What DCM's own UseModFolderFallback stores once the menu is up:
             // ModFolder(), the mod folder holding this image and commanders/navies.json.
             Set(book, "Fallback", root);
@@ -224,7 +226,7 @@ static class WorldCommanderBookTests
         string foreign = Path.Combine(dir, "another-mod");
         Set(book, "Fallback", foreign);
         string said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
-        Check((string)Get(book, "Fallback") == foreign && said.StartsWith(native ? "left to Dynamic Campaign Mod " + version : "not set: CommanderBook.Fallback is already " + foreign + ", set by another mod"),
+        Check((string)Get(book, "Fallback") == foreign && said.StartsWith(native ? "left to Dynamic Campaign Mod " + named : "not set: CommanderBook.Fallback is already " + foreign + ", set by another mod"),
               "A CommanderBook.Fallback set by another mod is left as it is");
 
         if (!native)
@@ -254,10 +256,10 @@ static class WorldCommanderBookTests
             Check(Get(book, "Fallback") == null && said.Contains("nothing set here"), "On an image that sets the field itself nothing is written, also with the field empty");
         }
 
-        // Not a reviewed image: nothing is looked up or written.
+        // Not Dynamic Campaign Mod at all: nothing is written.
         Set(book, "Fallback", null);
         said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, rt);
-        Check(Get(book, "Fallback") == null && said.StartsWith("not set: the commander book requires a reviewed Dynamic Campaign Mod image"), "An image that is not on the reviewed list is refused");
+        Check(Get(book, "Fallback") == null && said.StartsWith("not set: CommanderBook.Fallback and Builtin are not as captured"), "An image without the members is refused");
 
         if (!native)
         {

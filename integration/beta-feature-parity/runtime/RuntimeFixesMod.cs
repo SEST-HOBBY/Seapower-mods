@@ -172,6 +172,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 					}
 				}
 			}
+			// Default on: a Dynamic Campaign Mod version newer than this MNO keeps
+			// every GCO feature whose code in it is unchanged (DcmFit.cs).
+			// DcmNewVersions=0 in [Runtime] switches them all off until MNO has
+			// reviewed the version, as before 1.2.7. Set before any of them binds.
+			DcmFit.Enabled = Policy.TextOption(lines, "DcmNewVersions", "1") == "1";
 			// Beta only, default on: WorldSideChoice=0 in [Runtime] leaves
 			// Global Command Operations' start page as Dynamic Campaign Mod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.

@@ -149,11 +149,11 @@ internal static class WorldBattleBriefing
         if (first) Api.LogFailure("battle briefing unavailable; " + Retained, ex);
     }
 
-    // Hash-locked; every member and every literal this relies on is checked
+    // Reviewed or fitting image only (DcmAttach.Refusal); every member and every literal this relies on is checked
     // before anything is patched. Returns why not, or null when bound.
     internal static string Bind(Assembly a)
     {
-        if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "the battle briefing") is string refused)
+        if (DcmAttach.Refusal(a, "the battle briefing") is string refused)
             return refused;
         Type T(string name) => a.GetType(name, false);
         Type plan = T("DynamicCampaignMod.Core.State.BattlePlan"), eng = T("DynamicCampaignMod.Core.State.Engagement"), unit = T("DynamicCampaignMod.Core.State.BattleUnit"),

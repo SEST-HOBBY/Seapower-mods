@@ -114,13 +114,12 @@ internal static class WorldCableTap
         return f;
     }
 
-    // Hash-locked, all members checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), all members checked; false (one log line) on any mismatch.
     internal static bool Bind(Assembly a)
     {
         try
         {
-            string sha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
-            if (DcmImages.Refusal(sha, "the cable tap") is string refused)
+            if (DcmAttach.Refusal(a, "the cable tap") is string refused)
             {
                 Api.Log("cable tap not installed: " + refused + "; " + Retained);
                 return false;

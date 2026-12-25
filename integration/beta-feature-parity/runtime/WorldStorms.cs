@@ -202,12 +202,12 @@ internal static partial class WorldStorms
         return m;
     }
 
-    // Hash-locked, all members checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), all members checked; false (one log line) on any mismatch.
     internal static bool Bind(Assembly a)
     {
         try
         {
-            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "world storms") is string refused)
+            if (DcmAttach.Refusal(a, "world storms") is string refused)
                 throw new InvalidOperationException(refused);
             const string sim = "DynamicCampaignMod.Core.Sim.";
             dcm = a;
