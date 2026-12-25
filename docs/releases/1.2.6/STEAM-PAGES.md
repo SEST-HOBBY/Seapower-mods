@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.6 and MNO Loader 1.2.1
 
-As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOTE.txt`. Not changed, and recorded in `docs/releases/1.2.5/STEAM-PAGES.md`: the Required Items, the collection, the pinned topic "Paste-in load order for MNO 1.2.4".
+As posted on 25 December 2026. The change note of MNO 1.2.6 is `STEAM-CHANGE-NOTE.txt`. Not changed, and recorded in `docs/releases/1.2.5/STEAM-PAGES.md`: the Required Items, the collection's 215 items, the pinned topic "Paste-in load order for MNO 1.2.4".
 
 ## 01 Item description, 3849057685
 
@@ -209,3 +209,97 @@ Change note:
     - MNO.Preparer.dll changed, so Keel asks you to Trust MNO Loader again. If the question is not on the main menu, close the News window and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
 
 Description: only the second line changed, to "Loader 1.2.1 | Companion for Modern Naval Operations 1.2.2 and later".
+
+## 05 Collection description, 3812390790
+
+    [h1]Modern Naval Operations | Required Mods[/h1]
+    [b]MNO 1.2.6 | Standard setup | 215 items[/b]
+    This collection brings together Modern Naval Operations (MNO), its companion MNO Loader and the 213 Workshop mods MNO requires. Use Subscribe to all to get the complete set in one step.
+
+    The original creators supply the ships, submarines, aircraft, weapons, facilities and tools. MNO adds Global Command Operations, the persistent world campaign for Dynamic Campaign Mod, and six Task Force campaigns (Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch) and the MNO Generated Forces scenarios.
+
+    [b]After subscribing[/b]
+    [list]
+    [*]Let Steam finish downloading every item.
+    [*]Set the load order: MNO Loader at the very top, Modern Naval Operations right below it, every other mod below them, Keel enabled. The pinned discussion [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url] does it in one go.
+    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last on 25 December). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [/list]
+    MNO 1.2.6 runs on Sea Power 0.9.3 on Windows, in the Default Public Version (261116) or the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 and Dynamic Campaign Mod 1.0.7. The stable Public Beta gets the most MNO features. The [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]MNO page[/url] covers installation, saves and support in full.
+
+    [b]Updating from 1.2.3?[/b] The Swedish Armed Forces - Combined pack replaces six separate Swedish mods; four mods covered by THE REDFOR MOD and five optional ones have left this collection. Load the new order and leave the old ones unticked.
+
+    [b]Coming from R12–R16?[/b] Switch off the old SEST Integration Pack item (3812461539). MNO replaces it, and this collection no longer includes it.
+
+    [b]Optional DCM Land profile[/b]
+    Subscribe separately to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Load the profile "MNO 1.2.4", then tick both at the bottom of the standard 215 entries. Restart and check Keel for both. With Dynamic Campaign Mod 1.0.7, Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank, so leave it off if you want to request ships. Back up saves and start a fresh Theatre Commander career with new rules. Keep both enabled for that save.
+
+    [b]Credits[/b]
+    Every mod here belongs to its creator. Keep them subscribed, and credit them when you share screenshots or report an issue with their mod. Campaign operations, coalition alignments and deployments are fictional.
+
+    Preview photograph: No 75 Squadron F-35A at RAAF Base Tindal, July 2023. U.S. Air Force photo by Senior Airman J. Michael Peña, public domain, via Wikimedia Commons.
+    Banner photograph: USS Arleigh Burke (DDG 51) in the Mediterranean Sea. U.S. Navy photograph by Journalist 2nd Class Patrick Reilly, public domain; Navy photograph 030313-N-0115R-077, via Wikimedia Commons.
+
+## 06 Collection's pinned topic 582810101152344885: Installing Modern Naval Operations 1.2.6 from this collection
+
+This topic sits on the collection, not on the MNO page. Update it with every release.
+
+    [h1]Installing Modern Naval Operations 1.2.6 from this collection[/h1]
+    Updated for MNO 1.2.6 and MNO Loader 1.2.1 (25 December 2026).
+
+    [h2]Before you start[/h2]
+    [list]
+    [*][b]Sea Power 0.9.3 on Windows[/b], either the [b]Default Public Version (261116)[/b] or the [b]stable Public Beta (261216b)[/b] (Steam > Sea Power > Properties > Game Versions & Betas if you want the beta).
+    [*]The game closed while Steam downloads.
+    [/list]
+
+    [h2]1. Subscribe[/h2]
+    Press [b]Subscribe to all[/b] on this collection and wait until Steam has finished downloading. That gives you [b]Modern Naval Operations[/b], [b]MNO Loader[/b], [b]R.A.T.S. Keel[/b] and the rest of the Workshop mods MNO requires: 215 items.
+
+    [h2]2. Set the load order[/h2]
+    The quick way: follow [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url]. The order has not changed since, so the profile "MNO 1.2.4" is the right one for 1.2.6.
+
+    By hand:
+    [olist]
+    [*]Start Sea Power, open the Mod Manager and switch on every mod from the collection.
+    [*]Put [b]MNO Loader[/b] at the very top and [b]Modern Naval Operations[/b] right below it, above every other mod. Make sure [b]Keel[/b] is switched on.
+    [*][b]LOAD-ORDER.txt[/b] in MNO's folder (Mod Manager > Modern Naval Operations > Open Folder) gives the tested order for the rest.
+    [*]Any other mods or optional add-ons go at the bottom. Keep them off for your first run, and use separate save slots if you test them.
+    [/olist]
+
+    [h2]3. First start: press Trust[/h2]
+    Restart the game. Keel asks whether to trust MNO Loader: choose [b]Trust[/b]. No code mod starts until you answer. If the question is not on the main menu, close the News window and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [list]
+    [*]On [b]Default (261116)[/b], MNO Loader adapts nothing and the authors' mods run as written.
+    [*]On the [b]stable Public Beta (261216b)[/b], Keel's panel at the main menu lists what MNO Loader adapted or held and why.
+    [/list]
+
+    [h2]4. Play[/h2]
+    [b]Campaigns[/b] > Global Command Operations, or one of the six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch. The MNO Generated Forces scenarios are under [b]Scenarios[/b].
+
+    [h2]After an update[/h2]
+    Steam updates the mods by itself. After an MNO Loader update Keel asks for Trust again, as in step 3; the last one was on 25 December. If mods join the collection, press [b]Subscribe to all[/b] again. [b]MNO Loader[/b] and [b]Modern Naval Operations[/b] must stay the top two, in that order. Back up campaign saves before changing profiles.
+
+    Coming from 1.2.3 or earlier: the Swedish Armed Forces - Combined pack replaces six separate Swedish mods, and nine other mods have left this collection. Load the new order and leave the old ones unticked.
+
+    [h2]Coming from R12–R16 (SEST Integration Pack)?[/h2]
+    Switch off the old item (3812461539); this collection no longer includes it. With the game closed, move [b]SEST.BetaSafeBootstrap.dll[/b] and [b]AnchorChain.Preloader.dll[/b] out of [b]Sea Power\BepInEx\plugins[/b] if an earlier SETUP left them there. A GCO world from 0.25 or earlier needs a new game.
+
+    [h2]If something is wrong[/h2]
+    [list]
+    [*][b]Missing units, or a unit marked MISSING:[/b] a mod is not downloaded or not switched on. [b]REQUIRED-MODS.txt[/b] in MNO's folder lists every required mod with its link.
+    [*][b]MNO's changes don't seem to apply, or Keel shows load-order warnings:[/b] MNO Loader and Modern Naval Operations are not the top two, in that order, or MNO Loader or Keel is switched off.
+    [*][b]Keel says it is waiting, and no code mod runs:[/b] the Trust question is still open, see step 3.
+    [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.6[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
+    [/list]
+
+## 07 MNO page topic 358763441346883751: MNO 1.2.6 is live | Dynamic Campaign Mod 1.0.7 and the Trust question
+
+    MNO 1.2.6 and MNO Loader 1.2.1 are out. Steam updates both by itself.
+
+    [list]
+    [*]Global Command Operations works with Dynamic Campaign Mod 1.0.7 again. That update had switched off MNO's additions, and on the stable Public Beta it hid the task groups on the campaign map.
+    [*]The battle briefing card shows its photo and chart again.
+    [*]Keel asks you once to Trust the new MNO Loader. If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [*]The load order has not changed. Keep the profile "MNO 1.2.4".
+    [/list]
+    Off for now with Dynamic Campaign Mod 1.0.7: the Blue or Red side choice for a new career. More in the pinned topic Known issues in 1.2.6.
