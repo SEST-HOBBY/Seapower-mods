@@ -123,4 +123,47 @@ internal static class AirfieldPreparationRules
 		=> section != null && section.TryGetValue(key, out string value) && value != null ? value.Trim() : fallback;
 
 	private static bool True(Dictionary<string, string> section, string key) => Value(section, key, "").Equals("True", StringComparison.OrdinalIgnoreCase);
+
+	// ----- what an airfield can arm -----
+
+	// The game's own test (FlightDeck.CanLaunchVehicle): a kind of ammunition
+	// that the airfield does not stock at all counts as none.
+	internal static bool CanArm(IEnumerable<KeyValuePair<string, double>> cost, IDictionary<string, double> stock)
+		=> cost.All(c => stock.TryGetValue(c.Key, out double left) ? left + 1e-9 >= c.Value : c.Value <= 0);
+
+	internal static bool IsArmed(string loadout, IEnumerable<KeyValuePair<string, double>> cost)
+		=> loadout != "Empty" && loadout != "Ferry" && cost.Any(c => c.Value > 0);
+
+	// The stock the game makes for a flight deck whose files name none
+	// (FlightDeck.CheckForEmptyHangars), with its odd turns: per type the
+	// dearest loadout, and counted ammunition by its last larger row.
+	internal static (float points, Dictionary<string, int> counted) StockFor(IEnumerable<(int number, IEnumerable<(string name, float points, IDictionary<string, int> counted)> loadouts)> aircraft)
+	{
+		float total = 0f;
+		var counted = new Dictionary<string, int>();
+		foreach (var type in aircraft)
+		{
+			if (type.number < 1) continue;
+			float most = 0f;
+			var rows = new Dictionary<string, int>();
+			foreach (var loadout in type.loadouts)
+			{
+				int rounds = 1;
+				float points = loadout.points;
+				switch (loadout.name)
+				{
+					case "Default": case "Ferry": case "Empty": case "AirToAir": case "AirToAirLongRange": case "CAS": case "AntiArmor": points *= 4f; break;
+					case "AirToAirIntercept": case "Strike": case "StrikeLongRange": case "StrikePrecision": points *= 2f; break;
+					case "ASW": case "ASWHunter": case "ASWKiller": points *= 8f; rounds = 10; break;
+				}
+				most = Math.Max(most, points);
+				foreach (var row in loadout.counted)
+					if (!rows.TryGetValue(row.Key, out int had) || row.Value > had) rows[row.Key] = row.Value * rounds;
+			}
+			total += most * type.number;
+			foreach (var row in rows)
+				if (!counted.TryGetValue(row.Key, out int had) || row.Value * type.number > had) counted[row.Key] = row.Value * type.number;
+		}
+		return (total, counted);
+	}
 }
