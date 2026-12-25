@@ -55,19 +55,19 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "beddd6e5530f36aa2a0b77c757ad1f816d0e551a7bb24acecb986ce265272794"
+   "sha256": "28d37f552d3be9a1b1c3c1fe99d97e571254ed1c8d5a54c7a7b2c68247015750"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
-   "sha256": "3b3ef42ac4a0efa38c7cbb7b610482128b3bc5e226e3f0ceebae76e5d4c43ec7"
+   "sha256": "9a1b550ac6f67eb17668e239646fcc1a8a5e275b2afcffeb6d50894282d5cffd"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
-   "sha256": "54c78dfcbcc091f9e0a23c53be9e535455050c93e3fc247a00394a5a02992848"
+   "sha256": "e34c5a9c414f6f323e277ee805763e43c05567e07f41316a4da179aa9b531184"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
-   "sha256": "4d55632ad0339b83ba7294fc55109cfd5ac573bb922f2b215fd8b85a7e57f822"
+   "sha256": "67f3eceb14926efe82426341dc6ce2c9980ab0ac29eb28cb179f1c9cff510557"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
@@ -91,19 +91,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "aa4c2c36af00f902250a658d219a025dcbe51bb59c08eef06f5e785fbb03a8aa"
+   "sha256": "7f0106355fff559569e2c46200ba55bae1705477aed0fb0032c74327297ad2cd"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "fa3a9682a3ab588c06a12d728b29e462c7d3ccaa22dd16a42fe894efdbcfc3a0"
+   "sha256": "7dac4e441f60d40abc738fd592f58eba7e57796ea164099e1cce18e4caf4f422"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "71be6cd454865c6e36afdeb2926c88cc697aee66cde3e89b2251ef1091896ebf"
+   "sha256": "c399f9b10e7e625e6d01ce7e981c35b51f76975a837eb5ab82f9d2e12fb5e303"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "d243ce420ed1fd0a4a390936cf08512b7991d114b5c5e7db1fc90f17243d5e67"
+   "sha256": "748f6a857c17312fb339501dcc1a0e3f756e4d056047c5f46b911159a5f6b60d"
   },
   {
    "path": "plugins/editor-places/air-bases.ini",
@@ -119,7 +119,7 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "c1435233e19aa0906bc33ff5243f3213c4905a5dbc47e89e7a5d90e93bf3bc9c"
+   "sha256": "b8d4393e97b119f2269d648ee36812ca762145442f2f6f6477e7ff34d8ca74eb"
   },
   {
    "path": "ui/Default/Settings_UI_General.ini",

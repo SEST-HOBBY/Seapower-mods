@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "71be6cd454865c6e36afdeb2926c88cc697aee66cde3e89b2251ef1091896ebf",
-    "SEST.ContactsFix.dll": "aa4c2c36af00f902250a658d219a025dcbe51bb59c08eef06f5e785fbb03a8aa",
-    "SEST.IdentifyDataPaths.dll": "fa3a9682a3ab588c06a12d728b29e462c7d3ccaa22dd16a42fe894efdbcfc3a0"
+    "SEST.RuntimeFixes.dll": "c399f9b10e7e625e6d01ce7e981c35b51f76975a837eb5ab82f9d2e12fb5e303",
+    "SEST.ContactsFix.dll": "7f0106355fff559569e2c46200ba55bae1705477aed0fb0032c74327297ad2cd",
+    "SEST.IdentifyDataPaths.dll": "7dac4e441f60d40abc738fd592f58eba7e57796ea164099e1cce18e4caf4f422"
   },
   "mno_compat_sha256": "9420649d8170453092d8fa8031f4779fa57e6f60cd86f364e0e129630682e4b7",
   "references": {
@@ -122,7 +122,7 @@
     "integration/beta-feature-parity/runtime/PopOutBridge.cs": "8a0105fe527315d50c4e16c9e834341a2c364b6826d013852a9c503e53ce3f90",
     "integration/beta-feature-parity/runtime/PreparationMap.cs": "2e2b81cd9cf5415be1fa75d07f8a806aa04a5ead11671bd1318533f1804f5388",
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
-    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "101364d86c7115657369f120611ccfa98fece4809786ba718e2909990c3c1584",
+    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "b0173ce5403388fd6adefe9875760a1c9510ae794975da5c2d46738ff430a016",
     "integration/beta-feature-parity/runtime/SeaIceAntarcticData.g.cs": "3c09d8bed523e5f67cedf86acd9e179ef9379247e2532782c46dc412c0932d3a",
     "integration/beta-feature-parity/runtime/SeaIceArcticData.g.cs": "533e94bc4e1fff3631a306b5156039eb4aa5af031c7a183e26e792b6099446ab",
     "integration/beta-feature-parity/runtime/SeaIceBattle.cs": "8c9824032a41046ffef52b12f1ce3ca69d66750635b3dd41e21e3b4d0d49b276",
@@ -146,6 +146,7 @@
     "integration/beta-feature-parity/runtime/TacviewBridge.cs": "32de9c45d4f978476d0be2504b6de845599b2876749de7c8500613a712f6a41d",
     "integration/beta-feature-parity/runtime/TaskForceDebrief.cs": "447119f59ba71963becd452a4389ec6630e7f0d50daf8f2df1e28fc8c9f02050",
     "integration/beta-feature-parity/runtime/TerrainClearance.cs": "b4349ddfd276758c2dcfc199f7818a8b22469615ee212f35886c550510539f4b",
+    "integration/beta-feature-parity/runtime/TerrainLookup.cs": "9e98c32e643e4f9b060abd22f3210b6ec32c3978d2f4811b436de8085b005c7a",
     "integration/beta-feature-parity/runtime/TopoCampaignMap.cs": "998c69d6ef78639d75fb686ea571c3d7a0be755a5b4199cdf7361addf90b1a95",
     "integration/beta-feature-parity/runtime/TopoCampaignRules.cs": "7e6e0913c0d19d0503a2fad07022293312bfeea09c41c591a4ae64ef35b6b1ac",
     "integration/beta-feature-parity/runtime/TowedSensorGuard.cs": "0ec64102f362631062636794768ef34d777bdb08c708a34b2b7fd383b592ccec",
@@ -205,7 +206,7 @@
     "integration/beta-feature-parity/ui/RiggingObservationWindow.cs": "dc21c4dfaabca690cd240130e336341e6c373c304791f13bcab99bc401e9d0d2",
     "integration/beta-feature-parity/ui/ScopeValueCache.cs": "0674cde78328213b771c0a82365938073dacb53eb38494591270b76953d839e5",
     "integration/beta-feature-parity/ui/SimulationProbe.cs": "a66ef1cf7c289ab446110152539ab4e23ef8be5e8294f254ff5f088d9abfb54a",
-    "integration/beta-feature-parity/ui/StutterDiagnostics.cs": "edd98e3dcfb6236fa14a9243e53059b9d771abc1db7a37865eca417491d33e69",
+    "integration/beta-feature-parity/ui/StutterDiagnostics.cs": "cd605ed793dc8fcbb2db22c30cd40bb8bdcbf10726ac380f8e8c5921490b8214",
     "integration/beta-feature-parity/ui/TerrainCleanup.cs": "8b1b6b8fbbab5a76fbb2043638639a567a1f864a4f274b95fcf0e063075eb6d2",
     "integration/beta-feature-parity/ui/UiRefinements.cs": "71464142fbdd584c07051add52113031e331e2920ccf1b99bb58e4e83e35ba5d",
     "integration/beta-feature-parity/ui/UiRefreshGate.cs": "284115159f831abe47e17c5e3a8e927d06e5eda1bbe69bbdfdba8847c26f4a3e",
