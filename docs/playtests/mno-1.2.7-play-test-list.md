@@ -43,6 +43,8 @@ Test mission: `MNO Test - Placed weather.ini` from `tools/make_placed_weather_te
 - [ ] A battle at Simon's Town or Mers El Kebir: harbour ships are afloat.
 - [ ] What Dynamic Campaign Mod stations at the Antarctic airfields by itself, and whether fleets are ordered there.
 - [ ] Agalega and McMurdo: the airfield stands on land in a battle.
+- [ ] (D) A Dynamic Campaign Mod version MNO does not know. Stand-in: back up the item's `DynamicCampaignMod.dll`, add 16 zero bytes to the end of it, start the game, then put the original back. The log says the version is not one of those reviewed and how long the check took (a second or two at most), then one "so it may run" line per feature; only the side choice and the start chart labels stand down. In a GCO career: storms and ice on the map, commander names, briefing.
+- [ ] The same stand-in on the beta: Keel's report warns about it, and the map has no task groups. That is expected until MNO Loader names a version.
 
 ## 5. What slows big battles
 
