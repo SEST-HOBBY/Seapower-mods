@@ -52,10 +52,13 @@ class SouthernAccess(unittest.TestCase):
         raw = (BUILT / GCO).read_bytes()
         self.assertFalse(raw.endswith(b"\n"))
         # Africa and Antarctica (africa_antarctica.py) came after 1.2.4: the built
-        # file is the published one with that layer applied, and nothing else.
+        # file is the published one with that layer applied, then the names of its
+        # ships in the game's own spelling (hull_name_match.py), and nothing else.
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
         import africa_antarctica
-        built, published = json.loads(raw), africa_antarctica.apply(json.loads(self.rebuild.payload(GCO)))
+        import hull_name_match
+        built = json.loads(raw)
+        published = hull_name_match.apply(africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))[0]
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):

@@ -112,6 +112,10 @@ def world(original, cfg, resolves=None):
     # round the continent, its sea lanes, and the Antarctic logistics airfields.
     import africa_antarctica
     new = africa_antarctica.apply(new)
+    # Named ships spelled the way the game's own hull list spells them, so each
+    # gets its hull number; the names with no hull are declared stand-ins.
+    import hull_name_match
+    new = hull_name_match.apply(new)[0]
     # Real ground forces at the bases (garrisons, air defence, troops).
     sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
     import land_warfare
@@ -152,6 +156,10 @@ def main():
     # bounds and regions just written (sector_map.py, sector-bake/README.md).
     import sector_map
     sector_map.install(output.parent)
+    # Dynamic Campaign Mod's baked land grid, held to the bases, land nations
+    # and cities just written the same way (land_map.py, land-bake/README.md).
+    import land_map
+    land_map.install(output.parent)
     # Remove only our superseded generated menu entry. Never touch player saves.
     old_entry = PACK / "sest-world-sandbox" / "campaign.json"
     if old_entry.exists():

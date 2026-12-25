@@ -89,6 +89,9 @@ class RegionalExpansionTest(unittest.TestCase):
                 continue
             gone = south["units_removed"].get(force["name"], [])
             kept.append(dict(force, units=[u for u in force["units"] if u not in gone]))
+        # The names of its ships are in the game's own spelling since (hull_name_match.py).
+        import hull_name_match
+        kept = hull_name_match.apply(dict(self.original, forces=kept))[0]["forces"]
         self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(kept)]], kept,
                          "Combined campaign must retain every original forces entry but those 1.2.2 took out")
         self.assertEqual(self.variant["patrols"][:len(self.original["patrols"])], self.original["patrols"],
