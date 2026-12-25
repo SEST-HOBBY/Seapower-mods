@@ -89,6 +89,15 @@ internal static class WorldStartChart
     private static void Install(Assembly a)
     {
         if (stopped) return;
+        // From 1.0.7 Dynamic Campaign Mod's own start map leaves out a base
+        // whose mark or name would touch another (StartTheatre.Bases): nothing
+        // is lost there, so nothing is reported as unavailable.
+        if (DcmImages.WithheldReason(DcmAttach.Sha(a), "the GCO start chart labels") is string reason)
+        {
+            stopped = true;
+            Api.Log("GCO start chart labels: " + reason + " (Dynamic Campaign Mod " + DcmAttach.Version(a) + ")");
+            return;
+        }
         Bind(a);
         Api.Postfix(showBrief, typeof(WorldStartChart), nameof(AfterShowBrief), HarmonyId);
         Api.Log("GCO start chart installed on Dynamic Campaign Mod " + DcmAttach.Version(a) + ": base names that would print over each other are left off; other campaigns' charts unchanged");

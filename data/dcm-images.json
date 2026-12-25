@@ -28,10 +28,9 @@
    "sha256": "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce",
    "status": "reviewed",
    "reviewed": "2026-12-25",
-   "note": "run-review-tests.sh on 0.9.3-261216b; member diff against 1.0.6 checked for the members the features bind (Promotions.Relieve and Tick, CampaignUI.Tick, ProcurementViewModel.FillRow, BattleSession.Update, the Battles and Admiralty constructors: no change the features rely on). 1.0.7 rebuilt the start pages and the fleet list: campaign ice words the fleet list through FleetViewModel.Texts and FleetLines.AtSea there; two features are withheld",
+   "note": "run-review-tests.sh on 0.9.3-261216b; member diff against 1.0.6 checked for the members the features bind (Promotions.Relieve and Tick, CampaignUI.Tick, ProcurementViewModel.FillRow, BattleSession.Update, the Battles and Admiralty constructors: no change the features rely on). 1.0.7 rebuilt the start pages and the fleet list: campaign ice words the fleet list through FleetViewModel.Texts and FleetLines.AtSea there; the Blue or Red choice was fitted to the new start window on 26 Dec; the start chart labels are not needed: StartTheatre.Bases leaves out a base whose mark or name would touch another",
    "withheld": {
-    "the GCO side choice": "its start pages were rebuilt; the Blue or Red choice has not been fitted to them yet",
-    "the GCO start chart labels": "its new Start page draws its own map of the starts"
+    "the GCO start chart labels": "not needed there: its new start map keeps base names apart itself"
    }
   }
  ]

@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.18.0";
+	internal const string Version = "1.19.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -51,6 +51,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				Api.Log("game build " + GameBuilds.Name(text) + " (reviewed)");
 			}
+			// 1.19, default on: a message on the main menu when MNO Loader did
+			// not finish at this start (LoaderCheck.cs). LoaderCheck=0: off.
+			LoaderCheck.Start(assembly, Policy.TextOption(lines, "LoaderCheck", "1") == "1", GameBuilds.IsReviewed(text));
             try { MapPreferences.Install(assembly); } catch (Exception e) { Api.LogFailure("map preferences inactive", e); }
 			// Beta only: both default to on when the pack's options file predates them.
 			if (Policy.TextOption(lines, "ModifierRegistry", "1") == "1")
@@ -188,6 +191,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			if (Policy.TextOption(lines, "WorldSideChoice", "1") == "1")
 			{
 				WorldSideChoice.Start(assembly);
+			}
+			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign
+			// Mod 1.0.7's start window as it is: a fixed theatre picture in
+			// section 1 and strengths and flaws by name only in section 2
+			// (WorldStartPages.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldStartPages", "1") == "1")
+			{
+				WorldStartPages.Start(assembly);
 			}
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic

@@ -83,6 +83,7 @@ internal static class DcmContracts
         ["World Operations"] = new string[] { },
         ["the commander book"] = new string[] { },
         ["the Russian navy"] = new string[] { },
+        ["the GCO start pages"] = new string[] { },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -144,6 +145,7 @@ internal static class DcmContracts
             new Row("1.0.4", "0312db651eba9012", "d98775023665e571"),
             new Row("1.0.5", "0312db651eba9012", "d98775023665e571"),
             new Row("1.0.6", "0312db651eba9012", "d98775023665e571"),
+            new Row("1.0.7", "a29a912837105967", "d98775023665e571"),
         },
         ["the GCO start chart labels"] = new Row[] {
             new Row("1.0.4", "63f429e7e41ba41d"),
@@ -163,6 +165,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the Russian navy"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO start pages"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

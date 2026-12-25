@@ -25,8 +25,7 @@ internal static class DcmImages
     // "hash|feature|reason": features not carried over to an image that is
     // otherwise reviewed. Dynamic Campaign Mod keeps its own behaviour there.
     internal static readonly string[] Withheld = {
-        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce|the GCO side choice|its start pages were rebuilt; the Blue or Red choice has not been fitted to them yet",
-        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce|the GCO start chart labels|its new Start page draws its own map of the starts",
+        "a2c4bec8718f9b41520f5915a864056077cb72b5340296e73ae78cffe2b739ce|the GCO start chart labels|not needed there: its new start map keeps base names apart itself",
     };
 
     // The reason a feature is withheld on this image, or null.

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Threading;
 using AnchorChain;
 using Noesis;
 
@@ -23,6 +24,16 @@ namespace Sest.RuntimeFixes;
 // so the page's Back still returns to the campaign menu. Career is unchanged:
 // it starts from the navy chosen on DCM's next page. No file, save or DCM
 // state is written; another campaign's page is never touched.
+//
+// DCM 1.0.7 rebuilt the start pages and still shows no side choice. Its steps
+// (Campaign, Officer, Start, Ships, Recap) are one page after a first page
+// with New game and Load, and a Career now offers only the navies of the side
+// the page was built for, so without a choice here Red could not be played in
+// either mode. The row stands on the Campaign step, under the two modes. A
+// click leaves the page through the model's own Back action, which also frees
+// its film and pictures and puts the campaign menu back, builds it again with
+// StartScreen.Show, and returns to the Campaign step with the mode and the
+// difficulty that were chosen.
 internal static class WorldSideChoice
 {
     private const string HarmonyId = "io.github.sest-hobby.world-side-choice";
@@ -34,9 +45,18 @@ internal static class WorldSideChoice
     private static FieldInfo definitionId, sides, sideId, sideName, sideColour;
     private static PropertyInfo menuInstance, currentWindow;
     private static object campaignMenu, campaign;
+    // 1.0.7's steps; null on the one-page start screen of 1.0.4 to 1.0.6.
+    private static Type steps;
+    private static FieldInfo back, options, optionMode, optionDifficulty;
+    private static MethodInfo go, chooseMode, chooseDifficulty;
+    private static object[] resume;
     private static string chosen = SideIds[0];
     private static bool building, waiting, stopped, installed;
     private static double nextBind;
+    // Hooking Show compiles it, and from DCM 1.0.7 that runs StartPainter's
+    // static constructor, which asks Unity for the game's folder: only on the
+    // thread Start ran on, or the start window would stay broken for the run.
+    private static int mainThread;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
     internal static string Chosen => chosen;
@@ -46,6 +66,7 @@ internal static class WorldSideChoice
     internal static void Start(Assembly native)
     {
         game = native;
+        mainThread = Thread.CurrentThread.ManagedThreadId;
         try
         {
             if (TryBind()) return;
@@ -60,7 +81,7 @@ internal static class WorldSideChoice
     {
         try
         {
-            if (waiting && args.LoadedAssembly.GetType("DynamicCampaignMod.UI.Start.StartScreen", false) != null) { nextBind = 0; Poll(); }
+            if (waiting && Thread.CurrentThread.ManagedThreadId == mainThread && args.LoadedAssembly.GetType("DynamicCampaignMod.UI.Start.StartScreen", false) != null) { nextBind = 0; Poll(); }
         }
         catch (Exception ex) { Stop(ex); }
     }
@@ -104,12 +125,34 @@ internal static class WorldSideChoice
         if (definitionId?.FieldType != typeof(string) || sides == null || !typeof(IEnumerable).IsAssignableFrom(sides.FieldType) ||
             sideId?.FieldType != typeof(string) || sideName?.FieldType != typeof(string) || sideColour?.FieldType != typeof(string))
             throw new MissingMemberException("captured CampaignDefinition.id/sides and SideDefinition.id/name/color");
+        BindSteps(a);
         var menu = (game ?? a).GetType("SeapowerUI.ViewModels.MenuSystemViewModel", false) ?? Api.FindType("SeapowerUI.ViewModels.MenuSystemViewModel");
         var singleton = (game ?? a).GetType("SeaPower.Singleton`1", false) ?? Api.FindType("SeaPower.Singleton`1");
         menuInstance = singleton.MakeGenericType(menu).GetProperty("Instance", Api.All);
         currentWindow = menu.GetProperty("CurrentWindow", Api.All);
         if (menuInstance?.GetGetMethod(true)?.IsStatic != true || currentWindow?.PropertyType != typeof(object) || currentWindow.GetSetMethod(true) == null)
             throw new MissingMemberException("captured MenuSystemViewModel.Instance and CurrentWindow");
+    }
+
+    private static void BindSteps(Assembly a)
+    {
+        steps = a.GetType("DynamicCampaignMod.UI.Start.StartPage", false);
+        if (steps == null) return;
+        var model = a.GetType("DynamicCampaignMod.UI.Start.StartScreenViewModel", true);
+        var start = a.GetType("DynamicCampaignMod.Core.State.StartOptions", true);
+        var mode = a.GetType("DynamicCampaignMod.Core.State.CampaignMode", true);
+        var difficulty = a.GetType("DynamicCampaignMod.Core.State.Difficulty", true);
+        back = model.GetField("_back", Api.All);
+        options = model.GetField("_options", Api.All);
+        optionMode = start.GetField("Mode", Api.All);
+        optionDifficulty = start.GetField("Difficulty", Api.All);
+        go = model.GetMethod("Go", Api.All, null, new[] { steps }, null);
+        chooseMode = model.GetMethod("ChooseMode", Api.All, null, new[] { mode }, null);
+        chooseDifficulty = model.GetMethod("ChooseDifficulty", Api.All, null, new[] { difficulty }, null);
+        if (!steps.IsEnum || !Enum.IsDefined(steps, "Campaign") || back?.FieldType != typeof(Action) || options?.FieldType != start ||
+            optionMode?.FieldType != mode || optionDifficulty?.FieldType != difficulty || go?.ReturnType != typeof(void) ||
+            chooseMode?.ReturnType != typeof(void) || chooseDifficulty?.ReturnType != typeof(void))
+            throw new MissingMemberException("captured StartScreenViewModel steps, _back, _options, Go, ChooseMode and ChooseDifficulty");
     }
 
     private static void Install()
@@ -165,14 +208,30 @@ internal static class WorldSideChoice
         try
         {
             var page = currentWindow.GetValue(menuInstance.GetValue(null, null), null) as ContentControl;
-            var column = ((page?.Content as FrameworkElement)?.FindName("CampaignScroll") as ScrollViewer)?.Content as StackPanel;
-            if (column == null) throw new MissingMemberException("captured start page column CampaignScroll");
+            var column = ((page?.Content as FrameworkElement)?.FindName(steps == null ? "CampaignScroll" : "Choices") as ScrollViewer)?.Content as StackPanel;
+            if (column == null) throw new MissingMemberException("captured start page column " + (steps == null ? "CampaignScroll" : "Choices"));
             if (column.Children.OfType<FrameworkElement>().Any(e => e.Name == RowName)) return;
-            var flags = column.Children.OfType<WrapPanel>().FirstOrDefault();
-            int at = flags == null ? Math.Min(1, column.Children.Count) : column.Children.IndexOf(flags) + 1;
+            var above = steps == null ? column.Children.OfType<WrapPanel>().FirstOrDefault() : column.Children.OfType<FrameworkElement>().FirstOrDefault(e => e.Name == "ModeRows");
+            int at = above == null ? Math.Min(1, column.Children.Count) : column.Children.IndexOf(above) + 1;
             column.Children.Insert(at, Row(__0, column));
+            if (resume != null) Resume(page.DataContext, resume[0], resume[1]);
         }
         catch (Exception ex) { Stop(ex); }
+    }
+
+    // The mode and difficulty chosen on a start window with steps.
+    internal static object[] Choices(object model)
+    {
+        object now = options.GetValue(model);
+        return new[] { optionMode.GetValue(now), optionDifficulty.GetValue(now) };
+    }
+
+    // A rebuilt window opens on its first page: go on to the Campaign step.
+    internal static void Resume(object model, object mode, object difficulty)
+    {
+        chooseMode.Invoke(model, new[] { mode });
+        chooseDifficulty.Invoke(model, new[] { difficulty });
+        go.Invoke(model, new[] { Enum.Parse(steps, "Campaign") });
     }
 
     private static FrameworkElement Row(object definition, FrameworkElement scope)
@@ -191,8 +250,9 @@ internal static class WorldSideChoice
                 Focusable = false, Tag = id, Margin = new Thickness(0f, 0f, 8f, 4f), Padding = new Thickness(12f, 5f, 12f, 5f),
                 Background = on ? Ink(Opaque(colour, "#FF4A90E2")) : Ink("#FF1C2328"),
                 BorderBrush = Ink(Opaque(colour, "#FF8A949A")), BorderThickness = new Thickness(on ? 2f : 1f),
-                ToolTip = on ? "You command " + sideName.GetValue(s) + " as Theatre Commander." :
-                    "Command " + sideName.GetValue(s) + " instead. Theatre Commander starts with this coalition; a Career starts from the navy you choose on the next page.",
+                ToolTip = on ? "You command " + sideName.GetValue(s) + (steps == null ? " as Theatre Commander." : ".") :
+                    "Command " + sideName.GetValue(s) + " instead. " + (steps == null ? "Theatre Commander starts with this coalition; a Career starts from the navy you choose on the next page."
+                        : "Theatre Commander starts with this coalition; a Career offers its navies."),
                 Content = new TextBlock { Text = Label(id, sideName.GetValue(s) as string), FontSize = 13f,
                     FontWeight = on ? FontWeight.DemiBold : FontWeight.Normal, Foreground = Ink("#FFFFFFFF") }
             };
@@ -218,9 +278,17 @@ internal static class WorldSideChoice
         if (stopped || id == null || id == chosen || campaign == null) return;
         try
         {
+            object menu = menuInstance.GetValue(null, null);
+            if (steps == null) currentWindow.SetValue(menu, campaignMenu, null);
+            else
+            {
+                object model = (currentWindow.GetValue(menu, null) as FrameworkElement)?.DataContext;
+                resume = Choices(model);
+                ((Action)back.GetValue(model))();
+            }
             chosen = id;
-            currentWindow.SetValue(menuInstance.GetValue(null, null), campaignMenu, null);
-            show.Invoke(null, new[] { campaign });
+            try { show.Invoke(null, new[] { campaign }); }
+            finally { resume = null; }
             Api.Log("GCO side choice: start page rebuilt for " + id);
         }
         catch (Exception ex) { Stop(ex); }
