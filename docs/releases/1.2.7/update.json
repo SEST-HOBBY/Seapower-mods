@@ -1,0 +1,243 @@
+{
+ "_comment": "MNO 1.2.7 as an update of the published MNO 1.2.6 Workshop item 3849057685. files: the 32 files 1.2.7 writes (6 of them new), with their SHA-256. baseline: the 1.2.6 bytes of the ones it replaces. No file is removed.",
+ "format": 3,
+ "release": "1.2.7",
+ "item": "3849057685",
+ "over": "1.2.6",
+ "files": [
+  {
+   "path": "Gallery/VISUAL_CREDITS.txt",
+   "sha256": "2d2b7a1a680483947cfb431c48b1db33dbb81d9525d8ea886324913e16d8d217"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "c87c610518a6670441dadbb77eca610d5c44d15a566e7f3dc052967ed739dba0"
+  },
+  {
+   "path": "Gallery/visuals/flags/png/kenya.png",
+   "sha256": "81863b7f0b52ff827addd870ecbbe8636b2ef6e2c74aee85241531b9283e1ee3"
+  },
+  {
+   "path": "Gallery/visuals/flags/png/nigeria.png",
+   "sha256": "4fb99913932887b10aa90a3997d68d6a58a48fb25673c080a3b44b20c6044c17"
+  },
+  {
+   "path": "Gallery/visuals/flags/source/kenya.svg",
+   "sha256": "4e750d2b4aba128580e40052630883aee27419dcbd87ea44a4ede609e7c42a1b"
+  },
+  {
+   "path": "Gallery/visuals/flags/source/nigeria.svg",
+   "sha256": "29a8a7fff1ca574873f953e086753bb2f90be55c3efac5c91f829b1a1c6c01be"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "fc2c5765c79fabe921484ac3a7b37e91f6809b4b477dbe4965db47414e3bf00c"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "cf64377ffd6e450a6ef86b593bb03c131838cd0f19a3ef8d401953abe7ec008d"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "d190655e3cc09927b01efb7615fca6150449957fa18bba3f6a0b5354fcbc5f4f"
+  },
+  {
+   "path": "aircraft_overwrite/usaf_b-21_raider_SEST_review.ini",
+   "sha256": "b7820a3da5acfb78a2b00104fe3c4a3d3fd035574a4b04dc7b2df6e31b3922af"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
+   "sha256": "48bf45d8941fb2d34c14e0f350576e273029ee17061f5531d2bed310d9ed7499"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
+   "sha256": "60e8c0485c62bde73ea36dd8e01b0a326c500074d1acf01b9743601007abe4fd"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "beddd6e5530f36aa2a0b77c757ad1f816d0e551a7bb24acecb986ce265272794"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+   "sha256": "3b3ef42ac4a0efa38c7cbb7b610482128b3bc5e226e3f0ceebae76e5d4c43ec7"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+   "sha256": "54c78dfcbcc091f9e0a23c53be9e535455050c93e3fc247a00394a5a02992848"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+   "sha256": "4d55632ad0339b83ba7294fc55109cfd5ac573bb922f2b215fd8b85a7e57f822"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "968b932e2371e30a38f91bbac80fbb50fadd2593fb110fcb9b82929d7d067489"
+  },
+  {
+   "path": "language_en/nations.ini",
+   "sha256": "13a6954c9ad66de7d4d8ef8142d38f02a4600dc3f69a0a7330f6a8e3c4ba831c"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
+   "sha256": "cec1f8f3f5e06901b7a27977354bd0207079826763c68ac3872b74a048665f0e"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
+   "sha256": "60e8c0485c62bde73ea36dd8e01b0a326c500074d1acf01b9743601007abe4fd"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "308acfe769ff4a0045e5fd1e2b78c9a51749887c07620d3e477af92619c7e5c5"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "aa4c2c36af00f902250a658d219a025dcbe51bb59c08eef06f5e785fbb03a8aa"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "fa3a9682a3ab588c06a12d728b29e462c7d3ccaa22dd16a42fe894efdbcfc3a0"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "71be6cd454865c6e36afdeb2926c88cc697aee66cde3e89b2251ef1091896ebf"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "d243ce420ed1fd0a4a390936cf08512b7991d114b5c5e7db1fc90f17243d5e67"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "034383c0a61d499f4c98d66b5cee2416e7be90fda4f2a7207d9aadf316a3e927"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "634d187d7c554c10b242b46fe8bccf0112c65acf857ae3ad86a7d1b29e945aa6"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "1b78f6c41b85c962995f72722ab64a1ccf967a54d5e0bceb89bc3e9031270b79"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "c1435233e19aa0906bc33ff5243f3213c4905a5dbc47e89e7a5d90e93bf3bc9c"
+  },
+  {
+   "path": "ui/Default/Settings_UI_General.ini",
+   "sha256": "ed65a5b2a093171033c8e2de69593e4e157f8c4476c0ce1129af735c9c62d3e4"
+  },
+  {
+   "path": "ui/bottom/flag_nigeria.png",
+   "sha256": "0673aafada3627bde3add43f3ac06c1a104b7e0f3c20957bec600ace8a748228"
+  },
+  {
+   "path": "ui/flag/sest/kenya.png",
+   "sha256": "d9dd278837532b8e58769a5220bf45648458d67445452d58927ce0339c13e646"
+  }
+ ],
+ "baseline": [
+  {
+   "path": "Gallery/VISUAL_CREDITS.txt",
+   "sha256": "ac67707235eb1907be0f61f59593283d9cd7fbb0939b54408fb066f6b225bab1"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "acb5bee06a05669ea7abb2fbc1cbacdfdee1deec534636e5af7365670404b0a7"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "0623da5d136a66b7d3693e486f1b8931db323fa253104f1289e56f839d322d17"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "320869f0b717a953fa4ae0ead66df09e4ef1da3c549963215215bc50fff470d4"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "26b8c1df5c45d70eae5a0ec2b701da79e16267ca3fb4cf24702690c4b7c46beb"
+  },
+  {
+   "path": "aircraft_overwrite/usaf_b-21_raider_SEST_review.ini",
+   "sha256": "aa86815d9392e92d88820084bba14d16e03d4847d7826c60e5696b321f1dc73a"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
+   "sha256": "f068b2c5a11ee7f9cb1e23716e79cdd02fb15cb291ec5d86612a1e1ea7c519d8"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
+   "sha256": "c1e79b867e217576962558533d03f0f48152ec30f2a4405917f832582dc21ade"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "a51243ee85bffacae04e84fd213ddaf867227e2d373434f331542988b3e002f5"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+   "sha256": "9f9f7d834037b3a029f76dcd333a291e86789cf3f08c22b1fa243dcced70774c"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+   "sha256": "737bfb66270246f86e1cd2b33b2a7fa2abaacbd33eaea6b5b18b0a40468d2e07"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+   "sha256": "e470eb6e0f8e25c097df4aaf5245f6f925400cf6711dff99d9145481cf6c4deb"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "b3f8791df39766dd8fa95539bf057f9ad3d78315f3874b71d4899c3c71e49721"
+  },
+  {
+   "path": "language_en/nations.ini",
+   "sha256": "2695e7e59ba972f3e573bcbead4fce33b94f563501a60d088ff1d9f6c859b707"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home.ini",
+   "sha256": "966d2930ff77784d39dd0880a6b9e1f8da2269c808a9657b26173fc4af6a0b92"
+  },
+  {
+   "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/BriefingText_en.xml",
+   "sha256": "c1e79b867e217576962558533d03f0f48152ec30f2a4405917f832582dc21ade"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "35be9236781373dba52642e650184a3c1bc7e92b264380d4a0f662bb3604c2a1"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "bae4f4382dab3eb1d19b40f1d502cda3beccb868ea9effa1f0061a3035964ed6"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "c3f2d5001b5d49549f01d29c1a4c8eafe8c17f8afc39b47d52b3a253d43a5416"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "19ce46aefb965d81965a78b17d4c3195143c32c2b24fbc5366ee9d8e1aad2d22"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "dd134eb8a5332e99e6273498341a5f66a8f254982b7595aaea41ce016a8ce06e"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "27406e4c3a056d9c63c95cfe6b570d1093ac651c18eb056edc19199599ce5868"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "ff4d3684a56287b26ca50f84a84e8ba26e41f490c61dd5e87dd093b5de6d4c54"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "5cc8c5a433bf477dac778c29aa480662c076cb41c06b33bb4cc61af551afc670"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "149587855910f91bb32d7d5caffb31ce3703bd21d83ffcd2bc23d5071fd6ea4c"
+  },
+  {
+   "path": "ui/Default/Settings_UI_General.ini",
+   "sha256": "a597438d66d36ba86f5e7fb65f76e3dedf7d952164bd9ea3f1112122769ac8d6"
+  }
+ ]
+}
