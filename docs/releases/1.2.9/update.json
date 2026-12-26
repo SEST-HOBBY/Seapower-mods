@@ -1,0 +1,156 @@
+{
+ "_comment": "MNO 1.2.9 as an update of the published MNO 1.2.8 Workshop item 3849057685. files: the 18 files 1.2.9 writes (0 of them new), with their SHA-256. delete: none. baseline: the 1.2.8 bytes of the ones it replaces.",
+ "format": 4,
+ "release": "1.2.9",
+ "item": "3849057685",
+ "over": "1.2.8",
+ "files": [
+  {
+   "path": "_info.ini",
+   "sha256": "029a9837bf204e8b871ca610f4f1b059a4b752d16306b0deb89fb5b96b65ac93"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "c4813d4a6f92e1a5e819f1b3ab8a0b4b23b6a8bb9a26e6299dfdb63fd02b87d8"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+   "sha256": "5bed81929f0cbbdd621dcc70bc6ac25b0b89376d1870c177a025471ebe2c7bc7"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+   "sha256": "150888663e432424d5ff91f77d241b5e505a518dcec2118577b7f1a35d14dfeb"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+   "sha256": "f8b055165183423a7c2f6f01abbbeff2d6d6741dcebdf9bdb83c61bf666a6077"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sectors.bin",
+   "sha256": "97254cae773ac86e828910c41f3301ed5f0e7fa66154ae6121022a8531baaa97"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "cdb499e2fd21d11690d41ba7bcdfb2ca8731435e98ab71244d083d72019ebdc7"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "196339c05dd3bae63508819a728995d9235b251550f92ff0a526d3519b4a83e1"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "3d7391bca41e8687cec19f397002d702073371829cfb50598075462d8b08cbb9"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "30c2ab69b515a128f36bccedf411f272446ee4650786954ad96c9a77d26f5f14"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "c2e32a7c4dc5c316f2ca89b365c8cdcf2e875f74b83f7bef3dc3b21a2b706828"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "0d339dc444bb1d843f37701d5af5e5f4d7497461b01eb16329846b903a0b319b"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "925f62729bb4f4eabc89f8be4a70b649ac164a130497d258492791455390b8d0"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "dd545d91704cc6b8c354859647496379c8216655a83feb7098835b597d872668"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "2fe264fb634e46c11a23d7768beb31fd392b6f63d3ffef8ae4c45c3762e6ab50"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "de48375c8d222a8b85ab5c87c9df7372bef93b99c7c55101a3b174c093746fae"
+  },
+  {
+   "path": "plugins/editor-places/world-ports.ini",
+   "sha256": "455a68b46bf57e7ae32c9d1627b218bbba93971bfafc122ccc531a3765c36408"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "2c7fca19291d8abc6faac751b49361dcebc860f32c980d12349effbdfe21ac19"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "_info.ini",
+   "sha256": "875b2998da43bea95d7f683df07e25e180262c57f7ece3d0b723bfcfa5933280"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "28d37f552d3be9a1b1c3c1fe99d97e571254ed1c8d5a54c7a7b2c68247015750"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+   "sha256": "9a1b550ac6f67eb17668e239646fcc1a8a5e275b2afcffeb6d50894282d5cffd"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+   "sha256": "e34c5a9c414f6f323e277ee805763e43c05567e07f41316a4da179aa9b531184"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+   "sha256": "67f3eceb14926efe82426341dc6ce2c9980ab0ac29eb28cb179f1c9cff510557"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sectors.bin",
+   "sha256": "e1427ee174d3246edab1b4049a2f3404a9cc94e7a11bcb322b46ae1b08e2b3f5"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "46f34ab957844cb184605e8a47dc648a16bee3de8ca976f8d5b0a6ba3a4a25ff"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "6f10d37f6ca3242aaaba3e1da0c1888acff4bc32d16baf68271087ae0dc6418e"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "4debbf68312b3c7fd30406ab4fef30169fabec6b19eb05b6460a01982b21886d"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "29855306a4398e9512f9df888f86ee99af279f1441339328afcf6c907b6abfd4"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "b53da3fda0ae634bb464bbd8a42462731a73f690eac9b7f61e82faaa4c5fd12a"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "72828cb7667c1ff08527fbc17f062edbce6eb3b0128fa9e62490e20fc2a219b9"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "2759f8b5687ef2446ca5ef6b0e2aecec9a8a6ed32eed55240c89ac92a4aa3374"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "a069170db2ee3c43dfb4ecb64c33ec70dee7e44803211463877fce9bbedb87c3"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "087b3d2b3a3d04c69f634720f5d38104f3a5c0615c5733e067c82ed5ee7c4e71"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "646e9a8c7f062db5edc154512a9d9258b5e11467119e6263e5e1f3583c322aa2"
+  },
+  {
+   "path": "plugins/editor-places/world-ports.ini",
+   "sha256": "16b8c2fe81d90c91b6ccc64096e96b19da1f8a5b7e62a85a4839e43237fa5d66"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "0f853fd9cf9fa14f84d6bb95fab1db43a037b997a5c56b0cd4122bc770b0d5ae"
+  }
+ ]
+}

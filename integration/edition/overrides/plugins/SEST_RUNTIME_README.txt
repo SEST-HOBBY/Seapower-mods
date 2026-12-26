@@ -1,3 +1,29 @@
+MNO 1.2.9 | WHAT CHANGED (Runtime 1.20.0)
+Global Command Operations, land war: four fronts from the first day (Korea, High North,
+Karelia and Baltic) with 158 divisions of 17 armies, and more fronts in Taiwan, Hokkaido and
+the Nansei Islands when troops land there. It needs a new campaign with new rules. A campaign
+saved with an older MNO loads and runs on; its new fronts start with garrisons and fill
+with reinforcements (WorldLand=0 leaves the land map with GCO's own sides).
+"Choose nations" on the start window: put each of 43 nations on Blue or Red, or leave it
+neutral. Bases, fleets, the land war and the campaign's stories follow. Saves are kept
+apart for each line-up (WorldNationSides=0 turns it off).
+Campaign score: F11 on the campaign map shows points for raids, deliveries and battles, and
+what neutral countries think of each side. Enemy supply ships taken over or abandoned count
+more than sunk ones: when you leave a battle, a supply ship with no fit escort within 20 nm
+and one of your warships within 2 nm is taken over, one that is crippled and stopped is
+abandoned (WorldScore=0 turns the score off).
+Battles in a Career: friendly forces outside your command are yours to order, unless they
+are on a planned task (WorldBattleCommand=0 turns it off).
+The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships
+follow the channel (TurkishStraits=0 keeps the game's terrain).
+Frame rate, stable public beta: in battles with many units the game worked out the reach of
+the same missiles again and again. MNO now uses an answer again for a moment (RangeMemo=0
+turns it off).
+Default public version: MNO's F11 window, the Formation Manager's ground and base buttons,
+the preparation window and the other interface changes start there too.
+The start map no longer sticks after a quick drag, and F11 works on the campaign map before
+the first battle.
+
 MNO 1.2.8 | WHAT CHANGED (Runtime 1.19.0)
 Global Command Operations, new campaign: you can choose Blue or Red again with Dynamic
 Campaign Mod 1.0.7, as Theatre Commander or in a career. The map in section 1 moves (drag),

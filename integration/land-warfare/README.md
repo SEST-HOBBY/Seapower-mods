@@ -2,9 +2,9 @@
 
 The land war of Global Command Operations (GCO), each nation's ground forces and
 a census of land units. The ground forces are in MNO since 1.2.3. The land war
-of `theatres.json` is not in any release yet and has not been played in the
-game: it has run in Dynamic Campaign Mod's (DCM's) own campaign simulation, see
-"What was tried" below.
+of `theatres.json` comes with MNO 1.2.9. It ran in Dynamic Campaign Mod's (DCM's)
+own campaign simulation ("What was tried" below) and then in the game, see the
+play test in `docs/releases/1.2.9/README.md`.
 
     python3 integration/land-warfare/land_warfare.py check
     python3 integration/land-warfare/land_warfare.py apply CAMPAIGN.json --out NEW.json

@@ -1,7 +1,7 @@
 # Play test: GCO land war with the two land add-ons
 
-Branch `sest-dev/project-thread-2kavl1`, 26 December 2026. Nothing below has been
-seen in the game yet. Needed: a build of SEST.RuntimeFixes from this branch, the
+Branch `sest-dev/project-thread-2kavl1`, 26 December 2026. Played on 26 December;
+the results are in `docs/releases/1.2.9/README.md`. Needed: a build of SEST.RuntimeFixes from this branch, the
 GCO folder of this branch (`campaign.json` and the three `land_*.bin` belong
 together) and, for part 2, Expanded Ground Forces (3847479552) and the
 Construction Extension (3849094699) ticked. Always a NEW campaign: saves of the
