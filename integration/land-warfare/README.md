@@ -97,6 +97,27 @@ building bunkers, radars and point defences near its bases, and works changing
 hands with the ground. NOT seen: buying a division, the build windows, vehicles
 of the military factory and battles over a site, which need the game.
 
+**Dynamic Campaign Mod 1.0.7** (24 December 2026) rebuilt the campaign's windows,
+and both add-ons were made for the version before. MNO mends them on the player's
+own computer, on both game versions; nothing of either is copied here or changed
+on disk, and an updated add-on is left alone. Checked outside the game only so
+far (play test: `docs/playtests/gco-land-war-20261226.md`, part 2).
+
+| Add-on | What failed on 1.0.7 | What mends it |
+|---|---|---|
+| Construction 0.9.2 | its nine windows: `StripWindowViewModel` takes two more arguments | MNO Loader, `KeelReview.Construction.cs` |
+| | base window: four tab properties have new names | the same |
+| | Builder page: options tabs are a `TabStrip`, `Select` and the comment it looked for are gone | the same, with `MNO.Compat.CampaignAddOns` |
+| | magenta rows in the left bar: style `StrategyButton` is now `BarRow` | the same |
+| Ground Forces 2.7.1 | Request button, points and text gone: its division manager button became the second child of a `Border`, which shows only the last | MNO Runtime, `GroundOrderLine.cs` |
+| | "NATO icons" note asks for the style `Hint`, which is gone | the same |
+| | no "Your divisions" button: it looks for headings the left bar no longer has | the same, a row under Fronts |
+
+The adapter for Construction asks for the add-on's exact file and for a campaign
+mod with the members it moves to; otherwise the add-on loads as published.
+`GroundForcesWindows=0` under `[Runtime]` leaves Ground Forces' windows as they are.
+Both add-ons stay optional until the play test passes on both game versions.
+
 **Speed.** In the simulation the first campaign day takes about 70 s with
 Construction and 30 s without. The time is spent in the add-on's own scouting
 and power grid, which grow with the number of sites. "Pre-generate all" makes

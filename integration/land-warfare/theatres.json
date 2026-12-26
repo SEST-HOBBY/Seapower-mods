@@ -179,7 +179,7 @@
     {"name": "47th Tank Division", "nation": "Russia", "corps": "ru_1t", "type": "armour", "at": [55.6, 38.1], "basis": "named", "page": "1st Guards Tank Army", "find": "47th Tank Division"},
     {"name": "27th Guards Motor Rifle Brigade", "nation": "Russia", "corps": "ru_1t", "type": "mechanised", "at": [55.62, 37.45], "brigade": true, "basis": "named", "page": "1st Guards Tank Army", "find": "27th Guards Motor Rifle Brigade"},
     {"name": "76th Guards Air Assault Division", "nation": "Russia", "corps": "ru_vdv", "type": "airborne", "at": [57.82, 28.33], "basis": "named", "page": "Russian Airborne Forces", "find": "76th Guards Air Assault Division"},
-    {"name": "98th Guards Airborne Division", "nation": "Russia", "corps": "ru_vdv", "type": "airborne", "at": [57.0, 40.9], "basis": "named", "page": "Russian Airborne Forces", "find": "98th Guards Airborne Division"},
+    {"name": "98th Guards Airborne Division", "nation": "Russia", "corps": "ru_vdv", "type": "airborne", "at": [57.77, 40.93], "basis": "named", "page": "Russian Airborne Forces", "find": "98th Guards Airborne Division"},
     {"name": "106th Guards Airborne Division", "nation": "Russia", "corps": "ru_vdv", "type": "airborne", "at": [54.2, 37.62], "basis": "named", "page": "Russian Airborne Forces", "find": "106th Guards Airborne Division"},
     {"name": "3rd Motor Rifle Division", "nation": "Russia", "corps": "ru_20", "type": "mechanised", "at": [54.8, 32.0], "basis": "named", "page": "Moscow Military District", "find": "3rd Motor Rifle Division"},
     {"name": "144th Guards Motor Rifle Division", "nation": "Russia", "corps": "ru_20", "type": "mechanised", "at": [54.57, 33.17], "basis": "named", "page": "Moscow Military District", "find": "144th Guards Motor Rifle Division"},

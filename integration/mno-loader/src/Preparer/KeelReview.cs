@@ -119,5 +119,5 @@ public static partial class BetaAssemblyPolicy
 
     // For the tests and the claims: MNO's own Keel-only additions.
     internal static string[] KeelOnlyAdapterNames() => new[] { "MQ28GhostBat", "ClmBeta", "ClmSelector", "GhostSharkEditor", "JmsdfLaunch", "JmsdfSonar",
-        "ControlsSettings", "Unrep", "AlpineGameList", "AlpineGameContract" };
+        "ControlsSettings", "Unrep", "AlpineGameList", "AlpineGameContract", "Construction" };
 }
