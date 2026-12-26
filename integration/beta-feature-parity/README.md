@@ -534,6 +534,46 @@ with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
 own reason.
 
+## The score and the neutral countries of GCO (`runtime/WorldScore.cs`, `runtime/CampaignScoreRules.cs`)
+
+A running score for Blue and Red in Global Command Operations, with GCO's own
+sides or the player's, and an opinion of the war for every neutral country.
+F11, Overview, shows both. All values are constants at the top of
+`CampaignScoreRules.cs`; a save keeps what happened, never points, so a changed
+value also applies to games under way.
+
+| What | Points |
+|---|---|
+| Enemy shipping sunk, by battle or raid on a lane | +20 a merchant (DCM's merchant is 2 % of what the side's lanes need) |
+| Own shipping lost | the same, minus |
+| Supplies delivered | +5 for all the lanes need, about a day's work |
+| Enemy ships and aircraft destroyed | a fifth of their campaign price |
+| Neutral merchant / fishing boat sunk | -40 / -20 |
+| Battle within 100 nm of a neutral country's base | -5 for both sides, +10 for the winner |
+| A neutral country on the side's part | +2 a day |
+
+- Opinions run from -100 to +100. A country starts up to 20 towards the side
+  with more of its GCO partners. A sunk neutral merchant costs 30 with the
+  countries within 300 nm and 5 with all others, a boat 10 and 2. Winning a
+  battle off its coast brings 5. Each day the opinion drifts half a point
+  towards the side ahead on score, and warships within 60 nm of its bases, with
+  no enemy warship there, bring 2 more, up to 60.
+- From 40 the country is friendly: every six hours it reports enemy surface
+  groups within 150 nm of its bases (DCM's `Detection.Datum`) and pays 10
+  credits a day, a partner (75) 20, at most 100 for a side. The enemy gets the
+  same. A Career commander's points belong to the post, so no credits there.
+- No country joins the war: DCM knows two sides.
+- Postfixes on `Lanes.RecordSinking`, `LaneFlow.Remember`, `Battles.Keep`,
+  `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
+  save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
+  save opens without MNO too. A game begun earlier counts from its next load.
+- `WorldScore=0` under `[Runtime]` leaves it all out; it is on when the line is
+  absent, so the shipped file is unchanged. On a fault it stops with one line.
+
+`tests/WorldScoreTests.cs` installs the hooks on DCM and runs its campaign
+simulation without Unity, with stand-in units and an all-sea map, through a save
+and a load.
+
 ## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
 
 Dynamic Campaign Mod 1.0.4 reads a campaign's navies, traits and portraits

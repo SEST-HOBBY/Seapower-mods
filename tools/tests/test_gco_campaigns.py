@@ -61,7 +61,7 @@ class GcoCampaignList(unittest.TestCase):
         # the movable start map and trait lines belong to GCO's start window; the cable
         # tap follows the nations of a player's own line-up.
         self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs",
-                                "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldSideChoice.cs",
+                                "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldStartPages.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
         self.assertIn("WorldOpeningBriefing.IsWorldCampaign()", (RUNTIME / "WorldShipyard.cs").read_text(encoding="utf-8"))
