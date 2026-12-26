@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.8
 
-Drafts for the upload of MNO 1.2.8 and MNO Loader 1.2.2; not posted. The change note is `STEAM-CHANGE-NOTE.txt`, the Loader's `STEAM-CHANGE-NOTE-LOADER.txt`. Unchanged: the Required Items, the collection's 215 items and the load order. Dates marked UPLOAD-DATE are filled in when it goes up.
+Posted on 26 December 2026 after the upload, and read back from the public pages. The change note is `STEAM-CHANGE-NOTE.txt`, the Loader's `STEAM-CHANGE-NOTE-LOADER.txt`. Unchanged: the Required Items, the collection's 215 items, the load order and its topic (08).
 
 ## 01 Item description, 3849057685
 
@@ -79,19 +79,17 @@ Topic 358762728126466003.
     [h1]Known issues in 1.2.8[/h1]
     For Sea Power 0.9.3 on Windows: the Default Public Version (261116) and the stable Public Beta (261216b). Updated as things are fixed.
 
-    [b]Changed in 1.2.8 (UPLOAD-DATE)[/b]
+    [b]Changed in 1.2.8 (26 December)[/b]
     [list]
     [*][b]Blue or Red side choice:[/b] back on Dynamic Campaign Mod 1.0.7, for careers and Theatre Commander.
     [*][b]F-15EX wheels circling while taxiing or standing out in flight:[/b] fixed, also for the F-15E, F-104, JAS 39 and others with the same part names. The MQ-25 Stingray mod's wheel script had caught them.
-    [*][b]Airfield aircraft missing from mission planning:[/b] Air Ops on the mission's card now lists them. The window's overview counts flights five and six as "Prepared" although they are half way; its list has it right. That wording is the game's.
+    [*][b]Airfield aircraft missing from mission planning:[/b] Air Ops on the mission's card now lists them.
     [*][b]Some mods run without their fixes after a start:[/b] MNO Loader could miss Keel's 30 second limit while the game loaded. It now keeps its own place in the queue; if it still happens, the main menu says so: start the game again.
     [*][b]JMSDF Fleet and Ghost Shark on the beta:[/b] five of their code parts run again with MNO Loader 1.2.2.
     [/list]
 
     [b]Changed in 1.2.7[/b]
     [list]
-    [*][b]Map Layers menu ran off the bottom of the screen:[/b] it is now drawn a little smaller so that every entry shows.
-    [*][b]Southern Watch 7:[/b] the tanker and the refuelling order are reworked. Everyone gets home.
     [*][b]Southern Watch 5:[/b] the frigate starts on Weapons Tight, so "anti-ship rounds left" no longer fails in the first seconds. You order her shot.
     [*][b]New bases in GCO:[/b] only a new career has them; a running one keeps its own world.
     [*][b]Slow battles:[/b] in large battles the map's "Sensor lines" (R.A.T.S. Sensor Views) cost frames. Switching the layer off helped most in our test (about 18 to between 21 and 25 a second); Options > Sensor Views > Units shown > "Selected only" helps a little.
@@ -99,14 +97,12 @@ Topic 358762728126466003.
 
     [b]1.2.6 and MNO Loader 1.2.1 (25 December)[/b]
     [list]
-    [*][b]GCO features gone, no task groups on the map, "This version of Sea Power is not supported":[/b] Dynamic Campaign Mod 1.0.7 (24 December) caused this with MNO 1.2.5. Let Steam update MNO and MNO Loader, then restart.
     [*][b]No code mod starts, Keel is waiting:[/b] Keel asks once whether to trust the changed MNO Loader. If the question is not on the main menu (often so), close News and start any scenario: it shows on the loading screen. Choose Trust, then exit and start the game again.
     [*][b]Shipyard, blank Request button:[/b] the optional Expanded Ground Forces 2.7.1 does this on Dynamic Campaign Mod 1.0.7. Switch it off to request ships.
     [/list]
 
     [b]Changed in 1.2.5 (25 December)[/b]
     [list]
-    [*][b]GCO aircraft all cost the same:[/b] points now follow the type (F-22A 240, F-35 185, Block III Super Hornet and F-15EX 145, F/A-18E/F 125, F-16C 110). Ship points are unchanged.
     [*][b]LRASM salvo flies past a group that turned:[/b] the infrared-seeker AGM-158C rounds switch the seeker on 25 nm out and look 45 degrees wide. Fired at long range on 25 December: most found the ships, about one in five still flew past.
     [/list]
 
@@ -125,7 +121,6 @@ Topic 358762728126466003.
     [*][b]Ship deployment:[/b] if a battle fails after leaving port, keep the save and the generated mission and note your departure base and ships.
     [*][b]Time compression:[/b] in slow battles, compare 30 real seconds at 1x and 5x and give the location and overlays in use.
     [*][b]Missing hull or gun:[/b] report it with a screenshot and the variant.
-    [*][b]Optional DCM Land:[/b] please test construction queues and division assignments after saving and reloading, with both extensions running in Keel.
     [/list]
 
     [b]Intended differences between Default (261116) and stable Beta (261216b)[/b]
@@ -221,6 +216,36 @@ Topic 358762728126466068.
 
     A unit with a missing or wrong model is usually its own mod's asset. If MNO carries a changed copy of that unit's file, CREDITS.txt and DISTRIBUTION-SCOPE.txt in the item folder name the mod it came from.
 
+## 04 MNO Loader description, 3857664985
+
+The version line, and three places that still named older lists.
+
+    [h1]MNO Loader[/h1]
+    [b]Loader 1.2.2 | Companion for Modern Naval Operations 1.2.2 and later[/b]
+    MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
+
+    [h2]What you need[/h2]
+    [list]
+    [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459]Keel - Sea Power Mod Loader[/url] 0.9.0 or later.
+    [*]Sea Power 0.9.3, the Default Public Version (261116) or the stable Public Beta (261216b). MNO is reviewed and tested on both; on the Default Public Version MNO Loader adapts nothing and the authors' mods run as they wrote them.
+    [/list]
+
+    [h2]First start[/h2]
+    The first time the game starts with MNO Loader, Keel asks whether to trust MNO.Preparer.dll. Choose [b]Trust[/b]. MNO Loader never trusts itself, and Keel asks again only if the file changes. At the main menu, Keel's panel and BepInEx\Keel-report.txt list what MNO Loader adapted and what it held, with a reason for each.
+
+    [h2]Load order and optional DCM extensions[/h2]
+    Keep MNO Loader first, MNO second and Keel enabled. See [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Paste-in load order for MNO 1.2.4[/url].
+
+    The optional DCM Land profile adds [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url]. Subscribe separately and check Keel for Dynamic Campaign Mod, DCM: Expanded Ground Forces and DCM Buildings after restarting. MNO Loader stays in slot 1.
+
+    [h2]Good to know[/h2]
+    [list]
+    [*]MNO Loader changes nothing on disk. Keel keeps the adapted copies in its own cache, and the authors' files stay as they made them.
+    [*]On a game build MNO has not reviewed, it adapts and holds nothing. Mods it would have adapted may then log errors until MNO Loader is updated for that build.
+    [*]To play without it, switch MNO Loader off in the Mod Manager.
+    [/list]
+    MNO Loader's code is MIT-licensed, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files it builds on keep their own MIT notice (LICENSE-beta-anchorchain.md). Source code: [url=https://github.com/SEST-HOBBY/Seapower-mods]GitHub[/url]. How the plugins are built: BUILD-FROM-SOURCE.md there.
+
 ## 05 Collection description, 3812390790
 
     [h1]Modern Naval Operations | Required Mods[/h1]
@@ -233,7 +258,7 @@ Topic 358762728126466068.
     [list]
     [*]Let Steam finish downloading every item.
     [*]Run KeelSetup.exe once: Mod Manager > Keel > Open Folder, close the game, run it, Install.
-    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last on UPLOAD-DATE). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last on 26 December). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
     [*]Mod Manager > Mod Profiles > Load next to "MNO recommended order" > Accept. Restart.
     [/list]
     MNO 1.2.8 runs on Sea Power 0.9.3 on Windows, in the Default Public Version (261116) or the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 and Dynamic Campaign Mod 1.0.7. The stable Public Beta gets the most MNO features. The [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]MNO page[/url] covers installation, saves and support in full.
@@ -276,7 +301,7 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [b]Campaigns[/b] > Global Command Operations, or one of the six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch. The MNO Generated Forces scenarios are under [b]Scenarios[/b].
 
     [h2]After an update[/h2]
-    Steam updates the mods by itself. After an MNO Loader update Keel asks for Trust again, as in step 4; the last one was on UPLOAD-DATE. If mods join the collection, press [b]Subscribe to all[/b] again. [b]MNO Loader[/b] and [b]Modern Naval Operations[/b] must stay the top two, in that order. Back up campaign saves before changing profiles.
+    Steam updates the mods by itself. After an MNO Loader update Keel asks for Trust again, as in step 4; the last one was on 26 December. If mods join the collection, press [b]Subscribe to all[/b] again. [b]MNO Loader[/b] and [b]Modern Naval Operations[/b] must stay the top two, in that order. Back up campaign saves before changing profiles.
 
     Coming from 1.2.3 or earlier: the Swedish Armed Forces - Combined pack replaces six separate Swedish mods, and nine other mods have left this collection. Load the new order and leave the old ones unticked.
 
@@ -292,7 +317,7 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.8[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
     [/list]
 
-## 07 New topic on the MNO page: MNO 1.2.8 is live | Side choice back, airfields ready, F-15EX wheels
+## 07 New topic on the MNO page (358763441346966236): MNO 1.2.8 is live | Side choice back, airfields ready, F-15EX wheels
 
     MNO 1.2.8 is out, with MNO Loader 1.2.2. Steam updates both by itself.
 

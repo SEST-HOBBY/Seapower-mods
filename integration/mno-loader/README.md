@@ -9,7 +9,7 @@ There is no `AnchorChain.dll` in the folder. Under Keel, Anchor Chain mods run a
 
 MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKeel.dll. Keel finds the preparer through assembly metadata and calls it by reflection with BCL types only. MNO Compat finds Keel's `SeaPowerKeel.Keel.SourceOf` by reflection.
 
-Published as item 3857664985; version 1.2.1 went up on 25 December 2026 (`docs/releases/1.2.6`) with 41 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+Published as item 3857664985; version 1.2.2 went up on 26 December 2026 (`docs/releases/1.2.8`) with 45 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
 
 Status: compiled and tested offline against the captured 0.9.3-261123 references. Keel's side of the hook is not released, so nothing here has run inside the game.
 

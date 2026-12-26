@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.7. It goes with MNO Loader 1.2.2 (item 3857664985). Fifteen files of the item are written, one of them new, and four are removed: 6,577 files. The load order and the Required Items do not change.
 
-**Not published.** The play test is under "Play test" below; the hand-overs with their test steps are `docs/playtests/next-update-loss-fixes-20261226.md`, `airfield-preparation-20261226.md` and `stingray-wheels-20261226.md`.
+Published on Steam on 26 December 2026 through the game's own uploader: MNO Loader 1.2.2 at 00:49 UTC, MNO 1.2.8 at 00:51 UTC. The publishing copy equalled `rebuild.py --item-list` except for the 53 unit files that carry the uploader's own measurements. The play test is under "Play test" below; the hand-overs with their test steps are `docs/playtests/next-update-loss-fixes-20261226.md`, `airfield-preparation-20261226.md` and `stingray-wheels-20261226.md`.
 
 For a later update: never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed item with the changed files laid over it and the four removed files taken out.
 
