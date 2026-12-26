@@ -157,7 +157,7 @@ puts a Russian system on the blue side.
 Since 26 December 2026 (after 1.2.9) South Korea fields the K2, K21, K200,
 K-SAM Chunma, KM-SAM and K239 of the South Korean Land Unit Pack, and Singapore
 is listed. The files of 1.2.3 are kept in `docs/releases/1.2.3/forces.json`.
-Batteries a player can buy for a base (Typhon, Dark Eagle, YJ-12, Bastion-P and
+Batteries a player can buy for a base (Typhon, YJ-12, Bastion-P and
 others) are in `world-sandbox/coastal_batteries.py`.
 
 Every unit comes from the game or from a mod in the published standard list

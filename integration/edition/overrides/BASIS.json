@@ -1,8 +1,8 @@
 {
- "CREDITS.txt": "0ce9f9e918c9045433a1b45def486af8c61d4bab02c5933b8a6cd37ff19216dc",
- "Gallery/PHOTO_CREDITS.txt": "fc8d7556b4077fc884c8a65d83e6667d61cb0f5f48831c9a83f643478323ff15",
- "Gallery/catalogue.js": "80cee24661d7d29736d02aa05cbcbec9dbfc992136c0645f118e3b6fa31412e7",
- "Gallery/data/unit_image_mapping.csv": "cfa3d493ff50c0ebbf70b8112be8e182f955417276fb331104f41f9279a131c5",
+ "CREDITS.txt": "fae93c5c9f36d9ffd4d293a2036f2bf60790f74504c8b258886071f9b77cdba1",
+ "Gallery/PHOTO_CREDITS.txt": "8526cd5c7ff7c5b5141e16facf8c9225dbffc2a5231ba5b069a9003a5cc06aed",
+ "Gallery/catalogue.js": "50069a20b815852918ab6c80079ed8f5b132f2cb50e20eea30824191913ebdf9",
+ "Gallery/data/unit_image_mapping.csv": "cb41eb38878cdf391a98a9cfa39064388e609b7d5e9db48326085d89688c9fd2",
  "Gallery/gallery.js": "dfe2f8241162141cf784282183f0d6d72e060bae90b2a36035e62f839971a84d",
  "LOAD-ORDER.txt": "b2d1cb41f13fcc2d3871be5fefc8f820ae41dd59c63dd9949e700b6e7ec754ad",
  "REQUIRED-MODS.txt": "68b74558e15dc435edc2121a69a573eed54e237804b39fa400fbe830b7e4b46e",
@@ -20,7 +20,7 @@
  "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches.ini": "59c0013a90d23d938e03bf915b23c081f87587f7641dde2872d42c53882ab174",
  "campaigns/sest-southern-reach/missions/Tasman Shield 12 - Southern Cross.ini": "18df4687c636bed3d21245a40e79bf2157717e3e1ea39b680749fa1b72e37726",
  "campaigns/sest-southern-watch/REQUIRED-MODS.txt": "a7e97e371daceec95516b5cdb837e260f1b2e4bdf14d42bc729d7dd53109a56a",
- "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini": "450ab31ffbc7bb01f0a1a92df5cf33cd5879f13d105d6e1759ab3e983ab148f6",
+ "campaigns/sest-southern-watch/missions/Southern Watch 05 - Weapons Free.ini": "1181914dc960976c0e49eff0d2337423e1aed9adb9e2560c08869101f7270722",
  "campaigns/sest-southern-watch/missions/Southern Watch 06 - Blind Horizon.ini": "072e4c2cfa6e2f85e1be40e39f45b2e0629ce1192e6b1cac382789bf637c2999",
  "campaigns/sest-southern-watch/missions/Southern Watch 12 - The First Ship Through.ini": "9501667ada9c0b3176fafa84aa1b46e397623fa90ddc7f535582cb77a469b04f",
  "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini": "80a1656e198c0811b842a82e16a287bad4cee93da577522bf45f172060b7b2fc",
@@ -29,7 +29,7 @@
  "language_en/ammunition_names.ini": "5d563c3dbfdad5c33aa2bfeb591e99dcf9639e904b37023c099057dee6786bd8",
  "missions/Southern Reach/Southern Reach 12 - Turning North.ini": "f6a7963f02aba9ce4877d1be1c66e574bed8dfb58400750ad091622a4fbea1ea",
  "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini": "967d35834c0d888b48c4635748a169e924fd6376148ad8626399278c2854bdc3",
- "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini": "b7427de4c2abc486324826711e0296e5f96293a84cfd8b216cbc1771fb06536b",
+ "missions/Southern Watch/Southern Watch 05 - Weapons Free.ini": "8d6359ce76a48d5ee1215157d8c42de77f745b0226a6835df9208f66eeb12b21",
  "missions/Southern Watch/Southern Watch 06 - Blind Horizon.ini": "91aa9190d6fc28b7ac01d3a9a4395334012727d31f886da209bef764a9c72d18",
  "missions/Southern Watch/Southern Watch 12 - The First Ship Through.ini": "79766d04309cfe99937de687a0bd21786b91763c646080219448f93c8fcd670f",
  "missions/Southern Watch/Southern Watch O7 - Second Ring.ini": "50f7e79ff616f4fe8f814572668e0f428fbd7af42ebda0eb355e6c29b0970010",
@@ -40,6 +40,6 @@
  "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy.ini": "334c341c5791195a832a088d32d24b9d84fc9d99e9ba228d15afca0edc5e31f0",
  "missions/Tasman Shield/Tasman Shield 11 - Approaches.ini": "eff1498077476fa8d0c108d43837de9ccbfb7c757c3369166db48e6f5c7300d8",
  "missions/Tasman Shield/Tasman Shield 12 - Southern Cross.ini": "5cdf420e5e6059f23623b2a158fb21a12377ab71a0a72bb783af63ae32a77497",
- "plugins/README.txt": "c86edff135200b9bab3ff990f9711321fff595716ac8f9d11c0a16c939e8b707",
+ "plugins/README.txt": "193277c701d59726fd7ab8626883c4973e6bf6c92086755aa3b6282501ba4e11",
  "plugins/SEST_RUNTIME_README.txt": "998f81be07011f79aec8e006002fad1985cb48d5275ed1246e90b9ffc13d2861"
 }

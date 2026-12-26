@@ -7071,6 +7071,15 @@
     "aircraft/uk_ah_mk_1.ini"
    ]
   },
+  "ammunition/usa_lrhw": {
+   "unit": "usa_lrhw",
+   "supplier": "3854695894",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usa_lrhw_SEST.ini"
+   ]
+  },
   "ammunition/usaf_agm-86b": {
    "unit": "usaf_agm-86b",
    "supplier": "3394781441",
@@ -20102,9 +20111,9 @@
  "stats": {
   "required_items": 219,
   "units_named": 3481,
-  "units_from_required_items": 1986,
+  "units_from_required_items": 1987,
   "names_that_are_not_units": 196,
-  "suppliers": 194
+  "suppliers": 195
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",

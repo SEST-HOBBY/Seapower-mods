@@ -1,3 +1,21 @@
+MNO 1.2.10 | WHAT CHANGED (Runtime 1.22.0)
+Nuclear weapons in battle: every nuclear round, from the ICBMs to the older missiles and
+bombs, now has one rule for its blast. Damage weakens with distance from the centre, where
+the game gave every ship in reach the full force (NuclearBlast=0 turns this off).
+Global Command Operations: nuclear missiles are locked for both sides at first. They are
+released when a side is losing badly or is hit first. Using them costs score and the
+goodwill of neutral countries, and the enemy answers. The orders menu shows the lock and
+F11 shows both sides (WorldNuclear=0 turns this off).
+GCO commanders: 294 painted portraits for 43 nations beside Dynamic Campaign Mod's own, and
+women officers with fitting names. Groups that sail borrowed hulls now have officers of
+their own navy.
+Singapore is a nation of GCO, the 44th you can put on Blue, Red or neutral.
+Optional land add-ons with Dynamic Campaign Mod 1.0.7: the Shipyard's Request button and
+"Your divisions" work again with Expanded Ground Forces (GroundForcesWindows=0 leaves its
+windows alone), and MNO Loader 1.2.3 mends the Construction Extension's windows.
+B-21 Raider: B21LightsOff=1 lets it fly with its position lights and beacons dark. It is
+off (0) as MNO ships it.
+
 MNO 1.2.9 | WHAT CHANGED (Runtime 1.20.0)
 Global Command Operations, land war: four fronts from the first day (Korea, High North,
 Karelia and Baltic) with 158 divisions of 17 armies, and more fronts in Taiwan, Hokkaido and
@@ -12,9 +30,6 @@ what neutral countries think of each side. Enemy supply ships taken over or aban
 more than sunk ones: when you leave a battle, a supply ship with no fit escort within 20 nm
 and one of your warships within 2 nm is taken over, one that is crippled and stopped is
 abandoned (WorldScore=0 turns the score off).
-GCO: nuclear missiles are locked until a side is losing badly or is hit first; using them
-costs score and neutral goodwill, and the enemy answers (WorldNuclear=0 turns this off).
-Nuclear blasts weaken with distance (NuclearBlast=0 turns this off).
 Battles in a Career: friendly forces outside your command are yours to order, unless they
 are on a planned task (WorldBattleCommand=0 turns it off).
 The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships

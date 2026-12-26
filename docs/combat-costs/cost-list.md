@@ -11,9 +11,9 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 | weapon | 2648 | 2648 | 2648 |
 | vessel | 1151 | 1151 | 1151 |
 | aircraft | 1025 | 1025 | 1025 |
-| land | 630 | 630 | 630 |
+| land | 629 | 629 | 629 |
 
-Preserved 7750 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7750 pre-existing usable price fields. Filled 3156 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -5286,13 +5286,12 @@ Preserved 7750 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `usa_car_hmmwv_tow` | Vehicle | 250000 | 250000 | historical: rough model (military truck/light support vehicle hardware proxy); current: rough model (military truck/light support vehicle hardware proxy) | counted |
 | `usa_car_m923` | Vehicle | 250000 | 250000 | historical: rough model (military truck/light support vehicle hardware proxy); current: rough model (military truck/light support vehicle hardware proxy) | counted |
 | `usa_dark_eagle_battery` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
-| `usa_dark_eagle_battery_ssm` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `usa_dark_eagle_tel` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `usa_harpoon_launcher` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `usa_harpoon_launcher_RGM84C` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `usa_harpoon_launcher_RGM84D` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `usa_ifpc_launcher` | SAM platform | 5000000 | 5000000 | historical: rough model (one separate SAM launcher vehicle/trailer, ammunition excluded); current: rough model (one separate SAM launcher vehicle/trailer, ammunition excluded) | counted |
-| `usa_ifpc_sam_launcher` | SAM platform | 5000000 | 5000000 | historical: rough model (one separate SAM launcher vehicle/trailer, ammunition excluded); current: rough model (one separate SAM launcher vehicle/trailer, ammunition excluded) | counted |
+| `usa_ifpc_usa-8nm_sam` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `usa_ifv_bradley` | Armour | 3000000 | 3000000 | historical: rough model (armoured personnel/fighting vehicle fitted replacement proxy); current: rough model (armoured personnel/fighting vehicle fitted replacement proxy) | counted |
 | `usa_lrf_boc` | Installation | 5000000 | 5000000 | historical: rough model (one generic fixed installation/building replacement proxy); current: rough model (one generic fixed installation/building replacement proxy) | counted |
 | `usa_m1064a3_705` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |

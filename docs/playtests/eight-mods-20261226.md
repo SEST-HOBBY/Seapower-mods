@@ -11,7 +11,7 @@ run in the game.
 | 3855121987 | Euromod - Singapore Navy | Singapore is a new Blue nation: Changi and Paya Lebar |
 | 3842577610 | Modern Hellenic Navy (two DLLs) | Salamis: Kimon, Hydra, Roussen, Machitis, Jason, Type 214, Okeanos |
 | 3863050647 | Modern Hellenic Air Force | Tanagra: Mirage 2000-5 and Rafale; Araxos: F-16V |
-| 3854695894 | US Army Long Range Fires | Typhon, Dark Eagle and IFPC for sale at bases |
+| 3854695894 | US Army Long Range Fires | Typhon and IFPC for sale at bases; Dark Eagle for the mission editor, land attack only |
 | 3862390939 | South Korean Land Unit Pack | South Korea's garrisons, air defence and troops; KM-SAM and K239 for sale |
 | 3862178424 | F-47 | on GCO's purchase list |
 | 3862627016 | Whales & Dolphins (one DLL) | not placed; for players' own missions |
@@ -44,8 +44,10 @@ Both game versions unless noted.
    order of the nations).
 4. Career starts: South China Sea off the Singapore Strait, Sea of Crete, and
    Black Sea off the Bosporus. Orders and first contact appear.
-5. Base page, Defences, at a US base: Typhon and Dark Eagle say "anti-ship
-   missile" with a range, IFPC "short range". Buy one, wait three days, fight
+5. Base page, Defences, at a US base: Typhon says "anti-ship missile, 50 nm"
+   (Dynamic Campaign Mod's figure for a battery whose rounds it cannot read; the
+   Tomahawk reaches further in the battle), IFPC "short range, 6 nm", and Dark
+   Eagle is not listed. Buy one, wait three days, fight
    near the base: the battery is there, has its model and name, and fires once a
    ship or aircraft holds the target. The same at a Chinese and a Russian base
    when playing Red. These ids are aliases of the authors' units; this is the
@@ -55,6 +57,13 @@ Both game versions unless noted.
    Turkey), F-47 with its name.
 7. A ship's Tomahawks still need a supply ship that carries them.
 8. Whales in a mission: they are heard on sonar and nothing stutters.
+
+9. Dark Eagle in the mission editor: it fires at a land target more than 50 nm
+   away and hits it, and refuses a ship. Before the fix of 26 December it refused
+   everything ("Target too far").
+10. Typhon at a fixed land target more than 50 nm away. The game's code holds a
+    Tomahawk with a datalink and no land seeker to the launcher's radar horizon,
+    so this may be refused; against ships it has a seeker and fires.
 
 ## Stand-ins and guesses
 
