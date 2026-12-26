@@ -533,6 +533,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Stingray only (StingrayWheels.cs). StingrayWheelsOnly=0 leaves
 			// that mod as it is. Binds the mod on its own, never throws.
 			StingrayWheels.Start(assembly, Policy.TextOption(lines, "StingrayWheelsOnly", "1") == "1");
+			// An option, default off (owner, 25 Dec 2026): the B-21 Raider's position
+			// lights and beacons stay dark (RaiderLights.cs). B21LightsOff=0 = the
+			// lights as its author made them, and no hook goes in. Never throws.
+			RaiderLights.Start(assembly, Policy.TextOption(lines, "B21LightsOff", "0") == "1");
 			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
 			// loadouts"): an aircraft offers every load any ticked mod lists
 			// for it, not only the highest mod's list (LoadoutMerge.cs,

@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.8. Eighteen files of the item are written, none of them new, and none is removed: 6,577 files. MNO Loader stays at 1.2.2, so Keel asks no Trust question. The load order and the Required Items do not change.
 
-Not published yet. The play test is under "Play test" below; its steps are `docs/playtests/gco-player-sides-20261226.md`, `gco-score-neutrals-20261226.md` and `gco-land-war-20261226.md`.
+Published on Steam on 26 December 2026 at 07:23 UTC through the game's own uploader. The publishing copy equalled `rebuild.py --item-list` except for the 53 unit files that carry the uploader's own measurements, and Steam delivered the same files back. The play test is under "Play test" below; its steps are `docs/playtests/gco-player-sides-20261226.md`, `gco-score-neutrals-20261226.md` and `gco-land-war-20261226.md`.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.8 item with the changed files laid over it.
 
