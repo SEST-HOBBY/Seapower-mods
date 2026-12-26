@@ -23,10 +23,10 @@
 //
 // These parts are proprietary. Nothing of them is copied, included or
 // republished here: the subscriber's own Workshop file is read and the changes
-// above are made to the copy Keel loads, kept in the player's own Keel cache. The
-// Workshop file is not touched. The
-// owner decided on 26 Dec 2026 to ship this and to give the author the same
-// changes at the same time; it comes out, or is reworked, if the author asks.
+// above are made to the copy Keel loads, kept in the player's own Keel cache.
+// The Workshop file is not touched. The owner decided on 26 Dec 2026 to ship
+// this and to give the author the same changes at the same time; it comes out,
+// or is reworked, if the author asks.
 // To take a part out, remove its hash below: it is then held as before.
 //
 // Pinned to the one game build that was read. On any other build, or for a new
@@ -43,7 +43,8 @@ namespace AnchorChain;
 
 public static partial class BetaAssemblyPolicy
 {
-    internal const string AlpineGameHash = "adc9a5677d2b3cda087e66e38050e65daed14445d2b37b533f5f9937e90f8a74";
+    // 0.9.3-261216, from MNO's own list of reviewed builds (data/game-builds.json).
+    internal static string AlpineGameHash => ReviewedGameBuildHashes.Single(build => build.StartsWith("adc9a567", StringComparison.Ordinal));
     internal const string AlpineCamerasHash = "b34a7a1a52d75509c959bf14e8c407e1010c9017d1f40fe8e44a7fa80bfb6a62";
     internal const string AlpineEscapeHash = "c229173e2c5b6fed8e4fb380064f34a83eeb09dc8bd92aa54d7464dc04f51281";
     internal const string AlpineDroneHash = "ec430b6737179bcd7e91b8757ea5c078d66189a3edc5a50ea9656e4284048b45";
