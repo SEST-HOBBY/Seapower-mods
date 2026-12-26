@@ -44,7 +44,7 @@ the silos and targets. With MNO:
 
 ## 2. GCO, new campaign, Theatre Commander, Blue
 
-1. Orders menu of a ballistic missile submarine at sea: "Nuclear strike
+1. Orders menu of a ballistic missile submarine at sea, under Strike: "Nuclear strike
    (locked)", grey, the tip says when it opens. Nothing nuclear for a Tomahawk
    ship.
 2. F11, Overview: NUCLEAR WEAPONS, ours locked, the enemy's locked.

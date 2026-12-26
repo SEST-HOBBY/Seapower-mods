@@ -208,6 +208,7 @@ static class WorldNuclearTests
         Check(menu.Any(e => (string)Get(e, "Header") == "Nuclear strike on base") && menu.Any(e => (string)Get(e, "Header") == "Nuclear missiles to fire (16 aboard)"), "the menu says what is fired");
         var locked = Each(MenuFor(theirs)).ToList();
         Check(locked.Count == 1 && (string)Get(locked[0], "Header") == "Nuclear strike (locked)" && !(bool)Get(locked[0], "Enabled"), "and shows a locked one");
+        Check(Get(locked[0], "Class").ToString() == "Strike" && !string.IsNullOrEmpty((string)Get(locked[0], "Description")), "under Strike, where the player looks for it");
 
         // A strike.
         string id = (string)Get(target, "id");

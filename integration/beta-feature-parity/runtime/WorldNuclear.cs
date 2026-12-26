@@ -37,7 +37,8 @@ internal static class WorldNuclear
     private static FieldInfo strikesState, strikesCatalog, simState, simStrikes, definitionField, definitionId, now, playerSide, taskForces, squadrons, bases, baseId, baseName, baseKind;
     private static FieldInfo salvoWeapon, salvoCount, salvoSide, salvoBase, salvoRail, salvoSite, moverSide, moverName, moverId, portId, ships, forces, forceSide, forceBase, forceName, forceNation, forceUnits, shipAmmo, moverNation, moverPosition, hullId, hullUnit, hullFuel, hullDamage, hullAmmo, specPower, specRange;
     private static FieldInfo wreckParked, wreckShips, wreckFields, wreckHours, squadronSide, squadronBase, airframes, airframeStatus, loadouts, loadoutWeapons, loadoutName, loadoutFuel, loadoutYear, salvos;
-    private static FieldInfo entryKey, entryHeader, entryTip;
+    private static FieldInfo entryKey, entryHeader, entryTip, entryClass, entryDescription;
+    private static object strikeClass;
     private static PropertyInfo atSea;
     private static FieldInfo strikesInvasions;
     private static MethodInfo landAttackLoad, loadInReach, aiAllowance, arrive, wreck, place, runwayOut, ownerOf, isPlayer, weaponOf, shipOf, positionOf, parseUnit, nextId, nextShipId, fire, tell, inShort, stops, will, willStart, willOn, willChange, baseOf, advance, seaStrikes, entry, loadAircraft;
@@ -113,6 +114,8 @@ internal static class WorldNuclear
         seaStrikes = M(menu, "SeaStrikeEntries", none, sim, force, typeof(List<>).MakeGenericType(item));
         entry = M(menu, "E", item, mover, text, text, typeof(Func<string>), text, typeof(bool?), flag);
         entryKey = F(item, "Key", text); entryHeader = F(item, "Header", text); entryTip = F(item, "Tip", text);
+        Type orderClass = Api.Type(a, "DynamicCampaignMod.UI.Map.MissionClass");
+        entryClass = F(item, "Class", orderClass); entryDescription = F(item, "Description", text); strikeClass = Enum.Parse(orderClass, "Strike");
     }
 
     private static void Install(Assembly a)
@@ -483,7 +486,13 @@ internal static class WorldNuclear
                     else if (key == "seastrike") { entryHeader.SetValue(e, "Nuclear strike on base"); entryTip.SetValue(e, ((entryTip.GetValue(e) as string) + " " + cost).Trim()); }
                 }
             else if (load.Count == 0)
-                entries.Add(entry.Invoke(null, new object[] { __1, "sest-nuclear", "Nuclear strike (locked)", null, "Its nuclear missiles are locked. " + LockWords(state), null, false }));
+            {
+                object locked = entry.Invoke(null, new object[] { __1, "sest-nuclear", "Nuclear strike (locked)", null, "Its nuclear missiles are locked. " + LockWords(state), null, false });
+                // Without a class the menu and the mission panel file it under Move, and Strike stays empty.
+                entryClass.SetValue(locked, strikeClass);
+                entryDescription.SetValue(locked, "Fires nuclear missiles at an enemy base, once they are released.");
+                entries.Add(locked);
+            }
         }
         catch (Exception ex) { Stop(ex); }
     }
