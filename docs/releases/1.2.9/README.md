@@ -45,7 +45,7 @@ On the stable Public Beta (261216b):
 | Score, saving and loading, side choice | Work |
 | Battle with 43 to 130 contacts | 16-20 frames a second before, 26-29 now; freezes of 0.2-0.3 s remain |
 | Two supply ships taken over at the end of a battle | +80 score, with the message (the save was edited so that they lay 1.7 nm from a friendly warship) |
-| Both land add-ons on (Expanded Ground Forces 2.7.1, Construction Extension) | 105 run, 1 fails. Sites, musters and divisions are there; Red took Kirkenes on the first day; 8 campaign hours took 11 to 13 s. The Construction Extension cannot place its start options or open its Builder page, and the campaign's left strip shows a magenta square: both are built for Dynamic Campaign Mod 1.0.6 |
+| Both land add-ons on (Expanded Ground Forces 2.7.1, Construction Extension) | 105 run, 1 fails. Sites, musters and divisions are there; Red took Kirkenes on the first day; 8 campaign hours took 11 to 13 s. The Construction Extension cannot place its start options or open its Builder page, and the campaign's left strip shows a magenta square: both are built for an earlier Dynamic Campaign Mod |
 
 On the default game version (261116):
 
