@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.11 and MNO Loader 1.2.4
 
-Posted on 26 December 2026 after the upload; every text was read back from the public pages. The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`.
+Posted on 26 December 2026 after the upload. The item description and the five topics were read back from the public pages and are equal; the MNO Loader and collection descriptions were checked in the Steam client. The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`.
 
 Required Items of 3849057685: two join.
 
