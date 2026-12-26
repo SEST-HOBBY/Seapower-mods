@@ -112,6 +112,9 @@ def world(original, cfg, resolves=None):
     # round the continent, its sea lanes, and the Antarctic logistics airfields.
     import africa_antarctica
     new = africa_antarctica.apply(new)
+    # The Bosporus and the Dardanelles as passages for ships, and the Caspian's name.
+    import turkish_straits
+    new = turkish_straits.apply(new)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match

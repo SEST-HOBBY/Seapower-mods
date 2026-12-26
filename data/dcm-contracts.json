@@ -112,6 +112,10 @@
   "the GCO start pages": {
    "does": "moves the theatre picture of the start window and adds words beside two lists; view only, nothing chosen or saved, and it switches itself off on a fault",
    "unchanged": []
+  },
+  "ship routes in the straits": {
+   "does": "bends the list of points a route search hands back onto the middle of the strait, and leaves it as it is on a fault",
+   "unchanged": []
   }
  },
  "images": {
