@@ -100,8 +100,9 @@ of the military factory and battles over a site, which need the game.
 **Dynamic Campaign Mod 1.0.7** (24 December 2026) rebuilt the campaign's windows,
 and both add-ons were made for the version before. MNO mends them on the player's
 own computer, on both game versions; nothing of either is copied here or changed
-on disk, and an updated add-on is left alone. Checked outside the game only so
-far (play test: `docs/playtests/gco-land-war-20261226.md`, part 2).
+on disk, and an updated add-on is left alone. Played on both game versions on
+26 December 2026 (`docs/playtests/gco-land-war-20261226.md`, part 2), except the
+last two rows, which have only been run outside the game.
 
 | Add-on | What failed on 1.0.7 | What mends it |
 |---|---|---|
@@ -112,11 +113,15 @@ far (play test: `docs/playtests/gco-land-war-20261226.md`, part 2).
 | Ground Forces 2.7.1 | Request button, points and text gone: its division manager button became the second child of a `Border`, which shows only the last | MNO Runtime, `GroundOrderLine.cs` |
 | | "NATO icons" note asks for the style `Hint`, which is gone | the same |
 | | no "Your divisions" button: it looks for headings the left bar no longer has | the same, a row under Fronts |
+| | a division's card in the Shipyard shows the ship that stands in for it, with no choice of front or nation. The add-on places sixteen hooks in a row and the second one fails: `TypeLine`, `ShipLines`, `RequestName` and `RequestRow` are gone from `ProcurementViewModel` | MNO Runtime, `GroundCard.cs`: the add-on's own hooks where 1.0.7 still has the method; the nations follow the fronts in one list |
+| both in GCO | "West German" and "Russia" divisions; 38 "Enemy spotted" messages in the first hour | MNO Runtime, `GroundNames.cs` and `WorldSites.cs` |
 
 The adapter for Construction asks for the add-on's exact file and for a campaign
 mod with the members it moves to; otherwise the add-on loads as published.
 `GroundForcesWindows=0` under `[Runtime]` leaves Ground Forces' windows as they are.
-Both add-ons stay optional until the play test passes on both game versions.
+The log line "Divisions: the strategy strip's WAR group was not found" is Ground
+Forces' own and harmless: it looks for the old left bar.
+Both add-ons are optional.
 
 **Speed.** In the simulation the first campaign day takes about 70 s with
 Construction and 30 s without. The time is spent in the add-on's own scouting

@@ -41,6 +41,17 @@ Windows first (they failed in the run of 26 December):
   the "Open division manager" button stands under them and works.
 - The log has no "left as the add-on makes them".
 
+For the update after 1.2.10 (run outside the game only):
+
+- Shipyard, a division: the card shows Attack, Defense, Armor, Organization, Manpower
+  and "Goes to", no ship's speed or guns. The list under it has the fronts, then
+  "Nation: ..." rows. A front is marked when pressed and stands in the card's title;
+  a nation changes the values and the price, and the division stays selected. Try it
+  in Career below fleet level too. Request it: it goes to the chosen front.
+- Names: "German", "Russian", "Estonian" divisions, not "West German" or "Russia".
+- A new campaign with Construction: no row of "Enemy spotted" messages in the first
+  hour. Later ones still come.
+
 Then the war:
 
 1. New Campaign shows the add-ons' options. Leave "pre-generate all" off.
