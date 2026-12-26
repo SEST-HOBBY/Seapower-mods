@@ -321,10 +321,12 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 | Tab | What it shows |
 |---|---|
-| Overview | Your command stage, the next renown milestone, and live Admiralty tasks: offered and active tasks, rewards, failure penalties, offer expiry and deadlines |
+| Overview | Your command stage, the next renown milestone, and live Admiralty tasks: offered and active tasks, rewards, failure penalties, offer expiry and deadlines. In GCO also the campaign score and the neutral countries' opinions |
 | Forces | Your forces |
 | Combat Costs | Estimated spending (in US dollars) by mission or across the campaign, from the manual engagements recorded in the loaded save |
 | Service | Your world service ribbons (see 5.9) |
+
+**Campaign score (GCO).** Blue and Red each have a running score: enemy shipping and warships destroyed and supplies delivered add to it; your own shipping lost and neutral ships you sink take from it. If you left countries neutral with **Choose nations**, each has an opinion from -100 to +100. Enemy supply ships are worth more afloat: once no enemy warship fit to help is within 20 nm, bring a warship within 2 nm of one and leave the battle, and she is taken over (60 points for a merchant instead of 20, and she joins your merchant fleet if it has gaps). One left crippled and stopped is abandoned (40 points). The enemy can do the same to yours. Battles resolved automatically have neither. Sinking neutral ships costs goodwill, above all with the countries nearby. Winning battles off a country's coast, or keeping warships within 60 nm of its bases while no enemy warship is there, wins it. From +40 it reports enemy ships off its coast and sends credits every day (no credits in a Career); the enemy gets the same from its own friends. The score is part of each saved game (`WorldScore=0` under `[Runtime]` removes it all). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
 
