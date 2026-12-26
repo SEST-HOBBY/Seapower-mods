@@ -371,7 +371,26 @@ static class WorldCommandersTests
         Call(gcoBook, "Validate", new[] { typeof(string) }, "GCO's book");
         var nations = ((IEnumerable)Get(loaded, "sides")).Cast<object>().SelectMany(s => ((IEnumerable)Get(s, "nations")).Cast<string>()).ToList();
         var without = nations.Where(n => n != "Russia" && Call(gcoBook, "NavyOfNation", new[] { typeof(string) }, n) == null).ToList();
-        Check(nations.Count == 43 && without.Count == 0, "Every GCO nation but Russia (WorldRussianNavy) has a navy of its own" + string.Concat(without.Select(n => " " + n)));
+        Check(nations.Count == 44 && without.Count == 0, "Every GCO nation but Russia (WorldRussianNavy) has a navy of its own" + string.Concat(without.Select(n => " " + n)));
+        // No officer in GCO without a picture, whatever the nation, rank or number.
+        var portraitArgs = new[] { typeof(string), typeof(string), typeof(int), typeof(int), typeof(string) };
+        Func<string, string, int, string, string> faceOf = (navy, rank, id, except) =>
+        {
+            object entry = Call(gcoBook, "Portrait", portraitArgs, navy, rank, 2028, id, except);
+            return entry == null ? null : (string)Get(entry, "file");
+        };
+        foreach (string nation in nations)
+        {
+            object navy = Call(gcoBook, "NavyOfNation", new[] { typeof(string) }, nation);
+            string id = navy == null ? "soviet" : (string)Get(navy, "id");
+            var blank = new[] { "captain", "flag1", "rear_admiral", "vice_admiral" }.Where(r => Enumerable.Range(1, 40).Any(i => faceOf(id, r, i, null) == null)).ToList();
+            Check(blank.Count == 0, "Every officer of " + nation + " has a portrait" + string.Concat(blank.Select(r => " " + r)));
+        }
+        // Singapore has DCM's one face and none of SEST's yet, so when the player takes
+        // it the other Singapore officers have none left (DCM never shows the player's
+        // twice). This check fails, as it should, once a row for Singapore is cut.
+        Check(faceOf("rsn", "rear_admiral", 7, null) == "rsn_01.png" && faceOf("rsn", "rear_admiral", 7, "rsn_01.png") == null,
+              "The known gap: Singapore's officers share DCM's one portrait");
         foreach (var kv in new Dictionary<string, string> { ["India"] = "Indian Navy", ["Iran"] = "Islamic Republic of Iran Navy", ["US"] = "US Navy" })
         {
             object navy = Call(player, "NavyOf", new[] { definition, typeof(string) }, loaded, kv.Key);

@@ -181,7 +181,16 @@ class GcoCommanders(unittest.TestCase):
         campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
         navy_of = {n: v["id"] for v in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] + spec["addNavies"] for n in v["nations"]}
         nations = {n for side in campaign["sides"] for n in side["nations"]}
-        self.assertEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
+        # Singapore joined GCO after the sheets were made: its officers have the one
+        # portrait DCM ships for that navy. Take rsn out here when its row is cut.
+        without = {"rsn"}
+        self.assertEqual({navy_of.get(n, "soviet") for n in nations} - {p[0] for p in painted.values()}, without)
+        self.assertLessEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
+        hidden = {h["file"] for h in spec["dcmPortraits"]["hide"]}
+        for navy in without:
+            theirs = [p["file"] for p in json.loads((DCM / "portraits/manifest.json").read_text(encoding="utf-8"))["portraits"]
+                      if p.get("navy") == navy and p["file"] not in hidden]
+            self.assertTrue(theirs, f"{navy} has neither a painted face nor one of DCM's")
 
     def test_cutting_a_sheet(self):
         from PIL import Image, ImageDraw
