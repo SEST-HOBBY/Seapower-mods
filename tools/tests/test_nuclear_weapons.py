@@ -69,6 +69,13 @@ class NuclearWeapons(unittest.TestCase):
                 if (self.read[r["id"]].get("Particles", key) or "").strip()]
         self.assertEqual(left, [], 'give it "fast" in weapons.tsv')
 
+    def test_the_game_lists_the_sarmat_silo_under_russia(self):
+        # The game counts variants by [General] NumberOfVariants and shows
+        # MISSING TEXT in the after action report for a unit with none.
+        e = effective("land_units/ru_rs28_sarmat_silo_variants.ini")
+        self.assertEqual(e.get("General", "NumberOfVariants"), "1")
+        self.assertEqual([e.get(s, "Nation") for s in ("Default", "Variant1")], ["Russia", "Russia"])
+
     def test_every_figure_has_a_source_line(self):
         for r in self.rows:
             self.assertTrue(re.search(r"kt|Mt", r["basis"]), r["id"])

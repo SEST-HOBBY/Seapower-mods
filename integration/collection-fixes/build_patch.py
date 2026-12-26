@@ -1103,7 +1103,7 @@ def main():
     restored, tuned, skipped, added_launchers = build_ciws()
     extended = build_extends()
     russian = build_russian_registrations()
-    built.extend(build_land_nation_keys())
+    built.extend(build_land_variants())
     navies = build_navy_stubs()
     retargeted = build_stale_overwrites()
     clean_ammunition_overwrite()
@@ -4461,39 +4461,44 @@ def build_russian_registrations():
     return built
 
 
-# Land units registered under a nation key the game does not have.
-#   uid -> (the key its author writes, the game's key, why)
-LAND_NATION_KEYS = {
-    "ru_rs28_sarmat_silo": ("RU", "Russia", "no other mod and no game file has a nation RU; its "
-                                            "flag shows only through this pack's alias"),
+# Land units whose variants file the game cannot use as its author wrote it.
+#   uid -> (the variants the file holds, the nation key it writes, the game's
+#           key, the year it enters service, why)
+LAND_VARIANTS = {
+    "ru_rs28_sarmat_silo": (1, "RU", "Russia", 2023,
+                            "it has no [General] NumberOfVariants and no [Default], so the game lists no "
+                            "variant (the after action report shows MISSING TEXT), and no game file has a "
+                            "nation RU"),
 }
 
 
-def build_land_nation_keys():
-    """land_units_overwrite/<uid>_variants_RU_SEST.ini: one Nation= on each
-    section that has the unknown key; the author's file is not copied."""
+def build_land_variants():
+    """land_units_overwrite/<uid>_variants_RU_SEST.ini: the [General] and
+    [Default] the game needs, and one Nation= per variant; the author's file
+    is not copied."""
     out_dir = OUT / "land_units_overwrite"
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in out_dir.glob(f"*{RU_STUB_SUFFIX}"):
         stale.unlink()
     built = []
-    for uid, (wrong, right, why) in LAND_NATION_KEYS.items():
+    for uid, (count, wrong, right, year, why) in LAND_VARIANTS.items():
         rel = f"land_units/{uid}_variants.ini"
         mod = top_provider(rel)
         if mod == "_vanilla/original":
-            drift.skip("SEST_Collection_Fixes", uid, f"no mod ships {rel} any more (nation key)")
+            drift.skip("SEST_Collection_Fixes", uid, f"no mod ships {rel} any more (variants)")
             continue
         text = read(mod, rel).replace("\r\n", "\n")
-        sections = [name for name, _head, _body in ini_sections(text) if section_nation(text, name) == wrong]
-        if not sections:
-            sys.exit(f"{uid}: {mod}'s {rel} no longer says Nation={wrong} - the author fixed it; "
-                     "drop it from LAND_NATION_KEYS")
-        note = (f"SEST Collection Fixes - {uid}: {mod_title(mod)} ({mod}) registers it to {wrong}; the key "
-                f"is {right}: {why}. Only Nation is set; every other key and the file stay the author's.")
+        sections = [name for name, _head, _body in ini_sections(text)]
+        if sections != [f"Variant{n}" for n in range(1, count + 1)] or any(
+                section_nation(text, name) != wrong for name in sections):
+            sys.exit(f"{uid}: {mod}'s {rel} has changed (sections {', '.join(sections)}) - re-check LAND_VARIANTS")
+        note = (f"SEST Collection Fixes - {uid}: {mod_title(mod)} ({mod}). In its variants file {why}. "
+                "Only the missing keys and Nation are set; the file stays the author's.")
         lines = [f"#!extend {rel}"] + textwrap.wrap(note, 76, initial_indent="# ", subsequent_indent="# ",
                                                     break_on_hyphens=False)
-        for name in sections:
-            lines += ["", f"[{name}]", f"Nation={right}"]
+        lines += ["", "[General]", f"NumberOfVariants={count}"]
+        for name in ["Default", *sections]:
+            lines += ["", f"[{name}]", f"Nation={right}", f"ServiceDate={year}"]
         (out_dir / f"{uid}{RU_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         built.append(uid)
     return built

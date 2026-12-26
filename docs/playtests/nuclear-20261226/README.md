@@ -12,11 +12,14 @@ game. Both game versions need the first and the last part.
 ## 1. One battle
 
 Copy `MNO nuclear blast check.ini` into the MNO item's `missions` folder for the
-test and take it out afterwards. It is written by hand and was never loaded.
+test and take it out afterwards. Passed on both game versions on 26 December with
+DF-41 (Topol-M and Trident not fired); since then the depot moved from the sea to
+the shore, the ships with it, the KJ-500 left and the targets are identified at
+the start, which has not been loaded.
 
 1. It opens; you hold DF-41, Topol-M, DF-26B (nuclear) and an Ohio.
 2. Fire one DF-41 at the fuel depot. A mushroom cloud, not an ordinary explosion.
-   The destroyers lie 1.0, 1.8, 2.5 and 4.0 nm off it, the blast reaches 2.4 nm:
+   The destroyers lie 1.5, 2.0, 2.5 and 4.0 nm off it, the blast reaches 2.4 nm:
    the nearest is hit hardest, the next less, the last two not at all.
 3. The same after a restart with Topol-M (3.8 nm) and the Ohio's Trident (eight
    warheads, a cloud for each).
@@ -36,6 +39,8 @@ the silos and targets. With MNO:
 3. The flight, stages and warhead work; frame rate at launch and at the explosion
    (its missile model file is 123 MB).
 4. No red errors naming rs28 or nuclear_500kt_surface.
+5. After action report: "RS-28 Sarmat Silo", not "MISSING TEXT" (seen on
+   26 December; corrected since, not seen again in the game).
 
 ## 2. GCO, new campaign, Theatre Commander, Blue
 
