@@ -767,6 +767,16 @@ are left as DCM wrote them, so the Admiralty's org chart and the intel
 dossier show the Soviet navy's first nation for these officers, as they
 already do for GCO's Russian fleets (whose `navy` is `soviet`).
 
+A second prefix, on `CampaignState.NationOf(side, nation)`, does the same for
+ships. The older Russian classes (Delta IV, Oscar II, Udaloy, Ropucha and
+others) register the game's Soviet key, which no side of a 2028 campaign
+lists, and DCM then answers with the side's first nation, so Russia's missile
+submarines were Chinese. Asked for Soviet on a side that lists Russia and not
+Soviet, it answers Russia. It checks its own four members, logs one line that
+starts "Russian ships: ", and either prefix works without the other. A group
+already in a save keeps the nation the save holds. Navies that sail other
+borrowed hulls say so in campaign.json (`world-sandbox/force_nations.py`).
+
 It binds as DCM's assembly loads, or at once when DCM is already loaded, with
 `GameMain.Update` every 2 s as the fallback, and only on a DCM image whose `NavyOfNation`,
 `CommanderBook.navies` and `NavyDefinition.nations` are as captured.

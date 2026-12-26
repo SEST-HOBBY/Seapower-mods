@@ -119,6 +119,10 @@ def world(original, cfg, resolves=None):
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
     new = hull_name_match.apply(new)[0]
+    # A group of borrowed hulls says whose it is, so its commander, flag and crew
+    # are its own navy's and not the hull donor's.
+    import force_nations
+    new = force_nations.apply(new)
     # Real ground forces at the bases (garrisons, air defence, troops), and the
     # land war: its fronts, countries and divisions (land-warfare/README.md).
     sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
