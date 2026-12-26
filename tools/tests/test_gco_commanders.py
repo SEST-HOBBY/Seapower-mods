@@ -89,6 +89,21 @@ class GcoCommanders(unittest.TestCase):
                          "rn_06.png': name it mno_", "rn_06.png: no credit", "kind is not photograph"):
             self.assertIn(expected, problems)
 
+    def test_added_navies(self):
+        dcm = {n for navy in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] for n in navy["nations"]}
+        campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
+        added = [n for navy in source()["addNavies"] for n in navy["nations"]]
+        missing = {n for side in campaign["sides"] for n in side["nations"]} - dcm
+        # Russia takes DCM's Soviet navy (WorldRussianNavy.cs).
+        self.assertEqual(sorted(added), sorted(missing - {"Russia"}))
+        bad = copy.deepcopy(source())
+        bad["addNavies"][0].update(id="usn", nations=["US"])
+        bad["addNavies"][1]["ranks"].pop("flag1")
+        bad["addNavies"][2]["first"] = ["Somchai"]
+        problems = "\n".join(build.check(bad))
+        for expected in ("'usn' is not a new id", "nation US is missing or has the navy usn", "ranks are captain", "first needs ten names"):
+            self.assertIn(expected, problems)
+
     def test_own_photo_licence_and_provenance_refusals(self):
         bad = copy.deepcopy(source())
         bad["portraits"].append({"navy": "rn", "file": "mno_rn_90.png", "kind": "photograph", "credit": "x",

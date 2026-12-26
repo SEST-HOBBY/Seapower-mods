@@ -151,8 +151,8 @@ static class DcmFitTests
                 rows[f] = array;
             }
             var off = Off(dcm);
-            // What 1.0.7 changed, as its review found: the relief code, the start page and the start chart.
-            if (version == "1.0.7") Check(Same(off, new[] { "GCO restationing", "the GCO side choice", "the GCO start chart labels" }), "1.0.7 before its review: what stands down is " + List(off));
+            // What 1.0.7 changed, as its review found: the relief code, the Deploy tab's line on allies, the start page and the start chart.
+            if (version == "1.0.7") Check(Same(off, new[] { "GCO restationing", "command of friendly forces", "the GCO side choice", "the GCO start chart labels" }), "1.0.7 before its review: what stands down is " + List(off));
             Check(withheld.All(off.Contains), "nothing the review of " + version + " withheld would have run before it");
             note = "; " + version + " before its review: " + (Features.Length - off.Length) + " of " + Features.Length + " features run, " + List(off) + " stand down";
         }

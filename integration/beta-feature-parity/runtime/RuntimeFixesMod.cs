@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.19.0";
+	internal const string Version = "1.20.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -190,6 +190,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldSideChoice", "1") == "1")
 			{
+				// Default on: WorldNationSides=0 in [Runtime] leaves out the
+				// nation list below that choice (WorldSidesRules.cs).
+				WorldSideChoice.Nations = Policy.TextOption(lines, "WorldNationSides", "1") == "1";
 				WorldSideChoice.Start(assembly);
 			}
 			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign
@@ -225,6 +228,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				}
 				WorldRestation.Start(assembly, waitDays, Policy.TextOption(lines, "WorldRestationOrders", "1") == "1");
 			}
+			// Beta only, default on: WorldBattleCommand=0 in [Runtime] leaves the
+			// friendly forces outside the player's own command to Dynamic Campaign
+			// Mod's AI in a Global Command Operations battle. On, they are his to
+			// command but for those on a planned task (WorldBattleCommand.cs).
+			// Binds DCM on its own; on any fault DCM's own marks stay, with one
+			// log line.
+			if (Policy.TextOption(lines, "WorldBattleCommand", "1") == "1")
+			{
+				WorldBattleCommand.Start(assembly);
+			}
 			// Beta only, default on: WorldCommanderBook=0 in [Runtime] leaves
 			// Dynamic Campaign Mod's CommanderBook.Fallback empty, so a campaign
 			// from another mod (Global Command Operations) keeps DCM's built-in
@@ -245,6 +258,20 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// player the enemy's cable for the side taken (Global Command Operations:
 			// Blue or Red; WorldCableTap.cs). Binds DCM on its own, never throws.
 			WorldCableTap.Start(assembly, Policy.TextOption(lines, "WorldCableTap", "1") == "1");
+			// Default on: WorldScore=0 in [Runtime] leaves out the campaign score
+			// of Global Command Operations and what neutral countries think of
+			// each side (WorldScore.cs, shown with F11). Binds DCM on its own,
+			// never throws into it.
+			if (Policy.TextOption(lines, "WorldScore", "1") == "1") WorldScore.Start(assembly);
+			// Default on: WorldLand=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// land grid with the sides it was baked with, also in a war with the
+			// player's own Red and Blue; SeaLaneMemo=0 leaves its sea lane look-up
+			// as it is, only slower (WorldLand.cs). WorldSites=0 leaves the
+			// Construction Extension's starting sites as its author places them
+			// (WorldSites.cs). Binds DCM on its own, never throws into it.
+			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
+			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
+			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none
@@ -488,6 +515,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// R.A.T.S. Topographic Map asks for on every frame (TerrainLookup.cs).
 			// TerrainLookup=0 keeps the game's own search.
 			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
+			// Default on (owner, 26 Dec 2026: "stuttering alot with multiple
+			// assets"): missile range answers are reused for like shots and for
+			// the same target (RangeMemo.cs, RangeMemoRules.cs). RangeMemo=0 =
+			// every one worked out; the time it takes is logged either way.
+			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
 			// or Istanbul's passage): both straits opened along the real shoreline
 			// as the game unpacks that terrain tile (Straits.cs, StraitsData.g.cs).

@@ -88,6 +88,26 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
   that one call; the ships left behind keep their commander.
   `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
   move on a Career state built with DCM's own `CommandTree.Sync`.
+- Friendly forces in GCO battles (26 December, owner's request, after a battle
+  off Cyprus lost through Israeli boats and F-16s that took no orders from the
+  player). In a Career, DCM marks every unit of the player's side outside his own command
+  as an ally (`BattleSides.Mark`) and its battle AI fights them as a third
+  side; their losses still count in the report. `WorldBattleCommand` takes the
+  mark off again, so they are the player's in that battle, except forces on a
+  planned task: convoys and their escorts, landings and their cover, planned
+  strikes with the fighters sent along, support of a land front, harbour
+  supply, replenishment, airlifts and moves to another base. Patrols, hunts,
+  searches and air cover are not tasks here. An aircraft and the ship or
+  field it flies from always change hands together, as DCM requires, so one
+  free aircraft brings its field along. The YOURS / BESIDE YOU tags and the
+  lines before the battle follow the same rule. The campaign's chain of command
+  and DCM's scoring are untouched: a tasked force's losses still count for the
+  side. DCM's own option "Command every ally yourself" gives tasked forces too
+  and goes first. `WorldBattleCommand=0` in `[Runtime]` keeps DCM's rule.
+  `WorldBattleCommandTests` runs DCM's own marking on DCM 1.0.4 to 1.0.7;
+  given a GCO battle autosave as a fifth argument, it plans that battle and
+  prints who commands what with and without the change. Not run in the game yet:
+  `docs/playtests/battle-command-20261226.md`.
 
 ## 30 November 2026 development candidate
 
@@ -499,6 +519,114 @@ rebuilt for red|blue" per click; "GCO side choice unavailable; Dynamic Campaign
 Mod's own start page retained: ..." once on any failure, after which DCM's
 page is used.
 
+## The player's own Red and Blue (`runtime/WorldSidesRules.cs`)
+
+Under the COMMAND row, "Choose nations" lists GCO's 43 nations; each is Blue,
+Red or neutral. "Use these sides" reads GCO's `campaign.json` afresh, turns it
+into the campaign of that line-up in memory (`WorldSidesRules.Apply`), gives it
+to DCM's own `CampaignDefinition.FromText` (its reader and all its load checks)
+and calls `StartScreen.Show` with the result. No file is written. DCM 1.0.7 and
+later only, the start window with steps.
+
+- The campaign id is `sest.world_sandbox_2028.sides.` and 15 characters for the
+  line-up, so DCM keeps the saves of each line-up in a folder of their own.
+  Line-ups that have saves are offered again as "Your saves: ...". The order of
+  nations in the code (`Order`) may only be added to at its end. GCO's own
+  sides are GCO itself, with its old id and saves.
+- Neutral means out of the war: no bases, forces, buy list or Career start,
+  only a name on the map. DCM knows two sides and treats every side but the
+  player's as the enemy, so a neutral cannot be a third DCM side.
+- A base on the soil of a nation on the other side is closed (`Hosts`: Yokosuka,
+  Kadena, Rota and ten more) and its forces go to their nation's nearest base.
+  The land war follows the nations too (`Land`): countries, corps, formations,
+  reserves and ports take the side of their nation, a neutral's are left out,
+  and a front is fought from the first day where both sides hold land in it.
+  Finland goes with Norway, the Baltic states with Poland, Belarus with Russia
+  (`integration/land-warfare/theatres.json`, "follows"). First
+  orders keep their place and time and lose GCO's story once a major nation has
+  moved. The seas are shared out again among each side's fleets.
+- The land grid is baked with GCO's own sides, and DCM reads each cell's side
+  from it. `runtime/WorldLand.cs` gives the cells the sides of the line-up after
+  `LandMap.For`, and cuts a neutral's cells off from their neighbours.
+  `WorldLand=0` under `[Runtime]` leaves the grid as baked.
+- A line-up needs a main naval base and a Career start on each side; the panel
+  says which is missing.
+- Dynamic Campaign Mod logs "Story war_breaks_out: no paper for side ..." when a GCO war
+  starts, with GCO's own sides too: GCO names no newspaper, and DCM's four are 1972
+  and 1985 papers whose stories name Soviet forces. No page is printed.
+- `WorldNationSides=0` under `[Runtime]` leaves the list out; it is on when the
+  line is absent, so the shipped file is unchanged.
+
+`runtime/WorldLand.cs` also remembers where in DCM's list each sea lane segment
+is (`Lanes.StateOf`, which walks the list every time and took about half of the
+campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
+leaves it out. `tests/WorldLandTests.cs` covers both.
+
+`runtime/WorldSites.cs` works with the Construction Extension for Dynamic
+Campaign Mod (Workshop 3849094699) when it is installed: the land war's
+countries get its real plants and dams too, and a site far from every base does
+not change hands on the first day (`integration/land-warfare/README.md`).
+`WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
+stand-ins, because the add-on's own files may not be copied.
+
+`tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
+with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
+(<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
+own reason.
+
+## The score and the neutral countries of GCO (`runtime/WorldScore.cs`, `runtime/CampaignScoreRules.cs`)
+
+A running score for Blue and Red in Global Command Operations, with GCO's own
+sides or the player's, and an opinion of the war for every neutral country.
+F11, Overview, shows both. All values are constants at the top of
+`CampaignScoreRules.cs`; a save keeps what happened, never points, so a changed
+value also applies to games under way.
+
+| What | Points |
+|---|---|
+| Enemy shipping sunk, by battle or raid on a lane | +20 a merchant (DCM's merchant is 2 % of what the side's lanes need) |
+| Enemy supply ship taken over / abandoned | 40 / 20 on top of the above, so 60 / 40 for a merchant |
+| Own shipping lost | -20 a merchant, however it was lost |
+| Supplies delivered | +5 for all the lanes need, about a day's work |
+| Enemy ships and aircraft destroyed | a fifth of their campaign price |
+| Neutral merchant / fishing boat sunk | -40 / -20 |
+| Battle within 100 nm of a neutral country's base | -5 for both sides, +10 for the winner |
+| A neutral country on the side's part | +2 a day |
+
+- Taken over and abandoned (`runtime/SupplyPrizes.cs`): neither the game nor DCM
+  has these states, so the sea is judged once, when the player leaves a battle,
+  by one rule for both sides. A supply ship (a civilian ship of a side's lanes or
+  convoys, or a replenishment ship) with no fit warship of her own within 20 nm is
+  taken over when a warship of the other side is within 2 nm, and abandoned when
+  she lies crippled: under 3 kn, with engines or power out or under 40 % of her
+  hull left. She goes onto DCM's list of destroyed ships before
+  `BattleExit.Leave` settles the battle, so DCM takes her from her side as for any
+  loss, and its own report calls her sunk; MNO's message says what happened. A
+  ship taken over also joins the captor's merchant fleet, up to what its lanes
+  need. Every neutral country's opinion of the captor rises by 3, or 1 for an
+  abandoned ship. Battles DCM resolves by itself have none.
+- Opinions run from -100 to +100. A country starts up to 20 towards the side
+  with more of its GCO partners. A sunk neutral merchant costs 30 with the
+  countries within 300 nm and 5 with all others, a boat 10 and 2. Winning a
+  battle off its coast brings 5. Each day the opinion drifts half a point
+  towards the side ahead on score, and warships within 60 nm of its bases, with
+  no enemy warship there, bring 2 more, up to 60.
+- From 40 the country is friendly: every six hours it reports enemy surface
+  groups within 150 nm of its bases (DCM's `Detection.Datum`) and pays 10
+  credits a day, a partner (75) 20, at most 100 for a side. The enemy gets the
+  same. A Career commander's points belong to the post, so no credits there.
+- No country joins the war: DCM knows two sides.
+- Postfixes on `Lanes.RecordSinking`, `LaneFlow.Remember`, `Battles.Keep`,
+  `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
+  save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
+  save opens without MNO too. A game begun earlier counts from its next load.
+- `WorldScore=0` under `[Runtime]` leaves it all out; it is on when the line is
+  absent, so the shipped file is unchanged. On a fault it stops with one line.
+
+`tests/WorldScoreTests.cs` installs the hooks on DCM and runs its campaign
+simulation without Unity, with stand-in units and an all-sea map, through a save
+and a load.
+
 ## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
 
 Dynamic Campaign Mod 1.0.4 reads a campaign's navies, traits and portraits
@@ -541,7 +669,8 @@ Known effects, all DCM's own behaviour with a real book:
 - Career navies (`PlayerCommander.NavyOf`, DCM's data): US usn, UK rn, France
   marine_nationale, Japan jmsdf, Australia ran, China plan. DCM's book has no
   navy for India, Russia or Iran, so they take the first navy of their side's
-  nations: India usn, Russia plan, Iran plan. SEST adds no mapping here.
+  nations: India usn, Russia plan, Iran plan. SEST adds no mapping here
+  (since 26 Dec `WorldCommanders.cs` gives India and Iran their own, `addNavies` below).
 - A Career or Theatre save made under the built-in book stores the navy id
   "navy". It still loads: DCM null-checks every lookup of a stored id. The
   player's navy becomes his nation's (as above) and an already drawn
@@ -654,6 +783,14 @@ against DCM's book in `mods-source/3813157776` and ships it as
   Craven -> Risk-averse, Fighter director -> Air battle manager, ...), and the
   enemy dossier lines say they/their. The navy `soviet`, which GCO's Russian
   fleets use, is named the Russian Navy.
+- `addNavies` (26 Dec): navies for the 21 GCO nations DCM's book has none for
+  (India, Iran, Pakistan, Spain, Brazil, ...). DCM gave their officers the
+  first navy of their side, else the book's first: "United States Navy" and
+  its faces for an Indian captain against the US and China. Each has its name,
+  ranks and invented officers' names; they stand after DCM's own, and one is
+  left out once DCM's book lists its nation. They have no portraits until SEST
+  adds some with their id, so DCM shows none ("This navy has no portraits
+  yet"). An officer already in a save keeps the navy in the save.
 
 Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
 whose wording names a trait its book lacks, so a DCM update that renamed one

@@ -1,0 +1,295 @@
+{
+ "countries": [
+  {
+   "name": "South Korea",
+   "codes": [
+    "KOR"
+   ]
+  },
+  {
+   "name": "North Korea",
+   "codes": [
+    "PRK"
+   ]
+  },
+  {
+   "name": "Norway",
+   "codes": [
+    "NOR"
+   ],
+   "inside": [
+    [
+     57,
+     4
+    ],
+    [
+     72,
+     4
+    ],
+    [
+     72,
+     32
+    ],
+    [
+     57,
+     32
+    ]
+   ]
+  },
+  {
+   "name": "Norway (beyond the fronts)",
+   "codes": [
+    "NOR"
+   ]
+  },
+  {
+   "name": "Sweden",
+   "codes": [
+    "SWE"
+   ]
+  },
+  {
+   "name": "Finland",
+   "codes": [
+    "FIN",
+    "ALD"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "codes": [
+    "DNK"
+   ],
+   "inside": [
+    [
+     54,
+     7
+    ],
+    [
+     58,
+     7
+    ],
+    [
+     58,
+     16
+    ],
+    [
+     54,
+     16
+    ]
+   ]
+  },
+  {
+   "name": "Denmark (beyond the fronts)",
+   "codes": [
+    "DNK"
+   ]
+  },
+  {
+   "name": "Estonia",
+   "codes": [
+    "EST"
+   ]
+  },
+  {
+   "name": "Latvia",
+   "codes": [
+    "LVA"
+   ]
+  },
+  {
+   "name": "Lithuania",
+   "codes": [
+    "LTU"
+   ]
+  },
+  {
+   "name": "Poland",
+   "codes": [
+    "POL"
+   ]
+  },
+  {
+   "name": "Belarus",
+   "codes": [
+    "BLR"
+   ]
+  },
+  {
+   "name": "Russia",
+   "codes": [
+    "RUS"
+   ],
+   "inside": [
+    [
+     54,
+     19
+    ],
+    [
+     54,
+     38.5
+    ],
+    [
+     57.5,
+     38.5
+    ],
+    [
+     57.5,
+     41
+    ],
+    [
+     70.5,
+     41
+    ],
+    [
+     85,
+     41
+    ],
+    [
+     85,
+     149.5
+    ],
+    [
+     54.5,
+     149.5
+    ],
+    [
+     44.3,
+     149.5
+    ],
+    [
+     44.3,
+     146.7
+    ],
+    [
+     45.75,
+     146.7
+    ],
+    [
+     45.75,
+     141
+    ],
+    [
+     42,
+     141
+    ],
+    [
+     42,
+     130.3
+    ],
+    [
+     48,
+     130.3
+    ],
+    [
+     48,
+     140.5
+    ],
+    [
+     54.5,
+     141
+    ],
+    [
+     54.5,
+     149.5
+    ],
+    [
+     85,
+     149.5
+    ],
+    [
+     85,
+     41
+    ],
+    [
+     70.5,
+     41
+    ],
+    [
+     70.5,
+     19
+    ]
+   ]
+  },
+  {
+   "name": "Russia (beyond the fronts)",
+   "codes": [
+    "RUS"
+   ]
+  },
+  {
+   "name": "China",
+   "codes": [
+    "CHN",
+    "HKG",
+    "MAC"
+   ],
+   "inside": [
+    [
+     21,
+     112.5
+    ],
+    [
+     30.8,
+     112.5
+    ],
+    [
+     30.8,
+     123.5
+    ],
+    [
+     21,
+     123.5
+    ]
+   ]
+  },
+  {
+   "name": "China (beyond the fronts)",
+   "codes": [
+    "CHN",
+    "HKG",
+    "MAC"
+   ]
+  },
+  {
+   "name": "Taiwan",
+   "codes": [
+    "TWN"
+   ],
+   "inside": [
+    [
+     21.5,
+     119.2
+    ],
+    [
+     23.9,
+     119.2
+    ],
+    [
+     25.6,
+     120.9
+    ],
+    [
+     25.6,
+     122.5
+    ],
+    [
+     21.5,
+     122.5
+    ]
+   ]
+  },
+  {
+   "name": "Taiwan (beyond the fronts)",
+   "codes": [
+    "TWN"
+   ]
+  },
+  {
+   "name": "Japan",
+   "codes": [
+    "JPN"
+   ]
+  }
+ ]
+}

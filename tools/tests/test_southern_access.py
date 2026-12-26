@@ -69,6 +69,11 @@ class SouthernAccess(unittest.TestCase):
             for place in (base, base.get("field") or {}):
                 if place.get("lon") == 127.769444:
                     place["lon"] = 127.76944
+        # The land war of 26 December 2026 (land-warfare/theatres.json) replaces the
+        # one front of 1.2.2, together with the land grid baked for it.
+        import land_map
+        if land_map.own_countries(built):
+            published = module("mno_land_warfare_for_world", ROOT / "integration/land-warfare/land_warfare.py").apply_land(published)
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):

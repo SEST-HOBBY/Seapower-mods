@@ -215,6 +215,10 @@ static class HookTests
             "AssemblyLoad signals the update loop without executing game UI or tracker binding");
         var hostPoll = Body(runtime.GetType("Sest.RuntimeFixes.ContactWindowBridge", true).GetMethod("InstallHostPoll", All));
         var f11Install = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("Install", All));
+        Check(f11Install.Any(i => i.operand as string == "PollMenus") && f11Install.Any(i => i.operand as string == "SeapowerUI.ViewModels.MenuSystemViewModel"),
+            "F11 attaches from the main menu, so a campaign map has it before the first mission");
+        var menuPoll = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("PollMenus", All));
+        Check(Calls(menuPoll, "Poll") && Calls(menuPoll, "AttachTracker"), "The menus' update brings World Operations and the cost tracker");
         var startup = Body(runtime.GetType("Sest.RuntimeFixes.RuntimeFixesMod", true).GetMethod("TriggerEntryPoint", All));
         int hostAt = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "InstallHostPoll");
         int f11At = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "Install" && (i.operand as MethodBase).DeclaringType.Name == "F11CombatCosts");

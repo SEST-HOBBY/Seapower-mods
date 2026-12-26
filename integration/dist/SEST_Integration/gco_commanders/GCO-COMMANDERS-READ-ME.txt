@@ -11,6 +11,9 @@ runtime what to change in memory, for this pack's campaigns only:
     navy loses its last portrait.
   * 27 traits and 1 navy name(s) have new words for a 2028 war. What
     each trait does is DCM's and is unchanged.
+  * 21 nations DCM has no navy for get their own navy name, ranks and
+    officers' names (invented), so that their officers are no longer
+    shown as another country's.
 
 Switch it off with WorldCommanders=0 under [Runtime] in
 plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.

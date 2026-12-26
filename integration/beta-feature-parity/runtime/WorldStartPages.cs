@@ -255,7 +255,8 @@ internal static class WorldStartPages
             if (pixels.DeclaringType.IsInstanceOfType(painter))
             {
                 // Its getter begins the next painting when a later view was asked for meanwhile.
-                if (!(pixels.GetValue(painter) is Task task) || !task.IsCompleted) return;
+                // No task left: another reader of the picture (DCM's own refresh) took the finished painting first.
+                if (pixels.GetValue(painter) is Task task && !task.IsCompleted) return;
                 if (next.GetValue(painter) != null) { painted.GetValue(painter, null); return; }
             }
             drawn = wanted.Value;

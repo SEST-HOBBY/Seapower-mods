@@ -193,7 +193,7 @@ internal static class WorldCableTap
         if (!known)
         {
             string error = null;
-            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), id, out error); }
+            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), GcoCampaigns.IsLineup(id) ? GcoCampaigns.World : id, out error); }
             catch (Exception ex) { taps = null; error = ex.GetType().Name + ": " + ex.Message; }
             lock (gate) files[key] = taps;
             if (taps == null)
@@ -205,7 +205,10 @@ internal static class WorldCableTap
         if (taps == null) return "not used";
         string side = playerSide.GetValue(state) as string ?? "";
         string done;
-        if (taps.TryGetValue(side, out var spec))
+        // With the player's own Red and Blue a cable is only the enemy's while
+        // the nation at its ends is.
+        string cable = GcoCampaigns.IsLineup(id) ? WorldSidesRules.CableSide(side, WorldSideChoice.SideOf(definition)) : side;
+        if (cable != null && taps.TryGetValue(cable, out var spec))
         {
             object made = tapNew.Invoke(null);
             tapName.SetValue(made, spec.Name); tapSea.SetValue(made, spec.Sea); tapStory.SetValue(made, spec.Story);

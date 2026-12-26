@@ -27627,7 +27627,20 @@
   ],
   "landNations": {
     "South Korea": "blue",
-    "North Korea": "red"
+    "North Korea": "red",
+    "Norway": "blue",
+    "Sweden": "blue",
+    "Finland": "blue",
+    "Denmark": "blue",
+    "Estonia": "blue",
+    "Latvia": "blue",
+    "Lithuania": "blue",
+    "Poland": "blue",
+    "Belarus": "red",
+    "Russia": "red",
+    "China": "red",
+    "Taiwan": "blue",
+    "Japan": "blue"
   },
   "landWar": {
     "pocketKm": 50,
@@ -27639,22 +27652,333 @@
     "countries": {
       "South Korea": {
         "nation": "South_Korea",
-        "landSupply": 1,
+        "landSupply": 0.5,
         "supplyFrom": [
           [
             37.57,
             126.98
+          ],
+          [
+            35.87,
+            128.6
           ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.5,
+        "territorials": 7,
+        "territorialNames": [
+          "31st Division",
+          "32nd Division",
+          "35th Division",
+          "37th Division",
+          "39th Division",
+          "50th Division",
+          "53rd Division"
         ]
       },
       "North Korea": {
         "nation": "North_Korea",
-        "landSupply": 1,
+        "landSupply": 0.7,
         "supplyFrom": [
           [
             39.04,
             125.76
           ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.7,
+        "territorials": 4,
+        "territorialNames": [
+          "Red Guards Pyongan",
+          "Red Guards Hwanghae",
+          "Red Guards Hamgyong",
+          "Red Guards Kangwon"
+        ]
+      },
+      "Norway": {
+        "nation": "Norway",
+        "landSupply": 0.4,
+        "supplyFrom": [
+          [
+            59.91,
+            10.75
+          ]
+        ],
+        "tempo": 150,
+        "islandSupply": 0.4,
+        "territorials": 4,
+        "territorialNames": [
+          "Home Guard 11",
+          "Home Guard 14",
+          "Home Guard 16",
+          "Home Guard 17"
+        ]
+      },
+      "Sweden": {
+        "nation": "Sweden",
+        "landSupply": 0.6,
+        "supplyFrom": [
+          [
+            59.33,
+            18.07
+          ]
+        ],
+        "tempo": 150,
+        "islandSupply": 0.6,
+        "territorials": 4,
+        "territorialNames": [
+          "Home Guard North",
+          "Home Guard Central",
+          "Home Guard West",
+          "Home Guard South"
+        ]
+      },
+      "Finland": {
+        "nation": "Finland",
+        "landSupply": 0.6,
+        "supplyFrom": [
+          [
+            60.17,
+            24.94
+          ]
+        ],
+        "tempo": 150,
+        "islandSupply": 0.6,
+        "territorials": 6,
+        "territorialNames": [
+          "Lapland Local Defence",
+          "Kainuu Local Defence",
+          "North Karelia Local Defence",
+          "South-East Finland Local Defence",
+          "Uusimaa Local Defence",
+          "Ostrobothnia Local Defence"
+        ],
+        "follows": "Norway"
+      },
+      "Denmark": {
+        "nation": "Denmark",
+        "landSupply": 0.6,
+        "supplyFrom": [
+          [
+            55.68,
+            12.57
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.6,
+        "territorials": 2,
+        "territorialNames": [
+          "Home Guard East",
+          "Home Guard West"
+        ]
+      },
+      "Estonia": {
+        "nation": "Estonia",
+        "landSupply": 0.4,
+        "supplyFrom": [
+          [
+            59.44,
+            24.75
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.4,
+        "territorials": 4,
+        "territorialNames": [
+          "Defence League North",
+          "Defence League North-East",
+          "Defence League South",
+          "Defence League West"
+        ],
+        "follows": "Poland"
+      },
+      "Latvia": {
+        "nation": "Latvia",
+        "landSupply": 0.4,
+        "supplyFrom": [
+          [
+            56.95,
+            24.11
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.4,
+        "territorials": 4,
+        "territorialNames": [
+          "1st Riga Brigade",
+          "2nd Vidzeme Brigade",
+          "3rd Latgale Brigade",
+          "4th Kurzeme Brigade"
+        ],
+        "follows": "Poland"
+      },
+      "Lithuania": {
+        "nation": "Lithuania",
+        "landSupply": 0.4,
+        "supplyFrom": [
+          [
+            54.69,
+            25.28
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.4,
+        "territorials": 4,
+        "territorialNames": [
+          "Volunteer Forces Dainava",
+          "Volunteer Forces Zemaitija",
+          "Volunteer Forces Vytis",
+          "Volunteer Forces King Mindaugas"
+        ],
+        "follows": "Poland"
+      },
+      "Poland": {
+        "nation": "Poland",
+        "landSupply": 0.8,
+        "supplyFrom": [
+          [
+            52.23,
+            21.01
+          ]
+        ],
+        "tempo": 150,
+        "islandSupply": 0.8,
+        "territorials": 6,
+        "territorialNames": [
+          "1st Podlaskie Territorial Brigade",
+          "2nd Lubelska Territorial Brigade",
+          "4th Warmia-Masuria Territorial Brigade",
+          "5th Mazovia Territorial Brigade",
+          "6th Mazovia Territorial Brigade",
+          "7th Pomeranian Territorial Brigade"
+        ]
+      },
+      "Belarus": {
+        "nation": "Belarus",
+        "landSupply": 0.8,
+        "supplyFrom": [
+          [
+            53.9,
+            27.57
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.8,
+        "territorials": 8,
+        "territorialNames": [
+          "Grodno Territorial Defence",
+          "Brest Territorial Defence",
+          "Vitebsk Territorial Defence",
+          "Minsk Territorial Defence",
+          "Mogilev Territorial Defence",
+          "Gomel Territorial Defence",
+          "Belarusian Internal Troops",
+          "Belarusian Reserve Brigade"
+        ],
+        "follows": "Russia"
+      },
+      "Russia": {
+        "nation": "Russia",
+        "landSupply": 1,
+        "supplyFrom": [
+          [
+            55.75,
+            37.62
+          ],
+          [
+            59.94,
+            30.32
+          ],
+          [
+            43.12,
+            131.9
+          ]
+        ],
+        "tempo": 240,
+        "islandSupply": 1,
+        "territorials": 12,
+        "territorialNames": [
+          "Murmansk Territorial Defence",
+          "Leningrad Territorial Defence",
+          "Pskov Territorial Defence",
+          "Karelia Territorial Defence",
+          "Novgorod Territorial Defence",
+          "Kaliningrad Territorial Defence",
+          "Smolensk Territorial Defence",
+          "Tver Territorial Defence",
+          "BARS Reserve Brigade North",
+          "BARS Reserve Brigade West",
+          "BARS Reserve Brigade Primorye",
+          "Sakhalin Territorial Defence"
+        ]
+      },
+      "China": {
+        "nation": "China",
+        "landSupply": 1,
+        "supplyFrom": [
+          [
+            26.07,
+            119.3
+          ],
+          [
+            23.13,
+            113.26
+          ],
+          [
+            30.27,
+            120.15
+          ]
+        ],
+        "tempo": 240,
+        "islandSupply": 1,
+        "territorials": 3,
+        "territorialNames": [
+          "Fujian Militia",
+          "Guangdong Militia",
+          "Zhejiang Militia"
+        ]
+      },
+      "Taiwan": {
+        "nation": "RoC",
+        "landSupply": 0.4,
+        "supplyFrom": [
+          [
+            25.04,
+            121.56
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.4,
+        "territorials": 8,
+        "territorialNames": [
+          "101st Reserve Brigade",
+          "104th Reserve Brigade",
+          "109th Reserve Brigade",
+          "117th Reserve Brigade",
+          "137th Reserve Brigade",
+          "153rd Reserve Brigade",
+          "203rd Reserve Brigade",
+          "206th Reserve Brigade"
+        ]
+      },
+      "Japan": {
+        "nation": "Japan",
+        "landSupply": 0.5,
+        "supplyFrom": [
+          [
+            35.68,
+            139.69
+          ]
+        ],
+        "tempo": 90,
+        "islandSupply": 0.5,
+        "territorials": 5,
+        "territorialNames": [
+          "Northern Army Reserve",
+          "North Eastern Army Reserve",
+          "Eastern Army Reserve",
+          "Middle Army Reserve",
+          "Western Army Reserve"
         ]
       }
     },
@@ -27666,27 +27990,934 @@
       [
         39.04,
         125.76
+      ],
+      [
+        59.91,
+        10.75
+      ],
+      [
+        60.17,
+        24.94
+      ],
+      [
+        52.23,
+        21.01
+      ],
+      [
+        55.75,
+        37.62
+      ],
+      [
+        26.07,
+        119.3
+      ],
+      [
+        43.12,
+        131.9
       ]
     ],
     "corps": [
       {
-        "id": "land_blue",
-        "name": "South Korea Regional Corps",
+        "id": "rok_1",
+        "name": "ROK I Corps",
         "side": "blue",
         "nation": "South_Korea",
         "echelon": "corps",
-        "parent": "Korea"
+        "parent": "ROK Ground Operations Command"
       },
       {
-        "id": "land_red",
-        "name": "North Korea Regional Corps",
+        "id": "rok_2",
+        "name": "ROK II Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "ROK Ground Operations Command"
+      },
+      {
+        "id": "rok_3",
+        "name": "ROK III Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "ROK Ground Operations Command"
+      },
+      {
+        "id": "rok_5",
+        "name": "ROK V Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "ROK Ground Operations Command"
+      },
+      {
+        "id": "rok_7",
+        "name": "ROK VII Maneuver Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "ROK Ground Operations Command"
+      },
+      {
+        "id": "rok_cd",
+        "name": "ROK Capital Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "ROK Ground Operations Command"
+      },
+      {
+        "id": "rok_mc",
+        "name": "ROK Marine Corps",
+        "side": "blue",
+        "nation": "South_Korea",
+        "echelon": "corps",
+        "parent": "Northwest Islands Defense Command"
+      },
+      {
+        "id": "us_8a",
+        "name": "US Eighth Army",
+        "side": "blue",
+        "nation": "US",
+        "echelon": "army",
+        "parent": "US Forces Korea"
+      },
+      {
+        "id": "kpa_1",
+        "name": "KPA I Corps",
         "side": "red",
         "nation": "North_Korea",
         "echelon": "corps",
-        "parent": "Korea"
+        "parent": "KPA First Echelon"
+      },
+      {
+        "id": "kpa_2",
+        "name": "KPA II Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA First Echelon"
+      },
+      {
+        "id": "kpa_4",
+        "name": "KPA IV Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA First Echelon"
+      },
+      {
+        "id": "kpa_5",
+        "name": "KPA V Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA First Echelon"
+      },
+      {
+        "id": "kpa_820",
+        "name": "KPA 820th Armoured Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA Second Echelon"
+      },
+      {
+        "id": "kpa_815",
+        "name": "KPA 815th Mechanised Corps",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA Second Echelon"
+      },
+      {
+        "id": "kpa_pdc",
+        "name": "Pyongyang Defense Command",
+        "side": "red",
+        "nation": "North_Korea",
+        "echelon": "corps",
+        "parent": "KPA General Staff"
+      },
+      {
+        "id": "no_a",
+        "name": "Norwegian Army",
+        "side": "blue",
+        "nation": "Norway",
+        "echelon": "corps",
+        "parent": "Norwegian Joint Headquarters"
+      },
+      {
+        "id": "fi_a",
+        "name": "Finnish Army",
+        "side": "blue",
+        "nation": "Finland",
+        "echelon": "army",
+        "parent": "Finnish Defence Command"
+      },
+      {
+        "id": "se_1",
+        "name": "Swedish Army Division",
+        "side": "blue",
+        "nation": "Sweden",
+        "echelon": "corps",
+        "parent": "Swedish Armed Forces"
+      },
+      {
+        "id": "dk_a",
+        "name": "Royal Danish Army",
+        "side": "blue",
+        "nation": "Denmark",
+        "echelon": "corps",
+        "parent": "Danish Defence Command"
+      },
+      {
+        "id": "ru_14",
+        "name": "Russian 14th Army Corps",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "corps",
+        "parent": "Leningrad Military District"
+      },
+      {
+        "id": "ru_44",
+        "name": "Russian 44th Army Corps",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "corps",
+        "parent": "Leningrad Military District"
+      },
+      {
+        "id": "ru_6",
+        "name": "Russian 6th Combined Arms Army",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "army",
+        "parent": "Leningrad Military District"
+      },
+      {
+        "id": "ru_11",
+        "name": "Russian 11th Army Corps",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "corps",
+        "parent": "Leningrad Military District"
+      },
+      {
+        "id": "ru_1t",
+        "name": "Russian 1st Guards Tank Army",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "army",
+        "parent": "Moscow Military District"
+      },
+      {
+        "id": "ru_vdv",
+        "name": "Russian Airborne Forces",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "army",
+        "parent": "Russian General Staff"
+      },
+      {
+        "id": "ru_20",
+        "name": "Russian 20th Guards Combined Arms Army",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "army",
+        "parent": "Moscow Military District"
+      },
+      {
+        "id": "by_w",
+        "name": "Belarusian Western Operational Command",
+        "side": "red",
+        "nation": "Belarus",
+        "echelon": "corps",
+        "parent": "Belarusian General Staff"
+      },
+      {
+        "id": "by_n",
+        "name": "Belarusian North-Western Operational Command",
+        "side": "red",
+        "nation": "Belarus",
+        "echelon": "corps",
+        "parent": "Belarusian General Staff"
+      },
+      {
+        "id": "ee_1",
+        "name": "Estonian Division",
+        "side": "blue",
+        "nation": "Estonia",
+        "echelon": "corps",
+        "parent": "Multinational Corps Northeast"
+      },
+      {
+        "id": "lv_1",
+        "name": "Multinational Division North (Latvia)",
+        "side": "blue",
+        "nation": "Latvia",
+        "echelon": "corps",
+        "parent": "Multinational Corps Northeast"
+      },
+      {
+        "id": "lt_1",
+        "name": "Lithuanian 1st Division",
+        "side": "blue",
+        "nation": "Lithuania",
+        "echelon": "corps",
+        "parent": "Multinational Corps Northeast"
+      },
+      {
+        "id": "de_10",
+        "name": "German 10th Panzer Division",
+        "side": "blue",
+        "nation": "Germany",
+        "echelon": "corps",
+        "parent": "Multinational Corps Northeast"
+      },
+      {
+        "id": "pl_1c",
+        "name": "Polish 1st Corps",
+        "side": "blue",
+        "nation": "Poland",
+        "echelon": "corps",
+        "parent": "Polish Land Forces"
+      },
+      {
+        "id": "pl_2c",
+        "name": "Polish 2nd Corps",
+        "side": "blue",
+        "nation": "Poland",
+        "echelon": "corps",
+        "parent": "Polish Land Forces"
+      },
+      {
+        "id": "us_v",
+        "name": "US V Corps",
+        "side": "blue",
+        "nation": "US",
+        "echelon": "corps",
+        "parent": "US Army Europe and Africa"
+      },
+      {
+        "id": "tw_3",
+        "name": "ROC Third Combat Zone",
+        "side": "blue",
+        "nation": "RoC",
+        "echelon": "corps",
+        "parent": "ROC Army Command"
+      },
+      {
+        "id": "tw_4",
+        "name": "ROC Fourth Combat Zone",
+        "side": "blue",
+        "nation": "RoC",
+        "echelon": "corps",
+        "parent": "ROC Army Command"
+      },
+      {
+        "id": "tw_5",
+        "name": "ROC Fifth Combat Zone",
+        "side": "blue",
+        "nation": "RoC",
+        "echelon": "corps",
+        "parent": "ROC Army Command"
+      },
+      {
+        "id": "tw_mc",
+        "name": "ROC Marine Corps",
+        "side": "blue",
+        "nation": "RoC",
+        "echelon": "corps",
+        "parent": "ROC Navy Command"
+      },
+      {
+        "id": "pla_72",
+        "name": "PLA 72nd Group Army",
+        "side": "red",
+        "nation": "China",
+        "echelon": "army",
+        "parent": "Eastern Theater Command"
+      },
+      {
+        "id": "pla_73",
+        "name": "PLA 73rd Group Army",
+        "side": "red",
+        "nation": "China",
+        "echelon": "army",
+        "parent": "Eastern Theater Command"
+      },
+      {
+        "id": "pla_74",
+        "name": "PLA 74th Group Army",
+        "side": "red",
+        "nation": "China",
+        "echelon": "army",
+        "parent": "Southern Theater Command"
+      },
+      {
+        "id": "pla_mc",
+        "name": "PLA Navy Marine Corps",
+        "side": "red",
+        "nation": "China",
+        "echelon": "corps",
+        "parent": "PLA Navy"
+      },
+      {
+        "id": "jp_n",
+        "name": "JGSDF Northern Army",
+        "side": "blue",
+        "nation": "Japan",
+        "echelon": "army",
+        "parent": "Ground Component Command"
+      },
+      {
+        "id": "jp_ne",
+        "name": "JGSDF North Eastern Army",
+        "side": "blue",
+        "nation": "Japan",
+        "echelon": "army",
+        "parent": "Ground Component Command"
+      },
+      {
+        "id": "jp_e",
+        "name": "JGSDF Eastern Army",
+        "side": "blue",
+        "nation": "Japan",
+        "echelon": "army",
+        "parent": "Ground Component Command"
+      },
+      {
+        "id": "jp_m",
+        "name": "JGSDF Middle Army",
+        "side": "blue",
+        "nation": "Japan",
+        "echelon": "army",
+        "parent": "Ground Component Command"
+      },
+      {
+        "id": "jp_w",
+        "name": "JGSDF Western Army",
+        "side": "blue",
+        "nation": "Japan",
+        "echelon": "army",
+        "parent": "Ground Component Command"
+      },
+      {
+        "id": "ru_5",
+        "name": "Russian 5th Combined Arms Army",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "army",
+        "parent": "Eastern Military District"
+      },
+      {
+        "id": "ru_68",
+        "name": "Russian 68th Army Corps",
+        "side": "red",
+        "nation": "Russia",
+        "echelon": "corps",
+        "parent": "Eastern Military District"
       }
     ],
-    "divisions": [],
+    "divisions": [
+      {
+        "name": "Brigade South",
+        "corps": "no_a",
+        "side": "blue",
+        "nation": "Norway",
+        "type": "infantry",
+        "strength": 40,
+        "at": [
+          61.0,
+          11.4
+        ],
+        "brigade": true
+      },
+      {
+        "name": "Skaraborg Brigade",
+        "corps": "se_1",
+        "side": "blue",
+        "nation": "Sweden",
+        "type": "mechanised",
+        "strength": 80,
+        "at": [
+          58.39,
+          13.85
+        ],
+        "brigade": true
+      },
+      {
+        "name": "South Skane Brigade",
+        "corps": "se_1",
+        "side": "blue",
+        "nation": "Sweden",
+        "type": "mechanised",
+        "strength": 80,
+        "at": [
+          55.7,
+          13.45
+        ],
+        "brigade": true
+      },
+      {
+        "name": "Danish 1st Brigade",
+        "corps": "dk_a",
+        "side": "blue",
+        "nation": "Denmark",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          56.36,
+          8.62
+        ],
+        "brigade": true
+      },
+      {
+        "name": "Danish 2nd Brigade",
+        "corps": "dk_a",
+        "side": "blue",
+        "nation": "Denmark",
+        "type": "infantry",
+        "strength": 60,
+        "at": [
+          55.4,
+          11.35
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 72nd Army 1st Amphibious Brigade",
+        "corps": "pla_72",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          30.2,
+          120.2
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 72nd Army 2nd Amphibious Brigade",
+        "corps": "pla_72",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          30.3,
+          120.5
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 72nd Army Armoured Brigade",
+        "corps": "pla_72",
+        "side": "red",
+        "nation": "China",
+        "type": "armour",
+        "strength": 100,
+        "at": [
+          30.6,
+          120.1
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army 1st Amphibious Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          24.5,
+          117.7
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army 2nd Amphibious Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          24.7,
+          118.2
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army Armoured Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "armour",
+        "strength": 100,
+        "at": [
+          24.9,
+          118.6
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army Mechanised Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          26.0,
+          119.2
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army 1st Infantry Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          25.4,
+          119.0
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 73rd Army 2nd Infantry Brigade",
+        "corps": "pla_73",
+        "side": "red",
+        "nation": "China",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          26.6,
+          119.5
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 1st Amphibious Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          23.1,
+          114.4
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 125th Amphibious Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          22.8,
+          114.5
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 16th Heavy Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "armour",
+        "strength": 100,
+        "at": [
+          23.2,
+          113.3
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 132nd Light Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          22.6,
+          113.1
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 154th Medium Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          23.4,
+          113.2
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 163rd Light Combined-Arms Brigade",
+        "corps": "pla_74",
+        "side": "red",
+        "nation": "China",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          23.7,
+          116.6
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 3rd Marine Brigade",
+        "corps": "pla_mc",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          24.78,
+          118.55
+        ],
+        "brigade": true
+      },
+      {
+        "name": "PLA 4th Marine Brigade",
+        "corps": "pla_mc",
+        "side": "red",
+        "nation": "China",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          23.55,
+          116.35
+        ],
+        "brigade": true
+      },
+      {
+        "name": "JGSDF 6th Division",
+        "corps": "jp_ne",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          38.43,
+          140.38
+        ]
+      },
+      {
+        "name": "JGSDF 9th Division",
+        "corps": "jp_ne",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          40.78,
+          140.7
+        ]
+      },
+      {
+        "name": "JGSDF 1st Division",
+        "corps": "jp_e",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          35.75,
+          139.63
+        ]
+      },
+      {
+        "name": "JGSDF 12th Brigade",
+        "corps": "jp_e",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "airborne",
+        "strength": 100,
+        "at": [
+          36.44,
+          138.98
+        ],
+        "brigade": true
+      },
+      {
+        "name": "JGSDF 1st Airborne Brigade",
+        "corps": "jp_e",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "airborne",
+        "strength": 100,
+        "at": [
+          35.7,
+          140.05
+        ],
+        "brigade": true
+      },
+      {
+        "name": "JGSDF 3rd Division",
+        "corps": "jp_m",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          34.79,
+          135.42
+        ]
+      },
+      {
+        "name": "JGSDF 10th Division",
+        "corps": "jp_m",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          35.2,
+          136.98
+        ]
+      },
+      {
+        "name": "JGSDF 13th Brigade",
+        "corps": "jp_m",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          34.37,
+          132.53
+        ],
+        "brigade": true
+      },
+      {
+        "name": "JGSDF 14th Brigade",
+        "corps": "jp_m",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          34.23,
+          133.78
+        ],
+        "brigade": true
+      },
+      {
+        "name": "JGSDF 4th Division",
+        "corps": "jp_w",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          33.53,
+          130.47
+        ]
+      },
+      {
+        "name": "JGSDF 8th Division",
+        "corps": "jp_w",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "infantry",
+        "strength": 100,
+        "at": [
+          32.83,
+          130.75
+        ]
+      },
+      {
+        "name": "JGSDF Amphibious Rapid Deployment Brigade",
+        "corps": "jp_w",
+        "side": "blue",
+        "nation": "Japan",
+        "type": "marines",
+        "strength": 100,
+        "at": [
+          33.2,
+          129.68
+        ],
+        "brigade": true
+      },
+      {
+        "name": "127th Motor Rifle Division",
+        "corps": "ru_5",
+        "side": "red",
+        "nation": "Russia",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          44.3,
+          131.6
+        ]
+      },
+      {
+        "name": "57th Guards Motor Rifle Brigade",
+        "corps": "ru_5",
+        "side": "red",
+        "nation": "Russia",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          46.8,
+          134.3
+        ],
+        "brigade": true
+      },
+      {
+        "name": "60th Motor Rifle Brigade",
+        "corps": "ru_5",
+        "side": "red",
+        "nation": "Russia",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          44.2,
+          132.8
+        ],
+        "brigade": true
+      },
+      {
+        "name": "18th Machine Gun Artillery Division",
+        "corps": "ru_68",
+        "side": "red",
+        "nation": "Russia",
+        "type": "infantry",
+        "strength": 60,
+        "at": [
+          45.04,
+          147.75
+        ]
+      },
+      {
+        "name": "39th Motor Rifle Brigade",
+        "corps": "ru_68",
+        "side": "red",
+        "nation": "Russia",
+        "type": "mechanised",
+        "strength": 100,
+        "at": [
+          46.95,
+          142.73
+        ],
+        "brigade": true
+      }
+    ],
     "ends": [],
     "pools": [],
     "startCells": {},
@@ -27696,30 +28927,57 @@
         "id": "front01",
         "name": "Korea",
         "startFront": true,
-        "tempo": 30,
+        "tempo": 90,
         "attacker": "red",
+        "attackerNation": "North_Korea",
+        "lands": [
+          "South Korea",
+          "North Korea"
+        ],
         "reinforcements": [
           {
-            "name": "South_Korea Reserve",
+            "name": "US Pacific Reserve",
             "side": "blue",
-            "nation": "South_Korea",
+            "nation": "US",
             "types": [
-              "infantry"
+              "mechanised"
             ],
             "wave": true,
             "count": 1,
-            "days": 7
+            "days": 14
           },
           {
-            "name": "North_Korea Reserve",
+            "name": "KPA Reserve Training Units",
             "side": "red",
             "nation": "North_Korea",
             "types": [
               "infantry"
             ],
             "wave": true,
+            "count": 3,
+            "days": 10
+          },
+          {
+            "name": "ROK Mobilisation Divisions",
+            "side": "blue",
+            "nation": "South_Korea",
+            "types": [
+              "infantry"
+            ],
+            "wave": true,
+            "count": 3,
+            "days": 10
+          },
+          {
+            "name": "Australian 1st Division Task Force",
+            "side": "blue",
+            "nation": "Australia",
+            "types": [
+              "mechanised"
+            ],
+            "wave": true,
             "count": 1,
-            "days": 7
+            "days": 28
           }
         ],
         "area": [
@@ -27740,41 +28998,43 @@
             130
           ]
         ],
-        "startLine": {
-          "points": [
-            [
-              38,
-              123
-            ],
-            [
-              38,
-              126.5
-            ],
-            [
-              38.35,
-              129
-            ],
-            [
-              38.35,
-              131
-            ]
-          ],
-          "left": "red",
-          "right": "blue"
-        },
         "pockets": [],
         "cities": [
           {
             "name": "Seoul",
             "lat": 37.57,
             "lon": 126.98,
-            "weight": 3
+            "tier": "capital"
           },
           {
             "name": "Pyongyang",
             "lat": 39.04,
             "lon": 125.76,
-            "weight": 3
+            "tier": "capital"
+          },
+          {
+            "name": "Incheon",
+            "lat": 37.46,
+            "lon": 126.71,
+            "tier": "minor"
+          },
+          {
+            "name": "Busan",
+            "lat": 35.18,
+            "lon": 129.08,
+            "tier": "major"
+          },
+          {
+            "name": "Kaesong",
+            "lat": 37.97,
+            "lon": 126.55,
+            "tier": "minor"
+          },
+          {
+            "name": "Wonsan",
+            "lat": 39.15,
+            "lon": 127.44,
+            "tier": "minor"
           }
         ],
         "ports": {
@@ -27782,81 +29042,2020 @@
             "home_kor_jinhae"
           ],
           "red": [
-            "home_prk_nampo"
+            "home_prk_nampo",
+            "home_prk_sinpo"
           ]
         },
         "divisions": [
           {
-            "name": "South Korea 1 Infantry",
-            "corps": "land_blue",
+            "name": "ROK 1st Infantry Division",
+            "corps": "rok_1",
             "side": "blue",
             "nation": "South_Korea",
             "type": "infantry",
-            "strength": 60,
-            "at": [
-              37.73,
-              126.8
-            ]
-          },
-          {
-            "name": "South Korea 2 Mechanised",
-            "corps": "land_blue",
-            "side": "blue",
-            "nation": "South_Korea",
-            "type": "mechanised",
-            "strength": 60,
+            "strength": 100,
             "at": [
               37.87,
-              127.73
+              126.79
             ]
           },
           {
-            "name": "South Korea 3 Armour",
-            "corps": "land_blue",
+            "name": "ROK 9th Infantry Division",
+            "corps": "rok_1",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.7,
+              126.78
+            ]
+          },
+          {
+            "name": "ROK 25th Infantry Division",
+            "corps": "rok_1",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.9,
+              126.97
+            ]
+          },
+          {
+            "name": "ROK 2nd Armored Brigade",
+            "corps": "rok_1",
             "side": "blue",
             "nation": "South_Korea",
             "type": "armour",
-            "strength": 60,
+            "strength": 100,
             "at": [
-              37.92,
-              128.5
+              37.8,
+              126.95
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK 30th Armored Brigade",
+            "corps": "rok_1",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.72,
+              126.88
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK 7th Infantry Division",
+            "corps": "rok_2",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.1,
+              127.72
             ]
           },
           {
-            "name": "North Korea 1 Infantry",
-            "corps": "land_red",
+            "name": "ROK 15th Infantry Division",
+            "corps": "rok_2",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.17,
+              127.55
+            ]
+          },
+          {
+            "name": "ROK 3rd Armored Brigade",
+            "corps": "rok_2",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.7,
+              127.89
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK 12th Infantry Division",
+            "corps": "rok_3",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.12,
+              128.2
+            ]
+          },
+          {
+            "name": "ROK 21st Infantry Division",
+            "corps": "rok_3",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.11,
+              127.99
+            ]
+          },
+          {
+            "name": "ROK 22nd Infantry Division",
+            "corps": "rok_3",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.35,
+              128.45
+            ]
+          },
+          {
+            "name": "ROK 102nd Armored Brigade",
+            "corps": "rok_3",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              38.1,
+              128.6
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK 3rd Infantry Division",
+            "corps": "rok_5",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.2,
+              127.35
+            ]
+          },
+          {
+            "name": "ROK 5th Infantry Division",
+            "corps": "rok_5",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.08,
+              127.07
+            ]
+          },
+          {
+            "name": "ROK 6th Infantry Division",
+            "corps": "rok_5",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.1,
+              127.28
+            ]
+          },
+          {
+            "name": "ROK 1st Armored Brigade",
+            "corps": "rok_5",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.92,
+              127.22
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK 5th Armored Brigade",
+            "corps": "rok_5",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.98,
+              127.07
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROK Capital Mechanized Infantry Division",
+            "corps": "rok_7",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.83,
+              127.35
+            ]
+          },
+          {
+            "name": "ROK 2nd Quick Response Division",
+            "corps": "rok_7",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              37.49,
+              127.49
+            ]
+          },
+          {
+            "name": "ROK 8th Maneuver Division",
+            "corps": "rok_7",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.85,
+              127.15
+            ]
+          },
+          {
+            "name": "ROK 11th Maneuver Division",
+            "corps": "rok_7",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              37.69,
+              127.88
+            ]
+          },
+          {
+            "name": "ROK 17th Infantry Division",
+            "corps": "rok_cd",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.49,
+              126.72
+            ]
+          },
+          {
+            "name": "ROK 51st Infantry Division",
+            "corps": "rok_cd",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.2,
+              126.83
+            ]
+          },
+          {
+            "name": "ROK 52nd Infantry Division",
+            "corps": "rok_cd",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.46,
+              126.87
+            ]
+          },
+          {
+            "name": "ROK 56th Infantry Division",
+            "corps": "rok_cd",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.65,
+              126.95
+            ]
+          },
+          {
+            "name": "ROK 2nd Marine Division",
+            "corps": "rok_mc",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "marines",
+            "strength": 60,
+            "at": [
+              37.7,
+              126.6
+            ]
+          },
+          {
+            "name": "ROK 1st Marine Division",
+            "corps": "rok_mc",
+            "side": "blue",
+            "nation": "South_Korea",
+            "type": "marines",
+            "strength": 100,
+            "at": [
+              36.0,
+              129.38
+            ]
+          },
+          {
+            "name": "US 2nd Infantry Division Rotational Brigade",
+            "corps": "us_8a",
+            "side": "blue",
+            "nation": "US",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              36.96,
+              127.03
+            ],
+            "brigade": true,
+            "host": "South Korea"
+          },
+          {
+            "name": "KPA 9th Infantry Division",
+            "corps": "kpa_1",
             "side": "red",
             "nation": "North_Korea",
             "type": "infantry",
-            "strength": 60,
+            "strength": 100,
             "at": [
-              38.37,
+              38.45,
+              128.15
+            ]
+          },
+          {
+            "name": "KPA 47th Infantry Division",
+            "corps": "kpa_1",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.55,
+              127.95
+            ]
+          },
+          {
+            "name": "KPA I Corps 1st Reserve Division",
+            "corps": "kpa_1",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.75,
+              128.18
+            ]
+          },
+          {
+            "name": "KPA 3rd Infantry Division",
+            "corps": "kpa_2",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.05,
+              126.55
+            ]
+          },
+          {
+            "name": "KPA 6th Infantry Division",
+            "corps": "kpa_2",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.02,
               126.4
             ]
           },
           {
-            "name": "North Korea 2 Mechanised",
-            "corps": "land_red",
+            "name": "KPA 8th Infantry Division",
+            "corps": "kpa_2",
             "side": "red",
             "nation": "North_Korea",
-            "type": "mechanised",
-            "strength": 60,
+            "type": "infantry",
+            "strength": 100,
             "at": [
-              38.53,
-              127.4
+              38.2,
+              126.68
             ]
           },
           {
-            "name": "North Korea 3 Armour",
-            "corps": "land_red",
+            "name": "KPA II Corps 1st Reserve Division",
+            "corps": "kpa_2",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.35,
+              126.4
+            ]
+          },
+          {
+            "name": "KPA IV Corps Division 1",
+            "corps": "kpa_4",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.0,
+              125.75
+            ]
+          },
+          {
+            "name": "KPA IV Corps Division 2",
+            "corps": "kpa_4",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              37.95,
+              126.15
+            ]
+          },
+          {
+            "name": "KPA IV Corps Division 3",
+            "corps": "kpa_4",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.1,
+              125.4
+            ]
+          },
+          {
+            "name": "KPA IV Corps Division 4",
+            "corps": "kpa_4",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.1,
+              126.05
+            ]
+          },
+          {
+            "name": "KPA V Corps Division 1",
+            "corps": "kpa_5",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.4,
+              127.35
+            ]
+          },
+          {
+            "name": "KPA V Corps Division 2",
+            "corps": "kpa_5",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.42,
+              127.1
+            ]
+          },
+          {
+            "name": "KPA V Corps Division 3",
+            "corps": "kpa_5",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.42,
+              127.62
+            ]
+          },
+          {
+            "name": "KPA V Corps Division 4",
+            "corps": "kpa_5",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              38.62,
+              127.35
+            ]
+          },
+          {
+            "name": "KPA 105th Armored Division",
+            "corps": "kpa_820",
             "side": "red",
             "nation": "North_Korea",
             "type": "armour",
+            "strength": 100,
+            "at": [
+              38.69,
+              126.66
+            ]
+          },
+          {
+            "name": "KPA 820th Corps Armoured Brigade 1",
+            "corps": "kpa_820",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              38.51,
+              125.76
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 820th Corps Armoured Brigade 2",
+            "corps": "kpa_820",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              38.45,
+              126.05
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 820th Corps Mechanised Brigade 1",
+            "corps": "kpa_820",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.42,
+              126.24
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 820th Corps Mechanised Brigade 2",
+            "corps": "kpa_820",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.55,
+              126.2
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 820th Corps Mechanised Brigade 3",
+            "corps": "kpa_820",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.6,
+              125.95
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 815th Corps Mechanised Brigade 1",
+            "corps": "kpa_815",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.45,
+              126.7
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 815th Corps Mechanised Brigade 2",
+            "corps": "kpa_815",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.6,
+              126.9
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA 815th Corps Mechanised Brigade 3",
+            "corps": "kpa_815",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              38.75,
+              127.15
+            ],
+            "brigade": true
+          },
+          {
+            "name": "KPA Capital Defence Division",
+            "corps": "kpa_pdc",
+            "side": "red",
+            "nation": "North_Korea",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              39.0,
+              125.8
+            ]
+          }
+        ]
+      },
+      {
+        "id": "high_north",
+        "name": "High North",
+        "startFront": true,
+        "tempo": 180,
+        "attacker": "red",
+        "attackerNation": "Russia",
+        "lands": [
+          "Norway",
+          "Sweden",
+          "Finland",
+          "Russia"
+        ],
+        "reinforcements": [
+          {
+            "name": "UK Commando Force",
+            "side": "blue",
+            "nation": "UK",
+            "types": [
+              "marines"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 7
+          },
+          {
+            "name": "US Marine Reinforcement Norway",
+            "side": "blue",
+            "nation": "US",
+            "types": [
+              "marines"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 14
+          },
+          {
+            "name": "Northern Fleet Coastal Reserve",
+            "side": "red",
+            "nation": "Russia",
+            "types": [
+              "infantry"
+            ],
+            "wave": true,
+            "count": 2,
+            "days": 7
+          }
+        ],
+        "area": [
+          [
+            64.5,
+            12
+          ],
+          [
+            71.6,
+            12
+          ],
+          [
+            71.6,
+            41.5
+          ],
+          [
+            64.5,
+            41.5
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Kirkenes",
+            "lat": 69.73,
+            "lon": 30.05,
+            "tier": "minor"
+          },
+          {
+            "name": "Narvik",
+            "lat": 68.44,
+            "lon": 17.43,
+            "tier": "minor"
+          },
+          {
+            "name": "Rovaniemi",
+            "lat": 66.5,
+            "lon": 25.73,
+            "tier": "minor"
+          },
+          {
+            "name": "Kandalaksha",
+            "lat": 67.15,
+            "lon": 32.41,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [
+            "nor_nsr_ramsund"
+          ],
+          "red": [
+            "home_rus_severomorsk",
+            "home_rus_zaozersk",
+            "rus_nsr_severodvinsk"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "Brigade Nord",
+            "corps": "no_a",
+            "side": "blue",
+            "nation": "Norway",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              68.86,
+              18.35
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnmark Brigade",
+            "corps": "no_a",
+            "side": "blue",
+            "nation": "Norway",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              70.0,
+              25.0
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Jaeger Brigade",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              67.42,
+              26.59
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Wartime Brigade 3",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 80,
+            "at": [
+              64.9,
+              25.6
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Norrbotten Brigade",
+            "corps": "se_1",
+            "side": "blue",
+            "nation": "Sweden",
+            "type": "mechanised",
+            "strength": 80,
+            "at": [
+              65.83,
+              21.69
+            ],
+            "brigade": true
+          },
+          {
+            "name": "71st Guards Motor Rifle Division",
+            "corps": "ru_14",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              69.53,
+              31.2
+            ]
+          },
+          {
+            "name": "80th Arctic Motor Rifle Brigade",
+            "corps": "ru_14",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              66.97,
+              30.35
+            ],
+            "brigade": true
+          },
+          {
+            "name": "61st Naval Infantry Brigade",
+            "corps": "ru_14",
+            "side": "red",
+            "nation": "Russia",
+            "type": "marines",
+            "strength": 100,
+            "at": [
+              69.38,
+              30.95
+            ],
+            "brigade": true
+          }
+        ]
+      },
+      {
+        "id": "karelia",
+        "name": "Karelia",
+        "startFront": true,
+        "tempo": 180,
+        "attacker": "red",
+        "attackerNation": "Russia",
+        "lands": [
+          "Finland",
+          "Russia"
+        ],
+        "reinforcements": [],
+        "area": [
+          [
+            60.1,
+            20
+          ],
+          [
+            64.5,
+            20
+          ],
+          [
+            64.5,
+            41.5
+          ],
+          [
+            60.1,
+            41.5
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Helsinki",
+            "lat": 60.17,
+            "lon": 24.94,
+            "tier": "capital"
+          },
+          {
+            "name": "Vyborg",
+            "lat": 60.71,
+            "lon": 28.75,
+            "tier": "minor"
+          },
+          {
+            "name": "Petrozavodsk",
+            "lat": 61.78,
+            "lon": 34.35,
+            "tier": "minor"
+          },
+          {
+            "name": "Lappeenranta",
+            "lat": 61.06,
+            "lon": 28.19,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [],
+          "red": [
+            "reg_rus_kronstadt"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "Finnish Kainuu Brigade",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              64.23,
+              27.73
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Karelia Brigade",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              60.92,
+              27.0
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Pori Brigade",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              61.05,
+              22.35
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Armoured Brigade",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              61.03,
+              24.37
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Guard Jaeger Regiment",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              60.18,
+              25.05
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Wartime Brigade 1",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 80,
+            "at": [
+              62.6,
+              29.76
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Finnish Wartime Brigade 2",
+            "corps": "fi_a",
+            "side": "blue",
+            "nation": "Finland",
+            "type": "infantry",
+            "strength": 80,
+            "at": [
+              61.69,
+              27.27
+            ],
+            "brigade": true
+          },
+          {
+            "name": "72nd Motor Rifle Division",
+            "corps": "ru_44",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              61.78,
+              34.35
+            ]
+          },
+          {
+            "name": "128th Motor Rifle Brigade",
+            "corps": "ru_44",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              61.7,
+              30.69
+            ],
+            "brigade": true
+          },
+          {
+            "name": "69th Guards Motor Rifle Division",
+            "corps": "ru_6",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              60.6,
+              29.1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "baltic",
+        "name": "Baltic",
+        "startFront": true,
+        "tempo": 150,
+        "attacker": "red",
+        "attackerNation": "Russia",
+        "lands": [
+          "Estonia",
+          "Latvia",
+          "Lithuania",
+          "Poland",
+          "Sweden",
+          "Russia",
+          "Belarus"
+        ],
+        "reinforcements": [
+          {
+            "name": "US V Corps Reinforcement",
+            "side": "blue",
+            "nation": "US",
+            "types": [
+              "armour",
+              "mechanised"
+            ],
+            "wave": true,
+            "count": 2,
+            "days": 14
+          },
+          {
+            "name": "German 10th Panzer Division",
+            "side": "blue",
+            "nation": "Germany",
+            "types": [
+              "armour"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 14
+          },
+          {
+            "name": "British 3rd Division",
+            "side": "blue",
+            "nation": "UK",
+            "types": [
+              "mechanised"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 21
+          },
+          {
+            "name": "French 3rd Division",
+            "side": "blue",
+            "nation": "France",
+            "types": [
+              "mechanised"
+            ],
+            "wave": true,
+            "count": 1,
+            "days": 21
+          },
+          {
+            "name": "Russian Central District Divisions",
+            "side": "red",
+            "nation": "Russia",
+            "types": [
+              "mechanised",
+              "armour"
+            ],
+            "wave": true,
+            "count": 3,
+            "days": 5
+          },
+          {
+            "name": "Russian Mobilised Divisions",
+            "side": "red",
+            "nation": "Russia",
+            "types": [
+              "infantry"
+            ],
+            "wave": true,
+            "count": 4,
+            "days": 14
+          }
+        ],
+        "area": [
+          [
+            48.9,
+            14
+          ],
+          [
+            60.1,
+            14
+          ],
+          [
+            60.1,
+            41.5
+          ],
+          [
+            48.9,
+            41.5
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Tallinn",
+            "lat": 59.44,
+            "lon": 24.75,
+            "tier": "capital"
+          },
+          {
+            "name": "Riga",
+            "lat": 56.95,
+            "lon": 24.11,
+            "tier": "capital"
+          },
+          {
+            "name": "Vilnius",
+            "lat": 54.69,
+            "lon": 25.28,
+            "tier": "capital"
+          },
+          {
+            "name": "Warsaw",
+            "lat": 52.23,
+            "lon": 21.01,
+            "tier": "capital"
+          },
+          {
+            "name": "Minsk",
+            "lat": 53.9,
+            "lon": 27.57,
+            "tier": "capital"
+          },
+          {
+            "name": "Kaliningrad",
+            "lat": 54.71,
+            "lon": 20.51,
+            "tier": "minor"
+          },
+          {
+            "name": "Gdansk",
+            "lat": 54.35,
+            "lon": 18.65,
+            "tier": "minor"
+          },
+          {
+            "name": "Pskov",
+            "lat": 57.82,
+            "lon": 28.33,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [
+            "home_swe_karlskrona"
+          ],
+          "red": [
+            "home_rus_baltiysk",
+            "reg_rus_kronstadt"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "Gotland Regiment",
+            "corps": "se_1",
+            "side": "blue",
+            "nation": "Sweden",
+            "type": "mechanised",
+            "strength": 50,
+            "at": [
+              57.62,
+              18.3
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Life Guards Brigade",
+            "corps": "se_1",
+            "side": "blue",
+            "nation": "Sweden",
+            "type": "infantry",
+            "strength": 70,
+            "at": [
+              59.45,
+              17.7
+            ],
+            "brigade": true
+          },
+          {
+            "name": "68th Guards Motor Rifle Division",
+            "corps": "ru_6",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              58.16,
+              29.03
+            ]
+          },
+          {
+            "name": "18th Guards Motor Rifle Division",
+            "corps": "ru_11",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              54.59,
+              22.2
+            ]
+          },
+          {
+            "name": "336th Guards Naval Infantry Brigade",
+            "corps": "ru_11",
+            "side": "red",
+            "nation": "Russia",
+            "type": "marines",
+            "strength": 100,
+            "at": [
+              54.65,
+              20.0
+            ],
+            "brigade": true
+          },
+          {
+            "name": "4th Guards Tank Division",
+            "corps": "ru_1t",
+            "side": "red",
+            "nation": "Russia",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              55.39,
+              36.73
+            ]
+          },
+          {
+            "name": "2nd Guards Motor Rifle Division",
+            "corps": "ru_1t",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              55.55,
+              36.99
+            ]
+          },
+          {
+            "name": "47th Tank Division",
+            "corps": "ru_1t",
+            "side": "red",
+            "nation": "Russia",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              55.6,
+              38.1
+            ]
+          },
+          {
+            "name": "27th Guards Motor Rifle Brigade",
+            "corps": "ru_1t",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              55.62,
+              37.45
+            ],
+            "brigade": true
+          },
+          {
+            "name": "76th Guards Air Assault Division",
+            "corps": "ru_vdv",
+            "side": "red",
+            "nation": "Russia",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              57.82,
+              28.33
+            ]
+          },
+          {
+            "name": "98th Guards Airborne Division",
+            "corps": "ru_vdv",
+            "side": "red",
+            "nation": "Russia",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              57.0,
+              40.9
+            ]
+          },
+          {
+            "name": "106th Guards Airborne Division",
+            "corps": "ru_vdv",
+            "side": "red",
+            "nation": "Russia",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              54.2,
+              37.62
+            ]
+          },
+          {
+            "name": "3rd Motor Rifle Division",
+            "corps": "ru_20",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              54.8,
+              32.0
+            ]
+          },
+          {
+            "name": "144th Guards Motor Rifle Division",
+            "corps": "ru_20",
+            "side": "red",
+            "nation": "Russia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              54.57,
+              33.17
+            ]
+          },
+          {
+            "name": "6th Guards Mechanised Brigade",
+            "corps": "by_w",
+            "side": "red",
+            "nation": "Belarus",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              53.68,
+              23.83
+            ],
+            "brigade": true
+          },
+          {
+            "name": "11th Guards Mechanised Brigade",
+            "corps": "by_w",
+            "side": "red",
+            "nation": "Belarus",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              53.09,
+              25.32
+            ],
+            "brigade": true
+          },
+          {
+            "name": "120th Guards Mechanised Brigade",
+            "corps": "by_n",
+            "side": "red",
+            "nation": "Belarus",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              53.85,
+              27.7
+            ],
+            "brigade": true
+          },
+          {
+            "name": "19th Guards Mechanised Brigade",
+            "corps": "by_n",
+            "side": "red",
+            "nation": "Belarus",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              54.5,
+              28.4
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Estonian 1st Infantry Brigade",
+            "corps": "ee_1",
+            "side": "blue",
+            "nation": "Estonia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              59.27,
+              25.96
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Estonian 2nd Infantry Brigade",
+            "corps": "ee_1",
+            "side": "blue",
+            "nation": "Estonia",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              58.0,
+              26.9
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Latvian Mechanised Infantry Brigade",
+            "corps": "lv_1",
+            "side": "blue",
+            "nation": "Latvia",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              57.08,
+              24.32
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Iron Wolf Brigade",
+            "corps": "lt_1",
+            "side": "blue",
+            "nation": "Lithuania",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              55.05,
+              24.35
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Zemaitija Brigade",
+            "corps": "lt_1",
+            "side": "blue",
+            "nation": "Lithuania",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              55.7,
+              21.15
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Aukstaitija Brigade",
+            "corps": "lt_1",
+            "side": "blue",
+            "nation": "Lithuania",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              55.73,
+              24.45
+            ],
+            "brigade": true
+          },
+          {
+            "name": "German 45th Panzer Brigade",
+            "corps": "de_10",
+            "side": "blue",
+            "nation": "Germany",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              54.42,
+              25.0
+            ],
+            "brigade": true,
+            "host": "Lithuania"
+          },
+          {
+            "name": "Polish 16th Mechanised Division",
+            "corps": "pl_1c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              54.16,
+              19.4
+            ]
+          },
+          {
+            "name": "Polish 1st Legions Infantry Division",
+            "corps": "pl_1c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "mechanised",
             "strength": 60,
             "at": [
-              38.7,
-              128.1
+              53.13,
+              22.1
             ]
+          },
+          {
+            "name": "Polish 18th Mechanised Division",
+            "corps": "pl_1c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              52.17,
+              22.29
+            ]
+          },
+          {
+            "name": "Polish 11th Armoured Cavalry Division",
+            "corps": "pl_2c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              51.62,
+              15.32
+            ]
+          },
+          {
+            "name": "Polish 12th Mechanised Division",
+            "corps": "pl_2c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              53.43,
+              14.95
+            ]
+          },
+          {
+            "name": "Polish 8th Infantry Division",
+            "corps": "pl_2c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "infantry",
+            "strength": 50,
+            "at": [
+              50.87,
+              20.63
+            ]
+          },
+          {
+            "name": "Polish 6th Airborne Brigade",
+            "corps": "pl_2c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              50.06,
+              19.94
+            ],
+            "brigade": true
+          },
+          {
+            "name": "Polish 25th Air Cavalry Brigade",
+            "corps": "pl_2c",
+            "side": "blue",
+            "nation": "Poland",
+            "type": "airborne",
+            "strength": 100,
+            "at": [
+              51.53,
+              20.01
+            ],
+            "brigade": true
+          },
+          {
+            "name": "US Rotational Armored Brigade Poland",
+            "corps": "us_v",
+            "side": "blue",
+            "nation": "US",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              51.5,
+              15.5
+            ],
+            "brigade": true,
+            "host": "Poland"
+          }
+        ]
+      },
+      {
+        "id": "taiwan",
+        "name": "Taiwan",
+        "startFront": false,
+        "tempo": 45,
+        "attacker": "red",
+        "attackerNation": "China",
+        "lands": [
+          "Taiwan"
+        ],
+        "reinforcements": [],
+        "area": [
+          [
+            21.5,
+            119.2
+          ],
+          [
+            23.9,
+            119.2
+          ],
+          [
+            25.6,
+            120.9
+          ],
+          [
+            25.6,
+            122.3
+          ],
+          [
+            21.5,
+            122.3
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Taipei",
+            "lat": 25.04,
+            "lon": 121.56,
+            "tier": "capital"
+          },
+          {
+            "name": "Kaohsiung",
+            "lat": 22.62,
+            "lon": 120.3,
+            "tier": "major"
+          },
+          {
+            "name": "Taichung",
+            "lat": 24.15,
+            "lon": 120.67,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [],
+          "red": [
+            "home_chn_zhanjiang",
+            "chn_zhejiang_ningbo_naval_base"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "ROC 269 Mechanised Infantry Brigade",
+            "corps": "tw_3",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              24.93,
+              121.2
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 542 Armoured Brigade",
+            "corps": "tw_3",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              24.88,
+              121.04
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 584 Armoured Brigade",
+            "corps": "tw_3",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              24.95,
+              121.1
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 333 Mechanised Infantry Brigade",
+            "corps": "tw_4",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              22.6,
+              120.58
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 564 Armoured Brigade",
+            "corps": "tw_4",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              22.82,
+              120.32
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 234 Mechanised Infantry Brigade",
+            "corps": "tw_5",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "mechanised",
+            "strength": 100,
+            "at": [
+              24.15,
+              120.72
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 586 Armoured Brigade",
+            "corps": "tw_5",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              24.35,
+              120.7
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 66th Marine Brigade",
+            "corps": "tw_mc",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "marines",
+            "strength": 100,
+            "at": [
+              25.07,
+              121.38
+            ],
+            "brigade": true
+          },
+          {
+            "name": "ROC 99th Marine Brigade",
+            "corps": "tw_mc",
+            "side": "blue",
+            "nation": "RoC",
+            "type": "marines",
+            "strength": 100,
+            "at": [
+              22.7,
+              120.35
+            ],
+            "brigade": true
+          }
+        ]
+      },
+      {
+        "id": "hokkaido",
+        "name": "Hokkaido",
+        "startFront": false,
+        "tempo": 45,
+        "attacker": "red",
+        "attackerNation": "Russia",
+        "lands": [
+          "Japan"
+        ],
+        "reinforcements": [],
+        "area": [
+          [
+            41.3,
+            139
+          ],
+          [
+            45.6,
+            139
+          ],
+          [
+            45.6,
+            143
+          ],
+          [
+            44.4,
+            145.1
+          ],
+          [
+            43.75,
+            145.2
+          ],
+          [
+            43.5,
+            145.45
+          ],
+          [
+            43.4,
+            145.95
+          ],
+          [
+            41.3,
+            146
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Sapporo",
+            "lat": 43.06,
+            "lon": 141.35,
+            "tier": "major"
+          },
+          {
+            "name": "Wakkanai",
+            "lat": 45.41,
+            "lon": 141.67,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [],
+          "red": [
+            "home_rus_vladivostok"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "JGSDF 2nd Division",
+            "corps": "jp_n",
+            "side": "blue",
+            "nation": "Japan",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              43.8,
+              142.36
+            ]
+          },
+          {
+            "name": "JGSDF 7th Division",
+            "corps": "jp_n",
+            "side": "blue",
+            "nation": "Japan",
+            "type": "armour",
+            "strength": 100,
+            "at": [
+              42.84,
+              141.7
+            ]
+          },
+          {
+            "name": "JGSDF 5th Brigade",
+            "corps": "jp_n",
+            "side": "blue",
+            "nation": "Japan",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              42.92,
+              143.16
+            ],
+            "brigade": true
+          },
+          {
+            "name": "JGSDF 11th Brigade",
+            "corps": "jp_n",
+            "side": "blue",
+            "nation": "Japan",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              43.0,
+              141.35
+            ],
+            "brigade": true
+          }
+        ]
+      },
+      {
+        "id": "nansei",
+        "name": "Nansei Islands",
+        "startFront": false,
+        "tempo": 45,
+        "attacker": "red",
+        "attackerNation": "China",
+        "lands": [
+          "Japan"
+        ],
+        "reinforcements": [],
+        "area": [
+          [
+            23.9,
+            122.6
+          ],
+          [
+            30.9,
+            128.5
+          ],
+          [
+            30.9,
+            131.5
+          ],
+          [
+            23.9,
+            131.5
+          ]
+        ],
+        "pockets": [],
+        "cities": [
+          {
+            "name": "Naha",
+            "lat": 26.21,
+            "lon": 127.68,
+            "tier": "minor"
+          }
+        ],
+        "ports": {
+          "blue": [],
+          "red": [
+            "chn_zhejiang_ningbo_naval_base"
+          ]
+        },
+        "divisions": [
+          {
+            "name": "JGSDF 15th Brigade",
+            "corps": "jp_w",
+            "side": "blue",
+            "nation": "Japan",
+            "type": "infantry",
+            "strength": 100,
+            "at": [
+              26.2,
+              127.68
+            ],
+            "brigade": true
           }
         ]
       }
@@ -27864,52 +31063,804 @@
   },
   "divisionTemplates": [
     {
-      "nation": "South_Korea",
+      "nation": "US",
       "type": "infantry",
-      "attack": 8,
-      "defence": 11,
-      "armour": 0.15,
+      "attack": 7.7,
+      "defence": 12.1,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "US",
+      "type": "mechanised",
+      "attack": 13.2,
+      "defence": 13.2,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "US",
+      "type": "armour",
+      "attack": 16.5,
+      "defence": 11.0,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "US",
+      "type": "marines",
+      "attack": 11.0,
+      "defence": 11.0,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "US",
+      "type": "airborne",
+      "attack": 9.9,
+      "defence": 8.8,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "UK",
+      "type": "infantry",
+      "attack": 7.4,
+      "defence": 11.6,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "UK",
+      "type": "mechanised",
+      "attack": 12.6,
+      "defence": 12.6,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "UK",
+      "type": "armour",
+      "attack": 15.8,
+      "defence": 10.5,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "UK",
+      "type": "marines",
+      "attack": 10.5,
+      "defence": 10.5,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "UK",
+      "type": "airborne",
+      "attack": 9.5,
+      "defence": 8.4,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "Germany",
+      "type": "infantry",
+      "attack": 7.4,
+      "defence": 11.6,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Germany",
+      "type": "mechanised",
+      "attack": 12.6,
+      "defence": 12.6,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Germany",
+      "type": "armour",
+      "attack": 15.8,
+      "defence": 10.5,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Germany",
+      "type": "marines",
+      "attack": 10.5,
+      "defence": 10.5,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Germany",
+      "type": "airborne",
+      "attack": 9.5,
+      "defence": 8.4,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "France",
+      "type": "infantry",
+      "attack": 7.4,
+      "defence": 11.6,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "France",
+      "type": "mechanised",
+      "attack": 12.6,
+      "defence": 12.6,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "France",
+      "type": "armour",
+      "attack": 15.8,
+      "defence": 10.5,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "France",
+      "type": "marines",
+      "attack": 10.5,
+      "defence": 10.5,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "France",
+      "type": "airborne",
+      "attack": 9.5,
+      "defence": 8.4,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "Australia",
+      "type": "infantry",
+      "attack": 7.4,
+      "defence": 11.6,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "Australia",
+      "type": "mechanised",
+      "attack": 12.6,
+      "defence": 12.6,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "Australia",
+      "type": "armour",
+      "attack": 15.8,
+      "defence": 10.5,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "Australia",
+      "type": "marines",
+      "attack": 10.5,
+      "defence": 10.5,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "Australia",
+      "type": "airborne",
+      "attack": 9.5,
+      "defence": 8.4,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "Norway",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "Norway",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "Norway",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "Norway",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "Norway",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "Sweden",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Sweden",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Sweden",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Sweden",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Sweden",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "Finland",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "Finland",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "Finland",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "Finland",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "Finland",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "Denmark",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Denmark",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Denmark",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Denmark",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Denmark",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "Estonia",
+      "type": "infantry",
+      "attack": 6.3,
+      "defence": 9.9,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Estonia",
+      "type": "mechanised",
+      "attack": 10.8,
+      "defence": 10.8,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Estonia",
+      "type": "armour",
+      "attack": 13.5,
+      "defence": 9.0,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Estonia",
+      "type": "marines",
+      "attack": 9.0,
+      "defence": 9.0,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Estonia",
+      "type": "airborne",
+      "attack": 8.1,
+      "defence": 7.2,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "Latvia",
+      "type": "infantry",
+      "attack": 6.0,
+      "defence": 9.3,
+      "armour": 0.12,
       "organisation": 70
     },
     {
-      "nation": "South_Korea",
+      "nation": "Latvia",
       "type": "mechanised",
-      "attack": 12,
-      "defence": 12,
+      "attack": 10.2,
+      "defence": 10.2,
       "armour": 0.45,
       "organisation": 70
     },
     {
-      "nation": "South_Korea",
+      "nation": "Latvia",
       "type": "armour",
-      "attack": 14,
-      "defence": 10,
+      "attack": 12.8,
+      "defence": 8.5,
       "armour": 0.7,
       "organisation": 70
     },
     {
-      "nation": "North_Korea",
-      "type": "infantry",
-      "attack": 8,
-      "defence": 11,
-      "armour": 0.15,
+      "nation": "Latvia",
+      "type": "marines",
+      "attack": 8.5,
+      "defence": 8.5,
+      "armour": 0.25,
       "organisation": 70
     },
     {
-      "nation": "North_Korea",
+      "nation": "Latvia",
+      "type": "airborne",
+      "attack": 7.6,
+      "defence": 6.8,
+      "armour": 0.08,
+      "organisation": 70
+    },
+    {
+      "nation": "Lithuania",
+      "type": "infantry",
+      "attack": 6.3,
+      "defence": 9.9,
+      "armour": 0.12,
+      "organisation": 70
+    },
+    {
+      "nation": "Lithuania",
       "type": "mechanised",
-      "attack": 12,
-      "defence": 12,
+      "attack": 10.8,
+      "defence": 10.8,
       "armour": 0.45,
       "organisation": 70
     },
     {
-      "nation": "North_Korea",
+      "nation": "Lithuania",
       "type": "armour",
-      "attack": 14,
-      "defence": 10,
+      "attack": 13.5,
+      "defence": 9.0,
       "armour": 0.7,
       "organisation": 70
+    },
+    {
+      "nation": "Lithuania",
+      "type": "marines",
+      "attack": 9.0,
+      "defence": 9.0,
+      "armour": 0.25,
+      "organisation": 70
+    },
+    {
+      "nation": "Lithuania",
+      "type": "airborne",
+      "attack": 8.1,
+      "defence": 7.2,
+      "armour": 0.08,
+      "organisation": 70
+    },
+    {
+      "nation": "Poland",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Poland",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Poland",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Poland",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Poland",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "South_Korea",
+      "type": "infantry",
+      "attack": 7.4,
+      "defence": 11.6,
+      "armour": 0.12,
+      "organisation": 75
+    },
+    {
+      "nation": "South_Korea",
+      "type": "mechanised",
+      "attack": 12.6,
+      "defence": 12.6,
+      "armour": 0.45,
+      "organisation": 75
+    },
+    {
+      "nation": "South_Korea",
+      "type": "armour",
+      "attack": 15.8,
+      "defence": 10.5,
+      "armour": 0.7,
+      "organisation": 75
+    },
+    {
+      "nation": "South_Korea",
+      "type": "marines",
+      "attack": 10.5,
+      "defence": 10.5,
+      "armour": 0.25,
+      "organisation": 75
+    },
+    {
+      "nation": "South_Korea",
+      "type": "airborne",
+      "attack": 9.5,
+      "defence": 8.4,
+      "armour": 0.08,
+      "organisation": 75
+    },
+    {
+      "nation": "Japan",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 72
+    },
+    {
+      "nation": "Japan",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 72
+    },
+    {
+      "nation": "Japan",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 72
+    },
+    {
+      "nation": "Japan",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 72
+    },
+    {
+      "nation": "Japan",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 72
+    },
+    {
+      "nation": "RoC",
+      "type": "infantry",
+      "attack": 6.3,
+      "defence": 9.9,
+      "armour": 0.12,
+      "organisation": 65
+    },
+    {
+      "nation": "RoC",
+      "type": "mechanised",
+      "attack": 10.8,
+      "defence": 10.8,
+      "armour": 0.45,
+      "organisation": 65
+    },
+    {
+      "nation": "RoC",
+      "type": "armour",
+      "attack": 13.5,
+      "defence": 9.0,
+      "armour": 0.7,
+      "organisation": 65
+    },
+    {
+      "nation": "RoC",
+      "type": "marines",
+      "attack": 9.0,
+      "defence": 9.0,
+      "armour": 0.25,
+      "organisation": 65
+    },
+    {
+      "nation": "RoC",
+      "type": "airborne",
+      "attack": 8.1,
+      "defence": 7.2,
+      "armour": 0.08,
+      "organisation": 65
+    },
+    {
+      "nation": "North_Korea",
+      "type": "infantry",
+      "attack": 4.9,
+      "defence": 7.7,
+      "armour": 0.12,
+      "organisation": 60
+    },
+    {
+      "nation": "North_Korea",
+      "type": "mechanised",
+      "attack": 8.4,
+      "defence": 8.4,
+      "armour": 0.45,
+      "organisation": 60
+    },
+    {
+      "nation": "North_Korea",
+      "type": "armour",
+      "attack": 10.5,
+      "defence": 7.0,
+      "armour": 0.7,
+      "organisation": 60
+    },
+    {
+      "nation": "North_Korea",
+      "type": "marines",
+      "attack": 7.0,
+      "defence": 7.0,
+      "armour": 0.25,
+      "organisation": 60
+    },
+    {
+      "nation": "North_Korea",
+      "type": "airborne",
+      "attack": 6.3,
+      "defence": 5.6,
+      "armour": 0.08,
+      "organisation": 60
+    },
+    {
+      "nation": "Russia",
+      "type": "infantry",
+      "attack": 6.3,
+      "defence": 9.9,
+      "armour": 0.12,
+      "organisation": 62
+    },
+    {
+      "nation": "Russia",
+      "type": "mechanised",
+      "attack": 10.8,
+      "defence": 10.8,
+      "armour": 0.45,
+      "organisation": 62
+    },
+    {
+      "nation": "Russia",
+      "type": "armour",
+      "attack": 13.5,
+      "defence": 9.0,
+      "armour": 0.7,
+      "organisation": 62
+    },
+    {
+      "nation": "Russia",
+      "type": "marines",
+      "attack": 9.0,
+      "defence": 9.0,
+      "armour": 0.25,
+      "organisation": 62
+    },
+    {
+      "nation": "Russia",
+      "type": "airborne",
+      "attack": 8.1,
+      "defence": 7.2,
+      "armour": 0.08,
+      "organisation": 62
+    },
+    {
+      "nation": "Belarus",
+      "type": "infantry",
+      "attack": 5.2,
+      "defence": 8.2,
+      "armour": 0.12,
+      "organisation": 58
+    },
+    {
+      "nation": "Belarus",
+      "type": "mechanised",
+      "attack": 9.0,
+      "defence": 9.0,
+      "armour": 0.45,
+      "organisation": 58
+    },
+    {
+      "nation": "Belarus",
+      "type": "armour",
+      "attack": 11.2,
+      "defence": 7.5,
+      "armour": 0.7,
+      "organisation": 58
+    },
+    {
+      "nation": "Belarus",
+      "type": "marines",
+      "attack": 7.5,
+      "defence": 7.5,
+      "armour": 0.25,
+      "organisation": 58
+    },
+    {
+      "nation": "Belarus",
+      "type": "airborne",
+      "attack": 6.8,
+      "defence": 6.0,
+      "armour": 0.08,
+      "organisation": 58
+    },
+    {
+      "nation": "China",
+      "type": "infantry",
+      "attack": 7.0,
+      "defence": 11.0,
+      "armour": 0.12,
+      "organisation": 68
+    },
+    {
+      "nation": "China",
+      "type": "mechanised",
+      "attack": 12.0,
+      "defence": 12.0,
+      "armour": 0.45,
+      "organisation": 68
+    },
+    {
+      "nation": "China",
+      "type": "armour",
+      "attack": 15.0,
+      "defence": 10.0,
+      "armour": 0.7,
+      "organisation": 68
+    },
+    {
+      "nation": "China",
+      "type": "marines",
+      "attack": 10.0,
+      "defence": 10.0,
+      "armour": 0.25,
+      "organisation": 68
+    },
+    {
+      "nation": "China",
+      "type": "airborne",
+      "attack": 9.0,
+      "defence": 8.0,
+      "armour": 0.08,
+      "organisation": 68
     }
   ],
   "straits": [

@@ -149,6 +149,17 @@ static class WorldStartPagesTests
         Settle();
         var moved = Laid();
         Check(!Waits() && Near((moved[2] + moved[3]) / 2, (home[2] + home[3]) / 2 + 600.0 / W * (home[3] - home[2]), 1e-6) && moved[1] > home[1], "the last view asked for is laid out");
+
+        // DCM's refresh may take the finished painting before our tick sees it: the view must still be laid out.
+        Call(hand, handType, "Shift", -50.0, 0.0);
+        handType.GetMethod("Ask", All, null, Type.EmptyTypes, null).Invoke(hand, null);
+        for (int i = 0; i < 2000 && Get(painter, "Picture") == null; i++) Thread.Sleep(5);
+        Check(Waits() && Get(painter, "_pixels") == null, "the painting was taken before the tick");
+        Call(hand, handType, "Tick");
+        Check(!Waits() && Laid()[2] > moved[2], "a painting taken by another reader is laid out all the same");
+        Call(hand, handType, "Shift", 50.0, 0.0);
+        handType.GetMethod("Ask", All, null, Type.EmptyTypes, null).Invoke(hand, null);
+        Settle();
         Check(places.Last().SequenceEqual(new[] { 1.0, 0, 0 }) && Get(map, "_picture") != null, "and the picture stands where it was put");
         var there = Names();
         Check(!there.SequenceEqual(homeNames), "other bases are named there");

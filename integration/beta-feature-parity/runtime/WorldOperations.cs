@@ -480,8 +480,9 @@ internal static class WorldOperations
     // What the open tab shows, without building it. The campaign clock is
     // excluded: it is shown in the bound subtitle.
     private static string[] dispatches = new string[0];
+    private static List<string> score = new List<string>();
     private static Type unsupportedDispatchState;
-    private static bool IsRegional => S(definition,"id") == GcoCampaigns.World;
+    private static bool IsRegional => GcoCampaigns.IsWorld(S(definition,"id"));
 
     internal static string Signature()
     {
@@ -502,6 +503,8 @@ internal static class WorldOperations
                     }
                     foreach (string line in dispatches) b.Append('|').Append(line);
                 }
+                score = WorldScore.Report(state, side);
+                foreach (string line in score) b.Append('|').Append(line);
                 var owners = Get(state, "BaseOwner") as IDictionary;
                 b.Append('|').Append(owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side));
                 b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(Size("BuildOrders")).Append('|').Append(Size("Operations"));
@@ -545,6 +548,8 @@ internal static class WorldOperations
     private static void Overview(CampaignCosts.CostView v)
     {
         v.AddSummary(CostLineKind.PlayerTotal, "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits");
+        foreach (string line in score)
+            v.AddDetail(line[0] == '#' ? CostLineKind.Section : CostLineKind.Item, line.TrimStart('#'));
         if (IsRegional && dispatches.Length > 0)
         {
             v.AddDetail(CostLineKind.Section, "REGIONAL WATCH  |  RECENT CONTACT AND SUPPLY REPORTS");
@@ -611,7 +616,7 @@ internal static class WorldOperations
         v.AddDetail(CostLineKind.Body, "SUPPLIES: depot production feeds convoys; airlift moves urgent ammunition; loaded replenishment ships support forces at sea. Protect deliveries and raise a short base's supply priority. Credits fund purchases and are separate from physical stocks.");
         v.AddDetail(CostLineKind.Section, "CURRENT ADMIRALTY TASKS");
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
-        if (S(def, "id") == GcoCampaigns.World)
+        if (GcoCampaigns.IsWorld(S(def, "id")))
         {
             var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
             foreach (var task in support.Where(x => !orders.Take(4).Contains(x)).Take(3))

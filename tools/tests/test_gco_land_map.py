@@ -44,3 +44,15 @@ def test_no_coordinate_the_game_reads_differently():
     for folder in FOLDERS:
         text = (folder / "campaign.json").read_text(encoding="utf-8-sig")
         assert "127.769444" not in text, folder
+
+
+def test_a_changed_border_or_heightmap_is_noticed():
+    # Dynamic Campaign Mod compares neither, so nothing in the game would say so.
+    cells = (land_map.BAKED / "sest-world-regions-2028" / "land_cells.bin").read_bytes()
+    made = land_map.stored(cells)
+    assert made["heightmap"] == land_map.HEIGHTMAP
+    assert made["borders"] == "dae6413636edc9c0"
+    assert len(made["countries"]) == 16
+    lands = [row["name"] for row in json.loads(land_map.COUNTRIES.read_text(encoding="utf-8"))["countries"] if "(beyond" not in row["name"]]
+    assert land_map.own_countries({"landNations": dict.fromkeys(lands, "blue")})
+    assert not land_map.own_countries({"landNations": {"South Korea": "blue", "North Korea": "red"}})
