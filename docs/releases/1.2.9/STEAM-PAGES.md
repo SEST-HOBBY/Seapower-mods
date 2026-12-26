@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.9
 
-Drafts, to post after the upload (UPLOAD-DATE is filled in then). The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: MNO Loader and its page (04), the Required Items, the collection's 215 items, the load order and its topic (08).
+Drafts. The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: MNO Loader and its page (04), the Required Items, the collection's 215 items, the load order and its topic (08).
 
 ## 01 Item description, 3849057685
 
@@ -43,7 +43,7 @@ Drafts, to post after the upload (UPLOAD-DATE is filled in then). The change not
 
     [h2]Install or update[/h2]
     You need [b]Sea Power 0.9.3 on Windows[/b]. Both Steam versions work:
-    [list][*][b]stable Public Beta (0.9.3-261216): the most MNO features.[/b] In missions and scenarios, sensors see the weather along each line of sight (hide behind a squall, radar fades in heavy rain); show the fronts under Layers. GCO battles read Dynamic Campaign Mod's weather by place. Also R.A.T.S. Topographic Map on campaign maps, the Contacts window fixes, Formation UI mode and camera compass. To switch: right-click Sea Power in Steam, Properties, Game Versions & Betas, [b]stable[/b].
+    [list][*][b]stable Public Beta (0.9.3-261216): the most MNO features.[/b] In missions and scenarios, sensors see the weather along each line of sight (hide behind a squall, radar fades in heavy rain); show the fronts under Layers. GCO battles read Dynamic Campaign Mod's weather by place. Also R.A.T.S. Topographic Map on campaign maps, Formation UI mode and camera compass. To switch: right-click Sea Power in Steam, Properties, Game Versions & Betas, [b]stable[/b].
     [*][b]Default Public Version (0.9.3-261116):[/b] the weather still moves, but sensors read the weather at the camera and those extras stay off. [b][CT] UNREP[/b] and [b][CT] TRAM[/b] run only here (on the beta MNO keeps its own replenishment).[/list]
     [b]New install[/b]
     [olist][*]Open the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Modern Naval Operations collection[/url], press [b]Subscribe to all[/b] and let Steam finish downloading.
@@ -79,7 +79,7 @@ Topic 358762728126466003.
     [h1]Known issues in 1.2.9[/h1]
     For Sea Power 0.9.3 on Windows: the Default Public Version (261116) and the stable Public Beta (261216b). Updated as things are fixed.
 
-    [b]New in 1.2.9 (UPLOAD-DATE): what to know and what to report[/b]
+    [b]New in 1.2.9 (26 December): what to know and what to report[/b]
     [list]
     [*][b]Land war:[/b] needs a new campaign with new rules. A campaign saved with an older MNO runs on; its new fronts start thin and fill with reinforcements. Tell us if a front collapses within days.
     [*][b]Choose nations:[/b] each line-up keeps its own saves. A neutral country takes no part in the war.
@@ -103,7 +103,7 @@ Topic 358762728126466003.
     [b]1.2.6 and MNO Loader 1.2.1 (25 December)[/b]
     [list]
     [*][b]No code mod starts, Keel is waiting:[/b] Keel asks once whether to trust the changed MNO Loader. If the question is not on the main menu (often so), close News and start any scenario: it shows on the loading screen. Choose Trust, then exit and start the game again.
-    [*][b]Optional land add-ons:[/b] both were made for Dynamic Campaign Mod 1.0.6. On 1.0.7 Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank (switch it off to request ships), and part of the Construction Extension's menus do not open. Fast-forward takes more than twice as long with both.
+    [*][b]Optional land add-ons:[/b] both were made for an earlier Dynamic Campaign Mod. On 1.0.7 Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank (switch it off to request ships), and menus of the Construction Extension fail to open. Fast-forward takes more than twice as long with both.
     [/list]
 
     [b]New in 1.2.4: what to know and what to report[/b]
