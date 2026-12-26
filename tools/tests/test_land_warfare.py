@@ -28,10 +28,7 @@ class LandWarfareTests(unittest.TestCase):
         self.assertEqual(land.check_forces(self.forces) + land.check_units(self.forces), [])
 
     def test_the_campaign_carries_this_land_war(self):
-        # The campaign takes the new land war together with its land grid, and
-        # that needs the game's heightmap (land-bake/README.md).
-        if not land_map.own_countries(self.campaign):
-            self.skipTest('the campaign still has the land war of MNO 1.2.8: bake, then build_regions.py')
+        self.assertTrue(land_map.own_countries(self.campaign))
         self.assertEqual(land.check_all(), [])
 
     def test_the_grids_country_list_is_the_one_made_here(self):
@@ -44,6 +41,24 @@ class LandWarfareTests(unittest.TestCase):
                 continue
             here = [f for f in self.data['formations'] if land.front_at(self.data, *f['at']) == key]
             self.assertEqual({land.owner(self.data, f['nation']) for f in here}, {'blue', 'red'}, key)
+
+    def test_every_army_can_raise_divisions(self):
+        """What Expanded Ground Forces asks of a nation: templates, a formation or
+        reserve of its own, and a capital on the grid or else a home yard."""
+        campaign = self.campaign
+        war = campaign['landWar']
+        placed = [d for r in war['regions'] for d in r['divisions'] + r['reinforcements']] + war['divisions']
+        cities = [c for r in war['regions'] for c in r['cities']] + campaign['keyCities']
+        capitals = {c['name'] for c in cities if c.get('tier') == 'capital'}
+        home = {'South_Korea': 'Seoul', 'North_Korea': 'Pyongyang', 'Norway': 'Oslo', 'Sweden': 'Stockholm',
+                'Finland': 'Helsinki', 'Denmark': 'Copenhagen', 'Estonia': 'Tallinn', 'Latvia': 'Riga',
+                'Lithuania': 'Vilnius', 'Poland': 'Warsaw', 'Belarus': 'Minsk', 'Russia': 'Moscow',
+                'RoC': 'Taipei', 'Japan': 'Tokyo'}
+        for nation in self.data['armies']['nations']:
+            with self.subTest(nation=nation):
+                self.assertEqual(sum(t['nation'] == nation for t in campaign['divisionTemplates']), 5)
+                self.assertIn(nation, {d['nation'] for d in placed})
+                self.assertTrue(home.get(nation) in capitals or campaign['yards'].get(nation))
 
     def test_wrong_data_is_refused(self):
         def problems(change):

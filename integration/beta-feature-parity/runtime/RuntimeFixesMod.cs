@@ -266,8 +266,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Default on: WorldLand=0 in [Runtime] leaves Dynamic Campaign Mod's
 			// land grid with the sides it was baked with, also in a war with the
 			// player's own Red and Blue; SeaLaneMemo=0 leaves its sea lane look-up
-			// as it is, only slower (WorldLand.cs). Binds DCM on its own, never
-			// throws into it.
+			// as it is, only slower (WorldLand.cs). WorldSites=0 leaves the
+			// Construction Extension's starting sites as its author places them
+			// (WorldSites.cs). Binds DCM on its own, never throws into it.
+			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign

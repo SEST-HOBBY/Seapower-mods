@@ -562,6 +562,13 @@ is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
 
+`runtime/WorldSites.cs` works with the Construction Extension for Dynamic
+Campaign Mod (Workshop 3849094699) when it is installed: the land war's
+countries get its real plants and dams too, and a site far from every base does
+not change hands on the first day (`integration/land-warfare/README.md`).
+`WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
+stand-ins, because the add-on's own files may not be copied.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's

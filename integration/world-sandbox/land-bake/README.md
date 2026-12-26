@@ -65,14 +65,10 @@ DCM's DLL, its world folder and the game's heightmap are not ours and are never
 committed: read them from an installed game. `sea_regions_world.json` must sit
 beside the campaign folder, as in the item.
 
-**Waiting for a bake.** The land war of 26 December 2026 (15 countries, 7
-fronts) is in the sources, and `build_regions.py` stops at the committed bake
-until the grid is baked for it with the game's own heightmap. A trial with a
-flat stand-in for the heightmap gave 8,543 cells in five seconds.
-
-Baked 25 December 2026 for the campaign with the Africa and Antarctica bases
-(268 bases): 450 cells, campaign hash `d46f760d391b12d2`, heightmap hash
-`abaf775e0a098ddb`.
+Baked 26 December 2026 for the land war of `integration/land-warfare` (15
+countries, 7 fronts, 268 bases): 8,514 cells, campaign hash `088698501330f5d8`,
+heightmap hash `abaf775e0a098ddb`. Not yet started in the game. The bake before
+it, of 25 December, had 450 cells.
 
 ## Check it in the game
 
@@ -81,5 +77,5 @@ them with 17 digits, so the hash made here can differ from the one the game
 makes. Kadena's longitude 127.769444 did that (game 127.76944399999999, hash
 `7a9218a4edb4280b` against `9cff49090f773622` here); it is 127.76944 since, and
 Mono and .NET 8 agree. After a bake, start a new Global Command Operations game:
-the log must hold no "baked from an older campaign.json" line. Seen clean on
-25 December 2026 (Public Beta 261216b, Dynamic Campaign Mod 1.0.7).
+the log must hold no "baked from an older campaign.json" line. The bake before
+this one was seen clean on 25 December 2026 (Public Beta 261216b, Dynamic Campaign Mod 1.0.7).

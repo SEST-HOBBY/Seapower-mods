@@ -16,7 +16,7 @@ game: it has run in Dynamic Campaign Mod's (DCM's) own campaign simulation, see
 
 | File | What it holds |
 | --- | --- |
-| `theatres.json` | The land war: 15 countries, 7 fronts, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
+| `theatres.json` | The land war: 15 countries, 7 fronts, 20 armies, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
 | `forces.json` | For 34 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
 | `land_warfare.py` | The checks, the compiler to DCM's campaign keys and to the country list of the land grid, the census and the source look-up. |
 | `headless/LandWarRun.cs` | Runs the land war in DCM's own simulation, without the game. |
@@ -51,14 +51,56 @@ through a neutral.
 
 ### What was tried
 
-`headless/LandWarRun.cs` with DCM 1.0.7, stand-in ships and aircraft, and a flat
-stand-in for the game's heightmap, from both sides, 26 December 2026: the
-campaign starts, all 158 formations stand on land of their own side, and the
-four fronts are fought. After ten days Finland had lost 45 of its cells of
-25 km, Belarus 51 and Russia 61, with no army broken. The start takes as long as
-before (12 s). A campaign day took 48 s against 42 s, and 33 s with the faster
+`headless/LandWarRun.cs` with DCM 1.0.7, the final land grid, the game's own
+heightmap and stand-in ships and aircraft, 26 December 2026: the campaign
+starts, all 158 formations stand on land of their own side, and the four fronts
+are fought. After ten days Finland had lost 57 of its cells of 25 km, Belarus 31
+and Russia 47, with no army broken. The start takes as long as before (12 s). A campaign day took 48 s against 42 s, and 33 s with the faster
 sea lane look-up of `WorldLand.cs` (`--runtime`), with the same result.
 The enemy's landings on Taiwan and Japan have not been seen.
+
+## With the two land add-ons
+
+Both are other authors' mods on the Workshop. None of their files may be copied
+into this repository or into MNO; what is here works with them and does nothing
+without them.
+
+**Expanded Ground Forces (3847479552).** The player buys divisions for the
+armies of the own side. A nation can raise them when the campaign gives it
+division templates, a formation or reserve, and a place to muster: its capital
+on the land grid, else its first home yard. All 20 armies of `theatres.json`
+have the three, 80 kinds of division for Blue and 20 for Red. Tallinn, Riga and
+Vilnius are marked as capitals for this. France and Australia have no troops at
+the front on the first day; each has one reserve division, which is what lets
+them raise more.
+
+**Construction Extension (3849094699).** It works for both sides without any
+file from the campaign. It opens GCO with the real nuclear plants and dams of
+the nations on each side (228 and 485), 59 cities and their power grid. Its
+"pre-generate land war" adds 117 works along the four fronts, for both sides.
+`runtime/WorldSites.cs` puts two things right that come from GCO's own data:
+
+- Finland, Belarus and the Baltic states are on a side in the land war and are
+  not among that side's nations, and the game calls Saudi Arabia "Saudi", so
+  their real sites were left out. They are placed now, also with the player's
+  own Red and Blue, and a neutral's are not.
+- A site outside the land grid goes to the holder of the nearest base when its
+  own side has none in reach. Two Turkish dams became Russian on the first day.
+  A site the campaign opened with now falls only with a base that served it.
+
+`WorldSites=0` under `[Runtime]` leaves both as the add-on has them.
+
+`LandWarRun --ground-forces <folder> --construction <folder>` runs the add-ons'
+own code from an installed copy in the simulation. Seen so, from both sides: the
+muster places and division kinds above, the starting sites, Red's commander
+building bunkers, radars and point defences near its bases, and works changing
+hands with the ground. NOT seen: buying a division, the build windows, vehicles
+of the military factory and battles over a site, which need the game.
+
+**Speed.** In the simulation the first campaign day takes about 70 s with
+Construction and 30 s without. The time is spent in the add-on's own scouting
+and power grid, which grow with the number of sites. "Pre-generate all" makes
+about 7,700 sites in GCO and is not advised.
 
 ## What changes for a player
 
@@ -130,4 +172,4 @@ is not copied here, only article names.
 ## Tests
 
 `tools/tests/test_land_warfare.py`, `tools/tests/test_gco_land_map.py`, and in the
-review suite `WorldLandTests` and `WorldSidesTests`.
+review suite `WorldLandTests`, `WorldSitesTests` and `WorldSidesTests`.
