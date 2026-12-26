@@ -19,6 +19,10 @@ namespace Sest.RuntimeFixes;
 //    some countries, so a Turkish dam became Russian on the first day. A site the
 //    campaign opened with now falls only when a base that served it has fallen.
 //
+// 3. The first look. The add-on sends a message for every enemy site one side
+//    sees, and in its first look, at the start of a campaign, that is each one
+//    beside a border or a base: 38 at once. Those go on the map without a message.
+//
 // The add-on is optional and may change: without it, or when it no longer has
 // these parts, nothing is patched and it runs as its author made it.
 internal static class WorldSites
@@ -76,7 +80,36 @@ internal static class WorldSites
         Api.Hooks(run, typeof(WorldSites), nameof(BeforeRun), null, HarmonyId, nameof(AfterRun));
         Api.Postfix(make, typeof(WorldSites), nameof(AfterStartSites), HarmonyId);
         Api.Postfix(cutOff, typeof(WorldSites), nameof(AfterCutOff), HarmonyId);
+        FirstLook(a, sites);
         Api.Log("GCO construction sites installed: the land war's countries have theirs");
+    }
+
+    private static FieldInfo nextLook, quiet;
+
+    private static void FirstLook(Assembly a, Type sites)
+    {
+        try
+        {
+            var mod = a.GetType("DCMBuildings.ModState", true);
+            nextLook = F(mod, "NextScout"); quiet = F(sites, "Quiet");
+            var scout = sites.GetMethods(Api.All).Single(m => m.Name == "Scout" && m.IsStatic && m.GetParameters().Length == 2 && m.GetParameters()[1].ParameterType == mod);
+            if (nextLook.FieldType != typeof(DateTime) || !quiet.IsStatic || quiet.FieldType != typeof(bool)) throw new MissingFieldException("captured ModState.NextScout and Installations.Quiet");
+            Api.Hooks(scout, typeof(WorldSites), nameof(BeforeScout), null, HarmonyId, nameof(AfterScout));
+        }
+        catch (Exception ex) { Api.LogFailure("Construction Extension: every site of the first look keeps its message", ex); }
+    }
+
+    internal static void BeforeScout(object __0, object __1, ref bool __state)
+    {
+        __state = false;
+        if (stopped || __1 == null || Gco(__0) == null || (DateTime)nextLook.GetValue(__1) != default(DateTime) || (bool)quiet.GetValue(null)) return;
+        __state = true;
+        quiet.SetValue(null, true);
+    }
+
+    internal static void AfterScout(bool __state)
+    {
+        if (__state) quiet.SetValue(null, false);
     }
 
     private static object Gco(object state)

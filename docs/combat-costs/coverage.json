@@ -620,6 +620,11 @@
         "CurrentYearCost": "1800",
         "Category": "Sonobuoy"
       },
+      "eu_hydef": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
       "eu_litening": {
         "WeaponCosts": "3000000",
         "CurrentYearCost": "3000000",
@@ -4146,6 +4151,11 @@
         "CurrentYearCost": "1870401061",
         "Category": "Merchant"
       },
+      "ger_ffg_meko_a-400_amd": {
+        "VesselCosts": "3464000000",
+        "CurrentYearCost": "3808000000",
+        "Category": "FFG"
+      },
       "hn_elli_f450_r49": {
         "VesselCosts": "197000000",
         "CurrentYearCost": "800000000",
@@ -5810,6 +5820,10 @@
       "fr_super-etendard": {
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
+      },
+      "haf_f-16d_b52a": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
       },
       "haf_mirage_2000-5": {
         "AircraftCosts": "35000000",
@@ -15234,6 +15248,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "haf_f-16d_b52a",
+      "source": "haf_f-16c-bl52plus",
+      "origin": "mapping",
+      "basis": "Two-seat F-16D Block 52+ Advanced of the Hellenic Air Force: the author's own Block 52+ price; no invented premium for the second seat",
+      "fields": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -47710,6 +47735,18 @@
     },
     {
       "kind": "vessel",
+      "target": "ger_ffg_MEKO_A-400_AMD",
+      "source": "ger_ffg_f127",
+      "origin": "mapping",
+      "basis": "The F127 as first designed (MEKO A-400 AMD), kept by its author beside the rebuilt F127: the author's F127 price",
+      "fields": {
+        "VesselCosts": "3464000000",
+        "CurrentYearCost": "3808000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
       "target": "hn_acv_ithaki",
       "origin": "completion",
       "source": null,
@@ -55783,6 +55820,48 @@
         {
           "title": "FY2026 Mandatory Funding Allocation Plan: $40M/22,435 SSQ-53 and $40M/3,076 SSQ-125B are allocation-derived comparators, not individual contract quotes",
           "url": "https://comptroller.war.gov/Portals/45/Documents/news/FY2026_Mandatory_Funding_Allocation_Plan.pdf"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "eu_hydef",
+      "origin": "completion",
+      "source": null,
+      "basis": "surface-to-air missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "2500000",
+        "CurrentYearCost": "2500000",
+        "Category": "SAM"
+      },
+      "completion": {
+        "model": "sam",
+        "historical": "2500000",
+        "current": "2500000",
+        "category": "SAM",
+        "source": null,
+        "basis": "surface-to-air missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1250000",
+        "current_high": "5000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -85444,27 +85523,27 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2648,
-      "historical_known": 2648,
-      "current_known": 2648,
-      "sest_eligible": 157,
-      "sest_historical_known": 157,
-      "sest_current_known": 157,
+      "eligible": 2649,
+      "historical_known": 2649,
+      "current_known": 2649,
+      "sest_eligible": 158,
+      "sest_historical_known": 158,
+      "sest_current_known": 158,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1151,
-      "historical_known": 1151,
-      "current_known": 1151,
+      "eligible": 1152,
+      "historical_known": 1152,
+      "current_known": 1152,
       "sest_eligible": 51,
       "sest_historical_known": 51,
       "sest_current_known": 51,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1025,
-      "historical_known": 1025,
-      "current_known": 1025,
+      "eligible": 1026,
+      "historical_known": 1026,
+      "current_known": 1026,
       "sest_eligible": 39,
       "sest_historical_known": 39,
       "sest_current_known": 39,
@@ -89526,6 +89605,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "eu_hydef",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/eu_hydef.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "2500000",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "surface-to-air missile complete-round proxy",
+          "current": "surface-to-air missile complete-round proxy"
+        },
+        "completion": {
+          "model": "sam",
+          "historical": "2500000",
+          "current": "2500000",
+          "category": "SAM",
+          "source": null,
+          "basis": "surface-to-air missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1250000",
+          "current_high": "5000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2026,
+        "current_low": "1250000",
+        "current_high": "5000000"
       },
       {
         "kind": "weapon",
@@ -164747,6 +164864,30 @@
       },
       {
         "kind": "vessel",
+        "id": "ger_ffg_MEKO_A-400_AMD",
+        "owner": "3575847216",
+        "path": "mods-source/3575847216/vessels/ger_ffg_MEKO_A-400_AMD.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "3464000000",
+        "current": "3808000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ger_ffg_f127",
+          "current": "reviewed catalog mapping: ger_ffg_f127"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ger_ffg_f127; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "ger_fsg_k130_batch1_early",
         "owner": "3575847216",
         "path": "mods-source/3575847216/vessels/ger_fsg_k130_batch1_early.ini",
@@ -196678,6 +196819,30 @@
         "historical_reference_year": null,
         "current_low": "30000000",
         "current_high": "120000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "haf_f-16d_b52a",
+        "owner": "3863050647",
+        "path": "mods-source/3863050647/aircraft/haf_f-16d_b52a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18800000",
+        "current": "60000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: haf_f-16c-bl52plus",
+          "current": "reviewed catalog mapping: haf_f-16c-bl52plus"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: haf_f-16c-bl52plus; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "aircraft",
@@ -238493,12 +238658,12 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1459,
+      "weapon": 1461,
       "vessel": 218,
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7750,
+    "known_fields_preserved": 7754,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -238507,7 +238672,7 @@
       "AAM": 281,
       "Rocket": 43,
       "Pod": 270,
-      "SAM": 342,
+      "SAM": 343,
       "ATGM": 46,
       "Ignore": 32,
       "Other": 79,
@@ -238528,7 +238693,7 @@
       "DD": 37,
       "FF": 45,
       "FS": 20,
-      "FFG": 138,
+      "FFG": 139,
       "LHD": 12,
       "LPA": 1,
       "LPD": 6,
@@ -238589,7 +238754,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1023,
+      "Aircraft": 1024,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

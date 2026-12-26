@@ -194,7 +194,7 @@ there is nothing more to subscribe to.
   (local)       a squadron a flight comes from   SEST Raptor Squadrons
   (local)       a unit a mission places          SEST Replenishment At Sea
 
-3. INSTALL-WIDE LIBRARIES AND UI (24): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
+3. INSTALL-WIDE LIBRARIES AND UI (26): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
 LOAD-ORDER.txt is missing. (Anchor Chain and Euromod - Anchorchain
 Expansion Pack are in list 1 as well: a mod there asks for them. The
 map, salvo and rescue tools are conveniences.)
@@ -208,6 +208,8 @@ map, salvo and rescue tools are conveniences.)
   3819427362    library                          Contact Log
   3839698527    library                          Controls & Settings
   3806686336    library                          Coordinated Strike Tool
+  3849094699    library                          DCM Construction Extension
+  3847479552    library                          DCM: Expanded Ground Forces
   3813157776    library                          Dynamic Campaign Mod
   3784474738    library                          Euromod - Anchorchain Expansion Pack
   3818251045    library                          Group Manager

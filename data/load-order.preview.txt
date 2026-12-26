@@ -227,3 +227,5 @@
  223. 3851022357        [CT] TRAM
  224. 3839698527        Controls & Settings
  225. 3817593145        [CT] UNREP
+ 226. 3847479552        DCM: Expanded Ground Forces
+ 227. 3849094699        DCM Construction Extension

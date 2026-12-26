@@ -8628,7 +8628,7 @@
     "aircraft": 32
    },
    "blue Germany": {
-    "ships": 25,
+    "ships": 26,
     "aircraft": 8
    },
    "blue Netherlands": {
@@ -8637,7 +8637,7 @@
    },
    "blue Greece": {
     "ships": 19,
-    "aircraft": 20
+    "aircraft": 21
    },
    "blue Poland": {
     "ships": 1,
@@ -9138,6 +9138,7 @@
   "haf_f-16c_b50": "Role Fighter, upgraded fourth generation",
   "haf_f-16c_b52a": "Role Fighter, upgraded fourth generation",
   "haf_f-16c_b52p": "Role Fighter, upgraded fourth generation",
+  "haf_f-16d_b52a": "Role Fighter, light fourth generation",
   "haf_f-4e_aup": "Role Fighter, third generation",
   "haf_mirage_2000-5bg": "Role Fighter, upgraded fourth generation",
   "haf_rafale_dg": "Role Fighter, generation 4.5",
@@ -9844,6 +9845,7 @@
   "ger_ffg_f126_ffbnw": "Displacement 10550 t",
   "ger_ffg_f127": "Displacement 13000 t",
   "ger_ffg_f127_batch2": "Displacement 13000 t",
+  "ger_ffg_MEKO_A-400_AMD": "Displacement 13000 t",
   "ger_fsg_k130_batch1_early": "Displacement 1840 t",
   "ger_fsg_k130_batch1_late": "Displacement 1840 t",
   "ger_fsg_k130_batch2_late": "Displacement 1840 t",
@@ -10575,8 +10577,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1796,
-  "values": 1796,
+  "catalogue": 1798,
+  "values": 1798,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

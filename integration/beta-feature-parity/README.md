@@ -566,6 +566,7 @@ leaves it out. `tests/WorldLandTests.cs` covers both.
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
 not change hands on the first day (`integration/land-warfare/README.md`).
+The add-on's first look at the enemy's sites no longer sends a message for each.
 `WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
 stand-ins, because the add-on's own files may not be copied.
 
@@ -576,6 +577,16 @@ button, the note under "NATO icons", and the add-on's "Your divisions" button in
 the left bar. It changes the window's text after the add-on has, only where the
 fault is there. `GroundForcesWindows=0` leaves it out.
 `tests/GroundOrderLineTests.cs` covers it with stand-ins on DCM's own windows.
+
+`runtime/GroundCard.cs` (same switch) gives a division's card in the Shipyard its
+values and the choice of front and nation back. The add-on hooks sixteen DCM
+methods in a row, four are gone in 1.0.7, and at the first missing one it stops.
+The add-on's own hooks go where the method still exists; the nations follow the
+fronts in one list. An add-on that places its hooks itself is left alone.
+`runtime/GroundNames.cs` names divisions for 2028 in GCO ("German", "Russian").
+Both were run with the real add-on in `integration/land-warfare/headless` style,
+as shop and as Career request; nothing of the add-on may be copied here, so the
+suite only checks the words.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>

@@ -37,7 +37,8 @@
    "used_by": "Runtime: F11 combat costs; UI Follow-up: cost catalogue cache, timing observations",
    "images": [
     {"version": "0.8.0", "sha256": "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"},
-    {"version": "0.8.1", "sha256": "961413d14081cf5919b82786909dfe162103355a06ea575b4691b420d29dcfa9", "status": "reviewed", "reviewed": "2026-12-22", "note": "1.2.3 review of the author's 21 Dec update (land unit costs): the Overlay fields MNO reads, Overlay.Update and LoadConfig(bool) are as in 0.8.0; OnGUI differs only in the land category order it passes on"}
+    {"version": "0.8.1", "sha256": "961413d14081cf5919b82786909dfe162103355a06ea575b4691b420d29dcfa9", "status": "reviewed", "reviewed": "2026-12-22", "note": "1.2.3 review of the author's 21 Dec update (land unit costs): the Overlay fields MNO reads, Overlay.Update and LoadConfig(bool) are as in 0.8.0; OnGUI differs only in the land category order it passes on"},
+    {"version": "0.8.2, in the Anchorchain Expansion Pack (3784474738)", "sha256": "f32511855543d3e15cd49b3c46b2a6cc499813a64f3f3acc6404c27abd35f4bd", "status": "reviewed", "reviewed": "2026-12-26", "note": "26 Dec update of the pack: the same tracker as assembly CombatCosts.ACPack with another plugin id, so it can be on beside the standalone 0.8.1. The Overlay fields MNO reads, Overlay.Update, OnGUI and LoadConfig(bool) do what 0.8.1's do; the rest is a newer compiler and log wording"}
    ]
   },
   {
@@ -66,7 +67,8 @@
    "used_by": "UI Follow-up: timing observations only",
    "images": [
     {"version": "27 Oct 2026 capture", "sha256": "37b9301de2f6d19cd5bd7e16f5042aca6eb80979313b3c84a3a26be106ec6f95", "status": "played", "reviewed": "2026-10-27", "note": "R12 review"},
-    {"version": "0.2.4", "sha256": "377864a6acc1313569eaf949aecf2d28590fa0e04e49ab73d7b1b3446ab6b08a", "status": "reviewed", "reviewed": "2026-12-15", "note": "Timing observations hook its MonoBehaviours' parameterless Update, LateUpdate, FixedUpdate and OnGUI only; nothing else is bound"}
+    {"version": "0.2.4", "sha256": "377864a6acc1313569eaf949aecf2d28590fa0e04e49ab73d7b1b3446ab6b08a", "status": "reviewed", "reviewed": "2026-12-15", "note": "Timing observations hook its MonoBehaviours' parameterless Update, LateUpdate, FixedUpdate and OnGUI only; nothing else is bound"},
+    {"version": "26 Dec 2026 capture", "sha256": "2e5c663b964c3eb190aec09218a62269299fe64829dc058ee155071e0ac63f57", "status": "reviewed", "reviewed": "2026-12-26", "note": "Timing observations only, as for 0.2.4"}
    ]
   },
   {

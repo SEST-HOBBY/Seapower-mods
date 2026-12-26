@@ -406,6 +406,12 @@ EXCUSES = {
     "south-korean-land-units": (
         "external", "South Korean armour, artillery and air defence for the world campaign's "
         "land war; no authored mission names it"),
+    "dcm-expanded-ground-forces": (
+        "library", "the divisions, templates and buying windows of the world campaign's land "
+        "war; it has no unit a mission can place"),
+    "dcm-construction-extension": (
+        "library", "bases, power plants and defences the player builds in the world campaign; "
+        "it has no unit a mission can place"),
 }
 
 EVENTS = [

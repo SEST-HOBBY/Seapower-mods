@@ -67,7 +67,10 @@ internal static class WorldLand
 
     internal static void AfterFor(object __0, object __result)
     {
-        if (__result == null || __0 == null || !GcoCampaigns.Is(definitionId.GetValue(__0) as string)) return;
+        if (__0 == null) return;
+        bool gco = GcoCampaigns.Is(definitionId.GetValue(__0) as string);
+        GroundNames.Campaign(gco);
+        if (__result == null || !gco) return;
         WorldSites.Attach(__0.GetType());
         if (stopped) return;
         try { Take(__result, (Dictionary<string, string>)landNations.GetValue(__0), __0); }

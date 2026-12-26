@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.10 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.2.11 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-219 Workshop items. The first group each supply a file a mission or
+221 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -35,6 +35,8 @@ Prithvi TBM and ICBM silos. Keep them subscribed if you play
 them; MNO works with or without them.
 In 1.2.10 S-300PMU2, Modern Radars and BUK-M3 left as well: their
 author merged them into THE REDFOR MOD.
+In 1.2.11 two add-ons of Dynamic Campaign Mod join: DCM: Expanded
+Ground Forces (3847479552) and DCM Construction Extension (3849094699).
 
 Workshop id   supplies                         mod
 
@@ -238,6 +240,8 @@ there until UNREP is updated for that build.
 3819427362    library                          Contact Log
 3839698527    library                          Controls & Settings
 3806686336    library                          Coordinated Strike Tool
+3849094699    library                          DCM Construction Extension
+3847479552    library                          DCM: Expanded Ground Forces
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded

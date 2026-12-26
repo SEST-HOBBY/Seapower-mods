@@ -14,7 +14,7 @@ using System.Runtime.Serialization;
 // add-on does with them: integration/land-warfare/headless (--construction).
 namespace DCMBuildings
 {
-    internal sealed class ModState { }
+    internal sealed class ModState { public DateTime NextScout; }
     internal sealed class Installation { public bool Seeded; public string Side; public double Lat, Lon; }
     internal sealed class InstallationDef { public double nearPortNm, maxFromBaseNm = 100; }
     internal static class Seeding
@@ -37,6 +37,15 @@ namespace DCMBuildings
     internal static class Installations
     {
         internal static string Holder;
+        public static bool Quiet;
+        internal static List<bool> Heard = new List<bool>();
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static void Scout(object s, ModState m)
+        {
+            Heard.Add(!Quiet);
+            m.NextScout = new DateTime(2028, 3, 1);
+            if (Seeding.Fail) throw new InvalidOperationException("as a failing add-on would");
+        }
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static string CutOff(object s, Installation i, InstallationDef d) => Holder;
     }
@@ -106,10 +115,21 @@ static class WorldSitesTests
         DCMBuildings.Installations.Holder = null;
         Check(Fate(ours.Lat, ours.Lon, true) == null, "a site in reach of its own base is left alone");
 
+        // The first look is silent, the next ones are not.
+        var mod = new DCMBuildings.ModState();
+        DCMBuildings.Installations.Scout(state, mod);
+        DCMBuildings.Installations.Scout(state, mod);
+        DCMBuildings.Seeding.Fail = true;
+        try { DCMBuildings.Installations.Scout(state, new DCMBuildings.ModState()); } catch (InvalidOperationException) { }
+        DCMBuildings.Seeding.Fail = false;
+        Check(DCMBuildings.Installations.Heard.SequenceEqual(new[] { false, true, false }) && !DCMBuildings.Installations.Quiet, "only the first look is silent, and messages are on again after an error");
+
         // 5. Other campaigns are not touched.
         Field(campaign, "id").SetValue(definition, "somebody.elses.campaign");
         DCMBuildings.Seeding.Run(state, null);
         Check(!DCMBuildings.Seeding.Seen.Contains("blue finland"), "another campaign keeps the add-on's own reading");
+        DCMBuildings.Installations.Scout(state, new DCMBuildings.ModState());
+        Check(DCMBuildings.Installations.Heard.Last(), "and its messages");
         DCMBuildings.Installations.Holder = "red";
         Check(Fate(off, -140, true) == "red", "and its own rule for sites");
         Console.WriteLine("World sites: " + checks + " checks passed with stand-ins for the Construction Extension; no Unity, nothing drawn, no PC gameplay claim.");

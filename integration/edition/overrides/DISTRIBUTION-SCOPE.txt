@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.10 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.11 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 six Task Force campaigns, their missions, briefings and service records,
@@ -32,10 +32,12 @@ Nuclear weapons (new in 1.2.10): 28 small files named *_SEST_nuclear.ini
 under ammunition_overwrite\. Each sets only the blast values of another
 author's nuclear round and copies no author file.
 
-Game versions: 1.2.10 runs on Sea Power's Default Public Version
+Game versions: 1.2.11 runs on Sea Power's Default Public Version
 (0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
-The DCM Land profile needs two separate Workshop subscriptions; see
-DCM-ADDONS.txt. The standard profile does not.
+The two land add-ons of the world campaign, DCM: Expanded Ground Forces
+(3847479552) and DCM Construction Extension (3849094699), are Required
+Items since 1.2.11. They come from their authors' own Workshop items;
+none of their files is in this one.
 
 Changes from earlier MNO releases that remove author content:
 - The RAAF F-35A is the Modern RAN RAAF F-35A item's own aircraft, model,

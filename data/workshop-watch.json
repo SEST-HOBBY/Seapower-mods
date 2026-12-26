@@ -895,6 +895,16 @@
    "title": "Coordinated Strike Tool"
   },
   {
+   "id": "3849094699",
+   "supplies": "library",
+   "title": "DCM Construction Extension"
+  },
+  {
+   "id": "3847479552",
+   "supplies": "library",
+   "title": "DCM: Expanded Ground Forces"
+  },
+  {
    "id": "3813157776",
    "supplies": "library",
    "title": "Dynamic Campaign Mod"
@@ -2250,6 +2260,16 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/haf_f-16c_viper_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-16d_b52a": {
+   "unit": "haf_f-16d_b52a",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16d_b52a_SEST_aar.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -9990,10 +10010,20 @@
    "unit": "ger_ffg_f127_batch2",
    "supplier": "3575847216",
    "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/ger_ffg_f127_batch2_Reload_SEST.ini"
+   ]
+  },
+  "vessels/ger_ffg_meko_a-400_amd": {
+   "unit": "ger_ffg_MEKO_A-400_AMD",
+   "supplier": "3575847216",
+   "mno_copy": false,
    "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"
+    "vessels_overwrite/ger_ffg_MEKO_A-400_AMD_CrossDeck_SEST.ini"
    ]
   },
   "vessels/ger_fsg_k130_batch1_early": {
@@ -20109,9 +20139,9 @@
   }
  },
  "stats": {
-  "required_items": 219,
-  "units_named": 3481,
-  "units_from_required_items": 1987,
+  "required_items": 221,
+  "units_named": 3485,
+  "units_from_required_items": 1989,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },
@@ -20293,6 +20323,8 @@
   "3819427362": "Contact Log",
   "3839698527": "Controls & Settings",
   "3806686336": "Coordinated Strike Tool",
+  "3849094699": "DCM Construction Extension",
+  "3847479552": "DCM: Expanded Ground Forces",
   "3813157776": "Dynamic Campaign Mod",
   "3818251045": "Group Manager",
   "3790594162": "Identify Expanded",

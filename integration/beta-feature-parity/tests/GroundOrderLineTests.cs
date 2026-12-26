@@ -102,6 +102,20 @@ static class GroundOrderLineTests
         Check(repair("StrategyBar.xaml", bar.Replace("x:Key=\"BarRow\"", "x:Key=\"StrategyButton\"")) == null, "the bar of an earlier version was changed");
         fix.GetMethod("Clicked", All).Invoke(null, new object[] { true });
         Check((bool)AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "DCMGroundForces").GetType("DCMGroundForces.DivisionsTab").GetField("Open", All).GetValue(null), "the row does not open the add-on's window");
+
+        // The Shipyard's card and the names of 2028.
+        var label = fix.Assembly.GetType("Sest.RuntimeFixes.GroundCard", true).GetMethod("Label", All);
+        Check((string)label.Invoke(null, new object[] { "GOES TO" }) == "Goes to" && (string)label.Invoke(null, new object[] { "VS THEM" }) == "Against them", "a label of the card");
+        var names = fix.Assembly.GetType("Sest.RuntimeFixes.GroundNames", true);
+        Func<bool, string, string, string> name = (gco, nation, word) =>
+        {
+            names.GetField("today", All).SetValue(null, gco);
+            var call = new object[] { nation, word };
+            names.GetMethod("After", All).Invoke(null, call);
+            return (string)call[1];
+        };
+        Check(name(true, "Germany", "West German") == "German" && name(true, "Russia", "Russia") == "Russian" && name(true, "Norway", "Norwegian") == "Norwegian", "a name of 2028");
+        Check(name(false, "Germany", "West German") == "West German", "another campaign's names were changed");
         Check(!(bool)fix.GetField("stopped", All).GetValue(null), "the repair stopped");
     }
 
