@@ -2,7 +2,11 @@
 
 What to find out: how much of the once-a-second freeze is the units' target
 checks and missile range work, and how much `RangeMemo` and `SpreadUnitChecks`
-take off. Neither has been run in the game yet.
+take off.
+
+Run A, 26 December 2026, the owner's save, 42 units, 1x: 864 checks took 9 ms
+in 30 s, so the checks themselves cost next to nothing. 1,810 missile range
+questions took 14.2 s, about 8 ms each, asked for outside the timed checks.
 
 Reported on 26 December 2026 with MNO 1.2.8 on the public beta: a Global
 Command Operations battle in the Eastern Mediterranean, 43 contacts rising to
@@ -27,6 +31,9 @@ Restart the game after changing `sest_runtime.ini`.
 - `unit target checks:` in the log, every 30 s: time of the checks, the worst
   step, steps over 100 ms, how many range questions were reused, and the time
   spent working out the rest.
+- `missile range work by weapon:`, after it: the weapons the time went on, and
+  for the slow answers which part of the game asked (two methods, the asker and
+  its caller).
 - `Stutter cost a frame`: `SeaPower.GameMain.FixedUpdate` and its parts
   (`AI.OnFixedUpdate`, `TaskforceManager.OnFixedUpdate`, the two `JobPerformer`
   lines, `RollingReplayManager.OnFixedStep`, `GameFixedUpdater.fixedUpdate`).
