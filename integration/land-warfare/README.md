@@ -121,7 +121,8 @@ mod with the members it moves to; otherwise the add-on loads as published.
 `GroundForcesWindows=0` under `[Runtime]` leaves Ground Forces' windows as they are.
 The log line "Divisions: the strategy strip's WAR group was not found" is Ground
 Forces' own and harmless: it looks for the old left bar.
-Both add-ons are optional.
+Both are optional in MNO 1.2.10 and Required Items in the update after it
+(`REQUIRED-ITEMS.md`).
 
 **Speed.** In the simulation the first campaign day takes about 70 s with
 Construction and 30 s without. The time is spent in the add-on's own scouting
