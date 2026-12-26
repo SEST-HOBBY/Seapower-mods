@@ -24791,17 +24791,12 @@
           "tier": "antiship"
         },
         {
-          "unit": "usa_dark_eagle_battery_ssm",
-          "name": "Dark Eagle battery",
-          "tier": "antiship"
-        },
-        {
           "unit": "usa_sam_site_pac-3_small",
           "name": "Patriot PAC-3",
           "tier": "long"
         },
         {
-          "unit": "usa_ifpc_sam_launcher",
+          "unit": "usa_ifpc_usa-8nm_sam",
           "name": "IFPC Enduring Shield",
           "tier": "short"
         },

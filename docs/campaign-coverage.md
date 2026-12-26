@@ -229,7 +229,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `type-12-ssm` | Type 12 SSM-ER Anti-Ship Missile System | `unit` | jp_12ssmht | Range Week |
 | `u-2` | U-2 "Dragon Lady" | `unit` | usaf_u-2_1960 | Before the Lifeline |
 | `ultimate-missile-workshop` | Ultimate Missile Workshop | `external` | a missile rebalance placed below every mod it duplicates on the player's call: its 95 contested rounds load from the mods that field them, and no unit in the collection hangs the 16 rounds only it ships | - |
-| `us-army-long-range-fires` | US Army Long Range Fires | `external` | Typhon, Dark Eagle and IFPC launchers for the world campaign's ground forces and the mission editor; no authored mission places them | - |
+| `us-army-long-range-fires` | US Army Long Range Fires | `external` | Typhon, Dark Eagle (land attack) and IFPC launchers for the world campaign's ground forces and the mission editor; no authored mission places them | - |
 | `us-naval-aviation` | United States Naval Aviation | `unit` | usmc_kc-130j | The Open Door |
 | `us-navy-2027` | U.S. Navy 2027 Capabilities mod | `unit` | usn_ddg_arleigh_flt3_2027 | Fujian's Shadow |
 | `vh-3d-marine-one` | VH-3D Marine One MOD | `unit` | usmc_vh-3d | Flight Deck Day |

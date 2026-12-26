@@ -8600,11 +8600,6 @@
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
       },
-      "usa_dark_eagle_battery_ssm": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
       "usa_dark_eagle_tel": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
@@ -8630,9 +8625,9 @@
         "CurrentYearCost": "5000000",
         "Category": "SAM platform"
       },
-      "usa_ifpc_sam_launcher": {
-        "LandCosts": "5000000",
-        "CurrentYearCost": "5000000",
+      "usa_ifpc_usa-8nm_sam": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
         "Category": "SAM platform"
       },
       "usa_ifv_bradley": {
@@ -38213,48 +38208,6 @@
     },
     {
       "kind": "land",
-      "target": "usa_dark_eagle_battery_ssm",
-      "origin": "completion",
-      "source": null,
-      "basis": "one missile launch platform/site, excluding separately costed missiles",
-      "fields": {
-        "LandCosts": "20000000",
-        "CurrentYearCost": "20000000",
-        "Category": "Missile site"
-      },
-      "completion": {
-        "model": "missile_site",
-        "historical": "20000000",
-        "current": "20000000",
-        "category": "Missile site",
-        "source": null,
-        "basis": "one missile launch platform/site, excluding separately costed missiles",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "10000000",
-        "current_high": "40000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "land",
       "target": "usa_dark_eagle_tel",
       "origin": "completion",
       "source": null,
@@ -38465,28 +38418,28 @@
     },
     {
       "kind": "land",
-      "target": "usa_ifpc_sam_launcher",
+      "target": "usa_ifpc_usa-8nm_sam",
       "origin": "completion",
       "source": null,
-      "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+      "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
       "fields": {
-        "LandCosts": "5000000",
-        "CurrentYearCost": "5000000",
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
         "Category": "SAM platform"
       },
       "completion": {
-        "model": "sam_launcher",
-        "historical": "5000000",
-        "current": "5000000",
+        "model": "land_sam",
+        "historical": "12000000",
+        "current": "12000000",
         "category": "SAM platform",
         "source": null,
-        "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+        "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
         "source_id": "policy",
         "historical_year": 2026,
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "confidence": "rough model",
-        "current_low": "2500000",
-        "current_high": "10000000",
+        "current_low": "6000000",
+        "current_high": "24000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -85565,12 +85518,12 @@
       "unknown": []
     },
     "land": {
-      "eligible": 632,
-      "historical_known": 632,
-      "current_known": 632,
-      "sest_eligible": 34,
-      "sest_historical_known": 34,
-      "sest_current_known": 34,
+      "eligible": 631,
+      "historical_known": 631,
+      "current_known": 631,
+      "sest_eligible": 33,
+      "sest_historical_known": 33,
+      "sest_current_known": 33,
       "unknown": []
     }
   },
@@ -230911,44 +230864,6 @@
       },
       {
         "kind": "land",
-        "id": "usa_dark_eagle_battery_ssm",
-        "owner": "SEST_World_Campaign",
-        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/usa_dark_eagle_battery_ssm.ini",
-        "category": "Missile site",
-        "type": "MissileSite",
-        "historical": "20000000",
-        "current": "20000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "one missile launch platform/site, excluding separately costed missiles",
-          "current": "one missile launch platform/site, excluding separately costed missiles"
-        },
-        "completion": {
-          "model": "missile_site",
-          "historical": "20000000",
-          "current": "20000000",
-          "category": "Missile site",
-          "source": null,
-          "basis": "one missile launch platform/site, excluding separately costed missiles",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "10000000",
-          "current_high": "40000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "10000000",
-        "current_high": "40000000"
-      },
-      {
-        "kind": "land",
         "id": "usa_dark_eagle_tel",
         "owner": "3854695894",
         "path": "mods-source/3854695894/land_units/usa_dark_eagle_tel.ini",
@@ -231139,41 +231054,41 @@
       },
       {
         "kind": "land",
-        "id": "usa_ifpc_sam_launcher",
+        "id": "usa_ifpc_usa-8nm_sam",
         "owner": "SEST_World_Campaign",
-        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/usa_ifpc_sam_launcher.ini",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/usa_ifpc_usa-8nm_sam.ini",
         "category": "SAM platform",
         "type": "SAM",
-        "historical": "5000000",
-        "current": "5000000",
+        "historical": "12000000",
+        "current": "12000000",
         "field_methods": {
           "historical": "rough model",
           "current": "rough model"
         },
         "field_sources": {
-          "historical": "one separate SAM launcher vehicle/trailer, ammunition excluded",
-          "current": "one separate SAM launcher vehicle/trailer, ammunition excluded"
+          "historical": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "current": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded"
         },
         "completion": {
-          "model": "sam_launcher",
-          "historical": "5000000",
-          "current": "5000000",
+          "model": "land_sam",
+          "historical": "12000000",
+          "current": "12000000",
           "category": "SAM platform",
           "source": null,
-          "basis": "one separate SAM launcher vehicle/trailer, ammunition excluded",
+          "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
           "source_id": "policy",
           "historical_year": 2026,
           "historical_basis": "2026 replacement proxy; IOC unknown",
           "confidence": "rough model",
-          "current_low": "2500000",
-          "current_high": "10000000",
+          "current_low": "6000000",
+          "current_high": "24000000",
           "disposition": "counted"
         },
         "disposition": "counted",
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "historical_reference_year": 2026,
-        "current_low": "2500000",
-        "current_high": "10000000"
+        "current_low": "6000000",
+        "current_high": "24000000"
       },
       {
         "kind": "land",
@@ -238690,7 +238605,7 @@
       "weapon": 1457,
       "vessel": 218,
       "aircraft": 248,
-      "land": 1237
+      "land": 1235
     },
     "known_fields_preserved": 7752,
     "category_counts": {
@@ -238791,7 +238706,7 @@
       "Vehicle": 139,
       "SAM platform": 130,
       "Airbase": 54,
-      "Missile site": 70,
+      "Missile site": 69,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,

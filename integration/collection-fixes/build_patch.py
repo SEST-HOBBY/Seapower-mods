@@ -1108,6 +1108,7 @@ def main():
     clean_ammunition_overwrite()
     malice = build_aim424()
     missiles = build_missile_models()
+    dark_eagle = build_dark_eagle()
     flags = build_nation_flags()
     returned = build_stale_vanilla_files()
     built.extend(build_ford_wing_variants())
@@ -1121,6 +1122,7 @@ def main():
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
     print(f"  + {len(added)} sensor definitions no mod supplied: {', '.join(added)}")
+    print(f"  + {dark_eagle}: Dark Eagle fires at land targets without a datalink")
     print(f"  + {len(radars)} radar(s) with a Role or Type the game cannot read, corrected: {', '.join(radars)}")
     print(f"  + sensors.ini: {len(e7a_restored)} section(s) taken back from the E-7A item's pre-0.9.0 copy "
           f"({', '.join(f'{n} from {k}' for k, n in sorted(e7a_sources.items()))})")
@@ -3017,8 +3019,8 @@ def aim424_laid(uid, spec, sest, nozzle, own):
 
 def clean_ammunition_overwrite():
     """Empty ammunition_overwrite/ once, before build_aim424 and
-    build_missile_models write into it. The folder is theirs alone, and each
-    leaves the other's files in place."""
+    build_missile_models write into it. The folder is theirs and
+    build_dark_eagle's alone, and each leaves the others' files in place."""
     out_dir = OUT / "ammunition_overwrite"
     if out_dir.is_dir():
         for stale in out_dir.glob("*.ini"):
@@ -3115,6 +3117,46 @@ def build_aim424():
                      for sec, keys in laid.items() for k, v in keys.items())
         done.append(f"{uid} ({differ} of {total} keys changed)")
     return done
+
+
+# ------------------------------------------ Dark Eagle: a land-attack round
+# US Army Long Range Fires (3854695894) flies its LRHW with no seeker
+# (GuidanceType=0) on radio command from the battery. The game holds such a
+# round to the launcher's radar horizon (WeaponSystemLauncher.CalculateHorizon:
+# GuidanceType None with RadioCommand), some 20 to 30 nm on the ground, and to
+# its fire control radar's view of a ship. The round's least range is 50 nm, so
+# "Target too far" is the answer for every target. Only CecMod (3835062590)
+# lifts that, and CecMod is not in MNO. Euromod's own Navy round of the same
+# glide body, usn_ircps, has no link and strikes land only: the same three keys
+# make Dark Eagle fire. Without a seeker or a link it cannot follow a ship.
+DARK_EAGLE = ("3854695894", "usa_lrhw", {
+    "General": {"CanNotAttackTypes": ("Submarine", "Vessel,Submarine")},
+    "Guidance": {"MidCourseCorrection": ("1", "0"), "LocalTerminalOnly": ("True", "False")}})
+
+
+def build_dark_eagle():
+    """ammunition_overwrite/usa_lrhw_SEST.ini. Stops the build when the author
+    changes one of the keys it sets."""
+    mod, uid, changes = DARK_EAGLE
+    rel = f"ammunition/{uid}.ini"
+    own = ini_values(read(mod, rel))
+    lines = [f"#!extend {rel}", "",
+             "# SEST Collection Fixes: Dark Eagle strikes land targets.",
+             "# Its round has no seeker and is steered by radio command, which the game",
+             "# holds to the launcher's radar horizon: below the round's 50 nm least range,",
+             "# so every launch was refused as 'Target too far'. These are the values of",
+             "# Euromod's Navy round of the same glide body (usn_ircps)."]
+    for sec, keys in changes.items():
+        lines += ["", f"[{sec}]"]
+        for key, (theirs, ours) in keys.items():
+            if own.get(key) != [theirs]:
+                sys.exit(f"{uid}: the author now has {key}={own.get(key)}, not {theirs} - "
+                         "re-check whether Dark Eagle still needs the stub")
+            lines.append(f"{key}={ours}")
+    out_dir = OUT / "ammunition_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{uid}_SEST.ini").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return uid
 
 
 # -------------------------- Enemy missiles drawn with another weapon's model

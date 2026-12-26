@@ -110,14 +110,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-253 of the unit files here are another author's file with
+252 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 253 below
+every file of its kind in the collection, and the 252 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -288,8 +288,7 @@ listed whatever the percentage: they are still that author's.
        99%  ammunition/usn_agm-84d.ini
 
   FAMM and MACE Loadouts  (workshop 3849836588)
-       90%  land_units/usa_dark_eagle_battery_ssm_variants.ini from usa_agm-188a_container_launcher_variants.ini
-       90%  land_units/usa_ifpc_sam_launcher_variants.ini from usa_agm-188a_container_launcher_variants.ini
+       90%  land_units/usa_ifpc_usa-8nm_sam_variants.ini from usa_agm-188a_container_launcher_variants.ini
        90%  land_units/usa_typhon_battery_ssm_variants.ini from usa_agm-188a_container_launcher_variants.ini
 
   French Air Force  (workshop 3758943352)
