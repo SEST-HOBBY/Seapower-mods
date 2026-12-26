@@ -16,7 +16,7 @@ See docs/combat-costs/README.md for runtime support and PC acceptance; a data au
 weapon: 2648 references, 2648 historical and 2648 current prices
 vessel: 1151 references, 1151 historical and 1151 current prices
 aircraft: 1025 references, 1025 historical and 1025 current prices
-land: 630 references, 630 historical and 630 current prices
+land: 629 references, 629 historical and 629 current prices
 
 The generated cost-list.md, cost-list.csv and coverage.json give every reference, price and provenance.
 Source policy: integration/combat-costs/coverage-policy.json. Rebuild after new Workshop/vanilla exports.

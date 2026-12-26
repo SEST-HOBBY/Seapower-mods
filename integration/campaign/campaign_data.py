@@ -389,7 +389,7 @@ EXCUSES = {
         "external", "the Republic of Singapore Navy's frigates and littoral mission vessels; "
         "the world campaign bases them at Changi, and no authored mission names them"),
     "us-army-long-range-fires": (
-        "external", "Typhon, Dark Eagle and IFPC launchers for the world campaign's ground "
+        "external", "Typhon, Dark Eagle (land attack) and IFPC launchers for the world campaign's ground "
         "forces and the mission editor; no authored mission places them"),
     "modern-hellenic-air-force": (
         "external", "the Hellenic Air Force, outside the authored missions' theatres; the "

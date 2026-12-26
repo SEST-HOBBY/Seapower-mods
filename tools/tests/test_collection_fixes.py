@@ -1157,11 +1157,11 @@ class EnemyMissileModels(unittest.TestCase):
             self.skipTest("SEST Collection Fixes not built")
         self.assertEqual(on_disk, self.built)
 
-    def test_the_consolidated_folder_will_hold_sixteen(self):
+    def test_the_consolidated_folder_will_hold_seventeen(self):
         # integration/dist is refreshed only by the full rebuild
         # (tools/build_all.py), so this reads what consolidate_packs stages from
         # the per-pack outputs, not dist: the folder's files in every source
-        # pack. dist holds these 16 once the rebuild has run. SEST Stat Fixes'
+        # pack. dist holds these 17 once the rebuild has run. SEST Stat Fixes'
         # <round>_SEST_stat.ini figure stubs share the folder and are counted by
         # tools/tests/test_stat_fixes.py instead. SEST Nuclear Weapons' are in test_nuclear_weapons.py.
         if not any((FIXES / "ammunition_overwrite" / n).exists() for n in self.built):
@@ -1169,8 +1169,21 @@ class EnemyMissileModels(unittest.TestCase):
         cp = consolidator()
         names = sorted({p.name for pack in cp.source_packs() if pack.name not in ("SEST_Stat_Fixes", "SEST_Nuclear_Weapons")
                         for p in (pack / "ammunition_overwrite").glob("*") if p.is_file()})
-        self.assertEqual(names, sorted(self.AIM424 + tuple(self.built)))
-        self.assertEqual(len(names), 16)
+        self.assertEqual(names, sorted(self.AIM424 + tuple(self.built) + ("usa_lrhw_SEST.ini",)))
+        self.assertEqual(len(names), 17)
+
+    def test_dark_eagle_strikes_land_without_a_link(self):
+        # A seekerless round on radio command is held to the launcher's radar
+        # horizon, below this one's 50 nm least range: it never fired.
+        sys.path.insert(0, str(ROOT / "integration"))
+        from common.effective_ini import effective
+        if not (FIXES / "ammunition_overwrite/usa_lrhw_SEST.ini").exists():
+            self.skipTest("SEST Collection Fixes not built")
+        e = effective("ammunition/usa_lrhw.ini")
+        self.assertEqual((e.get("Guidance", "GuidanceType"), e.get("Guidance", "MidCourseCorrection"),
+                          e.get("General", "CanNotAttackTypes"), e.get("General", "LandAttackCapability"),
+                          e.get("Guidance", "MaxLaunchRange")),
+                         ("0", "0", "Vessel,Submarine", "All", "1500.0"))
 
     def test_neither_builder_deletes_the_others_files(self):
         def names(out):

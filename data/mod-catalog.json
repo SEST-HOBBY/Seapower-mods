@@ -3677,7 +3677,7 @@
         "us-naval-aviation (3737267013)"
       ],
       "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
-      "notes": "Typhon (Tomahawk Block Va and SM-6), Dark Eagle (LRHW) and IFPC Enduring Shield launchers, a battery operations centre and two complete batteries as single units. No launcher has a radar: other units must find the target. Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+      "notes": "Typhon (Tomahawk Block Va and SM-6), Dark Eagle (LRHW) and IFPC Enduring Shield launchers, a battery operations centre and two complete batteries as single units. No launcher has a radar: other units must find the target. In MNO Dark Eagle strikes land targets only (its round has no seeker, and its ship attack needs CecMod). Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
     },
     {
       "id": "modern-hellenic-air-force",

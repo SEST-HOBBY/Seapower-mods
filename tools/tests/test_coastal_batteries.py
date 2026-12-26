@@ -19,6 +19,14 @@ class CoastalBatteries(unittest.TestCase):
         for theirs in ("usa_typhon_battery", "usa_dark_eagle_battery", "pla_yj-12_tel", "wp_k300p_tel"):
             self.assertEqual(cb.dcm_kind(theirs), "aa", theirs)
 
+    def test_dark_eagle_is_not_sold_as_a_base_defence(self):
+        self.assertFalse([o for offers in cb.OFFERS.values() for o in offers if "dark_eagle" in o[0]])
+        self.assertEqual(list(cb.PACK.glob("land_units/*dark_eagle*")), [])
+
+    def test_ifpc_shows_dcms_short_range(self):
+        # DCM 1.0.7 Invasions.SamRangeNm: "sa-8" is 6 nm, an unknown SAM 20 nm.
+        self.assertTrue([o for o in cb.OFFERS["US"] if "IFPC" in o[1] and "sa-8" in o[0]])
+
     def test_the_campaign_sells_them(self):
         world = json.loads(GCO.read_text(encoding="utf-8"))
         self.assertEqual({n: [(o["unit"], o["name"], o["tier"]) for o in offers]
