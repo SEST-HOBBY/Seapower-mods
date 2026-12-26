@@ -1,0 +1,71 @@
+# MNO Runtime files (in runtime/) that must stay free of Sea Power, Unity, any
+# mod framework and reflection, so they can be used outside this game.
+# Checked by tools/check_portable_code.py, which says what to do when a file
+# here has to change. To add a file, add its name and run the check.
+
+# Written by hand
+AuthorImages.cs
+BattleAirSectionRules.cs
+CableTapSidecar.cs
+CampaignIceRules.cs
+CampaignIntelPicture.cs
+ClimateSidecar.cs
+CombatAmount.cs
+CombatGameRecord.cs
+CombatPrice.cs
+CombatPrices.cs
+CombatSideRecord.cs
+ContactHostScope.cs
+CostBounds.cs
+CostCompactRules.cs
+CostLineKind.cs
+CostReportLine.cs
+DcmContracts.cs
+DcmImages.cs
+DeckStockRules.cs
+EditorDefaultsRules.cs
+EditorPlaceZoomRules.cs
+GameBuilds.cs
+GcoCampaigns.cs
+GeneratedForcesRules.cs
+IceShelfRules.cs
+IcebergField.cs
+IniSaveRules.cs
+InventoryLedger.cs
+LoadOrderOfferRules.cs
+LoadoutMergeRules.cs
+LocalWeatherPolicy.cs
+MapCursorRules.cs
+Metoc.cs
+MetocLive.cs
+MissionEndRules.cs
+MissionWeatherMapRules.cs
+MissionWeatherRules.cs
+PlacedWeatherRules.cs
+Policy.cs
+RegionalWatch.cs
+SeaIceMapRules.cs
+SeaIceModel.cs
+SeaIceRules.cs
+SeaIceWake.cs
+StartupClock.cs
+StormMapGeometry.cs
+StormSidecar.cs
+StrikePanelViewModel.cs
+TopoCampaignRules.cs
+UiStartupGate.cs
+UncrewedRules.cs
+UnitRulesRules.cs
+UnrepHandoffRules.cs
+WeatherGridRules.cs
+WeatherGrids.cs
+WorldShipyardYears.cs
+ZoneSensorRules.cs
+
+# Generated data
+GeneratedForcesData.g.cs
+IceFeaturesData.g.cs
+SeaIceAntarcticData.g.cs
+SeaIceArcticData.g.cs
+SeaIceData.g.cs
+UnitRulesData.g.cs
