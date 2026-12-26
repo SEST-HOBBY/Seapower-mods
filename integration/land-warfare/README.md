@@ -97,6 +97,15 @@ building bunkers, radars and point defences near its bases, and works changing
 hands with the ground. NOT seen: buying a division, the build windows, vehicles
 of the military factory and battles over a site, which need the game.
 
+**What fails with Dynamic Campaign Mod 1.0.7** (play test on the Public Beta,
+26 December 2026). Construction Extension 0.9.2, last updated on 20 December,
+was made for an earlier version: 1.0.7 no longer has
+`OptionTab`, `OptionsViewModel.Tabs` and `Select`, the four tab properties of
+`BaseScreenViewModel`, or the `StripWindowViewModel` constructor with four
+parameters that most of the add-on's windows are opened with. Expanded Ground Forces 2.7.1 names nothing 1.0.7 lacks,
+yet leaves the shipyard's Request button blank; the cause is not known. Both
+stay optional until they are updated or bridged and the play test passes.
+
 **Speed.** In the simulation the first campaign day takes about 70 s with
 Construction and 30 s without. The time is spent in the add-on's own scouting
 and power grid, which grow with the number of sites. "Pre-generate all" makes

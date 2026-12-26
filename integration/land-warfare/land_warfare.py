@@ -110,6 +110,9 @@ def check_land(data):
             problems.append(f'{name}: its corps is the enemy\'s')
         if 'host' in formation and formation['host'] not in lands(data):
             problems.append(f'{name}: no such land {formation["host"]}')
+        home = next((land for land in lands(data).values() if land['nation'] == formation['nation']), None)
+        if 'host' not in formation and home and 'extent' in home and not inside(home['extent'], *formation['at']):
+            problems.append(f'{name}: its garrison is outside the land grid of its country')
         if formation['type'] not in data['armies']['types'] or formation['nation'] not in armies:
             problems.append(f'{name}: no such type or army')
         if (formation['basis'] == 'named') != ('page' in formation):
