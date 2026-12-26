@@ -27,8 +27,8 @@ namespace Sest.RuntimeFixes;
 // Soviet. Nothing else changes: no file or book is edited, a book that gains a
 // Russian navy is used as it is (the prefix then passes "Russia" through), and
 // a Career officer whose save already holds a navy keeps it (1.0.5's
-// PlayerCommander.NavyOf reads PlayerCharacter.Navy first). Iran still takes
-// the side's first navy, as DCM decides.
+// PlayerCommander.NavyOf reads PlayerCharacter.Navy first). Iran and the
+// other nations without a navy get theirs from WorldCommanders (addNavies).
 //
 // Hash-locked to the reviewed DCM images (data/dcm-images.json); BetaApiTests
 // pins NavyOfNation and its callers (BetaApiTests.WorldRussianNavy.cs). It

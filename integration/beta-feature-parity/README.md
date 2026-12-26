@@ -526,6 +526,9 @@ later only, the start window with steps.
   it runs, so that is a note only.
 - A line-up needs a main naval base and a Career start on each side; the panel
   says which is missing.
+- Dynamic Campaign Mod logs "Story war_breaks_out: no paper for side ..." when a GCO war
+  starts, with GCO's own sides too: GCO names no newspaper, and DCM's four are 1972
+  and 1985 papers whose stories name Soviet forces. No page is printed.
 - `WorldNationSides=0` under `[Runtime]` leaves the list out; it is on when the
   line is absent, so the shipped file is unchanged.
 
@@ -629,7 +632,8 @@ Known effects, all DCM's own behaviour with a real book:
 - Career navies (`PlayerCommander.NavyOf`, DCM's data): US usn, UK rn, France
   marine_nationale, Japan jmsdf, Australia ran, China plan. DCM's book has no
   navy for India, Russia or Iran, so they take the first navy of their side's
-  nations: India usn, Russia plan, Iran plan. SEST adds no mapping here.
+  nations: India usn, Russia plan, Iran plan. SEST adds no mapping here
+  (since 26 Dec `WorldCommanders.cs` gives India and Iran their own, `addNavies` below).
 - A Career or Theatre save made under the built-in book stores the navy id
   "navy". It still loads: DCM null-checks every lookup of a stored id. The
   player's navy becomes his nation's (as above) and an already drawn
@@ -742,6 +746,14 @@ against DCM's book in `mods-source/3813157776` and ships it as
   Craven -> Risk-averse, Fighter director -> Air battle manager, ...), and the
   enemy dossier lines say they/their. The navy `soviet`, which GCO's Russian
   fleets use, is named the Russian Navy.
+- `addNavies` (26 Dec): navies for the 21 GCO nations DCM's book has none for
+  (India, Iran, Pakistan, Spain, Brazil, ...). DCM gave their officers the
+  first navy of their side, else the book's first: "United States Navy" and
+  its faces for an Indian captain against the US and China. Each has its name,
+  ranks and invented officers' names; they stand after DCM's own, and one is
+  left out once DCM's book lists its nation. They have no portraits until SEST
+  adds some with their id, so DCM shows none ("This navy has no portraits
+  yet"). An officer already in a save keeps the navy in the save.
 
 Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
 whose wording names a trait its book lacks, so a DCM update that renamed one

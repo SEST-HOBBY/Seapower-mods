@@ -144,8 +144,8 @@ static class WorldCommandersTests
 
         // The shipped manifest parses, and a wrong format is refused.
         object parsed = Call(hook, "Parse", new[] { typeof(string) }, File.ReadAllText(shipped));
-        Check(((IList)Get(parsed, "Hide")).Count == 19 && ((IList)Get(parsed, "Portraits")).Count == ownShipped.Count && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1,
-              "The shipped manifest reads as 19 hidden portraits, " + ownShipped.Count + " SEST ones, 27 traits and 1 navy");
+        Check(((IList)Get(parsed, "Hide")).Count == 19 && ((IList)Get(parsed, "Portraits")).Count == ownShipped.Count && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1 && ((IList)Get(parsed, "Added")).Count == 21,
+              "The shipped manifest reads as 19 hidden portraits, " + ownShipped.Count + " SEST ones, 27 traits, 1 navy reworded and 21 added");
         bool refused = false;
         try { Call(hook, "Parse", new[] { typeof(string) }, "{ \"format\": 2 }"); } catch (InvalidDataException) { refused = true; }
         Check(refused, "A manifest of another format is refused");
@@ -234,7 +234,23 @@ static class WorldCommandersTests
         Check(Items(gcoBook, "traits").Count == 44 && Items(gcoBook, "traits").Count(t => !Items(dcmBook, "traits").Contains(t)) == 27, "GCO's book has all 44 traits, 27 of them reworded copies");
         Check((string)Get(Call(gcoBook, "Navy", new[] { typeof(string) }, "soviet"), "name") == "Russian Navy" && (string)Get(Call(dcmBook, "Navy", new[] { typeof(string) }, "soviet"), "name") == "Soviet Navy",
               "The navy soviet is the Russian Navy in GCO and stays the Soviet Navy in DCM's book");
-        Check(Items(gcoBook, "navies").Count == 29, "GCO's book keeps all 29 navies");
+        Check(Items(gcoBook, "navies").Count == 50 && Items(dcmBook, "navies").Count == 29, "GCO's book has DCM's 29 navies and 21 of its own; DCM's keeps 29");
+        Check((string)Get(Items(gcoBook, "navies")[0], "id") == "usn", "DCM's own navies come first, so its last resort is unchanged");
+        // DCM's own check of a book, and its own lookups for every GCO nation.
+        Call(gcoBook, "Validate", new[] { typeof(string) }, "GCO's book");
+        var nations = ((IEnumerable)Get(loaded, "sides")).Cast<object>().SelectMany(s => ((IEnumerable)Get(s, "nations")).Cast<string>()).ToList();
+        var without = nations.Where(n => n != "Russia" && Call(gcoBook, "NavyOfNation", new[] { typeof(string) }, n) == null).ToList();
+        Check(nations.Count == 43 && without.Count == 0, "Every GCO nation but Russia (WorldRussianNavy) has a navy of its own" + string.Concat(without.Select(n => " " + n)));
+        foreach (var kv in new Dictionary<string, string> { ["India"] = "Indian Navy", ["Iran"] = "Islamic Republic of Iran Navy", ["US"] = "US Navy" })
+        {
+            object navy = Call(player, "NavyOf", new[] { definition, typeof(string) }, loaded, kv.Key);
+            Check((string)Get(navy, "name") == kv.Value, "DCM gives an officer of " + kv.Key + " the " + kv.Value);
+            string officer = (string)Call(player, "DrawName", new[] { navy.GetType(), typeof(string) }, navy, "test/" + kv.Key);
+            Check(((IEnumerable)Get(navy, "last")).Cast<string>().Any(officer.EndsWith), "and a name from that navy's list (" + officer + ")");
+        }
+        Check(Call(gcoBook, "Portrait", new[] { typeof(string), typeof(string), typeof(int), typeof(int), typeof(string) }, "indian", "captain", 2028, 7, null) == null,
+              "An added navy without portraits shows none, not another country's");
+        Check(Lines("21 navies added for nations without one") == 1, "The line counts the added navies");
 
         // Again: a new book for the new definition, the line said once.
         object again = Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders");

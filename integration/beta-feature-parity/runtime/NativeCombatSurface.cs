@@ -371,6 +371,20 @@ internal static class NativeCombatSurface
 			{
 				ApplyBounds(live, initial: true);
 			}
+			// The game's window lets its content grow sideways, so text wraps only
+			// inside a width of its own: the window's, less margins and scroll bar.
+			float inside = NativeCombatSurface.window.ActualWidth - 44f;
+			if (inside > 60f)
+			{
+				foreach (FrameworkElement text in new FrameworkElement[] { summaryPanel, detailPanel, notesBlock })
+				{
+					if (text != null && !(Math.Abs(text.Width - inside) < 0.5f))
+					{
+						text.HorizontalAlignment = HorizontalAlignment.Left;
+						text.Width = inside;
+					}
+				}
+			}
 			if (renderedRevision != model.Revision)
 			{
 				if (worldTabs != null)

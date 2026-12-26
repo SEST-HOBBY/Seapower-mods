@@ -14,6 +14,8 @@ gco_commanders/commanders.json beside this script (its _about says why):
     (make_gco_portrait.py makes the picture and the entry);
   * new names and texts for DCM's traits and new names for its navies, the
     same three fields DCM's own campaign "wording" changes;
+  * navies for GCO nations DCM's book has none for (addNavies): name, ranks
+    and invented officers' names, as DCM's own "wording" can add a navy;
   * other campaign mods whose portraits the runtime may add, read in place
     from that mod's own folder while it is loaded and its [Runtime] switch is
     1 (external: Pacific 2027). Nothing of theirs is copied into the pack.
@@ -69,6 +71,10 @@ LICENCES = {
 }
 
 
+RANK_WORDS = [r + s for r in ("captain", "flag1", "rear_admiral", "vice_admiral") for s in ("", "Short")]
+ADDED_KEYS = {"id", "name", "nations", "colour", "familyFirst", "avoid", "ranks", "first", "last"}
+
+
 def fail(message):
     sys.exit("build_gco_commanders: " + message)
 
@@ -86,10 +92,31 @@ def png_size(data):
 def check(spec):
     """Every problem with the spec against DCM's book, as lines; none: shippable."""
     problems = []
+    added = spec.get("addNavies", [])
     dcm_portraits = load(DCM / "portraits" / "manifest.json")["portraits"]
     navies = {n["id"]: n for n in load(DCM / "commanders" / "navies.json")["navies"]}
     traits = {t["id"]: t for t in load(DCM / "commanders" / "traits.json")["traits"]}
     by_file = {p["file"]: p for p in dcm_portraits}
+    dcm_navies = set(navies)
+    listed = {nation: n["id"] for n in navies.values() for nation in n["nations"]}
+    for n in added:
+        name = n.get("id", "")
+        if not re.fullmatch(r"[a-z][a-z_]*", name) or name in navies:
+            problems.append(f"addNavies: {name!r} is not a new id in lower-case letters")
+        if set(n) - ADDED_KEYS:
+            problems.append(f"addNavies {name}: unknown keys {sorted(set(n) - ADDED_KEYS)}")
+        if not str(n.get("name", "")).strip() or not re.fullmatch(r"#[0-9A-F]{6}", n.get("colour", "")):
+            problems.append(f"addNavies {name}: needs a name and a colour #RRGGBB")
+        for nation in n.get("nations", []) or [None]:
+            if nation is None or nation in listed:
+                problems.append(f"addNavies {name}: nation {nation} is missing or has the navy {listed.get(nation)}")
+            listed[nation] = name
+        if set(n.get("ranks", {})) != set(RANK_WORDS) or not all(str(v).strip() for v in n["ranks"].values()):
+            problems.append(f"addNavies {name}: ranks are {', '.join(RANK_WORDS)}")
+        for k in ("first", "last"):
+            if len(set(n.get(k, []))) < 10 or len(set(n[k])) != len(n[k]):
+                problems.append(f"addNavies {name}: {k} needs ten names or more, each once")
+        navies[name] = n
     if spec.get("format") != 1:
         problems.append("format is not 1")
     hidden = spec.get("dcmPortraits", {}).get("hide", [])
@@ -111,9 +138,9 @@ def check(spec):
     for navy in sorted({p.get("navy") for p in dcm_portraits if p.get("navy")}):
         mine = [p for p in dcm_portraits if p.get("navy") == navy]
         kept = [p for p in mine if p["file"] not in seen]
-        added = [p for p in own if p.get("navy") in (None, navy)]
+        ours = [p for p in own if p.get("navy") in (None, navy)]
         fallback = [h for h in hidden if h.get("fallback") and by_file.get(h.get("file"), {}).get("navy") == navy]
-        if not kept and not added and not fallback:
+        if not kept and not ours and not fallback:
             problems.append(f"navy {navy} would have no portrait left; mark one hidden entry fallback")
     names = set()
     for p in own:
@@ -124,7 +151,7 @@ def check(spec):
             problems.append(f"own portrait {f} listed twice")
         names.add(f)
         if p.get("navy") not in navies:
-            problems.append(f"{f}: navy {p.get('navy')!r} is not a DCM navy id")
+            problems.append(f"{f}: navy {p.get('navy')!r} is not a DCM navy id or one of addNavies")
         if p.get("rank") is not None and p["rank"] not in RANKS:
             problems.append(f"{f}: rank {p['rank']!r} is not one of {sorted(RANKS)}")
         for k in ("from", "to"):
@@ -177,7 +204,7 @@ def check(spec):
         if any(r not in ROLES for r in x.get("skipRoles", [])):
             problems.append(f"external {name}: skipRoles has a role a fork does not tag")
     for navy, words in spec.get("navies", {}).items():
-        if navy not in navies:
+        if navy not in dcm_navies:
             problems.append(f"navies: {navy} is not a DCM navy id")
         if set(words) - {"name"} or not str(words.get("name", "")).strip():
             problems.append(f"navies: {navy} gives only a name, not empty")
@@ -195,6 +222,8 @@ def check(spec):
 
 def manifest_text(spec):
     out = {k: spec[k] for k in ("_about", "format", "reviewed", "dcmImage", "dcmPortraits", "portraits", "navies", "traits")}
+    if spec.get("addNavies"):
+        out["addNavies"] = spec["addNavies"]
     if spec.get("external"):
         out["external"] = spec["external"]
     return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
@@ -219,6 +248,9 @@ def readme_text(spec):
                                  "since no navy loses its last portrait." if fallback else ".")),
         *wrap.wrap(f"{len(spec['traits'])} traits and {len(spec['navies'])} navy name(s) have new "
                    "words for a 2028 war. What each trait does is DCM's and is unchanged."),
+        *(wrap.wrap(f"{len(spec['addNavies'])} nations DCM has no navy for get their own navy name, "
+                    "ranks and officers' names (invented), so that their officers are no longer "
+                    "shown as another country's.") if spec.get("addNavies") else []),
         "",
         *textwrap.wrap("Switch it off with WorldCommanders=0 under [Runtime] in "
                        "plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.", 72),
