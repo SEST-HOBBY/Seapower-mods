@@ -8,10 +8,13 @@ gco_commanders/commanders.json beside this script (its _about says why):
 
   * DCM portraits to hide for GCO (each by file name and the SHA-256 of the
     picture as reviewed), with a fallback so no navy loses its last picture;
-  * SEST's own portraits (mno_*.png beside it, 384 x 480 like DCM's), for a
-    navy, rank and years: real photographs under a free licence, each with
-    its credit, licence, file page, the original's SHA-256 and the crop
-    (make_gco_portrait.py makes the picture and the entry);
+  * SEST's own portraits (mno_*.jpg or .png beside it, 384 x 480 like DCM's),
+    for a navy, rank and years: paintings the owner made with Google Gemini,
+    cut from their sheets (cut_gco_sheet.py), or real photographs under a
+    free licence with their credit, licence and file page
+    (make_gco_portrait.py); each with its source's SHA-256 and the crop;
+  * women's names for the navies with a woman's portrait ("sex": "f"), which
+    the runtime (WorldCommanderWomen.cs) keeps with the women's faces;
   * new names and texts for DCM's traits and new names for its navies, the
     same three fields DCM's own campaign "wording" changes;
   * navies for GCO nations DCM's book has none for (addNavies): name, ranks
@@ -24,7 +27,7 @@ This checks every entry against DCM's book as taken in (mods-source/
 3813157776, the image data/dcm-images.json reviews) and writes
 
   SEST_World_Campaign/gco_commanders/manifest.json          what the runtime applies
-  SEST_World_Campaign/gco_commanders/mno_*.png              SEST's own portraits
+  SEST_World_Campaign/gco_commanders/mno_*                  SEST's own portraits
   SEST_World_Campaign/gco_commanders/GCO-COMMANDERS-READ-ME.txt  credits and what this is
 
 The SEST runtime (integration/beta-feature-parity/runtime/WorldCommanders.cs)
@@ -48,7 +51,7 @@ DCM = ROOT / "mods-source" / "3813157776"
 OUT = HERE / "SEST_World_Campaign" / "gco_commanders"
 RANKS = {"captain", "flag1", "rear_admiral", "vice_admiral"}
 SIZE = (384, 480)
-OWN = re.compile(r"^mno_[a-z0-9_]+\.png$")
+OWN = re.compile(r"^mno_[a-z0-9_]+\.(png|jpg)$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 # Roles a DCM fork may tag its portraits with (Pacific 2027's Fork/Portraits.cs).
 ROLES = {"flag", "surface", "submariner", "carrier", "aviator", "airbase_staff", "ground", "any"}
@@ -71,6 +74,8 @@ LICENCES = {
 }
 
 
+# SEST's own artwork, under the repository's terms (LICENSE.md, section 2).
+PAINTING_LICENCE = "CC BY-NC-ND 4.0"
 RANK_WORDS = [r + s for r in ("captain", "flag1", "rear_admiral", "vice_admiral") for s in ("", "Short")]
 ADDED_KEYS = {"id", "name", "nations", "colour", "familyFirst", "avoid", "ranks", "first", "last"}
 
@@ -87,6 +92,23 @@ def png_size(data):
     if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
         return None
     return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def jpg_size(data):
+    """(width, height) from a JPEG's frame header; None if it has none."""
+    if data[:3] != b"\xff\xd8\xff":
+        return None
+    at = 2
+    while at + 9 <= len(data) and data[at] == 0xFF:
+        marker, length = data[at + 1], int.from_bytes(data[at + 2:at + 4], "big")
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[at + 7:at + 9], "big"), int.from_bytes(data[at + 5:at + 7], "big")
+        at += 2 + length
+    return None
+
+
+def picture_size(name, data):
+    return jpg_size(data) if name.endswith(".jpg") else png_size(data)
 
 
 def check(spec):
@@ -146,7 +168,7 @@ def check(spec):
     for p in own:
         f = p.get("file", "")
         if not OWN.match(f):
-            problems.append(f"own portrait {f!r}: name it mno_<navy>_<nn>.png (lower case)")
+            problems.append(f"own portrait {f!r}: name it mno_<navy>_<nn>.png or .jpg (lower case)")
         if f in names:
             problems.append(f"own portrait {f} listed twice")
         names.add(f)
@@ -160,11 +182,18 @@ def check(spec):
         for k in ("credit", "licence", "source"):
             if not str(p.get(k, "")).strip():
                 problems.append(f"{f}: no {k} (who made it, its licence and where it is from)")
-        if p.get("licence") and p["licence"] not in LICENCES:
+        painting = p.get("kind") == "painting"
+        if p.get("licence") and painting and p["licence"] != PAINTING_LICENCE:
+            problems.append(f"{f}: a painting is SEST's own artwork, licence {PAINTING_LICENCE}")
+        if p.get("licence") and not painting and p["licence"] not in LICENCES:
             problems.append(f"{f}: licence {p['licence']!r} is not one of the free licences listed in the builder")
-        if p.get("kind") != "photograph":
-            problems.append(f"{f}: kind is not photograph (owner, 16 Dec 2026: real licensed photos only)")
-        if not str(p.get("source", "")).startswith("https://"):
+        if not painting and p.get("kind") != "photograph":
+            problems.append(f"{f}: kind is not painting (SEST's own, owner 26 Dec 2026) or photograph")
+        if p.get("sex") not in (None, "f"):
+            problems.append(f"{f}: sex is 'f' or left out")
+        if p.get("sex") == "f" and p.get("navy") not in spec.get("women", {}):
+            problems.append(f"{f}: navy {p.get('navy')} has no women's names (women), so the runtime would not show it")
+        if not painting and not str(p.get("source", "")).startswith("https://"):
             problems.append(f"{f}: source is not the https address of the file's page (its licence is read there)")
         if "sourceFile" in p and not str(p["sourceFile"]).startswith("https://"):
             problems.append(f"{f}: sourceFile is not the https address of the file the crop was made from")
@@ -178,8 +207,21 @@ def check(spec):
         picture = SOURCE / f
         if not picture.is_file():
             problems.append(f"{f} is not beside commanders.json")
-        elif png_size(picture.read_bytes()) != SIZE:
-            problems.append(f"{f} is not a {SIZE[0]} x {SIZE[1]} PNG")
+        elif picture_size(f, picture.read_bytes()) != SIZE:
+            problems.append(f"{f} is not a {SIZE[0]} x {SIZE[1]} PNG or JPEG, as its name says")
+    for navy, words in spec.get("women", {}).items():
+        if navy not in navies:
+            problems.append(f"women: {navy} is not a DCM navy id or one of addNavies")
+            continue
+        if set(words) - {"first", "last"} or len(set(words.get("first", []))) < 4:
+            problems.append(f"women: {navy} gives first (four names or more) and, where they differ, last")
+        both = set(words.get("first", [])) & set(navies[navy]["first"])
+        if both:
+            problems.append(f"women: {navy} has {sorted(both)} among its men's names")
+        if set(words.get("last", {})) - set(navies[navy]["last"]):
+            problems.append(f"women: {navy}: {sorted(set(words['last']) - set(navies[navy]['last']))} are not among its surnames")
+        if not any(p.get("navy") == navy and p.get("sex") == "f" for p in own):
+            problems.append(f"women: {navy} has no woman's portrait, so the runtime would not use the names")
     ids = set()
     for x in spec.get("external", []):
         name = x.get("id", "")
@@ -224,6 +266,8 @@ def manifest_text(spec):
     out = {k: spec[k] for k in ("_about", "format", "reviewed", "dcmImage", "dcmPortraits", "portraits", "navies", "traits")}
     if spec.get("addNavies"):
         out["addNavies"] = spec["addNavies"]
+    if spec.get("women"):
+        out["women"] = spec["women"]
     if spec.get("external"):
         out["external"] = spec["external"]
     return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
@@ -256,8 +300,19 @@ def readme_text(spec):
                        "plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.", 72),
     ]
     if own:
+        painted = [p for p in own if p["kind"] == "painting"]
+        photographs = [p for p in own if p["kind"] != "painting"]
         lines += ["", "SEST's own portraits in this folder:", ""]
-        for p in own:
+        if painted:
+            women = sum(1 for p in painted if p.get("sex") == "f")
+            lines += textwrap.wrap(
+                f"{len(painted)} painted portraits for {len({p['navy'] for p in painted})} navies, {women} of them "
+                f"of women: {', '.join(sorted({p['credit'] for p in painted}))}. The officers are invented and show "
+                f"no real person. {PAINTING_LICENCE}, as SEST's other artwork.", 72)
+            if spec.get("women"):
+                lines += textwrap.wrap("Navies with a woman's portrait have women's names too, and an officer's name "
+                                       "and face go together.", 72)
+        for p in photographs:
             who = f" of {p['subject']}" if p.get("subject") else ""
             lines += textwrap.wrap(f"{p['file']}: {p['kind']}{who} by {p['credit']}, {p['licence']} "
                                    f"({LICENCES[p['licence']]}). From {p['source']}, cropped and "

@@ -18,7 +18,13 @@ runtime what to change in memory, for this pack's campaigns only:
 Switch it off with WorldCommanders=0 under [Runtime] in
 plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
-SEST has not added portraits of its own yet.
+SEST's own portraits in this folder:
+
+294 painted portraits for 43 navies, 84 of them of women: SocRefleX27 /
+SEST-DEV, generated with Google Gemini. The officers are invented and
+show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
+Navies with a woman's portrait have women's names too, and an officer's
+name and face go together.
 
 Pacific 2027 - Dynamic Campaign (TofuFallingFromSky, Steam Workshop
 3820272150): when that mod is loaded and WorldCommandersPacific2027=1 is

@@ -22,6 +22,12 @@ namespace Sest.RuntimeFixes;
 // DCM's own navy rule, with DCM's own DrawName, on the start pages of
 // Global Command Operations and the regional campaigns cut from it
 // (GcoCampaigns); every other campaign's setup is left as DCM draws it.
+// The name goes with the face: where the navy has women
+// (WorldCommanderWomen.cs) a drawn name is drawn again until it is a woman's
+// for a woman's picture and a man's for any other of the navy's. A picture of
+// the player's own takes any name. This is checked after DCM draws a name,
+// after a navy is chosen (DCM draws the name first and picks the navy's first
+// picture after it) and when the page opens.
 // Which setup belongs to which campaign is taken from the constructor's
 // CampaignDefinition. Hash-locked to the reviewed DCM images
 // (data/dcm-images.json); every member is checked before anything is
@@ -35,8 +41,9 @@ internal static class WorldCommanderName
     private static bool waiting, stopped, installed, failedOnce;
     private static double nextBind;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
-    private static FieldInfo name, drawnName, definitionId;
-    private static MethodInfo choosePortrait, drawName;
+    private static FieldInfo name, drawnName, definitionId, portrait;
+    private static MethodInfo choosePortrait, drawName, chooseNation, navyOf;
+    private static bool drawing;
     private static ConstructorInfo constructor;
     // The setups opened for a GCO campaign (weak: a closed setup is collected).
     private static readonly ConditionalWeakTable<object, object> gco = new ConditionalWeakTable<object, object>();
@@ -107,6 +114,11 @@ internal static class WorldCommanderName
         drawName = setup.GetMethod("DrawName", Api.All, null, Type.EmptyTypes, null);
         if (drawName == null || drawName.IsStatic || drawName.ReturnType != typeof(void))
             throw new MissingMemberException("captured CareerSetupViewModel.DrawName()");
+        // For the name to go with the face; missing, a new face still draws a new name.
+        portrait = setup.GetField("_portrait", Api.All);
+        chooseNation = setup.GetMethod("ChooseNation", Api.All, null, new[] { typeof(string) }, null);
+        navyOf = setup.GetProperty("Navy", Api.All)?.GetGetMethod(true);
+        if (portrait == null || portrait.FieldType != typeof(string) || navyOf == null || chooseNation == null) chooseNation = navyOf = null;
         constructor = null;
         foreach (var c in setup.GetConstructors(Api.All))
         {
@@ -125,6 +137,11 @@ internal static class WorldCommanderName
         installed = true;
         Api.Postfix(constructor, typeof(WorldCommanderName), nameof(Opened), HarmonyId);
         Api.Postfix(choosePortrait, typeof(WorldCommanderName), nameof(PortraitChosen), HarmonyId);
+        if (chooseNation != null)
+        {
+            Api.Postfix(chooseNation, typeof(WorldCommanderName), nameof(NameDrawn), HarmonyId);
+            Api.Postfix(drawName, typeof(WorldCommanderName), nameof(NameDrawn), HarmonyId);
+        }
         Api.Log("GCO commander name installed: on the start pages of " + GcoCampaigns.WorldTitle + ", " + GcoCampaigns.NorthernFlankTitle + " and "
             + GcoCampaigns.NorthernSeaRouteTitle + ", a new face draws a new name until the name box is edited; other campaigns' start pages unchanged");
     }
@@ -145,6 +162,7 @@ internal static class WorldCommanderName
             {
                 gco.Remove(__instance);
                 gco.Add(__instance, null);
+                NameDrawn(__instance);
             }
         }
         catch (Exception ex) { Fault(ex); }
@@ -160,6 +178,32 @@ internal static class WorldCommanderName
             drawName.Invoke(__instance, null);
         }
         catch (Exception ex) { Fault(ex); }
+    }
+
+    // Postfix on DrawName and ChooseNation: draw again while the name is not
+    // the face's. One draw in five or so is a woman's, so 100 draws are enough.
+    internal static void NameDrawn(object __instance)
+    {
+        if (drawing) return;
+        try
+        {
+            if (__instance == null || navyOf == null || !WorldCommanderWomen.Ready || !gco.TryGetValue(__instance, out _)) return;
+            string face = portrait.GetValue(__instance) as string;
+            if (face == null || !face.StartsWith("mod:", StringComparison.Ordinal)) return;
+            bool woman = WorldCommanderWomen.IsWomansPicture(face.Substring(4));
+            object navy = navyOf.Invoke(__instance, null);
+            drawing = true;
+            for (int i = 0; i < 100; i++)
+            {
+                string now = name.GetValue(__instance) as string;
+                if (!Untouched(now, drawnName.GetValue(__instance) as string)) return;
+                bool? hers = WorldCommanderWomen.IsWomansName(navy, now);
+                if (hers == null || hers == woman) return;
+                drawName.Invoke(__instance, null);
+            }
+        }
+        catch (Exception ex) { Fault(ex); }
+        finally { drawing = false; }
     }
 
     // DCM's own test in ChooseNation: nothing drawn yet, or the box still

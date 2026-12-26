@@ -1,0 +1,100 @@
+{
+  "_about": "The painted portrait sheets in use, for cut_gco_sheet.py (its text says how to swap a row). The owner made them with Google Gemini on 26 Dec 2026. A row that is null is not used: China and North Korea on the ruschnnk sheet were made again as chnk, Cuba and Venezuela are not in Global Command Operations, and the last four sheets replace eight rows. skip: a face Gemini repeated in another nation's row, left out so that no face stands for two countries. crowns: the officers of republics Gemini gave a royal crown on the cap badge; Italy's towered crown is its navy's own and stays. Turkey, Greece, Algeria, Egypt, Pakistan, Thailand, Sweden and Denmark were made again on their own sheets the same day, because the first ones repeated faces.",
+  "sheets": [
+    {"name": "Gemini_Generated_Image_ruschnnk.jpeg", "sha256": "e17c20a2d97cf4be0cbbfb70e18ea085d0cfb1d3eb12208ac4ac5a9370626eb4", "rows": [
+      {"navy": "soviet"},
+      null,
+      null
+    ]},
+    {"name": "chnk.jpeg", "sha256": "dddbff020fc7fb5eed9e608fe60b0363e066f0cb3d62a478102ee36af73453ad", "rows": [
+      {"navy": "plan", "women": [3, 7]},
+      {"navy": "kpan", "women": [4, 7], "crowns": {"3": [169, 60, 194, 83], "6": [167, 61, 193, 82], "7": [172, 73, 196, 93]}}
+    ]},
+    {"name": "Gemini_Generated_Image_usukau.jpeg", "sha256": "cf85a823da891438bc3ef3f16763ac461c1154b62883daa9dc3d30e7093ab7c0", "rows": [
+      {"navy": "usn"},
+      {"navy": "rn"},
+      {"navy": "ran"}
+    ]},
+    {"name": "Gemini_Generated_Image_vievenind.jpeg", "sha256": "73f39252a8d1b678d2593cdbb21b45135cc89b88a8e3529dd0406fdbc5a2af9a", "rows": [
+      {"navy": "vpn"},
+      null,
+      null
+    ]},
+    {"name": "jpnsktw.jpeg", "sha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7", "rows": [
+      {"navy": "jmsdf"},
+      {"navy": "rokn"},
+      {"navy": "rocn"}
+    ]},
+    {"name": "indfrmex.jpeg", "sha256": "8fe4b22ed7664e298ec7afdec7985c99e703afd10d9e540c430621cdceed84f0", "rows": [
+      {"navy": "indian"},
+      {"navy": "marine_nationale"},
+      {"navy": "marina_militare"}
+    ]},
+    {"name": "spagernet.jpeg", "sha256": "441926888cd64fc6866be3e36cee84212adcf6bd2ce5be6b5af4c63144dc6fd2", "rows": [
+      {"navy": "spanish"},
+      {"navy": "bundesmarine", "crowns": {"2": [165, 49, 189, 75], "5": [167, 52, 199, 78], "6": [153, 64, 184, 87]}},
+      {"navy": "rnln"}
+    ]},
+    {"name": "norsweden.jpeg", "sha256": "74a0e2c0edce81bbc8a1ac1a34aa50022ca82291db4d2b3e97702a554e115e3a", "rows": [
+      {"navy": "rnon"},
+      null,
+      null
+    ]},
+    {"name": "cannzphi.jpeg", "sha256": "e603cab18cdbdf806e739c5d3cad8b09afd3612c44449a735ed8a06e349b9ad5", "rows": [
+      {"navy": "rcn"},
+      {"navy": "rnzn"},
+      {"navy": "philippine", "crowns": {"2": [171, 46, 197, 69], "4": [174, 47, 199, 69], "5": [171, 45, 197, 68], "6": [174, 53, 200, 75]}}
+    ]},
+    {"name": "tha indo paki.jpeg", "sha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434", "rows": [
+      null,
+      {"navy": "indonesian", "skip": {"7": "the same woman as Philippines 7"}, "crowns": {"1": [171, 48, 196, 71], "4": [171, 48, 195, 71], "5": [176, 49, 201, 73], "6": [173, 58, 195, 77]}},
+      null
+    ]},
+    {"name": "Iran, Turkey, Greece.jpeg", "sha256": "915ae888fdb5ea9c38b7726a903ca068997ec4ea4e7fe9aa98a0082a16e0ad27", "rows": [
+      {"navy": "iranian", "skip": {"1": "the same man as New Zealand 1"}, "crowns": {"4": [169, 52, 201, 78], "5": [172, 52, 203, 79]}},
+      null,
+      null
+    ]},
+    {"name": "Israel, Egypt, Saudi Arabia.jpeg", "sha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338", "rows": [
+      {"navy": "israeli", "crowns": {"2": [174, 52, 200, 75], "4": [173, 56, 198, 77], "5": [176, 52, 201, 75], "7": [167, 55, 192, 76]}},
+      null,
+      {"navy": "saudi"}
+    ]},
+    {"name": "United Arab Emirates, Qatar, Kuwait.jpeg", "sha256": "0d590d72779c58ce5d6c23e3ee5e5c17d3600821cae0b6a2b3b239e9f4eccf8a", "rows": [
+      {"navy": "uae", "skip": {"1": "the same man as New Zealand 1"}},
+      {"navy": "qatari", "skip": {"1": "the same man as New Zealand 1"}},
+      {"navy": "kuwaiti", "skip": {"3": "the same man as Philippines 3"}}
+    ]},
+    {"name": "Poland, Belgium, Brazil.jpeg", "sha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852", "rows": [
+      {"navy": "polish", "crowns": {"7": [163, 61, 194, 85]}},
+      {"navy": "belgian", "skip": {"4": "the same man as New Zealand 1"}},
+      {"navy": "brazilian", "crowns": {"1": [172, 45, 203, 71], "3": [171, 45, 202, 71], "5": [168, 46, 200, 71], "7": [170, 55, 199, 79]}}
+    ]},
+    {"name": "Chile, Morocco, Algeria.jpeg", "sha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7", "rows": [
+      {"navy": "chilean"},
+      {"navy": "moroccan"},
+      null
+    ]},
+    {"name": "South Africa, Nigeria, Kenya.jpeg", "sha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6", "rows": [
+      {"navy": "south_african", "crowns": {"1": [165, 52, 195, 79], "4": [167, 50, 196, 77], "5": [170, 52, 200, 79], "6": [174, 63, 201, 85]}},
+      {"navy": "nigerian"},
+      {"navy": "kenyan", "crowns": {"1": [166, 47, 194, 72], "4": [163, 49, 190, 72], "5": [171, 49, 199, 72], "6": [169, 63, 196, 86]}}
+    ]},
+    {"name": "Sweden, Denmark.jpeg", "sha256": "597dba0155c34f69fcf56d025213156e3208bdb182c23cee716661b9d10e86d8", "rows": [
+      {"navy": "swedish"},
+      {"navy": "rdn", "marks": {"4": [[[159, 218], [162, 211], [170, 209], [178, 214]]]}}
+    ]},
+    {"name": "Pakistan, Thailand.jpeg", "sha256": "663c540ba8a62c043b854d55119cc0b5b17229ac3393ffdacd1ecaaeebac62a0", "rows": [
+      {"navy": "pakistani", "skip": {"7": "the same woman as Thailand 7"}},
+      {"navy": "rtn", "marks": {"5": [[[168, 217], [174, 219], [184, 228]], [[218, 230], [236, 248]], [[230, 239], [237, 233], [243, 222]]]}}
+    ]},
+    {"name": "Algeria, Egypt.jpeg", "sha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71", "rows": [
+      {"navy": "algerian"},
+      {"navy": "egyptian"}
+    ]},
+    {"name": "Turkey, Greece.jpeg", "sha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df", "rows": [
+      {"navy": "turkish"},
+      {"navy": "hellenic"}
+    ]}
+  ]
+}
