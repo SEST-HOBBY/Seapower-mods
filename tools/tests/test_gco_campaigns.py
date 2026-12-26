@@ -59,9 +59,9 @@ class GcoCampaignList(unittest.TestCase):
         # draws new names only in GCO's commander picker; World Operations shows the
         # regional dispatches and regional-watch tasks only in the global campaign;
         # the movable start map and trait lines belong to GCO's start window; the cable
-        # tap follows the nations of a player's own line-up.
+        # tap follows the nations of a player's own line-up, and so does the land grid.
         self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs",
-                                "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
+                                "WorldLand.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldStartPages.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
         self.assertIn("WorldOpeningBriefing.IsWorldCampaign()", (RUNTIME / "WorldShipyard.cs").read_text(encoding="utf-8"))
