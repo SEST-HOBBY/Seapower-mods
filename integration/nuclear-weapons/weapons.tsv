@@ -17,7 +17,7 @@ pla_jl-3_mw	JL-3	250	3	all	250 kt to 1 Mt (Wikipedia, JL-3); the lower figure wi
 fr__m51	M51	100	6	all	M51.2: TNO warheads of 100 kt (Wikipedia, M51)
 fr_asmp-a	ASMP-A	300	1	all	300 kt (Wikipedia, ASMP)
 pla_jl-1	JL-1, air-launched	350	1	all	250 to 500 kt; commonly published figure, not checked against a source page
-plaaf_jl-1	JL-1, air-launched	500	1	size	500 kt, the yield of the explosion Workshop 3789188689 gives it
+plaaf_jl-1	JL-1, air-launched	350	1	all	250 to 500 kt, as pla_jl-1; commonly published figure, not checked against a source page
 pla_df-26b_nuke	DF-26B, nuclear	350	1	size	no yield is published; 350 kt is the explosion Workshop 3789188689 gives it
 KH-55	Kh-55	200	1	none	200 kt (Wikipedia, Kh-55)
 KH-55SM	Kh-55SM	200	1	none	200 kt (Wikipedia, Kh-55)
@@ -35,3 +35,4 @@ usn_rum125a	RUM-125A Sea Lance	200	1	size	W89, 200 kt, an unofficial figure (Wik
 wp_3bv3	3BV3 152 mm shell	2.5	1	all	2.5 kt; commonly published figure, not checked against a source page
 wp_ss-n-12_350kt	P-500 Bazalt, nuclear	350	1	none	350 kt, Euromod's own name for the round
 wp_ss-n-19_500kt	P-700 Granit, nuclear	500	1	none	500 kt, Euromod's own name for the round
+ru_rs28_sarmat	RS-28 Sarmat	500	1	fast	500 kt, the yield its author (Workshop 3859980738) names; the real missile carries up to 16 warheads (Wikipedia, RS-28 Sarmat), this round delivers one

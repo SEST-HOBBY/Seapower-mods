@@ -188,6 +188,12 @@ MISSING_NAMES = {
         "Liaoning carrier mod fits it: dipping sonar, torpedoes and rockets, now flown mostly "
         "for search and rescue. " + NOTE,
         "Squadron1=Ka-28 PLAN,Ka-28"]),
+    # RS-28 Sarmat silo (3859980738): the author names Type and Class, a key the
+    # game does not read, and no Default.
+    "ru_rs28_sarmat_silo": ("land_units_names.ini", [
+        "Type=ICBM", "Default=RS-28 Sarmat Silo,Sarmat Silo", "Variant1=15P778 Strategic Silo,Sarmat Silo",
+        "DefaultDescription=Russian Strategic Rocket Forces hardened silo with one RS-28 Sarmat "
+        "(SS-X-30), 2,000 to 8,000 nautical miles. " + NOTE]),
     # THE REDFOR MOD's update of 21 Dec 2026 (3732654992) adds an S-200 site
     # with newer radars, wp_sam_site_sa-5_modernized, and no name section for
     # it (capture of 23 Dec 2026). Named from the unit file's own first lines.

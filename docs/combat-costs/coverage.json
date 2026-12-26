@@ -1895,6 +1895,11 @@
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
+      "ru_rs28_sarmat": {
+        "WeaponCosts": "28142943",
+        "CurrentYearCost": "30000000",
+        "Category": "ICBM"
+      },
       "sest_agr-30_pod": {
         "WeaponCosts": "25000",
         "CurrentYearCost": "25000",
@@ -7647,6 +7652,11 @@
         "LandCosts": "25000000",
         "CurrentYearCost": "25000000",
         "Category": "Radar"
+      },
+      "ru_rs28_sarmat_silo": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
       },
       "ru_spaa_mt-lb_sosna": {
         "LandCosts": "12000000",
@@ -32330,6 +32340,48 @@
         "confidence": "rough model",
         "current_low": "12500000",
         "current_high": "50000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "ru_rs28_sarmat_silo",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -64545,6 +64597,48 @@
     },
     {
       "kind": "weapon",
+      "target": "ru_rs28_sarmat",
+      "origin": "completion",
+      "source": null,
+      "basis": "strategic missile complete-round proxy; separately emitted internal stages are excluded where identified",
+      "fields": {
+        "WeaponCosts": "28142943",
+        "CurrentYearCost": "30000000",
+        "Category": "ICBM"
+      },
+      "completion": {
+        "model": "strategic",
+        "historical": "28142943",
+        "current": "30000000",
+        "category": "ICBM",
+        "source": null,
+        "basis": "strategic missile complete-round proxy; separately emitted internal stages are excluded where identified",
+        "source_id": "policy",
+        "historical_year": 2024,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "sest_agr-30",
       "source": null,
       "origin": "estimate",
@@ -81079,9 +81173,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2601,
-      "historical_known": 2601,
-      "current_known": 2601,
+      "eligible": 2602,
+      "historical_known": 2602,
+      "current_known": 2602,
       "sest_eligible": 157,
       "sest_historical_known": 157,
       "sest_current_known": 157,
@@ -81106,9 +81200,9 @@
       "unknown": []
     },
     "land": {
-      "eligible": 605,
-      "historical_known": 605,
-      "current_known": 605,
+      "eligible": 606,
+      "historical_known": 606,
+      "current_known": 606,
       "sest_eligible": 27,
       "sest_historical_known": 27,
       "sest_current_known": 27,
@@ -113633,6 +113727,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "ru_rs28_sarmat",
+        "owner": "3859980738",
+        "path": "mods-source/3859980738/ammunition/ru_rs28_sarmat.ini",
+        "category": "ICBM",
+        "type": "Missile",
+        "historical": "28142943",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "strategic missile complete-round proxy; separately emitted internal stages are excluded where identified",
+          "current": "strategic missile complete-round proxy; separately emitted internal stages are excluded where identified"
+        },
+        "completion": {
+          "model": "strategic",
+          "historical": "28142943",
+          "current": "30000000",
+          "category": "ICBM",
+          "source": null,
+          "basis": "strategic missile complete-round proxy; separately emitted internal stages are excluded where identified",
+          "source_id": "policy",
+          "historical_year": 2024,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 2024,
+        "current_low": "15000000",
+        "current_high": "60000000"
       },
       {
         "kind": "weapon",
@@ -219122,6 +219254,44 @@
       },
       {
         "kind": "land",
+        "id": "ru_rs28_sarmat_silo",
+        "owner": "3859980738",
+        "path": "mods-source/3859980738/land_units/ru_rs28_sarmat_silo.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
         "id": "ru_spaa_mt-lb_sosna",
         "owner": "3508275114",
         "path": "mods-source/3508275114/land_units/ru_spaa_mt-lb_sosna.ini",
@@ -230328,10 +230498,10 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1367,
+      "weapon": 1369,
       "vessel": 200,
       "aircraft": 230,
-      "land": 1183
+      "land": 1185
     },
     "known_fields_preserved": 7712,
     "category_counts": {
@@ -230354,7 +230524,7 @@
       "Torpedo": 241,
       "Sonobuoy": 16,
       "Sonobuoys": 60,
-      "ICBM": 7,
+      "ICBM": 8,
       "SS": 56,
       "Fishing": 23,
       "AO": 16,
@@ -230432,7 +230602,7 @@
       "Vehicle": 128,
       "SAM platform": 125,
       "Airbase": 54,
-      "Missile site": 63,
+      "Missile site": 64,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,

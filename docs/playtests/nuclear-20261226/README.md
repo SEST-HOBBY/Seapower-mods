@@ -22,7 +22,20 @@ test and take it out afterwards. It is written by hand and was never loaded.
    warheads, a cloud for each).
 4. Frame rate at the explosion, and a freeze if any.
 5. A nuclear missile shot down in flight: no mushroom cloud.
-6. Log: "Nuclear blast installed: 36 nuclear rounds"; no "Nuclear blast stopped".
+6. Log: "Nuclear blast installed: 37 nuclear rounds"; no "Nuclear blast stopped".
+
+## 1b. RS-28 Sarmat (Workshop 3859980738)
+
+Its own mission "[RS-28 Sarmat] Uzhur RVSN Cold-Launch ICBM Proving Grounds" has
+the silos and targets. With MNO:
+
+1. The silo is in the Mission Editor under Russia as "RS-28 Sarmat Silo".
+2. Fire at the inland depot and at one ship: Anchorchain's 500 kt cloud at each.
+   Its author's own cloud calls effects no installed mod has; seen without MNO it
+   should show little or nothing.
+3. The flight, stages and warhead work; frame rate at launch and at the explosion
+   (its missile model file is 123 MB).
+4. No red errors naming rs28 or nuclear_500kt_surface.
 
 ## 2. GCO, new campaign, Theatre Commander, Blue
 
