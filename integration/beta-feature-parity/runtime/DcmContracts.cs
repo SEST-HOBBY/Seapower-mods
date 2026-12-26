@@ -92,6 +92,7 @@ internal static class DcmContracts
         ["the Russian navy"] = new string[] { },
         ["the GCO score"] = new string[] { },
         ["the GCO start pages"] = new string[] { },
+        ["ship routes in the straits"] = new string[] { },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -191,6 +192,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the GCO start pages"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["ship routes in the straits"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

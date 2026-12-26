@@ -19,7 +19,16 @@ Three causes, three changes:
   Sea and the Mediterranean. Its own route planner (1.0.7) now gives
   Novorossiysk to Tartus as 1,285 nm; before, none.
 
-**Not run in the game yet.** This changes balance: both sides' ships can now
+- **Routes on the water** (added after the first look on the PC): DCM searches
+  routes on 0.1 degree cells, so they ran up to 4 km beside the strait, and
+  those to the northern Aegean went over the neck of the Gallipoli peninsula,
+  where its cells join the Gulf of Saros to Marmara (they did before too).
+  `runtime/StraitsRoutes.cs` puts the part of a route inside a strait on the
+  middle of the water and closes those cells. Ships follow the same points.
+
+Seen on the PC on 26 December, campaign map: names right, both straits open,
+"421 terrain points set in tile y3x11". The routes on the water and a battle
+in a strait have **not been run in the game yet**. This changes balance: both sides' ships can now
 pass the straits, as the Black Sea Fleet's regions and two career starts assume.
 
 At a wide zoom the maps draw the game's coarse heights (5.5 km a point), which
@@ -37,6 +46,10 @@ its hash. The item's GCO `campaign.json` and `sectors.bin` go together.
 3. Zoom in on Canakkale and on Istanbul, with Topographic Map on and off: water
    from the Aegean to Marmara and from Marmara to the Black Sea.
 4. Order a group from the Black Sea to the Aegean: it plots a route and sails it.
+   Zoomed in, the group keeps to the water all the way; so do the supply lines'
+   middle. DCM draws lines that share a way 1 nm apart, wider than the
+   Bosporus, so the outer ones still lie on its banks: drawing only.
+   `Player.log`: "ship routes in the straits installed".
 5. A battle, or a mission placed in the editor, in each strait: a ship sails
    through on its own route; the shores, depths and frame rate look right.
 6. An older GCO save loads, and its Black Sea groups can be sent out.

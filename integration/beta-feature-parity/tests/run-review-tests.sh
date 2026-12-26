@@ -11,7 +11,7 @@
 # in GCO battles; and MNO's
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, UNREP handoff,
-# ini save fix, terrain lookup, the Turkish Straits' terrain, missile range answers for like shots, the MQ-25 Stingray mod's
+# ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
@@ -119,6 +119,7 @@ t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
 t TerrainLookupTests "$here/TerrainLookupTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
+t StraitsRoutesTests "$here/StraitsRoutesTests.cs"
 # A later MQ-25 Stingray plugin, for the shape of its code: other names, other order.
 printf 'namespace Later { public static class Hooks { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static void AfterBuild(string objectIniName, SeaPower.ObjectBaseParameters obp, bool __result) {} static bool Other(SeaPower.ObjectBaseParameters obp) { return true; } static void Unrelated(string x) {} } }\n' > "$out/generated/StingrayStandIn.cs"
 mkdir -p "$out/stingray"
@@ -222,6 +223,7 @@ run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes
 run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run turkish-straits-routes mono "$out/StraitsRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run stingray-wheels-later-version mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/stingray/MQ25StingrayPlugin.dll" first
 # Captures before 26 December 2026 do not hold the Stingray's plugin.
 stingray="$ws/3851166726/MQ25StingrayPlugin.dll"

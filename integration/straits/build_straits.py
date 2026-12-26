@@ -4,6 +4,7 @@
     python build_straits.py [--check]
 """
 import hashlib
+import heapq
 import json
 import sys
 from pathlib import Path
@@ -11,6 +12,42 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "straits.json"
 OUTPUT = HERE.parent / "beta-feature-parity/runtime/StraitsData.g.cs"
+
+
+def fairway(strait):
+    """The deep channel from sea to sea as [lat, lon] points, each leg over water."""
+    depth = {(x, y): d for x, y, d in strait["water"]}
+    ends = [min(depth, key=lambda p: (p[0] + 0.5 - (lon + 180) * 120) ** 2 + (p[1] + 0.5 - (90 - lat) * 120) ** 2)
+            for lat, lon in (strait["fairway"][0], strait["fairway"][-1])]
+    # Room to the nearest shore, in points: the way keeps to the middle.
+    room = {p: min((r for r in range(1, 8) if any((p[0] + i, p[1] + j) not in depth
+                                                  for i in range(-r, r + 1) for j in range(-r, r + 1))), default=8) for p in depth}
+    best, back, queue = {ends[0]: 0.0}, {}, [(0.0, ends[0])]
+    while queue:
+        cost, at = heapq.heappop(queue)
+        if at == ends[1]:
+            break
+        if cost > best[at]:
+            continue
+        for step in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            to = at[0] + step[0], at[1] + step[1]
+            if to in depth and cost + 1 + 6 / room[to] ** 2 < best.get(to, float("inf")):
+                best[to], back[to] = cost + 1 + 6 / room[to] ** 2, at
+                heapq.heappush(queue, (best[to], to))
+    way = [ends[1]]
+    while way[-1] != ends[0]:
+        way.append(back[way[-1]])
+    way.reverse()
+
+    def wet(a, b):
+        n = 20 * max(abs(a[0] - b[0]), abs(a[1] - b[1]), 1)
+        return all((int(a[0] + 0.5 + (b[0] - a[0]) * i / n), int(a[1] + 0.5 + (b[1] - a[1]) * i / n)) in depth for i in range(n + 1))
+
+    kept, at = [way[0]], 0
+    while at < len(way) - 1:
+        at = next(i for i in range(min(len(way) - 1, at + 12), at, -1) if i == at + 1 or wet(way[at], way[i]))
+        kept.append(way[at])
+    return [[round(90 - (y + 0.5) / 120, 4), round((x + 0.5) / 120 - 180, 4)] for x, y in kept]
 
 
 def rows(values, size):
@@ -30,6 +67,12 @@ def render():
     out += ["            " + line for line in rows([v for s in made["straits"] for p in s["water"] for v in p], 18)]
     out += ["        };", "        // column, row of land on the banks", "        internal static readonly int[] Bank = new int[] {"]
     out += ["            " + line for line in rows([v for s in made["straits"] for p in s["bank"] for v in p], 20)]
+    out += ["        };", "        // The middle of each strait from sea to sea: latitude, longitude.",
+            "        internal static readonly double[][] Fairways = new double[][] {"]
+    for strait in made["straits"]:
+        out.append("            new double[] { // " + strait["name"])
+        out += ["                " + line for line in rows([v for p in fairway(strait) for v in p], 12)]
+        out.append("            },")
     out += ["        };", "    }", "}", ""]
     return "\n".join(out)
 

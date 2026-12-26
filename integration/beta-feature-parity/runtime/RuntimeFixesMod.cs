@@ -517,6 +517,8 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// as the game unpacks that terrain tile (Straits.cs, StraitsData.g.cs).
 			// TurkishStraits=0 keeps the game's heights. Never throws.
 			Straits.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
+			// and Dynamic Campaign Mod's ship routes on that water (StraitsRoutes.cs).
+			StraitsRoutes.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the
