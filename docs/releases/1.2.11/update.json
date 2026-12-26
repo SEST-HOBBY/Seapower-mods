@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.11 as an update of the published MNO 1.2.10 Workshop item 3849057685. files: the 39 files 1.2.11 writes (4 of them new), with their SHA-256. delete: the 3 files it removes. baseline: the 1.2.10 bytes of the ones it replaces and removes.",
+ "_comment": "MNO 1.2.11 as an update of the published MNO 1.2.10 Workshop item 3849057685. files: the 40 files 1.2.11 writes (5 of them new), with their SHA-256. delete: the 25 files it removes. baseline: the 1.2.10 bytes of the ones it replaces and removes.",
  "format": 4,
  "release": "1.2.11",
  "item": "3849057685",
@@ -160,11 +160,37 @@
   {
    "path": "vessels_overwrite/ger_ffg_f127_batch2_Reload_SEST.ini",
    "sha256": "dd010c4742381b473caa246b73167639f2da2e33ca94cf577204cd0d2f900ea0"
+  },
+  {
+   "path": "vessels_overwrite/usn_lhd_wasp_Reload_SEST.ini",
+   "sha256": "2ff0fa6f4849cf155726d0eab53d90629c1f2c0279a4e82d6cfdf7834b7d8629"
   }
  ],
  "delete": [
   "DCM-ADDONS.txt",
   "DCM-LAND-PROFILES.ini",
+  "OPTIONAL-MODS-READ-ME.txt",
+  "OPTIONAL-TEST-PROFILES.ini",
+  "vessels/ae_ffg_alvaro_bazan.ini",
+  "vessels/ae_ffg_bonifaz.ini",
+  "vessels/ae_lhd_juan_carlos.ini",
+  "vessels/ae_lpd_galicia.ini",
+  "vessels/ae_opv_meteoro.ini",
+  "vessels/ger_ffg_f123_1994.ini",
+  "vessels/ger_ffg_f123_2007.ini",
+  "vessels/ger_ffg_f123_2012_MVP.ini",
+  "vessels/ger_ffg_f123_2015_essm.ini",
+  "vessels/ger_ffg_f123_2025_mlu.ini",
+  "vessels/ger_ffg_f123_2030_mlu_high.ini",
+  "vessels/ger_ffg_f124.ini",
+  "vessels/ger_ffg_f124_ASMD.ini",
+  "vessels/ger_ffg_f124_MLU.ini",
+  "vessels/ger_ffg_f125.ini",
+  "vessels/ger_ffg_f125_MLU.ini",
+  "vessels/ger_ffg_f127.ini",
+  "vessels/ger_ffg_f127_batch2.ini",
+  "vessels/usn_cg_ticonderoga_vls_2027.ini",
+  "vessels/usn_lhd_wasp.ini",
   "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"
  ],
  "baseline": [
@@ -203,6 +229,14 @@
   {
    "path": "LOAD-ORDER.txt",
    "sha256": "ae46135be0ce1a52e2bfe1f1cbf0fcd30d130616ab339605877db36848a11c47"
+  },
+  {
+   "path": "OPTIONAL-MODS-READ-ME.txt",
+   "sha256": "0c8c4874aa927d818977b086ab7ddd28e582d2450765090f9a68b975e76e3c02"
+  },
+  {
+   "path": "OPTIONAL-TEST-PROFILES.ini",
+   "sha256": "d1f5ce5bb504bdaac73f7761ac344125f70f3389c39a13d359499de717bde376"
   },
   {
    "path": "REQUIRED-MODS.txt",
@@ -307,6 +341,86 @@
   {
    "path": "systems/sest_weapon_costs.ini",
    "sha256": "d7dcc2a8d5b759079098c88383b22aa01b65e220d862d0b2d80502b105e81f3e"
+  },
+  {
+   "path": "vessels/ae_ffg_alvaro_bazan.ini",
+   "sha256": "c0c80596d60026640896890e7d3e8c056e31250b387b74ba9bac3f782d035e6b"
+  },
+  {
+   "path": "vessels/ae_ffg_bonifaz.ini",
+   "sha256": "41b4a2ee31a36052da342d8c50d2b6152624fa6858a0d282b3714c0c7354be59"
+  },
+  {
+   "path": "vessels/ae_lhd_juan_carlos.ini",
+   "sha256": "319c02504b9a9a58d0f64a87bea4efe897f2b06de986032d12ea35669f2cc9a6"
+  },
+  {
+   "path": "vessels/ae_lpd_galicia.ini",
+   "sha256": "7101555e2e0fe533dfd7b81a1e884d5c3e79b76fac4ab5ba52f6ae7645fab709"
+  },
+  {
+   "path": "vessels/ae_opv_meteoro.ini",
+   "sha256": "42758502ae5c2bd42a380a7071c3a832aaa3f07a70ff7693e5651511317a3375"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_1994.ini",
+   "sha256": "fb913d1149f3ae30740f878f73bb173abf6f16cad62c87cc0e8c213fcf344552"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_2007.ini",
+   "sha256": "895e9399e8220ebaa387065f7f255a07f7e4fb3c9b1d3f7a428dd5642709bdc2"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_2012_MVP.ini",
+   "sha256": "ba0a968b7b7ee792f42e53a704eba8cd75c45f1bda38a0ef68c25221d7573600"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_2015_essm.ini",
+   "sha256": "a6cc1dc9b6fbda6985d50bff32a4d254b708cb01635f8f237c1e8a6e7dc0535f"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_2025_mlu.ini",
+   "sha256": "53565c9d607e2af00248be846a31eec387026a115419e371b5048677fd044dc4"
+  },
+  {
+   "path": "vessels/ger_ffg_f123_2030_mlu_high.ini",
+   "sha256": "34781fcbcd2ca881d94a7957531ed14c54bcb9f58562486cf4c88531ab76cdc5"
+  },
+  {
+   "path": "vessels/ger_ffg_f124.ini",
+   "sha256": "f37902be9bc81c0c2117ce783d507a90e9f30f8671f61cc7b43379a1a78fe5b7"
+  },
+  {
+   "path": "vessels/ger_ffg_f124_ASMD.ini",
+   "sha256": "aa49006593fe656e214ed7cc62937bb2962412e59ff86864a26d4f11a51d3e36"
+  },
+  {
+   "path": "vessels/ger_ffg_f124_MLU.ini",
+   "sha256": "c05343e49ac6eda025348e889cbb365b65b4da430a862f84a171ecf036ee505f"
+  },
+  {
+   "path": "vessels/ger_ffg_f125.ini",
+   "sha256": "42780cd1807420bc0d8aee5421443970a362842cb9f6ea5fc482664d193490c7"
+  },
+  {
+   "path": "vessels/ger_ffg_f125_MLU.ini",
+   "sha256": "2b79f9fd4993d235e7883b3bd266c381946535b16331e4ba405cc8b16dc53f9b"
+  },
+  {
+   "path": "vessels/ger_ffg_f127.ini",
+   "sha256": "cbce7cdde07d89809028c8056d210cab3108d896575c46412e67e32f33aabfc2"
+  },
+  {
+   "path": "vessels/ger_ffg_f127_batch2.ini",
+   "sha256": "46e3f8def7d9dd3e6c8dd6940923c0c3f7aa071cc10451cc20b87fdd503d7cd0"
+  },
+  {
+   "path": "vessels/usn_cg_ticonderoga_vls_2027.ini",
+   "sha256": "b240e69379b55add4f56624b07eb1c24e9fde42036e0915af8b0c8920962d016"
+  },
+  {
+   "path": "vessels/usn_lhd_wasp.ini",
+   "sha256": "8be8fe18b33780269e2fca9433c4f01f7708d2631682fc82f53d788f70e3e01f"
   },
   {
    "path": "vessels_overwrite/ger_ffg_f127_Reload_SEST.ini",

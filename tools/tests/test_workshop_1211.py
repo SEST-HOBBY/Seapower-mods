@@ -27,7 +27,7 @@ older_126 = load(ROOT / "docs/releases/1.2.6")
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.11 update over the published 1.2.10 item: files replaced, new ones added, three removed."""
+    """The 1.2.11 update over the published 1.2.10 item: files replaced, new ones added, twenty-five removed."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
@@ -38,9 +38,22 @@ class UpdateTests(unittest.TestCase):
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (39, 4, 3, 6937, 6938))
-        self.assertEqual(self.manifest["delete"], ["DCM-ADDONS.txt", "DCM-LAND-PROFILES.ini",
-                                                   "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"])
+                         (40, 5, 25, 6937, 6917))
+        hulls = [name for name in self.manifest["delete"] if name.startswith("vessels/")]
+        self.assertEqual([name for name in self.manifest["delete"] if name not in hulls],
+                         ["DCM-ADDONS.txt", "DCM-LAND-PROFILES.ini", "OPTIONAL-MODS-READ-ME.txt", "OPTIONAL-TEST-PROFILES.ini",
+                          "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"])
+        self.assertEqual(len(hulls), 20)
+
+    def test_the_old_hull_copies_leave_the_item(self):
+        # The item kept whole copies of 139 hulls the pack no longer ships. Twenty of them hid
+        # their authors' newer files; the rebuilt F127 did not even appear in a battle.
+        item, pack = rebuild.expected(), ROOT / "integration/dist/SEST_Integration"
+        for name in self.manifest["delete"]:
+            if name.startswith("vessels/"):
+                self.assertNotIn(name, item)
+                self.assertFalse((pack / name).exists(), name)
+                self.assertIn(f"vessels_overwrite/{Path(name).stem}_Reload_SEST.ini", item)
 
     def test_the_stat_fixes_taken_out_leave_the_item(self):
         # Their values came from an article about another type (integration/stat-fixes/not-applied.tsv).

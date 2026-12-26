@@ -6,5 +6,5 @@ Modern Naval Operations 1.2.11 | Land war add-ons, and the mod updates of 26 Dec
 - F11 battle costs work with the Combat Cost Tracker that now comes inside the Euromod Anchorchain Expansion Pack, and with the separate item.
 - Stable Public Beta, with MNO Loader 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range run again.
 - German F127: reloading at sea fits the rebuilt ship. The MEKO A-400 AMD frigate and the F-16D Block 52+ Advanced are for sale in GCO, and F11 has prices for them and for the HYDEF missile.
-- Modern Russian Airbase: its new Il-20M and A-40 are there again.
+- Twenty ships are their authors' current versions again: both versions of the rebuilt F127, eleven more German frigates, five Spanish ships, the Wasp class and the 2027 Ticonderoga. MNO still carried old copies that hid the updates.
 - Running campaigns continue.
