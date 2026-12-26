@@ -283,9 +283,9 @@ def seapower():
 
 
 def standard_mods():
-    """Workshop ids of the published standard profile."""
-    text = (PUBLISHED / 'LOAD-ORDER.txt').read_text(encoding='utf-8')
-    return set(re.findall(r'^\s*\d+\.\s+(\d{9,10})\s', text, re.M))
+    """Workshop ids of the load order this checkout builds for."""
+    lines = (ROOT / 'data' / 'load-order.tokens.txt').read_text(encoding='utf-8').splitlines()
+    return {line.strip() for line in lines if re.fullmatch(r'\d{9,10}', line.strip())}
 
 
 def provider_id(info):

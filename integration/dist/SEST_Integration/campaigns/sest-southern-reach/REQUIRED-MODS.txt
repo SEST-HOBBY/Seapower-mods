@@ -116,7 +116,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (154): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (162): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -156,6 +156,8 @@ shared file wins for the mods above.
   3493115616    EMAD
   3555361900    Etendard Family Jets
   3807164392    Euromod - Modern Indian Navy
+  3855121987    Euromod - Singapore Navy
+  3857585294    Euromod - Turkiye Navy
   3776730617    EUROMOD-Armada de Chile
   3678767059    Euromod-Brazilian Armed Forces(2000)
   3812454152    Euromod-HD Hyundai Export Ships Mod
@@ -194,6 +196,8 @@ shared file wins for the mods above.
   3841089493    Mil Mi-26 Halo
   3840530663    Mil Mi-6 Hook
   3631042692    Modern Chinese Airbase (Large)
+  3863050647    Modern Hellenic Air Force
+  3842577610    Modern Hellenic Navy
   3833955155    Modern JMSDF Submarines
   3584490776    Modern Republic of China (Taiwan) Navy
   3629269283    Modern Russian Airbase (Large)
@@ -252,6 +256,7 @@ shared file wins for the mods above.
   (local)       SEST World Campaign (Dynamic Campaign Mod)
   3497601759    Shahed-136 Kamikaze Drone (Geran-2)
   3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
+  3862390939    South Korean Land Unit Pack
   3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
   3551621846    SOVIET/RUSSIAN MODERN RADARS
   3820576916    Steelfin
@@ -268,9 +273,12 @@ shared file wins for the mods above.
   3470643173    Type 12 SSM-ER Anti-Ship Missile System
   3468959181    U-2 "Dragon Lady"
   3672072359    Ultimate Missile Workshop
+  3854695894    US Army Long Range Fires
   3806466625    V-22 Osprey / SV-22 2024 ASW prototype
   3478767194    VH-3D Marine One MOD
+  3862627016    Whales & Dolphins of the World
   3526982088    XIAN JH-7A (歼轰-7A 飞豹)
   3782020901    Y-20 / KJ-3000
   3796349767    YF-23 Black Widow II
+  3862178424    六代机补全计划 (F-47)
 

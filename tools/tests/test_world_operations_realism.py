@@ -40,7 +40,8 @@ class WorldOperationsRealism(unittest.TestCase):
         import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre; import southern_access
         import africa_antarctica
         self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES)
-                         +len(africa_antarctica.FORCES)-len(southern_access.data()['forces_removed']))
+                         +len(africa_antarctica.FORCES)-len(southern_access.data()['forces_removed'])
+                         +8)  # Greece, Turkey and Singapore, 26 December 2026
         detail={s['name'] for s in fleet_detail.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]

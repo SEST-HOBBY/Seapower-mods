@@ -61,7 +61,7 @@ FIGHTER_LADDER = [(c, re.compile(p, re.I)) for c, p in (
     ("generation 4.5", r"fa[-_]18[ef]|f-15e|f15k|rafale|ef2000|su[-_]30|j-?16|j16|j-15(d|dt|t)\b|j_15t"
                        r"|j-?10c|jas39e|jh2m|f-2a"),
     ("generation 4.5", r"j-11b|su[-_]27sm|mig-31bm|f[-_]14[bd]|f-15j"),
-    ("upgraded fourth generation", r"f-16c|kf16|m2k-[59]|m2kd|m2kt?i\b|mig-29(k|m|smt)|mig-35"
+    ("upgraded fourth generation", r"f-16c|kf16|m2k-[59]|mirage_2000-5|m2kd|m2kt?i\b|mig-29(k|m|smt)|mig-35"
                                    r"|jf-17_blk_iii|f-18m|jas39c|ch_f-16$"
                                    # the heavy fighters of the fourth generation
                                    r"|f-15[ac]|f-14|su[-_]27|su-33|su_33|j-11|j-15|j_15|mig-31"),

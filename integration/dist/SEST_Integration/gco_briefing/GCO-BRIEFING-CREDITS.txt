@@ -1875,6 +1875,12 @@ Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
 Source: https://commons.wikimedia.org/wiki/File%3AEGVN_-_Airbus_A330-203_MRTT_-_Royal_Saudi_Air_Force_-_2401_%2840199441093%29.jpg
 Changes: resized, cropped to 900x320 and re-encoded as JPEG.
 
+mrtt_rsaf_sg - A330 MRTT (Republic of Singapore Air Force)
+Creator: Alert5
+Licence: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+Source: https://commons.wikimedia.org/wiki/File%3ARSAF_A330_MRTT_760.jpg
+Changes: resized, cropped to 900x320 and re-encoded as JPEG.
+
 mrtt_uae - A330 MRTT (UAE Air Force)
 Creator: Jonathan Palombo
 Licence: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0

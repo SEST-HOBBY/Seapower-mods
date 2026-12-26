@@ -32,7 +32,8 @@ out, because the engine has no neutral side.
 
 BLUE_ADDED = ["Spain", "Germany", "Netherlands", "Greece", "Poland", "Turkey", "Sweden",
               "Belgium", "Denmark", "Canada", "South_Korea", "Philippines", "Thailand",
-              "NewZealand", "RoC", "Israel", "UAE", "Qatar", "Kuwait", "Saudi", "Brazil", "India", "Egypt", "Chile"]
+              "NewZealand", "RoC", "Israel", "UAE", "Qatar", "Kuwait", "Saudi", "Brazil", "India", "Egypt", "Chile",
+              "Singapore"]
 RED_ADDED = ["Iran", "North_Korea", "Vietnam", "Indonesia", "Pakistan"]
 
 
@@ -103,7 +104,12 @@ HOME_BASES = [
     air("Netherlands", "home_nld_eindhoven", "Eindhoven Air Base", 51.45, 5.375, 220, [
         ("otan_a330_mrtt", 2, "A330 MRTT (NATO fleet)")]),
     air("Greece", "home_grc_tanagra", "Tanagra Air Base", 38.34, 23.565, 270, [
-        ("gre_m2k-5_mk2_late", 12), ("haf_f-16c-bl52plus", 12)]),
+        ("haf_mirage_2000-5", 12), ("haf_rafale", 12)]),
+    # Hellenic Air Force and Navy (Modern Hellenic Air Force and Modern Hellenic
+    # Navy, 26 Dec 2026): the Mirages and Rafales are Tanagra's own, the F-16V
+    # squadron here is Araxos's (Souda's runway is the US base's in GCO).
+    air("Greece", "home_grc_araxos", "Araxos Air Base (116th Combat Wing)", 38.151, 21.426, 360, [
+        ("haf_f-16c_viper", 12)]),
     air("Poland", "home_pol_lask", "Lask Air Base", 51.552, 19.179, 240, [
         ("pol_f-16c-bl52plus", 12)]),
     air("Turkey", "home_tur_konya", "Konya Air Base", 37.979, 32.562, 190, [
@@ -135,6 +141,13 @@ HOME_BASES = [
         ("tha_cvl_chakri_naruebet", 1), ("tha_ffg_naresuan", 2), ("tha_ff_053HT", 2),
         ("tha_pt_hua_hin", 2)]),
     air("Thailand", "home_tha_korat", "Wing 1 Korat", 14.934, 102.079, 240, [("tha_f-16c", 12)]),
+    # Singapore (Euromod - Singapore Navy, 26 Dec 2026): Blue as the host of the
+    # US Navy's rotating littoral combat ships at Changi. The collection has no
+    # Singaporean fighter: the USAF's F-15E stands in for the F-15SG.
+    naval("Singapore", "home_sgp_changi", "Changi Naval Base", 1.316, 104.025, [
+        ("rsn_formidable", 4), ("rsn_independence", 4)]),
+    air("Singapore", "home_sgp_paya_lebar", "Paya Lebar Air Base", 1.36, 103.91, 20, [
+        ("usaf_f-15e_SE", 12, "F-15SG"), ("sing_a330_mrtt", 2)]),
     air("NewZealand", "home_nzl_ohakea", "RNZAF Base Ohakea", -40.206, 175.388, 270, [
         ("usn_p8", 4)]),
     air("RoC", "home_twn_hsinchu", "Hsinchu Air Base", 24.818, 120.939, 230, [

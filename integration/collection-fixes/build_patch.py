@@ -1103,6 +1103,7 @@ def main():
     restored, tuned, skipped, added_launchers = build_ciws()
     extended = build_extends()
     russian = build_russian_registrations()
+    navies = build_navy_stubs()
     retargeted = build_stale_overwrites()
     clean_ammunition_overwrite()
     malice = build_aim424()
@@ -1144,6 +1145,7 @@ def main():
     print(f"  + {len(ships)} hulls and {len(planes)} aircraft registered to the Russian "
           f"Federation by #!extend Nation stubs (sections): {', '.join(ships)}; "
           f"{', '.join(planes)}")
+    print(f"  + {len(navies)} Turkish and Singapore file(s) corrected key by key: {', '.join(navies)}")
     print(f"  + nation flags: {', '.join(flags)}")
     print(f"  + {len(retargeted)} stale Euromod overwrite(s) pointed off a unit no mod ships: "
           f"{', '.join(retargeted)}")
@@ -4342,6 +4344,95 @@ def ru_stub(kind, uid, wanted, why, rest, extended, rostered):
     if not name.isascii():
         sys.exit(f"{uid}: a stub file name must be ASCII")
     return name, "\n".join(lines) + "\n", chosen
+
+
+# ------------------------------------------------ Turkiye and Singapore navies
+# Euromod - Turkiye Navy (3857585294) and Euromod - Singapore Navy (3855121987),
+# taken in on 26 Dec 2026. Their hulls work, but a few keys are slips the
+# files themselves show. Each is set by an #!extend stub, key by key: nothing of
+# the authors' is copied, and each stub is pinned to the text it corrects, so
+# an author's own fix makes the build leave that key to them (common/drift.py).
+#   target -> (mod, note, [(section, key, the author's value, SEST's value, why)])
+NAVY_KEYS = {
+    "vessels/tcg_Istanbul_variants.ini": (
+        "3857585294",
+        "The game, its flag and MNO's world campaign call the nation Turkey. The class's next two "
+        "ships, Izmir (F-516) and Izmit (F-517), were both on sea trials in 2026; 2027 is MNO's "
+        "assumption for their entry into service.",
+        [("General", "NumberOfVariants", "1", "3", "Izmir and Izmit beside Istanbul"),
+         ("Default", "Nation", "Turkiye", "Turkey", "the game's key"),
+         ("Variant1", "Nation", "Turkiye", "Turkey", "the game's key")]),
+    "vessels/rsn_independence.ini": (
+        "3855121987",
+        "The file is the Formidable frigate's with one radar fewer. The class's search radar is the "
+        "Thales NS100 (https://en.wikipedia.org/wiki/Independence-class_littoral_mission_vessel).",
+        [("General", "Name", "Istanbul Class", "Independence Class", "another ship's name"),
+         ("SensorSystem4", "SystemName", "Herakles", "eu_ns100", "the frigates' radar"),
+         ("WeaponSystem1", "AssociatedSensors", "SensorSystem2,SensorSystem3,SensorSystem8",
+          "SensorSystem4,SensorSystem5,SensorSystem6,SensorSystem12",
+          "the gun was tied to the two navigation radars and the sonar, not to its directors"),
+         ("WeaponSystem1", "FiringArcs", "40,-40", "-120,120",
+          "a stern mount's arc on a bow gun: it could not fire ahead"),
+         ("WeaponSystem1", "RestAngles", "180", "0", "the barrel rested over the bridge"),
+         ("WeaponSystem2", "AssociatedSensors", "SensorSystem5,SensorSystem6,SensorSystem8",
+          "SensorSystem4,SensorSystem5,SensorSystem6",
+          "the Formidable's list, one place out: it left out the main radar and named the sonar")]),
+}
+# Variants a hull's file does not have, copied key for key from its [Variant1]
+# but for the year: target -> [(section, ServiceDate)].
+NAVY_VARIANTS = {"vessels/tcg_Istanbul_variants.ini": [("Variant2", "2027"), ("Variant3", "2027")]}
+NAVY_STUB_SUFFIX = "_navy_SEST.ini"
+
+
+def build_navy_stubs():
+    """vessels_overwrite/<uid>_navy_SEST.ini for NAVY_KEYS."""
+    out_dir = OUT / "vessels_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob(f"*{NAVY_STUB_SUFFIX}"):
+        stale.unlink()
+    made = []
+    for rel, (mod, note, rows) in NAVY_KEYS.items():
+        if top_provider(rel) != mod:
+            drift.skip("SEST_Collection_Fixes", rel, f"{mod} is no longer the mod the game reads it from")
+            continue
+        sections = ini_sections(read(mod, rel).replace("\r\n", "\n"))
+        bodies = {name: body for name, _head, body in sections}
+
+        def value(section, key):
+            m = re.search(rf"^[ \t]*{re.escape(key)}[ \t]*=([^\n]*)", bodies.get(section, ""), re.M)
+            return re.split(r"//|#|;", m.group(1), maxsplit=1)[0].strip() if m else None
+
+        keep, notes = {}, []
+        for section, key, theirs, ours, why in rows:
+            now = value(section, key)
+            if now != theirs:
+                drift.skip("SEST_Collection_Fixes", f"{rel} [{section}] {key}",
+                           f"the author now has {now!r}, not {theirs!r}")
+                continue
+            keep.setdefault(section, []).append(f"{key}={ours}")
+            notes.append(f"[{section}] {key}: {theirs} -> {ours}: {why}.")
+        for section, year in NAVY_VARIANTS.get(rel, ()):
+            if section in bodies or "General" not in keep:
+                continue                    # the author has that ship now
+            lines = [ln.split("//")[0].strip() for ln in bodies["Variant1"].splitlines()]
+            keep[section] = ["Nation=Turkey" if ln.startswith("Nation=") else
+                             f"ServiceDate={year}" if ln.startswith("ServiceDate=") else ln
+                             for ln in lines if "=" in ln]
+        if not keep:
+            continue
+        lines = [f"#!extend {rel}"]
+        uid = Path(rel).stem
+        for text in [f"SEST Collection Fixes - {uid}. {note}", *notes,
+                     f"Every other key, the file and its credit stay {mod_title(mod)}'s."]:
+            lines += textwrap.wrap(text, 76, initial_indent="# ", subsequent_indent="# ",
+                                   break_on_hyphens=False, break_long_words=False)
+        # In the file's order: the game lists variants as it first meets them.
+        order = [n for n in bodies if n in keep] + [n for n in keep if n not in bodies]
+        for section in order:
+            lines += ["", f"[{section}]"] + keep[section]
+        (out_dir / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        made.append(uid)
+    return made
 
 
 def build_russian_registrations():

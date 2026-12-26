@@ -373,6 +373,32 @@ EXCUSES = {
     "civil-airliners-vip": (
         "external", "government and royal transports on the Mega Pack's models, for the "
         "mission editor; no authored mission places one"),
+    # Required Items for the update after MNO 1.2.9 on the owner's request
+    # (26 Dec 2026). The world campaign fields them; no authored mission names one.
+    "euromod-turkiye": (
+        "external", "the Turkish Navy's Istanbul-class frigate; the world campaign bases it "
+        "at Golcuk, and no authored mission names it"),
+    "euromod-singapore": (
+        "external", "the Republic of Singapore Navy's frigates and littoral mission vessels; "
+        "the world campaign bases them at Changi, and no authored mission names them"),
+    "us-army-long-range-fires": (
+        "external", "Typhon, Dark Eagle and IFPC launchers for the world campaign's ground "
+        "forces and the mission editor; no authored mission places them"),
+    "modern-hellenic-air-force": (
+        "external", "the Hellenic Air Force, outside the authored missions' theatres; the "
+        "world campaign bases it in Greece"),
+    "modern-hellenic-navy": (
+        "external", "the Hellenic Navy, outside the authored missions' theatres; the world "
+        "campaign bases it at Salamis"),
+    "sixth-gen-f47": (
+        "external", "a fictional F-47 fighter beside the one MNO already flies; no authored "
+        "mission names it"),
+    "whales-dolphins": (
+        "external", "whales, dolphins and porpoises (`bio_` ids) for the mission editor and "
+        "its own four missions; no authored mission places one"),
+    "south-korean-land-units": (
+        "external", "South Korean armour, artillery and air defence for the world campaign's "
+        "land war; no authored mission names it"),
 }
 
 EVENTS = [

@@ -108,7 +108,7 @@ class GcoArcticBound(unittest.TestCase):
 
     def test_fleets_and_career_starts_are_the_ones_gco_had(self):
         # 15 starts until 16 Dec 2026, when the owner asked for more: 52 at sea
-        # and 7 at air bases. The first 15 keep their ids (saves name them).
+        # and 7 at air bases; Singapore, Greece and Turkey have theirs since 26 Dec 2026. The first 15 keep their ids (saves name them).
         first = {"gco_us_luzon_strait", "gco_us_kola", "gco_us_hormuz", "gco_uk_giuk", "gco_fr_crete",
                  "gco_jp_tsushima", "gco_au_lombok", "gco_in_arabian", "gco_ru_bear_gap", "gco_ru_north_channel",
                  "gco_ru_vladivostok", "gco_cn_scarborough", "gco_cn_taiwan", "gco_cn_miyako", "gco_ir_hormuz"}
@@ -116,7 +116,7 @@ class GcoArcticBound(unittest.TestCase):
             with self.subTest(copy=name):
                 self.assertEqual(len(campaign["fleets"]), 18)
                 starts = campaign["careerStarts"]["starts"]
-                self.assertEqual(len(starts), 59)
+                self.assertEqual(len(starts), 62)
                 self.assertEqual(sum(1 for s in starts if s["kind"] == "air"), 7)
                 self.assertLessEqual(first, {s["id"] for s in starts})
                 ids = {r["id"] for r in regions["regions"]}

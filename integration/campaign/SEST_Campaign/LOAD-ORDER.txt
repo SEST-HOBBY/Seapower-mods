@@ -1,6 +1,6 @@
 SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE / NORTHERN WATCH - the load order this was built against
 
-219 entries, top of the list first. The Mod Manager's own
+227 entries, top of the list first. The Mod Manager's own
 order is what the game uses; this is a copy to check yours against,
 not something the game reads.
 
@@ -234,9 +234,17 @@ bottom as you had them.
  212. 3833955155    Modern JMSDF Submarines
  213. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
  214. 3849836588    FAMM and MACE Loadouts
- 215. 3858095188    Civil Airliners - VIP & State Transports
- 216. 3858093696    Civil Airliners Mega Pack
- 217. 3851022357    [CT] TRAM
- 218. 3839698527    Controls & Settings
- 219. 3817593145    [CT] UNREP
+ 215. 3842577610    Modern Hellenic Navy
+ 216. 3863050647    Modern Hellenic Air Force
+ 217. 3857585294    Euromod - Turkiye Navy
+ 218. 3855121987    Euromod - Singapore Navy
+ 219. 3854695894    US Army Long Range Fires
+ 220. 3862390939    South Korean Land Unit Pack
+ 221. 3862178424    六代机补全计划 (F-47)
+ 222. 3862627016    Whales & Dolphins of the World
+ 223. 3858095188    Civil Airliners - VIP & State Transports
+ 224. 3858093696    Civil Airliners Mega Pack
+ 225. 3851022357    [CT] TRAM
+ 226. 3839698527    Controls & Settings
+ 227. 3817593145    [CT] UNREP
 

@@ -11,7 +11,7 @@ internal static class GeneratedForcesData
 {
 	internal const string Format = "mno-force-rules/2";
 
-	internal const string RulesSha256 = "ed92a40f0ce28abf37cec028d6002e21bc4ed2a97b77f6ae5e9b5595902ff01f";
+	internal const string RulesSha256 = "65097c5a550c2569d871774d951ee6ce88b31f55ff1731b2ddb78f34016883ba";
 
 	internal static ForceRules Rules()
 	{
@@ -241,7 +241,7 @@ internal static class GeneratedForcesData
 				new ForceSide("Denmark", new string[] { "Denmark" }),
 				new ForceSide("Sweden", new string[] { "Sweden" }),
 				new ForceSide("Greece", new string[] { "Greece", "Grecee" }),
-				new ForceSide("Turkey", new string[] { "Turkey" }),
+				new ForceSide("Turkey", new string[] { "Turkey", "Turkiye" }),
 				new ForceSide("Poland", new string[] { "Poland" }),
 				new ForceSide("Canada", new string[] { "Canada" }),
 				new ForceSide("South Korea", new string[] { "South_Korea", "South Korea" }),

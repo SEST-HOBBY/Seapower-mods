@@ -239,7 +239,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (23):
+In the collection for other campaigns and scenarios (31):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -250,6 +250,8 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3555361900    other campaigns                  Etendard Family Jets
+3855121987    other campaigns                  Euromod - Singapore Navy
+3857585294    other campaigns                  Euromod - Turkiye Navy
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
@@ -260,13 +262,19 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3840530663    other campaigns                  Mil Mi-6 Hook
+3863050647    other campaigns                  Modern Hellenic Air Force
+3842577610    other campaigns                  Modern Hellenic Navy
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
 3628247436    other campaigns                  Sea Venom - Aquilon
+3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
 3672072359    other campaigns                  Ultimate Missile Workshop
+3854695894    other campaigns                  US Army Long Range Fires
+3862627016    other campaigns                  Whales & Dolphins of the World
+3862178424    other campaigns                  六代机补全计划 (F-47)
 
 --------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
     "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing. Extended 23 December 2026: ISKANDER-M (3681748718), Tu-16N (3673908868), Su-30SM2 (3762023575) and 3M25 Meteorit (3587091564) leave the Required Items on the owner's card: THE REDFOR MOD ships all their unit, round and model files, and its copies are now the ones read. Extended 23 December 2026 (later): Swedish Armed Forces - Combined pack (3836992660) becomes a Required Item in place of its author's six separate Swedish mods (owner's card). 23 Dec 2026 (owner: 'with next update trim other campaigns'): The Second Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN, Prithvi TBM and ICBM silos become optional (status unsubscribed here = not in MNO's order); Ground Upgrade MBT and IFV stay.",
-    "count": 250,
+    "count": 258,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -3581,6 +3581,122 @@
       ],
       "load_order": "Directly above Civil Airliners Mega Pack. No shared file with it or any other mod.",
       "notes": "22 government and royal transports (A330-200, 737-800, 747-400, 747-8I, 777-300ER, Il-96-300, VC-25A), 403 MB, one countermeasure launcher of its own in systems/weapons. Added as a Required Item in MNO 1.2 (owner subscribed it 19 Dec 2026 07:08 UTC; content only). ExactVersion=0.9.3-261116. No MNO mission places it."
+    },
+    {
+      "id": "euromod-turkiye",
+      "workshop_id": "3857585294",
+      "title": "Euromod - Turkiye Navy",
+      "author": "MackerelPurpura, Mitchell600",
+      "faction": "turkey",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. Its shared PN_ rounds are also in Euromod-HD Hyundai Export Ships Mod (3812454152), which stays above it.",
+      "notes": "One hull: the Istanbul-class frigate (tcg_Istanbul). Its only variant is flagged Nation=Turkiye, while the game and GCO say Turkey. The author says the weapon fit is not accurate yet. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "euromod-singapore",
+      "workshop_id": "3855121987",
+      "title": "Euromod - Singapore Navy",
+      "author": "MackerelPurpura, Mitchell600",
+      "faction": "singapore",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "us-naval-aviation (3737267013)",
+        "cdg-modern-french-navy (3567256221)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. Same shared PN_ rounds as Euromod - Turkiye Navy.",
+      "notes": "Formidable-class frigates (rsn_formidable, and rsn_formidable_2 with another hangar door) and the Independence-class littoral mission vessels (rsn_independence). Seven of the eight Independence variants ship without a name, and the class carries the frigates' Herakles radar. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "us-army-long-range-fires",
+      "workshop_id": "3854695894",
+      "title": "US Army Long Range Fires",
+      "author": "Berrecy",
+      "faction": "usa",
+      "type": "land",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "euromod-anchorchain-expansion (3784474738)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
+      "notes": "Typhon (Tomahawk Block Va and SM-6), Dark Eagle (LRHW) and IFPC Enduring Shield launchers, a battery operations centre and two complete batteries as single units. No launcher has a radar: other units must find the target. Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "modern-hellenic-air-force",
+      "workshop_id": "3863050647",
+      "title": "Modern Hellenic Air Force",
+      "author": "savvas",
+      "faction": "greece",
+      "type": "fixed-wing",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
+      "notes": "F-4E AUP, F-16C Block 30, 50, 52+, 52+ Advanced and Viper, Mirage 2000-5EG and -5BG, Rafale EG and DG (haf_ ids). Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "modern-hellenic-navy",
+      "workshop_id": "3842577610",
+      "title": "Modern Hellenic Navy",
+      "author": "savvas",
+      "faction": "greece",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "anchor-chain (3380210757)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
+      "notes": "Kimon, Hydra and Elli frigates, fast attack craft, gunboats, patrol boats, Jason-class landing ships, the Zubr landing craft, four submarine classes, the MH-60R and P-3B (hn_ ids). Two small plugins of its own, HnFdiVisuals.dll and MhnRoussenLate.dll: every game type and member they name exists on 261116 and on the current beta. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sixth-gen-f47",
+      "workshop_id": "3862178424",
+      "title": "六代机补全计划 (F-47)",
+      "author": "伊芙蕾雅",
+      "faction": "usa",
+      "type": "fixed-wing",
+      "status": "active",
+      "requires": [],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
+      "notes": "usaf_f_47_aurora, a fictional F-47 fighter with seven squadrons and base-game stores. It stands beside the F-47 MNO already has (usaf_f_47). Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "whales-dolphins",
+      "workshop_id": "3862627016",
+      "title": "Whales & Dolphins of the World",
+      "author": "KOBRA",
+      "faction": "multi",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-keel (3835527459)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod; the Humpback Whale mod (3384079999) stays above it.",
+      "notes": "26 whale, dolphin and porpoise units (bio_ ids), new models for the three stock whales and four missions. WhalesOfTheWorldAudio.dll plays the sounds: every game type and member it names exists on 261116 and on the current beta. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "south-korean-land-units",
+      "workshop_id": "3862390939",
+      "title": "South Korean Land Unit Pack",
+      "author": "FallschimJager705, misaka",
+      "faction": "korea",
+      "type": "land",
+      "status": "active",
+      "requires": [
+        "nato-ground-artillery (3603367264)"
+      ],
+      "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. Its fr_vt-1 round is also in 3508275114 and 3672072359, which stay above it and win.",
+      "notes": "K2, K21, K200, K239 Chunmoo, KM-SAM and Chunma land units (skr_ ids, _705 suffix). Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
     }
   ]
 }

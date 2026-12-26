@@ -66,7 +66,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (205): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (213): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -125,6 +125,8 @@ shared file wins for the mods above.
   3695809489    Euromod - Modern Japanese Maritime Self Defence Force
   3642656500    Euromod - Modern Nordic Navy
   3731208477    Euromod - Modern Spanish Navy
+  3855121987    Euromod - Singapore Navy
+  3857585294    Euromod - Turkiye Navy
   3776730617    EUROMOD-Armada de Chile
   3678767059    Euromod-Brazilian Armed Forces(2000)
   3448845252    F-117 Nighthawk
@@ -175,6 +177,8 @@ shared file wins for the mods above.
   3841089493    Mil Mi-26 Halo
   3840530663    Mil Mi-6 Hook
   3631042692    Modern Chinese Airbase (Large)
+  3863050647    Modern Hellenic Air Force
+  3842577610    Modern Hellenic Navy
   3833955155    Modern JMSDF Submarines
   3584490776    Modern Republic of China (Taiwan) Navy
   3629269283    Modern Russian Airbase (Large)
@@ -250,6 +254,7 @@ shared file wins for the mods above.
   (local)       SEST World Campaign (Dynamic Campaign Mod)
   3506979898    Shenyang J-16A (歼-16A 潜龙)
   3670643788    Shenyang J-50 (沈阳航空工业 歼-50)
+  3862390939    South Korean Land Unit Pack
   3524112296    Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
   3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
   3551621846    SOVIET/RUSSIAN MODERN RADARS
@@ -269,9 +274,12 @@ shared file wins for the mods above.
   3468959181    U-2 "Dragon Lady"
   3606774881    U.S. Navy 2027 Capabilities mod
   3672072359    Ultimate Missile Workshop
+  3854695894    US Army Long Range Fires
   3806466625    V-22 Osprey / SV-22 2024 ASW prototype
   3478767194    VH-3D Marine One MOD
   3433957933    Virginia-, Seawolf-, and Ohio-class Submarines
+  3862627016    Whales & Dolphins of the World
   3782020901    Y-20 / KJ-3000
   3796349767    YF-23 Black Widow II
+  3862178424    六代机补全计划 (F-47)
 

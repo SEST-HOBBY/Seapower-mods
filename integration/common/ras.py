@@ -215,6 +215,13 @@ METER_CATEGORIES = {"ASuW": LAND_ATTACK, "AAW": LONG_RANGE_SAM}
 # conditions above, and the builder prints what it excluded and why.
 METER_EXEMPT = {}
 
+# Land-carried rounds that do not keep the ship round they are an #!alias of
+# free. Dark Eagle's usa_lrhw (US Army Long Range Fires) is written as an alias
+# of the surface ships' Tomahawk, usn_rgm-109e: without this line, adding that
+# mod made every ship's Tomahawk reload free again. A Dark Eagle battery is
+# not refilled from a supply truck during a battle, so it loses nothing real.
+METER_LAND_IGNORED = {"usa_lrhw"}
+
 # Three rounds whose vanilla AmmoPoints and SupplyCategory are stripped by
 # lower-priority stats stubs. Restore the vanilla bytes at tier 0. The former
 # Mogami usn_rgm-84d restoration was retired with the 7 Nov author update.

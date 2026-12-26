@@ -1214,6 +1214,7 @@ ARSENAL_TYPES = {"Vessel", "Submarine", "Aircraft", "Helicopter", "VTOL"}
 # "germany"; the Eurofighter's Saudi squadron says KSA). Matched without case.
 NATION_KEY = {n.lower(): n for n in BLUE + RED} | {"soviet": "Russia", "ru": "Russia",
                                                     "ksa": "Saudi", "grecee": "Greece",
+                                                    "turkiye": "Turkey",
                                                     "taiwan": "RoC"}
 NOT_ARSENAL_ROLES = {"Merchant", "Spy", "SeaMine", "Deco"}
 NOT_ARSENAL_ID = re.compile(r"^civ_|satellite|balloon|septar|target|decoy|adm-160|raft|sea_mine|sampan|"
@@ -1505,6 +1506,8 @@ def main():
     campaign, report = compose()
     write_legacy_hull_compatibility()
     write_legacy_aircraft_compatibility()
+    import coastal_batteries
+    coastal_batteries.write()
     CAMPAIGN_DIR.mkdir(parents=True, exist_ok=True)
     (CAMPAIGN_DIR / "campaign.json").write_text(campaign_text(campaign), encoding="utf-8")
     import shutil

@@ -265,7 +265,7 @@ enabled; they are in LOAD-ORDER.txt at the top of this item.
   3709961172    other campaigns                  The Second Northern War
   3672072359    other campaigns                  Ultimate Missile Workshop
 
-4. NOT USED BY THIS CAMPAIGN (14): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (22): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3855256787    ADM-160-N MALD-N
@@ -273,13 +273,21 @@ shared file wins for the mods above.
   3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
   3807164392    Euromod - Modern Indian Navy
+  3855121987    Euromod - Singapore Navy
+  3857585294    Euromod - Turkiye Navy
   3812454152    Euromod-HD Hyundai Export Ships Mod
   3549377308    Iran Bell-212
   3520352434    JAS-39 Gripen
   3842721832    Marine Fauna Expansion
+  3863050647    Modern Hellenic Air Force
+  3842577610    Modern Hellenic Navy
   3432592449    Nimitz Expanded
   3843495110    RAN / Echidna SRT-01
   3843501029    RAN Ghost Shark XL-AUV
   3808882954    RC-135V/W Rivet Joint
   3455404959    Royal Australian Defence Forces
+  3862390939    South Korean Land Unit Pack
+  3854695894    US Army Long Range Fires
+  3862627016    Whales & Dolphins of the World
+  3862178424    六代机补全计划 (F-47)
 

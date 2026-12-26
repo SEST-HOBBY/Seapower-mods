@@ -102,20 +102,20 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 268 |
-| Force groups | 378 |
-| Patrol routes | 66 |
-| Recruitment (shipyard) entries | 1,758 |
+| Bases | 271 |
+| Force groups | 386 |
+| Patrol routes | 67 |
+| Recruitment (shipyard) entries | 1,795 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
-| Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
+| Career starts | 62: 55 at sea (task force or submarine) and 7 at air bases, for 22 navies across every theatre |
 | Theatres | 6: European Waters; Middle East and Indian Ocean; African and Cape Routes; Americas and Southern Ocean; Allied Southern Flank; Pacific and East Asia |
 
 **The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. In England, the 48th Fighter Wing's two F-15E squadrons fly from Lakenheath and tankers from Mildenhall; Russia answers with MiG-31BMs at Monchegorsk, Tu-22M bombers at Shaykovka and a third Admiral Gorshkov-class frigate at Severomorsk. Red gains slightly more than Blue, narrowing Blue's head start. US Navy Super Hornets can fly a MALD-N decoy fit (ADM-160-N MALD-N, a required mod since 1.0): two decoys that, once launched, show enemy radar and ESM the aircraft you choose.
 
 **The two sides.**
 
-- **Blue: "United States and partners"** (34 nations, including Australia, Japan, the UK, France and others; in Africa: Egypt, Morocco, Nigeria and Kenya).
+- **Blue: "United States and partners"** (35 nations, including Australia, Japan, the UK, France, Singapore and others; in Africa: Egypt, Morocco, Nigeria and Kenya).
 - **Red: "China, Russia and their partners"** (China, Russia, Iran, North Korea, Vietnam, Indonesia, Pakistan, Algeria and South Africa).
 
 **Africa and Antarctica.** Five African navies are in the world: Morocco, Nigeria and Kenya with the coalition, Algeria and South Africa with Red. The sides are a design choice, as all of GCO's are: the game has two sides and no neutrals, Algeria is armed almost wholly from Russia, and South Africa, which is non-aligned, exercises at sea with Russia and China. The collection has no ships or aircraft of these five nations, so each force uses the type the nation operates where another navy's copy exists (Algeria's Kilos, Morocco's FREMM, South Africa's Gripens and Type 209 boats, Nigeria's ex-US cutters and JF-17s) and the closest type where none does (an Anzac frigate for South Africa's Valour class). Around them are the real foreign bases: Ascension Island, the Canary Islands, Mayotte, Manda Bay, Agalega, Mogadishu and Berenice for the coalition, and Russia's detachments in Libya and the Sahel. Port Sudan as a Russian logistics point is an assumption: that agreement has not opened. Antarctica has the logistics airfields of nations already in the war (McMurdo, Rothera, Teniente Marsh, Troll, Novolazarevskaya, Zhongshan) and no forces: the Antarctic Treaty forbids military bases there, and on 1 October the sea ice is at its widest.
@@ -126,7 +126,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
 3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO and its regional campaigns only (`WorldSideChoice=0` under `[Runtime]` removes it).
    - **Choose nations**, just below, lets you fill out Red and Blue yourself: click a nation to make it Blue, Red or neutral, then **Use these sides**. A neutral nation takes no part in the war and only its name stays on the map. Bases a nation keeps on the soil of a new enemy are closed and their forces go home to its nearest base. Each line-up keeps its own saved games, and line-ups with saves are offered again on this page. Needs Dynamic Campaign Mod 1.0.7 or later (`WorldNationSides=0` under `[Runtime]` removes it).
-4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 59 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
+4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 62 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
    - The chart beside the starts shows the bases nearest the chosen start. Where two bases lie so close that their names would print over each other, SEST keeps the nearer base's name and leaves the other as a square without a name (`WorldStartChart=0` under `[Runtime]` shows Dynamic Campaign Mod's chart unchanged).
    - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Spanish, Thai, Russian, Iranian or Pakistani navy: an Indian, Spanish or Thai officer gets US Navy names and ranks, an Iranian or Pakistani one the PLA Navy's. A Russian officer gets the Soviet Navy's instead (shown as the Russian Navy, below), as GCO's Russian fleets do, and serves under its flag in the organisation chart (`WorldRussianNavy=0` under `[Runtime]` gives new Russian officers the PLA Navy's again; a Career already started keeps its navy).
    - For GCO, MNO leaves out 18 of Dynamic Campaign Mod's portraits that don't show a 2028 senior officer (ball caps, flight suits, working dress, the 1970s Canadian green), so the US Navy shows 14 faces instead of 19; no navy loses its last one. Strengths and flaws get 2028 names (Long-range striker, Risk-averse, Air battle manager and more) with the same effects, enemy dossiers say they/their, and GCO's Russian fleets are the Russian Navy. All of this is in memory, for GCO and its regional campaigns only; `WorldCommanders=0` under `[Runtime]` shows Dynamic Campaign Mod's book as shipped.
@@ -177,7 +177,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 - **F11 World Operations.** See 5.2.
 - **Sea ice and weather** on the campaign map. See 5.3 and 5.4.
 
-**Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (33 of GCO's 38 nations change at least one list): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
+**Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (35 of the 44 nations have a list of their own): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
+
+**Batteries for a base.** A base you command can buy missile batteries on its Defences page: Typhon, Dark Eagle, Patriot and IFPC for the United States and any partner without a list of its own; Patriot, KM-SAM and Chunmoo for South Korea; YJ-12, YJ-62, HQ-9 and HQ-16 for China; Bastion-P and S-400 for Russia. The anti-ship batteries have no radar of their own: a ship, an aircraft or a radar has to find the target.
 
 **Geography note.** 37 airfield positions or headings were reviewed against public airport data. Geographic checks cannot certify the game's own coastlines. Small reclaimed-island airfields are explicit exceptions.
 
@@ -296,7 +298,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | Contacts and Group Manager pop-out buttons | On | Checked on the owner's PC on Build 261204b (15-16 December). `ContactsPopOut=0` keeps Contacts on the main screen |
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
 | GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
-| GCO start chart base names | On | Built and tested in automated checks (all 59 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
+| GCO start chart base names | On | Built and tested in automated checks (all 62 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
 ### 5.1 Battle preparation and the end of a battle

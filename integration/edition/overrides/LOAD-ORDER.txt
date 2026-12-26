@@ -1,6 +1,6 @@
 MODERN NAVAL OPERATIONS 1.2.4 - standard load order
 
-215 entries, top of the list first. The game reads the Mod
+223 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
 end of this file has the same list ready to paste into the game's
 settings as a Mod Profile, which sets the whole order in one go.
@@ -233,11 +233,19 @@ named here.
  208. 3833955155    Modern JMSDF Submarines
  209. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
  210. 3849836588    FAMM and MACE Loadouts
- 211. 3858095188    Civil Airliners - VIP & State Transports
- 212. 3858093696    Civil Airliners Mega Pack
- 213. 3851022357    [CT] TRAM
- 214. 3839698527    Controls & Settings
- 215. 3817593145    [CT] UNREP
+ 211. 3842577610    Modern Hellenic Navy
+ 212. 3863050647    Modern Hellenic Air Force
+ 213. 3857585294    Euromod - Turkiye Navy
+ 214. 3855121987    Euromod - Singapore Navy
+ 215. 3854695894    US Army Long Range Fires
+ 216. 3862390939    South Korean Land Unit Pack
+ 217. 3862178424    六代机补全计划 (F-47)
+ 218. 3862627016    Whales & Dolphins of the World
+ 219. 3858095188    Civil Airliners - VIP & State Transports
+ 220. 3858093696    Civil Airliners Mega Pack
+ 221. 3851022357    [CT] TRAM
+ 222. 3839698527    Controls & Settings
+ 223. 3817593145    [CT] UNREP
 
 
 THE EASY WAY: LOAD IT IN THE MOD MANAGER
@@ -313,7 +321,7 @@ reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
 [LoadOrderProfile_MNO 1.2.4]
-NumberOfModFiles=215
+NumberOfModFiles=223
 Mod1Directory=3857664985
 Mod2Directory=3849057685
 Mod3Directory=3380210757
@@ -524,8 +532,16 @@ Mod207Directory=3814016483
 Mod208Directory=3833955155
 Mod209Directory=3840865933
 Mod210Directory=3849836588
-Mod211Directory=3858095188
-Mod212Directory=3858093696
-Mod213Directory=3851022357
-Mod214Directory=3839698527
-Mod215Directory=3817593145
+Mod211Directory=3842577610
+Mod212Directory=3863050647
+Mod213Directory=3857585294
+Mod214Directory=3855121987
+Mod215Directory=3854695894
+Mod216Directory=3862390939
+Mod217Directory=3862178424
+Mod218Directory=3862627016
+Mod219Directory=3858095188
+Mod220Directory=3858093696
+Mod221Directory=3851022357
+Mod222Directory=3839698527
+Mod223Directory=3817593145
