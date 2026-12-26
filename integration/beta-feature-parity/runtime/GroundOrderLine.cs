@@ -19,6 +19,7 @@ internal static class GroundOrderLine
     private static MethodInfo toggle;
     private static FieldInfo addOnButton;
     private static object ours;
+    private static Assembly campaign;
 
     internal static void Start(Assembly native) => DcmAttach.When(native, "ground order line", Install, Stop);
 
@@ -31,6 +32,7 @@ internal static class GroundOrderLine
 
     private static void Install(Assembly dcm)
     {
+        campaign = dcm;
         var loader = Api.Type(dcm, "DynamicCampaignMod.UI.Kit.XamlLoader");
         var one = new[] { typeof(string) };
         var read = loader.GetMethod("Read", Api.All, null, one, null);
@@ -53,6 +55,7 @@ internal static class GroundOrderLine
         if (addOnButton == null || !addOnButton.IsStatic || addOnButton.FieldType != typeof(ToggleButton) || open == null || !open.IsStatic)
             throw new MissingMemberException("captured DivisionsTab.Toggle and _button");
         toggle = open;
+        GroundCard.Attach(a, campaign);
         return true;
     }
 
