@@ -154,6 +154,13 @@ static class PreparerTests
         var entries = nested.Keys.Cast<string>().ToList();
         var companionHashes = new List<string>();
         foreach (DictionaryEntry e in nested) foreach (object c in (Array)e.Value) companionHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
+        // Holds MNO Loader has an adapter for since 26 Dec 2026
+        // (KeelReview.Alpine.cs): fixed for this build instead of held.
+        var releasedHolds = new[] {
+            "01b7d62baaf9e7760ebfe2cac1811229feb7949cc8f93573a432b70abe527cb1", "ec57f1dc8b8ed6368deb56f29d389ba83b9db3ebd7c76c3bd2cf7d7ba9a1d384",
+            "10d4e9fd2e4aab1abe9699e239005f28acc535677b9559d56a542536258a0288", "b34a7a1a52d75509c959bf14e8c407e1010c9017d1f40fe8e44a7fa80bfb6a62",
+            "c229173e2c5b6fed8e4fb380064f34a83eeb09dc8bd92aa54d7464dc04f51281" };
+        Check(releasedHolds.All(mnoHolds.Contains) && mnoHolds.RemoveAll(releasedHolds.Contains) == 5, "5 of the 8 holds are released, 3 stay");
         var expectedClaims = new HashSet<string>(adapted.Concat(mnoHolds).Concat(pins).Concat(entries).Concat(companionHashes.Where(adapted.Contains)), StringComparer.Ordinal);
         // MNO's own Keel-only review (src/Preparer/KeelReview.cs): images first
         // seen under Keel, which the fork's tables never list.
@@ -184,16 +191,19 @@ static class PreparerTests
         // One Keel-only adapter fixes an image the fork starts as published,
         // from its own pins: the Ghost Shark editor 0.6.12 (KeelReview.GhostShark.cs).
         // The four JMSDF Fleet plugins (KeelReview.Jmsdf.cs) are in no other table.
-        var keelOnlyNew = keelOnlyAdapted.Where(h => !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
-        Check(keelOnlyAdapted.Count == 8 && keelOnlyNew.Count == 4 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
-            keelOnlyAdapted.Except(keelOnlyNew).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
+        // [CT] UNREP and Controls & Settings (KeelReview.Unrep.cs) are not either;
+        // of Alpine's six (KeelReview.Alpine.cs), five are released holds.
+        Check(releasedHolds.All(keelOnlyAdapted.Contains), "every released hold has a Keel-only adapter");
+        var keelOnlyNew = keelOnlyAdapted.Where(h => !releasedHolds.Contains(h) && !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
+        Check(keelOnlyAdapted.Count == 16 && keelOnlyNew.Count == 7 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.Except(keelOnlyNew).Except(releasedHolds).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
             keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 8 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
-            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins), 5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 16 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins; UNREP and Controls & Settings; six Alpine parts), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
-        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 3 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 
@@ -241,18 +251,22 @@ static class PreparerTests
             bool keelCall = theirs == "NotStarted" && mine == "Start" && row.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) ||
                 w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal));
             bool keelFix = theirs == "Start" && mine == "AdaptedStart" && keelOnlyAdapted.Contains(shaOf[dll]);
+            // A fourth: a hold MNO released with its adapter, and a second item's
+            // byte-identical copy of it, which stands aside for the first.
+            keelFix |= theirs == "NotStarted" && releasedHolds.Contains(shaOf[dll]) && (mine == "AdaptedStart" || RunsElsewhere(row));
             if (keelCall) leftToKeel.Add(Rel(dll));
-            if (keelFix) fixedForKeel.Add(Rel(dll));
+            if (keelFix && row.Decision == "Use") fixedForKeel.Add(Rel(dll));
             Check(mine == theirs || keelCall || keelFix, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
         }
         Console.WriteLine("held by the fork, started by Keel with MNO's note: " + String.Join(", ", leftToKeel));
-        Console.WriteLine("started as published by the fork, started from MNO's fixed copy under Keel: " + String.Join(", ", fixedForKeel));
+        Console.WriteLine("started as published or held by the fork, started from MNO's fixed copy under Keel: " + String.Join(", ", fixedForKeel));
         // 5b. Claimed hashes in the captured set.
         foreach (string dll in dlls) {
             string hash = shaOf[dll];
             if (!claims.ContainsKey(hash)) continue;
             var row = rows[dll];
             if (mnoHolds.Contains(hash)) Check(row.Decision == "KeepOut", "hold " + Rel(dll) + " is KeepOut: " + row);
+            else if (releasedHolds.Contains(hash)) Check(row.Decision == "Use" || RunsElsewhere(row), "released hold " + Rel(dll) + " is Use, or its other copy is: " + row);
             else if (companionHashes.Contains(hash)) Check(row.Decision == "Skip" && row.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal),
                 "adapted companion " + Rel(dll) + " is Skip as its own plugin entry (its entry loads it): " + row);
             else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
@@ -377,7 +391,8 @@ static class PreparerTests
         var rows2 = KeelPass(second, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
         Console.WriteLine("pass 2: " + time.ElapsedMilliseconds + " ms; " + Count(rows2));
         Check((int)type.GetProperty("CacheWrites").GetValue(second) == 0, "pass 2 writes nothing");
-        Check((int)type.GetProperty("CacheReuses").GetValue(second) == images.Count, "pass 2 reuses all " + images.Count + " cached images (" + type.GetProperty("CacheReuses").GetValue(second) + ")");
+        int copies = rows.Values.Count(r => releasedHolds.Contains(shaOf[r.Dll]) && RunsElsewhere(r));
+        Check((int)type.GetProperty("CacheReuses").GetValue(second) == images.Count + copies, "pass 2 reuses all " + images.Count + " cached images and looks up " + copies + " second copies (" + type.GetProperty("CacheReuses").GetValue(second) + ")");
         Check(stamps.All(s => File.GetLastWriteTimeUtc(s.Key) == s.Value.Item1 && Sha(s.Key) == s.Value.Item2), "cached images are untouched by pass 2");
         Check(dlls.All(d => rows2[d].ToString() == rows[d].ToString()), "pass 2 gives the same decisions, paths and audits");
 
@@ -600,6 +615,8 @@ static class PreparerTests
         .Where(l => l.Contains('=')).ToDictionary(l => l.Substring(0, l.IndexOf('=')), l => l.Substring(l.IndexOf('=') + 1));
 
     // NotStarted, Start or AdaptedStart, from MNO's answer.
+    static bool RunsElsewhere(Row row) => row.Decision == "Skip" && row.Reason.StartsWith("another copy runs: ", StringComparison.Ordinal);
+
     static string MnoClass(Row row, string dll)
     {
         if (row.Decision == "Use") return "AdaptedStart";
