@@ -228,6 +228,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				}
 				WorldRestation.Start(assembly, waitDays, Policy.TextOption(lines, "WorldRestationOrders", "1") == "1");
 			}
+			// Beta only, default on: WorldBattleCommand=0 in [Runtime] leaves the
+			// friendly forces outside the player's own command to Dynamic Campaign
+			// Mod's AI in a Global Command Operations battle. On, they are his to
+			// command but for those on a planned task (WorldBattleCommand.cs).
+			// Binds DCM on its own; on any fault DCM's own marks stay, with one
+			// log line.
+			if (Policy.TextOption(lines, "WorldBattleCommand", "1") == "1")
+			{
+				WorldBattleCommand.Start(assembly);
+			}
 			// Beta only, default on: WorldCommanderBook=0 in [Runtime] leaves
 			// Dynamic Campaign Mod's CommanderBook.Fallback empty, so a campaign
 			// from another mod (Global Command Operations) keeps DCM's built-in

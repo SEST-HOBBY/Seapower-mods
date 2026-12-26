@@ -259,6 +259,11 @@ Weather that differs across the map (Runtime 1.14.0)
 - Mission weather starts hidden, except in a mission with a weather data set or weather placed in the editor. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
 - sest_runtime.ini [Runtime] MissionWeather=0 brings back the game's one map-wide weather; MissionWeatherMapLayer=0 leaves out the map layer.
 
+Friendly forces in Global Command Operations battles
+- In a Career, ships, aircraft and air bases of your side outside your own command used to fight under Dynamic Campaign Mod's battle AI, and their losses could turn your battle into a defeat. They are now yours to command in the battle, unless they are on a planned task: a convoy or its escort, a landing, a planned strike, support of a land front, supply, an airlift or a move to another base. The Deploy tab names those that stay under their own commanders, and why. After the battle every force is back under its own commander.
+- Losses of a force on a planned task still count for your side in the battle report, as Dynamic Campaign Mod scores them. Its own option "Command every ally yourself" (Options, Battles) gives you those forces too.
+- sest_runtime.ini [Runtime] WorldBattleCommand=0 brings back Dynamic Campaign Mod's own rule.
+
 Startup timing
 - Look for "start took" in Player.log to measure the Runtime. Keel's cache contains mno-timing.txt for MNO Loader preparation. Compare runs with the same game build and mod profile.
 

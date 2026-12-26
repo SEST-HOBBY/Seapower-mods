@@ -57,6 +57,13 @@ internal static class DcmContracts
             "DynamicCampaignMod.Core.Sim.Promotions::Own",
             "DynamicCampaignMod.Core.Sim.Admiralty::FirstOrder",
         },
+        ["command of friendly forces"] = new string[] {
+            "DynamicCampaignMod.Core.Sim.BattleSides::Mark",
+            "DynamicCampaignMod.Core.Sim.BattleSides::Settle",
+            "DynamicCampaignMod.Core.Sim.BattleSides::HomePairs",
+            "DynamicCampaignMod.Core.Sim.CommandBattles::AlliedIn",
+            "DynamicCampaignMod.Core.Sim.CommandBattles::BesideYouLine",
+        },
         ["the cable tap"] = new string[] {
             "DynamicCampaignMod.Core.Sim.Admiralty::.ctor",
             "DynamicCampaignMod.Core.Sim.Admiralty::CableTapOrder",
@@ -119,6 +126,12 @@ internal static class DcmContracts
             new Row("1.0.5", "68c9769461bb7435", "2220493332525350", "710702d0e4bd8b12", "60cb9110ae609f8f", "c156aa33f2663873", "d701dc5b9e2b3d41", "8b1cdb3611d53394"),
             new Row("1.0.6", "68c9769461bb7435", "2220493332525350", "710702d0e4bd8b12", "60cb9110ae609f8f", "c156aa33f2663873", "d701dc5b9e2b3d41", "8b1cdb3611d53394"),
             new Row("1.0.7", "8cf2e8df1345f1b9", "2220493332525350", "710702d0e4bd8b12", "60cb9110ae609f8f", "c156aa33f2663873", "d701dc5b9e2b3d41", "8b1cdb3611d53394"),
+        },
+        ["command of friendly forces"] = new Row[] {
+            new Row("1.0.4", "7a2de66601e98754", "270d1fb418c7a15d", "10a829b90bbbcc62", "3d9be985d6e7b8bf", "15feab00044768ac"),
+            new Row("1.0.5", "7a2de66601e98754", "270d1fb418c7a15d", "10a829b90bbbcc62", "3d9be985d6e7b8bf", "15feab00044768ac"),
+            new Row("1.0.6", "7a2de66601e98754", "270d1fb418c7a15d", "10a829b90bbbcc62", "3d9be985d6e7b8bf", "15feab00044768ac"),
+            new Row("1.0.7", "7a2de66601e98754", "270d1fb418c7a15d", "10a829b90bbbcc62", "3d9be985d6e7b8bf", "8055f0915681c0d7"),
         },
         ["the cable tap"] = new Row[] {
             new Row("1.0.4", "69d1b111eb850c6b", "c072a3b6bd9f5151"),

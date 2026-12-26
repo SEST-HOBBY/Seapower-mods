@@ -88,6 +88,26 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
   that one call; the ships left behind keep their commander.
   `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
   move on a Career state built with DCM's own `CommandTree.Sync`.
+- Friendly forces in GCO battles (26 December, owner's request, after a battle
+  off Cyprus lost through Israeli boats and F-16s that took no orders from the
+  player). In a Career, DCM marks every unit of the player's side outside his own command
+  as an ally (`BattleSides.Mark`) and its battle AI fights them as a third
+  side; their losses still count in the report. `WorldBattleCommand` takes the
+  mark off again, so they are the player's in that battle, except forces on a
+  planned task: convoys and their escorts, landings and their cover, planned
+  strikes with the fighters sent along, support of a land front, harbour
+  supply, replenishment, airlifts and moves to another base. Patrols, hunts,
+  searches and air cover are not tasks here. An aircraft and the ship or
+  field it flies from always change hands together, as DCM requires, so one
+  free aircraft brings its field along. The YOURS / BESIDE YOU tags and the
+  lines before the battle follow the same rule. The campaign's chain of command
+  and DCM's scoring are untouched: a tasked force's losses still count for the
+  side. DCM's own option "Command every ally yourself" gives tasked forces too
+  and goes first. `WorldBattleCommand=0` in `[Runtime]` keeps DCM's rule.
+  `WorldBattleCommandTests` runs DCM's own marking on DCM 1.0.4 to 1.0.7;
+  given a GCO battle autosave as a fifth argument, it plans that battle and
+  prints who commands what with and without the change. Not run in the game yet:
+  `docs/playtests/battle-command-20261226.md`.
 
 ## 30 November 2026 development candidate
 

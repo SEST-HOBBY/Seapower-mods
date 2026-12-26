@@ -7,7 +7,8 @@
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
-# for crewed squadrons only (DCM's worn-out trigger); and MNO's
+# for crewed squadrons only (DCM's worn-out trigger); command of friendly forces
+# in GCO battles; and MNO's
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, UNREP handoff,
 # ini save fix, terrain lookup, missile range answers for like shots, the MQ-25 Stingray mod's
@@ -91,6 +92,7 @@ t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
+t WorldBattleCommandTests "$here/WorldBattleCommandTests.cs"
 t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
 t WorldSidesTests "$here/WorldSidesTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
@@ -192,6 +194,8 @@ run world-service-and-strike-bindings mono "$out/WorldOperationsTests.exe" "$fla
 run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-battle-command mono "$out/WorldBattleCommandTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-side-choice mono "$out/WorldSideChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
