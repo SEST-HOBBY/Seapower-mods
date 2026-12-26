@@ -48,6 +48,8 @@ internal static class WorldScore
     private static FieldInfo simState, forceConvoy;
     private static PropertyInfo atSea;
     private static MethodInfo needOf, tell, pays, ownPoints, datum, kindOf;
+    private static FieldInfo lanesData, planUnits, unitTagOf, unitSide, unitIni, unitForce, unitHull, hullName, hullId, convoyEscort, readAlive, readDestroyed, readEnded, readDamage, simCatalog;
+    private static MethodInfo addTonnage, tonnageOf, merchantTonnage, shipOf, hasRole, leave;
     private static MethodInfo recordSinking, remember, keep, neutralShipsSunk, advance, write, read;
     private static object otherKind, notice, routine, surface;
 
@@ -116,6 +118,19 @@ internal static class WorldScore
         keep = M(battles, "Keep", none, state, report);
         neutralShipsSunk = battles.GetMethods(Api.All).Single(m => m.Name == "NeutralShipsSunk" && m.GetParameters().Length == 2 && m.GetParameters()[0].ParameterType == plan);
         advance = M(sim, "Advance", none, date);
+
+        Type exit = D("Sim.BattleExit"), unit = D("State.BattleUnit"), hull = D("State.Hull"), convoy = D("State.Convoy"), ship = D("Data.ShipSpec");
+        var readback = exit.GetNestedType("Readback", Api.All) ?? throw new MissingMemberException(exit.FullName, "Readback");
+        var places = typeof(IReadOnlyDictionary<,>).MakeGenericType(text, geo);
+        planUnits = F(plan, "Units"); unitTagOf = F(unit, "Tag", text); unitSide = F(unit, "SideId", text); unitIni = F(unit, "UnitIni", text);
+        unitForce = F(unit, "TaskForce", force); unitHull = F(unit, "Hull", hull); hullName = F(hull, "Name", text); hullId = F(hull, "Id", typeof(int));
+        convoyEscort = F(convoy, "EscortId", typeof(int));
+        readAlive = F(readback, "Alive", places); readEnded = F(readback, "Ended", places); readDestroyed = F(readback, "Destroyed", typeof(ICollection<string>));
+        readDamage = F(readback, "Damage", typeof(IReadOnlyDictionary<string, double>));
+        simCatalog = F(sim, "Catalog"); shipOf = M(D("Data.IUnitCatalog"), "Ship", ship, text); hasRole = M(ship, "HasRole", typeof(bool), text);
+        lanesData = F(state, "SeaLanes"); addTonnage = M(lanesData.FieldType, "AddTonnage", none, text, number);
+        tonnageOf = M(lanesData.FieldType, "TonnageOf", number, text); merchantTonnage = M(flow, "MerchantTonnageOf", number, text);
+        leave = exit.GetMethods(Api.All).Single(m => m.Name == "Leave" && m.GetParameters().Length == 3 && m.GetParameters()[2].ParameterType == readback);
         var header = save.GetNestedType("Header", Api.All) ?? throw new MissingMemberException(save.FullName, "Header");
         write = M(save, "Write", text, state, header);
         read = M(save, "Read", state, text, definition, header.MakeByRefType(), text.MakeByRefType());
@@ -135,6 +150,7 @@ internal static class WorldScore
         Api.Postfix(recordSinking, typeof(WorldScore), nameof(AfterSinking), HarmonyId);
         Api.Postfix(remember, typeof(WorldScore), nameof(AfterDelivery), HarmonyId);
         Api.Postfix(keep, typeof(WorldScore), nameof(AfterReport), HarmonyId);
+        Api.Hooks(leave, typeof(WorldScore), nameof(BeforeLeave), nameof(AfterLeave), HarmonyId);
         Api.Postfix(neutralShipsSunk, typeof(WorldScore), nameof(AfterNeutrals), HarmonyId);
         Api.Log("GCO score installed: raids, deliveries, battles and neutral ships count in Global Command Operations, and neutral countries take sides over them (F11)");
     }
@@ -266,6 +282,98 @@ internal static class WorldScore
                     Watched(w, state, () => w.Score.NeutralsSunk(by, ships.TryGetValue(by, out int s) ? s : 0, boats.TryGetValue(by, out int b) ? b : 0, Near(w, point, CampaignScore.OutcryNm), (DateTime)now.GetValue(state)));
         }
         catch (Exception ex) { Stop(ex); }
+    }
+
+    // ---- Ships taken over or abandoned (SupplyPrizes.cs) ---------------------
+
+    // Swapped by the tests, which have no sea.
+    internal static Func<List<SupplyPrizes.Afloat>> Sea = SupplyPrizes.Read;
+    private static bool blind;
+
+    // BattleExit.Leave(sim, plan, readback) settles a battle the player leaves.
+    // A supply ship lost afloat joins the destroyed there, so DCM itself takes
+    // her and her cargo from her side, with everything it does for a loss.
+    internal static void BeforeLeave(object __0, object __1, object __2, out object[] __state)
+    {
+        __state = null;
+        if (stopped) return;
+        try
+        {
+            object state = simState.GetValue(__0);
+            if (!(Of(state) is World w)) return;
+            w.Sim = __0;
+            List<SupplyPrizes.Afloat> ships;
+            try { ships = Sea(); }
+            catch (Exception ex)
+            {
+                // Another game build: the score goes on, no ship is taken over.
+                if (!blind) { blind = true; Api.LogFailure("GCO score: ships taken over or abandoned cannot be read on this game build", ex); }
+                return;
+            }
+            var byTag = ((IEnumerable)planUnits.GetValue(__1)).Cast<object>().Where(u => unitHull.GetValue(u) != null).GroupBy(u => (string)unitTagOf.GetValue(u)).ToDictionary(g => g.Key, g => g.First());
+            ships.RemoveAll(s => !byTag.ContainsKey(s.Tag));
+            object catalog = simCatalog.GetValue(__0);
+            foreach (var s in ships)
+            {
+                object u = byTag[s.Tag], hull = unitHull.GetValue(u);
+                s.Side = unitSide.GetValue(u) as string;
+                s.Name = hullName.GetValue(hull) as string ?? "";
+                string ini = unitIni.GetValue(u) as string ?? "";
+                object convoy = unitForce.GetValue(u) is object force ? forceConvoy.GetValue(force) : null;
+                object spec = shipOf.Invoke(catalog, new object[] { ini });
+                s.Supply = ini.StartsWith("civ_", StringComparison.Ordinal) || convoy != null && (int)convoyEscort.GetValue(convoy) != (int)hullId.GetValue(hull) && !s.Armed ||
+                    spec != null && ((bool)hasRole.Invoke(spec, new object[] { "Merchant" }) || (bool)hasRole.Invoke(spec, new object[] { "RAS" }));
+            }
+            var prizes = SupplyPrizes.Judge(ships);
+            if (prizes.Count == 0) return;
+            var gone = new HashSet<string>(prizes.Select(p => p.Ship.Tag));
+            readDestroyed.SetValue(__2, new HashSet<string>(((ICollection<string>)readDestroyed.GetValue(__2) ?? new string[0]).Concat(gone)));
+            foreach (var f in new[] { readAlive, readEnded, readDamage })
+                if (f.GetValue(__2) is IEnumerable all) f.SetValue(__2, Without(all, f.FieldType.GetGenericArguments()[1], gone));
+            __state = new[] { state, prizes };
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    private static object Without(IEnumerable all, Type value, HashSet<string> gone) =>
+        typeof(WorldScore).GetMethod(nameof(Left), Api.All).MakeGenericMethod(value).Invoke(null, new object[] { all, gone });
+    private static Dictionary<string, T> Left<T>(IEnumerable<KeyValuePair<string, T>> all, HashSet<string> gone) =>
+        all.Where(p => !gone.Contains(p.Key)).ToDictionary(p => p.Key, p => p.Value);
+
+    internal static void AfterLeave(object[] __state)
+    {
+        if (stopped || __state == null) return;
+        try
+        {
+            object state = __state[0];
+            if (!(Of(state) is World w)) return;
+            string player = playerSide.GetValue(state) as string;
+            foreach (var g in ((List<SupplyPrizes.Prize>)__state[1]).GroupBy(p => p.By))
+            {
+                var taken = g.Where(p => p.Taken).Select(p => p.Ship.Name).ToList();
+                var left = g.Where(p => !p.Taken).Select(p => p.Ship.Name).ToList();
+                lock (w) Watched(w, state, () => w.Score.Prizes(g.Key, taken.Count, left.Count, (DateTime)now.GetValue(state)));
+                Join(w, state, g.Key, taken.Count);
+                string whose = g.Key == player ? "enemy" : "of our";
+                string Ships(int n) => n + " " + whose + (n == 1 ? " supply ship" : " supply ships");
+                if (taken.Count > 0)
+                    Tell(state, (g.Key == player ? "We boarded and took over " : "The enemy boarded and took over ") + Ships(taken.Count) + ": " + string.Join(", ", taken) + ". " +
+                        (g.Key == player ? "Prizes fill gaps in our merchant fleet." : "Prizes fill gaps in the enemy's merchant fleet."), notice);
+                if (left.Count > 0)
+                    Tell(state, Ships(left.Count) + " abandoned by the crew, dead in the water: " + string.Join(", ", left) + ". Lost to " + (g.Key == player ? "the enemy" : "us") + " without being sunk.", notice);
+            }
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    // A ship taken over fills a gap in the captor's merchant fleet, never more
+    // than its lanes need.
+    private static void Join(World w, object state, string side, int ships)
+    {
+        object flow = simFlow.GetValue(w.Sim), data = lanesData.GetValue(state);
+        double room = (double)needOf.Invoke(flow, new object[] { side }) - (double)tonnageOf.Invoke(data, new object[] { side });
+        double tonnes = Math.Min(room, ships * (double)merchantTonnage.Invoke(flow, new object[] { side }));
+        if (tonnes > 0) addTonnage.Invoke(data, new object[] { side, tonnes });
     }
 
     // Deliveries and raids come inside Advance and need the sim's own lanes.
@@ -418,6 +526,7 @@ internal static class WorldScore
             lines.Add("#CAMPAIGN SCORE  |  " + CampaignScore.Label(side).ToUpperInvariant() + " " + s.Points(side).ToString("N0") + "  |  " + CampaignScore.Label(enemy).ToUpperInvariant() + " " + s.Points(enemy).ToString("N0"));
             foreach (var p in s.Parts(side))
                 if (Math.Round(p.Value) != 0) lines.Add(p.Key + "  |  " + CampaignScore.Signed(p.Value));
+            lines.Add("Enemy supply ships are worth more afloat. Bring a warship within 2 nm of her, with none of hers within 20 nm, and she is taken over when you leave the battle: 40 more points. Crippled and left alone, she is abandoned: 20 more.");
             lines.Add("Counted since " + s.Since.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) + ".");
             if (s.Recent.Count > 0) { lines.Add("#WHAT COUNTED LATELY"); lines.AddRange(s.Recent); }
             if (s.Opinions.Count == 0) return lines;

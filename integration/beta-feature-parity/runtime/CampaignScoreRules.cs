@@ -23,6 +23,7 @@ internal sealed class CampaignScore
 
     // Points.
     internal const double PerNeed = 1000;        // enemy shipping sunk: 20 for a merchant; the owner loses as much
+    internal const double TakenBonus = 40, AbandonedBonus = 20; // on top of that, for one not sunk but taken over or left by its crew
     internal const double PerNeedArrived = 5;    // supplies delivered: 5 for all the lanes need
     internal const double PerValue = 0.2;        // enemy ships and aircraft destroyed, by their campaign price
     internal const double NeutralShip = -40, NeutralBoat = -20;
@@ -31,6 +32,7 @@ internal sealed class CampaignScore
 
     // Opinions.
     internal const double ShipAll = 5, ShipNear = 30, BoatAll = 2, BoatNear = 10, CoastWinner = 5;
+    internal const double TakenAll = 3, AbandonedAll = 1; // lives spared, with every neutral country
     internal const double StartLean = 20, Drift = 0.5, LeadPull = 50, FlagDay = 2, FlagLimit = 60;
     internal const double Friend = 40, Partner = 75;
     internal const int FriendPay = 10, PartnerPay = 20, PayLimit = 100;
@@ -40,15 +42,16 @@ internal sealed class CampaignScore
     internal sealed class Tally
     {
         // Lost and Arrived are shares of the side's own need, with the tonnes beside them.
-        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays;
+        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned;
         internal double[] All
         {
-            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays };
+            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned };
             set
             {
                 double V(int i) => i < value.Length ? value[i] : 0;
                 Lost = V(0); LostT = V(1); Arrived = V(2); ArrivedT = V(3); Destroyed = V(4);
                 Ships = V(5); Boats = V(6); Coast = V(7); CoastWins = V(8); FriendDays = V(9);
+                Taken = V(10); Abandoned = V(11);
             }
         }
     }
@@ -74,6 +77,8 @@ internal sealed class CampaignScore
         var parts = new List<KeyValuePair<string, double>>();
         void Add(string label, double points) => parts.Add(new KeyValuePair<string, double>(label, points));
         Add("Enemy shipping sunk: " + Tonnes(e.LostT), PerNeed * e.Lost);
+        Add("Enemy supply ships taken over: " + t.Taken, TakenBonus * t.Taken);
+        Add("Enemy supply ships abandoned by their crews: " + t.Abandoned, AbandonedBonus * t.Abandoned);
         Add("Our shipping lost: " + Tonnes(t.LostT), -PerNeed * t.Lost);
         Add("Supplies delivered: " + Tonnes(t.ArrivedT), PerNeedArrived * t.Arrived);
         Add("Enemy ships and aircraft destroyed: " + t.Destroyed.ToString("N0", CultureInfo.InvariantCulture) + " credits' worth", PerValue * t.Destroyed);
@@ -102,6 +107,19 @@ internal sealed class CampaignScore
     {
         if (!Sides.TryGetValue(owner ?? "", out var t) || !(share > 0)) return;
         t.Arrived += share; t.ArrivedT += tonnes;
+    }
+
+    // Supply ships that came out of a battle afloat but lost to their side. The
+    // loss itself is counted as any other (Sunk, Battle); this is what sparing
+    // them is worth.
+    internal void Prizes(string by, int taken, int abandoned, DateTime at)
+    {
+        if (!Sides.TryGetValue(by ?? "", out var t) || taken + abandoned <= 0) return;
+        t.Taken += taken; t.Abandoned += abandoned;
+        foreach (string n in Opinions.Keys.ToList()) Move(n, by, TakenAll * taken + AbandonedAll * abandoned);
+        string Ships(int n) => n + (n == 1 ? " supply ship" : " supply ships");
+        if (taken > 0) Note(at, Label(by) + " took over " + Ships(taken), by, TakenBonus * taken);
+        if (abandoned > 0) Note(at, Label(Other(by)) + "'s crews abandoned " + Ships(abandoned), by, AbandonedBonus * abandoned);
     }
 
     // near: the neutral countries with a port close to the battle.

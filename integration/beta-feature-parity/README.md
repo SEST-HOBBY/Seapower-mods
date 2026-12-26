@@ -545,13 +545,26 @@ value also applies to games under way.
 | What | Points |
 |---|---|
 | Enemy shipping sunk, by battle or raid on a lane | +20 a merchant (DCM's merchant is 2 % of what the side's lanes need) |
-| Own shipping lost | the same, minus |
+| Enemy supply ship taken over / abandoned | 40 / 20 on top of the above, so 60 / 40 for a merchant |
+| Own shipping lost | -20 a merchant, however it was lost |
 | Supplies delivered | +5 for all the lanes need, about a day's work |
 | Enemy ships and aircraft destroyed | a fifth of their campaign price |
 | Neutral merchant / fishing boat sunk | -40 / -20 |
 | Battle within 100 nm of a neutral country's base | -5 for both sides, +10 for the winner |
 | A neutral country on the side's part | +2 a day |
 
+- Taken over and abandoned (`runtime/SupplyPrizes.cs`): neither the game nor DCM
+  has these states, so the sea is judged once, when the player leaves a battle,
+  by one rule for both sides. A supply ship (a civilian ship of a side's lanes or
+  convoys, or a replenishment ship) with no fit warship of her own within 20 nm is
+  taken over when a warship of the other side is within 2 nm, and abandoned when
+  she lies crippled: under 3 kn, with engines or power out or under 40 % of her
+  hull left. She goes onto DCM's list of destroyed ships before
+  `BattleExit.Leave` settles the battle, so DCM takes her from her side as for any
+  loss, and its own report calls her sunk; MNO's message says what happened. A
+  ship taken over also joins the captor's merchant fleet, up to what its lanes
+  need. Every neutral country's opinion of the captor rises by 3, or 1 for an
+  abandoned ship. Battles DCM resolves by itself have none.
 - Opinions run from -100 to +100. A country starts up to 20 towards the side
   with more of its GCO partners. A sunk neutral merchant costs 30 with the
   countries within 300 nm and 5 with all others, a boat 10 and 2. Winning a

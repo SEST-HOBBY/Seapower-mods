@@ -19,6 +19,13 @@ neutral sinkings, credits, a coast report, and a save and load. Not played.
    fifth of the price of what was destroyed.
 4. Sink a merchant of enemy lane traffic: about +20 each.
 5. Sink a neutral merchant: -40.
+5a. A battle with enemy lane traffic: sink or drive off the escort, bring a
+   warship within 2 nm of a merchant, leave the battle. A message says she was
+   taken over; F11 shows +20 for the loss and +40 for taking her. DCM's own report
+   lists her as sunk.
+5b. The same, but cripple one until she stops and stay more than 2 nm away: she is
+   abandoned, +20 on top of the +20.
+5c. The same with her escort still near: neither, and she sails on.
 6. New campaign with "Choose nations", Japan against China, the rest neutral.
    F11 lists the neutral countries with their opinions.
 7. Keep a warship within 60 nm of one country's port, no enemy there. Its opinion

@@ -77,6 +77,8 @@ static class WorldScoreTests
         }
     }
 
+    static T Self<T>(T value) => value;
+
     static object Score(object state)
     {
         object world = Call(R("WorldScore"), "Of", state);
@@ -124,6 +126,36 @@ static class WorldScoreTests
         foreach (int hit in Enumerable.Range(0, 20)) Call(s1, "NeutralsSunk", "red", 3, 0, none, start);
         Check(opinions.Values.All(o => o == 100) && (int)Call(s1, "Pay", "blue") == 60, "opinions end at 100, where each partner pays 20");
         Check(((List<string>)Get(s1, "Recent")).Count == 12, "twelve lines are kept");
+        object prize = New(rules, start);
+        ((IDictionary<string, double>)Get(prize, "Opinions"))["Chile"] = 0;
+        Call(prize, "Sunk", "red", 0.02, 900.0, 1, start);
+        Call(prize, "Prizes", "blue", 1, 0, start);
+        Check(Points(prize, "blue") == 60 && Points(prize, "red") == -20, "a merchant taken over is worth 60, three times one sunk");
+        Near(Opinion(prize, "Chile"), 3, "and neutral countries like it");
+        Call(prize, "Sunk", "red", 0.02, 900.0, 1, start);
+        Call(prize, "Prizes", "blue", 0, 1, start);
+        Check(Points(prize, "blue") == 100, "one abandoned is worth 40");
+        var older = (Dictionary<string, object>)Call(prize, "Save");
+        foreach (var kept in ((Dictionary<string, object>)older["sides"]).Values.Cast<List<object>>()) kept.RemoveRange(10, 2);
+        Check(Points(Call(rules, "Load", older), "blue") == 40, "a record without prizes is read");
+
+        // Who loses a supply ship: [side, supply, armed, dead, nm east of the first].
+        var afloat = R("SupplyPrizes").GetNestedType("Afloat", All);
+        object Ship(string tag, string side, bool supply, bool dead, double nm)
+        {
+            object ship = New(afloat);
+            Set(ship, "Tag", tag); Set(ship, "Side", side); Set(ship, "Supply", supply); Set(ship, "Armed", !supply); Set(ship, "Dead", dead); Set(ship, "Lon", nm / 60);
+            return ship;
+        }
+        IList Sea(params object[] ships) { var l = (IList)New(typeof(List<>).MakeGenericType(afloat)); foreach (object x in ships) l.Add(x); return l; }
+        string Judge(params object[] ships) => string.Join(" ", ((IEnumerable)Call(R("SupplyPrizes"), "Judge", Sea(ships))).Cast<object>().Select(p => Get(Get(p, "Ship"), "Tag") + ((bool)Get(p, "Taken") ? ">" : "~") + Get(p, "By")));
+        Check(Judge(Ship("m", "red", true, false, 0), Ship("w", "blue", false, false, 1.5)) == "m>blue", "a warship alongside takes her");
+        Check(Judge(Ship("m", "red", true, false, 0), Ship("w", "blue", false, false, 3)) == "", "three miles off is not alongside");
+        Check(Judge(Ship("m", "red", true, true, 0), Ship("w", "blue", false, false, 30)) == "m~blue", "crippled and alone she is abandoned");
+        Check(Judge(Ship("m", "red", true, true, 0), Ship("w", "blue", false, false, 1), Ship("e", "red", false, false, 15)) == "", "her escort saves her");
+        Check(Judge(Ship("m", "red", true, true, 0), Ship("w", "blue", false, false, 1), Ship("e", "red", false, true, 15)) == "m>blue", "a crippled escort does not");
+        Check(Judge(Ship("m", "blue", true, false, 0), Ship("w", "red", false, false, 1), Ship("t", "red", true, false, 1)) == "m>red", "the enemy does the same to us, and supply ships take nobody");
+        Check(Judge(Ship("d", "red", false, true, 0), Ship("w", "blue", false, false, 1)) == "", "warships are not prizes");
         object again = Call(rules, "Load", Call(R("StormSidecar"), "ParseJson", Call(R("WorldSidesRules"), "Json", Call(s1, "Save"))));
         string Text(object s) => (string)Call(R("WorldSidesRules"), "Json", Call(s, "Save"));
         Check(Text(again) == Text(s1) && Points(again, "blue") == Points(s1, "blue"), "a record is read back as it was written");
@@ -198,6 +230,56 @@ static class WorldScoreTests
         Check(!Stopped(), "neutral losses are read");
         Near(Tally(score, "red", "Ships"), 1, "one neutral merchant by Red"); Near(Tally(score, "red", "Boats"), 1, "one boat by Red"); Near(Tally(score, "blue", "Ships"), 0, "none by Blue");
         Near(Opinion(score, "Kenya"), Math.Min(100, kenyaWas + 40), "Kenya turns from Red"); Near(Opinion(score, "Chile"), chile + 7, "Chile less so");
+
+        // Three merchants of a Red lane, off a battle the player leaves: one with
+        // a Blue warship alongside, one dead in the water, one under way.
+        object lane = ((IEnumerable)Call(Get(Get(sim, "Lanes"), "Network"), "LanesOf", "red")).Cast<object>().First();
+        object convoy = New(T("Core.State.Convoy")), traffic = New(T("Core.State.TaskForce"));
+        Set(convoy, "FromBaseId", Get(lane, "FromId")); Set(convoy, "ToBaseId", Get(lane, "ToId")); Set(convoy, "Ships", 3); Set(convoy, "LaneKey", Get(lane, "Key"));
+        Set(traffic, "Id", 9001); Set(traffic, "Name", "Lane traffic"); Set(traffic, "SideId", "red"); Set(traffic, "Nation", "China"); Set(traffic, "Position", P(20, 125)); Set(traffic, "Convoy", convoy);
+        object fight = New(T("Core.State.Engagement")), exitPlan = New(T("Core.State.BattlePlan"));
+        Set(fight, "Id", 901); Set(fight, "PlayerSideId", "blue"); Set(fight, "EnemySideId", "red"); Set(fight, "Point", P(20, 125)); Set(fight, "At", Get(state, "Now"));
+        ((IList)Get(fight, "Contacts")).Add(traffic);
+        Set(exitPlan, "Engagement", fight);
+        object blueForce = ((IEnumerable)Get(state, "TaskForces")).Cast<object>().First(t => (string)Get(t, "SideId") == "blue" && Get(t, "Convoy") == null && Call(Get(sim, "Detection"), "KindOf", t).ToString() == "Surface");
+        ((IList)Get(fight, "Contacts")).Add(blueForce);
+        var seen = Sea();
+        var places = (IDictionary)New(typeof(Dictionary<,>).MakeGenericType(typeof(string), T("Core.Geo.GeoPoint")));
+        void Afloat(string tag, string side, object force, object hull, bool dead, double nm)
+        {
+            object unit = New(T("Core.State.BattleUnit"));
+            Set(unit, "Tag", tag); Set(unit, "SideId", side); Set(unit, "UnitIni", Get(hull, "UnitIni")); Set(unit, "Kind", Enum.Parse(T("Core.State.BattleUnitKind"), "Ship"));
+            Set(unit, "TaskForce", force); Set(unit, "Hull", hull); Set(unit, "GroupId", Get(force, "Id")); Set(unit, "GroupName", Get(force, "Name")); Set(unit, "Position", P(20, 125 + nm / 56.4));
+            ((IList)Get(exitPlan, "Units")).Add(unit);
+            object ship = Ship(tag, null, false, dead, 0);
+            Set(ship, "Lat", 20.0); Set(ship, "Lon", 125 + nm / 56.4); Set(ship, "Armed", side == "blue");
+            seen.Add(ship);
+            places[tag] = P(20, 125 + nm / 56.4);
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            object hull = New(T("Core.State.Hull"));
+            Set(hull, "Id", 90010 + i); Set(hull, "UnitIni", "civ_ms_freighter_a"); Set(hull, "Name", "Freighter " + (i + 1)); Set(hull, "Fuel", 1.0);
+            ((IList)Get(traffic, "Ships")).Add(hull);
+            Afloat("m" + i, "red", traffic, hull, i == 1, i * 40);
+        }
+        Afloat("w", "blue", blueForce, ((IList)Get(blueForce, "Ships"))[0], false, 1);
+        R("WorldScore").GetField("Sea", All).SetValue(null, Delegate.CreateDelegate(typeof(Func<>).MakeGenericType(seen.GetType()), seen, typeof(WorldScoreTests).GetMethod(nameof(Self), All).MakeGenericMethod(seen.GetType())));
+        object readback = New(T("Core.Sim.BattleExit").GetNestedType("Readback", All));
+        Set(readback, "Hours", 1.0); Set(readback, "Alive", places); Set(readback, "Ended", places);
+        object pool = Get(state, "SeaLanes");
+        double need20 = 0.02 * (double)Call(Get(sim, "Flow"), "NeedOf", "red"), redHad = (double)Call(pool, "TonnageOf", "red"), blueNeed = (double)Call(Get(sim, "Flow"), "NeedOf", "blue");
+        ((IDictionary<string, double>)Get(pool, "Tonnage"))["blue"] = blueNeed / 2;
+        before = Tally(score, "red", "Lost");
+        T("Core.Sim.BattleExit").GetMethods(All).Single(m => m.Name == "Leave" && m.GetParameters().Length == 3).Invoke(null, new[] { sim, exitPlan, readback });
+        Check(!Stopped(), "a battle is left");
+        Near(Tally(score, "blue", "Taken"), 1, "one merchant taken over"); Near(Tally(score, "blue", "Abandoned"), 1, "one abandoned");
+        Near(Tally(score, "red", "Lost") - before, 0.04, "DCM itself counts both as lost to their lane");
+        Near(redHad - (double)Call(pool, "TonnageOf", "red"), 2 * need20, "and takes them from Red's merchant fleet");
+        Near((double)Call(pool, "TonnageOf", "blue") - blueNeed / 2, 0.02 * blueNeed, "the one taken over joins Blue's");
+        var told = ((IEnumerable)Get(state, "Messages")).Cast<object>().Select(m => (string)Get(m, "Text")).ToList();
+        foreach (string text in told.Where(m => m.Contains("Freighter"))) Console.WriteLine("  > " + text);
+        Check(told.Any(m => m.StartsWith("We boarded and took over 1 enemy supply ship: Freighter 1.")) && told.Any(m => m.StartsWith("1 enemy supply ship abandoned by the crew") && m.Contains("Freighter 2")), "and the player is told");
 
         // Friends: credits, and reports of the enemy off the coast.
         ((IDictionary<string, double>)Get(score, "Opinions"))["Kenya"] = 80;
