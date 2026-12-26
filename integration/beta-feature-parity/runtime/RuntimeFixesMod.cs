@@ -248,11 +248,6 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// player the enemy's cable for the side taken (Global Command Operations:
 			// Blue or Red; WorldCableTap.cs). Binds DCM on its own, never throws.
 			WorldCableTap.Start(assembly, Policy.TextOption(lines, "WorldCableTap", "1") == "1");
-			// Default on: WorldScore=0 in [Runtime] leaves out the campaign score
-			// of Global Command Operations and what neutral countries think of
-			// each side (WorldScore.cs, shown with F11). Binds DCM on its own,
-			// never throws into it.
-			if (Policy.TextOption(lines, "WorldScore", "1") == "1") WorldScore.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none
