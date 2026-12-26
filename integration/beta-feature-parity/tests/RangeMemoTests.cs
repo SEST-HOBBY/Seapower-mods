@@ -6,9 +6,9 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Sest.RuntimeFixes;
 
-// Missile range answers shared by like shots, and units' checks spread over
-// their interval (RangeMemo.cs, RangeMemoRules.cs): which shots share, that an
-// answer near the target's distance is never reused, how the checks spread,
+// Missile range answers used again (RangeMemo.cs, RangeMemoRules.cs): which
+// shots share, that an answer near the target's distance is not shared, how
+// long one holds for the same target, that a new target always gets its own,
 // and that the hooks fit the game's methods. The game's own missile code is
 // not run here: what it saves is read from the log in a battle.
 // RangeMemoTests.exe <flat references> <SEST.RuntimeFixes.dll>
@@ -22,7 +22,7 @@ static class RangeMemoTests
     {
         string refs = Path.GetFullPath(args[0]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
-        Shots(); Edges(); Recent(); Askers(refs); Spread(); Limit();
+        Shots(); Edges(); Tracks(); Askers(refs); Limit();
         Hooks(Assembly.LoadFrom(Path.GetFullPath(args[1])));
         Console.WriteLine("RangeMemo: " + checks + " checks passed");
     }
@@ -121,20 +121,66 @@ static class RangeMemoTests
         }
     }
 
-    static void Recent()
+    // Straight flight unless told otherwise; 4.6 units a second is 600 knots.
+    static RangeTracks.Place At(float x, float z, float vx, float vz, float y = 150, float launch = 0) { return new RangeTracks.Place { X = x, Y = y, Z = z, VX = vx, VZ = vz, LaunchSpeed = launch }; }
+
+    static void Tracks()
     {
-        float d, got; var shot = Make(sam, 4000, 1, -450, 100, 150, out d); object a = new object(), b = new object();
-        var recent = new RecentAnswers();
-        recent.Put(a, shot, 4000, 100, 4050);
-        Check(recent.TryGet(a, shot, 4000, 100, out got) && got == 4050, "the same moment, also while paused");
-        Check(recent.TryGet(a, shot, 3995, 100.2, out got) && got == 4050, "the same launcher a moment later");
-        Check(!recent.TryGet(b, shot, 4000, 100, out got), "another launcher asks for itself");
-        Check(!recent.TryGet(a, shot, 4000, 100.25, out got), "over after a quarter of a second");
-        Check(!recent.TryGet(a, shot, 4000, 99.9, out got), "not before it was worked out (a save loaded)");
-        Check(!recent.TryGet(a, shot, 3980, 100.1, out got) && !recent.TryGet(a, shot, 4020, 100.1, out got), "not for a target half a per cent nearer or farther");
-        recent.Put(b, shot, 4000, 100, float.NaN); Check(recent.Count == 1, "no bad number kept");
-        for (int i = 0; i < 9000; i++) recent.Put(new object(), shot, 4000, 100, 1);
-        Check(recent.Count <= 4000, "bounded"); recent.Clear(); Check(recent.Count == 0, "cleared");
+        object a = new object(), b = new object(); float got;
+        // How long each kind of answer holds.
+        foreach (var row in new[] { new[] { 1.0, 0.25, 1 }, new[] { 1.02, 0.25, 1 }, new[] { 0.98, 0.25, 1 }, new[] { 1.05, 1.5, 6 }, new[] { 0.92, 1.5, 6 }, new[] { 1.3, 3, 8 }, new[] { 0.7, 3, 8 }, new[] { 1.8, 6, 8 }, new[] { 0.3, 6, 8 } })
+        {
+            float r = (float)(1000 * row[0]);
+            Check(RangeTracks.Holds(r, 1000, false, false) == row[1] && RangeTracks.Holds(r, 1000, false, true) == row[2], "holds, ratio " + row[0]);
+            Check(RangeTracks.Holds(r, 1000, true, false) <= 1.5, "a turn: 1.5 s at most");
+            var one = new RangeTracks(); one.Put(a, sam, true, At(1000, 0, 0, 0), 50, r);
+            Check(one.TryGet(a, sam, true, At(1000, 0, 0, 0), 50 + row[1] - 0.01, false, out got) && got == r, "held, ratio " + row[0]);
+            one = new RangeTracks(); one.Put(a, sam, true, At(1000, 0, 0, 0), 50, r);
+            Check(!one.TryGet(a, sam, true, At(1000, 0, 0, 0), 50 + row[1] + 0.01, false, out got), "over, ratio " + row[0]);
+            Check(one.TryGet(a, sam, true, At(1000, 0, 0, 0), 50 + row[2] - 0.01, true, out got), "a full frame waits longer, ratio " + row[0]);
+            Check(!one.TryGet(a, sam, true, At(1000, 0, 0, 0), 50 + row[2] + 0.01, true, out got), "but not for ever, ratio " + row[0]);
+        }
+        var tracks = new RangeTracks(); tracks.Put(a, sam, true, At(4000, 0, -4.6f, 0), 100, 2800);
+        Check(!tracks.TryGet(b, sam, true, At(4000, 0, -4.6f, 0), 100, true, out got), "another launcher asks for itself");
+        Check(!tracks.TryGet(a, other, true, At(4000, 0, -4.6f, 0), 100, true, out got), "another weapon too");
+        Check(!tracks.TryGet(a, sam, false, At(4000, 0, -4.6f, 0), 100, true, out got), "a target that does not dodge is another question");
+        Check(!tracks.TryGet(a, sam, true, At(4000, 0, -4.6f, 0), 99, true, out got), "not before it was worked out");
+        // A new target is always worked out, also in a full frame.
+        Check(!tracks.TryGet(a, sam, true, At(4000, 30, -4.6f, 0), 101, true, out got), "a target 1 nm to the side is new");
+        Check(!tracks.TryGet(a, sam, true, At(3995, 0, -15, 0), 101, true, out got), "one three times as fast is new");
+        Check(!tracks.TryGet(a, sam, true, At(3995, 0, -4.6f, 0, 170), 101, true, out got), "one 4,400 ft higher is new");
+        Check(tracks.TryGet(a, sam, true, At(3995.4f, 0, -4.6f, 0), 101, false, out got) && got == 2800, "the same target a second on");
+        // Asked every second and flying on, it is worked out anew in time.
+        tracks = new RangeTracks(); int worked = 0; double last = 0, longest = 0;
+        for (int t = 0; t < 120; t++)
+        {
+            var place = At(4000 - 4.6f * t, 0, -4.6f, 0); float real = 2500;
+            if (!tracks.TryGet(a, sam, true, place, t, false, out got)) { worked++; longest = Math.Max(longest, t - last); last = t; tracks.Put(a, sam, true, place, t, real); got = real; }
+            Check(got == real, "the answer");
+        }
+        Check(worked == 40 && longest == 3, "every third answer worked out: " + worked + ", longest " + longest);
+        // A fighter in a 5 g circle stays one target, asked each second.
+        tracks = new RangeTracks(); worked = 0; double turn = 5 * 9.81 / 309; float px = 3000, pz = 0;
+        for (int t = 0; t < 60; t++)
+        {
+            float vx = (float)(4.6 * Math.Sin(turn * t)), vz = (float)(4.6 * Math.Cos(turn * t));
+            var place = At(px, pz, vx, vz);
+            if (!tracks.TryGet(a, sam, true, place, t, false, out got)) { worked++; tracks.Put(a, sam, true, place, t, 2000); }
+            px += vx; pz += vz;
+        }
+        Check(worked >= 25 && worked <= 31, "worked out every other second in a hard turn: " + worked);
+        // A fast launcher: a parked target seems to move.
+        tracks = new RangeTracks(); tracks.Put(a, sam, true, At(2000, 0, 0, 0, 0, 4.6f), 10, 1000);
+        Check(tracks.TryGet(a, sam, true, At(1995.4f, 0, 0, 0, 0, 4.6f), 11, false, out got), "the launcher's own way is allowed for");
+        // Two in close company: each question meets the nearer one.
+        tracks = new RangeTracks(); tracks.Put(a, sam, true, At(4000, 0, -4.6f, 0), 0, 2000); tracks.Put(a, sam, true, At(4000, 3, -4.6f, 0), 0, 2010);
+        Check(tracks.TryGet(a, sam, true, At(3995.4f, 3, -4.6f, 0), 1, false, out got) && got == 2010, "the nearer of two");
+        Check(tracks.TryGet(a, sam, true, At(3995.4f, 0, -4.6f, 0), 1, false, out got) && got == 2000, "and the other");
+        tracks = new RangeTracks(); tracks.Put(a, sam, true, At(4000, 0, 0, 0), 0, float.NaN); tracks.Put(a, sam, true, At(float.NaN, 0, 0, 0), 0, 1); Check(tracks.Count == 0, "no bad number kept");
+        for (int i = 0; i < 5000; i++) tracks.Put(new object(), sam, true, At(4000, 0, 0, 0), 0, 1);
+        for (int i = 0; i < 500; i++) tracks.Put(a, sam, true, At(4000, i * 10, 0, 0), 0, 1);
+        Check(tracks.Count <= 2000 && !tracks.TryGet(a, sam, true, At(4000, 0, 0, 0), 0, false, out got) && tracks.TryGet(a, sam, true, At(4000, 4990, 0, 0), 0, false, out got), "bounded, newest kept");
+        tracks.Clear(); Check(tracks.Count == 0, "cleared");
     }
 
     static class Asker
@@ -177,23 +223,6 @@ static class RangeMemoTests
         Check(Asker.Asks(1) == 3, "the patched methods still answer");
     }
 
-    static void Spread()
-    {
-        foreach (int units in new[] { 10, 50, 130, 400 })
-        {
-            // 30 steps a second, the game's own at 30 frames.
-            var steps = new int[30];
-            for (int i = 1; i <= units; i++)
-            {
-                double f = RangeMemoRules.Forward(i, 1);
-                Check(f >= 0 && f <= 0.9, "forward by at most 0.9 s");
-                steps[(int)(f * 30)]++;
-            }
-            Check(steps.Max() <= units / 27.0 + 2, units + " units: at most " + steps.Max() + " in one step");
-        }
-        Check(RangeMemoRules.Forward(7, 0) == 0 && RangeMemoRules.Forward(7, -1) == 0 && RangeMemoRules.Forward(7, double.NaN) == 0 && RangeMemoRules.Forward(7, 1e9) == 0, "odd intervals are left alone");
-    }
-
     static void Limit()
     {
         var answers = new RangeAnswers(0.1f); float d;
@@ -212,7 +241,7 @@ static class RangeMemoTests
     static void Hooks(Assembly rt)
     {
         var type = rt.GetType("Sest.RuntimeFixes.RangeMemo", true);
-        foreach (var set in new[] { new[] { "RangeTarget", "BeforeRange", "AfterRange" }, new[] { "EscapeTarget", "BeforeEscape", "AfterEscape" }, new[] { "CheckTarget", "BeforeCheck", "AfterCheck" } })
+        foreach (var set in new[] { new[] { "RangeTarget", "BeforeRange", "AfterRange" }, new[] { "EscapeTarget", "BeforeEscape", "AfterEscape" } })
         {
             var target = (MethodInfo)type.GetMethod(set[0], All).Invoke(null, null);
             Check(target != null, set[0]);
@@ -225,7 +254,5 @@ static class RangeMemoTests
                     Check(want != null && want == (p.ParameterType.IsByRef ? p.ParameterType.GetElementType() : p.ParameterType), hook + " takes " + p.Name + " as " + target.Name + " has it");
                 }
         }
-        var ai = ((MethodInfo)type.GetMethod("CheckTarget", All).Invoke(null, null)).DeclaringType;
-        Check(ai.GetField("_autoEngageCheckTime", All).FieldType == typeof(double) && ai.GetField("_autoEngageCheckDelay", All).FieldType == typeof(float), "the times of a unit's checks");
     }
 }

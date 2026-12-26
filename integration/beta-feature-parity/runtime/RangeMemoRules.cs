@@ -5,15 +5,14 @@ using System.Runtime.CompilerServices;
 namespace Sest.RuntimeFixes;
 
 // The rules of RangeMemo.cs, without the game: when two missile shots are
-// alike enough to share an answer, when an answer may not be reused, and how
-// units' checks are spread over their interval.
+// alike enough to share an answer, and when an answer may not be reused.
 internal static class RangeMemoRules
 {
 	// The game's units: one is about 220 ft, and this many make a knot.
 	internal const float KnotsInUnity = 0.0076554087f;
 
 	// An answer this near to the target's own distance decides whether the
-	// shot is in range, so it is always worked out for that very shot.
+	// shot is in range, so another launcher's or target's is not taken.
 	internal const float RangeEdge = 0.1f;
 
 	internal const float EscapeEdge = 0.06f;
@@ -102,20 +101,6 @@ internal static class RangeMemoRules
 		return !(Math.Abs(range - distance) > edge * distance);
 	}
 
-	// Seconds to bring a unit's next check forward, once, so that units that
-	// started together do not all check in the same step: the golden ratio
-	// puts each new one into the widest gap left by those before it. At most
-	// 0.9 of the interval, so the next check is never at once.
-	internal static double Forward(int unit, double interval)
-	{
-		if (!(interval > 0) || interval > 60)
-		{
-			return 0;
-		}
-		double part = unit * 0.6180339887498949;
-		return (part - Math.Floor(part)) * 0.9 * interval;
-	}
-
 	private static bool Finite(float value)
 	{
 		return !float.IsNaN(value) && !float.IsInfinity(value);
@@ -133,25 +118,31 @@ internal static class RangeMemoRules
 	}
 }
 
-// Answers near the edge of the range. Each stands for one launcher only, for as
-// long as the game's own note of a unit's range does (ObjectBase, 0.25 s), and
-// while the target is within 0.3 per cent of the same distance. A launcher that
-// waits for its target to come into range asks on every frame.
-internal sealed class RecentAnswers
+// The last answer for one launcher and weapon against one moving target. The
+// range of a missile changes slowly as a target flies on, so the answer holds
+// for a time that depends on how clear it was. The game does the same for the
+// reach of enemy aircraft (AirThreatEnvelope.KinematicReach: 2.5 s, 6 s when
+// the target is half as far again as the range).
+//
+// The question names no target, only its place and velocity. It is the same
+// target when it is where the last one would have flown to. A target without an
+// answer of its own always gets one worked out.
+internal sealed class RangeTracks
 {
-	internal const double Seconds = 0.25;
+	// How long an answer holds when the frame has spent its time.
+	private const double Late = 8;
 
-	private const int Limit = 4000;
+	private const int TracksEach = 64, LaunchersAtMost = 2000;
 
 	private struct Key : IEquatable<Key>
 	{
-		internal object Launcher;
+		internal object Launcher, Weapon;
 
-		internal RangeMemoRules.Shot Shot;
+		internal bool Evasive;
 
 		public bool Equals(Key o)
 		{
-			return ReferenceEquals(Launcher, o.Launcher) && Shot.Equals(o.Shot);
+			return ReferenceEquals(Launcher, o.Launcher) && ReferenceEquals(Weapon, o.Weapon) && Evasive == o.Evasive;
 		}
 
 		public override bool Equals(object o)
@@ -161,49 +152,132 @@ internal sealed class RecentAnswers
 
 		public override int GetHashCode()
 		{
-			return unchecked(RuntimeHelpers.GetHashCode(Launcher) * 31 + Shot.GetHashCode());
+			return unchecked((RuntimeHelpers.GetHashCode(Launcher) * 31 + RuntimeHelpers.GetHashCode(Weapon)) * 2 + (Evasive ? 1 : 0));
 		}
 	}
 
-	private struct Answer
+	// The target seen from the launcher, in the game's units and units a second.
+	internal struct Place
 	{
-		internal double At;
+		internal float X, Y, Z, VX, VY, VZ, LaunchSpeed;
 
-		internal float Distance, Range;
+		internal float Distance => (float)Math.Sqrt(X * X + Z * Z);
+
+		internal float Speed => (float)Math.Sqrt(VX * VX + VY * VY + VZ * VZ);
 	}
 
-	private readonly Dictionary<Key, Answer> answers = new Dictionary<Key, Answer>();
+	private sealed class Track
+	{
+		internal Place Seen, Worked;
 
-	internal int Count => answers.Count;
+		internal double SeenAt, WorkedAt;
 
-	internal bool TryGet(object launcher, in RangeMemoRules.Shot shot, float distance, double now, out float range)
+		internal float Range;
+	}
+
+	private readonly Dictionary<Key, List<Track>> tracks = new Dictionary<Key, List<Track>>();
+
+	internal int Count => tracks.Count;
+
+	// Seconds an answer holds. `turned` = the target's velocity is no longer
+	// what the answer was worked out for.
+	internal static double Holds(float range, float distance, bool turned, bool late)
+	{
+		float off = Math.Abs(range - distance) / distance;
+		double holds = off < 0.03f ? 0.25 : off < 0.1f || turned ? 1.5 : off < 0.5f ? 3 : 6;
+		return late ? Math.Min(holds * 4, Late) : holds;
+	}
+
+	internal bool TryGet(object launcher, object weapon, bool evasive, in Place place, double now, bool late, out float range)
 	{
 		range = 0f;
-		if (!answers.TryGetValue(new Key { Launcher = launcher, Shot = shot }, out Answer known)
-			|| !(now >= known.At && now - known.At < Seconds) || !(Math.Abs(known.Distance - distance) <= 0.003f * distance))
+		Track track = Find(launcher, weapon, evasive, in place, now);
+		if (track == null)
 		{
 			return false;
 		}
-		range = known.Range;
+		float distance = place.Distance;
+		double age = now - track.WorkedAt;
+		if (!(distance > 1f) || !(age >= 0) || !(age < Holds(track.Range, distance, Turned(in track.Worked, in place), late)))
+		{
+			return false;
+		}
+		// Seen here now: the next question is looked for from this place on.
+		track.Seen = place;
+		track.SeenAt = now;
+		range = track.Range;
 		return true;
 	}
 
-	internal void Put(object launcher, in RangeMemoRules.Shot shot, float distance, double now, float range)
+	internal void Put(object launcher, object weapon, bool evasive, in Place place, double now, float range)
 	{
-		if (float.IsNaN(range) || float.IsInfinity(range))
+		if (float.IsNaN(range) || float.IsInfinity(range) || float.IsNaN(place.Distance + place.Speed + place.Y))
 		{
 			return;
 		}
-		if (answers.Count >= Limit)
+		Track track = Find(launcher, weapon, evasive, in place, now);
+		if (track == null)
 		{
-			answers.Clear();
+			var key = new Key { Launcher = launcher, Weapon = weapon, Evasive = evasive };
+			if (!tracks.TryGetValue(key, out List<Track> list))
+			{
+				if (tracks.Count >= LaunchersAtMost)
+				{
+					tracks.Clear();
+				}
+				tracks.Add(key, list = new List<Track>());
+			}
+			list.RemoveAll(t => !(now >= t.SeenAt && now - t.SeenAt <= Late));
+			if (list.Count >= TracksEach)
+			{
+				list.RemoveAt(0);
+			}
+			list.Add(track = new Track());
 		}
-		answers[new Key { Launcher = launcher, Shot = shot }] = new Answer { At = now, Distance = distance, Range = range };
+		track.Seen = track.Worked = place;
+		track.SeenAt = track.WorkedAt = now;
+		track.Range = range;
 	}
 
 	internal void Clear()
 	{
-		answers.Clear();
+		tracks.Clear();
+	}
+
+	private Track Find(object launcher, object weapon, bool evasive, in Place place, double now)
+	{
+		if (!tracks.TryGetValue(new Key { Launcher = launcher, Weapon = weapon, Evasive = evasive }, out List<Track> list))
+		{
+			return null;
+		}
+		Track best = null;
+		double least = double.MaxValue;
+		foreach (Track track in list)
+		{
+			double dt = now - track.SeenAt;
+			if (!(dt >= 0 && dt <= Late))
+			{
+				continue;
+			}
+			double dx = place.X - track.Seen.X - track.Seen.VX * dt, dy = place.Y - track.Seen.Y - track.Seen.VY * dt, dz = place.Z - track.Seen.Z - track.Seen.VZ * dt;
+			double miss = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+			// 220 ft, and what a turn or the launcher's own way can add.
+			double room = 1 + dt * (0.6 * track.Seen.Speed + track.Seen.LaunchSpeed);
+			if (miss <= room && miss < least && Math.Abs(place.Speed - track.Seen.Speed) <= 0.38 + 0.25 * track.Seen.Speed)
+			{
+				least = miss;
+				best = track;
+			}
+		}
+		return best;
+	}
+
+	// By more than 60 knots and a quarter of its speed, or the launcher by 60.
+	private static bool Turned(in Place was, in Place now)
+	{
+		double x = now.VX - was.VX, y = now.VY - was.VY, z = now.VZ - was.VZ;
+		return Math.Sqrt(x * x + y * y + z * z) > Math.Max(60 * RangeMemoRules.KnotsInUnity, 0.25 * was.Speed)
+			|| Math.Abs(now.LaunchSpeed - was.LaunchSpeed) > 60 * RangeMemoRules.KnotsInUnity;
 	}
 }
 

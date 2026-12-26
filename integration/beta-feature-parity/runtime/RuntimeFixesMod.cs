@@ -507,11 +507,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// TerrainLookup=0 keeps the game's own search.
 			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
 			// Default on (owner, 26 Dec 2026: "stuttering alot with multiple
-			// assets"): units share missile range answers for like shots, and
-			// their once-a-second target checks no longer fall in one step
-			// (RangeMemo.cs, RangeMemoRules.cs). 0 = the game's own way; the
-			// time they take is logged either way.
-			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1", Policy.TextOption(lines, "SpreadUnitChecks", "1") == "1");
+			// assets"): missile range answers are reused for like shots and for
+			// the same target (RangeMemo.cs, RangeMemoRules.cs). RangeMemo=0 =
+			// every one worked out; the time it takes is logged either way.
+			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
 			// or Istanbul's passage): both straits opened along the real shoreline
 			// as the game unpacks that terrain tile (Straits.cs, StraitsData.g.cs).

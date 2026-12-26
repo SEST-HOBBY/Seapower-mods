@@ -11,25 +11,30 @@ using UnityEngine;
 
 namespace Sest.RuntimeFixes;
 
-// Stuttering with many units (owner, 26 Dec 2026). Every unit goes through its
-// targets once per game second (AI.ProcessContacts), and for each target and
-// weapon the game flies the missile out in full to learn how far it reaches
-// (KinematicsCache.CalcMaxRange, MissileSimulator.NoEscapeRangeDirect). In a
-// Global Command Operations battle with 40 to 130 contacts the simulation step
-// stood still for 1.5 to 2.8 s about once per game second.
+// Stuttering with many units (owner, 26 Dec 2026). To learn how far a missile
+// reaches a target the game flies it out in full (KinematicsCache.CalcMaxRange,
+// MissileSimulator.NoEscapeRangeDirect), and launchers and units ask about each
+// target and weapon over and over. In a Global Command Operations battle this
+// took 14 of every 30 seconds. Most of it went on two S-400 missiles at about
+// 30 ms an answer. Euromod's Expansion Pack gives those a motor stage, and its
+// Multi-Stage Missiles then runs the game's search for the best climb outside
+// the game's compiled code.
 //
-// Two changes, each with its own switch:
-//  - RangeMemo: a shot as good as the same as one already worked out (same
-//    weapon, speeds within 10 to 20 knots, heights within 220 ft, distance
-//    within 1.5 per cent) takes that answer. Whenever the answer lies near the
-//    target's distance, where it decides whether the target is in range, the
-//    launcher asks the game anew after a quarter of a second (RangeMemoRules.cs).
-//  - SpreadUnitChecks: a unit's second check comes up to a second early, once,
-//    so that units that started together no longer all check in one step.
+// RangeMemo=1 takes an answer the game has already worked out:
+//  - for a shot as good as the same (same weapon, speeds within 10 to 20 knots,
+//    heights within 220 ft, distance within 1.5 per cent), unless the answer
+//    lies within 10 per cent of the target's distance;
+//  - for the same launcher, weapon and target: for 0.25 s when the answer lies
+//    within 3 per cent of the target's distance, 1.5 s within 10 per cent or
+//    after a turn, 3 s beyond, and 6 s when it is half the distance off;
+//  - once a frame has spent 12 ms on this, four times as long, at most 8 s, so
+//    many answers due at once spread over the next frames.
+// The first answer for a new target is worked out, unless a like shot has one
+// (RangeMemoRules.cs).
 //
-// The time of the checks and of the range work goes into the log every 30 s
-// while there is a battle, also with both switches off, so the two can be
-// compared. Main thread only; the game's background range work is untouched.
+// The time it takes goes into the log every 30 s, also with RangeMemo=0, so the
+// two can be compared. Main thread only; the game's background range work is
+// untouched.
 internal static class RangeMemo
 {
 	internal const string HarmonyId = "io.github.sest-hobby.range-memo";
@@ -40,8 +45,9 @@ internal static class RangeMemo
 
 	private static readonly RangeAnswers escapes = new RangeAnswers(RangeMemoRules.EscapeEdge);
 
-	// Close to the edge of the range, for a quarter of a second.
-	private static readonly RecentAnswers recent = new RecentAnswers();
+	private static readonly RangeTracks tracks = new RangeTracks();
+
+	private const double FrameMs = 12;
 
 	// What the time of the worked-out ranges went on, for the log: by weapon,
 	// and by who asked. The asker is read from the call stack, for the slow
@@ -61,24 +67,21 @@ internal static class RangeMemo
 
 	private static int stacks;
 
-	private static ConditionalWeakTable<AI, object> spreadUnits = new ConditionalWeakTable<AI, object>();
+	private static bool memo;
 
-	private static readonly object seen = new object();
-
-	private static FieldInfo checkTime, checkDelay;
-
-	private static bool memo, spread;
-
-	private static int failed, mainThread, units;
+	private static int failed, mainThread, frame = -1;
 
 	private static double lastGameTime;
 
+	// Spent on range work in this frame.
+	private static long frameTicks;
+
 	// The report's window.
-	private static long windowStart, checkTicks, rangeTicks, escapeTicks, stepTicks, worstStepTicks;
+	private static long windowStart, rangeTicks, escapeTicks, worstFrameTicks;
 
-	private static int checks, rangeAsked, rangeReused, rangeRecent, escapeAsked, escapeReused, stepChecks, worstStepChecks, longSteps;
+	private static int rangeAsked, rangeReused, rangeTracked, rangeLate, escapeAsked, escapeReused;
 
-	private static double windowGameStart, stepAt;
+	private static double windowGameStart;
 
 	internal struct Call
 	{
@@ -91,6 +94,10 @@ internal static class RangeMemo
 		internal float Distance;
 
 		internal ObjectBase Launcher;
+
+		internal bool Evasive;
+
+		internal RangeTracks.Place Place;
 
 		internal AmmunitionParameters Weapon;
 	}
@@ -106,41 +113,31 @@ internal static class RangeMemo
 			typeof(MissileSimulator.FleePerformance), typeof(float), typeof(bool), typeof(float), typeof(int), typeof(float));
 	}
 
-	internal static MethodInfo CheckTarget()
-	{
-		return Api.Method(typeof(AI), "ProcessContacts", typeof(void));
-	}
-
-	internal static void Start(bool useMemo, bool useSpread)
+	internal static void Start(bool useMemo)
 	{
 		try
 		{
 			mainThread = Thread.CurrentThread.ManagedThreadId;
 			memo = useMemo;
-			Install(useSpread);
-			Api.Log("unit target checks: missile range answers " + (memo ? "reused for like shots" : "always worked out (RangeMemo=0)")
-				+ ", checks " + (spread ? "spread over the second" : "as the game times them (SpreadUnitChecks=0)"));
+			Install();
+			Api.Log("missile range work: answers " + (memo ? "reused for like shots and for the same target" : "always worked out (RangeMemo=0)"));
 		}
 		catch (Exception error)
 		{
 			failed = 1;
-			Api.LogFailure("unit target checks left as the game has them", error);
+			Api.LogFailure("missile range work left as the game has it", error);
 		}
 	}
 
 	// Its own method: a game version without one of these types fails here,
 	// inside Start's catch.
 	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static void Install(bool useSpread)
+	private static void Install()
 	{
-		// All three are looked up before the first is hooked.
-		MethodInfo range = RangeTarget(), escape = EscapeTarget(), check = CheckTarget();
-		checkTime = typeof(AI).GetField("_autoEngageCheckTime", Api.All);
-		checkDelay = typeof(AI).GetField("_autoEngageCheckDelay", Api.All);
-		spread = useSpread && checkTime?.FieldType == typeof(double) && checkDelay?.FieldType == typeof(float);
+		// Both are looked up before the first is hooked.
+		MethodInfo range = RangeTarget(), escape = EscapeTarget();
 		Api.Hooks(range, typeof(RangeMemo), nameof(BeforeRange), nameof(AfterRange), HarmonyId);
 		Api.Hooks(escape, typeof(RangeMemo), nameof(BeforeEscape), nameof(AfterEscape), HarmonyId);
-		Api.Hooks(check, typeof(RangeMemo), nameof(BeforeCheck), nameof(AfterCheck), HarmonyId);
 	}
 
 	private static bool Live => failed == 0 && Thread.CurrentThread.ManagedThreadId == mainThread;
@@ -155,6 +152,7 @@ internal static class RangeMemo
 		}
 		try
 		{
+			double now = Tick();
 			rangeAsked++;
 			if (memo)
 			{
@@ -168,11 +166,23 @@ internal static class RangeMemo
 					__result = known;
 					return false;
 				}
-				if (__state.Keep && recent.TryGet(launcher, in __state.Shot, __state.Distance, GameTime.missionElapsedTime, out known))
+				if (__state.Keep)
 				{
-					rangeRecent++;
-					__result = known;
-					return false;
+					__state.Place = new RangeTracks.Place { X = x, Y = targetPos.y - from.y, Z = z, VX = targetVelocity.x, VY = targetVelocity.y, VZ = targetVelocity.z,
+						LaunchSpeed = launchVelocity * RangeMemoRules.KnotsInUnity };
+					__state.Evasive = targetEvasiveManuver;
+					if (tracks.TryGet(launcher, ap, targetEvasiveManuver, in __state.Place, now, false, out known))
+					{
+						rangeTracked++;
+						__result = known;
+						return false;
+					}
+					if (Milliseconds(frameTicks) >= FrameMs && tracks.TryGet(launcher, ap, targetEvasiveManuver, in __state.Place, now, true, out known))
+					{
+						rangeLate++;
+						__result = known;
+						return false;
+					}
 				}
 			}
 			__state.Launcher = launcher;
@@ -195,15 +205,13 @@ internal static class RangeMemo
 		}
 		long took = Stopwatch.GetTimestamp() - __state.Started;
 		rangeTicks += took;
+		frameTicks += took;
 		try
 		{
 			if (__state.Keep)
 			{
 				ranges.Put(in __state.Shot, __state.Distance, __result);
-				if (RangeMemoRules.AtEdge(__result, __state.Distance, RangeMemoRules.RangeEdge))
-				{
-					recent.Put(__state.Launcher, in __state.Shot, __state.Distance, GameTime.missionElapsedTime, __result);
-				}
+				tracks.Put(__state.Launcher, __state.Weapon, __state.Evasive, in __state.Place, GameTime.missionElapsedTime, __result);
 			}
 			Add(byWeapon, __state.Weapon?._ammunitionFileName ?? "unknown", took);
 			if (Milliseconds(took) >= SlowMs && stacks < StacksAReport)
@@ -228,6 +236,7 @@ internal static class RangeMemo
 		}
 		try
 		{
+			Tick();
 			escapeAsked++;
 			// The fire control page asks for a finer answer; that one stays its own.
 			if (memo && maxIterations == 4 && tolerance >= 0.02f)
@@ -263,63 +272,33 @@ internal static class RangeMemo
 		{
 			return;
 		}
-		escapeTicks += Stopwatch.GetTimestamp() - __state.Started;
+		long took = Stopwatch.GetTimestamp() - __state.Started;
+		escapeTicks += took;
+		frameTicks += took;
 		if (__state.Keep)
 		{
 			escapes.Put(in __state.Shot, __state.Distance, __result);
 		}
 	}
 
-	public static void BeforeCheck(AI __instance, out long __state)
+	// Before each question: a new frame, a new battle, a report due.
+	private static double Tick()
 	{
-		__state = 0;
-		if (!Live)
+		double now = GameTime.missionElapsedTime;
+		if (now < lastGameTime)
 		{
-			return;
+			NewBattle();
 		}
-		try
+		lastGameTime = now;
+		int current = Time.frameCount;
+		if (current != frame)
 		{
-			double now = GameTime.missionElapsedTime;
-			if (now < lastGameTime)
-			{
-				NewBattle();
-			}
-			lastGameTime = now;
-			if (now != stepAt)
-			{
-				EndStep();
-				stepAt = now;
-				Report(now);
-			}
-			if (spread && !spreadUnits.TryGetValue(__instance, out _))
-			{
-				spreadUnits.Add(__instance, seen);
-				// The game has just set the next check to now plus the delay.
-				double next = (double)checkTime.GetValue(__instance);
-				if (next > now)
-				{
-					checkTime.SetValue(__instance, next - RangeMemoRules.Forward(++units, (float)checkDelay.GetValue(__instance)));
-				}
-			}
-			__state = Stopwatch.GetTimestamp();
+			frame = current;
+			worstFrameTicks = Math.Max(worstFrameTicks, frameTicks);
+			frameTicks = 0;
+			Report(now);
 		}
-		catch (Exception error)
-		{
-			Stop(error);
-		}
-	}
-
-	public static void AfterCheck(long __state)
-	{
-		if (__state == 0)
-		{
-			return;
-		}
-		long took = Stopwatch.GetTimestamp() - __state;
-		checks++;
-		checkTicks += took;
-		stepChecks++;
-		stepTicks += took;
+		return now;
 	}
 
 	private static void Add(Dictionary<string, Share> shares, string name, long ticks)
@@ -343,28 +322,8 @@ internal static class RangeMemo
 	{
 		ranges.Clear();
 		escapes.Clear();
-		recent.Clear();
-		spreadUnits = new ConditionalWeakTable<AI, object>();
-		units = 0;
+		tracks.Clear();
 		windowStart = 0;
-		stepTicks = 0;
-		stepChecks = 0;
-		stepAt = -1;
-	}
-
-	private static void EndStep()
-	{
-		if (stepTicks > worstStepTicks)
-		{
-			worstStepTicks = stepTicks;
-			worstStepChecks = stepChecks;
-		}
-		if (Milliseconds(stepTicks) >= 100)
-		{
-			longSteps++;
-		}
-		stepTicks = 0;
-		stepChecks = 0;
 	}
 
 	private static void Report(double now)
@@ -375,12 +334,11 @@ internal static class RangeMemo
 		{
 			return;
 		}
-		if (windowStart != 0 && checks > 0)
+		if (windowStart != 0 && rangeAsked + escapeAsked > 0)
 		{
 			Api.Log(string.Format(CultureInfo.InvariantCulture,
-				"unit target checks: {0:0} s ({1:0.0} game s), {2} checks took {3:0} ms; worst step {4:0} ms with {5} checks, {6} steps over 100 ms; missile range asked {7}, reused {8} and {13} near the edge, worked out in {9:0} ms; no-escape range asked {10}, reused {11}, worked out in {12:0} ms",
-				seconds, now - windowGameStart, checks, Milliseconds(checkTicks), Milliseconds(worstStepTicks), worstStepChecks, longSteps,
-				rangeAsked, rangeReused, Milliseconds(rangeTicks), escapeAsked, escapeReused, Milliseconds(escapeTicks), rangeRecent));
+				"missile range work: {0:0} s ({1:0.0} game s); asked {2}, reused {3} for like shots, {4} for the same target and {5} more in full frames, worked out in {6:0} ms; no-escape range asked {7}, reused {8}, worked out in {9:0} ms; worst frame {10:0} ms",
+				seconds, now - windowGameStart, rangeAsked, rangeReused, rangeTracked, rangeLate, Milliseconds(rangeTicks), escapeAsked, escapeReused, Milliseconds(escapeTicks), Milliseconds(worstFrameTicks)));
 			if (rangeTicks > 0)
 			{
 				Api.Log("missile range work by weapon: " + Top(byWeapon) + (byAsker.Count == 0 ? "" : "; " + stacks + " slow ones by who asked: " + Top(byAsker)));
@@ -388,8 +346,8 @@ internal static class RangeMemo
 		}
 		windowStart = at;
 		windowGameStart = now;
-		checkTicks = rangeTicks = escapeTicks = worstStepTicks = 0;
-		checks = rangeAsked = rangeReused = rangeRecent = escapeAsked = escapeReused = worstStepChecks = longSteps = stacks = 0;
+		rangeTicks = escapeTicks = worstFrameTicks = 0;
+		rangeAsked = rangeReused = rangeTracked = rangeLate = escapeAsked = escapeReused = stacks = 0;
 		byWeapon.Clear();
 		byAsker.Clear();
 	}
@@ -403,7 +361,7 @@ internal static class RangeMemo
 	{
 		if (Interlocked.Exchange(ref failed, 1) == 0)
 		{
-			Api.LogFailure("unit target checks: stopped, the game's own way from here", error);
+			Api.LogFailure("missile range work: stopped, the game's own way from here", error);
 		}
 	}
 }
