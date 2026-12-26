@@ -824,11 +824,23 @@ against DCM's book in `mods-source/3813157776` and ships it as
   disk still has that hash, so one the author changes is shown again until it
   is looked at. A navy never loses its last picture: when every picture of a
   navy is listed, those marked `fallback` stay (else all of its own); the
-  Royal Canadian Navy keeps `rcn_02` that way. US 19 -> 14, JMSDF 4 -> 2,
-  PLAN 6 -> 4, RN 5 -> 3, Soviet/Russian 14 -> 11, RAN 3 -> 2.
-- `portraits`: SEST's own pictures (`mno_*.png`, 384 x 480 like DCM's, real
-  licensed photographs only, owner 16 Dec), added for a navy, rank and years;
-  none yet. The builder refuses one without credit, licence and source.
+  Royal Canadian Navy kept `rcn_02` that way until it had pictures of SEST's.
+  US 19 -> 14, JMSDF 4 -> 2, PLAN 6 -> 4, RN 5 -> 3, Soviet/Russian 14 -> 11,
+  RAN 3 -> 2, before SEST's are added.
+- `portraits`: SEST's own pictures (`mno_*.jpg` or `.png`, 384 x 480 like
+  DCM's), added for a navy, rank and years. Since 26 Dec these are 294
+  paintings of invented officers for GCO's 43 navies, from sheets the owner
+  made with Google Gemini. `cut_gco_sheet.py` cuts the sheets by
+  `gco_commanders/sheets.json`, which also lists the repeats left out and the
+  cap badges of republics whose royal crown is painted out; its text says
+  how to swap a nation's row for a new sheet. A photograph needs a free
+  licence, credit and source page (`make_gco_portrait.py`).
+- `women`: women's first names (and the woman's form of a surname) for a navy
+  with a woman's portrait (`"sex": "f"`). DCM's lists are men's names, and it
+  draws name and face apart; `WorldCommanderWomen.cs` keeps them together
+  wherever DCM names or pictures an officer, and `WorldCommanderName.cs` on
+  the Career page. If a DCM member it binds is not as captured, only the men's
+  pictures are added.
 - `traits` and `navies`: new name, text and enemy text, the three fields DCM's
   own campaign `wording` changes (CampaignWording.Apply). What a trait does is
   DCM's code: every text still states the trait's effect. 27 traits are
@@ -841,9 +853,8 @@ against DCM's book in `mods-source/3813157776` and ships it as
   first navy of their side, else the book's first: "United States Navy" and
   its faces for an Indian captain against the US and China. Each has its name,
   ranks and invented officers' names; they stand after DCM's own, and one is
-  left out once DCM's book lists its nation. They have no portraits until SEST
-  adds some with their id, so DCM shows none ("This navy has no portraits
-  yet"). An officer already in a save keeps the navy in the save.
+  left out once DCM's book lists its nation. Their portraits are SEST's, under
+  their id. An officer already in a save keeps the navy in the save.
 
 Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
 whose wording names a trait its book lacks, so a DCM update that renamed one
@@ -859,9 +870,10 @@ the hidden pictures plus SEST's, and DCM's `PortraitsPath`. DCM's cached book
 and its own campaigns are never changed. DCM finds a picture as
 `<PortraitsPath>/<file>` for others (`CommanderBook.PortraitFile`) and
 `<PortraitsPath>/<file name>` for the player's own choice
-(`PlayerCommander.PortraitPath`), so two postfixes answer `mno_*.png` names
-with this pack's `gco_commanders` folder; they are installed only when the
-manifest lists a SEST picture. DCM 1.0.4 has neither `FromText` nor
+(`PlayerCommander.PortraitPath`), so two postfixes answer `mno_*` names
+with this pack's `gco_commanders` folder, and a third does for the picture
+beside a signed message (`EventSenders.Paper`); they are installed only when
+the manifest lists a SEST picture. DCM 1.0.4 has neither `FromText` nor
 `PortraitFile`; there the feature is not installed and says so.
 
 `WorldCommanders=0` under `[Runtime]` turns it off (on when the line is
