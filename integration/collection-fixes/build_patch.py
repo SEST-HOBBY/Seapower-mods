@@ -1103,6 +1103,7 @@ def main():
     restored, tuned, skipped, added_launchers = build_ciws()
     extended = build_extends()
     russian = build_russian_registrations()
+    built.extend(build_land_nation_keys())
     retargeted = build_stale_overwrites()
     clean_ammunition_overwrite()
     malice = build_aim424()
@@ -4379,6 +4380,44 @@ def build_russian_registrations():
         name, text, chosen = stub
         (OUT / RU_KINDS[kind][1] / name).write_text(text, encoding="utf-8")
         built.append((kind, f"{uid} ({len(chosen)})"))
+    return built
+
+
+# Land units registered under a nation key the game does not have.
+#   uid -> (the key its author writes, the game's key, why)
+LAND_NATION_KEYS = {
+    "ru_rs28_sarmat_silo": ("RU", "Russia", "no other mod and no game file has a nation RU; its "
+                                            "flag shows only through this pack's alias"),
+}
+
+
+def build_land_nation_keys():
+    """land_units_overwrite/<uid>_variants_RU_SEST.ini: one Nation= on each
+    section that has the unknown key; the author's file is not copied."""
+    out_dir = OUT / "land_units_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob(f"*{RU_STUB_SUFFIX}"):
+        stale.unlink()
+    built = []
+    for uid, (wrong, right, why) in LAND_NATION_KEYS.items():
+        rel = f"land_units/{uid}_variants.ini"
+        mod = top_provider(rel)
+        if mod == "_vanilla/original":
+            drift.skip("SEST_Collection_Fixes", uid, f"no mod ships {rel} any more (nation key)")
+            continue
+        text = read(mod, rel).replace("\r\n", "\n")
+        sections = [name for name, _head, _body in ini_sections(text) if section_nation(text, name) == wrong]
+        if not sections:
+            sys.exit(f"{uid}: {mod}'s {rel} no longer says Nation={wrong} - the author fixed it; "
+                     "drop it from LAND_NATION_KEYS")
+        note = (f"SEST Collection Fixes - {uid}: {mod_title(mod)} ({mod}) registers it to {wrong}; the key "
+                f"is {right}: {why}. Only Nation is set; every other key and the file stay the author's.")
+        lines = [f"#!extend {rel}"] + textwrap.wrap(note, 76, initial_indent="# ", subsequent_indent="# ",
+                                                    break_on_hyphens=False)
+        for name in sections:
+            lines += ["", f"[{name}]", f"Nation={right}"]
+        (out_dir / f"{uid}{RU_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        built.append(uid)
     return built
 
 

@@ -1,6 +1,6 @@
 SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE / NORTHERN WATCH - the load order this was built against
 
-219 entries, top of the list first. The Mod Manager's own
+220 entries, top of the list first. The Mod Manager's own
 order is what the game uses; this is a copy to check yours against,
 not something the game reads.
 
@@ -236,7 +236,8 @@ bottom as you had them.
  214. 3849836588    FAMM and MACE Loadouts
  215. 3858095188    Civil Airliners - VIP & State Transports
  216. 3858093696    Civil Airliners Mega Pack
- 217. 3851022357    [CT] TRAM
- 218. 3839698527    Controls & Settings
- 219. 3817593145    [CT] UNREP
+ 217. 3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
+ 218. 3851022357    [CT] TRAM
+ 219. 3839698527    Controls & Settings
+ 220. 3817593145    [CT] UNREP
 

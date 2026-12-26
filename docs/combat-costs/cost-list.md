@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2601 | 2601 | 2601 |
+| weapon | 2602 | 2602 | 2602 |
 | vessel | 1128 | 1128 | 1128 |
 | aircraft | 1012 | 1012 | 1012 |
-| land | 605 | 605 | 605 |
+| land | 606 | 606 | 606 |
 
-Preserved 7712 pre-existing usable price fields. Filled 2980 missing fields. No acquisition-point field was used as USD.
+Preserved 7712 pre-existing usable price fields. Filled 2984 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1197,6 +1197,7 @@ Preserved 7712 pre-existing usable price fields. Filled 2980 missing fields. No 
 | `ru_kh-31ad` | ASM | 370000 | 955000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ru_kh-31pd` | ARM | 350000 | 1000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ru_kh-38mt` | Land Attack | 150000 | 350000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ru_rs28_sarmat` | ICBM | 28142943 | 30000000 | historical: rough model (strategic missile complete-round proxy; separately emitted internal stages are excluded where identified); current: rough model (strategic missile complete-round proxy; separately emitted internal stages are excluded where identified) | counted |
 | `scalp-eg` | Land Attack | 960000 | 1750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `scn_nasams_aim120c7` | SAM | 835000 | 1380000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `scn_nasams_aim9x` | SAM | 295000 | 535000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -5084,6 +5085,7 @@ Preserved 7712 pre-existing usable price fields. Filled 2980 missing fields. No 
 | `rn_mbt_mk13` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `rn_mbt_mk5-1` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `ru_50n6` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
+| `ru_rs28_sarmat_silo` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `ru_spaa_mt-lb_sosna` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `ru_vityaz-lr_tel` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `ru_vityaz-mr_tel` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |

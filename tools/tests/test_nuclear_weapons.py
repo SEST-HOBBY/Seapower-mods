@@ -22,7 +22,7 @@ _spec = importlib.util.spec_from_file_location("nuclear_weapons_build_pack", PAC
 build_pack = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_pack)
 
-EFFECT_KEYS = build_pack.LAND + build_pack.SEA
+EFFECT_KEYS = build_pack.LAND + build_pack.SEA + tuple(build_pack.FAST)
 
 
 class NuclearWeapons(unittest.TestCase):
@@ -61,6 +61,13 @@ class NuclearWeapons(unittest.TestCase):
         named = {v for r in self.rows for _, k, v in build_pack.values(r) if k in EFFECT_KEYS}
         self.assertTrue(named)
         self.assertEqual([v for v in sorted(named) if not (mod / v).is_file()], [])
+
+    def test_a_round_with_fast_impact_explosions_has_them_set(self):
+        # Anchorchain shows HighSpeedHit* instead of Hit* above a speed; a round
+        # that keeps its author's would skip the explosion set here.
+        left = [f"{r['id']} {key}" for r in self.rows if r["set"] == "all" for key in build_pack.FAST
+                if (self.read[r["id"]].get("Particles", key) or "").strip()]
+        self.assertEqual(left, [], 'give it "fast" in weapons.tsv')
 
     def test_every_figure_has_a_source_line(self):
         for r in self.rows:

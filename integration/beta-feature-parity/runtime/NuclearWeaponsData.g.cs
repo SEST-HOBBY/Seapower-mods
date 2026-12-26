@@ -27,7 +27,7 @@ internal static class NuclearWeaponsData
         ["fr__m51"] = new KeyValuePair<double, int>(100, 6),
         ["fr_asmp-a"] = new KeyValuePair<double, int>(300, 1),
         ["pla_jl-1"] = new KeyValuePair<double, int>(350, 1),
-        ["plaaf_jl-1"] = new KeyValuePair<double, int>(500, 1),
+        ["plaaf_jl-1"] = new KeyValuePair<double, int>(350, 1),
         ["pla_df-26b_nuke"] = new KeyValuePair<double, int>(350, 1),
         ["KH-55"] = new KeyValuePair<double, int>(200, 1),
         ["KH-55SM"] = new KeyValuePair<double, int>(200, 1),
@@ -45,5 +45,6 @@ internal static class NuclearWeaponsData
         ["wp_3bv3"] = new KeyValuePair<double, int>(2.5, 1),
         ["wp_ss-n-12_350kt"] = new KeyValuePair<double, int>(350, 1),
         ["wp_ss-n-19_500kt"] = new KeyValuePair<double, int>(500, 1),
+        ["ru_rs28_sarmat"] = new KeyValuePair<double, int>(500, 1),
     };
 }

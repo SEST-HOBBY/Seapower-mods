@@ -356,6 +356,9 @@ EXCUSES = {
         "own proving-ground mission; the authored missions field real fits only"),
     # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
     # the kept unit mods and the two airliner packs; no authored mission places them yet.
+    "rs28-sarmat-silo": (
+        "external", "a Russian ICBM silo for the mission editor, with its own proving-ground "
+        "mission; its round is nuclear and no SEST campaign puts nuclear rounds in its magazines"),
     "ct-tram": (
         "library", "[CT] TRAM: `#!extend` reload patches on shipboard launchers and supply "
         "ships, read by [CT] UNREP's code; it acts in every mission and no mission may depend on it"),
