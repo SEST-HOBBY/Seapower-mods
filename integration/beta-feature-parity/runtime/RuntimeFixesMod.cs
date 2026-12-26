@@ -190,6 +190,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// draws it (Blue only for Theatre Commander). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldSideChoice", "1") == "1")
 			{
+				// Default on: WorldNationSides=0 in [Runtime] leaves out the
+				// nation list below that choice (WorldSidesRules.cs).
+				WorldSideChoice.Nations = Policy.TextOption(lines, "WorldNationSides", "1") == "1";
 				WorldSideChoice.Start(assembly);
 			}
 			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign

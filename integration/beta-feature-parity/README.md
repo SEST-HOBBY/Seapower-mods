@@ -499,6 +499,41 @@ rebuilt for red|blue" per click; "GCO side choice unavailable; Dynamic Campaign
 Mod's own start page retained: ..." once on any failure, after which DCM's
 page is used.
 
+## The player's own Red and Blue (`runtime/WorldSidesRules.cs`)
+
+Under the COMMAND row, "Choose nations" lists GCO's 43 nations; each is Blue,
+Red or neutral. "Use these sides" reads GCO's `campaign.json` afresh, turns it
+into the campaign of that line-up in memory (`WorldSidesRules.Apply`), gives it
+to DCM's own `CampaignDefinition.FromText` (its reader and all its load checks)
+and calls `StartScreen.Show` with the result. No file is written. DCM 1.0.7 and
+later only, the start window with steps.
+
+- The campaign id is `sest.world_sandbox_2028.sides.` and 15 characters for the
+  line-up, so DCM keeps the saves of each line-up in a folder of their own.
+  Line-ups that have saves are offered again as "Your saves: ...". The order of
+  nations in the code (`Order`) may only be added to at its end. GCO's own
+  sides are GCO itself, with its old id and saves.
+- Neutral means out of the war: no bases, forces, buy list or Career start,
+  only a name on the map. DCM knows two sides and treats every side but the
+  player's as the enemy, so a neutral cannot be a third DCM side.
+- A base on the soil of a nation on the other side is closed (`Hosts`: Yokosuka,
+  Kadena, Rota and ten more) and its forces go to their nation's nearest base.
+  The Korean front stays only while the Koreas are on opposite sides. First
+  orders keep their place and time and lose GCO's story once a major nation has
+  moved. The seas are shared out again among each side's fleets.
+- With the front gone or bases left out, DCM notes in the log that the land
+  cells were baked from another campaign.json. It looks up who holds a base as
+  it runs, so that is a note only.
+- A line-up needs a main naval base and a Career start on each side; the panel
+  says which is missing.
+- `WorldNationSides=0` under `[Runtime]` leaves the list out; it is on when the
+  line is absent, so the shipped file is unchanged.
+
+`tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
+with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
+(<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
+own reason.
+
 ## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
 
 Dynamic Campaign Mod 1.0.4 reads a campaign's navies, traits and portraits
