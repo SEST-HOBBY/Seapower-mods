@@ -1,5 +1,5 @@
 {
- "_about": "Global Command Operations' look for Dynamic Campaign Mod's commanders (owner, 16 Dec 2026: 'Portrait 17' in a ball cap and 'Portrait 13' in a flight suit don't look like commanders; fewer US faces, even it out; strengths and flaws in line with modern engagements). GCO has no commander book of its own: it reads DCM's (Bungalow, Workshop 3813157776), whose files stay exactly as published. build_gco_commanders.py checks this file against DCM's book in mods-source/3813157776 and ships it as SEST_World_Campaign/gco_commanders/manifest.json; the SEST runtime (WorldCommanders.cs) applies it in memory to the book of a campaign in this pack only, on a reviewed DCM image (data/dcm-images.json), and DCM's own campaigns keep DCM's book untouched. dcmPortraits.hide: DCM pictures a 2028 flag officer or post captain would not be painted in (working dress, flight kit, a 1968-85 uniform); each is matched by DCM's file name AND the SHA-256 of the picture as reviewed, so a picture the author changes is shown again until it is looked at. A navy never loses its last picture: when everything it has is hidden, the entries marked fallback stay. portraits: SEST's own pictures (mno_*.png beside the manifest, 384 x 480 like DCM's), added to DCM's for the navy and years given (none since MNO 1.2: the owner rolled the real photographs of 17 Dec back on 19 Dec 2026, 'keep it clean'; a future picture must still be a real photograph under a free licence, each with its credit, licence, file page, the SHA-256 of the file cropped (sourceFile when that is a Wikimedia thumbnail, not the original) and the crop); like DCM's own pictures they give no rank, so a promotion keeps the face. traits and navies: new words only, as DCM's own campaign 'wording' gives them (name, text, enemyText; a navy's name): what a trait does is DCM's code and does not change, so every text still says exactly what the trait does. Enemy dossier lines say they/their: modern navies have women flag officers, and DCM's names lists include them.",
+ "_about": "Global Command Operations' look for Dynamic Campaign Mod's commanders (owner, 16 Dec 2026: 'Portrait 17' in a ball cap and 'Portrait 13' in a flight suit don't look like commanders; fewer US faces, even it out; strengths and flaws in line with modern engagements). GCO has no commander book of its own: it reads DCM's (Bungalow, Workshop 3813157776), whose files stay exactly as published. build_gco_commanders.py checks this file against DCM's book in mods-source/3813157776 and ships it as SEST_World_Campaign/gco_commanders/manifest.json; the SEST runtime (WorldCommanders.cs) applies it in memory to the book of a campaign in this pack only, on a reviewed DCM image (data/dcm-images.json), and DCM's own campaigns keep DCM's book untouched. dcmPortraits.hide: DCM pictures a 2028 flag officer or post captain would not be painted in (working dress, flight kit, a 1968-85 uniform); each is matched by DCM's file name AND the SHA-256 of the picture as reviewed, so a picture the author changes is shown again until it is looked at. A navy never loses its last picture: when everything it has is hidden, the entries marked fallback stay. portraits: SEST's own pictures (mno_*.png beside the manifest, 384 x 480 like DCM's), added to DCM's for the navy and years given (none since MNO 1.2: the owner rolled the real photographs of 17 Dec back on 19 Dec 2026, 'keep it clean'; a future picture must still be a real photograph under a free licence, each with its credit, licence, file page, the SHA-256 of the file cropped (sourceFile when that is a Wikimedia thumbnail, not the original) and the crop); like DCM's own pictures they give no rank, so a promotion keeps the face. traits and navies: new words only, as DCM's own campaign 'wording' gives them (name, text, enemyText; a navy's name): what a trait does is DCM's code and does not change, so every text still says exactly what the trait does. addNavies (26 Dec 2026): GCO nations DCM's book has no navy for (India, Iran and 19 more). DCM gives their officers the first navy it finds, in GCO the US Navy or the PLA Navy with its faces, names and ranks. Each gets its own name, ranks and invented officers' names; one is left out as soon as DCM's book has a navy for its nation. They have no portraits until SEST's own arrive (portraits above, with the id given here). Enemy dossier lines say they/their: modern navies have women flag officers, and DCM's names lists include them.",
  "format": 1,
  "reviewed": "2026-12-16",
  "dcmImage": "1.0.5",
@@ -198,6 +198,1022 @@
    "name": "Interdiction planner"
   }
  },
+ "addNavies": [
+  {
+   "id": "spanish",
+   "name": "Spanish Navy",
+   "nations": [
+    "Spain"
+   ],
+   "colour": "#5A2A2E",
+   "ranks": {
+    "captain": "Capitán de navío",
+    "captainShort": "CN",
+    "flag1": "Contralmirante",
+    "flag1Short": "CA",
+    "rear_admiral": "Contralmirante",
+    "rear_admiralShort": "CA",
+    "vice_admiral": "Vicealmirante",
+    "vice_admiralShort": "VA"
+   },
+   "first": [
+    "Javier",
+    "Ignacio",
+    "Álvaro",
+    "Gonzalo",
+    "Rafael",
+    "Enrique",
+    "Fernando",
+    "Alfonso",
+    "Jaime",
+    "Santiago",
+    "Luis",
+    "Ramón"
+   ],
+   "last": [
+    "Arrieta",
+    "Bustamante",
+    "Cifuentes",
+    "Echevarría",
+    "Figueroa",
+    "Ibarra",
+    "Lozano",
+    "Montalbán",
+    "Olmedo",
+    "Quiroga",
+    "Salcedo",
+    "Valdivia"
+   ]
+  },
+  {
+   "id": "swedish",
+   "name": "Swedish Navy",
+   "nations": [
+    "Sweden"
+   ],
+   "colour": "#1F4A7A",
+   "avoid": [
+    "Björn Wallin"
+   ],
+   "ranks": {
+    "captain": "Kommendör",
+    "captainShort": "Kmd",
+    "flag1": "Flottiljamiral",
+    "flag1Short": "FlAm",
+    "rear_admiral": "Konteramiral",
+    "rear_admiralShort": "KAm",
+    "vice_admiral": "Viceamiral",
+    "vice_admiralShort": "VAm"
+   },
+   "first": [
+    "Anders",
+    "Lars",
+    "Mikael",
+    "Fredrik",
+    "Johan",
+    "Henrik",
+    "Magnus",
+    "Stefan",
+    "Per",
+    "Gustav",
+    "Mattias",
+    "Björn"
+   ],
+   "last": [
+    "Ahlström",
+    "Bergqvist",
+    "Dahlgren",
+    "Ekström",
+    "Falk",
+    "Hedlund",
+    "Kjellberg",
+    "Lindqvist",
+    "Nyberg",
+    "Rosén",
+    "Sandström",
+    "Wallin"
+   ]
+  },
+  {
+   "id": "rtn",
+   "name": "Royal Thai Navy",
+   "nations": [
+    "Thailand"
+   ],
+   "colour": "#2A2F66",
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Rear Admiral (lower half)",
+    "flag1Short": "RADM",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Somchai",
+    "Anan",
+    "Prasert",
+    "Wichai",
+    "Surachai",
+    "Narong",
+    "Kittisak",
+    "Thanawat",
+    "Pornchai",
+    "Chaiwat",
+    "Montri",
+    "Sakda"
+   ],
+   "last": [
+    "Boonmee",
+    "Chaisuwan",
+    "Intharakul",
+    "Kaewmanee",
+    "Limsakul",
+    "Phromsiri",
+    "Rattanakorn",
+    "Saelim",
+    "Srisuwan",
+    "Thongchai",
+    "Wattanakul",
+    "Yodsawat"
+   ]
+  },
+  {
+   "id": "rnzn",
+   "name": "Royal New Zealand Navy",
+   "nations": [
+    "NewZealand"
+   ],
+   "colour": "#1E2F5C",
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RAdm",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VAdm"
+   },
+   "first": [
+    "Hamish",
+    "Craig",
+    "Stuart",
+    "Grant",
+    "Tane",
+    "Wiremu",
+    "Blair",
+    "Murray",
+    "Callum",
+    "Rangi",
+    "Duncan",
+    "Lachlan"
+   ],
+   "last": [
+    "Ashworth",
+    "Braithwaite",
+    "Cameron-Reid",
+    "Drummond",
+    "Harawira",
+    "Kingi",
+    "McAllister",
+    "Ngata",
+    "Parata",
+    "Sutherland",
+    "Tamihana",
+    "Wetherby"
+   ]
+  },
+  {
+   "id": "israeli",
+   "name": "Israeli Navy",
+   "nations": [
+    "Israel"
+   ],
+   "colour": "#24508A",
+   "ranks": {
+    "captain": "Captain (Aluf Mishne)",
+    "captainShort": "Capt.",
+    "flag1": "Rear Admiral, lower half (Tat Aluf)",
+    "flag1Short": "RDML",
+    "rear_admiral": "Rear Admiral, lower half (Tat Aluf)",
+    "rear_admiralShort": "RDML",
+    "vice_admiral": "Vice Admiral (Aluf)",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Amir",
+    "Yossi",
+    "Eitan",
+    "Noam",
+    "Gil",
+    "Oren",
+    "Ronen",
+    "Tomer",
+    "Uri",
+    "Yaron",
+    "Dror",
+    "Avner"
+   ],
+   "last": [
+    "Adler",
+    "Barkai",
+    "Carmon",
+    "Dagan",
+    "Harari",
+    "Katzir",
+    "Lavi",
+    "Navon",
+    "Peled",
+    "Regev",
+    "Shaked",
+    "Tavor"
+   ]
+  },
+  {
+   "id": "uae",
+   "name": "United Arab Emirates Navy",
+   "nations": [
+    "UAE"
+   ],
+   "colour": "#2E4A3A",
+   "avoid": [
+    "Sultan Al Suwaidi"
+   ],
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Khalid",
+    "Sultan",
+    "Rashid",
+    "Saif",
+    "Hamad",
+    "Majid",
+    "Ahmed",
+    "Obaid",
+    "Faisal",
+    "Salem",
+    "Nasser",
+    "Yousef"
+   ],
+   "last": [
+    "Al Ameri",
+    "Al Blooshi",
+    "Al Dhaheri",
+    "Al Hammadi",
+    "Al Kaabi",
+    "Al Ketbi",
+    "Al Marzooqi",
+    "Al Mazrouei",
+    "Al Muhairi",
+    "Al Shamsi",
+    "Al Suwaidi",
+    "Al Zaabi"
+   ]
+  },
+  {
+   "id": "qatari",
+   "name": "Qatari Emiri Navy",
+   "nations": [
+    "Qatar"
+   ],
+   "colour": "#5A1F3C",
+   "avoid": [
+    "Ali Al-Emadi",
+    "Mohammed Al-Sada"
+   ],
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Jassim",
+    "Hamad",
+    "Khalid",
+    "Abdulla",
+    "Mohammed",
+    "Ali",
+    "Nasser",
+    "Fahad",
+    "Saad",
+    "Rashid",
+    "Ahmed",
+    "Yousef"
+   ],
+   "last": [
+    "Al-Ansari",
+    "Al-Buainain",
+    "Al-Dosari",
+    "Al-Emadi",
+    "Al-Hajri",
+    "Al-Kaabi",
+    "Al-Kuwari",
+    "Al-Malki",
+    "Al-Marri",
+    "Al-Mohannadi",
+    "Al-Naimi",
+    "Al-Sada"
+   ]
+  },
+  {
+   "id": "kuwaiti",
+   "name": "Kuwait Naval Force",
+   "nations": [
+    "Kuwait"
+   ],
+   "colour": "#2A4A44",
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Bader",
+    "Fahad",
+    "Jaber",
+    "Khaled",
+    "Mubarak",
+    "Nawaf",
+    "Talal",
+    "Waleed",
+    "Yousef",
+    "Hazza",
+    "Adel",
+    "Meshal"
+   ],
+   "last": [
+    "Al-Ajmi",
+    "Al-Awadhi",
+    "Al-Azmi",
+    "Al-Enezi",
+    "Al-Failakawi",
+    "Al-Hajeri",
+    "Al-Kandari",
+    "Al-Mutairi",
+    "Al-Otaibi",
+    "Al-Qattan",
+    "Al-Rashidi",
+    "Al-Shatti"
+   ]
+  },
+  {
+   "id": "saudi",
+   "name": "Royal Saudi Navy",
+   "nations": [
+    "Saudi"
+   ],
+   "colour": "#1F5236",
+   "avoid": [
+    "Turki Al-Malki",
+    "Yasser Al-Qahtani",
+    "Yasser Al-Shahrani"
+   ],
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Abdullah",
+    "Fahd",
+    "Turki",
+    "Bandar",
+    "Saad",
+    "Majed",
+    "Khalid",
+    "Sultan",
+    "Nawaf",
+    "Yasser",
+    "Ibrahim",
+    "Mansour"
+   ],
+   "last": [
+    "Al-Ahmadi",
+    "Al-Dossary",
+    "Al-Ghamdi",
+    "Al-Harbi",
+    "Al-Juhani",
+    "Al-Malki",
+    "Al-Mutairi",
+    "Al-Otaibi",
+    "Al-Qahtani",
+    "Al-Shahrani",
+    "Al-Shehri",
+    "Al-Zahrani"
+   ]
+  },
+  {
+   "id": "brazilian",
+   "name": "Brazilian Navy",
+   "nations": [
+    "Brazil"
+   ],
+   "colour": "#1F5A3A",
+   "ranks": {
+    "captain": "Capitão de mar e guerra",
+    "captainShort": "CMG",
+    "flag1": "Contra-almirante",
+    "flag1Short": "CALTE",
+    "rear_admiral": "Contra-almirante",
+    "rear_admiralShort": "CALTE",
+    "vice_admiral": "Vice-almirante",
+    "vice_admiralShort": "VALTE"
+   },
+   "first": [
+    "Marcelo",
+    "Ricardo",
+    "Eduardo",
+    "Paulo",
+    "Sérgio",
+    "André",
+    "Flávio",
+    "Rodrigo",
+    "Gustavo",
+    "Leandro",
+    "Renato",
+    "Cláudio"
+   ],
+   "last": [
+    "Azevedo",
+    "Barreto",
+    "Cavalcanti",
+    "Drummond",
+    "Figueiredo",
+    "Guimarães",
+    "Magalhães",
+    "Nogueira",
+    "Peixoto",
+    "Queiroz",
+    "Sampaio",
+    "Teixeira"
+   ]
+  },
+  {
+   "id": "indian",
+   "name": "Indian Navy",
+   "nations": [
+    "India"
+   ],
+   "colour": "#1F3566",
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RAdm",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VAdm"
+   },
+   "first": [
+    "Arjun",
+    "Rajiv",
+    "Sanjay",
+    "Anil",
+    "Suresh",
+    "Prakash",
+    "Ashok",
+    "Rohan",
+    "Manoj",
+    "Deepak",
+    "Kiran",
+    "Harish"
+   ],
+   "last": [
+    "Bhandari",
+    "Chatterjee",
+    "Deshpande",
+    "Grewal",
+    "Iyer",
+    "Kulkarni",
+    "Kurien",
+    "Nambiar",
+    "Pillai",
+    "Rathore",
+    "Saxena",
+    "Thapar"
+   ]
+  },
+  {
+   "id": "chilean",
+   "name": "Chilean Navy",
+   "nations": [
+    "Chile"
+   ],
+   "colour": "#1F3A72",
+   "ranks": {
+    "captain": "Capitán de navío",
+    "captainShort": "CN",
+    "flag1": "Comodoro",
+    "flag1Short": "CDRO",
+    "rear_admiral": "Contraalmirante",
+    "rear_admiralShort": "CA",
+    "vice_admiral": "Vicealmirante",
+    "vice_admiralShort": "VA"
+   },
+   "first": [
+    "Cristián",
+    "Rodrigo",
+    "Andrés",
+    "Felipe",
+    "Patricio",
+    "Sebastián",
+    "Gonzalo",
+    "Hernán",
+    "Matías",
+    "Jorge",
+    "Claudio",
+    "Ignacio"
+   ],
+   "last": [
+    "Aldunate",
+    "Barrientos",
+    "Cáceres",
+    "Donoso",
+    "Errázuriz",
+    "Fuenzalida",
+    "Henríquez",
+    "Larraín",
+    "Undurraga",
+    "Oyarzún",
+    "Sepúlveda",
+    "Valenzuela"
+   ]
+  },
+  {
+   "id": "moroccan",
+   "name": "Royal Moroccan Navy",
+   "nations": [
+    "Morocco"
+   ],
+   "colour": "#5C2428",
+   "avoid": [
+    "Karim Tazi"
+   ],
+   "ranks": {
+    "captain": "Capitaine de vaisseau",
+    "captainShort": "CV",
+    "flag1": "Contre-amiral",
+    "flag1Short": "CA",
+    "rear_admiral": "Contre-amiral",
+    "rear_admiralShort": "CA",
+    "vice_admiral": "Vice-amiral",
+    "vice_admiralShort": "VA"
+   },
+   "first": [
+    "Youssef",
+    "Rachid",
+    "Karim",
+    "Driss",
+    "Hicham",
+    "Mehdi",
+    "Abdellah",
+    "Said",
+    "Omar",
+    "Brahim",
+    "Khalid",
+    "Nabil"
+   ],
+   "last": [
+    "Amrani",
+    "Benjelloun",
+    "Berrada",
+    "Chraibi",
+    "El Fassi",
+    "El Idrissi",
+    "Lahlou",
+    "Mansouri",
+    "Ouazzani",
+    "Sebti",
+    "Tazi",
+    "Zniber"
+   ]
+  },
+  {
+   "id": "nigerian",
+   "name": "Nigerian Navy",
+   "nations": [
+    "Nigeria"
+   ],
+   "colour": "#1F5A34",
+   "avoid": [
+    "Suleiman Garba"
+   ],
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RAdm",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VAdm"
+   },
+   "first": [
+    "Chukwuemeka",
+    "Babatunde",
+    "Ibrahim",
+    "Olusegun",
+    "Emeka",
+    "Musa",
+    "Tunde",
+    "Ikechukwu",
+    "Suleiman",
+    "Adebayo",
+    "Obinna",
+    "Aliyu"
+   ],
+   "last": [
+    "Adeyemi",
+    "Balogun",
+    "Danjuma",
+    "Ekwueme",
+    "Garba",
+    "Igwe",
+    "Lawal",
+    "Nwosu",
+    "Ogunleye",
+    "Okafor",
+    "Sani",
+    "Umar"
+   ]
+  },
+  {
+   "id": "kenyan",
+   "name": "Kenya Navy",
+   "nations": [
+    "Kenya"
+   ],
+   "colour": "#2A4A2E",
+   "avoid": [
+    "James Mwangi",
+    "Paul Otieno"
+   ],
+   "ranks": {
+    "captain": "Colonel",
+    "captainShort": "Col.",
+    "flag1": "Brigadier",
+    "flag1Short": "Brig.",
+    "rear_admiral": "Major General",
+    "rear_admiralShort": "Maj. Gen.",
+    "vice_admiral": "Lieutenant General",
+    "vice_admiralShort": "Lt. Gen."
+   },
+   "first": [
+    "Samuel",
+    "Peter",
+    "Joseph",
+    "Daniel",
+    "Francis",
+    "Hassan",
+    "Paul",
+    "Charles",
+    "Stephen",
+    "Ali",
+    "James",
+    "George"
+   ],
+   "last": [
+    "Barasa",
+    "Chebet",
+    "Gitau",
+    "Kiprono",
+    "Maina",
+    "Mutua",
+    "Mwangi",
+    "Njoroge",
+    "Ochieng",
+    "Otieno",
+    "Wafula",
+    "Wekesa"
+   ]
+  },
+  {
+   "id": "iranian",
+   "name": "Islamic Republic of Iran Navy",
+   "nations": [
+    "Iran"
+   ],
+   "colour": "#2F5A3C",
+   "avoid": [
+    "Ali Karimi",
+    "Hossein Rostami",
+    "Reza Moradi",
+    "Saeed Jafari",
+    "Mohsen Farahani"
+   ],
+   "ranks": {
+    "captain": "Captain (Nakhoda Yekom)",
+    "captainShort": "Capt.",
+    "flag1": "Second Admiral (Daryadar Dovom)",
+    "flag1Short": "2nd Adm.",
+    "rear_admiral": "Rear Admiral (Daryadar)",
+    "rear_admiralShort": "RAdm",
+    "vice_admiral": "Vice Admiral (Daryaban)",
+    "vice_admiralShort": "VAdm"
+   },
+   "first": [
+    "Ali",
+    "Reza",
+    "Hossein",
+    "Mehdi",
+    "Mohsen",
+    "Behrouz",
+    "Farhad",
+    "Kamran",
+    "Majid",
+    "Saeed",
+    "Dariush",
+    "Hamid"
+   ],
+   "last": [
+    "Abbasi",
+    "Bahrami",
+    "Ebrahimi",
+    "Farahani",
+    "Ghasemi",
+    "Jafari",
+    "Karimi",
+    "Moradi",
+    "Nikzad",
+    "Rostami",
+    "Sharifi",
+    "Tehrani"
+   ]
+  },
+  {
+   "id": "kpan",
+   "name": "KPA Navy",
+   "nations": [
+    "North_Korea"
+   ],
+   "colour": "#6E2020",
+   "familyFirst": true,
+   "avoid": [
+    "Yong-ho Ri",
+    "Chol-su Ri",
+    "Kum-chol Ri",
+    "Tae-song Han"
+   ],
+   "ranks": {
+    "captain": "Senior Captain (Taejwa)",
+    "captainShort": "Sr Capt.",
+    "flag1": "Rear Admiral (Sojang)",
+    "flag1Short": "RADM",
+    "rear_admiral": "Rear Admiral (Sojang)",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral (Chungjang)",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Chol-su",
+    "Yong-ho",
+    "Kwang-il",
+    "Song-nam",
+    "Myong-guk",
+    "Hyok-chol",
+    "Tae-song",
+    "Jong-su",
+    "Chang-bok",
+    "Kum-chol",
+    "Sang-ho",
+    "Nam-il"
+   ],
+   "last": [
+    "Pak",
+    "Ri",
+    "Choe",
+    "Kang",
+    "Han",
+    "Yun",
+    "Jang",
+    "Rim",
+    "Jon",
+    "Hong",
+    "Ryu",
+    "Paek"
+   ]
+  },
+  {
+   "id": "vpn",
+   "name": "Vietnam People's Navy",
+   "nations": [
+    "Vietnam"
+   ],
+   "colour": "#7A2222",
+   "familyFirst": true,
+   "avoid": [
+    "Van Hung Tran",
+    "Van Hung Le"
+   ],
+   "ranks": {
+    "captain": "Captain (Dai ta)",
+    "captainShort": "Capt.",
+    "flag1": "Rear Admiral (Chuan Do doc)",
+    "flag1Short": "RADM",
+    "rear_admiral": "Rear Admiral (Chuan Do doc)",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral (Pho Do doc)",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Van Hung",
+    "Quang Minh",
+    "Duc Thang",
+    "Xuan Truong",
+    "Ngoc Son",
+    "Huu Phuoc",
+    "Thanh Tung",
+    "Trong Nghia",
+    "Cong Danh",
+    "Dinh Khoa",
+    "Viet Cuong",
+    "Hai Long"
+   ],
+   "last": [
+    "Nguyen",
+    "Tran",
+    "Le",
+    "Pham",
+    "Hoang",
+    "Phan",
+    "Vu",
+    "Dang",
+    "Bui",
+    "Do",
+    "Ngo",
+    "Duong"
+   ]
+  },
+  {
+   "id": "pakistani",
+   "name": "Pakistan Navy",
+   "nations": [
+    "Pakistan"
+   ],
+   "colour": "#1F4F3A",
+   "avoid": [
+    "Javed Chaudhry",
+    "Kamran Mirza"
+   ],
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Commodore",
+    "flag1Short": "Cdre",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RAdm",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VAdm"
+   },
+   "first": [
+    "Asif",
+    "Imran",
+    "Tariq",
+    "Khalid",
+    "Nadeem",
+    "Shahid",
+    "Usman",
+    "Faisal",
+    "Salman",
+    "Javed",
+    "Zahid",
+    "Kamran"
+   ],
+   "last": [
+    "Ahmed",
+    "Baig",
+    "Chaudhry",
+    "Durrani",
+    "Hashmi",
+    "Kazmi",
+    "Lodhi",
+    "Mirza",
+    "Naqvi",
+    "Qureshi",
+    "Rizvi",
+    "Siddiqui"
+   ]
+  },
+  {
+   "id": "algerian",
+   "name": "Algerian Navy",
+   "nations": [
+    "Algeria"
+   ],
+   "colour": "#24523A",
+   "ranks": {
+    "captain": "Colonel",
+    "captainShort": "Col.",
+    "flag1": "Général",
+    "flag1Short": "Gén.",
+    "rear_admiral": "Général-major",
+    "rear_admiralShort": "GM",
+    "vice_admiral": "Général de corps d'armée",
+    "vice_admiralShort": "GCA"
+   },
+   "first": [
+    "Mourad",
+    "Farid",
+    "Rachid",
+    "Noureddine",
+    "Abdelkader",
+    "Mustapha",
+    "Djamel",
+    "Hocine",
+    "Lotfi",
+    "Salim",
+    "Tahar",
+    "Yacine"
+   ],
+   "last": [
+    "Belkacem",
+    "Benali",
+    "Bouzid",
+    "Chergui",
+    "Djebbar",
+    "Ferhat",
+    "Haddad",
+    "Khelifi",
+    "Meziane",
+    "Ouali",
+    "Saadi",
+    "Zerrouki"
+   ]
+  },
+  {
+   "id": "south_african",
+   "name": "South African Navy",
+   "nations": [
+    "South_Africa"
+   ],
+   "colour": "#24504A",
+   "ranks": {
+    "captain": "Captain",
+    "captainShort": "Capt.",
+    "flag1": "Rear Admiral (junior grade)",
+    "flag1Short": "RADM (JG)",
+    "rear_admiral": "Rear Admiral",
+    "rear_admiralShort": "RADM",
+    "vice_admiral": "Vice Admiral",
+    "vice_admiralShort": "VADM"
+   },
+   "first": [
+    "Sipho",
+    "Johan",
+    "Themba",
+    "Pieter",
+    "Mandla",
+    "Willem",
+    "Lungile",
+    "Andre",
+    "Bongani",
+    "Deon",
+    "Musa",
+    "Gerhard"
+   ],
+   "last": [
+    "Botha",
+    "Dlamini",
+    "Engelbrecht",
+    "Khumalo",
+    "Mabaso",
+    "Naidoo",
+    "Nkosi",
+    "Pretorius",
+    "Sithole",
+    "Swanepoel",
+    "van Rensburg",
+    "Zulu"
+   ]
+  }
+ ],
  "external": [
   {
    "id": "pacific-2027",
