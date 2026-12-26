@@ -33,7 +33,7 @@ internal static class WorldSidesRules
         "Poland", "Turkey", "Sweden", "Belgium", "Denmark", "Canada", "South_Korea", "Philippines", "Thailand",
         "NewZealand", "RoC", "Israel", "UAE", "Qatar", "Kuwait", "Saudi", "Brazil", "India", "Egypt", "Chile",
         "Morocco", "Nigeria", "Kenya", "China", "Russia", "Iran", "North_Korea", "Vietnam", "Indonesia", "Pakistan",
-        "Algeria", "South_Africa"
+        "Algeria", "South_Africa", "Singapore"
     };
 
     // Bases one nation keeps on the soil of another nation of the campaign.

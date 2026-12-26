@@ -131,7 +131,8 @@ def gco():
     arctic = module('mno_123_arctic', ROOT / 'integration/world-sandbox/arctic_theatre.py')
     land = module('mno_123_land', ROOT / 'integration/land-warfare/land_warfare.py')
     world = arctic.apply(json.loads(campaigns.build(GCO)))
-    land.apply(world)
+    # the ground forces as they were then: integration/land-warfare/forces.json goes on with each update
+    land.apply(world, json.loads((Path(__file__).resolve().parent / 'forces.json').read_text(encoding='utf-8')))
     if world['careerStarts']['budget'] != CAREER_START_POINTS_122:
         raise ValueError('careerStarts: the published 1.2.2 file no longer gives %d points' % CAREER_START_POINTS_122)
     world['careerStarts']['budget'] = CAREER_START_POINTS

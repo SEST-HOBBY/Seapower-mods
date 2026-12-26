@@ -50,6 +50,7 @@
         "India",
         "Egypt",
         "Chile",
+        "Singapore",
         "Morocco",
         "Nigeria",
         "Kenya"
@@ -1005,6 +1006,24 @@
       "supplyFrom": "home_grc_salamis"
     },
     {
+      "id": "home_grc_araxos",
+      "name": "Araxos Air Base (116th Combat Wing)",
+      "side": "blue",
+      "nation": "Greece",
+      "kind": "AirBase",
+      "lat": 38.151,
+      "lon": 21.426,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 360,
+        "lat": 38.151,
+        "lon": 21.426
+      },
+      "supplyFrom": "home_grc_salamis"
+    },
+    {
       "id": "home_pol_lask",
       "name": "Lask Air Base",
       "side": "blue",
@@ -1258,6 +1277,39 @@
         "lon": 102.079
       },
       "supplyFrom": "home_tha_sattahip"
+    },
+    {
+      "id": "home_sgp_changi",
+      "name": "Changi Naval Base",
+      "side": "blue",
+      "nation": "Singapore",
+      "kind": "NavalBase",
+      "lat": 1.316,
+      "lon": 104.025,
+      "income": 6,
+      "homeland": true,
+      "shipyard": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "home_sgp_paya_lebar",
+      "name": "Paya Lebar Air Base",
+      "side": "blue",
+      "nation": "Singapore",
+      "kind": "AirBase",
+      "lat": 1.36,
+      "lon": 103.91,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "airfield_small_1",
+        "heading": 20,
+        "lat": 1.36,
+        "lon": 103.91
+      },
+      "supplyFrom": "home_sgp_changi"
     },
     {
       "id": "home_nzl_ohakea",
@@ -5682,21 +5734,30 @@
       ]
     },
     {
-      "name": "Tanagra Air Base Mirage 2000-5 MK2 late",
+      "name": "Tanagra Air Base Mirage 2000-5EG (Hellenic Air Force)",
       "side": "blue",
       "base": "home_grc_tanagra",
       "type": "Air",
       "units": [
-        "gre_m2k-5_mk2_late x12"
+        "haf_mirage_2000-5 x12"
       ]
     },
     {
-      "name": "Tanagra Air Base F-16C Block 52+ Greek",
+      "name": "Tanagra Air Base Rafale EG (Hellenic Air Force)",
       "side": "blue",
       "base": "home_grc_tanagra",
       "type": "Air",
       "units": [
-        "haf_f-16c-bl52plus x12"
+        "haf_rafale x12"
+      ]
+    },
+    {
+      "name": "Araxos Air Base (116th Combat Wing) F-16 Viper (Hellenic Air Force)",
+      "side": "blue",
+      "base": "home_grc_araxos",
+      "type": "Air",
+      "units": [
+        "haf_f-16c_viper x12"
       ]
     },
     {
@@ -5859,6 +5920,34 @@
       ]
     },
     {
+      "name": "Changi Naval Base harbour",
+      "side": "blue",
+      "base": "home_sgp_changi",
+      "type": "Surface",
+      "units": [
+        "rsn_formidable x4",
+        "rsn_independence x4"
+      ]
+    },
+    {
+      "name": "Paya Lebar Air Base F-15SG",
+      "side": "blue",
+      "base": "home_sgp_paya_lebar",
+      "type": "Air",
+      "units": [
+        "usaf_f-15e_SE x12"
+      ]
+    },
+    {
+      "name": "Paya Lebar Air Base A330 MRTT",
+      "side": "blue",
+      "base": "home_sgp_paya_lebar",
+      "type": "Air",
+      "units": [
+        "sing_a330_mrtt x2"
+      ]
+    },
+    {
       "name": "RNZAF Base Ohakea P-8A Poseidon",
       "side": "blue",
       "base": "home_nzl_ohakea",
@@ -5996,7 +6085,8 @@
       "type": "Surface",
       "units": [
         "ae_ffg_descubierta x2"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Cairo West Air Base Rafale EM",
@@ -6326,7 +6416,8 @@
       "type": "Surface",
       "units": [
         "plan_ptg_type_021 x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Cam Ranh Naval Base harbour",
@@ -6336,7 +6427,8 @@
       "units": [
         "wp_ptg_tarantul_re x4",
         "wp_skr_petya3 x2"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Surabaya (Koarmada II) harbour",
@@ -6347,7 +6439,8 @@
         "idn_ff_vanspeijk x2",
         "plan_type_054a_p5 x2",
         "plan_type_056a x2"
-      ]
+      ],
+      "nation": "Indonesia"
     },
     {
       "name": "Roesmin Nurjadin Air Base (Pekanbaru) Rafale",
@@ -6411,6 +6504,28 @@
       "type": "Air",
       "units": [
         "paf_zdk-03 x2"
+      ]
+    },
+    {
+      "name": "Salamis Naval Base harbour",
+      "side": "blue",
+      "base": "home_grc_salamis",
+      "type": "Surface",
+      "units": [
+        "hn_ffg_kimon x4",
+        "hn_ffg_hydra_modern x3",
+        "hn_ptg_roussen x4",
+        "hn_pg_machitis x2",
+        "hn_lst_jason x2"
+      ]
+    },
+    {
+      "name": "Golcuk Naval Base harbour",
+      "side": "blue",
+      "base": "home_tur_golcuk",
+      "type": "Surface",
+      "units": [
+        "tcg_Istanbul x3"
       ]
     },
     {
@@ -6571,7 +6686,8 @@
       ],
       "units": [
         "wp_ss_kilo"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Mumbai (Western Naval Command) submarines",
@@ -6581,7 +6697,8 @@
       "units": [
         "wp_ss_kilo",
         "ch_ss_scorpene x4 named INS Kalvari; INS Khanderi; INS Karanj; INS Vela"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Talcahuano Naval Base submarines patrol",
@@ -6617,7 +6734,8 @@
       ],
       "units": [
         "wp_ss_kilo"
-      ]
+      ],
+      "nation": "Iran"
     },
     {
       "name": "Bandar Abbas Naval Base submarines",
@@ -6626,7 +6744,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_kilo x2"
-      ]
+      ],
+      "nation": "Iran"
     },
     {
       "name": "Qingdao (Northern Theater Navy) submarines patrol",
@@ -6784,7 +6903,8 @@
       ],
       "units": [
         "plan_ss_romeo"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Nampo (West Sea Fleet) submarines",
@@ -6794,7 +6914,8 @@
       "units": [
         "plan_ss_romeo x3",
         "plan_ss_romeo x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Sinpo (East Sea Fleet submarines) patrol",
@@ -6807,7 +6928,8 @@
       ],
       "units": [
         "plan_ss_romeo"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Sinpo (East Sea Fleet submarines)",
@@ -6817,7 +6939,8 @@
       "units": [
         "plan_ss_romeo x3",
         "plan_ss_romeo x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Surabaya (Koarmada II) submarines",
@@ -6826,7 +6949,8 @@
       "type": "Surface",
       "units": [
         "plan_ss_type_039b x2"
-      ]
+      ],
+      "nation": "Indonesia"
     },
     {
       "name": "Karachi Naval Dockyard submarines patrol",
@@ -6931,7 +7055,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_kilo x2"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Eckernfoerde Naval Base submarines patrol",
@@ -7114,7 +7239,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named ROKS Lee Sunsin SS-068"
-      ]
+      ],
+      "nation": "South_Korea"
     },
     {
       "name": "Jinhae Naval Base submarines",
@@ -7123,7 +7249,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x2 named ROKS Na Daeyong SS-069; ROKS Lee Eokgi SS-071"
-      ]
+      ],
+      "nation": "South_Korea"
     },
     {
       "name": "Haifa Naval Base submarines patrol",
@@ -7136,7 +7263,8 @@
       ],
       "units": [
         "ger_ssk_type_212a_batch1 named INS Dolphin"
-      ]
+      ],
+      "nation": "Israel"
     },
     {
       "name": "Haifa Naval Base submarines",
@@ -7145,7 +7273,8 @@
       "type": "Surface",
       "units": [
         "ger_ssk_type_212a_batch1 x2 named INS Tanin; INS Rahav"
-      ]
+      ],
+      "nation": "Israel"
     },
     {
       "name": "Haakonsvern Naval Base (Bergen) submarines",
@@ -7154,7 +7283,8 @@
       "type": "Surface",
       "units": [
         "ger_ssk_type_212a_batch1 x2 named KNM Ula; KNM Utstein"
-      ]
+      ],
+      "nation": "Norway"
     },
     {
       "name": "Cartagena Naval Base submarines",
@@ -7175,7 +7305,7 @@
         23.869
       ],
       "units": [
-        "ch_ss_thomson_mlu named HS Papanikolis S-120"
+        "hn_ss_papanikolis_214 named HS Papanikolis (S-120)"
       ]
     },
     {
@@ -7184,8 +7314,33 @@
       "base": "home_grc_salamis",
       "type": "Surface",
       "units": [
-        "ch_ss_thomson_mlu x3 named HS Pipinos S-121; HS Matrozos S-122; HS Katsonis S-123"
+        "hn_ss_papanikolis_214 x3 named HS Pipinos (S-121); HS Matrozos (S-122); HS Katsonis (S-123)",
+        "hn_ss_okeanos_209 named HS Okeanos (S-118)"
       ]
+    },
+    {
+      "name": "Changi Naval Base submarines patrol",
+      "side": "blue",
+      "base": "home_sgp_changi",
+      "type": "Surface",
+      "at": [
+        3.183,
+        105.0
+      ],
+      "units": [
+        "hn_ss_papanikolis_214 named RSS Invincible"
+      ],
+      "nation": "Singapore"
+    },
+    {
+      "name": "Changi Naval Base submarines",
+      "side": "blue",
+      "base": "home_sgp_changi",
+      "type": "Surface",
+      "units": [
+        "hn_ss_papanikolis_214 x3 named RSS Impeccable; RSS Illustrious; RSS Inimitable"
+      ],
+      "nation": "Singapore"
     },
     {
       "name": "Golcuk Naval Base submarines patrol",
@@ -7198,7 +7353,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named TCG Gur S-357"
-      ]
+      ],
+      "nation": "Turkey"
     },
     {
       "name": "Golcuk Naval Base submarines",
@@ -7207,7 +7363,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x3 named TCG Canakkale S-358; TCG Burakreis S-359; TCG Birinci Inonu S-360"
-      ]
+      ],
+      "nation": "Turkey"
     },
     {
       "name": "Alexandria Naval Base submarines patrol",
@@ -7220,7 +7377,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named S41 (861)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Alexandria Naval Base submarines",
@@ -7229,7 +7387,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x3 named S42 (864); S43 (867); S44 (870)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Longpo Naval Base submarines patrol",
@@ -7290,7 +7449,8 @@
       ],
       "units": [
         "wp_ss_improved_kilo named HQ-182 Ha Noi"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Cam Ranh Naval Base submarines",
@@ -7299,7 +7459,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_improved_kilo x5 named HQ-183 Ho Chi Minh City; HQ-184 Hai Phong; HQ-185 Khanh Hoa; HQ-186 Da Nang; HQ-187 Ba Ria-Vung Tau"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Russian Kronstadt Baltic patrol",
@@ -8232,7 +8393,8 @@
       "units": [
         "plan_type_056a named El Moutassadi (940)",
         "wp_mrk_nanuchka x2 named Rais Hamidou (801); Salah Rais (802)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Mers El Kebir Naval Base submarines",
@@ -8242,7 +8404,8 @@
       "units": [
         "wp_ss_improved_kilo named Messali El Hadj (021)",
         "wp_ss_kilo x2 named Rais Hadj Mubarek (012); El Hadj Slimane (013)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Algerian Kilo, Alboran Sea",
@@ -8255,7 +8418,8 @@
       ],
       "units": [
         "wp_ss_improved_kilo named Akram Pacha (022)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Oum El Bouaghi Air Base Su-30MKA",
@@ -8283,7 +8447,8 @@
       "units": [
         "fr_ffg_aquitaine_asw named Mohammed VI (701)",
         "ae_ffg_descubierta named Lieutenant Colonel Errhamani (501)"
-      ]
+      ],
+      "nation": "Morocco"
     },
     {
       "name": "Casablanca Naval Base harbour",
@@ -8292,7 +8457,8 @@
       "type": "Surface",
       "units": [
         "fr_ffg_lafayette_version_opv x2 named Mohammed V (611); Hassan II (612)"
-      ]
+      ],
+      "nation": "Morocco"
     },
     {
       "name": "Ben Guerir Air Base F-16C Block 52+",
@@ -8319,7 +8485,8 @@
       "type": "Surface",
       "units": [
         "ran_ffh_anzac x2 named SAS Amatola (F145); SAS Spioenkop (F147)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Naval Base Simon's Town submarines",
@@ -8328,7 +8495,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu named SAS Manthatisi (S101)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "South African Cape patrol",
@@ -8341,7 +8509,8 @@
       ],
       "units": [
         "ran_ffh_anzac named SAS Mendi (F148)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Naval Base Durban harbour",
@@ -8350,7 +8519,8 @@
       "type": "Surface",
       "units": [
         "ran_ffh_anzac named SAS Isandlwana (F146)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Air Force Base Makhado Gripen C",
@@ -8377,7 +8547,8 @@
       "type": "Surface",
       "units": [
         "phl_ff_hamilton x2 named NNS Thunder (F90); NNS Okpabana (F93)"
-      ]
+      ],
+      "nation": "Nigeria"
     },
     {
       "name": "Makurdi Air Base JF-17 Thunder",
@@ -8395,7 +8566,8 @@
       "type": "Surface",
       "units": [
         "rn_opv_river_batch2 named KNS Jasiri (P3124)"
-      ]
+      ],
+      "nation": "Kenya"
     },
     {
       "name": "Laikipia Air Base F-5E Tiger II",
@@ -8486,7 +8658,8 @@
       "units": [
         "fr_lhd_mistral named Anwar El Sadat (L1020)",
         "fr_ffg_aquitaine_asw named Tahya Misr (FFG-1001)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Berenice Air Base Rafale EM",
@@ -9509,6 +9682,27 @@
       ]
     },
     {
+      "force": "Changi Naval Base submarines patrol",
+      "points": [
+        [
+          3.183,
+          105.0
+        ],
+        [
+          2.6,
+          105.584
+        ],
+        [
+          2.017,
+          105.0
+        ],
+        [
+          2.6,
+          104.416
+        ]
+      ]
+    },
+    {
       "force": "Golcuk Naval Base submarines patrol",
       "points": [
         [
@@ -10023,6 +10217,7 @@
     "South_Korea": "home_kor_jinhae",
     "Philippines": "home_phl_subic",
     "Thailand": "home_tha_sattahip",
+    "Singapore": "home_sgp_changi",
     "Israel": "home_isr_haifa",
     "Brazil": "home_bra_rio",
     "India": "home_ind_mumbai",
@@ -10037,23 +10232,23 @@
   },
   "yardChoices": {
     "usn_ao_t2": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
-    "usn_asv_saronic_corsair": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_asv_saronic_corsair_gun": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_asv_saronic_corsair_max": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_asv_saronic_corsair_missile": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_asv_saronic_corsair_scout": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_asv_saronic_corsair_torpedo": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
+    "usn_asv_saronic_corsair": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_asv_saronic_corsair_gun": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_asv_saronic_corsair_max": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_asv_saronic_corsair_missile": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_asv_saronic_corsair_scout": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_asv_saronic_corsair_torpedo": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_ff_garcia": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ffg_brooke": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_lsm_lsm1": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
-    "usn_msc_adjutant": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_mso_aggressive": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_phm_pegasus": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_phm_pegasus_rsa": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_phm_pegasus_rsa_early": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
+    "usn_msc_adjutant": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_mso_aggressive": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_phm_pegasus": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_phm_pegasus_rsa": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_phm_pegasus_rsa_early": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_ss_balao_guppy_ii": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_tao_kaiser": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
-    "usn_usv_k5_kraken": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
+    "usn_usv_k5_kraken": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_uuv_copperhead_100": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_uuv_copperhead_500": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_uuv_dive_ld": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
@@ -10203,8 +10398,8 @@
     "usn_ffg_oliver_hazard_perry_longhull": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ffg_oliver_hazard_perry_mlu": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ffg_oliver_hazard_perry_vls_refit": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
-    "usn_lcs_freedom_suw_early": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
-    "usn_lcs_freedom_suw_late": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto",
+    "usn_lcs_freedom_suw_early": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
+    "usn_lcs_freedom_suw_late": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_lst_newport": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ssbn_franklin": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ssbn_franklin_late": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
@@ -10299,10 +10494,10 @@
     "usn_cvn_united_states_late": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_aem_nathan_hale": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_ulysses_s_grant": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
-    "ran_msc_ton": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor",
-    "ran_opv_arafura": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor",
-    "ran_pb_attack": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor",
-    "ran_pb_fremantle": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor",
+    "ran_msc_ton": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
+    "ran_opv_arafura": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
+    "ran_pb_attack": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
+    "ran_pb_fremantle": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "fr_ffg_lafayette_version_opv": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "fr_ffg_lafayette_version_opv_modernized": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "ita_fs_ppx": "home_ita_taranto, home_fra_toulon, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
@@ -10315,7 +10510,7 @@
     "rn_ff_leander_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch3": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_rothesay": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_opv_river_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling",
+    "rn_opv_river_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling, home_sgp_changi",
     "rn_ss_oberon": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ss_porpoise": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_aor_tide": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -10369,24 +10564,32 @@
     "ger_fsg_k130_batch2_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mcm_city": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_usv_12m": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
+    "hn_pcc_antoniou": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pcc_island": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pg_aittitos": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pg_armatolos": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pg_kasos": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pg_machitis": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_pg_tolmi": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "hn_ptg_roussen": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "swe_fsg_visby_v5": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "swe_fsg_visby_v6": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "ko_opv": "home_kor_jinhae, wpac_yokosuka_naval_base",
-    "phl_fs_malvar": "home_phl_subic, home_tha_sattahip",
-    "phl_fs_pohang": "home_phl_subic, home_tha_sattahip",
-    "phl_pb_jose_andrada": "home_phl_subic, home_tha_sattahip",
-    "phl_pb_tomas_batilo": "home_phl_subic, home_tha_sattahip",
-    "phl_pt_jacinto": "home_phl_subic, home_tha_sattahip",
-    "phl_pt_kagitingan": "home_phl_subic, home_tha_sattahip",
-    "tha_fs_khamronsin": "home_tha_sattahip, home_phl_subic",
-    "tha_fs_ratanakosin": "home_tha_sattahip, home_phl_subic",
-    "tha_fs_tapi": "home_tha_sattahip, home_phl_subic",
-    "tha_pb_m21": "home_tha_sattahip, home_phl_subic",
-    "tha_pt_chonburi": "home_tha_sattahip, home_phl_subic",
-    "tha_pt_hua_hin": "home_tha_sattahip, home_phl_subic",
-    "tha_pt_sattahip": "home_tha_sattahip, home_phl_subic",
-    "tha_ptg_prabrarapak": "home_tha_sattahip, home_phl_subic",
-    "tha_ptg_ratcharit": "home_tha_sattahip, home_phl_subic",
+    "phl_fs_malvar": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "phl_fs_pohang": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "phl_pb_jose_andrada": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "phl_pb_tomas_batilo": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "phl_pt_jacinto": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "phl_pt_kagitingan": "home_phl_subic, home_tha_sattahip, home_sgp_changi",
+    "tha_fs_khamronsin": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_fs_ratanakosin": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_fs_tapi": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_pb_m21": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_pt_chonburi": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_pt_hua_hin": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_pt_sattahip": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_ptg_prabrarapak": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
+    "tha_ptg_ratcharit": "home_tha_sattahip, home_phl_subic, home_sgp_changi",
     "ch_ffg_karel_doorman": "home_chl_talcahuano, home_chl_punta_arenas",
     "ch_ss_scorpene": "home_chl_talcahuano, home_chl_punta_arenas",
     "ch_ss_thomson_mlu": "home_chl_talcahuano, home_chl_punta_arenas",
@@ -10745,9 +10948,17 @@
     "ger_ffg_f125_MLU": 173,
     "ger_fsg_k130_batch2": 79,
     "ger_ssk_type_212a_batch1": 79,
-    "gre_m2k-5_mk2_late": 110,
-    "haf_f-16c-bl52plus": 110,
+    "haf_f-16c_viper": 110,
+    "haf_mirage_2000-5": 110,
+    "haf_rafale": 125,
     "hdms_iver_huitfeldt": 189,
+    "hn_ffg_hydra_modern": 119,
+    "hn_ffg_kimon": 148,
+    "hn_lst_jason": 145,
+    "hn_pg_machitis": 36,
+    "hn_ptg_roussen": 41,
+    "hn_ss_okeanos_209": 73,
+    "hn_ss_papanikolis_214": 80,
     "iaf_f-16c-barakII": 110,
     "idn_ff_vanspeijk": 107,
     "ins_ddg_kolkata": 204,
@@ -10862,11 +11073,15 @@
     "rnn_ffg_karel_eol": 118,
     "rnn_mcm_city": 106,
     "rok_f-50_ph": 75,
+    "rsn_formidable": 115,
+    "rsn_independence": 111,
     "ru_cv_kuznetsov": 910,
     "se_jas-39": 75,
+    "sing_a330_mrtt": 100,
     "sp_a330_mrtt": 100,
     "spa_ef2000": 125,
     "swe_fsg_visby_v6": 39,
+    "tcg_Istanbul": 111,
     "tha_cvl_chakri_naruebet": 277,
     "tha_f-16c": 110,
     "tha_ff_053HT": 83,
@@ -10879,6 +11094,7 @@
     "uk_a400m_airdroop-para": 46,
     "usaf_b-1b_dts": 344,
     "usaf_b-2_spirit": 344,
+    "usaf_f-15e_SE": 125,
     "usaf_mq-9a": 47,
     "usaf_stratotanker": 65,
     "usmc_kc-130j": 46,
@@ -11053,10 +11269,21 @@
     "ger_nh90_tth": 68,
     "gre_m2k-5_bg": 110,
     "gre_m2k-5_mk2": 110,
+    "gre_m2k-5_mk2_late": 110,
     "gre_m2kbg": 75,
     "gre_m2keg": 75,
     "gre_nh90_tth": 68,
     "haf_f-16c-bl50": 110,
+    "haf_f-16c-bl52plus": 110,
+    "haf_f-16c_b30": 110,
+    "haf_f-16c_b50": 110,
+    "haf_f-16c_b52a": 110,
+    "haf_f-16c_b52p": 110,
+    "haf_f-4e_aup": 46,
+    "haf_mirage_2000-5bg": 110,
+    "haf_rafale_dg": 125,
+    "hn_mh-60r": 68,
+    "hn_p-3b": 104,
     "iaf_f-4e_kurnass": 46,
     "iaf_m2kh": 75,
     "iaf_m2ki": 110,
@@ -11433,7 +11660,6 @@
     "usaf_f-117": 111,
     "usaf_f-15a": 110,
     "usaf_f-15c": 110,
-    "usaf_f-15e_SE": 125,
     "usaf_f-15ex_SEII": 145,
     "usaf_f-16a": 75,
     "usaf_f-16c_blk40": 110,
@@ -11449,6 +11675,7 @@
     "usaf_f-5e": 30,
     "usaf_f_15c_2040c": 145,
     "usaf_f_47": 300,
+    "usaf_f_47_aurora": 300,
     "usaf_hh-3": 25,
     "usaf_kc-10": 83,
     "usaf_kc-10a_extender": 90,
@@ -11762,6 +11989,18 @@
     "ger_fsg_k130_batch2_late": 79,
     "ger_ssk_type_212a_batch1_upgraded": 79,
     "hdms_iver_huitfeldt_mlu": 189,
+    "hn_acv_ithaki": 35,
+    "hn_elli_f450_r49": 126,
+    "hn_laskos_p20": 30,
+    "hn_pcc_antoniou": 10,
+    "hn_pcc_island": 16,
+    "hn_pg_aittitos": 36,
+    "hn_pg_armatolos": 34,
+    "hn_pg_kasos": 37,
+    "hn_pg_tolmi": 21,
+    "hn_ss_glavkos_209": 62,
+    "hn_ss_poseidon_209": 62,
+    "hn_starakis_p29": 28,
     "idn_dd_skory": 113,
     "idn_ff_riga": 66,
     "idn_kr_sverdlov": 353,
@@ -12094,6 +12333,7 @@
     "roc_ssk_hai_kun": 98,
     "roc_ssk_hai_lung": 102,
     "rocn_ss_hai_shih": 96,
+    "rsn_formidable_2": 115,
     "ru_cv_varyag": 910,
     "swe_fsg_visby_v5": 39,
     "swe_goteborg": 28,
@@ -14380,6 +14620,13 @@
     },
     {
       "unit": "usaf_f_47",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usaf_f_47_aurora",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -19022,6 +19269,120 @@
       "aircraft": true
     },
     {
+      "unit": "hn_acv_ithaki",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_ffg_hydra_modern",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1
+    },
+    {
+      "unit": "hn_laskos_p20",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pcc_antoniou",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pcc_island",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pg_aittitos",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pg_armatolos",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pg_kasos",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pg_machitis",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_pg_tolmi",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_ptg_roussen",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_ss_glavkos_209",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1
+    },
+    {
+      "unit": "hn_ss_okeanos_209",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1
+    },
+    {
+      "unit": "hn_ss_papanikolis_214",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1
+    },
+    {
+      "unit": "hn_ss_poseidon_209",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1
+    },
+    {
+      "unit": "hn_starakis_p29",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0
+    },
+    {
+      "unit": "hn_elli_f450_r49",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 2
+    },
+    {
+      "unit": "hn_ffg_kimon",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 2
+    },
+    {
+      "unit": "hn_lst_jason",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 2
+    },
+    {
       "unit": "gre_m2k-5_bg",
       "side": "blue",
       "nation": "Greece",
@@ -19078,6 +19439,90 @@
       "aircraft": true
     },
     {
+      "unit": "haf_f-16c_b30",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-16c_b50",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-16c_b52a",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-16c_b52p",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-16c_viper",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-4e_aup",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_mirage_2000-5",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_mirage_2000-5bg",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_rafale",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_rafale_dg",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "hn_mh-60r",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "hn_p-3b",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
       "unit": "wp_pt_wisla",
       "side": "blue",
       "nation": "Poland",
@@ -19103,6 +19548,12 @@
       "nation": "Poland",
       "tier": 3,
       "aircraft": true
+    },
+    {
+      "unit": "tcg_Istanbul",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
     },
     {
       "unit": "tuaf_f-16c",
@@ -20530,6 +20981,31 @@
       "unit": "ch_e3d",
       "side": "blue",
       "nation": "Chile",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "rsn_formidable",
+      "side": "blue",
+      "nation": "Singapore",
+      "tier": 1
+    },
+    {
+      "unit": "rsn_formidable_2",
+      "side": "blue",
+      "nation": "Singapore",
+      "tier": 1
+    },
+    {
+      "unit": "rsn_independence",
+      "side": "blue",
+      "nation": "Singapore",
+      "tier": 1
+    },
+    {
+      "unit": "sing_a330_mrtt",
+      "side": "blue",
+      "nation": "Singapore",
       "tier": 3,
       "aircraft": true
     },
@@ -23914,8 +24390,12 @@
       "Saudi": [
         "usa_spa_m109a2"
       ],
-      "South_Korea": [
+      "Singapore": [
         "usa_spa_m109a2"
+      ],
+      "South_Korea": [
+        "usa_spa_m109a2",
+        "skr_k239_mlrs"
       ],
       "Spain": [
         "usa_spa_m109a2"
@@ -24050,8 +24530,12 @@
       "Saudi": [
         "usa_sam_site_pac-3_small"
       ],
+      "Singapore": [
+        "fr_sam_site_samp-t_small"
+      ],
       "South_Korea": [
-        "usa_sam_site_pac-3_small"
+        "usa_sam_site_pac-3_small",
+        "skr_sam_site_kmsam_705"
       ],
       "Spain": [
         "usa_sam_site_pac-2_small"
@@ -24216,9 +24700,15 @@
         "usa_ifv_bradley",
         "usa_aaa_vulcan"
       ],
+      "Singapore": [
+        "brd_mbt_leo2a4",
+        "usa_apc_m113"
+      ],
       "South_Korea": [
-        "ko_mbt_k2",
-        "usa_ifv_bradley",
+        "skr_k2_705",
+        "skr_k21_705",
+        "skr_k200_705",
+        "skr_chunma_705",
         "usa_aaa_vulcan"
       ],
       "Spain": [
@@ -24331,6 +24821,106 @@
     "lift": {
       "usn_lhd_wasp": 3,
       "plan_lpd_type_071": 2
+    },
+    "defences": {
+      "US": [
+        {
+          "unit": "usa_typhon_battery_ssm",
+          "name": "Typhon battery",
+          "tier": "antiship"
+        },
+        {
+          "unit": "usa_dark_eagle_battery_ssm",
+          "name": "Dark Eagle battery",
+          "tier": "antiship"
+        },
+        {
+          "unit": "usa_sam_site_pac-3_small",
+          "name": "Patriot PAC-3",
+          "tier": "long"
+        },
+        {
+          "unit": "usa_ifpc_sam_launcher",
+          "name": "IFPC Enduring Shield",
+          "tier": "short"
+        },
+        {
+          "unit": "usa_radar_tps-43",
+          "name": "AN/TPS-43",
+          "tier": "radar"
+        },
+        {
+          "unit": "usa_spa_m109a2",
+          "name": "M109 155 mm",
+          "tier": "coastal"
+        }
+      ],
+      "South_Korea": [
+        {
+          "unit": "usa_sam_site_pac-3_small",
+          "name": "Patriot PAC-3",
+          "tier": "long"
+        },
+        {
+          "unit": "skr_sam_site_kmsam_705",
+          "name": "KM-SAM site",
+          "tier": "hawk"
+        },
+        {
+          "unit": "skr_k239_mlrs",
+          "name": "K239 Chunmoo",
+          "tier": "coastal"
+        },
+        {
+          "unit": "usa_radar_tps-43",
+          "name": "AN/TPS-43",
+          "tier": "radar"
+        }
+      ],
+      "China": [
+        {
+          "unit": "pla_yj-12_ssm_tel",
+          "name": "YJ-12 launcher",
+          "tier": "antiship"
+        },
+        {
+          "unit": "pla_yj-62_ssm_tel",
+          "name": "YJ-62 launcher",
+          "tier": "antiship"
+        },
+        {
+          "unit": "pla_sam_site_hq-9_morden",
+          "name": "HQ-9 site",
+          "tier": "long"
+        },
+        {
+          "unit": "pla_sam_site_hq-16b",
+          "name": "HQ-16B site",
+          "tier": "hawk"
+        },
+        {
+          "unit": "pla_spa_plz-83",
+          "name": "PLZ-83 152 mm",
+          "tier": "coastal"
+        }
+      ],
+      "Russia": [
+        {
+          "unit": "wp_k300p_ssm_tel",
+          "name": "Bastion-P launcher",
+          "tier": "antiship"
+        },
+        {
+          "unit": "wp_sam_site_sa-21",
+          "name": "S-400 site",
+          "tier": "long"
+        },
+        {
+          "unit": "wp_spa_2s3",
+          "name": "2S3 152 mm",
+          "tier": "coastal"
+        }
+      ]
     }
   },
   "convoys": {
@@ -24444,6 +25034,11 @@
         "civ_ms_roro_a"
       ],
       "Saudi": [
+        "civ_ms_sealift_pacific",
+        "civ_ms_c8",
+        "civ_ms_roro_a"
+      ],
+      "Singapore": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
         "civ_ms_roro_a"
@@ -24564,6 +25159,7 @@
       "Qatar": "usn_lcs_freedom_suw_late",
       "RoC": "usn_lcs_freedom_suw_late",
       "Saudi": "usn_lcs_freedom_suw_late",
+      "Singapore": "usn_lcs_freedom_suw_late",
       "South_Korea": "usn_lcs_freedom_suw_late",
       "Spain": "usn_lcs_freedom_suw_late",
       "Sweden": "usn_lcs_freedom_suw_late",
@@ -24609,6 +25205,7 @@
       "Qatar": "usmc_kc-130j",
       "RoC": "usmc_kc-130j",
       "Saudi": "usmc_kc-130j",
+      "Singapore": "usmc_kc-130j",
       "South_Korea": "usmc_kc-130j",
       "Spain": "usmc_kc-130j",
       "Sweden": "usmc_kc-130j",
@@ -26740,6 +27337,69 @@
           "lat": 10.3,
           "lon": 102.9,
           "radiusNm": 40,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_sg_strait",
+        "name": "South China Sea, off the Singapore Strait",
+        "nations": [
+          "Singapore"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 2.2,
+        "lon": 104.9,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Keep the Singapore Strait open",
+          "briefing": "Most of the oil and trade bound for Japan, Korea and Taiwan passes the Singapore Strait. PLA Navy groups from Hainan and Ream and Indonesian ships from the Natunas can close its eastern approach. Take station within 40 nm of the marked point and keep a ship there for 24 hours in all within 3 days. Expect frigates, a submarine and strike aircraft from Natuna.",
+          "lat": 2.4,
+          "lon": 105.3,
+          "radiusNm": 40,
+          "hours": 24,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_gr_kythira",
+        "name": "Sea of Crete, north of Souda Bay",
+        "nations": [
+          "Greece"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 35.9,
+        "lon": 24.3,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Kythira Channel",
+          "briefing": "Black Sea Fleet ships and submarines bound for Tartus and Tobruk leave the Aegean between Kythira and Crete. Take station within 30 nm of the marked point and keep a ship there for 18 hours in all within 3 days. Expect frigates and a submarine; the F-16s at Araxos can support you.",
+          "lat": 35.7,
+          "lon": 23.3,
+          "radiusNm": 30,
+          "hours": 18,
+          "days": 3
+        }
+      },
+      {
+        "id": "gco_tr_bosporus",
+        "name": "Black Sea, off the Bosporus",
+        "nations": [
+          "Turkey"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 41.6,
+        "lon": 29.3,
+        "firstOrder": {
+          "kind": "hold",
+          "title": "Hold the Bosporus approach",
+          "briefing": "Every Black Sea Fleet ship bound for the Mediterranean must come to the Bosporus. Take station within 30 nm of the marked point and keep a ship there for 18 hours in all within 3 days. Expect the Novorossiysk frigates and their Kalibr missiles, and submarines.",
+          "lat": 41.7,
+          "lon": 29.6,
+          "radiusNm": 30,
           "hours": 18,
           "days": 3
         }
@@ -31955,10 +32615,10 @@
     "ger_ssk_type_212a_batch1 named INS Rahav",
     "ger_ssk_type_212a_batch1 named KNM Ula",
     "ger_ssk_type_212a_batch1 named KNM Utstein",
-    "ch_ss_thomson_mlu named HS Papanikolis S-120",
-    "ch_ss_thomson_mlu named HS Pipinos S-121",
-    "ch_ss_thomson_mlu named HS Matrozos S-122",
-    "ch_ss_thomson_mlu named HS Katsonis S-123",
+    "hn_ss_papanikolis_214 named RSS Invincible",
+    "hn_ss_papanikolis_214 named RSS Impeccable",
+    "hn_ss_papanikolis_214 named RSS Illustrious",
+    "hn_ss_papanikolis_214 named RSS Inimitable",
     "ch_ss_thomson_mlu named TCG Gur S-357",
     "ch_ss_thomson_mlu named TCG Canakkale S-358",
     "ch_ss_thomson_mlu named TCG Burakreis S-359",

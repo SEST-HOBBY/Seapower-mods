@@ -63,14 +63,14 @@ internal static class WorldScore
         Api.LogFailure("GCO score stopped; the campaign goes on without it", ex);
     }
 
-    private static FieldInfo F(Type t, string name, Type expected = null)
+    internal static FieldInfo F(Type t, string name, Type expected = null)
     {
         for (var b = t; b != null; b = b.BaseType)
             if (b.GetField(name, Api.All) is FieldInfo f && !f.IsStatic && (expected == null || f.FieldType == expected)) return f;
         throw new MissingFieldException(t.FullName, name);
     }
 
-    private static MethodInfo M(Type t, string name, Type returns, params Type[] parameters)
+    internal static MethodInfo M(Type t, string name, Type returns, params Type[] parameters)
     {
         var m = t.GetMethod(name, Api.All, null, parameters, null);
         return m != null && m.ReturnType == returns ? m : throw new MissingMethodException(t.FullName, name);
@@ -169,6 +169,15 @@ internal static class WorldScore
             if (w.Ports == null) Settle(w, definition);
             return w;
         }
+    }
+
+    // For WorldNuclear.cs, whose record travels with this one. Changes go
+    // through Change: under the lock, and the player hears of opinions.
+    internal static CampaignScore ScoreOf(object state) => Of(state)?.Score;
+
+    internal static void Change(object state, Action<CampaignScore> change)
+    {
+        if (Of(state) is World w) lock (w) Watched(w, state, () => change(w.Score));
     }
 
     // The neutral countries of this line-up, their ports from GCO's own
@@ -528,6 +537,7 @@ internal static class WorldScore
                 if (Math.Round(p.Value) != 0) lines.Add(p.Key + "  |  " + CampaignScore.Signed(p.Value));
             lines.Add("Enemy supply ships are worth more afloat. Bring a warship within 2 nm of her, with none of hers within 20 nm, and she is taken over when you leave the battle: 40 more points. Crippled and left alone, she is abandoned: 20 more.");
             lines.Add("Counted since " + s.Since.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) + ".");
+            lines.AddRange(WorldNuclear.Report(state, side));
             if (s.Recent.Count > 0) { lines.Add("#WHAT COUNTED LATELY"); lines.AddRange(s.Recent); }
             if (s.Opinions.Count == 0) return lines;
             lines.Add("#NEUTRAL COUNTRIES  |  WHAT THEY THINK OF US, -100 TO +100");

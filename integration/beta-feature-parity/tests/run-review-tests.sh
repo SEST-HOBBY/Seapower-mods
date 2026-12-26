@@ -12,7 +12,7 @@
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, UNREP handoff,
 # ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
-# wheel scripts on the Stingray only, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# wheel scripts on the Stingray only, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), gridded weather data sets and the sensors' weather in DCM
@@ -99,6 +99,7 @@ t WorldLandTests "$here/WorldLandTests.cs"
 t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
+t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
@@ -128,6 +129,7 @@ printf 'namespace Later { public static class Hooks { [System.Runtime.CompilerSe
 mkdir -p "$out/stingray"
 csc "${switches[@]}" -target:library "-out:$out/stingray/MQ25StingrayPlugin.dll" "${refargs[@]}" "$out/generated/StingrayStandIn.cs"
 t StingrayWheelsTests "$here/StingrayWheelsTests.cs"
+t RaiderLightsTests "$here/RaiderLightsTests.cs"
 t LoaderCheckTests "$here/LoaderCheckTests.cs" "$beta/runtime/LoaderCheckRules.cs"
 t LoadOrderOfferTests "$here/LoadOrderOfferTests.cs" "$beta/runtime/LoadOrderOfferRules.cs"
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
@@ -182,7 +184,7 @@ run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/S
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
 run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
-    "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
+    "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$retired/sest-gco-northern-flank-2028/campaign.json" \
     "$retired/sest-gco-northern-sea-route-2028/campaign.json"
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -213,6 +215,8 @@ run world-sites mono "$out/WorldSitesTests.exe" "$flat" "$out/SEST.RuntimeFixes.
 run ground-forces-windows mono "$out/GroundOrderLineTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
@@ -237,6 +241,7 @@ run stingray-wheels-later-version mono "$out/StingrayWheelsTests.exe" "$flat" "$
 stingray="$ws/3851166726/MQ25StingrayPlugin.dll"
 if [ -f "$stingray" ]; then run stingray-wheels mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$stingray"
 else echo "SKIP stingray-wheels: no 3851166726/MQ25StingrayPlugin.dll in the references"; fi
+run b21-lights mono "$out/RaiderLightsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mno-loader-check mono "$out/LoaderCheckTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/loader-check"
 run load-order-entry mono "$out/LoadOrderOfferTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/edition/overrides/LOAD-ORDER.txt"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

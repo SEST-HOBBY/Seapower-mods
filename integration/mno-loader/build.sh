@@ -94,9 +94,9 @@ switches=(-nostdlib -noconfig -deterministic -optimize+ -debug- -langversion:12 
 sorted() { LC_ALL=C sort; }
 
 # MNO.Compat: the five bridge partials, linked unchanged from the R16 fork,
-# plus Paths, the campaign add-ons' bridges and the plugin entry.
+# plus MNO's own bridges (the campaign add-ons' among them), Paths and the plugin entry.
 mapfile -t compat_src < <( { ls "$fork"/BetaCompatibilityCalls*.cs; ls "$here"/src/Compat/*.cs; } | sorted)
-[ ${#compat_src[@]} -eq 9 ] || { echo "Expected 5 linked bridge files and 4 MNO Compat files, found ${#compat_src[@]}." >&2; exit 1; }
+[ ${#compat_src[@]} -eq 10 ] || { echo "Expected 5 linked bridge files and 5 MNO Compat files, found ${#compat_src[@]}." >&2; exit 1; }
 csc "${switches[@]}" -target:library "-out:$out/MNO.Compat.dll" "${refargs[@]}" "${compat_src[@]}" "$generated/GlobalUsings.cs"
 compat_sha=$(sha "$out/MNO.Compat.dll")
 printf 'namespace MNO.Loader { internal static class BuildPins { internal const string CompatSha256 = "%s"; } }\n' "$compat_sha" > "$generated/BuildPins.g.cs"

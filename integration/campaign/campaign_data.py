@@ -220,6 +220,10 @@ EXCUSES = {
         "data the 19 Dec 2026 audit sourced (systems, transfer rates, hose and boom "
         "points, offload fuel, receiving systems); it places nothing and adds no "
         "unit, round or loadout"),
+    "SEST_Nuclear_Weapons": (
+        "library", "one `#!extend` per nuclear round: blast radius, power and "
+        "explosion from the yield of the real warhead, one rule for all; it "
+        "places nothing and adds no unit, round or loadout"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "
@@ -352,6 +356,9 @@ EXCUSES = {
         "own proving-ground mission; the authored missions field real fits only"),
     # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
     # the kept unit mods and the two airliner packs; no authored mission places them yet.
+    "rs28-sarmat-silo": (
+        "external", "a Russian ICBM silo for the mission editor, with its own proving-ground "
+        "mission; its round is nuclear and no SEST campaign puts nuclear rounds in its magazines"),
     "ct-tram": (
         "library", "[CT] TRAM: `#!extend` reload patches on shipboard launchers and supply "
         "ships, read by [CT] UNREP's code; it acts in every mission and no mission may depend on it"),
@@ -373,6 +380,32 @@ EXCUSES = {
     "civil-airliners-vip": (
         "external", "government and royal transports on the Mega Pack's models, for the "
         "mission editor; no authored mission places one"),
+    # Required Items for the update after MNO 1.2.9 on the owner's request
+    # (26 Dec 2026). The world campaign fields them; no authored mission names one.
+    "euromod-turkiye": (
+        "external", "the Turkish Navy's Istanbul-class frigate; the world campaign bases it "
+        "at Golcuk, and no authored mission names it"),
+    "euromod-singapore": (
+        "external", "the Republic of Singapore Navy's frigates and littoral mission vessels; "
+        "the world campaign bases them at Changi, and no authored mission names them"),
+    "us-army-long-range-fires": (
+        "external", "Typhon, Dark Eagle and IFPC launchers for the world campaign's ground "
+        "forces and the mission editor; no authored mission places them"),
+    "modern-hellenic-air-force": (
+        "external", "the Hellenic Air Force, outside the authored missions' theatres; the "
+        "world campaign bases it in Greece"),
+    "modern-hellenic-navy": (
+        "external", "the Hellenic Navy, outside the authored missions' theatres; the world "
+        "campaign bases it at Salamis"),
+    "sixth-gen-f47": (
+        "external", "a fictional F-47 fighter beside the one MNO already flies; no authored "
+        "mission names it"),
+    "whales-dolphins": (
+        "external", "whales, dolphins and porpoises (`bio_` ids) for the mission editor and "
+        "its own four missions; no authored mission places one"),
+    "south-korean-land-units": (
+        "external", "South Korean armour, artillery and air defence for the world campaign's "
+        "land war; no authored mission names it"),
 }
 
 EVENTS = [
@@ -4576,12 +4609,12 @@ MISSIONS.append(dict(
         # and the two fighters.
         U("red", "s-350-vityaz", "ru_50n6", "s350", name="50N6 radar"),
         U("red", "s-350-vityaz", "ru_vityaz-lr_tel", "s350", name="Vityaz launcher 1"),
-        U("red", "s-300pmu2", "wp_tombstone", "s300", name="30N6E2 radar"),
-        U("red", "s-300pmu2", "wp_kraz_tel", "s300", name="S-300 launcher"),
-        U("red", "buk-m3", "wp_buk-m3", "buk", name="Buk-M3 TELAR"),
-        # The radar mod's 17 Nov 2026 update replaced wp_nebou with wp_55zh6,
+        U("red", "the-redfor-mod", "wp_tombstone", "s300", name="30N6E2 radar"),
+        U("red", "the-redfor-mod", "wp_kraz_tel", "s300", name="S-300 launcher"),
+        U("red", "the-redfor-mod", "wp_buk-m3", "buk", name="Buk-M3 TELAR"),
+        # The radar set's 17 Nov 2026 update replaced wp_nebou with wp_55zh6,
         # the 55Zh6-1 Nebo-UE.
-        U("red", "nebo-u", "wp_55zh6", "nebo", name="Nebo-UE radar"),
+        U("red", "the-redfor-mod", "wp_55zh6", "nebo", name="Nebo-UE radar"),
         U("red", "the-redfor-mod", "wp_iskander_m", "tel", name="Iskander-M launcher"),
         U("red", "j-16-multirole", "plaaf_j16", "enclave", name="Enclave 21",
           loadout="AirToAir", alt=25000, route=[(-2.00, 136.40, 30000)], enter=10),

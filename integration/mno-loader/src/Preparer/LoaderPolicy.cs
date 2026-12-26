@@ -45,8 +45,9 @@ public static partial class BetaAssemblyPolicy
 {
     // The startup holds MNO keeps under Keel: the author verdicts. The three
     // R.A.T.S. Keel holds were SEST decisions against a second loader; under
-    // Keel they are dropped by design.
-    internal static bool IsMnoHold(string hash) => StartupHolds.ContainsKey(hash) && !ByDesignHolds.Contains(hash);
+    // Keel they are dropped by design. An image MNO has an adapter for is no
+    // longer held (KeelReview.Alpine.cs).
+    internal static bool IsMnoHold(string hash) => StartupHolds.ContainsKey(hash) && !ByDesignHolds.Contains(hash) && AdapterFor(hash) == null;
 
     // The images MNO rewrites: every ImageAdapter hash, plus the Identify and
     // Coordinated Strike paths inside AdaptCapturedImage.

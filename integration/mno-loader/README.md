@@ -11,7 +11,7 @@ MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKe
 
 Published as item 3857664985; version 1.2.2 went up on 26 December 2026 (`docs/releases/1.2.8`) with 45 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
 
-Since then, not yet published (46 claims): the Dynamic Campaign Construction Extension 0.9.2 (Workshop 3849094699) on Dynamic Campaign Mod 1.0.7 (`src/Preparer/KeelReview.Construction.cs`, bridges in `src/Compat/CampaignAddOns.cs`, `tests/ConstructionTests.cs`). It is the first adapter that runs on every game build (`AnyGameBuild`), because the fault is between two mods: it asks for a fitting `DynamicCampaignMod.dll` in the same mods folder at every start and leaves the add-on as published without one.
+Since then, not yet published (49 claims): [CT] UNREP, [CT] Controls & Settings and six Alpine parts on the beta (below), and the Dynamic Campaign Construction Extension 0.9.2 (Workshop 3849094699) on Dynamic Campaign Mod 1.0.7 (`src/Preparer/KeelReview.Construction.cs`, bridges in `src/Compat/CampaignAddOns.cs`, `tests/ConstructionTests.cs`). It is the first adapter that runs on every game build (`AnyGameBuild`), because the fault is between two mods: it asks for a fitting `DynamicCampaignMod.dll` in the same mods folder at every start and leaves the add-on as published without one.
 
 Status: compiled and tested offline against the captured 0.9.3-261123 references. Keel's side of the hook is not released, so nothing here has run inside the game.
 
@@ -44,12 +44,12 @@ In the R16 fork the bridges lived in the fork's own `AnchorChain` assembly, so a
 | `Keel.Preparer` | `MNO.Loader.Preparer` |
 | `Keel.PreparerId` | `io.github.sest-hobby.mno-loader` |
 | `Keel.PreparerFailClosed` | `true` |
-| `Keel.Claim` (27 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
+| `Keel.Claim` (48 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
 
 The claims are generated at build time from the same tables the checks use (`src/Preparer/LoaderClaims.cs`, written out by `tools/ClaimGen.cs` into `generated/Claims.g.cs`). They are:
 
 - the 15 adapted hashes (one of them, 230f38f6 JiutianReferenceUnits, is also the adapted 965e6049 companion)
-- the 8 startup holds (the 3 R.A.T.S. Keel holds are dropped by design)
+- the 8 startup holds (the 3 R.A.T.S. Keel holds are dropped by design); 5 of them now have an adapter and are held no longer (26 Dec 2026, below)
 - the 4 BepInEx-only pins (BetterTacMap bdc41864 is also an adapter)
 - the nested loader entry 965e6049 (UAVWorkshopEntry)
 
@@ -97,7 +97,7 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 ### The steps for one DLL
 
 1. A claimed hash on any build but ea653e49: `KeepOut` (Keel applies the fallback itself and should not ask; this is the same rule).
-2. One of the 8 holds: `KeepOut`, with the author's verdict.
+2. One of the 3 holds that have no adapter: `KeepOut`, with the author's verdict.
 3. A file Keel never starts as a plugin (`SeaPowerKeel*`, `AnchorChain.dll`, `AnchorChain.Preloader.dll`): `Unchanged`. Keel's scanner leaves these files out and never offers them to a preparer, so this step runs only on a direct call. MNO Loader does not check which `AnchorChain.dll` Keel binds; only the SETUP hash lock pins Anchor Chain 1.3.0 (c92dd936).
 4. MNO Loader's own two files: `Unchanged`.
 5. A native PE library: `Unchanged`.
@@ -173,6 +173,17 @@ Images first seen after R16 are reviewed for Keel only, in `src/Preparer/KeelRev
 | js_soryu_sonar_variant (d60ceb59) | Adapted (`museum-lookup=1`). Its lookup of `EncyclopedicDataManager.GetIndividualVesselFromMetadata` gets the third parameter 261216 added, `Action<MuseumObjectEntry>`. |
 | js_soryu_tcm (fe16f359), js_taigei_bow (88355f3c), js_taigei_fittings (ceeef709) | Adapted (`launch-lookup=1, launch-state-names=2`). Their lookup of `WeaponContainer.launch` gets the sixth parameter, `bool failedLaunch`, and the two torpedo launch-state conditions they find by compiler-made name (`<initStates>b__72_0`, `b__72_2`) get the names the installed game gives them, read from `Torpedo.initStates`. js_soryu_tcm also needs the Ghost Shark fix above. |
 | jmsdf_akizuki_faj (0625e871) | Not changed and not claimed: it failed only because the Ghost Shark editor's broken transpiler sits on the same method, `WeaponSystemLauncher.OnUpdate`. |
+
+26 Dec 2026, same build, second set (`src/Preparer/KeelReview.Unrep.cs`, `src/Preparer/KeelReview.Alpine.cs`; checked against the game's code with `tests/HookProbe.cs`, not yet run in the game):
+
+| Image | Result |
+| --- | --- |
+| Controls & Settings (3839698527, Controls 3d24a34a) | Adapted (`options-screen-lookup=2`). Two of its patch targets are bound by the game file's module ID and a token, so on another game build it throws as soon as any mod registers a settings page through it. They are found by name instead. |
+| [CT] UNREP (3817593145, UNREP a839a1c4) | Adapted. It needs the image above. 261216 keeps a chaff launcher's rounds per band (`_rounds`), not in `_chaff` and `_ammoInUse`; the counts, names and refills go through `MNO.Compat`. Limit: where an author gave a launcher a separate flare round beside its chaff round, only the chaff round is refilled. |
+| Exterior Cameras b34a7a1a, MV-75 Crew Escape c229173e, Drone Control ec430b67 | Adapted (`game-hash=1`). Each starts only on game files in its own list, which ends before 261216; the last entry becomes this build's hash. |
+| K5 Kraken 10d4e9fd, AlpineSeaPower 01b7d62b, MV-75 systems ec57f1dc | Adapted. Each reads the game files it was built for from an embedded list; this build's entry is added in memory. MV-75 systems also needs the airspeed lapse factor 261216 uses (`speed-lapse=2`, 0.9 to 0.7). |
+
+The last two rows are AlpineStatic's guarded parts. Five of the six were held until now. The adapters change them in the player's own memory and cache only, no Alpine file or code is in this item, and they apply to this one game file. SEST-DEV decided to ship them alongside asking (26 Dec 2026). To take one out, remove its hash from `KeelReview.Alpine.cs`: it is then held again (or, if it was not one of the holds, loads as published).
 
 A later upload of any of them has a new hash and loads as published, with MNO's "not reviewed" note, until it is reviewed again. `tests/KeelReviewTests.cs` checks all of them against the authors' images when the references folder has `workshop/keel-review/<Workshop id>/<file>` (taken from a PC capture; the repository never holds author DLLs).
 

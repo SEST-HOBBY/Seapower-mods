@@ -12,6 +12,9 @@ what neutral countries think of each side. Enemy supply ships taken over or aban
 more than sunk ones: when you leave a battle, a supply ship with no fit escort within 20 nm
 and one of your warships within 2 nm is taken over, one that is crippled and stopped is
 abandoned (WorldScore=0 turns the score off).
+GCO: nuclear missiles are locked until a side is losing badly or is hit first; using them
+costs score and neutral goodwill, and the enemy answers (WorldNuclear=0 turns this off).
+Nuclear blasts weaken with distance (NuclearBlast=0 turns this off).
 Battles in a Career: friendly forces outside your command are yours to order, unless they
 are on a planned task (WorldBattleCommand=0 turns it off).
 The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships

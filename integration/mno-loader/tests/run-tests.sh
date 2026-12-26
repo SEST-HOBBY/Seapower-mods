@@ -77,6 +77,7 @@ csc "${switches[@]}" -target:exe "-out:$work/ConstructionTests.exe" "${refargs[@
 csc "${switches[@]}" -target:exe "-out:$work/ClmTranspilerProbe.exe" "${refargs[@]}" "$here/ClmTranspilerProbe.cs"
 csc "${switches[@]}" -target:exe "-out:$work/GhostSharkTranspilerProbe.exe" "${refargs[@]}" "$here/GhostSharkTranspilerProbe.cs"
 csc "${switches[@]}" -target:exe "-out:$work/JmsdfLookupProbe.exe" "${refargs[@]}" "$here/JmsdfLookupProbe.cs"
+csc "${switches[@]}" -target:exe "-out:$work/HookProbe.exe" "${refargs[@]}" "$here/HookProbe.cs"
 csc "${switches[@]}" -target:exe "-out:$work/WorkerRoomTests.exe" "${refargs[@]}" "$here/WorkerRoomTests.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
@@ -163,6 +164,29 @@ if [ -d "$refs/workshop/keel-review" ]; then
     else
         echo "NOT RUN jmsdf lookups: no workshop/keel-review/3814016483 images in the references folder"
     fi
+    # [CT] UNREP, [CT] Controls & Settings and Alpine's six parts: the hooks
+    # and start-up checks of the published image fail as on the PC, those of
+    # the image the review above wrote pass (tests/HookProbe.cs).
+    # <item>/<file>|<source hash, short>|<hooks that attach, that do not> published|fixed|<checks>
+    while IFS='|' read -r image short before after probe; do
+        image="$refs/workshop/keel-review/$image"; name=$(basename "$image" .dll)
+        if [ ! -f "$image" ]; then echo "NOT RUN hooks-$name: not in the references folder"; continue; fi
+        hpath="$deps:$build:$refs/workshop/keel-review/3839698527:$refs/workshop/keel-review/3817593145:$workshop/3380210757"
+        MONO_PATH="$hpath" t "hooks-$name-published" mono "$work/HookProbe.exe" "$image" $before $(printf '!%s ' $probe)
+        fixedimage=$(ls "$work"/review-scratch/BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/"$short"*/"$name.dll" 2>/dev/null | head -1)
+        [ "$name" = UNREP ] && probe="$probe decoys"
+        if [ -n "$fixedimage" ]; then MONO_PATH="$hpath" t "hooks-$name-fixed" mono "$work/HookProbe.exe" "$fixedimage" $after $probe
+        else echo "FAIL hooks-$name-fixed: keel-review wrote no fixed $name.dll"; status=1; fi
+    done <<'IMAGES'
+3839698527/Controls.dll|3d24a34a|0 0|0 0|settings
+3817593145/UNREP.dll|a839a1c4|27 0|27 0|inventory
+3820576916/AlpineExteriorCameras.dll|b34a7a1a|0 0|0 0|cameras
+3810611344/MV75CrewEscape.dll|c229173e|3 0|3 0|escape
+3804868806/XQ58Shadow.dll|ec430b67|13 0|13 0|drone
+3819522350/K5KrakenContactStrike.dll|10d4e9fd|8 0|8 0|contract
+3804868806/AlpineSeaPower.dll|01b7d62b|6 1|6 1|contract
+3810611344/BellSystemsFixtureTilt.dll|ec57f1dc|11 2|13 0|contract lapse
+IMAGES
 else
     echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"
 fi

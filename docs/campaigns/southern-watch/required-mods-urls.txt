@@ -1,6 +1,6 @@
 Southern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-157 items, in canonical load order. NOT the Workshop item's
+154 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -117,16 +117,13 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3513571010    # Mil Mi-24
 https://steamcommunity.com/sharedfiles/filedetails/?id=3716049886    # MORE SU-24M VARIANTS
 https://steamcommunity.com/sharedfiles/filedetails/?id=3806466625    # V-22 Osprey / SV-22 2024 ASW prototype
 https://steamcommunity.com/sharedfiles/filedetails/?id=3810611344    # MV-75 Cheyenne II
-https://steamcommunity.com/sharedfiles/filedetails/?id=3551621846    # SOVIET/RUSSIAN MODERN RADARS
 https://steamcommunity.com/sharedfiles/filedetails/?id=3681873198    # Pickup truck extension
 https://steamcommunity.com/sharedfiles/filedetails/?id=3729578404    # PLA Shenyang J-11BS
 https://steamcommunity.com/sharedfiles/filedetails/?id=3729579342    # PLA Sukhoi Su-27UBK
 https://steamcommunity.com/sharedfiles/filedetails/?id=3796113927    # RQ-180 White Bat Airframe
-https://steamcommunity.com/sharedfiles/filedetails/?id=3652906664    # S-300PMU2
 https://steamcommunity.com/sharedfiles/filedetails/?id=3392434750    # SA-21/S-400 SAM
 https://steamcommunity.com/sharedfiles/filedetails/?id=3496055699    # S-500
 https://steamcommunity.com/sharedfiles/filedetails/?id=3524446392    # S-350 Vityaz
-https://steamcommunity.com/sharedfiles/filedetails/?id=3564792549    # BUK-M3
 https://steamcommunity.com/sharedfiles/filedetails/?id=3673250557    # SAAB AEW&C PACK
 https://steamcommunity.com/sharedfiles/filedetails/?id=3461519690    # SCUD-B
 https://steamcommunity.com/sharedfiles/filedetails/?id=3455931957    # Sea Lynx

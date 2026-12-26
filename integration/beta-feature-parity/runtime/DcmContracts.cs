@@ -91,6 +91,7 @@ internal static class DcmContracts
         ["the commander book"] = new string[] { },
         ["the Russian navy"] = new string[] { },
         ["the GCO score"] = new string[] { },
+        ["the GCO nuclear rules"] = new string[] { },
         ["the GCO start pages"] = new string[] { },
         ["ship routes in the straits"] = new string[] { },
     };
@@ -186,6 +187,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the GCO score"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO nuclear rules"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

@@ -22,8 +22,9 @@ namespace Sest.RuntimeFixes;
 //     only while the picture on disk still has the SHA-256 it was reviewed
 //     with; a navy never loses its last picture (the entries marked fallback
 //     stay, else all of its own);
-//   * SEST's own pictures (mno_*.png beside the manifest) are added for their
-//     navy, rank and years;
+//   * SEST's own pictures (mno_*.png or .jpg beside the manifest) are added
+//     for their navy, rank and years, and with a navy's women their names
+//     (WorldCommanderWomen.cs keeps an officer's name and face together);
 //   * traits and navies get the new name, text and enemy text the manifest
 //     gives: the three fields DCM's own campaign "wording" changes. What a
 //     trait does is DCM's code and is not touched.
@@ -58,7 +59,7 @@ internal static class WorldCommanders
     internal const string Folder = "gco_commanders";
     internal const string OwnPrefix = "mno_";
     private const string Retained = "Global Command Operations keeps Dynamic Campaign Mod's commander book as DCM gives it";
-    private static readonly Regex OwnName = new Regex("^mno_[a-z0-9_]+\\.png$", RegexOptions.CultureInvariant);
+    private static readonly Regex OwnName = new Regex("^mno_[a-z0-9_]+\\.(png|jpg)$", RegexOptions.CultureInvariant);
     internal const string OutsidePrefix = "ext_";
     private static readonly Regex OutsideName = new Regex("^ext_[a-z0-9_]+\\.png$", RegexOptions.CultureInvariant);
     private static readonly Regex OutsideFile = new Regex("^[A-Za-z0-9_\\-]+\\.png$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
@@ -79,10 +80,11 @@ internal static class WorldCommanders
         entryNavy, entryRank, entryFile, entryFrom, entryTo, traitId, traitName, traitText, traitEnemy, navyId, navyName,
         navyColour, navyNations, navyRanks, navyFirst, navyLast, navyAvoid, navyFamilyFirst;
     private static Type bookType, entryType, navyType;
-    private static MethodInfo fromText, portraitFile, portraitPath, clone;
+    private static MethodInfo fromText, portraitFile, portraitPath, clone, paper;
+    private static FieldInfo signedPortrait;
 
     internal sealed class Hidden { internal string File, Sha256; internal bool Fallback; }
-    internal sealed class Own { internal string Navy, Rank, File; internal int? From, To; }
+    internal sealed class Own { internal string Navy, Rank, File; internal int? From, To; internal bool Woman; }
     internal sealed class Fleet
     {
         internal string Id, Name, Colour;
@@ -105,6 +107,7 @@ internal static class WorldCommanders
         internal readonly List<Outside> External = new List<Outside>();
         internal readonly Dictionary<string, Words> Traits = new Dictionary<string, Words>(StringComparer.Ordinal);
         internal readonly Dictionary<string, Words> Navies = new Dictionary<string, Words>(StringComparer.Ordinal);
+        internal readonly Dictionary<string, WorldCommanderWomen.Names> Women = new Dictionary<string, WorldCommanderWomen.Names>(StringComparer.Ordinal);
     }
 
     // As WorldCommanderBook.Start: now if DCM is loaded, else when its
@@ -182,6 +185,15 @@ internal static class WorldCommanders
             {
                 Api.Postfix(portraitFile, typeof(WorldCommanders), nameof(AfterPortraitFile), HarmonyId + ".file");
                 Api.Postfix(portraitPath, typeof(WorldCommanders), nameof(AfterPortraitPath), HarmonyId + ".player");
+                if (paper != null) Api.Postfix(paper, typeof(WorldCommanders), nameof(AfterPaper), HarmonyId + ".paper");
+            }
+            if (manifest.Portraits.Any(o => o.Woman))
+            {
+                string without;
+                try { without = WorldCommanderWomen.Start(a); }
+                catch (Exception ex) { without = ex.GetType().Name + ": " + ex.Message; }
+                if (without == null) WorldCommanderWomen.Pictures(manifest.Portraits.Where(o => o.Woman).Select(o => o.File));
+                else Api.Log("commanders: no women's names and portraits: " + without + "; the men's are added");
             }
             installed = true;
             Api.Log("commanders: installed on Dynamic Campaign Mod CampaignDefinition.FromText; this pack's campaigns leave out " + manifest.Hide.Count +
@@ -245,6 +257,13 @@ internal static class WorldCommanders
         if (bookType.GetConstructor(Type.EmptyTypes) == null || entryType.GetConstructor(Type.EmptyTypes) == null || navyType.GetConstructor(Type.EmptyTypes) == null)
             return "CommanderBook, PortraitEntry or NavyDefinition has no constructor without arguments";
         clone = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+        // The picture beside a message's signature. DCM joins the book's folder
+        // and the file name itself there; where this is not as captured, a
+        // message signed by an officer with one of these pictures shows none.
+        var senders = a.GetType("DynamicCampaignMod.Core.Sim.Events.EventSenders", false);
+        paper = senders?.GetMethods(all).SingleOrDefault(m => m.Name == "Paper" && m.IsStatic && m.GetParameters().Length == 2);
+        signedPortrait = paper?.ReturnType.GetField("Portrait", all);
+        if (signedPortrait == null || signedPortrait.FieldType != typeof(string)) paper = null;
         return null;
     }
 
@@ -304,8 +323,10 @@ internal static class WorldCommanders
             else traits.Add(t);
         }
         bookTraits.SetValue(made, traits);
+        // SEST's pictures on disk; the women's only when their names can be kept with them.
+        var ours = manifest.Portraits.Where(o => (!o.Woman || WorldCommanderWomen.Ready) && File.Exists(Path.Combine(ownFolder, o.File))).ToList();
         var navies = (IList)Activator.CreateInstance(bookNavies.FieldType);
-        int named = 0;
+        int renamed = 0;
         foreach (object n in (IEnumerable)bookNavies.GetValue(book) ?? new object[0])
         {
             string id = n == null ? null : navyId.GetValue(n) as string;
@@ -313,7 +334,7 @@ internal static class WorldCommanders
             {
                 object c = clone.Invoke(n, null);
                 navyName.SetValue(c, w.Name);
-                navies.Add(c); named++;
+                navies.Add(c); renamed++;
             }
             else navies.Add(n);
         }
@@ -332,6 +353,18 @@ internal static class WorldCommanders
             navyAvoid.SetValue(fleet, f.Avoid.ToList()); navyRanks.SetValue(fleet, new Dictionary<string, string>(f.Ranks));
             navies.Add(fleet); joined++;
         }
+        var named = new List<KeyValuePair<object, WorldCommanderWomen.Names>>();
+        for (int i = 0; i < navies.Count; i++)
+        {
+            string id = navies[i] == null ? null : navyId.GetValue(navies[i]) as string;
+            if (id == null || !manifest.Women.TryGetValue(id, out var women) || !ours.Any(o => o.Woman && o.Navy == id)) continue;
+            object c = clone.Invoke(navies[i], null);
+            navyFirst.SetValue(c, ((List<string>)navyFirst.GetValue(c)).Concat(women.First).Distinct().ToList());
+            navies[i] = c;
+            named.Add(new KeyValuePair<object, WorldCommanderWomen.Names>(c, women));
+        }
+        // A woman's face only where the navy has women's names to go with it.
+        ours.RemoveAll(o => o.Woman && !manifest.Women.ContainsKey(o.Navy ?? ""));
         bookNavies.SetValue(made, navies);
         // Portraits: DCM's, less those hidden while still the reviewed
         // picture, then SEST's own present on disk.
@@ -348,9 +381,8 @@ internal static class WorldCommanders
             }
         }
         var own = new List<object>();
-        foreach (var o in manifest.Portraits)
+        foreach (var o in ours)
         {
-            if (!File.Exists(Path.Combine(ownFolder, o.File))) continue;
             object e = Activator.CreateInstance(entryType);
             entryNavy.SetValue(e, o.Navy); entryRank.SetValue(e, o.Rank); entryFile.SetValue(e, o.File);
             entryFrom.SetValue(e, o.From); entryTo.SetValue(e, o.To);
@@ -373,11 +405,24 @@ internal static class WorldCommanders
         foreach (var p in source.Where(p => !hide.Contains(p))) portraits.Add(p);
         foreach (var e in added) portraits.Add(e);
         bookPortraits.SetValue(made, portraits);
+        if (named.Count > 0)
+        {
+            object Only(bool women)
+            {
+                object part = Activator.CreateInstance(bookType);
+                var some = (IList)Activator.CreateInstance(bookPortraits.FieldType);
+                foreach (object p in portraits) if (WorldCommanderWomen.IsWomansPicture(EntryFile(p)) == women) some.Add(p);
+                bookPath.SetValue(part, pictures); bookNavies.SetValue(part, navies); bookTraits.SetValue(part, traits); bookPortraits.SetValue(part, some);
+                return part;
+            }
+            WorldCommanderWomen.Register(made, Only(true), Only(false), named);
+        }
         report.Insert(0, hide.Count + " of DCM's " + source.Count + " portraits left out");
         if (changed > 0) report.Add(changed + " listed picture(s) differ from the reviewed one and are shown");
         if (kept.Count > 0) report.Add("kept the last picture(s) of " + string.Join(", ", kept));
         report.Insert(1, own.Count + " of SEST's added");
-        report.Add(worded + " traits and " + named + " navies reworded, " + joined + " navies added for nations without one");
+        report.Add(worded + " traits and " + renamed + " navies reworded, " + joined + " navies added for nations without one");
+        if (named.Count > 0) report.Add("women's names in " + named.Count + " navies");
         var missing = manifest.Traits.Keys.Where(k => !known.Contains(k)).ToList();
         if (missing.Count > 0) report.Add("not in DCM's book, so not reworded: " + string.Join(", ", missing));
         return made;
@@ -483,6 +528,20 @@ internal static class WorldCommanders
         catch { }
     }
 
+    // Harmony postfix on EventSenders.Paper(state, sender).
+    internal static void AfterPaper(object __result)
+    {
+        try
+        {
+            string file = __result == null ? null : signedPortrait.GetValue(__result) as string;
+            string mine = file == null ? null : Mine(Path.GetFileName(file));
+            if (mine != null) signedPortrait.SetValue(__result, mine);
+        }
+        catch { }
+    }
+
+    internal static string EntryFile(object entry) => entry == null ? null : entryFile.GetValue(entry) as string;
+
     internal static string Mine(string file)
     {
         if (file == null) return null;
@@ -539,8 +598,8 @@ internal static class WorldCommanders
             foreach (var p in pll.OfType<Dictionary<string, object>>())
             {
                 string f = S(p, "file");
-                if (f == null || !OwnName.IsMatch(f)) throw new InvalidDataException("manifest.json: SEST's portrait " + (f ?? "(no file)") + " is not mno_*.png");
-                m.Portraits.Add(new Own { Navy = S(p, "navy"), Rank = S(p, "rank"), File = f, From = Y(p, "from"), To = Y(p, "to") });
+                if (f == null || !OwnName.IsMatch(f)) throw new InvalidDataException("manifest.json: SEST's portrait " + (f ?? "(no file)") + " is not mno_*.png or mno_*.jpg");
+                m.Portraits.Add(new Own { Navy = S(p, "navy"), Rank = S(p, "rank"), File = f, From = Y(p, "from"), To = Y(p, "to"), Woman = S(p, "sex") == "f" });
             }
         void WordsOf(string key, Dictionary<string, Words> into)
         {
@@ -570,6 +629,16 @@ internal static class WorldCommanders
                     || new[] { "captain", "flag1", "rear_admiral", "vice_admiral" }.Any(k => !f.Ranks.ContainsKey(k) || !f.Ranks.ContainsKey(k + "Short")))
                     throw new InvalidDataException("manifest.json: an added navy needs id, name, colour, nations, first, last and every rank");
                 m.Added.Add(f);
+            }
+        if (root.TryGetValue("women", out var wl) && wl is Dictionary<string, object> women)
+            foreach (var kv in women)
+            {
+                var o = kv.Value as Dictionary<string, object> ?? new Dictionary<string, object>();
+                var names = new WorldCommanderWomen.Names();
+                foreach (string first in Names(o, "first")) names.First.Add(first);
+                if (o.TryGetValue("last", out var last) && last is Dictionary<string, object> forms)
+                    foreach (var form in forms) if (form.Value is string hers) names.Last[form.Key] = hers;
+                if (names.First.Count > 0) m.Women[kv.Key] = names;
             }
         if (root.TryGetValue("external", out var xl) && xl is List<object> xll)
             foreach (var x in xll.OfType<Dictionary<string, object>>())

@@ -53,6 +53,29 @@ static class KeelReviewTests
         ("js_taigei_bow.dll", "88355f3c8e3c3f1ec047de59a37bf2249e347d01186d10b582b3bff788e9a09c", "launch-lookup=1, launch-state-names=2"),
         ("js_taigei_fittings.dll", "ceeef70982b6467475361b097dc7a78b430950edb72add8558a122a91945918d", "launch-lookup=1, launch-state-names=2"),
     };
+    // [CT] UNREP, [CT] Controls & Settings (KeelReview.Unrep.cs) and Alpine's
+    // six parts (KeelReview.Alpine.cs), read from the PC on 26 Dec 2026, with
+    // the methods the adapter may change (declaring type, method).
+    static readonly (string Rel, string Sha, string Audit, string[] Changed)[] Stopped = {
+        ("3839698527/Controls.dll", "3d24a34a08ab0688f711721a533708c248095b29f065def8d4800e93283bf15f", "options-screen-lookup=2",
+            new[] { "Settings.GameplaySettings::Register" }),
+        ("3817593145/UNREP.dll", "a839a1c4a4c4f51d34855a02f3b4e7c032c4bd140ad93ae932c471435b473ef3",
+            "decoy-ammo=1, decoy-attach=1, decoy-attacher=1, decoy-attacher-field=1, decoy-count=1, decoy-load=1, decoy-name=5, locations=1",
+            new[] { "UNREP.SupplyInventory::.cctor", "UNREP.SupplyInventory::Read", "UNREP.SupplyInventory/<>c__DisplayClass5_6::<Read>b__14",
+                "UNREP.SupplyInventory/<>c__DisplayClass5_6::<Read>b__16", "*locations" }),
+        ("3820576916/AlpineExteriorCameras.dll", "b34a7a1a52d75509c959bf14e8c407e1010c9017d1f40fe8e44a7fa80bfb6a62", "game-hash=1, locations=1",
+            new[] { "A.C::A" }),
+        ("3810611344/MV75CrewEscape.dll", "c229173e2c5b6fed8e4fb380064f34a83eeb09dc8bd92aa54d7464dc04f51281", "game-hash=1, locations=2",
+            new[] { "MV75CrewEscape.EntryPoint::.cctor", "*locations" }),
+        ("3804868806/XQ58Shadow.dll", "ec430b6737179bcd7e91b8757ea5c078d66189a3edc5a50ea9656e4284048b45", "game-hash=1, locations=2",
+            new[] { "XQ58Shadow.EntryPoint::TriggerEntryPoint", "*locations" }),
+        ("3819522350/K5KrakenContactStrike.dll", "10d4e9fd2e4aab1abe9699e239005f28acc535677b9559d56a542536258a0288", "game-contract=1, locations=3",
+            new[] { "*locations" }),
+        ("3804868806/AlpineSeaPower.dll", "01b7d62baaf9e7760ebfe2cac1811229feb7949cc8f93573a432b70abe527cb1", "game-contract=1, locations=4",
+            new[] { "*locations" }),
+        ("3810611344/BellSystemsFixtureTilt.dll", "ec57f1dc8b8ed6368deb56f29d389ba83b9db3ebd7c76c3bd2cf7d7ba9a1d384", "game-contract=1, locations=3, speed-lapse=2",
+            new[] { "A.d::ForwardSpeedLapse", "A.d::A", "*locations" }),
+    };
     // In Keel's order within the folder (by file name).
     static readonly (string File, string Sha)[] Clm = {
         ("LoadoutManager.dll", "4b33fd669740b2c9a56c90366d81f64cf896a8b0a97da9c9a12a907c45a38ddc"),
@@ -267,6 +290,43 @@ static class KeelReviewTests
                 Check(written.Assembly.Name.FullName == original.Assembly.Name.FullName &&
                     written.AssemblyReferences.Select(a => a.Name).All(n => original.AssemblyReferences.Any(a => a.Name == n)),
                     "it keeps its name and version and names no new assembly");
+            }
+        }
+
+        // UNREP, Controls & Settings and Alpine's parts: each is fixed on the
+        // build it was read on, changes only the named methods, and leaves
+        // its assembly name, version and every other resource alone.
+        // tests/HookProbe.cs then runs their hooks and guards.
+        foreach (var x in Stopped) {
+            string path = Path.Combine(images, x.Rel);
+            if (!File.Exists(path)) { Console.WriteLine("NOT RUN " + x.Rel + ": not in workshop/keel-review of the references folder"); continue; }
+            Check(Sha(path) == x.Sha, "captured image " + x.Rel + " is " + x.Sha.Substring(0, 8));
+            Check(claims.Contains(x.Sha), "MNO claims " + x.Rel);
+            var answer = Ask(path, x.Sha);
+            Check((string)answer["Decision"] == "Use" && (string)answer["Audit"] == x.Audit, x.Rel + " is Use with audit " + x.Audit + ": " + Show(answer));
+            Check(!((string[])answer["Warn"]).Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal)), x.Rel + " names no missing game member: " + Show(answer));
+            if (answer["Path"] is not string fixedPath) continue;
+            using var resolver = new DefaultAssemblyResolver();
+            foreach (string folder in new[] { managed, core, mod, Path.GetDirectoryName(path) }) resolver.AddSearchDirectory(folder);
+            var read = new ReaderParameters { AssemblyResolver = resolver };
+            using var original = ModuleDefinition.ReadModule(path, read);
+            using var written = ModuleDefinition.ReadModule(fixedPath, read);
+            var writtenMethods = written.GetTypes().SelectMany(t => t.Methods).ToDictionary(m => m.FullName, StringComparer.Ordinal);
+            var surprises = new List<string>();
+            foreach (var m in original.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)) {
+                if (SameBody(m, writtenMethods[m.FullName])) continue;
+                bool named = x.Changed.Contains(m.DeclaringType.FullName + "::" + m.Name);
+                bool location = x.Changed.Contains("*locations") && m.Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "get_Location");
+                if (!named && !location) surprises.Add(m.FullName);
+            }
+            Check(surprises.Count == 0, x.Rel + ": only the named methods changed (" + String.Join("; ", surprises.Take(4)) + ")");
+            Check(written.Assembly.Name.FullName == original.Assembly.Name.FullName, x.Rel + " keeps its assembly name and version");
+            Check(written.Resources.Select(r => r.Name).SequenceEqual(original.Resources.Select(r => r.Name)), x.Rel + " keeps its resources");
+            foreach (var r in original.Resources.OfType<EmbeddedResource>()) {
+                byte[] a = r.GetResourceData(), b = ((EmbeddedResource)written.Resources.Single(q => q.Name == r.Name)).GetResourceData();
+                bool contract = r.Name == "game-contract.txt" && x.Audit.Contains("game-contract=1");
+                Check(contract ? b.Length > a.Length && System.Text.Encoding.UTF8.GetString(b).Contains("\nbuild\t" + nativeSha.ToUpperInvariant() + "\t") : a.SequenceEqual(b),
+                    x.Rel + ": " + r.Name + (contract ? " lists this game build as well" : " is unchanged"));
             }
         }
 

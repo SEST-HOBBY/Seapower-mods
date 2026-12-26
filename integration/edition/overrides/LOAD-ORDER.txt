@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.2.4 - standard load order
+MODERN NAVAL OPERATIONS 1.2.10 - standard load order
 
-215 entries, top of the list first. The game reads the Mod
+221 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
 end of this file has the same list ready to paste into the game's
 settings as a Mod Profile, which sets the whole order in one go.
@@ -153,91 +153,97 @@ named here.
  128. 3716049886    MORE SU-24M VARIANTS
  129. 3806466625    V-22 Osprey / SV-22 2024 ASW prototype
  130. 3810611344    MV-75 Cheyenne II
- 131. 3551621846    SOVIET/RUSSIAN MODERN RADARS
- 132. 3681873198    Pickup truck extension
- 133. 3412480633    Ground Upgrade: IFV
- 134. 3729578404    PLA Shenyang J-11BS
- 135. 3729579342    PLA Sukhoi Su-27UBK
- 136. 3796113927    RQ-180 White Bat Airframe
- 137. 3652906664    S-300PMU2
- 138. 3392434750    SA-21/S-400 SAM
- 139. 3496055699    S-500
- 140. 3524446392    S-350 Vityaz
- 141. 3564792549    BUK-M3
- 142. 3673250557    SAAB AEW&C PACK
- 143. 3461519690    SCUD-B
- 144. 3455931957    Sea Lynx
- 145. 3551676319    SEJJIL (Iran Ballistic Missiles)
- 146. 3497601759    Shahed-136 Kamikaze Drone (Geran-2)
- 147. 3686449681    Iran UAV Shahed 238
- 148. 3493115616    EMAD
- 149. 3673703427    Fattah-1
- 150. 3672497668    Fattah-2
- 151. 3549377308    Iran Bell-212
- 152. 3451166840    Su-25 Frogfoot
- 153. 3503594612    SU-57 Felon (重刑犯)
- 154. 3434072450    Sukhoi Flanker Family (苏霍伊侧卫家族)
- 155. 3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
- 156. 3558173926    David's Sling
- 157. 3502273861    ARRW (AGM-183)
- 158. 3509329205    TU-160 Blackjack
- 159. 3780118683    Tu-214R Family (图-214R家族)
- 160. 3411341227    Tu-95K-22 Bear G MOD
- 161. 3715323261    Tu-95MS (X-101)
- 162. 3468959181    U-2 "Dragon Lady"
- 163. 3478767194    VH-3D Marine One MOD
- 164. 3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
- 165. 3782020901    Y-20 / KJ-3000
- 166. 3796349767    YF-23 Black Widow II
- 167. 3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
- 168. 3408662804    Iskander TBM
- 169. 3470643173    Type 12 SSM-ER Anti-Ship Missile System
- 170. 3571718093    Road Mobile ICBMs (Topol-M, DF-41)
- 171. 3603306548    Russian Ground Enhancement Series 1: Artillery
- 172. 3603367264    NATO Ground Enhancement Series 2: Artillery
- 173. 3631042692    Modern Chinese Airbase (Large)
- 174. 3629269283    Modern Russian Airbase (Large)
- 175. 3592460366    Modern US Airbase
- 176. 3732654992    THE REDFOR MOD
- 177. 3758943352    French Air Force
- 178. 3555361900    Etendard Family Jets
- 179. 3591820675    F-8 Crusader
- 180. 3520352434    JAS-39 Gripen
- 181. 3812111085    PLAAF Aircraft Pack
- 182. 3672072359    Ultimate Missile Workshop
- 183. 3413868677    Red Storm Arsenal
- 184. 3812140001    Pakistani Pack
- 185. 3455404959    Royal Australian Defence Forces
- 186. 3491248180    The Royal Navy
- 187. 3628203171    Bréguet Br.1050 Alizé
- 188. 3628247436    Sea Venom - Aquilon
- 189. 3776730617    EUROMOD-Armada de Chile
- 190. 3752415457    Philippines: The Luzon Line
- 191. 3711297532    Thailand: The Siam Shield
- 192. 3605013271    RE-power: the resupply mod
- 193. 3836992660    Swedish Armed Forces - Combined pack
- 194. 3836566168    Chinese UAV Collection — Fictional
- 195. 3840530663    Mil Mi-6 Hook
- 196. 3841089493    Mil Mi-26 Halo
- 197. 3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
- 198. 3842721832    Marine Fauna Expansion
- 199. 3796706214    Real photos of airplanes and helicopters
- 200. 3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
- 201. 3855256787    ADM-160-N MALD-N
- 202. 3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
- 203. 3851166726    Boeing MQ-25A Stingray Carrier UAV
- 204. 3854411880    Ka-52K Katran (alt-history 1985)
- 205. 3850035178    Cruise Ships & Liners
- 206. 3584490776    Modern Republic of China (Taiwan) Navy
- 207. 3814016483    JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
- 208. 3833955155    Modern JMSDF Submarines
- 209. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
- 210. 3849836588    FAMM and MACE Loadouts
- 211. 3858095188    Civil Airliners - VIP & State Transports
- 212. 3858093696    Civil Airliners Mega Pack
- 213. 3851022357    [CT] TRAM
- 214. 3839698527    Controls & Settings
- 215. 3817593145    [CT] UNREP
+ 131. 3681873198    Pickup truck extension
+ 132. 3412480633    Ground Upgrade: IFV
+ 133. 3729578404    PLA Shenyang J-11BS
+ 134. 3729579342    PLA Sukhoi Su-27UBK
+ 135. 3796113927    RQ-180 White Bat Airframe
+ 136. 3392434750    SA-21/S-400 SAM
+ 137. 3496055699    S-500
+ 138. 3524446392    S-350 Vityaz
+ 139. 3673250557    SAAB AEW&C PACK
+ 140. 3461519690    SCUD-B
+ 141. 3455931957    Sea Lynx
+ 142. 3551676319    SEJJIL (Iran Ballistic Missiles)
+ 143. 3497601759    Shahed-136 Kamikaze Drone (Geran-2)
+ 144. 3686449681    Iran UAV Shahed 238
+ 145. 3493115616    EMAD
+ 146. 3673703427    Fattah-1
+ 147. 3672497668    Fattah-2
+ 148. 3549377308    Iran Bell-212
+ 149. 3451166840    Su-25 Frogfoot
+ 150. 3503594612    SU-57 Felon (重刑犯)
+ 151. 3434072450    Sukhoi Flanker Family (苏霍伊侧卫家族)
+ 152. 3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
+ 153. 3558173926    David's Sling
+ 154. 3502273861    ARRW (AGM-183)
+ 155. 3509329205    TU-160 Blackjack
+ 156. 3780118683    Tu-214R Family (图-214R家族)
+ 157. 3411341227    Tu-95K-22 Bear G MOD
+ 158. 3715323261    Tu-95MS (X-101)
+ 159. 3468959181    U-2 "Dragon Lady"
+ 160. 3478767194    VH-3D Marine One MOD
+ 161. 3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
+ 162. 3782020901    Y-20 / KJ-3000
+ 163. 3796349767    YF-23 Black Widow II
+ 164. 3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
+ 165. 3408662804    Iskander TBM
+ 166. 3470643173    Type 12 SSM-ER Anti-Ship Missile System
+ 167. 3571718093    Road Mobile ICBMs (Topol-M, DF-41)
+ 168. 3603306548    Russian Ground Enhancement Series 1: Artillery
+ 169. 3603367264    NATO Ground Enhancement Series 2: Artillery
+ 170. 3631042692    Modern Chinese Airbase (Large)
+ 171. 3629269283    Modern Russian Airbase (Large)
+ 172. 3592460366    Modern US Airbase
+ 173. 3732654992    THE REDFOR MOD
+ 174. 3758943352    French Air Force
+ 175. 3555361900    Etendard Family Jets
+ 176. 3591820675    F-8 Crusader
+ 177. 3520352434    JAS-39 Gripen
+ 178. 3812111085    PLAAF Aircraft Pack
+ 179. 3672072359    Ultimate Missile Workshop
+ 180. 3413868677    Red Storm Arsenal
+ 181. 3812140001    Pakistani Pack
+ 182. 3455404959    Royal Australian Defence Forces
+ 183. 3491248180    The Royal Navy
+ 184. 3628203171    Bréguet Br.1050 Alizé
+ 185. 3628247436    Sea Venom - Aquilon
+ 186. 3776730617    EUROMOD-Armada de Chile
+ 187. 3752415457    Philippines: The Luzon Line
+ 188. 3711297532    Thailand: The Siam Shield
+ 189. 3605013271    RE-power: the resupply mod
+ 190. 3836992660    Swedish Armed Forces - Combined pack
+ 191. 3836566168    Chinese UAV Collection — Fictional
+ 192. 3840530663    Mil Mi-6 Hook
+ 193. 3841089493    Mil Mi-26 Halo
+ 194. 3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
+ 195. 3842721832    Marine Fauna Expansion
+ 196. 3796706214    Real photos of airplanes and helicopters
+ 197. 3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
+ 198. 3855256787    ADM-160-N MALD-N
+ 199. 3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+ 200. 3851166726    Boeing MQ-25A Stingray Carrier UAV
+ 201. 3854411880    Ka-52K Katran (alt-history 1985)
+ 202. 3850035178    Cruise Ships & Liners
+ 203. 3584490776    Modern Republic of China (Taiwan) Navy
+ 204. 3814016483    JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
+ 205. 3833955155    Modern JMSDF Submarines
+ 206. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
+ 207. 3849836588    FAMM and MACE Loadouts
+ 208. 3842577610    Modern Hellenic Navy
+ 209. 3863050647    Modern Hellenic Air Force
+ 210. 3857585294    Euromod - Turkiye Navy
+ 211. 3855121987    Euromod - Singapore Navy
+ 212. 3854695894    US Army Long Range Fires
+ 213. 3862390939    South Korean Land Unit Pack
+ 214. 3862178424    六代机补全计划 (F-47)
+ 215. 3862627016    Whales & Dolphins of the World
+ 216. 3858095188    Civil Airliners - VIP & State Transports
+ 217. 3858093696    Civil Airliners Mega Pack
+ 218. 3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
+ 219. 3851022357    [CT] TRAM
+ 220. 3839698527    Controls & Settings
+ 221. 3817593145    [CT] UNREP
 
 
 THE EASY WAY: LOAD IT IN THE MOD MANAGER
@@ -262,7 +268,7 @@ PASTE-IN VERSION FOR USERSETTINGS.INI
 
 The Mod Manager's Mod Profiles can set the whole list above in
 one go. The lines at the end of this file are that list as a
-profile named MNO 1.2.4. To add it:
+profile named MNO 1.2.10. To add it:
 
 1. Let Steam finish downloading, start Sea Power once to the main
    menu, then quit.
@@ -270,10 +276,10 @@ profile named MNO 1.2.4. To add it:
    press Enter; the settings open in Notepad:
 notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"
 3. Go to the very end of the file, start a new line, and
-   paste everything from [LoadOrderProfile_MNO 1.2.4] to the last
+   paste everything from [LoadOrderProfile_MNO 1.2.10] to the last
    line of this file. Change nothing else. Save and close.
 4. Start the game and open the Mod Manager. Under Mod Profiles,
-   press Load next to MNO 1.2.4: MNO Loader and Modern Naval
+   press Load next to MNO 1.2.10: MNO Loader and Modern Naval
    Operations move to the top and the list falls into this order.
    Optional Pacific 2027 portraits in GCO: subscribe to the main
    Pacific 2027 campaign (3820272150). Steam lists Pacific 2027
@@ -306,14 +312,14 @@ the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
 
 The same steps are pinned on MNO's Steam page as the discussion
-"Paste-in load order for MNO 1.2.4".
+"Paste-in load order for MNO 1.2.10".
 
 Pasted it twice, or an older MNO profile is in the file? The game
 reads only the first section of each name, so remove the extra copy
 or delete the old profile in the Mod Manager.
 
-[LoadOrderProfile_MNO 1.2.4]
-NumberOfModFiles=215
+[LoadOrderProfile_MNO 1.2.10]
+NumberOfModFiles=221
 Mod1Directory=3857664985
 Mod2Directory=3849057685
 Mod3Directory=3380210757
@@ -444,88 +450,94 @@ Mod127Directory=3513571010
 Mod128Directory=3716049886
 Mod129Directory=3806466625
 Mod130Directory=3810611344
-Mod131Directory=3551621846
-Mod132Directory=3681873198
-Mod133Directory=3412480633
-Mod134Directory=3729578404
-Mod135Directory=3729579342
-Mod136Directory=3796113927
-Mod137Directory=3652906664
-Mod138Directory=3392434750
-Mod139Directory=3496055699
-Mod140Directory=3524446392
-Mod141Directory=3564792549
-Mod142Directory=3673250557
-Mod143Directory=3461519690
-Mod144Directory=3455931957
-Mod145Directory=3551676319
-Mod146Directory=3497601759
-Mod147Directory=3686449681
-Mod148Directory=3493115616
-Mod149Directory=3673703427
-Mod150Directory=3672497668
-Mod151Directory=3549377308
-Mod152Directory=3451166840
-Mod153Directory=3503594612
-Mod154Directory=3434072450
-Mod155Directory=3683253079
-Mod156Directory=3558173926
-Mod157Directory=3502273861
-Mod158Directory=3509329205
-Mod159Directory=3780118683
-Mod160Directory=3411341227
-Mod161Directory=3715323261
-Mod162Directory=3468959181
-Mod163Directory=3478767194
-Mod164Directory=3373356293
-Mod165Directory=3782020901
-Mod166Directory=3796349767
-Mod167Directory=3601891050
-Mod168Directory=3408662804
-Mod169Directory=3470643173
-Mod170Directory=3571718093
-Mod171Directory=3603306548
-Mod172Directory=3603367264
-Mod173Directory=3631042692
-Mod174Directory=3629269283
-Mod175Directory=3592460366
-Mod176Directory=3732654992
-Mod177Directory=3758943352
-Mod178Directory=3555361900
-Mod179Directory=3591820675
-Mod180Directory=3520352434
-Mod181Directory=3812111085
-Mod182Directory=3672072359
-Mod183Directory=3413868677
-Mod184Directory=3812140001
-Mod185Directory=3455404959
-Mod186Directory=3491248180
-Mod187Directory=3628203171
-Mod188Directory=3628247436
-Mod189Directory=3776730617
-Mod190Directory=3752415457
-Mod191Directory=3711297532
-Mod192Directory=3605013271
-Mod193Directory=3836992660
-Mod194Directory=3836566168
-Mod195Directory=3840530663
-Mod196Directory=3841089493
-Mod197Directory=3841609974
-Mod198Directory=3842721832
-Mod199Directory=3796706214
-Mod200Directory=3855033344
-Mod201Directory=3855256787
-Mod202Directory=3856830765
-Mod203Directory=3851166726
-Mod204Directory=3854411880
-Mod205Directory=3850035178
-Mod206Directory=3584490776
-Mod207Directory=3814016483
-Mod208Directory=3833955155
-Mod209Directory=3840865933
-Mod210Directory=3849836588
-Mod211Directory=3858095188
-Mod212Directory=3858093696
-Mod213Directory=3851022357
-Mod214Directory=3839698527
-Mod215Directory=3817593145
+Mod131Directory=3681873198
+Mod132Directory=3412480633
+Mod133Directory=3729578404
+Mod134Directory=3729579342
+Mod135Directory=3796113927
+Mod136Directory=3392434750
+Mod137Directory=3496055699
+Mod138Directory=3524446392
+Mod139Directory=3673250557
+Mod140Directory=3461519690
+Mod141Directory=3455931957
+Mod142Directory=3551676319
+Mod143Directory=3497601759
+Mod144Directory=3686449681
+Mod145Directory=3493115616
+Mod146Directory=3673703427
+Mod147Directory=3672497668
+Mod148Directory=3549377308
+Mod149Directory=3451166840
+Mod150Directory=3503594612
+Mod151Directory=3434072450
+Mod152Directory=3683253079
+Mod153Directory=3558173926
+Mod154Directory=3502273861
+Mod155Directory=3509329205
+Mod156Directory=3780118683
+Mod157Directory=3411341227
+Mod158Directory=3715323261
+Mod159Directory=3468959181
+Mod160Directory=3478767194
+Mod161Directory=3373356293
+Mod162Directory=3782020901
+Mod163Directory=3796349767
+Mod164Directory=3601891050
+Mod165Directory=3408662804
+Mod166Directory=3470643173
+Mod167Directory=3571718093
+Mod168Directory=3603306548
+Mod169Directory=3603367264
+Mod170Directory=3631042692
+Mod171Directory=3629269283
+Mod172Directory=3592460366
+Mod173Directory=3732654992
+Mod174Directory=3758943352
+Mod175Directory=3555361900
+Mod176Directory=3591820675
+Mod177Directory=3520352434
+Mod178Directory=3812111085
+Mod179Directory=3672072359
+Mod180Directory=3413868677
+Mod181Directory=3812140001
+Mod182Directory=3455404959
+Mod183Directory=3491248180
+Mod184Directory=3628203171
+Mod185Directory=3628247436
+Mod186Directory=3776730617
+Mod187Directory=3752415457
+Mod188Directory=3711297532
+Mod189Directory=3605013271
+Mod190Directory=3836992660
+Mod191Directory=3836566168
+Mod192Directory=3840530663
+Mod193Directory=3841089493
+Mod194Directory=3841609974
+Mod195Directory=3842721832
+Mod196Directory=3796706214
+Mod197Directory=3855033344
+Mod198Directory=3855256787
+Mod199Directory=3856830765
+Mod200Directory=3851166726
+Mod201Directory=3854411880
+Mod202Directory=3850035178
+Mod203Directory=3584490776
+Mod204Directory=3814016483
+Mod205Directory=3833955155
+Mod206Directory=3840865933
+Mod207Directory=3849836588
+Mod208Directory=3842577610
+Mod209Directory=3863050647
+Mod210Directory=3857585294
+Mod211Directory=3855121987
+Mod212Directory=3854695894
+Mod213Directory=3862390939
+Mod214Directory=3862178424
+Mod215Directory=3862627016
+Mod216Directory=3858095188
+Mod217Directory=3858093696
+Mod218Directory=3859980738
+Mod219Directory=3851022357
+Mod220Directory=3839698527
+Mod221Directory=3817593145

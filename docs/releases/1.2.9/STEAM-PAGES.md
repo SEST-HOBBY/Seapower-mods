@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.9
 
-Drafts. The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: MNO Loader and its page (04), the Required Items, the collection's 215 items, the load order and its topic (08).
+Posted on 26 December 2026 after the upload. The change note is `STEAM-CHANGE-NOTE.txt`. Unchanged: MNO Loader and its page (04), the Required Items, the collection's 215 items, the load order and its topic (08).
 
 ## 01 Item description, 3849057685
 
@@ -288,7 +288,7 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.9[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
     [/list]
 
-## 07 New topic on the MNO page: MNO 1.2.9 is live | Land war, choose your nations, campaign score
+## 07 New topic on the MNO page (358763441346988875): MNO 1.2.9 is live | Land war, choose your nations, campaign score
 
     MNO 1.2.9 is out. Steam updates it by itself. MNO Loader has not changed, so there is nothing to Trust.
 

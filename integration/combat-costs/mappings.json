@@ -4969,6 +4969,26 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "haf_rafale",
+      "source": "fr_rafale_c",
+      "basis": "Same airframe, single seat; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_rafale_dg",
+      "source": "fr_rafale_b",
+      "basis": "Same airframe, two seats; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_mirage_2000-5",
+      "source": "gre_m2k-5_mk2_late",
+      "basis": "The same Greek Mirage 2000-5 Mk2; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_mirage_2000-5bg",
+      "source": "gre_m2k-5_bg",
+      "basis": "The same Greek Mirage 2000-5BG; comparator copied from the tracker author's catalog, not a published price"
     }
   ],
   "vessel": [
@@ -6553,6 +6573,61 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "hn_ffg_kimon",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "Kimon is the Greek FDI, the same Naval Group design as Amiral Ronarc'h; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ffg_hydra_modern",
+      "source": "ran_ffh_anzac",
+      "basis": "Hydra is a MEKO 200 like Anzac; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "tcg_Istanbul",
+      "source": "ran_ffh_anzac",
+      "basis": "Istanbul (3,000 t, 16 VLS cells) compared with the MEKO 200 frigate Anzac by size and role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_elli_f450_r49",
+      "source": "ch_ffg_jacob_van_heemskerck",
+      "basis": "Elli is a Kortenaer; Jacob van Heemskerck is the air defence version of the same hull; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_papanikolis_214",
+      "source": "ger_ssk_type_212a_batch1",
+      "basis": "Type 214 compared with the Type 212A of the same yard and years; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_okeanos_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_glavkos_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_poseidon_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_lst_jason",
+      "source": "usn_lst_newport",
+      "basis": "Tank landing ship compared with Newport by role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ptg_roussen",
+      "source": "knm_cor_skjold",
+      "basis": "Roussen (Exocet Block 3, RAM, 76 mm) compared with the modern missile corvette Skjold by role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_laskos_p20",
+      "source": "fgs_ptg_tiger",
+      "basis": "Combattante III compared with the Combattante II of the Tiger class; comparator copied from the tracker author's catalog, not a published price"
     }
   ],
   "land": [

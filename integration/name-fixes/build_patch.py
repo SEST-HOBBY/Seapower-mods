@@ -90,6 +90,26 @@ EXPLICIT = {
     ("aircraft_names.ini", "[plaaf_jh7a]", "Squadron1"): ("JH7A,JH7A", "JH-7A Flying Leopard,JH-7A"),
     ("aircraft_names.ini", "[usaf_rq-180]", "Callsigns"):
         ("Squadron1,蝙蝠,White Bat", "Squadron1,BAT,White Bat"),
+    # Euromod - Turkiye Navy and Euromod - Singapore Navy (26 Dec 2026) leave
+    # the ship's name out after its prefix.
+    ("vessel_names.ini", "[tcg_Istanbul]", "Variant1"):
+        ("TCG ,Istanbul Class", "TCG Istanbul F-515,Istanbul"),
+    ("vessel_names.ini", "[rsn_independence]", "Variant1"):
+        ("RSS ,Independence Class", "RSS Independence 15,Independence"),
+}
+# Variants a unit's file has and no mod names: the game leaves such a ship out
+# of its lists. Written only while no mod defines the key, so an author's own
+# name wins. Pennant numbers and years in service (they match the file's
+# ServiceDate): https://en.wikipedia.org/wiki/Independence-class_littoral_mission_vessel
+# and https://en.wikipedia.org/wiki/Istanbul-class_frigate (Izmir and Izmit are
+# SEST Collection Fixes' added variants, NAVY_VARIANTS there).
+UNNAMED_VARIANTS = {
+    ("vessel_names.ini", "[rsn_independence]"): {
+        f"Variant{i}": f"RSS {ship} {14 + i},{ship}" for i, ship in enumerate(
+            ("Sovereignty", "Unity", "Justice", "Indomitable", "Fortitude", "Dauntless",
+             "Fearless"), 2)},
+    ("vessel_names.ini", "[tcg_Istanbul]"): {
+        "Variant2": "TCG Izmir F-516,Izmir", "Variant3": "TCG Izmit F-517,Izmit"},
 }
 SQN = lambda n, name: [f"Squadron{i}={name}" for i in range(1, n + 1)]
 VAR = lambda n, name: [f"Variant{i}={name}" for i in range(1, n + 1)]
@@ -188,6 +208,12 @@ MISSING_NAMES = {
         "Liaoning carrier mod fits it: dipping sonar, torpedoes and rockets, now flown mostly "
         "for search and rescue. " + NOTE,
         "Squadron1=Ka-28 PLAN,Ka-28"]),
+    # RS-28 Sarmat silo (3859980738): the author names Type and Class, a key the
+    # game does not read, and no Default.
+    "ru_rs28_sarmat_silo": ("land_units_names.ini", [
+        "Type=ICBM", "Default=RS-28 Sarmat Silo,Sarmat Silo", "Variant1=15P778 Strategic Silo,Sarmat Silo",
+        "DefaultDescription=Russian Strategic Rocket Forces hardened silo with one RS-28 Sarmat "
+        "(SS-X-30), 2,000 to 8,000 nautical miles. " + NOTE]),
     # THE REDFOR MOD's update of 21 Dec 2026 (3732654992) adds an S-200 site
     # with newer radars, wp_sam_site_sa-5_modernized, and no name section for
     # it (capture of 23 Dec 2026). Named from the unit file's own first lines.
@@ -381,6 +407,14 @@ def parse(path):
     return out
 
 
+def name_files(tok, name):
+    """A mod's name file and the files of the folder of that name beside it
+    (language_en/aircraft_names/<uid>.ini), which the game reads as well."""
+    d = MODS / tok / "language_en"
+    f = d / name
+    return ([f] if f.is_file() else []) + sorted((d / f.stem).glob("*.ini"))
+
+
 def sest_keys(name):
     keys = set()
     for f in (ROOT / "integration").glob(f"*/SEST_*/language_en/{name}"):
@@ -417,8 +451,7 @@ def unnamed_units(order):
     named = {uid.lower() for uid in MISSING_NAMES}
     for tok in order:
         for name in FILES:
-            f = MODS / tok / "language_en" / name
-            if f.is_file():
+            for f in name_files(tok, name):
                 named |= {s[1:-1].lower() for s, k, _v in parse(f) if k == "Default"}
     for f in (ROOT / "integration").glob("*/SEST_*/language_en/*_names.ini"):
         if f.parts[-4] in ("dist", "name-fixes") and f.parents[1] != OUT:
@@ -470,8 +503,7 @@ def main():
     for name in FILES:
         winners = {}
         for tok in order:
-            f = MODS / tok / "language_en" / name
-            if f.is_file():
+            for f in name_files(tok, name):
                 for s, k, v in parse(f):
                     winners.setdefault((s, k), (v, tok))
         taken = sest_keys(name)
@@ -515,6 +547,12 @@ def main():
                     new = new.strip()
             if new != v:
                 out.setdefault(s, []).append((k, new, tok))
+        for (fn, s), names in UNNAMED_VARIANTS.items():
+            if fn != name or (s, "Default") not in winners:
+                continue
+            for k, new in names.items():
+                if (s, k) not in winners and (s, k) not in taken:
+                    out.setdefault(s, []).append((k, new, "unnamed"))
         reviewed, changed_reviews = reviewed_category_declarations(
             name, winners, vanilla_keys,
             {(s, k): (new, tok) for s, values in out.items() for k, new, tok in values})
