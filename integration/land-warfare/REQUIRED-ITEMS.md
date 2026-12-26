@@ -2,7 +2,8 @@
 
 Decided by the owner on 26 December 2026, after the play test on both game
 versions: Expanded Ground Forces (3847479552) and the DCM Construction Extension
-(3849094699) become Required Items in the update after MNO 1.2.10.
+(3849094699) become Required Items in the update after MNO 1.2.10. That is MNO 1.2.11 (`docs/releases/1.2.11`);
+everything below is done there.
 
 Done: `data/load-order.tokens.txt` (last two lines), `data/mod-catalog.json`,
 `data/workshop-keep.txt`, and the pages generated from them.
