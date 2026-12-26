@@ -85541,9 +85541,9 @@
       "eligible": 2648,
       "historical_known": 2648,
       "current_known": 2648,
-      "sest_eligible": 156,
-      "sest_historical_known": 156,
-      "sest_current_known": 156,
+      "sest_eligible": 157,
+      "sest_historical_known": 157,
+      "sest_current_known": 157,
       "unknown": []
     },
     "vessel": {
@@ -143064,8 +143064,8 @@
       {
         "kind": "weapon",
         "id": "usn_rgm-109e",
-        "owner": "3629144864",
-        "path": "mods-source/3629144864/ammunition/usn_rgm-109e.ini",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/usn_rgm-109e.ini",
         "category": "Land Attack",
         "type": "Missile",
         "historical": "733000",
