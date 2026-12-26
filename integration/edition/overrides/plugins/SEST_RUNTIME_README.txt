@@ -1,3 +1,12 @@
+MNO 1.2.11 | WHAT CHANGED (Runtime 1.22.1)
+F11 battle costs: the Euromod Anchorchain Expansion Pack now brings its own copy of Combat
+Cost Tracker. MNO's F11 window works with that copy, with the separate Combat Cost Tracker
+item, or with both. With both, one counts and the other stays quiet, so F11 opens one window.
+Expanded Ground Forces and the Construction Extension are Required Items now. The Shipyard's
+Ground card shows the front and the nation of each division, nations have their names of
+2028, and the campaign no longer starts with a row of "Enemy spotted" messages for places
+the Construction Extension has put on the map.
+
 MNO 1.2.10 | WHAT CHANGED (Runtime 1.22.0)
 Nuclear weapons in battle: every nuclear round, from the ICBMs to the older missiles and
 bombs, now has one rule for its blast. Damage weakens with distance from the centre, where

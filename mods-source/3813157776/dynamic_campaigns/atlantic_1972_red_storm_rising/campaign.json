@@ -1898,7 +1898,7 @@
     "guideLiftIslands": "Select the group and right-click an enemy port: every airfield here falls with its port.",
     "guideExampleInvade": "The Northern Fleet Landing Group carries 6 battalions (three Alligators, 2 each). Tromsø, a minor port, is held by a garrison of 2; Norfolk, a naval base and depot, by 3. Bring gun escorts: their fire adds up to 50 %.",
     "guideDeckRates": "the enemy's Forrestal 8, Enterprise 10; your Moskva and Leningrad are helicopter cruisers and launch nothing on the map",
-    "guideExampleCarrier": "Your Moskva and Leningrad carry only helicopters, and helicopters lost can't be replaced: keep them out of the enemy's air. Their magazines refill in port at a naval base, from its aviation stores. The enemy's Forrestal has her losses made good in port at a depot of his, such as Norfolk.",
+    "guideExampleCarrier": "Your Moskva and Leningrad carry only helicopters; those lost come back aboard after the battle. Their magazines refill in port at a naval base, from its aviation stores. The enemy's Forrestal has her losses made good in port at a depot of his, such as Norfolk.",
     "guideReplen": "The Kazbek (fuel) and the Boris Chilikin (fuel and some weapons) are in the Shipyard panel, under Replenishment (their card says what each carries). In a friendly port they load from its stock, never taking it below half of what it should hold.",
     "guideTanker": "You have no tanker aircraft in this campaign: the game has no Soviet tanker of 1972, and the enemy has none on land either (his carriers' KA-3Bs aren't campaign tankers). How a tanker works:",
     "guideExampleStrike": "The twelve MiG-27s of Black Sea Frontal Strike at Varna Airport with a Strike loadout on Çiğli before the Istanbul landing: fewer fighters to meet your landing ships.",
@@ -1918,7 +1918,7 @@
     "messageVictory": "Victory. Every base outside the United States and Canada is ours: the campaign is won.",
     "messageDefeat": "Defeat. The enemy holds every base we had beyond the Soviet Union and the Warsaw Pact countries: the campaign is lost.",
     "sitrepNote": "The clock is paused: Space starts it",
-    "sitrepNoteTip": "Press Space, or Play in the time controls (top right), to start the clock. New to the campaign? The Guide (the book at the bottom of the left strip) starts with your first hour."
+    "sitrepNoteTip": "Press Space, or Play in the time controls (top right), to start the clock. New to the campaign? The Guide (the book at the bottom of the left bar) starts with your first hour."
   },
   "story": {
     "opening": {

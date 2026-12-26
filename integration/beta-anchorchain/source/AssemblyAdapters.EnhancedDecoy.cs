@@ -70,6 +70,13 @@
 //    scan loop and the lock selection), so that transpiler is null too. The
 //    EnterRadar/ExitRadar prefix and finalizer stay, and the same filter on
 //    createListOfPotentialContacts still applies.
+// The 26 Dec 2026 image (726736c4) is the same patch list built with a newer
+// compiler: an empty Type[] is Array.Empty<Type>() instead of a new array, and
+// a filled one is duplicated on the stack instead of kept in a local. Patches,
+// Validate and ManualChaff differ in size for that reason only; each site
+// check below accepts the two inspected shapes and nothing else. Its other
+// changes (terrain height through ACPack.Compatibility.TerrainHeight, a guard
+// around effect audio) touch no rewritten site.
 // The other transpilers (LockLossFilter, DefenseFilter, CiwsFilter,
 // ContactConstructor, IgnoreFilter on createListOfPotentialContacts) match
 // 261123 as written and are judged by the author's own Hooks.Validate
@@ -91,6 +98,8 @@ public static partial class BetaAssemblyPolicy
     internal const string EnhancedDecoyHash = "7cd4f160dae75147a84bcc671d791db3012278497decffe80431d262d9ad7548";
     // AC pack 15 Dec 2026 (Workshop 3784474738): only NativeVisualRig.Update changed.
     internal const string EnhancedDecoy1215Hash = "9cc054a86c0438ac8134d893eb8c4e6f6ff9a4c036821aadf8bcd54fab0044ef";
+    // AC pack 26 Dec 2026: rebuilt with a newer compiler, terrain height helper, effect audio guard.
+    internal const string EnhancedDecoy1226Hash = "726736c4dc799a2276b74a07b95fa2a5b30e911363fd65d872a46bca77589a1c";
     internal const string EnhancedDecoyAudit = "chaff-attacher-field=1, chaff-attacher-read=2, chaff-band-ammo=33, cloud-launch-signature=1, " +
         "countermeasure-gate-target=1, effect-cartridges-signature=1, expiry-filter-off=1, flare-pass-through=3, launch-band-target=1, " +
         "locations=2, manual-band-signature=1, own-launch-band=5, own-ready-band=4, radar-ignore-filter-off=1, ready-band-target=1, " +
@@ -98,7 +107,7 @@ public static partial class BetaAssemblyPolicy
     private const string EnhancedDecoyHooks = "EnhancedDecoyMod.Hooks";
 
     private static ImageAdapter EnhancedDecoyAdapter() => new ImageAdapter {
-        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash, EnhancedDecoy1215Hash },
+        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash, EnhancedDecoy1215Hash, EnhancedDecoy1226Hash },
         RequireNative = EnhancedDecoyRequireNative,
         RewriteMethod = EnhancedDecoyRewrite,
         ExpectedAudit = EnhancedDecoyAudit,
@@ -339,9 +348,17 @@ public static partial class BetaAssemblyPolicy
             return false;
         }
         var writer = method.Body.GetILProcessor();
-        // name; ldc.i4.0; newarr Type; call Hooks::Method -> one-type array.
+        // Array.Empty<Type>(), the newer compiler's empty type list.
+        bool EmptyTypes(Instruction i) => i?.OpCode == OpCodes.Call && i.Operand is GenericInstanceMethod e && e.Name == "Empty" &&
+            e.DeclaringType.FullName == "System.Array" && e.GenericArguments.Count == 1 && e.GenericArguments[0].FullName == "System.Type";
+        // name; (ldc.i4.0; newarr Type | Array.Empty<Type>()); call Hooks::Method -> one-type array.
         void OneType(Instruction name, string typeName, string newName, string count)
         {
+            if (EmptyTypes(name.Next)) {
+                // Spelled out as the older compiler wrote it, so one path follows.
+                name.Next.OpCode = OpCodes.Ldc_I4_0; name.Next.Operand = null;
+                writer.InsertAfter(name.Next, Instruction.Create(OpCodes.Newarr, scope.Module.ImportReference(((MethodReference)name.Previous.Operand).ReturnType)));
+            }
             var length = name.Next; var array = length.Next; var call = array.Next;
             if (length.OpCode != OpCodes.Ldc_I4_0 || array.OpCode != OpCodes.Newarr || (array.Operand as TypeReference)?.FullName != "System.Type" ||
                 !IsHooksMethod(call) || !IsTypeOf(name.Previous, null))
@@ -353,28 +370,32 @@ public static partial class BetaAssemblyPolicy
                 Instruction.Create(OpCodes.Stelem_Ref) }) writer.InsertBefore(call, extra);
             scope.Count(count);
         }
-        // name; ldc.i4.N; newarr Type; stloc V; (ldloc V; ldc.i4.k; ldtoken; call; stelem.ref) x N; ldloc V; call Hooks::Method -> append one type.
+        // name; ldc.i4.N; newarr Type; [stloc V]; (load; ldc.i4.k; ldtoken; call; stelem.ref) x N; [ldloc V]; call Hooks::Method
+        // -> append one type. The array is loaded from the local V, or with dup and no local by the newer compiler.
         void AppendType(Instruction name, int count, string[] expected, string typeName, string counter)
         {
             var length = name.Next; var array = length.Next; var store = array.Next;
-            var parts = new List<Instruction>(); var cursor = store.Next;
-            for (int k = 0; k < count * 5 + 2; k++) { parts.Add(cursor); cursor = cursor?.Next; }
-            var local = store.Operand as VariableDefinition;
+            var local = store?.OpCode == OpCodes.Stloc_S ? store.Operand as VariableDefinition : null;
+            bool Load(Instruction i) => local != null ? i.OpCode == OpCodes.Ldloc_S && i.Operand == local : i.OpCode == OpCodes.Dup;
+            var parts = new List<Instruction>(); var cursor = local != null ? store.Next : store;
+            for (int k = 0; k < count * 5 + (local != null ? 2 : 1); k++) { parts.Add(cursor); cursor = cursor?.Next; }
             bool ok = (length.OpCode.Code == Code.Ldc_I4_1 && count == 1 || length.OpCode.Code == Code.Ldc_I4_3 && count == 3) &&
                 array.OpCode == OpCodes.Newarr && (array.Operand as TypeReference)?.FullName == "System.Type" &&
-                store.OpCode == OpCodes.Stloc_S && local != null && parts.All(p => p != null) && IsTypeOf(name.Previous, null);
+                parts.All(p => p != null) && IsTypeOf(name.Previous, null);
             for (int k = 0; ok && k < count; k++) {
                 var p = parts.Skip(k * 5).Take(5).ToArray();
-                ok = p[0].OpCode == OpCodes.Ldloc_S && p[0].Operand == local && p[1].OpCode.Code == Code.Ldc_I4_0 + k &&
+                ok = Load(p[0]) && p[1].OpCode.Code == Code.Ldc_I4_0 + k &&
                     p[2].OpCode == OpCodes.Ldtoken && (p[2].Operand as TypeReference)?.FullName == expected[k] &&
                     p[3].OpCode == OpCodes.Call && p[3].Operand is MethodReference h && h.Name == "GetTypeFromHandle" &&
                     p[4].OpCode == OpCodes.Stelem_Ref;
             }
-            var last = parts[count * 5]; var call = parts[count * 5 + 1];
-            if (!ok || last.OpCode != OpCodes.Ldloc_S || last.Operand != local || !IsHooksMethod(call))
+            // The instruction after the last element: the array's final load, or the call itself.
+            var last = parts[count * 5]; var call = parts[parts.Count - 1];
+            if (!ok || local != null && !Load(last) || !IsHooksMethod(call))
                 throw new InvalidOperationException("Inspected Enhanced Decoy patch target changed in " + at + ": " + name.Operand);
             length.OpCode = count == 1 ? OpCodes.Ldc_I4_2 : OpCodes.Ldc_I4_4;
-            foreach (var extra in new[] { Instruction.Create(OpCodes.Ldloc_S, local), Instruction.Create(count == 1 ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_3),
+            foreach (var extra in new[] { local != null ? Instruction.Create(OpCodes.Ldloc_S, local) : Instruction.Create(OpCodes.Dup),
+                Instruction.Create(count == 1 ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_3),
                 Instruction.Create(OpCodes.Ldtoken, Native(typeName)), Instruction.Create(OpCodes.Call, (MethodReference)name.Previous.Operand),
                 Instruction.Create(OpCodes.Stelem_Ref) }) writer.InsertBefore(last, extra);
             scope.Count(counter);
@@ -382,7 +403,7 @@ public static partial class BetaAssemblyPolicy
         if (kind == "validate") {
             // launchChaffEffect is the name its ordering check compares.
             var name = sites.SingleOrDefault(i => Name(i, "launchChaffCloud"));
-            if (method.Body.CodeSize != 695 || sites.Count != 2 || name == null || !IsTypeOf(name.Previous, "SeaPower.ChaffAttacher") ||
+            if (method.Body.CodeSize != 695 && method.Body.CodeSize != 661 || sites.Count != 2 || name == null || !IsTypeOf(name.Previous, "SeaPower.ChaffAttacher") ||
                 sites.Count(i => Name(i, "launchChaffEffect")) != 1)
                 throw new InvalidOperationException("Inspected Enhanced Decoy hook validator changed");
             OneType(name, "System.Int32", null, "cloud-launch-signature");
@@ -396,7 +417,7 @@ public static partial class BetaAssemblyPolicy
                 throw new InvalidOperationException("Inspected Enhanced Decoy patch list changed: " + name);
             return found[0];
         }
-        if (method.Body.CodeSize != 2271 || sites.Count != 9)
+        if (method.Body.CodeSize != 2271 && method.Body.CodeSize != 2139 || sites.Count != 9)
             throw new InvalidOperationException("Inspected Enhanced Decoy patch list changed");
         OneType(Site("readyToLaunch", "SeaPower.WeaponSystemChaff"), "SeaPower.DecoyBand", "ReadyToLaunch", "ready-band-target");
         OneType(Site("launchChaff", "SeaPower.WeaponSystemChaff"), "SeaPower.DecoyBand", null, "launch-band-target");
@@ -410,9 +431,13 @@ public static partial class BetaAssemblyPolicy
             bool Arg(Instruction i, string value) => value == null ? i.OpCode == OpCodes.Ldnull : Name(i, value);
             var post = transpiler.Previous; var pre = post?.Previous; var call = pre?.Previous;
             var final = transpiler.Next; var spec = final?.Next; var add = spec?.Next;
+            // Back over the type list: an empty array, Array.Empty<Type>(), or
+            // a filled array last loaded from its local or stored through dup.
             var name = call?.Previous?.OpCode == OpCodes.Newarr ? call.Previous.Previous.Previous :
-                call?.Previous?.OpCode == OpCodes.Ldloc_S ? call.Previous : null;
-            while (name != null && !(name.OpCode == OpCodes.Ldstr && name.Next?.OpCode.Code >= Code.Ldc_I4_0 && name.Next.OpCode.Code <= Code.Ldc_I4_8))
+                EmptyTypes(call?.Previous) ? call.Previous.Previous :
+                call?.Previous?.OpCode == OpCodes.Ldloc_S || call?.Previous?.OpCode == OpCodes.Stelem_Ref ? call.Previous : null;
+            while (name != null && !(name.OpCode == OpCodes.Ldstr && (EmptyTypes(name.Next) ||
+                name.Next?.OpCode.Code >= Code.Ldc_I4_0 && name.Next.OpCode.Code <= Code.Ldc_I4_8)))
                 name = name.Previous;
             if (!IsHooksMethod(call) || !Arg(pre, prefix) || !Arg(post, postfix) || !Arg(final, finalizer) || name == null || !Name(name, target) ||
                 !IsTypeOf(name.Previous, null) || name.Previous.Previous.Previous?.OpCode != OpCodes.Ldloc_3 ||
@@ -524,10 +549,10 @@ public static partial class BetaAssemblyPolicy
             if (method.Name == "LauncherReady" ? method.Body.CodeSize != 81 || method.ReturnType.FullName != "System.Void" ||
                     Types(method) != "SeaPower.WeaponSystemChaff __instance,System.Boolean& __result" ||
                     il[0].OpCode != OpCodes.Ldarg_0 || !Calls(il[1], "EnhancedDecoyMod.ChaffLaunchPolicy", "ScopeReady")
-                : method.Body.CodeSize != 160 || method.ReturnType.FullName != "System.Void" ||
+                : method.Body.CodeSize != 160 && method.Body.CodeSize != 158 || method.ReturnType.FullName != "System.Void" ||
                     Types(method) != "SeaPower.ObjectBase __instance,System.Boolean message,EnhancedDecoyMod.Hooks/ManualChaffState& __state" ||
                     il[0].OpCode != OpCodes.Ldarg_2 || !(il[1].OpCode == OpCodes.Newobj && il[1].Operand is MethodReference ctor &&
-                        ctor.DeclaringType.FullName == "EnhancedDecoyMod.Hooks/ManualChaffState") || il[2].OpCode != OpCodes.Stloc_1)
+                        ctor.DeclaringType.FullName == "EnhancedDecoyMod.Hooks/ManualChaffState") || il[2].OpCode != (method.Body.CodeSize == 160 ? OpCodes.Stloc_1 : OpCodes.Dup))
                 Changed();
             method.Parameters.Add(band);
             // Flare: return before the author's body.

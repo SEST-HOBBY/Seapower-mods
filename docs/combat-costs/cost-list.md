@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2648 | 2648 | 2648 |
-| vessel | 1151 | 1151 | 1151 |
-| aircraft | 1025 | 1025 | 1025 |
+| weapon | 2649 | 2649 | 2649 |
+| vessel | 1152 | 1152 | 1152 |
+| aircraft | 1026 | 1026 | 1026 |
 | land | 629 | 629 | 629 |
 
-Preserved 7750 pre-existing usable price fields. Filled 3156 missing fields. No acquisition-point field was used as USD.
+Preserved 7754 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -160,6 +160,7 @@ Preserved 7750 pre-existing usable price fields. Filled 3156 missing fields. No 
 | `eu_brimstone_mmw` | ATGM | 150000 | 220000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `eu_cal_05in` | Gun | 0.4 | 4.6 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `eu_cal_27mm` | Gun | 5.4 | 46 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `eu_hydef` | SAM | 2500000 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `eu_iris-t` | AAM | 400000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `eu_iris-t_LQS` | AAM | 400000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `eu_kepd_350` | ASM | 940000 | 1750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2896,6 +2897,7 @@ Preserved 7750 pre-existing usable price fields. Filled 3156 missing fields. No 
 | `ger_ffg_f126_ffbnw` | FFG | 1500000000 | 2200000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_ffg_f127` | FFG | 3464000000 | 3808000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_ffg_f127_batch2` | FFG | 3464000000 | 3808000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ger_ffg_MEKO_A-400_AMD` | FFG | 3464000000 | 3808000000 | historical: existing usable value preserved (reviewed catalog mapping: ger_ffg_f127); current: existing usable value preserved (reviewed catalog mapping: ger_ffg_f127) | counted |
 | `ger_fsg_k130_batch1_early` | FSG | 85000000 | 218000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_fsg_k130_batch1_late` | FSG | 85000000 | 218000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_fsg_k130_batch2` | FSG | 85000000 | 218000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4161,6 +4163,7 @@ Preserved 7750 pre-existing usable price fields. Filled 3156 missing fields. No 
 | `haf_f-16c_b52a` | Aircraft | 18800000 | 60000000 | historical: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote) | counted |
 | `haf_f-16c_b52p` | Aircraft | 18800000 | 60000000 | historical: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote) | counted |
 | `haf_f-16c_viper` | Aircraft | 18800000 | 60000000 | historical: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote) | counted |
+| `haf_f-16d_b52a` | Aircraft | 18800000 | 60000000 | historical: existing usable value preserved (reviewed catalog mapping: haf_f-16c-bl52plus); current: existing usable value preserved (reviewed catalog mapping: haf_f-16c-bl52plus) | counted |
 | `haf_f-4e_aup` | Aircraft | 3300000 | 37500000 | historical: catalog comparator estimate (design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote) | counted |
 | `haf_mirage_2000-5` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (reviewed catalog mapping: gre_m2k-5_mk2_late); current: existing usable value preserved (reviewed catalog mapping: gre_m2k-5_mk2_late) | counted |
 | `haf_mirage_2000-5bg` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (reviewed catalog mapping: gre_m2k-5_bg); current: existing usable value preserved (reviewed catalog mapping: gre_m2k-5_bg) | counted |

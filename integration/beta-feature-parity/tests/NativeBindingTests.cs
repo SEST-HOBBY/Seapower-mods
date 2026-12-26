@@ -42,6 +42,7 @@ class Probe {
    rt.GetType("Sest.RuntimeFixes.F11CombatCosts",true).GetMethod("Bind",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{tracker});
    Console.WriteLine("PASS F11CombatCosts.Bind Tracker 0.8 visibility");
   } catch(Exception e) { while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL tracker overlay bind "+e);fails++; }
+  fails+=TwoTrackers(args,rt,tracker);
   foreach(string name in new[]{"GameApi","VesselApi"}) {
    try { var type=tracker.GetType("WeaponCostsMod."+name,true);
     var values=name=="GameApi"?new object[]{game}:new object[]{game,(Action<string>)(x=>Console.WriteLine("TRACKER "+x))};
@@ -59,6 +60,45 @@ class Probe {
   if(wheel==null || wheel.ReturnType!=typeof(void)) {Console.WriteLine("FAIL deferred map wheel hook");fails++;} else Console.WriteLine("PASS deferred map wheel hook");
   fails+=PopOutProvenance(args,rt);
   return fails==0?0:1;
+ }
+ // From 26 Dec 2026 the Anchorchain Expansion Pack carries the tracker too, as
+ // CombatCosts.ACPack, so both can be loaded: MNO binds one and the other
+ // stands aside (its Update and OnGUI skipped), whichever loaded first.
+ static int TwoTrackers(string[] args,Assembly rt,Assembly alone) {
+  int fails=0;const BindingFlags S=BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.Public;
+  void Check(bool ok,string what){Console.WriteLine((ok?"PASS ":"FAIL ")+what);if(!ok)fails++;}
+  var costs=rt.GetType("Sest.RuntimeFixes.F11CombatCosts",true);
+  var choose=costs.GetMethod("ChooseTracker",S);
+  int Choose(string[] h,bool[] r)=>(int)choose.Invoke(null,new object[]{h,r,new[]{"old","new"}});
+  Check(Choose(new[]{"x"},new[]{true})==-1,"no reviewed tracker: none chosen");
+  Check(Choose(new[]{"x","old"},new[]{true,false})==1,"an unreviewed tracker loaded first does not hide a reviewed one");
+  Check(Choose(new[]{"new","old"},new[]{true,true})==0 && Choose(new[]{"old","new"},new[]{true,true})==1,"both started: the newer reviewed tracker, in either load order");
+  Check(Choose(new[]{"new","old"},new[]{false,true})==1,"a tracker that started comes before one that only loaded");
+  var named=costs.GetMethod("IsTrackerName",S);
+  Check((bool)named.Invoke(null,new object[]{"CombatCosts"}) && (bool)named.Invoke(null,new object[]{"CombatCosts.ACPack"}) && !(bool)named.Invoke(null,new object[]{"Combat"}),"both tracker assemblies wake the F11 scan");
+  string file=Path.Combine(args[2],"3784474738","CombatCosts.dll");
+  if(!File.Exists(file)){Console.WriteLine("NOT RUN pack tracker: this capture's Anchorchain Expansion Pack has none");return fails;}
+  try {
+   var reviewed=(string[])rt.GetType("Sest.RuntimeFixes.AuthorImages",true).GetField("CombatCosts",S).GetValue(null);
+   Check(Array.IndexOf(reviewed,Sha(file))>=0,"the pack's tracker is a reviewed image");
+   var pack=Assembly.LoadFrom(file);
+   Check(pack!=alone && pack.GetName().Name=="CombatCosts.ACPack" && alone.GetName().Name=="CombatCosts","both trackers load side by side");
+   costs.GetMethod("Bind",S).Invoke(null,new object[]{pack});
+   Check(true,"F11CombatCosts.Bind on the pack's tracker");
+   foreach(var a in new[]{alone,pack}) {
+    var started=a.GetType("WeaponCostsMod.Plugin",true).GetField("started",S);
+    Check(started!=null && started.FieldType==typeof(bool),a.GetName().Name+" says whether its plugin started");
+   }
+   costs.GetMethod("StandAside",S).Invoke(null,new object[]{alone,Sha(Path.Combine(args[2],"3807187341","CombatCosts.dll"))});
+   int quiet=0;
+   foreach(string name in new[]{"Update","OnGUI"}) foreach(var a in new[]{alone,pack}) {
+    var info=HarmonyLib.Harmony.GetPatchInfo(a.GetType("WeaponCostsMod.Overlay",true).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public));
+    bool stands=info!=null && System.Linq.Enumerable.Any(info.Prefixes,p=>p.PatchMethod.Name=="Quiet");
+    if(stands==(a==alone))quiet++;
+   }
+   Check(quiet==4,"only the other tracker's Update and OnGUI stand aside");
+  } catch(Exception e){while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL two trackers "+e);fails++;}
+  return fails;
  }
  // Group Manager 0.2.22 needs no rewrite and loads from its Workshop file.
  // The pop-out bridge must hash the Workshop file the loader recorded for an

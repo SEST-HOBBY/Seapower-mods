@@ -9,7 +9,9 @@ There is no `AnchorChain.dll` in the folder. Under Keel, Anchor Chain mods run a
 
 MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKeel.dll. Keel finds the preparer through assembly metadata and calls it by reflection with BCL types only. MNO Compat finds Keel's `SeaPowerKeel.Keel.SourceOf` by reflection.
 
-Published as item 3857664985; version 1.2.3 went up on 26 December 2026 (`docs/releases/1.2.10`) with 49 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+Published as item 3857664985; version 1.2.4 went up on 26 December 2026 (`docs/releases/1.2.11`) with 53 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+
+New in 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range of the Euromod Anchorchain Expansion Pack of 26 December 2026 on the beta. The earlier hashes stay claimed.
 
 New in 1.2.3: [CT] UNREP, [CT] Controls & Settings and six Alpine parts on the beta (below), and the Dynamic Campaign Construction Extension 0.9.2 (Workshop 3849094699) on Dynamic Campaign Mod 1.0.7 (`src/Preparer/KeelReview.Construction.cs`, bridges in `src/Compat/CampaignAddOns.cs`, `tests/ConstructionTests.cs`). It is the first adapter that runs on every game build (`AnyGameBuild`), because the fault is between two mods: it asks for a fitting `DynamicCampaignMod.dll` in the same mods folder at every start and leaves the add-on as published without one.
 

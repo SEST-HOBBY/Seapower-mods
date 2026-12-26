@@ -40,7 +40,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (229): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (231): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -86,6 +86,8 @@ shared file wins for the mods above.
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor
   3558173926    David's Sling
+  3849094699    DCM Construction Extension
+  3847479552    DCM: Expanded Ground Forces
   3760871384    Dingtools Weapon Pack
   3813157776    Dynamic Campaign Mod
   3813033771    EC-2 Stand Off Jammer

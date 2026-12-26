@@ -27,11 +27,13 @@ public static partial class BetaAssemblyPolicy
     internal const string MultiStageChaffHash = "33a8841b0884bc7effaa59700f3c852e151d1d9bf0e7263b4f3a22a07c9b98f3";
     // AC pack 15 Dec 2026: effect clean-up, smoke trail and motor light changed.
     internal const string MultiStageChaff1215Hash = "8e6c849f0e2212daf0453b0b21d9326cc9ee7741cae77478055018e533f76894";
+    // AC pack 26 Dec 2026: rebuilt; every rewritten site and count is as before.
+    internal const string MultiStageChaff1226Hash = "dffff87665fcd13ca22e34a970c741a90d68fd72ff42f187a33e3d4f70a64041";
     internal const string MultiStageChaffAudit = "chaff-ammo-discard=1, chaff-cartridges=1, chaff-validate-signature=1, locations=2";
     private const string MultiStagePayloadApi = "MultiStageMissilesAnchorChain.SubmunitionPayloadApi";
 
     private static ImageAdapter MultiStageChaffAdapter() => new ImageAdapter {
-        Name = "MultiStageChaff", Hashes = new[] { MultiStageChaffHash, MultiStageChaff1215Hash },
+        Name = "MultiStageChaff", Hashes = new[] { MultiStageChaffHash, MultiStageChaff1215Hash, MultiStageChaff1226Hash },
         RequireNative = MultiStageChaffRequireNative,
         RewriteMethod = MultiStageChaffRewrite,
         RewriteCall = MultiStageChaffCall,

@@ -1,6 +1,6 @@
 SOUTHERN WATCH / SOUTHERN REACH / RED LINE / SULU LINE / MAKRAN LINE / NORTHERN WATCH - the load order this was built against
 
-225 entries, top of the list first. The Mod Manager's own
+227 entries, top of the list first. The Mod Manager's own
 order is what the game uses; this is a copy to check yours against,
 not something the game reads.
 
@@ -245,4 +245,6 @@ bottom as you had them.
  223. 3851022357    [CT] TRAM
  224. 3839698527    Controls & Settings
  225. 3817593145    [CT] UNREP
+ 226. 3847479552    DCM: Expanded Ground Forces
+ 227. 3849094699    DCM Construction Extension
 

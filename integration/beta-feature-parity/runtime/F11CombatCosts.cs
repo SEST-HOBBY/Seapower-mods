@@ -119,9 +119,58 @@ internal static class F11CombatCosts
 
 	private static void TrackerLoaded(object sender, AssemblyLoadEventArgs args)
 	{
-		if (string.Equals(args.LoadedAssembly.GetName().Name, "CombatCosts", StringComparison.OrdinalIgnoreCase))
+		if (IsTrackerName(args.LoadedAssembly.GetName().Name))
 			Interlocked.Exchange(ref trackerPending, 1);
 	}
+
+	// The author ships the tracker on its own (assembly CombatCosts) and, from
+	// 26 Dec 2026, inside the Anchorchain Expansion Pack (CombatCosts.ACPack).
+	internal static bool IsTrackerName(string name) =>
+		name != null && name.StartsWith("CombatCosts", StringComparison.OrdinalIgnoreCase);
+
+	// Both trackers can be on at once, and each would answer F11 with its own
+	// panel. MNO uses one: a tracker whose plugin started before one that only
+	// loaded, then the image later in the reviewed list (the newer version).
+	// -1 when none is reviewed. Pure, so the tests can call it.
+	internal static int ChooseTracker(string[] hashes, bool[] started, string[] reviewed)
+	{
+		int best = -1, bestRank = -1;
+		for (int i = 0; i < hashes.Length; i++)
+		{
+			int listed = Array.IndexOf(reviewed, hashes[i]);
+			if (listed < 0) continue;
+			int rank = listed + (started[i] ? reviewed.Length : 0);
+			if (rank > bestRank) { best = i; bestRank = rank; }
+		}
+		return best;
+	}
+
+	private static bool Started(Assembly tracker)
+	{
+		var field = tracker.GetType("WeaponCostsMod.Plugin", throwOnError: false)?.GetField("started", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+		return field != null && field.FieldType == typeof(bool) && (bool)field.GetValue(null);
+	}
+
+	private static Assembly bound;
+	private static readonly System.Collections.Generic.HashSet<Assembly> aside = new System.Collections.Generic.HashSet<Assembly>();
+
+	// A second reviewed tracker neither polls F11 nor draws. Its files, its
+	// settings and the game are untouched; an unreviewed one is left alone.
+	private static void StandAside(Assembly tracker, string hash)
+	{
+		if (!aside.Add(tracker)) return;
+		if (Array.IndexOf(AuthorImages.CombatCosts, hash) < 0)
+		{
+			Api.Log("A second Combat Cost Tracker " + hash + " is not reviewed and keeps its own F11 panel; untick one of the two in the Mod Manager.");
+			return;
+		}
+		Type type = Api.Type(tracker, "WeaponCostsMod.Overlay");
+		Api.Hooks(Api.Method(type, "Update", typeof(void)), typeof(F11CombatCosts), "Quiet", null, "io.github.sest-hobby.second-cost-tracker");
+		Api.Hooks(Api.Method(type, "OnGUI", typeof(void)), typeof(F11CombatCosts), "Quiet", null, "io.github.sest-hobby.second-cost-tracker");
+		Api.Log("Two Combat Cost Trackers are on: " + tracker.GetName().Name + " " + tracker.GetName().Version + " stands aside, one F11 window remains.");
+	}
+
+	internal static bool Quiet() => false;
 
 	internal static void PollMenus()
 	{
@@ -138,8 +187,9 @@ internal static class F11CombatCosts
 
 	private static void AttachTracker()
 	{
-		if (attached || stopped) return;
-		if (Now < nextAttach && Volatile.Read(ref trackerPending) == 0)
+		if (stopped) return;
+		// Once attached, only a tracker that loads later needs a look.
+		if (Volatile.Read(ref trackerPending) == 0 && (attached || Now < nextAttach))
 		{
 			return;
 		}
@@ -148,39 +198,50 @@ internal static class F11CombatCosts
 		// forward; the timed rescan is only the fallback for a renamed image,
 		// so it need not walk every loaded assembly each second.
 		nextAttach = Now + 5.0;
-		Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-		foreach (Assembly assembly in assemblies)
+		try
 		{
-			if (assembly.GetType("WeaponCostsMod.Overlay", throwOnError: false) == null)
+			var found = new System.Collections.Generic.List<Assembly>();
+			foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+				if (assembly.GetType("WeaponCostsMod.Overlay", throwOnError: false) != null) found.Add(assembly);
+			if (found.Count == 0) return;
+			var hashes = new string[found.Count];
+			var started = new bool[found.Count];
+			for (int i = 0; i < hashes.Length; i++)
 			{
-				continue;
+				hashes[i] = Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(found[i]));
+				started[i] = Started(found[i]);
 			}
-			try
+			if (!attached)
 			{
-				string text = Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly));
-				if (Array.IndexOf(AuthorImages.CombatCosts, text) < 0)
+				int choice = ChooseTracker(hashes, started, AuthorImages.CombatCosts);
+				if (choice < 0)
 				{
 					stopped = true;
 					AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
 					detailsAvailable = true;
-					Api.Log("Compact tracker retained, no hooks on uninspected Combat Cost Tracker " + text + ". Shift+F11 opens separate MNO details.");
-					break;
+					Api.Log("Compact tracker retained, no hooks on uninspected Combat Cost Tracker " + string.Join(", ", hashes) + ". Shift+F11 opens separate MNO details.");
+					return;
 				}
-				AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
-				Bind(assembly);
-				Type type = Api.Type(assembly, "WeaponCostsMod.Overlay");
+				bound = found[choice];
+				Bind(bound);
+				Type type = Api.Type(bound, "WeaponCostsMod.Overlay");
 				Api.Postfix(Api.Method(type, "Update", typeof(void)), typeof(F11CombatCosts), "AfterUpdate", "io.github.sest-hobby.cumulative-combat-costs");
 				Api.Hooks(Api.Method(type, "OnGUI", typeof(void)), typeof(F11CombatCosts), "BeforeGUI", null, "io.github.sest-hobby.cumulative-combat-costs");
 				Api.Log("F11 campaign combat costs installed: compact mission panel with a Details switch to the full window, and complete scrollable campaign history");
-				break;
 			}
-			catch (Exception error)
+			for (int i = 0; i < hashes.Length; i++)
 			{
-				stopped = true;
-				attached = false;
-				Api.LogFailure("F11 campaign totals not installed; original tracker retained", error);
-				break;
+				if (found[i] == bound) continue;
+				try { StandAside(found[i], hashes[i]); }
+				catch (Exception error) { Api.LogFailure("The second Combat Cost Tracker keeps its own F11 panel", error); }
 			}
+		}
+		catch (Exception error)
+		{
+			AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
+			stopped = true;
+			attached = false;
+			Api.LogFailure("F11 campaign totals not installed; original tracker retained", error);
 		}
 	}
 

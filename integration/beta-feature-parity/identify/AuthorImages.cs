@@ -29,6 +29,7 @@ internal static class AuthorImages
     internal static readonly string[] CombatCosts = {
         "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc", // 0.8.0 (played 2026-10-27)
         "961413d14081cf5919b82786909dfe162103355a06ea575b4691b420d29dcfa9", // 0.8.1 (reviewed 2026-12-22)
+        "f32511855543d3e15cd49b3c46b2a6cc499813a64f3f3acc6404c27abd35f4bd", // 0.8.2, in the Anchorchain Expansion Pack (3784474738) (reviewed 2026-12-26)
     };
 
     // Coordinated Strike Tool (Workshop 3806686336): Runtime: Coordinated Strike refinements
@@ -46,6 +47,7 @@ internal static class AuthorImages
     internal static readonly string[] EnhancedUIMod = {
         "37b9301de2f6d19cd5bd7e16f5042aca6eb80979313b3c84a3a26be106ec6f95", // 27 Oct 2026 capture (played 2026-10-27)
         "377864a6acc1313569eaf949aecf2d28590fa0e04e49ab73d7b1b3446ab6b08a", // 0.2.4 (reviewed 2026-12-15)
+        "2e5c663b964c3eb190aec09218a62269299fe64829dc058ee155071e0ac63f57", // 26 Dec 2026 capture (reviewed 2026-12-26)
     };
 
     // Identify Expanded (Workshop 3790594162): Identify Data Paths: settings and audio paths; UI Follow-up: timing observations

@@ -25,16 +25,19 @@ public static partial class BetaAssemblyPolicy
     // AC pack 15 Dec 2026 (Workshop 3784474738).
     internal const string Missile1215Hash = "3b1183208a9b6276e44b09b571393595f5521b2b4d1aadaa21fd203baddd3a52";
     internal const string TestRange1215Hash = "4bf019e53538f4a5a0fb0e24add81ce6ea9555c6201a3fdff5bc4a9876c277ab";
+    // AC pack 26 Dec 2026: rebuilt; every rewritten site and count is as before.
+    internal const string Missile1226Hash = "f35324b9e3858893cde1e08aff833468bb54f212d75a88125058fb728ae65ece";
+    internal const string TestRange1226Hash = "c1a992511d557811c8907a1e4fbfe7638373014b485951cdc20664df9df75052";
 
     private static ImageAdapter MissileControlCurrentAdapter() => new ImageAdapter {
-        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash, Missile1215Hash },
+        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash, Missile1215Hash, Missile1226Hash },
         RequireNative = CurrentSteeringNative,
         RewriteMethod = CurrentSteeringRewrite,
         ExpectedAudit = "locations=2, steering-g-load=1",
     };
 
     private static ImageAdapter TestRangeCurrentAdapter() => new ImageAdapter {
-        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash, TestRange1215Hash },
+        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash, TestRange1215Hash, TestRange1226Hash },
         RequireNative = CurrentSensorNative,
         RewriteMethod = CurrentSensorRewrite,
         ExpectedAudit = "locations=2, sensor-range-argument=1",
