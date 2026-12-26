@@ -481,7 +481,7 @@ internal static class WorldOperations
     // excluded: it is shown in the bound subtitle.
     private static string[] dispatches = new string[0];
     private static Type unsupportedDispatchState;
-    private static bool IsRegional => S(definition,"id") == GcoCampaigns.World;
+    private static bool IsRegional => GcoCampaigns.IsWorld(S(definition,"id"));
 
     internal static string Signature()
     {
@@ -611,7 +611,7 @@ internal static class WorldOperations
         v.AddDetail(CostLineKind.Body, "SUPPLIES: depot production feeds convoys; airlift moves urgent ammunition; loaded replenishment ships support forces at sea. Protect deliveries and raise a short base's supply priority. Credits fund purchases and are separate from physical stocks.");
         v.AddDetail(CostLineKind.Section, "CURRENT ADMIRALTY TASKS");
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
-        if (S(def, "id") == GcoCampaigns.World)
+        if (GcoCampaigns.IsWorld(S(def, "id")))
         {
             var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
             foreach (var task in support.Where(x => !orders.Take(4).Contains(x)).Take(3))

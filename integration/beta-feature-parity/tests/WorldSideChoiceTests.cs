@@ -220,7 +220,22 @@ static class WorldSideChoiceTests
         }
         choice.GetField("chosen", All).SetValue(null, "red");
         Check((string)Get(Get(Model(choice, definition, false, left), "_options"), "PlayerSideId") == alone, "outside this window's build the prefix changes nothing");
-        string map = Map(definition);
+        // The start window of a line-up of the player's own (WorldSidesRules.cs): China with the coalition, India against it.
+        var lineup = (Dictionary<string, string>)Call(choice, null, "Lineup", definition);
+        lineup["China"] = "blue"; lineup["India"] = "red"; lineup["Japan"] = "neutral";
+        object made = Call(choice, null, "Make", Path.GetFullPath(args[3]), lineup);
+        Check((bool)Call(choice, null, "IsWorld", made), "a line-up of the player's own is GCO");
+        foreach (string id in new[] { "red", "blue" })
+        {
+            choice.GetField("chosen", All).SetValue(null, id);
+            object model = Model(choice, made, true, left);
+            var navies = CareerNavies(made, model);
+            Check((string)Get(Get(model, "_options"), "PlayerSideId") == id && navies.All(n => lineup[n] == id) && navies.Contains(id == "red" ? "India" : "China") && !navies.Contains("Japan"),
+                "the line-up's window for " + id + " offers " + string.Join(", ", navies));
+            Call(choice, null, "Resume", model, Get(Get(model, "_options"), "Mode"), Get(Get(model, "_options"), "Difficulty"));
+            Check(Get(model, "_page").ToString() == "Campaign", "the line-up's window goes back to the Campaign step");
+        }
+        string map = Map(definition), theirs = Map(made);
         Console.WriteLine("World side choice: " + checks + " checks passed against Dynamic Campaign Mod " + dcm.GetName().Version.ToString(3) + " (without it only " + alone + "; "
             + string.Join(", ", summary) + "; " + map + "); no Unity, nothing drawn, no PC gameplay claim.");
     }

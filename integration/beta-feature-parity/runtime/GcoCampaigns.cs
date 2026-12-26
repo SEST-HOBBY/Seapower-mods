@@ -19,10 +19,19 @@ internal static class GcoCampaigns
     internal const string NorthernFlankTitle = "GCO: Northern Flank 2028";
     internal const string NorthernSeaRouteTitle = "GCO: Northern Sea Route 2028";
 
+    // GCO with the player's own Red and Blue (WorldSidesRules.cs): this and the
+    // line-up's code. Made from GCO's campaign.json in memory, never a file.
+    internal const string LineupPrefix = "sest.world_sandbox_2028.sides.";
+
     private static readonly string[] Ids = { World, NorthernFlank, NorthernSeaRoute };
     private static readonly string[] Titles = { WorldTitle, NorthernFlankTitle, NorthernSeaRouteTitle };
 
-    internal static bool Is(string id) => id != null && Array.IndexOf(Ids, id) >= 0;
+    internal static bool Is(string id) => id != null && (Array.IndexOf(Ids, id) >= 0 || IsLineup(id));
+
+    internal static bool IsLineup(string id) => id != null && id.StartsWith(LineupPrefix, StringComparison.Ordinal);
+
+    // GCO's whole world, with its own sides or the player's.
+    internal static bool IsWorld(string id) => id == World || IsLineup(id);
 
     // The campaign's menu name; GCO's for any id that is not one of these.
     internal static string Title(string id)

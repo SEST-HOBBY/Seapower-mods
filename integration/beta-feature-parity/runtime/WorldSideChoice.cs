@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -34,6 +35,15 @@ namespace Sest.RuntimeFixes;
 // its film and pictures and puts the campaign menu back, builds it again with
 // StartScreen.Show, and returns to the Campaign step with the mode and the
 // difficulty that were chosen.
+//
+// There, under the same row, "Choose nations" opens a list of GCO's nations
+// (owner, 26 Dec 2026: "fill out red vs blue as you wish"): each is Blue, Red
+// or Neutral. "Use these sides" makes the campaign of that line-up in memory
+// (WorldSidesRules.cs), hands it to DCM's own reader and checks
+// (CampaignDefinition.FromText), and builds the page for it. Its id carries
+// the line-up, so DCM keeps its saves apart; line-ups with saves are offered
+// again by name. DCM 1.0.7 and later only; a fault here leaves the Blue or
+// Red choice as it is.
 internal static class WorldSideChoice
 {
     private const string HarmonyId = "io.github.sest-hobby.world-side-choice";
@@ -50,6 +60,14 @@ internal static class WorldSideChoice
     private static FieldInfo back, options, optionMode, optionDifficulty;
     private static MethodInfo go, chooseMode, chooseDifficulty;
     private static object[] resume;
+    // The nation line-up; fromText is null when this DCM's reader is not as captured.
+    internal static bool Nations = true;
+    private static MethodInfo fromText, folderOf;
+    private static FieldInfo filePath, sideNations;
+    private static string worldText, worldFile;
+    private static Dictionary<string, string> own, picks;
+    private static bool open;
+    private static string note;
     private static string chosen = SideIds[0];
     private static bool building, waiting, stopped, installed;
     private static double nextBind;
@@ -126,6 +144,7 @@ internal static class WorldSideChoice
             sideId?.FieldType != typeof(string) || sideName?.FieldType != typeof(string) || sideColour?.FieldType != typeof(string))
             throw new MissingMemberException("captured CampaignDefinition.id/sides and SideDefinition.id/name/color");
         BindSteps(a);
+        BindLineup(a, definition, side);
         var menu = (game ?? a).GetType("SeapowerUI.ViewModels.MenuSystemViewModel", false) ?? Api.FindType("SeapowerUI.ViewModels.MenuSystemViewModel");
         var singleton = (game ?? a).GetType("SeaPower.Singleton`1", false) ?? Api.FindType("SeaPower.Singleton`1");
         menuInstance = singleton.MakeGenericType(menu).GetProperty("Instance", Api.All);
@@ -153,6 +172,20 @@ internal static class WorldSideChoice
             optionMode?.FieldType != mode || optionDifficulty?.FieldType != difficulty || go?.ReturnType != typeof(void) ||
             chooseMode?.ReturnType != typeof(void) || chooseDifficulty?.ReturnType != typeof(void))
             throw new MissingMemberException("captured StartScreenViewModel steps, _back, _options, Go, ChooseMode and ChooseDifficulty");
+    }
+
+    private static void BindLineup(Assembly a, Type definition, Type side)
+    {
+        fromText = null;
+        if (steps == null || !Nations) return;
+        var read = definition.GetMethod("FromText", Api.All);
+        filePath = definition.GetField("FilePath", Api.All);
+        sideNations = side.GetField("nations", Api.All);
+        folderOf = a.GetType("DynamicCampaignMod.Game.Session.Saves", false)?.GetMethod("FolderOf", Api.All, null, new[] { definition }, null);
+        if (read == null || !read.IsStatic || read.ReturnType != definition || read.GetParameters().Length < 2 || read.GetParameters().Skip(2).Any(p => !p.HasDefaultValue) ||
+            read.GetParameters().Take(2).Any(p => p.ParameterType != typeof(string)) || filePath?.FieldType != typeof(string) || sideNations?.FieldType != typeof(List<string>))
+            Api.Log("GCO nation choice not offered: CampaignDefinition.FromText, FilePath or SideDefinition.nations is not as captured; the Blue or Red choice is not affected");
+        else fromText = read;
     }
 
     private static void Install()
@@ -214,6 +247,7 @@ internal static class WorldSideChoice
             var above = steps == null ? column.Children.OfType<WrapPanel>().FirstOrDefault() : column.Children.OfType<FrameworkElement>().FirstOrDefault(e => e.Name == "ModeRows");
             int at = above == null ? Math.Min(1, column.Children.Count) : column.Children.IndexOf(above) + 1;
             column.Children.Insert(at, Row(__0, column));
+            AddLineup(__0, column, at + 1);
             if (resume != null) Resume(page.DataContext, resume[0], resume[1]);
         }
         catch (Exception ex) { Stop(ex); }
@@ -278,19 +312,196 @@ internal static class WorldSideChoice
         if (stopped || id == null || id == chosen || campaign == null) return;
         try
         {
-            object menu = menuInstance.GetValue(null, null);
-            if (steps == null) currentWindow.SetValue(menu, campaignMenu, null);
-            else
-            {
-                object model = (currentWindow.GetValue(menu, null) as FrameworkElement)?.DataContext;
-                resume = Choices(model);
-                ((Action)back.GetValue(model))();
-            }
-            chosen = id;
-            try { show.Invoke(null, new[] { campaign }); }
-            finally { resume = null; }
+            string side = id;
+            Rebuild(campaign, () => chosen = side);
             Api.Log("GCO side choice: start page rebuilt for " + id);
         }
         catch (Exception ex) { Stop(ex); }
+    }
+
+    private static void Rebuild(object definition, Action change)
+    {
+        object menu = menuInstance.GetValue(null, null);
+        if (steps == null) currentWindow.SetValue(menu, campaignMenu, null);
+        else
+        {
+            object model = (currentWindow.GetValue(menu, null) as FrameworkElement)?.DataContext;
+            resume = Choices(model);
+            ((Action)back.GetValue(model))();
+        }
+        change?.Invoke();
+        try { show.Invoke(null, new[] { definition }); }
+        finally { resume = null; }
+    }
+
+    // ---- The nation line-up ----------------------------------------------
+
+    // Which side of this campaign a nation is on; null for a neutral.
+    internal static Func<string, string> SideOf(object definition)
+    {
+        var now = Lineup(definition);
+        return nation => now.TryGetValue(nation, out var s) ? s : null;
+    }
+
+    internal static Dictionary<string, string> Lineup(object definition)
+    {
+        var now = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (object s in (IEnumerable)sides.GetValue(definition))
+            foreach (string nation in (List<string>)sideNations.GetValue(s)) now[nation] = sideId.GetValue(s) as string;
+        return now;
+    }
+
+    // GCO's own file, read afresh: Apply changes what it is given.
+    private static Dictionary<string, object> World() =>
+        StormSidecar.ParseJson(worldText) as Dictionary<string, object> ?? throw new FormatException("campaign.json is not a JSON object");
+
+    // DCM's campaign for a line-up; GCO itself when it is GCO's own.
+    internal static object Make(string file, Dictionary<string, string> lineup)
+    {
+        LoadWorld(file);
+        string text = worldText;
+        if (!WorldSidesRules.Same(lineup, own))
+        {
+            var root = World();
+            WorldSidesRules.Apply(root, lineup, GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup));
+            text = WorldSidesRules.Json(root);
+        }
+        var args = fromText.GetParameters().Select(p => p.HasDefaultValue ? p.DefaultValue : null).ToArray();
+        args[0] = text; args[1] = worldFile;
+        try { return fromText.Invoke(null, args); }
+        catch (TargetInvocationException ex) { throw ex.InnerException ?? ex; }
+    }
+
+    private static void LoadWorld(string file)
+    {
+        if (worldText != null && worldFile == file) return;
+        string text = File.ReadAllText(file).TrimStart('\uFEFF');
+        var root = StormSidecar.ParseJson(text) as Dictionary<string, object> ?? throw new FormatException("campaign.json is not a JSON object");
+        own = WorldSidesRules.Own(root);
+        worldText = text; worldFile = file;
+    }
+
+    private static void AddLineup(object definition, StackPanel column, int at)
+    {
+        if (fromText == null || !GcoCampaigns.IsWorld(definitionId.GetValue(definition) as string)) return;
+        try
+        {
+            LoadWorld(filePath.GetValue(definition) as string);
+            var now = Lineup(definition);
+            picks = own.Keys.ToDictionary(n => n, n => now.TryGetValue(n, out var s) ? s : WorldSidesRules.Neutral);
+            open = false; note = null;
+            var panel = new StackPanel { Name = "SestWorldNations", Margin = new Thickness(0f, 0f, 0f, 6f) };
+            Fill(panel);
+            column.Children.Insert(at, panel);
+        }
+        catch (Exception ex) { fromText = null; Api.LogFailure("GCO nation choice unavailable; the Blue or Red choice is not affected", ex); }
+    }
+
+    private static TextBlock Words(string text, float size = 12f, string colour = "#FFB8C2C8") => new TextBlock { Text = text, FontSize = size,
+        TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0f, 2f, 0f, 6f), Foreground = Ink(colour) };
+
+    private static Button Key(string text, string fill, string edge, string tip, Action click)
+    {
+        var button = new Button { Focusable = false, Margin = new Thickness(0f, 0f, 6f, 5f), Padding = new Thickness(9f, 4f, 9f, 4f), Background = Ink(fill),
+            BorderBrush = Ink(edge), BorderThickness = new Thickness(1f), ToolTip = tip, Content = new TextBlock { Text = text, FontSize = 12.5f, Foreground = Ink("#FFFFFFFF") } };
+        button.Click += (sender, args) =>
+        {
+            args.Handled = true;
+            if (stopped) return;
+            try { click(); }
+            catch (Exception ex) { fromText = null; Api.LogFailure("GCO nation choice stopped; the campaign on this page is not affected", ex); }
+        };
+        return button;
+    }
+
+    private static void Fill(StackPanel panel)
+    {
+        panel.Children.Clear();
+        var now = Lineup(campaign);
+        bool ours = own.All(p => now.TryGetValue(p.Key, out var s) && s == p.Value);
+        var bar = new WrapPanel { Orientation = Orientation.Horizontal };
+        bar.Children.Add(Key(open ? "Close the nation list" : "Choose nations", "#FF1C2328", "#FF8A949A",
+            "Put each nation on Blue, on Red, or leave it neutral.", () => { open = !open; note = null; Fill(panel); }));
+        if (!ours) bar.Children.Add(Key("GCO's own sides", "#FF1C2328", "#FF8A949A", "Back to the sides Global Command Operations comes with.", () => Use(own, panel)));
+        foreach (var kept in Kept())
+            bar.Children.Add(Key("Your saves: " + kept.Key, "#FF1C2328", "#FF8A949A", "Opens this line-up, with its own saved games.", () => Use(kept.Value, panel)));
+        panel.Children.Add(bar);
+        if (note != null) panel.Children.Add(Words(note, 12.5f, "#FFFFC46B"));
+        if (!open) return;
+
+        panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation takes no part in the war. Saved games are kept apart for each line-up."));
+        var list = new WrapPanel { Orientation = Orientation.Horizontal };
+        foreach (string nation in own.Keys.OrderBy(WorldSidesRules.Name, StringComparer.Ordinal))
+        {
+            string side = picks[nation], id = nation;
+            list.Children.Add(Key(WorldSidesRules.Name(nation) + (side == "blue" ? "  BLUE" : side == "red" ? "  RED" : "  neutral"),
+                side == "blue" ? "#FF1F4F86" : side == "red" ? "#FF8A2A2A" : "#FF3A4147", side == "blue" ? "#FF4A90E2" : side == "red" ? "#FFE24A4A" : "#FF8A949A",
+                null, () => { picks[id] = Next(picks[id]); note = null; Fill(panel); }));
+        }
+        panel.Children.Add(list);
+
+        var root = World();
+        foreach (string side in new[] { "blue", "red" })
+        {
+            var n = WorldSidesRules.Strength(root, picks, side);
+            panel.Children.Add(Words((side == "blue" ? "Blue: " : "Red: ") + n[0] + (n[0] == 1 ? " nation, " : " nations, ") + n[1] + " ships, " + n[2] + " aircraft", 12.5f, "#FFFFFFFF"));
+        }
+        string refused = WorldSidesRules.Refusal(root, picks);
+        var foot = new WrapPanel { Orientation = Orientation.Horizontal };
+        if (refused == null) foot.Children.Add(Key("Use these sides", "#FF2E6B3E", "#FF6FCF8A", "Builds this page again for your line-up.", () => Use(picks, panel)));
+        foot.Children.Add(Key("Swap Blue and Red", "#FF1C2328", "#FF8A949A", null, () =>
+        {
+            foreach (string n in picks.Keys.ToList()) picks[n] = picks[n] == "blue" ? "red" : picks[n] == "red" ? "blue" : picks[n];
+            Fill(panel);
+        }));
+        foot.Children.Add(Key("All neutral", "#FF1C2328", "#FF8A949A", "Start from an empty list.", () => { foreach (string n in picks.Keys.ToList()) picks[n] = WorldSidesRules.Neutral; Fill(panel); }));
+        if (refused != null) panel.Children.Add(Words(refused, 12.5f, "#FFFFC46B"));
+        panel.Children.Add(foot);
+    }
+
+    internal static string Next(string side) => side == "blue" ? "red" : side == "red" ? WorldSidesRules.Neutral : "blue";
+
+    // Line-ups with saved games, newest first: the folders DCM keeps them in.
+    private static List<KeyValuePair<string, Dictionary<string, string>>> Kept()
+    {
+        var kept = new List<KeyValuePair<string, Dictionary<string, string>>>();
+        try
+        {
+            string here = folderOf?.Invoke(null, new[] { campaign }) as string, root = here == null ? null : System.IO.Path.GetDirectoryName(here);
+            if (root == null || !Directory.Exists(root)) return kept;
+            foreach (string folder in Directory.GetDirectories(root, GcoCampaigns.LineupPrefix + "*").OrderByDescending(Directory.GetLastWriteTimeUtc))
+            {
+                if (kept.Count == 6) break;
+                string id = System.IO.Path.GetFileName(folder);
+                if (id == definitionId.GetValue(campaign) as string || !Directory.EnumerateFiles(folder, "*.json").Any()) continue;
+                var lineup = WorldSidesRules.Decode(id.Substring(GcoCampaigns.LineupPrefix.Length), own);
+                if (lineup != null) kept.Add(new KeyValuePair<string, Dictionary<string, string>>(Title(lineup), lineup));
+            }
+        }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is TargetInvocationException) { Api.Log("GCO nation choice: saved line-ups not listed: " + ex.Message); }
+        return kept;
+    }
+
+    // What sets a line-up apart, in few words: "China blue, Japan red +3".
+    internal static string Title(Dictionary<string, string> lineup)
+    {
+        var moved = own.Keys.Where(n => lineup.TryGetValue(n, out var s) && s != own[n]).ToList();
+        return moved.Count == 0 ? "GCO's own sides" : string.Join(", ", moved.Take(2).Select(n => WorldSidesRules.Name(n) + " " + lineup[n])) + (moved.Count > 2 ? " +" + (moved.Count - 2) : "");
+    }
+
+    private static void Use(Dictionary<string, string> lineup, StackPanel panel)
+    {
+        object made;
+        try { made = Make(worldFile, new Dictionary<string, string>(lineup)); }
+        catch (Exception ex)
+        {
+            // DCM's own checks refused it: the page stays as it is.
+            Api.LogFailure("GCO nation choice: this line-up was refused", ex);
+            note = "This line-up could not be built. The reason is in the log.";
+            Fill(panel);
+            return;
+        }
+        Rebuild(made, null);
+        Api.Log("GCO nation choice: start page rebuilt as " + definitionId.GetValue(made) + " (" + Title(lineup) + ")");
     }
 }

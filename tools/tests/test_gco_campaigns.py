@@ -58,8 +58,9 @@ class GcoCampaignList(unittest.TestCase):
         # DcmAttach.IsGco serves the Career start chart and Fly Out; WorldCommanderName
         # draws new names only in GCO's commander picker; World Operations shows the
         # regional dispatches and regional-watch tasks only in the global campaign;
-        # the movable start map and trait lines belong to GCO's start window.
-        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCommanderName.cs",
+        # the movable start map and trait lines belong to GCO's start window; the cable
+        # tap follows the nations of a player's own line-up.
+        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs",
                                 "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldSideChoice.cs",
                                 "WorldStartPages.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
