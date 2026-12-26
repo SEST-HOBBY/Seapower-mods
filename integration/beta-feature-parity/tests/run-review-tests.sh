@@ -8,8 +8,10 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); and MNO's
-# METOC, Tacview additions, patch census, mission end choice, UNREP handoff,
-# ini save fix, terrain lookup, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# METOC, Tacview additions, patch census, mission end choice, airfields' own
+# aircraft in campaign mission planning, UNREP handoff,
+# ini save fix, terrain lookup, the MQ-25 Stingray mod's
+# wheel scripts on the Stingray only, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), gridded weather data sets and the sensors' weather in DCM
@@ -89,6 +91,8 @@ t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
+t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
+t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -103,11 +107,18 @@ t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
+t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
 t DeckStockTests "$here/DeckStockTests.cs" "$beta/runtime/DeckStockRules.cs"
 t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
 t TerrainLookupTests "$here/TerrainLookupTests.cs"
+# A later MQ-25 Stingray plugin, for the shape of its code: other names, other order.
+printf 'namespace Later { public static class Hooks { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static void AfterBuild(string objectIniName, SeaPower.ObjectBaseParameters obp, bool __result) {} static bool Other(SeaPower.ObjectBaseParameters obp) { return true; } static void Unrelated(string x) {} } }\n' > "$out/generated/StingrayStandIn.cs"
+mkdir -p "$out/stingray"
+csc "${switches[@]}" -target:library "-out:$out/stingray/MQ25StingrayPlugin.dll" "${refargs[@]}" "$out/generated/StingrayStandIn.cs"
+t StingrayWheelsTests "$here/StingrayWheelsTests.cs"
+t LoaderCheckTests "$here/LoaderCheckTests.cs" "$beta/runtime/LoaderCheckRules.cs"
 t LoadOrderOfferTests "$here/LoadOrderOfferTests.cs" "$beta/runtime/LoadOrderOfferRules.cs"
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
@@ -179,6 +190,10 @@ run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$fla
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-side-choice mono "$out/WorldSideChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -187,11 +202,18 @@ run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.Run
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"
 run deck-stock-costs mono "$out/DeckStockTests.exe"
 run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
+run stingray-wheels-later-version mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/stingray/MQ25StingrayPlugin.dll" first
+# Captures before 26 December 2026 do not hold the Stingray's plugin.
+stingray="$ws/3851166726/MQ25StingrayPlugin.dll"
+if [ -f "$stingray" ]; then run stingray-wheels mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$stingray"
+else echo "SKIP stingray-wheels: no 3851166726/MQ25StingrayPlugin.dll in the references"; fi
+run mno-loader-check mono "$out/LoaderCheckTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/loader-check"
 run load-order-entry mono "$out/LoadOrderOfferTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/edition/overrides/LOAD-ORDER.txt"
 run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"

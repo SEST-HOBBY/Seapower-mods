@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2595 | 2595 | 2595 |
+| weapon | 2601 | 2601 | 2601 |
 | vessel | 1128 | 1128 | 1128 |
 | aircraft | 1012 | 1012 | 1012 |
-| land | 602 | 602 | 602 |
+| land | 605 | 605 | 605 |
 
-Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No acquisition-point field was used as USD.
+Preserved 7712 pre-existing usable price fields. Filled 2980 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1237,7 +1237,6 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `spa_cal_40mm` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_dm2a4_er` | Torpedo | 2500000 | 3700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_ef2000_fueltank` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
-| `spa_f-104_tank` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `spa_f-18a_fueltank` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `spa_f17mod2` | Torpedo | 680000 | 2000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_iris-t` | AAM | 220000 | 500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -1263,6 +1262,9 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `spa_sh-60b_120gal_tank` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `spa_ssq-53` | Sonobuoys | 842 | 1567 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_ssq-62` | Sonobuoys | 1776 | 3039 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `spa_tank_170_f-104g` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
+| `spa_tank_195_f-104g` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
+| `spa_tank_195_f-104g_ext` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `spa_tank_230_av-8s` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `spice-1000` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `su_aa-10a` | AAM | 180000 | 500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2237,6 +2239,8 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_9m331` | SAM | 150000 | 455000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_9m338` | SAM | 150000 | 455000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_9m39` | SAM | 14000 | 52000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_9m55f` | Rocket | 5000 | 5000 | historical: rough model (unguided artillery-rocket complete-round proxy); current: rough model (unguided artillery-rocket complete-round proxy) | counted |
+| `wp_9m55k` | Rocket | 5000 | 5000 | historical: rough model (unguided artillery-rocket complete-round proxy); current: rough model (unguided artillery-rocket complete-round proxy) | counted |
 | `wp_9m96e` | SAM | 1600000 | 2580000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_9m96e2` | SAM | 1600000 | 2580000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_aa-10a` | AAM | 180000 | 500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2372,6 +2376,7 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_fueltank600_f` | Other | 4000 | 26000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_fueltank800_f` | Other | 4000 | 26000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_fueltank800_w` | Other | 4000 | 26000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_geran-1` | ASM | 110000 | 170000 | historical: existing usable value preserved (reviewed catalog mapping: Shahed_136_white); current: existing usable value preserved (reviewed catalog mapping: Shahed_136_white) | counted |
 | `wp_grad` | Rocket | 900 | 2500 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_il-38_bay` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `wp_k-47m2_kinzhal` | ASM | 1469617 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
@@ -2391,6 +2396,7 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_oro-57k` | Other | 3500 | 18000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_p-1000` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_pg-15v` | Gun | 190 | 2100 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_pg-7v` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `wp_pilot_a` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
 | `wp_pilot_d` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
 | `wp_pilot_k1m_a` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
@@ -5262,6 +5268,7 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_big_bird` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
 | `wp_bigbird_maz` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
 | `wp_bigbird_mzkt` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
+| `wp_bm-30_smerch` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `wp_buk-m3` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `wp_bukslave` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `wp_car_ural` | Vehicle | 250000 | 250000 | historical: rough model (military truck/light support vehicle hardware proxy); current: rough model (military truck/light support vehicle hardware proxy) | counted |
@@ -5274,6 +5281,7 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_geran1_site` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `wp_ifv_bmp-1` | Armour | 3000000 | 3000000 | historical: rough model (armoured personnel/fighting vehicle fitted replacement proxy); current: rough model (armoured personnel/fighting vehicle fitted replacement proxy) | counted |
 | `wp_ifv_bmp-2` | Armour | 3000000 | 3000000 | historical: rough model (armoured personnel/fighting vehicle fitted replacement proxy); current: rough model (armoured personnel/fighting vehicle fitted replacement proxy) | counted |
+| `wp_infantry_squad_rpg7` | Equipment | 50000 | 50000 | historical: rough model (infantry team's weapons, protection and communications kit; no price assigned to people); current: rough model (infantry team's weapons, protection and communications kit; no price assigned to people) | counted |
 | `wp_iskander` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `wp_iskander_m` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `wp_iskander_m_clu` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
@@ -5370,6 +5378,7 @@ Preserved 7710 pre-existing usable price fields. Filled 2964 missing fields. No 
 | `wp_tochka` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `wp_tombstone` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
 | `wp_tu160air` | Airbase | 250000000 | 250000000 | historical: rough model (abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded); current: rough model (abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded) | counted |
+| `wp_uragan-1m` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `wp_zsu-57` | AAA | 2500000 | 2500000 | historical: rough model (one air-defence gun platform hardware proxy, ammunition excluded); current: rough model (one air-defence gun platform hardware proxy, ammunition excluded) | counted |
 
 ## Model and research sources

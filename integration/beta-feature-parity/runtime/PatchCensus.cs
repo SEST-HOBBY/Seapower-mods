@@ -121,7 +121,7 @@ internal static class PatchCensus
         return list;
     }
 
-    private static string LocationOf(Assembly assembly)
+    internal static string LocationOf(Assembly assembly)
     {
         try { return assembly?.Location ?? ""; }
         catch (NotSupportedException) { return ""; }

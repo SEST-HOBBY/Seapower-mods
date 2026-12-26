@@ -74,6 +74,9 @@ csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" 
 csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelReviewTests.exe" "${refargs[@]}" "$here/KeelReviewTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/ClmTranspilerProbe.exe" "${refargs[@]}" "$here/ClmTranspilerProbe.cs"
+csc "${switches[@]}" -target:exe "-out:$work/GhostSharkTranspilerProbe.exe" "${refargs[@]}" "$here/GhostSharkTranspilerProbe.cs"
+csc "${switches[@]}" -target:exe "-out:$work/JmsdfLookupProbe.exe" "${refargs[@]}" "$here/JmsdfLookupProbe.cs"
+csc "${switches[@]}" -target:exe "-out:$work/WorkerRoomTests.exe" "${refargs[@]}" "$here/WorkerRoomTests.cs"
 # The probe DLLs: shapes of Anchor Chain and BepInEx entries that no captured
 # image has, each in its own mod folder. They compile against the captured
 # Workshop Anchor Chain 1.3.0 and are never installed anywhere.
@@ -110,6 +113,9 @@ t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain
 MONO_PATH="$deps" t keel-mods mono "$work/KeelModTests.exe" "$work/keel-mods" "$build" "$fork/AnchorChain.dll" "$refs" "$forkmods" \
     "$root/integration/beta-feature-parity/candidates/R16-20261125" "$work/keel-scratch" \
     "$work/scratch/BepInEx/cache/Keel-prepared/io.github.sest-hobby.mno-loader" ${ac110:+"$ac110"}
+for mode in plain during before calm; do
+    MONO_PATH="$deps:$build" t "worker-room-$mode" mono "$work/WorkerRoomTests.exe" "$build" "$refs" "$work/worker-room" "$mode"
+done
 # MNO's Keel-only review needs the authors' own images, which only a PC
 # capture holds (references/workshop/keel-review/<Workshop id>/<file>).
 if [ -d "$refs/workshop/keel-review" ]; then
@@ -125,6 +131,33 @@ if [ -d "$refs/workshop/keel-review" ]; then
         else echo "FAIL clm-transpiler-fixed: keel-review wrote no fixed LoadoutManagerBeta"; status=1; fi
     else
         echo "NOT RUN clm-transpiler: no workshop/keel-review/3606134711 images in the references folder"
+    fi
+    # The Ghost Shark editor's own launch-depth transpiler on HarmonyX's
+    # reading of the game method: the published image fails as the game log
+    # shows, the image the review above wrote makes the intended swap.
+    ghost="$workshop/3843501029/GhostSharkEditor.dll"
+    fixedghost=$(ls "$work"/review-scratch/BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/be708ae1*/GhostSharkEditor.dll 2>/dev/null | head -1)
+    if [ -f "$ghost" ]; then
+        MONO_PATH="$deps:$build" t ghost-shark-transpiler-published mono "$work/GhostSharkTranspilerProbe.exe" "$ghost" published
+        if [ -n "$fixedghost" ]; then MONO_PATH="$deps:$build" t ghost-shark-transpiler-fixed mono "$work/GhostSharkTranspilerProbe.exe" "$fixedghost" fixed
+        else echo "FAIL ghost-shark-transpiler-fixed: keel-review wrote no fixed GhostSharkEditor"; status=1; fi
+    else
+        echo "NOT RUN ghost-shark-transpiler: no workshop/library-1/3843501029/GhostSharkEditor.dll in the references folder"
+    fi
+    # Four JMSDF Fleet plugins' own start, up to the last hook: the published
+    # images stop where the game log shows, the fixed ones get through.
+    # <file>:<source hash, short>:<hooks before the published one stops>:<all hooks>
+    if [ -d "$refs/workshop/keel-review/3814016483" ]; then
+        for x in js_soryu_sonar_variant:d60ceb59:0:6 js_soryu_tcm:fe16f359:1:18 js_taigei_bow:88355f3c:0:12 js_taigei_fittings:ceeef709:1:18; do
+            IFS=: read -r name short stops all <<< "$x"
+            jpath="$deps:$build:$workshop/3380210757"
+            MONO_PATH="$jpath" t "jmsdf-$name-published" mono "$work/JmsdfLookupProbe.exe" "$refs/workshop/keel-review/3814016483/$name.dll" published "$stops"
+            fixedjs=$(ls "$work"/review-scratch/BepInEx/cache/Keel-compat/io.github.sest-hobby.mno-loader/"$short"*/"$name.dll" 2>/dev/null | head -1)
+            if [ -n "$fixedjs" ]; then MONO_PATH="$jpath" t "jmsdf-$name-fixed" mono "$work/JmsdfLookupProbe.exe" "$fixedjs" fixed "$all"
+            else echo "FAIL jmsdf-$name-fixed: keel-review wrote no fixed $name.dll"; status=1; fi
+        done
+    else
+        echo "NOT RUN jmsdf lookups: no workshop/keel-review/3814016483 images in the references folder"
     fi
 else
     echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"

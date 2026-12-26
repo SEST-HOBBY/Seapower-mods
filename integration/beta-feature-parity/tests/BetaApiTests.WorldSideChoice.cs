@@ -58,6 +58,26 @@ static partial class BetaApiTests
               "GCO side choice: Show loads StartScreen.xaml as the page's content");
         var xaml = dcm.Resources.OfType<EmbeddedResource>().SingleOrDefault(r => r.Name == "StartScreen.xaml");
         string text = xaml == null ? "" : new StreamReader(xaml.GetResourceStream()).ReadToEnd();
+        if (dcm.GetType("DynamicCampaignMod.UI.Start.StartPage") != null)
+        {
+            // 1.0.7: the Campaign step's left column, a StackPanel with the modes first.
+            int choices = text.IndexOf("x:Name=\"Choices\"", StringComparison.Ordinal);
+            int panel = choices < 0 ? -1 : text.IndexOf("<StackPanel ", choices, StringComparison.Ordinal);
+            int modes = text.IndexOf("x:Name=\"ModeRows\"", StringComparison.Ordinal);
+            Check(choices > 0 && panel > choices && modes > panel && modes < text.IndexOf("</StackPanel>", panel, StringComparison.Ordinal) &&
+                  modes < text.IndexOf("Text=\"Difficulty\"", StringComparison.Ordinal),
+                  "GCO side choice: StartScreen.xaml's Choices holds a StackPanel with ModeRows, then the difficulty");
+            // Show's own Back action closes the window's film and pictures, then
+            // sets the campaign menu back; the model keeps it as _back.
+            var closures = screen.NestedTypes.SelectMany(t => t.Methods).Where(m => m.HasBody && m.ReturnType.FullName == "System.Void").ToList();
+            Check(closures.Count(m => {
+                    var calls = m.Body.Instructions.Where(i => i.Operand is MethodReference).Select(i => ((MethodReference)i.Operand).Name).ToList();
+                    return calls.Count == 2 && calls[0].Contains("Leave") && calls[1] == "set_CurrentWindow"; }) == 1,
+                  "GCO side choice: one action of Show leaves the window and puts the campaign menu back");
+            Check(ctor.Body.Instructions.Any(i => i.OpCode == OpCodes.Stfld && i.Operand is FieldReference f && f.Name == "_back" &&
+                  i.Previous.Operand is ParameterReference q && q.Name == "back"), "GCO side choice: the model keeps that action as _back");
+            return;
+        }
         int scroll = text.IndexOf("x:Name=\"CampaignScroll\"", StringComparison.Ordinal);
         Check(scroll > 0 && text.IndexOf("<StackPanel>", scroll, StringComparison.Ordinal) > scroll &&
               text.IndexOf("<StackPanel>", scroll, StringComparison.Ordinal) < text.IndexOf("{Binding OurFlags}", scroll, StringComparison.Ordinal) &&

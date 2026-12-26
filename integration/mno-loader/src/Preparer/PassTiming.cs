@@ -4,10 +4,11 @@
 // for this pack (CacheRoot, BepInEx\cache\Keel-prepared\<PreparerId>\):
 //
 //   mno-timing.txt
-//     format=1
+//     format=2
 //     begin-pass-ms=<BeginPass, including reading the game's Seapower-Scripts.dll>
 //     native=<first 8 of the game build's SHA-256>
-//     <ms>\t<decision>\t<Workshop folder or parent folder>\t<file>     (one per Prepare, in Keel's order)
+//     <ms>\t<decision>\t<Workshop folder or parent folder>\t<file>\t<at>\t<gap>     (one per Prepare, in Keel's order;
+//       at: ms from the start of the pass to the call coming in, gap: ms since the call before it ended)
 //
 // Diagnostics only: nothing here changes a decision, Keel's report or a
 // cached image, and every write is guarded, so a locked or read-only file
@@ -31,7 +32,7 @@ internal sealed class PassTiming
         try {
             string file = Path.Combine(cacheRoot, FileName);
             var text = new StringBuilder();
-            text.Append("format=1\n");
+            text.Append("format=2\n");
             text.Append("begin-pass-ms=").Append(beginPassMs).Append('\n');
             text.Append("native=").Append(String.IsNullOrEmpty(nativeSha) ? "(none)" : nativeSha.Substring(0, Math.Min(8, nativeSha.Length))).Append('\n');
             File.WriteAllText(file, text.ToString(), new UTF8Encoding(false));
@@ -42,12 +43,12 @@ internal sealed class PassTiming
         }
     }
 
-    internal void Prepared(long ms, string decision, string source)
+    internal void Prepared(long ms, string decision, string source, long at, long gap)
     {
         try {
             string file = Path.GetFileName(source) ?? "";
             string folder = new FileInfo(source).Directory?.Name ?? "";
-            File.AppendAllText(path, ms + "\t" + Clean(decision) + "\t" + Clean(folder) + "\t" + Clean(file) + "\n", new UTF8Encoding(false));
+            File.AppendAllText(path, ms + "\t" + Clean(decision) + "\t" + Clean(folder) + "\t" + Clean(file) + "\t" + at + "\t" + gap + "\n", new UTF8Encoding(false));
         }
         catch {
         }

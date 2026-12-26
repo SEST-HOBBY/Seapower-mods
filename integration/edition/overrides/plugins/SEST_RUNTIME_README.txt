@@ -1,3 +1,20 @@
+MNO 1.2.8 | WHAT CHANGED (Runtime 1.19.0)
+Global Command Operations, new campaign: you can choose Blue or Red again with Dynamic
+Campaign Mod 1.0.7, as Theatre Commander or in a career. The map in section 1 moves (drag),
+zooms (mouse wheel) and goes back (right-click), and section 2 says in a line what each
+strength and flaw tells about your officer. They are for the story only
+(WorldSideChoice=0 and WorldStartPages=0 turn these off).
+Campaign missions: the Air Ops button on the mission's card now lists the aircraft the
+mission gives your airfields, so flights can be armed and ready when the mission starts.
+It offers only loadouts the airfield has weapons for. Ready nothing and the mission starts
+as it always did (AirfieldPreparation=0 turns it off).
+Landing gear: the MQ-25 Stingray mod also turned the wheels of other aircraft whose parts
+have the same names, such as the F-15EX, F-15E, F-104 and JAS 39. On an F-15EX they
+circled the leg while taxiing and could stand out of the bay after take-off. The mod now
+turns the Stingray's wheels only (StingrayWheelsOnly=0 leaves it as it ships).
+Main menu: when MNO Loader did not finish during a start of the game, a box says so. Start
+the game again then (LoaderCheck=0 turns the box off).
+
 MNO 1.2.7 | WHAT CHANGED (Runtime 1.18.0)
 Weather in the mission editor: a map symbol whose label starts with WX plays as moving
 weather. Draw a circle, oval, box, polygon or line and label it, for example

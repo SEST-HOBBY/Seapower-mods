@@ -1,5 +1,15 @@
 SPANISH MOD (#coldwar)  CHANGELOG
 
+v3.85 - 20261225
+	
+	- Ammunitions: All Power values within [WarheadData] have been revised according to the formula: (Sqrt explosive mass) * 3.
+	- D31-mod: Improved smoke effects
+	- D31-mod: 3D minor fixes
+	- D31-mod: changed bofors crew to match the mod´s standard
+	- F104G: minor 3D fixes
+	- F104G: added underwing external fuel tanks
+	- F104G: new LR loadouts
+
 v3.84 - 20261223
 	NEW UNITS: 	- D31 Audaz-modernized class fast frigates (former destroyers)
 
@@ -7,7 +17,7 @@ v3.83 - 20261219
 
 	- F104: Verification of FiringArcs values.
 	- R11: Verification of FiringArcs values.
-	- F80: HIFR capability added.HIFR capability added.
+	- F80: HIFR capability added.
 	- L31: Verification of FiringArcs values.
 	- L40: Verification of FiringArcs values.
 	- Lazaga: Verification of FiringArcs values.

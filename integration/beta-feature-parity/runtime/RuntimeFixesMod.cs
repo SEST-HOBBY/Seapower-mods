@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.18.0";
+	internal const string Version = "1.19.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -51,6 +51,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				Api.Log("game build " + GameBuilds.Name(text) + " (reviewed)");
 			}
+			// 1.19, default on: a message on the main menu when MNO Loader did
+			// not finish at this start (LoaderCheck.cs). LoaderCheck=0: off.
+			LoaderCheck.Start(assembly, Policy.TextOption(lines, "LoaderCheck", "1") == "1", GameBuilds.IsReviewed(text));
             try { MapPreferences.Install(assembly); } catch (Exception e) { Api.LogFailure("map preferences inactive", e); }
 			// Beta only: both default to on when the pack's options file predates them.
 			if (Policy.TextOption(lines, "ModifierRegistry", "1") == "1")
@@ -188,6 +191,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			if (Policy.TextOption(lines, "WorldSideChoice", "1") == "1")
 			{
 				WorldSideChoice.Start(assembly);
+			}
+			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign
+			// Mod 1.0.7's start window as it is: a fixed theatre picture in
+			// section 1 and strengths and flaws by name only in section 2
+			// (WorldStartPages.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldStartPages", "1") == "1")
+			{
+				WorldStartPages.Start(assembly);
 			}
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
@@ -456,6 +467,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// 1.19, default on (owner, 25 Dec 2026): AirfieldPreparation=0 in
+			// [Runtime] leaves a campaign mission's planning screen as the game
+			// makes it. On, the aircraft a mission gives the player's airfields
+			// can be loaded and readied there (AirfieldPreparation.cs,
+			// AirfieldPreparationRules.cs). Binds the game on its own.
+			AirfieldPreparation.Start(assembly, Policy.TextOption(lines, "AirfieldPreparation", "1") == "1");
 			// UNREP handoff (on in MNO 1.2, where [CT] UNREP is a Required Item):
 			// while AGM-114's [CT] UNREP (3817593145) is running, a ship it fits
 			// out as a supplier loads with its supply sections only; MNO's extra
@@ -471,6 +488,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// R.A.T.S. Topographic Map asks for on every frame (TerrainLookup.cs).
 			// TerrainLookup=0 keeps the game's own search.
 			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
+			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
+			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
+			// scripts on every aircraft with parts of those names; now on the
+			// Stingray only (StingrayWheels.cs). StingrayWheelsOnly=0 leaves
+			// that mod as it is. Binds the mod on its own, never throws.
+			StingrayWheels.Start(assembly, Policy.TextOption(lines, "StingrayWheelsOnly", "1") == "1");
 			// 1.12, default on (owner card, 19 Dec 2026: "Merge every mod's
 			// loadouts"): an aircraft offers every load any ticked mod lists
 			// for it, not only the highest mod's list (LoadoutMerge.cs,

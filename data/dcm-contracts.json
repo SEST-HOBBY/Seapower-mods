@@ -108,6 +108,10 @@
   "the Russian navy": {
    "does": "changes the nation asked for, only where the book has no navy for Russia",
    "unchanged": []
+  },
+  "the GCO start pages": {
+   "does": "moves the theatre picture of the start window and adds words beside two lists; view only, nothing chosen or saved, and it switches itself off on a fault",
+   "unchanged": []
   }
  },
  "images": {

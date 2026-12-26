@@ -1,0 +1,4 @@
+MNO Loader 1.2.2 | goes with MNO 1.2.8
+- On the stable Public Beta, code parts of Ghost Shark and JMSDF Fleet that failed since the game's December update run again.
+- A pass no longer has to wait for the game's own loading work, which could make it miss Keel's 30 second limit. Mods then ran without their fixes for that start.
+- Keel asks once whether to trust the changed loader: press Trust, exit, start the game again. No question on the main menu? Close News and start any scenario: it shows on the loading screen.

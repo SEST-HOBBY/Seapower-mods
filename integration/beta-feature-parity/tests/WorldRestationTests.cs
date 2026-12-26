@@ -111,6 +111,11 @@ static class WorldRestationTests
             Check(refused != null && (refused.StartsWith("the GCO start chart labels is not carried over to Dynamic Campaign Mod ") || refused.Contains(" and does not fit it: ")) &&
                   dcm.GetType("DynamicCampaignMod.UI.Start.StartChart", false) != null,
                   "On an image without ChartBase the start chart fix stands down by name and DCM's own StartChart is there: " + refused);
+            if (refused.Contains("not carried over"))
+            {
+                Call(chart, "Install", new[] { typeof(Assembly) }, dcm);
+                Check(Lines("GCO start chart labels: not needed there") == 1 && Lines("start chart labels unavailable") == 0, "The log says the fix is not needed there, not that it is missing");
+            }
             return "8 declutter rules; start chart fix withheld on this image (DCM draws its own start map)";
         }
 

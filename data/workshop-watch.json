@@ -3509,16 +3509,6 @@
     "aircraft_overwrite/spa_a400m_tankers_SEST_review.ini"
    ]
   },
-  "aircraft/spa_av-8a": {
-   "unit": "spa_av-8a",
-   "supplier": "3630495619",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/spa_av-8a_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "aircraft/spa_ef2000": {
    "unit": "spa_ef2000",
    "supplier": "3731208477",
@@ -3546,6 +3536,16 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/spa_f-4c_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/spa_f104g": {
+   "unit": "spa_f104g",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/spa_f104g_SEST_review.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -4016,16 +4016,6 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/usmc_ah-1z_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/usmc_av-8a": {
-   "unit": "usmc_av-8a",
-   "supplier": "3373960386",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/usmc_av-8a_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -6523,15 +6513,6 @@
     "ammunition_overwrite/rn_seaskua_SEST_stat.ini"
    ]
   },
-  "ammunition/rok_harm-ii": {
-   "unit": "rok_harm-ii",
-   "supplier": "3789208859",
-   "mno_copy": true,
-   "uses": 1,
-   "examples": [
-    "ammunition_overwrite/rok_harm-ii_SEST_stat.ini"
-   ]
-  },
   "ammunition/rok_saam-400k": {
    "unit": "rok_saam-400k",
    "supplier": "3789208859",
@@ -6647,15 +6628,6 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/sv22_2024_mk54_mod1_air_SEST_stat.ini"
-   ]
-  },
-  "ammunition/swe_torped_45": {
-   "unit": "swe_torped_45",
-   "supplier": "3629144864",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "ammunition_overwrite/swe_torped_45_SEST_stat.ini"
    ]
   },
   "ammunition/swe_torped_47": {
@@ -14950,6 +14922,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/spa_av-8a": {
+   "unit": "spa_av-8a",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/spa_av-8b": {
    "unit": "spa_av-8b",
    "supplier": "3731208477",
@@ -14972,15 +14953,6 @@
   "aircraft/spa_f-18m": {
    "unit": "spa_f-18m",
    "supplier": "3731208477",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/spa_f104g": {
-   "unit": "spa_f104g",
-   "supplier": "3630495619",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -15695,6 +15667,15 @@
   "aircraft/usmc_ah_1w": {
    "unit": "usmc_ah_1w",
    "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/usmc_av-8a": {
+   "unit": "usmc_av-8a",
+   "supplier": "3373960386",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -19496,8 +19477,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3385,
-  "units_from_required_items": 1925,
+  "units_named": 3382,
+  "units_from_required_items": 1923,
   "names_that_are_not_units": 194,
   "suppliers": 189
  },

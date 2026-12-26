@@ -26,17 +26,23 @@ internal static class DcmAttach
         internal string Feature;
         internal Action<Assembly> Bind;
         internal Action<Exception> Fail;
+        internal bool MainThread;
     }
 
     private static readonly List<Waiter> waiting = new List<Waiter>();
     private static bool hooked;
     private static double nextTry;
+    private static int mainThread;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
     // bind runs once, with DCM's assembly; an exception from it goes to fail.
-    internal static void When(Assembly native, string feature, Action<Assembly> bind, Action<Exception> fail)
+    // onMainThread: a feature that hooks StartScreen.Show. Compiling it runs
+    // StartPainter's static constructor from DCM 1.0.7, which asks Unity for
+    // the game's folder, so it waits for the thread When was called on.
+    internal static void When(Assembly native, string feature, Action<Assembly> bind, Action<Exception> fail, bool onMainThread = false)
     {
-        var w = new Waiter { Feature = feature, Bind = bind, Fail = fail };
+        mainThread = System.Threading.Thread.CurrentThread.ManagedThreadId;
+        var w = new Waiter { Feature = feature, Bind = bind, Fail = fail, MainThread = onMainThread };
         var a = Find();
         if (a != null) { Run(w, a); return; }
         waiting.Add(w);
@@ -87,7 +93,7 @@ internal static class DcmAttach
     private static readonly HashSet<string> told = new HashSet<string>(StringComparer.Ordinal);
 
     // SHA-256 of the assembly's file as published; empty when it has none.
-    private static string Sha(Assembly a)
+    internal static string Sha(Assembly a)
     {
         if (shas.TryGetValue(a, out var known)) return known;
         string sha = "";
@@ -121,9 +127,10 @@ internal static class DcmAttach
         try { a = Find(); }
         catch (Exception ex) { foreach (var w in waiting) w.Fail(ex); waiting.Clear(); return; }
         if (a == null) return;
-        var ready = waiting.ToList();
-        waiting.Clear();
-        AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
+        bool main = System.Threading.Thread.CurrentThread.ManagedThreadId == mainThread;
+        var ready = waiting.Where(w => main || !w.MainThread).ToList();
+        waiting.RemoveAll(ready.Contains);
+        if (waiting.Count == 0) AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
         foreach (var w in ready) Run(w, a);
     }
 
