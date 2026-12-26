@@ -158,6 +158,8 @@ static class WorldSidesTests
         Check(cable(turned, "blue") == "red" && cable(turned, "red") == "blue", "the cables follow the nations when the colours are turned");
         Check(cable(War(new[] { "India" }, new[] { "Pakistan" }), "blue") == null, "no cable of a neutral");
         Check((string)Call(choice, "Title", Turned("China")) == "China blue", "a line-up is named by what is moved");
+        var few = Turned("China").Keys.ToDictionary(n => n, n => n == "US" || n == "China" ? "blue" : n == "India" || n == "Iran" ? "red" : "neutral");
+        Check((string)Call(choice, "Title", few) == "China, United States against India, Iran", "with most nations neutral a line-up is named by its two sides");
         Console.WriteLine("World sides: " + checks + " checks passed against Dynamic Campaign Mod " + dcm.GetName().Version.ToString(3) + " (" + played + " line-ups loaded by its own reader, " + refused
             + " refused in words, " + closed + " forces moved off closed bases); no Unity, nothing drawn, no PC gameplay claim.");
     }

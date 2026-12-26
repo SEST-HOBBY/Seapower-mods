@@ -76,12 +76,20 @@ internal static class WorldCommanders
     private static readonly HashSet<string> said = new HashSet<string>(StringComparer.Ordinal);
 
     private static FieldInfo defCommanders, defPath, bookNavies, bookTraits, bookPortraits, bookPath, bookBuiltin,
-        entryNavy, entryRank, entryFile, entryFrom, entryTo, traitId, traitName, traitText, traitEnemy, navyId, navyName;
-    private static Type bookType, entryType;
+        entryNavy, entryRank, entryFile, entryFrom, entryTo, traitId, traitName, traitText, traitEnemy, navyId, navyName,
+        navyColour, navyNations, navyRanks, navyFirst, navyLast, navyAvoid, navyFamilyFirst;
+    private static Type bookType, entryType, navyType;
     private static MethodInfo fromText, portraitFile, portraitPath, clone;
 
     internal sealed class Hidden { internal string File, Sha256; internal bool Fallback; }
     internal sealed class Own { internal string Navy, Rank, File; internal int? From, To; }
+    internal sealed class Fleet
+    {
+        internal string Id, Name, Colour;
+        internal bool FamilyFirst;
+        internal List<string> Nations, First, Last, Avoid;
+        internal Dictionary<string, string> Ranks;
+    }
     internal sealed class Words { internal string Name, Text, EnemyText; }
     internal sealed class Outside
     {
@@ -93,6 +101,7 @@ internal static class WorldCommanders
     {
         internal readonly List<Hidden> Hide = new List<Hidden>();
         internal readonly List<Own> Portraits = new List<Own>();
+        internal readonly List<Fleet> Added = new List<Fleet>();
         internal readonly List<Outside> External = new List<Outside>();
         internal readonly Dictionary<string, Words> Traits = new Dictionary<string, Words>(StringComparer.Ordinal);
         internal readonly Dictionary<string, Words> Navies = new Dictionary<string, Words>(StringComparer.Ordinal);
@@ -220,8 +229,12 @@ internal static class WorldCommanders
         entryFrom = F(entryType, "from", typeof(int?)); entryTo = F(entryType, "to", typeof(int?));
         traitId = F(trait, "id", typeof(string)); traitName = F(trait, "name", typeof(string)); traitText = F(trait, "text", typeof(string)); traitEnemy = F(trait, "enemyText", typeof(string));
         navyId = F(navy, "id", typeof(string)); navyName = F(navy, "name", typeof(string));
+        navyType = navy; navyColour = F(navy, "colour", typeof(string)); navyFamilyFirst = F(navy, "familyFirst", typeof(bool));
+        navyNations = F(navy, "nations", typeof(List<string>)); navyFirst = F(navy, "first", typeof(List<string>)); navyLast = F(navy, "last", typeof(List<string>));
+        navyAvoid = F(navy, "avoid", typeof(List<string>)); navyRanks = F(navy, "ranks", typeof(Dictionary<string, string>));
         if (new[] { defCommanders, defPath, bookNavies, bookTraits, bookPortraits, bookPath, entryNavy, entryRank, entryFile, entryFrom, entryTo,
-                traitId, traitName, traitText, traitEnemy, navyId, navyName }.Any(f => f == null) || bookBuiltin == null || !bookBuiltin.IsStatic || bookBuiltin.FieldType != bookType)
+                traitId, traitName, traitText, traitEnemy, navyId, navyName,
+                navyColour, navyFamilyFirst, navyNations, navyFirst, navyLast, navyAvoid, navyRanks }.Any(f => f == null) || bookBuiltin == null || !bookBuiltin.IsStatic || bookBuiltin.FieldType != bookType)
             return "a field of CampaignDefinition, CommanderBook, PortraitEntry, TraitDefinition or NavyDefinition is not as captured";
         fromText = def.GetMethod("FromText", all, null, new[] { typeof(string), typeof(string), typeof(string), typeof(string) }, null);
         portraitFile = bookType.GetMethod("PortraitFile", all, null, new[] { entryType }, null);
@@ -229,8 +242,8 @@ internal static class WorldCommanders
         if (fromText == null || !fromText.IsStatic || fromText.ReturnType != def || portraitFile == null || portraitFile.IsStatic || portraitFile.ReturnType != typeof(string)
             || portraitPath == null || !portraitPath.IsStatic || portraitPath.ReturnType != typeof(string))
             return "CampaignDefinition.FromText, CommanderBook.PortraitFile or PlayerCommander.PortraitPath is not as captured";
-        if (bookType.GetConstructor(Type.EmptyTypes) == null || entryType.GetConstructor(Type.EmptyTypes) == null)
-            return "CommanderBook or PortraitEntry has no constructor without arguments";
+        if (bookType.GetConstructor(Type.EmptyTypes) == null || entryType.GetConstructor(Type.EmptyTypes) == null || navyType.GetConstructor(Type.EmptyTypes) == null)
+            return "CommanderBook, PortraitEntry or NavyDefinition has no constructor without arguments";
         clone = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
         return null;
     }
@@ -304,6 +317,21 @@ internal static class WorldCommanders
             }
             else navies.Add(n);
         }
+        // Navies for nations the book has none for, after DCM's own: DCM takes
+        // the book's first navy as its last resort, so the order matters.
+        int joined = 0;
+        foreach (var f in manifest.Added)
+        {
+            var all = navies.Cast<object>().Where(n => n != null).ToList();
+            if (all.Any(n => navyId.GetValue(n) as string == f.Id)) continue;
+            var free = f.Nations.Where(x => !all.Any(n => navyNations.GetValue(n) is List<string> has && has.Contains(x))).ToList();
+            if (free.Count == 0) continue;
+            object fleet = Activator.CreateInstance(navyType);
+            navyId.SetValue(fleet, f.Id); navyName.SetValue(fleet, f.Name); navyColour.SetValue(fleet, f.Colour); navyFamilyFirst.SetValue(fleet, f.FamilyFirst);
+            navyNations.SetValue(fleet, free); navyFirst.SetValue(fleet, f.First.ToList()); navyLast.SetValue(fleet, f.Last.ToList());
+            navyAvoid.SetValue(fleet, f.Avoid.ToList()); navyRanks.SetValue(fleet, new Dictionary<string, string>(f.Ranks));
+            navies.Add(fleet); joined++;
+        }
         bookNavies.SetValue(made, navies);
         // Portraits: DCM's, less those hidden while still the reviewed
         // picture, then SEST's own present on disk.
@@ -349,7 +377,7 @@ internal static class WorldCommanders
         if (changed > 0) report.Add(changed + " listed picture(s) differ from the reviewed one and are shown");
         if (kept.Count > 0) report.Add("kept the last picture(s) of " + string.Join(", ", kept));
         report.Insert(1, own.Count + " of SEST's added");
-        report.Add(worded + " traits and " + named + " navies reworded");
+        report.Add(worded + " traits and " + named + " navies reworded, " + joined + " navies added for nations without one");
         var missing = manifest.Traits.Keys.Where(k => !known.Contains(k)).ToList();
         if (missing.Count > 0) report.Add("not in DCM's book, so not reworded: " + string.Join(", ", missing));
         return made;
@@ -527,6 +555,22 @@ internal static class WorldCommanders
         WordsOf("navies", m.Navies);
         HashSet<string> Set(Dictionary<string, object> o, string k) =>
             new HashSet<string>((o.TryGetValue(k, out var v) ? v as List<object> : null)?.OfType<string>() ?? Enumerable.Empty<string>(), StringComparer.Ordinal);
+        List<string> Names(Dictionary<string, object> o, string k) => (o.TryGetValue(k, out var v) ? v as List<object> : null)?.OfType<string>().Where(s => s.Trim() != "").ToList() ?? new List<string>();
+        if (root.TryGetValue("addNavies", out var al) && al is List<object> all)
+            foreach (var x in all.OfType<Dictionary<string, object>>())
+            {
+                var f = new Fleet
+                {
+                    Id = S(x, "id"), Name = S(x, "name"), Colour = S(x, "colour"), FamilyFirst = x.TryGetValue("familyFirst", out var ff) && ff is bool b && b,
+                    Nations = Names(x, "nations"), First = Names(x, "first"), Last = Names(x, "last"), Avoid = Names(x, "avoid"),
+                    Ranks = ((x.TryGetValue("ranks", out var r) ? r as Dictionary<string, object> : null) ?? new Dictionary<string, object>()).Where(kv => kv.Value is string).ToDictionary(kv => kv.Key, kv => (string)kv.Value),
+                };
+                // What DCM's own CommanderBook.Validate asks of a navy.
+                if (string.IsNullOrEmpty(f.Id) || string.IsNullOrEmpty(f.Name) || f.Colour == null || !Regex.IsMatch(f.Colour, "^#[0-9A-Fa-f]{6}$") || f.Nations.Count == 0 || f.First.Count == 0 || f.Last.Count == 0
+                    || new[] { "captain", "flag1", "rear_admiral", "vice_admiral" }.Any(k => !f.Ranks.ContainsKey(k) || !f.Ranks.ContainsKey(k + "Short")))
+                    throw new InvalidDataException("manifest.json: an added navy needs id, name, colour, nations, first, last and every rank");
+                m.Added.Add(f);
+            }
         if (root.TryGetValue("external", out var xl) && xl is List<object> xll)
             foreach (var x in xll.OfType<Dictionary<string, object>>())
             {

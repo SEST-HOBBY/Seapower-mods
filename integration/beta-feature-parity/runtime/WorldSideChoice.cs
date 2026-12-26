@@ -398,12 +398,33 @@ internal static class WorldSideChoice
     }
 
     private static TextBlock Words(string text, float size = 12f, string colour = "#FFB8C2C8") => new TextBlock { Text = text, FontSize = size,
-        TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0f, 2f, 0f, 6f), Foreground = Ink(colour) };
+        TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0f, 2f, 28f, 6f), Foreground = Ink(colour) };
+
+    // The game's own button style paints every button red under the mouse, which
+    // here reads as "on Red". These keep their fill and light up their edge.
+    private const string KeyXaml = "<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>" +
+        "<ControlTemplate x:Key='SestNationKey' TargetType='{x:Type Button}'><Border x:Name='Face' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='{TemplateBinding BorderThickness}' Padding='{TemplateBinding Padding}'>" +
+        "<ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='Face' Property='BorderBrush' Value='#FFFFFFFF'/></Trigger>" +
+        "<Trigger Property='IsPressed' Value='True'><Setter TargetName='Face' Property='Opacity' Value='0.75'/></Trigger></ControlTemplate.Triggers></ControlTemplate></ResourceDictionary>";
+    private static ControlTemplate keyLook;
+    private static bool keyLookTried;
+
+    private static ControlTemplate KeyLook()
+    {
+        if (!keyLookTried)
+        {
+            keyLookTried = true;
+            try { keyLook = (GUI.ParseXaml(KeyXaml) as ResourceDictionary)?["SestNationKey"] as ControlTemplate; }
+            catch (Exception ex) { Api.LogFailure("GCO nation buttons keep the game's own button look", ex); }
+        }
+        return keyLook;
+    }
 
     private static Button Key(string text, string fill, string edge, string tip, Action click)
     {
         var button = new Button { Focusable = false, Margin = new Thickness(0f, 0f, 6f, 5f), Padding = new Thickness(9f, 4f, 9f, 4f), Background = Ink(fill),
             BorderBrush = Ink(edge), BorderThickness = new Thickness(1f), ToolTip = tip, Content = new TextBlock { Text = text, FontSize = 12.5f, Foreground = Ink("#FFFFFFFF") } };
+        if (KeyLook() is ControlTemplate look) button.Template = look;
         button.Click += (sender, args) =>
         {
             args.Handled = true;
@@ -421,7 +442,7 @@ internal static class WorldSideChoice
         bool ours = own.All(p => now.TryGetValue(p.Key, out var s) && s == p.Value);
         var bar = new WrapPanel { Orientation = Orientation.Horizontal };
         bar.Children.Add(Key(open ? "Close the nation list" : "Choose nations", "#FF1C2328", "#FF8A949A",
-            "Put each nation on Blue, on Red, or leave it neutral.", () => { open = !open; note = null; Fill(panel); }));
+            open ? null : "Put each nation on Blue, on Red, or leave it neutral.", () => { open = !open; note = null; Fill(panel); }));
         if (!ours) bar.Children.Add(Key("GCO's own sides", "#FF1C2328", "#FF8A949A", "Back to the sides Global Command Operations comes with.", () => Use(own, panel)));
         foreach (var kept in Kept())
             bar.Children.Add(Key("Your saves: " + kept.Key, "#FF1C2328", "#FF8A949A", "Opens this line-up, with its own saved games.", () => Use(kept.Value, panel)));
@@ -482,9 +503,16 @@ internal static class WorldSideChoice
         return kept;
     }
 
-    // What sets a line-up apart, in few words: "China blue, Japan red +3".
+    // What sets a line-up apart, in few words: "China blue, Japan red +3", or
+    // with most nations neutral the two sides: "China, United States against India, Iran".
     internal static string Title(Dictionary<string, string> lineup)
     {
+        string Side(string side)
+        {
+            var on = own.Keys.Where(n => lineup.TryGetValue(n, out var s) && s == side).Select(WorldSidesRules.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
+            return string.Join(", ", on.Take(3)) + (on.Count > 3 ? " +" + (on.Count - 3) : "");
+        }
+        if (own.Keys.Count(n => !lineup.TryGetValue(n, out var s) || s == WorldSidesRules.Neutral) * 2 > own.Count) return Side("blue") + " against " + Side("red");
         var moved = own.Keys.Where(n => lineup.TryGetValue(n, out var s) && s != own[n]).ToList();
         return moved.Count == 0 ? "GCO's own sides" : string.Join(", ", moved.Take(2).Select(n => WorldSidesRules.Name(n) + " " + lineup[n])) + (moved.Count > 2 ? " +" + (moved.Count - 2) : "");
     }
