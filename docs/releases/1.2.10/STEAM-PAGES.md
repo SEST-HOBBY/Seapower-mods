@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.10 and MNO Loader 1.2.3
 
-NOT POSTED YET. The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`.
+Posted on 26 December 2026 after the upload; every text was read back from the public pages. The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`.
 
 Required Items of 3849057685: nine join, three leave.
 
@@ -117,7 +117,7 @@ Topic 358762728126466003.
     [*][b]Choose nations:[/b] each line-up keeps its own saves. A neutral country takes no part in the war.
     [*][b]Supply ships taken over:[/b] not yet seen in play: a crippled one counted as abandoned, and a neutral ship sunk. Tell us what F11 shows.
     [*][b]Friendly forces in GCO battles:[/b] yours to order unless they are on a planned task.
-    [*][b]Stutter in large battles:[/b] better on the beta; short freezes of 0.2 to 0.3 s remain. The change does not run on Default.
+    [*][b]Stutter in large battles:[/b] better on the beta only; short freezes remain.
     [/list]
 
     [b]Changed in 1.2.8[/b]
@@ -140,10 +140,10 @@ Topic 358762728126466003.
     [list]
     [*][b]Load order:[/b] the standard order now has 221 entries. Load "MNO recommended order" in the Mod Manager. The six separate Swedish mods duplicate the combined pack: leave them unticked.
     [*][b]Optional DCM Land:[/b] DCM-ADDONS.txt and DCM-LAND-PROFILES.ini in the item still describe the 1.2.2 order. Load "MNO recommended order" and tick the two extensions at the bottom.
-    [*][b]MNO Generated Forces:[/b] a new scenario group; forces differ at every start and after Restart Mission. Report a start with forces out of reach of each other, with the scenario name. Opened on both game versions, not played to an end.
-    [*][b]Sea ice:[/b] in 3D the pack is one level sheet. On the tactical map the fill is missing where the pack is heaviest (north of about 80 N); the cursor text is right there. The ice is very bright in daylight. Four switches in plugins\sest_runtime.ini (SeaIceLevelSheet, SeaIceClipTexels, SeaIceClipErode, SeaIceCalm) are described in that file.
-    [*][b]GCO Career with fleets and sectors:[/b] since hotfix 2 the command list shows fleets and sector commanders, and your orders come from your sector commander. Report anything odd in orders, battle offers or time advance speed since 24 December.
-    [*][b]Northern Watch:[/b] report any mission that starts with forces out of reach of each other. Mission 1 was run for 30 game minutes; none was played to its end.
+    [*][b]MNO Generated Forces:[/b] a new scenario group; forces differ at every start and after Restart Mission. Report a start with forces out of reach of each other, with the scenario name.
+    [*][b]Sea ice:[/b] in 3D the pack is one level sheet. On the tactical map the fill is missing where the pack is heaviest (north of about 80 N); the cursor text is right there. Switches: SeaIce... in plugins\sest_runtime.ini.
+    [*][b]GCO Career with fleets and sectors:[/b] since hotfix 2 the command list shows fleets and sector commanders, and your orders come from your sector commander.
+    [*][b]Northern Watch:[/b] report any mission that starts with forces out of reach of each other.
     [/list]
 
     [b]Still open from earlier versions[/b]
@@ -173,17 +173,16 @@ Topic 358762728126466003.
     [b]Changed on purpose[/b]
     [list]
     [*][b]GCO purchase list:[/b] the E-3C Sentry is no longer offered, because the Default Public Version of the game does not have it. The E-3A and E-3G remain at the same tier and price.
-    [*][b]Mission weather on the map:[/b] since 1.2.2 the layer starts hidden, except in a mission that plays a weather data set. Switch on the weather fronts under Layers; hover a front for details. The weather itself is unchanged.
+    [*][b]Mission weather on the map:[/b] the layer starts hidden. Switch on the weather fronts under Layers; hover a front for details.
     [*][b]Weather posts in Intel:[/b] at most one brief per game hour by default, and only after a significant forecast change. In plugins\sest_runtime.ini, MetocIntel=all brings back every forecast post and MetocIntel=0 turns them off.
     [/list]
 
     [b]Known issues and work in progress[/b]
     [list]
     [*][b]Second monitor:[/b] MNO's detailed cost window and a detached Contacts window open on the monitor that shows the 3D view.
-    [*][b]Map overlays:[/b] map click-through under overlays is queued for cleanup.
     [*][b]F11 combat cost estimates:[/b] several unit valuations are still being checked against primary sources. F11 dollar totals are separate from GCO campaign credits.
     [*][b]GCO shipyards:[/b] some procurement yard rules (such as RoC Hai Kun orders) are handled by Dynamic Campaign Mod and are still being verified.
-    [*][b]Authors' updates hidden by MNO's copies:[/b] MNO still ships whole copies of some files their authors change. 1.2.4 is rebuilt on their updates to 24 December; possibly still behind: the new F/A-18E and F/A-18F loads of U.S. Navy 2027 Capabilities, the Hypersonic Waverider 1.0.7 flight profile, and small figures on RGM-109J, RIM-174A, RIM-174C, RIM-66P and GBU-53.
+    [*][b]Authors' updates hidden by MNO's copies:[/b] MNO still ships whole copies of some files their authors change. Possibly still behind: the new F/A-18E and F/A-18F loads of U.S. Navy 2027 Capabilities, the Hypersonic Waverider 1.0.7 flight profile, and small figures on RGM-109J, RIM-174A, RIM-174C, RIM-66P and GBU-53.
     [/list]
 
     [b]Reporting an issue[/b]
@@ -356,7 +355,7 @@ This topic sits on the collection, not on the MNO page. Update it with every rel
     [*][b]Still stuck:[/b] see [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.10[/url] and [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466068/]READ FIRST[/url] for what saves and logs to include in a report.
     [/list]
 
-## 07 New topic on the MNO page: MNO 1.2.10 is live | Nine more mods, nuclear weapons, new commanders
+## 07 New topic on the MNO page (358763441347020832): MNO 1.2.10 is live | Nine more mods, nuclear weapons, new commanders
 
     MNO 1.2.10 is out, with MNO Loader 1.2.3. Three steps this time:
 

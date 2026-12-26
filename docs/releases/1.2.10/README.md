@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.9: 406 files are written, 362 of them new, and two are removed; the item then has 6,937 files. It goes with MNO Loader 1.2.3 (item 3857664985), so Keel asks its Trust question once. Nine mods join the Required Items and three leave: 219 mods and MNO Loader, 221 entries in the load order.
 
-NOT PUBLISHED YET. Publishing needs the owner's go-ahead.
+Published on Steam on 26 December 2026 through the game's own uploader: MNO Loader 1.2.3 at 14:27 UTC, MNO 1.2.10 at 14:30 UTC. The publishing copy equalled `rebuild.py --item-list` except for the unit files that carry the uploader's own measurements (55 after the upload: the 53 of 1.2.9 and the two Buk-M3 vehicles), and Steam delivered the same files back. Required Items (220) and collection (221) were read back from the public pages and equal the load order.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.9 item with the changed files laid over it and the two "delete" files taken out.
 
