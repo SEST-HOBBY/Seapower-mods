@@ -440,7 +440,7 @@ internal static class WorldSideChoice
         panel.Children.Clear();
         var now = Lineup(campaign);
         bool ours = own.All(p => now.TryGetValue(p.Key, out var s) && s == p.Value);
-        var bar = new WrapPanel { Orientation = Orientation.Horizontal };
+        var bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 0f, 28f, 0f) };
         bar.Children.Add(Key(open ? "Close the nation list" : "Choose nations", "#FF1C2328", "#FF8A949A",
             open ? null : "Put each nation on Blue, on Red, or leave it neutral.", () => { open = !open; note = null; Fill(panel); }));
         if (!ours) bar.Children.Add(Key("GCO's own sides", "#FF1C2328", "#FF8A949A", "Back to the sides Global Command Operations comes with.", () => Use(own, panel)));
@@ -451,7 +451,7 @@ internal static class WorldSideChoice
         if (!open) return;
 
         panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation takes no part in the war. Saved games are kept apart for each line-up."));
-        var list = new WrapPanel { Orientation = Orientation.Horizontal };
+        var list = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 0f, 28f, 0f) };
         foreach (string nation in own.Keys.OrderBy(WorldSidesRules.Name, StringComparer.Ordinal))
         {
             string side = picks[nation], id = nation;
@@ -468,7 +468,7 @@ internal static class WorldSideChoice
             panel.Children.Add(Words((side == "blue" ? "Blue: " : "Red: ") + n[0] + (n[0] == 1 ? " nation, " : " nations, ") + n[1] + " ships, " + n[2] + " aircraft", 12.5f, "#FFFFFFFF"));
         }
         string refused = WorldSidesRules.Refusal(root, picks);
-        var foot = new WrapPanel { Orientation = Orientation.Horizontal };
+        var foot = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 0f, 28f, 0f) };
         if (refused == null) foot.Children.Add(Key("Use these sides", "#FF2E6B3E", "#FF6FCF8A", "Builds this page again for your line-up.", () => Use(picks, panel)));
         foot.Children.Add(Key("Swap Blue and Red", "#FF1C2328", "#FF8A949A", null, () =>
         {
