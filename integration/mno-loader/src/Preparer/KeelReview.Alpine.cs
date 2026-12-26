@@ -22,8 +22,9 @@
 //    gives 0.9 back for every other helicopter. speed-lapse (2): both are 0.7.
 //
 // These parts are proprietary. Nothing of them is copied, included or
-// republished here: the subscriber's own Workshop file is read, the changes
-// above are made in memory for Keel, and the file on disk is not touched. The
+// republished here: the subscriber's own Workshop file is read and the changes
+// above are made to the copy Keel loads, kept in the player's own Keel cache. The
+// Workshop file is not touched. The
 // owner decided on 26 Dec 2026 to ship this and to give the author the same
 // changes at the same time; it comes out, or is reworked, if the author asks.
 // To take a part out, remove its hash below: it is then held as before.
