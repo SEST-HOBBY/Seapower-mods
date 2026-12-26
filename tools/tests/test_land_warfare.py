@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -8,77 +9,101 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location('land_warfare', ROOT / 'integration/land-warfare/land_warfare.py')
 land = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(land)
+sys.path.insert(0, str(ROOT / 'integration/world-sandbox'))
+import land_map  # noqa: E402
 
-KEPT = {'US', 'France', 'UK', 'NewZealand'}  # nations forces.json leaves as the campaign has them
+# Nations forces.json leaves as the campaign has them; the African five are chosen in world-sandbox/africa_antarctica.py.
+KEPT = {'US', 'France', 'UK', 'NewZealand', 'Algeria', 'Kenya', 'Morocco', 'Nigeria', 'South_Africa'}
 
 
 class LandWarfareTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.theatres = land.read('theatres.json')
+        cls.data = land.read('theatres.json')
         cls.forces = land.read('forces.json')
+        cls.campaign = json.loads(land.CAMPAIGN.read_text(encoding='utf-8-sig'))
 
-    def test_everything_this_folder_can_check_without_the_game(self):
+    def test_the_data_is_consistent(self):
+        self.assertEqual(land.check_land(self.data) + land.check_campaign(self.campaign, self.data), [])
+        self.assertEqual(land.check_forces(self.forces) + land.check_units(self.forces), [])
+
+    def test_the_campaign_carries_this_land_war(self):
+        self.assertTrue(land_map.own_countries(self.campaign))
         self.assertEqual(land.check_all(), [])
 
-    def test_fronts_compile_to_the_published_land_keys(self):
-        for name, plan in self.theatres['campaigns'].items():
-            published = json.loads((land.PUBLISHED / name).read_bytes())
-            made = land.dcm_land_keys(self.theatres, plan)
-            self.assertEqual(made, {key: published[key] for key in land.LAND_KEYS}, name)
+    def test_the_grids_country_list_is_the_one_made_here(self):
+        committed = json.loads(land_map.COUNTRIES.read_text(encoding='utf-8'))
+        self.assertEqual(committed, land.dcm_countries(self.data))
 
-    def test_start_line_hands(self):
-        line = [[0, 0], [10, 0]]  # walking north along the prime meridian
-        self.assertEqual(land.hand_of(line, 5, -1), 'left')
-        self.assertEqual(land.hand_of(line, 5, 1), 'right')
+    def test_both_sides_have_formations_on_every_front_fought_from_the_start(self):
+        for key, front in land.fronts(self.data).items():
+            if not front['fromStart']:
+                continue
+            here = [f for f in self.data['formations'] if land.front_at(self.data, *f['at']) == key]
+            self.assertEqual({land.owner(self.data, f['nation']) for f in here}, {'blue', 'red'}, key)
 
-    def test_a_division_behind_enemy_lines_is_refused(self):
-        theatre = copy.deepcopy(self.theatres['theatres']['korea'])
-        theatre['divisions'][0] = ['blue', 'infantry', 39.5, 126.0]
-        problems = land.check_theatre('korea', theatre)
-        self.assertEqual(len(problems), 1)
-        self.assertIn('enemy side of the line', problems[0])
+    def test_every_army_can_raise_divisions(self):
+        """What Expanded Ground Forces asks of a nation: templates, a formation or
+        reserve of its own, and a capital on the grid or else a home yard."""
+        campaign = self.campaign
+        war = campaign['landWar']
+        placed = [d for r in war['regions'] for d in r['divisions'] + r['reinforcements']] + war['divisions']
+        cities = [c for r in war['regions'] for c in r['cities']] + campaign['keyCities']
+        capitals = {c['name'] for c in cities if c.get('tier') == 'capital'}
+        home = {'South_Korea': 'Seoul', 'North_Korea': 'Pyongyang', 'Norway': 'Oslo', 'Sweden': 'Stockholm',
+                'Finland': 'Helsinki', 'Denmark': 'Copenhagen', 'Estonia': 'Tallinn', 'Latvia': 'Riga',
+                'Lithuania': 'Vilnius', 'Poland': 'Warsaw', 'Belarus': 'Minsk', 'Russia': 'Moscow',
+                'RoC': 'Taipei', 'Japan': 'Tokyo'}
+        for nation in self.data['armies']['nations']:
+            with self.subTest(nation=nation):
+                self.assertEqual(sum(t['nation'] == nation for t in campaign['divisionTemplates']), 5)
+                self.assertIn(nation, {d['nation'] for d in placed})
+                self.assertTrue(home.get(nation) in capitals or campaign['yards'].get(nation))
 
-    def test_a_second_front_is_refused_until_grids_can_be_built(self):
+    def test_wrong_data_is_refused(self):
+        def problems(change):
+            data = copy.deepcopy(self.data)
+            change(data)
+            return land.check_land(data)
+        self.assertTrue(problems(lambda d: d['formations'][0].update(type='cavalry')))
+        self.assertTrue(problems(lambda d: d['formations'][0].update(host='Atlantis')))
+        self.assertTrue(problems(lambda d: d['fronts']['front01'].update(attacker='Atlantis')))
+        self.assertTrue(problems(lambda d: d['fronts']['front01']['lands'].append('Atlantis')))
+
+    def test_a_port_that_is_not_the_campaigns_is_refused(self):
+        campaign = copy.deepcopy(self.campaign)
+        port = land.fronts(self.data)['front01']['ports']['blue'][0]
+        campaign['bases'] = [base for base in campaign['bases'] if base['id'] != port]
         with self.assertRaises(ValueError):
-            land.dcm_land_keys(self.theatres, {'theatres': ['korea', 'high-north']})
+            land.apply_land(campaign)
 
-    def test_only_the_three_force_lists_change(self):
-        release = land.release_123()
-        for name in self.theatres['campaigns']:
-            before = json.loads(release.build(name))
-            after = json.loads(land.campaign_bytes(name, self.forces))
-            self.assertEqual(list(before), list(after))
-            for key in before:
-                if key != 'ground':
-                    self.assertEqual(before[key], after[key], f'{name} {key}')
-            for key, value in before['ground'].items():
-                if key not in land.SECTIONS:
-                    self.assertEqual(value, after['ground'][key], f'{name} ground.{key}')
-                    continue
-                self.assertEqual(list(value), list(after['ground'][key]))
-                for nation in KEPT:
-                    self.assertEqual(value[nation], after['ground'][key][nation], f'{name} {key} {nation}')
-
-    def test_apply_works_on_a_campaign_other_threads_have_edited(self):
-        name = 'dynamic_campaigns/sest-world-regions-2028/campaign.json'
-        data = json.loads(land.release_123().build(name))
+    def test_apply_changes_the_land_war_and_the_ground_forces_only(self):
+        data = copy.deepcopy(self.campaign)
         data['bases'].append({'id': 'another_threads_base', 'kind': 'Port', 'lat': 70.0, 'lon': 30.0})
-        grid = land.dcm_land_keys(self.theatres, self.theatres['campaigns'][name])
-        changed = land.apply(data)
-        self.assertEqual(len(changed), 33)
-        self.assertEqual(data['bases'][-1]['id'], 'another_threads_base')
-        self.assertEqual({key: data[key] for key in land.LAND_KEYS}, grid)
-        self.assertEqual(data['ground'], json.loads(land.campaign_bytes(name, self.forces))['ground'])
+        before = copy.deepcopy(data)
+        land.apply(data)
+        self.assertEqual({key for key in data if data[key] != before.get(key)} - {'ground'}, set())
+        land.apply_land(data)
+        self.assertEqual({key for key in data if data[key] != before.get(key)} - {'ground'},
+                         {key for key in land.LAND_KEYS if data[key] != before.get(key)})
+        for key, value in before['ground'].items():
+            if key not in land.SECTIONS:
+                self.assertEqual(value, data['ground'][key], key)
+            else:
+                for nation in KEPT:
+                    self.assertEqual(value[nation], data['ground'][key][nation], f'{key} {nation}')
+        self.assertEqual({key: data[key] for key in land.LAND_KEYS}, land.dcm_land_keys(self.data))
         self.assertEqual(land.apply(data), [])
         with self.assertRaises(ValueError):
             land.apply({'ground': {'troops': {}}})
 
+    def test_the_korean_grid_keeps_its_cells(self):
+        # Saves name land cells by their place in the grid, counted from this point.
+        self.assertEqual(self.data['grid']['origin'], [38, 127])
+
     def test_every_campaign_nation_is_listed_or_knowingly_kept(self):
-        for name in self.theatres['campaigns']:
-            data = json.loads((land.PUBLISHED / name).read_bytes())
-            nations = {nation for side in data['sides'] for nation in side['nations']}
-            self.assertEqual(nations - set(self.forces['nations']), KEPT, name)
+        nations = {nation for side in self.campaign['sides'] for nation in side['nations']}
+        self.assertEqual(nations - set(self.forces['nations']), KEPT)
 
     def test_every_claim_names_where_it_was_checked(self):
         for nation, sections in self.forces['nations'].items():
@@ -86,6 +111,8 @@ class LandWarfareTests(unittest.TestCase):
                 for entry in sections[section]:
                     if entry['basis'] == 'in service':
                         self.assertIn('checked', entry, f"{nation} {entry['unit']}")
+        for formation in self.data['formations']:
+            self.assertTrue(('page' in formation and 'find' in formation) or 'basis' in formation, formation['name'])
 
     def test_source_check_reads_the_named_article(self):
         forces = {'nations': {'X': {'garrisons': [{'unit': 'a', 'basis': 'in service', 'page': 'P', 'find': 'Leopard'}],

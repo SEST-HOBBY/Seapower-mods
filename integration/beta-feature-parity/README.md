@@ -538,12 +538,17 @@ later only, the start window with steps.
   player's as the enemy, so a neutral cannot be a third DCM side.
 - A base on the soil of a nation on the other side is closed (`Hosts`: Yokosuka,
   Kadena, Rota and ten more) and its forces go to their nation's nearest base.
-  The Korean front stays only while the Koreas are on opposite sides. First
+  The land war follows the nations too (`Land`): countries, corps, formations,
+  reserves and ports take the side of their nation, a neutral's are left out,
+  and a front is fought from the first day where both sides hold land in it.
+  Finland goes with Norway, the Baltic states with Poland, Belarus with Russia
+  (`integration/land-warfare/theatres.json`, "follows"). First
   orders keep their place and time and lose GCO's story once a major nation has
   moved. The seas are shared out again among each side's fleets.
-- With the front gone or bases left out, DCM notes in the log that the land
-  cells were baked from another campaign.json. It looks up who holds a base as
-  it runs, so that is a note only.
+- The land grid is baked with GCO's own sides, and DCM reads each cell's side
+  from it. `runtime/WorldLand.cs` gives the cells the sides of the line-up after
+  `LandMap.For`, and cuts a neutral's cells off from their neighbours.
+  `WorldLand=0` under `[Runtime]` leaves the grid as baked.
 - A line-up needs a main naval base and a Career start on each side; the panel
   says which is missing.
 - Dynamic Campaign Mod logs "Story war_breaks_out: no paper for side ..." when a GCO war
@@ -551,6 +556,18 @@ later only, the start window with steps.
   and 1985 papers whose stories name Soviet forces. No page is printed.
 - `WorldNationSides=0` under `[Runtime]` leaves the list out; it is on when the
   line is absent, so the shipped file is unchanged.
+
+`runtime/WorldLand.cs` also remembers where in DCM's list each sea lane segment
+is (`Lanes.StateOf`, which walks the list every time and took about half of the
+campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
+leaves it out. `tests/WorldLandTests.cs` covers both.
+
+`runtime/WorldSites.cs` works with the Construction Extension for Dynamic
+Campaign Mod (Workshop 3849094699) when it is installed: the land war's
+countries get its real plants and dams too, and a site far from every base does
+not change hands on the first day (`integration/land-warfare/README.md`).
+`WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
+stand-ins, because the add-on's own files may not be copied.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>

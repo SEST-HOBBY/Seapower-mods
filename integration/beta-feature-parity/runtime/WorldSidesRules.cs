@@ -400,25 +400,62 @@ internal static class WorldSidesRules
     private static string Number(Dictionary<string, object> row, string key, double otherwise) =>
         (row.TryGetValue(key, out var v) && v is double d ? d : otherwise).ToString("0.#", CultureInfo.InvariantCulture);
 
-    // The Korean front needs the two Koreas on opposite sides.
+    // The land war follows the nations too (integration/land-warfare). A land
+    // takes the side of the nation that holds it, or of the one it "follows"
+    // when it has no forces of its own in GCO (Finland with Norway). Formations,
+    // corps and reserves go with their army; those of a neutral, or guests on
+    // soil that is not their side's, are not there. A front is fought from the
+    // first day where both sides hold land in it. The grid's cells were baked
+    // with GCO's own sides: WorldLand.cs gives them the line-up's.
     private static void Land(Dictionary<string, object> root, Dictionary<string, string> lineup)
     {
-        string south = SideOf("South_Korea", lineup), north = SideOf("North_Korea", lineup);
-        if (south == null || north == null || south == north) root.Remove("landWar");
-        else if (south == Red && root.TryGetValue("landWar", out var war)) root["landWar"] = Swapped(war);
-        if (root.ContainsKey("landNations"))
-            root["landNations"] = new Dictionary<string, object> { ["South Korea"] = south ?? Neutral, ["North Korea"] = north ?? Neutral };
-    }
+        var war = Row(root, "landWar");
+        if (war == null || Row(root, "landNations") == null) return;
+        var countries = Row(war, "countries") ?? new Dictionary<string, object>();
+        var leader = new Dictionary<string, string>();
+        foreach (string land in countries.Keys)
+            if (countries[land] is Dictionary<string, object> c && S(c, "follows") is string follows) leader[S(c, "nation") ?? land] = follows;
+        string Army(string nation) => SideOf(nation != null && leader.TryGetValue(nation, out var l) ? l : nation, lineup);
+        string Holds(string land) => countries.TryGetValue(land, out var c) ? Army(S(c as Dictionary<string, object>, "nation") ?? land) : null;
 
-    private static object Swapped(object value)
-    {
-        string Turn(string s) => s == Blue ? Red : s == Red ? Blue : s;
-        switch (value)
+        var before = Row(root, "landNations");
+        root["landNations"] = before.Keys.ToDictionary(land => land, land => (object)(Holds(land) ?? Neutral));
+        war["countries"] = countries.Where(p => Holds(p.Key) != null).ToDictionary(p => p.Key, p => p.Value);
+
+        var corps = Rows(war, "corps").Where(c => Army(S(c, "nation")) != null).ToList();
+        foreach (var c in corps) c["side"] = Army(S(c, "nation"));
+        war["corps"] = corps.Cast<object>().ToList();
+        var corpsSide = corps.ToDictionary(c => S(c, "id"), c => S(c, "side"));
+        List<object> Formations(Dictionary<string, object> of)
         {
-            case string s: return Turn(s);
-            case List<object> l: return l.Select(Swapped).ToList();
-            case Dictionary<string, object> d: return d.ToDictionary(p => Turn(p.Key), p => Swapped(p.Value));
-            default: return value;
+            var kept = new List<object>();
+            foreach (var d in Rows(of, "divisions"))
+            {
+                string side = Army(S(d, "nation"));
+                if (side == null || S(d, "host") is string host && Holds(host) != side) continue;
+                d["side"] = side;
+                if (S(d, "corps") is string mine && !(corpsSide.TryGetValue(mine, out var theirs) && theirs == side)) d.Remove("corps");
+                kept.Add(d);
+            }
+            return kept;
+        }
+        war["divisions"] = Formations(war);
+
+        var bases = Rows(root, "bases").ToDictionary(b => S(b, "id"));
+        foreach (var region in Rows(war, "regions"))
+        {
+            region["divisions"] = Formations(region);
+            var here = new HashSet<string>((region.ContainsKey("lands") ? Texts(region, "lands") : countries.Keys.ToList()).Select(Holds).Where(x => x != null));
+            // GCO up to 1.2.8 names only the attacker's side: then it is that side's land that attacks.
+            string attacker = region.ContainsKey("attackerNation") ? Army(S(region, "attackerNation")) : before.Keys.Where(k => S(before, k) == S(region, "attacker")).Select(Holds).FirstOrDefault(x => x != null);
+            region["startFront"] = Flag(region, "startFront") && here.Count == 2 && attacker != null;
+            if (attacker == null) region.Remove("attacker"); else region["attacker"] = attacker;
+            var reserves = Rows(region, "reinforcements").Where(r => Army(S(r, "nation")) is string s && here.Contains(s)).ToList();
+            foreach (var r in reserves) r["side"] = Army(S(r, "nation"));
+            region["reinforcements"] = reserves.Cast<object>().ToList();
+            var ports = Row(region, "ports") ?? new Dictionary<string, object>();
+            var all = ports.Keys.SelectMany(k => Texts(ports, k)).Distinct().Where(bases.ContainsKey).ToList();
+            region["ports"] = Sides.Take(2).ToDictionary(s => s, s => (object)all.Where(p => S(bases[p], "side") == s).Cast<object>().ToList());
         }
     }
 

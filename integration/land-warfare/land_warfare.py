@@ -1,38 +1,34 @@
 #!/usr/bin/env python3
-"""Land warfare for MNO: fronts, each nation's ground forces, and a census.
+"""Land warfare for MNO: the land war of GCO, each nation's ground forces, and a census.
 
     python3 integration/land-warfare/land_warfare.py check
-    python3 integration/land-warfare/land_warfare.py campaigns --out NEW_FOLDER
     python3 integration/land-warfare/land_warfare.py apply CAMPAIGN.json --out NEW.json
+    python3 integration/land-warfare/land_warfare.py countries --out countries.json
     python3 integration/land-warfare/land_warfare.py census [--json]
     python3 integration/land-warfare/land_warfare.py sources [--write]
 
-check       every test this folder can make without the game: the fronts in
-            theatres.json compile to exactly the land keys of the published
-            campaigns, every unit in forces.json is one the standard mod list
-            provides, every air-defence launcher has its radar beside it, and
-            the campaign files come out with the recorded SHA-256.
-campaigns   write the three GCO campaign definitions with forces.json applied.
-            The source is the MNO 1.2.3 definition (docs/releases/1.2.3), which
-            this folder reads and never changes.
-apply       the same change on one campaign.json as it stands, for an integrator
-            whose copy already carries other threads' edits.
+check       every test this folder can make without the game: the land war in
+            theatres.json is consistent and is what the committed GCO campaign
+            carries, every unit in forces.json is one the standard mod list
+            provides, and every air-defence launcher has its radar beside it.
+apply       write the land war and the ground forces into a campaign.json as it
+            stands. world-sandbox/build_regions.py does this for GCO.
+countries   write the country list the land grid is baked with (today's borders,
+            big countries cut to what a front can reach).
 census      count the land units in every mission of the pack, by side and by
-            what they are, and the land data of each GCO campaign.
-sources     look each 'in service' and 'closest type' entry of forces.json up
-            in the Wikipedia article it names. Needs the network; nothing else
-            here does.
+            what they are, and the land data of the GCO campaign.
+sources     look every named formation of theatres.json and every 'in service'
+            and 'closest type' entry of forces.json up in the Wikipedia article
+            it names. Needs the network; nothing else here does.
 
-theatres.json and forces.json name no game or mod structure beyond unit ids.
-Everything that knows Dynamic Campaign Mod's campaign format is in the
+theatres.json and forces.json name no game or mod structure beyond unit and
+base ids. Everything that knows Dynamic Campaign Mod's campaign format is in the
 "Dynamic Campaign Mod" part of this file; everything that knows Sea Power's
 mission and unit files is in the "Sea Power" part.
 """
 import argparse
 import collections
 import datetime
-import hashlib
-import importlib.util
 import json
 import re
 import sys
@@ -46,6 +42,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACK = ROOT / 'integration' / 'dist' / 'SEST_Integration'
 RELEASE = ROOT / 'docs' / 'releases'
+CAMPAIGN = ROOT / 'integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json'
 PUBLISHED = RELEASE / '1.2.2' / 'update'
 SECTIONS = ('garrisons', 'airDefence', 'troops')
 BASES = ('in service', 'closest type', 'stand-in')
@@ -59,53 +56,72 @@ def read(name):
 # --------------------------------------------------------------------------
 # Portable part: no game, no mod.
 
-def check_theatre(key, theatre):
-    """Why a front cannot be compiled, as a list of plain sentences."""
+def owner(data, nation):
+    """The side an army fights on in GCO's own line-up."""
+    return data['armies']['nations'][nation]['side']
+
+
+def lands(data):
+    return {name: land for name, land in data['lands'].items() if name != '_comment'}
+
+
+def fronts(data):
+    return {key: front for key, front in data['fronts'].items() if key != '_comment'}
+
+
+def inside(polygon, lat, lon):
+    """Even-odd rule on [lat, lon] points; an edge walked both ways counts as nothing."""
+    odd = False
+    for (lat1, lon1), (lat2, lon2) in zip(polygon, polygon[1:] + polygon[:1]):
+        if (lat1 > lat) != (lat2 > lat) and lon < (lon2 - lon1) * (lat - lat1) / (lat2 - lat1) + lon1:
+            odd = not odd
+    return odd
+
+
+def front_at(data, lat, lon):
+    return next((key for key, front in fronts(data).items() if inside(front['area'], lat, lon)), None)
+
+
+def check_land(data):
+    """Why the land war cannot be compiled or makes no sense, as plain sentences."""
     problems = []
-    sides = theatre['sides']
-    if set(sides) != {'blue', 'red'}:
-        problems.append(f'{key}: needs exactly a blue and a red side')
-        return problems
-    line = theatre['startLine']
-    if {line['left'], line['right']} != {'blue', 'red'}:
-        problems.append(f'{key}: the start line needs blue on one hand and red on the other')
-    lats = [p[0] for p in theatre['area']]
-    lons = [p[1] for p in theatre['area']]
-    for side, kind, lat, lon in theatre['divisions']:
-        if side not in sides:
-            problems.append(f'{key}: division of unknown side {side}')
-        if not (min(lats) <= lat <= max(lats) and min(lons) <= lon <= max(lons)):
-            problems.append(f'{key}: {side} {kind} at {lat}, {lon} is outside the front area')
-        elif hand_of(line['points'], lat, lon) != side_hand(line, side):
-            problems.append(f'{key}: {side} {kind} at {lat}, {lon} starts on the enemy side of the line')
-    for side, entry in sides.items():
-        _, lat, lon = entry['city']
-        if hand_of(line['points'], lat, lon) != side_hand(line, side):
-            problems.append(f"{key}: {entry['city'][0]} is on the enemy side of the start line")
+    armies = data['armies']['nations']
+    for name, land in lands(data).items():
+        if land['nation'] not in armies:
+            problems.append(f'{name}: no army {land["nation"]}')
+        if land['side'] not in ('blue', 'red') or not 0 <= land['supply'] <= 1:
+            problems.append(f'{name}: needs a side and a supply of 0 to 1')
+        for lat, lon in land['supplyFrom']:
+            if 'extent' in land and not inside(land['extent'], lat, lon):
+                problems.append(f'{name}: supply comes from {lat}, {lon}, outside its extent')
+    names = collections.Counter(f['name'] for f in data['formations'])
+    problems += [f'{name}: named {n} times' for name, n in names.items() if n > 1]
+    cities = collections.Counter(c[0] for front in fronts(data).values() for c in front['cities'])
+    problems += [f'city {name}: named {n} times' for name, n in cities.items() if n > 1]
+    for corps, entry in data['corps'].items():
+        if not any(f['corps'] == corps for f in data['formations']):
+            problems.append(f'corps {corps}: has no formation')
+    for formation in data['formations']:
+        name = formation['name']
+        corps = data['corps'].get(formation['corps'])
+        if corps is None:
+            problems.append(f'{name}: no corps {formation["corps"]}')
+        elif owner(data, corps['nation']) != owner(data, formation['nation']):
+            problems.append(f'{name}: its corps is the enemy\'s')
+        if 'host' in formation and formation['host'] not in lands(data):
+            problems.append(f'{name}: no such land {formation["host"]}')
+        if formation['type'] not in data['armies']['types'] or formation['nation'] not in armies:
+            problems.append(f'{name}: no such type or army')
+        if (formation['basis'] == 'named') != ('page' in formation):
+            problems.append(f'{name}: a named formation needs its page and find, a stand-in has none')
+    for key, front in fronts(data).items():
+        problems += [f'{key}: no such land {land}' for land in front['lands'] if land not in lands(data)]
+        if front['attacker'] not in armies:
+            problems.append(f'{key}: no army {front["attacker"]}')
+        for city, lat, lon, tier in front['cities']:
+            if front_at(data, lat, lon) != key:
+                problems.append(f'{key}: {city} is outside its area')
     return problems
-
-
-def side_hand(line, side):
-    return 'left' if line['left'] == side else 'right'
-
-
-def hand_of(points, lat, lon):
-    """Which hand of the start line a place is on, walking the line in order.
-
-    The nearest segment decides. Longitude is x and latitude is y, so 'left'
-    is the left of the direction of travel on a north-up map.
-    """
-    best = None
-    for (lat1, lon1), (lat2, lon2) in zip(points, points[1:]):
-        dx, dy = lon2 - lon1, lat2 - lat1
-        length = dx * dx + dy * dy
-        t = 0.0 if not length else max(0.0, min(1.0, ((lon - lon1) * dx + (lat - lat1) * dy) / length))
-        px, py = lon1 + t * dx, lat1 + t * dy
-        distance = (lon - px) ** 2 + (lat - py) ** 2
-        cross = dx * (lat - lat1) - dy * (lon - lon1)
-        if best is None or distance < best[0]:
-            best = (distance, cross)
-    return 'left' if best[1] > 0 else 'right'
 
 
 def check_forces(forces):
@@ -131,54 +147,86 @@ def spoken(nation):
     return nation.replace('_', ' ')
 
 
-def dcm_land_keys(theatres, plan):
-    """landGridOrigin, landNations, landWar and divisionTemplates of one campaign."""
-    defaults = theatres['defaults']
-    names = plan['theatres']
-    if len(names) != 1:
-        # One grid origin and one pair of regional corps per campaign is all
-        # the published campaigns use; a second front needs the land grid
-        # files rebuilt, which this compiler cannot do.
-        raise ValueError('one front per campaign: more need new land grid files')
-    key = names[0]
-    theatre = theatres['theatres'][key]
-    sides = {side: dict(entry) for side, entry in theatre['sides'].items()}
-    for side, port in plan.get('ports', {}).get(key, {}).items():
-        sides[side]['port'] = port
-    order = ('blue', 'red')
-    cities = [{'name': sides[s]['city'][0], 'lat': sides[s]['city'][1], 'lon': sides[s]['city'][2], 'weight': 3}
-              for s in order]
-    numbers = collections.Counter()
-    divisions = []
-    for side, kind, lat, lon in theatre['divisions']:
-        numbers[side] += 1
-        nation = sides[side]['nation']
-        divisions.append({'name': f'{spoken(nation)} {numbers[side]} {kind.capitalize()}',
-                          'corps': f'land_{side}', 'side': side, 'nation': nation, 'type': kind,
-                          'strength': defaults['strength'], 'at': [lat, lon]})
-    reserve = defaults['reserve']
-    region = {
-        'id': 'front01', 'name': theatre['name'], 'startFront': True, 'tempo': defaults['tempo'],
-        'attacker': theatre['attacker'],
-        'reinforcements': [{'name': f"{sides[s]['nation']} Reserve", 'side': s, 'nation': sides[s]['nation'],
-                            'types': list(reserve['types']), 'wave': True, 'count': reserve['count'],
-                            'days': reserve['days']} for s in order],
-        'area': theatre['area'], 'startLine': theatre['startLine'], 'pockets': [], 'cities': cities,
-        'ports': {s: [sides[s]['port']] for s in order}, 'divisions': divisions}
-    war = {
-        'pocketKm': defaults['pocketKm'], 'garrison': defaults['garrison'],
-        'landSupply': {s: defaults['landSupply'] for s in order},
-        'countries': {sides[s]['country']: {'nation': sides[s]['nation'], 'landSupply': defaults['landSupply'],
-                                            'supplyFrom': [sides[s]['city'][1:]]} for s in order},
-        'mainland': [sides[s]['city'][1:] for s in order],
-        'corps': [{'id': f'land_{s}', 'name': f"{spoken(sides[s]['nation'])} Regional Corps", 'side': s,
-                   'nation': sides[s]['nation'], 'echelon': 'corps', 'parent': theatre['name']} for s in order],
-        'divisions': [], 'ends': [], 'pools': [], 'startCells': {}, 'startAreas': [], 'regions': [region]}
-    templates = [{'nation': sides[s]['nation'], 'type': kind, **values}
-                 for s in order for kind, values in defaults['templates'].items()]
-    return {'landGridOrigin': theatre['gridOrigin'],
-            'landNations': {sides[s]['country']: s for s in order},
+def dcm_land_keys(data):
+    """landGridOrigin, landNations, landWar and divisionTemplates of the campaign."""
+    sides = ('blue', 'red')
+    corps = [{'id': key, 'name': c['name'], 'side': owner(data, c['nation']), 'nation': c['nation'],
+              'echelon': c.get('echelon', 'corps'), 'parent': c['parent']} for key, c in data['corps'].items()]
+
+    def division(f):
+        row = {'name': f['name'], 'corps': f['corps'], 'side': owner(data, f['nation']), 'nation': f['nation'],
+               'type': f['type'], 'strength': f.get('strength', 100), 'at': f['at']}
+        if f.get('brigade'):
+            row['brigade'] = True
+        if 'host' in f:                         # read by MNO's Runtime
+            row['host'] = f['host']
+        return row
+
+    regions, placed = [], collections.defaultdict(list)
+    for f in data['formations']:
+        placed[front_at(data, *f['at'])].append(division(f))
+    for key, front in fronts(data).items():
+        region = {
+            'id': key, 'name': front['name'], 'startFront': front['fromStart'], 'tempo': front['tempo'],
+            'attacker': owner(data, front['attacker']), 'attackerNation': front['attacker'], 'lands': front['lands'],
+            'reinforcements': [{'name': name, 'side': owner(data, nation), 'nation': nation, 'types': types,
+                                'wave': True, 'count': count, 'days': days}
+                               for name, nation, types, count, days in front['reserves']],
+            'area': front['area'], 'pockets': [],
+            'cities': [{'name': n, 'lat': lat, 'lon': lon, 'tier': tier} for n, lat, lon, tier in front['cities']],
+            'ports': {s: front['ports'][s] for s in sides}, 'divisions': placed[key]}
+        regions.append(region)
+    countries = {}
+    for name, land in lands(data).items():
+        countries[name] = {'nation': land['nation'], 'landSupply': land['supply'], 'supplyFrom': land['supplyFrom'], 'tempo': land['tempo'],
+                           'islandSupply': land['supply'], 'territorials': len(land['homeGuard']),
+                           'territorialNames': land['homeGuard']}
+        if 'follows' in land:                   # read by MNO's Runtime, not by the campaign mod
+            countries[name]['follows'] = land['follows']
+    grid = data['grid']
+    war = {'pocketKm': grid['pocketKm'], 'garrison': grid['garrison'], 'landSupply': {s: 1 for s in sides},
+           'countries': countries, 'mainland': grid['mainland'], 'corps': corps, 'divisions': placed[None],
+           'ends': [], 'pools': [], 'startCells': {}, 'startAreas': [], 'regions': regions}
+    templates = [{'nation': nation, 'type': kind, 'attack': round(t['attack'] * army['quality'], 1),
+                  'defence': round(t['defence'] * army['quality'], 1), 'armour': t['armour'],
+                  'organisation': army['cohesion']}
+                 for nation, army in data['armies']['nations'].items() for kind, t in data['armies']['types'].items()]
+    return {'landGridOrigin': grid['origin'], 'landNations': {name: land['side'] for name, land in lands(data).items()},
             'landWar': war, 'divisionTemplates': templates}
+
+
+def dcm_countries(data):
+    """The country list the land grid is baked with: today's borders, each
+    country cut to its extent. A country the list leaves out is one of its own
+    in the baker and gets no land, since only landNations are given cells."""
+    rows = []
+    for name, land in lands(data).items():
+        row = {'name': name, 'codes': land['codes']}
+        if 'extent' in land:
+            rows.append({**row, 'inside': land['extent']})
+            rows.append({'name': f'{name} (beyond the fronts)', 'codes': land['codes']})
+        else:
+            rows.append(row)
+    return {'countries': rows}
+
+
+def check_campaign(campaign, data):
+    """What the campaign lacks that the land war names."""
+    bases = {base['id']: base for base in campaign['bases']}
+    problems = []
+    for key, front in fronts(data).items():
+        for side, ports in front['ports'].items():
+            for port in ports:
+                if port not in bases or bases[port]['kind'] == 'AirBase':
+                    problems.append(f'{key}: {port} is no port or naval base of the campaign')
+                elif bases[port]['side'] != side:
+                    problems.append(f'{key}: {port} is not {side}')
+    nations = {nation: side['id'] for side in campaign['sides'] for nation in side['nations']}
+    for name, land in lands(data).items():
+        leader = land.get('follows', land['nation'])
+        if nations.get(leader) != land['side']:
+            problems.append(f'{name}: {leader} is not a {land["side"]} nation of the campaign')
+    return problems
 
 
 def dcm_ground(ground, forces):
@@ -192,14 +240,12 @@ def dcm_ground(ground, forces):
 
 
 def apply(campaign, forces=None):
-    """Give a GCO campaign definition its nations' own ground forces, in place.
+    """Give a GCO campaign definition its real ground forces, in place.
 
-    Works on the campaign as it stands, whatever other edits it has had: only
+    Works on the campaign as it stands, whatever other edits it has had. Only
     ground.garrisons, ground.airDefence and ground.troops of the nations the
-    campaign already lists are written. Returns the nations changed. Raises if
-    the campaign has no ground section to write to, or if a front would lose
-    its land grid: the keys Dynamic Campaign Mod hashes for the grid (bounds,
-    landGridOrigin, straits, landNations, bases, cities) are not touched.
+    campaign lists are written. Returns the nations that changed.
+    docs/releases/1.2.3/rebuild.py uses this for the bytes of that release.
     """
     forces = forces or read('forces.json')
     ground = campaign.get('ground')
@@ -212,34 +258,18 @@ def apply(campaign, forces=None):
     return changed
 
 
-def release_123():
-    spec = importlib.util.spec_from_file_location('mno_123_campaigns', RELEASE / '1.2.3' / 'campaigns.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def apply_land(campaign, data=None):
+    """Give a GCO campaign definition the land war of theatres.json, in place.
 
-
-def campaign_bytes(name, forces):
-    """The next campaign.json: MNO 1.2.3's, with each nation's own ground forces."""
-    data = json.loads(release_123().build(name))
-    data['ground'] = dcm_ground(data['ground'], forces)
-    return json.dumps(data, indent=2).encode()
-
-
-def check_fronts(theatres):
-    problems = []
-    for key, theatre in theatres['theatres'].items():
-        problems += check_theatre(key, theatre)
-    for name, plan in theatres['campaigns'].items():
-        published = json.loads((PUBLISHED / name).read_bytes())
-        made = dcm_land_keys(theatres, plan)
-        for key in LAND_KEYS:
-            if made[key] != published[key]:
-                problems.append(f'{name}: {key} differs from the published campaign')
-        bases = {base['id'] for base in published['bases']}
-        for ports in made['landWar']['regions'][0]['ports'].values():
-            problems += [f'{name}: front port {port} is not a base of the campaign' for port in ports if port not in bases]
-    return problems
+    Written are the four LAND_KEYS. The land grid is baked from the result
+    (world-sandbox/land-bake): bake again when land_map.py says so.
+    """
+    data = data or read('theatres.json')
+    problems = check_land(data) + check_campaign(campaign, data)
+    if problems:
+        raise ValueError('; '.join(problems))
+    campaign.update(dcm_land_keys(data))
+    return campaign
 
 
 # --------------------------------------------------------------------------
@@ -340,12 +370,11 @@ def census():
         missions.append({'mission': path.stem, 'set': path.parent.parent.name if path.parent.name == 'missions' else path.parent.name,
                          'player': dict(sides.get('Taskforce1', {})), 'enemy': dict(sides.get('Taskforce2', {}))})
     campaigns = []
-    for name in read('theatres.json')['campaigns']:
-        data = json.loads((PUBLISHED / name).read_bytes())
-        region = data['landWar']['regions']
-        campaigns.append({'campaign': name.split('/')[1], 'fronts': [r['name'] for r in region],
-                          'divisions': sum(len(r['divisions']) for r in region),
-                          'nations': sum(len(side['nations']) for side in data['sides'])})
+    data = json.loads(CAMPAIGN.read_text(encoding='utf-8-sig'))
+    war = data['landWar']
+    campaigns.append({'campaign': CAMPAIGN.parent.name, 'fronts': [r['name'] for r in war['regions']],
+                      'divisions': len(war['divisions']) + sum(len(r['divisions']) for r in war['regions']),
+                      'nations': sum(len(side['nations']) for side in data['sides'])})
     return {'missions': missions, 'campaigns': campaigns}
 
 
@@ -412,17 +441,13 @@ def check_sources(forces, fetch=article):
 
 # --------------------------------------------------------------------------
 
-def recipe():
-    return read('campaigns.json')
-
-
 def check_all():
-    theatres, forces = read('theatres.json'), read('forces.json')
-    problems = check_fronts(theatres) + check_forces(forces) + check_units(forces)
-    for name, expected in recipe()['campaigns'].items():
-        digest = hashlib.sha256(campaign_bytes(name, forces)).hexdigest()
-        if digest != expected:
-            problems.append(f'{name}: SHA-256 {digest}, campaigns.json records {expected}')
+    data, forces = read('theatres.json'), read('forces.json')
+    campaign = json.loads(CAMPAIGN.read_text(encoding='utf-8-sig'))
+    problems = check_land(data) + check_campaign(campaign, data) + check_forces(forces) + check_units(forces)
+    made = json.loads(json.dumps(dcm_land_keys(data)))
+    problems += [f'{CAMPAIGN.parent.name}: {key} is not what theatres.json gives; build the campaign again'
+                 for key in LAND_KEYS if campaign.get(key) != made[key]]
     return problems
 
 
@@ -430,12 +455,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('check')
-    out = commands.add_parser('campaigns')
-    out.add_argument('--out', type=Path, required=True, help='a new folder outside the checkout')
-    out.add_argument('--record', action='store_true', help='also record the new SHA-256 in campaigns.json')
-    one = commands.add_parser('apply', help='apply forces.json to one campaign.json, whatever its other edits')
+    one = commands.add_parser('apply', help='write the land war and ground forces into one campaign.json')
     one.add_argument('campaign', type=Path)
     one.add_argument('--out', type=Path, required=True)
+    listed = commands.add_parser('countries')
+    listed.add_argument('--out', type=Path, required=True)
     count = commands.add_parser('census')
     count.add_argument('--json', action='store_true')
     source = commands.add_parser('sources')
@@ -445,28 +469,15 @@ def main():
         problems = check_all()
         print('\n'.join(problems) or 'Land warfare data is consistent.')
         return 1 if problems else 0
-    if args.command == 'campaigns':
-        forces = read('forces.json')
-        if args.out.exists() or args.out.resolve().is_relative_to(ROOT):
-            raise SystemExit(f'{args.out}: choose a new folder outside the checkout')
-        hashes = {}
-        for name in recipe()['campaigns']:
-            data = campaign_bytes(name, forces)
-            target = args.out / name
-            target.parent.mkdir(parents=True)
-            target.write_bytes(data)
-            hashes[name] = hashlib.sha256(data).hexdigest()
-            print(hashes[name], name)
-        if args.record:
-            rules = recipe()
-            rules['campaigns'] = hashes
-            (HERE / 'campaigns.json').write_text(json.dumps(rules, indent=1) + '\n', encoding='utf-8')
+    if args.command == 'countries':
+        args.out.write_text(json.dumps(dcm_countries(read('theatres.json')), indent=1) + '\n', encoding='utf-8')
         return 0
     if args.command == 'apply':
         if args.out.exists():
             raise SystemExit(f'{args.out}: already there')
         data = json.loads(args.campaign.read_bytes())
         changed = apply(data)
+        apply_land(data)
         args.out.write_bytes(json.dumps(data, indent=2).encode())
         print(f'{len(changed)} nations changed: {", ".join(changed)}')
         return 0
@@ -476,9 +487,14 @@ def main():
         return 0
     forces = read('forces.json')
     found, missing = check_sources(forces)
+    theatres = read('theatres.json')
+    named = {'nations': {'formations': {**dict.fromkeys(SECTIONS, []), 'troops': [f for f in theatres['formations'] if 'page' in f]}}}
+    seen, lost = check_sources(named)
+    for _, _, entry in lost:
+        print(f"NOT FOUND {entry['name']}: '{entry['find']}' in {entry['page']}")
     for nation, section, entry in missing:
         print(f"NOT FOUND {nation} {section} {entry['unit']}: '{entry['find']}' in {entry['page']}")
-    print(f'{len(found)} entries found in their article, {len(missing)} not found.')
+    print(f'{len(found) + len(seen)} entries found in their article, {len(missing) + len(lost)} not found.')
     if args.write:
         today = datetime.date.today().isoformat()
         for _, _, entry in found:
@@ -486,7 +502,7 @@ def main():
         for _, _, entry in missing:
             entry.pop('checked', None)
         (HERE / 'forces.json').write_text(json.dumps(forces, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    return 1 if missing else 0
+    return 1 if missing or lost else 0
 
 
 if __name__ == '__main__':

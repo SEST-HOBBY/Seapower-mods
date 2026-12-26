@@ -28,9 +28,11 @@ from sector_map import _fnv, _number
 
 HERE = Path(__file__).resolve().parent
 CAMPAIGN = HERE / "SEST_World_Campaign" / "dynamic_campaigns" / "sest-world-regions-2028"
+COUNTRIES = HERE / "land-bake" / "countries.json"
 BAKED = HERE / "land-bake" / "baked"
 FILES = ("land_cells.bin", "land_raster.bin", "land_borders.bin")
 MAGIC = b"DCMLAND1"
+HEIGHTMAP = "abaf775e0a098ddb"                  # the game's lowres.raw, unchanged since 1.2.2
 KINDS = {"navalbase": "NavalBase", "port": "Port", "airbase": "AirBase",
          "0": "NavalBase", "1": "Port", "2": "AirBase"}
 
@@ -61,13 +63,28 @@ def inputs_hash(campaign: dict) -> str:
     return _fnv(("\n".join(lines) + "\n").encode("utf-8"))
 
 
-def stored_hash(cells: bytes) -> str:
-    """The campaign hash a land_cells.bin was baked for (its first text)."""
+def stored(cells: bytes) -> dict[str, str]:
+    """The hashes a land_cells.bin was baked from (its first texts)."""
     if cells[:8] != MAGIC:
         raise ValueError("not a Dynamic Campaign Mod land table")
-    at = 12                                     # magic, then the format as an int
-    size = cells[at]
-    return cells[at + 1:at + 1 + size].decode("utf-8")
+    at, out = 12, {}                            # magic, then the format as an int
+    for name in ("campaign", "countries", "heightmap", "borders", "tool"):
+        size = cells[at]                        # one length byte: each is 16 characters
+        out[name] = cells[at + 1:at + 1 + size].decode("utf-8")
+        at += 1 + size
+    return out
+
+
+def countries_hash(path: Path = COUNTRIES) -> str:
+    """LandMap.FnvText of the country list. Dynamic Campaign Mod never compares
+    it with the campaign, so a changed border needs this check to be noticed."""
+    return _fnv(path.read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8"))
+
+
+def own_countries(campaign: dict, path: Path = COUNTRIES) -> bool:
+    """Whether the campaign's lands are those of MNO's own country list."""
+    named = {row["name"] for row in _json(path)["countries"]}
+    return set(campaign.get("landNations") or {}) == {n for n in named if "(beyond" not in n}
 
 
 def _json(path: Path):
@@ -84,14 +101,20 @@ def check(folder: Path = CAMPAIGN) -> list[str]:
         return [f"{', '.join(missing)} missing: the campaign names land nations, so Dynamic "
                 "Campaign Mod needs its land grid (land-bake/README.md)"]
     try:
-        made = stored_hash((folder / FILES[0]).read_bytes())
+        made = stored((folder / FILES[0]).read_bytes())
     except ValueError as error:
         return [f"{FILES[0]}: {error}"]
     want = inputs_hash(campaign)
-    if made != want:
-        return [f"{FILES[0]} was baked for other land, bases, cities or straits ({made}, the "
-                f"campaign gives {want}): bake again"]
-    return []
+    wrong = []
+    if made["campaign"] != want:
+        wrong.append(f"{FILES[0]} was baked for other land, bases, cities or straits "
+                     f"({made['campaign']}, the campaign gives {want}): bake again")
+    if own_countries(campaign) and made["countries"] != countries_hash():
+        wrong.append(f"{FILES[0]} was baked with another country list ({made['countries']}, "
+                     f"{COUNTRIES.name} gives {countries_hash()}): bake again")
+    if made["heightmap"] != HEIGHTMAP:
+        wrong.append(f"{FILES[0]} was not baked with the game's heightmap ({made['heightmap']})")
+    return wrong
 
 
 def install(folder: Path = CAMPAIGN) -> list[Path]:

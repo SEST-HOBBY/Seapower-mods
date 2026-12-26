@@ -1,0 +1,38 @@
+# Play test: GCO land war with the two land add-ons
+
+Branch `sest-dev/project-thread-2kavl1`, 26 December 2026. Nothing below has been
+seen in the game yet. Needed: a build of SEST.RuntimeFixes from this branch, the
+GCO folder of this branch (`campaign.json` and the three `land_*.bin` belong
+together) and, for part 2, Expanded Ground Forces (3847479552) and the
+Construction Extension (3849094699) ticked. Always a NEW campaign: saves of the
+old land war keep their old cells.
+
+## 1. The land war alone
+
+1. Start GCO, any Career post. The log says "GCO land war installed" and must not
+   say "baked from an older campaign.json" or "GCO land war sides stopped".
+2. Open the land map: fronts in Korea, High North, Karelia and Baltic, divisions
+   of 17 armies, no division in the sea or on the wrong side.
+3. Run two days. The front lines move a little, no country collapses. Note the
+   seconds a campaign day takes, against 1.2.8.
+4. "Choose nations" with Poland neutral: Poland and the Baltic states are nobody's,
+   no division stands there and no front runs through them.
+5. "Choose nations" with Norway on Red: Finland is Red too and Karelia is quiet.
+
+## 2. With both add-ons, once as Blue and once as Red
+
+1. New Campaign shows the add-ons' options. Leave "pre-generate all" off.
+2. The log says "GCO construction sites installed" and "Ground forces: musters at"
+   with 20 nations and no "no capital or home yard".
+3. The map shows plants, dams and cities, also in Finland, Belarus and Saudi
+   Arabia. After the first hour no Turkish dam is called "Captured".
+4. Shipyard, "Ground forces": buy one division for the own side. It musters at the
+   capital and arrives at the front it was sent to.
+5. Build one work (a bunker or radar) near a base; it is finished after its time.
+6. "Pre-generate land war" on: works stand along all four fronts, on both sides.
+7. After a day the enemy has built something. Seconds a campaign day takes, with
+   and without Construction: about twice as long was measured outside the game.
+8. Save, load, run on.
+
+Do both parts on the default game version and on the Public Beta. Only after a
+pass on both do the two add-ons become Required Items (owner's card, 22 December).

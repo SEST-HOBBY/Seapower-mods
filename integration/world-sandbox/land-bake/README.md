@@ -25,6 +25,10 @@ Bake again when any of these changes in `campaign.json`:
 - a base's `id`, `kind`, `lat` or `lon`, or the order or number of bases
 - a key city (`keyCities`, or the cities of a `landWar` region)
 
+- the country list `countries.json` here, or the borders it is read with. DCM
+  stores a hash of the list and never compares it, so nothing in the game would
+  say that a border is out of date; `land_map.py check` does
+
 Forces, fleets, prices, the `ground` section and the divisions are not inputs.
 `land_map.py` computes the same hash in Python: `build_regions.py` stops the
 build when the committed bake no longer fits, and
@@ -42,18 +46,29 @@ arguments its Campaign Editor passes on save. Run with DCM 1.0.6 on the MNO
         <Workshop>/3813157776/DynamicCampaignMod.dll \
         <campaign folder>/campaign.json \
         "<Sea Power>/Sea Power_Data/StreamingAssets/original/terrain/data/lowres.raw" \
-        <Workshop>/3813157776/editor/world \
+        <world folder> \
         integration/world-sandbox/land-bake/baked/sest-world-regions-2028
 
 `--hash <DynamicCampaignMod.dll> <campaign.json>` prints the hash DCM wants,
-without baking. The world folder holds DCM's `countries.json` and its Natural
-Earth 1:50m country borders. DCM's DLL, that folder and the game's heightmap
-are not ours and are never committed: read them from an installed game.
-`sea_regions_world.json` must sit beside the campaign folder, as in the item.
+without baking. The world folder holds the country list and the borders:
 
-Baked 25 December 2026 for the campaign with the Africa and Antarctica bases
-(268 bases): 450 cells, campaign hash `d46f760d391b12d2`, heightmap hash
-`abaf775e0a098ddb`.
+- `countries.json` from this folder. It is MNO's own, with the borders of today
+  (DCM's own list has those of 1972 and 1985, with the Soviet Union in one
+  piece) and big countries cut to what a front can reach, which keeps the grid
+  small. It is made from `land-warfare/theatres.json`:
+  `python3 integration/land-warfare/land_warfare.py countries --out integration/world-sandbox/land-bake/countries.json`
+- Natural Earth 1:50m country borders, version 5.1.1 (public domain,
+  `50m_cultural/ne_50m_admin_0_countries.zip`), the same shape files as in
+  DCM's `editor/world`: both give borders hash `dae6413636edc9c0`.
+
+DCM's DLL, its world folder and the game's heightmap are not ours and are never
+committed: read them from an installed game. `sea_regions_world.json` must sit
+beside the campaign folder, as in the item.
+
+Baked 26 December 2026 for the land war of `integration/land-warfare` (15
+countries, 7 fronts, 268 bases): 8,514 cells, campaign hash `088698501330f5d8`,
+heightmap hash `abaf775e0a098ddb`. Not yet started in the game. The bake before
+it, of 25 December, had 450 cells.
 
 ## Check it in the game
 
@@ -62,5 +77,5 @@ them with 17 digits, so the hash made here can differ from the one the game
 makes. Kadena's longitude 127.769444 did that (game 127.76944399999999, hash
 `7a9218a4edb4280b` against `9cff49090f773622` here); it is 127.76944 since, and
 Mono and .NET 8 agree. After a bake, start a new Global Command Operations game:
-the log must hold no "baked from an older campaign.json" line. Seen clean on
-25 December 2026 (Public Beta 261216b, Dynamic Campaign Mod 1.0.7).
+the log must hold no "baked from an older campaign.json" line. The bake before
+this one was seen clean on 25 December 2026 (Public Beta 261216b, Dynamic Campaign Mod 1.0.7).
