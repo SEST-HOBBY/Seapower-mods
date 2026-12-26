@@ -69,6 +69,30 @@ class GcoSectorMapTests(unittest.TestCase):
         regions['regions'][0]['areas'][0][0][0] += 1
         self.assertNotEqual(sectors.inputs_hash(campaign, regions), made.campaign_hash)
 
+    def test_the_black_sea_is_named_on_the_black_sea(self):
+        # Owner's screenshot of 26 December 2026: "BLACK SEA" stood on the Caspian.
+        made = sectors.SectorMap((FOLDERS[0] / sectors.FILE).read_bytes())
+        lat, lon = made.labels[made.ids.index('black_sea')]
+        self.assertTrue(41 < lat < 46.5 and 28 < lon < 41.5, (lat, lon))
+        for name, south, north, west, east in sectors.INLAND:
+            inside = [i for i, (la, lo) in zip(made.ids, made.labels) if south < la < north and west < lo < east]
+            self.assertEqual(inside, [], name)
+
+    def test_an_unfinished_bake_is_caught(self):
+        made = sectors.SectorMap((FOLDERS[0] / sectors.FILE).read_bytes())
+        self.assertEqual(sectors.finish(made), [])     # nothing left to take out
+        self.assertEqual(made.write(), (FOLDERS[0] / sectors.FILE).read_bytes())
+        raster, at = bytearray(made.raster), (round((90 - 42) * 10) - made.row0) * made.cols + round((50.5 + 180) * 10) - made.col0
+        raster[at] |= sectors.SEA_BIT
+        made.raster = bytes(raster)
+        self.assertEqual(len(sectors.finish(made)), 1)
+
+    def test_the_turkish_straits_are_passages(self):
+        campaign = json.loads((FOLDERS[0] / 'campaign.json').read_text(encoding='utf-8-sig'))
+        self.assertEqual([s['name'] for s in campaign['straits']], ['Bosporus', 'Dardanelles'])
+        self.assertTrue(all(s['landLink'] for s in campaign['straits']))
+        self.assertIn('Caspian Sea', [label['text'] for label in campaign['labels']])
+
 
 if __name__ == '__main__':
     unittest.main()

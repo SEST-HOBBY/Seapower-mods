@@ -6,12 +6,16 @@ DCM bakes the file in its Campaign Editor; MNO bakes it with
 sector-bake/ (DCM's own code, see the README there). This module only reads:
 the header, the raster, and the hash of the inputs as DCM computes it
 (SectorMap.InputsHash in DCM 1.0.6), so a stale bake is caught without the
-game.
+game. After a bake, finish() takes the Caspian Sea out of the sea sectors: no
+fleet can reach it, and as the widest water in the Black Sea's sector it was
+given that sector's name on the campaign map (owner, 26 December 2026).
 
     python sector_map.py check [campaign folder]
+    python sector_map.py finish <sectors.bin>
 """
 from __future__ import annotations
 
+import heapq
 import json
 import math
 import struct
@@ -28,6 +32,8 @@ BAKED = HERE / "sector-bake/baked"
 MAGIC = b"DCMSECT1"
 FORMAT, RULES, PIXEL = 1, 1, 0.1
 SEA_BIT = 0x80
+# Water that belongs to no sea sector: (name, south, north, west, east).
+INLAND = [("Caspian Sea", 36.0, 50.0, 44.4, 56.0)]
 
 
 class SectorMap:
@@ -91,6 +97,96 @@ class SectorMap:
         row = max(0, min(self.rows - 1, row))
         index = (self.raster[row * self.cols + col] & ~SEA_BIT) - 1
         return self.ids[index] if 0 <= index < len(self.ids) else None
+
+    def write(self) -> bytes:
+        """SectorMap.Write: the file as DCM writes it."""
+        out = bytearray(MAGIC)
+
+        def varint(value: int):
+            while value >= 0x80:
+                out.append(value & 0x7F | 0x80)
+                value >>= 7
+            out.append(value)
+
+        def text(value: str):
+            data = value.encode("utf-8")
+            varint(len(data))
+            out.extend(data)
+
+        out += struct.pack("<i", FORMAT)
+        for value in (self.campaign_hash, self.heightmap_hash, self.tool_hash, self.note):
+            text(value)
+        out += struct.pack("<5i", self.col0, self.row0, self.cols, self.rows, len(self.ids))
+        for name, label, sea in zip(self.ids, self.labels, self.sea_pixels):
+            text(name)
+            out += struct.pack("<ffi", *label, sea)
+        for start in range(0, len(self.raster), self.cols):
+            line, at = self.raster[start:start + self.cols], 0
+            while at < len(line):
+                run = 1
+                while at + run < len(line) and line[at + run] == line[at]:
+                    run += 1
+                varint(line[at])
+                varint(run)
+                at += run
+        return bytes(out)
+
+    def label_point(self, index: int) -> tuple[float, float]:
+        """SectorMap.LabelPoints for one sector: its sea pixel farthest from
+        land and from other sectors, the first in reading order."""
+        value, cols = index + 1 | SEA_BIT, self.cols
+        own = [i for i, v in enumerate(self.raster) if v == value]
+        far, queue = dict.fromkeys(own, math.inf), []
+        for i in own:
+            row, col = divmod(i, cols)
+            for r in (-1, 0, 1):
+                for c in (-1, 0, 1):
+                    to = (row + r) * cols + col + c
+                    if not (0 <= row + r < self.rows and 0 <= col + c < cols) \
+                            or (self.raster[to] & ~SEA_BIT) != index + 1:
+                        far[i] = 0.0                    # beside another sector or the map's edge
+                    elif to not in far:
+                        far[to] = 0.0                   # the sector's own land
+        queue = [(0.0, i) for i, d in far.items() if d == 0.0]
+        heapq.heapify(queue)
+        while queue:
+            d, i = heapq.heappop(queue)
+            if d > far[i]:
+                continue
+            row, col = divmod(i, cols)
+            wide = max(0.05, math.cos(math.radians(90.0 - (self.row0 + row + 0.5) * PIXEL)))
+            for r in (-1, 0, 1):
+                for c in (-1, 0, 1):
+                    to = (row + r) * cols + col + c
+                    if (r or c) and 0 <= col + c < cols and to in far:
+                        more = d + math.sqrt((c * wide) ** 2 + r * r)
+                        if more < far[to] - 1e-9:
+                            far[to] = more
+                            heapq.heappush(queue, (more, to))
+        best = own[0]
+        for i in own:
+            if far[i] > far[best] + 1e-9:
+                best = i
+        row, col = divmod(best, cols)
+        return (90.0 - (self.row0 + row + 0.5) * PIXEL, (self.col0 + col + 0.5) * PIXEL - 180.0)
+
+
+def finish(made: SectorMap) -> list[str]:
+    """Take INLAND water out of the sea sectors and place the names of the
+    sectors that had it again. The pixels keep their sector, as land does."""
+    raster, touched = bytearray(made.raster), set()
+    for _, south, north, west, east in INLAND:
+        for row in range(math.floor((90.0 - north) / PIXEL) - made.row0, math.floor((90.0 - south) / PIXEL) - made.row0):
+            for col in range(math.floor((west + 180.0) / PIXEL) - made.col0, math.floor((east + 180.0) / PIXEL) - made.col0):
+                at = row * made.cols + col
+                if raster[at] & SEA_BIT:
+                    raster[at] &= ~SEA_BIT
+                    touched.add(raster[at] - 1)
+    made.raster = bytes(raster)
+    for index in sorted(touched):
+        made.sea_pixels[index] = made.raster.count(index + 1 | SEA_BIT)
+        made.labels[index] = made.label_point(index)
+    return [made.ids[i] for i in sorted(touched)]
 
 
 def _number(value) -> str:
@@ -157,6 +253,11 @@ def check(folder: Path = CAMPAIGN) -> list[str]:
     wrong += [f"career start {start['id']} lies in no sector" for start in campaign.get("careerStarts", {}).get("starts", [])
               if start.get("lat") is not None and start.get("lon") is not None
               and made.sector_at(start["lat"], start["lon"]) is None]
+    for name, south, north, west, east in INLAND:
+        rows = range(math.floor((90.0 - north) / PIXEL) - made.row0, math.floor((90.0 - south) / PIXEL) - made.row0)
+        left, right = (math.floor((lon + 180.0) / PIXEL) - made.col0 for lon in (west, east))
+        if any(v & SEA_BIT for r in rows for v in made.raster[r * made.cols + left:r * made.cols + right]):
+            wrong.append(f"{FILE} counts the {name} as a sea sector: run sector_map.py finish on it")
     return wrong
 
 
@@ -175,6 +276,13 @@ def install(folder: Path = CAMPAIGN) -> Path:
 
 
 def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[1] == "finish":
+        path = Path(argv[2])
+        made = SectorMap(path.read_bytes())
+        for name in finish(made):
+            print(f"{name}: named at {made.labels[made.ids.index(name)]}")
+        path.write_bytes(made.write())
+        return 0
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__)
         return 2
