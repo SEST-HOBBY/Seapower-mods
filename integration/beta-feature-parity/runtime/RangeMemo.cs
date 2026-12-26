@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -21,7 +23,7 @@ namespace Sest.RuntimeFixes;
 //    weapon, speeds within 10 to 20 knots, heights within 220 ft, distance
 //    within 1.5 per cent) takes that answer. Whenever the answer lies near the
 //    target's distance, where it decides whether the target is in range, the
-//    game works it out as before (RangeMemoRules.cs).
+//    launcher asks the game anew after a quarter of a second (RangeMemoRules.cs).
 //  - SpreadUnitChecks: a unit's second check comes up to a second early, once,
 //    so that units that started together no longer all check in one step.
 //
@@ -38,6 +40,27 @@ internal static class RangeMemo
 
 	private static readonly RangeAnswers escapes = new RangeAnswers(RangeMemoRules.EscapeEdge);
 
+	// Close to the edge of the range, for a quarter of a second.
+	private static readonly RecentAnswers recent = new RecentAnswers();
+
+	// What the time of the worked-out ranges went on, for the log: by weapon,
+	// and by who asked. The asker is read from the call stack, for the slow
+	// ones only and at most this often in one report.
+	private const int StacksAReport = 150;
+
+	private const double SlowMs = 1;
+
+	private sealed class Share
+	{
+		internal int Count;
+
+		internal long Ticks;
+	}
+
+	private static readonly Dictionary<string, Share> byWeapon = new Dictionary<string, Share>(), byAsker = new Dictionary<string, Share>();
+
+	private static int stacks;
+
 	private static ConditionalWeakTable<AI, object> spreadUnits = new ConditionalWeakTable<AI, object>();
 
 	private static readonly object seen = new object();
@@ -53,7 +76,7 @@ internal static class RangeMemo
 	// The report's window.
 	private static long windowStart, checkTicks, rangeTicks, escapeTicks, stepTicks, worstStepTicks;
 
-	private static int checks, rangeAsked, rangeReused, escapeAsked, escapeReused, stepChecks, worstStepChecks, longSteps;
+	private static int checks, rangeAsked, rangeReused, rangeRecent, escapeAsked, escapeReused, stepChecks, worstStepChecks, longSteps;
 
 	private static double windowGameStart, stepAt;
 
@@ -66,6 +89,10 @@ internal static class RangeMemo
 		internal RangeMemoRules.Shot Shot;
 
 		internal float Distance;
+
+		internal ObjectBase Launcher;
+
+		internal AmmunitionParameters Weapon;
 	}
 
 	internal static MethodInfo RangeTarget()
@@ -141,7 +168,15 @@ internal static class RangeMemo
 					__result = known;
 					return false;
 				}
+				if (__state.Keep && recent.TryGet(launcher, in __state.Shot, __state.Distance, GameTime.missionElapsedTime, out known))
+				{
+					rangeRecent++;
+					__result = known;
+					return false;
+				}
 			}
+			__state.Launcher = launcher;
+			__state.Weapon = ap;
 			__state.Started = Stopwatch.GetTimestamp();
 		}
 		catch (Exception error)
@@ -158,10 +193,28 @@ internal static class RangeMemo
 		{
 			return;
 		}
-		rangeTicks += Stopwatch.GetTimestamp() - __state.Started;
-		if (__state.Keep)
+		long took = Stopwatch.GetTimestamp() - __state.Started;
+		rangeTicks += took;
+		try
 		{
-			ranges.Put(in __state.Shot, __state.Distance, __result);
+			if (__state.Keep)
+			{
+				ranges.Put(in __state.Shot, __state.Distance, __result);
+				if (RangeMemoRules.AtEdge(__result, __state.Distance, RangeMemoRules.RangeEdge))
+				{
+					recent.Put(__state.Launcher, in __state.Shot, __state.Distance, GameTime.missionElapsedTime, __result);
+				}
+			}
+			Add(byWeapon, __state.Weapon?._ammunitionFileName ?? "unknown", took);
+			if (Milliseconds(took) >= SlowMs && stacks < StacksAReport)
+			{
+				stacks++;
+				Add(byAsker, RangeAskers.Name(new StackTrace(1, false).ToString()), took);
+			}
+		}
+		catch (Exception error)
+		{
+			Stop(error);
 		}
 	}
 
@@ -269,11 +322,28 @@ internal static class RangeMemo
 		stepTicks += took;
 	}
 
+	private static void Add(Dictionary<string, Share> shares, string name, long ticks)
+	{
+		if (!shares.TryGetValue(name, out Share share))
+		{
+			shares.Add(name, share = new Share());
+		}
+		share.Count++;
+		share.Ticks += ticks;
+	}
+
+	private static string Top(Dictionary<string, Share> shares)
+	{
+		return string.Join(", ", shares.OrderByDescending(s => s.Value.Ticks).Take(6).Select(s =>
+			string.Format(CultureInfo.InvariantCulture, "{0} {1} in {2:0} ms", s.Key, s.Value.Count, Milliseconds(s.Value.Ticks))));
+	}
+
 	// A new battle, or a save loaded: the weapons are read anew.
 	private static void NewBattle()
 	{
 		ranges.Clear();
 		escapes.Clear();
+		recent.Clear();
 		spreadUnits = new ConditionalWeakTable<AI, object>();
 		units = 0;
 		windowStart = 0;
@@ -308,14 +378,20 @@ internal static class RangeMemo
 		if (windowStart != 0 && checks > 0)
 		{
 			Api.Log(string.Format(CultureInfo.InvariantCulture,
-				"unit target checks: {0:0} s ({1:0.0} game s), {2} checks took {3:0} ms; worst step {4:0} ms with {5} checks, {6} steps over 100 ms; missile range asked {7}, reused {8}, worked out in {9:0} ms; no-escape range asked {10}, reused {11}, worked out in {12:0} ms",
+				"unit target checks: {0:0} s ({1:0.0} game s), {2} checks took {3:0} ms; worst step {4:0} ms with {5} checks, {6} steps over 100 ms; missile range asked {7}, reused {8} and {13} near the edge, worked out in {9:0} ms; no-escape range asked {10}, reused {11}, worked out in {12:0} ms",
 				seconds, now - windowGameStart, checks, Milliseconds(checkTicks), Milliseconds(worstStepTicks), worstStepChecks, longSteps,
-				rangeAsked, rangeReused, Milliseconds(rangeTicks), escapeAsked, escapeReused, Milliseconds(escapeTicks)));
+				rangeAsked, rangeReused, Milliseconds(rangeTicks), escapeAsked, escapeReused, Milliseconds(escapeTicks), rangeRecent));
+			if (rangeTicks > 0)
+			{
+				Api.Log("missile range work by weapon: " + Top(byWeapon) + (byAsker.Count == 0 ? "" : "; " + stacks + " slow ones by who asked: " + Top(byAsker)));
+			}
 		}
 		windowStart = at;
 		windowGameStart = now;
 		checkTicks = rangeTicks = escapeTicks = worstStepTicks = 0;
-		checks = rangeAsked = rangeReused = escapeAsked = escapeReused = worstStepChecks = longSteps = 0;
+		checks = rangeAsked = rangeReused = rangeRecent = escapeAsked = escapeReused = worstStepChecks = longSteps = stacks = 0;
+		byWeapon.Clear();
+		byAsker.Clear();
 	}
 
 	private static double Milliseconds(long ticks)

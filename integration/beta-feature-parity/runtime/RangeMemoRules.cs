@@ -133,6 +133,149 @@ internal static class RangeMemoRules
 	}
 }
 
+// Answers near the edge of the range. Each stands for one launcher only, for as
+// long as the game's own note of a unit's range does (ObjectBase, 0.25 s), and
+// while the target is within 0.3 per cent of the same distance. A launcher that
+// waits for its target to come into range asks on every frame.
+internal sealed class RecentAnswers
+{
+	internal const double Seconds = 0.25;
+
+	private const int Limit = 4000;
+
+	private struct Key : IEquatable<Key>
+	{
+		internal object Launcher;
+
+		internal RangeMemoRules.Shot Shot;
+
+		public bool Equals(Key o)
+		{
+			return ReferenceEquals(Launcher, o.Launcher) && Shot.Equals(o.Shot);
+		}
+
+		public override bool Equals(object o)
+		{
+			return o is Key key && Equals(key);
+		}
+
+		public override int GetHashCode()
+		{
+			return unchecked(RuntimeHelpers.GetHashCode(Launcher) * 31 + Shot.GetHashCode());
+		}
+	}
+
+	private struct Answer
+	{
+		internal double At;
+
+		internal float Distance, Range;
+	}
+
+	private readonly Dictionary<Key, Answer> answers = new Dictionary<Key, Answer>();
+
+	internal int Count => answers.Count;
+
+	internal bool TryGet(object launcher, in RangeMemoRules.Shot shot, float distance, double now, out float range)
+	{
+		range = 0f;
+		if (!answers.TryGetValue(new Key { Launcher = launcher, Shot = shot }, out Answer known)
+			|| !(now >= known.At && now - known.At < Seconds) || !(Math.Abs(known.Distance - distance) <= 0.003f * distance))
+		{
+			return false;
+		}
+		range = known.Range;
+		return true;
+	}
+
+	internal void Put(object launcher, in RangeMemoRules.Shot shot, float distance, double now, float range)
+	{
+		if (float.IsNaN(range) || float.IsInfinity(range))
+		{
+			return;
+		}
+		if (answers.Count >= Limit)
+		{
+			answers.Clear();
+		}
+		answers[new Key { Launcher = launcher, Shot = shot }] = new Answer { At = now, Distance = distance, Range = range };
+	}
+
+	internal void Clear()
+	{
+		answers.Clear();
+	}
+}
+
+// Who asked, from a stack trace as Mono writes it. Pure text.
+internal static class RangeAskers
+{
+	private static readonly string[] between = { "RangeMemo.", "KinematicsCache.", "AmmunitionParameters.MaxRange", "RangeCorrection.LaunchRange",
+		"ObjectBase.GetKinematicRange", "ObjectBase.GetMaxEngagementRanges", "ObjectBase.GetMaxRangeForAmmo", "MissileSimulator.", "System.", "UnityEngine." };
+
+	// The first two methods above the range methods, as "asker < its caller".
+	internal static string Name(string trace)
+	{
+		string found = null;
+		foreach (string line in trace.Split('\n'))
+		{
+			string method = Method(line);
+			if (method == null || found == null && Array.Exists(between, b => method.StartsWith(b, StringComparison.Ordinal)))
+			{
+				continue;
+			}
+			if (found != null)
+			{
+				return found + " < " + method;
+			}
+			found = method;
+		}
+		return found ?? "unknown";
+	}
+
+	// "Type.Method" of one line. A patched method reads
+	// "(wrapper dynamic-method) Name.Space.Type.DMD<Name.Space.Type::Method>(...)"
+	// or "...Name.Space.Type.Name.Space.Type.Method_Patch1(...)".
+	internal static string Method(string line)
+	{
+		string text = line.Trim();
+		if (text.StartsWith("at ", StringComparison.Ordinal))
+		{
+			text = text.Substring(3);
+		}
+		if (text.StartsWith("(wrapper", StringComparison.Ordinal))
+		{
+			int close = text.IndexOf(')');
+			text = close < 0 ? "" : text.Substring(close + 1).Trim();
+		}
+		int inner = text.IndexOf("DMD<", StringComparison.Ordinal);
+		if (inner >= 0)
+		{
+			int end = text.IndexOf('>', inner);
+			text = end < 0 ? "" : text.Substring(inner + 4, end - inner - 4).Replace("::", ".");
+		}
+		int open = text.IndexOf('(');
+		if (open >= 0)
+		{
+			text = text.Substring(0, open);
+		}
+		text = text.Trim().Replace(':', '.');
+		int patched = text.IndexOf("_Patch", StringComparison.Ordinal);
+		if (patched > 0)
+		{
+			text = text.Substring(0, patched);
+		}
+		string[] parts = text.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+		if (parts.Length < 2)
+		{
+			return null;
+		}
+		// A class inside another reads Outer+Inner.
+		string type = parts[parts.Length - 2];
+		return type.Substring(type.LastIndexOf('+') + 1) + "." + parts[parts.Length - 1];
+	}
+}
+
 internal sealed class RangeAnswers
 {
 	// About one battle minute of many units; then it starts afresh.

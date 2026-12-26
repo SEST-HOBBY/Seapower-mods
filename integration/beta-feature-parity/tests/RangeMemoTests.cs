@@ -22,7 +22,7 @@ static class RangeMemoTests
     {
         string refs = Path.GetFullPath(args[0]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
-        Shots(); Edges(); Spread(); Limit();
+        Shots(); Edges(); Recent(); Askers(refs); Spread(); Limit();
         Hooks(Assembly.LoadFrom(Path.GetFullPath(args[1])));
         Console.WriteLine("RangeMemo: " + checks + " checks passed");
     }
@@ -119,6 +119,62 @@ static class RangeMemoTests
             bad.Put(shot, 4000, float.NaN); bad.Put(shot, 4000, float.PositiveInfinity);
             Check(bad.Count == 0, "no answer is kept from a bad number");
         }
+    }
+
+    static void Recent()
+    {
+        float d, got; var shot = Make(sam, 4000, 1, -450, 100, 150, out d); object a = new object(), b = new object();
+        var recent = new RecentAnswers();
+        recent.Put(a, shot, 4000, 100, 4050);
+        Check(recent.TryGet(a, shot, 4000, 100, out got) && got == 4050, "the same moment, also while paused");
+        Check(recent.TryGet(a, shot, 3995, 100.2, out got) && got == 4050, "the same launcher a moment later");
+        Check(!recent.TryGet(b, shot, 4000, 100, out got), "another launcher asks for itself");
+        Check(!recent.TryGet(a, shot, 4000, 100.25, out got), "over after a quarter of a second");
+        Check(!recent.TryGet(a, shot, 4000, 99.9, out got), "not before it was worked out (a save loaded)");
+        Check(!recent.TryGet(a, shot, 3980, 100.1, out got) && !recent.TryGet(a, shot, 4020, 100.1, out got), "not for a target half a per cent nearer or farther");
+        recent.Put(b, shot, 4000, 100, float.NaN); Check(recent.Count == 1, "no bad number kept");
+        for (int i = 0; i < 9000; i++) recent.Put(new object(), shot, 4000, 100, 1);
+        Check(recent.Count <= 4000, "bounded"); recent.Clear(); Check(recent.Count == 0, "cleared");
+    }
+
+    static class Asker
+    {
+        internal static string Seen;
+        [MethodImpl(MethodImplOptions.NoInlining)] internal static int Asks(int x) { return Outer(x) + 1; }
+        [MethodImpl(MethodImplOptions.NoInlining)] internal static int Outer(int x) { return x + 1; }
+        public static void Before() { }
+        public static void After() { Seen = new System.Diagnostics.StackTrace(1, false).ToString(); }
+    }
+
+    static void Askers(string refs)
+    {
+        Check(RangeAskers.Method("  at SeaPower.AI.OnFixedUpdate () [0x00012] in <abc>:0 ") == "AI.OnFixedUpdate", "a plain line");
+        Check(RangeAskers.Method("  at (wrapper dynamic-method) SeaPower.AI.DMD<SeaPower.AI::OnFixedUpdate>(SeaPower.AI)") == "AI.OnFixedUpdate", "a patched method");
+        Check(RangeAskers.Method("  at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.SeaPower.AI.OnFixedUpdate_Patch2(SeaPower.AI)") == "AI.OnFixedUpdate", "a patched method, other form");
+        Check(RangeAskers.Method("") == null && RangeAskers.Method("(wrapper x") == null && RangeAskers.Method("at DMD<x") == null, "odd lines");
+        string trace = "at Sest.RuntimeFixes.RangeMemo.AfterRange ()\n at (wrapper dynamic-method) SeaPower.KinematicsCache.DMD<SeaPower.KinematicsCache::CalcMaxRange>(x)\n at SeaPower.AmmunitionParameters.MaxRangeRough (a)\n at SeaPower.WeaponSystemLauncher.OnUpdate ()\n at SeaPower.ObjectBase.OnUpdate ()";
+        Check(RangeAskers.Name(trace) == "WeaponSystemLauncher.OnUpdate < ObjectBase.OnUpdate", "the asker above the range methods");
+        Check(RangeAskers.Name("") == "unknown", "no trace");
+        // This runtime's own words for methods under Harmony.
+        Assembly.LoadFrom(Path.Combine(refs, "0Harmony.dll")); Patched();
+        Check(RangeAskers.Name(Asker.Seen) == "Asker.Outer < Asker.Asks", "read through real patches: " + RangeAskers.Name(Asker.Seen));
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void Patched()
+    {
+        // By reflection, as the plugin does: the test is not compiled against Harmony.
+        var harmony = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "0Harmony");
+        var type = harmony.GetType("HarmonyLib.Harmony", true); var method = harmony.GetType("HarmonyLib.HarmonyMethod", true);
+        var patch = type.GetMethods().First(m => m.Name == "Patch" && !m.IsStatic);
+        Func<string, object> hook = n => Activator.CreateInstance(method, typeof(Asker).GetMethod(n, All));
+        foreach (var pair in new[] { new[] { "Outer", "After" }, new[] { "Asks", "Before" } })
+        {
+            var args = new object[patch.GetParameters().Length]; args[0] = typeof(Asker).GetMethod(pair[0], All);
+            args[Array.FindIndex(patch.GetParameters(), p => p.Name == (pair[1] == "After" ? "postfix" : "prefix"))] = hook(pair[1]);
+            patch.Invoke(Activator.CreateInstance(type, "test." + pair[0]), args);
+        }
+        Check(Asker.Asks(1) == 3, "the patched methods still answer");
     }
 
     static void Spread()
