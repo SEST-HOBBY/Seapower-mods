@@ -115,6 +115,16 @@ namespace Sest.UiFixes
                              method.Name == "OnUpdate" || method.Name == "OnLateUpdate"))
                             Watch(hooks, method);
                 WatchRuntimeHooks(hooks);
+                // The parts of the game's fixed step (GameMain.PerformFixedUpdate),
+                // so that a long one says where its time went.
+                foreach (var part in new[] { new[] { "JobPerformer", "CompleteFixedUpdateJobs" }, new[] { "JobPerformer", "StartFixedUpdateJobs" },
+                    new[] { "GameFixedUpdater", "fixedUpdate" }, new[] { "TaskforceManager", "OnFixedUpdate" }, new[] { "AI", "OnFixedUpdate" }, new[] { "RollingReplayManager", "OnFixedStep" } })
+                {
+                    var type = typeof(SeaPower.GameMain).Assembly.GetType("SeaPower." + part[0]);
+                    var found = type == null ? new MethodInfo[0] : type.GetMethods(ContactsFix.All | BindingFlags.DeclaredOnly).Where(m => m.Name == part[1] && !m.IsAbstract).ToArray();
+                    if (found.Length == 1) Watch(hooks, found[0]);
+                    else ContactsFix.Log("Stutter observations: " + part[0] + "." + part[1] + " is not timed on this game version");
+                }
                 foreach (var method in typeof(NoesisView).GetMethods(ContactsFix.All | BindingFlags.DeclaredOnly))
                     if (method.Name == "RenderOffscreen") Watch(hooks, method);
                 installed = true;

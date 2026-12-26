@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.19.0";
+	internal const string Version = "1.20.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -491,6 +491,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// R.A.T.S. Topographic Map asks for on every frame (TerrainLookup.cs).
 			// TerrainLookup=0 keeps the game's own search.
 			TerrainLookup.Start(assembly, Policy.TextOption(lines, "TerrainLookup", "1") == "1");
+			// Default on (owner, 26 Dec 2026: "stuttering alot with multiple
+			// assets"): units share missile range answers for like shots, and
+			// their once-a-second target checks no longer fall in one step
+			// (RangeMemo.cs, RangeMemoRules.cs). 0 = the game's own way; the
+			// time they take is logged either way.
+			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1", Policy.TextOption(lines, "SpreadUnitChecks", "1") == "1");
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the
