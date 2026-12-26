@@ -584,6 +584,12 @@
       "source": "usn_rim-162d",
       "basis": "JMSDF Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
       "category": "SAM"
+    },
+    {
+      "target": "wp_geran-1",
+      "source": "Shahed_136_white",
+      "basis": "Geran-1 is the Russian-built Shahed 131, the smaller sibling of the Shahed 136: catalog Shahed 136 pair as comparator, not the anti-ship missile proxy",
+      "category": "ASM"
     }
   ],
   "aircraft": [

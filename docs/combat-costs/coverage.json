@@ -346,6 +346,11 @@
         "CurrentYearCost": "8700000",
         "Category": "ASM"
       },
+      "wp_geran-1": {
+        "WeaponCosts": "110000",
+        "CurrentYearCost": "170000",
+        "Category": "ASM"
+      },
       "wp_r-33": {
         "WeaponCosts": "35000",
         "CurrentYearCost": "220000",
@@ -1925,11 +1930,6 @@
         "CurrentYearCost": "25000",
         "Category": "Fuel tank"
       },
-      "spa_f-104_tank": {
-        "WeaponCosts": "25000",
-        "CurrentYearCost": "25000",
-        "Category": "Fuel tank"
-      },
       "spa_f-18a_fueltank": {
         "WeaponCosts": "25000",
         "CurrentYearCost": "25000",
@@ -1961,6 +1961,21 @@
         "Category": "Fuel tank"
       },
       "spa_sh-60b_120gal_tank": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "spa_tank_170_f-104g": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "spa_tank_195_f-104g": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "spa_tank_195_f-104g_ext": {
         "WeaponCosts": "25000",
         "CurrentYearCost": "25000",
         "Category": "Fuel tank"
@@ -3394,6 +3409,16 @@
         "CurrentYearCost": "2500000",
         "Category": "SAM"
       },
+      "wp_9m55f": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Rocket"
+      },
+      "wp_9m55k": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Rocket"
+      },
       "wp_apu-60-1": {
         "WeaponCosts": "5000",
         "CurrentYearCost": "5000",
@@ -3478,6 +3503,11 @@
         "WeaponCosts": "5000",
         "CurrentYearCost": "5000",
         "Category": "Pod"
+      },
+      "wp_pg-7v": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
       },
       "wp_pilot_a": {
         "WeaponCosts": "0",
@@ -8518,6 +8548,11 @@
         "CurrentYearCost": "25000000",
         "Category": "Radar"
       },
+      "wp_bm-30_smerch": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
       "wp_buk-m3": {
         "LandCosts": "12000000",
         "CurrentYearCost": "12000000",
@@ -8577,6 +8612,11 @@
         "LandCosts": "3000000",
         "CurrentYearCost": "3000000",
         "Category": "Armour"
+      },
+      "wp_infantry_squad_rpg7": {
+        "LandCosts": "50000",
+        "CurrentYearCost": "50000",
+        "Category": "Equipment"
       },
       "wp_iskander": {
         "LandCosts": "12000000",
@@ -9057,6 +9097,11 @@
         "LandCosts": "250000000",
         "CurrentYearCost": "250000000",
         "Category": "Airbase"
+      },
+      "wp_uragan-1m": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
       },
       "wp_zsu-57": {
         "LandCosts": "2500000",
@@ -40008,6 +40053,48 @@
     },
     {
       "kind": "land",
+      "target": "wp_bm-30_smerch",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "wp_buk-m3",
       "origin": "completion",
       "source": null,
@@ -40492,6 +40579,48 @@
         "confidence": "rough model",
         "current_low": "1500000",
         "current_high": "6000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "wp_infantry_squad_rpg7",
+      "origin": "completion",
+      "source": null,
+      "basis": "infantry team's weapons, protection and communications kit; no price assigned to people",
+      "fields": {
+        "LandCosts": "50000",
+        "CurrentYearCost": "50000",
+        "Category": "Equipment"
+      },
+      "completion": {
+        "model": "infantry",
+        "historical": "50000",
+        "current": "50000",
+        "category": "Equipment",
+        "source": null,
+        "basis": "infantry team's weapons, protection and communications kit; no price assigned to people",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "25000",
+        "current_high": "100000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -44524,6 +44653,48 @@
         "confidence": "rough model",
         "current_low": "62500000",
         "current_high": "1000000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "wp_uragan-1m",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -64715,48 +64886,6 @@
     },
     {
       "kind": "weapon",
-      "target": "spa_f-104_tank",
-      "origin": "completion",
-      "source": null,
-      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
-      "fields": {
-        "WeaponCosts": "25000",
-        "CurrentYearCost": "25000",
-        "Category": "Fuel tank"
-      },
-      "completion": {
-        "model": "fuel_tank",
-        "historical": "25000",
-        "current": "25000",
-        "category": "Fuel tank",
-        "source": null,
-        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "12500",
-        "current_high": "50000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "spa_f-18a_fueltank",
       "origin": "completion",
       "source": null,
@@ -65010,6 +65139,132 @@
     {
       "kind": "weapon",
       "target": "spa_sh-60b_120gal_tank",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "spa_tank_170_f-104g",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "spa_tank_195_f-104g",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "spa_tank_195_f-104g_ext",
       "origin": "completion",
       "source": null,
       "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
@@ -77451,6 +77706,90 @@
     },
     {
       "kind": "weapon",
+      "target": "wp_9m55f",
+      "origin": "completion",
+      "source": null,
+      "basis": "unguided artillery-rocket complete-round proxy",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Rocket"
+      },
+      "completion": {
+        "model": "unguided_mlrs",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Rocket",
+        "source": null,
+        "basis": "unguided artillery-rocket complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_9m55k",
+      "origin": "completion",
+      "source": null,
+      "basis": "unguided artillery-rocket complete-round proxy",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Rocket"
+      },
+      "completion": {
+        "model": "unguided_mlrs",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Rocket",
+        "source": null,
+        "basis": "unguided artillery-rocket complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "wp_apu-60-1",
       "origin": "completion",
       "source": null,
@@ -77913,6 +78252,18 @@
     },
     {
       "kind": "weapon",
+      "target": "wp_geran-1",
+      "source": "Shahed_136_white",
+      "origin": "mapping",
+      "basis": "Geran-1 is the Russian-built Shahed 131, the smaller sibling of the Shahed 136: catalog Shahed 136 pair as comparator, not the anti-ship missile proxy",
+      "fields": {
+        "WeaponCosts": "110000",
+        "CurrentYearCost": "170000",
+        "Category": "ASM"
+      }
+    },
+    {
+      "kind": "weapon",
       "target": "wp_il-38_bay",
       "origin": "completion",
       "source": null,
@@ -78145,6 +78496,48 @@
         "confidence": "rough model",
         "current_low": "2500",
         "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_pg-7v",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
         "disposition": "counted"
       },
       "field_methods": {
@@ -80686,9 +81079,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2595,
-      "historical_known": 2595,
-      "current_known": 2595,
+      "eligible": 2601,
+      "historical_known": 2601,
+      "current_known": 2601,
       "sest_eligible": 157,
       "sest_historical_known": 157,
       "sest_current_known": 157,
@@ -80713,9 +81106,9 @@
       "unknown": []
     },
     "land": {
-      "eligible": 602,
-      "historical_known": 602,
-      "current_known": 602,
+      "eligible": 605,
+      "historical_known": 605,
+      "current_known": 605,
       "sest_eligible": 27,
       "sest_historical_known": 27,
       "sest_current_known": 27,
@@ -114301,44 +114694,6 @@
       },
       {
         "kind": "weapon",
-        "id": "spa_f-104_tank",
-        "owner": "3630495619",
-        "path": "mods-source/3630495619/ammunition/spa_f-104_tank.ini",
-        "category": "Fuel tank",
-        "type": "Fueltank",
-        "historical": "25000",
-        "current": "25000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
-          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
-        },
-        "completion": {
-          "model": "fuel_tank",
-          "historical": "25000",
-          "current": "25000",
-          "category": "Fuel tank",
-          "source": null,
-          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "12500",
-          "current_high": "50000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "12500",
-        "current_high": "50000"
-      },
-      {
-        "kind": "weapon",
         "id": "spa_f-18a_fueltank",
         "owner": "3731208477",
         "path": "mods-source/3731208477/ammunition/spa_f-18a_fueltank.ini",
@@ -115034,6 +115389,120 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "spa_tank_170_f-104g",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/ammunition/spa_tank_170_f-104g.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "spa_tank_195_f-104g",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/ammunition/spa_tank_195_f-104g.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "spa_tank_195_f-104g_ext",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/ammunition/spa_tank_195_f-104g_ext.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
       },
       {
         "kind": "weapon",
@@ -142417,6 +142886,82 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_9m55f",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/ammunition/wp_9m55f.ini",
+        "category": "Rocket",
+        "type": "MLRS",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "unguided artillery-rocket complete-round proxy",
+          "current": "unguided artillery-rocket complete-round proxy"
+        },
+        "completion": {
+          "model": "unguided_mlrs",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Rocket",
+          "source": null,
+          "basis": "unguided artillery-rocket complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_9m55k",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/ammunition/wp_9m55k.ini",
+        "category": "Rocket",
+        "type": "MLRS",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "unguided artillery-rocket complete-round proxy",
+          "current": "unguided artillery-rocket complete-round proxy"
+        },
+        "completion": {
+          "model": "unguided_mlrs",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Rocket",
+          "source": null,
+          "basis": "unguided artillery-rocket complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
         "id": "wp_9m96e",
         "owner": "3629144864",
         "path": "mods-source/3629144864/ammunition/wp_9m96e.ini",
@@ -145811,6 +146356,30 @@
       },
       {
         "kind": "weapon",
+        "id": "wp_geran-1",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/ammunition/wp_geran-1.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "110000",
+        "current": "170000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: Shahed_136_white",
+          "current": "reviewed catalog mapping: Shahed_136_white"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: Shahed_136_white; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "wp_grad",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/wp_grad.ini",
@@ -146348,6 +146917,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_pg-7v",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/ammunition/wp_pg-7v.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
       },
       {
         "kind": "weapon",
@@ -225465,6 +226072,44 @@
       },
       {
         "kind": "land",
+        "id": "wp_bm-30_smerch",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/land_units/wp_bm-30_smerch.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
         "id": "wp_buk-m3",
         "owner": "SEST_Collection_Fixes",
         "path": "integration/collection-fixes/SEST_Collection_Fixes/land_units/wp_buk-m3.ini",
@@ -225918,6 +226563,44 @@
         "historical_reference_year": 2026,
         "current_low": "1500000",
         "current_high": "6000000"
+      },
+      {
+        "kind": "land",
+        "id": "wp_infantry_squad_rpg7",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/land_units/wp_infantry_squad_rpg7.ini",
+        "category": "Equipment",
+        "type": "MobileUnit",
+        "historical": "50000",
+        "current": "50000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "infantry team's weapons, protection and communications kit; no price assigned to people",
+          "current": "infantry team's weapons, protection and communications kit; no price assigned to people"
+        },
+        "completion": {
+          "model": "infantry",
+          "historical": "50000",
+          "current": "50000",
+          "category": "Equipment",
+          "source": null,
+          "basis": "infantry team's weapons, protection and communications kit; no price assigned to people",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "25000",
+          "current_high": "100000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "25000",
+        "current_high": "100000"
       },
       {
         "kind": "land",
@@ -229569,6 +230252,44 @@
       },
       {
         "kind": "land",
+        "id": "wp_uragan-1m",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/land_units/wp_uragan-1m.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
         "id": "wp_zsu-57",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/wp_zsu-57.ini",
@@ -229607,26 +230328,26 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1357,
+      "weapon": 1367,
       "vessel": 200,
       "aircraft": 230,
-      "land": 1177
+      "land": 1183
     },
-    "known_fields_preserved": 7710,
+    "known_fields_preserved": 7712,
     "category_counts": {
       "Ballistic": 27,
       "Decoy": 73,
-      "Gun": 265,
-      "ASM": 420,
+      "Gun": 266,
+      "ASM": 421,
       "AAM": 274,
-      "Rocket": 37,
+      "Rocket": 39,
       "Pod": 265,
       "SAM": 339,
       "ATGM": 45,
       "Ignore": 32,
       "Other": 79,
       "Land Attack": 91,
-      "Fuel tank": 72,
+      "Fuel tank": 74,
       "Bomb": 136,
       "ARM": 50,
       "ASW": 72,
@@ -229708,14 +230429,14 @@
       "AAA": 19,
       "Radar": 72,
       "Armour": 38,
-      "Vehicle": 126,
+      "Vehicle": 128,
       "SAM platform": 125,
       "Airbase": 54,
       "Missile site": 63,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,
-      "Equipment": 2,
+      "Equipment": 3,
       "Port": 48,
       "Command": 2
     },
