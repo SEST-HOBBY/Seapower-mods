@@ -89,6 +89,18 @@ internal static class F11CombatCosts
 		{
 			Api.LogFailure("Cost details shortcut unavailable", error);
 		}
+		// GameMain.Update runs only once a mission has been loaded, so a player who
+		// went from the main menu straight to a campaign map had no F11 there. The
+		// menus' own update attaches the same parts before any mission.
+		try
+		{
+			Api.Postfix(Api.Method(Api.Type(native, "SeapowerUI.ViewModels.MenuSystemViewModel"), "Update", typeof(void)),
+				typeof(F11CombatCosts), "PollMenus", "io.github.sest-hobby.f11-cost-menus");
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("F11 on campaign maps waits for the first mission", error);
+		}
 		Api.Log("F11 campaign panel awaiting the enabled Combat Cost Tracker");
 	}
 
@@ -111,10 +123,21 @@ internal static class F11CombatCosts
 			Interlocked.Exchange(ref trackerPending, 1);
 	}
 
+	internal static void PollMenus()
+	{
+		WorldOperations.Poll();
+		AttachTracker();
+	}
+
 	internal static void Poll()
 	{
         WorldOperations.Poll();
         CoordinatedStrikeRefinements.Poll();
+		AttachTracker();
+	}
+
+	private static void AttachTracker()
+	{
 		if (attached || stopped) return;
 		if (Now < nextAttach && Volatile.Read(ref trackerPending) == 0)
 		{
