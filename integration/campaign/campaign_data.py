@@ -220,6 +220,10 @@ EXCUSES = {
         "data the 19 Dec 2026 audit sourced (systems, transfer rates, hose and boom "
         "points, offload fuel, receiving systems); it places nothing and adds no "
         "unit, round or loadout"),
+    "SEST_Nuclear_Weapons": (
+        "library", "one `#!extend` per nuclear round: blast radius, power and "
+        "explosion from the yield of the real warhead, one rule for all; it "
+        "places nothing and adds no unit, round or loadout"),
     "SEST_World_Campaign": (
         "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
         "the Task Force Mode campaigns place nothing from it, and its own units are "

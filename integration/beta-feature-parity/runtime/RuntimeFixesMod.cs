@@ -263,6 +263,20 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// each side (WorldScore.cs, shown with F11). Binds DCM on its own,
 			// never throws into it.
 			if (Policy.TextOption(lines, "WorldScore", "1") == "1") WorldScore.Start(assembly);
+			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
+			// of a Global Command Operations campaign be fired as Dynamic
+			// Campaign Mod fires any land-attack missile, from the first day. On,
+			// they are locked until the war escalates, and then devastate, cost
+			// and are answered (WorldNuclear.cs). Needs WorldScore for release;
+			// without it they stay locked. Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
+			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
+			// damage the same all over its radius (NuclearBlast.cs).
+			if (Policy.TextOption(lines, "NuclearBlast", "1") == "1")
+			{
+				try { NuclearBlast.Install(assembly); }
+				catch (Exception errorBlast) { Api.LogFailure("Nuclear blast not installed; the game's own rule applies", errorBlast); }
+			}
 			// Default on: WorldLand=0 in [Runtime] leaves Dynamic Campaign Mod's
 			// land grid with the sides it was baked with, also in a war with the
 			// player's own Red and Blue; SeaLaneMemo=0 leaves its sea lane look-up
