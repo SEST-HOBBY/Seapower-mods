@@ -569,6 +569,14 @@ not change hands on the first day (`integration/land-warfare/README.md`).
 `WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
 stand-ins, because the add-on's own files may not be copied.
 
+`runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
+windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
+broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request
+button, the note under "NATO icons", and the add-on's "Your divisions" button in
+the left bar. It changes the window's text after the add-on has, only where the
+fault is there. `GroundForcesWindows=0` leaves it out.
+`tests/GroundOrderLineTests.cs` covers it with stand-ins on DCM's own windows.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's

@@ -26,6 +26,12 @@ public static partial class BetaAssemblyPolicy
         internal string ReleasesDependentsOf;
         // Asserts the native shapes the rewrites rely on; throws on a mismatch.
         internal Action<ModuleDefinition> RequireNative;
+        // MNO Loader only: the fault is between two mods, not of a game build,
+        // so the adapter runs on every build, and RequireOthers (given the
+        // image's path) asserts the other mod it was made for: it answers
+        // that mod's folder and throws when it is missing or different.
+        internal bool AnyGameBuild;
+        internal Func<string, string> RequireOthers;
         // Runs once for every method with a body, before the shared rules.
         // Returns true when the shared instruction loop must skip the method.
         internal Func<AdapterScope, TypeDefinition, MethodDefinition, bool> RewriteMethod;
@@ -134,7 +140,7 @@ public static partial class BetaAssemblyPolicy
         var scope = adapter == null ? null : new AdapterScope { Module = module, Native = native, Count = Count };
         MethodReference Bridge(string name) => module.ImportReference(typeof(BetaCompatibilityCalls).GetMethod(name));
         var location = module.ImportReference(typeof(BetaAssemblyPolicy).GetMethod(nameof(OriginalLocation)));
-        var heading = native.GetType("SeaPower.GeoPosition").Methods.Single(m => m.Name == "HeadingToPosition" &&
+        var heading = !(identify || campaign) ? null : native.GetType("SeaPower.GeoPosition").Methods.Single(m => m.Name == "HeadingToPosition" &&
             m.Parameters.Count == 1 && m.ReturnType.FullName == "System.Single");
 
         foreach (var type in Types(module.Types)) foreach (var method in type.Methods.ToArray()) {

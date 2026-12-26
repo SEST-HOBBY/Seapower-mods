@@ -97,6 +97,7 @@ t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
 t WorldSidesTests "$here/WorldSidesTests.cs"
 t WorldLandTests "$here/WorldLandTests.cs"
 t WorldSitesTests "$here/WorldSitesTests.cs"
+t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
@@ -209,6 +210,7 @@ run world-land-war mono "$out/WorldLandTests.exe" "$flat" "$out/SEST.RuntimeFixe
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-sites mono "$out/WorldSitesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run ground-forces-windows mono "$out/GroundOrderLineTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

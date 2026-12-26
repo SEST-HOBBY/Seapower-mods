@@ -59,7 +59,7 @@ public static partial class BetaAssemblyPolicy
 
     // Writes an adapted image, checks the file that was written (native field
     // layout, game members, references), then writes the record.
-    internal static string WriteCache(MnoPass pass, ModuleDefinition module, string source, string hash, string audit, bool keepFolderName)
+    internal static string WriteCache(MnoPass pass, ModuleDefinition module, string source, string hash, string audit, bool keepFolderName, string otherFolder = null)
     {
         string folder = Path.Combine(pass.CacheRoot, hash);
         string imageFolder = keepFolderName ? Path.Combine(folder, new FileInfo(source).Directory.Name) : folder;
@@ -74,6 +74,7 @@ public static partial class BetaAssemblyPolicy
         // needs the same search folders as the first read.
         using var resolver = new DefaultAssemblyResolver();
         foreach (var directory in ResolverDirectories(source, pass.NativePath)) resolver.AddSearchDirectory(directory);
+        if (otherFolder != null) resolver.AddSearchDirectory(otherFolder);
         try {
             using (var check = ModuleDefinition.ReadModule(temporary, new ReaderParameters { InMemory = true, AssemblyResolver = resolver }))
             using (var original = ModuleDefinition.ReadModule(source, new ReaderParameters { InMemory = true, ReadingMode = ReadingMode.Deferred })) {

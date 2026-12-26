@@ -272,6 +272,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
+			// Default on: GroundForcesWindows=0 in [Runtime] leaves the windows of
+			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
+			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).
+			// Acts only on the add-on's own additions, never throws.
+			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1") GroundOrderLine.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none

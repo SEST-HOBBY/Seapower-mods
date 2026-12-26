@@ -73,6 +73,7 @@ csc "${switches[@]}" -target:library "-out:$forkmods/SEST.IdentifyDataPaths.dll"
 csc "${switches[@]}" -target:exe "-out:$work/PreparerTests.exe" "${refargs[@]}" "$here/PreparerTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelModTests.exe" "${refargs[@]}" "$here/KeelModTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/KeelReviewTests.exe" "${refargs[@]}" "$here/KeelReviewTests.cs"
+csc "${switches[@]}" -target:exe "-out:$work/ConstructionTests.exe" "${refargs[@]}" "$here/ConstructionTests.cs"
 csc "${switches[@]}" -target:exe "-out:$work/ClmTranspilerProbe.exe" "${refargs[@]}" "$here/ClmTranspilerProbe.cs"
 csc "${switches[@]}" -target:exe "-out:$work/GhostSharkTranspilerProbe.exe" "${refargs[@]}" "$here/GhostSharkTranspilerProbe.cs"
 csc "${switches[@]}" -target:exe "-out:$work/JmsdfLookupProbe.exe" "${refargs[@]}" "$here/JmsdfLookupProbe.cs"
@@ -113,6 +114,9 @@ t mno-loader-preparer mono "$work/PreparerTests.exe" "$build" "$fork/AnchorChain
 MONO_PATH="$deps" t keel-mods mono "$work/KeelModTests.exe" "$work/keel-mods" "$build" "$fork/AnchorChain.dll" "$refs" "$forkmods" \
     "$root/integration/beta-feature-parity/candidates/R16-20261125" "$work/keel-scratch" \
     "$work/scratch/BepInEx/cache/Keel-prepared/io.github.sest-hobby.mno-loader" ${ac110:+"$ac110"}
+# The Construction Extension's image comes from a PC capture; without it only
+# the bridges are tested.
+MONO_PATH="$deps" t construction-extension mono "$work/ConstructionTests.exe" "$build" "$refs" "$work/construction"
 for mode in plain during before calm; do
     MONO_PATH="$deps:$build" t "worker-room-$mode" mono "$work/WorkerRoomTests.exe" "$build" "$refs" "$work/worker-room" "$mode"
 done

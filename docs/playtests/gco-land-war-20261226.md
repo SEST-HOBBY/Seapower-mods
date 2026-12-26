@@ -21,6 +21,28 @@ old land war keep their old cells.
 
 ## 2. With both add-ons, once as Blue and once as Red
 
+For the update after 1.2.9. Needs the MNO Loader built from this branch as well
+as SEST.RuntimeFixes, and Dynamic Campaign Mod 1.0.7. Keel asks its Trust question
+for the new MNO Loader once.
+
+Windows first (they failed in the run of 26 December):
+
+- Keel's report: "Construction" is adapted by MNO Loader, on both game versions.
+- Left bar: no magenta square; the add-ons' rows have an icon, and a name when the
+  bar opens; "Divisions" stands under Fronts. All rows fit at 1920x1080.
+- Open and close every Construction window (Installations, Garrison, Power grid,
+  Economy ledger, Supply, Trade, Defence rules, Overview, Guide). Each fits the
+  screen and scrolls.
+- "Divisions" opens "Your divisions", closes it again, and is lit while it is open.
+- Base window: Aircraft, Ships, Supply and Overview with Construction's additions.
+- Options: the Builder page opens from its tab, scrolls, and goes when another page
+  is chosen. "NATO icons" has its note.
+- Shipyard: points, text and the Request button are there on every tab; on Ground
+  the "Open division manager" button stands under them and works.
+- The log has no "left as the add-on makes them".
+
+Then the war:
+
 1. New Campaign shows the add-ons' options. Leave "pre-generate all" off.
 2. The log says "GCO construction sites installed" and "Ground forces: musters at"
    with 20 nations and no "no capital or home yard".

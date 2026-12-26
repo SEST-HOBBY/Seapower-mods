@@ -183,15 +183,16 @@ static class PreparerTests
         }
         // One Keel-only adapter fixes an image the fork starts as published,
         // from its own pins: the Ghost Shark editor 0.6.12 (KeelReview.GhostShark.cs).
-        // The four JMSDF Fleet plugins (KeelReview.Jmsdf.cs) are in no other table.
+        // The four JMSDF Fleet plugins (KeelReview.Jmsdf.cs) and the Construction
+        // Extension (KeelReview.Construction.cs) are in no other table.
         var keelOnlyNew = keelOnlyAdapted.Where(h => !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
-        Check(keelOnlyAdapted.Count == 8 && keelOnlyNew.Count == 4 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+        Check(keelOnlyAdapted.Count == 9 && keelOnlyNew.Count == 5 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
             keelOnlyAdapted.Except(keelOnlyNew).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
             keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 8 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
-            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins), 5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 9 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins; the Construction Extension 0.9.2), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
@@ -256,7 +257,7 @@ static class PreparerTests
             else if (companionHashes.Contains(hash)) Check(row.Decision == "Skip" && row.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal),
                 "adapted companion " + Rel(dll) + " is Skip as its own plugin entry (its entry loads it): " + row);
             else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
-            else if (keelOnlyAdapted.Contains(hash) && pins.Contains(hash)) Check(row.Decision == "Use", "fork pin with a Keel-only adapter " + Rel(dll) + " is Use: " + row);
+            else if (keelOnlyAdapted.Contains(hash) && (pins.Contains(hash) || keelOnlyNew.Contains(hash))) Check(row.Decision == "Use", "image with a Keel-only adapter " + Rel(dll) + " is Use: " + row);
             else if (entries.Contains(hash)) Check(row.Decision == "Unchanged" && row.LoadFirst.Length == 1, "entry " + Rel(dll) + " is Unchanged with one LoadFirst: " + row);
             else Check(row.Decision == "Unchanged", "pin " + Rel(dll) + " is Unchanged: " + row);
         }
@@ -392,16 +393,20 @@ static class PreparerTests
 
         // 8. A game build MNO did not review (a NativeModuleSha256 that is not
         // the installed file's): the claims say native=*, so Keel still asks
-        // for every claimed DLL, and MNO adapts and holds nothing there.
+        // for every claimed DLL, and MNO adapts and holds nothing there, except
+        // where the fault is between two mods and both are here (AnyGameBuild).
+        var anyBuild = new HashSet<string>(keelAdapterOf.Where(a => (bool)mnoAdapterType.GetField("AnyGameBuild", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a.Value)).Select(a => a.Key));
+        Check(anyBuild.Count == 1, "one adapter runs on every game build: the Construction Extension's");
         var wrong = Activator.CreateInstance(type);
         string other = new string('0', 64);
         var rowsWrong = KeelPass(wrong, begin, prepare, Path.Combine(scratch, "cache-other-build"), other, dlls, shaOf, loadedNames, claims);
-        Check(rowsWrong.Values.All(r => r.Decision != "Use"), "no Use on another game build");
-        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha)).All(r => r.Called && r.Decision == "Unchanged" && r.Reason.Contains("loads as published")),
-            "on another game build every claimed DLL is asked and loads as published: no adaptation, no hold");
+        Check(rowsWrong.Values.All(r => r.Decision != "Use" || anyBuild.Contains(r.Sha)), "no other Use on another game build");
+        foreach (var r in rowsWrong.Values.Where(r => anyBuild.Contains(r.Sha))) Check(r.Decision == "Use" && r.Audit == rows[r.Dll].Audit && Sha(r.Path) == Sha(rows[r.Dll].Path), Rel(r.Dll) + " gets the same image on another game build: " + r);
+        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha) && !anyBuild.Contains(r.Sha)).All(r => r.Called && r.Decision == "Unchanged" && r.Reason.Contains("loads as published")),
+            "on another game build every other claimed DLL is asked and loads as published: no adaptation, no hold");
         Check(rowsWrong.Values.Where(r => !claims.ContainsKey(r.Sha)).All(r => r.Called && r.ToString() == rows[r.Dll].ToString()),
             "unclaimed DLLs are still checked against the installed game, with the same answers");
-        Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == 0, "nothing is adapted or cached on another build");
+        Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == rowsWrong.Values.Count(r => anyBuild.Contains(r.Sha)), "nothing else is adapted or cached on another build");
         var direct = Answer(prepare.Invoke(wrong, new object[] { Input(topo.Dll, shaOf[topo.Dll], claims, nativeSha) }));
         Check(direct["Decision"] as string == "Unchanged", "asked on another build, a claimed adapter loads as published: " + direct["Reason"]);
 
