@@ -30,6 +30,15 @@ namespace Sest.RuntimeFixes;
 // PlayerCommander.NavyOf reads PlayerCharacter.Navy first). Iran and the
 // other nations without a navy get theirs from WorldCommanders (addNavies).
 //
+// A second prefix, on CampaignState.NationOf(string sideId, string nation),
+// does the same for ships (26 Dec 2026). A hull that registers the game's
+// Soviet key (Delta IV, Oscar II, the older Akulas, Udaloy, Ropucha) has a
+// nation no side of a 2028 campaign lists, and DCM answers with the side's
+// first nation: Russia's ballistic missile submarines at Gadzhiyevo sailed as
+// Chinese, with Chinese commanders. Asked for "Soviet" on a side that lists
+// Russia and not Soviet, it now answers Russia. A campaign with a Soviet side
+// is untouched.
+//
 // Hash-locked to the reviewed DCM images (data/dcm-images.json); BetaApiTests
 // pins NavyOfNation and its callers (BetaApiTests.WorldRussianNavy.cs). It
 // hooks Bungalow's DCM: permission draft 42 asks for it, and it comes out if
@@ -40,8 +49,12 @@ internal static class WorldRussianNavy
     private const string BookType = "DynamicCampaignMod.Core.Data.CommanderBook";
     private const string NavyType = "DynamicCampaignMod.Core.Data.NavyDefinition";
     private const string Retained = "Russian commanders keep the navy Dynamic Campaign Mod picks (the side's first navy)";
-    private static FieldInfo navies, nations;
-    private static bool waiting, stopped, told, failed, hooked;
+    private const string StateType = "DynamicCampaignMod.Core.State.CampaignState";
+    private const string SideType = "DynamicCampaignMod.Core.Data.SideDefinition";
+    private const string DefinitionType = "DynamicCampaignMod.Core.Data.CampaignDefinition";
+    private static FieldInfo navies, nations, definition, sideNations;
+    private static MethodInfo sideOf;
+    private static bool waiting, stopped, told, failed, hooked, shipsFailed;
     private static double nextBind;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
@@ -89,6 +102,7 @@ internal static class WorldRussianNavy
         waiting = false;
         AppDomain.CurrentDomain.AssemblyLoad -= Loaded;
         Api.Log("Russian navy: " + Apply(a));
+        Api.Log("Russian ships: " + ApplyShips(a));
         return true;
     }
 
@@ -120,6 +134,44 @@ internal static class WorldRussianNavy
         hooked = true;
         return "CommanderBook.NavyOfNation hooked on Dynamic Campaign Mod " + DcmImages.Name(sha) +
             ": where the book has no navy for Russia and one for Soviet, Russian commanders use the Soviet navy";
+    }
+
+    // The ships' half, with its own checks: neither half needs the other.
+    internal static string ApplyShips(Assembly a)
+    {
+        const string retained = "ships that register Soviet keep the nation Dynamic Campaign Mod picks (the side's first)";
+        if (DcmAttach.Refusal(a, "the Russian navy") is string refused)
+            return "not hooked: " + refused + "; " + retained;
+        const BindingFlags open = BindingFlags.Public | BindingFlags.Instance;
+        Type state = a.GetType(StateType, false), campaign = a.GetType(DefinitionType, false), side = a.GetType(SideType, false);
+        var lookup = state?.GetMethod("NationOf", open, null, new[] { typeof(string), typeof(string) }, null);
+        var held = state?.GetField("Definition", open);
+        var one = campaign?.GetMethod("Side", open, null, new[] { typeof(string) }, null);
+        var listed = side?.GetField("nations", open);
+        if (lookup?.ReturnType != typeof(string) || held?.FieldType != campaign || one == null || one.ReturnType != side || listed?.FieldType != typeof(List<string>))
+            return "not hooked: CampaignState.NationOf, CampaignState.Definition, CampaignDefinition.Side and SideDefinition.nations are not as captured; " + retained;
+        if (definition != null)
+            return "already hooked; left as it is";
+        sideOf = one; sideNations = listed; definition = held;
+        Api.Hooks(lookup, typeof(WorldRussianNavy), nameof(ShipPrefix), null, HarmonyId + ".ships");
+        return "CampaignState.NationOf hooked: a ship that registers Soviet is Russia's on a side that lists Russia and not Soviet";
+    }
+
+    // Harmony prefix: __0 is NationOf's side id, __1 its nation, passed on by ref.
+    internal static void ShipPrefix(object __instance, string __0, ref string __1)
+    {
+        if (__1 != "Soviet" || shipsFailed) return;
+        try
+        {
+            var campaign = definition.GetValue(__instance);
+            var side = campaign == null ? null : sideOf.Invoke(campaign, new object[] { __0 });
+            if (side != null && sideNations.GetValue(side) is List<string> listed && !listed.Contains("Soviet") && listed.Contains("Russia")) __1 = "Russia";
+        }
+        catch (Exception ex)
+        {
+            shipsFailed = true;
+            Api.LogFailure("Russian ships stood down; ships that register Soviet keep the nation Dynamic Campaign Mod picks", ex);
+        }
     }
 
     // Harmony prefix: __0 is NavyOfNation's nation argument, passed on by ref.

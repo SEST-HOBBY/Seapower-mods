@@ -116,11 +116,15 @@
    "unchanged": []
   },
   "the Russian navy": {
-   "does": "changes the nation asked for, only where the book has no navy for Russia",
+   "does": "changes the nation asked for, only where the book has no navy for Russia, and for a ship that registers Soviet, only where its side lists Russia and not Soviet",
    "unchanged": []
   },
   "the GCO score": {
    "does": "counts what the campaign reports, pays friendly countries' credits into a side's points as the daily income does, and keeps its record behind DCM's own part of the save; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
+  "the GCO nuclear rules": {
+   "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, and fires the AI side's answer through DCM's own strike order; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
   },
   "the GCO start pages": {

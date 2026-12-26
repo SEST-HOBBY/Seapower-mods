@@ -110,6 +110,9 @@ def check_land(data):
             problems.append(f'{name}: its corps is the enemy\'s')
         if 'host' in formation and formation['host'] not in lands(data):
             problems.append(f'{name}: no such land {formation["host"]}')
+        home = next((land for land in lands(data).values() if land['nation'] == formation['nation']), None)
+        if 'host' not in formation and home and 'extent' in home and not inside(home['extent'], *formation['at']):
+            problems.append(f'{name}: its garrison is outside the land grid of its country')
         if formation['type'] not in data['armies']['types'] or formation['nation'] not in armies:
             problems.append(f'{name}: no such type or army')
         if (formation['basis'] == 'named') != ('page' in formation):
@@ -283,9 +286,9 @@ def seapower():
 
 
 def standard_mods():
-    """Workshop ids of the published standard profile."""
-    text = (PUBLISHED / 'LOAD-ORDER.txt').read_text(encoding='utf-8')
-    return set(re.findall(r'^\s*\d+\.\s+(\d{9,10})\s', text, re.M))
+    """Workshop ids of the load order this checkout builds for."""
+    lines = (ROOT / 'data' / 'load-order.tokens.txt').read_text(encoding='utf-8').splitlines()
+    return {line.strip() for line in lines if re.fullmatch(r'\d{9,10}', line.strip())}
 
 
 def provider_id(info):

@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (125): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (122): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a unit the player can buy        <<E-3G>>
   3459682829    a model a unit draws             A-10C
@@ -21,7 +21,6 @@ across every campaign in the pack.
   3741944366    a squadron a flight comes from   B-52H Stratofortress
   3602046770    a model a unit draws             Boeing P-8 Poseidon
   3600788156    a unit a mission places          Buildings and Targets for Missions
-  3564792549    a hull variant in use            BUK-M3
   3801363152    a unit a mission places          CH-53E Standalone v0.1.0
   3567256221    a unit the player can buy        Charles De Gaulle & Modern French Navy Pack (WIP)
   3481228992    a unit a mission places          ChengDu J-10C Vigorous Dragon
@@ -101,7 +100,6 @@ across every campaign in the pack.
   3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
   3597650470    a unit a mission places          Russian Navy 21
   3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-  3652906664    a unit a mission places          S-300PMU2
   3524446392    a unit a mission places          S-350 Vityaz
   3496055699    a unit a mission places          S-500
   3392434750    a unit a mission places          SA-21/S-400 SAM
@@ -113,7 +111,6 @@ across every campaign in the pack.
   3670643788    a weapon a loadout hangs         Shenyang J-50 (沈阳航空工业 歼-50)
   3601891050    a unit a mission places          Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
   3524112296    a unit a mission places          Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
-  3551621846    a unit a mission places          SOVIET/RUSSIAN MODERN RADARS
   3820576916    a unit a mission places          Steelfin
   3451166840    a unit a mission places          Su-25 Frogfoot
   3503594612    a unit a mission places          SU-57 Felon (重刑犯)
@@ -227,7 +224,7 @@ map, salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (24): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (33): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -237,6 +234,8 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3858093696    other campaigns                  Civil Airliners Mega Pack
   3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
   3555361900    other campaigns                  Etendard Family Jets
+  3855121987    other campaigns                  Euromod - Singapore Navy
+  3857585294    other campaigns                  Euromod - Turkiye Navy
   3776730617    other campaigns                  EUROMOD-Armada de Chile
   3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
   3434693420    other campaigns                  F-15J Peace Eagle
@@ -247,14 +246,21 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
   3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
   3840530663    other campaigns                  Mil Mi-6 Hook
+  3863050647    other campaigns                  Modern Hellenic Air Force
+  3842577610    other campaigns                  Modern Hellenic Navy
   3833955155    other campaigns                  Modern JMSDF Submarines
   3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
   3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
+  3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3628247436    other campaigns                  Sea Venom - Aquilon
+  3862390939    other campaigns                  South Korean Land Unit Pack
   3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
   3836992660    other campaigns                  Swedish Armed Forces - Combined pack
   3491248180    other campaigns                  The Royal Navy
   3672072359    other campaigns                  Ultimate Missile Workshop
+  3854695894    other campaigns                  US Army Long Range Fires
+  3862627016    other campaigns                  Whales & Dolphins of the World
+  3862178424    other campaigns                  六代机补全计划 (F-47)
 
 4. NOT USED BY THIS CAMPAIGN (15): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.

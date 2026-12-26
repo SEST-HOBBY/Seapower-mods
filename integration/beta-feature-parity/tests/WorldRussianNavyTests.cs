@@ -115,6 +115,27 @@ static class WorldRussianNavyTests
         // first navy (China's) is a Russian Career officer's.
         Check(ofNation("Russia") == null && career(gcoDef, "Russia") == "plan", "Switched off, Russia has no navy of its own and DCM gives a Russian Career officer the PLA Navy");
 
+        // A ship that registers Soviet, on a side that does not list it.
+        var stateType = dcm.GetType("DynamicCampaignMod.Core.State.CampaignState", true);
+        object world = Activator.CreateInstance(stateType, true);
+        Set(world, "Definition", gcoDef);
+        Func<string, string, string> ship = (side, n) => (string)Call(world, "NationOf", new[] { typeof(string), typeof(string) }, side, n);
+        Check(ship("red", "Soviet") == "China", "Switched off, DCM makes a ship that registers Soviet Chinese");
+        // Groups of borrowed hulls: DCM accepted the nation on each (Load
+        // validates it) and gives the group's ships that nation.
+        var flags = dcm.GetType("DynamicCampaignMod.Core.Sim.Flags", true).GetMethod("OfShip", All);
+        var hullType = dcm.GetType("DynamicCampaignMod.Core.State.Hull", true);
+        var said1 = ((IEnumerable)Get(gcoDef, "forces")).Cast<object>().Where(f => Get(f, "nation") != null && Get(f, "type").ToString() == "Surface")
+            .ToDictionary(f => (string)Get(f, "name"), f =>
+            {
+                object hull = Activator.CreateInstance(hullType, true);
+                Set(hull, "Nation", Get(f, "nation"));
+                return (string)flags.Invoke(null, new[] { world, null, Get(f, "side"), hull, null });
+            });
+        foreach (var pair in new Dictionary<string, string> { { "Casablanca Naval Base harbour", "Morocco" }, { "Haifa Naval Base submarines", "Israel" },
+            { "Haakonsvern Naval Base (Bergen) submarines", "Norway" }, { "Mumbai (Western Naval Command) submarines", "India" }, { "Bandar Abbas Naval Base submarines", "Iran" } })
+            Check(said1.TryGetValue(pair.Key, out var own) && own == pair.Value, "The ships of " + pair.Key + " are " + pair.Value + "'s");
+
         // On, with DCM loaded: hooked at once.
         Call(hook, "Start", new[] { typeof(Assembly), typeof(bool) }, game, true);
         Check(!(bool)Get(hook, "waiting") && Lines("Russian navy: CommanderBook.NavyOfNation hooked on Dynamic Campaign Mod ") == 1, "With Dynamic Campaign Mod loaded the hook binds at once and logs one line that names the image");
@@ -132,6 +153,18 @@ static class WorldRussianNavyTests
         foreach (string none in new[] { "Iran", "India", "russia", "" })
             Check(ofNation(none) == null, "NavyOfNation(\"" + none + "\") still finds no navy");
         Check(Call(real, "NavyOfNation", new[] { typeof(string) }, new object[] { null }) == null, "NavyOfNation(null) is still null");
+
+        // Ships: Soviet is Russia where the side has Russia, and nothing else moves.
+        Check(Lines("Russian ships: CampaignState.NationOf hooked") == 1, "The ships' hook logs one line");
+        Check(ship("red", "Soviet") == "Russia", "A ship that registers Soviet is Russia's on GCO's red side");
+        Check(ship("blue", "Soviet") == "US", "On a side without Russia DCM's answer stands");
+        foreach (string same in new[] { "Russia", "China", "Iran", "Algeria" })
+            Check(ship("red", same) == same, "A ship of " + same + " stays its own");
+        Check(ship("red", "Chile") == "China" && ship("red", null) == "China", "Any other nation the side does not list is still DCM's to answer");
+        var red = (List<string>)Get(Call(gcoDef, "Side", new[] { typeof(string) }, "red"), "nations");
+        red.Add("Soviet");
+        Check(ship("red", "Soviet") == "Soviet", "A side that lists Soviet keeps it");
+        red.Remove("Soviet");
 
         // Career officers in GCO, through DCM's own PlayerCommander.NavyOf.
         var expected = new Dictionary<string, string> { { "Russia", "soviet" }, { "China", "plan" }, { "Iran", "plan" }, { "US", "usn" }, { "UK", "rn" }, { "India", "usn" } };
@@ -186,10 +219,14 @@ static class WorldRussianNavyTests
         // Not Dynamic Campaign Mod at all: nothing is hooked.
         string said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, rt);
         Check(said.StartsWith("not hooked: CommanderBook.NavyOfNation, CommanderBook.navies and NavyDefinition.nations are not as captured"), "An image without the members is refused: " + said);
+        said = (string)Call(hook, "ApplyShips", new[] { typeof(Assembly) }, rt);
+        Check(said.StartsWith("not hooked: CampaignState.NationOf"), "The ships' half refuses such an image too: " + said);
+        said = (string)Call(hook, "ApplyShips", new[] { typeof(Assembly) }, dcm);
+        Check(said.StartsWith("already hooked"), "A second ApplyShips leaves the one hook: " + said);
         // A second Apply on the same image does not hook twice.
         said = (string)Call(hook, "Apply", new[] { typeof(Assembly) }, dcm);
         Check(said.StartsWith("already hooked"), "A second Apply leaves the one hook: " + said);
-        Check(ofNation("Russia") == "soviet" && Lines("Russian navy unavailable") == 0 && Lines("Russian navy stood down") == 0, "No branch reported a failure");
+        Check(ofNation("Russia") == "soviet" && Lines("Russian navy unavailable") == 0 && Lines("Russian navy stood down") == 0 && Lines("Russian ships stood down") == 0, "No branch reported a failure");
     }
 }
 

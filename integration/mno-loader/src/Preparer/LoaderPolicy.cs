@@ -71,8 +71,10 @@ public static partial class BetaAssemblyPolicy
             return MnoDecision.Make(MnoDecision.KeepOut, "the file changed after Keel's scan (Keel read " + Short(keelSha) + ", MNO read " + Short(hash) + ")");
         bool claimed = MnoClaims().ContainsKey(hash);
         // The claims say native=*, so Keel asks on every game build: MNO
-        // adapts and holds only on a build it reviewed (data/game-builds.json).
-        if (claimed && !pass.BuildMatches)
+        // adapts and holds only on a build it reviewed (data/game-builds.json),
+        // except where the fault is between two mods (AnyGameBuild).
+        bool anyBuild = AdapterFor(hash)?.AnyGameBuild == true;
+        if (claimed && !pass.BuildMatches && !anyBuild)
             return MnoDecision.Make(MnoDecision.Unchanged, "MNO reviewed its adapter for this image on " + String.Join(", ", ReviewedGameBuildVersions)
                 + "; this game build is " + GameBuildName(pass.NativeSha256) + ", so it loads as published");
         if (IsMnoHold(hash))
@@ -140,7 +142,24 @@ public static partial class BetaAssemblyPolicy
             return MnoDecision.Make(MnoDecision.KeepOut, "native field layout: " + String.Join("; ", bad.Take(4)));
         if (bad.Count != 0) notes.Add("native field layout: " + String.Join("; ", bad.Take(4)));
 
-        adapt = adapt && pass.BuildMatches;
+        adapt = adapt && (pass.BuildMatches || anyBuild);
+        string otherFolder = null;
+        if (adapt && anyBuild) {
+            // The other mod first, on every pass: a cached image may be older
+            // than an update of it.
+            string refusal = null;
+            try {
+                otherFolder = adapter.RequireOthers?.Invoke(source);
+                if (otherFolder != null) resolver.AddSearchDirectory(otherFolder);
+            }
+            catch (Exception e) { refusal = e.Message; }
+            if (refusal == null && !pass.BuildMatches && (bad.Count != 0 || UnresolvedNativeMembers(module, pass.Native).Count != 0))
+                refusal = "it names game members this game build does not have";
+            if (refusal != null) {
+                adapt = false;
+                notes.Add("MNO's adapter was not used (" + refusal + "); it loads as published");
+            }
+        }
         string audit = null, cached = null;
         if (adapt) {
             if (!keelClaimed)
@@ -197,7 +216,7 @@ public static partial class BetaAssemblyPolicy
 
             MnoDecision decision;
             if (adapt) {
-                string path = cached ?? WriteCache(pass, module, source, hash, audit, hash == Topography181Hash);
+                string path = cached ?? WriteCache(pass, module, source, hash, audit, hash == Topography181Hash, otherFolder);
                 decision = new MnoDecision { Decision = MnoDecision.Use, Path = path, Audit = audit };
             }
             else decision = MnoDecision.Make(MnoDecision.Unchanged, null);

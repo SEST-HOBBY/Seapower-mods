@@ -1,0 +1,38 @@
+id	name	yield_kt	warheads	set	basis
+usn_trident	Trident II D5	475	8	none	W88, 475 kt (Wikipedia, W88); the round is a carrier of eight usn_w88_mk5
+usn_ugm-133a	Trident II D5	475	8	none	W88, 475 kt (Wikipedia, W88); the round is a carrier of eight usn_w88_mk5
+usn_w88_mk5	W88 warhead	475	1	none	W88, 475 kt (Wikipedia, W88)
+usn_ugm-96a	Trident I C4	100	8	none	W76, 100 kt (Wikipedia, W76); the round is a carrier of eight usn_w76_mk4
+usn_w76_mk4	W76 warhead	100	1	none	W76, 100 kt (Wikipedia, W76)
+usn_trident_mw	Trident II D5 (single blast)	475	8	all	W88, 475 kt (Wikipedia, W88)
+wp_r-29rmu	R-29RMU Sineva	500	4	all	4 x 500 kt; commonly published figure, not checked against a source page
+wp_r-29rmu_mw	R-29RMU Sineva	500	4	all	4 x 500 kt; commonly published figure, not checked against a source page
+wp_r-39_mw	R-39 Rif	100	10	all	10 x 100 to 200 kt (Wikipedia, R-39 Rif); the lower
+wp_rsm-56_mw	RSM-56 Bulava	150	6	all	6 x 150 kt (Wikipedia, RSM-56 Bulava)
+wp_ss-27	RT-2PM2 Topol-M	1000	1	all	1 Mt (Wikipedia, RT-2PM2 Topol-M)
+wp_rs26	RS-26 Rubezh	300	4	all	4 x 150 or 300 kt (Wikipedia, RS-26 Rubezh); the higher
+pla_df-41	DF-41	250	8	all	up to 10 warheads of 20 to 250 kt; commonly published figure, not checked against a source page
+pla_jl-2_mw	JL-2	1000	1	all	1 Mt (Wikipedia, JL-2)
+pla_jl-3_mw	JL-3	250	3	all	250 kt to 1 Mt (Wikipedia, JL-3); the lower figure with several warheads
+fr__m51	M51	100	6	all	M51.2: TNO warheads of 100 kt (Wikipedia, M51)
+fr_asmp-a	ASMP-A	300	1	all	300 kt (Wikipedia, ASMP)
+pla_jl-1	JL-1, air-launched	350	1	all	250 to 500 kt; commonly published figure, not checked against a source page
+plaaf_jl-1	JL-1, air-launched	350	1	all	250 to 500 kt, as pla_jl-1; commonly published figure, not checked against a source page
+pla_df-26b_nuke	DF-26B, nuclear	350	1	size	no yield is published; 350 kt is the explosion Workshop 3789188689 gives it
+KH-55	Kh-55	200	1	none	200 kt (Wikipedia, Kh-55)
+KH-55SM	Kh-55SM	200	1	none	200 kt (Wikipedia, Kh-55)
+wp_as-15_nuclear	Kh-55	200	1	all	200 kt (Wikipedia, Kh-55)
+wp_as-15_antiship_nuclear	Kh-55, anti-ship	200	1	all	200 kt (Wikipedia, Kh-55)
+usaf_agm-86b	AGM-86B ALCM	150	1	all	W80, 5 or 150 kt (Wikipedia, W80); the higher
+usaf_agm-86e_nuclear	AGM-86E, W80	150	1	all	W80, 5 or 150 kt (Wikipedia, W80); the higher
+wp_3m-25	P-750 Meteorit	1000	1	all	1 Mt (Wikipedia, P-750 Meteorit)
+wp_rk-55	RK-55	200	1	all	200 kt (Wikipedia, RK-55)
+wp_rn-40	RN-40 bomb	30	1	all	30 kt; commonly published figure, not checked against a source page
+wp_9k720_nuke	9K720 Iskander, nuclear	50	1	all	5 to 50 kt (Wikipedia, 9K720 Iskander); the higher
+dts_agm-183a(w62)	AGM-183A, W62	170	1	all	W62, 170 kt (Wikipedia, W62)
+dts_b-61	B61	50	1	all	B61-12, up to 50 kt (Wikipedia, B61 nuclear bomb)
+usn_rum125a	RUM-125A Sea Lance	200	1	size	W89, 200 kt, an unofficial figure (Wikipedia, W89). An underwater burst: the author's explosion stays
+wp_3bv3	3BV3 152 mm shell	2.5	1	all	2.5 kt; commonly published figure, not checked against a source page
+wp_ss-n-12_350kt	P-500 Bazalt, nuclear	350	1	none	350 kt, Euromod's own name for the round
+wp_ss-n-19_500kt	P-700 Granit, nuclear	500	1	none	500 kt, Euromod's own name for the round
+ru_rs28_sarmat	RS-28 Sarmat	500	1	fast	500 kt, the yield its author (Workshop 3859980738) names; the real missile carries up to 16 warheads (Wikipedia, RS-28 Sarmat), this round delivers one

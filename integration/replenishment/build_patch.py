@@ -80,7 +80,8 @@ OUT = Path(__file__).resolve().parent / "SEST_Replenishment"
 sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(ROOT / "integration" / "mission-seeds"))
 from common.ras import (                                          # noqa: E402
-    CLONES, METER_CATEGORIES, METER_EXEMPT, METER_THRESHOLD,
+    CLONES, METER_CATEGORIES, METER_EXEMPT,
+    METER_LAND_IGNORED, METER_THRESHOLD,
     FREE_ROUND_ACCEPTED, RELOAD_LINE, RESTORE_ROUNDS, STORE_FIXES, SUPPLIERS,
     _WEAPON_BLOCK, apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix, insert_supply_block,
     make_reloadable, tag_ammunition)
@@ -547,7 +548,7 @@ def metered_rounds():
               them, so they are reported, not repaired.
     """
     on_aircraft = {a.lower() for a in aircraft_carried()}
-    on_land = {a.lower() for a in land_carried()}
+    on_land = {a.lower() for a in land_carried()} - METER_LAND_IGNORED
     carried = ship_referenced()
     tag, skip, orphans, unpriced = [], [], [], []
 

@@ -29,10 +29,12 @@ internal sealed class CampaignScore
     internal const double NeutralShip = -40, NeutralBoat = -20;
     internal const double CoastBattle = -5, CoastWon = 10;
     internal const double FriendDay = 2;
+    internal const double NuclearFirst = -300, NuclearMissile = -50; // the side that uses them, first of all and for each
 
     // Opinions.
     internal const double ShipAll = 5, ShipNear = 30, BoatAll = 2, BoatNear = 10, CoastWinner = 5;
     internal const double TakenAll = 3, AbandonedAll = 1; // lives spared, with every neutral country
+    internal const double NuclearFirstAll = 40, NuclearAll = 5; // the first to use them; each strike after that
     internal const double StartLean = 20, Drift = 0.5, LeadPull = 50, FlagDay = 2, FlagLimit = 60;
     internal const double Friend = 40, Partner = 75;
     internal const int FriendPay = 10, PartnerPay = 20, PayLimit = 100;
@@ -42,16 +44,16 @@ internal sealed class CampaignScore
     internal sealed class Tally
     {
         // Lost and Arrived are shares of the side's own need, with the tonnes beside them.
-        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned;
+        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First;
         internal double[] All
         {
-            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned };
+            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First };
             set
             {
                 double V(int i) => i < value.Length ? value[i] : 0;
                 Lost = V(0); LostT = V(1); Arrived = V(2); ArrivedT = V(3); Destroyed = V(4);
                 Ships = V(5); Boats = V(6); Coast = V(7); CoastWins = V(8); FriendDays = V(9);
-                Taken = V(10); Abandoned = V(11);
+                Taken = V(10); Abandoned = V(11); Nuclear = V(12); First = V(13);
             }
         }
     }
@@ -60,6 +62,7 @@ internal sealed class CampaignScore
     internal readonly SortedDictionary<string, double> Opinions = new SortedDictionary<string, double>(StringComparer.Ordinal);
     internal readonly List<string> Recent = new List<string>();
     internal DateTime Since, Day, Watch;
+    internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
 
     internal CampaignScore(DateTime now) { Since = now; Day = now.Date; Watch = now; }
 
@@ -85,6 +88,7 @@ internal sealed class CampaignScore
         Add("Neutral merchants sunk by us: " + t.Ships, NeutralShip * t.Ships);
         Add("Fishing boats sunk by us: " + t.Boats, NeutralBoat * t.Boats);
         Add("Battles off neutral coasts: " + t.Coast + ", won " + t.CoastWins, CoastBattle * t.Coast + CoastWon * t.CoastWins);
+        Add("Nuclear missiles used by us: " + t.Nuclear + (t.First > 0 ? ", and used first" : ""), NuclearMissile * t.Nuclear + NuclearFirst * t.First);
         Add("Neutral countries on our side: " + t.FriendDays.ToString("0", CultureInfo.InvariantCulture) + " country-days", FriendDay * t.FriendDays);
         return parts;
     }
@@ -120,6 +124,18 @@ internal sealed class CampaignScore
         string Ships(int n) => n + (n == 1 ? " supply ship" : " supply ships");
         if (taken > 0) Note(at, Label(by) + " took over " + Ships(taken), by, TakenBonus * taken);
         if (abandoned > 0) Note(at, Label(Other(by)) + "'s crews abandoned " + Ships(abandoned), by, AbandonedBonus * abandoned);
+    }
+
+    // Nuclear missiles that reached their target or its defences. The first
+    // side to use them pays most, with every neutral country.
+    internal void NuclearUse(string by, int missiles, string where, DateTime at)
+    {
+        if (!Sides.TryGetValue(by ?? "", out var t) || missiles <= 0) return;
+        bool first = Sides.Values.All(s => s.Nuclear == 0);
+        t.Nuclear += missiles;
+        if (first) t.First = 1;
+        foreach (string n in Opinions.Keys.ToList()) Move(n, by, -(first ? NuclearFirstAll : NuclearAll));
+        Note(at, Label(by) + " used " + missiles + (missiles == 1 ? " nuclear missile" : " nuclear missiles") + " on " + where, by, NuclearMissile * missiles + (first ? NuclearFirst : 0));
     }
 
     // near: the neutral countries with a port close to the battle.
@@ -217,7 +233,7 @@ internal sealed class CampaignScore
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
-        ["recent"] = Recent.Cast<object>().ToList()
+        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save()
     };
 
     internal static CampaignScore Load(Dictionary<string, object> kept)
@@ -227,9 +243,10 @@ internal sealed class CampaignScore
             if (score.Sides.TryGetValue(p.Key, out var t)) t.All = ((List<object>)p.Value).Cast<double>().ToArray();
         foreach (var p in (Dictionary<string, object>)kept["opinions"]) score.Opinions[p.Key] = (double)p.Value;
         score.Recent.AddRange(((List<object>)kept["recent"]).Cast<string>().Take(Lines));
+        if (kept.TryGetValue("nuclear", out object nuclear)) score.Nuclear = NuclearRules.Load((Dictionary<string, object>)nuclear);
         return score;
     }
 
-    private static string Text(DateTime at) => at.ToString("s", CultureInfo.InvariantCulture);
-    private static DateTime Time(object at) => DateTime.ParseExact((string)at, "s", CultureInfo.InvariantCulture);
+    internal static string Text(DateTime at) => at.ToString("s", CultureInfo.InvariantCulture);
+    internal static DateTime Time(object at) => DateTime.ParseExact((string)at, "s", CultureInfo.InvariantCulture);
 }

@@ -569,6 +569,14 @@ not change hands on the first day (`integration/land-warfare/README.md`).
 `WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
 stand-ins, because the add-on's own files may not be copied.
 
+`runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
+windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
+broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request
+button, the note under "NATO icons", and the add-on's "Your divisions" button in
+the left bar. It changes the window's text after the add-on has, only where the
+fault is there. `GroundForcesWindows=0` leaves it out.
+`tests/GroundOrderLineTests.cs` covers it with stand-ins on DCM's own windows.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
@@ -620,6 +628,51 @@ value also applies to games under way.
   `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
   save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
   save opens without MNO too. A game begun earlier counts from its next load.
+
+## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
+
+The owner's rule (26 Dec 2026): "Locked until the war escalates". Without it
+Dynamic Campaign Mod fires a ballistic missile submarine's missiles as any
+land-attack missile, from the first day and for an ordinary strike's damage.
+The rounds are those of `integration/nuclear-weapons/weapons.tsv`.
+
+| What | Rule |
+|---|---|
+| Locked | Both sides, from the start. No strike menu, order or AI plan is offered a nuclear round, and no aircraft a nuclear loadout, all campaign long |
+| Released by losing | War will at 30 % of the start or less, and below the enemy's (only while DCM's war will is on) |
+| Released by a hit | The side fired on, when the missiles arrive, shot down or not |
+| Damage | 90 % of the aircraft on the ground, 60 % of the ships in port sunk and 30 % damaged, runways out for 720 hours; defenders, stocks and depots by DCM's rule at weight 8000 a missile. DCM's air defences may shoot missiles down as before |
+| Score | -300 for the first use of the war, -50 a missile (what was fired counts) |
+| Neutral countries | -40 with every one for the first use, -5 for each later strike |
+| War will | -40 a missile that lands, at most -160 a strike, for the side hit; -60 for the first use |
+| Answer | An AI side fires back three hours after a hit, missile for missile, four at most. The player decides for himself |
+| Going on | A released AI side that is losing fires one missile twelve hours after its release and again every 72 hours |
+
+- The AI's missiles come from a submarine on the map, or from one that is not:
+  DCM takes AI ships it has no use for off the map. That needs a home base the
+  side still holds and a boat with nuclear missiles in GCO's force list. They go
+  for the enemy base with the most aircraft and ships in reach.
+- A group that also carries conventional land-attack missiles strikes with
+  those; DCM's order would mix the two.
+- The player gets an alert, which stops fast-forward, for every release,
+  launch at him and impact. F11 shows both sides' state. The orders menu shows
+  a locked entry with the reason.
+- The state is kept in the score's record in the save (`nuclear`). An older save
+  starts locked. Without `WorldScore` nothing is ever released.
+- Hooks: `BaseStrikes.LandAttackLoad`, `AiAllowance`, `Arrive` and `Wreck`,
+  `CampaignSim` (made, `Advance`), `UnitCatalog.LoadAircraft`,
+  `OrdersMenu.SeaStrikeEntries`. A fault switches it off with a log line, and
+  DCM's own rules apply. Off: `WorldNuclear=0`.
+- Tested in DCM's own simulation (`tests/WorldNuclearTests.cs`), not in the game.
+
+## Nuclear blasts in battle (`runtime/NuclearBlast.cs`)
+
+The game gives every unit inside a warhead's radius its full Power and looks at
+500 colliders at most. For the rounds of `weapons.tsv` the damage now falls with
+the square of the distance beyond 0.4 of the radius, to 0.16 at the edge, and
+4,096 colliders count. A nuclear missile shot down shows no mushroom cloud.
+Other weapons keep the game's rule. Off: `NuclearBlast=0`. Its members are
+checked against the game's code; no blast has been seen in the game yet.
 - `WorldScore=0` under `[Runtime]` leaves it all out; it is on when the line is
   absent, so the shipped file is unchanged. On a fault it stops with one line.
 
@@ -714,6 +767,16 @@ are left as DCM wrote them, so the Admiralty's org chart and the intel
 dossier show the Soviet navy's first nation for these officers, as they
 already do for GCO's Russian fleets (whose `navy` is `soviet`).
 
+A second prefix, on `CampaignState.NationOf(side, nation)`, does the same for
+ships. The older Russian classes (Delta IV, Oscar II, Udaloy, Ropucha and
+others) register the game's Soviet key, which no side of a 2028 campaign
+lists, and DCM then answers with the side's first nation, so Russia's missile
+submarines were Chinese. Asked for Soviet on a side that lists Russia and not
+Soviet, it answers Russia. It checks its own four members, logs one line that
+starts "Russian ships: ", and either prefix works without the other. A group
+already in a save keeps the nation the save holds. Navies that sail other
+borrowed hulls say so in campaign.json (`world-sandbox/force_nations.py`).
+
 It binds as DCM's assembly loads, or at once when DCM is already loaded, with
 `GameMain.Update` every 2 s as the fallback, and only on a DCM image whose `NavyOfNation`,
 `CommanderBook.navies` and `NavyDefinition.nations` are as captured.
@@ -771,11 +834,23 @@ against DCM's book in `mods-source/3813157776` and ships it as
   disk still has that hash, so one the author changes is shown again until it
   is looked at. A navy never loses its last picture: when every picture of a
   navy is listed, those marked `fallback` stay (else all of its own); the
-  Royal Canadian Navy keeps `rcn_02` that way. US 19 -> 14, JMSDF 4 -> 2,
-  PLAN 6 -> 4, RN 5 -> 3, Soviet/Russian 14 -> 11, RAN 3 -> 2.
-- `portraits`: SEST's own pictures (`mno_*.png`, 384 x 480 like DCM's, real
-  licensed photographs only, owner 16 Dec), added for a navy, rank and years;
-  none yet. The builder refuses one without credit, licence and source.
+  Royal Canadian Navy kept `rcn_02` that way until it had pictures of SEST's.
+  US 19 -> 14, JMSDF 4 -> 2, PLAN 6 -> 4, RN 5 -> 3, Soviet/Russian 14 -> 11,
+  RAN 3 -> 2, before SEST's are added.
+- `portraits`: SEST's own pictures (`mno_*.jpg` or `.png`, 384 x 480 like
+  DCM's), added for a navy, rank and years. Since 26 Dec these are 294
+  paintings of invented officers for GCO's 43 navies, from sheets the owner
+  made with Google Gemini. `cut_gco_sheet.py` cuts the sheets by
+  `gco_commanders/sheets.json`, which also lists the repeats left out and the
+  cap badges of republics whose royal crown is painted out; its text says
+  how to swap a nation's row for a new sheet. A photograph needs a free
+  licence, credit and source page (`make_gco_portrait.py`).
+- `women`: women's first names (and the woman's form of a surname) for a navy
+  with a woman's portrait (`"sex": "f"`). DCM's lists are men's names, and it
+  draws name and face apart; `WorldCommanderWomen.cs` keeps them together
+  wherever DCM names or pictures an officer, and `WorldCommanderName.cs` on
+  the Career page. If a DCM member it binds is not as captured, only the men's
+  pictures are added.
 - `traits` and `navies`: new name, text and enemy text, the three fields DCM's
   own campaign `wording` changes (CampaignWording.Apply). What a trait does is
   DCM's code: every text still states the trait's effect. 27 traits are
@@ -788,9 +863,8 @@ against DCM's book in `mods-source/3813157776` and ships it as
   first navy of their side, else the book's first: "United States Navy" and
   its faces for an Indian captain against the US and China. Each has its name,
   ranks and invented officers' names; they stand after DCM's own, and one is
-  left out once DCM's book lists its nation. They have no portraits until SEST
-  adds some with their id, so DCM shows none ("This navy has no portraits
-  yet"). An officer already in a save keeps the navy in the save.
+  left out once DCM's book lists its nation. Their portraits are SEST's, under
+  their id. An officer already in a save keeps the navy in the save.
 
 Why at run time and not as GCO's own `wording`: DCM refuses to load a campaign
 whose wording names a trait its book lacks, so a DCM update that renamed one
@@ -806,9 +880,10 @@ the hidden pictures plus SEST's, and DCM's `PortraitsPath`. DCM's cached book
 and its own campaigns are never changed. DCM finds a picture as
 `<PortraitsPath>/<file>` for others (`CommanderBook.PortraitFile`) and
 `<PortraitsPath>/<file name>` for the player's own choice
-(`PlayerCommander.PortraitPath`), so two postfixes answer `mno_*.png` names
-with this pack's `gco_commanders` folder; they are installed only when the
-manifest lists a SEST picture. DCM 1.0.4 has neither `FromText` nor
+(`PlayerCommander.PortraitPath`), so two postfixes answer `mno_*` names
+with this pack's `gco_commanders` folder, and a third does for the picture
+beside a signed message (`EventSenders.Paper`); they are installed only when
+the manifest lists a SEST picture. DCM 1.0.4 has neither `FromText` nor
 `PortraitFile`; there the feature is not installed and says so.
 
 `WorldCommanders=0` under `[Runtime]` turns it off (on when the line is

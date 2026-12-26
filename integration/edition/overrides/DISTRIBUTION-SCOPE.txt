@@ -1,22 +1,24 @@
-MODERN NAVAL OPERATIONS 1.1.1 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.10 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
-five Task Force campaigns, their missions, briefings and service records,
+six Task Force campaigns, their missions, briefings and service records,
 the Gallery catalogue, and the SEST plugins in plugins\. Code is MIT; the
 original campaigns and art are CC BY-NC-ND 4.0 (copyright SocRefleX27 /
 SEST-DEV). The photographs (Gallery, loading screens, menu film) keep
 their own licences, listed in Gallery\PHOTO_CREDITS.txt,
-LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt.
+LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt. The 294 painted
+commander portraits in gco_commanders\ were generated with Google Gemini by
+SocRefleX27 / SEST-DEV and show no real person.
 
-Edited copies of other authors' unit, weapon and base files (619 files,
-most under vessels\, ammunition\, aircraft\ and land_units\). They
+Edited copies of other authors' unit, weapon and base files (more than
+600 files, most under vessels\, ammunition\, aircraft\ and land_units\). They
 correct data and add the loadouts, bases and cross-deck entries the
 campaigns use. They stay under their original authors' terms, and
 CREDITS.txt credits the authors whose work they build on. This item
 contains no other author's DLL, 3D model or model texture: those come
 from the authors' own Workshop items, listed in REQUIRED-MODS.txt.
 
-Published-figure corrections (SEST Stat Fixes, new in 1.1): 367 small
+Published-figure corrections (SEST Stat Fixes, new in 1.1): 410 small
 files named *_SEST_stat.ini under aircraft_overwrite\, vessels_overwrite\
 and ammunition_overwrite\. Each changes only the values the December
 2026 stat audit sourced (mass, fuel, thrust, ceiling, span,
@@ -26,9 +28,14 @@ or round, names its source, and copies no author file.
 Code that adapts author mods to the game build is in the separate MNO
 Loader item, which Keel runs only after you choose Trust.
 
-Game versions: 1.1.1 runs on Sea Power's Default Public Version
-(0.9.3-261116) and on the stable Public Beta (0.9.3-261216). On the
-default version the SEST UI Follow-up features stay off.
+Nuclear weapons (new in 1.2.10): 28 small files named *_SEST_nuclear.ini
+under ammunition_overwrite\. Each sets only the blast values of another
+author's nuclear round and copies no author file.
+
+Game versions: 1.2.10 runs on Sea Power's Default Public Version
+(0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
+The DCM Land profile needs two separate Workshop subscriptions; see
+DCM-ADDONS.txt. The standard profile does not.
 
 Changes from earlier MNO releases that remove author content:
 - The RAAF F-35A is the Modern RAN RAAF F-35A item's own aircraft, model,

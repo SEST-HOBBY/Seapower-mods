@@ -54,14 +54,16 @@ class SouthernAccess(unittest.TestCase):
         # Africa and Antarctica (africa_antarctica.py) came after 1.2.4: the built
         # file is the published one with that layer applied, then the Turkish straits
         # and the Caspian's name (turkish_straits.py, 26 December 2026), then the names
-        # of its ships in the game's own spelling (hull_name_match.py), and nothing else.
+        # of its ships in the game's own spelling (hull_name_match.py), then the nation of
+        # each group of borrowed hulls (force_nations.py), and nothing else.
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
         import africa_antarctica
+        import force_nations
         import hull_name_match
         import turkish_straits
         built = json.loads(raw)
-        published = hull_name_match.apply(turkish_straits.apply(
-            africa_antarctica.apply(json.loads(self.rebuild.payload(GCO)))))[0]
+        published = force_nations.apply(hull_name_match.apply(turkish_straits.apply(
+            africa_antarctica.apply(json.loads(self.rebuild.payload(GCO)))))[0])
         # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
         # 127.769444 as another number than .NET does, which made the baked land map
         # look out of date in the game (land-bake/README.md).
@@ -74,6 +76,17 @@ class SouthernAccess(unittest.TestCase):
         import land_map
         if land_map.own_countries(built):
             published = module("mno_land_warfare_for_world", ROOT / "integration/land-warfare/land_warfare.py").apply_land(published)
+        # The Greek, Turkish and Singaporean navies, the Korean land units and the
+        # batteries for sale (26 December 2026, coastal_batteries.py): left out of
+        # the comparison, then checked for what they are.
+        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}
+        self.assertEqual({b["id"] for b in built["bases"]} - {b["id"] for b in published["bases"]}, added)
+        self.assertEqual({n for side in built["sides"] for n in side["nations"]}
+                         - {n for side in published["sides"] for n in side["nations"]}, {"Singapore"})
+        renewed = added | {"home_grc_tanagra", "home_grc_salamis", "home_tur_golcuk"}
+        self.leave_out(built, renewed)
+        self.leave_out(published, renewed)
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
@@ -91,6 +104,28 @@ class SouthernAccess(unittest.TestCase):
                          {u: v for u, v in published["values"].items()
                           if u not in gone and u not in aircraft})
         self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
+
+    @staticmethod
+    def leave_out(world, bases):
+        """Take the renewed bases' forces and the new nation out of a world."""
+        gone = {force["name"] for force in world["forces"] if force["base"] in bases}
+        world["bases"] = [base for base in world["bases"]
+                          if base["id"] not in {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}]
+        world["forces"] = [force for force in world["forces"] if force["name"] not in gone]
+        world["patrols"] = [patrol for patrol in world["patrols"] if patrol["force"] not in gone]
+        for side in world["sides"]:
+            side["nations"] = [nation for nation in side["nations"] if nation != "Singapore"]
+        for part in (world, world["ground"], world["convoys"]):
+            for value in part.values():
+                if isinstance(value, dict):
+                    value.pop("Singapore", None)
+        world["ground"].pop("defences", None)
+        for section in ("garrisons", "airDefence", "troops"):
+            world["ground"][section].pop("South_Korea")
+        world["careerStarts"]["starts"] = [start for start in world["careerStarts"]["starts"]
+                                           if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus"}]
+        world["standIns"] = [name for name in world["standIns"]
+                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS "))]
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
         built = json.loads((BUILT / OPERATIONS).read_bytes())
@@ -132,7 +167,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (268, 378, 66))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (271, 386, 67))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":

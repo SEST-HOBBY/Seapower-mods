@@ -80,8 +80,8 @@ TIER6_EXTRA = []   # SEST RAAF Bases moved to TIER0
 # none of its files, sits below it) it keeps its unique content and loses every
 # duplicate.
 TIER7 = [
-    ("the-redfor-mod", "consolidation pack below the specialists it copied (S-300PMU2, "
-     "ISKANDER-M, Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file"),
+    ("the-redfor-mod", "consolidation pack below the specialists it copied ("
+     "Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file"),
     ("ultimate-missile-workshop", "below everything it duplicates, on the player's call: "
      "its author's 'above all' would take 91 rounds and break the Gripen's AIM-120C-7"),
     ("red-storm-arsenal", "near the bottom - 638 unique files kept, 13 duplicated ones all "
@@ -148,7 +148,6 @@ NOTES = {
     "s-350-vityaz": "below S-500; loses its 2 shared files to Euromod",
     "ground-upgrade-ifv": "below KC-135 so the game's [TOW_M2] holds",
     "s-500": "below S-400 SAM (the Flap Lid SEST places)",
-    "s-300pmu2": "above S-400, S-500 and THE REDFOR MOD",
 }
 
 # The canonical order this page explains but does not reproduce.

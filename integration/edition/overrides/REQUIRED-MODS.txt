@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.4 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS 1.2.10 - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
@@ -6,7 +6,7 @@ offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against.
 
-213 Workshop items. The first group each supply a file a mission or
+219 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -33,6 +33,8 @@ mission or campaign uses are no longer required: The Second
 Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN,
 Prithvi TBM and ICBM silos. Keep them subscribed if you play
 them; MNO works with or without them.
+In 1.2.10 S-300PMU2, Modern Radars and BUK-M3 left as well: their
+author merged them into THE REDFOR MOD.
 
 Workshop id   supplies                         mod
 
@@ -57,7 +59,6 @@ Workshop id   supplies                         mod
 3855033344    a unit a mission places          Boeing MQ-28A & MQ-28N Ghost Bat
 3602046770    a model a unit draws             Boeing P-8 Poseidon
 3600788156    a unit a mission places          Buildings and Targets for Missions
-3564792549    a hull variant in use            BUK-M3
 3801363152    a unit a mission places          CH-53E Standalone v0.1.0
 3567256221    a unit a mission places          Charles De Gaulle & Modern French Navy Pack (WIP)
 3481228992    a unit a mission places          ChengDu J-10C Vigorous Dragon
@@ -165,7 +166,6 @@ Workshop id   supplies                         mod
 3603306548    a unit a mission places          Russian Ground Enhancement Series 1: Artillery
 3597650470    a hull variant in use            Russian Navy 21
 3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-3652906664    a unit a mission places          S-300PMU2
 3524446392    a unit a mission places          S-350 Vityaz
 3496055699    a unit a mission places          S-500
 3392434750    a unit a mission places          SA-21/S-400 SAM
@@ -180,7 +180,6 @@ Workshop id   supplies                         mod
 3670643788    a unit a mission places          Shenyang J-50 (沈阳航空工业 歼-50)
 3601891050    a unit a mission places          Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
 3524112296    a unit a mission places          Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
-3551621846    a unit a mission places          SOVIET/RUSSIAN MODERN RADARS
 3820576916    a unit a mission places          Steelfin
 3451166840    a unit a mission places          Su-25 Frogfoot
 3503594612    a unit a mission places          SU-57 Felon (重刑犯)
@@ -251,11 +250,15 @@ there until UNREP is updated for that build.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (24):
+In the collection for other campaigns and scenarios (33):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt because 1.0 was tested with them enabled. The
 MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
+The Hellenic, Turkish and Singapore navies, the Hellenic Air Force,
+the US Army fires, the South Korean land units, the F-47 and the
+whales joined in the update after 1.2.9: Global Command Operations
+places or sells their units, the whales are for your own missions.
 
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
@@ -264,6 +267,8 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
+3855121987    other campaigns                  Euromod - Singapore Navy
+3857585294    other campaigns                  Euromod - Turkiye Navy
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
@@ -274,13 +279,20 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3840530663    other campaigns                  Mil Mi-6 Hook
+3863050647    other campaigns                  Modern Hellenic Air Force
+3842577610    other campaigns                  Modern Hellenic Navy
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
+3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
 3628247436    other campaigns                  Sea Venom - Aquilon
+3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
 3672072359    other campaigns                  Ultimate Missile Workshop
+3854695894    other campaigns                  US Army Long Range Fires
+3862627016    other campaigns                  Whales & Dolphins of the World
+3862178424    other campaigns                  六代机补全计划 (F-47)
 
 --------------------------------------------------------------------------
 

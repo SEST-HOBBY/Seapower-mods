@@ -17,7 +17,7 @@ play test in `docs/releases/1.2.9/README.md`.
 | File | What it holds |
 | --- | --- |
 | `theatres.json` | The land war: 15 countries, 7 fronts, 20 armies, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
-| `forces.json` | For 34 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
+| `forces.json` | For 35 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
 | `land_warfare.py` | The checks, the compiler to DCM's campaign keys and to the country list of the land grid, the census and the source look-up. |
 | `headless/LandWarRun.cs` | Runs the land war in DCM's own simulation, without the game. |
 
@@ -97,6 +97,27 @@ building bunkers, radars and point defences near its bases, and works changing
 hands with the ground. NOT seen: buying a division, the build windows, vehicles
 of the military factory and battles over a site, which need the game.
 
+**Dynamic Campaign Mod 1.0.7** (24 December 2026) rebuilt the campaign's windows,
+and both add-ons were made for the version before. MNO mends them on the player's
+own computer, on both game versions; nothing of either is copied here or changed
+on disk, and an updated add-on is left alone. Checked outside the game only so
+far (play test: `docs/playtests/gco-land-war-20261226.md`, part 2).
+
+| Add-on | What failed on 1.0.7 | What mends it |
+|---|---|---|
+| Construction 0.9.2 | its nine windows: `StripWindowViewModel` takes two more arguments | MNO Loader, `KeelReview.Construction.cs` |
+| | base window: four tab properties have new names | the same |
+| | Builder page: options tabs are a `TabStrip`, `Select` and the comment it looked for are gone | the same, with `MNO.Compat.CampaignAddOns` |
+| | magenta rows in the left bar: style `StrategyButton` is now `BarRow` | the same |
+| Ground Forces 2.7.1 | Request button, points and text gone: its division manager button became the second child of a `Border`, which shows only the last | MNO Runtime, `GroundOrderLine.cs` |
+| | "NATO icons" note asks for the style `Hint`, which is gone | the same |
+| | no "Your divisions" button: it looks for headings the left bar no longer has | the same, a row under Fronts |
+
+The adapter for Construction asks for the add-on's exact file and for a campaign
+mod with the members it moves to; otherwise the add-on loads as published.
+`GroundForcesWindows=0` under `[Runtime]` leaves Ground Forces' windows as they are.
+Both add-ons stay optional until the play test passes on both game versions.
+
 **Speed.** In the simulation the first campaign day takes about 70 s with
 Construction and 30 s without. The time is spent in the add-on's own scouting
 and power grid, which grow with the number of sites. "Pre-generate all" makes
@@ -115,8 +136,8 @@ so on. The garrison sizes, the fronts, the purchase list and every other key
 are byte for byte those of 1.2.3. The United States, France, the United
 Kingdom and New Zealand keep their lists.
 
-Of the 162 entries, 116 are systems the nation has in service, 19 are the
-closest type the pack has, and 27 are stand-ins where the pack has nothing of
+Of the 162 entries of 1.2.3, 116 were systems the nation has in service, 19 the
+closest type the pack had, and 27 stand-ins where the pack had nothing of
 the kind (no Merkava, Ariete, CV90, K21, PzH 2000 or K9). Each 'in service'
 entry names an English Wikipedia article and the words in it that support the
 entry; `sources` fetches the articles and found all of them on 22 December
@@ -127,6 +148,12 @@ Two effects on play to watch for in the first test: red air defence is weaker
 where it becomes historical (North Korea's S-200 and S-75, Vietnam's
 S-300PMU1 and Indonesia's NASAMS in place of the HQ-9), and Turkey's S-400
 puts a Russian system on the blue side.
+
+Since 26 December 2026 (after 1.2.9) South Korea fields the K2, K21, K200,
+K-SAM Chunma, KM-SAM and K239 of the South Korean Land Unit Pack, and Singapore
+is listed. The files of 1.2.3 are kept in `docs/releases/1.2.3/forces.json`.
+Batteries a player can buy for a base (Typhon, YJ-12, Bastion-P and
+others) are in `world-sandbox/coastal_batteries.py`.
 
 Every unit comes from the game or from a mod in the published standard list
 (`docs/releases/1.2.2/update/LOAD-ORDER.txt`), and every air-defence launcher

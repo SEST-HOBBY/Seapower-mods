@@ -1,0 +1,98 @@
+Whales & Dolphins of the World - Authentic Marine Mammal Bioacoustic Credits
+============================================================================
+
+All 29 marine mammal units (18 added whales + 8 multi-dolphin/porpoise pods + 3 upgraded stock
+Blue, Fin, and Humpback whales) use real hydrophone recordings of that exact species, loaded at
+runtime via WhalesOfTheWorldAudio.dll (Keel/AnchorChain) from wotw_audio/ with calm intermittent
+pod scheduling and logarithmic distance attenuation.
+
+- Sperm Whale (bio_sperm_whale.wav, 9.4s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Sperm Whale resonant slow clangs & echolocation clicks
+  Recording: 00_sperm_clangs.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/spermWhales/spermWhale/sperm_clangs.wav)
+  Recording: 01_sperm.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/spermWhales/spermWhale/sperm.wav)
+- Orca (Killer Whale) (bio_orca.wav, 5.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Solo Orca vocalization
+  Recording: 00_killer.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/killer/killer.wav)
+- Beluga Whale (bio_beluga_whale.wav, 5.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Solo Beluga Whale whistle & chirp
+  Recording: 00_beluga.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/belugasNarwhals/belugaWhale/beluga.wav)
+- Narwhal (bio_narwhal.wav, 5.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Narwhal solo click & whistle phrase
+  Recording: 00_narwhal.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/belugasNarwhals/narwhal/narwhal.wav)
+- Bowhead Whale (bio_bowhead_whale.wav, 11.0s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Bowhead Whale Arctic song
+  Recording: 00_bowhead_song.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/bowheadWhale/bowhead_song.wav)
+- North Atlantic Right Whale (bio_north_atlantic_right_whale.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - North Atlantic Right Whale upcalls
+  Recording: 00_nAtlRightWhale_upCalls.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/nAtlRightWhale/nAtlRightWhale_upCalls.wav)
+- Southern Right Whale (bio_southern_right_whale.wav, 9.9s)
+  Source: Curtin University CMST Marine Mammal Bioacoustics - Southern Right Whale upcall & Pt Ann tonal calls
+  Recording: 00_Southern-Right-Whale-Upcall-1.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/Southern-Right-Whale-Upcall-1.wav)
+  Recording: 01_PtAnn_2014_21Aug_213000_TonalCall_RW-1.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/PtAnn_2014_21Aug_213000_TonalCall_RW-1.wav)
+- Gray Whale (bio_gray_whale.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Gray Whale bong/knock & moan vocalizations
+  Recording: 00_gray.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/grayWhale/gray.wav)
+- Sei Whale (bio_sei_whale.wav, 4.6s)
+  Source: NOAA Fisheries Passive Acoustics Group - Sei Whale low-frequency downsweeps (3.5x shifted into human audible range)
+  Recording: 00_Babo-downsweep-NOAA-PAGroup-06-x2speed-sei-whale-clip.mp3 (https://www.fisheries.noaa.gov/s3/2023-04/Babo-downsweep-NOAA-PAGroup-06-x2speed-sei-whale-clip.mp3)
+- Bryde's Whale (bio_brydes_whale.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Bryde's Whale calls
+  Recording: 00_brydes.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/brydesWhale/brydes.wav)
+- Common Minke Whale (bio_common_minke_whale.wav, 9.7s)
+  Source: Curtin University CMST & Scripps Institution of Oceanography - Common Minke Whale boing & pulse train
+  Recording: 00_Common-Minke-Whale-boing.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/Common-Minke-Whale-boing.wav)
+  Recording: 01_minke.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/minkeWhale/minke.wav)
+- Antarctic Minke Whale (bio_antarctic_minke_whale.wav, 9.5s)
+  Source: Curtin University CMST Marine Mammal Bioacoustics - Antarctic Minke Whale Bio-Duck calls
+  Recording: 00_Bioduck.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/Bioduck.wav)
+- Omura's Whale (bio_omuras_whale.wav, 7.5s)
+  Source: Curtin University CMST Marine Mammal Bioacoustics - Omura's Whale low-frequency song (3x shifted into human audible range)
+  Recording: 00_t2809_171_49E7E99A_LowFreqSplodge.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/t2809_171_49E7E99A_LowFreqSplodge.wav)
+- Pygmy Right Whale (bio_pygmy_right_whale.wav, 7.6s)
+  Source: Curtin University CMST (Dawbin & Cato, 1992, Portland Harbour) - Pygmy Right Whale paired downsweep thumps
+  Recording: 00_Pygmy-right-whale-1.wav (https://cmst.curtin.edu.au/wp-content/uploads/sites/4/2017/06/Pygmy-right-whale-1.wav)
+- Long-finned Pilot Whale (bio_long_finned_pilot_whale.wav, 6.5s)
+  Source: NOAA Fisheries Passive Acoustics Group - Pilot Whale whistles & pulsed calls (Globicephala spp.)
+  Recording: 00_Glsp-Multisound-NOAA-PAGroup-01-pilot-whale-clip.mp3 (https://www.fisheries.noaa.gov/s3/2023-04/Glsp-Multisound-NOAA-PAGroup-01-pilot-whale-clip.mp3)
+- False Killer Whale (bio_false_killer_whale.wav, 4.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - False Killer Whale whistle phrase
+  Recording: 00_falseKillerWhale.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/falseKillerWhale/falseKillerWhale.wav)
+- Cuvier's Beaked Whale (bio_cuviers_beaked_whale.wav, 8.7s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Cuvier's Beaked Whale deep foraging clicks
+  Recording: 00_cuviers.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/beakedWhales/cuviersBeaked/cuviers.wav)
+- Northern Bottlenose Whale (bio_northern_bottlenose_whale.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Northern Bottlenose Whale clicks & whistles
+  Recording: 00_northBottlenose.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/beakedWhales/northBottlenoseWhale/northBottlenose.wav)
+- Blue Whale (Stock Upgrade) (bio_blue_whale.wav, 10.5s)
+  Source: Cornell Bioacoustics / NOAA Fisheries PAGroup - Blue Whale song (8x shifted into human audible range)
+  Recording: 00_Cornell-NY-LongIsland-20090123-000000-LPfilter20-amplified-x8speed-blue-clip.mp3 (https://www.fisheries.noaa.gov/s3/2023-04/Cornell-NY-LongIsland-20090123-000000-LPfilter20-amplified-x8speed-blue-clip.mp3)
+- Fin Whale (Stock Upgrade) (bio_fin_whale.wav, 8.4s)
+  Source: NOAA Fisheries Passive Acoustics Group - Fin Whale 20-Hz pulse song (8x shifted into human audible range)
+  Recording: 00_Baph-song-NOAA-PAGroup-05-x5speed-fin-clip.mp3 (https://www.fisheries.noaa.gov/s3/2023-04/Baph-song-NOAA-PAGroup-05-x5speed-fin-clip.mp3)
+- Humpback Whale (Stock Upgrade) (bio_humpback_whale.wav, 10.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Humpback Whale song
+  Recording: 00_humpback.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/baleenWhales/humpbackWhale/humpback.wav)
+- Common Bottlenose Dolphin Pod (bio_bottlenose_dolphin_pod.wav, 9.0s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Common Bottlenose Dolphin whistles & echolocation clicks
+  Recording: 00_bottlenose.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/bottlenoseDolphin/bottlenose.wav)
+- Short-beaked Common Dolphin Pod (bio_common_dolphin_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Short-beaked Common Dolphin pod whistles & clicks
+  Recording: 00_common.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/commonDolphin/common.wav)
+- Spinner Dolphin Pod (bio_spinner_dolphin_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Spinner Dolphin pod whistles & burst-pulses
+  Recording: 00_spinner.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/spinnerDolphin/spinner.wav)
+- Pacific White-sided Dolphin Pod (bio_pacific_white_sided_dolphin_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Pacific White-sided Dolphin calls & clicks
+  Recording: 00_pacificWhiteSided.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/pacificWhiteSidedDolphin/pacificWhiteSided.wav)
+- Risso's Dolphin Pod (bio_rissos_dolphin_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Risso's Dolphin clicks & whistles
+  Recording: 00_rissos.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/rissosDolphin/rissos.wav)
+- Atlantic Spotted Dolphin Pod (bio_atlantic_spotted_dolphin_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Atlantic Spotted Dolphin whistles & echolocation clicks
+  Recording: 00_atlanticSpotted.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/dolphins/atlanticSpottedDolphin/atlanticSpotted.wav)
+- Dall's Porpoise Pod (bio_dalls_porpoise_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Dall's Porpoise echolocation clicks
+  Recording: 00_dalls.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/porpoises/dallsPorpoise/dalls.wav)
+- Harbor Porpoise Pod (bio_harbor_porpoise_pod.wav, 9.5s)
+  Source: Scripps Institution of Oceanography (Voices in the Sea) - Harbor Porpoise click trains
+  Recording: 00_harborPorpoise.wav (https://voicesinthesea.ucsd.edu/species/spectrogramPlayerComponents/audio/porpoises/harborPorpoise/harborPorpoise.wav)

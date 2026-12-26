@@ -42,15 +42,15 @@ _NORTH = ["Germany", "Netherlands", "Denmark", "Norway", "Sweden"]
 # member is hosted at every other member's depots.
 HOST_PORTS = {
     "US": ["home_phl_subic", "aus_stirling_hmas_stirling", "home_tha_sattahip", "home_kor_jinhae",
-           "home_isr_haifa", "home_ita_taranto"],
-    "UK": ["me_bahrain_nsa_bahrain", "aus_stirling_hmas_stirling"],
-    "Australia": ["home_phl_subic", "wpac_guam_naval_base_apra_harbor"],
+           "home_isr_haifa", "home_ita_taranto", "home_sgp_changi"],
+    "UK": ["me_bahrain_nsa_bahrain", "aus_stirling_hmas_stirling", "home_sgp_changi"],
+    "Australia": ["home_phl_subic", "wpac_guam_naval_base_apra_harbor", "home_sgp_changi"],
     "Japan": ["wpac_guam_naval_base_apra_harbor", "home_phl_subic"],
     "South_Korea": ["wpac_yokosuka_naval_base"],
     "China": ["home_pak_karachi", "home_irn_bandar_abbas"],
     "Russia": ["home_vnm_cam_ranh", "home_irn_bandar_abbas"],
 }
-HOST_GROUPS = [_MED, _NORTH, ["Philippines", "Thailand"], ["Brazil", "Chile"], ["Iran", "Pakistan"]]
+HOST_GROUPS = [_MED, _NORTH, ["Philippines", "Thailand", "Singapore"], ["Brazil", "Chile"], ["Iran", "Pakistan"]]
 
 
 def tier_of(unit, displacement=None, submarine=False):

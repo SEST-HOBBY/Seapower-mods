@@ -371,6 +371,23 @@ CAREER_STARTS = [
            "Sattahip. Take station within 40 nm of the marked point off the Cambodian coast and keep a ship there "
            "for 18 hours in all within 3 days. Expect PLA Navy corvettes and frigates using Ream.",
            10.3, 102.9, 40, 18, 3)),
+    ("gco_sg_strait", "South China Sea, off the Singapore Strait", ["Singapore"], "tf", "medium", 2.2, 104.9,
+     _hold("Keep the Singapore Strait open",
+           "Most of the oil and trade bound for Japan, Korea and Taiwan passes the Singapore Strait. PLA Navy "
+           "groups from Hainan and Ream and Indonesian ships from the Natunas can close its eastern approach. "
+           "Take station within 40 nm of the marked point and keep a ship there for 24 hours in all within 3 "
+           "days. Expect frigates, a submarine and strike aircraft from Natuna.", 2.4, 105.3, 40, 24, 3)),
+    ("gco_gr_kythira", "Sea of Crete, north of Souda Bay", ["Greece"], "tf", "medium", 35.9, 24.3,
+     _hold("Hold the Kythira Channel",
+           "Black Sea Fleet ships and submarines bound for Tartus and Tobruk leave the Aegean between Kythira "
+           "and Crete. Take station within 30 nm of the marked point and keep a ship there for 18 hours in all "
+           "within 3 days. Expect frigates and a submarine; the F-16s at Araxos can support you.",
+           35.7, 23.3, 30, 18, 3)),
+    ("gco_tr_bosporus", "Black Sea, off the Bosporus", ["Turkey"], "tf", "medium", 41.6, 29.3,
+     _hold("Hold the Bosporus approach",
+           "Every Black Sea Fleet ship bound for the Mediterranean must come to the Bosporus. Take station within "
+           "30 nm of the marked point and keep a ship there for 18 hours in all within 3 days. Expect the "
+           "Novorossiysk frigates and their Kalibr missiles, and submarines.", 41.7, 29.6, 30, 18, 3)),
 
     ("gco_ru_bear_gap", "Barents Sea, west of the Kola", ["Russia"], "tf", "medium", 71.5, 27.0,
      _hold("Cover the Bear Gap",

@@ -32,7 +32,7 @@ across every campaign in the pack.
   3417446309    a weapon a loadout hangs         MIG-29 Family
   3631042692    a hull variant in use            Modern Chinese Airbase (Large)
   3775128499    a unit a mission places          Modern PLAN Systems
-  3390330875    a hull variant in use            Modern US Navy
+  3390330875    a unit a mission places          Modern US Navy
   3456859157    a hull variant in use            Mogami-class Frigate
   3595014060    a model a unit draws             NATO E-3A Sentry
   3789188689    a weapon a loadout hangs         PLA & PLAN & PLAAF AEP
@@ -54,7 +54,7 @@ across every campaign in the pack.
   3486502935    a unit a mission places          Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3606774881    a weapon a loadout hangs         U.S. Navy 2027 Capabilities mod
   3737267013    a weapon a loadout hangs         United States Naval Aviation
-  3433957933    a hull variant in use            Virginia-, Seawolf-, and Ohio-class Submarines
+  3433957933    a unit a mission places          Virginia-, Seawolf-, and Ohio-class Submarines
   3380210757    required by another mod          Anchor Chain
                                                    asked for by: Chinese UAV Collection — Fictional, Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
@@ -89,13 +89,11 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (191): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (184): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
-  3587091564    3M25 <<МЕТЕОРИТ>> (AS-X-19 Koala)
   3781062859    <<E-3G>>
-  3673908868    <<Tu-16N>>
   3851022357    [CT] TRAM
   3817593145    [CT] UNREP
   3414146266    A-10A Thunderbolt II
@@ -117,7 +115,6 @@ shared file wins for the mods above.
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3628203171    Bréguet Br.1050 Alizé
   3600788156    Buildings and Targets for Missions
-  3564792549    BUK-M3
   3801363152    CH-53E Standalone v0.1.0
   3567256221    Charles De Gaulle & Modern French Navy Pack (WIP)
   3858095188    Civil Airliners - VIP & State Transports
@@ -143,6 +140,8 @@ shared file wins for the mods above.
   3807164392    Euromod - Modern Indian Navy
   3488139470    Euromod - Modern Italian Navy
   3642656500    Euromod - Modern Nordic Navy
+  3855121987    Euromod - Singapore Navy
+  3857585294    Euromod - Turkiye Navy
   3776730617    EUROMOD-Armada de Chile
   3678767059    Euromod-Brazilian Armed Forces(2000)
   3812454152    Euromod-HD Hyundai Export Ships Mod
@@ -165,13 +164,11 @@ shared file wins for the mods above.
   3508275114    Ground Upgrade: SPAA
   3818251045    Group Manager
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
-  3556629790    ICBM silos
   3790594162    Identify Expanded
   3717610332    IL-78 TANKER
   3549377308    Iran Bell-212
   3686449681    Iran UAV Shahed 238
   3408662804    Iskander TBM
-  3681748718    ISKANDER-M
   3505420313    Italian Navy Mod
   3520352434    JAS-39 Gripen
   3814016483    JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
@@ -182,7 +179,6 @@ shared file wins for the mods above.
   3744475027    KC-46A Pegasus - Strategic Tanker
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)
   3559495372    Lockheed AC-130 Pack
-  3759042728    Mare Nostrum '28
   3842721832    Marine Fauna Expansion
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    MH-60R Seahawk
@@ -193,42 +189,39 @@ shared file wins for the mods above.
   3513571010    Mil Mi-24 Hind
   3841089493    Mil Mi-26 Halo
   3840530663    Mil Mi-6 Hook
+  3863050647    Modern Hellenic Air Force
+  3842577610    Modern Hellenic Navy
   3833955155    Modern JMSDF Submarines
   3584490776    Modern Republic of China (Taiwan) Navy
   3629269283    Modern Russian Airbase (Large)
   3592460366    Modern US Airbase
   3485917612    Moloti's Armed Merchantmen
   3716049886    MORE SU-24M VARIANTS
-  3853598658    MQ-9B LoyalEye - Swedish Air Force (swe_loyaleye)
   3810611344    MV-75 Cheyenne II
   3603367264    NATO Ground Enhancement Series 2: Artillery
   3432592449    Nimitz Expanded
-  3779799226    Operation STEADFAST LANTERN
   3752415457    Philippines: The Luzon Line
   3681873198    Pickup truck extension
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
-  3731931836    Prithvi TBM (大地弹道导弹)
   3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01
   3843501029    RAN Ghost Shark XL-AUV
-  3832576339    RBS 15 KA - Swedish Coastal Missile Battery
   3796706214    Real photos of airplanes and helicopters
   3769142422    Rebuilt J-16 / J-16D
   3378409795    Royal Navy Type 23 'Duke Class' Frigate [OLD]
   3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
   3796113927    RQ-180 White Bat Airframe
+  3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3603306548    Russian Ground Enhancement Series 1: Artillery
   3597650470    Russian Navy 21
   3468260539    Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-  3652906664    S-300PMU2
   3524446392    S-350 Vityaz
   3496055699    S-500
   3392434750    SA-21/S-400 SAM
   3673250557    SAAB AEW&C PACK
-  3835631007    Saab JAS 39 Gripen - JAS 39A and JAS 39C
   3437105712    SAM Pack
   3766210676    Saronic Corsair ASV
   3461519690    SCUD-B
@@ -248,6 +241,7 @@ shared file wins for the mods above.
   (local)       SEST Intercept Model
   (local)       SEST Modern Aircraft
   (local)       SEST Name Fixes
+  (local)       SEST Nuclear Weapons
   (local)       SEST RAAF Bases
   (local)       SEST Rafale F5
   (local)       SEST Raptor Squadrons
@@ -257,20 +251,16 @@ shared file wins for the mods above.
   (local)       SEST World Campaign (Dynamic Campaign Mod)
   3497601759    Shahed-136 Kamikaze Drone (Geran-2)
   3601891050    Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
+  3862390939    South Korean Land Unit Pack
   3524112296    Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
   3841609974    Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
-  3551621846    SOVIET/RUSSIAN MODERN RADARS
   3820576916    Steelfin
   3451166840    Su-25 Frogfoot
-  3762023575    Su-30SM2
   3503594612    SU-57 Felon (重刑犯)
-  3829171147    Swedish Army Air Defence (Tridon Mk2)
-  3840452782    Swedish Army Air Defence - Giraffe 4A
-  3836364774    Swedish Army Radar UndE 23 (Giraffe AMB)
+  3836992660    Swedish Armed Forces - Combined pack
   3683253079    Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included)
   3711297532    Thailand: The Siam Shield
   3732654992    THE REDFOR MOD
-  3709961172    The Second Northern War
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
   3395022688    Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
@@ -278,9 +268,12 @@ shared file wins for the mods above.
   3715323261    Tu-95MS (X-101)
   3468959181    U-2 "Dragon Lady"
   3672072359    Ultimate Missile Workshop
+  3854695894    US Army Long Range Fires
   3806466625    V-22 Osprey / SV-22 2024 ASW prototype
   3478767194    VH-3D Marine One MOD
+  3862627016    Whales & Dolphins of the World
   3526982088    XIAN JH-7A (歼轰-7A 飞豹)
   3782020901    Y-20 / KJ-3000
   3796349767    YF-23 Black Widow II
+  3862178424    六代机补全计划 (F-47)
 
