@@ -1101,9 +1101,9 @@ class EnemyMissileModels(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(self.built[f"{uid}_SEST.ini"]).hexdigest(),
                                  digest, self.stub(uid))
 
-    def test_fourteen_ship_and_the_kd88_pair_waits(self):
+    def test_thirteen_ship_and_the_kd88_pair_waits(self):
         self.assertEqual(sorted(self.b.MISSILE_MODELS), sorted(self.REVIEWED))
-        self.assertEqual(len(self.done), 14)
+        self.assertEqual(len(self.done), 13)
         self.assertEqual(sorted(self.b.MISSILE_MODELS_DEFERRED), ["pla_kd-88", "plaaf_kd-88"])
         self.assertNotIn("pla_kd-88_SEST.ini", self.built)
         self.assertFalse((FIXES / "ammunition_overwrite" / "pla_kd-88_SEST.ini").exists())
@@ -1157,11 +1157,11 @@ class EnemyMissileModels(unittest.TestCase):
             self.skipTest("SEST Collection Fixes not built")
         self.assertEqual(on_disk, self.built)
 
-    def test_the_consolidated_folder_will_hold_seventeen(self):
+    def test_the_consolidated_folder_will_hold_sixteen(self):
         # integration/dist is refreshed only by the full rebuild
         # (tools/build_all.py), so this reads what consolidate_packs stages from
         # the per-pack outputs, not dist: the folder's files in every source
-        # pack. dist holds these 17 once the rebuild has run. SEST Stat Fixes'
+        # pack. dist holds these 16 once the rebuild has run. SEST Stat Fixes'
         # <round>_SEST_stat.ini figure stubs share the folder and are counted by
         # tools/tests/test_stat_fixes.py instead. SEST Nuclear Weapons' are in test_nuclear_weapons.py.
         if not any((FIXES / "ammunition_overwrite" / n).exists() for n in self.built):
@@ -1170,7 +1170,7 @@ class EnemyMissileModels(unittest.TestCase):
         names = sorted({p.name for pack in cp.source_packs() if pack.name not in ("SEST_Stat_Fixes", "SEST_Nuclear_Weapons")
                         for p in (pack / "ammunition_overwrite").glob("*") if p.is_file()})
         self.assertEqual(names, sorted(self.AIM424 + tuple(self.built)))
-        self.assertEqual(len(names), 17)
+        self.assertEqual(len(names), 16)
 
     def test_neither_builder_deletes_the_others_files(self):
         def names(out):
@@ -1197,7 +1197,7 @@ class EnemyMissileModels(unittest.TestCase):
     def test_the_credits_name_every_donor(self):
         text = consolidator().credits_text(
             {f"ammunition_overwrite/{n}": b for n, b in self.built.items()})
-        self.assertIn("The 14 files in ammunition_overwrite/", text)
+        self.assertIn("The 13 files in ammunition_overwrite/", text)
         block = text.split("paint) of a round shipped by:\n", 1)[1].split("\n\n", 1)[0]
         credited, current = {}, None
         for line in block.splitlines():
