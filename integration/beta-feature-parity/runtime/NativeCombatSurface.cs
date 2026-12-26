@@ -89,10 +89,19 @@ internal static class NativeCombatSurface
 
 	internal static bool IsMouseOver => shown && window != null && window.IsVisible && window.IsMouseOver;
 
+	// The public beta (0.9.3-261216) and the default version (0.9.3-261116). Their
+	// code differs in one method only, NoesisMediaPlayer's constructor, which opens
+	// a video file by its local path on the beta (IL compared 26 Dec 2026).
+	internal static readonly string[] InspectedNoesis =
+	{
+		"9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d",
+		"c5f13e31230b3bda9abc5df656b8956a6e5bc8d58cdcacfeadb2e004d2774082"
+	};
+
 	internal static void Bind()
 	{
         if (uiInitialized != null) return;
-		if (Api.FileSha256Hex(typeof(GUI).Assembly.Location) != "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d")
+		if (Array.IndexOf(InspectedNoesis, Api.FileSha256Hex(typeof(GUI).Assembly.Location)) < 0)
 		{
 			throw new InvalidOperationException("uninspected Noesis UI assembly");
 		}

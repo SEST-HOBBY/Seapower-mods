@@ -20,7 +20,9 @@ namespace Sest.UiFixes
         // Noesis.NoesisGUI.dll as reviewed. The game's own Seapower-Scripts
         // builds are data/game-builds.json (GameBuilds.cs).
         static readonly string[] NativeHashes = {
-            "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d"
+            "9945900638b4502ea7aea3686614edfbc8d6f6b686dfa105250342522ed5527d",
+            // the default version, 0.9.3-261116: only NoesisMediaPlayer's constructor differs
+            "c5f13e31230b3bda9abc5df656b8956a6e5bc8d58cdcacfeadb2e004d2774082"
         };
         static bool installed;
         static PropertyInfo mainKey;
@@ -93,7 +95,7 @@ namespace Sest.UiFixes
                 string game = Sha256(BetaAssemblyPolicy.OriginalLocation(typeof(SeaPower.ObjectBase).Assembly));
                 if (!GameBuilds.IsReviewed(game))
                     Log("game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; the UI fixes start behind their own guards");
-                Require(typeof(Noesis.GUI).Assembly, NativeHashes[0]);
+                RequireAny(typeof(Noesis.GUI).Assembly, NativeHashes);
                 var shortcut = Find("BepInEx.Configuration.KeyboardShortcut");
                 mainKey = shortcut.GetProperty("MainKey", All);
                 if (mainKey == null) throw new MissingMemberException("KeyboardShortcut.MainKey");
