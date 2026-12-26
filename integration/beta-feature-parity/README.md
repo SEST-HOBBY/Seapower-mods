@@ -620,6 +620,51 @@ value also applies to games under way.
   `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
   save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
   save opens without MNO too. A game begun earlier counts from its next load.
+
+## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
+
+The owner's rule (26 Dec 2026): "Locked until the war escalates". Without it
+Dynamic Campaign Mod fires a ballistic missile submarine's missiles as any
+land-attack missile, from the first day and for an ordinary strike's damage.
+The rounds are those of `integration/nuclear-weapons/weapons.tsv`.
+
+| What | Rule |
+|---|---|
+| Locked | Both sides, from the start. No strike menu, order or AI plan is offered a nuclear round, and no aircraft a nuclear loadout, all campaign long |
+| Released by losing | War will at 30 % of the start or less, and below the enemy's (only while DCM's war will is on) |
+| Released by a hit | The side fired on, when the missiles arrive, shot down or not |
+| Damage | 90 % of the aircraft on the ground, 60 % of the ships in port sunk and 30 % damaged, runways out for 720 hours; defenders, stocks and depots by DCM's rule at weight 8000 a missile. DCM's air defences may shoot missiles down as before |
+| Score | -300 for the first use of the war, -50 a missile (what was fired counts) |
+| Neutral countries | -40 with every one for the first use, -5 for each later strike |
+| War will | -40 a missile that lands, at most -160 a strike, for the side hit; -60 for the first use |
+| Answer | An AI side fires back three hours after a hit, missile for missile, four at most. The player decides for himself |
+| Going on | A released AI side that is losing fires one missile twelve hours after its release and again every 72 hours |
+
+- The AI's missiles come from a submarine on the map, or from one that is not:
+  DCM takes AI ships it has no use for off the map. That needs a home base the
+  side still holds and a boat with nuclear missiles in GCO's force list. They go
+  for the enemy base with the most aircraft and ships in reach.
+- A group that also carries conventional land-attack missiles strikes with
+  those; DCM's order would mix the two.
+- The player gets an alert, which stops fast-forward, for every release,
+  launch at him and impact. F11 shows both sides' state. The orders menu shows
+  a locked entry with the reason.
+- The state is kept in the score's record in the save (`nuclear`). An older save
+  starts locked. Without `WorldScore` nothing is ever released.
+- Hooks: `BaseStrikes.LandAttackLoad`, `AiAllowance`, `Arrive` and `Wreck`,
+  `CampaignSim` (made, `Advance`), `UnitCatalog.LoadAircraft`,
+  `OrdersMenu.SeaStrikeEntries`. A fault switches it off with a log line, and
+  DCM's own rules apply. Off: `WorldNuclear=0`.
+- Tested in DCM's own simulation (`tests/WorldNuclearTests.cs`), not in the game.
+
+## Nuclear blasts in battle (`runtime/NuclearBlast.cs`)
+
+The game gives every unit inside a warhead's radius its full Power and looks at
+500 colliders at most. For the rounds of `weapons.tsv` the damage now falls with
+the square of the distance beyond 0.4 of the radius, to 0.16 at the edge, and
+4,096 colliders count. A nuclear missile shot down shows no mushroom cloud.
+Other weapons keep the game's rule. Off: `NuclearBlast=0`. Its members are
+checked against the game's code; no blast has been seen in the game yet.
 - `WorldScore=0` under `[Runtime]` leaves it all out; it is on when the line is
   absent, so the shipped file is unchanged. On a fault it stops with one line.
 

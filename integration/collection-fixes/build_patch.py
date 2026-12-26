@@ -3486,8 +3486,9 @@ def layer_index():
     # data, never a model or effect key this pack guards, and they refuse a key
     # another SEST stub sets. Reading their previous build here would make this
     # pack's guards depend on whether that output is on disk (build_all
-    # --from-scratch deletes it first, a plain run does not).
-    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling"}
+    # --from-scratch deletes it first, a plain run does not). SEST Nuclear
+    # Weapons is the same for the blast and explosion of nuclear rounds.
+    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling", "SEST_Nuclear_Weapons"}
     layers = [(rank.get("SEST_Integration", -1), "SEST_Integration", p)
               for p in sorted((ROOT / "integration").glob("*/SEST_*"))
               if p.is_dir() and p.parent.name != "dist" and p.name not in late]

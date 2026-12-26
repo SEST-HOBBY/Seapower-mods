@@ -116,7 +116,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (154): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (155): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -245,6 +245,7 @@ shared file wins for the mods above.
   (local)       SEST Intercept Model
   (local)       SEST Modern Aircraft
   (local)       SEST Name Fixes
+  (local)       SEST Nuclear Weapons
   (local)       SEST Rafale F5
   (local)       SEST Southern Watch Campaign
   (local)       SEST Stat Fixes

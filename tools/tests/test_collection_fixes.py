@@ -1164,11 +1164,11 @@ class EnemyMissileModels(unittest.TestCase):
         # the per-pack outputs, not dist: the folder's files in every source
         # pack. dist holds these 17 once the rebuild has run. SEST Stat Fixes'
         # <round>_SEST_stat.ini figure stubs share the folder and are counted by
-        # tools/tests/test_stat_fixes.py instead.
+        # tools/tests/test_stat_fixes.py instead. SEST Nuclear Weapons' are in test_nuclear_weapons.py.
         if not any((FIXES / "ammunition_overwrite" / n).exists() for n in self.built):
             self.skipTest("SEST Collection Fixes not built")
         cp = consolidator()
-        names = sorted({p.name for pack in cp.source_packs() if pack.name != "SEST_Stat_Fixes"
+        names = sorted({p.name for pack in cp.source_packs() if pack.name not in ("SEST_Stat_Fixes", "SEST_Nuclear_Weapons")
                         for p in (pack / "ammunition_overwrite").glob("*") if p.is_file()})
         self.assertEqual(names, sorted(self.AIM424 + tuple(self.built)))
         self.assertEqual(len(names), 17)

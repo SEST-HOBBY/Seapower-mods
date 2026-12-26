@@ -123,6 +123,10 @@
    "does": "counts what the campaign reports, pays friendly countries' credits into a side's points as the daily income does, and keeps its record behind DCM's own part of the save; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
   },
+  "the GCO nuclear rules": {
+   "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, and fires the AI side's answer through DCM's own strike order; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
   "the GCO start pages": {
    "does": "moves the theatre picture of the start window and adds words beside two lists; view only, nothing chosen or saved, and it switches itself off on a fault",
    "unchanged": []
