@@ -26,10 +26,15 @@ old sheet to the new one (write null where it was), give the new sheet its
 file name, leave its sha256 out (this fills it in), and run both commands.
 A row is {"navy": id} with, where needed, "women": the women's places when
 they are not 6 and 7, "skip": places to leave out, each with the reason, and
-"crowns": for a republic, the box round the royal crown Gemini put on a cap
+"crowns": for a nation without one, the box round the royal crown Gemini put on a cap
 badge ([left, top, right, bottom] in the finished picture), which is painted
-over with the badge's black cloth; the anchor and wreath stay. "marks": lines
+over with the badge's black cloth; the anchor and wreath stay. Where the crown
+runs into the wreath, give two boxes in a list. "marks": lines
 [[x, y], ...] along fresh cuts on a face, painted over with the skin beside.
+"boards": for a dark jacket whose navy wears its rank on the sleeve, both
+shoulders as {"edge": [[x, y], ...], "depth": n}: the jacket's upper edge from
+left to right and how far below it the shoulder board's gold reaches, which is
+painted over with the jacket's cloth.
 """
 import argparse
 import hashlib
@@ -44,6 +49,7 @@ SOURCE = HERE / "gco_commanders"
 SIZE = (384, 480)
 COLUMNS, WOMEN = 7, [6, 7]
 CLOTH = 62  # a badge's black cloth is no lighter than this
+JACKET = 46  # nor a dark jacket's than this
 INSET = 3  # the painted edge of a cell blends into the background
 CREDIT = "SocRefleX27 / SEST-DEV, generated with Google Gemini"
 LICENCE = "CC BY-NC-ND 4.0"
@@ -153,13 +159,47 @@ def without_mark(face, line):
     return face
 
 
-def picture(image, crop, crown=None, marks=()):
+def golden(pixel):
+    red, green, blue = pixel
+    return red - blue > 42 and green - blue > 16 and red - green < 75
+
+
+def without_board(face, edge, depth):
+    """Paint the gold of a shoulder board over with the dark jacket's cloth.
+
+    edge: the jacket's upper edge as [x, y] points from left to right; the gold
+    is looked for down to `depth` pixels below it, so the flag and the
+    background above stay as they are.
+    """
+    pixels, light, width = face.load(), face.convert("L").load(), face.size[0]
+    belt, below = set(), set()
+    for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+        for x in range(x0, min(x1 + 1, width)):
+            top = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            belt |= {(x, y) for y in range(round(top) - 3, round(top) + depth)}
+            below |= {(x, y) for y in range(round(top), round(top) + depth)}
+    not_cloth = {p for p in below if light[p] > JACKET or pixels[p][0] > pixels[p][2] + 2}
+    gold = {p for p in not_cloth if golden(pixels[p])}
+    if not gold:
+        raise ValueError(f"no gold below {edge}")
+    # The paint's soft edge goes with it, and the pixel or two of gold that stand above the line.
+    spots = not_cloth & round_about(gold, 4)
+    spots |= {p for p in round_about(gold, 1) & belt if golden(pixels[p]) and light[p] < 150}
+    spots = {(x, y) for x, y in spots if {(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)} & spots}
+    ring = round_about(spots, 1) - spots
+    fill(face, spots, [p for p in ring if p[0] in range(width) and light[p] <= JACKET and pixels[p][0] <= pixels[p][2]])
+    return face
+
+
+def picture(image, crop, crowns=(), marks=(), boards=()):
     x, y, w, h = crop
     face = image.crop((x, y, x + w, y + h)).resize(SIZE, Image.LANCZOS)
-    if crown:
-        face = without_crown(face, crown)
+    for box in crowns:
+        face = without_crown(face, box)
     for line in marks:
         face = without_mark(face, line)
+    for board in boards:
+        face = without_board(face, board["edge"], board["depth"])
     out = io.BytesIO()
     face.save(out, "JPEG", quality=90, subsampling=0, optimize=True)
     return out.getvalue()
@@ -181,12 +221,16 @@ def cut(data, sheet):
                 entry["sex"] = "f"
             entry.update({"kind": "painting", "credit": CREDIT, "licence": LICENCE, "source": sheet["name"],
                           "sourceSha256": sheet["sha256"], "crop": crop})
-            crown = row.get("crowns", {}).get(str(place))
+            crowns = row.get("crowns", {}).get(str(place), [])
+            if crowns and not isinstance(crowns[0], list):
+                crowns = [crowns]
             marks = row.get("marks", {}).get(str(place), [])
-            edits = [text for done, text in ((crown, "royal crown painted out of the cap badge"), (marks, "cuts on the skin painted over")) if done]
+            boards = row.get("boards", {}).get(str(place), [])
+            edits = [text for done, text in ((crowns, "royal crown painted out of the cap badge"), (marks, "cuts on the skin painted over"),
+                                             (boards, "shoulder boards painted out of the dark jacket")) if done]
             if edits:
                 entry["edited"] = "; ".join(edits)
-            made.append((entry, picture(image, crop, crown, marks)))
+            made.append((entry, picture(image, crop, crowns, marks, boards)))
     return made
 
 

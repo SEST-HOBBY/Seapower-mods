@@ -1,5 +1,5 @@
 {
-  "_about": "The painted portrait sheets in use, for cut_gco_sheet.py (its text says how to swap a row). The owner made them with Google Gemini on 26 Dec 2026. A row that is null is not used: China and North Korea on the ruschnnk sheet were made again as chnk, Cuba and Venezuela are not in Global Command Operations, and the last four sheets replace eight rows. skip: a face Gemini repeated in another nation's row, left out so that no face stands for two countries. crowns: the officers of republics Gemini gave a royal crown on the cap badge; Italy's towered crown is its navy's own and stays. Turkey, Greece, Algeria, Egypt, Pakistan, Thailand, Sweden and Denmark were made again on their own sheets the same day, because the first ones repeated faces.",
+  "_about": "The painted portrait sheets in use, for cut_gco_sheet.py (its text says how to swap a row). The owner made them with Google Gemini on 26 Dec 2026. A row that is null is not used: China and North Korea on the ruschnnk sheet were made again as chnk, Cuba and Venezuela are not in Global Command Operations, and the last four sheets replace eight rows. skip: a face Gemini repeated in another nation's row, left out so that no face stands for two countries. crowns: the officers of republics Gemini gave a royal crown on the cap badge; Italy's towered crown is its navy's own and stays; the United Arab Emirates, a federation whose emblem is a falcon, had one painted out too, while Kuwait and Qatar, whose own rank marks have a crown, keep theirs. boards: officers in the dark jacket whose navy wears the rank on the sleeve there, so the shoulder boards Gemini added are painted over. Turkey, Greece, Algeria, Egypt, Pakistan, Thailand, Sweden and Denmark were made again on their own sheets the same day, because the first ones repeated faces.",
   "sheets": [
     {"name": "Gemini_Generated_Image_ruschnnk.jpeg", "sha256": "e17c20a2d97cf4be0cbbfb70e18ea085d0cfb1d3eb12208ac4ac5a9370626eb4", "rows": [
       {"navy": "soviet"},
@@ -11,9 +11,9 @@
       {"navy": "kpan", "women": [4, 7], "crowns": {"3": [169, 60, 194, 83], "6": [167, 61, 193, 82], "7": [172, 73, 196, 93]}}
     ]},
     {"name": "Gemini_Generated_Image_usukau.jpeg", "sha256": "cf85a823da891438bc3ef3f16763ac461c1154b62883daa9dc3d30e7093ab7c0", "rows": [
-      {"navy": "usn"},
+      {"navy": "usn", "boards": {"1": [{"edge": [[63, 318], [69, 310], [80, 303], [100, 294], [120, 286], [135, 282]], "depth": 24}, {"edge": [[299, 270], [324, 280], [356, 290], [384, 297]], "depth": 36}], "3": [{"edge": [[61, 317], [68, 309], [77, 303], [100, 294], [125, 285]], "depth": 24}, {"edge": [[299, 271], [329, 282], [356, 289], [384, 296]], "depth": 36}], "6": [{"edge": [[77, 331], [81, 323], [90, 317], [110, 311], [127, 307], [150, 301]], "depth": 24}, {"edge": [[294, 294], [324, 304], [344, 309], [374, 321], [378, 326]], "depth": 36}]}},
       {"navy": "rn"},
-      {"navy": "ran"}
+      {"navy": "ran", "boards": {"3": [{"edge": [[80, 315], [82, 307], [85, 303], [100, 298], [120, 291], [128, 289]], "depth": 24}, {"edge": [[299, 274], [329, 284], [354, 290], [381, 302], [384, 304]], "depth": 36}]}}
     ]},
     {"name": "Gemini_Generated_Image_vievenind.jpeg", "sha256": "73f39252a8d1b678d2593cdbb21b45135cc89b88a8e3529dd0406fdbc5a2af9a", "rows": [
       {"navy": "vpn"},
@@ -21,22 +21,22 @@
       null
     ]},
     {"name": "jpnsktw.jpeg", "sha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7", "rows": [
-      {"navy": "jmsdf"},
-      {"navy": "rokn"},
-      {"navy": "rocn"}
+      {"navy": "jmsdf", "boards": {"6": [{"edge": [[55, 370], [59, 361], [65, 353], [82, 346], [112, 340], [142, 330]], "depth": 26}, {"edge": [[289, 327], [319, 335], [346, 342], [374, 351], [381, 357]], "depth": 36}]}},
+      {"navy": "rokn", "boards": {"7": [{"edge": [[65, 366], [67, 357], [75, 351], [105, 341], [145, 329]], "depth": 26}, {"edge": [[290, 322], [296, 324], [319, 332], [351, 341], [384, 354]], "depth": 36}]}},
+      {"navy": "rocn", "boards": {"1": [{"edge": [[45, 358], [47, 350], [52, 342], [70, 334], [97, 325], [132, 318]], "depth": 28}, {"edge": [[306, 310], [331, 313], [359, 324], [384, 332]], "depth": 38}], "4": [{"edge": [[44, 354], [46, 347], [50, 341], [65, 334], [85, 326], [110, 319], [137, 311]], "depth": 28}, {"edge": [[304, 300], [314, 306], [334, 312], [359, 321], [384, 330]], "depth": 38}]}}
     ]},
     {"name": "indfrmex.jpeg", "sha256": "8fe4b22ed7664e298ec7afdec7985c99e703afd10d9e540c430621cdceed84f0", "rows": [
-      {"navy": "indian"},
-      {"navy": "marine_nationale"},
-      {"navy": "marina_militare"}
+      {"navy": "indian", "boards": {"1": [{"edge": [[66, 340], [70, 331], [77, 325], [100, 317], [127, 311], [150, 302]], "depth": 24}, {"edge": [[296, 296], [321, 303], [349, 311], [384, 325]], "depth": 36}], "3": [{"edge": [[49, 314], [53, 307], [59, 302], [75, 296], [100, 288], [138, 276]], "depth": 20}, {"edge": [[296, 278], [303, 274], [315, 272], [349, 285], [384, 299]], "depth": 42}], "6": [{"edge": [[80, 336], [82, 329], [87, 324], [105, 318], [130, 313], [155, 305]], "depth": 24}, {"edge": [[286, 300], [319, 312], [354, 322], [371, 331]], "depth": 36}]}},
+      {"navy": "marine_nationale", "boards": {"1": [{"edge": [[76, 341], [78, 334], [81, 329], [87, 324], [97, 319], [110, 317]], "depth": 26}, {"edge": [[344, 306], [369, 319], [384, 321]], "depth": 40}], "2": [{"edge": [[74, 341], [76, 330], [84, 321], [95, 318], [110, 316]], "depth": 26}, {"edge": [[339, 310], [366, 319], [384, 322]], "depth": 40}], "4": [{"edge": [[80, 345], [82, 334], [90, 326], [100, 322], [112, 320]], "depth": 26}, {"edge": [[339, 309], [366, 322], [384, 326]], "depth": 40}], "5": [{"edge": [[55, 338], [57, 327], [65, 320], [75, 316], [85, 315]], "depth": 26}, {"edge": [[349, 311], [371, 315], [384, 317]], "depth": 40}], "6": [{"edge": [[84, 342], [87, 332], [94, 326], [102, 322], [113, 321]], "depth": 26}, {"edge": [[336, 317], [359, 325], [374, 330], [381, 335]], "depth": 40}], "7": [{"edge": [[75, 336], [82, 327], [97, 322], [117, 318], [147, 307]], "depth": 16}, {"edge": [[289, 301], [321, 311], [351, 321], [374, 329], [381, 335]], "depth": 36}]}},
+      {"navy": "marina_militare", "boards": {"2": [{"edge": [[4, 339], [8, 331], [22, 325], [30, 321], [55, 314], [75, 307], [100, 299]], "depth": 36}, {"edge": [[265, 299], [284, 306], [304, 310], [331, 321], [340, 329]], "depth": 20}], "4": [{"edge": [[52, 336], [57, 325], [72, 317], [100, 307], [132, 297]], "depth": 24}, {"edge": [[301, 293], [326, 300], [351, 307], [384, 320]], "depth": 36}], "6": [{"edge": [[86, 341], [91, 331], [110, 324], [130, 319], [151, 311]], "depth": 15}, {"edge": [[294, 308], [324, 318], [354, 326], [379, 336]], "depth": 36}], "7": [{"edge": [[79, 345], [85, 333], [102, 324], [125, 318], [145, 313]], "depth": 15}, {"edge": [[289, 306], [319, 315], [349, 324], [376, 334], [380, 339]], "depth": 36}]}}
     ]},
     {"name": "spagernet.jpeg", "sha256": "441926888cd64fc6866be3e36cee84212adcf6bd2ce5be6b5af4c63144dc6fd2", "rows": [
-      {"navy": "spanish"},
-      {"navy": "bundesmarine", "crowns": {"2": [165, 49, 189, 75], "5": [167, 52, 199, 78], "6": [153, 64, 184, 87]}},
-      {"navy": "rnln"}
+      {"navy": "spanish", "boards": {"1": [{"edge": [[56, 352], [60, 341], [72, 333], [92, 327], [115, 320], [140, 312]], "depth": 22}, {"edge": [[299, 309], [329, 317], [356, 322], [384, 334]], "depth": 38}], "3": [{"edge": [[41, 342], [45, 331], [52, 324], [62, 319], [77, 316]], "depth": 30}, {"edge": [[350, 308], [361, 311], [384, 317]], "depth": 44}], "6": [{"edge": [[65, 356], [70, 345], [85, 337], [115, 330], [140, 324]], "depth": 22}, {"edge": [[288, 319], [294, 321], [324, 329], [351, 338], [376, 349]], "depth": 36}]}},
+      {"navy": "bundesmarine", "crowns": {"2": [165, 49, 189, 75], "5": [167, 52, 199, 78], "6": [153, 64, 184, 87]}, "boards": {"6": [{"edge": [[70, 359], [74, 348], [85, 343], [110, 334], [144, 323]], "depth": 22}, {"edge": [[296, 322], [324, 332], [349, 338], [376, 350]], "depth": 36}], "7": [{"edge": [[28, 351], [32, 344], [47, 336], [65, 331], [95, 322], [107, 319]], "depth": 38}, {"edge": [[265, 320], [294, 329], [319, 335], [334, 342], [341, 350]], "depth": 20}]}},
+      {"navy": "rnln", "boards": {"1": [{"edge": [[57, 351], [62, 339], [80, 330], [107, 320], [140, 311]], "depth": 22}, {"edge": [[301, 305], [331, 317], [356, 323], [384, 334]], "depth": 38}], "4": [{"edge": [[0, 335], [7, 330], [20, 324], [40, 312], [51, 307], [85, 298], [95, 296]], "depth": 38}, {"edge": [[266, 296], [279, 301], [304, 308], [329, 316], [349, 330]], "depth": 15}], "6": [{"edge": [[66, 356], [69, 346], [82, 340], [110, 331], [142, 322]], "depth": 14}, {"edge": [[291, 320], [321, 330], [346, 337], [376, 349]], "depth": 36}]}}
     ]},
     {"name": "norsweden.jpeg", "sha256": "74a0e2c0edce81bbc8a1ac1a34aa50022ca82291db4d2b3e97702a554e115e3a", "rows": [
-      {"navy": "rnon"},
+      {"navy": "rnon", "boards": {"1": [{"edge": [[65, 339], [70, 330], [82, 322], [105, 314], [140, 305]], "depth": 22}, {"edge": [[303, 294], [317, 298], [344, 308], [361, 313], [384, 320]], "depth": 38}]}},
       null,
       null
     ]},
@@ -61,7 +61,7 @@
       {"navy": "saudi"}
     ]},
     {"name": "United Arab Emirates, Qatar, Kuwait.jpeg", "sha256": "0d590d72779c58ce5d6c23e3ee5e5c17d3600821cae0b6a2b3b239e9f4eccf8a", "rows": [
-      {"navy": "uae", "skip": {"1": "the same man as New Zealand 1"}},
+      {"navy": "uae", "skip": {"1": "the same man as New Zealand 1"}, "crowns": {"4": [172, 56, 199, 80], "5": [173, 56, 203, 80], "6": [[169, 65, 198, 88], [173, 86, 193, 89]]}},
       {"navy": "qatari", "skip": {"1": "the same man as New Zealand 1"}},
       {"navy": "kuwaiti", "skip": {"3": "the same man as Philippines 3"}}
     ]},

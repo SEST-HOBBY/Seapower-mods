@@ -170,11 +170,11 @@ class GcoCommanders(unittest.TestCase):
         expected = {}
         for sheet in book["sheets"]:
             for row in filter(None, sheet["rows"]):
-                self.assertLessEqual(set(row), {"navy", "women", "skip", "crowns", "marks"})
+                self.assertLessEqual(set(row), {"navy", "women", "skip", "crowns", "marks", "boards"})
                 for place in range(1, 8):
                     if str(place) not in row.get("skip", {}):
                         expected[f"mno_{row['navy']}_{place:02d}.jpg"] = (
-                            row["navy"], sheet["name"], sheet["sha256"], place in row.get("women", [6, 7]), str(place) in {**row.get("crowns", {}), **row.get("marks", {})})
+                            row["navy"], sheet["name"], sheet["sha256"], place in row.get("women", [6, 7]), str(place) in {**row.get("crowns", {}), **row.get("marks", {}), **row.get("boards", {})})
         painted = {p["file"]: (p["navy"], p["source"], p["sourceSha256"], p.get("sex") == "f", "edited" in p)
                    for p in spec["portraits"] if p["kind"] == "painting"}
         self.assertEqual(painted, expected)
@@ -217,6 +217,18 @@ class GcoCommanders(unittest.TestCase):
         self.assertEqual(after.crop((0, 0, 384, 46)).tobytes(), before.crop((0, 0, 384, 46)).tobytes())
         with self.assertRaises(ValueError):
             cutter.without_crown(after, [175, 46, 206, 73])
+
+    def test_painting_out_a_shoulder_board(self):
+        from PIL import Image, ImageDraw
+        cloth, flag = (18, 22, 32), (240, 190, 30)
+        face = Image.new("RGB", build.SIZE, flag)  # a yellow flag above the shoulder must stay
+        draw = ImageDraw.Draw(face)
+        draw.rectangle((0, 300, 383, 479), fill=cloth)
+        plain = face.copy()
+        draw.rectangle((320, 304, 340, 325), fill=(200, 150, 60))
+        self.assertEqual(cutter.without_board(face, [[300, 300], [383, 300]], 36).tobytes(), plain.tobytes())
+        with self.assertRaises(ValueError):
+            cutter.without_board(face, [[300, 300], [383, 300]], 36)
 
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
