@@ -119,10 +119,12 @@ def world(original, cfg, resolves=None):
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
     new = hull_name_match.apply(new)[0]
-    # Real ground forces at the bases (garrisons, air defence, troops).
+    # Real ground forces at the bases (garrisons, air defence, troops), and the
+    # land war: its fronts, countries and divisions (land-warfare/README.md).
     sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
     import land_warfare
     land_warfare.apply(new)
+    land_warfare.apply_land(new)
     return new
 
 

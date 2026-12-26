@@ -1,13 +1,14 @@
 # Land warfare
 
-Land fronts, each nation's ground forces and a census of land units, handed in
-for MNO 1.2.3. Nothing here is installed or published, and nothing
-here has been played: the Global Command Operations fronts that MNO 1.2.2
-published are still recorded as compiled, not verified in play.
+The land war of Global Command Operations (GCO), each nation's ground forces and
+a census of land units. The ground forces are in MNO since 1.2.3. The land war
+of `theatres.json` is not in any release yet and has not been played in the
+game: it has run in Dynamic Campaign Mod's (DCM's) own campaign simulation, see
+"What was tried" below.
 
     python3 integration/land-warfare/land_warfare.py check
-    python3 integration/land-warfare/land_warfare.py campaigns --out NEW_FOLDER
     python3 integration/land-warfare/land_warfare.py apply CAMPAIGN.json --out NEW.json
+    python3 integration/land-warfare/land_warfare.py countries --out COUNTRIES.json
     python3 integration/land-warfare/land_warfare.py census
     python3 integration/land-warfare/land_warfare.py sources
 
@@ -15,10 +16,49 @@ published are still recorded as compiled, not verified in play.
 
 | File | What it holds |
 | --- | --- |
-| `theatres.json` | The land fronts (Korea, High North) as places, sides, a start line and divisions. Format `mno-land-theatre/1`. |
+| `theatres.json` | The land war: 15 countries, 7 fronts, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
 | `forces.json` | For 34 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
-| `land_warfare.py` | The checks, the compiler to Dynamic Campaign Mod's campaign keys, the census and the source look-up. |
-| `campaigns.json` | The SHA-256 of each campaign definition the compiler writes. |
+| `land_warfare.py` | The checks, the compiler to DCM's campaign keys and to the country list of the land grid, the census and the source look-up. |
+| `headless/LandWarRun.cs` | Runs the land war in DCM's own simulation, without the game. |
+
+## The land war
+
+| Front | Countries | From the first day |
+| --- | --- | --- |
+| Korea | South Korea, North Korea | yes |
+| High North | Norway, Sweden, Finland, Russia | yes |
+| Karelia | Finland, Russia | yes |
+| Baltic | Estonia, Latvia, Lithuania, Poland, Russia, Belarus | yes |
+| Taiwan, Hokkaido, Nansei Islands | Taiwan, Japan | when troops land |
+
+DCM opens a front at once where one region holds land of both sides, and one
+that lies wholly in one country when an enemy lands there. Finland takes the
+side of Norway, the Baltic states that of Poland and Belarus that of Russia:
+they have no forces of their own at sea in GCO.
+
+140 of the 158 formations are real ones, each with the English Wikipedia article
+and the words in it that support it. The other 18 are marked as stand-ins. The
+quality and cohesion of each army, the supply values and the pace of the fronts
+are MNO's own judgement. The pace (45 to 240 days for a clearly superior side to
+overrun a front or country) is slower than the 30 to 45 days of DCM's campaigns
+of 1972 to 1985: at that pace Belarus lost half its land in five days.
+
+**The player's own Red and Blue.** `runtime/WorldSidesRules.cs` gives every
+country, corps, formation, reserve and port the side of its nation; a neutral's
+are left out, and so are guests on soil that is not their side's (`host`).
+`runtime/WorldLand.cs` gives the baked cells the same sides, and nobody marches
+through a neutral.
+
+### What was tried
+
+`headless/LandWarRun.cs` with DCM 1.0.7, stand-in ships and aircraft, and a flat
+stand-in for the game's heightmap, from both sides, 26 December 2026: the
+campaign starts, all 158 formations stand on land of their own side, and the
+four fronts are fought. After ten days Finland had lost 45 of its cells of
+25 km, Belarus 51 and Russia 61, with no army broken. The start takes as long as
+before (12 s). A campaign day took 48 s against 42 s, and 33 s with the faster
+sea lane look-up of `WorldLand.cs` (`--runtime`), with the same result.
+The enemy's landings on Taiwan and Japan have not been seen.
 
 ## What changes for a player
 
@@ -51,23 +91,12 @@ Every unit comes from the game or from a mod in the published standard list
 that needs an outside radar has that radar in the same list; `check` refuses
 the data otherwise. The land grid files of the campaigns are not touched.
 
-## The fronts
-
-`theatres.json` compiles to exactly the `landGridOrigin`, `landNations`,
-`landWar` and `divisionTemplates` keys that 1.2.2 published, for all three
-campaigns. Until now those keys existed only inside the frozen campaign files.
-The compiler refuses a division or supply city on the enemy side of the start
-line, and refuses a second front in one campaign: a new front needs the
-campaign's land grid files (`land_borders.bin`, `land_cells.bin`,
-`land_raster.bin`) rebuilt to cover it, they are not in this repository, and
-how Dynamic Campaign Mod makes them has not been read yet.
-
 ## The census
 
 `census` counts the land units of every mission by side and by what they are
 (site, air defence, missile, radar, ground). On this branch: 84 missions, 14
 with any enemy land unit, three with tanks or other ground units on either
-side. The three GCO campaigns have one front and six divisions each.
+side. 
 
 Why those 70 missions have none: read one by one, their shores are the
 player's own (Pakistan's coast in Makran Line, Australia's and New Zealand's
@@ -80,17 +109,10 @@ changed here.
 
 ## What Dynamic Campaign Mod checks about a land grid
 
-Read from the decompiled mod, version 1.0.4 (the published item needs 1.0.6,
-not read): `land_cells.bin` carries a hash of the campaign's bounds,
-`landGridOrigin`, straits, `landNations`, every base's id, kind and position,
-and the key cities. When campaign.json no longer gives that hash the mod logs
-`Land map: the land cells of '...' were baked from an older campaign.json` and
-goes on with the grid it has. The `ground` section and the divisions are not
-in the hash. Adding bases to a campaign therefore draws that warning until
-the grid is baked again. The baker (the mod author's `tools/LandBake`) is not
-in the mod, and the tool that made the 1.2.2 grids is not in this repository,
-so a front for a country the grid does not hold (Norway and Russia in the
-world campaign) cannot be added from here.
+`land_cells.bin` carries a hash of the campaign's bounds, `landGridOrigin`,
+straits, `landNations`, every base's id, kind and position, and the key cities.
+The `ground` section and the divisions are not in it. How the grid is baked, and
+when it has to be baked again: `world-sandbox/land-bake/README.md`.
 
 ## Layers
 
@@ -107,4 +129,5 @@ is not copied here, only article names.
 
 ## Tests
 
-`tools/tests/test_land_warfare.py` (11 tests).
+`tools/tests/test_land_warfare.py`, `tools/tests/test_gco_land_map.py`, and in the
+review suite `WorldLandTests` and `WorldSidesTests`.

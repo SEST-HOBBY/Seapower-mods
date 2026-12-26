@@ -206,6 +206,14 @@ static class WorldSidesTests
             if (S(s, "base") is string at) Check(S(bases[at], "side") == side, name + ": a Career start's base");
             if (Get(s, "firstOrder") is object o && S(o, "base") is string post) Check(S(bases[post], "side") == side, name + ": a first order's base");
         }
+        // The land war: every land on the side of its nation (or of the one it follows), nothing left of a neutral.
+        object war = Get(d, "landWar");
+        string Army(string nation) => l.TryGetValue(nation, out var x) ? x : nation == "Finland" ? l["Norway"] : nation == "Belarus" ? l["Russia"] : l["Poland"];
+        var countries = (IDictionary)Get(war, "countries");
+        foreach (var p in (Dictionary<string, string>)Get(d, "landNations"))
+            Check((p.Value != "neutral") == countries.Contains(p.Key) && (p.Value == "neutral" || Army(S(countries[p.Key], "nation") ?? p.Key.Replace(' ', '_')) == p.Value), name + ": the side of " + p.Key);
+        foreach (var of in Rows(war, "regions").Concat(new[] { war }))
+            foreach (var f in Rows(of, "divisions")) Check(S(f, "side") == Army(S(f, "nation")), name + ": " + S(f, "name") + " fights for its nation");
         moved += Rows(d, "forces").Count(f => Home.TryGetValue(S(f, "name"), out var at) && at != S(f, "base"));
     }
     static readonly Dictionary<string, string> Home = new Dictionary<string, string>();
