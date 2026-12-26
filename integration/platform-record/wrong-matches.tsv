@@ -1,0 +1,27 @@
+file	article	why
+ammunition/fr_as_20.ini	Kh-35	the French Nord AS.20, not the Russian Kh-35 that NATO calls AS-20
+ammunition/gre_as12.ini	Kh-25	the French Nord AS.12, not the Russian Kh-25 that NATO calls AS-12
+ammunition/jmsdf_type54.ini	Type 54 pistol	a Japanese torpedo, not a Chinese pistol
+ammunition/jmsdf_type80.ini	Type 80/88 main battle tank	a Japanese torpedo, not a Chinese tank
+ammunition/plan_pl-10.ini	R-33 (missile)	the Chinese PL-10, not the Russian R-33
+ammunition/plan_yu-12_air.ini	Yu-11 torpedo	the Yu-12, another torpedo
+ammunition/plan_yu-12_ship.ini	Yu-11 torpedo	the Yu-12, another torpedo
+ammunition/plan_yu-12a.ini	Yu-11 torpedo	the Yu-12A, another torpedo
+ammunition/rn_mark8_mod4.ini	Light tank Mk VIII	a British torpedo, not a tank
+ammunition/rok_harm-ii.ini	AGM-88 HARM	a Korean missile of its own; the figures are the American AGM-88's
+ammunition/swe_torped_45.ini	Torped 47	the Torped 45, an earlier torpedo
+ammunition/uav_aim-92.ini	AIM-9 Sidewinder	the AIM-92 Stinger, not the Sidewinder
+ammunition/usa_aim-92.ini	AIM-9 Sidewinder	the AIM-92 Stinger, not the Sidewinder
+ammunition/usa_aim-92_misaka.ini	AIM-9 Sidewinder	the AIM-92 Stinger, not the Sidewinder
+ammunition/usaf_jsm.ini	Naval Strike Missile	the Joint Strike Missile, which has its own article
+ammunition/usn_agm_188.ini	AGM-88 HARM	an invented AGM-188A, not the AGM-88
+ammunition/usn_mk44_air.ini	Mk44 Bushmaster II	the Mark 44 torpedo, not a gun
+ammunition/usn_mk44_ship.ini	Mk44 Bushmaster II	the Mark 44 torpedo, not a gun
+aircraft/spa_av-8a.ini	McDonnell Douglas AV-8B Harrier II	the first-generation AV-8A, a smaller aircraft
+aircraft/usmc_av-8a.ini	McDonnell Douglas AV-8B Harrier II	the first-generation AV-8A, a smaller aircraft
+aircraft/wp_taifun.ini	Kawasaki Ki-45	a base-game aircraft by another name, not the 1941 Japanese fighter
+vessels/ko_pkmr-211.ini	Chamsuri-class patrol boat	the later PKMR class, a larger boat
+vessels/plan_ff_jianghu2.ini	Type 053H2G frigate	the Type 053H1 Jianghu II, not the later 053H2G
+vessels/plan_type_051b_1997.ini	Type 051C destroyer	the Type 051B, another class
+vessels/plan_type_051b_2017.ini	Type 051C destroyer	the Type 051B, another class
+vessels/wp_rkr_kresta1.ini	Kresta II-class cruiser	the Kresta I, another class
