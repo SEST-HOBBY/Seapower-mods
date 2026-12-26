@@ -181,7 +181,7 @@ run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/S
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
 run world-russian-navy mono "$out/WorldRussianNavyTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
-    "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
+    "$root/mods-source/3813157776" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$retired/sest-gco-northern-flank-2028/campaign.json" \
     "$retired/sest-gco-northern-sea-route-2028/campaign.json"
 run world-commanders mono "$out/WorldCommandersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

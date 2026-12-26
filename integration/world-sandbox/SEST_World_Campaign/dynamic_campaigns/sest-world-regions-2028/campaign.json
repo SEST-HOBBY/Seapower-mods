@@ -5996,7 +5996,8 @@
       "type": "Surface",
       "units": [
         "ae_ffg_descubierta x2"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Cairo West Air Base Rafale EM",
@@ -6326,7 +6327,8 @@
       "type": "Surface",
       "units": [
         "plan_ptg_type_021 x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Cam Ranh Naval Base harbour",
@@ -6336,7 +6338,8 @@
       "units": [
         "wp_ptg_tarantul_re x4",
         "wp_skr_petya3 x2"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Surabaya (Koarmada II) harbour",
@@ -6347,7 +6350,8 @@
         "idn_ff_vanspeijk x2",
         "plan_type_054a_p5 x2",
         "plan_type_056a x2"
-      ]
+      ],
+      "nation": "Indonesia"
     },
     {
       "name": "Roesmin Nurjadin Air Base (Pekanbaru) Rafale",
@@ -6571,7 +6575,8 @@
       ],
       "units": [
         "wp_ss_kilo"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Mumbai (Western Naval Command) submarines",
@@ -6581,7 +6586,8 @@
       "units": [
         "wp_ss_kilo",
         "ch_ss_scorpene x4 named INS Kalvari; INS Khanderi; INS Karanj; INS Vela"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Talcahuano Naval Base submarines patrol",
@@ -6617,7 +6623,8 @@
       ],
       "units": [
         "wp_ss_kilo"
-      ]
+      ],
+      "nation": "Iran"
     },
     {
       "name": "Bandar Abbas Naval Base submarines",
@@ -6626,7 +6633,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_kilo x2"
-      ]
+      ],
+      "nation": "Iran"
     },
     {
       "name": "Qingdao (Northern Theater Navy) submarines patrol",
@@ -6784,7 +6792,8 @@
       ],
       "units": [
         "plan_ss_romeo"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Nampo (West Sea Fleet) submarines",
@@ -6794,7 +6803,8 @@
       "units": [
         "plan_ss_romeo x3",
         "plan_ss_romeo x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Sinpo (East Sea Fleet submarines) patrol",
@@ -6807,7 +6817,8 @@
       ],
       "units": [
         "plan_ss_romeo"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Sinpo (East Sea Fleet submarines)",
@@ -6817,7 +6828,8 @@
       "units": [
         "plan_ss_romeo x3",
         "plan_ss_romeo x4"
-      ]
+      ],
+      "nation": "North_Korea"
     },
     {
       "name": "Surabaya (Koarmada II) submarines",
@@ -6826,7 +6838,8 @@
       "type": "Surface",
       "units": [
         "plan_ss_type_039b x2"
-      ]
+      ],
+      "nation": "Indonesia"
     },
     {
       "name": "Karachi Naval Dockyard submarines patrol",
@@ -6931,7 +6944,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_kilo x2"
-      ]
+      ],
+      "nation": "India"
     },
     {
       "name": "Eckernfoerde Naval Base submarines patrol",
@@ -7114,7 +7128,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named ROKS Lee Sunsin SS-068"
-      ]
+      ],
+      "nation": "South_Korea"
     },
     {
       "name": "Jinhae Naval Base submarines",
@@ -7123,7 +7138,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x2 named ROKS Na Daeyong SS-069; ROKS Lee Eokgi SS-071"
-      ]
+      ],
+      "nation": "South_Korea"
     },
     {
       "name": "Haifa Naval Base submarines patrol",
@@ -7136,7 +7152,8 @@
       ],
       "units": [
         "ger_ssk_type_212a_batch1 named INS Dolphin"
-      ]
+      ],
+      "nation": "Israel"
     },
     {
       "name": "Haifa Naval Base submarines",
@@ -7145,7 +7162,8 @@
       "type": "Surface",
       "units": [
         "ger_ssk_type_212a_batch1 x2 named INS Tanin; INS Rahav"
-      ]
+      ],
+      "nation": "Israel"
     },
     {
       "name": "Haakonsvern Naval Base (Bergen) submarines",
@@ -7154,7 +7172,8 @@
       "type": "Surface",
       "units": [
         "ger_ssk_type_212a_batch1 x2 named KNM Ula; KNM Utstein"
-      ]
+      ],
+      "nation": "Norway"
     },
     {
       "name": "Cartagena Naval Base submarines",
@@ -7176,7 +7195,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named HS Papanikolis S-120"
-      ]
+      ],
+      "nation": "Greece"
     },
     {
       "name": "Salamis Naval Base submarines",
@@ -7185,7 +7205,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x3 named HS Pipinos S-121; HS Matrozos S-122; HS Katsonis S-123"
-      ]
+      ],
+      "nation": "Greece"
     },
     {
       "name": "Golcuk Naval Base submarines patrol",
@@ -7198,7 +7219,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named TCG Gur S-357"
-      ]
+      ],
+      "nation": "Turkey"
     },
     {
       "name": "Golcuk Naval Base submarines",
@@ -7207,7 +7229,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x3 named TCG Canakkale S-358; TCG Burakreis S-359; TCG Birinci Inonu S-360"
-      ]
+      ],
+      "nation": "Turkey"
     },
     {
       "name": "Alexandria Naval Base submarines patrol",
@@ -7220,7 +7243,8 @@
       ],
       "units": [
         "ch_ss_thomson_mlu named S41 (861)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Alexandria Naval Base submarines",
@@ -7229,7 +7253,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu x3 named S42 (864); S43 (867); S44 (870)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Longpo Naval Base submarines patrol",
@@ -7290,7 +7315,8 @@
       ],
       "units": [
         "wp_ss_improved_kilo named HQ-182 Ha Noi"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Cam Ranh Naval Base submarines",
@@ -7299,7 +7325,8 @@
       "type": "Surface",
       "units": [
         "wp_ss_improved_kilo x5 named HQ-183 Ho Chi Minh City; HQ-184 Hai Phong; HQ-185 Khanh Hoa; HQ-186 Da Nang; HQ-187 Ba Ria-Vung Tau"
-      ]
+      ],
+      "nation": "Vietnam"
     },
     {
       "name": "Russian Kronstadt Baltic patrol",
@@ -8232,7 +8259,8 @@
       "units": [
         "plan_type_056a named El Moutassadi (940)",
         "wp_mrk_nanuchka x2 named Rais Hamidou (801); Salah Rais (802)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Mers El Kebir Naval Base submarines",
@@ -8242,7 +8270,8 @@
       "units": [
         "wp_ss_improved_kilo named Messali El Hadj (021)",
         "wp_ss_kilo x2 named Rais Hadj Mubarek (012); El Hadj Slimane (013)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Algerian Kilo, Alboran Sea",
@@ -8255,7 +8284,8 @@
       ],
       "units": [
         "wp_ss_improved_kilo named Akram Pacha (022)"
-      ]
+      ],
+      "nation": "Algeria"
     },
     {
       "name": "Oum El Bouaghi Air Base Su-30MKA",
@@ -8283,7 +8313,8 @@
       "units": [
         "fr_ffg_aquitaine_asw named Mohammed VI (701)",
         "ae_ffg_descubierta named Lieutenant Colonel Errhamani (501)"
-      ]
+      ],
+      "nation": "Morocco"
     },
     {
       "name": "Casablanca Naval Base harbour",
@@ -8292,7 +8323,8 @@
       "type": "Surface",
       "units": [
         "fr_ffg_lafayette_version_opv x2 named Mohammed V (611); Hassan II (612)"
-      ]
+      ],
+      "nation": "Morocco"
     },
     {
       "name": "Ben Guerir Air Base F-16C Block 52+",
@@ -8319,7 +8351,8 @@
       "type": "Surface",
       "units": [
         "ran_ffh_anzac x2 named SAS Amatola (F145); SAS Spioenkop (F147)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Naval Base Simon's Town submarines",
@@ -8328,7 +8361,8 @@
       "type": "Surface",
       "units": [
         "ch_ss_thomson_mlu named SAS Manthatisi (S101)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "South African Cape patrol",
@@ -8341,7 +8375,8 @@
       ],
       "units": [
         "ran_ffh_anzac named SAS Mendi (F148)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Naval Base Durban harbour",
@@ -8350,7 +8385,8 @@
       "type": "Surface",
       "units": [
         "ran_ffh_anzac named SAS Isandlwana (F146)"
-      ]
+      ],
+      "nation": "South_Africa"
     },
     {
       "name": "Air Force Base Makhado Gripen C",
@@ -8377,7 +8413,8 @@
       "type": "Surface",
       "units": [
         "phl_ff_hamilton x2 named NNS Thunder (F90); NNS Okpabana (F93)"
-      ]
+      ],
+      "nation": "Nigeria"
     },
     {
       "name": "Makurdi Air Base JF-17 Thunder",
@@ -8395,7 +8432,8 @@
       "type": "Surface",
       "units": [
         "rn_opv_river_batch2 named KNS Jasiri (P3124)"
-      ]
+      ],
+      "nation": "Kenya"
     },
     {
       "name": "Laikipia Air Base F-5E Tiger II",
@@ -8486,7 +8524,8 @@
       "units": [
         "fr_lhd_mistral named Anwar El Sadat (L1020)",
         "fr_ffg_aquitaine_asw named Tahya Misr (FFG-1001)"
-      ]
+      ],
+      "nation": "Egypt"
     },
     {
       "name": "Berenice Air Base Rafale EM",

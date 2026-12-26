@@ -30,7 +30,9 @@ DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
 
 
 def without_detail(force):
-    """The force as the regional layer left it, before ADD_TO's tail."""
+    """The force as the regional layer left it, before ADD_TO's tail and the
+    nation of a group of borrowed hulls (force_nations.py)."""
+    force = {k: v for k, v in force.items() if k != "nation"}
     tail = fleet_detail.ADD_TO.get(force["name"], [])
     if tail and force["units"][-len(tail):] == tail:
         return dict(force, units=force["units"][:-len(tail)])
