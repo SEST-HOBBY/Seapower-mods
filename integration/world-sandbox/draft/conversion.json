@@ -4654,12 +4654,31 @@
    "anchor_on_water": false,
    "anchor_moved_nm": null,
    "forces": [
-    "Tanagra Air Base Mirage 2000-5 MK2 late",
-    "Tanagra Air Base F-16C Block 52+ Greek"
+    "Tanagra Air Base Mirage 2000-5EG (Hellenic Air Force)",
+    "Tanagra Air Base Rafale EG (Hellenic Air Force)"
    ],
    "shipyard": false,
    "depot": false,
    "field_heading": 270
+  },
+  {
+   "node": null,
+   "base": "home_grc_araxos",
+   "kind": "AirBase",
+   "nation": "Greece",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    38.151,
+    21.426
+   ],
+   "anchor_on_water": false,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Araxos Air Base (116th Combat Wing) F-16 Viper (Hellenic Air Force)"
+   ],
+   "shipyard": false,
+   "depot": false,
+   "field_heading": 360
   },
   {
    "node": null,
@@ -4949,6 +4968,47 @@
    "shipyard": false,
    "depot": false,
    "field_heading": 240
+  },
+  {
+   "node": null,
+   "base": "home_sgp_changi",
+   "kind": "NavalBase",
+   "nation": "Singapore",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    1.316,
+    104.025
+   ],
+   "anchor_on_water": true,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Changi Naval Base harbour",
+    "Changi Naval Base submarines patrol",
+    "Changi Naval Base submarines"
+   ],
+   "shipyard": true,
+   "depot": true,
+   "field_heading": null
+  },
+  {
+   "node": null,
+   "base": "home_sgp_paya_lebar",
+   "kind": "AirBase",
+   "nation": "Singapore",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    1.36,
+    103.91
+   ],
+   "anchor_on_water": false,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Paya Lebar Air Base F-15SG",
+    "Paya Lebar Air Base A330 MRTT"
+   ],
+   "shipyard": false,
+   "depot": false,
+   "field_heading": 20
   },
   {
    "node": null,
@@ -6240,6 +6300,7 @@
    "anchor_on_water": true,
    "anchor_moved_nm": null,
    "forces": [
+    "Salamis Naval Base harbour",
     "Salamis Naval Base submarines patrol",
     "Salamis Naval Base submarines"
    ],
@@ -6260,6 +6321,7 @@
    "anchor_on_water": true,
    "anchor_moved_nm": 1,
    "forces": [
+    "Golcuk Naval Base harbour",
     "Golcuk Naval Base submarines patrol",
     "Golcuk Naval Base submarines"
    ],
@@ -7545,12 +7607,24 @@
   {
    "force": "Salamis Naval Base submarines",
    "base": "home_grc_salamis",
-   "submarines": 4,
+   "submarines": 5,
    "named": "base name",
    "patrol": {
     "force": "Salamis Naval Base submarines patrol",
-    "boat": "ch_ss_thomson_mlu named HS Papanikolis S-120",
+    "boat": "hn_ss_papanikolis_214 named HS Papanikolis (S-120)",
     "ring": "35 NM ring centred 60 NM off the base - SCENARIO CHOICE",
+    "hold": null
+   }
+  },
+  {
+   "force": "Changi Naval Base submarines",
+   "base": "home_sgp_changi",
+   "submarines": 4,
+   "named": "base name",
+   "patrol": {
+    "force": "Changi Naval Base submarines patrol",
+    "boat": "hn_ss_papanikolis_214 named RSS Invincible",
+    "ring": "35 NM ring centred 0 NM off the South China Sea off Tioman: the ring nearest Changi lies in the Singapore Strait's traffic lanes (submarines.py PATROL_CENTRE) - SCENARIO CHOICE",
     "hold": null
    }
   },
@@ -7777,12 +7851,21 @@
   },
   {
    "nation": "Greece",
-   "unit": "ch_ss_thomson_mlu",
+   "unit": "hn_ss_okeanos_209",
+   "boats": 1,
+   "quality": "exact",
+   "stands_for": "Okeanos (Type 209/1200, Neptune II refit)",
+   "flag": "Greece",
+   "note": "the unmodernised 209s (Poseidon, Glavkos) are not placed"
+  },
+  {
+   "nation": "Greece",
+   "unit": "hn_ss_papanikolis_214",
    "boats": 4,
-   "quality": "same family",
-   "stands_for": "Type 214 (Papanikolis class)",
-   "flag": "Chile",
-   "note": "the 214 is HDW's development of the 209; Greece's remaining Type 209s (Poseidon, Glavkos) are not placed"
+   "quality": "exact",
+   "stands_for": "Papanikolis class (Type 214HN)",
+   "flag": "Greece",
+   "note": ""
   },
   {
    "nation": "India",
@@ -7935,6 +8018,15 @@
    "stands_for": "Sierra II class",
    "flag": "Soviet",
    "note": "the class and its Soviet-launched boats register Soviet; SEST Collection Fixes' stub registers the boats launched after 1991 to Russia: Pskov"
+  },
+  {
+   "nation": "Singapore",
+   "unit": "hn_ss_papanikolis_214",
+   "boats": 4,
+   "quality": "same family",
+   "stands_for": "Invincible class (Type 218SG)",
+   "flag": "Greece",
+   "note": "the 218SG is TKMS's larger relative of the 214"
   },
   {
    "nation": "South_Korea",
@@ -8280,6 +8372,7 @@
     "civ_a380_800_lufthansa",
     "civ_a380_800_qantas",
     "civ_a380_800_qatar",
+    "civ_a380_800_singapore",
     "civ_a380_800_thai",
     "civ_as-350",
     "civ_b737_800",
@@ -8315,6 +8408,7 @@
     "civ_b747_400_northwest_bowling",
     "civ_b747_400_qantas",
     "civ_b747_400_saudi_royal",
+    "civ_b747_400_singapore_airlines",
     "civ_b747_400_thai_airways",
     "civ_b747_400_united_battleship",
     "civ_b747_400_unpainted",
@@ -8353,6 +8447,7 @@
     "civ_b777_300er_indonesia",
     "civ_b777_300er_jal",
     "civ_b777_300er_qatar",
+    "civ_b777_300er_singapore",
     "civ_c340",
     "civ_dc-10",
     "civ_e100",
@@ -8478,7 +8573,6 @@
    "Unknown": 5,
    "Panama": 5,
    "Malaysia": 4,
-   "Singapore": 4,
    "Finland": 4,
    "DDR": 4,
    "Peru": 3,
@@ -8503,7 +8597,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 263,
-    "aircraft": 185
+    "aircraft": 186
    },
    "blue Australia": {
     "ships": 48,
@@ -8542,15 +8636,15 @@
     "aircraft": 5
    },
    "blue Greece": {
-    "ships": 0,
-    "aircraft": 8
+    "ships": 19,
+    "aircraft": 20
    },
    "blue Poland": {
     "ships": 1,
     "aircraft": 3
    },
    "blue Turkey": {
-    "ships": 0,
+    "ships": 1,
     "aircraft": 3
    },
    "blue Sweden": {
@@ -8620,6 +8714,10 @@
    "blue Chile": {
     "ships": 9,
     "aircraft": 5
+   },
+   "blue Singapore": {
+    "ships": 3,
+    "aircraft": 1
    },
    "red China": {
     "ships": 102,
@@ -8709,9 +8807,17 @@
   "ger_ffg_f125_MLU": "Displacement 5800 t",
   "ger_fsg_k130_batch2": "Displacement 1840 t",
   "ger_ssk_type_212a_batch1": "Displacement 1830 t",
-  "gre_m2k-5_mk2_late": "Role Fighter, upgraded fourth generation",
-  "haf_f-16c-bl52plus": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c_viper": "Role Fighter, upgraded fourth generation",
+  "haf_mirage_2000-5": "Role Fighter, upgraded fourth generation",
+  "haf_rafale": "Role Fighter, generation 4.5",
   "hdms_iver_huitfeldt": "Displacement 6645 t",
+  "hn_ffg_hydra_modern": "Displacement 3350 t",
+  "hn_ffg_kimon": "Displacement 4603 t",
+  "hn_lst_jason": "Displacement 4470 t",
+  "hn_pg_machitis": "Displacement 575 t",
+  "hn_ptg_roussen": "Displacement 688 t",
+  "hn_ss_okeanos_209": "Displacement 1615 t",
+  "hn_ss_papanikolis_214": "Displacement 1858 t",
   "iaf_f-16c-barakII": "Role Fighter, upgraded fourth generation",
   "idn_ff_vanspeijk": "Displacement 2850 t",
   "ins_ddg_kolkata": "Displacement 7400 t",
@@ -8826,11 +8932,15 @@
   "rnn_ffg_karel_eol": "Displacement 3320 t",
   "rnn_mcm_city": "Displacement 2800 t",
   "rok_f-50_ph": "Role Fighter, light fourth generation",
+  "rsn_formidable": "Displacement 3200 t",
+  "rsn_independence": "Displacement 3000 t",
   "ru_cv_kuznetsov": "Displacement 67500 t",
   "se_jas-39": "Role Fighter, light fourth generation",
+  "sing_a330_mrtt": "Role Tanker, catalogue price USD 230.0M (x1.67), SEST choice (the winning file says Role AEW)",
   "sp_a330_mrtt": "Role Tanker, catalogue price USD 230.0M (x1.67), SEST choice (the winning file says Role AEW)",
   "spa_ef2000": "Role Fighter, generation 4.5",
   "swe_fsg_visby_v6": "Displacement 640 t",
+  "tcg_Istanbul": "Displacement 3000 t",
   "tha_cvl_chakri_naruebet": "Displacement 11670 t",
   "tha_f-16c": "Role Fighter, upgraded fourth generation",
   "tha_ff_053HT": "Displacement 1960 t",
@@ -8843,6 +8953,7 @@
   "uk_a400m_airdroop-para": "Role Transport, catalogue price USD 190.0M (x2.00), SEST choice (the winning file says Role AEW)",
   "usaf_b-1b_dts": "Role HeavyBomber, catalogue price USD 350.0M (x2.00)",
   "usaf_b-2_spirit": "Role StrategicBomber, catalogue price USD 1200.0M (x2.00)",
+  "usaf_f-15e_SE": "Role Fighter, generation 4.5",
   "usaf_mq-9a": "Role Recon, catalogue price USD 25.0M (x1.69), SEST choice (the winning file says Role AEW)",
   "usaf_stratotanker": "Role Tanker, catalogue price USD 90.0M (x1.09), SEST choice (the winning file says Role Airliner)",
   "usmc_kc-130j": "Role Transport, catalogue price USD 90.0M (x2.00)",
@@ -9017,10 +9128,21 @@
   "ger_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "gre_m2k-5_bg": "Role Fighter, upgraded fourth generation",
   "gre_m2k-5_mk2": "Role Fighter, upgraded fourth generation",
+  "gre_m2k-5_mk2_late": "Role Fighter, upgraded fourth generation",
   "gre_m2kbg": "Role Fighter, light fourth generation",
   "gre_m2keg": "Role Fighter, light fourth generation",
   "gre_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "haf_f-16c-bl50": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c-bl52plus": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c_b30": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c_b50": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c_b52a": "Role Fighter, upgraded fourth generation",
+  "haf_f-16c_b52p": "Role Fighter, upgraded fourth generation",
+  "haf_f-4e_aup": "Role Fighter, third generation",
+  "haf_mirage_2000-5bg": "Role Fighter, upgraded fourth generation",
+  "haf_rafale_dg": "Role Fighter, generation 4.5",
+  "hn_mh-60r": "Role ASW, catalogue price USD 56.2M (x1.74)",
+  "hn_p-3b": "Role MPA, catalogue price USD 70.0M (x1.17)",
   "iaf_f-4e_kurnass": "Role Fighter, third generation",
   "iaf_m2kh": "Role Fighter, light fourth generation",
   "iaf_m2ki": "Role Fighter, upgraded fourth generation",
@@ -9398,7 +9520,6 @@
   "usaf_f-117": "Role Bomber, catalogue price USD 90.0M (x1.42)",
   "usaf_f-15a": "Role Fighter, upgraded fourth generation",
   "usaf_f-15c": "Role Fighter, upgraded fourth generation",
-  "usaf_f-15e_SE": "Role Fighter, generation 4.5",
   "usaf_f-15ex_SEII": "Role Fighter, generation 4.5, AESA radar",
   "usaf_f-16a": "Role Fighter, light fourth generation",
   "usaf_f-16c_blk40": "Role Fighter, upgraded fourth generation",
@@ -9414,6 +9535,7 @@
   "usaf_f-5e": "Role Fighter, second generation",
   "usaf_f_15c_2040c": "Role Fighter, generation 4.5, AESA radar",
   "usaf_f_47": "Role Fighter, sixth generation",
+  "usaf_f_47_aurora": "Role Fighter, sixth generation",
   "usaf_hh-3": "Role Transport, catalogue price USD 19.7M (x1.07)",
   "usaf_kc-10": "Role Tanker, catalogue price USD 150.0M (x1.38), SEST choice (the winning file says Role Airliner)",
   "usaf_kc-10a_extender": "Role Tanker, catalogue price USD 180.4M (x1.50), SEST choice (the winning file says Role Airliner)",
@@ -9727,6 +9849,18 @@
   "ger_fsg_k130_batch2_late": "Displacement 1840 t",
   "ger_ssk_type_212a_batch1_upgraded": "Displacement 1830 t",
   "hdms_iver_huitfeldt_mlu": "Displacement 6645 t",
+  "hn_acv_ithaki": "Displacement 555 t",
+  "hn_elli_f450_r49": "Displacement 3630 t",
+  "hn_laskos_p20": "Displacement 430 t",
+  "hn_pcc_antoniou": "Displacement 86 t",
+  "hn_pcc_island": "Displacement 170 t",
+  "hn_pg_aittitos": "Displacement 575 t",
+  "hn_pg_armatolos": "Displacement 516 t",
+  "hn_pg_kasos": "Displacement 595 t",
+  "hn_pg_tolmi": "Displacement 265 t",
+  "hn_ss_glavkos_209": "Displacement 1278 t",
+  "hn_ss_poseidon_209": "Displacement 1285 t",
+  "hn_starakis_p29": "Displacement 400 t",
   "idn_dd_skory": "Displacement 3115 t",
   "idn_ff_riga": "Displacement 1416 t",
   "idn_kr_sverdlov": "Displacement 16640 t",
@@ -10059,6 +10193,7 @@
   "roc_ssk_hai_kun": "Displacement 2500 t",
   "roc_ssk_hai_lung": "Displacement 2660 t",
   "rocn_ss_hai_shih": "Displacement 2440 t",
+  "rsn_formidable_2": "Displacement 3200 t",
   "ru_cv_varyag": "Displacement 67500 t",
   "swe_fsg_visby_v5": "Displacement 640 t",
   "swe_goteborg": "Displacement 399 t",
@@ -10429,19 +10564,19 @@
    "traffic": 12,
    "ground": 4
   },
-  "bases": 141,
+  "bases": 144,
   "bases_by_kind": {
-   "AirBase": 70,
-   "NavalBase": 71
+   "AirBase": 72,
+   "NavalBase": 72
   },
-  "forces": 267,
+  "forces": 275,
   "forces_by_type": {
-   "Surface": 160,
-   "Air": 107
+   "Surface": 165,
+   "Air": 110
   },
-  "patrols": 49,
-  "catalogue": 1759,
-  "values": 1759,
+  "patrols": 50,
+  "catalogue": 1796,
+  "values": 1796,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

@@ -57,8 +57,13 @@ SUB_BASES = [
         ("ger_ssk_type_212a_batch1", 4)], yard=False, depot=False),
     naval("Spain", "home_esp_cartagena", "Cartagena Naval Base", 37.59, -0.98, [],
           yard=False, depot=False),
-    naval("Greece", "home_grc_salamis", "Salamis Naval Base", 37.97, 23.545, [], yard=False),
-    naval("Turkey", "home_tur_golcuk", "Golcuk Naval Base", 40.72, 29.81, []),
+    # Their surface ships came with Modern Hellenic Navy and Euromod - Turkiye
+    # Navy (26 Dec 2026). All four Kimons are in service by October 2028.
+    naval("Greece", "home_grc_salamis", "Salamis Naval Base", 37.97, 23.545, [
+        ("hn_ffg_kimon", 4), ("hn_ffg_hydra_modern", 3), ("hn_ptg_roussen", 4),
+        ("hn_pg_machitis", 2), ("hn_lst_jason", 2)], yard=False),
+    naval("Turkey", "home_tur_golcuk", "Golcuk Naval Base", 40.72, 29.81, [
+        ("tcg_Istanbul", 3)]),
     naval("Russia", "home_rus_zaozersk", "Zaozersk (Zapadnaya Litsa)", 69.438, 32.38, [],
           yard=False, depot=False),
 ]
@@ -105,12 +110,16 @@ SUB_ADD = {
                                               "S82 Narciso Monturiol (Early)"])],
     # The Type 209 stand-ins sail under their real boats' names (22 Oct 2026):
     # unnamed, each would show the stand-in hull's default name, which since
-    # Chile's update that day is its own lead boat, "Thomson". Greece's four
-    # are the Type 214s (Papanikolis class), the boats sure to be in service
-    # in 2028 while the older 209s are being replaced; Turkey's the Gur class
-    # (Type 209/1400); Egypt's boats have numbers, not names.
-    "home_grc_salamis": [("ch_ss_thomson_mlu", 4, ["HS Papanikolis S-120", "HS Pipinos S-121",
-                                                   "HS Matrozos S-122", "HS Katsonis S-123"])],
+    # Chile's update that day is its own lead boat, "Thomson". Turkey's are the
+    # Gur class (Type 209/1400); Egypt's boats have numbers, not names.
+    # Greece's four Type 214s and the rebuilt 209 Okeanos are Modern Hellenic
+    # Navy's own hulls since 26 Dec 2026, the Chilean 209 before that.
+    "home_grc_salamis": [("hn_ss_papanikolis_214", 4, ["HS Papanikolis (S-120)", "HS Pipinos (S-121)",
+                                                       "HS Matrozos (S-122)", "HS Katsonis (S-123)"]),
+                         ("hn_ss_okeanos_209", 1, ["HS Okeanos (S-118)"])],
+    # Singapore's Invincible class (Type 218SG), all four delivered by 2028.
+    "home_sgp_changi": [("hn_ss_papanikolis_214", 4, ["RSS Invincible", "RSS Impeccable",
+                                                      "RSS Illustrious", "RSS Inimitable"])],
     "home_tur_golcuk": [("ch_ss_thomson_mlu", 4, ["TCG Gur S-357", "TCG Canakkale S-358",
                                                   "TCG Burakreis S-359",
                                                   "TCG Birinci Inonu S-360"])],
@@ -172,6 +181,8 @@ PATROL_CENTRE = {
     "home_jpn_kure": (32.6, 132.3, "the Hyuga-nada, out through the Bungo Channel: Kure is in "
                                    "the Inland Sea"),
     "home_tur_golcuk": (40.75, 28.3, "the Sea of Marmara"),
+    "home_sgp_changi": (2.6, 105.0, "the South China Sea off Tioman: the ring nearest Changi lies in "
+                                    "the Singapore Strait's traffic lanes"),
     "home_usa_kings_bay": (31.0, -78.8, "the Blake Plateau, off the shelf: a deterrent patrol"),
     "home_usa_bangor": (47.3, -126.5, "off the shelf beyond Juan de Fuca: a deterrent patrol"),
 }
@@ -210,9 +221,17 @@ MAPPINGS = {
     # on 22 Oct 2026): the same 209/1400 hull and model, now in Chile's
     # refit fit (SUBTICS, Black Shark, SM-39 Block 2). Every boat is named
     # (SUB_ADD), so none shows the hull's default name, Chile's "Thomson".
-    ("Greece", "ch_ss_thomson_mlu"): ("same family", "Type 214 (Papanikolis class)", "Chile",
-                                      "the 214 is HDW's development of the 209; Greece's "
-                                      "remaining Type 209s (Poseidon, Glavkos) are not placed"),
+    ("Greece", "hn_ss_papanikolis_214"): ("exact", "Papanikolis class (Type 214HN)", "Greece", ""),
+    ("Greece", "hn_ffg_kimon"): ("exact", "Kimon class (FDI HN)", "Greece", ""),
+    ("Greece", "hn_ffg_hydra_modern"): ("exact", "Hydra class (MEKO 200HN, modernised)", "Greece", ""),
+    ("Greece", "hn_ptg_roussen"): ("exact", "Roussen class", "Greece", ""),
+    ("Greece", "hn_pg_machitis"): ("exact", "Machitis class", "Greece", ""),
+    ("Greece", "hn_lst_jason"): ("exact", "Jason class", "Greece", ""),
+    ("Turkey", "tcg_Istanbul"): ("exact", "Istanbul class (I class)", "Turkey", ""),
+    ("Greece", "hn_ss_okeanos_209"): ("exact", "Okeanos (Type 209/1200, Neptune II refit)", "Greece",
+                                      "the unmodernised 209s (Poseidon, Glavkos) are not placed"),
+    ("Singapore", "hn_ss_papanikolis_214"): ("same family", "Invincible class (Type 218SG)", "Greece",
+                                             "the 218SG is TKMS's larger relative of the 214"),
     ("Turkey", "ch_ss_thomson_mlu"): ("same class", "Preveze and Gur classes (Type 209/1400)",
                                       "Chile", ""),
     ("Egypt", "ch_ss_thomson_mlu"): ("same class", "Type 209/1400mod", "Chile", ""),

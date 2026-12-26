@@ -66,7 +66,7 @@ committed: read them from an installed game. `sea_regions_world.json` must sit
 beside the campaign folder, as in the item.
 
 Baked 26 December 2026 for the land war of `integration/land-warfare` (15
-countries, 7 fronts, 268 bases): 8,514 cells, campaign hash `088698501330f5d8`,
+countries, 7 fronts, 271 bases, with the new Greek and Singaporean ones): 8,514 cells, campaign hash `3b541a0084b06ea3`,
 heightmap hash `abaf775e0a098ddb`. Not yet started in the game. The bake before
 it, of 25 December, had 450 cells.
 

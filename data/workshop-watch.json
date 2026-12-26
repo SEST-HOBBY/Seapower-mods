@@ -115,11 +115,6 @@
    "title": "Buildings and Targets for Missions"
   },
   {
-   "id": "3564792549",
-   "supplies": "a hull variant in use",
-   "title": "BUK-M3"
-  },
-  {
    "id": "3801363152",
    "supplies": "a unit a mission places",
    "title": "CH-53E Standalone v0.1.0"
@@ -655,11 +650,6 @@
    "title": "Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)"
   },
   {
-   "id": "3652906664",
-   "supplies": "a unit a mission places",
-   "title": "S-300PMU2"
-  },
-  {
    "id": "3524446392",
    "supplies": "a unit a mission places",
    "title": "S-350 Vityaz"
@@ -728,11 +718,6 @@
    "id": "3524112296",
    "supplies": "a unit a mission places",
    "title": "Soviet AEW&C + Transport Aircraft (A-50 / Il-76)"
-  },
-  {
-   "id": "3551621846",
-   "supplies": "a unit a mission places",
-   "title": "SOVIET/RUSSIAN MODERN RADARS"
   },
   {
    "id": "3820576916",
@@ -990,6 +975,16 @@
    "title": "Etendard Family Jets"
   },
   {
+   "id": "3855121987",
+   "supplies": "other campaigns",
+   "title": "Euromod - Singapore Navy"
+  },
+  {
+   "id": "3857585294",
+   "supplies": "other campaigns",
+   "title": "Euromod - Turkiye Navy"
+  },
+  {
    "id": "3776730617",
    "supplies": "other campaigns",
    "title": "EUROMOD-Armada de Chile"
@@ -1040,6 +1035,16 @@
    "title": "Mil Mi-6 Hook"
   },
   {
+   "id": "3863050647",
+   "supplies": "other campaigns",
+   "title": "Modern Hellenic Air Force"
+  },
+  {
+   "id": "3842577610",
+   "supplies": "other campaigns",
+   "title": "Modern Hellenic Navy"
+  },
+  {
    "id": "3833955155",
    "supplies": "other campaigns",
    "title": "Modern JMSDF Submarines"
@@ -1055,9 +1060,19 @@
    "title": "PLAN Type 001A Aircraft Carrier Shandong"
   },
   {
+   "id": "3859980738",
+   "supplies": "other campaigns",
+   "title": "RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM"
+  },
+  {
    "id": "3628247436",
    "supplies": "other campaigns",
    "title": "Sea Venom - Aquilon"
+  },
+  {
+   "id": "3862390939",
+   "supplies": "other campaigns",
+   "title": "South Korean Land Unit Pack"
   },
   {
    "id": "3841609974",
@@ -1073,6 +1088,21 @@
    "id": "3672072359",
    "supplies": "other campaigns",
    "title": "Ultimate Missile Workshop"
+  },
+  {
+   "id": "3854695894",
+   "supplies": "other campaigns",
+   "title": "US Army Long Range Fires"
+  },
+  {
+   "id": "3862627016",
+   "supplies": "other campaigns",
+   "title": "Whales & Dolphins of the World"
+  },
+  {
+   "id": "3862178424",
+   "supplies": "other campaigns",
+   "title": "六代机补全计划 (F-47)"
   }
  ],
  "units": {
@@ -2171,6 +2201,66 @@
    "examples": [
     "aircraft_overwrite/haf_f-16c-bl52plus_SEST_aar.ini",
     "aircraft_overwrite/haf_f-16c-bl52plus_SEST_stat.ini"
+   ]
+  },
+  "aircraft/haf_f-16c_b30": {
+   "unit": "haf_f-16c_b30",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16c_b30_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-16c_b50": {
+   "unit": "haf_f-16c_b50",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16c_b50_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-16c_b52a": {
+   "unit": "haf_f-16c_b52a",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16c_b52a_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-16c_b52p": {
+   "unit": "haf_f-16c_b52p",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16c_b52p_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-16c_viper": {
+   "unit": "haf_f-16c_viper",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-16c_viper_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_f-4e_aup": {
+   "unit": "haf_f-4e_aup",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/haf_f-4e_aup_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/iaf_f-16c-barakii": {
@@ -3434,9 +3524,10 @@
    "unit": "sing_a330_mrtt",
    "supplier": "3758943352",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft_overwrite/sing_a330_mrtt_SEST_aar.ini"
+    "aircraft_overwrite/sing_a330_mrtt_SEST_aar.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/sov_be12": {
@@ -3907,6 +3998,16 @@
    "examples": [
     "aircraft_overwrite/usaf_f_15c_2040c_SEST_aar.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_f_47_aurora": {
+   "unit": "usaf_f_47_aurora",
+   "supplier": "3862178424",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft_overwrite/usaf_f_47_aurora_SEST_aar.ini",
+    "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini"
    ]
   },
   "aircraft/usaf_kc-10a_extender": {
@@ -6595,6 +6696,15 @@
     "ammunition_overwrite/rok_saam-400k_SEST_stat.ini"
    ]
   },
+  "ammunition/ru_rs28_sarmat": {
+   "unit": "ru_rs28_sarmat",
+   "supplier": "3859980738",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ru_rs28_sarmat_SEST_nuclear.ini"
+   ]
+  },
   "ammunition/scalp-eg": {
    "unit": "scalp-eg",
    "supplier": "3758320372",
@@ -8114,15 +8224,6 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini"
-   ]
-  },
-  "ammunition/wp_9m317ma": {
-   "unit": "wp_9m317ma",
-   "supplier": "3564792549",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "ammunition_overwrite/wp_9m317ma_SEST.ini"
    ]
   },
   "ammunition/wp_as-15": {
@@ -9980,6 +10081,42 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/haf_mirage_2000-5": {
+   "unit": "haf_mirage_2000-5",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_mirage_2000-5bg": {
+   "unit": "haf_mirage_2000-5bg",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_rafale": {
+   "unit": "haf_rafale",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_rafale_dg": {
+   "unit": "haf_rafale_dg",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/hdms_iver_huitfeldt": {
    "unit": "hdms_iver_huitfeldt",
    "supplier": "3642656500",
@@ -9998,6 +10135,207 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/hdms_iver_huitfeldt_mlu_CrossDeck_SEST.ini"
+   ]
+  },
+  "vessels/hn_acv_ithaki": {
+   "unit": "hn_acv_ithaki",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_elli_f450_r49": {
+   "unit": "hn_elli_f450_r49",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_elli_f450_r49_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_ffg_hydra_modern": {
+   "unit": "hn_ffg_hydra_modern",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_ffg_hydra_modern_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_ffg_kimon": {
+   "unit": "hn_ffg_kimon",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_ffg_kimon_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_laskos_p20": {
+   "unit": "hn_laskos_p20",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_laskos_p20_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_lst_jason": {
+   "unit": "hn_lst_jason",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_lst_jason_Reload_SEST.ini"
+   ]
+  },
+  "aircraft/hn_mh-60r": {
+   "unit": "hn_mh-60r",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/hn_p-3b": {
+   "unit": "hn_p-3b",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_pcc_antoniou": {
+   "unit": "hn_pcc_antoniou",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_pcc_island": {
+   "unit": "hn_pcc_island",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_pg_aittitos": {
+   "unit": "hn_pg_aittitos",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_pg_aittitos_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_pg_armatolos": {
+   "unit": "hn_pg_armatolos",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_pg_armatolos_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_pg_kasos": {
+   "unit": "hn_pg_kasos",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_pg_kasos_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_pg_machitis": {
+   "unit": "hn_pg_machitis",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_pg_machitis_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_pg_tolmi": {
+   "unit": "hn_pg_tolmi",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_pg_tolmi_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_ptg_roussen": {
+   "unit": "hn_ptg_roussen",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_ptg_roussen_Reload_SEST.ini"
+   ]
+  },
+  "vessels/hn_ss_glavkos_209": {
+   "unit": "hn_ss_glavkos_209",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_ss_okeanos_209": {
+   "unit": "hn_ss_okeanos_209",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_ss_papanikolis_214": {
+   "unit": "hn_ss_papanikolis_214",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_ss_poseidon_209": {
+   "unit": "hn_ss_poseidon_209",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hn_starakis_p29": {
+   "unit": "hn_starakis_p29",
+   "supplier": "3842577610",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hn_starakis_p29_Reload_SEST.ini"
    ]
   },
   "aircraft/iaf_m2kh": {
@@ -11915,6 +12253,33 @@
    "examples": [
     "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads.ini",
     "missions/Makran Line/Makran Line 02 - Gwadar Roads.ini"
+   ]
+  },
+  "land_units/pla_sam_site_hq-16b": {
+   "unit": "pla_sam_site_hq-16b",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-9_morden": {
+   "unit": "pla_sam_site_hq-9_morden",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_spa_plz-83": {
+   "unit": "pla_spa_plz-83",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/pla_z-8": {
@@ -14988,6 +15353,36 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "vessels/rsn_formidable": {
+   "unit": "rsn_formidable",
+   "supplier": "3855121987",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rsn_formidable_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rsn_formidable_2": {
+   "unit": "rsn_formidable_2",
+   "supplier": "3855121987",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rsn_formidable_2_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rsn_independence": {
+   "unit": "rsn_independence",
+   "supplier": "3855121987",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rsn_independence_Reload_SEST.ini"
+   ]
+  },
   "land_units/ru_50n6": {
    "unit": "ru_50n6",
    "supplier": "3524446392",
@@ -15065,6 +15460,15 @@
    "uses": 1,
    "examples": [
     "missions/Southern Watch - Dispatches/Southern Watch D5 - Range Week.ini"
+   ]
+  },
+  "land_units/skr_sam_site_kmsam_705": {
+   "unit": "skr_sam_site_kmsam_705",
+   "supplier": "3862390939",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/sov_mi26": {
@@ -15409,6 +15813,16 @@
     "vessels_overwrite/swe_stockholm_Reload_SEST.ini"
    ]
   },
+  "vessels/tcg_istanbul": {
+   "unit": "tcg_Istanbul",
+   "supplier": "3857585294",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/tcg_Istanbul_Reload_SEST.ini"
+   ]
+  },
   "aircraft/tha_ab212": {
    "unit": "tha_ab212",
    "supplier": "3711297532",
@@ -15735,6 +16149,15 @@
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch O10 - Ballistic Shield.ini",
     "missions/Southern Watch/Southern Watch O10 - Ballistic Shield.ini"
+   ]
+  },
+  "land_units/usa_sam_site_pac-3_small": {
+   "unit": "usa_sam_site_pac-3_small",
+   "supplier": "3437105712",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "land_units/usa_steelfin_launcher": {
@@ -19040,7 +19463,7 @@
   },
   "land_units/wp_55zh6": {
    "unit": "wp_55zh6",
-   "supplier": "3551621846",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -19070,7 +19493,7 @@
   },
   "land_units/wp_buk-m3": {
    "unit": "wp_buk-m3",
-   "supplier": "3564792549",
+   "supplier": "3732654992",
    "mno_copy": true,
    "uses": 2,
    "examples": [
@@ -19183,7 +19606,7 @@
   },
   "land_units/wp_kraz_tel": {
    "unit": "wp_kraz_tel",
-   "supplier": "3652906664",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -19365,10 +19788,10 @@
    "unit": "wp_sam_site_sa-21",
    "supplier": "3392434750",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 08 - The Open Door.ini",
-    "missions/Southern Watch/Southern Watch 08 - The Open Door.ini"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "land_units/wp_scud_9k72": {
@@ -19620,7 +20043,7 @@
   },
   "land_units/wp_tombstone": {
    "unit": "wp_tombstone",
-   "supplier": "3652906664",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 2,
    "examples": [
@@ -19677,11 +20100,11 @@
   }
  },
  "stats": {
-  "required_items": 213,
-  "units_named": 3406,
-  "units_from_required_items": 1945,
+  "required_items": 219,
+  "units_named": 3481,
+  "units_from_required_items": 1986,
   "names_that_are_not_units": 196,
-  "suppliers": 190
+  "suppliers": 194
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
@@ -19705,7 +20128,6 @@
   "3855033344": "Boeing MQ-28A & MQ-28N Ghost Bat",
   "3602046770": "Boeing P-8 Poseidon",
   "3600788156": "Buildings and Targets for Missions",
-  "3564792549": "BUK-M3",
   "3801363152": "CH-53E Standalone v0.1.0",
   "3567256221": "Charles De Gaulle & Modern French Navy Pack (WIP)",
   "3481228992": "ChengDu J-10C Vigorous Dragon",
@@ -19813,7 +20235,6 @@
   "3603306548": "Russian Ground Enhancement Series 1: Artillery",
   "3597650470": "Russian Navy 21",
   "3468260539": "Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)",
-  "3652906664": "S-300PMU2",
   "3524446392": "S-350 Vityaz",
   "3496055699": "S-500",
   "3392434750": "SA-21/S-400 SAM",
@@ -19828,7 +20249,6 @@
   "3670643788": "Shenyang J-50 (沈阳航空工业 歼-50)",
   "3601891050": "Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)",
   "3524112296": "Soviet AEW&C + Transport Aircraft (A-50 / Il-76)",
-  "3551621846": "SOVIET/RUSSIAN MODERN RADARS",
   "3820576916": "Steelfin",
   "3451166840": "Su-25 Frogfoot",
   "3503594612": "SU-57 Felon (重刑犯)",
@@ -19880,6 +20300,8 @@
   "3628201887": "Clemenceau-class Aircraft Carrier",
   "3850035178": "Cruise Ships & Liners",
   "3555361900": "Etendard Family Jets",
+  "3855121987": "Euromod - Singapore Navy",
+  "3857585294": "Euromod - Turkiye Navy",
   "3776730617": "EUROMOD-Armada de Chile",
   "3678767059": "Euromod-Brazilian Armed Forces(2000)",
   "3434693420": "F-15J Peace Eagle",
@@ -19890,12 +20312,19 @@
   "3814016483": "JMSDF Destroyer Custom Model Pack (JMSDF Fleet)",
   "3854411880": "Ka-52K Katran (alt-history 1985)",
   "3840530663": "Mil Mi-6 Hook",
+  "3863050647": "Modern Hellenic Air Force",
+  "3842577610": "Modern Hellenic Navy",
   "3833955155": "Modern JMSDF Submarines",
   "3584490776": "Modern Republic of China (Taiwan) Navy",
   "3840865933": "PLAN Type 001A Aircraft Carrier Shandong",
+  "3859980738": "RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM",
   "3628247436": "Sea Venom - Aquilon",
+  "3862390939": "South Korean Land Unit Pack",
   "3841609974": "Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)",
   "3836992660": "Swedish Armed Forces - Combined pack",
-  "3672072359": "Ultimate Missile Workshop"
+  "3672072359": "Ultimate Missile Workshop",
+  "3854695894": "US Army Long Range Fires",
+  "3862627016": "Whales & Dolphins of the World",
+  "3862178424": "六代机补全计划 (F-47)"
  }
 }

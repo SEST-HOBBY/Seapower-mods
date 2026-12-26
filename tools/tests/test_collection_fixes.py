@@ -20,7 +20,7 @@ file (RU_REREGISTER, RU_BY_SECTION and RU_AIRCRAFT, the owner's rule of 11
 Nov 2026); what the rule leaves Soviet is in RU_LEFT_SOVIET and
 RU_AIRCRAFT_LEFT_SOVIET with the reason.
 
-Sixteen enemy missiles that a mod left on another weapon's model are drawn
+Fifteen enemy missiles that a mod left on another weapon's model are drawn
 with a model of their own family by one #!extend each in
 ammunition_overwrite/ (MISSILE_MODELS, 15 Nov 2026). The stubs ship byte for
 byte as the design review checked them, every guard of build_missile_models
@@ -1051,7 +1051,7 @@ def consolidator():
 
 
 class EnemyMissileModels(unittest.TestCase):
-    """Sixteen enemy rounds a mod left on another weapon's model, drawn with a
+    """Fifteen enemy rounds a mod left on another weapon's model, drawn with a
     model of their own family by one #!extend each in ammunition_overwrite/
     (MISSILE_MODELS; docs/conflicts-and-load-order.md, 'Enemy missile models,
     15 Nov 2026'). The KD-88 pair waits for a folder check on the PC
@@ -1071,7 +1071,6 @@ class EnemyMissileModels(unittest.TestCase):
         "plan_pl-10": "1f767e9c277887b578461dfd65a22bbbb72a895e5e2047e839ab8cdc08346e5d",
         "plan_pl-15": "6c15a4412759c9edd3105bae37c0a71cba0149b0e77eea3917ead8237d859098",
         "usn_rum-139c": "7404ab11dfaf7811538c0fe82bc7762f7c0ed2e4fade8a58bb6936e82f6ff535",
-        "wp_9m317ma": "7e89d24350209c1d6204a00538fceccbba6baeb136c9bfc82e5b2da3ea2d7003",
         "wp_as-15": "a653e4043d5ae32e8f6a5e98a51cde7ac642f2b186d5b8eaf8501541df729362",
         "wp_as-15_antiship": "73edc11ed118df8c4bd1c8691978c508d14152fa257325d2646e54c546529912",
         "wp_as-15_antiship_nuclear": "6b96b86df288b1587ca57577910be5e0c43fc90512787013d4ede00095ec14f1",

@@ -125,6 +125,9 @@ def world(original, cfg, resolves=None):
     import land_warfare
     land_warfare.apply(new)
     land_warfare.apply_land(new)
+    # Missile batteries a player can buy for a base.
+    import coastal_batteries
+    coastal_batteries.apply(new)
     return new
 
 

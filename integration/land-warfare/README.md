@@ -17,7 +17,7 @@ play test in `docs/releases/1.2.9/README.md`.
 | File | What it holds |
 | --- | --- |
 | `theatres.json` | The land war: 15 countries, 7 fronts, 20 armies, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
-| `forces.json` | For 34 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
+| `forces.json` | For 35 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
 | `land_warfare.py` | The checks, the compiler to DCM's campaign keys and to the country list of the land grid, the census and the source look-up. |
 | `headless/LandWarRun.cs` | Runs the land war in DCM's own simulation, without the game. |
 
@@ -136,8 +136,8 @@ so on. The garrison sizes, the fronts, the purchase list and every other key
 are byte for byte those of 1.2.3. The United States, France, the United
 Kingdom and New Zealand keep their lists.
 
-Of the 162 entries, 116 are systems the nation has in service, 19 are the
-closest type the pack has, and 27 are stand-ins where the pack has nothing of
+Of the 162 entries of 1.2.3, 116 were systems the nation has in service, 19 the
+closest type the pack had, and 27 stand-ins where the pack had nothing of
 the kind (no Merkava, Ariete, CV90, K21, PzH 2000 or K9). Each 'in service'
 entry names an English Wikipedia article and the words in it that support the
 entry; `sources` fetches the articles and found all of them on 22 December
@@ -148,6 +148,12 @@ Two effects on play to watch for in the first test: red air defence is weaker
 where it becomes historical (North Korea's S-200 and S-75, Vietnam's
 S-300PMU1 and Indonesia's NASAMS in place of the HQ-9), and Turkey's S-400
 puts a Russian system on the blue side.
+
+Since 26 December 2026 (after 1.2.9) South Korea fields the K2, K21, K200,
+K-SAM Chunma, KM-SAM and K239 of the South Korean Land Unit Pack, and Singapore
+is listed. The files of 1.2.3 are kept in `docs/releases/1.2.3/forces.json`.
+Batteries a player can buy for a base (Typhon, Dark Eagle, YJ-12, Bastion-P and
+others) are in `world-sandbox/coastal_batteries.py`.
 
 Every unit comes from the game or from a mod in the published standard list
 (`docs/releases/1.2.2/update/LOAD-ORDER.txt`), and every air-defence launcher
