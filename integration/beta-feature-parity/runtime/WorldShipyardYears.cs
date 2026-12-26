@@ -80,6 +80,7 @@ internal static class WorldShipyardYears
         { "fgs_ss_type_206", (1973, 2011) },
         { "fr_ss_agosta", (1977, 2026) },
         { "fr_ss_daphne", (1964, 1996) },
+        { "ger_ffg_MEKO_A-400_AMD", (2034, 0) },
         { "ger_ffg_f123_1994", (1994, 2009) },
         { "ger_ffg_f123_2007", (2007, 2015) },
         { "ger_ffg_f123_2012_MVP", (2012, 0) },

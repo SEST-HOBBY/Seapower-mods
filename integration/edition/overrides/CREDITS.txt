@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.10: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.11: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -117,14 +117,14 @@ round of US Army Long Range Fires (workshop 3854695894).
 The *_SEST_nuclear.ini files set blast values only and copy no
 author file.
 
-390 of the unit files here are another author's file with
+391 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 390 below
+every file of its kind in the collection, and the 391 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -245,6 +245,7 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/rnn_usv_12m.ini
 
   Euromod - Modern German Navy  (workshop 3575847216)
+      100%  ammunition/eu_hydef.ini
       100%  vessels/ger_ffg_f123_1994.ini
       100%  vessels/ger_ffg_f123_2007.ini
       100%  vessels/ger_ffg_f123_2012_MVP.ini

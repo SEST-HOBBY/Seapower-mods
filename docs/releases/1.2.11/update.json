@@ -1,0 +1,324 @@
+{
+ "_comment": "MNO 1.2.11 as an update of the published MNO 1.2.10 Workshop item 3849057685. files: the 39 files 1.2.11 writes (4 of them new), with their SHA-256. delete: the 3 files it removes. baseline: the 1.2.10 bytes of the ones it replaces and removes.",
+ "format": 4,
+ "release": "1.2.11",
+ "item": "3849057685",
+ "over": "1.2.10",
+ "files": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "1cd1de4aa0ead47a6a96137830335a35e6fb90f19eb3f8f4214ba36f8a5b726c"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "a84e479e949c23aae5fdba94cea39ac9f7c8f8db39cc3c5dbf74c917a486d14b"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "0a38c7ab410ec29f4803ce83ab90d420fb2da022217036378067da0d9e7ebb7b"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "be66def49a2a31cca920554bd34a0450d18c5d17245fe98680efa375e72186c0"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "0677f1fc978a69a4bc1930cbf1c36933d60ca1847ad61957f50e85c56c8dc818"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "e9edc6a4b0cc6faed74350f80a646b0d380b9cb9a84a739309c6ef2da290a45b"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "782c494f864f90e0f18198fbe3018389a04202f405b8243f637970691c943130"
+  },
+  {
+   "path": "REQUIRED-MODS.txt",
+   "sha256": "74b13a9b7d48308a62f4124e1d402b648d4e43f2198e9e53825fa2dda4ef52cf"
+  },
+  {
+   "path": "SEST-PROFILES.txt",
+   "sha256": "471b3e934af15e96713fd030c4fd7a1bc70a5b4b8c064719248c17bc094a8dc7"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "a7144e5c98dfeb2d9a229859a99e83fddadb51d94e91e7b9d02a0c7ffed6f753"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "754b5703dfabf69d84bea9e372139968822d08464e0be49c65294b9948894d26"
+  },
+  {
+   "path": "aircraft_overwrite/haf_f-16d_b52a_SEST_aar.ini",
+   "sha256": "c760e6ed975ab184fdfafadcf80051e56a9d10337fd727dd784e6c50a5710b22"
+  },
+  {
+   "path": "ammunition/eu_hydef.ini",
+   "sha256": "0c78a03dcbca7d749d31c8552528e2130e2b826aec7811d167a53fa5fd9c34d9"
+  },
+  {
+   "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+   "sha256": "4c398e6c7cd2e212714776f74d7fac540621cca4501a268a259d39f2bba37fe9"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+   "sha256": "ebf182d88d022ca089d780516baf57c463cd908631dff1bc76e164ec63a31fc1"
+  },
+  {
+   "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+   "sha256": "27feb1471a4e1fd39329115aca57155be45ee0c1bc201f1d6d66d9adf0372050"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+   "sha256": "f5497ae3f9022eefb2d733c489cfac21ffcdebb22bda08adfce506d7bbd2728d"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+   "sha256": "c1f77a37591bf554658d4890fd27d5f2c1e80457a1c298dbc6a99f3ce8953456"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+   "sha256": "c76ade972903ab7c4f9d05c30889f89e974277b980da9a38e0da6812c1990259"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "52410f9be52806c8b3684b8d33c6d575083399669c463a9db451a016ef6280c8"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "6c87496a3a0f846d6c5105c3a835279b77fcf6f08bf7e1adc2de6a13361ac951"
+  },
+  {
+   "path": "land_units/wp_airbase_modern.ini",
+   "sha256": "eb7a1975eb6e8ccaa826fde51e0cee4cc62be5b294a07472dea37088a0523b86"
+  },
+  {
+   "path": "language_en/aircraft_names.ini",
+   "sha256": "3154db93629849ac366cf4794c2fc62f9b0078bd5ac436c562a4b0d654208924"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "dc19afa669fd39a23d79f431efb796829d6b2da0d67587720a24505e4c47c8ca"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "55e0d05a860bb159940f0543f2227a731387234e39cc630e0c646538e58ec8f8"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "d486eb0995cfe4a0ae0da5f9c0fddc2e9c83bbf06e020781fdb7070419d7b51c"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "0df5e3b29a5b03c4a3caa7340a7d725593a153b448e50f01b2aa035376cdfe49"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "33f2c4ca2914fb4145150e1b7869398022e52ae56f5fdaf32a5ec1941f88ba3f"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "f57c2299f92b7ae7bbcb6a7dd8174081ecb0cc76df1cbee7faa7ef0de58edfac"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "ca78b1ceba6f3fac00a15e9c36f8d386069e62b9b3c485cb0b8da554f05f328b"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "f85ce1b8f91ab23215cac00f7c917832e0e63396fa59bbf624bea8b5390e05c0"
+  },
+  {
+   "path": "plugins/editor-places/world-airports.ini",
+   "sha256": "2e2f67eda957fe64635fb8464728a9ee5fbf82e598acae758dc320d416b5c631"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "b5ed3dc7a652496254f8aa2f35fb39a6d908dd5df847962c5f4953c8c5e46f79"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "18efdd51a2092a142fd7e02dd5797cdc72ef15b4231a406e7fa94c82da15911c"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "840884afe92dde637276ecbc0b3255642eb842c69806639297f14fbf64062091"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_MEKO_A-400_AMD_CrossDeck_SEST.ini",
+   "sha256": "39aba195087689a55f5285c215cc16c6fc6c3fb3b5b3d5b001d7f483c80b6fb8"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_MEKO_A-400_AMD_Reload_SEST.ini",
+   "sha256": "d23651bcec9f88d777bef9a5ea0825b9e34ae1159b6733bcfded7650ace897da"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f127_Reload_SEST.ini",
+   "sha256": "ce1382b490ebe19a22fc0e51f56059abb310746c69419de2292bd2317d1ac6fa"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f127_batch2_Reload_SEST.ini",
+   "sha256": "dd010c4742381b473caa246b73167639f2da2e33ca94cf577204cd0d2f900ea0"
+  }
+ ],
+ "delete": [
+  "DCM-ADDONS.txt",
+  "DCM-LAND-PROFILES.ini",
+  "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"
+ ],
+ "baseline": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "6953e556aaf019d6786631c7eda7e07cf5bbf342788f2fb3920a617e87e5dd44"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "9573fdfa1024ed2c5786f84ae87adba960db342bc18726bdead7371272d07d28"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "333f79390525a52f408fa5c83a6b41100421ed78c5e24c1fe35d595ab75a9270"
+  },
+  {
+   "path": "DCM-ADDONS.txt",
+   "sha256": "f2779dcc60dbd264b33047278606f8280807434ddc8c2807392a75142d52ded7"
+  },
+  {
+   "path": "DCM-LAND-PROFILES.ini",
+   "sha256": "1db318e16fb9ac69660a4ab302bea1ae49375122c69ed1907faa4f5e52fdb717"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "01bab4f1aa73e2bbaf2872bd7f5aa801c1827b8d81b4c611f2950c359f2f3a07"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "7e2adaec0305f71b5283283522ec64b051893770c055cef4f37466682318ade3"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "7984922bf898da50e9799be13b74a7d1e7f2dd06f93a72c5027a12a61717c937"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "ae46135be0ce1a52e2bfe1f1cbf0fcd30d130616ab339605877db36848a11c47"
+  },
+  {
+   "path": "REQUIRED-MODS.txt",
+   "sha256": "574ede4a7b386c2057e8c3a150a282a62cb07d754e84eb86bc0771fc6eeb6ffa"
+  },
+  {
+   "path": "SEST-PROFILES.txt",
+   "sha256": "e64cf3e9f1393c279c27342e7405f7fbf6f724cd2ccd092ae4cd7a5970293923"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "be886546141f243d94f17cef7bc4ee4ea7fb6b285da9369cc9b0b01469680496"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "2e0a577747ae2f4bcb1a69fa73df3d5d1336a446d7d95f977c46461e0346ccc4"
+  },
+  {
+   "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+   "sha256": "1d5994b1f735a17cae7e6531cdcf0987eb4f2c9e7780422c919751151f3b6285"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+   "sha256": "ac08e47370358b9a31f502fece069b6aa0afdcf7521031b185e877eeac10895d"
+  },
+  {
+   "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+   "sha256": "68e1fa7c8d9d1313d1bf0e49452beecc6e4f0c4efc5d3478b459f747aed68168"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+   "sha256": "90f7832f8fd03bae317a077da30249bebb53cefaac4af5aaaf9418cade666045"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+   "sha256": "c637191776071c4b389395e667f9a9c57f6560b66ece0b5bc78b0e9f9e7d0ad1"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+   "sha256": "1b192e7c37cb8fac86063ddd2e24582e20f3f88895ee85b74093e4069ccc9c6e"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "382d740371e5da406cac5344110166946eca820bdafc5d1f4610d87e37050103"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "f6b7fb0040d086c979990ba9e4eedfcfe776a5a7d6bc27e66a6eb038fd1d2a32"
+  },
+  {
+   "path": "land_units/wp_airbase_modern.ini",
+   "sha256": "456a3ba1c5d31114c452fa7c01439648076c6456f961bcf4c096f77b35bd7f94"
+  },
+  {
+   "path": "language_en/aircraft_names.ini",
+   "sha256": "fc1faabefe6efd8d7ab66e4b54684e9dc624248733508f0407346dfe958fbbde"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "14847fd8bf9267d91db6844e9b6f184504ec26be584da6082a88f4d0293e8890"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "0eb54aab88b76f74aad3fa11add23c1fe149e49d159e3e72d77f99bd90f5132f"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "b5c10ca7d3f7a77d6acf38e0a7439e8785553811de9d6ced0a966a2d9dcf8f6b"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "30acd41c7a3785724f16088a0ffff44b8fa5571ad3e82af152e09674c02d3106"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "0d338a4c4b9fb44792ee6b1168688c16b7938833ab663e56b189b45ceeb8f67e"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "e731760d47dc8835aff4c1881a401b9af9988a9399cfe8d83e49ba47102044b5"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "44f6775d243a9f5dee10c622bc38aa8db8593b1f1894e9d13df75a4409b33b30"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "3f251c300612af8fc1007a38cd48eea853f46752a449dee035dc5fdaf752356c"
+  },
+  {
+   "path": "plugins/editor-places/world-airports.ini",
+   "sha256": "aedf85f5ad964fe212f8d0214d101567c98041e8f79360d3726d5b087a1e9a3e"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "da4cf096901ddf5e880bbbb504c39786ba958757c68fe499c60a35c6b734f80e"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "9a497658f5db2a0cb2a7c0fa874f608a0d9b1e6e80dd0bb87758ca36fd973629"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "d7dcc2a8d5b759079098c88383b22aa01b65e220d862d0b2d80502b105e81f3e"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f127_Reload_SEST.ini",
+   "sha256": "befa386dec76ba157533e90d8d9082b55caea72e8b0d6def186d85cc3b54a18c"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini",
+   "sha256": "0e9237a0f575728303126db8c1bc096ee42c4399b40d3ac15aa9a3ec287cd3e5"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f127_batch2_Reload_SEST.ini",
+   "sha256": "dfecaf6f79047a85f18b7b6c847c0ebc2d2e27a9f15f44ff505d3f5f6d989ef3"
+  }
+ ]
+}

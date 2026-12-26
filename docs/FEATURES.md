@@ -4,9 +4,9 @@
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 229 entries including both items (profile "MNO 1.2.2"). MNO Loader is 1.2.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 223 entries including both items (profile "MNO 1.2.11"). MNO Loader is 1.2.4.
 
-To use land warfare, subscribe separately to [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699). Use the [231-entry land profile](releases/1.2.2/Optional-DCM-Land/DCM-LAND-PROFILES.ini) and follow the [setup instructions](releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt). Back up your saves and start a new Theatre Commander career with new rules.
+Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 
 ## New in 1.2.3
 

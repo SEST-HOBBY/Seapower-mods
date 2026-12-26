@@ -12,6 +12,7 @@ AC Pack adds optional sounds, model effects, interface tools and simulation feat
 
 ## Players
 
+- [Towed sonar control](README_TowedSonarControl.md)
 - [Audio switches and custom sounds](CustomAudioLoader_Readme.txt)
 - [Effect LOD and smoke](SmokeParticleLOD.README.md)
 - [Hull damage](README_HullDamage.md)

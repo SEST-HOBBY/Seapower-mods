@@ -36,3 +36,25 @@ IsStabilized=FlightOps
 Stabilization=Pitch,Roll
 ```
 See [example_stabilization.ini](example_stabilization.ini).
+
+## Automatic flight deck nets
+
+Enable **Submodel stabilization** and add both keys to the vessel's existing
+`[FlightDeck]` section. No `IsStabilized` setting is required for the nets.
+
+```ini
+[FlightDeck]
+NetsDownAnimation=F127NetsDown
+NetsUpAnimation=F127NetsUp
+```
+
+Use dedicated, non-looping animations from the ship's animation references.
+Start with the nets upright. Both clips must move the same parts along inverse
+paths with matching normalized timing and easing. Each clip supplies its own
+duration in seconds. Leave both keys out to disable the feature.
+
+The nets lower at aircraft spawn or on the landing circuit and stay down through
+recovery and forced elevator cleanup. All hangars share one timer. Raising starts
+after 60 idle simulation seconds. Airborne aircraft, distant returns and standby
+orders do not extend the timer. Mission saves with flight deck data retain the
+motion and remaining delay.

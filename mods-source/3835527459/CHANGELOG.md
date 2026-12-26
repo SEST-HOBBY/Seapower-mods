@@ -1,12 +1,39 @@
 # Changelog
 
-## Unreleased
+## 0.9.1 - 2026-12-22 - the mod list stays whole
 
 ### For players
 
+- **Your mod list stays whole while Steam downloads**: Workshop mods the game cannot see yet keep their place and their tick (new setting `Loading.KeepModList`, default on)
+  - why: the game lists only what Steam has ready at that moment and saves exactly that, so one Reload or Restart during a big download emptied the list
+  - Keel's own Restart button and its switching on of required items saved the short list too
+  - mods you unsubscribed and Steam deleted still leave the list; when Steam gives no clear answer, a mod stays in it
+  - *Disable All Mods* after a start that did not finish switches off the missing mods too, however many are missing
+- **Keel offers to put a lost mod list back**: when most of your mods are off or gone at a start, a message box asks *Restore* or *Keep this list*
+  - why: a list emptied while Keel did not run was gone for good, order and ticks
+  - Keel keeps a copy of the last whole list next to the game's `usersettings.ini` (`Keel-modlist.ini`)
+- **Keel says which Workshop mods are missing, and why**: Steam still downloading, or no connection to Steam
+  - most of them missing: a message box with what to do; a few: a line in the report
+  - why: the report only said that the game did not list its mod folders
+- **KeelSetup works from the command line**: `install`, `restore` and `status` (PR #56)
+  - install and restore show what they change and ask first; `--yes` skips the question, `--dry-run` only shows
+  - starter and patcher DLLs that were there before are kept and come back with restore
+  - status says whether the installation is complete
+
 ### For mod authors
 
+- **Build your mod with one NuGet package, `Keel.ModLoader`**: no copied DLLs, on any PC and in GitHub CI
+  - brings Anchor Chain's library, Keel's public API and the HarmonyX version players run; compile-only
+  - the game's DLLs come from Triassic Games' `SeaPower.GameLibs`
+  - the license allows mods to reference it; guide: `docs/for-mod-authors.md`, "Build your mod in CI"
+  - the guide's project file gives reproducible builds: same source, same DLL
+
 ### Under the hood
+
+- **NuGet workflow**: every pull request builds the package and a sample mod against it; a published release puts it on nuget.org
+- **Release check result stays in the Actions run**: it no longer writes a block into the release notes; a release text says what changed
+- **#releases posts only the notes** (no install steps or checksum table) and can post a release again by hand
+- Self-test `--inicheck` also looks for the game and Steam members the mod list guard uses; 47 new unit tests for its rules
 
 ## 0.9.0 - 2026-12-03 - just Keel, compat packs, startup prep, start early, Options tab
 
@@ -121,7 +148,7 @@
 - **Builds come out byte for byte the same**: deterministic build settings and a pinned .NET SDK (`global.json`)
   - why: anyone can rebuild a release and compare the checksums
 - **GitHub checks every release by itself**: it rebuilds Keel from the release's source, compares every file with the zip, checks them on VirusTotal and writes the result into the release notes
-  - signed build proof per file: `gh attestation verify <file> --repo SEARATS/RatsSeaPowerKeel`
+  - signed build proof per file: `gh attestation verify <file> --repo SEARATS/sp-rats-keel`
   - Keel now compiles against the official BepInEx release and Unity's public reference files, pinned by hash, on every PC alike
 - 3 new self-test checks
 - 18 new self-test checks

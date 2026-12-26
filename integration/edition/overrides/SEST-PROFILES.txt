@@ -72,6 +72,3 @@ of this item, and nothing in it installs files into the game's folders
 - An earlier SETUP may have left SEST.BetaSafeBootstrap.dll and
   AnchorChain.Preloader.dll in Sea Power\BepInEx\plugins. Keel does not
   use them: with the game closed, move both out of that folder.
-
-OPTIONAL LAND CAMPAIGN
-See DCM-ADDONS.txt for Expanded Ground Forces and Construction.

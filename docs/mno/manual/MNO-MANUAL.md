@@ -4,7 +4,7 @@
 
 Start with sections 2 and 3 for installation and build differences. Older dated playtest notes elsewhere in this manual refer to the builds they name.
 
-[What changed in 1.2.3](../../releases/1.2.3/STEAM-CHANGE-NOTE.txt) · [Optional DCM Land setup](../../releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt)
+[What changed in 1.2.3](../../releases/1.2.3/STEAM-CHANGE-NOTE.txt)
 
 Open the installed MNO folder from Mod Manager and double-click `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. Keep the Gallery folder and its neighbouring ui folder together.
 

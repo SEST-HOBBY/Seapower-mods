@@ -1,0 +1,10 @@
+Modern Naval Operations 1.2.11 | Land war add-ons, and the mod updates of 26 December
+- Two mods join the Required Items: DCM: Expanded Ground Forces (buy divisions and send them to a front) and DCM Construction Extension (build bases, power plants and defences). Start a new Global Command Operations campaign to use them.
+- What to do: press Subscribe to all on the collection, press Trust when Keel asks about MNO Loader 1.2.4, then load "MNO recommended order" in the Mod Manager (223 entries).
+- With the Construction Extension a campaign day takes about twice as long to run. Too slow for you? Switch it off in the Mod Manager.
+- Shipyard: the Ground card shows the front and nation of each division, and nations have their names of 2028.
+- F11 battle costs work with the Combat Cost Tracker that now comes inside the Euromod Anchorchain Expansion Pack, and with the separate item.
+- Stable Public Beta, with MNO Loader 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range run again.
+- German F127: reloading at sea fits the rebuilt ship. The MEKO A-400 AMD frigate and the F-16D Block 52+ Advanced are for sale in GCO, and F11 has prices for them and for the HYDEF missile.
+- Modern Russian Airbase: its new Il-20M and A-40 are there again.
+- Running campaigns continue.

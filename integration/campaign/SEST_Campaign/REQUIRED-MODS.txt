@@ -206,7 +206,7 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (22), and left in the order
+Also enabled while this was built (24), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
@@ -219,6 +219,8 @@ by something above them. The campaign does not call for them.
 3819427362    library                          Contact Log
 3839698527    library                          Controls & Settings
 3806686336    library                          Coordinated Strike Tool
+3849094699    library                          DCM Construction Extension
+3847479552    library                          DCM: Expanded Ground Forces
 3813157776    library                          Dynamic Campaign Mod
 3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded

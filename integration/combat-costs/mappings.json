@@ -4989,6 +4989,11 @@
       "target": "haf_mirage_2000-5bg",
       "source": "gre_m2k-5_bg",
       "basis": "The same Greek Mirage 2000-5BG; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_f-16d_b52a",
+      "source": "haf_f-16c-bl52plus",
+      "basis": "Two-seat F-16D Block 52+ Advanced of the Hellenic Air Force: the author's own Block 52+ price; no invented premium for the second seat"
     }
   ],
   "vessel": [
@@ -6628,6 +6633,11 @@
       "target": "hn_laskos_p20",
       "source": "fgs_ptg_tiger",
       "basis": "Combattante III compared with the Combattante II of the Tiger class; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "ger_ffg_MEKO_A-400_AMD",
+      "source": "ger_ffg_f127",
+      "basis": "The F127 as first designed (MEKO A-400 AMD), kept by its author beside the rebuilt F127: the author's F127 price"
     }
   ],
   "land": [

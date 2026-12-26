@@ -21,7 +21,7 @@ static partial class BetaApiTests
     static void R6_EnhancedDecoy(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3784474738", "EnhancedDecoyMod.dll");
-        string prepared = ChaffPrepared(context, source, new[] { "EnhancedDecoyHash", "EnhancedDecoy1215Hash" },
+        string prepared = ChaffPrepared(context, source, new[] { "EnhancedDecoyHash", "EnhancedDecoy1215Hash", "EnhancedDecoy1226Hash" },
             "EnhancedDecoyMod", "EnhancedDecoyAudit");
         if (prepared == null) return;
         var getter = typeof(WeaponSystemChaff).GetProperty("_ammoInUse", ChaffAll);

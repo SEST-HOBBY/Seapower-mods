@@ -340,13 +340,13 @@
     "guideLiftIslands": "Select the group and right-click an enemy port, or an island airfield with no port (Wake, Midway, Kwajalein).",
     "guideExampleInvade": "The Pacific Fleet Landing Group carries 8 battalions (Ivan Rogov, Aleksandr Nikolayev, BDK-101 and BDK-98, 2 each). White Beach, a naval base, is held by a garrison of 3: bring gun escorts, whose fire adds up to 50 %, and strike its field first.",
     "guideDeckRates": "the Kiev and the Orel 8; the enemy's Midway 6, Forrestal, Kitty Hawk and America 8, Enterprise and Nimitz 10",
-    "guideExampleCarrier": "Minsk loses 4 Yak-38s over the Ryukyus. Her open places fill only with aircraft flown aboard: order Yak-38s at a field in her reach, then REBASE them to her, or give a flight Land at… her. Her Ka-27s, once lost, are lost for good. Her magazine refills in port at a naval base, from its aviation stores.",
+    "guideExampleCarrier": "Minsk loses 4 Yak-38s over the Ryukyus. Her open places fill with aircraft flown aboard: order Yak-38s at a field in her reach, then REBASE them to her, or give a flight Land at… her. Her Ka-27s lost come back aboard after the battle. Her magazine refills in port at a naval base, from its aviation stores.",
     "guideReplen": "Your side starts with none. The Kazbek (fuel) and the Boris Chilikin (fuel and some weapons) are in the Shipyard panel, under Replenishment (their card says what each carries). In a friendly port they load from its stock, never taking it below half of what it should hold.",
     "guideTanker": "Your side has no tanker aircraft: the game has no Soviet or Chinese tanker of 1985 (the enemy keeps a KC-10A Extender at NAF Atsugi). How a tanker works:",
     "guideExampleStrike": "The four H-6Ds at Shanghai-Dachang with a Strike loadout on Ching Chuan Kang before the Tsoying landing: fewer fighters to meet your landing ships.",
     "guideExampleSupply": "Tsoying, once taken, is the next base to be fought for: set it to High so its missiles are topped up before the counter-attack comes.",
     "guideExampleIntel": "\"A satellite pass at 0456Z shows about 6 surface ships 140 nm from Yokosuka\": the red circle on the map is that area, not a firm position.",
-    "guideCarrierPrices": "Their price in the Shipyard panel. Carriers by tier: Moskva 300, Kiev 750, Orel 1,300. A Kiev or Orel of yours is sold empty at half price; pick her wing in the Air wing table, each aircraft at full price, helicopters free. A Moskva and assault ships with battalions are sold whole. One granted in Career: 10 % off, with her helicopters and 30 % of each fixed-wing type.",
+    "guideCarrierPrices": "Their price in the Shipyard panel. Carriers by tier: Moskva 300, Kiev 750, Orel 1,300. A Kiev or Orel of yours is sold empty at half price; pick her wing in the table Her aircraft, each aircraft at full price, helicopters free. A Moskva and assault ships with battalions are sold whole. One granted in Career: 10 % off, with her helicopters and 30 % of each fixed-wing type.",
     "guideVictory": "The first side to hold every base in the theatre but those on the enemy's home soil wins: for you, everything outside mainland Australia and Hawaii (Pearl Harbor and Hickam), Japan, Guam and Port Moresby included; for the enemy, everything outside the Russian and Chinese mainland, islands included (Sakhalin, Hainan, Zhoushan...).",
     "guideRoad": "Tsoying first (it brings Ching Chuan Kang with it), then White Beach and Kadena, then Chinhae; then Subic Bay (a naval base, held by 3 battalions) with Clark, and last the south: Singapore, Malaya and the Indonesian ports. Then Japan.",
     "guideReplenStart": "Your side starts with none: order a Kazbek or a Boris Chilikin.",
@@ -360,7 +360,7 @@
     "messageVictory": "Victory. Every base outside the enemy's home soil{besides} is ours: the campaign is won.",
     "messageDefeat": "Defeat. {winner} holds every base outside our home soil{besides}: the campaign is lost.",
     "sitrepNote": "The clock is paused: Space starts it",
-    "sitrepNoteTip": "Press Space, or Play in the time controls (top right), to start the clock. New to the campaign? The Guide (the book at the bottom of the left strip) starts with your first hour."
+    "sitrepNoteTip": "Press Space, or Play in the time controls (top right), to start the clock. New to the campaign? The Guide (the book at the bottom of the left bar) starts with your first hour."
   },
 
   "story": {

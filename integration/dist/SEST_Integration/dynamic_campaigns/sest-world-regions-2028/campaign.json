@@ -11279,6 +11279,7 @@
     "haf_f-16c_b50": 110,
     "haf_f-16c_b52a": 110,
     "haf_f-16c_b52p": 110,
+    "haf_f-16d_b52a": 75,
     "haf_f-4e_aup": 46,
     "haf_mirage_2000-5bg": 110,
     "haf_rafale_dg": 125,
@@ -11984,6 +11985,7 @@
     "ger_ffg_f126_ffbnw": 259,
     "ger_ffg_f127": 298,
     "ger_ffg_f127_batch2": 298,
+    "ger_ffg_MEKO_A-400_AMD": 298,
     "ger_fsg_k130_batch1_early": 79,
     "ger_fsg_k130_batch1_late": 79,
     "ger_fsg_k130_batch2_late": 79,
@@ -19082,6 +19084,12 @@
       "tier": 2
     },
     {
+      "unit": "ger_ffg_MEKO_A-400_AMD",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 3
+    },
+    {
       "unit": "ger_ffg_f126",
       "side": "blue",
       "nation": "Germany",
@@ -19468,6 +19476,13 @@
     },
     {
       "unit": "haf_f-16c_viper",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_f-16d_b52a",
       "side": "blue",
       "nation": "Greece",
       "tier": 0,

@@ -17,7 +17,7 @@ static partial class BetaApiTests
     static void R6_MultiStageChaff(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3784474738", "MultiStageMissiles.dll");
-        string prepared = ChaffPrepared(context, source, new[] { "MultiStageChaffHash", "MultiStageChaff1215Hash" },
+        string prepared = ChaffPrepared(context, source, new[] { "MultiStageChaffHash", "MultiStageChaff1215Hash", "MultiStageChaff1226Hash" },
             "MultiStageMissiles", "MultiStageChaffAudit");
         if (prepared == null) return;
         var launch = typeof(ChaffCloud).GetMethod("launchChaffEffect", ChaffAll);

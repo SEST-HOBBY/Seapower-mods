@@ -141,10 +141,10 @@ static class PreparerTests
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
         adapted.Add(identifyHash); adapted.Add(strikeHash);
         // The Dynamic Campaign Mod adapter covers three images (1.0.4, 1.0.5
-        // and 1.0.6 of 18 Dec 2026); others cover the 15 Dec 2026 Missile
+        // and 1.0.6 of 18 Dec 2026); others cover the 15 and 26 Dec 2026 Missile
         // Control, Test Range, Enhanced Decoy and Multi-Stage Chaff images
         // beside their earlier ones.
-        Check(adapted.Count == 22, "22 adapted hashes (13 ImageAdapters on 20 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
+        Check(adapted.Count == 26, "26 adapted hashes (13 ImageAdapters on 24 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
         var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
         var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
         var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
