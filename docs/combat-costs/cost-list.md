@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2656 | 2656 | 2656 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1063 | 1063 | 1063 |
+| aircraft | 1064 | 1064 | 1064 |
 | land | 629 | 629 | 629 |
 
-Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No acquisition-point field was used as USD.
+Preserved 7841 pre-existing usable price fields. Filled 3161 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4210,6 +4210,7 @@ Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No 
 | `ins_sea_king_mk42c` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
 | `iqaf_md500` | Aircraft | 210000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ir_il-76md` | Aircraft | 20000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ir_p-3f` | Aircraft | 36000000 | 70000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_p-3c); current: existing usable value preserved (reviewed catalog mapping: usn_p-3c) | counted |
 | `ir_su-35` | Aircraft | 47000000 | 85000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_su-35s); current: existing usable value preserved (reviewed catalog mapping: wp_su-35s) | counted |
 | `irh_bell-212` | Aircraft | 1900000 | 11200000 | historical: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote) | counted |
 | `iriaa_bell-212` | Aircraft | 1900000 | 11200000 | historical: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote) | counted |

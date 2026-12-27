@@ -5914,6 +5914,10 @@
         "AircraftCosts": "35000000",
         "CurrentYearCost": "70000000"
       },
+      "ir_p-3f": {
+        "AircraftCosts": "36000000",
+        "CurrentYearCost": "70000000"
+      },
       "ir_su-35": {
         "AircraftCosts": "47000000",
         "CurrentYearCost": "85000000"
@@ -15902,6 +15906,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "ir_p-3f",
+      "source": "usn_p-3c",
+      "origin": "mapping",
+      "basis": "The same P-3C airframe under Iran's flag (an alias of usn_p-3c); copies its estimate",
+      "fields": {
+        "AircraftCosts": "36000000",
+        "CurrentYearCost": "70000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -86495,12 +86510,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1063,
-      "historical_known": 1063,
-      "current_known": 1063,
-      "sest_eligible": 77,
-      "sest_historical_known": 77,
-      "sest_current_known": 77,
+      "eligible": 1064,
+      "historical_known": 1064,
+      "current_known": 1064,
+      "sest_eligible": 78,
+      "sest_historical_known": 78,
+      "sest_current_known": 78,
       "unknown": []
     },
     "land": {
@@ -198988,6 +199003,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ir_p-3f",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ir_p-3f.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "36000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_p-3c",
+          "current": "reviewed catalog mapping: usn_p-3c"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_p-3c; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ir_su-35",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ir_su-35.ini",
@@ -240687,7 +240726,7 @@
       "aircraft": 252,
       "land": 1231
     },
-    "known_fields_preserved": 7839,
+    "known_fields_preserved": 7841,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -240778,7 +240817,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1061,
+      "Aircraft": 1062,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,
