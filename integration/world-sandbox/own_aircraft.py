@@ -61,6 +61,14 @@ left out).
                  and Kh-31 named there for the type.
   ir_su-35       WHAT-IF: 48 on a leaked, unconfirmed order (iranintl.com
                  202510069695).
+  ir_p-3f        IN SERVICE. Iran's only fixed-wing patrol aircraft, delivered
+                 from 1974; two left (en.wikipedia.org/wiki/
+                 List_of_aircraft_of_the_Iranian_Air_Force), after losses on the
+                 ground in 2026 that sources count differently. No P-3F livery
+                 exists: it wears the game's own plain grey P-3C. Torpedoes
+                 stop at the first Mk 46 (an assumption: no source found for
+                 its stock, and none newer could follow 1979). Harpoon is
+                 reported for one trial aircraft only, so it is not fitted.
   plaaf_su-30mkk_blue  IN SERVICE. The PLAAF's aggressor brigade at Cangxian
                  (en.wikipedia.org/wiki/66th_Brigade_(China)).
 
@@ -294,6 +302,21 @@ OWN = {
         "squadron": "Su-35 TFB 3 Hamadan,Su-35", "callsign": "Alvand",
         "markings": FLANKER_MARKINGS, "keys": SU35_EXPORT,
     },
+    "ir_p-3f": {
+        "base": "usn_p-3c", "nation": "Iran", "since": 1975,
+        "type": "ASW Aircraft,Maritime Patrol", "name": "P-3F Orion (Iran),P-3F",
+        "description": "Iran bought six P-3F Orions in the 1970s and has flown them ever since, over the Strait of Hormuz "
+                       "and the Gulf of Oman. About two are left. They hunt submarines with sonobuoys and torpedoes and "
+                       "carry no anti-ship missiles.",
+        "squadron": "P-3F 71st ASW Squadron,P-3F", "callsign": "Hormuz",
+        "livery": ("aircraft/usn_p-3c/blank_grey/", "usn_p-3c_tx"),
+        "markings": {
+            "General": {"SerialnumberReferences": "Modex", "EmblemReference": "Emblem"},
+            "Squadron1": {"ResourcesEmblemFolder": "textures/Misc/", "EmblemTexture": "transparent",
+                          "ResourcesFlagFolder": "ships/materials/textures/", "FlagTexture": "flag_iran"}},
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "Empty,Ferry,ASW",
+                                   "DateBased_Torpedo_Export": "0,usn_mk44_air|1975,usn_mk46_air"}},
+    },
     "plaaf_su-30mkk_blue": {
         "base": "wp_su-30m", "nation": "China", "since": 2012,
         "type": "Fighter", "name": "Su-30MKK Blue Force (China),Su-30MKK",
@@ -410,8 +433,10 @@ def write(pack=PACK):
     names = pack / "language_en" / "aircraft_names.ini"
     text = names.read_text(encoding="utf-8") if names.exists() else ""
     for ours, a in OWN.items():
-        if not [*(ROOT / "mods-source").glob(f"*/aircraft/{a['base']}.ini")]:
-            raise SystemExit(f"own_aircraft.py: no mod has aircraft/{a['base']}.ini any more")
+        # _vanilla/original holds the game's own units.
+        if not [p for mod in ("*", "_vanilla/original")
+                for p in (ROOT / "mods-source").glob(f"{mod}/aircraft/{a['base']}.ini")]:
+            raise SystemExit(f"own_aircraft.py: neither the game nor a mod has aircraft/{a['base']}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a), encoding="utf-8")
         paint = "ResourcesLiveryFolder={}\nLiveryTexture={}\n".format(*a["livery"]) if "livery" in a else ""
         body = f"ServiceDate={a['since']}\n{paint}Nation={a['nation']}\n"
