@@ -45,6 +45,7 @@ Global Command Operations has 275 bases, 389 forces and 67 patrols and land fron
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
 | Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
+| Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
 | MNO Gallery while planning | The campaign's Encyclopedia entry, the MNO Gallery buttons on the menus before a battle, or Ctrl+F1: opens in your browser, on the other screen if you have two. Shift+click on the campaign's entry opens the game's own encyclopedia |
 | Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |

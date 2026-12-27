@@ -651,6 +651,19 @@ Both were run with the real add-on in `integration/land-warfare/headless` style,
 as shop and as Career request; nothing of the add-on may be copied here, so the
 suite only checks the words.
 
+`runtime/BaseDamage.cs` (words in `BaseDamageRules.cs`) shows what a battle did to
+a base. DCM closes the runway of an air base destroyed in a battle the player
+fights, but tells it only under the report's Details and in a message that opens
+nothing; its "RUNWAY OUT" stamp is for strikes it settles itself. The report now
+has the stamp and a RESULT with the hours and what was lost there, also for
+battles already in a save; the message opens it; and a base whose runway or
+depot is out has a mark, the hours left and a tooltip line on the campaign map.
+Stock and depots cannot be hit in a battle that is played. View only;
+`BaseDamage=0` leaves it out. The map part hangs on `CampaignUI.Tick`, not on
+`BaseLayer`: a hook there runs its static constructor, which makes brushes long
+before the UI library is up. `tests/BaseDamageTests.cs` opens DCM's own report
+window; a save as last argument lists every report, message and base it changes.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
