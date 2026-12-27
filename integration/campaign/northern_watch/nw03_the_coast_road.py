@@ -37,7 +37,7 @@ MISSION = dict(
             "vehicles and ammunition of the brigade that is to hold Finnmark this winter. A "
             "mine was found in the inner lead on the twenty-sixth, so they have come north "
             "outside the islands, thirty miles off the coast, and are turning in now. They "
-            "make fourteen knots in this sea. The Hammerfest pilot station is twenty "
+            "make ten knots in this sea. The Hammerfest pilot station is twenty "
             "miles south, eight miles north of Soroya.\\n\\n"
             "A diesel-electric submarine was heard north of the island on the "
             "twenty-sixth and has not been heard since. She is assessed as a Lada-class "

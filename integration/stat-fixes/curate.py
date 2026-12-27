@@ -77,6 +77,10 @@ SKIP = [
      "variant or a speed published as a minimum"),
     (r"^ger_iris-t_slx$|^shahed_136|^usn_agm_188$", "Power", "warhead not published for this variant"),
     (r"^ae_ss_s31$", "MaxForwardVelocity", "a submarine kept in vessels/: surfaced and submerged speeds differ"),
+    # taken out on 24 Dec 2026 (the article is about another type)
+    (r"^spa_av-8a$|^usmc_av-8a$", "WingSpan", "the article is about the AV-8B; the AV-8A's span is the author's 7.75 m"),
+    (r"^rok_harm-ii$", "Power", 'the article is about the American AGM-88, not the Korean missile'),
+    (r"^swe_torped_45$", "Power", 'the article is about the Torped 47, not the Torped 45'),
     (r"^ko_pkmr-211$", "Displacement", "the article's 156 t is another batch of the class"),
 ]
 

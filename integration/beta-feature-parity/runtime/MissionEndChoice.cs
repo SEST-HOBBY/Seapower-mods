@@ -135,6 +135,8 @@ internal static class MissionEndChoice
 			Api.Postfix(Api.Method(manager, "OnUpdate", typeof(void)), typeof(MissionEndChoice), "AfterUpdate", HarmonyId);
 			Api.Postfix(DestroyedMethod(game), typeof(MissionEndChoice), "AfterDestroyed", HarmonyId);
 			Api.Postfix(Api.Method(Api.Type(game, "SeapowerUI.ViewModels.PauseMenuViewModel"), "InitialiseMissionPause", typeof(void)), typeof(MissionEndChoice), "AfterPauseMenu", HarmonyId);
+			Type report = Api.Type(game, "SeapowerUI.ViewModels.MissionDebriefViewModel");
+			Api.Hooks(report.GetConstructor(Type.EmptyTypes), typeof(MissionEndChoice), null, "AfterReport", HarmonyId);
 			active = true;
 			Api.Log("mission end choice on: an objective end keeps the mission open (Continue playing / Exit mission), the result stays, friendly or civilian kills after it lose the mission, a time limit still ends it; End Mission in the pause menu");
 		}
@@ -170,7 +172,8 @@ internal static class MissionEndChoice
 				"SeaPower.MissionManager+MissionStatus", "SeaPower.MissionPopupData", "SeaPower.MissionMessageRole", "SeaPower.MissionPopupStyle",
 				"SeapowerUI.ViewModels.PauseMenuViewModel", "SeapowerUI.ViewModels.PauseMenuButton", "SeaPower.RichMissionMessages",
 				"SeapowerUI.ViewModels.Alert", "SeapowerUI.Modal", "SeaPower.ObjectBase", "SeaPower.ObjectBaseInfo", "SeaPower.TacView+TCEvent",
-				"SeaPower.RelationsState", "SeaPower.Globals", "SeaPower.MissionManager+MissionObjective"
+				"SeaPower.RelationsState", "SeaPower.Globals", "SeaPower.MissionManager+MissionObjective",
+				"SeapowerUI.ViewModels.MissionDebriefViewModel"
 			};
 			Dictionary<string, Type> types = new Dictionary<string, Type>();
 			foreach (string name in names)
@@ -200,10 +203,20 @@ internal static class MissionEndChoice
 				?? Field(info, "_damageByTaskforce", typeof(Dictionary<, >).MakeGenericType(taskforce, typeof(float)))
 				?? Field(button, "contentKey", typeof(string)) ?? Field(button, "contentSection", typeof(string))
 				?? Field(trigger, "_objectivesToComplete", objectives) ?? Field(trigger, "_objectivesToFail", objectives) ?? Field(trigger, "_objectivesToCancel", objectives)
-				?? Field(objective, "_isCompleted", typeof(bool)) ?? Field(objective, "_isFailed", typeof(bool)) ?? Field(objective, "_isCanceled", typeof(bool));
+				?? Field(objective, "_isCompleted", typeof(bool)) ?? Field(objective, "_isFailed", typeof(bool)) ?? Field(objective, "_isCanceled", typeof(bool))
+				?? Field(objective, "_completeOnMissionEnd", typeof(bool)) ?? Field(objective, "_failOnMissionEnd", typeof(bool))
+				?? Field(objective, "_id", typeof(string)) ?? Field(objective, "_isMain", typeof(bool))
+				?? Field(objective, "_completedScore", typeof(float)) ?? Field(objective, "_failedScore", typeof(float));
 			if (f != null)
 			{
 				return f;
+			}
+			Type report = types["SeapowerUI.ViewModels.MissionDebriefViewModel"];
+			if (report.GetConstructor(Type.EmptyTypes) == null || report.GetProperty("MissionObjectives", Api.All)?.PropertyType != objectives
+				|| objective.GetProperty("Status", Api.All)?.PropertyType != typeof(int) || objective.GetProperty("Text", Api.All)?.PropertyType != typeof(string)
+				|| objective.GetProperty("IsHidden", Api.All)?.PropertyType != typeof(bool) || objective.GetConstructor(Type.EmptyTypes) == null)
+			{
+				return "MissionDebriefViewModel.MissionObjectives / MissionObjective";
 			}
 			if (trigger.GetProperty("Conditions", Api.All)?.PropertyType != conditions || condition.GetProperty("Conditions", Api.All)?.PropertyType != conditions)
 			{
@@ -835,6 +848,51 @@ internal static class MissionEndChoice
 		savedStateRead = false;
 		converting = null;
 		enabledOnTime.Clear();
+	}
+
+	// The after-action report: an objective the end of the mission decides is
+	// listed as decided. The report can be left again with Back, so the
+	// mission's own objective stays open and the list gets a copy.
+	private static void AfterReport(MissionDebriefViewModel __instance)
+	{
+		if (!active || __instance == null)
+		{
+			return;
+		}
+		try
+		{
+			SettleReport(__instance.MissionObjectives);
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("mission end choice: the report's objective list left as the game has it", error);
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void SettleReport(List<MissionManager.MissionObjective> list)
+	{
+		for (int i = 0; list != null && i < list.Count; i++)
+		{
+			MissionManager.MissionObjective o = list[i];
+			int decided = o == null ? 0 : MissionEndRules.ReportStatus(o.Status, o._failOnMissionEnd, o._completeOnMissionEnd);
+			if (decided != 0)
+			{
+				list[i] = new MissionManager.MissionObjective
+				{
+					_id = o._id,
+					Text = o.Text,
+					_completedScore = o._completedScore,
+					_failedScore = o._failedScore,
+					_isMain = o._isMain,
+					IsHidden = o.IsHidden,
+					_completeOnMissionEnd = o._completeOnMissionEnd,
+					_failOnMissionEnd = o._failOnMissionEnd,
+					_isCompleted = decided > 0,
+					_isFailed = decided < 0
+				};
+			}
+		}
 	}
 
 	// The pause menu's Exit opens the after-action report; with the game in
