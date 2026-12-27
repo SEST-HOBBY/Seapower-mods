@@ -24,12 +24,12 @@ namespace Sest.UiFixes
         const int NewPerRefresh = 24;
         const float CardWidth = 330, TileWidth = 150, SmallTileWidth = 116, DragDistance = 5;
 
-        const string HostXaml = "<Grid" + Ns + " Name='SestFormationBoardHost'><Grid Name='Board' Background='{DynamicResource Brush.Window.Background}'>" +
+        const string HostXaml = "<Grid" + Ns + " Name='SestFormationBoardHost'><Grid Name='Board'>" +
             "<Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
-            "<Border Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,0,0,1' Padding='2'><WrapPanel Name='Tools'/></Border>" +
+            "<Border Name='Top' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,0,0,1' Padding='2'><WrapPanel Name='Tools'/></Border>" +
             "<ScrollViewer Name='Scroll' Grid.Row='1' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'>" +
             "<WrapPanel Name='List' Background='Transparent' AllowDrop='True' VerticalAlignment='Stretch'/></ScrollViewer>" +
-            "<Border Grid.Row='2' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,1,0,0' Padding='5,2' MinHeight='22'>" +
+            "<Border Name='Foot' Grid.Row='2' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,1,0,0' Padding='5,2' MinHeight='22'>" +
             "<Grid><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
             "<TextBlock Name='Status' FontSize='11' TextWrapping='Wrap' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
             "<StackPanel Name='Question' Grid.Column='1' Orientation='Horizontal' Visibility='Collapsed'>" +
@@ -111,7 +111,7 @@ namespace Sest.UiFixes
             internal void Paint(FormationBoardView view)
             {
                 Root.BorderBrush = Join ? view.drop : Threat ? view.bad : Chosen ? view.chosen : view.line;
-                Root.Background = Chosen ? view.button : view.back;
+                Root.Background = Chosen ? view.picked : view.unit;
             }
         }
 
@@ -122,6 +122,7 @@ namespace Sest.UiFixes
             internal Path Glyph, Arrow;
             internal TextBlock Title, Summary, Motion, State;
             internal Button Control;
+            internal Grid Head;
             internal WrapPanel Tiles;
             internal readonly List<UIElement> Shown = new List<UIElement>();
             internal string Name, Types, Moves, States, Mode;
@@ -131,7 +132,11 @@ namespace Sest.UiFixes
             internal BoardKind Kind;
             internal override IEnumerable<ObjectBase> Units { get { return Members; } }
             protected override void Border(FormationBoardView view, bool join) { Join = join; Paint(view); }
-            internal void Paint(FormationBoardView view) { Root.BorderBrush = Join ? view.drop : Chosen ? view.chosen : view.line; }
+            internal void Paint(FormationBoardView view)
+            {
+                Root.BorderBrush = Join ? view.drop : Chosen ? view.chosen : view.line;
+                Root.Background = view.card; Head.Background = view.heading;
+            }
         }
 
         sealed class Held
@@ -153,14 +158,18 @@ namespace Sest.UiFixes
         readonly TextBlock status;
         readonly StackPanel question;
         readonly Button yes;
-        readonly Brush drop, chosen, line, back, button, good, watch, bad, plain, emphasis;
+        readonly Border body, top, foot;
+        readonly Brush clear = new SolidColorBrush(Color.FromArgb(0, 0, 0, 0));
+        Brush unit, picked, heading, card, bar; // the backgrounds at the chosen step
+        int solid = 100;
+        readonly Brush drop, chosen, line, back, dark, header, button, good, watch, bad, plain, emphasis;
         readonly Dictionary<ObjectBase, Tile> tiles = new Dictionary<ObjectBase, Tile>();
         readonly Dictionary<UnitFormation, Card> cards = new Dictionary<UnitFormation, Card>();
         readonly List<UIElement> shown = new List<UIElement>();
         readonly Dictionary<BoardKind, ToggleButton> filters = new Dictionary<BoardKind, ToggleButton>();
         readonly List<KeyValuePair<Button, Func<bool>>> actions = new List<KeyValuePair<Button, Func<bool>>>();
         readonly Dictionary<string, Geometry> glyphs = new Dictionary<string, Geometry>();
-        Button size, fold;
+        Button size, fold, fade;
         Entry pressed, marked;
         Point pressedAt;
         Held held;
@@ -191,13 +200,18 @@ namespace Sest.UiFixes
             host = Parse<Grid>(HostXaml);
             tools = Part<WrapPanel>(host, "Tools"); list = Part<WrapPanel>(host, "List"); scroll = Part<ScrollViewer>(host, "Scroll");
             status = Part<TextBlock>(host, "Status"); question = Part<StackPanel>(host, "Question"); yes = Part<Button>(host, "Yes");
+            top = Part<Border>(host, "Top"); foot = Part<Border>(host, "Foot");
             drop = Theme("Brush.Background.DropOver", 0x27, 0x7d, 0xcd); chosen = Theme("Brush.Border.FocusAccent", 0xc0, 0x4a, 0x3c);
             line = Theme("Brush.Border.Normal", 0x3f, 0x41, 0x47); back = Theme("Brush.Window.Background", 0x2b, 0x2d, 0x31);
             button = Theme("Brush.Button.Background", 0x39, 0x3d, 0x40); plain = Theme("Brush.Foreground.Normal", 0x94, 0x9a, 0xa1);
             emphasis = Theme("Brush.Foreground.Emphasis", 0xd5, 0xa8, 0x76);
+            dark = Theme("Brush.Window.BackgroundDark", 0x24, 0x26, 0x29); header = Theme("Brush.Window.Header", 0x1e, 0x1f, 0x22);
+            unit = back; picked = button; heading = header; card = bar = dark;
             good = Solid(0x63, 0xb9, 0x70); watch = Solid(0xd8, 0xa0, 0x3a); bad = Solid(0xd3, 0x5b, 0x55);
             for (DependencyObject up = VisualTreeHelper.GetParent(frame); up != null && !ReferenceEquals(up, window); up = VisualTreeHelper.GetParent(up))
                 if (up is ScrollViewer found) { outer = found; break; }
+            // The one background the game draws behind the contents of a window.
+            body = outer == null ? null : VisualTreeHelper.GetParent(outer) as Border;
 
             frame.Content = null;
             stock.Visibility = Visibility.Collapsed;
@@ -227,6 +241,7 @@ namespace Sest.UiFixes
         internal void Detach()
         {
             held = null; pressed = null;
+            if (solid != 100) body.SetResourceReference(Noesis.Border.BackgroundProperty, "Brush.Window.Background");
             if (outer != null) { outer.VerticalScrollBarVisibility = outerVertical; outer.HorizontalScrollBarVisibility = outerHorizontal; }
             if (!ReferenceEquals(frame.Content, host)) return;
             frame.Content = null;
@@ -243,6 +258,29 @@ namespace Sest.UiFixes
         {
             return root.FindName(name) as T ?? throw new MissingMemberException("Formation layout control " + name);
         }
+        // How much shows through is on the backgrounds only, never on the text.
+        // Two of them lie behind every text: the window's own and one more.
+        void Background(int percent)
+        {
+            if (body == null || solid == percent) return;
+            solid = percent;
+            if (percent == 100) body.SetResourceReference(Noesis.Border.BackgroundProperty, "Brush.Window.Background");
+            else body.Background = Faded(back, percent, 0x2b, 0x2d, 0x31);
+            unit = Faded(back, percent, 0x2b, 0x2d, 0x31); picked = Faded(button, Math.Max(percent, 70), 0x39, 0x3d, 0x40);
+            heading = Faded(header, percent, 0x1e, 0x1f, 0x22); bar = Faded(dark, percent, 0x24, 0x26, 0x29);
+            card = percent == 100 ? dark : clear;
+            top.Background = foot.Background = bar;
+            foreach (var shown in cards.Values) shown.Paint(this);
+            foreach (var shown in tiles.Values) shown.Paint(this);
+        }
+
+        static Brush Faded(Brush full, int percent, byte r, byte g, byte b)
+        {
+            if (percent == 100) return full;
+            var color = full is SolidColorBrush one ? one.Color : Color.FromRgb(r, g, b);
+            return new SolidColorBrush(Color.FromArgb((byte)(color.A * percent / 100), color.R, color.G, color.B));
+        }
+
         static Brush Solid(byte r, byte g, byte b) { return new SolidColorBrush(Color.FromRgb(r, g, b)); }
         Brush Theme(string key, byte r, byte g, byte b) { return window.TryFindResource(key) as Brush ?? Solid(r, g, b); }
 
@@ -281,6 +319,14 @@ namespace Sest.UiFixes
                 if (any) closed.UnionWith(cards.Keys);
             });
             size.Margin = new Thickness(8, 1, 1, 1);
+            if (body != null)
+            {
+                fade = Tool("Solid", "How much of the map shows through this window. Click: more, right click: less", null, () =>
+                {
+                    FormationBoard.Settings.Fade(); FormationBoard.SaveSettings();
+                });
+                fade.MouseRightButtonDown += (s, e) => { FormationBoard.Ask(() => { FormationBoard.Settings.Fade(back: true); FormationBoard.SaveSettings(); }); e.Handled = true; };
+            }
             Tool("Form up", "Bring the selected units together in one new formation", () => selected.Count > 1 && Blocked(Chosen()) == null, () => FormUp(Hold(Chosen(), null)))
                 .Margin = new Thickness(8, 1, 1, 1);
             Tool("Detach", "Take the selected units out of their formations", () => selected.Any(u => u.Formation != null), () => Leave(Chosen()));
@@ -477,6 +523,12 @@ namespace Sest.UiFixes
             foreach (var pair in filters)
                 if (pair.Value.IsChecked != settings.Shows(pair.Key)) pair.Value.IsChecked = settings.Shows(pair.Key);
             Label(size, settings.Compact ? "Detail" : "Compact");
+            if (fade != null)
+            {
+                Label(fade, settings.Background == 100 ? "Solid" : "Solid " + settings.Background + " %");
+                fade.IsEnabled = !FormationBoard.Popped;
+                Background(FormationBoard.Popped ? 100 : settings.Background);
+            }
             Label(fold, cards.Count > 0 && cards.Keys.All(closed.Contains) ? "Unfold all" : "Fold all");
             foreach (var pair in actions) { bool can = pair.Value(); if (pair.Key.IsEnabled != can) pair.Key.IsEnabled = can; }
         }
@@ -502,7 +554,7 @@ namespace Sest.UiFixes
             Wire(tile, root, () => { if (tile.Unit != null) main.SelectUnitCommand.Execute(tile.Unit); }, () => main.OpenContextMenuCommand.Execute(tile.Unit));
             // The full reading is written when the mouse comes over the tile.
             root.MouseEnter += (s, e) => { if (held == null) root.ToolTip = Reading(tile.Unit); };
-            tiles[unit] = tile;
+            tiles[unit] = tile; tile.Paint(this);
             return tile;
         }
 
@@ -580,7 +632,7 @@ namespace Sest.UiFixes
             {
                 Formation = formation, Row = formation, Root = root, Line = Part<Rectangle>(root, "Line"), Glyph = Part<Path>(root, "Glyph"), Arrow = Part<Path>(root, "Arrow"),
                 Title = Part<TextBlock>(root, "Title"), Summary = Part<TextBlock>(root, "Summary"), Motion = Part<TextBlock>(root, "Motion"),
-                State = Part<TextBlock>(root, "State"), Control = Part<Button>(root, "Control"), Tiles = Part<WrapPanel>(root, "Tiles")
+                State = Part<TextBlock>(root, "State"), Control = Part<Button>(root, "Control"), Tiles = Part<WrapPanel>(root, "Tiles"), Head = Part<Grid>(root, "Head")
             };
             Wire(card, Part<Grid>(root, "Head"), () => { var leader = formation.LeaderStation?.UnitObject; if (leader != null) main.SelectUnitCommand.Execute(leader); },
                 () => { if (!formation._isDisbanded) main.OpenContextMenuCommand.Execute(formation); });
@@ -591,7 +643,7 @@ namespace Sest.UiFixes
                 FormationBoard.Ask(() => formation.SelectedControlMode = (UnitFormation.ControlMode)(((int)formation.SelectedControlMode + 1) % 3));
                 e.Handled = true;
             };
-            cards[formation] = card;
+            cards[formation] = card; card.Paint(this);
             return card;
         }
 

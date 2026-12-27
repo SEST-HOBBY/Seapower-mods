@@ -19,15 +19,18 @@ static class FormationBoardTests
     static void Settings()
     {
         var s = new BoardSettings();
-        Same(s.Encode(), "shown=63;tiles=detail", "a new player sees everything in detail");
+        Same(s.Encode(), "shown=63;tiles=detail;back=100", "a new player sees everything in detail");
         s.Toggle(BoardKind.Bases); s.ToggleSize();
         Check(!s.Shows(BoardKind.Bases) && s.Shows(BoardKind.Ships) && s.Compact, "one kind hidden, small tiles");
         var again = new BoardSettings(); again.Restore(s.Encode() + "\r\n");
         Same(again.Encode(), s.Encode(), "the saved line reads back");
+        foreach (int step in new[] { 75, 50, 25, 100 }) { s.Fade(); Same(s.Background, step, "more see-through, then solid again"); }
+        s.Fade(back: true); Same(s.Background, 25, "right click goes the other way");
+        again.Restore(s.Encode()); Same(again.Background, 25, "the background is saved");
         s.Only(BoardKind.Aircraft); Same(s.Shown, BoardKind.Aircraft, "right click shows only that kind");
         s.Only(BoardKind.Aircraft); Same(s.Shown, BoardKind.All, "the same again shows all");
-        foreach (string bad in new[] { null, "", "junk", "shown=64", "shown=-1", "shown=x;tiles=huge" })
-        { again.Restore(bad); Same(again.Encode(), "shown=63;tiles=detail", "unreadable settings fall back to the defaults (" + bad + ")"); }
+        foreach (string bad in new[] { null, "", "junk", "shown=64", "shown=-1", "shown=x;tiles=huge", "back=0", "back=60", "back=-25" })
+        { again.Restore(bad); Same(again.Encode(), "shown=63;tiles=detail;back=100", "unreadable settings fall back to the defaults (" + bad + ")"); }
     }
 
     static BoardDrag Drag(int units, Action<Box> change = null)
@@ -142,7 +145,7 @@ static class FormationBoardTests
         }
         // The parts the code looks for, by the text they are looked for in.
         string source = string.Join("", texts.Values);
-        foreach (string name in new[] { "Tools", "List", "Scroll", "Status", "Question", "Yes", "No", "Glyph", "Head", "Open", "Arrow", "Title", "Summary", "Motion", "State", "Control", "Tiles", "Line", "Flag", "Leader", "More", "Class", "Fuel", "Hull" })
+        foreach (string name in new[] { "Tools", "Top", "Foot", "List", "Scroll", "Status", "Question", "Yes", "No", "Glyph", "Head", "Open", "Arrow", "Title", "Summary", "Motion", "State", "Control", "Tiles", "Line", "Flag", "Leader", "More", "Class", "Fuel", "Hull" })
             Check(source.Contains("Name='" + name + "'"), "part " + name);
     }
 

@@ -13,27 +13,38 @@ namespace Sest.UiFixes
 
     public enum BoardAction { None, Join, TargetJoins, FormUp, Reorder, Detach }
 
-    // What the player saved: which kinds show, and small or detailed tiles.
+    // What the player saved: which kinds show, small or detailed tiles, and how
+    // solid the background is.
     public sealed class BoardSettings
     {
         public BoardKind Shown { get; private set; } = BoardKind.All;
         public bool Compact { get; private set; }
+        // Percent. Text, symbols and frames stay solid at every step.
+        public int Background { get; private set; } = 100;
+        static readonly int[] steps = { 100, 75, 50, 25 };
 
         public bool Shows(BoardKind kind) { return kind == BoardKind.None || (Shown & kind) != 0; }
         public void Toggle(BoardKind kind) { Shown = (Shown ^ kind) & BoardKind.All; }
         public void ToggleSize() { Compact = !Compact; }
+        // The next step, more see-through or (right click) less, round and round.
+        public void Fade(bool back = false)
+        {
+            int at = Array.IndexOf(steps, Background);
+            Background = steps[(at + (back ? steps.Length - 1 : 1)) % steps.Length];
+        }
 
         // Right click on a filter: only this kind; the same again: all of them.
         public void Only(BoardKind kind) { Shown = Shown == kind ? BoardKind.All : kind; }
 
         public string Encode()
         {
-            return "shown=" + ((int)Shown).ToString(CultureInfo.InvariantCulture) + ";tiles=" + (Compact ? "compact" : "detail");
+            return "shown=" + ((int)Shown).ToString(CultureInfo.InvariantCulture) + ";tiles=" + (Compact ? "compact" : "detail") +
+                ";back=" + Background.ToString(CultureInfo.InvariantCulture);
         }
 
         public void Restore(string text)
         {
-            Shown = BoardKind.All; Compact = false;
+            Shown = BoardKind.All; Compact = false; Background = 100;
             foreach (string part in (text ?? "").Split(new[] { ';', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 int at = part.IndexOf('=');
@@ -42,6 +53,8 @@ namespace Sest.UiFixes
                 if (key == "tiles") Compact = value == "compact";
                 else if (key == "shown" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int mask) && mask <= (int)BoardKind.All)
                     Shown = (BoardKind)mask;
+                else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && Array.IndexOf(steps, solid) >= 0)
+                    Background = solid;
             }
         }
     }

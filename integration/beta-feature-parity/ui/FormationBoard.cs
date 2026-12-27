@@ -40,6 +40,8 @@ namespace Sest.UiFixes
         static Button ownButton;
         static float nextRefresh;
         static bool settingsLoaded;
+        // In a desktop window of its own there is nothing of the game behind it.
+        internal static bool Popped { get; private set; }
 
         static string Folder
         {
@@ -146,6 +148,7 @@ namespace Sest.UiFixes
             var model = main.FormationManager; var game = MainGameView.Instance;
             if (model == null || game == null) return null;
             bool popped = (bool)popContains.Invoke(null, new object[] { model });
+            Popped = popped;
             // The window's own switch is off: nothing to look for.
             if (!popped && game.FindName("FormationManagerWindow") is ToggleButton open && open.IsChecked != true) return null;
             var root = popped ? popRoot.GetValue(null, null) as FrameworkElement : game;

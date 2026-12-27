@@ -91,7 +91,8 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
 - MNO's own Formation Manager layout (27 December, owner's request; not yet
   played). `ui/FormationBoard*.cs` put compact cards and tiles into the game's
   own Formation Manager window: type filters, Compact / Detail, Fold all, Form
-  up, Detach, Rejoin, Lead, Free / Tight / Hold, EMCON, and drag and drop to
+  up, Detach, Rejoin, Lead, Free / Tight / Hold, EMCON, a see-through
+  background (100, 75, 50, 25 %; text stays solid), and drag and drop to
   join, reorder, split and merge formations (merging two asks first). The
   title-bar button goes Enhanced UI, MNO UI, Stock UI; Enhanced stays the
   default while Group Manager is installed, and without it the window opens in
