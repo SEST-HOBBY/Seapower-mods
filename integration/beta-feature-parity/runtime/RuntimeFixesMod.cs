@@ -335,6 +335,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
 			// battle took (SalvosFlyOn.cs). Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "SalvosFlyOn", "1") == "1") SalvosFlyOn.Start(assembly);
+			// Default on: WorldMovesOn=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// clock, ships and aircraft waiting while the player fights a battle.
+			// On, its clock runs on by the time the battle took before the
+			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
 			// Default on: DecoyRounds=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving a decoy (MALD) the warhead of an ordinary missile in the
 			// battles it settles itself (DecoyRounds.cs).

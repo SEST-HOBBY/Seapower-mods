@@ -679,11 +679,15 @@ at the release point the boxes become rounds (postfix on `ShootersEngaged`), and
 box already flying in a save does at the next step. `PalletStrikes=0` leaves it out.
 `runtime/SalvosFlyOn.cs` moves missiles in flight on by the hours a played battle
 took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
-step lands them. Aircraft, ships and the clock stay as DCM has them.
-`SalvosFlyOn=0` leaves it out. `runtime/DecoyRounds.cs` takes the warhead off a
+step lands them. `SalvosFlyOn=0` leaves it out. `runtime/WorldMovesOn.cs` runs the
+clock itself on by those hours, by DCM's own `CampaignSim.Advance`, between the
+battle and the campaign map (postfix on `BrokenObjectsWatch.AfterBattle`). Those who
+fought hold still meanwhile, what counts from the battle's end is moved on too, and
+the clock stops at a new contact; missiles then fly the rest by `SalvosFlyOn`.
+`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
 missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
-it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. All three in
-`tests/PalletStrikesTests.cs`.
+it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
+missiles and the decoys are in `tests/PalletStrikesTests.cs`.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
