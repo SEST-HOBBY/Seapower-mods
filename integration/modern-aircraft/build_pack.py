@@ -58,7 +58,7 @@ from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # n
                                   provider_of, winning)
 from review_data import FLIGHT_DATA, LOADOUTS  # noqa: E402
 sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
-from own_aircraft import OWN  # noqa: E402
+from own_aircraft import OWN, OWN_ROUNDS  # noqa: E402
 
 STUB_DIR = "aircraft_overwrite"
 STUB_SUFFIX = "_SEST_review"
@@ -137,7 +137,9 @@ def ammo(aid):
     """(type, mass) of an ammunition id as the collection resolves it, or None."""
     key = aid.lower()
     if key not in _AMMO:
-        eff = effective(f"ammunition/{aid}.ini", exclude=EXCLUDE)
+        # MNO's own rounds (own_aircraft.py) may not be on disk yet: SEST_World_Campaign can build later.
+        own = OWN_ROUNDS.get(aid)
+        eff = effective(f"ammunition/{own['base'] if own else aid}.ini", exclude=EXCLUDE)
         if eff is None:
             _AMMO[key] = None
         else:
@@ -145,6 +147,7 @@ def ammo(aid):
             for sec in eff.order:
                 typ = typ or eff.get(sec, "Type")
                 mass = mass or eff.get(sec, "Mass")
+            mass = own and own["keys"].get("General", {}).get("Mass") or mass
             _AMMO[key] = ((typ or "").strip(), number(mass, 0.0))
     return _AMMO[key]
 

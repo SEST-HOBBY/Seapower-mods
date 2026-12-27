@@ -183,6 +183,8 @@ class OwnAircraftTests(unittest.TestCase):
 
     def test_each_box_carries_what_its_missile_does(self):
         for uid, a in own_aircraft.OWN_ROUNDS.items():
+            if "round" not in a:
+                continue
             text = next((ROOT / "mods-source").glob(f"*/ammunition/{a['round']}.ini")).read_text(encoding="utf-8")
             keys = {k: v for section in a["keys"].values() for k, v in section.items()}
 
@@ -240,6 +242,61 @@ class OwnAircraftTests(unittest.TestCase):
         self.assertIn("1MNO_EU_TornadoTaurus", dict(check_weapon_employment.weapon_blocks(text)))
         text = (PACK / "aircraft/raf_f-35b.ini").read_text(encoding="utf-8")
         self.assertIn("DateBased_AMRAAM=", preflight.alias_bases(text))
+
+    def test_the_indian_missiles_reach_as_far_as_the_rounds_they_follow(self):
+        def reach(rid):
+            path = next((ROOT / "mods-source").glob(f"*/ammunition/{rid}.ini"))
+            return float(re.search(r"^MaxLaunchRange=([\d.]+)", path.read_text(encoding="utf-8"), re.M)[1])
+        for uid, a in own_aircraft.OWN_ROUNDS.items():
+            if "same_range_as" in a:
+                ours = a["keys"].get("Guidance", {}).get("MaxLaunchRange") or reach(a["base"])
+                self.assertEqual(float(ours), reach(a["same_range_as"]), uid)
+        # Iran's published 200 km, not the C-802AK's.
+        self.assertEqual(own_aircraft.OWN_ROUNDS["mno_qader"]["keys"]["Guidance"]["MaxLaunchRange"], "108")
+
+    def test_each_fit_of_ours_hangs_known_rounds_on_racks_and_stations_that_exist(self):
+        rounds = {p.stem.lower() for p in (ROOT / "mods-source").glob("*/ammunition/*.ini")} | {
+            p.stem.lower() for p in (ROOT / "mods-source/_vanilla/original/ammunition").glob("*.ini")} | set(
+            own_aircraft.OWN_ROUNDS)
+        for uid, a in own_aircraft.OWN.items():
+            keys = a.get("keys", {})
+            for name, fit in keys.items():
+                m = re.fullmatch(r"WeaponSystem(\d)([A-Z]\w+)", name)
+                if not m:
+                    continue
+                base = re.search(rf"^\[WeaponSystem{m[1]}\].*?(?=^\[)", b.text_of(a["base"]), re.M | re.S)
+                table = (base[0] if base else "") + "".join(
+                    f"\n{k}=" for k in keys.get(f"WeaponSystem{m[1]}", {}))
+                for key, value in fit.items():
+                    if key.startswith("Station"):
+                        store, _, rack = value.partition("|")
+                        self.assertIn(store.lower(), rounds, f"{uid} {name}")
+                        self.assertIn(f"\n{key}=", table, f"{uid} {name}")
+                        if rack:
+                            self.assertIn(f"\n{rack}Positions=", table, f"{uid} {name}")
+
+    def test_the_brahmos_is_carried_singly_and_leaves_the_aircraft_within_its_maximum_weight(self):
+        keys = own_aircraft.OWN["ind_su-30mki"]["keys"]
+        fit = [v.split("|")[0] for n in ("WeaponSystem1AntiShipBrahMos", "WeaponSystem2AntiShipBrahMos")
+               for k, v in keys[n].items() if k.startswith("Station")]
+        self.assertEqual(fit.count("mno_brahmos_a"), 1)
+        mass = {"mno_brahmos_a": 2500, "su_aa-12_1": 190, "wp_aa-11": 105}
+        fuel = float(re.search(r"^MaxFuel=([\d.]+)", b.text_of("wp_su-30sm"), re.M)[1])
+        # The lower of the two published maximum take-off weights (milavia.net; 38,800 kg elsewhere).
+        self.assertLess(float(keys["Performance"]["EmptyMass"]) + fuel + sum(mass[s] for s in fit), 34000)
+
+    def test_the_tactics_school_is_a_second_squadron(self):
+        text = (PACK / "aircraft/ind_su-30mki_squadrons.ini").read_text(encoding="utf-8")
+        self.assertIn("NumberOfSquadrons=2\n", text)
+        self.assertIn("[Squadron2]\n", text)
+        names = (PACK / "language_en/aircraft_names.ini").read_text(encoding="utf-8")
+        self.assertIn("\nSquadron2=Su-30MKI TACDE", names)
+
+    def test_nations_that_had_no_modern_fighter_can_buy_one(self):
+        for nation, uids in {"India": {"ind_su-30mki", "ind_mig-29upg", "ind_mig-29k"}, "Vietnam": {"vn_su-30mk2"},
+                             "Indonesia": {"idn_su-30mk2"}, "Algeria": {"alg_su-35"}, "Iran": {"ir_su-35"},
+                             "China": {"plaaf_su-30mkk_blue"}}.items():
+            self.assertLessEqual(uids, {r["unit"] for r in self.world["catalogue"] if r["nation"] == nation})
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]

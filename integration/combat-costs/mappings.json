@@ -969,6 +969,46 @@
       "basis": "The same Il-76MD with missile pallets (an alias of wp_il-76md); copies its estimate, the pallet fit adds no base price"
     },
     {
+      "target": "ind_su-30mki",
+      "source": "wp_su-30sm",
+      "basis": "The Su-30SM's older sister under India's flag (an alias of wp_su-30sm); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29upg",
+      "source": "wp_mig-29smt_918",
+      "basis": "The same upgraded MiG-29 under India's flag (an alias of wp_mig-29smt_918); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29k",
+      "source": "wp_mig-29k_941",
+      "basis": "The same MiG-29K under India's flag (an alias of wp_mig-29k_941); copies its estimate"
+    },
+    {
+      "target": "vn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Vietnam's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "idn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Indonesia's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "alg_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Algeria's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "ir_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Iran's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "plaaf_su-30mkk_blue",
+      "source": "wp_su-30m",
+      "basis": "The same Su-30MKK under China's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
       "target": "usaf_b-21_raider",
       "basis": "B-21 Raider: the Air Force's average procurement unit cost requirement for a 100-aircraft buy, USD 550M in base-year 2010 dollars, which the Air Force restates as USD 692M in 2022 dollars (B-21 fact sheet); a cost cap, not a contract price (lot prices are classified)",
       "estimate": {
