@@ -64,8 +64,9 @@ class GcoCampaignList(unittest.TestCase):
         # classes of the computer's landings follow GCO's own bases and navies; the
         # start page's unit lists sort by a heading in GCO only; the dates of
         # reinforcements, the player's next division and its port are GCO's own rules;
-        # neutral countries join only wars with the player's own line-up.
-        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs",
+        # neutral countries join only wars with the player's own line-up;
+        # the hull prices and the points of a ship start are for its ships alone.
+        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldHullPrices.cs",
                                 "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldSites.cs", "WorldStartPages.cs", "WorldUnitLists.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.

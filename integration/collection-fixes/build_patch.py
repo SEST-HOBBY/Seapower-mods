@@ -1102,6 +1102,7 @@ def main():
     profiles, restored_profiles = build_combat_systems()
     restored, tuned, skipped, added_launchers = build_ciws()
     extended = build_extends()
+    dated = build_fit_dates()
     russian = build_russian_registrations()
     built.extend(build_land_variants())
     navies = build_navy_stubs()
@@ -1143,6 +1144,7 @@ def main():
     for line in ciws_ladder_notice():
         print("  ! " + line)
     print(f"  + {len(extended)} hulls given a combat system by #!extend")
+    print(f"  + {len(dated)} fit(s) dated before their ship, moved to its year: {', '.join(dated)}")
     ships = [u for kind, u in russian if kind == "vessels"]
     planes = [u for kind, u in russian if kind == "aircraft"]
     print(f"  + {len(ships)} hulls and {len(planes)} aircraft registered to the Russian "
@@ -3839,6 +3841,42 @@ def build_extends():
                 + combat.combat_block(profile, "SEST Collection Fixes"))
         (out_dir / f"{uid}_CombatSystems_SEST.ini").write_text(body, encoding="utf-8")
         built.append(uid)
+    return built
+
+
+# A fit dated decades before its ship. The Hypersonic Waverider Suite's Los
+# Angeles (Block 111E) enters service in 2028 (its variants file), and its
+# "Late" fit still carries the 1985 of the boat it was copied from, so Global
+# Command Operations lists a 2028 boat with a 1985 version (a player's report,
+# 26 Dec 2026). One key, by #!extend; nothing else of the author's changes.
+# {unit: (mod, fit, the author's year, the ship's year)}
+FIT_DATES = {
+    "usn_ssn_los_angeles_111e": ("3856830765", "Late", 1985, 2028),
+}
+
+
+def build_fit_dates():
+    """vessels_overwrite/<id>_fit_dates_SEST.ini for every ship in FIT_DATES."""
+    out_dir = OUT / "vessels_overwrite"
+    for stale in out_dir.glob("*_fit_dates_SEST.ini"):
+        stale.unlink()
+    built = []
+    for uid, (mod, fit, was, year) in sorted(FIT_DATES.items()):
+        folder = MODS / mod / "vessels"
+        dated = re.findall(rf"^LoadoutDate_{fit}\s*=\s*(\d{{4}})", read_file(folder / f"{uid}.ini"), re.M)
+        if dated != [str(was)]:
+            print(f"  {uid}: its author now dates the {fit} fit {', '.join(dated) or 'not at all'} - "
+                  "no patch written; drop it from FIT_DATES")
+            continue
+        service = {int(y) for y in re.findall(r"^ServiceDate\s*=\s*(\d{4})", read_file(folder / f"{uid}_variants.ini"), re.M)}
+        if service != {year}:
+            sys.exit(f"{uid}: {mod} now gives it service from {sorted(service)}, not {year} - re-check FIT_DATES")
+        (out_dir / f"{uid}_fit_dates_SEST.ini").write_text(
+            f"#!extend vessels/{uid}.ini\n\n"
+            f"# SEST Collection Fixes: {mod} dates this ship's {fit} fit {was}, but the ship\n"
+            f"# enters service in {year}. The fit's year only.\n"
+            f"[WeaponSystems]\nLoadoutDate_{fit}={year}\n", encoding="utf-8")
+        built.append(f"{uid} ({fit}, {was} to {year})")
     return built
 
 
