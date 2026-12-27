@@ -16,8 +16,17 @@ Special squadrons, whose missiles are still in test:
 - rok_kf21_blk2: the 52nd Test and Evaluation Group with the ground attack fits
   of KF-21 Block II, in test from 2027, and the Cheonryong cruise missile.
 
-The two missiles are aliases of rounds the collection has, so they look like
-the LRASM and the Taurus, and their mass and price are those rounds' figures.
+The missiles are aliases of rounds the collection has and look like them: the
+Type 25 like the LRASM, the Cheonryong like the Taurus, the AAM-5 like the
+IRIS-T, the SLAM-ER like the Harpoon it grew from, HACM like the Blackbeard.
+Unless a line says otherwise their mass and price are those rounds' figures.
+
+- mno_agm-84h: the collection's own SLAM-ER (usn_agm_84k) is steered by radio
+  and needs an AWW-13 pod the F-15K model does not have. Ours finds the target
+  area by itself, as the JASSM does, and homes on the target's heat. Turkey's
+  F-16 carries it too (modern-aircraft/review_europe.py).
+- mno_hacm: its figures are not published. Range is the 1,000 nmi one source
+  reports, speed "above Mach 5", price that of the AGM-183A.
 
 Sources
   https://theaviationist.com/2025/01/16/japan-additional-agm-158-jassm-er-fms/
@@ -28,6 +37,10 @@ Sources
   https://theaviationist.com/2024/11/22/south-korean-f-15k-upgrade-fms/
   https://www.flightglobal.com/fixed-wing/south-korea-fast-tracks-kf-21-ground-attack-capability/164147.article
   https://en.wikipedia.org/wiki/KALCM_Cheonryong
+  https://militarnyi.com/en/news/japanese-f-2-fighter-jets-equipped-with-new-aam-5-air-to-air-missiles/
+  https://www.globalmilitary.net/missiles/aam-5/
+  https://en.wikipedia.org/wiki/AGM-84H/K_SLAM-ER
+  https://military-history.fandom.com/wiki/Hypersonic_Attack_Cruise_Missile
 """
 
 GPS = {"Type": "Radar", "SystemName": "GPS_Receiver", "Mount": "Dummy", "ModuleType": "Sensor"}
@@ -38,7 +51,7 @@ def stations(numbers, store):
     return {f"Station{n}": store for n in numbers}
 
 
-F15JSI_AIR = {**READY, **stations((1, 2, 5, 6), "jp_aam-3"), **stations((7, 8, 9, 10), "jp_aam-4")}
+F15JSI_AIR = {**READY, **stations((1, 2, 5, 6), "mno_jp_aam5"), **stations((7, 8, 9, 10), "jp_aam-4")}
 F2_HIDE = ("Outer_AAM_Pylon_Left,Outer_AAM_Pylon_Right,LAU_Outer_Right,LAU_Outer_Left,LAU_Inner_Right,"
            "LAU_Inner_Left,Pave_Sniper_Pylon,TwinRail_Outer_Left,TwinRail_Outer_Right,TwinRail_Inner_Left,"
            "TwinRail_Inner_Right")
@@ -108,12 +121,15 @@ OWN = {
                        "service yet.",
         "squadron": "KF-21 52nd Test and Evaluation Group,KF-21", "callsign": "Boramae",
         "keys": {
-            "WeaponSystems": {"AvailableLoadouts": "MNO_PAC_KF21_CHEONRYONG,MNO_PAC_KF21_SDB,MNO_PAC_KF21_GBU12,"
-                                                   "MNO_PAC_KF21_AIR"},
+            "WeaponSystems": {"AvailableLoadouts": "MNO_PAC_KF21_CHEONRYONG,MNO_PAC_KF21_SDB,"
+                                                   "MNO_PAC_KF21_LJDAM,MNO_PAC_KF21_GBU12,MNO_PAC_KF21_AIR"},
             "WeaponSystem1MNO_PAC_KF21_CHEONRYONG": {
                 **KF21_METEOR, **KF21_IRIST, **stations((15, 16), "mno_ko_cheonryong|MNO_Cheonryong")},
             "WeaponSystem1MNO_PAC_KF21_SDB": {
                 **KF21_METEOR, **KF21_IRIST, **stations((15, 16), "usn_gbu-39_quad|MNO_SDB")},
+            # The GBU-54 is a GBU-12's 500 lb bomb with another nose and tail, and takes its rack.
+            "WeaponSystem1MNO_PAC_KF21_LJDAM": {
+                **KF21_METEOR, **KF21_IRIST, **stations((13, 14, 15, 16), "usaf_gbu-54|MNO_GBU12")},
             "WeaponSystem1MNO_PAC_KF21_GBU12": {
                 **KF21_METEOR, **KF21_IRIST, **stations((13, 14, 15, 16), "usn_gbu-12d|MNO_GBU12")},
         },
@@ -129,7 +145,8 @@ OWN = {
             "SensorSystem3": {"SystemName": "AN/ALQ-250_EPAWSS(ESM)"},
             "SensorSystem4": {"SystemName": "AN/ALQ-250_EPAWSS(ECM)"},
             "WeaponSystems": {"AvailableLoadouts": "AirToAir,AirToAirLongRange,MNO_PAC_F15K_TAURUS,"
-                                                   "MNO_PAC_F15K_HARPOON"},
+                                                   "MNO_PAC_F15K_SLAMER,MNO_PAC_F15K_HARPOON,"
+                                                   "MNO_PAC_F15K_LJDAM"},
         },
     },
 }
@@ -156,13 +173,47 @@ OWN_ROUNDS = {
             "WarheadData": {"Power": "60"},
         },
     },
+    "mno_jp_aam5": {
+        "base": "eu_iris-t",
+        "name": "AAM-5,AAM-5,Short Range AAM,Japan's own short-range heat-seeking missile, in service on the F-15J since "
+                "2004. Vanes in its exhaust turn it hard, and it reaches about 35 km. Shown with the IRIS-T's shape.",
+        "keys": {
+            "General": {"Mass": "95", "AirLaunched": "True", "IOCDate": "2004", "FOCDate": "2004",
+                        "WeaponCosts": "400000", "CurrentYearCost": "400000"},
+            "Guidance": {"MaxLaunchRange": "18.9", "MaxVelocity": "1720"},
+        },
+    },
+    "mno_agm-84h": {
+        "base": "usn_agm-84n",
+        "name": "AGM-84H SLAM-ER,SLAM-ER,Land Attack,The land attack missile that grew out of the Harpoon. It flies low "
+                "to its target for up to 270 km and homes on its heat. South Korea's F-15Ks and Turkey's F-16s carry "
+                "it. Shown with the Harpoon's shape.",
+        "keys": {
+            "General": {"Mass": "675", "AmmoPoints": "3000", "IOCDate": "2000", "FOCDate": "2000",
+                        "WeaponCosts": "1300000", "CurrentYearCost": "2500000"},
+            "Guidance": {"GuidanceType": "1", "Retargetable": "True", "MaxLaunchRange": "146",
+                         "SeekerActiveRange": "0", "SeekerPassiveRange": "8", "NightVisionLevel": "1.0",
+                         "SecondaryPassiveRadarGuidanceType": "None"},
+        },
+    },
+    "mno_hacm": {
+        "base": "usn_ahm_blackbeard",
+        "name": "HACM,HACM,Hypersonic Strike,The Hypersonic Attack Cruise Missile flies faster than Mach 5 on a scramjet. "
+                "The United States and Australia develop it together, and an Australian Super Hornet dropped the first "
+                "test round in October 2026. Its figures here are estimates. Shown with the Blackbeard's shape.",
+        "keys": {
+            "General": {"IOCDate": "2028", "FOCDate": "2028", "WeaponCosts": "6720000", "CurrentYearCost": "8700000"},
+            "Guidance": {"Retargetable": "True", "MaxLaunchRange": "1000"},
+        },
+    },
 }
 
 OWN_LOADOUTS = {
-    "MNO_PAC_F15JSI_AIR": "Air-to-Air AAM-4 + AAM-3",
+    "MNO_PAC_F15JSI_AIR": "Air-to-Air AAM-4 + AAM-5",
     "MNO_PAC_F15JSI_JASSM": "Standoff Strike JASSM-ER",
     "MNO_PAC_F2_TYPE25": "Anti-Ship Type 25",
     "MNO_PAC_KF21_CHEONRYONG": "Standoff Strike Cheonryong",
     "MNO_PAC_KF21_SDB": "Strike GBU-39 (8)",
+    "MNO_PAC_KF21_LJDAM": "Strike GBU-54 Laser JDAM (4)",
     "MNO_PAC_KF21_GBU12": "Strike GBU-12 (4)",
 }

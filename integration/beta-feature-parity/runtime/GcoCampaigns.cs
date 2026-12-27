@@ -23,15 +23,22 @@ internal static class GcoCampaigns
     // line-up's code. Made from GCO's campaign.json in memory, never a file.
     internal const string LineupPrefix = "sest.world_sandbox_2028.sides.";
 
-    private static readonly string[] Ids = { World, NorthernFlank, NorthernSeaRoute };
-    private static readonly string[] Titles = { WorldTitle, NorthernFlankTitle, NorthernSeaRouteTitle };
+    // GCO's lessons (WorldTutorial.cs), made from GCO's campaign.json in memory too.
+    internal const string Tutorial = "sest.world_sandbox_2028.tutorial";
+    internal const string TutorialTitle = "Global Command Operations: Tutorial";
+
+    private static readonly string[] Ids = { World, NorthernFlank, NorthernSeaRoute, Tutorial };
+    private static readonly string[] Titles = { WorldTitle, NorthernFlankTitle, NorthernSeaRouteTitle, TutorialTitle };
 
     internal static bool Is(string id) => id != null && (Array.IndexOf(Ids, id) >= 0 || IsLineup(id));
 
     internal static bool IsLineup(string id) => id != null && id.StartsWith(LineupPrefix, StringComparison.Ordinal);
 
-    // GCO's whole world, with its own sides or the player's.
-    internal static bool IsWorld(string id) => id == World || IsLineup(id);
+    // GCO's whole world, with its own sides or the player's, and as a tutorial.
+    internal static bool IsWorld(string id) => id == World || id == Tutorial || IsLineup(id);
+
+    // The campaign a line-up or the tutorial is made from, whose files beside campaign.json they use.
+    internal static string MadeFrom(string id) => IsWorld(id) ? World : id;
 
     // The campaign's menu name; GCO's for any id that is not one of these.
     internal static string Title(string id)

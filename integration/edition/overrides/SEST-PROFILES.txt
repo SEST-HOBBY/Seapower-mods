@@ -4,8 +4,9 @@ WHAT MNO NEEDS
 - Sea Power 0.9.3 on Windows, default 261116 or stable public beta
   261216 (Keel reports 261216b). Dynamic Campaign Mod 1.0.7.
 - Beta adds local weather for sensors, planning-map topography and
-  F11 campaign totals. [CT] UNREP runs on both, [CT] TRAM on
-  Default only.
+  F11 campaign totals. Resupply at sea: [CT] UNREP Beta on the
+  beta, [CT] UNREP on Default; keep both on. [CT] TRAM on Default
+  only.
 - Keel - Sea Power Mod Loader (Workshop 3835527459), 0.9.0 or
   later. Keel starts MNO's plugins and every other code mod.
 - MNO Loader (3857664985), MNO's companion Workshop item (listed under

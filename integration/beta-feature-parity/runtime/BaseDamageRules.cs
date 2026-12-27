@@ -49,6 +49,14 @@ internal static class BaseDamageRules
         };
     }
 
+    // A message about a strike: "Falcon 4: Air strike on <base>: <result>." to
+    // its own side, the same without the flight to the other. The report keeps
+    // that sentence, but for a place the Admiralty named, where it has its own.
+    internal const string StrikeMark = " strike on ";
+    internal static bool TellsOf(string message, string told, string target, bool site) =>
+        site ? !string.IsNullOrEmpty(target) && message.IndexOf(StrikeMark + target + ": ", StringComparison.Ordinal) >= 0
+            : told.Length > 0 && message.EndsWith(told, StringComparison.Ordinal);
+
     internal static bool Same(Hit a, Hit b) => a != null && b != null && a.Field == b.Field && a.Destroyed == b.Destroyed && a.Hours == b.Hours && a.Aboard == b.Aboard;
 
     // The second line of the report's stamp, as a strike's own paper says it

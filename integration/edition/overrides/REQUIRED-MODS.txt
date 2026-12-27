@@ -7,7 +7,7 @@ Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against;
 MOD-LIST.txt says what each mod is for and what changed.
 
-212 Workshop items. The first group each supply a file a mission or
+213 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -228,15 +228,18 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (12), and left in the order
+Also enabled while this was built (13), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
-[CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2.
-UNREP runs on both game versions, TRAM on the default one only.
+[CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2,
+[CT] UNREP Beta in 1.2.15. Keep both UNREP items on: UNREP Beta
+runs on the public beta, the regular one on the default version.
+TRAM runs on the default version only.
 
 3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
+3864104394    library                          [CT] UNREP Beta
 3774105087    library                          Automatic SAR
 3839698527    library                          Controls & Settings
 3849094699    library                          DCM Construction Extension

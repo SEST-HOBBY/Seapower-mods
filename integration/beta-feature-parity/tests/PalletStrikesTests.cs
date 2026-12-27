@@ -19,6 +19,7 @@ using System.Runtime.Serialization;
 //    strike already on its way flies on at 500 kn, and it hits as 256 do.
 // 4. SalvosFlyOn.cs: a battle's result brought in by DCM's own Battles.Apply
 //    moves the missiles on by the hours it took.
+// 5. DecoyRounds.cs: the MALD decoys lose the warhead DCM gave them.
 // No Unity, nothing drawn, no battle fought.
 // Usage: PalletStrikesTests <flat refs> <SEST.RuntimeFixes.dll> <DynamicCampaignMod.dll> <campaign.json> <mods-source> <SEST_Integration>
 static class PalletStrikesTests
@@ -77,7 +78,7 @@ static class PalletStrikesTests
         {
             Set(spec, "Category", Enum.Parse(T("Core.Data.AmmoCategory"), "Missile"));
             Set(spec, "Asuw", true); Set(spec, "Land", file("General", "LandAttackCapability").Trim().Length > 0);
-            Set(spec, "RangeNm", Number(file, "Guidance", "MaxLaunchRange")); Set(spec, "SpeedKnots", Number(file, "Guidance", "MaxVelocity")); Set(spec, "Power", Number(file, "WarheadData", "Power"));
+            Set(spec, "RangeNm", Number(file, "Guidance", "MaxLaunchRange")); Set(spec, "SpeedKnots", Number(file, "Guidance", "MaxVelocity")); Set(spec, "Power", Number(file, "WarheadData", "Power") is double stated && stated > 0 ? stated : 25.0);
             Set(spec, "TerminalKnots", Get(spec, "SpeedKnots")); Set(spec, "AltitudeFt", Number(file, "Guidance", "SeaSkimmingAlt")); Set(spec, "WeightKg", Number(file, "General", "Mass"));
         }
         return spec;
@@ -234,6 +235,25 @@ static class PalletStrikesTests
             object plain = Spec(ammo), now = Call(own, "Weapon", ammo);
             Check(((double)Get(plain, "SpeedKnots")).Equals(Get(now, "SpeedKnots")) && ((double)Get(plain, "Power")).Equals(Get(now, "Power")), ammo + " is as DCM read it");
         }
+        // DecoyRounds.cs: a missile whose own file says it has no warhead, and no other.
+        Check(Fact("usn_adm-160b", "Power") == 25, "DCM alone gives a decoy the warhead of an ordinary missile");
+        Call(R("DecoyRounds"), "Bind", dcm); Call(R("DecoyRounds"), "Install");
+        var harmless = files.Keys.Where(f => Fact(f, "Power") < 1 && Convert.ToDouble(Get(Spec(f), "Power")) == 25).OrderBy(f => f, StringComparer.Ordinal).ToList();
+        Console.WriteLine("  decoys: " + string.Join(", ", harmless));
+        Check(harmless.SequenceEqual(new[] { "usn_adm-160b", "usn_adm-160n" }), "the two decoys and nothing else: " + string.Join(", ", harmless));
+        Check(Fact("usn_adm-160b", "Power") > 0 && Fact("usn_adm-160b", "RangeNm") == Number(Reader("usn_adm-160b"), "Guidance", "MaxLaunchRange"), "a decoy is still fired from its own range");
+        Check(Fact("usn_rum-139c", "Power") == 25, "a rocket that carries a torpedo keeps the usual power");
+        // DCM's own reckoning of a hit: 25 rounds on a ship that takes 200 of damage.
+        var struck = T("Core.Sim.WeaponExchange").GetNestedTypes(All).SelectMany(t => t.GetMethods(All)).Concat(T("Core.Sim.WeaponExchange").GetMethods(All)).Single(m => m.Name == "Struck" && m.GetParameters().Length == 3 && m.GetParameters()[2].ParameterType == typeof(Random));
+        bool Lost(string ammo)
+        {
+            object ship = FormatterServices.GetUninitializedObject(struck.GetParameters()[0].ParameterType);
+            Set(ship, "Kind", Enum.Parse(Field(ship, "Kind").FieldType, "Ship")); Set(ship, "Capacity", 200.0);
+            var luck = new Random(1);
+            return Enumerable.Range(0, 25).Any(_ => (bool)struck.Invoke(null, new object[] { ship, Fact(ammo, "Power"), luck }));
+        }
+        Check(Lost("usn_rum-139c") && !Lost("usn_adm-160b") && !Lost("usn_adm-160n"), "25 decoys do not sink a ship that 25 usual missiles do");
+        Check(!(bool)R("DecoyRounds").GetField("stopped", All).GetValue(null), "nothing stopped itself over decoys");
         // Were DCM to read a box another way one day, that stands.
         object later = Catalog();
         Set(((IDictionary)Get(later, "_weapons"))[Box16], "SpeedKnots", 480.0);

@@ -1,4 +1,6 @@
+import cmath
 import json
+import math
 import subprocess
 import sys
 import unittest
@@ -77,6 +79,37 @@ class TurkishStraitsTests(unittest.TestCase):
                         x, y = near(lat, lon)
                         self.assertGreaterEqual(len(points & {(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}), 5, f"{canal['name']} at {lat:.3f}, {lon:.3f}")
             self.assertGreater(seen, 100, canal['name'])
+
+    def test_the_turns_lie_in_the_passages(self):
+        """The turning points MNO sets for a ship in a battle: from end to end, near the traced way, no turn sharper than a carrier makes."""
+        turns = json.loads((HERE / 'turns.json').read_text(encoding='utf-8'))['passages']
+        ways = {s['name']: s['fairway'] for s in self.straits} | {c['name']: c['way'] for c in self.canals}
+        self.assertEqual([p['name'] for p in turns], list(ways))
+        for passage in turns:
+            name, points, way = passage['name'], passage['turns'], ways[passage['name']]
+            narrow = math.cos(math.radians(way[0][0]))
+            flat = lambda p: complex(p[1] * 60 * narrow, p[0] * 60)
+
+            def off(p):
+                best = 1e9
+                for a, b in zip(way, way[1:]):
+                    a, b, q = flat(a), flat(b), flat(p)
+                    t = 0 if a == b else max(0, min(1, ((q - a) * (b - a).conjugate()).real / abs(b - a) ** 2))
+                    best = min(best, abs(q - a - (b - a) * t))
+                return best
+            self.assertLess(max(map(off, points)), 3 if name == 'Strait of Magellan' else 1.7, name)
+            for end in (0, -1):
+                self.assertLess(abs(flat(points[end]) - flat(way[end])), 0.3, name)
+            legs = [flat(b) - flat(a) for a, b in zip(points, points[1:])]
+            self.assertLess(max((abs(math.degrees(cmath.phase(b / a))) for a, b in zip(legs, legs[1:])), default=0), 80, name)
+
+    def test_the_bosporus_is_as_wide_as_in_life(self):
+        """Its narrows, 700 m, are less than two points of the game's heights: 350 m to each side of the turns, 1/240 degree apart."""
+        found = {p['name']: p for p in json.loads((HERE / 'turns.json').read_text(encoding='utf-8'))['passages'] if p.get('channel')}
+        self.assertEqual(list(found), ['Bosporus'])
+        points = {(x, y) for x, y, _ in found['Bosporus']['channel']}
+        self.assertEqual(len(points), len(found['Bosporus']['channel']))
+        self.assertTrue(all(depth <= -15 for _, _, depth in found['Bosporus']['channel']))
 
     def test_the_locks_have_their_published_size(self):
         self.assertEqual({c['name']: c['limit'] for c in self.canals if c.get('limit')},

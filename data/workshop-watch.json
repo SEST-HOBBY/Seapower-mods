@@ -845,6 +845,11 @@
    "title": "[CT] UNREP"
   },
   {
+   "id": "3864104394",
+   "supplies": "library",
+   "title": "[CT] UNREP Beta"
+  },
+  {
    "id": "3774105087",
    "supplies": "library",
    "title": "Automatic SAR"
@@ -2312,10 +2317,10 @@
    "unit": "jasdf_f-15j_peaceeagle",
    "supplier": "3434693420",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_review.ini"
    ]
   },
   "aircraft/jasdf_f-35b": {
@@ -3659,10 +3664,10 @@
    "unit": "tuaf_f-16c",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/tuaf_f-16c_SEST_aar.ini",
-    "aircraft_overwrite/tuaf_f-16c_SEST_stat.ini"
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "aircraft/tur_a400m_airdroop-para": {
@@ -5427,6 +5432,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "ammunition/3m22": {
+   "unit": "3m22",
+   "supplier": "3509329205",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/3m22_SEST_stat.ini"
+   ]
+  },
   "ammunition/am_boz": {
    "unit": "am_boz",
    "supplier": "3505420313",
@@ -5435,6 +5449,15 @@
    "examples": [
     "aircraft/ger_tornado_ids.ini",
     "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
+   ]
+  },
+  "ammunition/am_cldp": {
+   "unit": "am_cldp",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini"
    ]
   },
   "ammunition/am_slyflash": {
@@ -5866,9 +5889,10 @@
    "unit": "f16_anaaq-33",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/f16_gbu-31": {
@@ -6200,6 +6224,15 @@
     "ammunition_overwrite/ins_barak_8-er_SEST_stat.ini"
    ]
   },
+  "ammunition/ir_kowsar": {
+   "unit": "ir_kowsar",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ir_kowsar_SEST_stat.ini"
+   ]
+  },
   "ammunition/ir_nasir": {
    "unit": "ir_nasir",
    "supplier": "3413868677",
@@ -6240,20 +6273,20 @@
    "unit": "jp_aam-3",
    "supplier": "3755769170",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 2,
    "examples": [
-    "aircraft/jasdf_f-15jsi.ini",
-    "aircraft/jp_f-2a_adtw.ini"
+    "aircraft/jp_f-2a_adtw.ini",
+    "ammunition_overwrite/jp_aam-3_SEST_stat.ini"
    ]
   },
   "ammunition/jp_aam-4": {
    "unit": "jp_aam-4",
    "supplier": "3755769170",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 4,
    "examples": [
     "aircraft/jasdf_f-15jsi.ini",
-    "ammunition_overwrite/jp_aam-4_SEST_stat.ini"
+    "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_review.ini"
    ]
   },
   "ammunition/jp_tank_300_f-2a": {
@@ -6274,6 +6307,33 @@
     "aircraft/jp_f-2a_adtw.ini"
    ]
   },
+  "ammunition/jt_akf98a": {
+   "unit": "jt_akf98a",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_akf98a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/jt_cj20": {
+   "unit": "jt_cj20",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_cj20_SEST_stat.ini"
+   ]
+  },
+  "ammunition/jt_cm400akg": {
+   "unit": "jt_cm400akg",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_cm400akg_SEST_stat.ini"
+   ]
+  },
   "ammunition/jt_kd88": {
    "unit": "jt_kd88",
    "supplier": "3836566168",
@@ -6281,6 +6341,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/jt_kd88_SEST_stat.ini"
+   ]
+  },
+  "ammunition/jt_ls6_500": {
+   "unit": "jt_ls6_500",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_ls6_500_SEST_stat.ini"
    ]
   },
   "ammunition/jt_pl12a": {
@@ -6292,6 +6361,42 @@
     "ammunition_overwrite/jt_pl12a_SEST_stat.ini"
    ]
   },
+  "ammunition/jt_yj12": {
+   "unit": "jt_yj12",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_yj12_SEST_stat.ini"
+   ]
+  },
+  "ammunition/jt_yj91": {
+   "unit": "jt_yj91",
+   "supplier": "3836566168",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/jt_yj91_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ka52k_kh-31a": {
+   "unit": "ka52k_kh-31a",
+   "supplier": "3854411880",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ka52k_kh-31a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ka52k_kh-31p": {
+   "unit": "ka52k_kh-31p",
+   "supplier": "3854411880",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ka52k_kh-31p_SEST_stat.ini"
+   ]
+  },
   "ammunition/kh-101": {
    "unit": "kh-101",
    "supplier": "3509329205",
@@ -6299,6 +6404,24 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/kh-101_SEST_stat.ini"
+   ]
+  },
+  "ammunition/kh-555": {
+   "unit": "kh-555",
+   "supplier": "3509329205",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/kh-555_SEST_stat.ini"
+   ]
+  },
+  "ammunition/kh-555s": {
+   "unit": "kh-555s",
+   "supplier": "3509329205",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/kh-555s_SEST_stat.ini"
    ]
   },
   "ammunition/mbda_camm": {
@@ -6365,6 +6488,42 @@
     "ammunition_overwrite/mq28_aim-9x_SEST_stat.ini"
    ]
   },
+  "ammunition/ods_emad": {
+   "unit": "ods_emad",
+   "supplier": "3493115616",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ods_emad_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ods_scud": {
+   "unit": "ods_scud",
+   "supplier": "3461519690",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ods_scud_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ods_sejjil": {
+   "unit": "ods_sejjil",
+   "supplier": "3551676319",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/ods_sejjil_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_c-602": {
+   "unit": "pla_c-602",
+   "supplier": "3812140001",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_c-602_SEST_stat.ini"
+   ]
+  },
   "ammunition/pla_cj-10": {
    "unit": "pla_cj-10",
    "supplier": "3733719765",
@@ -6374,6 +6533,60 @@
     "ammunition_overwrite/pla_cj-10_SEST_stat.ini"
    ]
   },
+  "ammunition/pla_cj-100": {
+   "unit": "pla_cj-100",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_cj-100_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_df-10a": {
+   "unit": "pla_df-10a",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-10a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_df-15b": {
+   "unit": "pla_df-15b",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-15b_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_df-21c": {
+   "unit": "pla_df-21c",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-21c_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_df-21d": {
+   "unit": "pla_df-21d",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-21d_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_df-26b_ground": {
+   "unit": "pla_df-26b_ground",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-26b_ground_SEST_stat.ini"
+   ]
+  },
   "ammunition/pla_df-26b_nuke": {
    "unit": "pla_df-26b_nuke",
    "supplier": "3733719765",
@@ -6381,6 +6594,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/pla_df-26b_nuke_SEST_nuclear.ini"
+   ]
+  },
+  "ammunition/pla_df-26b_ship": {
+   "unit": "pla_df-26b_ship",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_df-26b_ship_SEST_stat.ini"
    ]
   },
   "ammunition/pla_df-41": {
@@ -6399,6 +6621,33 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/pla_hq-10_SEST.ini"
+   ]
+  },
+  "ammunition/pla_hq-16a": {
+   "unit": "pla_hq-16a",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_hq-16a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_hq-16b": {
+   "unit": "pla_hq-16b",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_hq-16b_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_hq-9": {
+   "unit": "pla_hq-9",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_hq-9_SEST_stat.ini"
    ]
   },
   "ammunition/pla_hq-9b": {
@@ -6446,6 +6695,33 @@
     "ammunition_overwrite/pla_kd-88_SEST_stat.ini"
    ]
   },
+  "ammunition/pla_yj-12b": {
+   "unit": "pla_yj-12b",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_yj-12b_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_yj-18_mw": {
+   "unit": "pla_yj-18_mw",
+   "supplier": "3594891803",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_yj-18_mw_SEST_stat.ini"
+   ]
+  },
+  "ammunition/pla_yj-62": {
+   "unit": "pla_yj-62",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/pla_yj-62_SEST_stat.ini"
+   ]
+  },
   "ammunition/pla_yj-83": {
    "unit": "pla_yj-83",
    "supplier": "3486502935",
@@ -6465,6 +6741,24 @@
     "ammunition_overwrite/pla_yj-83_mw_SEST_stat.ini"
    ]
   },
+  "ammunition/plaaf_akf-98": {
+   "unit": "plaaf_akf-98",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_akf-98_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_akf-98a": {
+   "unit": "plaaf_akf-98a",
+   "supplier": "3506979898",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_akf-98a_SEST_stat.ini"
+   ]
+  },
   "ammunition/plaaf_aspide-1a": {
    "unit": "plaaf_aspide-1a",
    "supplier": "3812111085",
@@ -6473,6 +6767,33 @@
    "examples": [
     "ammunition_overwrite/plaaf_aspide-1a_SEST.ini",
     "ammunition_overwrite/plaaf_aspide-1a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_cj-20": {
+   "unit": "plaaf_cj-20",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_cj-20_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_cm-400akg": {
+   "unit": "plaaf_cm-400akg",
+   "supplier": "3506979898",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_cm-400akg_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_cm401": {
+   "unit": "plaaf_cm401",
+   "supplier": "3506979898",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_cm401_SEST_stat.ini"
    ]
   },
   "ammunition/plaaf_hf-6": {
@@ -6511,13 +6832,23 @@
     "ammunition_overwrite/plaaf_jl-1_SEST_nuclear.ini"
    ]
   },
+  "ammunition/plaaf_kab-1500kr": {
+   "unit": "plaaf_kab-1500kr",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_kab-1500kr_SEST_stat.ini"
+   ]
+  },
   "ammunition/plaaf_kd-88": {
    "unit": "plaaf_kd-88",
    "supplier": "3486502935",
    "mno_copy": true,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/plaaf_jh7a.ini"
+    "aircraft/plaaf_jh7a.ini",
+    "ammunition_overwrite/plaaf_kd-88_SEST_stat.ini"
    ]
   },
   "ammunition/plaaf_kd-88a": {
@@ -6542,18 +6873,38 @@
    "unit": "plaaf_ls-500",
    "supplier": "3481228992",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/plaaf_jh7a.ini"
+    "aircraft/plaaf_jh7a.ini",
+    "ammunition_overwrite/plaaf_ls-500_SEST_stat.ini"
    ]
   },
-  "ammunition/plaaf_ls-6_500_lqs": {
-   "unit": "plaaf_ls-6_500_LQS",
-   "supplier": "3591563716",
+  "ammunition/plaaf_ls-6_500": {
+   "unit": "plaaf_ls-6_500",
+   "supplier": "3506979898",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "aircraft/plaaf_j-20a.ini"
+    "ammunition_overwrite/plaaf_ls-6_500_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_ls-6_500_lqs": {
+   "unit": "plaaf_ls-6_500_lqs",
+   "supplier": "3591563716",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/plaaf_j-20a.ini",
+    "ammunition_overwrite/plaaf_ls-6_500_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_ls-6_500_zc": {
+   "unit": "plaaf_ls-6_500_zc",
+   "supplier": "3506979898",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_ls-6_500_zc_SEST_stat.ini"
    ]
   },
   "ammunition/plaaf_pl-10_lqs": {
@@ -6592,13 +6943,23 @@
     "aircraft/plaaf_j-20a.ini"
    ]
   },
-  "ammunition/plaaf_pl-17_lqs": {
-   "unit": "plaaf_pl-17_LQS",
-   "supplier": "3591563716",
+  "ammunition/plaaf_pl-17": {
+   "unit": "plaaf_pl-17",
+   "supplier": "3506979898",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "aircraft/plaaf_j-20a.ini"
+    "ammunition_overwrite/plaaf_pl-17_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_pl-17_lqs": {
+   "unit": "plaaf_pl-17_lqs",
+   "supplier": "3591563716",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/plaaf_j-20a.ini",
+    "ammunition_overwrite/plaaf_pl-17_lqs_SEST_stat.ini"
    ]
   },
   "ammunition/plaaf_pl-5c": {
@@ -6637,11 +6998,29 @@
     "aircraft/plaaf_j-20a.ini"
    ]
   },
+  "ammunition/plaaf_yj-12": {
+   "unit": "plaaf_yj-12",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_yj-12_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_yj-21_lqs": {
+   "unit": "plaaf_yj-21_lqs",
+   "supplier": "3670643788",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_yj-21_lqs_SEST_stat.ini"
+   ]
+  },
   "ammunition/plaaf_yj-83": {
    "unit": "plaaf_yj-83",
    "supplier": "3526982088",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/plaaf_jh7a.ini",
     "ammunition_overwrite/plaaf_yj-83_SEST.ini"
@@ -6665,6 +7044,33 @@
     "ammunition_overwrite/plaaf_yj-91_ayone_SEST_stat.ini"
    ]
   },
+  "ammunition/plaaf_yj-91_l111": {
+   "unit": "plaaf_yj-91_l111",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_yj-91_l111_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_yj-91_l112": {
+   "unit": "plaaf_yj-91_l112",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_yj-91_l112_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_yj-91_l113": {
+   "unit": "plaaf_yj-91_l113",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_yj-91_l113_SEST_stat.ini"
+   ]
+  },
   "ammunition/plan_cj-10": {
    "unit": "plan_cj-10",
    "supplier": "3775128499",
@@ -6672,6 +7078,24 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/plan_cj-10_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_cj10k": {
+   "unit": "plan_cj10k",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_cj10k_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_cj_10a": {
+   "unit": "plan_cj_10a",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_cj_10a_SEST_stat.ini"
    ]
   },
   "ammunition/plan_hhq-9b": {
@@ -6692,6 +7116,15 @@
     "ammunition_overwrite/plan_hhq-9b_early_SEST_stat.ini"
    ]
   },
+  "ammunition/plan_hhq_9a": {
+   "unit": "plan_hhq_9a",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_hhq_9a_SEST_stat.ini"
+   ]
+  },
   "ammunition/plan_hhq_9b": {
    "unit": "plan_hhq_9b",
    "supplier": "3413868677",
@@ -6699,6 +7132,33 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/plan_hhq_9b_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_hq-16": {
+   "unit": "plan_hq-16",
+   "supplier": "3775128499",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_hq-16_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_hq16": {
+   "unit": "plan_hq16",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_hq16_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_hq16fe": {
+   "unit": "plan_hq16fe",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_hq16fe_SEST_stat.ini"
    ]
   },
   "ammunition/plan_hy-1ja": {
@@ -6723,9 +7183,10 @@
    "unit": "plan_pl-15",
    "supplier": "3417801942",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "ammunition_overwrite/plan_pl-15_SEST.ini"
+    "ammunition_overwrite/plan_pl-15_SEST.ini",
+    "ammunition_overwrite/plan_pl-15_SEST_stat.ini"
    ]
   },
   "ammunition/plan_pl12a": {
@@ -6746,6 +7207,33 @@
     "ammunition_overwrite/plan_pl9_SEST_stat.ini"
    ]
   },
+  "ammunition/plan_yj-12a": {
+   "unit": "plan_yj-12a",
+   "supplier": "3775128499",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj-12a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj-18": {
+   "unit": "plan_yj-18",
+   "supplier": "3775128499",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj-18_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj-18a": {
+   "unit": "plan_yj-18a",
+   "supplier": "3775128499",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj-18a_SEST_stat.ini"
+   ]
+  },
   "ammunition/plan_yj-62": {
    "unit": "plan_yj-62",
    "supplier": "3775128499",
@@ -6753,6 +7241,60 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/plan_yj-62_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj12_air": {
+   "unit": "plan_yj12_air",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj12_air_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj12_land": {
+   "unit": "plan_yj12_land",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj12_land_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj12_ship": {
+   "unit": "plan_yj12_ship",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj12_ship_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj18": {
+   "unit": "plan_yj18",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj18_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj18_sub": {
+   "unit": "plan_yj18_sub",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj18_sub_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plan_yj_20": {
+   "unit": "plan_yj_20",
+   "supplier": "3413868677",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plan_yj_20_SEST_stat.ini"
    ]
   },
   "ammunition/plan_yj_62": {
@@ -6782,6 +7324,69 @@
    "examples": [
     "aircraft/raf_ef2000_fgr4_late_41.ini",
     "aircraft/raf_f-35b.ini"
+   ]
+  },
+  "ammunition/red_x-59mk": {
+   "unit": "red_x-59mk",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/red_x-59mk_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_3m14": {
+   "unit": "rfn_3m14",
+   "supplier": "3597650470",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_3m14_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_3m22": {
+   "unit": "rfn_3m22",
+   "supplier": "3629144864",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_3m22_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_3m24": {
+   "unit": "rfn_3m24",
+   "supplier": "3597650470",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_3m24_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_3m24ud": {
+   "unit": "rfn_3m24ud",
+   "supplier": "3597650470",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_3m24ud_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_3m54": {
+   "unit": "rfn_3m54",
+   "supplier": "3597650470",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_3m54_SEST_stat.ini"
+   ]
+  },
+  "ammunition/rfn_9m331m": {
+   "unit": "rfn_9m331m",
+   "supplier": "3597650470",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rfn_9m331m_SEST_stat.ini"
    ]
   },
   "ammunition/rn_sea_skua": {
@@ -6878,8 +7483,9 @@
    "unit": "su_aa-11_lqs",
    "supplier": "3659742367",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft/alg_su-57e.ini",
     "ammunition_overwrite/su_aa-11_lqs_SEST_stat.ini"
    ]
   },
@@ -6891,6 +7497,15 @@
    "examples": [
     "aircraft/alg_su-35.ini",
     "aircraft/ind_su-30mki.ini"
+   ]
+  },
+  "ammunition/su_as-14_lqs": {
+   "unit": "su_as-14_lqs",
+   "supplier": "3659742367",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_as-14_lqs_SEST_stat.ini"
    ]
   },
   "ammunition/su_as-17": {
@@ -6907,7 +7522,7 @@
    "unit": "su_as-17a",
    "supplier": "3434072450",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
     "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
@@ -6935,10 +7550,46 @@
    "unit": "su_as-20",
    "supplier": "3434072450",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
     "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
+  "ammunition/su_as-20_lqs": {
+   "unit": "su_as-20_lqs",
+   "supplier": "3659742367",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_as-20_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kab-1500kr": {
+   "unit": "su_kab-1500kr",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kab-1500kr_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kh-35": {
+   "unit": "su_kh-35",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kh-35_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kh-35_lqs": {
+   "unit": "su_kh-35_lqs",
+   "supplier": "3659742367",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kh-35_lqs_SEST_stat.ini"
    ]
   },
   "ammunition/su_kh-38": {
@@ -6957,6 +7608,33 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/su_kh-38_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kh-59m": {
+   "unit": "su_kh-59m",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kh-59m_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kh31p": {
+   "unit": "su_kh31p",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kh31p_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_kh35": {
+   "unit": "su_kh35",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/su_kh35_SEST_stat.ini"
    ]
   },
   "ammunition/sv22_2024_mk54_mod1_air": {
@@ -7323,10 +8001,10 @@
    "unit": "usaf_aim-120d",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usaf_f-16cm-bl52d.ini",
-    "ammunition_overwrite/usaf_aim-120d_SEST_stat.ini"
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_alq-184": {
@@ -7374,6 +8052,16 @@
    "examples": [
     "aircraft/usn_fa-18e.ini",
     "aircraft/usn_fa-18f.ini"
+   ]
+  },
+  "ammunition/usaf_gbu-54": {
+   "unit": "usaf_gbu-54",
+   "supplier": "3758320372",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini",
+    "aircraft/rok_kf21_blk2.ini"
    ]
   },
   "ammunition/usaf_gbu-54_double": {
@@ -7447,18 +8135,20 @@
    "unit": "usaf_tank_300_f16",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_tank_370_f16": {
    "unit": "usaf_tank_370_f16",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_tank_600_f16": {
@@ -7850,7 +8540,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 21,
+   "uses": 22,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8474,19 +9164,56 @@
     "ammunition_overwrite/wp_3m-25_SEST_nuclear.ini"
    ]
   },
-  "ammunition/wp_9k720_nuke": {
-   "unit": "wp_9k720_nuke",
+  "ammunition/wp_3m14k_mw": {
+   "unit": "wp_3m14k_mw",
+   "supplier": "3468260539",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_3m14k_mw_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_3m22_mw": {
+   "unit": "wp_3m22_mw",
+   "supplier": "3468260539",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_3m22_mw_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_9k720_clu": {
+   "unit": "wp_9k720_clu",
    "supplier": "3732654992",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini"
+    "ammunition_overwrite/wp_9k720_clu_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_9k720_he": {
+   "unit": "wp_9k720_he",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_9k720_he_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_9k720_nuke": {
+   "unit": "wp_9k720_nuke",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini",
+    "ammunition_overwrite/wp_9k720_nuke_SEST_stat.ini"
    ]
   },
   "ammunition/wp_aa-10a": {
    "unit": "wp_aa-10a",
    "supplier": "3416372890",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 1,
    "examples": [
     "aircraft/idn_su-30mk2.ini"
@@ -8501,10 +9228,28 @@
     "aircraft/idn_su-30mk2.ini"
    ]
   },
+  "ammunition/wp_aa-10c": {
+   "unit": "wp_aa-10c",
+   "supplier": "3481228992",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft/ind_su-30mki.ini"
+   ]
+  },
+  "ammunition/wp_aa-10d": {
+   "unit": "wp_aa-10d",
+   "supplier": "3481228992",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft/ind_su-30mki.ini"
+   ]
+  },
   "ammunition/wp_aa-11": {
    "unit": "wp_aa-11",
    "supplier": "3416372890",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 4,
    "examples": [
     "aircraft/idn_su-30mk2.ini",
@@ -8519,6 +9264,24 @@
    "examples": [
     "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
     "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
+  "ammunition/wp_as-11a_lqs": {
+   "unit": "wp_as-11a_lqs",
+   "supplier": "3503594612",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-11a_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as-14": {
+   "unit": "wp_as-14",
+   "supplier": "3451166840",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-14_SEST_stat.ini"
    ]
   },
   "ammunition/wp_as-15": {
@@ -8559,13 +9322,58 @@
     "ammunition_overwrite/wp_as-15_nuclear_SEST_nuclear.ini"
    ]
   },
-  "ammunition/wp_as-6": {
-   "unit": "wp_as-6",
-   "supplier": "3395022688",
+  "ammunition/wp_as-17": {
+   "unit": "wp_as-17",
+   "supplier": "3417446309",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/wp_as-6_SEST_stat.ini"
+    "ammunition_overwrite/wp_as-17_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as-17a": {
+   "unit": "wp_as-17a",
+   "supplier": "3606134711",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-17a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as-17a_l111": {
+   "unit": "wp_as-17a_l111",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-17a_l111_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as-17a_l112": {
+   "unit": "wp_as-17a_l112",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-17a_l112_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as-17a_l113": {
+   "unit": "wp_as-17a_l113",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as-17a_l113_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_as_17p": {
+   "unit": "wp_as_17p",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as_17p_SEST_stat.ini"
    ]
   },
   "ammunition/wp_as_18": {
@@ -8577,6 +9385,15 @@
     "ammunition_overwrite/wp_as_18_SEST_stat.ini"
    ]
   },
+  "ammunition/wp_as_20": {
+   "unit": "wp_as_20",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_as_20_SEST_stat.ini"
+   ]
+  },
   "ammunition/wp_fizik-2_mw": {
    "unit": "wp_fizik-2_mw",
    "supplier": "3468260539",
@@ -8586,14 +9403,41 @@
     "ammunition_overwrite/wp_fizik-2_mw_SEST_stat.ini"
    ]
   },
+  "ammunition/wp_k-47m2_kinzhal": {
+   "unit": "wp_k-47m2_kinzhal",
+   "supplier": "3799742828",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_k-47m2_kinzhal_SEST_stat.ini"
+   ]
+  },
   "ammunition/wp_kab-500kr": {
    "unit": "wp_kab-500kr",
    "supplier": "3417446309",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
     "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
+  "ammunition/wp_kab-500kr_lqs": {
+   "unit": "wp_kab-500kr_lqs",
+   "supplier": "3659742367",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_kab-500kr_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_kab_1500kr": {
+   "unit": "wp_kab_1500kr",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_kab_1500kr_SEST_stat.ini"
    ]
   },
   "ammunition/wp_kh_38": {
@@ -8630,6 +9474,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/wp_r-39_mw_SEST_nuclear.ini"
+   ]
+  },
+  "ammunition/wp_r_360_neptune": {
+   "unit": "wp_r_360_neptune",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_r_360_neptune_SEST_stat.ini"
    ]
   },
   "ammunition/wp_rk-55": {
@@ -8686,6 +9539,15 @@
     "ammunition_overwrite/wp_sa_n_9a_SEST_stat.ini"
    ]
   },
+  "ammunition/wp_ss-26": {
+   "unit": "wp_ss-26",
+   "supplier": "3408662804",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_ss-26_SEST_stat.ini"
+   ]
+  },
   "ammunition/wp_ss-27": {
    "unit": "wp_ss-27",
    "supplier": "3571718093",
@@ -8695,40 +9557,31 @@
     "ammunition_overwrite/wp_ss-27_SEST_nuclear.ini"
    ]
   },
-  "ammunition/wp_ss-n-19": {
-   "unit": "wp_ss-n-19",
-   "supplier": "3395022688",
-   "mno_copy": true,
-   "uses": 1,
-   "examples": [
-    "ammunition_overwrite/wp_ss-n-19_SEST_stat.ini"
-   ]
-  },
-  "ammunition/wp_ss-n-3": {
-   "unit": "wp_ss-n-3",
-   "supplier": "3395022688",
+  "ammunition/wp_ss-n-25": {
+   "unit": "wp_ss-n-25",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/wp_ss-n-3_SEST_stat.ini"
+    "ammunition_overwrite/wp_ss-n-25_SEST_stat.ini"
    ]
   },
-  "ammunition/wp_ss-n-7": {
-   "unit": "wp_ss-n-7",
-   "supplier": "3395022688",
+  "ammunition/wp_ss-n-26a_mw": {
+   "unit": "wp_ss-n-26a_mw",
+   "supplier": "3468260539",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/wp_ss-n-7_SEST_stat.ini"
+    "ammunition_overwrite/wp_ss-n-26a_mw_SEST_stat.ini"
    ]
   },
-  "ammunition/wp_ss-n-9": {
-   "unit": "wp_ss-n-9",
-   "supplier": "3395022688",
+  "ammunition/wp_ss-n-27a_mw": {
+   "unit": "wp_ss-n-27a_mw",
+   "supplier": "3468260539",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/wp_ss-n-9_SEST_stat.ini"
+    "ammunition_overwrite/wp_ss-n-27a_mw_SEST_stat.ini"
    ]
   },
   "ammunition/wp_ss_n_12b": {
@@ -8758,6 +9611,33 @@
     "ammunition_overwrite/wp_ss_n_19a_SEST_stat.ini"
    ]
   },
+  "ammunition/wp_ss_n_25": {
+   "unit": "wp_ss_n_25",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_ss_n_25_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_ss_n_27": {
+   "unit": "wp_ss_n_27",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_ss_n_27_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_ss_n_30a": {
+   "unit": "wp_ss_n_30a",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_ss_n_30a_SEST_stat.ini"
+   ]
+  },
   "ammunition/wp_tank_1500_mig-29": {
    "unit": "wp_tank_1500_mig-29",
    "supplier": "3417446309",
@@ -8766,6 +9646,15 @@
    "examples": [
     "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
     "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
+  "ammunition/wp_tochka": {
+   "unit": "wp_tochka",
+   "supplier": "3732654992",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_tochka_SEST_stat.ini"
    ]
   },
   "ammunition/yf23_aim120d_internal": {
@@ -13381,7 +14270,7 @@
    "unit": "plan_ss_kilo",
    "supplier": "3417801942",
    "mno_copy": false,
-   "uses": 13,
+   "uses": 14,
    "examples": [
     "campaigns/sest-southern-reach/enemy_theater_roster.ini",
     "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait.ini"
@@ -13401,7 +14290,7 @@
    "unit": "plan_ss_type_039",
    "supplier": "3594891803",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "campaigns/sest-southern-watch/enemy_theater_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 04 - The Quiet Passenger.ini"
@@ -15674,7 +16563,7 @@
    "unit": "ru_cv_kuznetsov",
    "supplier": "3438479626",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini"
@@ -15684,7 +16573,7 @@
    "unit": "ru_cv_varyag",
    "supplier": "3438479626",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/ru_cv_varyag_CombatSystems_SEST.ini"
@@ -18685,9 +19574,10 @@
    "unit": "usn_ssn_los_angeles_111e",
    "supplier": "3856830765",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ssn_los_angeles_111e_fit_dates_SEST.ini"
    ]
   },
   "vessels/usn_ssn_los_angeles_flight2": {
@@ -19448,7 +20338,7 @@
    "unit": "wp_rkr_admiral_nakhimov_refit",
    "supplier": "3413868677",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "campaigns/sest-northern-watch/enemy_theater_roster.ini",
     "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape.ini"
@@ -20359,9 +21249,9 @@
   }
  },
  "stats": {
-  "required_items": 212,
-  "units_named": 3614,
-  "units_from_required_items": 2015,
+  "required_items": 213,
+  "units_named": 3728,
+  "units_from_required_items": 2112,
   "names_that_are_not_units": 211,
   "suppliers": 192
  },
@@ -20533,6 +21423,7 @@
   "3491248180": "The Royal Navy",
   "3851022357": "[CT] TRAM",
   "3817593145": "[CT] UNREP",
+  "3864104394": "[CT] UNREP Beta",
   "3774105087": "Automatic SAR",
   "3839698527": "Controls & Settings",
   "3849094699": "DCM Construction Extension",

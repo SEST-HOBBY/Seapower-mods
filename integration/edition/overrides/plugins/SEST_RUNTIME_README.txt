@@ -1,3 +1,56 @@
+MNO 1.2.15 | WHAT CHANGED (Runtime 1.27.0)
+Global Command Operations, tutorial: "Tutorial" on the first page starts 14 short lessons off
+Crete, from the clock and the first battle to an air strike, a landing and the war will. After
+the last one the whole war is yours. It has its own saved games. It needs Dynamic Campaign
+Mod 1.0.7 (WorldTutorial=0 leaves it out).
+Global Command Operations, neutral countries: in a war with your own choice of nations, a
+neutral country whose opinion of one side stays at 75 or more for three days joins the war on
+that side, with its bases, ships, aircraft and army. You are told three days ahead. The
+campaign map loads once when it joins (WorldNeutralsJoin=0 turns this off,
+WorldNeutralsJoinAt sets the opinion needed).
+Global Command Operations, the world moves on while you fight: after a battle you play, the
+clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
+new contact on the way stops the clock there (WorldMovesOn=0 turns this off).
+Global Command Operations, land-based nuclear missiles: American, Russian and Chinese silos
+and launchers, locked like the submarines' until the war escalates, then fired from the
+Nuclear page of F11 (WorldLandMissiles=0 leaves them out). NuclearRelease=0 keeps every
+nuclear missile locked for both sides.
+Global Command Operations, ship prices: a ship without weapons costs at least a quarter of
+her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
+gets 4,375 points for them instead of 3,500. Ships you own keep their worth
+(WorldHullPrices=0 turns this off).
+Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
+AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
+a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same
+(NetworkGuidance=0 turns this off).
+Canals and straits in battle: order a ship to the other side of one of 12 passages and the
+turns through it are set for you. Its formation follows in single file and takes its stations
+again behind it (CanalWaypoints=0 turns this off).
+World weather map: the weather panel of GCO's campaign map has a new picture, Satellite, with
+clouds as from space, rain coloured by its rate, snow and the night side in one. The mission
+editor's globe shows it too on the stable Public Beta (WorldWeatherMap=0 turns this off).
+Storms that move: where the season has a typhoon or a deep low near, a long scenario can get
+one. It brings cloud, wind, sea and rain, the forecast says when it arrives, the tactical map
+shows its track, and it moves on (MissionStorms=0 turns this off). In the mission editor
+"WX typhoon, 95 kn, moving 320 at 14 kn" or the weather panel's buttons place one.
+Canals, bases, ports, cities and the names of the seas on every map: Task Force planning,
+Instant Action and briefings show the world as the mission editor does, the editor and GCO
+show the canals, and a battle has them with a Layers entry "Bases and places"
+(WorldPlaces=canals draws the canals only, 0 nothing).
+Global Command Operations, saved games: Continue and Load on the first page have the saves of
+every choice of nations (WorldAllSaves=0 turns this off).
+Destroyed bases: in every campaign, single mission and GCO battle a line says when an air base,
+port, bridge, oil rig or other fixed site is destroyed, or a runway is out, whose it was and its
+name. The report at the end lists them (BaseAlerts=0 turns this off).
+Messages about a strike on a base open that strike's report, yours and the enemy's.
+Decoy missiles such as MALD draw fire and do no damage in battles the campaign settles for
+you (DecoyRounds=0 turns this off).
+Mission editor: aircraft that were replaced or hidden by their authors are no longer offered
+for a hangar. Missions that have one keep it (EditorHangarList=0 turns this off).
+Iran flies the P-3F Orion from Bandar Abbas, armed with torpedoes and sonobuoys.
+The MNO Gallery button is on the main menu as soon as the game has started.
+[CT] UNREP Beta (Workshop 3864104394) is a Required Item now, above the regular [CT] UNREP.
+
 MNO 1.2.14 | WHAT CHANGED (Runtime 1.26.0)
 Global Command Operations, sea routes: the Suez, Panama, Kiel and Corinth canals, the
 Oresund, the Little Belt, the Kanmon Strait, the Strait of Magellan and the ways into
@@ -7,7 +60,7 @@ big for Panama, Kiel or Corinth goes round, and you are told why: no aircraft ca
 Panama. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
 Japan (CanalLimits=0 lets every ship through).
 In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
-straight from waypoint to waypoint there: set one at each bend, and send them in single file.
+straight from waypoint to waypoint there. Since 1.2.15 MNO sets the waypoints for you.
 Global Command Operations, landings and airlift: amphibious ships of every navy land troops,
 and every supply depot with an airfield in reach has transports, also in campaigns you have
 already started (WorldLift=0 keeps Dynamic Campaign Mod's own airlift).

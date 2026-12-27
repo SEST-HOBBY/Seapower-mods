@@ -22,9 +22,11 @@ namespace Sest.RuntimeFixes;
 //   campaign map use it): the edge, the heavy pack and a fill by
 //   concentration. The date boxes are read four times a second, so another
 //   date draws its own ice. The whole world from far out, a finer grid close in.
-// - Weather, far out: where it rains, thunders, blows a gale or is foggy round
-//   the world on an example day for that date (MNO's world climate through
-//   Dynamic Campaign Mod's model; without either, this part is left out).
+// - Weather, far out: the world on an example day for that date, as a weather
+//   satellite and a rain radar would show it (EditorSatellite.cs), or as plain
+//   areas of rain, thunder, fog and gales where that picture cannot be drawn
+//   (MNO's world climate through Dynamic Campaign Mod's model; without either,
+//   this part is left out).
 // - Weather, close in: the mission's own, as a play starts it: the author's WX
 //   zones where they are at the hour chosen, and an example of the day's
 //   showers and fog banks (a play draws its own), or the weather data set that
@@ -87,6 +89,15 @@ internal static class EditorWeatherMap
     private static string worldKey, worldAsked;
     private static bool worldFailed, regimeFailed, far = true;
 
+    // The world's weather as a picture on the globe.
+    private static GlobePicture globe;
+    private static EditorSatellite satellite;
+    private static System.Threading.Tasks.Task<EditorSatellite> satelliteTask;
+    private static string satelliteKey, satelliteAsked;
+    private static bool pictureOff, satelliteLogged;
+    private static double globeSince;
+    private const double GlobeWait = 4;
+
     // A zone asked for, until the author has clicked its place.
     private static PlacedKind placing;
     private static List<object> before;
@@ -101,6 +112,8 @@ internal static class EditorWeatherMap
         try
         {
             Bind(game);
+            try { GlobePicture.Bind(game); }
+            catch (Exception error) { pictureOff = true; Api.LogFailure("mission editor weather: the satellite picture is not shown on this version of the game; the plain areas are", error); }
             iceOn = PlayerPrefs.GetInt(PrefIce, 1) == 1;
             weatherOn = PlayerPrefs.GetInt(PrefWeather, 1) == 1;
             open = PlayerPrefs.GetInt(PrefOpen, 1) == 1;
@@ -187,6 +200,8 @@ internal static class EditorWeatherMap
     {
         try { overlay?.Detach(); } catch { }
         try { panel?.Detach(); } catch { }
+        try { globe?.Dispose(); } catch { }
+        globe = null; globeSince = 0; satellite = null; satelliteKey = null;
         overlay = null; panel = null; view = null;
         ice = null; preview = null; picture = null; previewKey = null; placing = PlacedKind.None; before = null;
     }
@@ -303,7 +318,9 @@ internal static class EditorWeatherMap
             overlay.Ice(ice);
         }
         if (weatherOn) { World(); Mission(editor); }
-        overlay.Show(iceOn, weatherOn && far, weatherOn);
+        bool pictured = satellite != null && globe != null && weatherOn && far;
+        globe?.Show(pictured);
+        overlay.Show(iceOn, weatherOn && far, weatherOn, pictured);
         panel.Refresh(editor);
     }
 
@@ -332,7 +349,7 @@ internal static class EditorWeatherMap
     // The world's weather for the hour shown: worked out off the main thread, one hour at a time.
     private static void World()
     {
-        if (worldFailed) return;
+        if (worldFailed || Pictured()) return;
         string key = Hour.ToString("yyyyMMddHH", CultureInfo.InvariantCulture) + "/" + example;
         if (worldTask != null && worldTask.IsCompleted)
         {
@@ -353,6 +370,59 @@ internal static class EditorWeatherMap
         worldAsked = key;
         worldTask = MissionWeather.WorldWeather(new DateTime(Hour.Year, Hour.Month, Hour.Day, Hour.Hour, 0, 0, DateTimeKind.Utc), Seed);
         if (worldTask == null && world != null) { world = null; worldKey = null; overlay.World(null); }
+    }
+
+    // The same hour as a picture on the globe. False: the plain areas are drawn instead.
+    private static bool Pictured()
+    {
+        if (pictureOff || !WorldWeatherMap.Wanted) return false;
+        try
+        {
+            if (globe != null && !globe.Alive) { globe.Dispose(); globe = null; satellite = null; satelliteKey = null; }
+            if (globe == null)
+            {
+                if (globeSince == 0) globeSince = Now;
+                globe = GlobePicture.On(TopoCampaignRules.EditorMap);
+                if (globe == null)
+                {
+                    if (Now - globeSince < GlobeWait) return true;      // the map's globe is still being made
+                    pictureOff = true;
+                    Api.Log("mission editor weather: the editor's map has no globe to lay the satellite picture on; the plain areas are shown");
+                    return false;
+                }
+                globeSince = 0;
+            }
+            if (satelliteTask != null && satelliteTask.IsCompleted)
+            {
+                var done = satelliteTask; satelliteTask = null;
+                if (done.IsFaulted || done.IsCanceled) throw (Exception)done.Exception?.GetBaseException() ?? new TaskCanceledException();
+                double ms = globe.Put(done.Result.Frame, done.Result.Pixels);
+                if (satellite == null || !satelliteLogged && done.Result.Fine || WorldWeatherMap.Diagnostics)
+                    Api.Log("mission editor weather: the world on " + done.Result.Lattice.Utc.ToString("yyyy-MM-dd HH'Z'", CultureInfo.InvariantCulture) + ", " + done.Result.Frame.Width + " x " + done.Result.Frame.Height
+                        + ", painted in " + done.Result.Ms.ToString("0", CultureInfo.InvariantCulture) + " ms off the main thread, laid on the globe in " + ms.ToString("0.0", CultureInfo.InvariantCulture) + " ms");
+                satelliteLogged |= done.Result.Fine;
+                satellite = done.Result; satellite.Pixels = null; satelliteKey = satelliteAsked;
+            }
+            string key = Hour.ToString("yyyyMMddHH", CultureInfo.InvariantCulture) + "/" + example + (iceOn ? "/ice" : "");
+            if (satelliteTask != null) return true;
+            if (key == satelliteKey)
+            {
+                var first = satellite;
+                if (first != null && !first.Fine) satelliteTask = System.Threading.Tasks.Task.Run(() => first.Finer());
+                return true;
+            }
+            satelliteAsked = key;
+            satelliteTask = MissionWeather.WorldPicture(new DateTime(Hour.Year, Hour.Month, Hour.Day, Hour.Hour, 0, 0, DateTimeKind.Utc), Seed, iceOn);
+            return true;
+        }
+        catch (Exception error)
+        {
+            pictureOff = true;
+            try { globe?.Dispose(); } catch { }
+            globe = null; satellite = null; satelliteTask = null;
+            Api.LogFailure("mission editor weather: the satellite picture is not shown; the plain areas are", error);
+            return false;
+        }
     }
 
     // The mission's own weather: made again when the author changes anything it depends on.
@@ -426,16 +496,15 @@ internal static class EditorWeatherMap
         if (placing == PlacedKind.None) return;
         object made = ((IList)symbols.GetValue(editor, null)).Cast<object>().FirstOrDefault(x => !before.Any(b => ReferenceEquals(b, x)) && itemKind.GetValue(x, null).ToString() == "Circle");
         if (made == null) { if (!AskingForPlace(editor)) placing = PlacedKind.None; return; }
-        string label = "WX " + EditorLabel.Word(placing) + (placing == PlacedKind.Fog ? ", stays" : "");
-        itemLabel.SetValue(made, label, null);
-        itemRadius.SetValue(made, placing == PlacedKind.Thunderstorms ? "60" : placing == PlacedKind.Fog ? "25" : "40", null);
+        itemLabel.SetValue(made, EditorLabel.Fresh(placing), null);
+        itemRadius.SetValue(made, EditorLabel.FreshRadius(placing).ToString("0", CultureInfo.InvariantCulture), null);
         Colour(made, placing);
         placing = PlacedKind.None; before = null;
     }
 
     private static void Colour(object item, PlacedKind kind)
     {
-        string name = kind == PlacedKind.Thunderstorm || kind == PlacedKind.Thunderstorms || kind == PlacedKind.Mixed ? "Orange" : kind == PlacedKind.Fog || kind == PlacedKind.FogPatches ? "White" : kind == PlacedKind.Snow ? "Cyan" : "Blue";
+        string name = kind == PlacedKind.Cyclone ? "Red" : kind == PlacedKind.Thunderstorm || kind == PlacedKind.Thunderstorms || kind == PlacedKind.Mixed ? "Orange" : kind == PlacedKind.Fog || kind == PlacedKind.FogPatches ? "White" : kind == PlacedKind.Snow ? "Cyan" : "Blue";
         if (Enum.IsDefined(itemColour.PropertyType, name)) itemColour.SetValue(item, Enum.Parse(itemColour.PropertyType, name), null);
     }
 
@@ -520,7 +589,7 @@ internal static class EditorWeatherMap
         private EditorWorldWeather world;
         private EditorPreview preview;
         private MissionWeatherPicture picture;
-        private bool showIce, showWorld, showMission, dirty = true;
+        private bool showIce, showWorld, showMission, pictured, dirty = true;
         private double x1, y1, x2, y2, width, height;
         private MapCursorNotes iceNote, weatherNote;
 
@@ -546,10 +615,18 @@ internal static class EditorWeatherMap
             o.worldRain = o.Add(C(70, 160, 255, 0.24));
             o.worldThunder = o.Add(C(255, 150, 40, 0.34));
             o.worldGale = o.Add(default, C(200, 110, 255, 0.85), 1.6f);
+            // A whole storm on its track (MissionStormRules.cs), as the battle's map draws it.
+            o.shapes[MapShapeKind.StormRain] = o.Add(C(70, 160, 255, 0.14), C(90, 175, 255, 0.4), 0.8f);
+            o.shapes[MapShapeKind.StormGale] = o.Add(default, C(255, 200, 90, 0.8), 1.3f);
             o.shapes[MapShapeKind.Fog] = o.Add(C(190, 195, 205, 0.24), C(205, 210, 220, 0.6), 1f);
             o.shapes[MapShapeKind.Shower] = o.Add(C(70, 160, 255, 0.22), C(90, 175, 255, 0.8), 1.2f);
             o.shapes[MapShapeKind.Thunder] = o.Add(C(255, 150, 40, 0.22), C(255, 160, 50, 0.9), 1.6f);
             o.shapes[MapShapeKind.ThunderCore] = o.Add(C(255, 80, 40, 0.32));
+            o.shapes[MapShapeKind.StormFront] = o.Add(default, C(80, 150, 255, 0.9), 1.6f);
+            o.shapes[MapShapeKind.StormTrack] = o.Add(default, C(255, 255, 255, 0.8), 1.4f);
+            o.shapes[MapShapeKind.StormTrack].StrokeDashArray = "4 3";
+            o.shapes[MapShapeKind.StormCore] = o.Add(C(255, 80, 40, 0.22), C(255, 80, 60, 0.95), 1.6f);
+            o.shapes[MapShapeKind.StormMarks] = o.Add(C(10, 14, 20, 0.8), C(255, 255, 255, 0.95), 1.4f);
             // The editor's map holds its globe in its first child (the ItemsControl of its background layers):
             // right after it is over the globe and under the graticule, the places, the units and the symbols.
             where = null;
@@ -579,10 +656,11 @@ internal static class EditorWeatherMap
         internal void Ice(EditorIcePicture p) { ice = p; dirty = true; }
         internal void World(EditorWorldWeather w) { world = w; dirty = true; }
         internal void Mission(EditorPreview v, MissionWeatherPicture p) { preview = v; picture = p; dirty = true; }
-        internal void Show(bool iceShown, bool worldShown, bool missionShown)
+        // inPicture: the satellite picture is on the globe, with the ice in it under its cloud.
+        internal void Show(bool iceShown, bool worldShown, bool missionShown, bool inPicture)
         {
-            if (iceShown == showIce && worldShown == showWorld && missionShown == showMission) return;
-            showIce = iceShown; showWorld = worldShown; showMission = missionShown; dirty = true;
+            if (iceShown == showIce && worldShown == showWorld && missionShown == showMission && inPicture == pictured) return;
+            showIce = iceShown; showWorld = worldShown; showMission = missionShown; pictured = inPicture; dirty = true;
             iceNote?.Refresh();
         }
 
@@ -596,7 +674,7 @@ internal static class EditorWeatherMap
         {
             if (!showMission || !TacticalMapHost.ToGeo(Map, x, y, out double lat, out double lon)) return null;
             string own = preview?.Hover(hours * 3600.0, lat, lon);
-            return own ?? (showWorld && world != null ? EditorWorldWeather.Words(world.Nearest(lat, lon)) : null);
+            return own ?? (pictured ? satellite?.Words(lat, lon) : showWorld && world != null ? EditorWorldWeather.Words(world.Nearest(lat, lon)) : null);
         }
 
         // Projects everything again when something changed or the globe moved.
@@ -647,15 +725,18 @@ internal static class EditorWeatherMap
                 if (lines != null) foreach (var line in lines) StormMapGeometry.AppendPolyline(data, line, project, jump);
                 path.Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString());
             }
-            for (int i = 0; i < band.Length; i++) Fill(band[i], showIce ? ice?.Bands[i] : null);
-            Lines(heavy, showIce ? ice?.Heavy : null);
-            Lines(edge, showIce ? ice?.Edge : null);
-            Rings(worldRain, showWorld ? world?.Rain : null);
-            Rings(worldThunder, showWorld ? world?.Thunder : null);
-            Rings(worldFog, showWorld ? world?.Fog : null);
-            Lines(worldGale, showWorld ? world?.Gale : null);
+            bool iceHere = showIce && !pictured, areas = showWorld && !pictured;
+            for (int i = 0; i < band.Length; i++) Fill(band[i], iceHere ? ice?.Bands[i] : null);
+            Lines(heavy, iceHere ? ice?.Heavy : null);
+            Lines(edge, iceHere ? ice?.Edge : null);
+            Rings(worldRain, areas ? world?.Rain : null);
+            Rings(worldThunder, areas ? world?.Thunder : null);
+            Rings(worldFog, areas ? world?.Fog : null);
+            Lines(worldGale, areas ? world?.Gale : null);
             foreach (var kind in shapes)
-                Rings(kind.Value, showMission && picture != null
+                if (kind.Key == MapShapeKind.StormTrack || kind.Key == MapShapeKind.StormFront)
+                    Lines(kind.Value, showMission && picture != null ? picture.Shapes.Where(s => s.Kind == kind.Key).Select(s => s.Points.Select(p => preview.ToGeo(p[0], p[1])).ToList()) : null);
+                else Rings(kind.Value, showMission && picture != null
                     ? picture.Shapes.Where(s => s.Kind == kind.Key && s.Closed).Select(s => { var r = s.Points.Select(p => preview.ToGeo(p[0], p[1])).ToList(); if (r.Count > 0) r.Add(r[0]); return r; })
                     : null);
             ms = cost.Elapsed.TotalMilliseconds;
@@ -700,6 +781,10 @@ internal static class EditorWeatherMap
             add.Children.Add(Side("Add"));
             foreach (var (text, kind) in new[] { ("Rain", PlacedKind.Rain), ("Storms", PlacedKind.Thunderstorms), ("Fog", PlacedKind.Fog), ("Snow", PlacedKind.Snow) })
                 add.Children.Add(Press(Label(text, 12), () => Place(Editor, kind)));
+            var whole = Row(4);
+            whole.Children.Add(Side(""));
+            foreach (var (text, kind) in new[] { ("Cyclone", PlacedKind.Cyclone), ("Deep low", PlacedKind.DeepLow) })
+                whole.Children.Add(Press(Label(text, 12), () => Place(Editor, kind)));
             zoneText = Label("", 11, 190); zoneText.TextWrapping = Noesis.TextWrapping.Wrap;
             zoneKind = Label("", 12); zoneSize = Label("", 12); zoneCourse = Label("", 12); zoneSpeed = Label("", 12);
             var kinds = Row(4);
@@ -710,7 +795,7 @@ internal static class EditorWeatherMap
             zone.Children.Add(Steps("Moving", zoneCourse, () => Turn(-EditorLabel.CourseStep), () => Turn(EditorLabel.CourseStep)));
             zone.Children.Add(Steps("Speed", zoneSpeed, () => Speed(-EditorLabel.SpeedStep), () => Speed(EditorLabel.SpeedStep)));
             status = Label("", 11, 190); status.TextWrapping = Noesis.TextWrapping.Wrap;
-            weather.Children.Add(play); weather.Children.Add(add); weather.Children.Add(zone); weather.Children.Add(status);
+            weather.Children.Add(play); weather.Children.Add(add); weather.Children.Add(whole); weather.Children.Add(zone); weather.Children.Add(status);
             body.Children.Add(layers); body.Children.Add(clock); body.Children.Add(date); body.Children.Add(weather);
             var all = new Noesis.StackPanel { Orientation = Noesis.Orientation.Vertical };
             all.Children.Add(title); all.Children.Add(body);
@@ -816,8 +901,9 @@ internal static class EditorWeatherMap
         {
             if (ReadOnly(editor)) return "This mission's map symbols cannot be changed here.";
             if (placing != PlacedKind.None) return "Click the map to place the " + EditorLabel.Word(placing) + ".";
+            if (far && satellite != null) return "World weather on an example day for this date, as a satellite and a rain radar would show it: rain light blue to purple and red, snow pale cyan, the night side darker. Zoom in for the mission's own.";
             if (far) return world != null ? "World weather on an example day for this date: blue rain, orange storms, grey fog, purple gales. Zoom in for the mission's own."
-                : worldTask != null ? "Working out the world's weather for this date..." : "Zoom in to the mission's area for its weather.";
+                : worldTask != null || satelliteTask != null ? "Working out the world's weather for this date..." : "Zoom in to the mission's area for its weather.";
             if (m == PlacedMode.Single) return "One weather over the whole map, as set in the mission's settings.";
             if (preview?.Field == null) return "";
             if (preview.Field.Spec.Backdrop != null) return "From the weather data set that covers this mission.";

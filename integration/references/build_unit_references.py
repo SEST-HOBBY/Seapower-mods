@@ -43,7 +43,7 @@ EXTRACTS = HERE / "extracts.json"
 SHEET = HERE / "UNIT-REFERENCES.csv"
 REVIEW = HERE / "REVIEW.md"
 CACHE = Path.home() / ".cache" / "sest-unit-references"  # raw wikitext, outside the repository
-UA = "SESTUnitReferences/1.0 (https://github.com/SEST-HOBBY/Seapower-mods; offline game-mod reference sheet)"
+UA = "offline-reference-sheet/1.0 (python-urllib)"
 GAP = 2.0
 
 VESSEL_KEYS = ("displacement", "length", "beam", "draft", "draught", "speed", "range",

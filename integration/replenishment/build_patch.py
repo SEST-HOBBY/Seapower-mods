@@ -1014,12 +1014,11 @@ def stage_ammunition(owned):
 def restore_keys(current, vanilla, ammo_id):
     """Put the two stripped keys back WITHOUT reverting anything else.
 
-    Shipping the vanilla file wholesale would be a much bigger change than the
-    defect: 3395022688's wp_ss-n-19 differs from vanilla by 118 lines, and
-    reverting it would quietly undo that mod's whole point (Power 137 -> 82,
-    ImpactSize VeryLarge -> Large, the sea-skimming profile). The defect is
-    exactly two missing [General] keys, so exactly two lines go back, into the
-    copy the game actually loads.
+    Shipping the vanilla file wholesale is a bigger change than this defect,
+    which is exactly two missing [General] keys, so exactly two lines go back,
+    into the copy the game actually loads. Where the whole copy is out of date
+    (the P-500 and P-700 until 27 Dec 2026) SEST Collection Fixes ships the
+    game's file instead (STALE_VANILLA_FILES).
     """
     lines = []
     for key in ("AmmoPoints", "SupplyCategory"):

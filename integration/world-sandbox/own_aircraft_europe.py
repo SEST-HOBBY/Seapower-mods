@@ -31,6 +31,8 @@ AIM-424 on the partners' F-35s.
 Sources
     Taurus, Tornado      https://en.wikipedia.org/wiki/Panavia_Tornado (ASSTA 1)
                          https://www.airhistory.net/photo/255320/4534 (two on 45+34 at Buechel)
+    GBU-54, Tornado      https://boeing.mediaroom.com/2008-07-24-Boeing-Laser-JDAM-Achieves-1st-International-Sale
+                         https://www.bundeswehr-journal.de/2020/praezisionsmunition-gbu-54-fuer-den-eurofighter/
     Storm Shadow         https://en.wikipedia.org/wiki/Storm_Shadow
                          https://en.wikipedia.org/wiki/Eurofighter_Typhoon (Phase 2 Enhancements)
     Eurofighter EK       https://www.airbus.com/en/newsroom/press-releases/2023-11-airbus-to-make-eurofighter-fit-for-electronic-combat
@@ -197,7 +199,7 @@ EUROPE = {
 # the fuselage. A Taurus is deeper than a Kormoran, so it hangs 12 cm lower
 # (worked out from the Eurofighter's stations for the same missile).
 TORNADO_TAURUS = {
-    "WeaponSystem1": {"TaurusPositions": "0,-0.0012,0"},
+    "WeaponSystem1": {"TaurusPositions": "0,-0.0012,0", "LJDAMPositions": "0,0.0007,0"},
     "WeaponSystem1MNO_EU_TornadoTaurus": {
         "SubmodelsToHide": "left_outer_aam,right_outer_aam,right_ALARM_pyl,right_ALARM,left_ALARM,left_ALARM_pyl,"
                            "center_ALARM,TSC_front,TSC_rear,MW1",
@@ -207,7 +209,20 @@ TORNADO_TAURUS = {
         "Station25": "eu_kepd_350|Taurus", "Station26": "eu_kepd_350|Taurus"},
 }
 
+# The Laser JDAM, on the Tornado since 2009: the author's StrikePrecision fit with
+# its targeting pod, and GBU-54s for the 1,000 lb GBU-16. The smaller bomb hangs
+# 5 cm higher to meet the pylon.
+TORNADO_LJDAM = {
+    "WeaponSystem1MNO_EU_TornadoLJDAM": {
+        "SubmodelsToHide": "left_outer_aam,right_outer_aam,left_ALARM_pyl,right_ALARM,left_ALARM,right_ALARM_pyl,"
+                           "center_ALARM,TSC_front,TSC_rear,MW1",
+        "ReadyUpTime": "35", "CoolDownTime": "60",
+        "Station1": "usn_aim-9l", "Station2": "usn_aim-9l", "Station12": "am_boz", "Station13": "am_boz",
+        **{f"Station{n}": "usaf_gbu-54|LJDAM" for n in (3, 4, 8, 9)}, "Station14": "am_cldp|TargetingPod"},
+}
+
 LOADOUTS_EUROPE = {
+    "MNO_EU_TornadoLJDAM": "Strike GBU-54 LJDAM×4",
     "MNO_EU_TornadoTaurus": "Strike Taurus×2",
     "MNO_EU_TyphoonShadow": "Strike Storm Shadow×2",
     "MNO_EU_TyphoonShadowMeteor": "Strike Storm Shadow×2 / Meteor×4",

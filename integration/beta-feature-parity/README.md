@@ -88,6 +88,16 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
   that one call; the ships left behind keep their commander.
   `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
   move on a Career state built with DCM's own `CommandTree.Sync`.
+- Hidden aircraft in the mission editor (27 December, owner's request; not yet
+  played). A unit with `HideIn=MissionEditor` is out of the editor's unit lists,
+  but the menu that adds aircraft to an air base or a carrier
+  (`FlightDeckEditorViewModel.AddableVehicles`) offered every aircraft the base
+  can take, on 0.9.3-261116 the only way to add one; the beta's aircraft picker
+  asks `HideIn`, its old menu does not. `EditorHangarList` takes the hidden ones
+  out of the menu once the game has filled it. `VehiclesOnBoard`, from which a
+  mission's air group is loaded and saved, stays whole, so a mission with a
+  hidden aircraft aboard keeps it. `EditorHangarList=0` leaves the menu alone.
+  `EditorHangarListTests` runs it on the classes of both versions.
 - MNO's own Formation Manager layout (27 December, owner's request; not yet
   played). `ui/FormationBoard*.cs` put compact cards and tiles into the game's
   own Formation Manager window: type filters, Compact / Detail, Fold all, Form
@@ -533,6 +543,18 @@ rebuilt for red|blue" per click; "GCO side choice unavailable; Dynamic Campaign
 Mod's own start page retained: ..." once on any failure, after which DCM's
 page is used.
 
+## Destroyed bases, in every mission
+
+`runtime/BaseAlerts.cs` (words and saved form in `BaseAlertRules.cs`) tells the
+player when an air base, port, installation, bridge or oil rig is destroyed, and
+when an air base stands but its runway is out. The game shows no line for either.
+It is told in the mission's alert line with a link to the base, listed in the
+closing report, kept in a save (`SESTBasesHit` in each side's section) and in a
+Task Force campaign's debrief (the same key in the mission's debrief section; the
+game ignores it without MNO). Launchers, radars, guns and vehicles are not told.
+`BaseAlerts=0` leaves it out. `tests/BaseAlertTests.cs` checks it in the game's
+own classes on both game versions; the line on the screen is not covered.
+
 ## The player's own Red and Blue (`runtime/WorldSidesRules.cs`)
 
 Under the COMMAND row, "Choose nations" lists GCO's 43 nations; each is Blue,
@@ -547,6 +569,13 @@ later only, the start window with steps.
   Line-ups that have saves are offered again as "Your saves: ...". The order of
   nations in the code (`Order`) may only be added to at its end. GCO's own
   sides are GCO itself, with its old id and saves.
+- `runtime/WorldSavedGames.cs`: Continue and Load on the first page have the
+  saves of all line-ups, newest first, and a save of other sides than the
+  page's says which it has. It is loaded with the campaign of its own id, made
+  as above. Before, GCO's page said "No save of this campaign yet." to a player
+  whose career has other sides. View and loading only: no save is moved or
+  written, and the save window inside a campaign is DCM's own.
+  `WorldAllSaves=0` under `[Runtime]` leaves the page as DCM fills it.
 - Neutral means out of the war: no bases, forces, buy list or Career start,
   only a name on the map. DCM knows two sides and treats every side but the
   player's as the enemy, so a neutral cannot be a third DCM side.
@@ -575,6 +604,27 @@ later only, the start window with steps.
 is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
+
+`runtime/WorldTutorial.cs` adds the row "Tutorial" to GCO's first page: 14
+lessons at Souda Bay on DCM 1.0.7's own lesson engine, then the whole war.
+
+- Every text, the steps and the few forces they use are data:
+  `integration/world-sandbox/sest-tutorial.json`. Edit it there; `build_regions.py`
+  checks it against the campaign and the unit files (`world_tutorial.py`) and puts
+  the copy beside `campaign.json`, which is not changed.
+- The row lays that data over GCO's campaign in memory and gives it the id
+  `sest.world_sandbox_2028.tutorial`, so its saved games lie in a folder of their
+  own and no career is touched. GCO's land grid fits it (same bases and nations).
+  `GcoCampaigns.IsWorld` covers it, so GCO's other features run in it.
+- DCM opens only the orders a step names, holds the enemy until "Free play" and
+  skips what a lost unit can no longer do. Four marks are MNO's: the weather
+  window, the Arctic on the map, a tab of World Operations (F11), and any lane
+  for Cover a lane. A strike lesson also waits for missiles still in flight.
+- DCM 1.0.4 to 1.0.6 have no first page: no row, and nothing else changes.
+- `WorldTutorial=0` under `[Runtime]` leaves the row out.
+- `tests/WorldTutorialTests.cs` plays all lessons on DCM itself, without MNO's
+  marks and with every unit lost too; `tools/tests/test_gco_tutorial.py` checks
+  names, loadouts and hulls, and that no sentence of DCM's own tutorial is in it.
 
 `runtime/WorldLift.cs` lets GCO's airlift fly. DCM gives a depot transports only
 when an air base names it as its "port"; GCO's air stations are bases of their
@@ -613,6 +663,26 @@ ground closes a narrower one (its own cut at Suez too);
 `ShippingCanals=0` and `CanalLimits=0` leave each out. `tests/StraitsTests.cs`,
 `tests/StraitsRoutesTests.cs` and `tests/CanalRoutesTests.cs` cover them.
 
+`runtime/CanalWaypoints.cs` sets the turns through them in a battle (27 December,
+owner's request). A ship or submarine the player orders across land gets the
+turning points of the canal or strait that leads there as ordinary waypoints
+before the ordered one, and its formation follows the leader's track in single
+file, half a mile apart, until the last ship is out. The rules are in
+`runtime/CanalWaypointsRules.cs`; the turning points are found, and three hulls
+steered through them on the ground a battle has, by
+`integration/straits/pilot_turns.py`. An order that needs no passage, computer
+ships and a mission's own waypoints are left alone. `CanalWaypoints=0` leaves it
+out. `tests/CanalWaypointsTests.cs` covers it.
+
+`runtime/WorldPlaces.cs` draws the canals, and the mission editor's bases, places
+and MNO's names of the seas, on the game's other maps (27 December, owner's
+request): the Task Force, Instant Action and briefing maps, the editor's, GCO's
+and the battle's. What each gets, the marks and the zoom of each name are in
+`runtime/WorldPlacesRules.cs`; the places are the lists of
+`integration/editor-places`, the seas `WorldSeas.g.cs` from the same folder. It
+patches nothing and nothing it draws can be clicked. `WorldPlaces=canals` draws
+the canals only, `WorldPlaces=0` nothing. `tests/WorldPlacesTests.cs` covers it.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
@@ -637,6 +707,24 @@ View only. Each part switches itself off on a fault; `WorldUnitLists=0`
 leaves all of it out. `tests/WorldUnitListsTests.cs` sorts DCM's own lists.
 Entries another mod adds to the Shipyard (Expanded Ground Forces' divisions, each
 standing on a cargo ship) get no year and stand last (`WorldShipyard.Own`).
+
+`runtime/WorldHullPrices.cs` gives GCO's ships fairer prices (27 December,
+owner's request: "Many modern hulls cost only 1 point without weapons").
+Dynamic Campaign Mod asks a ship's campaign value less her standard weapons for
+the bare hull. The value follows displacement, the weapons the game's prices,
+so a modern hull is left at 1 point. Here a hull costs at least a quarter of
+the standard weapons of the ship's usual fit, one figure for every fit, and at
+most three times her campaign value; a dearer price of DCM's own stands. A ship
+that stood at 1 point costs a quarter more with her weapons, and a Career's
+ship starts get a quarter more points (3,500 becomes 4,375), so they buy as
+many. New orders and new Careers only: ships in service or in refit, orders
+already placed, points in hand, what a ship taken out of service pays, losses
+and score stay, and the AI does not buy with points. The prices come from each
+ship's own weapons in the game; `integration/world-sandbox/hull_prices.py`
+shows what they make of ships read on the screen, and why a quarter. Dynamic
+Campaign Mod 1.0.7 and later. A fault or `WorldHullPrices=0` leaves DCM's
+prices and points together. `tests/WorldHullPricesTests.cs` compares DCM's own
+price code before and after.
 
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
@@ -663,6 +751,9 @@ nothing; its "RUNWAY OUT" stamp is for strikes it settles itself. The report now
 has the stamp and a RESULT with the hours and what was lost there, also for
 battles already in a save; the message opens it; and a base whose runway or
 depot is out has a mark, the hours left and a tooltip line on the campaign map.
+A message about a strike (bombs, cruise missiles, pallets, ours or the enemy's)
+opens that strike's report, which DCM shows once, and never for another
+commander's base in a career. DCM's "my command" filter does not learn of it.
 Stock and depots cannot be hit in a battle that is played. View only;
 `BaseDamage=0` leaves it out. The map part hangs on `CampaignUI.Tick`, not on
 `BaseLayer`: a hook there runs its static constructor, which makes brushes long
@@ -679,8 +770,25 @@ at the release point the boxes become rounds (postfix on `ShootersEngaged`), and
 box already flying in a save does at the next step. `PalletStrikes=0` leaves it out.
 `runtime/SalvosFlyOn.cs` moves missiles in flight on by the hours a played battle
 took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
-step lands them. Aircraft, ships and the clock stay as DCM has them.
-`SalvosFlyOn=0` leaves it out. Both in `tests/PalletStrikesTests.cs`.
+step lands them. `SalvosFlyOn=0` leaves it out. `runtime/WorldMovesOn.cs` runs the
+clock itself on by those hours, by DCM's own `CampaignSim.Advance`, between the
+battle and the campaign map (postfix on `BrokenObjectsWatch.AfterBattle`). Those who
+fought hold still meanwhile, what counts from the battle's end is moved on too, and
+the clock stops at a new contact; missiles then fly the rest by `SalvosFlyOn`.
+`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
+missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
+it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
+missiles and the decoys are in `tests/PalletStrikesTests.cs`.
+
+`runtime/MissileNetwork.cs` (rules and weapon list in `MissileNetworkRules.cs`) tells
+modern missiles in flight where their target is while their side holds it live. The
+game shares every contact across a side already; its missiles do not read that
+picture. A look every 2 s of game time writes the three values the launcher's own
+link writes (`InitialTargetGeoPosition`, `_lastKnownTargetVelocity`,
+`_lostGuidanceTime`); the missile's code has no hook. Sources, limits and cost:
+`docs/network-guidance.md`. `NetworkGuidance=0` leaves it out.
+`tests/MissileNetworkTests.cs` takes other versions' `Seapower-Scripts.dll` as
+further arguments and checks every member the feature uses against each.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
@@ -728,11 +836,48 @@ value also applies to games under way.
   groups within 150 nm of its bases (DCM's `Detection.Datum`) and pays 10
   credits a day, a partner (75) 20, at most 100 for a side. The enemy gets the
   same. A Career commander's points belong to the post, so no credits there.
-- No country joins the war: DCM knows two sides.
+- A country at 75 or more for three days joins the war on that side, see below.
 - Postfixes on `Lanes.RecordSinking`, `LaneFlow.Remember`, `Battles.Keep`,
   `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
   save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
   save opens without MNO too. A game begun earlier counts from its next load.
+
+## Neutral countries that join the war (`runtime/WorldNeutrals.cs`, `runtime/WorldSidesJoin.cs`)
+
+Only in a war with the player's own sides that leaves countries neutral; GCO's
+own sides have none.
+
+| What | Rule |
+|---|---|
+| When | Opinion of a side at 75 or more (`WorldNeutralsJoinAt`) for three days. It is announced on the first; if the opinion falls below, it stays out |
+| Pace | Two countries at a time at most, three days apart |
+| Which side | The one it favours, the enemy's as well. A country never joins against forces based on its soil (US bases in Japan, South Korea, Spain, Italy, Greece, the UK and Kenya), nor the US against its hosts |
+| What it brings | All its bases, ships (in port), aircraft, shipyards and buy list, and in the land war its soil and divisions |
+| Score | +50 for the side; its opinion and its credits end |
+
+- DCM builds its simulation and map for the bases a campaign opens with, so a
+  country joins through DCM's own load: the running campaign is written to text,
+  read back with the grown campaign, given the new bases
+  (`StateFactory.AddMissingBases`) and forces (`StateFactory.Create`), and opened
+  with `CampaignSession.Load`. The player sees one loading screen, at a moment
+  with the clock running, no battle and no question open; fast-forward stops for
+  it. An autosave is made first. The running campaign is only read until then: on
+  a fault the country stays neutral, with one log line.
+- The grown campaign is the war's own with the joined countries' rows added. Its
+  id, bases, fleets, sea regions, supply links and open fronts do not change.
+- The save names joined countries (`SestJoined`, only when there are any), and
+  `CampaignSave.Read` gets the campaign that fits the save, also when an earlier
+  save is opened from the running game. Older saves read as before. A save with
+  joined countries needs this version of MNO or a later one.
+- Not brought along: a joined country's named reserves and corps, and patrols
+  that were at sea at the start. No text or first order is written for them.
+- `WorldNeutrals.SideOf(state, nation)` and `MayStrike(state, side, nation)` tell
+  other features who is at war.
+- `WorldNeutralsJoin=0`: nobody new joins; saves with joined countries still open.
+- `tests/WorldScoreTests.cs` brings India and Russia into a running war in DCM's
+  own simulation, runs it on, saves and loads; `tests/WorldSidesTests.cs` loads
+  many line-ups with joined countries. The loading screen itself needs the game
+  and has not been seen.
 
 ## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
 

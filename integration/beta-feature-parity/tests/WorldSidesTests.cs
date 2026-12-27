@@ -126,7 +126,8 @@ static class WorldSidesTests
         for (int i = 0; i < random; i++) Case("random " + i, Any(new[] { 0, 0.3, 0.6, 0.85 }[i % 4]));
         foreach (string n in own.Keys.Where((n, i) => i % 4 == 0)) { var l = new Dictionary<string, string>(own); l[n] = "neutral"; Case(n + " neutral", l); }
 
-        int played = 0, refused = 0, closed = 0;
+        int played = 0, refused = 0, closed = 0, grown = 0;
+        var tried = new HashSet<string>();
         foreach (var c in cases)
         {
             var l = c.Value;
@@ -144,6 +145,40 @@ static class WorldSidesTests
                 Check(n[0] == l.Values.Count(x => x == side) && n[1] >= 0 && n[2] >= 0, c.Key + ": strength of " + side);
             }
         }
+        // 3b. Neutral countries that join a war under way: each of the played
+        // line-ups, with up to three of its neutrals on either side.
+        foreach (var c in cases.Where(c => c.Value.ContainsValue("neutral") && Call(rules, "Refusal", root, c.Value) == null))
+        {
+            var joined = new Dictionary<string, string>();
+            var now = new Dictionary<string, string>(c.Value);
+            foreach (string n in c.Value.Keys.Where(n => c.Value[n] == "neutral").OrderBy(n => tried.Contains(n) ? 1 : 0).ThenBy(n => dice.Next()).Take(3))
+            {
+                string side = three[dice.Next(2)];
+                if (!(bool)Call(choice, "MayJoin", file, now, n, side)) side = side == "blue" ? "red" : "blue";
+                if (!(bool)Call(choice, "MayJoin", file, now, n, side)) continue;
+                joined[n] = now[n] = side; tried.Add(n);
+            }
+            if (joined.Count == 0) continue;
+            string who = c.Key + " with " + string.Join(", ", joined.Select(p => p.Key + " " + p.Value));
+            object before = Call(choice, "Make", file, new Dictionary<string, string>(c.Value)), after;
+            try { after = Call(choice, "Make", file, new Dictionary<string, string>(c.Value), joined); }
+            catch (Exception ex) { throw new Exception(who + ": Dynamic Campaign Mod refused it: " + ex.Message, ex); }
+            grown++;
+            Check(S(after, "id") == S(before, "id") && NotesOf(after) <= notes, who + ": the same campaign to its saves, no new load note: " + string.Join(" | ", Rows(after, "LoadNotes").Take(3)));
+            string Row(object b) => S(b, "id") + S(b, "side") + S(b, "supplyFrom") + S(b, "port");
+            Check(Rows(after, "bases").Take(Rows(before, "bases").Count).Select(Row).SequenceEqual(Rows(before, "bases").Select(Row)), who + ": the bases of the war stand as they were");
+            Check(Rows(after, "bases").Skip(Rows(before, "bases").Count).All(b => joined.TryGetValue(S(b, "nation"), out var s) && s == S(b, "side")), who + ": the new ones are the joined countries'");
+            string Fleet(object f) => S(f, "id") + S(f, "base") + string.Join(",", ((IEnumerable)Get(f, "regions")).Cast<string>());
+            Check(Rows(after, "fleets").Select(Fleet).SequenceEqual(Rows(before, "fleets").Select(Fleet)), who + ": the fleets keep their seas");
+            Check(Rows(after, "forces").Count > Rows(before, "forces").Count && !Rows(after, "labels").Any(x => joined.Keys.Any(n => S(x, "text") == (string)Call(rules, "Name", n) + " (neutral)")), who + ": they bring forces, and their label goes");
+            var back = (Dictionary<string, string>)Call(rules, "Joined", (Dictionary<string, string>)Call(choice, "StartOf", file, S(after, "id")), Call(choice, "Lineup", after));
+            Check(back.Count == joined.Count && joined.All(p => back[p.Key] == p.Value), who + ": the campaign itself says who joined");
+        }
+        Check(grown > 10 && tried.Count > 35, "many countries joined many wars: " + grown + ", " + tried.Count);
+        var usa = War(new[] { "US" }, new[] { "China" });
+        Check((bool)Call(choice, "MayJoin", file, usa, "Japan", "blue") && !(bool)Call(choice, "MayJoin", file, usa, "Japan", "red") && (bool)Call(choice, "MayJoin", file, usa, "Iran", "red") && !(bool)Call(choice, "MayJoin", file, usa, "China", "blue"),
+            "a host of American bases joins only the American side");
+        Check(!(bool)Call(choice, "MayJoin", file, War(new[] { "China" }, new[] { "Japan" }), "US", "blue") && (bool)Call(choice, "MayJoin", file, War(new[] { "China" }, new[] { "Japan" }), "US", "red"), "and America joins only its hosts' side");
         // The page's own checks never change GCO's file as read.
         Check(played > cases.Count / 2, "most line-ups can be played: " + played + " of " + cases.Count);
 
@@ -161,7 +196,7 @@ static class WorldSidesTests
         var few = Turned("China").Keys.ToDictionary(n => n, n => n == "US" || n == "China" ? "blue" : n == "India" || n == "Iran" ? "red" : "neutral");
         Check((string)Call(choice, "Title", few) == "China, United States against India, Iran", "with most nations neutral a line-up is named by its two sides");
         Console.WriteLine("World sides: " + checks + " checks passed against Dynamic Campaign Mod " + dcm.GetName().Version.ToString(3) + " (" + played + " line-ups loaded by its own reader, " + refused
-            + " refused in words, " + closed + " forces moved off closed bases); no Unity, nothing drawn, no PC gameplay claim.");
+            + " refused in words, " + closed + " forces moved off closed bases, " + grown + " wars joined by neutrals); no Unity, nothing drawn, no PC gameplay claim.");
     }
 
     // GCO's sides through Apply, as if they were a line-up of the player's.

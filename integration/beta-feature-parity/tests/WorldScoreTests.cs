@@ -163,6 +163,30 @@ static class WorldScoreTests
         Near((double)Call(rules, "Start", "Kenya", gco, new Dictionary<string, string> { ["US"] = "blue", ["Japan"] = "blue", ["China"] = "red" }), 20, "Kenya starts towards its GCO partners' side");
         Near((double)Call(rules, "Start", "Kenya", gco, new Dictionary<string, string> { ["US"] = "red", ["Japan"] = "blue" }), 0, "divided partners, no start");
 
+        // Joining the war: three days a partner, two at a time, three days apart.
+        object call = New(rules, start);
+        var minds = (IDictionary<string, double>)Get(call, "Opinions");
+        minds["Kenya"] = 80; minds["Chile"] = 90; minds["India"] = -75; minds["Brazil"] = 85; minds["Egypt"] = 74;
+        Func<string, string, bool> anyone = (n, side) => n != "Brazil";
+        List<string> readyNow = null, cooledNow = null;
+        List<string> Muster(int day)
+        {
+            var a = new object[] { start.Date.AddDays(day), anyone, null, null };
+            var due = (List<string>)rules.GetMethod("Muster", All).Invoke(call, a);
+            readyNow = (List<string>)a[2]; cooledNow = (List<string>)a[3];
+            return due;
+        }
+        Check(Muster(0).Count == 0 && readyNow.SequenceEqual(new[] { "Chile", "India", "Kenya" }) && cooledNow.Count == 0, "partners announce themselves, one that may not does not: " + string.Join(" ", readyNow));
+        call = Call(rules, "Load", Call(R("StormSidecar"), "ParseJson", Call(R("WorldSidesRules"), "Json", Call(call, "Save"))));
+        minds = (IDictionary<string, double>)Get(call, "Opinions");
+        minds["Kenya"] = 70;
+        Check(Muster(1).Count == 0 && readyNow.Count == 0 && cooledNow.SequenceEqual(new[] { "Kenya" }), "one whose goodwill falls stays out, also after a save");
+        minds["Kenya"] = 100;
+        Check(Muster(2).Count == 0 && readyNow.SequenceEqual(new[] { "Kenya" }) && Muster(3).SequenceEqual(new[] { "Chile", "India" }), "on the third day they come in, the warmest first");
+        Call(call, "Join", "Chile", "blue", start.AddDays(3)); Call(call, "Join", "India", "red", start.AddDays(3));
+        Check(Points(call, "blue") == 50 && Points(call, "red") == 50 && !minds.ContainsKey("Chile"), "each is worth 50 points and has no opinion any more");
+        Check(Muster(5).Count == 0 && Muster(6).SequenceEqual(new[] { "Kenya" }), "the next no sooner than three days later");
+
         // 2. On Dynamic Campaign Mod's own campaign.
         if (dcm.GetType("DynamicCampaignMod.UI.Start.StartPage", false) == null)
         {
@@ -175,6 +199,9 @@ static class WorldScoreTests
         choice.GetField("game", All).SetValue(null, game);
         Call(choice, "Bind", dcm);
         Call(R("WorldScore"), "Install", dcm);
+        Call(R("WorldLand"), "Install", dcm);
+        Call(R("WorldNeutrals"), "Install", dcm, game);
+        Check((bool)R("WorldNeutrals").GetProperty("Joining", All).GetValue(null, null), "neutral countries can join on this Dynamic Campaign Mod");
         bool Stopped() => (bool)R("WorldScore").GetField("stopped", All).GetValue(null);
         var own = (Dictionary<string, string>)Call(R("WorldSidesRules"), "Own", Call(R("StormSidecar"), "ParseJson", File.ReadAllText(file).TrimStart('\uFEFF')));
         object definition = Call(choice, "Make", file, own.Keys.ToDictionary(n => n, n => n == "Japan" ? "blue" : n == "China" ? "red" : "neutral"));
@@ -333,6 +360,100 @@ static class WorldScoreTests
         double arrived = Tally(Score(state2), "blue", "Arrived");
         for (var t = (DateTime)Get(state2, "Now"); t < begin.AddDays(Math.Ceiling(days) + 0.1); ) { t = t.AddMinutes(30); Call(sim2, "Advance", t); }
         Check(!Stopped() && Tally(Score(state2), "blue", "Arrived") > arrived && Tally(Score(state2), "blue", "FriendDays") >= 1, "a loaded war counts on from there");
+
+        // 4. A neutral country joins the war (WorldNeutrals.cs): India for Blue, Russia for Red.
+        var neutrals = R("WorldNeutrals");
+        string At(object of, string nation) => (string)Call(neutrals, "SideOf", of, nation);
+        bool Strike(object of, string side, string nation) => (bool)Call(neutrals, "MayStrike", of, side, nation);
+        Check(At(state2, "India") == "neutral" && !Strike(state2, "blue", "India") && Strike(state2, "blue", "China") && !Strike(state2, "blue", "Japan") && At(state2, "Atlantis") == null, "who may be struck, before");
+        var may = (Func<string, string, bool>)Call(neutrals, "May", state2);
+        Check(may("India", "blue") && may("Russia", "red") && !may("Japan", "red"), "neutral countries may join, those at war may not");
+        object score2 = Score(state2);
+        var asked = (IDictionary<string, double>)Get(score2, "Opinions");
+        foreach (string n in asked.Keys.ToList()) asked[n] = 0;
+        asked["India"] = 90; asked["Russia"] = -90;
+        List<string> due = null;
+        for (var t = (DateTime)Get(state2, "Now"); (due = (List<string>)neutrals.GetField("due", All).GetValue(null)).Count == 0 && t < begin.AddDays(9); )
+        {
+            // Nobody answers a contact here: the groups pass each other.
+            t = t.AddMinutes(30); Set(state2, "PendingEngagement", null); Call(sim2, "Advance", t);
+            asked["India"] = 90; asked["Russia"] = -90;
+        }
+        Check(!Stopped() && due.SequenceEqual(new[] { "India", "Russia" }), "after three days both are due: " + string.Join(" ", due));
+        var warned = ((IEnumerable)Get(state2, "Messages")).Cast<object>().Select(m => (string)Get(m, "Text")).ToList();
+        Check(warned.Any(m => m.StartsWith("India is ready to join the war on our side")) && warned.Any(m => m.StartsWith("Russia is ready to join the war on the enemy's side")), "both were announced");
+        Set(state2, "PendingEngagement", null);
+        string untouched = (string)Call(T("Core.State.CampaignSave"), "Write", state2, header);
+        int groups = ((ICollection)Get(state2, "TaskForces")).Count, wings = ((ICollection)Get(state2, "Squadrons")).Count;
+        object grown = Call(neutrals, "Grown", sim2, due);
+        Check((string)Call(T("Core.State.CampaignSave"), "Write", state2, header) == untouched, "the running game is not changed by it");
+        // DCM's session cannot open a game without Unity: the way a fault in the game goes.
+        Call(neutrals, "Enter", sim2, state2, due);
+        var sulking = (HashSet<string>)neutrals.GetField("refused", All).GetValue(null);
+        Check(sulking.SetEquals(due) && !((Func<string, string, bool>)Call(neutrals, "May", state2))("India", "blue") && (string)Call(T("Core.State.CampaignSave"), "Write", state2, header) == untouched && At(state2, "India") == "neutral",
+            "when a country cannot be brought in it stays neutral and the war goes on as it was");
+        sulking.Clear();
+        grown = Call(neutrals, "Grown", sim2, due);
+        object wide = Get(grown, "Definition");
+        var bases = ((IEnumerable)Get(wide, "bases")).Cast<object>().ToList();
+        var held = (IDictionary<string, string>)Get(grown, "BaseOwner");
+        Check((string)Get(wide, "id") == (string)Get(definition, "id") && !ReferenceEquals(wide, definition), "the same campaign id, so the same saves");
+        Check(((IEnumerable)Get(definition, "bases")).Cast<object>().Select(b => (string)Get(b, "id")).SequenceEqual(bases.Take(((ICollection)Get(definition, "bases")).Count).Select(b => (string)Get(b, "id"))), "the bases it had stand as they were");
+        foreach (var p in new[] { new[] { "India", "blue" }, new[] { "Russia", "red" } })
+        {
+            var mine = bases.Where(b => (string)Get(b, "nation") == p[0]).Select(b => (string)Get(b, "id")).ToList();
+            var fleet = ((IEnumerable)Get(grown, "TaskForces")).Cast<object>().Where(t => ((IEnumerable)Get(t, "Ships")).Cast<object>().Any(h => mine.Contains((string)Get(h, "HomeId")))).ToList();
+            var air = ((IEnumerable)Get(grown, "Squadrons")).Cast<object>().Where(q => mine.Contains((string)Get(q, "BaseId"))).ToList();
+            Check(mine.Count > 1 && mine.All(b => held[b] == p[1]) && fleet.Count > 0 && air.Count > 0 && fleet.All(t => (string)Get(t, "SideId") == p[1] && !(bool)Get(t, "AtSea")) && air.All(q => (string)Get(q, "SideId") == p[1]), p[0] + " brings bases, ships in port and aircraft");
+            Check(At(grown, p[0]) == p[1] && Strike(grown, p[1] == "blue" ? "red" : "blue", p[0]) && !Strike(grown, p[1], p[0]), p[0] + " may be struck by its enemy alone");
+        }
+        var ids = ((IEnumerable)Get(grown, "TaskForces")).Cast<object>().Concat(((IEnumerable)Get(grown, "Squadrons")).Cast<object>()).Select(m => (int)Get(m, "Id"))
+            .Concat(((IEnumerable)Get(grown, "Squadrons")).Cast<object>().SelectMany(q => ((IEnumerable)Get(q, "Airframes")).Cast<object>()).Select(f => (int)Get(f, "Id"))).ToList();
+        var hulls = ((IEnumerable)Get(grown, "TaskForces")).Cast<object>().SelectMany(t => ((IEnumerable)Get(t, "Ships")).Cast<object>()).Select(h => (int)Get(h, "Id")).ToList();
+        Check(ids.Distinct().Count() == ids.Count && hulls.Distinct().Count() == hulls.Count && ((ICollection)Get(grown, "TaskForces")).Count > groups && ((ICollection)Get(grown, "Squadrons")).Count > wings, "every ship and aircraft has a number of its own");
+        // Russia brings its soil and its divisions into the land war.
+        var landsBefore = (IDictionary<string, string>)Get(definition, "landNations"); var landsNow = (IDictionary<string, string>)Get(wide, "landNations");
+        Check(landsBefore["Russia"] == "neutral" && landsNow["Russia"] == "red" && landsNow["Belarus"] == "red" && landsNow["Poland"] == "neutral", "Russia's and Belarus' soil is Red's now");
+        var army = ((IEnumerable)Get(Get(grown, "Fronts"), "Divisions")).Cast<object>().ToList();
+        Check(army.Count(d => (string)Get(d, "Nation") == "Russia") > 3 && army.Select(d => (string)Get(d, "Id")).Distinct().Count() == army.Count, "with its divisions: " + army.Count);
+        object score3 = Score(grown);
+        Check(!((IDictionary<string, double>)Get(score3, "Opinions")).ContainsKey("India") && Tally(score3, "blue", "Allies") == 1 && Tally(score3, "red", "Allies") == 1, "their opinions are settled and count");
+        foreach (string text in ((IEnumerable)Get(grown, "Messages")).Cast<object>().Select(m => (string)Get(m, "Text")).Where(m => m.Contains("joined the war"))) Console.WriteLine("  > " + text);
+        Check(((List<string>)Call(R("WorldScore"), "Report", grown, "blue")).Contains("On our side: India"), "F11 names them");
+
+        // The war goes on with them, through a save, and the save from before still opens.
+        object sim3 = T("Core.Sim.CampaignSim").GetConstructors(All).First(c => c.GetParameters().Length == 3).Invoke(new[] { grown, nav, units });
+        var joinedAt = (DateTime)Get(grown, "Now");
+        for (var t = joinedAt; t < joinedAt.AddDays(1.5); ) { t = t.AddMinutes(30); Set(grown, "PendingEngagement", null); Call(sim3, "Advance", t); }
+        Check(!Stopped() && !(bool)neutrals.GetField("stopped", All).GetValue(null), "the war runs on with both");
+        foreach (string b in held.Keys.Where(b => bases.Any(x => (string)Get(x, "id") == b && (string)Get(x, "nation") == "Russia"))) Check(held[b] == "red", "Russia holds " + b);
+        Check(!((IEnumerable)Get(Get(grown, "Fronts"), "Threats")).Cast<object>().Any(), "and no base is cut off on its own soil");
+        string after = (string)Call(T("Core.State.CampaignSave"), "Write", grown, header);
+        var keys = ((Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", after)).Keys;
+        Check(keys.SequenceEqual(new[] { "$id", "Header", "State", "SestJoined", "SestGco" }), "the save names them: " + string.Join(" ", keys));
+        object Open(string text, object with)
+        {
+            var a = new object[] { text, with, null, null };
+            object loaded = T("Core.State.CampaignSave").GetMethod("Read", All).Invoke(null, a);
+            Check(loaded != null, "DCM reads the save: " + a[3]);
+            return loaded;
+        }
+        object later = Open(after, definition);
+        Check(At(later, "India") == "blue" && At(later, "Russia") == "red" && Text(Score(later)) == Text(Score(grown)), "opened from the start page with the line-up's own campaign, they are still in the war");
+        object sim4 = T("Core.Sim.CampaignSim").GetConstructors(All).First(c => c.GetParameters().Length == 3).Invoke(new[] { later, nav, units });
+        Call(sim4, "Advance", ((DateTime)Get(later, "Now")).AddHours(3));
+        Check(!((IEnumerable)Get(later, "Messages")).Cast<object>().Any(m => ((string)Get(m, "Text")).StartsWith("New on the campaign's map")), "with nothing left to add");
+        object past = Open(json, wide);
+        Check(At(past, "India") == "neutral" && !((IDictionary<string, string>)Get(past, "BaseOwner")).ContainsKey(bases.Last() is object b0 ? (string)Get(b0, "id") : ""), "an earlier save opened from the grown war has them neutral");
+        var follow = new object[] { definition, later };
+        neutrals.GetMethod("BeforeMakeLoaded", All).Invoke(null, follow);
+        Check(ReferenceEquals(follow[0], Get(later, "Definition")), "DCM goes on with the campaign of the save");
+
+        // A save from before a nation joined GCO's list has a shorter code: it opens
+        // under that id (WorldSavedGames.cs) and keeps it with its joined countries.
+        string code = (string)Get(definition, "id"), shorter = code.Substring(0, code.Length - 1);
+        object old = Call(R("WorldSideChoice"), "MakeFor", definition, shorter), opened = Open(after.Replace(code, shorter), old);
+        Check((string)Get(Get(opened, "Definition"), "id") == shorter && At(opened, "India") == "blue", "an older, shorter code stays the save's id when countries have joined");
 
         // Another author's campaign is left alone.
         Set(definition, "id", "somebody.elses");
