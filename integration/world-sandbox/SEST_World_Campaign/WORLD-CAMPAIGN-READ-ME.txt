@@ -28,8 +28,9 @@ are told why: Panama takes 370.33 x 51.25 m (no aircraft carrier), Kiel
 Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
 Japan. CanalLimits=0 in plugins\sest_runtime.ini lets every ship through.
 Zoom in to see the canals: the wide map is too coarse for them.
-In a battle, ships sail straight from waypoint to waypoint: set one at each
-bend of a canal, and send them through in single file.
+In a battle, send a ship to the other side of a canal or strait and the turns
+through it are set for you; its formation follows in single file and goes back
+to its stations behind it (CanalWaypoints=0 leaves the turns to you).
 
 GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028
 These two regional entries have been removed, and a career saved in either

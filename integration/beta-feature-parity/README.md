@@ -630,6 +630,17 @@ ground closes a narrower one (its own cut at Suez too);
 `ShippingCanals=0` and `CanalLimits=0` leave each out. `tests/StraitsTests.cs`,
 `tests/StraitsRoutesTests.cs` and `tests/CanalRoutesTests.cs` cover them.
 
+`runtime/CanalWaypoints.cs` sets the turns through them in a battle (27 December,
+owner's request). A ship or submarine the player orders across land gets the
+turning points of the canal or strait that leads there as ordinary waypoints
+before the ordered one, and its formation follows the leader's track in single
+file, half a mile apart, until the last ship is out. The rules are in
+`runtime/CanalWaypointsRules.cs`; the turning points are found, and three hulls
+steered through them on the ground a battle has, by
+`integration/straits/pilot_turns.py`. An order that needs no passage, computer
+ships and a mission's own waypoints are left alone. `CanalWaypoints=0` leaves it
+out. `tests/CanalWaypointsTests.cs` covers it.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
