@@ -84,6 +84,7 @@ printf 'namespace Sest.IdentifyDataPaths { internal static class BuildPins { int
     "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t WorldStormsTests "$here/WorldStormsTests.cs"
 t WorldClimateTests "$here/WorldClimateTests.cs"
+t WorldWeatherMapTests "$here/WorldWeatherMapTests.cs" "$beta/runtime/WeatherPictureRules.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
 t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
 t WorldCommandersTests "$here/WorldCommandersTests.cs"
@@ -158,18 +159,21 @@ t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
-t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
-t PlacedWeatherTests "$here/PlacedWeatherTests.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t PlacedWeatherTests "$here/PlacedWeatherTests.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 t ZoneSensorTests "$here/ZoneSensorTests.cs"
-t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
+t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
 t BattleZonesTests "$here/BattleZonesTests.cs"
-t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 t EditorMapTests "$here/EditorMapTests.cs" "$beta/runtime/EditorMapRules.cs" "$beta/runtime/EditorLandMask.g.cs" "$beta/runtime/SeaIceMapRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" "$beta/runtime/SeaIceWake.cs" \
-    "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" \
+    "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" \
     "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
+t MissionStormTests "$here/MissionStormTests.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" \
+    "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/EditorMapRules.cs" "$beta/runtime/EditorLandMask.g.cs" "$beta/runtime/SeaIceMapRules.cs" \
+    "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" "$beta/runtime/SeaIceWake.cs" "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -201,6 +205,8 @@ run world-placed-storms mono "$out/WorldStormsTests.exe" "$flat" "$out/SEST.Runt
 run world-climate mono "$out/WorldClimateTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/tools/tests/sest_climate_cases.json" \
     "$retired/sest-gco-northern-flank-2028/campaign.json" "$retired/sest-gco-northern-sea-route-2028/campaign.json"
+run world-weather-map mono "$out/WorldWeatherMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
@@ -301,6 +307,7 @@ run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SES
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run placed-weather mono "$out/PlacedWeatherTests.exe"
+run mission-storms mono "$out/MissionStormTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-climate.json"
 run editor-sea-ice-and-weather mono "$out/EditorMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-climate.json"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run weather-data-sets mono "$out/WeatherGridTests.exe" "$root/tools/tests/weather_grid_sample.json"

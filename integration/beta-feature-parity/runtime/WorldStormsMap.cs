@@ -55,6 +55,7 @@ internal static partial class WorldStorms
     private static FieldInfo planEngagement, simState;
 
     private static object layer;
+    private static bool listed;     // whether the entry stands in the Layers menu now
     private static WeakReference mapRef, lastRejected;
     private static readonly HashSet<string> rejectedKinds = new HashSet<string>(StringComparer.Ordinal);
     private static object overlay;
@@ -382,10 +383,16 @@ internal static partial class WorldStorms
             object map = mapRef?.Target;
             var view = overlay as Overlay;
             bool battle = (bool)battleActive.Invoke(null, null);
-            // The menu entry once the game's tactical map exists (a battle, or
-            // a rendered tactical map): MapDisplayState.Tactical reads the
-            // game's options when it is first made, so not at start-up.
-            if (layer == null && (battle || map != null) && now >= nextRegister) { nextRegister = now + 2; TryEnsureLayer(); }
+            // The menu entry with the first campaign battle (MapDisplayState.
+            // Tactical reads the game's options when it is first made, so not
+            // at start-up), and only in campaign battles: other missions have
+            // "Mission weather" there.
+            if (layer == null && battle && now >= nextRegister) { nextRegister = now + 2; TryEnsureLayer(); }
+            if (layer != null && listed != battle)
+            {
+                TacticalMapHost.Listed((IList)layersList.Invoke(tactical.Invoke(null, null), null), layer, battle);
+                listed = battle;
+            }
             object plan = battle ? battlePlan.Invoke(null, null) : null;
             object engagement = plan == null ? null : planEngagement.GetValue(plan);
             if (engagement == null || map == null || layer == null)

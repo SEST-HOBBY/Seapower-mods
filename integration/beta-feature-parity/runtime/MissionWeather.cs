@@ -73,6 +73,10 @@ internal static class MissionWeather
     private static bool installed, stopped, diagnostics;
     // [Runtime] PlacedWeather: the mission editor's WX map symbols count (PlacedWeatherRules.cs).
     private static bool placedWeather = true;
+    // [Runtime] MissionStorms: a day with a cyclone or a deep low about may send one across the map (MissionStormRules.cs).
+    internal static bool StormsWanted = true;
+    private static bool stormWanted;               // this mission may get one: not a save's
+    private static string ownClouds, stormClouds;  // the mission's sky, and the one a storm put over the view
     internal static bool PlacedWeatherOn => placedWeather;
     private static string pack;
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
@@ -381,7 +385,9 @@ internal static class MissionWeather
         if (!ToField(pos, out double e, out double n, out _)) return;
         var target = field.At(e, n, ft, zones.Baseline, out string why);
         var fronts = field.At(e, n, ft, zones.Baseline, false, out _);
-        target.SeaState = fronts.SeaState;   // a cell's extra sea state stays with the sensors
+        var storm = field.StormAt(e, n, ft);
+        // A cell's extra sea state stays with the sensors; a storm raises the sea the player looks at.
+        target.SeaState = storm.Inside ? MissionWeatherField.ViewSea(fronts.SeaState, storm.SeaState) : fronts.SeaState;
         target.Clouds = null;
         var held = new List<string>();
         var options = LocalWeatherView.Options;
@@ -392,6 +398,7 @@ internal static class MissionWeather
         d.Held.AddRange(held);
         if (controller.External != null && diagnostics) Api.Log("mission weather: " + controller.External);
         if (field.Spec.Backdrop != null && now >= nextClouds) FollowClouds(now, e, n, ft, d.Applied);
+        else if (field.Storms.Count > 0 && now >= nextClouds) StormClouds(now, env, storm);
         string where = from + " " + N(e, "+0.0;-0.0") + " nm E, " + N(n, "+0.0;-0.0") + " nm N of the map centre (" + why + ")";
         if (d.Changed.Count > 0)
             Api.Log("mission weather: applied " + string.Join(", ", d.Changed.Select(c => LocalWeatherView.Change(c, before, d.Applied))) + " at view " + where);
@@ -424,6 +431,23 @@ internal static class MissionWeather
         if (!MetocService.SetClouds(cover)) return;
         nextClouds = now + 120;
         Api.Log("mission weather: sky to " + cover + " (the data set at the view" + (double.IsNaN(g.CloudPct) ? "" : ", " + N(g.CloudPct, "0") + " % cover") + ")");
+    }
+
+    // The sky under a storm, and the mission's own again outside it (what a
+    // trigger sets meanwhile is the mission's own from then on).
+    private static void StormClouds(double now, Environment env, MissionStormPoint storm)
+    {
+        string shown = env.CloudsCoverage;
+        bool ours = stormClouds != null && LocalWeatherPolicy.CloudIndex(shown) == LocalWeatherPolicy.CloudIndex(stormClouds);
+        if (!ours) { ownClouds = shown; stormClouds = null; }
+        int own = LocalWeatherPolicy.CloudIndex(ownClouds), want = storm.Clouds == null ? own : LocalWeatherPolicy.CloudIndex(storm.Clouds);
+        if (own < 0 || want < 0) return;
+        if (storm.Part != MissionStormPart.Eye) want = Math.Max(want, own);   // it never clears the sky
+        if (want == LocalWeatherPolicy.CloudIndex(shown)) return;
+        if (!MetocService.SetClouds(LocalWeatherPolicy.CloudCovers[want])) return;
+        stormClouds = want == own ? null : LocalWeatherPolicy.CloudCovers[want];
+        nextClouds = now + 90;
+        Api.Log("mission weather: sky to " + LocalWeatherPolicy.CloudCovers[want] + (stormClouds == null ? " (the mission's own again)" : " (" + storm.Storm.Title() + ")"));
     }
 
     private static double FogTop(Environment env, CloudsManager clouds)
@@ -517,6 +541,8 @@ internal static class MissionWeather
             plan.ApplyTo(spec);
         }
 
+        stormWanted = StormsWanted && resumed == null;
+        ownClouds = stormClouds = null;
         field = new MissionWeatherField(spec);
         zones = new Zones { Field = field, Baseline = spec.Baseline };
         weather = new GameWeather(env, clouds);
@@ -613,14 +639,30 @@ internal static class MissionWeather
                         if ((bool)thunder.GetValue(s)) storms++;
                         n++;
                     }
-            return new MissionWeatherRegime { Rain = rain / n, Fog = fog / n, Thunder = (double)storms / n, Source = "Dynamic Campaign Mod weather with MNO's world climate" };
+            MissionStorm.Found near = null;
+            if (StormsWanted)
+            {
+                // Without it the day has its showers and fog as before.
+                try { WorldWeatherSource.Bind(dcm); near = WorldWeatherSource.SeasonStorm(model, lat, lon, start); }
+                catch (Exception ex) { Api.LogFailure("mission weather: the day's storms do not read; no storm crosses this mission", ex); }
+            }
+            return new MissionWeatherRegime { Rain = rain / n, Fog = fog / n, Thunder = (double)storms / n, Storm = near, Source = "Dynamic Campaign Mod weather with MNO's world climate" };
         });
     }
 
     // The world's weather at one hour, on EditorWorldWeather's lattice, from
     // the same model and climate (EditorWeatherMap.cs draws it on the mission
     // editor's globe). Null when Dynamic Campaign Mod or the climate is not there.
-    internal static Task<EditorWorldWeather> WorldWeather(DateTime utc, int seed)
+    internal static Task<EditorWorldWeather> WorldWeather(DateTime utc, int seed) => World((dcm, theatre) => SampleWorld(dcm, theatre, utc, seed));
+
+    // The same hour as a satellite and a rain radar would show it (EditorSatellite.cs), with the date's sea ice when asked for.
+    internal static Task<EditorSatellite> WorldPicture(DateTime utc, int seed, bool ice) => World((dcm, theatre) =>
+    {
+        WorldWeatherSource.Bind(dcm);
+        return EditorSatellite.Make(WorldWeatherSource.Sample(WorldWeatherSource.WorldModel(theatre, seed), EditorSatellite.South, EditorSatellite.North, EditorSatellite.West, EditorSatellite.East, EditorSatellite.LatticeDeg, utc), ice);
+    });
+
+    private static Task<T> World<T>(Func<Assembly, object, T> work) where T : class
     {
         if (!WorldClimate.Ready || string.IsNullOrEmpty(pack)) return null;
         string file = Path.Combine(pack, "dynamic_campaigns", "sest-world-regions-2028", ClimateSidecar.FileName);
@@ -629,7 +671,7 @@ internal static class MissionWeather
         return System.Threading.Tasks.Task.Run(() =>
         {
             var spec = ClimateSidecar.Parse(File.ReadAllText(file), out string error) ?? throw new InvalidDataException(ClimateSidecar.FileName + ": " + error);
-            return SampleWorld(dcm, WorldClimate.Build(spec, 0, out _), utc, seed);
+            return work(dcm, WorldClimate.Build(spec, 0, out _));
         });
     }
 
@@ -674,6 +716,13 @@ internal static class MissionWeather
         }
         var spec = field.Spec;
         spec.Regime = r.Result;
+        if (stormWanted && spec.TakesStorm && !field.Fronts.Any() && MissionStorm.Draw(r.Result.Storm, spec.Seed) is MissionStorm storm)
+        {
+            spec.Storms.Add(storm);
+            Api.Log("mission weather: " + storm.Title() + " crosses the map in this play (Dynamic Campaign Mod's model has it " + N(r.Result.Storm.DistanceNm, "0") + " nm off" +
+                    (r.Result.Storm.DaysOff == 0 ? " that day" : ", " + N(Math.Abs(r.Result.Storm.DaysOff), "0") + " day(s) " + (r.Result.Storm.DaysOff > 0 ? "later" : "earlier")) + ")");
+        }
+        stormWanted = false;
         var rebuilt = new MissionWeatherField(spec);
         foreach (var f in field.Fronts)
             if (!rebuilt.Fronts.Any(x => ReferenceEquals(x.Change, f.Change))) rebuilt.AddFront(f.Change);
@@ -705,6 +754,8 @@ internal static class MissionWeather
         own.Clouds = null;
         c.Baseline = own;
         var put = c.Restore();
+        if (stormClouds != null && MetocService.SetClouds(ownClouds)) put.Add(ViewChannel.Clouds);
+        stormClouds = null;
         Api.Log("mission weather: closed (" + why + "): the mission's own weather back (" + own + ")" + (put.Count == 0 ? "" : ", " + string.Join(", ", put) + " put back"));
     }
 
@@ -723,6 +774,7 @@ internal static class MissionWeather
             own.Clouds = null;
             __state = true;
             weather.WriteFields(own);
+            if (stormClouds != null) weather.Env.setCloudsCoverage(ownClouds);
         }
         catch (Exception ex) { Api.LogFailure("mission weather: save", ex); }
     }
@@ -731,7 +783,11 @@ internal static class MissionWeather
     {
         if (__state)
         {
-            try { weather?.WriteFields(controller.Applied); }
+            try
+            {
+                weather?.WriteFields(controller.Applied);
+                if (stormClouds != null) weather?.Env.setCloudsCoverage(stormClouds);
+            }
             catch (Exception ex) { Api.LogFailure("mission weather: view weather after the save", ex); }
         }
         return __exception;
@@ -869,6 +925,13 @@ internal static class MissionWeather
         foreach (var a in arrivals) a.AtSeconds -= offset;
         fronts = field.At(e, n, ft, zones.Baseline, false, out _);
         outlook = field.Outlook();
+        if (field.Storms.Count > 0)
+        {
+            foreach (var a in field.StormArrivals(e, n, ft)) { a.AtSeconds -= offset; arrivals.Add(a); }
+            fronts.SeaState = field.StormAt(e, n, ft) is var here && here.Inside ? MissionWeatherField.ViewSea(fronts.SeaState, here.SeaState) : fronts.SeaState;
+            if (here.Inside && here.WindKn > MetocState.GameKnots[Math.Max(0, Math.Min(12, field.Spec.Baseline.SeaState))]) fronts.Wind = here.Wind;
+            outlook = (field.StormOutlook(e, n, ft) + " " + outlook).Trim();
+        }
         return true;
     }
 }
