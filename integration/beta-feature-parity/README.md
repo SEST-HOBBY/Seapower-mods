@@ -547,6 +547,13 @@ later only, the start window with steps.
   Line-ups that have saves are offered again as "Your saves: ...". The order of
   nations in the code (`Order`) may only be added to at its end. GCO's own
   sides are GCO itself, with its old id and saves.
+- `runtime/WorldSavedGames.cs`: Continue and Load on the first page have the
+  saves of all line-ups, newest first, and a save of other sides than the
+  page's says which it has. It is loaded with the campaign of its own id, made
+  as above. Before, GCO's page said "No save of this campaign yet." to a player
+  whose career has other sides. View and loading only: no save is moved or
+  written, and the save window inside a campaign is DCM's own.
+  `WorldAllSaves=0` under `[Runtime]` leaves the page as DCM fills it.
 - Neutral means out of the war: no bases, forces, buy list or Career start,
   only a name on the map. DCM knows two sides and treats every side but the
   player's as the enemy, so a neutral cannot be a third DCM side.

@@ -104,6 +104,7 @@ t WorldAirStartTests "$here/WorldAirStartTests.cs"
 t WorldBattleCommandTests "$here/WorldBattleCommandTests.cs"
 t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
 t WorldSidesTests "$here/WorldSidesTests.cs"
+t WorldSavedGamesTests "$here/WorldSavedGamesTests.cs"
 t WorldLandTests "$here/WorldLandTests.cs"
 t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
@@ -230,6 +231,8 @@ run world-battle-command mono "$out/WorldBattleCommandTests.exe" "$flat" "$out/S
 run world-side-choice mono "$out/WorldSideChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-player-sides mono "$out/WorldSidesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-saved-games mono "$out/WorldSavedGamesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-land-war mono "$out/WorldLandTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"

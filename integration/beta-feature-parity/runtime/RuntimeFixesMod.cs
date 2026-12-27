@@ -199,6 +199,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				// Default on: WorldNationSides=0 in [Runtime] leaves out the
 				// nation list below that choice (WorldSidesRules.cs).
 				WorldSideChoice.Nations = Policy.TextOption(lines, "WorldNationSides", "1") == "1";
+				// Default on: WorldAllSaves=0 leaves the first page with the saves
+				// of the sides it stands on (WorldSavedGames.cs).
+				WorldSavedGames.Wanted = Policy.TextOption(lines, "WorldAllSaves", "1") == "1";
 				WorldSideChoice.Start(assembly);
 			}
 			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign
