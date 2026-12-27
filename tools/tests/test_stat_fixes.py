@@ -58,7 +58,7 @@ def left_out():
     """{(target, key)} the committed REVIEW.md lists under "Left out by the build"."""
     text = build_pack.REVIEW.read_text(encoding="utf-8")
     part = text.split("## Left out by the build", 1)[1] if "## Left out by the build" in text else ""
-    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| (\w+) \|", part, re.M)}
+    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| ([\w./-]+) \|", part, re.M)}
 
 
 class StatFixes(unittest.TestCase):
@@ -92,7 +92,8 @@ class StatFixes(unittest.TestCase):
         applied = set()
         for p in stubs():
             target = re.match(r"#!extend\s+(\S+)", p.read_text(encoding="utf-8")).group(1)
-            applied |= {(target, key) for _sec, key, _v in stub_values(p)}
+            for sec, key, _v in stub_values(p):
+                applied |= {(target, key), (target, f"{sec}/{key}")}
         twice = sorted({f"{r['target']} {r['key']}" for r in rows
                         if sum(1 for x in rows if (x["target"], x["key"]) == (r["target"], r["key"])) > 1})
         self.assertEqual(twice, [], "one value per key: curate.py must drop the proposal a reviewed value replaces")
@@ -106,7 +107,7 @@ class StatFixes(unittest.TestCase):
         for p in stubs():
             text = p.read_text(encoding="utf-8")
             keys = {k for _s, k, _v in stub_values(p)} - {"Altitudes"}
-            cited = set(re.findall(r"^# (\w+): .*-> .*Published", text, re.M))
+            cited = set(re.findall(r"^# (?:\S+/)?(\w+): .*-> .*Published", text, re.M))
             sources = len(re.findall(r"^#   Source: https://", text, re.M))
             if keys - cited or sources < len(cited):
                 bare.append(p.name)
