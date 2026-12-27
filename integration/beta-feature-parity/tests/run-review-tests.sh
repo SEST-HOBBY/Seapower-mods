@@ -8,7 +8,7 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); command of friendly forces
-# in GCO battles; and MNO's
+# in GCO battles; the sorting and the years of GCO's unit lists; and MNO's
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, UNREP handoff,
 # ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
@@ -104,6 +104,7 @@ t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
+t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -229,6 +230,8 @@ run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFi
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
+run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

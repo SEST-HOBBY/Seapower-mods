@@ -584,6 +584,21 @@ The add-on's first look at the enemy's sites no longer sends a message for each.
 `WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
 stand-ins, because the add-on's own files may not be copied.
 
+`runtime/WorldUnitLists.cs` sorts GCO's unit lists and fills in missing years
+(27 December, owner's request). On the start pages Ships, Submarine and
+Aircraft a click on CLASS, YEAR, EMPTY or the price sorts by it, a second
+click turns it round; Dynamic Campaign Mod lists by price and its headings
+are plain text there. The Shipyard already sorts by its other columns and
+gets YEAR beside CLASS. Type groups stay, what you may order stays first and
+a unit without a year is last. DCM takes the year from the author's
+`ServiceDate`, which 376 of GCO's 1,804 units lack: 364 get one from
+`integration/world-sandbox/service-dates.tsv`, where each row names its
+source and what the year is, and 12 stay blank with the reason. An author's
+own date always counts, and `tools/tests/test_unit_dates.py` names a new
+unit that has neither. The Shipyard shows the year after aircraft names too.
+View only. Each part switches itself off on a fault; `WorldUnitLists=0`
+leaves all of it out. `tests/WorldUnitListsTests.cs` sorts DCM's own lists.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request

@@ -148,6 +148,9 @@ def main():
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
     service_years.write(new)
+    # The sourced years of the units without a ServiceDate (WorldUnitLists.cs).
+    import unit_dates
+    unit_dates.write()
     output = PACK / cfg["campaign"]["folder"] / "campaign.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     # The published campaign.json ends without a line break (the 1.2.2 kit wrote

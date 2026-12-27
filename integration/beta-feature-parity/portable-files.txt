@@ -56,6 +56,7 @@ TopoCampaignRules.cs
 UiStartupGate.cs
 UncrewedRules.cs
 UnitRulesRules.cs
+UnitYearsTable.cs
 UnrepHandoffRules.cs
 WeatherGridRules.cs
 WeatherGrids.cs

@@ -209,6 +209,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldStartPages.Start(assembly);
 			}
+			// Default on: WorldUnitLists=0 in [Runtime] leaves the unit lists of
+			// Global Command Operations as Dynamic Campaign Mod shows them: the
+			// start page by price only, the Shipyard without a YEAR heading, and
+			// no year where a unit's author gives none (WorldUnitLists.cs).
+			if (Policy.TextOption(lines, "WorldUnitLists", "1") == "1")
+			{
+				WorldUnitLists.Start(assembly);
+			}
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
 			// Campaign Mod draws it, base names printed over each other where
