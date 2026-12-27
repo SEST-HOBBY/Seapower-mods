@@ -68,7 +68,9 @@ class AircraftValues(unittest.TestCase):
         self.assertTrue(changed)
         # An aircraft no longer for sale keeps its price for running careers (F-47A Talon, F/A-38A Specter).
         sold_then = {e["unit"] for e in self.published["catalogue"] if e.get("aircraft")}
-        self.assertLessEqual(changed, self.aircraft | sold_then)
+        # Nor does an id older versions sold and that is an alias now: it has the newer unit's.
+        from legacy_units import SOLD_BEFORE
+        self.assertLessEqual(changed, self.aircraft | sold_then | set(SOLD_BEFORE))
         published = {(e["unit"], e["side"]): e for e in self.published["catalogue"]}
         for entry in self.world["catalogue"]:
             if (entry["unit"], entry["side"]) in published:
