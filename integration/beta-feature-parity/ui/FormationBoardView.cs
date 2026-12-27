@@ -160,7 +160,7 @@ namespace Sest.UiFixes
         readonly Button yes;
         readonly Border body, top, foot;
         readonly Brush clear = new SolidColorBrush(Color.FromArgb(0, 0, 0, 0));
-        Brush unit, picked, heading, card, bar; // the backgrounds at the chosen step
+        Brush words, unit, picked, heading, card, bar; // the backgrounds at the chosen step
         int solid = 100;
         readonly Brush drop, chosen, line, back, dark, header, button, good, watch, bad, plain, emphasis;
         readonly Dictionary<ObjectBase, Tile> tiles = new Dictionary<ObjectBase, Tile>();
@@ -206,7 +206,7 @@ namespace Sest.UiFixes
             button = Theme("Brush.Button.Background", 0x39, 0x3d, 0x40); plain = Theme("Brush.Foreground.Normal", 0x94, 0x9a, 0xa1);
             emphasis = Theme("Brush.Foreground.Emphasis", 0xd5, 0xa8, 0x76);
             dark = Theme("Brush.Window.BackgroundDark", 0x24, 0x26, 0x29); header = Theme("Brush.Window.Header", 0x1e, 0x1f, 0x22);
-            unit = back; picked = button; heading = header; card = bar = dark;
+            words = plain; unit = back; picked = button; heading = header; card = bar = dark;
             good = Solid(0x63, 0xb9, 0x70); watch = Solid(0xd8, 0xa0, 0x3a); bad = Solid(0xd3, 0x5b, 0x55);
             for (DependencyObject up = VisualTreeHelper.GetParent(frame); up != null && !ReferenceEquals(up, window); up = VisualTreeHelper.GetParent(up))
                 if (up is ScrollViewer found) { outer = found; break; }
@@ -270,6 +270,14 @@ namespace Sest.UiFixes
             heading = Faded(header, percent, 0x1e, 0x1f, 0x22); bar = Faded(dark, percent, 0x24, 0x26, 0x29);
             card = percent == 100 ? dark : clear;
             top.Background = foot.Background = bar;
+            // Grey text is lost over land when the map shows through: the lighter
+            // colour of the names is used for all of it.
+            const string text = "Brush.Foreground.Normal";
+            if (host.Resources == null) host.Resources = new ResourceDictionary();
+            if (host.Resources.Contains(text)) host.Resources.Remove(text);
+            words = percent <= 50 ? Theme("Brush.Foreground.Highlight", 0xd7, 0xd7, 0xd7) : plain;
+            if (percent <= 50) host.Resources.Add(text, words);
+            statusText = null; // written again in the new colour
             foreach (var shown in cards.Values) shown.Paint(this);
             foreach (var shown in tiles.Values) shown.Paint(this);
         }
@@ -506,7 +514,7 @@ namespace Sest.UiFixes
         void Say(string text, bool strong = false)
         {
             if (statusText == text) return;
-            statusText = text; status.Text = text; status.Foreground = strong ? emphasis : plain;
+            statusText = text; status.Text = text; status.Foreground = strong ? emphasis : words;
         }
 
         void Notice(string text) { Say(text, true); noticeUntil = Time.unscaledTime + 4; }
