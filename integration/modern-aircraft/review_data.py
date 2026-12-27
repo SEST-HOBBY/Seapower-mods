@@ -297,3 +297,8 @@ LOADOUTS = [
              "GBU-2, with a jammer pod for the laser pod, two AIM-7E and two wing tanks.",
          sources=[QADER_WIKI, QADER_F4]),
 ] + LOADOUTS_EUROPE
+
+# Fits kept in files of their own, one per region.
+from review_pacific import LOADOUTS as PACIFIC_LOADOUTS, UNIT_KEYS  # noqa: E402
+
+LOADOUTS += PACIFIC_LOADOUTS

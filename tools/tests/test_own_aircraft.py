@@ -14,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "integration/world-sandbox"
 PACK = HERE / "SEST_World_Campaign"
-sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration"), str(ROOT / "tools")]
+sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration"), str(ROOT / "tools"),
+                str(ROOT / "integration/modern-aircraft")]
 import build_dynamic_campaign as b  # noqa: E402
 import check_weapon_employment  # noqa: E402
 import own_aircraft  # noqa: E402
@@ -23,6 +24,7 @@ import preflight  # noqa: E402
 from common.effective_ini import effective  # noqa: E402
 
 FAMM = ROOT / "mods-source/3849836588"
+import review_data  # noqa: E402
 
 # No Iranian patrol aircraft in the collection's catalogue yet (found 27 Dec 2026).
 UNPATCHED = {"usaf_c-17a_rd", "wp_il-76md"}
@@ -58,6 +60,8 @@ class OwnAircraftTests(unittest.TestCase):
             keys = a.get("keys", {})
             ours = keys.get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
             added = {s.removeprefix("WeaponSystem1") for s in keys if re.fullmatch(r"WeaponSystem1[A-Z]\w+", s)}
+            # The fits MNO's review adds to the base unit come with its patch.
+            added |= {r["key"] for r in review_data.LOADOUTS if r["aircraft"] == a["base"]}
             # The author's own Empty fit need not be on the author's list.
             self.assertLessEqual(set(ours.split(",")), set(fits) | added | {"Empty"})
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]

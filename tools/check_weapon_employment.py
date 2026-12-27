@@ -145,13 +145,25 @@ def unit_txt(f, depth=0):
     it, key by key (U.S. Navy 2027's usn_p8_2027 since the 29 Nov 2026
     export: three loadouts over US Naval Aviation's usn_p-8a). A key the
     file writes replaces the base's line; a new key or section is added.
-    Bases are followed four deep, as build_pack.chain_owners does."""
+    Bases are followed four deep, as build_pack.chain_owners does.
+    An own-flag aircraft (own_aircraft.py) gets its base's MNO patches written
+    again beside it. The game reads a patch before the file, so they are laid
+    over last."""
     t = txt(f)
     m = re.match(r"\s*#!alias[ \t]+(\S+)", t)
     base = winning_file(m.group(1)) if m and depth < 4 else None
     if not base:
         return t
-    head, merged = _sections(unit_txt(base, depth + 1).replace("\r\n", "\n"))
+    whole = laid_over(unit_txt(base, depth + 1), t)
+    if ROOT / "integration" in Path(f).parents:
+        for patch in sorted(Path(f).parents[1].glob(f"{Path(f).parent.name}_overwrite/{Path(f).stem}_SEST_*.ini")):
+            whole = laid_over(whole, txt(patch))
+    return whole
+
+
+def laid_over(base, t):
+    """The unit text `base` with the sections and keys of `t` over it."""
+    head, merged = _sections(base.replace("\r\n", "\n"))
     index = {name: i for i, (name, _h, _b) in enumerate(merged)}
     for name, header, body in _sections(t.replace("\r\n", "\n"))[1]:
         if name not in index:

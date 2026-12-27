@@ -58,6 +58,8 @@ from common.effective_ini import effective, header_directives, layer_roots  # no
 _spec = importlib.util.spec_from_file_location("aerial_refuelling_tankers", HERE / "tankers.py")
 tankers = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tankers)
+sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
+from own_aircraft import OWN  # noqa: E402
 
 SUFFIX = "_SEST_aar"
 FIGHTER_RECEIVE_CAP = 14       # kg/s, about 1,800 lb/min
@@ -251,7 +253,8 @@ def all_aircraft():
         d = Path(root) / "aircraft"
         if d.is_dir():
             names |= {p.stem for p in d.glob("*.ini") if not p.stem.endswith("_squadrons")}
-    return sorted(names)
+    # MNO's own-flag aliases take their base's patch (own_aircraft.py --patches).
+    return sorted(names - set(OWN))
 
 
 def receivers_of(e, stub=None):

@@ -76,6 +76,8 @@ from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_TAU
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import own_pacific  # noqa: E402
 
 # The Flanker models' tail numbers and emblem left blank, as the author does it.
 FLANKER_MARKINGS = {
@@ -365,6 +367,11 @@ OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
 OWN.update(pallet_carriers.carriers(OWN["ger_a400m_rd"]))
 OWN_ROUNDS.update(pallet_carriers.ROUNDS)
 OWN_LOADOUTS.update(pallet_carriers.LOADOUTS)
+
+# Japan and South Korea, in a file of their own.
+OWN.update(own_pacific.OWN)
+OWN_ROUNDS.update(own_pacific.OWN_ROUNDS)
+OWN_LOADOUTS.update(own_pacific.OWN_LOADOUTS)
 
 
 def unit_text(a, folder="aircraft"):
