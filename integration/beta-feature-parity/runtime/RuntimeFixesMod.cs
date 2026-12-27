@@ -618,6 +618,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the same target (RangeMemo.cs, RangeMemoRules.cs). RangeMemo=0 =
 			// every one worked out; the time it takes is logged either way.
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
+			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
+			// missiles with a link in flight follow the live contacts of their
+			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0
+			// = guided as the game has it, and no hook goes in. Never throws.
+			MissileNetwork.Start(assembly, Policy.TextOption(lines, "NetworkGuidance", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
 			// or Istanbul's passage; 27 Dec: "a lot of the other major shipping
 			// canals are not there or able to be traversed"): the straits and the

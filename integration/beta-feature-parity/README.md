@@ -750,6 +750,16 @@ missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and g
 it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
 missiles and the decoys are in `tests/PalletStrikesTests.cs`.
 
+`runtime/MissileNetwork.cs` (rules and weapon list in `MissileNetworkRules.cs`) tells
+modern missiles in flight where their target is while their side holds it live. The
+game shares every contact across a side already; its missiles do not read that
+picture. A look every 2 s of game time writes the three values the launcher's own
+link writes (`InitialTargetGeoPosition`, `_lastKnownTargetVelocity`,
+`_lostGuidanceTime`); the missile's code has no hook. Sources, limits and cost:
+`docs/network-guidance.md`. `NetworkGuidance=0` leaves it out.
+`tests/MissileNetworkTests.cs` takes other versions' `Seapower-Scripts.dll` as
+further arguments and checks every member the feature uses against each.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's

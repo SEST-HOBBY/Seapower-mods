@@ -15,6 +15,10 @@ Global Command Operations, ship prices: a ship without weapons costs at least a 
 her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
 gets 4,375 points for them instead of 3,500. Ships you own keep their worth
 (WorldHullPrices=0 turns this off).
+Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
+AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
+a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same
+(NetworkGuidance=0 turns this off).
 Canals and straits in battle: order a ship to the other side of one of 12 passages and the
 turns through it are set for you. Its formation follows in single file and takes its stations
 again behind it (CanalWaypoints=0 turns this off).
