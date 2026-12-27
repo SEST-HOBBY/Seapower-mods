@@ -134,6 +134,10 @@
   "ship routes in the straits": {
    "does": "bends the list of points a route search hands back onto the middle of the strait, and leaves it as it is on a fault",
    "unchanged": []
+  },
+  "the GCO unit lists": {
+   "does": "puts the rows of the start page and the Shipyard in another order and fills in a missing year; view only, nothing chosen, bought or saved, and each part switches itself off on a fault",
+   "unchanged": []
   }
  },
  "images": {
