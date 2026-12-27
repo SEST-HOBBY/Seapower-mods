@@ -143,7 +143,7 @@
       {
         "id": "weather",
         "title": "Weather and ice",
-        "text": "The seas have their seasons here. Monsoons, Atlantic gales and typhoons come and go, and in the far north the pack ice will close the Northern Sea Route a few weeks from now. High waves slow your ships and stop flying from decks, and rain or fog can hide a target from you. Press WEATHER in the bottom bar to see wind, waves, rain and storms, today and over the next three days. The ice needs no button. It is on the map.",
+        "text": "The seas have their seasons here. Monsoons, Atlantic gales and typhoons come and go, and in the far north the pack ice will close the Northern Sea Route a few weeks from now. High waves slow your ships and stop flying from decks, and rain or fog can hide a target from you. WEATHER in the bottom bar opens the weather panel. Its Satellite picture has clouds, rain and snow in one view, the other layers show wind, waves, fog and storms, and the timeline runs three days ahead. The ice needs no button. It is on the map.",
         "short": "check the weather off Crete and the Arctic ice",
         "opens": ["bar.weather"],
         "tasks": [
