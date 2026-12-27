@@ -611,6 +611,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// EditorPlaceZoomRules.cs). EditorPlacesByZoom=added thins only
 			// the places MNO adds, 0 shows every place at every zoom.
 			EditorPlaceZoom.Start(assembly, Policy.TextOption(lines, "EditorPlacesByZoom", "1"));
+			// Default on (owner, 27 Dec 2026: in the mission editor "you cannot
+			// seem to turn the weather overlay on or customize it. Especially
+			// can't see the world's ice state, which I imagine would dynamically
+			// change based on what date you put in"): the editor's globe shows
+			// the world's sea ice and weather for the mission's date, and a
+			// small panel switches both, steps the time and places weather
+			// (EditorWeatherMap.cs, EditorMapRules.cs). 0 leaves the editor's map alone.
+			EditorWeatherMap.Start(assembly, Policy.TextOption(lines, "EditorWeatherMap", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

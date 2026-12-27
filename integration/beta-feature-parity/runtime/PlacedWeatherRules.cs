@@ -567,8 +567,16 @@ internal static class PlacedWeatherReader
     // north } of the map centre in the field's frame, or null.
     internal static PlacedWeatherPlan Read(Func<string, string, string> ini, Func<double, double, double[]> toField)
     {
+        var notes = new List<string>();
+        var plan = Plan(Symbols(ini, notes), toField);
+        plan.Notes.InsertRange(0, notes);
+        return plan;
+    }
+
+    // The same from symbols in hand (the mission editor's own, before a save).
+    internal static PlacedWeatherPlan Plan(List<PlacedSymbol> symbols, Func<double, double, double[]> toField)
+    {
         var plan = new PlacedWeatherPlan();
-        var symbols = Symbols(ini, plan.Notes);
         plan.Symbols = symbols.Count;
         foreach (var s in symbols)
         {

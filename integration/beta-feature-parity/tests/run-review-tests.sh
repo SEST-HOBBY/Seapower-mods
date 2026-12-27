@@ -15,7 +15,7 @@
 # wheel scripts on the Stingray only, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
-# map symbols), gridded weather data sets and the sensors' weather in DCM
+# map symbols), the mission editor's own sea ice and weather, gridded weather data sets and the sensors' weather in DCM
 # battles, and weather for infrared seekers and sonars against the game.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
@@ -149,6 +149,9 @@ t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.c
 t BattleZonesTests "$here/BattleZonesTests.cs"
 t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
+t EditorMapTests "$here/EditorMapTests.cs" "$beta/runtime/EditorMapRules.cs" "$beta/runtime/EditorLandMask.g.cs" "$beta/runtime/SeaIceMapRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" "$beta/runtime/SeaIceWake.cs" \
+    "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" \
+    "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -260,6 +263,7 @@ run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SES
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run placed-weather mono "$out/PlacedWeatherTests.exe"
+run editor-sea-ice-and-weather mono "$out/EditorMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-climate.json"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run weather-data-sets mono "$out/WeatherGridTests.exe" "$root/tools/tests/weather_grid_sample.json"
 run battle-zone-sensors mono "$out/BattleZonesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$hormuz" \
