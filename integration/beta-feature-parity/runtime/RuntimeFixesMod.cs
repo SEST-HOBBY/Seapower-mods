@@ -595,6 +595,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// over the map's edge, and round a canal too small for a ship or in
 			// an enemy's waters (CanalRoutes.cs; CanalLimits=0 lets every ship through).
 			StraitsRoutes.Start(assembly, straits, canals, Policy.TextOption(lines, "CanalLimits", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "MNO sets the turns through Suez, Panama
+			// and the others for you in battles"): CanalWaypoints.cs, CanalWaypointsRules.cs.
+			// CanalWaypoints=0 = every waypoint is the player's. Never throws.
+			CanalWaypoints.Start(assembly, Policy.TextOption(lines, "CanalWaypoints", "1") == "1", straits, canals);
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the
