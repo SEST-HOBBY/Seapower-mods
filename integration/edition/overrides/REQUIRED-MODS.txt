@@ -1,10 +1,11 @@
-MODERN NAVAL OPERATIONS 1.2.11 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
 offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
-below in one press. This list is here to check against.
+below in one press. This list is here to check against;
+MOD-LIST.txt says what each mod is for and what changed.
 
 221 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
@@ -227,10 +228,7 @@ because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
 [CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2.
-UNREP (and TRAM's reloads through it) runs on the game's default
-branch; on the beta branch (0.9.3-261216b) Keel
-reports that it failed to start, and MNO keeps its own replenishment
-there until UNREP is updated for that build.
+UNREP runs on both game versions, TRAM on the default one only.
 
 3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
@@ -261,7 +259,7 @@ LOAD-ORDER.txt because 1.0 was tested with them enabled. The
 MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 The Hellenic, Turkish and Singapore navies, the Hellenic Air Force,
 the US Army fires, the South Korean land units, the F-47 and the
-whales joined in the update after 1.2.9: Global Command Operations
+whales joined in 1.2.10: Global Command Operations
 places or sells their units, the whales are for your own missions.
 
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV

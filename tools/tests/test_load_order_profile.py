@@ -55,26 +55,32 @@ class ShippedFileTests(unittest.TestCase):
         text = mlp.LOAD_ORDER.read_text(encoding="utf-8")
         list_part, paste = mlp.split(text)
         ids = [w for _, w, _ in mlp.rows(list_part)]
-        got = read_profile(paste, mlp.profile_name(mlp.version(text)))
+        got = read_profile(paste, mlp.PROFILE)
         self.assertEqual(got, [(w, True) for w in ids])
         self.assertEqual(ids[:2], [mlp.MNO_LOADER, mlp.MNO])
 
     def test_block_is_the_last_thing_in_the_file(self):
         text = mlp.LOAD_ORDER.read_text(encoding="utf-8")
         self.assertTrue(text.endswith(mlp.block(
-            [w for _, w, _ in mlp.rows(mlp.split(text)[0])], mlp.version(text))))
+            [w for _, w, _ in mlp.rows(mlp.split(text)[0])])))
+
+    def test_the_profile_is_the_entry_mno_keeps_in_the_mod_manager(self):
+        # A name of its own would stay behind after an update and switch newer mods off.
+        rules = (mlp.ROOT / "integration/beta-feature-parity/runtime/LoadOrderOfferRules.cs").read_text(encoding="utf-8")
+        self.assertIn(f'internal const string Name = "{mlp.PROFILE}";', rules)
 
 
 class BuildTests(unittest.TestCase):
-    def test_build_appends_a_profile_named_for_the_version(self):
-        out = mlp.build(SMALL)
-        self.assertEqual(read_profile(out, "MNO 9.9"),
+    def test_build_appends_the_profile_and_names_the_version_in_the_first_line(self):
+        out = mlp.build(SMALL, "9.10")
+        self.assertTrue(out.startswith("MODERN NAVAL OPERATIONS 9.10 - the load order"))
+        self.assertEqual(read_profile(out, mlp.PROFILE),
                          [(mlp.MNO_LOADER, True), (mlp.MNO, True), ("3380210757", True)])
-        self.assertEqual(mlp.build(out), out)  # rebuilding changes nothing
+        self.assertEqual(mlp.build(out, "9.10"), out)  # rebuilding changes nothing
 
     def test_a_second_paste_of_the_same_name_is_ignored_by_the_game(self):
-        stale = "[LoadOrderProfile_MNO 9.9]\nNumberOfModFiles=1\nMod1Directory=1\n"
-        self.assertEqual(read_profile(stale + mlp.build(SMALL), "MNO 9.9"), [("1", True)])
+        stale = f"[LoadOrderProfile_{mlp.PROFILE}]\nNumberOfModFiles=1\nMod1Directory=1\n"
+        self.assertEqual(read_profile(stale + mlp.build(SMALL, "9.9"), mlp.PROFILE), [("1", True)])
 
     def test_drift_is_reported(self):
         self.assertIn("header count does not match the 3 rows",

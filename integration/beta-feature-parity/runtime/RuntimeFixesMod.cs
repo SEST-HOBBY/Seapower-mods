@@ -27,7 +27,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// profile (LoadOrderOffer.cs, LoadOrderOfferRules.cs). Before the
 			// check below, because a new subscriber's mods are not in
 			// usersettings.ini until they press Accept. LoadOrderOffer=0: off.
-			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName);
+			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName, path);
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
 			{
 				Api.Log("inactive: owning pack is not enabled in usersettings.ini; restart after enabling it");

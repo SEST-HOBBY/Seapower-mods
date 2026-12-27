@@ -1,10 +1,10 @@
-# Modern Naval Operations 1.2.3
+# Modern Naval Operations: features
 
-[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release record](releases/1.2.3/README.md) · [Steam texts as published](releases/1.2.3/STEAM-PAGES.md) · [Player manual](mno/manual/MNO-MANUAL.md)
+[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release records](releases) · [Mod list](MOD-LIST.md) · [Player manual](mno/manual/MNO-MANUAL.md)
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 223 entries including both items (profile "MNO 1.2.11"). MNO Loader is 1.2.4.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 223 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
 
 Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 

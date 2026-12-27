@@ -37,8 +37,17 @@ def audit(root):
         invalid = sorted(set(i for i in ids if not i.isascii() or not i.isdigit()))
         if invalid:
             problems.append(f"{name}: invalid Workshop IDs {invalid}")
-    expected = set(groups["manifest"])
+    # "captured": false in the catalogue: a mod MNO runs beside whose files are not
+    # kept here, because its licence forbids it or MNO reads none of them. It
+    # belongs in the catalogue and the order, and never in mods-source.
+    uncaptured = {m["workshop_id"] for m in catalog["mods"] if m.get("captured") is False}
+    kept = sorted(uncaptured & (set(groups["manifest"]) | set(groups["folders"])))
+    if kept:
+        problems.append(f"the catalogue says these are not captured, but mods-source has them: {', '.join(kept)}")
     for name in ("folders", "catalog", "order"):
+        expected = set(groups["manifest"])
+        if name != "folders":
+            expected |= uncaptured & set(groups["catalog"])
         actual = set(groups[name])
         if actual != expected:
             problems.append(f"{name}: missing={sorted(expected - actual)}; extra={sorted(actual - expected)}")

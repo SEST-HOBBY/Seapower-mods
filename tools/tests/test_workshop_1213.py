@@ -104,7 +104,10 @@ class UpdateTests(unittest.TestCase):
         for name in ("EditorWeatherMap", "ContactsWindow", "StrikePlanner", "MapTools"):
             self.assertIn(f"\n{name}=1", switches)
         # The load order did not change, so its profile keeps the 1.2.11 name and players load nothing again.
-        order, required = (rebuild.payload(name).decode("utf-8") for name in ("LOAD-ORDER.txt", "REQUIRED-MODS.txt"))
+        lists = [older_1211.payload(name) for name in ("LOAD-ORDER.txt", "REQUIRED-MODS.txt")]
+        for name, data in zip(("LOAD-ORDER.txt", "REQUIRED-MODS.txt"), lists):
+            self.assertEqual(hashlib.sha256(data).hexdigest(), rebuild.expected()[name], name)
+        order, required = (data.decode("utf-8") for data in lists)
         self.assertIn("[LoadOrderProfile_MNO 1.2.11]\nNumberOfModFiles=223\n", order)
         self.assertTrue(order.rstrip().endswith("Mod222Directory=3847479552\nMod223Directory=3849094699"))
         for text in (order, required):
