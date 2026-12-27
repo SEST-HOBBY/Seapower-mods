@@ -73,7 +73,7 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
-    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war" };
+    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear" };
 
     // Selecting the open tab again refreshes it (Forces is a snapshot).
     internal static void SelectTab(int value)
@@ -528,6 +528,9 @@ internal static class WorldOperations
             case 4:
                 b.Append('|').Append(WorldLandWar.Signature(state));
                 break;
+            case 5:
+                b.Append('|').Append(LandMissiles.Signature(state));
+                break;
         }
         return b.ToString();
     }
@@ -547,6 +550,7 @@ internal static class WorldOperations
             case 2: Costs(v); break;
             case 3: Service(v); break;
             case 4: LandWar(v); break;
+            case 5: Nuclear(v); break;
         }
         return v;
     }
@@ -728,6 +732,15 @@ internal static class WorldOperations
             WorldScore.Change(state, s => change(s.Land));
             report = null; nextView = 0;
         });
+    }
+
+    // LandMissilesRules.cs has the page; LandMissiles.cs reads it and fires.
+    private static void Nuclear(CampaignCosts.CostView v)
+    {
+        v.Notes[0] = "The enemy answers a nuclear strike in kind. The first use costs score, war will and the goodwill of neutral countries.";
+        v.Notes[1] = "Missiles aboard submarines are fired from the submarine's own orders menu.";
+        if (!LandMissiles.Page(Prop(session, "Sim"), state, side, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
+            v.AddDetail(CostLineKind.Body, reason);
     }
 
     private static void Service(CampaignCosts.CostView v)

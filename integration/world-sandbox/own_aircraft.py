@@ -360,6 +360,17 @@ OWN_ROUNDS = {
                              "FOCDate": "2014"},
                  "Guidance": {"MaxLaunchRange": "108"}},
     },
+    # Fired in GCO only, from silos the campaign itself holds (runtime/LandMissilesRules.cs): no unit carries it.
+    # No mod in the load order has a Minuteman, so the Trident lends its shape. 14,000 km, 79,432 lb and 15,000 mph:
+    # Wikipedia, LGM-30 Minuteman. The warhead is in nuclear-weapons/weapons.tsv.
+    "mno_lgm-30g": {
+        "base": "usn_trident_mw",
+        "name": "LGM-30G,Minuteman III,ICBM,The land-based intercontinental missile of the United States, in service "
+                "since 1970. About 400 stand in silos around Malmstrom, Minot and F.E. Warren Air Force Bases. "
+                "The Trident II stands in for its shape.",
+        "keys": {"General": {"Mass": "36030", "IOCDate": "1970", "FOCDate": "1970"},
+                 "Guidance": {"MaxVelocity": "13034", "MinLaunchRange": "1000", "MaxLaunchRange": "7560"}},
+    },
 }
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
                 "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)",
