@@ -34,7 +34,8 @@ reported in May 2026 as studying it: no contract, no date. It drops the launch
 boxes of the FAMM and MACE Loadouts mod (3849836588) with that mod's datalink
 and its MC-130J fit, moved to this hold. The export has no meshes, so the
 places are worked out from the ramp hinge (z -0.1227, y -0.0226, taken as the
-cargo floor): each box stands as far ahead of it as on the MC-130J.
+cargo floor): each box stands as far ahead of it as on the MC-130J. The other
+nations' missile carriers are in pallet_carriers.py.
 
     python3 integration/world-sandbox/own_aircraft.py             # write the files
     python3 integration/world-sandbox/own_aircraft.py --patches   # MNO's patches under our ids
@@ -42,6 +43,8 @@ cargo floor): each box stands as far ahead of it as on the MC-130J.
 import re
 import sys
 from pathlib import Path
+
+import pallet_carriers
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
@@ -96,6 +99,10 @@ OWN = {
                        "showed the idea in April 2026 with up to 12 Taurus-class missiles and the Luftwaffe has studied "
                        "it, but none had been ordered. Release from 5,000 ft or higher.",
         "squadron": "A400M LTG 62,A400M", "callsign": "Wunstorf",
+        # The Bundeswehr's technical centre at Manching, which flies the A400M's trials.
+        "squadrons": [{"name": "A400M WTD 61 (trials),A400M", "callsign": "Manching",
+                       "markings": {"ResourcesSerialnumberFolder": "assets/numbers/",
+                                    "SerialnumberTextures": "54-01.png"}}],
         "markings": {
             "General": {"SerialnumberReferences": "Numbers", "EmblemReference": "Emblem"},
             "Squadron1": {"ResourcesSerialnumberFolder": "assets/numbers/",
@@ -152,6 +159,10 @@ OWN_ROUNDS = {
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
                 "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"}
 
+OWN.update(pallet_carriers.carriers(OWN["ger_a400m_rd"]))
+OWN_ROUNDS.update(pallet_carriers.ROUNDS)
+OWN_LOADOUTS.update(pallet_carriers.LOADOUTS)
+
 
 def unit_text(a, folder="aircraft"):
     """The alias file: the base unit, and the keys that differ from it."""
@@ -159,6 +170,16 @@ def unit_text(a, folder="aircraft"):
     for section, keys in a.get("keys", {}).items():
         text += f"\n[{section}]\n" + "".join(f"{key}={value}\n" for key, value in keys.items())
     return text
+
+
+def lines(keys):
+    return "".join(f"{key}={value}\n" for key, value in keys.items())
+
+
+def squadron_names(squadrons, first=1):
+    """The names and callsigns of an aircraft's squadrons, for aircraft_names.ini."""
+    return "".join(f"Squadron{n}={q['name']}\n" for n, q in enumerate(squadrons, first)) + "Callsigns=" + "|".join(
+        f"Squadron{n},{q['callsign']}" for n, q in enumerate(squadrons, first)) + "\n"
 
 
 def write(pack=PACK):
@@ -174,20 +195,60 @@ def write(pack=PACK):
         (out / f"{ours}.ini").write_text(unit_text(a), encoding="utf-8")
         paint = "ResourcesLiveryFolder={}\nLiveryTexture={}\n".format(*a["livery"]) if "livery" in a else ""
         body = f"ServiceDate={a['since']}\n{paint}Nation={a['nation']}\n"
-        general, squadron = ("".join(f"{key}={value}\n" for key, value in a.get("markings", {}).get(s, {}).items())
-                             for s in ("General", "Squadron1"))
+        general, squadron = (lines(a.get("markings", {}).get(s, {})) for s in ("General", "Squadron1"))
+        more = a.get("squadrons", [])
         (out / f"{ours}_squadrons.ini").write_text(
             f"# MNO: {a['base']} under {a['nation']}'s flag (integration/world-sandbox/own_aircraft.py)\n"
             f"# The aircraft itself is loaded from its author's own mod.\n"
-            f"[General]\n{general}NationFlagReference=Flag1\nNumberOfSquadrons=1\n\n"
-            f"[Default]\n{body}\n[Squadron1]\n{squadron}{body}", encoding="utf-8")
+            f"[General]\n{general}NationFlagReference=Flag1\nNumberOfSquadrons={1 + len(more)}\n\n"
+            f"[Default]\n{body}\n[Squadron1]\n{squadron}{body}"
+            + "".join(f"\n[Squadron{n}]\n{lines(q.get('markings', {}))}{body}" for n, q in enumerate(more, 2)),
+            encoding="utf-8")
         text = re.sub(rf"(?ms)^\[{re.escape(ours)}\]\n.*?(?=^\[|\Z)", "", text).rstrip("\n")
         text += ("\n\n" if text else "") + (
             f"[{ours}]\nType={a['type']}\nDefault={a['name']}\nDefaultDescription={a['description']}\n"
-            f"Squadron1={a['squadron']}\nCallsigns=Squadron1,{a['callsign']}\n")
+            + squadron_names([{"name": a["squadron"], "callsign": a["callsign"]}, *more]))
+    text = write_extended(pack, text)
     names.parent.mkdir(parents=True, exist_ok=True)
     names.write_text(text, encoding="utf-8")
     write_rounds(pack)
+
+
+def author_s(path, pattern):
+    """What an author's file says, from the one mod that ships it."""
+    found = [*(ROOT / "mods-source").glob(f"*/{path}")]
+    if not found:
+        raise SystemExit(f"own_aircraft.py: no mod has {path} any more")
+    match = re.search(pattern, found[0].read_text(encoding="utf-8-sig", errors="replace"), re.M)
+    if not match:
+        raise SystemExit(f"own_aircraft.py: {path} no longer has {pattern}")
+    return match[1].strip()
+
+
+def write_extended(pack, text):
+    """pallet_carriers.EXTENDED: more loadouts and squadrons for authors' own
+    carriers, added after the ones the author has today. Returns aircraft_names.ini
+    with the squadrons' names."""
+    out = pack / "aircraft_overwrite"
+    out.mkdir(parents=True, exist_ok=True)
+    by = "(integration/world-sandbox/pallet_carriers.py)"
+    for uid, a in pallet_carriers.EXTENDED.items():
+        fits = author_s(f"aircraft/{uid}.ini", r"^AvailableLoadouts=([^\n#/]*)")
+        keys = {"WeaponSystems": {"AvailableLoadouts": ",".join([fits, *a["loadouts"]])}, **a["keys"]}
+        (out / f"{uid}_pallets_SEST.ini").write_text(
+            f"#!extend aircraft/{uid}.ini\n# MNO: mixed pallets {by}\n"
+            + "".join(f"\n[{section}]\n{lines(values)}" for section, values in keys.items()), encoding="utf-8")
+        squadrons = f"aircraft/{uid}_squadrons.ini"
+        have = int(author_s(squadrons, r"^NumberOfSquadrons=(\d+)"))
+        nation, since = (author_s(squadrons, rf"^{key}=(\w+)") for key in ("Nation", "ServiceDate"))
+        (out / f"{uid}_squadrons_SEST.ini").write_text(
+            f"#!extend {squadrons}\n# MNO: more squadrons {by}\n\n[General]\n"
+            f"NumberOfSquadrons={have + len(a['squadrons'])}\n"
+            + "".join(f"\n[Squadron{n}]\nServiceDate={since}\nNation={nation}\n"
+                      for n, _ in enumerate(a["squadrons"], have + 1)), encoding="utf-8")
+        text = re.sub(rf"(?ms)^\[{re.escape(uid)}\]\n.*?(?=^\[|\Z)", "", text).rstrip("\n")
+        text += f"\n\n[{uid}]\n{squadron_names(a['squadrons'], have + 1)}"
+    return text
 
 
 def write_rounds(pack):

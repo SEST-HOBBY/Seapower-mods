@@ -5822,6 +5822,10 @@
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
       },
+      "fr_a400m_rd": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
+      },
       "fr_super-etendard": {
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
@@ -5902,6 +5906,14 @@
         "AircraftCosts": "19900000",
         "CurrentYearCost": "28100000"
       },
+      "raaf_c-17a_rd": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
+      },
+      "rf_il-76md_rd": {
+        "AircraftCosts": "20000000",
+        "CurrentYearCost": "70000000"
+      },
       "roc_737800_3701": {
         "AircraftCosts": "48300000",
         "CurrentYearCost": "65731402"
@@ -5918,6 +5930,10 @@
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
       },
+      "spa_a400m_rd": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
+      },
       "spa_ha-200": {
         "AircraftCosts": "166000",
         "CurrentYearCost": "1875351"
@@ -5933,6 +5949,10 @@
       "tha_s-70b-7_seahawk": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
+      },
+      "uk_a400m_rd": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
       },
       "usaf_a-10c_plus": {
         "AircraftCosts": "10000000",
@@ -6243,6 +6263,10 @@
         "CurrentYearCost": "150000000"
       },
       "plaaf_y-20b_albm": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "150000000"
+      },
+      "plaaf_y-20b_rd": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "150000000"
       },
@@ -15068,6 +15092,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "fr_a400m_rd",
+      "source": "fr_a400m_airdroop-para",
+      "origin": "mapping",
+      "basis": "The same A400M with missile pallets (an alias of fr_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price",
+      "fields": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "fr_super-etendard",
       "source": "fr_super_etendard",
       "origin": "normalized",
@@ -17162,6 +17197,47 @@
     },
     {
       "kind": "aircraft",
+      "target": "plaaf_y-20b_rd",
+      "origin": "completion",
+      "source": null,
+      "basis": "large military transport/tanker replacement proxy, excluding fuel and stores",
+      "fields": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "150000000"
+      },
+      "completion": {
+        "model": "transport",
+        "historical": "150000000",
+        "current": "150000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "large military transport/tanker replacement proxy, excluding fuel and stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "75000000",
+        "current_high": "300000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "plaaf_yl-2",
       "origin": "completion",
       "source": null,
@@ -17747,6 +17823,36 @@
     },
     {
       "kind": "aircraft",
+      "target": "raaf_c-17a_rd",
+      "source": null,
+      "origin": "estimate",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
+      "fields": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
+      },
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "raaf_fa-18a_1990",
       "origin": "completion",
       "source": "spa_f-18a",
@@ -17990,6 +18096,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "rf_il-76md_rd",
+      "source": "wp_il-76md",
+      "origin": "mapping",
+      "basis": "The same Il-76MD with missile pallets (an alias of wp_il-76md); copies its estimate, the pallet fit adds no base price",
+      "fields": {
+        "AircraftCosts": "20000000",
+        "CurrentYearCost": "70000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -18363,6 +18480,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "spa_a400m_rd",
+      "source": "spa_a400m_airdroop-para",
+      "origin": "mapping",
+      "basis": "The same A400M with missile pallets (an alias of spa_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price",
+      "fields": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -18854,6 +18982,17 @@
       "fields": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "uk_a400m_rd",
+      "source": "uk_a400m_airdroop-para",
+      "origin": "mapping",
+      "basis": "The same A400M with missile pallets (an alias of uk_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price",
+      "fields": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
       }
     },
     {
@@ -85683,12 +85822,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2651,
-      "historical_known": 2651,
-      "current_known": 2651,
-      "sest_eligible": 159,
-      "sest_historical_known": 159,
-      "sest_current_known": 159,
+      "eligible": 2656,
+      "historical_known": 2656,
+      "current_known": 2656,
+      "sest_eligible": 164,
+      "sest_historical_known": 164,
+      "sest_current_known": 164,
       "unknown": []
     },
     "vessel": {
@@ -85701,12 +85840,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1033,
-      "historical_known": 1033,
-      "current_known": 1033,
-      "sest_eligible": 44,
-      "sest_historical_known": 44,
-      "sest_current_known": 44,
+      "eligible": 1039,
+      "historical_known": 1039,
+      "current_known": 1039,
+      "sest_eligible": 50,
+      "sest_historical_known": 50,
+      "sest_current_known": 50,
       "unknown": []
     },
     "land": {
@@ -103368,6 +103507,126 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_akf98_6",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_akf98_6.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "12050000",
+        "current": "12050000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_cj20_6",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_cj20_6.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "21950000",
+        "current": "21950000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_kh101_4",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_kh101_4.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "9050000",
+        "current": "9050000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_scalp6",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_scalp6.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "10550000",
+        "current": "10550000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_stormshadow6",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_stormshadow6.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "10550000",
+        "current": "10550000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -194968,6 +195227,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "fr_a400m_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/fr_a400m_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "150000000",
+        "current": "190000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_a400m_airdroop-para",
+          "current": "reviewed catalog mapping: fr_a400m_airdroop-para"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_a400m_airdroop-para; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "fr_a400m_sf",
         "owner": "3758943352",
         "path": "mods-source/3758943352/aircraft/fr_a400m_sf.ini",
@@ -201536,6 +201819,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "plaaf_y-20b_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/plaaf_y-20b_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "150000000",
+        "current": "150000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "large military transport/tanker replacement proxy, excluding fuel and stores",
+          "current": "large military transport/tanker replacement proxy, excluding fuel and stores"
+        },
+        "completion": {
+          "model": "transport",
+          "historical": "150000000",
+          "current": "150000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "large military transport/tanker replacement proxy, excluding fuel and stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "75000000",
+          "current_high": "300000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "75000000",
+        "current_high": "300000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "plaaf_y-9dz",
         "owner": "3775128499",
         "path": "mods-source/3775128499/aircraft/plaaf_y-9dz.ini",
@@ -203292,6 +203613,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "raaf_c-17a_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/raaf_c-17a_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "202300000",
+        "current": "412746309",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
+          "current": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price; original reference-year basis retained",
+        "historical_reference_year": "1998",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "raaf_e-7a",
         "owner": "3820759806",
         "path": "mods-source/3820759806/aircraft/raaf_e-7a.ini",
@@ -204666,6 +205011,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "rf_il-76md_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rf_il-76md_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "20000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_il-76md",
+          "current": "reviewed catalog mapping: wp_il-76md"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_il-76md; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -206402,6 +206771,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "spa_a400m_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/spa_a400m_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "150000000",
+        "current": "190000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: spa_a400m_airdroop-para",
+          "current": "reviewed catalog mapping: spa_a400m_airdroop-para"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: spa_a400m_airdroop-para; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "spa_a400m_tankers",
         "owner": "3758943352",
         "path": "mods-source/3758943352/aircraft/spa_a400m_tankers.ini",
@@ -207808,6 +208201,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "uk_a400m_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/uk_a400m_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "150000000",
+        "current": "190000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: uk_a400m_airdroop-para",
+          "current": "reviewed catalog mapping: uk_a400m_airdroop-para"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: uk_a400m_airdroop-para; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -239036,15 +239453,15 @@
     "filled_fields": {
       "weapon": 1461,
       "vessel": 218,
-      "aircraft": 248,
+      "aircraft": 250,
       "land": 1231
     },
-    "known_fields_preserved": 7772,
+    "known_fields_preserved": 7792,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 427,
+      "ASM": 432,
       "AAM": 281,
       "Rocket": 43,
       "Pod": 270,
@@ -239130,7 +239547,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1031,
+      "Aircraft": 1037,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,
