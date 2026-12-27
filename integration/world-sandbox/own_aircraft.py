@@ -212,6 +212,25 @@ def base_patches(base):
                   if p.parts[-4] != "dist")
 
 
+def without_our_keys(text, keys):
+    """A patch's text without the lines that give one of our own keys another value.
+    The game reads a patch before the unit file and keeps the first value it finds,
+    so a copied line would otherwise win over ours."""
+    ours = {(section.lower(), key.lower()): str(value).strip()
+            for section, pairs in keys.items() for key, value in pairs.items()}
+    section, kept = "", []
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if stripped.startswith("[") and "]" in stripped:
+            section = stripped[1:stripped.index("]")].strip().lower()
+        elif "=" in stripped and not stripped.startswith(("#", ";", "//")):
+            key, value = (part.strip() for part in stripped.split("=", 1))
+            if ours.get((section, key.lower()), value) != value:
+                continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def write_patches(pack=PACK):
     """The base units' patches again, each under our id. Returns the files."""
     out = pack / "aircraft_overwrite"
@@ -225,6 +244,7 @@ def write_patches(pack=PACK):
             line, rest = path.read_text(encoding="utf-8").split("\n", 1)
             if line != f"#!extend aircraft/{a['base']}.ini":
                 raise SystemExit(f"own_aircraft.py: {path.name} does not start with the line expected: {line}")
+            rest = without_our_keys(rest, a.get("keys", {}))
             target = out / path.name.replace(a["base"], ours, 1)
             target.write_text(f"#!extend aircraft/{ours}.ini\n# {path.name} again for {ours}, an alias of {a['base']} "
                               f"(integration/world-sandbox/own_aircraft.py --patches).\n{rest}", encoding="utf-8")

@@ -69,7 +69,16 @@ class OwnAircraftTests(unittest.TestCase):
             for p in patches:
                 mine = ours[p.name.replace(a["base"], uid, 1)].read_text(encoding="utf-8").split("\n")
                 self.assertEqual(mine[0], f"#!extend aircraft/{uid}.ini")
-                self.assertEqual(mine[2:], p.read_text(encoding="utf-8").split("\n")[1:])
+                rest = p.read_text(encoding="utf-8").split("\n", 1)[1]
+                self.assertEqual("\n".join(mine[2:]), own_aircraft.without_our_keys(rest, a.get("keys", {})))
+
+    def test_a_copied_patch_does_not_undo_our_own_keys(self):
+        # The game reads the patch first, and the first value of a key wins.
+        patch = "# note\n\n[WeaponSystems]\nAvailableLoadouts=A,B\nLoadoutDate_B=2026\n[Performance]\nMaxG=2.5\n"
+        ours = {"WeaponSystems": {"AvailableLoadouts": "A"}, "Performance": {"MaxG": "2.5"}}
+        self.assertEqual(own_aircraft.without_our_keys(patch, ours),
+                         patch.replace("AvailableLoadouts=A,B\n", ""))
+        self.assertEqual(own_aircraft.without_our_keys(patch, {}), patch)
 
     def test_the_poseidon_takes_off_within_its_maximum_weight(self):
         patch = (PACK / "aircraft_overwrite/ger_p-8a_SEST_stat.ini").read_text(encoding="utf-8")
