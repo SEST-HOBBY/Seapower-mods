@@ -8184,6 +8184,24 @@
       ]
     },
     {
+      "name": "Nordholz P-8A Poseidon (MFG 3)",
+      "side": "blue",
+      "base": "ops_deu_nordholz",
+      "type": "Air",
+      "units": [
+        "ger_p-8a x6"
+      ]
+    },
+    {
+      "name": "Nordholz NH90 Sea Tiger (MFG 5)",
+      "side": "blue",
+      "base": "ops_deu_nordholz",
+      "type": "Air",
+      "units": [
+        "de_nh90 x4"
+      ]
+    },
+    {
       "name": "Monchegorsk MiG-31BM",
       "side": "red",
       "base": "ops_rus_monchegorsk",
@@ -8199,6 +8217,15 @@
       "type": "Air",
       "units": [
         "wp_tu-22m2 x6"
+      ]
+    },
+    {
+      "name": "Severomorsk-3 (naval aviation) Il-38N",
+      "side": "red",
+      "base": "home_rus_severomorsk3",
+      "type": "Air",
+      "units": [
+        "wp_il-38N x2"
       ]
     },
     {
@@ -11267,6 +11294,7 @@
     "ger_a400m_airdroop-para": 46,
     "ger_a400m_tankers": 92,
     "ger_nh90_tth": 68,
+    "ger_p-8a": 156,
     "gre_m2k-5_bg": 110,
     "gre_m2k-5_mk2": 110,
     "gre_m2k-5_mk2_late": 110,
@@ -19169,6 +19197,13 @@
       "side": "blue",
       "nation": "Germany",
       "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ger_p-8a",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 1,
       "aircraft": true
     },
     {
@@ -27889,6 +27924,24 @@
           "kind": "coverLane",
           "title": "Cover the Timor Sea lane",
           "briefing": "Darwin is Australia's northern door, and the lane that supplies it crosses the Timor and Arafura Seas within reach of Indonesia's bases. Keep aircraft over our nearest lane for 12 hours in all within 2 days. Expect submarines out of Surabaya and aircraft from Sultan Hasanuddin.",
+          "radiusNm": 400,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_de_nordholz",
+        "name": "Nordholz Naval Air Base",
+        "nations": [
+          "Germany"
+        ],
+        "kind": "air",
+        "difficulty": "medium",
+        "base": "ops_deu_nordholz",
+        "firstOrder": {
+          "kind": "coverLane",
+          "title": "Cover the German Bight lane",
+          "briefing": "Nordholz, near Cuxhaven, is the German Navy's air base: Marinefliegergeschwader 3's Poseidons and Marinefliegergeschwader 5's NH90s fly from it. Russian submarines threaten the lanes that supply Wilhelmshaven. Keep patrol aircraft over our nearest lane for 12 hours in all within 2 days: take at least one squadron of P-8As, for helicopters and Eurofighters cannot do it.",
           "radiusNm": 400,
           "hours": 12,
           "days": 2

@@ -517,6 +517,12 @@ AIR_STARTS = [
             "Darwin is Australia's northern door, and the lane that supplies it crosses the Timor and Arafura Seas "
             "within reach of Indonesia's bases. Keep aircraft over our nearest lane for 12 hours in all within 2 "
             "days. Expect submarines out of Surabaya and aircraft from Sultan Hasanuddin.", 400, 12, 2)),
+    ("gco_de_nordholz", "Nordholz Naval Air Base", ["Germany"], "medium", "ops_deu_nordholz",
+     _cover("Cover the German Bight lane",
+            "Nordholz, near Cuxhaven, is the German Navy's air base: Marinefliegergeschwader 3's Poseidons and "
+            "Marinefliegergeschwader 5's NH90s fly from it. Russian submarines threaten the lanes that supply "
+            "Wilhelmshaven. Keep patrol aircraft over our nearest lane for 12 hours in all within 2 days: take at "
+            "least one squadron of P-8As, for helicopters and Eurofighters cannot do it.", 400, 12, 2)),
     ("gco_ru_severomorsk", "Severomorsk-3", ["Russia"], "medium", "home_rus_severomorsk3",
      _cover("Cover the Kola lane",
             "The Northern Fleet's own lane along the Kola coast feeds Severomorsk and the submarine bases, and NATO "

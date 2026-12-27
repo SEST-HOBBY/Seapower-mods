@@ -190,7 +190,7 @@ static class WorldRestationTests
                 dropped += was.Count - now.Count;
             }
         }
-        Check(charts == 59, "All 59 GCO starts were charted (" + charts + ")");
+        Check(charts == 63, "All 63 GCO starts were charted (" + charts + ")");
         Check(before > 0, "DCM's own charts have base names across each other (" + before + " crossings), as the owner's screenshot shows");
         Check(left == 0, "After the postfix no kept base name crosses another, a kept square or the chosen start's label (" + worst + ")");
 

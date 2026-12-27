@@ -109,6 +109,9 @@ class SouthernAccess(unittest.TestCase):
     def leave_out(world, bases):
         """Take the renewed bases' forces and the new nation out of a world."""
         gone = {force["name"] for force in world["forces"] if force["base"] in bases}
+        # Nordholz's squadrons and Russia's answer to them (27 December 2026).
+        gone |= {"Nordholz P-8A Poseidon (MFG 3)", "Nordholz NH90 Sea Tiger (MFG 5)",
+                 "Severomorsk-3 (naval aviation) Il-38N"}
         world["bases"] = [base for base in world["bases"]
                           if base["id"] not in {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}]
         world["forces"] = [force for force in world["forces"] if force["name"] not in gone]
@@ -123,7 +126,8 @@ class SouthernAccess(unittest.TestCase):
         for section in ("garrisons", "airDefence", "troops"):
             world["ground"][section].pop("South_Korea")
         world["careerStarts"]["starts"] = [start for start in world["careerStarts"]["starts"]
-                                           if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus"}]
+                                           if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus",
+                                                               "gco_de_nordholz"}]
         world["standIns"] = [name for name in world["standIns"]
                              if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS "))]
 
@@ -167,7 +171,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (271, 386, 67))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (271, 389, 67))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":
