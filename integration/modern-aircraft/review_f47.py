@@ -1,5 +1,6 @@
-"""The F-47 Aurora brought up to 2028, and the other F-47 taken out of sight (owner,
-27 Dec 2026: "wanting to upgrade this F47 and then kind of kill every single other one").
+"""The F-47 Aurora brought up to 2028, and two jets of Red Storm Arsenal taken out of
+sight: the other F-47, and the F/A-38A Specter (owner, 27 Dec 2026: "wanting to upgrade
+this F47 and then kind of kill every single other one", then of the Specter: "remove").
 
 Read by review_data.py, in its formats. The unit is usaf_f_47_aurora of
 六代机补全计划 (Workshop 3862178424), whose author gave it the stores of the
@@ -121,6 +122,13 @@ UNIT_KEYS = {
                "one still loads and flies it. It is not hidden from the list the game recognises contacts by, or "
                "nobody could identify one of those.",
     },
+    "usn_fa_xx": {
+        "keys": {"General": {"HideIn": "Encyclopedia,MissionEditor"}},
+        "why": "Red Storm Arsenal's F/A-38A Specter, the Navy's future fighter put together from base-game parts, is "
+               "removed at the owner's word (27 Dec 2026), the same way as the F-47A Talon: out of the encyclopedia, "
+               "the mission editor and the world campaign's purchase list, while the unit itself still loads for a "
+               "career or mission that has one.",
+    },
 }
 
 FLIGHT_DATA = {
@@ -162,15 +170,24 @@ LOADOUTS = [
      "sources": [SIAW]},
 ]
 
-# Red Storm Arsenal's sixth-generation air base, [Default] and [Variant2]: a
-# squadron of Auroras on the ramp in place of the Talons. CustomAirGroup comes
-# first because the game counts only the aircraft written after it.
-AIR_BASE = "land_units/usa_airbase_6thGEN_variants.ini"
+# The air groups that carried them. Red Storm Arsenal's sixth-generation air base
+# flies the Aurora in [Default] and [Variant2] and the F-35C in its Navy
+# [Variant1]; its late United States-class carrier flies the F-35C. A count of 0
+# empties the author's squadron, and CustomAirGroup comes first because the game
+# counts only the aircraft written after it.
+LIGHTNING = "usn_f-35c"
 BASE_WING = {"CustomAirGroup": "True", UNIT: "Squadron1,14", "usaf_f_47": "Squadron1,0"}
+NAVY_WING = {"CustomAirGroup": "True", LIGHTNING: "Squadron5,14", "usn_fa_xx": "Squadron1,0"}
 FILES = {
     "land_units_overwrite/usa_airbase_6thGEN_variants_SEST_review.ini": (
-        AIR_BASE, "Red Storm Arsenal's sixth-generation air base flies the F-47 Aurora in place of the F-47A Talon.",
-        {"Default": BASE_WING, "Variant2": BASE_WING}),
+        "land_units/usa_airbase_6thGEN_variants.ini",
+        "Red Storm Arsenal's sixth-generation air base flies the F-47 Aurora in place of the F-47A Talon, and in its "
+        "Navy variant the F-35C in place of the F/A-38A Specter.",
+        {"Default": BASE_WING, "Variant1": NAVY_WING, "Variant2": BASE_WING}),
+    "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini": (
+        "vessels/usn_cvn_united_states_late_variants.ini",
+        "Red Storm Arsenal's late United States-class carrier flies the F-35C in place of the F/A-38A Specter.",
+        {"Default": NAVY_WING, "Variant1": NAVY_WING}),
 }
 
 DESCRIPTIONS = {

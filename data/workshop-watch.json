@@ -4544,6 +4544,15 @@
     "aircraft_overwrite/usn_fa_18f_rsa_SEST_stat.ini"
    ]
   },
+  "aircraft/usn_fa_xx": {
+   "unit": "usn_fa_xx",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usn_fa_xx_SEST_review.ini"
+   ]
+  },
   "aircraft/usn_forpostr705": {
    "unit": "usn_ForpostR705",
    "supplier": "3601891050",
@@ -18350,15 +18359,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usn_fa_xx": {
-   "unit": "usn_fa_xx",
-   "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "vessels/usn_ffg_constellation": {
    "unit": "usn_ffg_constellation",
    "supplier": "3390330875",
@@ -20462,9 +20462,9 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3612,
+  "units_named": 3613,
   "units_from_required_items": 2021,
-  "names_that_are_not_units": 209,
+  "names_that_are_not_units": 210,
   "suppliers": 195
  },
  "titles": {

@@ -451,18 +451,20 @@ def water_point(lat, lon, radii=(25, 40, 60, 90, 130, 180)):
 # The F-47 (owner, 27 Dec 2026): the F-47 Aurora is brought up to 2028 and the
 # F-47A Talon, put together from base-game parts, makes way for it. MNO hides
 # the Talon from the encyclopedia and the mission editor as well
-# (integration/modern-aircraft/review_f47.py).
-WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora"}
+# (integration/modern-aircraft/review_f47.py). The F/A-38A Specter, the same
+# author's Navy fighter, went the same way the same day; the F-35C stands in.
+WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora", "usn_fa_xx": "usn_f-35c"}
 SUBSTITUTION_REASON = {
     "usn_p_8a": "2028 Poseidon model corrected from usn_p_8a (P-3 geometry)",
     "usaf_f_47": "F-47 Aurora in place of usaf_f_47 (base-game parts)",
+    "usn_fa_xx": "F-35C in place of usn_fa_xx (base-game parts)",
 }
 
 # Replaced types a running career may own: earlier versions sold them. They keep
 # their line in "values", because without one Dynamic Campaign Mod falls back to
 # a role price (about 50 points for a 300-point fighter) for losses and repairs.
 # They are not in the catalogue, so nobody can buy another.
-STILL_PRICED = ("usaf_f_47",)
+STILL_PRICED = ("usaf_f_47", "usn_fa_xx")
 
 
 def substitute(uid):

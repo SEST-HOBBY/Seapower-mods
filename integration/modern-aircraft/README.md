@@ -58,8 +58,12 @@ MNO's F-47 on 27 Dec 2026. `review_f47.py` holds everything about it:
   encyclopedia and the mission editor with `HideIn`, and replaced by the Aurora
   on that mod's sixth-generation air base (`FILES`).
 
-The Talon's own files are not changed and it still loads, because careers and
-missions save its id. The world campaign no longer sells it but keeps its price
+The same author's Navy fighter, the F/A-38A Specter (`usn_fa_xx`), is hidden the
+same way at the owner's word. The F-35C takes its place on that author's air base
+and late United States-class carrier.
+
+The files of both are not changed and they still load, because careers and
+missions save their ids. The world campaign no longer sells them but keeps their prices
 (`STILL_PRICED` in `integration/world-sandbox/build_dynamic_campaign.py`).
 `tools/tests/test_f47.py` checks all of this.
 

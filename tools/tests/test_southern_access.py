@@ -94,9 +94,9 @@ class SouthernAccess(unittest.TestCase):
         new = [entry["unit"] for entry in built["catalogue"]
                if entry["unit"] not in {e["unit"] for e in published["catalogue"]}]
         gone = {e["unit"] for e in published["catalogue"]} - {e["unit"] for e in built["catalogue"]}
-        # The F-47A Talon makes way for the F-47 Aurora (27 December 2026): still
-        # shipped and priced for running careers, no longer for sale.
-        replaced = {"usaf_f_47"}
+        # The F-47A Talon and the F/A-38A Specter, taken out by the owner (27 December
+        # 2026): still shipped and priced for running careers, no longer for sale.
+        replaced = {"usaf_f_47", "usn_fa_xx"}
         for unit in sorted(gone - replaced):
             self.assertFalse(list((ROOT / "mods-source").glob(f"*/*/{unit}.ini")), f"{unit} is still shipped")
         self.assertLessEqual(len(gone - replaced), 3)

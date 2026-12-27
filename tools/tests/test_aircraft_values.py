@@ -66,7 +66,7 @@ class AircraftValues(unittest.TestCase):
         """No ship's value, and no entry of the purchase list (its stage included), differs from 1.2.4."""
         changed = {u for u, v in self.values.items() if self.published["values"].get(u, v) != v}
         self.assertTrue(changed)
-        # An aircraft no longer for sale keeps its price for running careers (the F-47A Talon).
+        # An aircraft no longer for sale keeps its price for running careers (F-47A Talon, F/A-38A Specter).
         sold_then = {e["unit"] for e in self.published["catalogue"] if e.get("aircraft")}
         self.assertLessEqual(changed, self.aircraft | sold_then)
         published = {(e["unit"], e["side"]): e for e in self.published["catalogue"]}
