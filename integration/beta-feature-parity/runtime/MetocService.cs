@@ -580,6 +580,9 @@ internal static class MetocService
     // A data set by its file name (a save's); null when it is gone or WeatherGrids=0.
     internal static WeatherGrid GridNamed(string fileName) => gridsEnabled && installed && !stopped ? WeatherGrids.Named(gridFolder, fileName, ReportGrid) : null;
 
+    // The data set a mission centred there would play; null when none covers it.
+    internal static WeatherGrid GridAt(double lat, double lon) => gridsEnabled && installed && !stopped ? WeatherGrids.For(gridFolder, lat, lon, ReportGrid) : null;
+
     // The sky to a cover name, as a trigger's Set Clouds does; false when it is not one or already holds.
     internal static bool SetClouds(string cover)
     {
