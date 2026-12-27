@@ -102,7 +102,7 @@ internal static class TacticalMapHost
 
     // The Layers menu entry named `name` (adopted when it is already there,
     // else added under the first free number from `number`, on).
-    internal static object EnsureLayer(string name, string text, int number, out int added)
+    internal static object EnsureLayer(string name, string text, int number, out int added, bool? shown = null)
     {
         added = 0;
         object state = tactical.Invoke(null, null);
@@ -113,7 +113,7 @@ internal static class TacticalMapHost
         object words = languageDictionary.Invoke(languageInstance.Invoke(null, null), null);
         dictionarySet.Invoke(words, new object[] { ("MapLayers" + name).ToLowerInvariant(), text });
         object e = entryCtor.Invoke(new object[] { number, name, true });
-        object created = layerCtor.Invoke(new[] { state, e, name != MissionWeatherMap.LayerName });
+        object created = layerCtor.Invoke(new[] { state, e, shown ?? name != MissionWeatherMap.LayerName });
         ((IList)layersList.Invoke(state, null)).Add(created);
         byName[name] = created;
         byId[number] = created;
@@ -174,5 +174,30 @@ internal static class TacticalMapHost
         parent.Children.Insert(m < 0 ? parent.Children.Count : m + 1, canvas);
         placement = "over the map in " + parent.GetType().Name;
         return parent;
+    }
+
+    // Keeps the map of the battle being played for a layer: Seen runs in a
+    // postfix on RenderMethod. An earlier battle's map can stay alive and
+    // "visible" after its battle, so the held map counts as shown only while it
+    // has rendered in the last 2 s (as in SeaIceMap and MissionWeatherMap).
+    internal sealed class MapWatch
+    {
+        private WeakReference held, rejected;
+        private volatile int rendered;
+
+        internal MapControl.MapBase Map => held?.Target as MapControl.MapBase;
+
+        internal void Seen(object renderedLayer)
+        {
+            object map = renderedLayer == null ? null : ParentMap(renderedLayer);
+            if (map == null) return;
+            if (ReferenceEquals(map, held?.Target)) { rendered = System.Environment.TickCount; return; }
+            if (ReferenceEquals(map, rejected?.Target)) return;
+            bool tactical = IsTactical(map);
+            var current = held?.Target as Noesis.UIElement;
+            bool shown = current != null && current.IsVisible && unchecked(System.Environment.TickCount - rendered) < 2000;
+            if (IceMapStyle.Adopt(tactical, current != null, shown)) { held = new WeakReference(map); rendered = System.Environment.TickCount; }
+            else if (!tactical) rejected = new WeakReference(map);
+        }
     }
 }

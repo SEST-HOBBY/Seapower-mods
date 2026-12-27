@@ -244,7 +244,7 @@ internal static class PopOutBridge
 	// keep the 'popout' title-menu entry. Every other window runs the original.
 	internal static bool OursForCosts(Window __0, ref bool __result)
 	{
-		if (__0 != null && (__0.DataContext is CumulativeCombatCostsViewModel || __0.DataContext is StrikePanelViewModel))
+		if (__0 != null && (__0.DataContext is CumulativeCombatCostsViewModel || __0.DataContext is StrikePanelViewModel || __0.DataContext is MnoWindowModel))
 		{
 			__result = true;
 			return false;
