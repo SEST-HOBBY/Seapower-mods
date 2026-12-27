@@ -79,6 +79,10 @@ leaving a battle do not grant task rewards.
 Fuel and ammunition are physical stocks. Depots produce them, convoys move
 them, airlift carries ammunition and replenishment ships support forces
 at sea. Raise an exposed base's supply priority and escort its deliveries.
+Every depot with an airfield in reach keeps four transports for airlifts
+(Supply window, Airlift tab; four more transports cost 80 points).
+An amphibious group lands troops: select it, right-click an enemy port or
+island airfield and choose Invade. Afterwards its ships embark again in port.
 The 40 additional airfields start at quarter stock and add no income,
 production depots or extra aircraft. Existing forces remain available.
 
