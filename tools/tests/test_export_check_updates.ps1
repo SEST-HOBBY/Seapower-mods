@@ -7,7 +7,7 @@
 
 .DESCRIPTION
     The baseline is the repository's own data\mod-fingerprints.json, so
-    3380210757 (Anchor Chain) with made-up content reads as UPDATED and an
+    3606134711 (Custom Loadout Editor) with made-up content reads as UPDATED and an
     id of 100 as NEW. -DestDir points at a scratch folder because the script
     creates its destination before the check. Exit code 1 on any failed
     check.
@@ -31,7 +31,7 @@ function Check([bool]$ok, [string]$what) {
 
 try {
     $ws = Join-Path $root "content"
-    foreach ($pair in @(@("3812461539", "SEST Integration Pack"), @("100", $chinese), @("3380210757", "Anchor Chain"))) {
+    foreach ($pair in @(@("3812461539", "SEST Integration Pack"), @("100", $chinese), @("3606134711", "Custom Loadout Editor"))) {
         $d = Join-Path $ws $pair[0]
         New-Item -ItemType Directory -Force -Path $d | Out-Null
         [IO.File]::WriteAllText((Join-Path $d "_info.ini"), "[Language_en]`r`nName=$($pair[1])`r`n", $utf8)
@@ -54,7 +54,7 @@ try {
     Check ($text -match "skipped, SEST's own Workshop item: 3812461539") "SEST's own item reported as skipped"
     Check (-not ($text -match "(?m)^  3812461539  ")) "SEST's own item is in no list"
     Check ($text -match "(?m)^NEW subscriptions" -and $text -match "(?m)^  100  ") "the fresh subscription is listed as NEW"
-    Check ($text -match "(?m)^UPDATED by their authors" -and $text -match "(?m)^  3380210757  Anchor Chain") "the changed mod is listed as UPDATED"
+    Check ($text -match "(?m)^UPDATED by their authors" -and $text -match "(?m)^  3606134711  Custom Loadout Editor") "the changed mod is listed as UPDATED"
     Check ($text -match "(?m)^  workshop : ") "the locate lines are in the report"
     Check ($console -match "report written: ") "the console says where the report went"
     # With -WorkshopContentDir given the script prints no locate lines (it
