@@ -234,6 +234,17 @@ def check_mission(mission):
     return problems, crashes, checked
 
 
+def alias_bases(text, depth=0):
+    """The text of the files an '#!alias <folder>/<base>.ini' file stands on,
+    deepest first, so that a later line of the same key wins."""
+    m = re.match(r"\s*#!alias[ \t]+(\S+)", text)
+    base = winning_file(m.group(1)) if m and depth < 4 else None
+    if not base:
+        return ""
+    below = base.read_text(encoding="utf-8", errors="replace").lstrip("\ufeff")
+    return alias_bases(below, depth + 1) + below + "\n"
+
+
 def check_packs():
     """-> (problems, checked): every store the SEST loadouts hang on a pylon."""
     problems, checked = [], 0
@@ -250,8 +261,11 @@ def check_packs():
             # (Euromod's RAAF Hornets and RAN Seahawk, shipped by SEST Allied
             # Fixes since they carry the Redback fit). It resolves when every
             # round it names does.
+            # An #!alias file takes the declarations of its base too, unless
+            # it writes its own.
             dated = {m.group(1): [p.split(",", 1)[1] for p in m.group(2).split("|") if "," in p]
-                     for m in re.finditer(r"^(DateBased_\w+)=(\S+)", text, re.M)}
+                     for m in re.finditer(r"^(DateBased_\w+)=(\S+)",
+                                          alias_bases(text) + text, re.M)}
             for store in sorted({s.split("|")[0] for s in
                                  re.findall(r"^Station\d+=([A-Za-z]\S*)", text, re.M)}):
                 checked += 1

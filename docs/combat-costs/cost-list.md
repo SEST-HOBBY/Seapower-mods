@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2651 | 2651 | 2651 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1033 | 1033 | 1033 |
+| aircraft | 1043 | 1043 | 1043 |
 | land | 629 | 629 | 629 |
 
-Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7792 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4062,6 +4062,7 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `de_nh90` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `de_sea_lynx_mk88` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `dk_mh-60r` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `dnk_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `dts_b-52h` | Aircraft | 6700000 | 120000000 | historical: existing usable value preserved (reviewed catalog mapping: usaf_b-52g); current: existing usable value preserved (reviewed catalog mapping: usaf_b-52g) | counted |
 | `dts_saab_ge` | Aircraft | 250000000 | 270000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `E7A_Wedgetail` | Aircraft | 250000000 | 350000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4150,6 +4151,7 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `ger_a400m_airdroop-para` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_a400m_rd` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (reviewed catalog mapping: ger_a400m_airdroop-para); current: existing usable value preserved (reviewed catalog mapping: ger_a400m_airdroop-para) | counted |
 | `ger_a400m_tankers` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ger_ef2000_fgr4_late_ek` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (reviewed catalog mapping: eu_ef2000_fgr4_late); current: existing usable value preserved (reviewed catalog mapping: eu_ef2000_fgr4_late) | counted |
 | `ger_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `ger_nh90` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_nh90_tth` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4206,6 +4208,9 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `irina_sh-3d` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `irinavy_bell-212` | Aircraft | 1900000 | 11200000 | historical: existing usable value preserved (reviewed catalog mapping: spa_ab212); current: existing usable value preserved (reviewed catalog mapping: spa_ab212) | counted |
 | `it_nh90_tth` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ita_ef2000_fgr4_late` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (reviewed catalog mapping: eu_ef2000_fgr4_late); current: existing usable value preserved (reviewed catalog mapping: eu_ef2000_fgr4_late) | counted |
+| `ita_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
+| `ita_f-35b` | Aircraft | 183410000 | 121400000 | historical: existing usable value preserved (reviewed catalog mapping: ran_f-35b); current: existing usable value preserved (reviewed catalog mapping: ran_f-35b) | counted |
 | `ita_sh-101a` | Aircraft | 33500000 | 67500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ita_sh90` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `jasdf_ec-2` | Aircraft | 350000000 | 350000000 | historical: rough model (AEW/SIGINT special-mission aircraft fitted replacement proxy); current: rough model (AEW/SIGINT special-mission aircraft fitted replacement proxy) | counted |
@@ -4257,6 +4262,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `nl_nh90_tth` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `nl_sea_lynx` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `nl_sea_lynx_D` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `nld_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
+| `nor_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `otan_a330_mrtt` | Aircraft | 180000000 | 230000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `paf_j-10ce` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `paf_j-7PG` | Aircraft | 1000000 | 12000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_j-7c; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_j-7c; donor reference-year series retained; not a class-specific quote) | counted |
@@ -4385,6 +4392,7 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `pns_sh-3h` | Aircraft | 1800000 | 19700000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_sh-3h; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_sh-3h; donor reference-year series retained; not a class-specific quote) | counted |
 | `pol_a330_mrtt` | Aircraft | 180000000 | 230000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `pol_f-16c-bl52plus` | Aircraft | 18800000 | 60000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `pol_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `profile_` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
 | `qeaf_m2k-5dda` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `qeaf_m2k-5dda_late` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4418,6 +4426,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `raaf_winjeel` | Aircraft | 80000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raf_ef2000_fgr4` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raf_ef2000_fgr4_late` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `raf_ef2000_fgr4_late_41` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (reviewed catalog mapping: raf_ef2000_fgr4_late); current: existing usable value preserved (reviewed catalog mapping: raf_ef2000_fgr4_late) | counted |
+| `raf_f-35b` | Aircraft | 183410000 | 121400000 | historical: existing usable value preserved (reviewed catalog mapping: ran_f-35b); current: existing usable value preserved (reviewed catalog mapping: ran_f-35b) | counted |
 | `raf_gr1` | Aircraft | 3000000 | 25500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raf_gr3` | Aircraft | 3000000 | 25500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `raf_sc-7` | Aircraft | 600000 | 4800000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

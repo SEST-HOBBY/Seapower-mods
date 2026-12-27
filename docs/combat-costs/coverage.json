@@ -5818,6 +5818,10 @@
         "AircraftCosts": "132000000",
         "CurrentYearCost": "262664683"
       },
+      "dnk_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "dts_b-52h": {
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
@@ -5829,6 +5833,10 @@
       "ger_a400m_rd": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "190000000"
+      },
+      "ger_ef2000_fgr4_late_ek": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       },
       "ger_f-35a": {
         "AircraftCosts": "121200000",
@@ -5870,6 +5878,18 @@
         "AircraftCosts": "1900000",
         "CurrentYearCost": "11200000"
       },
+      "ita_ef2000_fgr4_late": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      },
+      "ita_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
+      "ita_f-35b": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      },
       "jmsdf_sh60j": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
@@ -5886,6 +5906,14 @@
         "AircraftCosts": "62300000",
         "CurrentYearCost": "72300000"
       },
+      "nld_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
+      "nor_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "plaaf_j-11bs": {
         "AircraftCosts": "20000000",
         "CurrentYearCost": "50000000"
@@ -5901,6 +5929,18 @@
       "plan_z-18f": {
         "AircraftCosts": "19900000",
         "CurrentYearCost": "28100000"
+      },
+      "pol_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
+      "raf_ef2000_fgr4_late_41": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      },
+      "raf_f-35b": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
       },
       "roc_737800_3701": {
         "AircraftCosts": "48300000",
@@ -15016,6 +15056,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "dnk_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Denmark's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "dts_b-52h",
       "source": "usaf_b-52g",
       "origin": "mapping",
@@ -15086,6 +15137,17 @@
       "fields": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "190000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_ef2000_fgr4_late_ek",
+      "source": "eu_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same Eurofighter as the German EK (the cost of the conversion is not in it) (an alias of eu_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       }
     },
     {
@@ -15774,6 +15836,39 @@
     },
     {
       "kind": "aircraft",
+      "target": "ita_ef2000_fgr4_late",
+      "source": "eu_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same late Eurofighter under Italy's flag (an alias of eu_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ita_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Italy's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ita_f-35b",
+      "source": "ran_f-35b",
+      "origin": "mapping",
+      "basis": "The same F-35B under Italy's flag (an alias of ran_f-35b); copies its estimate",
+      "fields": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "jasdf_ec-2",
       "origin": "completion",
       "source": null,
@@ -16388,6 +16483,28 @@
           "url": "https://www.airframer.com/news/release/41903"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "nld_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under the Netherlands' flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "nor_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Norway's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -17624,6 +17741,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "pol_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Poland's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "profile_",
       "origin": "completion",
       "source": null,
@@ -17867,6 +17995,28 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "raf_ef2000_fgr4_late_41",
+      "source": "raf_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same RAF Typhoon in 41 Test and Evaluation Squadron (an alias of raf_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "raf_f-35b",
+      "source": "ran_f-35b",
+      "origin": "mapping",
+      "basis": "The same F-35B under the UK's flag (an alias of ran_f-35b); copies its estimate",
+      "fields": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      }
     },
     {
       "kind": "aircraft",
@@ -85701,12 +85851,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1033,
-      "historical_known": 1033,
-      "current_known": 1033,
-      "sest_eligible": 44,
-      "sest_historical_known": 44,
-      "sest_current_known": 44,
+      "eligible": 1043,
+      "historical_known": 1043,
+      "current_known": 1043,
+      "sest_eligible": 54,
+      "sest_historical_known": 54,
+      "sest_current_known": 54,
       "unknown": []
     },
     "land": {
@@ -194474,6 +194624,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "dnk_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/dnk_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "dts_b-52h",
         "owner": "SEST_B52_ARRW",
         "path": "integration/b52-arrw/SEST_B52_ARRW/aircraft/dts_b-52h.ini",
@@ -196600,6 +196774,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ger_ef2000_fgr4_late_ek",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_ef2000_fgr4_late_ek.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: eu_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: eu_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: eu_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ger_f-35a",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_f-35a.ini",
@@ -198140,6 +198338,78 @@
       },
       {
         "kind": "aircraft",
+        "id": "ita_ef2000_fgr4_late",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_ef2000_fgr4_late.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: eu_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: eu_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: eu_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ita_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ita_f-35b",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_f-35b.ini",
+        "category": "Aircraft",
+        "type": "VTOL",
+        "historical": "183410000",
+        "current": "121400000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_f-35b",
+          "current": "reviewed catalog mapping: ran_f-35b"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_f-35b; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ita_sh-101a",
         "owner": "3488139470",
         "path": "mods-source/3488139470/aircraft/ita_sh-101a.ini",
@@ -199526,6 +199796,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "nld_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nld_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "nor_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nor_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -203010,6 +203328,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "pol_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/pol_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "profile_",
         "owner": "3812111085",
         "path": "mods-source/3812111085/aircraft/profile_.ini",
@@ -203880,6 +204222,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "raf_ef2000_fgr4_late_41",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/raf_ef2000_fgr4_late_41.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raf_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: raf_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raf_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "raf_f-35b",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/raf_f-35b.ini",
+        "category": "Aircraft",
+        "type": "VTOL",
+        "historical": "183410000",
+        "current": "121400000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_f-35b",
+          "current": "reviewed catalog mapping: ran_f-35b"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_f-35b; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -239039,7 +239429,7 @@
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7772,
+    "known_fields_preserved": 7792,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -239130,7 +239520,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1031,
+      "Aircraft": 1041,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

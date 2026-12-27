@@ -1590,10 +1590,10 @@
    "unit": "am_tornado_ids_95",
    "supplier": "3505420313",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/am_tornado_ids_95_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
    ]
   },
   "aircraft/aus_a330_mrtt": {
@@ -5416,6 +5416,16 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "ammunition/am_boz": {
+   "unit": "am_boz",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini",
+    "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
+   ]
+  },
   "ammunition/am_slyflash": {
    "unit": "am_slyflash",
    "supplier": "3629144864",
@@ -5423,6 +5433,16 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/am_slyflash_SEST_stat.ini"
+   ]
+  },
+  "ammunition/am_tornado_ids_tank": {
+   "unit": "am_tornado_ids_tank",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini",
+    "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
    ]
   },
   "ammunition/b-2_gbu_38": {
@@ -5719,9 +5739,10 @@
    "unit": "eu_aim-120d-3",
    "supplier": "3587877691",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 3,
    "examples": [
-    "ammunition_overwrite/eu_aim-120d-3_SEST_stat.ini"
+    "aircraft/ger_ef2000_fgr4_late_ek.ini",
+    "aircraft/ita_ef2000_fgr4_late.ini"
    ]
   },
   "ammunition/eu_brimstone_l": {
@@ -5742,13 +5763,34 @@
     "ammunition_overwrite/eu_brimstone_mmw_SEST_stat.ini"
    ]
   },
+  "ammunition/eu_iris-t": {
+   "unit": "eu_iris-t",
+   "supplier": "3587877691",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/ger_ef2000_fgr4_late_ek.ini",
+    "aircraft/ita_ef2000_fgr4_late.ini"
+   ]
+  },
   "ammunition/eu_kepd_350": {
    "unit": "eu_kepd_350",
    "supplier": "3587877691",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft/ger_tornado_ids.ini",
     "ammunition_overwrite/eu_kepd_350_SEST_stat.ini"
+   ]
+  },
+  "ammunition/eu_meteor": {
+   "unit": "eu_meteor",
+   "supplier": "3629144864",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/ger_ef2000_fgr4_late_ek.ini",
+    "aircraft/raf_ef2000_fgr4_late_41.ini"
    ]
   },
   "ammunition/eu_mu_90_ship": {
@@ -5764,9 +5806,20 @@
    "unit": "eu_scalp-eg",
    "supplier": "3587877691",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 5,
    "examples": [
-    "ammunition_overwrite/eu_scalp-eg_SEST_stat.ini"
+    "aircraft/ita_ef2000_fgr4_late.ini",
+    "aircraft/raf_ef2000_fgr4_late_41.ini"
+   ]
+  },
+  "ammunition/eu_tank_1000": {
+   "unit": "eu_tank_1000",
+   "supplier": "3587877691",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/ger_ef2000_fgr4_late_ek.ini",
+    "aircraft/ita_ef2000_fgr4_late.ini"
    ]
   },
   "ammunition/f16_agm-154c": {
@@ -6235,6 +6288,16 @@
     "ammunition_overwrite/mbda_camm-er_SEST_stat.ini"
    ]
   },
+  "ammunition/mbda_meteor": {
+   "unit": "mbda_meteor",
+   "supplier": "3629144864",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/ita_f-35a.ini",
+    "aircraft/ita_f-35b.ini"
+   ]
+  },
   "ammunition/mm_mu_90": {
    "unit": "mm_mu_90",
    "supplier": "3629144864",
@@ -6678,6 +6741,16 @@
    "examples": [
     "aircraft/raaf_fa-18a_2011.ini",
     "ammunition_overwrite/raaf_agm-158a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/raf_aim-132": {
+   "unit": "raf_aim-132",
+   "supplier": "3820759806",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/raf_ef2000_fgr4_late_41.ini",
+    "aircraft/raf_f-35b.ini"
    ]
   },
   "ammunition/rn_sea_skua": {
@@ -7169,10 +7242,10 @@
    "unit": "usaf_aim-120c7",
    "supplier": "3672072359",
    "mno_copy": true,
-   "uses": 2,
+   "uses": 7,
    "examples": [
-    "aircraft/raaf_f-35a.ini",
-    "ammunition_overwrite/usaf_aim-120c7_SEST_stat.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usaf_aim-120c7_lqs": {
@@ -7344,6 +7417,16 @@
     "aircraft/usn_mh-60r.ini"
    ]
   },
+  "ammunition/usn_agm-158b-2": {
+   "unit": "usn_agm-158b-2",
+   "supplier": "3737267013",
+   "mno_copy": false,
+   "uses": 5,
+   "examples": [
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
+   ]
+  },
   "ammunition/usn_agm-158c-3": {
    "unit": "usn_agm-158c-3",
    "supplier": "3737267013",
@@ -7424,10 +7507,10 @@
    "unit": "usn_agm-88e",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
-    "aircraft/usn_ea-18g.ini",
-    "aircraft/usn_ea-18g_2020.ini"
+    "aircraft/ger_ef2000_fgr4_late_ek.ini",
+    "aircraft/usn_ea-18g.ini"
    ]
   },
   "ammunition/usn_agm-88g": {
@@ -7653,10 +7736,10 @@
    "unit": "usn_aim-9l",
    "supplier": "3737267013",
    "mno_copy": true,
-   "uses": 2,
+   "uses": 5,
    "examples": [
-    "aircraft/usa_a-10a.ini",
-    "aircraft/usn_ah-64na.ini"
+    "aircraft/ger_tornado_ids.ini",
+    "aircraft/usa_a-10a.ini"
    ]
   },
   "ammunition/usn_aim-9m": {
@@ -7672,10 +7755,10 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 9,
+   "uses": 15,
    "examples": [
-    "aircraft/raaf_f-35a.ini",
-    "aircraft/raaf_fa-18f.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usn_aim-9x3": {
@@ -7776,10 +7859,10 @@
    "unit": "usn_gbu-12d",
    "supplier": "3607989779",
    "mno_copy": true,
-   "uses": 4,
+   "uses": 5,
    "examples": [
-    "aircraft/usn_f-35c.ini",
-    "aircraft/usn_fa-18e.ini"
+    "aircraft/raf_f-35b.ini",
+    "aircraft/usn_f-35c.ini"
    ]
   },
   "ammunition/usn_gbu-31_10": {
@@ -20176,8 +20259,8 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3500,
-  "units_from_required_items": 1993,
+  "units_named": 3528,
+  "units_from_required_items": 2001,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },

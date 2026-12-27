@@ -14,9 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "integration/world-sandbox"
 PACK = HERE / "SEST_World_Campaign"
-sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration")]
+sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration"), str(ROOT / "tools")]
 import build_dynamic_campaign as b  # noqa: E402
+import check_weapon_employment  # noqa: E402
 import own_aircraft  # noqa: E402
+import preflight  # noqa: E402
 from common.effective_ini import effective  # noqa: E402
 
 # No Iranian patrol aircraft in the collection's catalogue yet (found 27 Dec 2026).
@@ -150,6 +152,14 @@ class OwnAircraftTests(unittest.TestCase):
         fits = effective("aircraft/ger_tornado_ids.ini").get("WeaponSystems", "AvailableLoadouts").split(",")
         self.assertIn("MNO_EU_TornadoTaurus", fits)
         self.assertFalse({"AntiArmor", "AntiRunway"} & set(fits))
+
+    def test_the_checkers_read_an_alias_with_its_base(self):
+        """The base of the German Tornado ends without a newline, which hid our first section
+        from the weapon check; the F-35B's by-year AMRAAM is declared in the base file only."""
+        text = check_weapon_employment.unit_txt(PACK / "aircraft/ger_tornado_ids.ini")
+        self.assertIn("1MNO_EU_TornadoTaurus", dict(check_weapon_employment.weapon_blocks(text)))
+        text = (PACK / "aircraft/raf_f-35b.ini").read_text(encoding="utf-8")
+        self.assertIn("DateBased_AMRAAM=", preflight.alias_bases(text))
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]

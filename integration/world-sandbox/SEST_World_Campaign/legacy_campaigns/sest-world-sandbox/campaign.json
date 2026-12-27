@@ -7362,6 +7362,7 @@
     "co_a330_mrtt": 100,
     "de_nh90": 68,
     "de_sea_lynx_mk88": 44,
+    "dnk_f-35a": 185,
     "eaf_m2kbm": 75,
     "eaf_m2kem": 75,
     "eu_ef2000_fgr4": 125,
@@ -7436,6 +7437,7 @@
     "ger_a400m_airdroop-para": 46,
     "ger_a400m_rd": 50,
     "ger_a400m_tankers": 92,
+    "ger_ef2000_fgr4_late_ek": 145,
     "ger_f-35a": 185,
     "ger_nh90_tth": 68,
     "ger_p-8a": 156,
@@ -7484,6 +7486,9 @@
     "irina_sh-3d": 42,
     "irinavy_bell-212": 32,
     "it_nh90_tth": 68,
+    "ita_ef2000_fgr4_late": 145,
+    "ita_f-35a": 185,
+    "ita_f-35b": 185,
     "ita_sh-101a": 74,
     "ita_sh90": 68,
     "jasdf_ec-2": 236,
@@ -7530,6 +7535,8 @@
     "nl_nh90_tth": 68,
     "nl_sea_lynx": 44,
     "nl_sea_lynx_D": 44,
+    "nld_f-35a": 185,
+    "nor_f-35a": 185,
     "paf_j-7PG": 30,
     "paf_jf-17_blk_i": 75,
     "paf_jf-17_blk_ii": 75,
@@ -7641,6 +7648,7 @@
     "planaf_z-20j_pg": 40,
     "pns_sh-3h": 42,
     "pol_a330_mrtt": 100,
+    "pol_f-35a": 185,
     "profile_": 46,
     "qeaf_m2k-5dda": 110,
     "qeaf_m2k-5dda_late": 110,
@@ -7671,6 +7679,8 @@
     "raaf_searchmaster_l": 1,
     "raaf_winjeel": 1,
     "raf_ef2000_fgr4": 125,
+    "raf_ef2000_fgr4_late_41": 145,
+    "raf_f-35b": 185,
     "raf_gr1": 46,
     "raf_gr3": 46,
     "raf_sc-7": 1,
@@ -13903,6 +13913,27 @@
       "aircraft": true
     },
     {
+      "unit": "ita_ef2000_fgr4_late",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ita_f-35a",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ita_f-35b",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "ita_sh-101a",
       "side": "blue",
       "nation": "Italy",
@@ -14318,6 +14349,20 @@
       "aircraft": true
     },
     {
+      "unit": "raf_ef2000_fgr4_late_41",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "raf_f-35b",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "raf_gr1",
       "side": "blue",
       "nation": "UK",
@@ -14658,6 +14703,13 @@
       "side": "blue",
       "nation": "Norway",
       "tier": 0
+    },
+    {
+      "unit": "nor_f-35a",
+      "side": "blue",
+      "nation": "Norway",
+      "tier": 0,
+      "aircraft": true
     },
     {
       "unit": "ae_ao_teide",
@@ -15354,6 +15406,13 @@
       "aircraft": true
     },
     {
+      "unit": "ger_ef2000_fgr4_late_ek",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "ger_f-35a",
       "side": "blue",
       "nation": "Germany",
@@ -15497,6 +15556,13 @@
     },
     {
       "unit": "nl_sea_lynx_D",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "nld_f-35a",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 0,
@@ -15784,6 +15850,13 @@
       "aircraft": true
     },
     {
+      "unit": "pol_f-35a",
+      "side": "blue",
+      "nation": "Poland",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "wp_lim-6",
       "side": "blue",
       "nation": "Poland",
@@ -16007,6 +16080,13 @@
     },
     {
       "unit": "dk_mh-60r",
+      "side": "blue",
+      "nation": "Denmark",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "dnk_f-35a",
       "side": "blue",
       "nation": "Denmark",
       "tier": 0,
