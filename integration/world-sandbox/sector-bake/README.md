@@ -65,8 +65,9 @@ DCM's DLL and the game's heightmap are not ours and are never committed: read
 them from an installed game. The tool hash `e12854ceab6e9f3b` is the one DCM
 1.0.6's editor writes; pass another as the fifth argument for a later DCM.
 
-Baked 26 December 2026 with DCM 1.0.7, for the new `straits`
-(`turkish_straits.py`): 40 sectors over 3583 x 1683 pixels, campaign hash
-`6a0257f449f07cb2`, heightmap hash `abaf775e0a098ddb`. The straits changed 11
-pixels, `finish` 8,099. The heightmap on the PC is dated 8 February 2026, older
+Baked 27 December 2026 with DCM 1.0.7, for the new `straits`
+(`turkish_straits.py`, `shipping_canals.py`): 40 sectors over 3583 x 1683
+pixels, campaign hash `117a942f7eb56622`, heightmap hash `abaf775e0a098ddb`.
+The canals changed 102 pixels and no sector's name moved; `finish` takes out the
+Caspian's 8,099. The heightmap on the PC is dated 8 February 2026, older
 than both game builds MNO supports, so one bake serves both.

@@ -115,6 +115,10 @@ def world(original, cfg, resolves=None):
     # The Bosporus and the Dardanelles as passages for ships, and the Caspian's name.
     import turkish_straits
     new = turkish_straits.apply(new)
+    # The Suez, Panama, Kiel and Corinth canals, and four straits and harbour ways
+    # that were land on the route planner's map.
+    import shipping_canals
+    new = shipping_canals.apply(new)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
@@ -129,6 +133,9 @@ def world(original, cfg, resolves=None):
     import land_warfare
     land_warfare.apply(new)
     land_warfare.apply_land(new)
+    # The troops every amphibious ship carries, and each nation's airlift transport.
+    import landings_airlift
+    landings_airlift.apply(new)
     # Missile batteries a player can buy for a base.
     import coastal_batteries
     coastal_batteries.apply(new)
@@ -148,6 +155,9 @@ def main():
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
     service_years.write(new)
+    # The sourced years of the units without a ServiceDate (WorldUnitLists.cs).
+    import unit_dates
+    unit_dates.write()
     output = PACK / cfg["campaign"]["folder"] / "campaign.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     # The published campaign.json ends without a line break (the 1.2.2 kit wrote

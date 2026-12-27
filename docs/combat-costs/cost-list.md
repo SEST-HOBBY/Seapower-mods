@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2661 | 2661 | 2661 |
+| weapon | 2656 | 2656 | 2656 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1062 | 1062 | 1062 |
+| aircraft | 1063 | 1063 | 1063 |
 | land | 629 | 629 | 629 |
 
-Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No acquisition-point field was used as USD.
+Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -644,6 +644,7 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `mno_brahmos_a` | ASM | 2240000 | 3830000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_jp_type25_air` | ASM | 4370000 | 5650000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_ko_cheonryong` | ASM | 940000 | 1750000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_martlet` | ASM | 60000 | 110000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_qader` | ASM | 1167165 | 2000000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_akf98_6` | ASM | 12050000 | 12050000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_cj20_6` | ASM | 21950000 | 21950000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
@@ -651,6 +652,7 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `mno_rd_box_scalp6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_stormshadow6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_taurus6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_sea_venom` | ASM | 305000 | 1060000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mq28_aim-120c7` | AAM | 835000 | 1380000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote) | counted |
 | `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
 | `mq28_gbu-12d` | Bomb | 16000 | 38000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote) | counted |
@@ -1146,7 +1148,6 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `rn_gp_1000` | Bomb | 5436 | 5436 | historical: rough model (general-purpose bomb complete-round proxy; model scales by configured mass); current: rough model (general-purpose bomb complete-round proxy; model scales by configured mass) | counted |
 | `rn_gp_500` | Bomb | 3048 | 3048 | historical: rough model (general-purpose bomb complete-round proxy; model scales by configured mass); current: rough model (general-purpose bomb complete-round proxy; model scales by configured mass) | counted |
 | `rn_ikara` | ASW | 100000 | 700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_jezebel` | Sonobuoys | 400 | 1567 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_jezebel_rack` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `rn_jezebel_rack_2` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `rn_limbo_shell` | ASW | 1200 | 4200 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -1156,11 +1157,9 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `rn_mark24_mod1` | Torpedo | 520000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mark8_mod4` | Torpedo | 12000 | 270000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mark9_mod2` | Torpedo | 12000 | 270000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_martlet` | ASM | 305000 | 1060000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mk13_1000lb` | Bomb | 550 | 4000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mk30_air` | Torpedo | 1500000 | 1500000 | historical: rough model (generic lightweight ASW torpedo replacement proxy); current: rough model (generic lightweight ASW torpedo replacement proxy) | counted |
 | `rn_mk_11` | ASW | 1500 | 9000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_nsm` | ASM | 1860000 | 2710000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_red_top` | AAM | 30000 | 200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_rp3_ap_rack` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `rn_rp3_ap_rack_l` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
@@ -1177,13 +1176,10 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `rn_sea_skua` | ASM | 305000 | 1060000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seacat` | SAM | 25000 | 205000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seacat_mk2` | SAM | 25000 | 205000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_seaceptor` | SAM | 970000 | 1290000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seadart` | SAM | 99000 | 750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seadart_mod1` | SAM | 99000 | 750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seadart_mod2` | SAM | 99000 | 750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_seaskua` | ASM | 305000 | 1060000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seaslug_mk2` | SAM | 76000 | 855000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_seavenom` | ASM | 305000 | 1060000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seawolf` | SAM | 75000 | 345000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_seawolf_GWS25` | SAM | 75000 | 345000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_skyflash` | AAM | 120000 | 400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -1209,7 +1205,6 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `rn_stingray_mod0_ship` | Torpedo | 750000 | 1450000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_stingray_mod1_air` | Torpedo | 750000 | 1450000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_stingray_mod1_ship` | Torpedo | 750000 | 1450000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_stingray_ship` | Torpedo | 1190000 | 1190000 | historical: CPI backcast of checked current price (Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown); current: existing usable value preserved (SEST checked research: Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown) | counted |
 | `rn_tank_100_as_4` | Fuel tank | 25000 | 25000 | historical: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents); current: rough model (external reusable fuel-tank hardware proxy, excluding fuel contents) | counted |
 | `rn_tank_230_frs` | Other | 4000 | 26000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_tank_230_frs1` | Other | 4000 | 26000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4747,6 +4742,7 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `usn_fa_18d_rsa` | Aircraft | 16100000 | 54200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fa_18e_rsa` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fa_18f_rsa` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_fa_47` | Aircraft | 250000000 | 250000000 | historical: rough model (future/fictional combat aircraft rough model; not a published production price); current: rough model (future/fictional combat aircraft rough model; not a published production price) | counted |
 | `usn_fa_xx` | Aircraft | 250000000 | 250000000 | historical: rough model (future/fictional combat aircraft rough model; not a published production price); current: rough model (future/fictional combat aircraft rough model; not a published production price) | counted |
 | `usn_ForpostR705` | Aircraft | 1000000 | 2000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fury_escort` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |

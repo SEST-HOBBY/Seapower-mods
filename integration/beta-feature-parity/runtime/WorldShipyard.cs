@@ -1,4 +1,7 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 
 namespace Sest.RuntimeFixes;
@@ -8,8 +11,12 @@ namespace Sest.RuntimeFixes;
 // has ground.lift and nowhere else; its catalogue entry carries no date. Here
 // lift ships are also listed under Ships (they stay under Amphibious, and a
 // hull bought from either tab is the same entry with the same lift), and each
-// row names the class's service years after its name (WorldShipyardYears.cs,
-// generated from the collection's ServiceDate keys).
+// row names the class's service years after its name: a ship's from
+// WorldShipyardYears.cs (generated from the collection's ServiceDate keys), an
+// aircraft's, and that of a ship without the key, from WorldUnitLists.YearOf.
+// The list of what a commander may ask a superior for has them too. An entry
+// another mod adds to the list gets none: Expanded Ground Forces' divisions each
+// stand on a cargo ship, and that ship's years are not the division's.
 // Row order is the author's: since 1.0.0 the player sorts the list by column,
 // and SEST's former in-service-first order is not applied.
 // Catalogue, unlock ranks, costs, class limits, purchases and saves are unchanged.
@@ -17,8 +24,11 @@ internal static class WorldShipyard
 {
     private const string HarmonyId = "io.github.sest-hobby.world-shipyard";
     private const int Year = 2028;
-    private static MethodInfo inTab, fillRow;
-    private static FieldInfo rowEntry, unit, aircraft, ground;
+    private static MethodInfo inTab, fillRow, fillAsked;
+    private static FieldInfo rowEntry, unit, aircraft, ground, askedUnit, askedEntry, sim, state, definition, catalogue;
+    private static object listed;
+    private static int listedCount;
+    private static HashSet<object> own;
     private static PropertyInfo name;
     private static int shipsTab;
     private static bool installed, failed;
@@ -52,11 +62,22 @@ internal static class WorldShipyard
             ground = entry.GetField("ground", Api.All);
             if (unit?.FieldType != typeof(string) || aircraft?.FieldType != typeof(bool) || ground?.FieldType != typeof(bool))
                 throw new MissingMemberException("captured CatalogueEntry unit/aircraft/ground");
+            // Its own part: without it only that list stays without years.
+            var asked = campaign.GetType("DynamicCampaignMod.Core.Sim.RequestClass", false);
+            askedUnit = asked?.GetField("Unit", Api.All);
+            askedEntry = asked?.GetField("Entry", Api.All);
+            fillAsked = asked == null ? null : view.GetMethod("FillAskRow", Api.All, null, new[] { row, asked, tally }, null);
+            if (askedUnit?.FieldType != typeof(string) || askedEntry?.FieldType != entry || fillAsked?.ReturnType != typeof(void)) fillAsked = null;
+            sim = view.GetField("_sim", Api.All);
+            state = sim?.FieldType.GetField("State", Api.All);
+            definition = state?.FieldType.GetField("Definition", Api.All);
+            catalogue = definition?.FieldType.GetField("catalogue", Api.All);
+            if (catalogue == null || !typeof(IList).IsAssignableFrom(catalogue.FieldType)) throw new MissingMemberException("captured ProcurementViewModel._sim.State.Definition.catalogue");
         }
         catch (Exception ex)
         {
-            inTab = fillRow = null;
-            rowEntry = unit = aircraft = ground = null;
+            inTab = fillRow = fillAsked = null;
+            rowEntry = unit = aircraft = ground = askedUnit = askedEntry = sim = state = definition = catalogue = null;
             name = null;
             Api.LogFailure("World shipyard presentation unavailable; Dynamic Campaign Mod's own shipyard retained", ex);
         }
@@ -75,7 +96,8 @@ internal static class WorldShipyard
         {
             Api.Postfix(inTab, typeof(WorldShipyard), nameof(AfterTab), HarmonyId);
             Api.Postfix(fillRow, typeof(WorldShipyard), nameof(AfterFillRow), HarmonyId);
-            Api.Log("world shipyard installed: lift ships also listed under Ships, service years after each ship's name; row order, catalogue, costs and saves unchanged");
+            if (fillAsked != null) Api.Postfix(fillAsked, typeof(WorldShipyard), nameof(AfterFillAsked), HarmonyId);
+            Api.Log("world shipyard installed: lift ships also listed under Ships, service years after each name; row order, catalogue, costs and saves unchanged");
         }
         catch (Exception ex)
         {
@@ -90,12 +112,14 @@ internal static class WorldShipyard
         Api.LogFailure("World shipyard presentation stopped; Dynamic Campaign Mod's own shipyard retained", ex);
     }
 
+    private static bool InWorld() => WorldOpeningBriefing.IsWorldCampaign();
+
     private static bool Ship(object entry, out string id)
     {
         id = null;
         if (failed || entry == null || unit == null || (bool)aircraft.GetValue(entry) || (bool)ground.GetValue(entry)) return false;
         id = unit.GetValue(entry) as string;
-        return id != null && WorldOpeningBriefing.IsWorldCampaign();
+        return id != null && InWorld();
     }
 
     // Postfix on InTab(CatalogueEntry e, Tab tab): a lift ship is listed on
@@ -117,16 +141,50 @@ internal static class WorldShipyard
     // Shipyards.NameOf each time it runs, so the years are added once per
     // fill. Name is only read by the row's XAML binding; DCM sorts and
     // groups by the entry, not by this text.
-    internal static void AfterFillRow(object __0)
+    internal static void AfterFillRow(object __instance, object __0)
     {
         try
         {
-            if (__0 == null || rowEntry == null || !Ship(rowEntry.GetValue(__0), out var id) || !WorldShipyardYears.Ships.TryGetValue(id, out var years)) return;
-            string label = Label(years.First, years.Last);
-            string shown = name.GetValue(__0, null) as string ?? "";
-            if (label.Length > 0 && !shown.EndsWith(label, StringComparison.Ordinal)) name.SetValue(__0, shown + label, null);
+            object entry = failed || __0 == null ? null : rowEntry?.GetValue(__0);
+            if (entry != null && !(bool)ground.GetValue(entry) && Own(__instance, entry)) Name(__0, unit.GetValue(entry) as string);
         }
         catch (Exception ex) { Fail(ex); }
+    }
+
+    // The same on FillAskRow(ShipyardRow row, RequestClass c, Tally limits).
+    internal static void AfterFillAsked(object __instance, object __0, object __1)
+    {
+        try { if (!failed && __0 != null && __1 != null && Own(__instance, askedEntry.GetValue(__1))) Name(__0, askedUnit.GetValue(__1) as string); }
+        catch (Exception ex) { Fail(ex); }
+    }
+
+    // Whether the campaign itself sells this entry. DCM's own stand-ins for a
+    // class that may be asked for have none (null) and count as its own.
+    internal static bool Own(object model, object entry)
+    {
+        if (entry == null || catalogue == null || model == null) return true;
+        var list = (IList)catalogue.GetValue(definition.GetValue(state.GetValue(sim.GetValue(model))));
+        if (!ReferenceEquals(list, listed) || list.Count != listedCount) { own = new HashSet<object>(list.Cast<object>()); listed = list; listedCount = list.Count; }
+        return own.Contains(entry);
+    }
+
+    private static void Name(object row, string id)
+    {
+        if (id == null || !InWorld()) return;
+        string label = Years(id), shown = name.GetValue(row, null) as string ?? "";
+        if (label.Length > 0 && !shown.EndsWith(label, StringComparison.Ordinal)) name.SetValue(row, shown + label, null);
+    }
+
+    // The year a unit entered service, 0 when nobody says.
+    internal static int FirstYear(string id) =>
+        id != null && WorldShipyardYears.Ships.TryGetValue(id, out var years) && years.First != 0 ? years.First : WorldUnitLists.YearOf(id);
+
+    // A single known year says nothing about the end of service, so it stands alone: no "since".
+    internal static string Years(string id)
+    {
+        int first = FirstYear(id);
+        if (WorldShipyardYears.Ships.TryGetValue(id, out var years)) return Label(first, years.Last);
+        return first == 0 ? "" : first > Year ? Label(first, 0) : " \u00b7 " + first;
     }
 
     // Calendar years only. DCM's own IN SERVICE column on the same row is a

@@ -5,6 +5,7 @@
 
 # Written by hand
 AuthorImages.cs
+BaseDamageRules.cs
 BattleAirSectionRules.cs
 CableTapSidecar.cs
 CampaignIceRules.cs
@@ -32,6 +33,7 @@ IceShelfRules.cs
 IcebergField.cs
 IniSaveRules.cs
 InventoryLedger.cs
+LandWarRules.cs
 LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs
@@ -41,6 +43,7 @@ MetocLive.cs
 MissionEndRules.cs
 MissionWeatherMapRules.cs
 MissionWeatherRules.cs
+PalletStrikesRules.cs
 PlacedWeatherRules.cs
 Policy.cs
 RegionalWatch.cs
@@ -56,6 +59,7 @@ TopoCampaignRules.cs
 UiStartupGate.cs
 UncrewedRules.cs
 UnitRulesRules.cs
+UnitYearsTable.cs
 UnrepHandoffRules.cs
 WeatherGridRules.cs
 WeatherGrids.cs

@@ -26,7 +26,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PRICE_LISTS = (ROOT / "mods-source" / "3807187341" / "systems" / "aircraftcosts.ini",
+PRICE_LISTS = (ROOT / "mods-source" / "3784474738" / "systems" / "aircraftcosts.ini",
                ROOT / "integration" / "combat-costs" / "SEST_Combat_Costs" / "systems"
                / "sest_aircraft_costs.ini")
 
@@ -52,7 +52,7 @@ FIGHTER_LADDER = [(c, re.compile(p, re.I)) for c, p in (
     # uncrewed wingmen
     ("late third generation", r"mq-28|fury_|_cca\b"),
     # sixth generation and designs of its kind
-    ("sixth generation", r"f_47|fa_xx|j_?36|j-50"),
+    ("sixth generation", r"f_47|fa_47|fa_xx|j_?36|j-50"),
     ("air dominance", r"f-22|yf-23"),
     ("fifth generation", r"f-?35|f_35|j-35|j-20|su-57|jh_6"),
     # generation 4.5 with an AESA radar and the newest missiles

@@ -63,6 +63,7 @@ internal sealed class CampaignScore
     internal readonly List<string> Recent = new List<string>();
     internal DateTime Since, Day, Watch;
     internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
+    internal LandWish Land = new LandWish(); // the player's wish for free divisions (LandWarRules.cs), kept with it
 
     internal CampaignScore(DateTime now) { Since = now; Day = now.Date; Watch = now; }
 
@@ -233,7 +234,7 @@ internal sealed class CampaignScore
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
-        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save()
+        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["land"] = Land.Save()
     };
 
     internal static CampaignScore Load(Dictionary<string, object> kept)
@@ -244,6 +245,7 @@ internal sealed class CampaignScore
         foreach (var p in (Dictionary<string, object>)kept["opinions"]) score.Opinions[p.Key] = (double)p.Value;
         score.Recent.AddRange(((List<object>)kept["recent"]).Cast<string>().Take(Lines));
         if (kept.TryGetValue("nuclear", out object nuclear)) score.Nuclear = NuclearRules.Load((Dictionary<string, object>)nuclear);
+        if (kept.TryGetValue("land", out object land)) score.Land = LandWish.Load((Dictionary<string, object>)land);
         return score;
     }
 

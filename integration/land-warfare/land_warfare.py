@@ -69,6 +69,10 @@ def fronts(data):
     return {key: front for key, front in data['fronts'].items() if key != '_comment'}
 
 
+def harbours(data):
+    return {key: harbour for key, harbour in data['harbours'].items() if key[0] != '_'}
+
+
 def inside(polygon, lat, lon):
     """Even-odd rule on [lat, lon] points; an edge walked both ways counts as nothing."""
     odd = False
@@ -124,6 +128,10 @@ def check_land(data):
         for city, lat, lon, tier in front['cities']:
             if front_at(data, lat, lon) != key:
                 problems.append(f'{key}: {city} is outside its area')
+    for port, harbour in harbours(data).items():
+        front = front_at(data, *harbour['at'])
+        if front is None or port not in fronts(data)[front]['ports'][owner(data, harbour['nation'])]:
+            problems.append(f'{port}: is not a port of the front it lies on ({front})')
     return problems
 
 
@@ -213,6 +221,13 @@ def dcm_countries(data):
     return {'countries': rows}
 
 
+def dcm_harbours(data):
+    """The harbours as bases of the campaign: small ones, fed by convoy."""
+    return [{'id': port, 'name': h['name'], 'side': owner(data, h['nation']), 'nation': h['nation'], 'kind': 'NavalBase',
+             'lat': h['at'][0], 'lon': h['at'][1], 'income': 1, 'homeland': True, 'supplyFrom': h['from']}
+            for port, h in harbours(data).items()]
+
+
 def check_campaign(campaign, data):
     """What the campaign lacks that the land war names."""
     bases = {base['id']: base for base in campaign['bases']}
@@ -224,6 +239,10 @@ def check_campaign(campaign, data):
                     problems.append(f'{key}: {port} is no port or naval base of the campaign')
                 elif bases[port]['side'] != side:
                     problems.append(f'{key}: {port} is not {side}')
+    for port, harbour in harbours(data).items():
+        depot = bases.get(harbour['from'], {})
+        if not depot.get('depot') or depot['side'] != owner(data, harbour['nation']):
+            problems.append(f'{port}: {harbour["from"]} is no depot of its side')
     nations = {nation: side['id'] for side in campaign['sides'] for nation in side['nations']}
     for name, land in lands(data).items():
         leader = land.get('follows', land['nation'])
@@ -264,10 +283,13 @@ def apply(campaign, forces=None):
 def apply_land(campaign, data=None):
     """Give a GCO campaign definition the land war of theatres.json, in place.
 
-    Written are the four LAND_KEYS. The land grid is baked from the result
-    (world-sandbox/land-bake): bake again when land_map.py says so.
+    Written are the four LAND_KEYS and the harbours, as bases. The land grid is
+    baked from the result (world-sandbox/land-bake): bake again when land_map.py
+    says so.
     """
     data = data or read('theatres.json')
+    ports = {port['id']: port for port in dcm_harbours(data)}
+    campaign['bases'] = [ports.pop(b['id'], b) for b in campaign['bases']] + list(ports.values())
     problems = check_land(data) + check_campaign(campaign, data)
     if problems:
         raise ValueError('; '.join(problems))
@@ -451,6 +473,8 @@ def check_all():
     made = json.loads(json.dumps(dcm_land_keys(data)))
     problems += [f'{CAMPAIGN.parent.name}: {key} is not what theatres.json gives; build the campaign again'
                  for key in LAND_KEYS if campaign.get(key) != made[key]]
+    problems += [f'{CAMPAIGN.parent.name}: {port["id"]} is not the harbour theatres.json gives; build the campaign again'
+                 for port in dcm_harbours(data) if port not in campaign['bases']]
     return problems
 
 

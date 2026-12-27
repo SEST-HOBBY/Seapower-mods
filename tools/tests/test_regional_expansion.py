@@ -79,8 +79,10 @@ class RegionalExpansionTest(unittest.TestCase):
         import southern_access
         south = southern_access.data()
         left, lacks = set(south["forces_removed"]), set(south["default_build_lacks"])
+        # The land war's harbours (land-warfare/theatres.json); its section has one comment.
+        harbours = json.loads((ROOT / "integration/land-warfare/theatres.json").read_text(encoding="utf-8"))["harbours"]
         self.assertEqual(len(self.variant["bases"]),
-                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]) + AFRICA_BASES)
+                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]) + AFRICA_BASES + len(harbours) - 1)
         self.assertEqual(len(self.variant["forces"]),
                          len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES + AFRICA_FORCES - len(left))
         self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS

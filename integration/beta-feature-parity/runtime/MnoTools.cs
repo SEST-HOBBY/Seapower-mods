@@ -15,7 +15,7 @@ namespace Sest.RuntimeFixes;
 internal static class MnoTools
 {
     private const string HarmonyId = "io.github.sest-hobby.mno-tools";
-    private static string contactsOption, strikeOption, mapOption;
+    private static string contactsOption, strikeOption, mapOption, groupOption;
     private static MnoToolsRules.Chord contactsKey, strikeKey;
     private static KeyCode contactsCode, strikeCode;
     private static bool looked, playing, hinted, stopped, contactsOn;
@@ -37,8 +37,8 @@ internal static class MnoTools
 
     internal static void Start(Assembly game, Func<string, string, string> option)
     {
-        contactsOption = option("ContactsWindow", "1"); strikeOption = option("StrikePlanner", "1"); mapOption = option("MapTools", "1");
-        if (contactsOption == "0" && strikeOption == "0" && mapOption == "0") return;
+        contactsOption = option("ContactsWindow", "1"); strikeOption = option("StrikePlanner", "1"); mapOption = option("MapTools", "1"); groupOption = option("AircraftGrouping", "1");
+        if (contactsOption == "0" && strikeOption == "0" && mapOption == "0" && groupOption == "0") return;
         try
         {
             contactsKey = Key(option("ContactsWindowKey", "Ctrl+F6"), "ContactsWindowKey", out contactsCode);
@@ -51,6 +51,11 @@ internal static class MnoTools
                 try { MapTools.Install(game); }
                 catch (Exception ex) { mapOption = "0"; Api.LogFailure("map tools not installed", ex); }
             }
+            if (groupOption != "0")
+            {
+                try { AircraftGrouping.Bind(game, AircraftGroupingRules.Reach(option("AircraftGroupingPixels", ""))); }
+                catch (Exception ex) { groupOption = "0"; Api.LogFailure("aircraft groups on the map not installed", ex); }
+            }
             Api.Log("contacts window, strike planner and map tools installed; each stands aside while the mod of the same kind runs");
         }
         catch (Exception ex)
@@ -60,7 +65,7 @@ internal static class MnoTools
         }
     }
 
-    private static MnoToolsRules.Chord Key(string text, string name, out KeyCode code)
+    internal static MnoToolsRules.Chord Key(string text, string name, out KeyCode code)
     {
         code = KeyCode.None;
         var c = MnoToolsRules.Parse(text, k => Enum.TryParse(k, true, out KeyCode found) && found != KeyCode.None);
@@ -74,21 +79,23 @@ internal static class MnoTools
     {
         if (looked) return;
         looked = true;
-        bool log = false, strike = false, map = false;
+        bool log = false, strike = false, map = false, group = false;
         foreach (var a in AppDomain.CurrentDomain.GetAssemblies())
         {
             log |= a.GetType("ContactLog.NativeWindow", false) != null;
             strike |= a.GetType("CoordinatedStrikeTool.StrikePanel", false) != null;
             map |= a.GetName().Name == "BetterTacMap";
+            group |= a.GetName().Name == "SeaPowerSquadPanel";
         }
         contactsOn = MnoToolsRules.On(contactsOption, log);
         StrikeOn = MnoToolsRules.On(strikeOption, strike);
         if (!MnoToolsRules.On(mapOption, map)) mapOption = "0";
-        Api.Log("contacts window " + Say(contactsOn, contactsOption, "Contact Log") + "; strike planner " + Say(StrikeOn, strikeOption, "Coordinated Strike Tool") + "; map tools " + Say(mapOption != "0", mapOption, "Better TacMap"));
+        if (!MnoToolsRules.On(groupOption, group)) groupOption = "0";
+        Api.Log("contacts window " + Say(contactsOn, contactsOption, "Contact Log") + "; strike planner " + Say(StrikeOn, strikeOption, "Coordinated Strike Tool") + "; map tools " + Say(mapOption != "0", mapOption, "Better TacMap") + "; aircraft groups on the map " + Say(groupOption != "0", groupOption, "Group Manager"));
     }
     private static string Say(bool on, string option, string other) => on ? "on" : option == "0" ? "off" : "off, " + other + " is running";
 
-    private static bool Pressed(MnoToolsRules.Chord c, KeyCode code) =>
+    internal static bool Pressed(MnoToolsRules.Chord c, KeyCode code) =>
         c != null && Input.GetKeyDown(code) &&
         c.Ctrl == (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) &&
         c.Shift == (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) &&
@@ -119,11 +126,12 @@ internal static class MnoTools
                 Hint();
             }
             if (mapOption != "0") MapTools.Tick(t);
+            if (groupOption != "0") AircraftGrouping.Tick(t);
         }
         catch (Exception ex)
         {
             stopped = true;
-            try { ContactsWindow.Reset(); StrikePlanner.Reset(); MapTools.Reset(); } catch { }
+            try { ContactsWindow.Reset(); StrikePlanner.Reset(); MapTools.Reset(); AircraftGrouping.Reset(); } catch { }
             Api.LogFailure("contacts window, strike planner and map tools stopped; the game goes on without them", ex);
         }
     }
@@ -145,6 +153,7 @@ internal static class MnoTools
         ContactsWindow.Reset();
         StrikePlanner.Reset();
         MapTools.Reset();
+        AircraftGrouping.Reset();
         TacticalPicture.Forget();
     }
 

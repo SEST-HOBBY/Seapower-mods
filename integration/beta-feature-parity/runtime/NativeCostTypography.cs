@@ -18,6 +18,13 @@ internal static class NativeCostTypography
 		return value;
 	}
 
+	private static Button Arrow(string sign, CostReportLine row, int step)
+	{
+		var button = new Button { Content = sign, Padding = new Thickness(8f, 1f, 8f, 1f), Margin = new Thickness(0f, 0f, 3f, 0f) };
+		button.Click += (sender, args) => { row.Step(step); args.Handled = true; };
+		return button;
+	}
+
 	internal static void Render(Panel panel, IEnumerable<CostReportLine> rows)
 	{
 		Render(panel, rows, compact: false);
@@ -41,6 +48,15 @@ internal static class NativeCostTypography
 				});
 				continue;
 			}
+            if (row.Kind == CostLineKind.Choice)
+            {
+                var line = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(8f, 2f, 0f, 2f) };
+                line.Children.Add(Arrow("<", row, -1));
+                line.Children.Add(Arrow(">", row, 1));
+                line.Children.Add(new TextBlock { Text = row.Text, FontSize = 14f, Foreground = Ink("#DCE4EA"), Margin = new Thickness(8f, 0f, 0f, 0f), VerticalAlignment = VerticalAlignment.Center });
+                panel.Children.Add(line);
+                continue;
+            }
             if (row.Kind == CostLineKind.Ribbon && row.Colours != null)
             {
                 var band = new StackPanel { Orientation = Orientation.Horizontal };

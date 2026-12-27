@@ -8,15 +8,27 @@ using Unity.Collections;
 namespace Sest.RuntimeFixes;
 
 // The Bosporus and the Dardanelles (owner, 26 Dec 2026: "map doesn't
-// accurately show Dardanelles Straits as well as Istanbul's proper passage").
+// accurately show Dardanelles Straits as well as Istanbul's proper passage"),
+// and the canals and other passages the game's terrain lacks (owner, 27 Dec
+// 2026: "a lot of the other major shipping canals are not there or able to be
+// traversed"): Panama with Gatun Lake, Kiel, Corinth, and a few points in the
+// Little Belt, the Kanmon Strait, the Goulet de Brest and at Suez.
 //
 // The game's terrain heights are 1/120 degree apart, and at the narrows of
-// both straits they are land. The points that the real shoreline puts in the
-// water (integration/straits) are lowered as the game unpacks that one terrain
-// tile, before anything reads it, so the game's maps, R.A.T.S. Topographic
+// these they are land. The points that the real shoreline puts in the water
+// (integration/straits) are lowered as the game unpacks a terrain tile that
+// has any, before anything reads it, so the game's maps, R.A.T.S. Topographic
 // Map, the battle's terrain and its depth and line-of-sight checks all see the
-// same open strait. The game's own terrain edit files are not used: they reach
-// the map and the ground's picture, not the depth checks or Topographic Map.
+// same open strait.
+//
+// That is not enough for a ship in a battle (owner, 27 Dec 2026: "are we sure
+// that they are wide enough for ships to get through"). The game lays a battle's
+// ground anew from those heights, 930 m from point to point, turned and
+// smoothed, which closes a canal one point wide. Its own terrain edits come on
+// top of that, by latitude and longitude; its cut at Suez is one, a single point
+// wide, and closes as well. So the canals and the narrow straits are also added
+// to the game's edits as it reads them, a kilometre wide (CanalChannels).
+// integration/straits/check_battle.py measures what that leaves for ships.
 //
 // A point that is already deeper keeps its depth, and a bank point that is
 // already land keeps its height. No file of the game is changed; every other
@@ -40,19 +52,22 @@ internal static class Straits
 	}
 
 	// By terrain tile ("y3x11"), read by worker threads and never changed.
-	private static readonly Dictionary<string, Point[]> tiles = Build();
+	private static Dictionary<string, Point[]> tiles = Build(true, true);
 
-	private static int failed, told;
+	private static readonly HashSet<string> told = new HashSet<string>();
+
+	private static int failed;
 
 	internal static IEnumerable<string> Tiles => tiles.Keys;
 
-	internal static void Start(Assembly game, bool enabled)
+	// straits: the Bosporus and the Dardanelles; canals: all the rest.
+	internal static void Start(Assembly game, bool straits, bool canals)
 	{
-		if (!enabled)
-		{
-			Api.Log("Turkish Straits: switched off (TurkishStraits=0); the game's own terrain heights");
-			return;
-		}
+		if (!straits) Api.Log("Turkish Straits: switched off (TurkishStraits=0); the game's own terrain heights");
+		if (!canals) Api.Log("Shipping canals: switched off (ShippingCanals=0); the game's own terrain heights");
+		if (!straits && !canals) return;
+		tiles = Build(straits, canals);
+		const string Without = "Straits and canals unavailable; the game's own terrain heights";
 		Type loader, layers;
 		try
 		{
@@ -61,7 +76,7 @@ internal static class Straits
 		}
 		catch (Exception error)
 		{
-			Api.LogFailure("Turkish Straits unavailable; the game's own terrain heights", error);
+			Api.LogFailure(Without, error);
 			return;
 		}
 		// The heights in a battle. First: a map with a passage that a battle
@@ -72,18 +87,66 @@ internal static class Straits
 		}
 		catch (Exception error)
 		{
-			Api.LogFailure("Turkish Straits unavailable; the game's own terrain heights", error);
+			Api.LogFailure(Without, error);
 			return;
 		}
 		try
 		{
 			Api.Postfix(Map(loader, layers), typeof(Straits), nameof(MapTile), HarmonyId);
-			Api.Log("Turkish Straits installed: the Bosporus and the Dardanelles are open on the map and in battle");
+			Api.Log("Straits and canals installed: open on the map and in battle in " + tiles.Count + " terrain tiles");
 		}
 		catch (Exception error)
 		{
-			Api.LogFailure("Turkish Straits: open in battle only, the maps show the game's own heights", error);
+			Api.LogFailure("Straits and canals: open in battle only, the maps show the game's own heights", error);
 		}
+		if (!canals) return;
+		try
+		{
+			Api.Postfix(Edits(game, layers), typeof(Straits), nameof(BattleGround), HarmonyId);
+			// The game reads its edits as the main menu starts; read again if that has been.
+			FieldInfo read = typeof(TerrainEdits).GetField("_global", BindingFlags.Static | BindingFlags.NonPublic);
+			if (read != null && read.GetValue(null) != null) TerrainEdits.MountGlobal();
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("Shipping canals: open on the maps, too narrow for ships in a battle", error);
+		}
+	}
+
+	internal static MethodInfo Edits(Assembly game, Type layers)
+	{
+		return Api.Method(Api.Type(game, "SeaPower.TerrainEdits"), "LoadGlobal", Api.Type(game, "SeaPower.TerrainEditLayer"), layers);
+	}
+
+	private static void BattleGround(ref TerrainEditLayer __result)
+	{
+		try
+		{
+			__result = Widened(__result, StraitsData.CanalChannels);
+			Api.Log("Shipping canals: " + StraitsData.CanalChannels.Length / 3 + " points of battle ground set");
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("Shipping canals: too narrow for ships in a battle", error);
+		}
+	}
+
+	// The edits there are, with water where a canal lies; deeper ones stay.
+	internal static TerrainEditLayer Widened(TerrainEditLayer own, int[] channels)
+	{
+		var made = new TerrainEditLayer.Builder();
+		foreach (KeyValuePair<long, TerrainEdit<EditHeight>> edit in own.Heights.Edits) made.Heights.Set(edit.Key, edit.Value);
+		foreach (KeyValuePair<long, TerrainEdit<byte>> edit in own.Splat.Edits) made.Splat.Set(edit.Key, edit.Value);
+		foreach (KeyValuePair<long, TerrainEdit<bool>> edit in own.VegetationMask.Edits) made.VegetationMask.Set(edit.Key, edit.Value);
+		EquirectGrid grid = TerrainEditLayer.HeightLattice;
+		for (int i = 0; i < channels.Length; i += 3)
+		{
+			long node = grid.Node(channels[i], channels[i + 1]);
+			if (own.Heights.TryGet(node, out TerrainEdit<EditHeight> there) && there.Value.Metres <= channels[i + 2]) continue;
+			grid.NodeGeo(node, out double latitude, out double longitude);
+			made.Heights.Set(node, new TerrainEdit<EditHeight>(latitude, longitude, EditHeight.FromMetres(channels[i + 2])));
+		}
+		return made.Build();
 	}
 
 	internal static MethodInfo Battle(Type loader, Type layers)
@@ -115,11 +178,13 @@ internal static class Straits
 		{
 			if (!heights.IsCreated || heights.Length < TileSize * TileSize * 2) return;
 			int changed = Apply(key, i => heights[i], (i, value) => heights[i] = value);
-			if (Interlocked.Exchange(ref told, 1) == 0) Api.Log("Turkish Straits: " + changed + " terrain points set in tile " + key);
+			bool first;
+			lock (told) first = told.Add(key);
+			if (first) Api.Log("Straits and canals: " + changed + " terrain points set in tile " + key);
 		}
 		catch (Exception error)
 		{
-			if (Interlocked.Exchange(ref failed, 1) == 0) Api.LogFailure("Turkish Straits stopped; the game's own terrain heights", error);
+			if (Interlocked.Exchange(ref failed, 1) == 0) Api.LogFailure("Straits and canals stopped; the game's own terrain heights", error);
 		}
 	}
 
@@ -139,11 +204,12 @@ internal static class Straits
 		return changed;
 	}
 
-	private static Dictionary<string, Point[]> Build()
+	private static Dictionary<string, Point[]> Build(bool straits, bool canals)
 	{
 		var made = new Dictionary<string, List<Point>>();
-		for (int i = 0; i < StraitsData.Water.Length; i += 3) Add(made, StraitsData.Water[i], StraitsData.Water[i + 1], (short)StraitsData.Water[i + 2], true);
-		for (int i = 0; i < StraitsData.Bank.Length; i += 2) Add(made, StraitsData.Bank[i], StraitsData.Bank[i + 1], BankMetres, false);
+		foreach (int[] water in new[] { straits ? StraitsData.Water : new int[0], canals ? StraitsData.CanalWater : new int[0] })
+			for (int i = 0; i < water.Length; i += 3) Add(made, water[i], water[i + 1], (short)water[i + 2], true);
+		for (int i = 0; straits && i < StraitsData.Bank.Length; i += 2) Add(made, StraitsData.Bank[i], StraitsData.Bank[i + 1], BankMetres, false);
 		var result = new Dictionary<string, Point[]>();
 		foreach (KeyValuePair<string, List<Point>> tile in made) result[tile.Key] = tile.Value.ToArray();
 		return result;

@@ -786,7 +786,7 @@ class RussianRegistration(unittest.TestCase):
                     "wp_mig-29k_941", "wp_mig-35", "wp_a-50u", "wp_su-24m2", "wp_su-25sm3", "wp_su_47"):
             self.assertIn(uid, self.b.RU_AIRCRAFT)
         for uid in ("wp_su-27", "wp_mig-31", "wp_mig-29a", "wp_mig-29k", "wp_tu-160", "wp_tu-95ms",
-                    "wp_il-76md", "wp_il-78", "wp_ka_27PL", "wp_mi-8t", "wp_mi-24p", "wp_su-24sm3",
+                    "wp_il-76md", "wp_il-78", "wp_ka_27PL", "wp_mi-8t", "wp_mi-24p",
                     "wp_mig_23am_98"):
             self.assertIn(uid, self.b.RU_AIRCRAFT_LEFT_SOVIET)
         # A squadron registered to another nation keeps it.

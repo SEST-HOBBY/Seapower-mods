@@ -641,7 +641,7 @@ class CampaignRegistry(unittest.TestCase):
             EXCUSES={"red-line-only-mod": ("library", "a reason")})
         merged = bp.pack_excuses(bp.campaign_specs())
         self.assertIn("red-line-only-mod", merged)
-        self.assertIn("anchor-chain", merged)     # Southern Watch's own
+        self.assertIn("automatic-sar", merged)     # Southern Watch's own
 
     def test_two_campaigns_may_not_share_a_report(self):
         reach = bp.ROOT / "docs" / "campaigns" / "southern-reach" / "coverage.md"
@@ -3234,7 +3234,7 @@ class MakranLineReview(unittest.TestCase):
         # SSM-ER (the C-602 launcher's animation), from the catalog's
         # `requires`. Anchor Chain is not the pack's (its one #!alias the game
         # reads itself) but the PLA AEP's, which Hangor's S-26P reaches
-        # through its YJ-18E. The Y-8/Y-9 family, which alone defined the
+        # through its YJ-18E; Keel, its successor, is listed for it. The Y-8/Y-9 family, which alone defined the
         # ZDK-03's RWR, left the Workshop on 12 Nov 2026; SEST Collection
         # Fixes defines [Morden_RWR] since, so nothing requires it.
         self.assertEqual(set(bp.catalog_requires("pakistani-pack")) >=
@@ -3247,7 +3247,7 @@ class MakranLineReview(unittest.TestCase):
         body = text.read_text(encoding="utf-8")
         hard, _sep, rest = body.partition("\n2. ")
         for title in ("Red Storm Arsenal", "Type 12 SSM-ER Anti-Ship Missile System",
-                      "Anchor Chain"):
+                      "R.A.T.S. Keel"):
             with self.subTest(mod=title):
                 self.assertIn(title, hard)
                 self.assertNotIn(title, rest.partition("4. NOT USED")[2])
@@ -3261,10 +3261,11 @@ class CatalogRequires(unittest.TestCase):
 
     def test_a_guess_is_not_a_requirement(self):
         # "anchor-chain (presumed - ...)" and "(inferred ...)" are skipped;
-        # "anchor-chain (stated: ...)" and a bare slug are kept.
+        # "anchor-chain (stated: ...)" and a bare slug are kept. Anchor Chain
+        # is retired (MNO 1.2.14): Keel, its successor, is asked for instead.
         self.assertEqual(bp.catalog_requires("custom-loadout-editor"), [])
         self.assertEqual(bp.catalog_requires("contact-log"), [])
-        self.assertEqual(bp.catalog_requires("mv-22b-osprey"), ["3380210757"])
+        self.assertEqual(bp.catalog_requires("mv-22b-osprey"), ["3835527459"])
         self.assertEqual(bp.catalog_requires("euromod-dutch"), ["3629144864"])
         # A slug the catalog does not carry (SeaLifter) is not promoted.
         self.assertEqual(bp.catalog_requires("a-10a"), [])
@@ -3278,21 +3279,20 @@ class CatalogRequires(unittest.TestCase):
 
     def test_a_description_promoted_mod_is_followed_and_a_price_list_is_not_a_need(self):
         # MALD-N's description names the Anchorchain Expansion Pack, whose
-        # catalog entry needs Anchor Chain: the pack must still say so. The
-        # same description's "Combat Cost Tracker prices included" is not a
+        # catalog entry needs Anchor Chain: the pack must still say so, by the
+        # name of its successor, Keel. The same description's "Combat Cost Tracker prices included" is not a
         # need (17 Dec 2026).
         if not (bp.MODS / "3855256787" / "_info.ini").is_file():
             self.skipTest("MALD-N not exported")
         need = [("adm-160n-mald-n", "ADM-160-N MALD-N", "unit", "x", "m", "3855256787")]
         rest = [("euromod-anchorchain-expansion", "Euromod - Anchorchain Expansion Pack",
                  "library", "", "-", "3784474738"),
-                ("anchor-chain", "Anchor Chain", "library", "", "-", "3380210757"),
-                ("combat-cost-tracker", "Combat Cost Tracker", "library", "", "-", "3807187341")]
+                ("rats-keel", "R.A.T.S. Keel", "library", "", "-", "3835527459")]
         promoted, _elsewhere = bp.prerequisites(need, rest)
         askers = {row[5]: sorted(set(a)) for row, a in promoted.items()}
         self.assertIn("ADM-160-N MALD-N", askers["3784474738"])
-        self.assertIn("Euromod - Anchorchain Expansion Pack", askers["3380210757"])
-        self.assertNotIn("3807187341", askers)
+        self.assertIn("Euromod - Anchorchain Expansion Pack", askers["3835527459"])
+        self.assertNotIn("Combat Cost Tracker", [row[1] for row in promoted])
 
 
 class IniHeaderComments(unittest.TestCase):

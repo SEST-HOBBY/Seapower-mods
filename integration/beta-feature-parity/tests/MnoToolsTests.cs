@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "MnoTools" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);
@@ -32,14 +32,15 @@ static class MnoToolsTests
             string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll");
             return File.Exists(p) ? Assembly.LoadFrom(p) : null;
         };
-        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); Switches(File.ReadAllLines(args[2]));
+        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); Groups(); Switches(File.ReadAllLines(args[2]));
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Hooks(rt, game);
         Markup(rt);
         Ranges(rt, args.Length > 3 ? args[3] : Path.Combine(refs, "Seapower-Scripts.dll"));
         int members = Members(args[1], refs, Path.Combine(refs, "Seapower-Scripts.dll"));
-        if (args.Length > 3) members += Members(args[1], refs, args[3]);
+        Symbols(Path.Combine(refs, "Seapower-Scripts.dll"));
+        if (args.Length > 3) { members += Members(args[1], refs, args[3]); Symbols(args[3]); }
         Console.WriteLine("MNO's own tools: " + checks + " checks passed (closest approach, intercept, sorting, strike timing, rings, switches; hooks, markup and " + members + " uses of the game's members" +
             (args.Length > 3 ? " on both builds" : "") + "); no Unity, no PC gameplay claim.");
     }
@@ -135,6 +136,32 @@ static class MnoToolsTests
         Check(MapToolsRules.Parse(MapToolsRules.Encode(new[] { true, false, true })).SequenceEqual(new[] { true, false, true }) && MapToolsRules.Parse("junk").All(x => !x), "layers kept, off at first");
     }
 
+    static void Groups()
+    {
+        Check(AircraftGroupingRules.Wide(true, 4, true, false), "a flight groups");
+        Check(!AircraftGroupingRules.Wide(false, 4, true, false), "off: the game's own distance");
+        Check(!AircraftGroupingRules.Wide(true, 1, true, false), "a single aircraft stays as it is");
+        Check(!AircraftGroupingRules.Wide(true, 4, false, false), "a formation with a ship stays as it is");
+        Check(!AircraftGroupingRules.Wide(true, 4, true, true), "a selected wingman opens the flight");
+        Near(AircraftGroupingRules.Reach("110"), 110, 0, "distance"); Near(AircraftGroupingRules.Reach(""), 110, 0, "no distance given");
+        Near(AircraftGroupingRules.Reach("-5"), 110, 0, "a wrong distance"); Near(AircraftGroupingRules.Reach("10"), 39.375, 0, "never nearer than the game's own"); Near(AircraftGroupingRules.Reach("9999"), 200, 0, "a limit");
+        Check(AircraftGroupingRules.Choice(null, true) && !AircraftGroupingRules.Choice(null, false) && AircraftGroupingRules.Choice("1\n", false) && !AircraftGroupingRules.Choice("0", true), "the saved choice wins");
+    }
+
+    // What the grouping reaches by name, and that its copy of the game's symbol
+    // description leaves no member out.
+    static void Symbols(string gamePath)
+    {
+        using var game = AssemblyDefinition.ReadAssembly(gamePath);
+        TypeDefinition T(string n) => game.MainModule.GetType("SeapowerUI." + n);
+        Check(T("MapUnitViewModel").Fields.Any(f => f.Name == "IconLabel" && f.FieldType.Name == "MapLabelCandidate"), "MapUnitViewModel.IconLabel in " + gamePath);
+        Check(T("MapLabelCandidate").Properties.Any(p => p.Name == "Descriptor" && p.SetMethod != null && p.PropertyType.Name == "MapLabelDescriptor"), "MapLabelCandidate.Descriptor in " + gamePath);
+        var d = T("MapLabelDescriptor");
+        var has = d.Fields.Where(f => !f.IsStatic && !f.IsPrivate).Select(f => f.Name).Concat(d.Properties.Select(p => p.Name)).OrderBy(n => n, StringComparer.Ordinal);
+        string expected = "AnchorRadius,Compose,ConnectorCeilingLayer,ConnectorTemplate,ConnectorTemplateKey,IsIcon,KernelReach,Lines,MinPixels,Policy,PreferredSide";
+        Check(string.Join(",", has) == expected, "members of MapLabelDescriptor in " + gamePath + ": " + string.Join(",", has));
+    }
+
     static void Switches(string[] ini)
     {
         Check(MnoToolsRules.On("1", false) && !MnoToolsRules.On("1", true) && MnoToolsRules.On("2", true) && !MnoToolsRules.On("0", false), "switches");
@@ -143,7 +170,7 @@ static class MnoToolsTests
         Check(c != null && c.Ctrl && !c.Shift && c.Key == "F6" && MnoToolsRules.Text(c) == "Ctrl+F6", "a key");
         foreach (string bad in new[] { "none", "", "Ctrl+", "F6+F7", null }) Check(MnoToolsRules.Parse(bad, Key) == null, "no key: " + bad);
         Check(MnoToolsRules.Hint(null, null) == null && MnoToolsRules.Hint("A", "B") == "MNO: A opens the contacts window, B the strike planner.", "hint");
-        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
+        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1", "AircraftGrouping=1", "AircraftGroupingPixels=110" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
     }
 
     static void Hooks(Assembly rt, Assembly game)

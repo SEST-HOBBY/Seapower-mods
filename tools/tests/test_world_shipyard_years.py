@@ -3,8 +3,8 @@
 integration/world-sandbox/service_years.py reads each ship catalogue unit's
 ServiceDate from its winning *_variants.ini and build_regions.py writes the
 result to runtime/WorldShipyardYears.cs, which WorldShipyard.cs uses to order
-and label DCM's shipyard. The lift ships stay in ground.lift (the Wasp is
-blue's only lift), so they stay on Amphibious and are also listed under Ships.
+and label DCM's shipyard. The lift ships stay in ground.lift
+(landings_airlift.py), so they stay on Amphibious and are also listed under Ships.
 """
 import json
 import re
@@ -73,8 +73,7 @@ class WorldShipyardYearsTests(unittest.TestCase):
     def test_lift_ships_stay_amphibious_and_are_listed_under_ships(self):
         lift = self.campaign["ground"]["lift"]
         self.assertEqual(self.tab, set(lift))
-        self.assertEqual(lift, {"usn_lhd_wasp": 3, "plan_lpd_type_071": 2},
-                         "ground.lift is unchanged: the Wasp is blue's only lift")
+        self.assertEqual((lift["usn_lhd_wasp"], lift["plan_lpd_type_071"]), (3, 2))
 
     def test_only_ship_catalogue_units(self):
         ships = {r["unit"] for r in self.campaign["catalogue"] if not r.get("aircraft") and not r.get("ground")}

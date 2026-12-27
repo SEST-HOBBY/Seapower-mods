@@ -49,6 +49,19 @@ are left out, and so are guests on soil that is not their side's (`host`).
 `runtime/WorldLand.cs` gives the baked cells the same sides, and nobody marches
 through a neutral.
 
+**Ports of its own.** Four fronts had no port of Blue's on their own ground, so
+nothing sent by sea reached the armies: a German division for the Baltic landed
+at Karlskrona and stayed in Sweden, and Taiwan, Hokkaido and Okinawa lived on 40
+to 50 % supply. `harbours` in `theatres.json` adds Gdynia, Su'ao, Hakodate and
+Katsuren (JMSDF Okinawa) as small naval bases fed by convoy. They have no ships
+or stocks of their own. A campaign already begun gets them when it is loaded
+(DCM's `StateFactory.AddMissingBases`).
+
+**What MNO adds to DCM's land war while it runs** (`runtime/WorldLandWar.cs`):
+the thirteen named reinforcements (24 divisions) arrive on their days, the player
+chooses the next free division, American ones embark at home, and F11 has a Land
+war page. See `integration/beta-feature-parity/README.md`.
+
 ### What was tried
 
 `headless/LandWarRun.cs` with DCM 1.0.7, the final land grid, the game's own
@@ -58,6 +71,13 @@ are fought. After ten days Finland had lost 57 of its cells of 25 km, Belarus 31
 and Russia 47, with no army broken. The start takes as long as before (12 s). A campaign day took 48 s against 42 s, and 33 s with the faster
 sea lane look-up of `WorldLand.cs` (`--runtime`), with the same result.
 The enemy's landings on Taiwan and Japan have not been seen.
+
+With the four harbours and `WorldLandWar.cs`, 27 December 2026, six days from
+Blue and four from Red, same set-up: a German division sent from Wilhelmshaven
+was in the line in Latvia a day later; three American ones left Norfolk and
+Puget Sound in convoys of five ships and sailed on through a saved game. After five days
+Blue held 1,129 cells of the Baltic front against 1,135 before, 368 of Karelia
+against 373 and 783 of the High North against 790. Not seen in the game yet.
 
 ## With the two land add-ons
 

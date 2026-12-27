@@ -410,7 +410,7 @@
       "income": 6,
       "depot": true,
       "production": 1,
-      "airlifts": 10,
+      "airlifts": 2,
       "field": {
         "unit": "is_airbase_reykjavik",
         "heading": 98.0,
@@ -534,7 +534,7 @@
       "income": 6,
       "depot": true,
       "production": 1,
-      "airlifts": 10,
+      "airlifts": 2,
       "homeland": true,
       "field": {
         "unit": "wp_airbase_1",
@@ -3851,7 +3851,7 @@
       },
       "depot": true,
       "production": 1,
-      "airlifts": 10
+      "airlifts": 2
     },
     {
       "id": "afr_dza_mers_el_kebir",
@@ -4432,6 +4432,54 @@
         "lat": -69.399,
         "lon": 76.372
       }
+    },
+    {
+      "id": "home_pol_gdynia",
+      "name": "Gdynia Naval Base",
+      "side": "blue",
+      "nation": "Poland",
+      "kind": "NavalBase",
+      "lat": 54.54,
+      "lon": 18.55,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_deu_wilhelmshaven"
+    },
+    {
+      "id": "home_twn_suao",
+      "name": "Su'ao Naval Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "NavalBase",
+      "lat": 24.595,
+      "lon": 121.868,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_phl_subic"
+    },
+    {
+      "id": "home_jpn_hakodate",
+      "name": "JMSDF Hakodate Base",
+      "side": "blue",
+      "nation": "Japan",
+      "kind": "NavalBase",
+      "lat": 41.785,
+      "lon": 140.72,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_jpn_kure"
+    },
+    {
+      "id": "home_jpn_katsuren",
+      "name": "JMSDF Okinawa Base (Katsuren)",
+      "side": "blue",
+      "nation": "Japan",
+      "kind": "NavalBase",
+      "lat": 26.3,
+      "lon": 127.91,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_jpn_kure"
     }
   ],
   "labels": [
@@ -4639,6 +4687,26 @@
       "text": "Caspian Sea",
       "lat": 42.0,
       "lon": 50.5
+    },
+    {
+      "text": "Suez Canal",
+      "lat": 30.5,
+      "lon": 32.35
+    },
+    {
+      "text": "Panama Canal",
+      "lat": 9.1,
+      "lon": -79.7
+    },
+    {
+      "text": "Kiel Canal",
+      "lat": 54.2,
+      "lon": 9.6
+    },
+    {
+      "text": "Strait of Magellan",
+      "lat": -53.6,
+      "lon": -70.9
     }
   ],
   "forces": [
@@ -10567,8 +10635,6 @@
     "rn_ssn_trafalgar": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_valiant": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_warspite": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lpd_fearless": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_09": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -11587,7 +11653,6 @@
     "rn_buccaneer_s2b": 60,
     "rn_canberra": 47,
     "rn_frs1": 46,
-    "rn_lynx": 44,
     "rn_lynx_has2": 44,
     "rn_lynx_has3": 44,
     "rn_merlin_hm1": 74,
@@ -11736,7 +11801,6 @@
     "usaf_f-5a": 30,
     "usaf_f-5e": 30,
     "usaf_f_15c_2040c": 145,
-    "usaf_f_47": 300,
     "usaf_f_47_aurora": 300,
     "usaf_hh-3": 25,
     "usaf_kc-10": 83,
@@ -11821,7 +11885,7 @@
     "usn_fa_18d_rsa": 95,
     "usn_fa_18e_rsa": 125,
     "usn_fa_18f_rsa": 125,
-    "usn_fa_xx": 300,
+    "usn_fa_47": 300,
     "usn_ForpostR705": 15,
     "usn_fury_escort": 60,
     "usn_fury_ew": 74,
@@ -11923,7 +11987,6 @@
     "wp_su-24m": 85,
     "wp_su-24m2": 85,
     "wp_su-24mp": 85,
-    "wp_su-24sm3": 85,
     "wp_su-25": 60,
     "wp_su-25sm3": 60,
     "wp_su-27": 110,
@@ -12376,8 +12439,6 @@
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
-    "rn_type23": 137,
-    "rn_type23_refit": 154,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
@@ -12759,6 +12820,12 @@
     "wp_vt_akademik_pashin": 314,
     "wp_vt_boris_chilikin": 458,
     "wp_vt_kazbek": 347,
+    "usaf_f_47": 300,
+    "usn_fa_xx": 300,
+    "rn_type23": 154,
+    "rn_type23_refit": 154,
+    "rn_lynx": 44,
+    "wp_su-24sm3": 85,
     "alg_su-35": 145
   },
   "catalogue": [
@@ -14684,13 +14751,6 @@
       "aircraft": true
     },
     {
-      "unit": "usaf_f_47",
-      "side": "blue",
-      "nation": "US",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "usaf_f_47_aurora",
       "side": "blue",
       "nation": "US",
@@ -15272,7 +15332,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_fa_xx",
+      "unit": "usn_fa_47",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -18129,18 +18189,6 @@
       "tier": 2
     },
     {
-      "unit": "rn_type23",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
-      "unit": "rn_type23_refit",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 2
-    },
-    {
       "unit": "rn_cv_invincible_refit",
       "side": "blue",
       "nation": "UK",
@@ -18338,13 +18386,6 @@
     },
     {
       "unit": "rn_frs1",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_lynx",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -23928,13 +23969,6 @@
       "aircraft": true
     },
     {
-      "unit": "wp_su-24sm3",
-      "side": "red",
-      "nation": "Russia",
-      "tier": 1,
-      "aircraft": true
-    },
-    {
       "unit": "wp_su-25",
       "side": "red",
       "nation": "Russia",
@@ -25150,7 +25184,54 @@
     },
     "lift": {
       "usn_lhd_wasp": 3,
-      "plan_lpd_type_071": 2
+      "plan_lpd_type_071": 2,
+      "wp_bdk_ropucha": 2,
+      "ae_lhd_juan_carlos": 2,
+      "ae_lpd_galicia": 2,
+      "bra_lph_Atlantico": 2,
+      "fr_lhd_mistral": 2,
+      "hn_lst_jason": 1,
+      "phl_lpd_tarlac": 2,
+      "ran_lhd_canberra_late": 2,
+      "usn_lhd_wasp_early": 3,
+      "usn_lha_tarawa": 3,
+      "usn_lha_tarawa_2014": 3,
+      "usn_lha_tarawa_refit": 3,
+      "usn_lha_tarawa_y2k": 3,
+      "usn_lha_tripoli": 3,
+      "usn_lpd_austin": 2,
+      "usn_lka_charleston": 1,
+      "usn_lst_newport": 1,
+      "rn_lpd_fearless": 2,
+      "rn_lph_ocean": 2,
+      "rn_lph_ocean_09": 2,
+      "rn_lph_ocean_asw": 2,
+      "rn_lph_ocean_asw_00": 2,
+      "rn_lph_ocean_asw_13": 2,
+      "rn_lsl_roundtable": 1,
+      "ae_lpa_castilla": 3,
+      "ae_lsd_galicia": 1,
+      "ae_lst_hernan_cortes": 1,
+      "bra_lst_newport": 1,
+      "ita_lhd_trieste": 2,
+      "ita_lhd_trieste_saam16": 2,
+      "ita_lhd_trieste_saam32": 2,
+      "jmsdf_lst_osumi": 1,
+      "ran_lhd_canberra": 2,
+      "ran_lhd-cv_canberra": 2,
+      "ran_lhd-cv_canberra_late": 2,
+      "ran_lsd_choules": 2,
+      "ran_lsh_tobruk": 1,
+      "ko_lph-6111": 2,
+      "ko_lph-6112": 2,
+      "hn_acv_ithaki": 1,
+      "tha_lst_sichang": 1,
+      "plan_lst_yukan": 2,
+      "wp_bdk_alligator": 2,
+      "wp_bdk_ivan_rogov": 2,
+      "wp_bdk_ivan_rogov90s": 2,
+      "wp_bdk_ivan_rogov_90": 2,
+      "rfn_lha_11780": 2
     },
     "defences": {
       "US": [
@@ -25507,45 +25588,45 @@
       "South_Africa": "ran_ffh_anzac"
     },
     "airlifts": {
-      "Australia": "usmc_kc-130j",
-      "Belgium": "usmc_kc-130j",
-      "Brazil": "usmc_kc-130j",
-      "Canada": "usmc_kc-130j",
-      "Chile": "usmc_kc-130j",
-      "Denmark": "usmc_kc-130j",
-      "Egypt": "usmc_kc-130j",
-      "France": "usmc_kc-130j",
-      "Germany": "usmc_kc-130j",
-      "Greece": "usmc_kc-130j",
-      "India": "usmc_kc-130j",
-      "Israel": "usmc_kc-130j",
-      "Italy": "usmc_kc-130j",
-      "Japan": "usmc_kc-130j",
-      "Kuwait": "usmc_kc-130j",
-      "Netherlands": "usmc_kc-130j",
-      "NewZealand": "usmc_kc-130j",
-      "Norway": "usmc_kc-130j",
-      "Philippines": "usmc_kc-130j",
-      "Poland": "usmc_kc-130j",
-      "Qatar": "usmc_kc-130j",
-      "RoC": "usmc_kc-130j",
-      "Saudi": "usmc_kc-130j",
-      "Singapore": "usmc_kc-130j",
-      "South_Korea": "usmc_kc-130j",
-      "Spain": "usmc_kc-130j",
-      "Sweden": "usmc_kc-130j",
-      "Thailand": "usmc_kc-130j",
-      "Turkey": "usmc_kc-130j",
-      "UAE": "usmc_kc-130j",
+      "Australia": "usmc_kc-130t",
+      "Belgium": "bel_a400m_airdroop-para",
+      "Brazil": "usmc_kc-130t",
+      "Canada": "usmc_kc-130t",
+      "Chile": "usmc_kc-130t",
+      "Denmark": "usmc_kc-130t",
+      "Egypt": "usmc_kc-130t",
+      "France": "fr_a400m_airdroop-para",
+      "Germany": "ger_a400m_airdroop-para",
+      "Greece": "usmc_kc-130t",
+      "India": "usmc_kc-130t",
+      "Israel": "usmc_kc-130t",
+      "Italy": "usmc_kc-130t",
+      "Japan": "usmc_kc-130t",
+      "Kuwait": "usmc_kc-130t",
+      "Netherlands": "usmc_kc-130t",
+      "NewZealand": "usmc_kc-130t",
+      "Norway": "usmc_kc-130t",
+      "Philippines": "usmc_kc-130t",
+      "Poland": "usmc_kc-130t",
+      "Qatar": "usmc_kc-130t",
+      "RoC": "usmc_kc-130t",
+      "Saudi": "usmc_kc-130t",
+      "Singapore": "usmc_kc-130t",
+      "South_Korea": "usmc_kc-130t",
+      "Spain": "spa_a400m_airdroop-para",
+      "Sweden": "usmc_kc-130t",
+      "Thailand": "usmc_kc-130t",
+      "Turkey": "tur_a400m_airdroop-para",
+      "UAE": "usmc_kc-130t",
       "UK": "uk_a400m_airdroop-para",
-      "US": "usmc_kc-130j",
+      "US": "usmc_kc-130t",
       "China": "plaaf_y-20a",
-      "Indonesia": "plaaf_y-20a",
-      "Iran": "plaaf_y-20a",
-      "North_Korea": "plaaf_y-20a",
-      "Pakistan": "plaaf_y-20a",
+      "Indonesia": "ind_a400m_airdroop-para",
+      "Iran": "ir_il-76md",
+      "North_Korea": "wp_il-76md",
+      "Pakistan": "wp_il-76md",
       "Russia": "wp_il-76md",
-      "Vietnam": "plaaf_y-20a",
+      "Vietnam": "wp_il-76md",
       "Morocco": "usaf_c-130",
       "Nigeria": "usaf_c-130",
       "Kenya": "usaf_c-130",
@@ -31264,6 +31345,7 @@
         ],
         "ports": {
           "blue": [
+            "home_pol_gdynia",
             "home_swe_karlskrona"
           ],
           "red": [
@@ -31757,7 +31839,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_twn_suao"
+          ],
           "red": [
             "home_chn_zhanjiang",
             "chn_zhejiang_ningbo_naval_base"
@@ -31944,7 +32028,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_jpn_hakodate"
+          ],
           "red": [
             "home_rus_vladivostok"
           ]
@@ -32041,7 +32127,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_jpn_katsuren"
+          ],
           "red": [
             "chn_zhejiang_ningbo_naval_base"
           ]
@@ -32936,6 +33024,458 @@
         [
           40.44,
           26.76
+        ]
+      ]
+    },
+    {
+      "name": "Suez Canal",
+      "landLink": true,
+      "points": [
+        [
+          31.363,
+          32.371
+        ],
+        [
+          31.204,
+          32.346
+        ],
+        [
+          30.354,
+          32.346
+        ],
+        [
+          30.262,
+          32.471
+        ],
+        [
+          30.254,
+          32.529
+        ],
+        [
+          30.196,
+          32.571
+        ],
+        [
+          29.904,
+          32.571
+        ],
+        [
+          29.804,
+          32.521
+        ]
+      ]
+    },
+    {
+      "name": "Panama Canal",
+      "landLink": true,
+      "points": [
+        [
+          9.421,
+          -79.929
+        ],
+        [
+          9.254,
+          -79.921
+        ],
+        [
+          9.171,
+          -79.862
+        ],
+        [
+          9.171,
+          -79.829
+        ],
+        [
+          9.113,
+          -79.771
+        ],
+        [
+          9.121,
+          -79.754
+        ],
+        [
+          9.113,
+          -79.696
+        ],
+        [
+          9.037,
+          -79.646
+        ],
+        [
+          9.029,
+          -79.621
+        ],
+        [
+          8.979,
+          -79.579
+        ],
+        [
+          8.863,
+          -79.529
+        ],
+        [
+          8.863,
+          -79.513
+        ]
+      ]
+    },
+    {
+      "name": "Kiel Canal",
+      "landLink": true,
+      "points": [
+        [
+          53.888,
+          9.104
+        ],
+        [
+          53.888,
+          9.154
+        ],
+        [
+          53.904,
+          9.154
+        ],
+        [
+          53.996,
+          9.279
+        ],
+        [
+          54.062,
+          9.321
+        ],
+        [
+          54.104,
+          9.321
+        ],
+        [
+          54.138,
+          9.363
+        ],
+        [
+          54.179,
+          9.446
+        ],
+        [
+          54.204,
+          9.554
+        ],
+        [
+          54.212,
+          9.554
+        ],
+        [
+          54.212,
+          9.579
+        ],
+        [
+          54.237,
+          9.596
+        ],
+        [
+          54.271,
+          9.654
+        ],
+        [
+          54.288,
+          9.662
+        ],
+        [
+          54.312,
+          9.738
+        ],
+        [
+          54.329,
+          9.746
+        ],
+        [
+          54.337,
+          9.779
+        ],
+        [
+          54.354,
+          9.787
+        ],
+        [
+          54.362,
+          9.838
+        ],
+        [
+          54.354,
+          10.029
+        ],
+        [
+          54.362,
+          10.029
+        ],
+        [
+          54.371,
+          10.096
+        ],
+        [
+          54.371,
+          10.171
+        ],
+        [
+          54.462,
+          10.238
+        ]
+      ]
+    },
+    {
+      "name": "Corinth Canal",
+      "landLink": true,
+      "points": [
+        [
+          37.979,
+          22.896
+        ],
+        [
+          37.946,
+          22.971
+        ],
+        [
+          37.879,
+          23.054
+        ]
+      ]
+    },
+    {
+      "name": "Oresund",
+      "landLink": true,
+      "points": [
+        [
+          56.204,
+          12.504
+        ],
+        [
+          56.096,
+          12.562
+        ],
+        [
+          56.054,
+          12.637
+        ],
+        [
+          55.454,
+          12.746
+        ],
+        [
+          55.454,
+          12.779
+        ]
+      ]
+    },
+    {
+      "name": "Little Belt",
+      "landLink": true,
+      "points": [
+        [
+          55.663,
+          10.079
+        ],
+        [
+          55.538,
+          9.746
+        ],
+        [
+          55.513,
+          9.746
+        ],
+        [
+          55.521,
+          9.671
+        ],
+        [
+          55.479,
+          9.671
+        ],
+        [
+          55.462,
+          9.704
+        ],
+        [
+          55.138,
+          9.854
+        ],
+        [
+          54.979,
+          10.104
+        ]
+      ]
+    },
+    {
+      "name": "Kanmon Strait",
+      "landLink": true,
+      "points": [
+        [
+          34.029,
+          130.779
+        ],
+        [
+          34.013,
+          130.838
+        ],
+        [
+          33.962,
+          130.846
+        ],
+        [
+          33.904,
+          130.912
+        ],
+        [
+          33.946,
+          130.938
+        ],
+        [
+          33.946,
+          130.954
+        ],
+        [
+          33.962,
+          130.954
+        ],
+        [
+          33.962,
+          130.979
+        ],
+        [
+          33.979,
+          130.988
+        ],
+        [
+          33.962,
+          131.071
+        ],
+        [
+          33.896,
+          131.121
+        ]
+      ]
+    },
+    {
+      "name": "Strait of Magellan",
+      "landLink": true,
+      "points": [
+        [
+          -52.421,
+          -68.404
+        ],
+        [
+          -52.421,
+          -69.471
+        ],
+        [
+          -52.546,
+          -69.646
+        ],
+        [
+          -52.629,
+          -69.787
+        ],
+        [
+          -52.737,
+          -70.454
+        ],
+        [
+          -53.871,
+          -70.987
+        ],
+        [
+          -53.929,
+          -71.321
+        ],
+        [
+          -53.688,
+          -72.171
+        ],
+        [
+          -53.612,
+          -72.263
+        ],
+        [
+          -53.562,
+          -72.346
+        ],
+        [
+          -53.554,
+          -72.571
+        ],
+        [
+          -53.237,
+          -73.287
+        ],
+        [
+          -53.046,
+          -73.554
+        ],
+        [
+          -52.654,
+          -74.779
+        ],
+        [
+          -52.646,
+          -74.904
+        ]
+      ]
+    },
+    {
+      "name": "Kola Bay",
+      "landLink": true,
+      "points": [
+        [
+          69.362,
+          33.621
+        ],
+        [
+          69.312,
+          33.521
+        ],
+        [
+          69.162,
+          33.513
+        ],
+        [
+          69.138,
+          33.471
+        ],
+        [
+          69.079,
+          33.271
+        ],
+        [
+          69.054,
+          33.054
+        ],
+        [
+          68.996,
+          33.038
+        ]
+      ]
+    },
+    {
+      "name": "Goulet de Brest",
+      "landLink": true,
+      "points": [
+        [
+          48.288,
+          -4.871
+        ],
+        [
+          48.337,
+          -4.571
+        ],
+        [
+          48.346,
+          -4.571
+        ],
+        [
+          48.354,
+          -4.471
+        ],
+        [
+          48.362,
+          -4.463
         ]
       ]
     }

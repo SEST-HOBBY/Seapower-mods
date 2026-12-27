@@ -7,17 +7,22 @@
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
-# for crewed squadrons only (DCM's worn-out trigger); command of friendly forces
-# in GCO battles; and MNO's
-# METOC, Tacview additions, patch census, mission end choice, airfields' own
-# aircraft in campaign mission planning, UNREP handoff,
-# ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
+# for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
+# on the report's front page and on the campaign map; missiles dropped in pallets
+# in DCM's strikes, and missiles in flight moving on by a battle's time; command of friendly forces
+# in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
+# from both sides (reinforcement days, the player's next division, its port, the
+# Land war page); and MNO's
+# METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
+# aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
+# ini save fix, terrain lookup, the straits' and canals' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, MNO's own Formation Manager layout, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather, gridded weather data sets and the sensors' weather in DCM
 # battles, weather for infrared seekers and sonars against the game, MNO's own
-# contacts window, strike planner and map tools, and the mouse wheel in menus.
+# contacts window, strike planner and map tools, the mouse wheel in menus, and the
+# MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
 # down fail their tests here with the reason. tools/dcm_contracts.py gives the
@@ -92,6 +97,7 @@ t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRul
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
+t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
 t WorldAirStartTests "$here/WorldAirStartTests.cs"
@@ -103,7 +109,10 @@ t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
+t WorldLiftTests "$here/WorldLiftTests.cs"
+t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
+t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -116,6 +125,8 @@ mkdir -p "$out/p2027"
 csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dll" "${refargs[@]}" "$out/generated/Pacific2027StandIn.cs"
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
+t BaseDamageTests "$here/BaseDamageTests.cs"
+t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
 t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
@@ -127,6 +138,7 @@ t TerrainLookupTests "$here/TerrainLookupTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
 t StraitsRoutesTests "$here/StraitsRoutesTests.cs"
+t CanalRoutesTests "$here/CanalRoutesTests.cs"
 # A later MQ-25 Stingray plugin, for the shape of its code: other names, other order.
 printf 'namespace Later { public static class Hooks { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static void AfterBuild(string objectIniName, SeaPower.ObjectBaseParameters obp, bool __result) {} static bool Other(SeaPower.ObjectBaseParameters obp) { return true; } static void Unrelated(string x) {} } }\n' > "$out/generated/StingrayStandIn.cs"
 mkdir -p "$out/stingray"
@@ -141,8 +153,9 @@ t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$b
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
-t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs"
+t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
+t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
@@ -227,14 +240,26 @@ run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+for side in blue red; do
+    run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$side"
+done
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
+run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
+run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"
@@ -246,6 +271,7 @@ run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.Runtime
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run turkish-straits-routes mono "$out/StraitsRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
+run canal-routes mono "$out/CanalRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run stingray-wheels-later-version mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/stingray/MQ25StingrayPlugin.dll" first
 # Captures before 26 December 2026 do not hold the Stingray's plugin.
 stingray="$ws/3851166726/MQ25StingrayPlugin.dll"
@@ -260,6 +286,8 @@ run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.Runt
 # MNO_OTHER_GAME: another build's Seapower-Scripts.dll, to check the same members there.
 run mno-own-tools mono "$out/MnoToolsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
+run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
+    "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
@@ -287,6 +315,7 @@ run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.Runti
 run mno-formation-layout mono "$out/FormationBoardTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run cost-board mono "$out/CostBoardTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"
 echo "$passed passed, $failed failed"
 [ $failed -eq 0 ]

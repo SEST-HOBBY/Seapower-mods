@@ -1,10 +1,10 @@
 # Modern Naval Operations: player manual
 
-**MNO 1.2.3 for Windows**
+**MNO for Windows**
 
 Start with sections 2 and 3 for installation and build differences. Older dated playtest notes elsewhere in this manual refer to the builds they name.
 
-[What changed in 1.2.3](../../releases/1.2.3/STEAM-CHANGE-NOTE.txt)
+[Mod list: what each required mod is for and what changed](../../MOD-LIST.md) · [Release records](../../releases)
 
 Open the installed MNO folder from Mod Manager and double-click `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. Keep the Gallery folder and its neighbouring ui folder together.
 
@@ -41,7 +41,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
 - **Modern Naval Operations** (3849057685) and its companion **MNO Loader** (3857664985) work together. The former SEST Integration Pack (3812461539) is retired.
 - **A world campaign.** *Global Command Operations (GCO)* is a persistent world campaign. It runs on Bungalow's Dynamic Campaign Mod.
 - **Six authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
-- **Integration fixes** for 227 Workshop mods, including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
+- **Integration fixes** for the [Workshop mods MNO needs](../../MOD-LIST.md), including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
 - **MNO features** including F11 World Operations, sea ice, local battle weather and debrief ribbons.
 
 ### What other mods supply
@@ -57,12 +57,12 @@ The collection provides the original creators' units and tools. Bungalow's Dynam
 
 ### First installation
 
-1. Open the [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) and choose **Subscribe to all**. Wait for Steam to finish downloading. Start Sea Power once to the main menu and quit.
-2. Open the [pinned profile](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) or the bottom of MNO's `LOAD-ORDER.txt`. Copy from `[LoadOrderProfile_MNO 1.2.2]` through `Mod229Directory=3817593145`.
-3. Press **Windows key + R**, paste `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power` and press Enter. Make a backup of `usersettings.ini` and open the original with Notepad.
-4. Paste the block on a new line at the end, save and close. If the file already has an MNO 1.2.2 section, replace just that section. Keep only one copy because the game reads the first section with that name.
-5. Start Sea Power. In **Mod Manager → Mod Profiles**, load **MNO 1.2.2**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
-6. When Keel asks, choose **Trust** for MNO Loader. If you missed the prompt, open **Ctrl+Shift+K** at the main menu and check for a pending MNO Loader request. Trust it and restart.
+1. Open the [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) and choose **Subscribe to all**. Wait for Steam to finish downloading.
+2. Start Sea Power, open the **Mod Manager**, click **Keel**, then **Open Folder**. Close the game. In that folder run **KeelSetup.exe** and click **Install**.
+3. Start the game. When Keel asks, choose **Trust** for MNO Loader, then exit and start again. If you missed the prompt, open **Ctrl+Shift+K** at the main menu and check for a pending MNO Loader request. Trust it and restart.
+4. In **Mod Manager → Mod Profiles**, press **Load** next to **MNO recommended order**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
+
+MNO puts **MNO recommended order** in that list itself, and it is always the list of the MNO you have installed. If it is missing, Keel is not running (step 2). `LOAD-ORDER.txt` in the installed MNO folder also has the list to paste into `usersettings.ini`.
 
 Leave the order as loaded. **Sort** and **Move dependencies** can place other mods above MNO and undo fixes. The red dependency markers beside MNO and Loader are expected.
 
@@ -72,13 +72,15 @@ Subscribe to the main [Pacific 2027 campaign (3820272150)](https://steamcommunit
 
 ### Updating
 
-From 1.1.1, subscribe to the collection again for the new items, load the 1.2.2 profile and renew Keel's trust when prompted. The four items removed from the profile are listed in `REQUIRED-MODS.txt`. Keep any that other profiles need.
+Steam updates MNO by itself. When mods have joined ([the mod list](../../MOD-LIST.md) says which, and which ones left), press **Subscribe to all** on the collection again, then **Load** next to **MNO recommended order**. Press **Trust** when Keel asks about MNO Loader.
+
+Do not load a profile an older MNO left behind, such as **MNO 1.2** or **MNO 1.2.11**: it switches off every mod that joined since. MNO marks such a profile as outdated and says how many mods it switches off. Press **Delete** next to it. MNO never changes or deletes a profile by itself.
 
 From R12–R16, disable item 3812461539. Keep **R.A.T.S. Sensor Views (3833019654)** enabled in slot 14. The five discontinued Sensor View items are separate. See `SEST-PROFILES.txt` for legacy loader cleanup. A GCO world from DCM 0.25 or earlier needs a new game.
 
 ## 3. Which game builds are supported
 
-Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0, MNO Loader 1.2 and Dynamic Campaign Mod 1.0.6.
+Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0 or later, the current MNO Loader and Dynamic Campaign Mod 1.0.7.
 
 | Feature | Default 261116 | Stable public beta 261216b |
 |---|---|---|
@@ -86,7 +88,7 @@ Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0, MNO Loader 1.2 an
 | Sensor weather | Weather at the camera | Weather along the line of sight |
 | R.A.T.S. topography on planning maps | Off | Available |
 | F11 campaign cost totals | Off | Available |
-| Replenishment | [CT] UNREP and TRAM when active | MNO replenishment |
+| Replenishment | [CT] UNREP and TRAM when active | [CT] UNREP when active |
 
 Steam labels the beta 261216. Keel reports 261216b. Check the selected build in Steam's game properties before troubleshooting.
 
@@ -102,10 +104,10 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 271 |
+| Bases | 275 |
 | Force groups | 389 |
 | Patrol routes | 67 |
-| Recruitment (shipyard) entries | 1,833 |
+| Recruitment (shipyard) entries | 1,828 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 63: 55 at sea (task force or submarine) and 8 at air bases, for 22 navies across every theatre |
@@ -556,6 +558,8 @@ Some decks also take the exact aircraft one campaign flies from them, for exampl
 
 ### 5.8 Coordinated Strike Tool refinements
 
+**Not required since 1.2.14:** MNO has its own strike planner (Ctrl+F8). This section is for players who keep Coordinated Strike Tool.
+
 **What it does.** Coordinated Strike Tool's **F8** planner keeps its author's own controls and launch logic. SEST only changes how it looks and adds information:
 
 - shared SEST colours and easier-to-read sections;
@@ -630,6 +634,10 @@ A ribbon you already hold is not granted again. `MissionAwards=0` turns these of
 2. Double-click **Open MNO Encyclopedia.cmd** or open **Gallery/gallery.html** in your browser. The complete installation works offline. Leave the neighbouring image folders in place.
 3. Browse aircraft, ships, land units, sensors and weapons. The release includes 747 photographs and 1,141 portrait paths. A class photo can stand in for an exact unit. The Gallery credits list sources and licences.
 
+**From inside the game, before a battle.** The Encyclopedia entry in the left bar of a dynamic campaign (Global Command Operations and every other Dynamic Campaign Mod campaign) opens the Gallery in your browser. Shift+click on it opens the game's own encyclopedia. The main menu, Scenarios, Campaigns, Instant Action, the mission briefing, the mission editor and the Task Force campaigns have an **MNO Gallery** button, and Ctrl+F1 opens it on all of these screens and on the campaign start pages. With two or more screens the browser window goes to the screen the game is not on. In exclusive full screen the game minimises when the browser opens; choose a borderless window in the game's options to keep both in view. In `plugins\sest_runtime.ini`, `GalleryLink=0` turns all of this off, `GalleryKey` changes the key and `GalleryScreen=0` leaves the window where the browser opens it.
+
+This part is built and checked outside the game, awaiting PC confirmation.
+
 The Live .ini indicator means specifications were compiled from the release data. Changing a local mod will not update those values. Task Force and GCO prices use their respective campaign rules.
 
 ### 5.11 Keys and UI changes
@@ -637,11 +645,14 @@ The Live .ini indicator means specifications were compiled from the release data
 | Key | What it does | Comes from |
 |---|---|---|
 | **F11** | World Operations on the GCO map; cost windows in a mission | SEST (reviewed builds) |
-| **F8** | Coordinated Strike planner | Coordinated Strike Tool (a Required Item) |
+| **Ctrl+F6** | MNO's contacts window | MNO; waits while Contact Log runs |
+| **Ctrl+F8** | MNO's strike planner | MNO; waits while Coordinated Strike Tool runs |
+| **F8** | Coordinated Strike planner | Coordinated Strike Tool (not required since 1.2.14) |
 | **F6** | Topographic Map | Sea Power Topographic Map (a Required Item) |
 | **Ctrl+F9** | Quick Load, where SEST's UI companion is active and your Quick Load key was plain F9 | SEST moves the game's own key |
+| **Ctrl+F1** | Opens the MNO Gallery in your browser from the menus and the campaign map (section 5.10) | MNO |
 
-**Contact Log keys.** If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
+**Contact Log keys** (only if you keep that mod; MNO does not need it since 1.2.14). If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
 
 **Other UI changes.**
 
@@ -651,7 +662,7 @@ The Live .ini indicator means specifications were compiled from the release data
 
 R.A.T.S. Sensor Views uses `Ctrl+Insert` for the board, `Ctrl+PageUp` for the scope, `Ctrl+PageDown` for sonar, `Ctrl+Shift+PageUp` for sensor lines and `Ctrl+Shift+PageDown` for coverage; you can change them on its options page.
 
-**Group Manager: ground units and bases (stable Public Beta).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
+**Group Manager: ground units and bases (stable Public Beta, only if you keep Group Manager; MNO does not need it since 1.2.14).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
 
 ### 5.12 Working with other code mods
 
@@ -683,7 +694,7 @@ A new mission in the editor starts on today's date at 10:00, not on 26 June 1985
 
 | Symptom | Check |
 |---|---|
-| Missing units, campaigns or profile | Let Steam finish, check that the 1.2 section appears once, then load it again. Verify the first two entries and Keel. |
+| Missing units, campaigns or profile | Let Steam finish, then load **MNO recommended order** again under Mod Profiles. Verify the first two entries and Keel. |
 | Keel is waiting for approval | Open Ctrl+Shift+K, trust MNO Loader and restart. |
 | A feature is missing | Check section 3 and the same session's Keel report. For an optional mod, confirm it is still ticked after loading the profile. |
 | A mission freezes or crashes | Save the logs before restarting. Repeat with the standard profile and record the mission and last action. |

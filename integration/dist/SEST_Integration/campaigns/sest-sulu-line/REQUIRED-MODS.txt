@@ -37,8 +37,6 @@ across every campaign in the pack.
   3486502935    a weapon a loadout hangs         Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3737267013    a weapon a loadout hangs         United States Naval Aviation
   3526982088    a weapon a loadout hangs         XIAN JH-7A (歼轰-7A 飞豹)
-  3380210757    required by another mod          Anchor Chain
-                                                   asked for by: Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3567256221    required by another mod          Charles De Gaulle & Modern French Navy Pack (WIP)
                                                    asked for by: Euromod-HD Hyundai Export Ships Mod
   3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
@@ -47,6 +45,8 @@ across every campaign in the pack.
                                                    asked for by: Euromod-HD Hyundai Export Ships Mod
   3567228449    required by another mod          French Helicopter Package
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod
+  3835527459    required by another mod          R.A.T.S. Keel
+                                                   asked for by: Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3437105712    required by another mod          SAM Pack
                                                    asked for by: Euromod-HD Hyundai Export Ships Mod
   3491248180    required by another mod          The Royal Navy
@@ -66,7 +66,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (214): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (205): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -89,7 +89,6 @@ shared file wins for the mods above.
   3821992229    B-21 Raider
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
-  3768036424    Better TacMap
   3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3602046770    Boeing P-8 Poseidon
@@ -102,10 +101,7 @@ shared file wins for the mods above.
   3858095188    Civil Airliners - VIP & State Transports
   3858093696    Civil Airliners Mega Pack
   3628201887    Clemenceau-class Aircraft Carrier
-  3807187341    Combat Cost Tracker
-  3819427362    Contact Log
   3839698527    Controls & Settings
-  3806686336    Coordinated Strike Tool
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor
   3558173926    David's Sling
@@ -149,7 +145,6 @@ shared file wins for the mods above.
   3461044389    Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)
   3412480633    Ground Upgrade: IFV
   3410473695    Ground Upgrade: MBT
-  3818251045    Group Manager
   3384079999    Humpback Whale
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
   3790594162    Identify Expanded
@@ -187,7 +182,6 @@ shared file wins for the mods above.
   3390330875    Modern US Navy
   3456859157    Mogami-class Frigate
   3485917612    Moloti's Armed Merchantmen
-  3716049886    MORE SU-24M VARIANTS
   3810611344    MV-75 Cheyenne II
   3595014060    NATO E-3A Sentry
   3603367264    NATO Ground Enhancement Series 2: Artillery
@@ -199,7 +193,6 @@ shared file wins for the mods above.
   3774859959    PLAN Type 001 Aircraft Carrier Liaoning
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
-  3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01
@@ -208,8 +201,6 @@ shared file wins for the mods above.
   3796706214    Real photos of airplanes and helicopters
   3769142422    Rebuilt J-16 / J-16D
   3571718093    Road Mobile ICBMs (Topol-M, DF-41)
-  3378409795    Royal Navy Type 23 'Duke Class' Frigate [OLD]
-  3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
   3796113927    RQ-180 White Bat Airframe
   3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3603306548    Russian Ground Enhancement Series 1: Artillery

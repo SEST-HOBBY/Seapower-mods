@@ -1,10 +1,10 @@
-# Modern Naval Operations 1.2.3
+# Modern Naval Operations: features
 
-[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release record](releases/1.2.3/README.md) · [Steam texts as published](releases/1.2.3/STEAM-PAGES.md) · [Player manual](mno/manual/MNO-MANUAL.md)
+[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release records](releases) · [Mod list](MOD-LIST.md) · [Player manual](mno/manual/MNO-MANUAL.md)
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 223 entries including both items (profile "MNO 1.2.11"). MNO Loader is 1.2.4.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 214 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
 
 Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 
@@ -24,13 +24,16 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
 | Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
+| F11 without a known tracker | F11 opens MNO's own cost window also when no Combat Cost Tracker runs (the Euromod Anchorchain Expansion Pack brings one), or one MNO does not know yet. The full prices still come from the tracker author's lists; without that mod MNO's own lists price a part and the rest shows ?. | Both, not yet played |
+| F11 cost window to click on | A card for each side (click for only that side), buttons for weapons, ships, aircraft, land units and stores, columns to sort by, headings that open and close, the game's names instead of ids, and the mouse wheel anywhere over it. A campaign shows its battles one by one or added up. | Both, not yet played |
+| Aircraft groups on the map | Zoomed out, the aircraft of one formation share a symbol with a count, sooner than in the plain game. Select one of the wingmen and the flight opens again. | Both, not yet played |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |
 | Quieter weather reports | At most one METOC brief per game hour, only after a significant forecast change | All |
 | Contacts window | Leaves with the mission and reopens in the next one | Beta |
 
 ## Campaign play
 
-Global Command Operations has 268 bases, 378 forces and 66 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+Global Command Operations has 275 bases, 389 forces and 67 patrols and land fronts in Korea, the High North, Karelia and the Baltic. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
@@ -41,7 +44,13 @@ Global Command Operations has 268 bases, 378 forces and 66 patrols and a land fr
 | MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
+| Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time |
+| Missile pallets in GCO | Rapid Dragon and MNO's own pallets cross the campaign map at the missiles' own speed, and every missile in a box counts |
+| Missiles in flight and battles | Missiles on the campaign map fly on by the time your battle took, instead of waiting where they were |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
+| MNO Gallery while planning | The campaign's Encyclopedia entry, the MNO Gallery buttons on the menus before a battle, or Ctrl+F1: opens in your browser, on the other screen if you have two. Shift+click on the campaign's entry opens the game's own encyclopedia |
+| Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

@@ -78,6 +78,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import own_pacific  # noqa: E402
+import own_royal_navy  # noqa: E402
+import own_us_navy  # noqa: E402
 
 # The Flanker models' tail numbers and emblem left blank, as the author does it.
 FLANKER_MARKINGS = {
@@ -372,6 +374,14 @@ OWN_LOADOUTS.update(pallet_carriers.LOADOUTS)
 OWN.update(own_pacific.OWN)
 OWN_ROUNDS.update(own_pacific.OWN_ROUNDS)
 OWN_LOADOUTS.update(own_pacific.OWN_LOADOUTS)
+
+# The U.S. Navy's F/A-47, likewise.
+OWN.update(own_us_navy.OWN)
+OWN_LOADOUTS.update(own_us_navy.OWN_LOADOUTS)
+
+# The Royal Navy's Wildcat and its missiles.
+OWN.update(own_royal_navy.OWN)
+OWN_ROUNDS.update(own_royal_navy.OWN_ROUNDS)
 
 
 def unit_text(a, folder="aircraft"):

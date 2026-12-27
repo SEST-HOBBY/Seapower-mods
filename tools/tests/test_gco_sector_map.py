@@ -89,9 +89,18 @@ class GcoSectorMapTests(unittest.TestCase):
 
     def test_the_turkish_straits_are_passages(self):
         campaign = json.loads((FOLDERS[0] / 'campaign.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual([s['name'] for s in campaign['straits']], ['Bosporus', 'Dardanelles'])
+        self.assertEqual([s['name'] for s in campaign['straits']][:2], ['Bosporus', 'Dardanelles'])
         self.assertTrue(all(s['landLink'] for s in campaign['straits']))
         self.assertIn('Caspian Sea', [label['text'] for label in campaign['labels']])
+
+    def test_the_shipping_canals_are_passages(self):
+        campaign = json.loads((FOLDERS[0] / 'campaign.json').read_text(encoding='utf-8-sig'))
+        self.assertEqual([s['name'] for s in campaign['straits']][2:], [
+            'Suez Canal', 'Panama Canal', 'Kiel Canal', 'Corinth Canal', 'Oresund', 'Little Belt', 'Kanmon Strait',
+            'Strait of Magellan', 'Kola Bay', 'Goulet de Brest'])
+        traced = json.loads((ROOT / 'integration/straits/canals.json').read_text(encoding='utf-8'))['passages']
+        self.assertEqual([s['points'] for s in campaign['straits']][2:], [p['passage'] for p in traced])
+        self.assertTrue({'Suez Canal', 'Panama Canal', 'Kiel Canal'} <= {label['text'] for label in campaign['labels']})
 
 
 if __name__ == '__main__':

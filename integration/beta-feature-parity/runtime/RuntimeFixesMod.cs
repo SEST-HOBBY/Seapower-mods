@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.25.0";
+	internal const string Version = "1.26.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -27,7 +27,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// profile (LoadOrderOffer.cs, LoadOrderOfferRules.cs). Before the
 			// check below, because a new subscriber's mods are not in
 			// usersettings.ini until they press Accept. LoadOrderOffer=0: off.
-			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName);
+			LoadOrderOffer.Start(assembly, Policy.TextOption(lines, "LoadOrderOffer", "1") == "1", fullName, path);
 			if (!Policy.PackEnabled(File.ReadAllLines(path), new DirectoryInfo(fullName).Name))
 			{
 				Api.Log("inactive: owning pack is not enabled in usersettings.ini; restart after enabling it");
@@ -209,6 +209,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldStartPages.Start(assembly);
 			}
+			// Default on: WorldUnitLists=0 in [Runtime] leaves the unit lists of
+			// Global Command Operations as Dynamic Campaign Mod shows them: the
+			// start page by price only, the Shipyard without a YEAR heading, and
+			// no year where a unit's author gives none (WorldUnitLists.cs).
+			if (Policy.TextOption(lines, "WorldUnitLists", "1") == "1")
+			{
+				WorldUnitLists.Start(assembly);
+			}
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
 			// Campaign Mod draws it, base names printed over each other where
@@ -292,11 +300,41 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
+			// Default on: WorldLift=0 in [Runtime] leaves a Global Command
+			// Operations campaign with Dynamic Campaign Mod's own airlift, which
+			// finds an airfield for two of its depots only, and its choice of
+			// ships for the computer's landings (WorldLift.cs). Transports a depot
+			// already has stay in the save. Binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "WorldLift", "1") == "1") WorldLift.Start(assembly);
+			// Default on: WorldLandWar=0 in [Runtime] leaves the land war of Global
+			// Command Operations as Dynamic Campaign Mod runs it: named
+			// reinforcements begin to arrive in the first hour, the next free
+			// division is DCM's choice, American ones embark at Bahrain, and F11
+			// has no Land war page (WorldLandWar.cs). The choice is kept with the
+			// score (WorldScore). Binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "WorldLandWar", "1") == "1") WorldLandWar.Start(assembly);
 			// Default on: GroundForcesWindows=0 in [Runtime] leaves the windows of
 			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).
 			// Acts only on the add-on's own additions, never throws.
 			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1") GroundOrderLine.Start(assembly);
+			// Default on: BaseDamage=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// battle report and campaign map as they are: a runway put out in a
+			// battle the player fought is told only under the report's Details, and
+			// the map says nothing of a struck base (BaseDamage.cs). Any DCM
+			// campaign; view only; binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "BaseDamage", "1") == "1") BaseDamage.Start(assembly);
+			// Default on: PalletStrikes=0 in [Runtime] leaves Dynamic Campaign Mod
+			// reading a missile pallet (Rapid Dragon and MNO's own) as one missile
+			// at the 85 knots it sinks at. On, its strikes fly and count the
+			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
+			// its own, never throws into it.
+			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: SalvosFlyOn=0 in [Runtime] leaves missiles on the
+			// campaign map where they were while the player fights a battle, as
+			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
+			// battle took (SalvosFlyOn.cs). Binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "SalvosFlyOn", "1") == "1") SalvosFlyOn.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none
@@ -546,12 +584,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// every one worked out; the time it takes is logged either way.
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
-			// or Istanbul's passage): both straits opened along the real shoreline
-			// as the game unpacks that terrain tile (Straits.cs, StraitsData.g.cs).
-			// TurkishStraits=0 keeps the game's heights. Never throws.
-			Straits.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
-			// and Dynamic Campaign Mod's ship routes on that water (StraitsRoutes.cs).
-			StraitsRoutes.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
+			// or Istanbul's passage; 27 Dec: "a lot of the other major shipping
+			// canals are not there or able to be traversed"): the straits and the
+			// canals opened as the game unpacks their terrain tiles (Straits.cs,
+			// StraitsData.g.cs). TurkishStraits=0 and ShippingCanals=0 keep the
+			// game's heights there. Never throws.
+			bool straits = Policy.TextOption(lines, "TurkishStraits", "1") == "1", canals = Policy.TextOption(lines, "ShippingCanals", "1") == "1";
+			Straits.Start(assembly, straits, canals);
+			// and Dynamic Campaign Mod's ship routes on that water (StraitsRoutes.cs),
+			// over the map's edge, and round a canal too small for a ship or in
+			// an enemy's waters (CanalRoutes.cs; CanalLimits=0 lets every ship through).
+			StraitsRoutes.Start(assembly, straits, canals, Policy.TextOption(lines, "CanalLimits", "1") == "1");
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the
@@ -630,6 +673,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of
 			// the same kind runs, 2 runs beside it, 0 is off.
 			MnoTools.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback));
+			// Default on (owner, 27 Dec 2026: "can we make this encyclopedia link
+			// open potentially the HTML for the gallery so that I can go onto the
+			// second screen while we're planning?"): the campaign's Encyclopedia
+			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
+			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
+			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

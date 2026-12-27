@@ -6717,8 +6717,6 @@
     "rn_ssn_trafalgar": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_valiant": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_warspite": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lpd_fearless": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_09": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -7729,7 +7727,6 @@
     "rn_buccaneer_s2b": 60,
     "rn_canberra": 47,
     "rn_frs1": 46,
-    "rn_lynx": 44,
     "rn_lynx_has2": 44,
     "rn_lynx_has3": 44,
     "rn_merlin_hm1": 74,
@@ -7879,7 +7876,6 @@
     "usaf_f-5a": 30,
     "usaf_f-5e": 30,
     "usaf_f_15c_2040c": 145,
-    "usaf_f_47": 300,
     "usaf_f_47_aurora": 300,
     "usaf_hh-3": 25,
     "usaf_kc-10": 83,
@@ -7964,7 +7960,7 @@
     "usn_fa_18d_rsa": 95,
     "usn_fa_18e_rsa": 125,
     "usn_fa_18f_rsa": 125,
-    "usn_fa_xx": 300,
+    "usn_fa_47": 300,
     "usn_ForpostR705": 15,
     "usn_fury_escort": 60,
     "usn_fury_ew": 74,
@@ -8066,7 +8062,6 @@
     "wp_su-24m": 85,
     "wp_su-24m2": 85,
     "wp_su-24mp": 85,
-    "wp_su-24sm3": 85,
     "wp_su-25": 60,
     "wp_su-25sm3": 60,
     "wp_su-27": 110,
@@ -8519,8 +8514,6 @@
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
-    "rn_type23": 137,
-    "rn_type23_refit": 154,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
@@ -8901,7 +8894,13 @@
     "wp_tavkr_ulyanovsk": 977,
     "wp_vt_akademik_pashin": 314,
     "wp_vt_boris_chilikin": 458,
-    "wp_vt_kazbek": 347
+    "wp_vt_kazbek": 347,
+    "usaf_f_47": 300,
+    "usn_fa_xx": 300,
+    "rn_type23": 154,
+    "rn_type23_refit": 154,
+    "rn_lynx": 44,
+    "wp_su-24sm3": 85
   },
   "catalogue": [
     {
@@ -10826,13 +10825,6 @@
       "aircraft": true
     },
     {
-      "unit": "usaf_f_47",
-      "side": "blue",
-      "nation": "US",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "usaf_f_47_aurora",
       "side": "blue",
       "nation": "US",
@@ -11414,7 +11406,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_fa_xx",
+      "unit": "usn_fa_47",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -14278,18 +14270,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_type23",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
-      "unit": "rn_type23_refit",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_cv_invincible_refit",
       "side": "blue",
       "nation": "UK",
@@ -14487,13 +14467,6 @@
     },
     {
       "unit": "rn_frs1",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_lynx",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -20071,13 +20044,6 @@
     },
     {
       "unit": "wp_su-24mp",
-      "side": "red",
-      "nation": "Russia",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "wp_su-24sm3",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

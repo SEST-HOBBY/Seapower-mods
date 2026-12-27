@@ -65,10 +65,10 @@ DCM's DLL, its world folder and the game's heightmap are not ours and are never
 committed: read them from an installed game. `sea_regions_world.json` must sit
 beside the campaign folder, as in the item.
 
-Baked 26 December 2026 for the land war of `integration/land-warfare` (15
-countries, 7 fronts, 271 bases, with the new Greek and Singaporean ones): 8,514 cells, campaign hash `3b541a0084b06ea3`,
-heightmap hash `abaf775e0a098ddb`. Not yet started in the game. The bake before
-it, of 25 December, had 450 cells.
+Baked 27 December 2026 for the land war of `integration/land-warfare` (15
+countries, 7 fronts, 275 bases, with its four harbours): 8,516 cells, campaign
+hash `9c735525fd0487a3`, heightmap hash `abaf775e0a098ddb`. Not yet started in
+the game. The bake before it, of 26 December, had 8,514 cells (1.2.10 to 1.2.13).
 
 ## Check it in the game
 

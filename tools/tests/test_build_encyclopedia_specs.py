@@ -158,6 +158,31 @@ class Prices(unittest.TestCase):
 
 
 @unittest.skipUnless((specs.VANILLA / "ammunition").is_dir(), "needs the mods-source export")
+class RoundAndLauncherOfOneName(unittest.TestCase):
+    """wp_rs26 is ammunition/wp_rs26.ini and land_units/wp_rs26.ini."""
+
+    def build(self, *folders):
+        """The record of an id that is in both folders, the disk listing them in this order."""
+        root = Path(tempfile.mkdtemp())
+        for folder, text in (("ammunition", "[General]\nType=Missile\n[Guidance]\nMaxLaunchRange=65\n"),
+                             ("land_units", "[General]\nUnitType=LandUnit\n")):
+            (root / folder).mkdir()
+            (root / folder / "both.ini").write_text(text, encoding="utf-8")
+        listed = {f: root / f for f in folders}
+        children = specs._children
+        specs._children = lambda d: listed if d == root else children(d)
+        try:
+            return specs.build_specs([("test", root)])["units"]["both"]
+        finally:
+            specs._children = children
+
+    def test_the_round_wins_whatever_order_the_disk_lists(self):
+        first = self.build("ammunition", "land_units")
+        self.assertEqual(first["folder"], "ammunition")
+        self.assertEqual(first["max_range_nmi"], 65.0)
+        self.assertEqual(self.build("land_units", "ammunition"), first)
+
+
 class AgainstTheRepository(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

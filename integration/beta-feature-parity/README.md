@@ -576,6 +576,43 @@ is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
 
+`runtime/WorldLift.cs` lets GCO's airlift fly. DCM gives a depot transports only
+when an air base names it as its "port"; GCO's air stations are bases of their
+own, so 51 of its 53 depots had none. Such a depot's transports now stand at
+the nearest airfield of its side (its own nation's within 750 nm, an ally's
+within 350 nm) and load from that field and the depot. A campaign begun earlier
+gets them once, at its next load. Transports the player buys join the airlift
+of the nearest depot, where DCM removed them. The computer's landings use ship
+classes GCO's navies have in service. The troops each amphibious class carries
+and each nation's transport aircraft are campaign data
+(`integration/world-sandbox/landings_airlift.py`). `WorldLift=0` leaves DCM's
+own airlift. `tests/WorldLiftTests.cs` runs it on DCM itself, from the order to
+the delivery.
+
+`runtime/LoadOrderOffer.cs` puts "MNO recommended order" in the Mod Manager's
+Mod Profiles, always with the list of the installed MNO (`LOAD-ORDER.txt`).
+The line shows the version, for example "MNO recommended order (1.2.14)". A
+saved profile that ticks MNO and does not name mods that joined since is shown
+as "MNO 1.2 (outdated: switches off 12 mods)", because the game's Load unticks
+every mod a profile does not name. Only the shown text differs: Load, Save and
+Delete get the profile's real name back, and nothing in `usersettings.ini` is
+renamed or removed. Save under MNO's own name is kept as "My MNO order", since
+the next Load writes MNO's entry fresh. A mod the profile names unticked, or
+one that is not downloaded, does not count. `LoadOrderOffer=0` leaves the list
+to the game. `tests/LoadOrderOfferTests.cs` covers it.
+
+`runtime/Straits.cs` opens the Turkish straits and the shipping canals in the
+game's terrain heights as it loads them, for the maps and for battle.
+`runtime/StraitsRoutes.cs` keeps DCM's ship routes on that water, and
+`runtime/CanalRoutes.cs` takes them over the edge of GCO's map in the Pacific and
+round a canal that a ship is too big for or that an enemy holds. The points
+come from `integration/straits` (`StraitsData.g.cs`). In a battle the canals are
+also added to the game's own terrain edits, a kilometre wide, because a battle's
+ground closes a narrower one (its own cut at Suez too);
+`integration/straits/check_battle.py` measures the room for ships. `TurkishStraits=0`,
+`ShippingCanals=0` and `CanalLimits=0` leave each out. `tests/StraitsTests.cs`,
+`tests/StraitsRoutesTests.cs` and `tests/CanalRoutesTests.cs` cover them.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
@@ -583,6 +620,23 @@ not change hands on the first day (`integration/land-warfare/README.md`).
 The add-on's first look at the enemy's sites no longer sends a message for each.
 `WorldSites=0` leaves it out. `tests/WorldSitesTests.cs` covers it with
 stand-ins, because the add-on's own files may not be copied.
+
+`runtime/WorldUnitLists.cs` sorts GCO's unit lists and fills in missing years
+(27 December, owner's request). On the start pages Ships, Submarine and
+Aircraft a click on CLASS, YEAR, EMPTY or the price sorts by it, a second
+click turns it round; Dynamic Campaign Mod lists by price and its headings
+are plain text there. The Shipyard already sorts by its other columns and
+gets YEAR beside CLASS. Type groups stay, what you may order stays first and
+a unit without a year is last. DCM takes the year from the author's
+`ServiceDate`, which 376 of GCO's 1,804 units lack: 364 get one from
+`integration/world-sandbox/service-dates.tsv`, where each row names its
+source and what the year is, and 12 stay blank with the reason. An author's
+own date always counts, and `tools/tests/test_unit_dates.py` names a new
+unit that has neither. The Shipyard shows the year after aircraft names too.
+View only. Each part switches itself off on a fault; `WorldUnitLists=0`
+leaves all of it out. `tests/WorldUnitListsTests.cs` sorts DCM's own lists.
+Entries another mod adds to the Shipyard (Expanded Ground Forces' divisions, each
+standing on a cargo ship) get no year and stand last (`WorldShipyard.Own`).
 
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
@@ -601,6 +655,32 @@ fronts in one list. An add-on that places its hooks itself is left alone.
 Both were run with the real add-on in `integration/land-warfare/headless` style,
 as shop and as Career request; nothing of the add-on may be copied here, so the
 suite only checks the words.
+
+`runtime/BaseDamage.cs` (words in `BaseDamageRules.cs`) shows what a battle did to
+a base. DCM closes the runway of an air base destroyed in a battle the player
+fights, but tells it only under the report's Details and in a message that opens
+nothing; its "RUNWAY OUT" stamp is for strikes it settles itself. The report now
+has the stamp and a RESULT with the hours and what was lost there, also for
+battles already in a save; the message opens it; and a base whose runway or
+depot is out has a mark, the hours left and a tooltip line on the campaign map.
+Stock and depots cannot be hit in a battle that is played. View only;
+`BaseDamage=0` leaves it out. The map part hangs on `CampaignUI.Tick`, not on
+`BaseLayer`: a hook there runs its static constructor, which makes brushes long
+before the UI library is up. `tests/BaseDamageTests.cs` opens DCM's own report
+window; a save as last argument lists every report, message and base it changes.
+
+`runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
+missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
+file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the
+map at 85 kn and sixteen missiles counted as one weak one. A box is told by its
+file: its submunition launchers release one round that flies at least twice as
+fast. `UnitCatalog.Weapon` gives it the round's flight facts and the power of all;
+at the release point the boxes become rounds (postfix on `ShootersEngaged`), and a
+box already flying in a save does at the next step. `PalletStrikes=0` leaves it out.
+`runtime/SalvosFlyOn.cs` moves missiles in flight on by the hours a played battle
+took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
+step lands them. Aircraft, ships and the clock stay as DCM has them.
+`SalvosFlyOn=0` leaves it out. Both in `tests/PalletStrikesTests.cs`.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
@@ -704,6 +784,46 @@ checked against the game's code; no blast has been seen in the game yet.
 `tests/WorldScoreTests.cs` installs the hooks on DCM and runs its campaign
 simulation without Unity, with stand-in units and an all-sea map, through a save
 and a load.
+
+## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
+
+Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.
+MNO adds what neither DCM nor Expanded Ground Forces does, beside both:
+
+- **Reinforcements on their days.** DCM counts a named group's days from the
+  opening of its front and sends its first division at that moment, so all
+  thirteen groups of GCO came within the first hour. "3 in 9 days" now arrive on
+  days 3, 6 and 9, one "in 14 days" on day 14. Written is DCM's own saved start
+  of the count (`FrontReinforcementState.WaveFrom`), before `LandBattle.Wave`
+  first looks at it. What has arrived in a campaign already begun stays.
+- **The next free division is the player's choice.** Blue raises one every two
+  days, Red every three, in a fixed order of nations. On the page the player sets
+  nation, kind and front; `LandBattle.ProduceFor` then calls DCM's own `Produced`
+  with them. The choice stays until it is changed. A mechanised, marine or
+  airborne division takes 1.25 times as long as infantry, armour 1.5. Where it
+  cannot be met DCM's order goes on and the page says why. Not in a Career, where
+  the army decides, and not for the computer's side.
+- **American divisions embark at home.** DCM ships from a nation's first main
+  base by name, for the US Bahrain. Fronts between 100 W and 70 E are served from
+  Norfolk, the others from Puget Sound, or the other one when the first is lost.
+- **F11, Land war.** For each front fought: who attacks, the ground, own supply
+  and what brings it, bases in danger, and what ships and aircraft can do about
+  it; then the next free division, the reinforcements with their dates and the
+  divisions at sea. Of the enemy it tells what DCM's Fronts window tells in the
+  fog of war, and never his reinforcements. It shows in every DCM campaign with a
+  land war; the choice and the dates are GCO's.
+
+Expanded Ground Forces buys divisions besides and leaves these alone. When a mod
+patches `ProduceFor` or `Produced` itself, the choice is closed and the page says
+so. The add-on also keeps an order for air support open on every front for years,
+and lets more aircraft count than DCM's eight: beside it the page says "Standing
+air support" and how many aircraft are on it, with no end and no limit. The choice
+is kept in the score's record in the save (`land`), so it needs `WorldScore`. A
+fault switches it off with a log line, and DCM's rules apply. Off:
+`WorldLandWar=0`.
+
+`tests/LandWarTests.cs` runs it in DCM's own simulation on GCO's land map, from
+both sides, through a save and a load. Not seen in the game yet.
 
 ## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
 

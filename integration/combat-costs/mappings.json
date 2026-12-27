@@ -326,36 +326,6 @@
       ]
     },
     {
-      "target": "rn_stingray_ship",
-      "basis": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-      "category": "Torpedo",
-      "estimate": {
-        "historical": "",
-        "current": "1190000",
-        "current_year": "2014",
-        "current_method": "model estimate",
-        "note": "The Sting Ray Mod 1 value, itself modelled on the Mk 54 (839,320 x 334.4 / 236.7 (CPI-U 2014) = 1,185,757, rounded); low confidence"
-      },
-      "sources": [
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia (See also)",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Mark 54 lightweight torpedo - Wikipedia (infobox; Senate Report 113-44)",
-          "url": "https://en.wikipedia.org/wiki/Mark_54_lightweight_torpedo"
-        },
-        {
-          "title": "Federal Reserve Bank of Minneapolis: Consumer Price Index, 1913-",
-          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
-        }
-      ]
-    },
-    {
       "target": "b-2_gbu-57",
       "basis": "GBU-57 MOP: April 2011 Boeing order, USD 28.3M for eight bombs plus minor items and an aft-closure redesign (~USD 3.5M each, upper bound); CPI to 2026",
       "category": "Bomb",

@@ -274,6 +274,9 @@ class OwnAircraftTests(unittest.TestCase):
                         f"WeaponSystem{m[1]}", {}), **keys.get(f"WeaponSystem{m[1]}", {})})
                 for key, value in fit.items():
                     if key.startswith("Station"):
+                        if not value:               # a station emptied (the Wildcat's sonobuoys)
+                            self.assertIn(f"\n{key}=", table, f"{uid} {name}")
+                            continue
                         store, _, rack = value.partition("|")
                         stores = [store]
                         if store.startswith("DateBased_"):    # the author's rounds by year, listed in the base file

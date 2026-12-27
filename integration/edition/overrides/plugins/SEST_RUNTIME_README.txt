@@ -1,3 +1,46 @@
+MNO 1.2.14 | WHAT CHANGED (Runtime 1.26.0)
+Global Command Operations, sea routes: the Suez, Panama, Kiel and Corinth canals, the
+Oresund, the Little Belt, the Kanmon Strait, the Strait of Magellan and the ways into
+Severomorsk and Brest are open, for both sides and for supply routes (ShippingCanals=0 keeps
+the game's terrain and routes). San Diego reaches Panama directly. A group with a ship too
+big for Panama, Kiel or Corinth goes round, and you are told why: no aircraft carrier fits
+Panama. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
+Japan (CanalLimits=0 lets every ship through).
+In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
+straight from waypoint to waypoint there: set one at each bend, and send them in single file.
+Global Command Operations, landings and airlift: amphibious ships of every navy land troops,
+and every supply depot with an airfield in reach has transports, also in campaigns you have
+already started (WorldLift=0 keeps Dynamic Campaign Mod's own airlift).
+Global Command Operations, land war: named reinforcements arrive on their days, you choose
+the nation, kind and front of your next free division (not in a Career), American divisions
+embark at Norfolk or Puget Sound, and F11 on the campaign map has a Land war page
+(WorldLandWar=0 turns this off).
+Global Command Operations, unit lists: click CLASS, YEAR, EMPTY or the price to sort ships
+and aircraft; the Shipyard sorts by YEAR too. 364 more units show a year (WorldUnitLists=0
+turns this off).
+Base damage: a runway you put out in a battle you play stands on the front page of the
+battle report, its message opens that report, and struck bases are marked on the campaign
+map with the hours left (BaseDamage=0 turns this off).
+F11 combat costs: a window to click on. A card for each side, buttons for weapons, ships,
+aircraft, land units and stores, columns that sort, headings that open and close. It opens
+without a Combat Cost Tracker too, or with a version of it MNO does not know. The prices
+come from the tracker in the Euromod Anchorchain Expansion Pack; the separate Combat Cost
+Tracker item is not needed any more.
+Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the campaign map
+at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
+turns this off). Missiles in flight on the campaign map fly on by the time your battle took
+(SalvosFlyOn=0 turns this off).
+Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
+with a count. The entry is under Layers and waits while Group Manager runs
+(AircraftGrouping, AircraftGroupingPixels).
+MNO Gallery while planning: the campaign's Encyclopedia entry, a button on the menus before
+a battle and Ctrl+F1 open it in your browser, on the other screen if you have two.
+Shift+click on the campaign's entry opens the game's own encyclopedia (GalleryLink,
+GalleryKey, GalleryScreen).
+Mod Profiles: "MNO recommended order" shows the MNO version behind it, and a profile left by
+an older MNO is marked as outdated when loading it would switch off mods that joined since.
+MNO never changes or deletes a profile by itself.
+
 MNO 1.2.13 | WHAT CHANGED (Runtime 1.25.0)
 Contacts window (Ctrl+F6): every contact in one list. Sort by any column, filter, see the
 details and which of your units can reach a contact (ContactsWindow). Strike planner

@@ -92,8 +92,22 @@ internal static class DcmContracts
         ["the Russian navy"] = new string[] { },
         ["the GCO score"] = new string[] { },
         ["the GCO nuclear rules"] = new string[] { },
+        ["the GCO land war"] = new string[] {
+            "DynamicCampaignMod.Core.Sim.LandBattle::Wave",
+            "DynamicCampaignMod.Core.Sim.LandBattle::ProduceFor",
+            "DynamicCampaignMod.Core.Sim.LandBattle::Produced",
+            "DynamicCampaignMod.Core.Sim.LandBattle::HomePort",
+            "DynamicCampaignMod.Core.Sim.LandBattle::RankedNeeds",
+            "DynamicCampaignMod.Core.Sim.LandBattle::Held",
+            "DynamicCampaignMod.Core.Sim.LandBattle::CapFactor",
+            "DynamicCampaignMod.Core.Sim.LandBattle::ProductionDays",
+        },
         ["the GCO start pages"] = new string[] { },
         ["ship routes in the straits"] = new string[] { },
+        ["the GCO unit lists"] = new string[] { },
+        ["base damage in reports and on the map"] = new string[] { },
+        ["missiles in flight after a battle"] = new string[] { },
+        ["missiles dropped in pallets"] = new string[] { },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -198,6 +212,11 @@ internal static class DcmContracts
             new Row("1.0.6"),
             new Row("1.0.7"),
         },
+        ["the GCO land war"] = new Row[] {
+            new Row("1.0.4", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
+            new Row("1.0.5", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
+            new Row("1.0.7", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
+        },
         ["the GCO start pages"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
@@ -205,6 +224,30 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["ship routes in the straits"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO unit lists"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["base damage in reports and on the map"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["missiles in flight after a battle"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["missiles dropped in pallets"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
