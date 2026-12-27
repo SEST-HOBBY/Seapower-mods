@@ -242,6 +242,8 @@ internal static class WorldLandWar
         object view = Static(sim, "Sim.FrontReadout", "Fronts", sim, side, recce);
         var keys = Each(land, "Keys").ToList();
         var keyAt = (IList)Get(land, "KeyOf");
+        // A mod that gives the air support orders sets how many aircraft count, too.
+        int airCounts = Harmony.GetPatchInfo(Named(supports.GetType(), "OrderOn", 2))?.Owners.Any() == true ? 0 : LandWarRules.AirFull;
         var contact = ((List<int>)Call(land, "ContactCells")).GroupBy(i => Convert.ToInt32(keyAt[i])).ToDictionary(g => (string)Get(keys[g.Key], "Id"), g => g.ToList());
         foreach (object k in keys) p.Names[(string)Get(k, "Id")] = (string)Get(k, "Name");
         foreach (object row in Each(view, "Fighting"))
@@ -258,7 +260,7 @@ internal static class WorldLandWar
                 Ports = Each(ours, "Item3").Select(x => new LandWarRules.Port { Name = Base((string)Get(x, "Item1")), Brings = (double)Get(x, "Item2"), From = Supplier((string)Get(x, "Item1")) }).ToList(),
                 // By name, as DCM names them in the fog of war: what each brings is not known to us.
                 TheirPorts = Each(theirs, "Item3").Select(x => Base((string)Get(x, "Item1"))).OrderBy(n => n, StringComparer.Ordinal).ToList(),
-                AirOrder = order != null, AirUntil = order == null ? default : (DateTime)Get(order, "Deadline"), Aircraft = (int)Call(supports, "OnIt", id, null),
+                AirOrder = order != null, AirUntil = order == null ? default : LandWarRules.AirEnd(now, (DateTime)Get(order, "Deadline")), Aircraft = (int)Call(supports, "OnIt", id, null), AirCounts = airCounts,
                 AirReach = (bool)Call(supports, "CouldReach", id, side, All(supports, 2), All(supports, 3))
             });
         }

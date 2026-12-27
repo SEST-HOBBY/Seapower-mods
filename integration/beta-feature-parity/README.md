@@ -797,8 +797,11 @@ MNO adds what neither DCM nor Expanded Ground Forces does, beside both:
 
 Expanded Ground Forces buys divisions besides and leaves these alone. When a mod
 patches `ProduceFor` or `Produced` itself, the choice is closed and the page says
-so. The choice is kept in the score's record in the save (`land`), so it needs
-`WorldScore`. A fault switches it off with a log line, and DCM's rules apply. Off:
+so. The add-on also keeps an order for air support open on every front for years,
+and lets more aircraft count than DCM's eight: beside it the page says "Standing
+air support" and how many aircraft are on it, with no end and no limit. The choice
+is kept in the score's record in the save (`land`), so it needs `WorldScore`. A
+fault switches it off with a log line, and DCM's rules apply. Off:
 `WorldLandWar=0`.
 
 `tests/LandWarTests.cs` runs it in DCM's own simulation on GCO's land map, from
