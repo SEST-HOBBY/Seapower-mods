@@ -43,6 +43,7 @@ MetocLive.cs
 MissionEndRules.cs
 MissionWeatherMapRules.cs
 MissionWeatherRules.cs
+PalletStrikesRules.cs
 PlacedWeatherRules.cs
 Policy.cs
 RegionalWatch.cs

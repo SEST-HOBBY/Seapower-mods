@@ -8,7 +8,8 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
-# on the report's front page and on the campaign map; command of friendly forces
+# on the report's front page and on the campaign map; missiles dropped in pallets
+# in DCM's strikes, and missiles in flight moving on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); and MNO's
@@ -125,6 +126,7 @@ csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dl
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t BaseDamageTests "$here/BaseDamageTests.cs"
+t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
 t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
@@ -256,6 +258,8 @@ run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.Run
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"
