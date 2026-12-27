@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.13 - mod list
+MODERN NAVAL OPERATIONS 1.2.14 - mod list
 
 The 221 Workshop mods that MNO needs besides MNO Loader, what each one is
 for and who made it. Steam offers them all when you subscribe to MNO.
@@ -10,8 +10,12 @@ the steps.
 
 WHAT CHANGED
 
-MNO 1.2.13
-  - No mod joined or left.
+MNO 1.2.14
+  - 六代机补全计划 (F-47): Now the only F-47 MNO offers, with figures and weapons
+    for 2028.
+  - Red Storm Arsenal: Its F-47A Talon and F/A-38A Specter are hidden from
+    the encyclopedia, the mission editor and the purchase list. Saves that
+    have one still load.
 
 MNO 1.2.11
   - Joined: DCM: Expanded Ground Forces. Buy divisions in the campaign and
@@ -31,8 +35,8 @@ MNO 1.2.10
     and Enduring Shield.
   - Joined: South Korean Land Unit Pack. South Korean army units: K2, K21,
     Chunmoo, KM-SAM and Chunma.
-  - Joined: 六代机补全计划 (F-47). A second F-47 fighter (fictional) with seven
-    squadrons.
+  - Joined: 六代机补全计划 (F-47). The F-47 Aurora fighter with seven squadrons.
+    MNO brings its figures and weapons to 2028.
   - Joined: Whales & Dolphins of the World. 26 kinds of whales, dolphins and
     porpoises, with their sounds.
   - Joined: RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage
@@ -104,7 +108,8 @@ LOADERS, TOOLS AND WINDOWS (16)
       Tactical map helpers: closest point of approach, contact age and more.
       MNO has its own map layers, which wait while this one runs.
   15. Combat Cost Tracker (3807187341), by Chevron 9
-      Counts what a battle costs in weapons and losses (F11).
+      Counts what a battle costs in weapons and losses, and holds the price
+      lists for MNO's F11 window.
    9. Contact Log (3819427362), by Steam user "null"
       A sortable list of every contact you hold. MNO has its own contacts
       window, which waits while this one runs.
@@ -116,7 +121,8 @@ LOADERS, TOOLS AND WINDOWS (16)
    6. Custom Loadout Editor (3606134711), by L963
       Lets you build and save your own aircraft and ship loadouts.
    8. Group Manager (3818251045), by DiMkA
-      A compact formation window with grouped aircraft on the map.
+      A compact formation window with grouped aircraft on the map. MNO has
+      its own grouping, which waits while this one runs.
   18. Identify Expanded (3790594162), by Yoshi
       Extra radio calls for identifying and challenging ships and aircraft.
   11. R.A.T.S. Keel (3835527459), by Kanalratte (R.A.T.S.)
@@ -317,8 +323,8 @@ UNITED STATES (52)
  163. YF-23 Black Widow II (3796349767), by Alpine
       The YF-23 as it might have entered service.
  214. 六代机补全计划 (F-47) (3862178424), by 伊芙蕾雅
-      A second F-47 fighter (fictional) with seven squadrons. Joined in
-      1.2.10.
+      The F-47 Aurora fighter with seven squadrons. MNO brings its figures
+      and weapons to 2028. Joined in 1.2.10.
 
 
 EUROPE (29)

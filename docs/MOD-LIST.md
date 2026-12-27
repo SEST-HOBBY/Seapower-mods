@@ -1,4 +1,4 @@
-# Mod list of Modern Naval Operations 1.2.13
+# Mod list of Modern Naval Operations 1.2.14
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
@@ -8,9 +8,10 @@ The first column is the place in the load order. To set the order, press Load ne
 
 ## What changed
 
-### MNO 1.2.13
+### MNO 1.2.14
 
-- No mod joined or left.
+- 六代机补全计划 (F-47): Now the only F-47 MNO offers, with figures and weapons for 2028.
+- Red Storm Arsenal: Its F-47A Talon and F/A-38A Specter are hidden from the encyclopedia, the mission editor and the purchase list. Saves that have one still load.
 
 ### MNO 1.2.11
 
@@ -25,7 +26,7 @@ The first column is the place in the load order. To set the order, press Load ne
 - Joined: Euromod - Singapore Navy. Singapore's Formidable-class frigates and Independence-class mission vessels.
 - Joined: US Army Long Range Fires. US Army launchers: Typhon, Dark Eagle and Enduring Shield.
 - Joined: South Korean Land Unit Pack. South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma.
-- Joined: 六代机补全计划 (F-47). A second F-47 fighter (fictional) with seven squadrons.
+- Joined: 六代机补全计划 (F-47). The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028.
 - Joined: Whales & Dolphins of the World. 26 kinds of whales, dolphins and porpoises, with their sounds.
 - Joined: RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM. The RS-28 Sarmat ICBM in its silo.
 - Left: S-300PMU2, Soviet and Russian modern radars, BUK-M3. Now inside THE REDFOR MOD.
@@ -72,12 +73,12 @@ The first column is the place in the load order. To set the order, press Load ne
 | 3 | [Anchor Chain](https://steamcommunity.com/sharedfiles/filedetails/?id=3380210757) | PrimerGuided | Starts older code mods; Keel now does that job, and this item stays for the mods that still name it. |  |
 | 17 | [Automatic SAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3774105087) | AlbertKJ | Sends helicopters to pick up survivors on their own. |  |
 | 7 | [Better TacMap](https://steamcommunity.com/sharedfiles/filedetails/?id=3768036424) | Bananaduck | Tactical map helpers: closest point of approach, contact age and more. MNO has its own map layers, which wait while this one runs. |  |
-| 15 | [Combat Cost Tracker](https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341) | Chevron 9 | Counts what a battle costs in weapons and losses (F11). |  |
+| 15 | [Combat Cost Tracker](https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341) | Chevron 9 | Counts what a battle costs in weapons and losses, and holds the price lists for MNO's F11 window. |  |
 | 9 | [Contact Log](https://steamcommunity.com/sharedfiles/filedetails/?id=3819427362) | Steam user "null" | A sortable list of every contact you hold. MNO has its own contacts window, which waits while this one runs. |  |
 | 220 | [Controls & Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3839698527) | AGM-114 | The windows and settings pages that \[CT\] UNREP needs. | 1.2 |
 | 16 | [Coordinated Strike Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=3806686336) | Bungalow | Plans strikes so that weapons from several shooters arrive together. MNO has its own strike planner, which waits while this one runs. |  |
 | 6 | [Custom Loadout Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711) | L963 | Lets you build and save your own aircraft and ship loadouts. |  |
-| 8 | [Group Manager](https://steamcommunity.com/sharedfiles/filedetails/?id=3818251045) | DiMkA | A compact formation window with grouped aircraft on the map. |  |
+| 8 | [Group Manager](https://steamcommunity.com/sharedfiles/filedetails/?id=3818251045) | DiMkA | A compact formation window with grouped aircraft on the map. MNO has its own grouping, which waits while this one runs. |  |
 | 18 | [Identify Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3790594162) | Yoshi | Extra radio calls for identifying and challenging ships and aircraft. |  |
 | 11 | [R.A.T.S. Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459) | Kanalratte (R.A.T.S.) | The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe. |  |
 | 10 | [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859) | Kanalratte (R.A.T.S.) | The shared part that every R.A.T.S. mod needs. |  |
@@ -172,7 +173,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 160 | [VH-3D Marine One MOD](https://steamcommunity.com/sharedfiles/filedetails/?id=3478767194) | plasm@n | The VH-3D presidential helicopter. |  |
 | 77 | [Virginia-, Seawolf-, and Ohio-class Submarines](https://steamcommunity.com/sharedfiles/filedetails/?id=3433957933) | ManeuverWarfare | Virginia, Seawolf and Ohio-class submarines. |  |
 | 163 | [YF-23 Black Widow II](https://steamcommunity.com/sharedfiles/filedetails/?id=3796349767) | Alpine | The YF-23 as it might have entered service. |  |
-| 214 | [六代机补全计划 (F-47)](https://steamcommunity.com/sharedfiles/filedetails/?id=3862178424) | 伊芙蕾雅 | A second F-47 fighter (fictional) with seven squadrons. | 1.2.10 |
+| 214 | [六代机补全计划 (F-47)](https://steamcommunity.com/sharedfiles/filedetails/?id=3862178424) | 伊芙蕾雅 | The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028. | 1.2.10 |
 
 ## Europe (29)
 

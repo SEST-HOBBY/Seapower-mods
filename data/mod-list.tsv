@@ -7,14 +7,14 @@
 3789188689	china	-	misaka	Chinese missiles for the fleet and shore batteries: DF-15, DF-21, DF-26, YJ-18, YJ-20, HHQ-9C, HQ-19 and more.
 3606134711	tools	-	L963	Lets you build and save your own aircraft and ship loadouts.
 3768036424	tools	-	Bananaduck	Tactical map helpers: closest point of approach, contact age and more. MNO has its own map layers, which wait while this one runs.
-3818251045	tools	-	DiMkA	A compact formation window with grouped aircraft on the map.
+3818251045	tools	-	DiMkA	A compact formation window with grouped aircraft on the map. MNO has its own grouping, which waits while this one runs.
 3819427362	tools	-	Steam user "null"	A sortable list of every contact you hold. MNO has its own contacts window, which waits while this one runs.
 3843688859	tools	-	Kanalratte (R.A.T.S.)	The shared part that every R.A.T.S. mod needs.
 3835527459	tools	-	Kanalratte (R.A.T.S.)	The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe.
 3826122523	tools	-	Kanalratte (R.A.T.S.)	Land heights and sea depths on the tactical map.
 3826396311	tools	-	Kanalratte (R.A.T.S.)	Moves the game's windows out onto a second monitor.
 3833019654	tools	-	Kanalratte (R.A.T.S.)	A sensor board and sensor pictures for your own units.
-3807187341	tools	-	Chevron 9	Counts what a battle costs in weapons and losses (F11).
+3807187341	tools	-	Chevron 9	Counts what a battle costs in weapons and losses, and holds the price lists for MNO's F11 window.
 3806686336	tools	-	Bungalow	Plans strikes so that weapons from several shooters arrive together. MNO has its own strike planner, which waits while this one runs.
 3774105087	tools	-	AlbertKJ	Sends helicopters to pick up survivors on their own.
 3790594162	tools	-	Yoshi	Extra radio calls for identifying and challenging ships and aircraft.
@@ -213,7 +213,7 @@
 3855121987	pacific	1.2.10	MackerelPurpura, Mitchell600	Singapore's Formidable-class frigates and Independence-class mission vessels.
 3854695894	usa	1.2.10	Berrecy	US Army launchers: Typhon, Dark Eagle and Enduring Shield.
 3862390939	pacific	1.2.10	FallschimJager705, misaka	South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma.
-3862178424	usa	1.2.10	伊芙蕾雅	A second F-47 fighter (fictional) with seven squadrons.
+3862178424	usa	1.2.10	伊芙蕾雅	The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028.
 3862627016	civil	1.2.10	KOBRA	26 kinds of whales, dolphins and porpoises, with their sounds.
 3858095188	civil	1.2	MayaVT	22 government and royal aircraft.
 3858093696	civil	1.2	MayaVT	132 airliners and freighters for civilian traffic.
