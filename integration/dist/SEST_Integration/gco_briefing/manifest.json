@@ -4,7 +4,7 @@
  "note": "Read by SEST.RuntimeFixes (WorldBattleBriefing). Written by integration/world-sandbox/build_battle_briefings.py.",
  "inputs": {
   "banners": "60fe4eb6cc05c87d845cfe586194e68d3cfae7768c35eb5abffc56a7e081c733",
-  "charts": "912cedb4475db30de09caeff3e8ad0365867342a9974f8e4a96e31995ca5135e"
+  "charts": "e39d40a1d373804a7db146f15e592220f041bb6f1ed651eb58fcf12543c43319"
  },
  "bannerFile": "banners.bin",
  "bannerPixel": [

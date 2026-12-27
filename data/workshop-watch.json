@@ -4539,10 +4539,10 @@
    "unit": "usn_p-8a",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/usn_p-8a_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/usn_p-8a_SEST_stat.ini"
    ]
   },
   "aircraft/usn_p8": {
@@ -4559,10 +4559,10 @@
    "unit": "usn_p8_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft_overwrite/usn_p8_2027_SEST_aar.ini",
-    "campaigns/sest-southern-reach/player_task_force_roster.ini"
+    "aircraft_overwrite/usn_p8_2027_SEST_stat.ini"
    ]
   },
   "aircraft/usn_p_8a": {
@@ -7258,6 +7258,24 @@
    "examples": [
     "aircraft/usa_a-10c.ini",
     "aircraft/usaf_a-10c_plus.ini"
+   ]
+  },
+  "ammunition/usaf_rd_box12": {
+   "unit": "usaf_rd_box12",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/ger_a400m_rd.ini"
+   ]
+  },
+  "ammunition/usaf_rd_box158b6": {
+   "unit": "usaf_rd_box158b6",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/ger_a400m_rd.ini"
    ]
   },
   "ammunition/usaf_tank_300_f16": {
@@ -20158,8 +20176,8 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3495,
-  "units_from_required_items": 1991,
+  "units_named": 3500,
+  "units_from_required_items": 1993,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },

@@ -91,6 +91,7 @@ PRICE_BOUNDS = (0.5, 2.0)
 # SCENARIO CHOICE, like AIR_ROLE_OVERRIDE in the builder.
 ROLE_BY_FAMILY = [(r, re.compile(p, re.I)) for r, p in (
     ("Tanker", r"a330_mrtt|a400m_tankers|kc-?135|stratotanker|kc-10|kc-46|il-78|victor"),
+    ("Attack", r"a400m_rd"),    # MNO's missile carrier (own_aircraft.py)
     ("Transport", r"a400m|il-76"),
     ("MPA", r"nimrod_mr"),
     ("AEW", r"nimrod_aew"),

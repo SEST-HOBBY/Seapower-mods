@@ -249,7 +249,7 @@ def channels(name):
 def weapon_blocks(text):
     """[WeaponSystem<name>] -> (name, body). Names carry hyphens: StrikeGBU-12."""
     return [(m.group(1), m.group(2)) for m in
-            re.finditer(r"^\[WeaponSystem([^\]]+)\][^\n]*\n(.*?)(?=^\[)", text, re.S | re.M)]
+            re.finditer(r"^\[WeaponSystem([^\]]+)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.S | re.M)]
 
 
 def base_of(name):
@@ -260,7 +260,7 @@ def base_of(name):
 
 def unit_sensors(text):
     out = {}
-    for m in re.finditer(r"^\[SensorSystem(\d+)\][^\n]*\n(.*?)(?=^\[)", text, re.S | re.M):
+    for m in re.finditer(r"^\[SensorSystem(\d+)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.S | re.M):
         sn = re.search(r"^SystemName=(.+)$", m.group(2), re.M)
         if sn:
             out[int(m.group(1))] = sn.group(1).strip()
