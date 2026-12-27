@@ -653,6 +653,15 @@ steered through them on the ground a battle has, by
 ships and a mission's own waypoints are left alone. `CanalWaypoints=0` leaves it
 out. `tests/CanalWaypointsTests.cs` covers it.
 
+`runtime/WorldPlaces.cs` draws the canals, and the mission editor's bases, places
+and MNO's names of the seas, on the game's other maps (27 December, owner's
+request): the Task Force, Instant Action and briefing maps, the editor's, GCO's
+and the battle's. What each gets, the marks and the zoom of each name are in
+`runtime/WorldPlacesRules.cs`; the places are the lists of
+`integration/editor-places`, the seas `WorldSeas.g.cs` from the same folder. It
+patches nothing and nothing it draws can be clicked. `WorldPlaces=canals` draws
+the canals only, `WorldPlaces=0` nothing. `tests/WorldPlacesTests.cs` covers it.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does

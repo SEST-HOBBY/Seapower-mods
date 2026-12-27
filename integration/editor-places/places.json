@@ -640,6 +640,47 @@
    "lon": 72.9616,
    "nation": "India",
    "source": "Natural Earth: Laccadive Islands (ne_10m_geography_regions_polys, centre of the outline)"
+  },
+  {
+   "name": "Kiel Canal",
+   "lat": 53.8833,
+   "lon": 9.1333,
+   "nation": "Germany",
+   "source": "Wikipedia: Kiel Canal"
+  },
+  {
+   "name": "Corinth Canal",
+   "lat": 37.9347,
+   "lon": 22.9839,
+   "nation": "Greece",
+   "source": "Wikipedia: Corinth Canal"
+  },
+  {
+   "name": "Little Belt",
+   "lat": 55.1833,
+   "lon": 9.8333,
+   "source": "Wikipedia: Little Belt"
+  },
+  {
+   "name": "Kanmon Strait",
+   "lat": 33.9469,
+   "lon": 130.9467,
+   "nation": "Japan",
+   "source": "Wikipedia: Kanmon Straits"
+  },
+  {
+   "name": "Kola Bay",
+   "lat": 69.0978,
+   "lon": 33.3967,
+   "nation": "Russia",
+   "source": "Wikipedia: Kola Bay"
+  },
+  {
+   "name": "Goulet de Brest",
+   "lat": 48.3417,
+   "lon": -4.5667,
+   "nation": "France",
+   "source": "Wikipedia: Goulet de Brest"
   }
  ]
 }

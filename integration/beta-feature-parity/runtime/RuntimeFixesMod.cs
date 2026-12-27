@@ -717,6 +717,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// editor's menu of aircraft for a hangar leaves out what is hidden
 			// from the editor (EditorHangarList.cs). 0 = the game's own list.
 			EditorHangarList.Start(assembly, Policy.TextOption(lines, "EditorHangarList", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "canal and upgraded world map for
+			// everything like the bases in mission editor etc."): the canals, and
+			// the editor's bases, places and MNO's sea names, on the planning maps,
+			// the editor's, GCO's and the battle's (WorldPlaces.cs,
+			// WorldPlacesRules.cs). WorldPlaces=canals draws the canals only, 0 nothing.
+			WorldPlaces.Start(assembly, Policy.TextOption(lines, "WorldPlaces", "1"), fullName, straits, canals);
 			// Default on (owner, 27 Dec 2026: "in house refined iterations of some
 			// code mods"): MNO's own contacts window, strike planner and tactical
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of

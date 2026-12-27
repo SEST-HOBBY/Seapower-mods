@@ -162,6 +162,8 @@ t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaul
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t EditorHangarListTests "$here/EditorHangarListTests.cs"
+t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
+    "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
@@ -319,6 +321,8 @@ run generated-forces mono "$out/GeneratedForcesTests.exe" "$flat" "$out/SEST.Run
 run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run editor-hangar-list mono "$out/EditorHangarListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run world-places mono "$out/WorldPlacesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
+    "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run placed-weather mono "$out/PlacedWeatherTests.exe"

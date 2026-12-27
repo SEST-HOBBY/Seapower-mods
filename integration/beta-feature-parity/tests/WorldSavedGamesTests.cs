@@ -21,6 +21,8 @@ using System.Threading.Tasks;
 // 3. Loading asks for the campaign of the save's own sides, and DCM reads the
 //    save with it, also under an older and shorter code; without that DCM
 //    refuses it. A save whose sides cannot be made is refused in words.
+// 4. So does a save in which a neutral country has joined the war since, with
+//    that country in it.
 // Usage: WorldSavedGamesTests <flat refs> <SEST.RuntimeFixes.dll> <DynamicCampaignMod.dll> <campaign.json>
 static class WorldSavedGamesTests
 {
@@ -264,6 +266,29 @@ static class WorldSavedGamesTests
         Check(failed == null && Id(asked) == older && Read(Path.Combine(saves, older, "older.json"), asked, out refused) != null, "and is read under its own id: " + refused);
         asked = null;
         Check((bool)Call(T("Game.Session.Saves"), "LoadUnder", Entry("sest.world_sandbox_2028.sides.NO", "nonsense"), world, done) && asked == null && failed != null && failed.Contains("choice of nations"), "sides that cannot be made are refused in words: " + failed);
+
+        // 4. A war a neutral country has joined (WorldNeutrals.cs).
+        var neutrals = R("WorldNeutrals");
+        Call(neutrals, "Bind", dcm); Call(neutrals, "InstallSaves");
+        var pair = own.ToDictionary(p => p.Key, p => p.Key == "Turkey" ? "red" : p.Key == "Egypt" ? "neutral" : p.Value);
+        object grown = Call(choice, "Make", file, pair, new Dictionary<string, string> { ["Egypt"] = "blue" });
+        Check(Id(grown) == Id(turkey), "a joined country leaves the id");
+        foreach (string id in new[] { Id(turkey), Id(turkey).Substring(0, Id(turkey).Length - 1) })
+        {
+            Save(grown, "joined", State(grown, 14), day.AddHours(17), null, id);
+            string path = Path.Combine(saves, id, "joined.json");
+            Check(File.ReadAllText(path).Contains("SestJoined"), "the save has it");
+            page = Page(world, loads);
+            Check(Line(page, "Continue").EndsWith(turkeySides + "."), "listed under the sides of its start: " + Line(page, "Continue"));
+            asked = null;
+            Call(T("Game.Session.Saves"), "LoadUnder", Entry(id, "joined"), world, done);
+            object back = Read(path, asked, out refused);
+            Check(back != null, "read back: " + refused);
+            object with = Get(back, "Definition");
+            var sidesNow = (Dictionary<string, string>)Call(choice, "Lineup", with);
+            Check(Id(with) == id && sidesNow["Turkey"] == "red" && sidesNow["Egypt"] == "blue", "the war with Egypt in it, under the save's own id: " + Id(with) + " for " + id);
+            File.Delete(path); File.Delete(Path.ChangeExtension(path, ".meta.json"));
+        }
 
         // DCM's own delete reaches the save in its own folder.
         Call(T("Game.Session.Saves"), "Delete", newest);

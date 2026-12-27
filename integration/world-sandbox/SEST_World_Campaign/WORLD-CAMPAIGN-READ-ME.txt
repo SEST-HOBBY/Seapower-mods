@@ -27,7 +27,8 @@ are told why: Panama takes 370.33 x 51.25 m (no aircraft carrier), Kiel
 235.5 x 32.5 m, Corinth 17.6 m in width; Suez takes every warship. Kiel,
 Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
 Japan. CanalLimits=0 in plugins\sest_runtime.ini lets every ship through.
-Zoom in to see the canals: the wide map is too coarse for them.
+The canals are drawn as light blue lines on every map (WorldPlaces=0 takes
+them off).
 In a battle, send a ship to the other side of a canal or strait and the turns
 through it are set for you; its formation follows in single file and goes back
 to its stations behind it (CanalWaypoints=0 leaves the turns to you).
