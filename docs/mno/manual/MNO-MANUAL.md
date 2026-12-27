@@ -107,7 +107,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 | Bases | 275 |
 | Force groups | 389 |
 | Patrol routes | 67 |
-| Recruitment (shipyard) entries | 1,828 |
+| Recruitment (shipyard) entries | 1,830 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 63: 55 at sea (task force or submarine) and 8 at air bases, for 22 navies across every theatre |

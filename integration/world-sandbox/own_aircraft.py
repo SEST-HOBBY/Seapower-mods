@@ -330,7 +330,8 @@ OWN = {
         "keys": {
             "WeaponSystems": {"AvailableLoadouts": "AirToAir,StrikeKh69"},
             # The Kh-35's place in the bay, the author's for a missile as deep.
-            "WeaponSystem1": {"MNO_Kh69Positions": "0,0,0.007"},
+            # KH-58 is the author's Kh-58 place: his SEAD fit spells it in capitals.
+            "WeaponSystem1": {"MNO_Kh69Positions": "0,0,0.007", "KH-58Positions": "0,-0.00,0.001"},
             "WeaponSystem1StrikeKh69": {
                 "SubModelsToHide": "rail_center,rail_inner,rail_outer", "ReadyUpTime": "30", "CoolDownTime": "30",
                 **{f"Station{n}": "mno_kh-69|MNO_Kh69" for n in (1, 2, 3, 4)}},
