@@ -4,7 +4,7 @@
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 214 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 215 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
 
 Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 
@@ -18,7 +18,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Red force accuracy | 54 sourced figures for Russian, Chinese and Iranian units; 49 new photographs, 76 more units pictured | All |
 | Weather data sets | Missions play gridded weather by place and time from a file; sensors read it along each line of sight on the beta. [Guide](mno/WEATHER-DATA-SETS.md) | All; sensors by sight line on Beta |
 | Weather by place in GCO battles | Sensors read Dynamic Campaign Mod's weather where each check happens | Beta |
-| Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default) |
+| Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default, [CT] UNREP Beta on the beta) |
 | Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
 | Sea ice and weather in the mission editor | The map shows the sea ice of the mission's date and the weather; a panel at its lower left adds and changes weather zones. [Guide](mno/WEATHER-IN-THE-EDITOR.md) | Beta |
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |

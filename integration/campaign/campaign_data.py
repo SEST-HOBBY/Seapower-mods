@@ -243,6 +243,11 @@ EXCUSES = {
         "library", "[CT] UNREP: underway and vertical replenishment run in code, with "
         "`#!extend` fittings on the stock replenishment ships; it acts in every mission "
         "and no mission may depend on it"),
+    # Standard on the owner's decision (27 Dec 2026).
+    "ct-unrep-beta": (
+        "library", "[CT] UNREP Beta: the same mod for the game's public beta, with hose "
+        "fittings for MNO's supply ships; it acts in every mission and no mission may "
+        "depend on it"),
     "rats-sensor-views": (
         "library", "R.A.T.S. Sensor Views: sensor board, radar scope and sonar display "
         "windows, code only; it works in every mission and no mission may depend on it"),

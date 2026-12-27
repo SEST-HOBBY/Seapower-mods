@@ -89,13 +89,14 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (177): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (178): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
   3781062859    <<E-3G>>
   3851022357    [CT] TRAM
   3817593145    [CT] UNREP
+  3864104394    [CT] UNREP Beta
   3414146266    A-10A Thunderbolt II
   3855256787    ADM-160-N MALD-N
   3425450153    AH-64 Apache

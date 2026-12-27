@@ -190,12 +190,13 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
   (local)       a squadron a flight comes from   SEST Raptor Squadrons
   (local)       a unit a mission places          SEST Replenishment At Sea
 
-3. INSTALL-WIDE LIBRARIES AND UI (47): ship no file a mission names. Keep them enabled: 1.0 was tested with them, and some are what Keel and MNO Loader run. (Keel and Euromod - Anchorchain
+3. INSTALL-WIDE LIBRARIES AND UI (48): ship no file a mission names. Keep them enabled: 1.0 was tested with them, and some are what Keel and MNO Loader run. (Keel and Euromod - Anchorchain
 Expansion Pack are in list 1: a mod there asks for them. The
 map, salvo and rescue tools are conveniences.)
 
   3851022357    library                          [CT] TRAM
   3817593145    library                          [CT] UNREP
+  3864104394    library                          [CT] UNREP Beta
   3774105087    library                          Automatic SAR
   3839698527    library                          Controls & Settings
   3849094699    library                          DCM Construction Extension

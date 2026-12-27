@@ -191,13 +191,14 @@ there is nothing more to subscribe to.
   (local)       a squadron a flight comes from   SEST Raptor Squadrons
   (local)       a unit a mission places          SEST Replenishment At Sea
 
-3. INSTALL-WIDE LIBRARIES AND UI (20): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
+3. INSTALL-WIDE LIBRARIES AND UI (21): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
 LOAD-ORDER.txt is missing. (Euromod - Anchorchain Expansion Pack and
 R.A.T.S. Keel are in list 1 as well: a mod there asks for them. The map,
 salvo and rescue tools are conveniences.)
 
   3851022357    library                          [CT] TRAM
   3817593145    library                          [CT] UNREP
+  3864104394    library                          [CT] UNREP Beta
   3774105087    library                          Automatic SAR
   3839698527    library                          Controls & Settings
   3849094699    library                          DCM Construction Extension

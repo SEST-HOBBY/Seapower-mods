@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.14 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.15 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 six Task Force campaigns, their missions, briefings and service records,
@@ -32,7 +32,7 @@ Nuclear weapons (new in 1.2.10): 28 small files named *_SEST_nuclear.ini
 under ammunition_overwrite\. Each sets only the blast values of another
 author's nuclear round and copies no author file.
 
-Game versions: 1.2.14 runs on Sea Power's Default Public Version
+Game versions: 1.2.15 runs on Sea Power's Default Public Version
 (0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
 The two land add-ons of the world campaign, DCM: Expanded Ground Forces
 (3847479552) and DCM Construction Extension (3849094699), are Required

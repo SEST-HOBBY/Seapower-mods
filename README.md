@@ -3,11 +3,11 @@
 The source of **Modern Naval Operations (MNO)**, a modernisation and integration mod for
 **Sea Power: Naval Combat in the Missile Age**: custom loadouts, upgrade variants,
 cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
-**212 Workshop mods** and shipped as one Workshop item.
+**213 Workshop mods** and shipped as one Workshop item.
 
 **Published on Steam · MNO 1.2.14** · [Release record](docs/releases/1.2.14/README.md) · [What changed](docs/releases/1.2.14/STEAM-CHANGE-NOTE.txt) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
 
-- **Standard** uses 214 entries including MNO Loader, MNO and 212 Workshop items. [Required Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) covers the standard setup.
+- **Standard** uses 215 entries including MNO Loader, MNO and 213 Workshop items. [Required Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) covers the standard setup.
 - **Land warfare** in Global Command Operations comes with two Required Items: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) (buy divisions and send them to a front) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) (build bases, power plants and defences). Start a new campaign to use them.
 - **Campaigns**: Global Command Operations, the world campaign for Dynamic Campaign Mod (275 bases, 389 forces, 67 patrols) and six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 - **Offline encyclopedia** opens from the installed mod folder via `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. No local server or Python is needed.

@@ -845,6 +845,11 @@
    "title": "[CT] UNREP"
   },
   {
+   "id": "3864104394",
+   "supplies": "library",
+   "title": "[CT] UNREP Beta"
+  },
+  {
    "id": "3774105087",
    "supplies": "library",
    "title": "Automatic SAR"
@@ -20359,7 +20364,7 @@
   }
  },
  "stats": {
-  "required_items": 212,
+  "required_items": 213,
   "units_named": 3614,
   "units_from_required_items": 2015,
   "names_that_are_not_units": 211,
@@ -20533,6 +20538,7 @@
   "3491248180": "The Royal Navy",
   "3851022357": "[CT] TRAM",
   "3817593145": "[CT] UNREP",
+  "3864104394": "[CT] UNREP Beta",
   "3774105087": "Automatic SAR",
   "3839698527": "Controls & Settings",
   "3849094699": "DCM Construction Extension",
