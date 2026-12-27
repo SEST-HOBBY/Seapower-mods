@@ -664,6 +664,19 @@ Stock and depots cannot be hit in a battle that is played. View only;
 before the UI library is up. `tests/BaseDamageTests.cs` opens DCM's own report
 window; a save as last argument lists every report, message and base it changes.
 
+`runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
+missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
+file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the
+map at 85 kn and sixteen missiles counted as one weak one. A box is told by its
+file: its submunition launchers release one round that flies at least twice as
+fast. `UnitCatalog.Weapon` gives it the round's flight facts and the power of all;
+at the release point the boxes become rounds (postfix on `ShootersEngaged`), and a
+box already flying in a save does at the next step. `PalletStrikes=0` leaves it out.
+`runtime/SalvosFlyOn.cs` moves missiles in flight on by the hours a played battle
+took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
+step lands them. Aircraft, ships and the clock stay as DCM has them.
+`SalvosFlyOn=0` leaves it out. Both in `tests/PalletStrikesTests.cs`.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's

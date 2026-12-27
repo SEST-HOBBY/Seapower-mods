@@ -155,6 +155,14 @@
   "base damage in reports and on the map": {
    "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
    "unchanged": []
+  },
+  "missiles in flight after a battle": {
+   "does": "moves the missiles on the campaign map along their route by the hours a played battle took, with the campaign's own movement, never to the target itself",
+   "unchanged": []
+  },
+  "missiles dropped in pallets": {
+   "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
+   "unchanged": []
   }
  },
  "images": {

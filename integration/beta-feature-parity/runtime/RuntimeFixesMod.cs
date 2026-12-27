@@ -324,6 +324,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the map says nothing of a struck base (BaseDamage.cs). Any DCM
 			// campaign; view only; binds DCM on its own, never throws into it.
 			if (Policy.TextOption(lines, "BaseDamage", "1") == "1") BaseDamage.Start(assembly);
+			// Default on: PalletStrikes=0 in [Runtime] leaves Dynamic Campaign Mod
+			// reading a missile pallet (Rapid Dragon and MNO's own) as one missile
+			// at the 85 knots it sinks at. On, its strikes fly and count the
+			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
+			// its own, never throws into it.
+			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: SalvosFlyOn=0 in [Runtime] leaves missiles on the
+			// campaign map where they were while the player fights a battle, as
+			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
+			// battle took (SalvosFlyOn.cs). Binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "SalvosFlyOn", "1") == "1") SalvosFlyOn.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none
