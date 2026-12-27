@@ -81,6 +81,9 @@ def render():
             f'        internal const string CanalsSha256 = "{hashlib.sha256(canals).hexdigest()}";',
             "        // column, row, metres (below zero)", "        internal static readonly int[] CanalWater = new int[] {"]
     out += ["            " + line for line in rows([v for p in passages for w in p["water"] for v in w], 18)]
+    out += ["        };", "        // The same passages for a battle, as points of the game's terrain edits: column, row, metres (below zero);",
+            "        // longitude (column + 2)/240 - 180, latitude 90 - (row + 2)/240.", "        internal static readonly int[] CanalChannels = new int[] {"]
+    out += ["            " + line for line in rows([v for p in passages for w in p.get("channel", []) for v in w], 18)]
     out += ["        };", "        // The way of ships from sea to sea: latitude, longitude.",
             "        internal static readonly double[][] CanalWays = new double[][] {"]
     for passage in passages:

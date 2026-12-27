@@ -77,6 +77,8 @@ reaches Panama directly. A group with a ship too big for Panama, Kiel or Corinth
 and you are told why: no aircraft carrier fits Panama. Kiel, Corinth and the Kanmon Strait
 are closed to the enemies of Germany, Greece and Japan; the rest are open to both sides, as
 the treaties have it (CanalLimits=0 lets every ship through).
+In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
+straight from waypoint to waypoint there: set one at each bend, and send them in single file.
 Frame rate, stable public beta: in battles with many units the game worked out the reach of
 the same missiles again and again. MNO now uses an answer again for a moment (RangeMemo=0
 turns it off).

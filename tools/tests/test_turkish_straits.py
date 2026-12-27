@@ -57,6 +57,27 @@ class TurkishStraitsTests(unittest.TestCase):
                 queue += [to for to in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if to in water]
             self.assertEqual(seen, water, canal['name'])
 
+    def test_a_battle_has_room_for_ships(self):
+        """Points 1/240 degree apart in the game's terrain edits: at every place on a dug canal three abreast or more."""
+        for canal in self.canals:
+            points = {(x, y) for x, y, _ in canal.get('channel', [])}
+            self.assertEqual(len(points), len(canal.get('channel', [])), canal['name'])
+            self.assertTrue(all(depth <= -15 for _, _, depth in canal.get('channel', [])), canal['name'])
+            if canal['name'] not in ('Suez Canal', 'Panama Canal', 'Kiel Canal', 'Corinth Canal'):
+                continue
+            near = lambda lat, lon: (round((lon + 180) * 240 - 2), round((90 - lat) * 240 - 2))
+            # Both sides of the gate, or of Suez's northern cut, along the canal's own line.
+            south, north = {'Suez Canal': (30.65, 31.2), 'Panama Canal': (8.99, 9.1), 'Kiel Canal': (53.93, 54.34), 'Corinth Canal': (37.925, 37.955)}[canal['name']]
+            seen = 0
+            for (lat1, lon1), (lat2, lon2) in zip(canal['way'], canal['way'][1:]):
+                for step in range(201):
+                    lat, lon = lat1 + (lat2 - lat1) * step / 200, lon1 + (lon2 - lon1) * step / 200
+                    if south < lat < north:
+                        seen += 1
+                        x, y = near(lat, lon)
+                        self.assertGreaterEqual(len(points & {(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}), 5, f"{canal['name']} at {lat:.3f}, {lon:.3f}")
+            self.assertGreater(seen, 100, canal['name'])
+
     def test_the_locks_have_their_published_size(self):
         self.assertEqual({c['name']: c['limit'] for c in self.canals if c.get('limit')},
                          {'Panama Canal': [370.33, 51.25], 'Kiel Canal': [235.5, 32.5], 'Corinth Canal': [0, 17.6]})
