@@ -1,12 +1,16 @@
-# Mod list of Modern Naval Operations 1.2.14
+# Mod list of Modern Naval Operations 1.2.15
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
-These are the 212 Workshop mods that MNO needs besides MNO Loader, what each one is for and who made it. Steam offers them all when you subscribe to MNO.
+These are the 213 Workshop mods that MNO needs besides MNO Loader, what each one is for and who made it. Steam offers them all when you subscribe to MNO.
 
 The first column is the place in the load order. To set the order, press Load next to "MNO recommended order" in the Mod Manager.
 
 ## What changed
+
+### MNO 1.2.15
+
+- Joined: \[CT\] UNREP Beta. Resupply at sea for the game's public beta. Keep it above \[CT\] UNREP and keep both on: each game version uses its own.
 
 ### MNO 1.2.14
 
@@ -76,7 +80,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
 | 11 | [Automatic SAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3774105087) | AlbertKJ | Sends helicopters to pick up survivors on their own. |  |
-| 211 | [Controls & Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3839698527) | AGM-114 | The windows and settings pages that \[CT\] UNREP needs. | 1.2 |
+| 212 | [Controls & Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3839698527) | AGM-114 | The windows and settings pages that \[CT\] UNREP needs. | 1.2 |
 | 5 | [Custom Loadout Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711) | L963 | Lets you build and save your own aircraft and ship loadouts. |  |
 | 12 | [Identify Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3790594162) | Yoshi | Extra radio calls for identifying and challenging ships and aircraft. |  |
 | 7 | [R.A.T.S. Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459) | Kanalratte (R.A.T.S.) | The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe. |  |
@@ -86,14 +90,15 @@ The first column is the place in the load order. To set the order, press Load ne
 | 9 | [Sea Power Pop-Out Windows](https://steamcommunity.com/sharedfiles/filedetails/?id=3826396311) | Kanalratte (R.A.T.S.) | Moves the game's windows out onto a second monitor. |  |
 | 8 | [Sea Power Topographic Map](https://steamcommunity.com/sharedfiles/filedetails/?id=3826122523) | Kanalratte (R.A.T.S.) | Land heights and sea depths on the tactical map. |  |
 
-## Campaign and resupply (6)
+## Campaign and resupply (7)
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
 | 210 | [\[CT\] TRAM](https://steamcommunity.com/sharedfiles/filedetails/?id=3851022357) | AGM-114 | Reloads missile launchers at sea, with \[CT\] UNREP. | 1.2 |
-| 212 | [\[CT\] UNREP](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145) | AGM-114 | Resupply at sea: what each ship has left, and transfers by hose and by helicopter. | 1.2 |
-| 214 | [DCM Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) | Unborn | Buildings, installations and garrisons for the campaign. | 1.2.11 |
-| 213 | [DCM: Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) | FancyMelon | Buy divisions in the campaign and send them to a front of the land war. | 1.2.11 |
+| 213 | [\[CT\] UNREP](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145) | AGM-114 | Resupply at sea: what each ship has left, and transfers by hose and by helicopter. | 1.2 |
+| 211 | [\[CT\] UNREP Beta](https://steamcommunity.com/sharedfiles/filedetails/?id=3864104394) | AGM-114 | Resupply at sea for the game's public beta. Keep it above \[CT\] UNREP and keep both on: each game version uses its own. | 1.2.15 |
+| 215 | [DCM Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) | Unborn | Buildings, installations and garrisons for the campaign. | 1.2.11 |
+| 214 | [DCM: Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) | FancyMelon | Buy divisions in the campaign and send them to a front of the land war. | 1.2.11 |
 | 13 | [Dynamic Campaign Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3813157776) | Bungalow | The campaign engine. Global Command Operations (GCO) runs on it. |  |
 | 180 | [RE-power: the resupply mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271) | Müllermeier | Supply ships and resupply at sea. |  |
 

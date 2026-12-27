@@ -55,7 +55,7 @@ from urllib.request import Request, urlopen
 WIKI = "https://commons.wikimedia.org/wiki/"
 INDEX = "https://commons.wikimedia.org/w/index.php"
 THUMB = "https://commons.wikimedia.org/w/thumb.php"
-UA = "MNO-gallery-photo-fetch/1.0 (Wikimedia Commons attribution check; python-urllib)"
+UA = "gallery-photo-fetch/1.0 (licence and credit check; python-urllib)"
 MAX_WIDTH = 1920
 PER_TARGET = 8
 STANDARD_WIDTHS = (960, 1280, 1920)   # Wikimedia's listed thumbnail widths we use (w.wiki/GHai)

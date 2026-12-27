@@ -66,14 +66,16 @@ static class BaseDamageTests
             var call = (IMethodCallMessage)message;
             var returns = ((MethodInfo)call.MethodBase).ReturnType;
             string unit = call.InArgs.Length > 0 ? call.InArgs[0] as string ?? "" : "";
-            object value = call.MethodBase.Name == "Ship" ? New("Core.Data.ShipSpec") : call.MethodBase.Name == "Aircraft" ? New("Core.Data.AircraftSpec")
-                : call.MethodBase.Name == "Weapon" ? New("Core.Data.WeaponSpec") : returns == typeof(string) ? unit
+            object value = call.MethodBase.Name == "Ship" ? New("Core.Data.ShipSpec") : call.MethodBase.Name == "Aircraft" ? Bomber()
+                : call.MethodBase.Name == "Weapon" ? Warhead() : returns == typeof(string) ? unit
                 : returns.IsValueType && returns != typeof(void) ? Activator.CreateInstance(returns) : null;
             return new ReturnMessage(value, null, 0, call.LogicalCallContext, call);
         }
     }
     static object BlankOf(string type) => new Blank(type).GetTransparentProxy();
     static bool Nothing() => false;
+    static object Bomber() { object a = New("Core.Data.AircraftSpec"); ((IList)Get(a, "Loadouts")).Add(New("Core.Data.LoadoutSpec")); return a; }
+    static object Warhead() { object w = New("Core.Data.WeaponSpec"); Set(w, "Land", true); Set(w, "Power", 250.0); return w; }
 
     static object definition, state, sim;
     static readonly DateTime Noon = new DateTime(2028, 10, 1, 12, 0, 0, DateTimeKind.Utc);
@@ -248,6 +250,88 @@ static class BaseDamageTests
         Running("the map");
     }
 
+    // ---- Strikes DCM settles itself ----------------------------------------
+
+    // Rounds on their way to a base, let go by a flight (cruise missiles,
+    // pallets) or by a group of ships.
+    static object Salvo(string side, string at, string name, string weapon, int count, bool ships)
+    {
+        object salvo = New("Core.State.Salvo");
+        Set(salvo, "Id", ++engagement * 1000); Set(salvo, "SideId", side); Set(salvo, "Name", name); Set(salvo, "Weapon", weapon); Set(salvo, "Count", count);
+        Set(salvo, "BaseId", at); Set(salvo, "LaunchedAt", Noon.AddHours(-1)); Set(salvo, "UnitIni", "carrier_aircraft"); Set(salvo, "Aircraft", ships ? 0 : 4); Set(salvo, "GroupId", ships ? 999 : 0);
+        return salvo;
+    }
+    static object Bombers(string side, string name)
+    {
+        object flight = New("Core.State.Flight");
+        Set(flight, "Id", ++engagement * 1000); Set(flight, "SideId", side); Set(flight, "Name", name); Set(flight, "UnitIni", "bomber");
+        ((IDictionary)Get(flight, "Weapons"))["bomb"] = 40;
+        for (int i = 0; i < 4; i++) { object frame = New("Core.State.Airframe"); Set(frame, "UnitIni", "bomber"); ((IList)Get(flight, "Airframes")).Add(frame); }
+        ((IList)Get(state, "Flights")).Add(flight);
+        return flight;
+    }
+
+    // Every way DCM settles a strike, from either side: the report that opens
+    // by itself, the message, the map.
+    static void Strikes()
+    {
+        var find = T("Core.Sim.MessageLog").GetMethod("ReportOf", All);
+        Func<object, object> opens = m => find.Invoke(null, new[] { state, m });
+        Func<string, List<object>> all = list => Items(Get(state, list));
+        object by = null;
+        var kinds = new Dictionary<string, Action<string, string, string>>
+        {
+            ["cruise missiles from aircraft"] = (side, at, name) => Call(by, "Arrive", Salvo(side, at, name, "cruise_missile", 12, false)),
+            ["missile pallets"] = (side, at, name) => Call(by, "Arrive", Salvo(side, at, name, "usaf_rd_box16", 16, false)),
+            ["cruise missiles from ships"] = (side, at, name) => Call(by, "Arrive", Salvo(side, at, name, "cruise_missile", 12, true)),
+            ["bombs"] = (side, at, name) => Call(by, "Strike", Bombers(side, name), BaseOf(at)),
+        };
+        foreach (var kind in kinds)
+            foreach (bool ours in new[] { true, false })
+            {
+                string at = ours ? Red : Blue, why = kind.Key + (ours ? " on the enemy" : " on us");
+                War(); by = Get(sim, "Strikes");
+                Armed(true);
+                kind.Value(ours ? "blue" : "red", at, "Falcon 4");
+                object report = all("Reports").Single(), told = all("Feed").Single(m => (string)Get(m, "SideId") == "blue" && ((string)Get(m, "Text")).Contains(" strike on "));
+                Check(!(bool)Get(report, "Seen"), why + ": the report opens by itself");
+                object window = Window(sim, report);
+                Check((string)Get(window, "Stamp") == "RUNWAY OUT 48 H", why + ": the front page says so: " + Get(window, "Stamp"));
+                Check(((string)Get(window, "BoldLine")).StartsWith(NameOf(at).ToUpperInvariant() + "'S RUNWAY OUT FOR 48 H"), why + ": " + Get(window, "BoldLine"));
+                Check(((string)Call(MapDamage(at, null), "get_Line")).StartsWith("RUNWAY OUT 48 H"), why + ": the map has it");
+                Check(opens(told) == report, why + ": the message opens the report: " + Get(told, "Text"));
+                string page = Page(window);
+                Armed(false);
+                Check(opens(told) == null, why + ": DCM's message opens nothing");
+                Check(Page(Window(sim, report)) == page, why + ": DCM's own page is left alone");
+                Armed(true);
+                // DCM's "my command" filter still decides without the report.
+                Call(R("BaseDamage"), "BeforeOfHisCommand"); Check(opens(told) == null, why + ": the filter of the messages stays DCM's"); Call(R("BaseDamage"), "AfterOfHisCommand");
+                Check(opens(told) == report, why + ": and after it the message opens the report");
+                Running(why);
+            }
+
+        // Two flights on one base in the same minute, and one stopped short.
+        War(); by = Get(sim, "Strikes");
+        foreach (string name in new[] { "Falcon 4", "Falcon 5" }) kinds["cruise missiles from aircraft"]("blue", Red, name);
+        foreach (string name in new[] { "Falcon 4", "Falcon 5" })
+            Check((string)Get(Get(opens(all("Feed").Single(m => ((string)Get(m, "Text")).StartsWith(name + ": "))), "StrikeFacts"), "Flight") == name, name + "'s message opens its own report");
+        object late = all("Feed").First(); Set(late, "At", Noon.AddHours(5));
+        Check(opens(late) == null, "a strike of another time is not it");
+
+        // A port with a depot: the report and the map have the depot too.
+        War(); by = Get(sim, "Strikes");
+        object port = Items(Get(definition, "bases")).First(b => (string)Get(b, "side") == "red" && Call(state, "IsDepot", b) is true && Call(definition, "ColocatedAirfield", b) == null);
+        kinds["cruise missiles from ships"]("blue", (string)Get(port, "id"), "Test group");
+        Check(((string)Get(Window(sim, all("Reports").Single()), "BoldLine")).Contains("DEPOT'S OUTPUT −25 % FOR 2 DAYS"), "the front page has the depot");
+        Marks((string)Get(port, "id"), null, "DEPOT −25 %", "Depot output −25 % until 3 Oct 12:00Z.", "the map has the depot");
+        Running("strikes");
+
+        Func<string, string, string, bool, bool> tells = (message, told, target, site) => (bool)Call(R("BaseDamageRules"), "TellsOf", message, told, target, site);
+        Check(tells("Falcon 4: Air strike on Tula refinery: Tula refinery hit; none of the 4 aircraft was stopped.", "Tula refinery burns.", "Tula refinery", true), "a place the Admiralty named: by its name");
+        Check(!tells("Falcon 4: Air strike on Tula refinery north: hit.", "Tula refinery burns.", "Tula refinery", true) && !tells("Air strike on X: a.", "", "X", false) && !tells("Air strike on X: a.", "Air strike on X: b.", "X", false), "and nothing else");
+    }
+
     // ---- A save ----------------------------------------------------------
 
     static string Saved(string file)
@@ -273,6 +357,16 @@ static class BaseDamageTests
         var find = T("Core.Sim.MessageLog").GetMethod("ReportOf", All);
         foreach (object message in Items(Get(saved, "Feed")).Where(m => ((string)Get(m, "Text") ?? "").Contains(" in the battle: its runway out")))
             shown += "\n  message \"" + Get(message, "Text") + "\" opens " + (find.Invoke(null, new[] { saved, message }) is object r ? "report " + Get(r, "EngagementId") : "nothing");
+        int strikes = 0, linked = 0;
+        var his = T("Core.Sim.MessageLog").GetMethods(All).Single(m => m.Name == "OfHisCommand" && m.GetParameters()[1].ParameterType == T("Core.State.SideMessage"));
+        foreach (object message in Items(Get(saved, "Feed")).Where(m => ((string)Get(m, "Text") ?? "").Contains(" strike on ")))
+        {
+            Armed(false); object before = his.Invoke(null, new[] { saved, message });
+            Armed(true); Check(before.Equals(his.Invoke(null, new[] { saved, message })), "DCM's \"my command\" filter is unchanged: " + Get(message, "Text"));
+            strikes++;
+            if (find.Invoke(null, new[] { saved, message }) is object r && Get(r, "Strike") != null) { linked++; Check(((string)Get(message, "Text")).Contains((string)Get(r, "StrikeOn")), "its own strike: " + Get(message, "Text")); }
+        }
+        shown += "\n  " + linked + " of " + strikes + " messages with a strike open its report; " + Items(Get(saved, "Reports")).Count(x => Get(x, "Strike") != null) + " strike reports in the save";
         state = saved;
         foreach (object b in Items(Get(definition, "bases")))
         {
@@ -313,7 +407,7 @@ static class BaseDamageTests
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", Path.GetFullPath(args[3]));
         Call(R("BaseDamage"), "Install", dcm);
         Running("installed");
-        War(); Reports(); Messages(); MapMarks();
+        War(); Reports(); Messages(); MapMarks(); Strikes();
         return args.Length > 4 ? Saved(Path.GetFullPath(args[4])) : "";
     }
 }

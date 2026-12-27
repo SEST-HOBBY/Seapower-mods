@@ -105,9 +105,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 | Item | Number |
 |---|---|
 | Bases | 275 |
-| Force groups | 389 |
+| Force groups | 390 |
 | Patrol routes | 67 |
-| Recruitment (shipyard) entries | 1,828 |
+| Recruitment (shipyard) entries | 1,831 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 63: 55 at sea (task force or submarine) and 8 at air bases, for 22 navies across every theatre |
@@ -122,12 +122,14 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 **Africa and Antarctica.** Five African navies are in the world: Morocco, Nigeria and Kenya with the coalition, Algeria and South Africa with Red. The sides are a design choice, as all of GCO's are: the game has two sides and no neutrals, Algeria is armed almost wholly from Russia, and South Africa, which is non-aligned, exercises at sea with Russia and China. The collection has no ships or aircraft of these five nations, so each force uses the type the nation operates where another navy's copy exists (Algeria's Kilos, Morocco's FREMM, South Africa's Gripens and Type 209 boats, Nigeria's ex-US cutters and JF-17s) and the closest type where none does (an Anzac frigate for South Africa's Valour class). Around them are the real foreign bases: Ascension Island, the Canary Islands, Mayotte, Manda Bay, Agalega, Mogadishu and Berenice for the coalition, and Russia's detachments in Libya and the Sahel. Port Sudan as a Russian logistics point is an assumption: that agreement has not opened. Antarctica has the logistics airfields of nations already in the war (McMurdo, Rothera, Teniente Marsh, Troll, Novolazarevskaya, Zhongshan) and no forces: the Antarctic Treaty forbids military bases there, and on 1 October the sea ice is at its widest.
 
+**New to it?** Pick **Tutorial** on GCO's first page. Fourteen short lessons at Souda Bay in Crete teach the clock, sailing, weather, searching, battles, costs, intelligence, air strikes, landings, supply, the land war, the Shipyard and how the war is won. Each lesson opens only the orders it needs, and the enemy waits until you have finished. After that the whole war is yours, as Theatre Commander on Easy. The tutorial has its own saved games, so your careers are not touched. It takes about an hour and a half and needs Dynamic Campaign Mod 1.0.7 or later (`WorldTutorial=0` under `[Runtime]` removes the row).
+
 **How to start it.**
 
 1. Open **Campaigns**.
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
 3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO and its regional campaigns only (`WorldSideChoice=0` under `[Runtime]` removes it).
-   - **Choose nations**, just below, lets you fill out Red and Blue yourself: click a nation to make it Blue, Red or neutral, then **Use these sides**. A neutral nation takes no part in the war and only its name stays on the map. Bases a nation keeps on the soil of a new enemy are closed and their forces go home to its nearest base. Each line-up keeps its own saved games, and line-ups with saves are offered again on this page. Needs Dynamic Campaign Mod 1.0.7 or later (`WorldNationSides=0` under `[Runtime]` removes it).
+   - **Choose nations**, just below, lets you fill out Red and Blue yourself: click a nation to make it Blue, Red or neutral, then **Use these sides**. A neutral nation stays out of the war, with only its name on the map, unless one side wins it over (see Campaign score). Bases a nation keeps on the soil of a new enemy are closed and their forces go home to its nearest base. **Continue** and **Load** on the first page have the saved games of every line-up, each with its sides, and line-ups with saves are offered again on this page. Needs Dynamic Campaign Mod 1.0.7 or later (`WorldNationSides=0` under `[Runtime]` removes it).
 4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 63 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
    - The chart beside the starts shows the bases nearest the chosen start. Where two bases lie so close that their names would print over each other, SEST keeps the nearer base's name and leaves the other as a square without a name (`WorldStartChart=0` under `[Runtime]` shows Dynamic Campaign Mod's chart unchanged).
    - Officers' ranks, strengths and flaws on the Career pages, and many of the names and portraits, are Dynamic Campaign Mod's own; MNO adds to them (below). Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no navy for 21 of GCO's nations (India, Spain, Thailand, Iran, Pakistan and others); MNO gives each its own name, ranks and officers' names. A Russian officer gets the Soviet Navy's instead (shown as the Russian Navy, below), as GCO's Russian fleets do, and serves under its flag in the organisation chart (`WorldRussianNavy=0` under `[Runtime]` gives new Russian officers the PLA Navy's again; a Career already started keeps its navy).
@@ -171,7 +173,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
   | 8 | Theatre Commander | 10,500 |
 
 - **Admiralty assignments.** Accept assignments in the Admiralty: escort, shadowing, area control and operations. They can reward renown and credits when their stated conditions are met. What is offered depends on the situation. Routine sailing and leaving a battle do not earn task rewards.
-- **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Costs, unlocks and limits are Dynamic Campaign Mod's own.
+- **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Unlocks and limits are Dynamic Campaign Mod's own, and so are costs, with one change: a ship without weapons costs at least a quarter of her standard weapons (Dynamic Campaign Mod leaves most modern hulls at 1 point). A Career that starts with ships gets 4,375 points for them instead of 3,500, so it can buy as many modern ships. Ships you own, orders already placed and points in hand stay as they are. `WorldHullPrices=0` in `sest_runtime.ini` leaves this out.
 - **Supply.** Fuel and ammunition are physical stocks. Depots produce them. Convoys move them. Airlift carries ammunition. Replenishment ships support forces at sea. Raise an exposed base's supply priority and escort its deliveries. A purchase gives you a hull; keeping it supplied is a separate job.
 - **Extra airfields.** 40 additional airfields start at quarter stock. They add no income, production depots or extra aircraft.
 - **Fly Out (Career).** A Career officer who commands a task force or an air base can move to another start zone after the campaign has begun. Press **Fly Out** beside *Economy* on the campaign map and choose a zone: your own navy's zones come first, then the allied navies' zones. You take command of a group of ours already in that zone (the nearest within 600 nm that fits: a surface group for a task force zone, a submarine group for a submarine zone) or of the air base itself. Your present ships stay where they are with their own commander, and nothing sails or is bought. Your rank and promotion points stay with you. Dynamic Campaign Mod files its own "New orders" paper and a *Reassigned* line in the Service Record, and HQ offers the zone's opening order. You can fly out once every 3 campaign days, not while a promotion waits and not in fast forward. From task group command up, your post changes only by promotion. Under `[Runtime]`: `WorldRestation=0` removes the button, `WorldRestationDays` sets the wait (0 = none) and `WorldRestationOrders=0` leaves out the opening order.
@@ -290,6 +292,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 |---|---|---|
 | Paused battle preparation | On | Seen on the owner's PC on Build 261204b (15 December) |
 | F11 World Operations (Overview, Forces, Combat Costs, Service) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
+| Satellite picture in the campaign weather panel and on the mission editor's globe | On | Built and tested in automated checks, awaiting PC confirmation |
+| Storms that cross a mission | On | Built and tested in automated checks, awaiting PC confirmation |
 | Placed storms and the battle Weather layer | On | Built and tested in automated checks, awaiting PC confirmation |
 | Local battle weather in every Dynamic Campaign Mod battle | On | Built and tested in automated checks, awaiting PC confirmation |
 | Sea ice on the campaign map and in battles | On | Drawn on the GCO globe on the owner's PC on Build 261204b (15 December); in battles awaiting PC confirmation (R15 drew it in a polar battle, on another build) |
@@ -332,6 +336,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Campaign score (GCO).** Blue and Red each have a running score: enemy shipping and warships destroyed and supplies delivered add to it; your own shipping lost and neutral ships you sink take from it. If you left countries neutral with **Choose nations**, each has an opinion from -100 to +100. Enemy supply ships are worth more afloat: once no enemy warship fit to help is within 20 nm, bring a warship within 2 nm of one and leave the battle, and she is taken over (60 points for a merchant instead of 20, and she joins your merchant fleet if it has gaps). One left crippled and stopped is abandoned (40 points). The enemy can do the same to yours. Battles resolved automatically have neither. Sinking neutral ships costs goodwill, above all with the countries nearby. Winning battles off a country's coast, or keeping warships within 60 nm of its bases while no enemy warship is there, wins it. From +40 it reports enemy ships off its coast and sends credits every day (no credits in a Career); the enemy gets the same from its own friends. The score is part of each saved game (`WorldScore=0` under `[Runtime]` removes it all). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
+**Neutral countries that join the war (GCO).** In a war with your own sides, a neutral country whose opinion of a side stays at 75 or more for three days joins the war on that side, with all its bases, ships and aircraft. A message tells you three days ahead, for the enemy's side too, so you can still win its goodwill back: show warships off its coast with no enemy there, spare neutral ships, and win battles near it. At most two countries join at a time. The campaign map loads once when they do, and an autosave is made just before. A country with American bases on its soil joins only the American side. F11 lists who is about to join and who has. `WorldNeutralsJoinAt` in `sest_runtime.ini` makes it easier or harder; `WorldNeutralsJoin=0` keeps everyone out.
+
 **Nuclear weapons (GCO).** Both sides start conventional, and all nuclear missiles are locked. A side's missiles are released when it is losing badly (war will down to 30 % of the start and below the enemy's) or when the other side has fired nuclear missiles at it. Yours are then ordered from the menu of a ballistic missile submarine at sea: **Nuclear strike on base**. A hit wrecks the base for about a month, with most aircraft on the ground and most ships in port. It costs you too: 300 points and most of the goodwill of every neutral country for using them first, 50 points for each missile, and the enemy answers in kind about three hours later. An enemy that is losing may fire first. You get an alert for every release, launch at you and impact; F11 shows whose weapons are released. Aircraft never carry nuclear weapons in GCO (`WorldNuclear=0` under `[Runtime]` removes these rules). In missions and the editor nuclear weapons can be used as the scenario allows; their blast now follows the yield of the real warhead and weakens with distance (`NuclearBlast=0` turns the weakening off). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
@@ -371,6 +377,14 @@ Everything after that is Dynamic Campaign Mod's own weather: its lows, gales, cy
 
 **Options.** `WorldClimate=0` gives GCO Dynamic Campaign Mod's own Pacific theatre again. A campaign without a `sest-climate.json` file is never changed.
 
+#### The Satellite picture
+
+**What it does.** Dynamic Campaign Mod's weather panel on the campaign map gets a seventh picture, **Satellite**: cloud as from a satellite, rain coloured by its rate from light blue to yellow, snow in pale cyan, the night side and the sea ice, in one image. It shows the same hour of the same weather as the panel's other pictures, and the panel's timeline, storm cards, isobars and wind streaks work with it.
+
+**How to use it.** Open the campaign map's weather panel. Satellite is the chosen picture the first time; after that your own choice counts. Point at a place to read its weather in words with the rain rate. The mission editor's globe shows the world's weather the same way, for an example day on the mission's date (stable Public Beta).
+
+**Options.** `WorldWeatherMap=0` leaves the panel with Dynamic Campaign Mod's own pictures.
+
 #### Placed storms
 
 **What it does.** A campaign author can place named storms with tracks. They appear inside Dynamic Campaign Mod's own weather: the weather layer, the storm list (past track, forecast points, cone), map hover, battle weather and Dynamic Campaign Mod's route and deck rules all see the same storm. Your saves and Dynamic Campaign Mod's files are not changed. A campaign without placed storms is untouched.
@@ -392,6 +406,12 @@ Hover inside a storm for a readout. The layer moves with the battle clock.
 **How to use it.** In a campaign battle, open the tactical map, open **Layers** and tick **Weather**.
 
 **Options.** `WorldStormsMapLayer=0` removes the menu entry.
+
+#### Storms that cross a mission
+
+**What it does.** In a mission with moving weather (not in Dynamic Campaign Mod battles, whose storms are the campaign's own), a storm that fits the place and the date can cross the map: a typhoon off Luzon in September, a deep low in the Norwegian Sea in January. It starts out of reach, then brings its cloud, wind, sea and rain, and moves on. The tactical map shows its gale ring, rain, core and track with its places in 3, 6 and 12 hours, and the forecast in the Intel screen says when it arrives. Missions with timed or clear weather of their own get none, and neither do saves made before this version.
+
+**Options.** `MissionStorms=0` adds no storms. A storm its author placed in the mission editor (`WX typhoon, 95 kn, moving 320 at 14 kn`) still crosses the map.
 
 #### Local battle weather
 

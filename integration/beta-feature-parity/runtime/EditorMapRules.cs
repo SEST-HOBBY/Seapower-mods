@@ -315,7 +315,7 @@ internal sealed class EditorPreview
 internal static class EditorLabel
 {
     internal static readonly PlacedKind[] Kinds =
-        { PlacedKind.Rain, PlacedKind.Thunderstorm, PlacedKind.Showers, PlacedKind.Thunderstorms, PlacedKind.Mixed, PlacedKind.Fog, PlacedKind.FogPatches, PlacedKind.Snow };
+        { PlacedKind.Rain, PlacedKind.Thunderstorm, PlacedKind.Showers, PlacedKind.Thunderstorms, PlacedKind.Mixed, PlacedKind.Fog, PlacedKind.FogPatches, PlacedKind.Snow, PlacedKind.Cyclone, PlacedKind.DeepLow };
     internal const double SpeedStep = 5, CourseStep = 45;
 
     internal static string Word(PlacedKind kind)
@@ -327,6 +327,8 @@ internal static class EditorLabel
             case PlacedKind.Thunderstorms: return "thunderstorms";
             case PlacedKind.Mixed: return "showers and thunderstorms";
             case PlacedKind.FogPatches: return "fog patches";
+            case PlacedKind.Cyclone: return "cyclone";
+            case PlacedKind.DeepLow: return "deep low";
             case PlacedKind.None: return "";
             default: return kind.ToString().ToLowerInvariant();
         }
@@ -341,8 +343,10 @@ internal static class EditorLabel
     {
         var parts = new List<string>();
         string density = !s.DensityWritten || s.Kind < PlacedKind.Showers ? "" : s.Density <= 0.5 ? "isolated " : s.Density >= 0.95 ? "numerous " : "scattered ";
-        string kind = (s.Intensity > 0 ? "heavy " : s.Intensity < 0 ? "light " : "") + density + Word(s.Kind);
+        bool storm = s.Kind == PlacedKind.Cyclone || s.Kind == PlacedKind.DeepLow;
+        string kind = storm ? Storm(s) : (s.Intensity > 0 ? "heavy " : s.Intensity < 0 ? "light " : "") + density + Word(s.Kind);
         if (kind.Trim().Length > 0) parts.Add(kind.Trim());
+        if (storm && !double.IsNaN(s.WindKn)) parts.Add("winds " + N(s.WindKn) + " kn");
         if (!double.IsNaN(s.RainMmH)) parts.Add(N(s.RainMmH) + " mm");
         if (s.SeaState.HasValue) parts.Add("sea " + s.SeaState.Value.ToString(CultureInfo.InvariantCulture));
         if (s.Wind != null) parts.Add("wind " + s.Wind);
@@ -355,6 +359,22 @@ internal static class EditorLabel
         if (!double.IsInfinity(s.ToSeconds)) parts.Add("until " + Clock(s.ToSeconds));
         return "WX " + string.Join(", ", parts);
     }
+
+    // The author's own words for a whole storm: "typhoon named mina"; the kind alone when it was changed since.
+    private static string Storm(PlacedSettings s)
+    {
+        if (s.Title == null) return Word(s.Kind);
+        string title = s.Title.ToLowerInvariant();
+        int last = title.LastIndexOf(' ');
+        foreach (string words in new[] { title, last > 0 ? title.Substring(0, last) + " named " + title.Substring(last + 1) : title })
+            if (PlacedWeatherText.Parse("WX " + words) is PlacedSettings read && read.Kind == s.Kind && read.Title == s.Title) return words;
+        return Word(s.Kind);
+    }
+
+    // What the panel writes for a zone it has just placed, and how wide it draws it (nm).
+    internal static string Fresh(PlacedKind kind) =>
+        "WX " + Word(kind) + (kind == PlacedKind.Fog ? ", stays" : kind == PlacedKind.Cyclone ? ", winds 90 kn, moving 315 at 15 kn" : kind == PlacedKind.DeepLow ? ", winds 50 kn, moving 045 at 25 kn" : "");
+    internal static double FreshRadius(PlacedKind kind) => kind == PlacedKind.Thunderstorms ? 60 : kind == PlacedKind.Fog ? 25 : kind == PlacedKind.Cyclone ? 100 : kind == PlacedKind.DeepLow ? 130 : 40;
 
     internal static PlacedKind Next(PlacedKind kind) => Kinds[(Array.IndexOf(Kinds, kind) + 1) % Kinds.Length];
 

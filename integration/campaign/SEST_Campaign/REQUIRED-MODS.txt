@@ -201,13 +201,14 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (19), and left in the order
+Also enabled while this was built (20), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
 
 3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
+3864104394    library                          [CT] UNREP Beta
 3774105087    library                          Automatic SAR
 3839698527    library                          Controls & Settings
 3849094699    library                          DCM Construction Extension

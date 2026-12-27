@@ -25,7 +25,10 @@ namespace Sest.RuntimeFixes;
 //    under RESULT each runway with the time it is repaired, what else the base
 //    lost (defences, aircraft on the ground), and other bases that lost some.
 //    Made when the report opens, so reports already in a save have it too.
-// 2. The message about the runway opens that battle's report.
+// 2. The message about the runway opens that battle's report, and the message
+//    about a strike its strike's: DCM links neither. In a career that is also
+//    the way to the report of a strike on another commander's base, which DCM
+//    does not open by itself.
 // 3. The map: a line under a struck base's name with the hours left, a yellow
 //    cross at its marker, the times in its tooltip. Runways and depots, from
 //    battles and strikes alike.
@@ -79,6 +82,7 @@ internal static class BaseDamage
             BindReport(a);
             Report.On = true;
             Api.Postfix(buildPaper, typeof(BaseDamage), nameof(AfterBuildPaper), HarmonyId);
+            Api.Hooks(ofHisCommand, typeof(BaseDamage), nameof(BeforeOfHisCommand), nameof(AfterOfHisCommand), HarmonyId);
             Api.Postfix(reportOf, typeof(BaseDamage), nameof(AfterReportOf), HarmonyId);
         }
         catch (Exception ex) { Report.Stop(ex); }
@@ -137,9 +141,9 @@ internal static class BaseDamage
 
     // ------------------------------------------------ the report
 
-    private static MethodInfo buildPaper, reportOf, paragraph;
+    private static MethodInfo buildPaper, reportOf, ofHisCommand, paragraph;
     private static PropertyInfo modelReport, stamp, resultLines, resultTitle, resultText, effectTitle, playerSide, enemySide;
-    private static FieldInfo modelState, afterBattle, reportAt, reports, strike, lost, lostKinds, lostGroups, messageText, messageAt, messageEngagement, bases, baseId, baseName;
+    private static FieldInfo modelState, afterBattle, reportAt, reports, strike, strikeOn, siteStrike, strikeFacts, strikeFlight, lost, lostKinds, lostGroups, messageText, messageAt, messageEngagement, bases, baseId, baseName;
 
     private static void BindReport(Assembly a)
     {
@@ -152,6 +156,7 @@ internal static class BaseDamage
 
         buildPaper = M(model, "BuildPaper", false, typeof(void), null);
         reportOf = M(Api.Type(a, Core + "Sim.MessageLog"), "ReportOf", true, report, state, message);
+        ofHisCommand = M(Api.Type(a, Core + "Sim.MessageLog"), "OfHisCommand", true, typeof(bool), state, message);
         paragraph = M(Api.Type(a, Core + "Sim.NavalMessage"), "Paragraph", true, typeof(string), typeof(int), typeof(string), typeof(string));
         modelState = F(model, "_state", state);
         modelReport = model.GetProperty("Report", Api.All);
@@ -164,6 +169,10 @@ internal static class BaseDamage
         afterBattle = F(report, "AfterBattle", typeof(List<string>));
         reportAt = F(report, "At", typeof(DateTime));
         strike = F(report, "Strike", typeof(string));
+        strikeOn = F(report, "StrikeOn", typeof(string));
+        siteStrike = F(report, "SiteStrike", typeof(bool));
+        strikeFacts = F(report, "StrikeFacts", Api.Type(a, Core + "State.StrikeFacts"));
+        strikeFlight = F(strikeFacts.FieldType, "Flight", typeof(string));
         playerSide = report.GetProperty("Player", Api.All);
         enemySide = report.GetProperty("Enemy", Api.All);
         if (playerSide?.PropertyType != side || enemySide?.PropertyType != side) throw new MissingMemberException("captured BattleReport.Player and Enemy");
@@ -247,20 +256,32 @@ internal static class BaseDamage
         return At(until);
     }
 
+    // Around MessageLog.OfHisCommand(state, message), DCM's "my command" filter
+    // of the messages. It takes a message with a report for the player's own, so
+    // it must not learn of the strikes' reports: other commanders strike too.
+    private static bool filtering;
+    internal static void BeforeOfHisCommand() => filtering = true;
+    internal static void AfterOfHisCommand() => filtering = false;
+
     // Postfix on MessageLog.ReportOf(state, message): DCM marks the battle's
     // own message with the battle, but not the one about the runway, sent at
-    // the same moment.
+    // the same moment, nor any message about a strike.
     internal static void AfterReportOf(object __0, object __1, ref object __result)
     {
         if (!Report.On || __result != null || __0 == null || __1 == null) return;
         try
         {
             string text = (string)messageText.GetValue(__1);
-            if (text == null || text.IndexOf(BaseDamageRules.Mark, StringComparison.Ordinal) < 0 || (int)messageEngagement.GetValue(__1) != 0) return;
-            var hit = BaseDamageRules.Read(text);
-            if (hit == null) return;
+            if (text == null || (int)messageEngagement.GetValue(__1) != 0) return;
             var when = (DateTime)messageAt.GetValue(__1);
             var list = (IList)reports.GetValue(__0);
+            if (text.IndexOf(BaseDamageRules.StrikeMark, StringComparison.Ordinal) >= 0)
+            {
+                if (!filtering) __result = StrikeReport(list, text, when);
+                return;
+            }
+            var hit = BaseDamageRules.Read(text);
+            if (hit == null) return;
             for (int i = list.Count - 1; i >= 0; i--)
                 if (Math.Abs(((DateTime)reportAt.GetValue(list[i]) - when).TotalMinutes) < 1 && playerSide.GetValue(list[i], null) != null && Hits(list[i]).Any(h => BaseDamageRules.Same(h, hit)))
                 {
@@ -269,6 +290,23 @@ internal static class BaseDamage
                 }
         }
         catch (Exception ex) { Report.Stop(ex); }
+    }
+
+    // The report of the strike a message tells of. Two flights can strike one
+    // base in the same minute with the same result, so the flight's name decides.
+    private static object StrikeReport(IList list, string text, DateTime when)
+    {
+        object found = null;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            object report = list[i];
+            if (!(strike.GetValue(report) is string told) || Math.Abs(((DateTime)reportAt.GetValue(report) - when).TotalMinutes) >= 1 || playerSide.GetValue(report, null) == null
+                || !BaseDamageRules.TellsOf(text, told, (string)strikeOn.GetValue(report), (bool)siteStrike.GetValue(report))) continue;
+            object facts = strikeFacts.GetValue(report);
+            if (facts != null && strikeFlight.GetValue(facts) is string flight && text.StartsWith(flight + ": ", StringComparison.Ordinal)) return report;
+            found = found ?? report;
+        }
+        return found;
     }
 
     // ------------------------------------------------ the map

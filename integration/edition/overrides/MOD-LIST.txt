@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.2.14 - mod list
+MODERN NAVAL OPERATIONS 1.2.15 - mod list
 
-The 212 Workshop mods that MNO needs besides MNO Loader, what each one is
+The 213 Workshop mods that MNO needs besides MNO Loader, what each one is
 for and who made it. Steam offers them all when you subscribe to MNO.
 
 The number in front is the place in the load order. To set the order, press
@@ -9,6 +9,11 @@ the steps.
 
 
 WHAT CHANGED
+
+MNO 1.2.15
+  - Joined: [CT] UNREP Beta. Resupply at sea for the game's public beta.
+    Keep it above [CT] UNREP and keep both on: each game version uses its
+    own.
 
 MNO 1.2.14
   - Left: Anchor Chain. Keel does its job now.
@@ -113,7 +118,7 @@ LOADERS, TOOLS AND WINDOWS (10)
 
   11. Automatic SAR (3774105087), by AlbertKJ
       Sends helicopters to pick up survivors on their own.
- 211. Controls & Settings (3839698527), by AGM-114
+ 212. Controls & Settings (3839698527), by AGM-114
       The windows and settings pages that [CT] UNREP needs. Joined in 1.2.
    5. Custom Loadout Editor (3606134711), by L963
       Lets you build and save your own aircraft and ship loadouts.
@@ -134,17 +139,20 @@ LOADERS, TOOLS AND WINDOWS (10)
       Land heights and sea depths on the tactical map.
 
 
-CAMPAIGN AND RESUPPLY (6)
+CAMPAIGN AND RESUPPLY (7)
 
  210. [CT] TRAM (3851022357), by AGM-114
       Reloads missile launchers at sea, with [CT] UNREP. Joined in 1.2.
- 212. [CT] UNREP (3817593145), by AGM-114
+ 213. [CT] UNREP (3817593145), by AGM-114
       Resupply at sea: what each ship has left, and transfers by hose and by
       helicopter. Joined in 1.2.
- 214. DCM Construction Extension (3849094699), by Unborn
+ 211. [CT] UNREP Beta (3864104394), by AGM-114
+      Resupply at sea for the game's public beta. Keep it above [CT] UNREP
+      and keep both on: each game version uses its own. Joined in 1.2.15.
+ 215. DCM Construction Extension (3849094699), by Unborn
       Buildings, installations and garrisons for the campaign. Joined in
       1.2.11.
- 213. DCM: Expanded Ground Forces (3847479552), by FancyMelon
+ 214. DCM: Expanded Ground Forces (3847479552), by FancyMelon
       Buy divisions in the campaign and send them to a front of the land
       war. Joined in 1.2.11.
   13. Dynamic Campaign Mod (3813157776), by Bungalow

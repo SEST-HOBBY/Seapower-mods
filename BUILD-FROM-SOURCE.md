@@ -4,7 +4,7 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 27 December 2026: Modern Naval Operations 1.2.14
+State of 27 December 2026: Modern Naval Operations 1.2.15
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.4 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.14 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.15 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -56,6 +56,16 @@ The output folder must be outside the repository. Compiler switches, the same in
 builds from the same inputs give the same bytes.
 
 ## Expected results
+
+### MNO 1.2.15 (published 27 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.15/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `9317025620ebd8c3a67d4203eaf99e883856c1eb54d16ed4bd74f3793bf6d087` |
+| `plugins/SEST.ContactsFix.dll` | `7fea44bc7ce0a524343fdfc3ad48fca5c2868e03268a26d47cee50f9b1f7e337` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `a488d112a2da01b293c814662c66f1645f872ff80480542556238cd5cf1a9d20` |
 
 ### MNO 1.2.14 (published 27 December 2026)
 

@@ -8575,6 +8575,7 @@
    "Malaysia": 4,
    "Finland": 4,
    "DDR": 4,
+   "Algeria": 3,
    "Peru": 3,
    "Kazakhstan": 2,
    "Yuktobanian": 2,
@@ -8582,7 +8583,6 @@
    "Bermuda": 2,
    "Morocco": 2,
    "South_Vietnam": 2,
-   "Algeria": 1,
    "South_Africa": 1,
    "Bahrain": 1,
    "Brunei": 1,
@@ -8730,7 +8730,7 @@
    },
    "red Iran": {
     "ships": 12,
-    "aircraft": 10
+    "aircraft": 11
    },
    "red Vietnam": {
     "ships": 2,
@@ -9175,6 +9175,7 @@
   "ins_sea_king_mk42c": "Role Transport, catalogue price USD 30.0M (x1.30)",
   "iqaf_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "ir_il-76md": "Role Transport, catalogue price USD 70.0M (x1.92), SEST choice (the winning file says Role Airliner)",
+  "ir_p-3f": "Role MPA, catalogue price USD 70.0M (x1.17)",
   "ir_su-35": "Role Fighter, generation 4.5, AESA radar",
   "irh_bell-212": "Role ASuW, catalogue price USD 11.2M (x0.83)",
   "iriaa_bell-212": "Role ASuW, catalogue price USD 11.2M (x0.83)",
@@ -10614,8 +10615,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1828,
-  "values": 1834,
+  "catalogue": 1829,
+  "values": 1835,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

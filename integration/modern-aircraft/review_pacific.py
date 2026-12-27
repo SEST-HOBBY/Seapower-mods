@@ -29,10 +29,24 @@ TAURUS_KR = ("The Aviationist, 12 Oct 2024: Republic of Korea Air Force F-15K fi
              "https://theaviationist.com/2024/10/12/rokaf-shows-rare-taurus-kepd-alcm-live-fire/")
 HARPOON_KR = ("MilitaryLeak, 5 Apr 2020: F-15K Slam Eagle, armed with AGM-84 Harpoon and SLAM-ER",
               "https://militaryleak.com/2020/04/05/republic-of-korea-air-force-f-15k-slam-eagle-fighter-aircraft")
+SLAMER_KR = ("The Aviationist, 4 Apr 2014: F-15K carrying the AGM-84H SLAM-ER",
+             "https://theaviationist.com/2014/04/04/f-15k-slam-er/")
+SLAMER = ("AGM-84H/K SLAM-ER (Wikipedia): 674.5 kg, 270 km; South Korea and Turkey among the users",
+          "https://en.wikipedia.org/wiki/AGM-84H/K_SLAM-ER")
+F15K_ARMS = ("Boeing F-15K Slam Eagle (Military Wiki): GBU-54 Laser JDAM in its list of weapons",
+             "https://military-history.fandom.com/wiki/Boeing_F-15K_Slam_Eagle")
+HACM = ("Army Recognition, Oct 2026: HACM flight testing starts in Australia, released from a RAAF F/A-18F",
+        "https://www.armyrecognition.com/news/aerospace-news/2026/"
+        "u-s-air-force-starts-hacm-hypersonic-cruise-missile-testing-in-australia-for-long-range-strike")
+HACM_NDS = ("Australia's 2026 National Defence Strategy: HACM to be accelerated and integrated on the F/A-18F",
+            "https://en.wikipedia.org/wiki/2026_National_Defence_Strategy")
+AAM5 = ("Militarnyi: the AAM-5 has armed the F-15J since 2004, and the F-15JSI is to carry it",
+        "https://militarnyi.com/en/news/japanese-f-2-fighter-jets-equipped-with-new-aam-5-air-to-air-missiles/")
 KF21 = ("The Aviationist, 23 Sep 2026: first production KF-21 Boramae delivered",
         "https://theaviationist.com/2026/09/23/first-production-kf-21-boramae-delivered-to-rokaf/")
 
 GPS = {"Type": "Radar", "SystemName": "GPS_Receiver", "Mount": "Dummy", "ModuleType": "Sensor"}
+LASER_POD = {"Type": "LaserDesignator", "SystemName": "AN/AAQ-28", "Mount": "Dummy", "ModuleType": "Sensor"}
 LINK_79 = {"Type": "Radar", "SystemName": "AAM_Datalink_AN/APG-79", "Mount": "Dummy", "ModuleType": "Sensor"}
 
 UNIT_KEYS = {
@@ -40,7 +54,10 @@ UNIT_KEYS = {
         "keys": {
             "SensorSystems": {"NumberOfSensorSystems": "7"},
             "SensorSystem7": LINK_79,
-            "WeaponSystem1": {"AssociatedSensors": "SensorSystem2,SensorSystem7,SensorSystem5,SensorSystem6"},
+            # The Block III Super Hornet's Blackbeard stations, 11 mm of model further
+            # forward and 1 mm lower than the JASSM's.
+            "WeaponSystem1": {"AssociatedSensors": "SensorSystem2,SensorSystem7,SensorSystem5,SensorSystem6",
+                              "MNO_HACMPositions": "0,-0.001,0.011"},
         },
         "why": "The hardpoints were tied to the radar alone (120 nmi). They also use the missile datalink of the US "
                "Super Hornets, which the AIM-260 needs for its reach, and the jet's own targeting pod and GPS.",
@@ -75,9 +92,10 @@ UNIT_KEYS = {
     "rok_f15k": {
         "keys": {
             "AI": {"Role": "Fighter,Bomber"},
-            "SensorSystems": {"NumberOfSensorSystems": "5"},
+            "SensorSystems": {"NumberOfSensorSystems": "6"},
             "SensorSystem5": GPS,
-            "WeaponSystem1": {"AssociatedSensors": "SensorSystem2,SensorSystem5",
+            "SensorSystem6": LASER_POD,
+            "WeaponSystem1": {"AssociatedSensors": "SensorSystem2,SensorSystem5,SensorSystem6",
                               "MNO_TaurusPositions": "0,0.0011,-0.002",
                               "MNO_HarpoonPositions": "0,0.0033,0"},
             # Listed by the author, who wrote no section for it.
@@ -90,7 +108,8 @@ UNIT_KEYS = {
         },
         "why": "The author lists the loadout AirToAirLongRange without a section for it; it now carries the missiles "
                "of AirToAir and three tanks. The aircraft is a strike fighter, so the AI may also use it as a bomber. "
-               "A GPS receiver guides the Taurus beyond the radar's reach.",
+               "A GPS receiver guides the Taurus beyond the radar's reach, and a targeting pod marks targets for the "
+               "laser-guided bombs.",
     },
     "rok_kf21": {
         "keys": {
@@ -131,6 +150,12 @@ LOADOUTS = [
              (1, 22): "usn_agm-158b-2", (1, 11): "usn_aim-260", (1, 12): "usn_aim-260"},
      "why": "JASSM-ER in service (September 2026), AIM-260 ordered. Four JASSM-ER and two AIM-260.",
      "sources": [STRIKE_AU, AIM260_AU]},
+    {"aircraft": "raaf_fa-18f", "key": "MNO_PAC_F18F_HACM", "name": "Hypersonic Strike HACM (2)",
+     "base": "StrikeStandoff", "year": 2028,
+     "set": {(1, 19): "mno_hacm|MNO_HACM", (1, 20): "mno_hacm|MNO_HACM"}, "drop": [(1, 21), (1, 22)],
+     "why": "What-if. Two HACM with the fuselage AMRAAMs. The missile left an Australian Super Hornet for the first "
+            "time in October 2026 and Australia plans it for this aircraft; no date of service for the RAAF.",
+     "sources": [HACM, HACM_NDS]},
     {"aircraft": "raaf_f-35a_blk4", "key": "MNO_PAC_F35B4_JATM", "name": "Air-to-Air JATM (6, internal)",
      "base": "AirToAirIntercept", "year": 2028,
      "set": {(1, 1): "usn_aim-260|BayAIM260_1", (1, 2): "usn_aim-260|Sidekick260",
@@ -165,7 +190,23 @@ LOADOUTS = [
      "keys": {(1, "SubModelsToHide"): None},
      "why": "In service (September 2026). Four LRASM with the five Mk 54 torpedoes and the sonobuoys of a "
             "submarine hunt.", "sources": [STRIKE_AU]},
+    # ---------------------------------------------------------------- Japan
+    {"aircraft": "jasdf_f-15j_peaceeagle", "key": "MNO_PAC_F15J_AAM5", "name": "Air-to-Air AAM-4 + AAM-5",
+     "base": "AirToAirLongRange", "year": 2004,
+     "set": {**{(1, s): "mno_jp_aam5" for s in (1, 2, 5, 6)}, **{(1, s): "jp_aam-4" for s in (7, 8, 9, 10)}},
+     "why": "In service. Japan's own missiles in place of the Sparrow and Sidewinder, with three tanks.",
+     "sources": [AAM5]},
     # ---------------------------------------------------------- South Korea
+    {"aircraft": "rok_f15k", "key": "MNO_PAC_F15K_SLAMER", "name": "Standoff Strike SLAM-ER",
+     "base": "AirToAirLongRange",
+     "set": {(1, 12): "mno_agm-84h|MNO_Harpoon", (1, 13): "mno_agm-84h|MNO_Harpoon"},
+     "why": "In service. Two SLAM-ER with four AIM-120D-3, four AIM-9X and a centreline tank.",
+     "sources": [SLAMER_KR, SLAMER]},
+    {"aircraft": "rok_f15k", "key": "MNO_PAC_F15K_LJDAM", "name": "Strike GBU-54 Laser JDAM (4)",
+     "base": "Default",
+     "set": {**{(1, s): "usaf_gbu-54" for s in (7, 8, 9, 10)}, (1, 1): "usn_aim-120d3", (1, 2): "usn_aim-120d3"},
+     "why": "In service. Four GBU-54 on the fuselage stations, where the author hangs the GBU-12, with two "
+            "AIM-120D-3, two AIM-9X and two tanks.", "sources": [F15K_ARMS]},
     {"aircraft": "rok_f15k", "key": "MNO_PAC_F15K_TAURUS", "name": "Standoff Strike Taurus KEPD 350K",
      "base": "AirToAirLongRange", "year": 2016,
      "set": {(1, 12): "eu_kepd_350|MNO_Taurus", (1, 13): "eu_kepd_350|MNO_Taurus"},

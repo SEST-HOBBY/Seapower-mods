@@ -157,6 +157,14 @@ class HiddenJetTests(unittest.TestCase):
                 self.assertTrue(unit.get("WeaponSystems", "AvailableLoadouts"))
                 self.assertIsNone(effective(f"aircraft/{new}.ini").get("General", "HideIn"))
 
+    def test_the_editor_s_hangar_menu_leaves_the_hidden_jets_out(self):
+        # That menu does not ask HideIn; MNO Runtime does (EditorHangarList.cs).
+        for ini in ("runtime-fixes", "campaign/SEST_Campaign/plugins"):
+            lines = (ROOT / "integration" / ini / "sest_runtime.ini").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(lines.count("EditorHangarList=1"), 1, ini)
+        mod = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text(encoding="utf-8")
+        self.assertEqual(mod.count('EditorHangarList.Start(assembly, Policy.TextOption(lines, "EditorHangarList", "1") == "1");'), 1)
+
     def test_the_air_groups_fly_the_replacement(self):
         seen = set()
         for path in sorted((ROOT / "mods-source").glob("*/*/*_variants.ini")):

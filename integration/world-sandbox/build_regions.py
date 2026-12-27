@@ -170,6 +170,9 @@ def main():
     # World weather for the SEST runtime (WorldClimate.cs); campaign.json is not changed.
     import world_climate
     world_climate.write(output.parent)
+    # The tutorial's lessons for the SEST runtime (WorldTutorial.cs); campaign.json is not changed.
+    import world_tutorial
+    world_tutorial.write(output.parent, new, lambda uid: bp.unit_file(uid)[1] is not None)
     # Dynamic Campaign Mod 1.0.4 reads "seaRegions" from beside the campaign folders.
     import command_structure
     (PACK / command_structure.REGIONS_FILE).write_text(render(command_structure.regions_file()), encoding="utf-8")

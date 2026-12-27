@@ -63,6 +63,11 @@ same way at the owner's word. MNO's own F/A-47 (`usn_fa_47`) takes its place on
 that author's air base and late United States-class carrier: a what-if, the same
 Aurora fitted for carriers, in `integration/world-sandbox/own_us_navy.py`.
 
+The game's default version still offered both for the hangar of an air base or a
+carrier in the mission editor, because that menu does not ask `HideIn`. MNO
+Runtime takes them out (`EditorHangarList` in `plugins/sest_runtime.ini`,
+`integration/beta-feature-parity/runtime/EditorHangarList.cs`).
+
 The files of both are not changed and they still load, because careers and
 missions save their ids. The world campaign no longer sells them but keeps their prices
 (`STILL_PRICED` in `integration/world-sandbox/build_dynamic_campaign.py`).

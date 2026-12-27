@@ -31,6 +31,9 @@ namespace Sest.RuntimeFixes;
 //   WX showers                            scattered showers inside the shape
 //   WX thunderstorms, numerous, from 0:30 to 3:00     only for those hours
 //   WX snow, wind NW                      snow, the wind inside from the NW
+//   WX typhoon, 95 kn, moving 320 at 14 kn      a whole storm on its own track
+//   WX deep low, moving NE at 25 kn       (MissionStormRules.cs): the shape's
+//                                         radius is how far out its gales reach
 //
 // A shape is where the weather is when it begins (the mission start, or its
 // "from" time); it then moves on its own course and speed ("moving 090 at 15
@@ -57,8 +60,8 @@ namespace Sest.RuntimeFixes;
 // since). Labels come from [Language_xx] <LabelKey>_<xx>, English first.
 internal enum PlacedShape { Circle, Oval, Box, Polygon, Band }
 
-// Solid kinds first; from Showers on, the shape is an area the field's drifting cells live in.
-internal enum PlacedKind { None, Rain, Thunderstorm, Snow, Fog, Showers, Thunderstorms, Mixed, FogPatches }
+// Solid kinds first (Cyclone and DeepLow become a storm of the mission's, MissionStormRules.cs); from Showers on, the shape is an area the field's drifting cells live in.
+internal enum PlacedKind { None, Rain, Thunderstorm, Snow, Fog, Cyclone, DeepLow, Showers, Thunderstorms, Mixed, FogPatches }
 
 internal enum PlacedMode { None, Detailed, Historical, Single }
 
@@ -72,6 +75,8 @@ internal sealed class PlacedSettings
     internal int? SeaState;
     internal string Wind;                      // one of LocalWeatherPolicy.WindPoints
     internal double TowardDeg = double.NaN, SpeedKn = double.NaN;
+    internal double WindKn = double.NaN;       // a cyclone's or low's strongest wind
+    internal string Title;                     // and what the author calls it ("Typhoon Mina"); null: by its kind
     internal bool Stays;
     internal double FromSeconds, ToSeconds = double.PositiveInfinity;
     internal double Density = PlacedWeatherText.Scattered;
@@ -104,6 +109,13 @@ internal static class PlacedWeatherText
     private static readonly Regex Mm = new Regex(@"(?<![\d.])" + Num + @"\s*mm\b", Opt);
     private static readonly Regex Wide = new Regex(@"(?<![\d.])" + Num + @"\s*nm\s*wide\b|\bwidth\s*" + Num, Opt);
     private static readonly Regex Radius = new Regex(@"\bradius\s*" + Num + @"|(?<![\d.])" + Num + @"\s*nm\s*radius\b", Opt);
+
+    private static readonly Regex CycloneWord = new Regex(@"\b(super\s*typhoon|typhoon|hurricane|tropical\s+(?:storm|cyclone|depression)|cyclone)\b", Opt);
+    private static readonly Regex LowWord = new Regex(@"\b(deep\s+low|storm\s+low|gale\s+low|winter\s+storm|polar\s+low|depression|gale|low)\b", Opt);
+    private static readonly Regex Named = new Regex(@"\b(?:named|called)\s+([a-z][a-z'\-]{1,19})", Opt);
+    private static readonly Regex Winds = new Regex(@"\bwinds?\s+(?:to\s+|of\s+|up\s+to\s+)?" + Num + Knots + @"|(?<![\d.])" + Num + Knots + @"(?:\s+winds?\b)?", Opt);
+    private static readonly Regex Category = new Regex(@"\bcat(?:egory)?\.?\s*([1-5])\b", Opt);
+    private static readonly double[] CategoryKn = { 70, 90, 105, 125, 145 };
 
     private static bool Leads(string s, string words) => Regex.IsMatch(s, @"^(?:" + words + @")\b", Opt);
     private static bool Has(string s, string words) => Regex.IsMatch(s, @"\b(?:" + words + @")\b", Opt);
@@ -183,6 +195,19 @@ internal static class PlacedWeatherText
             r.TowardDeg = D(m.Groups[1].Value) % 360; r.SpeedKn = D(m.Groups[2].Value);
             s = s.Remove(m.Index, m.Length).Insert(m.Index, " ");
         }
+        // A whole storm: what is left in knots is its wind, not its speed.
+        bool cyclone = CycloneWord.IsMatch(s);
+        if (cyclone || (LowWord.IsMatch(s) && !Has(s, "fog|mist|haze|snow|rain|showers?|thunder|thunderstorms?|squalls?")))
+        {
+            r.Kind = cyclone ? PlacedKind.Cyclone : PlacedKind.DeepLow;
+            var word = (cyclone ? CycloneWord : LowWord).Match(s).Value.Trim();
+            word = char.ToUpperInvariant(word[0]) + word.Substring(1).ToLowerInvariant();
+            if ((m = Named.Match(s)).Success) r.Title = word + " " + char.ToUpperInvariant(m.Groups[1].Value[0]) + m.Groups[1].Value.Substring(1).ToLowerInvariant();
+            else if (word != "Cyclone" && word != "Low") r.Title = word;
+            if ((m = Winds.Match(s)).Success) { r.WindKn = D(m.Groups[m.Groups[1].Success ? 1 : 2].Value); s = s.Remove(m.Index, m.Length).Insert(m.Index, " "); }
+            else if ((m = Category.Match(s)).Success) r.WindKn = CategoryKn[int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) - 1];
+            if (r.WindKn < 40) { notes?.Add("a storm of " + r.WindKn.ToString("0", CultureInfo.InvariantCulture) + " kn read as 40 kn"); r.WindKn = 40; }
+        }
         if (double.IsNaN(r.SpeedKn) && (m = Speed.Match(s)).Success) { r.SpeedKn = D(m.Groups[1].Value); s = s.Remove(m.Index, m.Length).Insert(m.Index, " "); }
         if (!double.IsNaN(r.SpeedKn) && r.SpeedKn > MaxSpeedKn) { notes?.Add("speed " + r.SpeedKn.ToString("0.#", CultureInfo.InvariantCulture) + " kn read as " + MaxSpeedKn + " kn"); r.SpeedKn = MaxSpeedKn; }
         if (StaysWord.IsMatch(s) || r.SpeedKn == 0) { r.Stays = true; r.SpeedKn = 0; }
@@ -202,6 +227,7 @@ internal static class PlacedWeatherText
         if ((m = Mm.Match(s)).Success) r.RainMmH = Math.Max(0.1, Math.Min(150, D(m.Groups[1].Value)));
         if ((m = Wide.Match(s)).Success) r.WidthNm = D(m.Groups[m.Groups[1].Success ? 1 : 2].Value);
         if ((m = Radius.Match(s)).Success) r.RadiusNm = D(m.Groups[m.Groups[1].Success ? 1 : 2].Value);
+        if (r.Kind != PlacedKind.None) return r;
         r.Intensity = Has(s, "heavy|torrential|downpour|intense|violent") ? 1 : Has(s, "light|drizzle|weak") ? -1 : 0;
 
         // The kind: the first that fits, most telling first.
@@ -240,6 +266,10 @@ internal sealed class PlacedWeather
     internal double TowardDeg = double.NaN, SpeedKn = double.NaN;   // NaN: the mission's steering flow
     internal double FromSeconds, ToSeconds = double.PositiveInfinity;
     internal double Density = PlacedWeatherText.Scattered;
+    internal double WindKn = double.NaN;                            // a whole storm's strongest wind
+    internal string Title;
+    internal bool South;                                            // it lies south of the equator
+    internal bool WholeStorm => Kind == PlacedKind.Cyclone || Kind == PlacedKind.DeepLow;
     internal bool Scatter => Kind >= PlacedKind.Showers;
     // Set by the field (MissionWeatherField): its drift, nm a second.
     internal double Vx, Vy;
@@ -364,6 +394,8 @@ internal sealed class PlacedWeather
             case PlacedKind.Thunderstorm: return Shape == PlacedShape.Band ? "Squall line" : "Thunderstorm";
             case PlacedKind.Snow: return Intensity > 0 ? "Heavy snow" : "Snow";
             case PlacedKind.Fog: return "Fog";
+            case PlacedKind.Cyclone: return Title ?? "Tropical cyclone";
+            case PlacedKind.DeepLow: return Title ?? "Deep low";
             case PlacedKind.Showers: return Amount() + " showers";
             case PlacedKind.Thunderstorms: return Amount() + " thunderstorms";
             case PlacedKind.Mixed: return Amount() + " showers and thunderstorms";
@@ -429,7 +461,18 @@ internal sealed class PlacedWeatherPlan
     internal void ApplyTo(MissionWeatherSpec spec)
     {
         spec.Placed.Clear();
-        spec.Placed.AddRange(Areas);
+        spec.Placed.AddRange(Areas.Where(a => !a.WholeStorm));
+        // A cyclone or a deep low is a storm of the mission's own, moving by itself (MissionStormRules.cs).
+        spec.Storms.RemoveAll(s => s.Placed);
+        foreach (var a in Areas.Where(a => a.WholeStorm))
+        {
+            var s = MissionStorm.Shape(a.Words(), a.Kind == PlacedKind.Cyclone, a.South, a.WindKn, Math.Sqrt(a.Rx * a.Ry), true);
+            s.Placed = true;
+            s.East = a.East; s.North = a.North; s.FromSeconds = a.FromSeconds; s.ToSeconds = a.ToSeconds;
+            s.TowardDeg = a.TowardDeg; s.SpeedKn = a.SpeedKn;    // NaN: with the mission's flow (MissionWeatherField)
+            s.Snow = spec.Baseline.Snow && !s.Tropical;
+            spec.Storms.Add(s);
+        }
         spec.KeepDay = Mode == PlacedMode.Detailed || Mode == PlacedMode.Historical;
         spec.DayAmount = !DetailedDensityWritten ? 1 : DetailedDensity <= 0.5 ? 0.5 : DetailedDensity >= 0.95 ? 1.6 : 1;
         foreach (var a in Areas.Where(a => a.Scatter))
@@ -448,7 +491,7 @@ internal static class PlacedWeatherReader
     internal const int MaxAreas = 64, MaxPoints = 200;
     // A lone thunderstorm wider than this either way reads as an area of thunderstorms.
     internal const double LoneStormHalfNm = 20;
-    internal const double DefaultRadiusNm = 10, DefaultBandWidthNm = 8;
+    internal const double DefaultRadiusNm = 10, DefaultBandWidthNm = 8, DefaultStormRadiusNm = 100;
     private static readonly string[] Languages = { "en", "de", "fr", "es", "it", "pl", "ru", "cn", "jp", "ko", "pt", "tr", "cz", "uk" };
 
     private static double D(object o) => o is double d ? d : double.NaN;
@@ -615,6 +658,7 @@ internal static class PlacedWeatherReader
         {
             Id = s.Id, Label = s.Label, Kind = set.Kind, RainMmH = set.RainMmH, Intensity = set.Intensity, SeaState = set.SeaState, Wind = set.Wind,
             TowardDeg = set.TowardDeg, SpeedKn = set.SpeedKn, FromSeconds = set.FromSeconds, ToSeconds = set.ToSeconds, Density = set.Density,
+            WindKn = set.WindKn, Title = set.Title, South = (s.Points.Count > 0 && double.IsNaN(s.Lat) ? s.Points[0][0] : s.Lat) < 0,
         };
         string kind = (s.Kind ?? "").Trim().ToLowerInvariant();
         bool line = kind == "line", polygon = kind == "polygon";
@@ -673,7 +717,7 @@ internal static class PlacedWeatherReader
         else
         {
             // A circle, or a label, marker or icon with "radius 15 nm" in its words.
-            rx = ry = kind == "circle" && !double.IsNaN(s.RadiusNm) ? s.RadiusNm : double.IsNaN(set.RadiusNm) ? DefaultRadiusNm : set.RadiusNm;
+            rx = ry = kind == "circle" && !double.IsNaN(s.RadiusNm) ? s.RadiusNm : double.IsNaN(set.RadiusNm) ? (a.WholeStorm ? DefaultStormRadiusNm : DefaultRadiusNm) : set.RadiusNm;
             if (kind != "circle" && !double.IsNaN(set.RadiusNm)) rx = ry = set.RadiusNm;
             bearing = 0;
             a.Shape = PlacedShape.Circle;

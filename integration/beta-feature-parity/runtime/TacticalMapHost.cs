@@ -200,4 +200,19 @@ internal static class TacticalMapHost
             else if (!tactical) rejected = new WeakReference(map);
         }
     }
+
+    // Takes a weather entry out of the Layers menu while it has nothing to
+    // show, and puts it back: the campaign's storms are for campaign battles,
+    // the mission weather for every other mission, never both in one menu.
+    // The entry itself (its number, its on or off) stays.
+    internal static void Listed(object layer, bool on)
+    {
+        if (layer != null) Listed((IList)layersList.Invoke(tactical.Invoke(null, null), null), layer, on);
+    }
+
+    internal static void Listed(IList menu, object layer, bool on)
+    {
+        if (menu.Contains(layer) == on) return;
+        if (on) menu.Add(layer); else menu.Remove(layer);
+    }
 }

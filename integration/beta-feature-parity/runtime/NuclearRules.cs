@@ -32,14 +32,21 @@ internal sealed class NuclearRules
     internal readonly Dictionary<string, DateTime> Next = new Dictionary<string, DateTime>(); // a losing AI side's next strike
     internal readonly List<Answer> Due = new List<Answer>();
 
-    internal bool Open(string side) => side != null && Released.ContainsKey(side);
+    internal readonly Dictionary<string, int> Fired = new Dictionary<string, int>(); // missiles gone from a site ashore (LandMissilesRules.cs)
+
+    internal int FiredFrom(string site) => Fired.TryGetValue(site, out int n) ? n : 0;
+    internal void Fire(string site, int missiles) => Fired[site] = FiredFrom(site) + missiles;
+
+    internal static bool Never; // NuclearRelease=0 in sest_runtime.ini: locked for good, on both sides
+
+    internal bool Open(string side) => !Never && side != null && Released.ContainsKey(side);
 
     internal static bool Losing(double will, double start, double enemy) => start > 0 && will <= LosingShare * start && will < enemy;
 
     // True the first time.
     internal bool Release(string side, string why, DateTime at)
     {
-        if (side == null || Open(side)) return false;
+        if (Never || side == null || Open(side)) return false;
         Released[side] = at; Why[side] = why; Next[side] = at.AddHours(FirstUseHours);
         return true;
     }
@@ -59,7 +66,8 @@ internal sealed class NuclearRules
         ["released"] = Released.ToDictionary(p => p.Key, p => (object)CampaignScore.Text(p.Value)),
         ["why"] = Why.ToDictionary(p => p.Key, p => (object)p.Value),
         ["next"] = Next.ToDictionary(p => p.Key, p => (object)CampaignScore.Text(p.Value)),
-        ["due"] = Due.Select(d => (object)new List<object> { d.Side, (double)d.Missiles, CampaignScore.Text(d.At) }).ToList()
+        ["due"] = Due.Select(d => (object)new List<object> { d.Side, (double)d.Missiles, CampaignScore.Text(d.At) }).ToList(),
+        ["fired"] = Fired.ToDictionary(p => p.Key, p => (object)(double)p.Value)
     };
 
     internal static NuclearRules Load(Dictionary<string, object> kept)
@@ -69,6 +77,8 @@ internal sealed class NuclearRules
         foreach (var p in (Dictionary<string, object>)kept["why"]) rules.Why[p.Key] = (string)p.Value;
         foreach (var p in (Dictionary<string, object>)kept["next"]) rules.Next[p.Key] = CampaignScore.Time(p.Value);
         foreach (List<object> d in (List<object>)kept["due"]) rules.Due.Add(new Answer { Side = (string)d[0], Missiles = (int)(double)d[1], At = CampaignScore.Time(d[2]) });
+        // Not in a save from before 1.2.15.
+        if (kept.TryGetValue("fired", out object fired)) foreach (var p in (Dictionary<string, object>)fired) rules.Fired[p.Key] = (int)(double)p.Value;
         return rules;
     }
 }

@@ -26,9 +26,7 @@ from common.effective_ini import effective  # noqa: E402
 FAMM = ROOT / "mods-source/3849836588"
 import review_data  # noqa: E402
 
-# No Iranian patrol aircraft in the collection's catalogue yet (found 27 Dec 2026).
-UNPATCHED = {"usaf_c-17a_rd", "wp_il-76md"}
-KNOWN_WITHOUT = {"gco_ir_bandar_abbas"}
+UNPATCHED = {"usaf_c-17a_rd", "wp_il-76md", "usn_p-3c"}
 
 
 def patrols(uid):
@@ -49,7 +47,7 @@ class OwnAircraftTests(unittest.TestCase):
                     r.get("aircraft") and r["nation"] in s["nations"] and patrols(r["unit"])
                     for r in self.world["catalogue"]):
                 without.add(s["id"])
-        self.assertEqual(without, KNOWN_WITHOUT)
+        self.assertEqual(without, set())
 
     def test_each_is_an_alias_sold_to_its_nation_at_its_base_unit_s_price(self):
         for uid, a in own_aircraft.OWN.items():
@@ -74,7 +72,7 @@ class OwnAircraftTests(unittest.TestCase):
         # The game reads an alias target as shipped, so each patch is needed under our id too.
         for uid, a in own_aircraft.OWN.items():
             patches = own_aircraft.base_patches(a["base"])
-            # MNO patches every base today but these two, whose figures it leaves alone.
+            # MNO patches every base today but these three, whose figures it leaves alone.
             if a["base"] not in UNPATCHED:
                 self.assertTrue(patches, a["base"])
             ours = {p.name: p for p in (PACK / "aircraft_overwrite").glob(f"{uid}_SEST_*.ini")}
@@ -315,6 +313,12 @@ class OwnAircraftTests(unittest.TestCase):
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]
         self.assertEqual(units, ["ger_p-8a x6", "de_nh90 x4"])
+
+    def test_bandar_abbas(self):
+        units = [u for f in self.world["forces"] if f["base"] == "ops_irn_bandar_abbas_air" for u in f["units"]]
+        self.assertEqual(units, ["ir_p-3f x2"])
+        # No source gives the P-3F an anti-ship missile, so none is on offer.
+        self.assertEqual(own_aircraft.OWN["ir_p-3f"]["keys"]["WeaponSystems"]["AvailableLoadouts"], "Empty,Ferry,ASW")
 
 
 if __name__ == "__main__":

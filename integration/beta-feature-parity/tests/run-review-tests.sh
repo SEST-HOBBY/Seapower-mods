@@ -9,17 +9,18 @@
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
 # on the report's front page and on the campaign map; missiles dropped in pallets
-# in DCM's strikes, and missiles in flight moving on by a battle's time; command of friendly forces
-# in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
+# in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
+# in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
+# prices and the points for ships at the start of a Career; GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
-# Land war page); and MNO's
+# Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
-# ini save fix, terrain lookup, the straits' and canals' terrain and ship routes, missile range answers for like shots, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
+# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, MNO's own Formation Manager layout, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
-# map symbols), the mission editor's own sea ice and weather, gridded weather data sets and the sensors' weather in DCM
+# map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
 # battles, weather for infrared seekers and sonars against the game, MNO's own
 # contacts window, strike planner and map tools, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle.
@@ -84,6 +85,7 @@ printf 'namespace Sest.IdentifyDataPaths { internal static class BuildPins { int
     "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t WorldStormsTests "$here/WorldStormsTests.cs"
 t WorldClimateTests "$here/WorldClimateTests.cs"
+t WorldWeatherMapTests "$here/WorldWeatherMapTests.cs" "$beta/runtime/WeatherPictureRules.cs"
 t WorldCommanderBookTests "$here/WorldCommanderBookTests.cs"
 t WorldRussianNavyTests "$here/WorldRussianNavyTests.cs"
 t WorldCommandersTests "$here/WorldCommandersTests.cs"
@@ -104,15 +106,19 @@ t WorldAirStartTests "$here/WorldAirStartTests.cs"
 t WorldBattleCommandTests "$here/WorldBattleCommandTests.cs"
 t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
 t WorldSidesTests "$here/WorldSidesTests.cs"
+t WorldSavedGamesTests "$here/WorldSavedGamesTests.cs"
 t WorldLandTests "$here/WorldLandTests.cs"
 t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
+t LandMissilesTests "$here/LandMissilesTests.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
+t WorldHullPricesTests "$here/WorldHullPricesTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -126,7 +132,9 @@ csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dl
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t BaseDamageTests "$here/BaseDamageTests.cs"
+t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
+t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
 t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
@@ -140,6 +148,7 @@ t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetwo
 t StraitsTests "$here/StraitsTests.cs"
 t StraitsRoutesTests "$here/StraitsRoutesTests.cs"
 t CanalRoutesTests "$here/CanalRoutesTests.cs"
+t CanalWaypointsTests "$here/CanalWaypointsTests.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
 # A later MQ-25 Stingray plugin, for the shape of its code: other names, other order.
 printf 'namespace Later { public static class Hooks { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static void AfterBuild(string objectIniName, SeaPower.ObjectBaseParameters obp, bool __result) {} static bool Other(SeaPower.ObjectBaseParameters obp) { return true; } static void Unrelated(string x) {} } }\n' > "$out/generated/StingrayStandIn.cs"
 mkdir -p "$out/stingray"
@@ -154,23 +163,29 @@ t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$b
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
+t EditorHangarListTests "$here/EditorHangarListTests.cs"
+t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
+    "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
-t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
-t PlacedWeatherTests "$here/PlacedWeatherTests.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t PlacedWeatherTests "$here/PlacedWeatherTests.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 t ZoneSensorTests "$here/ZoneSensorTests.cs"
-t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
+t WeatherGridTests "$here/WeatherGridTests.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/StormSidecar.cs"
 t BattleZonesTests "$here/BattleZonesTests.cs"
-t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
+t SensorWeatherTests "$here/SensorWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
     "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
 t EditorMapTests "$here/EditorMapTests.cs" "$beta/runtime/EditorMapRules.cs" "$beta/runtime/EditorLandMask.g.cs" "$beta/runtime/SeaIceMapRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" "$beta/runtime/SeaIceWake.cs" \
-    "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherRules.cs" \
+    "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" \
     "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs"
+t MissionStormTests "$here/MissionStormTests.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" \
+    "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/WeatherGridRules.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/EditorMapRules.cs" "$beta/runtime/EditorLandMask.g.cs" "$beta/runtime/SeaIceMapRules.cs" \
+    "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" "$beta/runtime/SeaIceWake.cs" "$beta/runtime/SeaIceData.g.cs" "$beta/runtime/SeaIceArcticData.g.cs" "$beta/runtime/SeaIceAntarcticData.g.cs" "$beta/runtime/CampaignIceRules.cs"
 mapfile -t identifysrc < <(ls "$beta"/identify/*.cs | LC_ALL=C sort)
 t PathTests "$here/PathTests.cs" "${identifysrc[@]}" "$out/generated/Sest.IdentifyDataPaths.Pins.cs"
 t CampaignIceTests "$here/CampaignIceTests.cs" "$beta/runtime/CampaignIceRules.cs" "$beta/runtime/SeaIceModel.cs" "$beta/runtime/SeaIceRules.cs" \
@@ -202,6 +217,8 @@ run world-placed-storms mono "$out/WorldStormsTests.exe" "$flat" "$out/SEST.Runt
 run world-climate mono "$out/WorldClimateTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/tools/tests/sest_climate_cases.json" \
     "$retired/sest-gco-northern-flank-2028/campaign.json" "$retired/sest-gco-northern-sea-route-2028/campaign.json"
+run world-weather-map mono "$out/WorldWeatherMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-commander-book mono "$out/WorldCommanderBookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source/3813157776" "$root/integration/dist/SEST_Integration/dynamic_campaigns/sest-world-regions-2028/campaign.json" \
     "$root/integration/test-campaigns/Test_Campaigns/dynamic_campaigns"
@@ -232,6 +249,8 @@ run world-side-choice mono "$out/WorldSideChoiceTests.exe" "$flat" "$out/SEST.Ru
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-player-sides mono "$out/WorldSidesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-saved-games mono "$out/WorldSavedGamesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-land-war mono "$out/WorldLandTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-sites mono "$out/WorldSitesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -241,7 +260,11 @@ run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run land-missiles mono "$out/LandMissilesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 for side in blue red; do
     run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -250,6 +273,8 @@ done
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-hull-prices mono "$out/WorldHullPricesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
@@ -261,6 +286,9 @@ run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.Ru
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
+run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run base-alerts env -u MONO_PATH mono "$out/BaseAlertTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"
@@ -274,6 +302,7 @@ run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.Runti
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run turkish-straits-routes mono "$out/StraitsRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run canal-routes mono "$out/CanalRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
+run canal-waypoints mono "$out/CanalWaypointsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run stingray-wheels-later-version mono "$out/StingrayWheelsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/stingray/MQ25StingrayPlugin.dll" first
 # Captures before 26 December 2026 do not hold the Stingray's plugin.
 stingray="$ws/3851166726/MQ25StingrayPlugin.dll"
@@ -300,9 +329,13 @@ run generated-forces mono "$out/GeneratedForcesTests.exe" "$flat" "$out/SEST.Run
     "$root/integration/generated-forces/build-report.json" "$root/integration/generated-forces/missions"
 run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
+run editor-hangar-list mono "$out/EditorHangarListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run world-places mono "$out/WorldPlacesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
+    "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run placed-weather mono "$out/PlacedWeatherTests.exe"
+run mission-storms mono "$out/MissionStormTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-climate.json"
 run editor-sea-ice-and-weather mono "$out/EditorMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-climate.json"
 run zoned-weather-binding mono "$out/ZoneSensorTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run weather-data-sets mono "$out/WeatherGridTests.exe" "$root/tools/tests/weather_grid_sample.json"

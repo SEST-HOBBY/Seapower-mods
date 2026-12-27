@@ -42,8 +42,8 @@ Dec 2026) fly the Flanker Family's and the MiG-29 mod's aircraft, which carry
 only Russian and Chinese flags or whose Indian squadron GCO does not sell.
 Labels: IN SERVICE, ORDERED or WHAT-IF. The Flankers wear their model's own
 paint: no mod has a livery of these countries. A fit is on a list only with a
-source for that country or for its exported type (R-77M, Kh-38 and Kh-35UE are
-left out).
+source for that country or for its exported type (R-77M on the Flankers, Kh-38
+and Kh-35UE are left out).
   ind_su-30mki   IN SERVICE. 222 Squadron with the BrahMos-A (Janes, January
                  2020: 2.5 t, 292 km, one missile); Astra Mk 1 cleared on the
                  type (en.wikipedia.org/wiki/Astra_(missile)). Empty weight
@@ -59,8 +59,29 @@ left out).
   alg_su-35      Aircraft IN SERVICE at Oum Bouaghi (armyrecognition.com, 2025
                  and 2026). Its weapons are not confirmed: WHAT-IF, the R-77-1
                  and Kh-31 named there for the type.
+  alg_su-30mka   IN SERVICE. Kh-31A and Kh-31P fired by Algerian crews, R-77-1
+                 (militarywatchmagazine.com, "Wild Weasel" and $7 billion deal
+                 articles); Kh-59 from SIPRI's register
+                 (en.wikipedia.org/wiki/Kh-59). Its radar is the Su-30MKI's.
+  alg_su-57e     Aircraft reported IN SERVICE: two delivered, 14 on contract
+                 (theaviationist.com, 11 Feb 2026; armyrecognition.com, 2026;
+                 Algiers has not confirmed it). Weapons WHAT-IF: the R-77M,
+                 R-74M2 and Kh-69 named there for the exported type.
+  Rudram-1       WHAT-IF on ind_su-30mki. It passed its trials on the type and
+                 the air force wants 500, but no contract is known and sources
+                 disagree on service (idrw.org, Nov 2026;
+                 en.wikipedia.org/wiki/Rudram_(missile): 150-200 km, 55-60 kg
+                 warhead).
   ir_su-35       WHAT-IF: 48 on a leaked, unconfirmed order (iranintl.com
                  202510069695).
+  ir_p-3f        IN SERVICE. Iran's only fixed-wing patrol aircraft, delivered
+                 from 1974; two left (en.wikipedia.org/wiki/
+                 List_of_aircraft_of_the_Iranian_Air_Force), after losses on the
+                 ground in 2026 that sources count differently. No P-3F livery
+                 exists: it wears the game's own plain grey P-3C. Torpedoes
+                 stop at the first Mk 46 (an assumption: no source found for
+                 its stock, and none newer could follow 1979). Harpoon is
+                 reported for one trial aircraft only, so it is not fitted.
   plaaf_su-30mkk_blue  IN SERVICE. The PLAAF's aggressor brigade at Cangxian
                  (en.wikipedia.org/wiki/66th_Brigade_(China)).
 
@@ -72,7 +93,7 @@ import sys
 from pathlib import Path
 
 import pallet_carriers
-from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_TAURUS
+from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_LJDAM, TORNADO_TAURUS
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
@@ -138,8 +159,8 @@ OWN = {
         # munitions by 25 November 2015 (its declaration to the Convention).
         "keys": {"WeaponSystems": {"AvailableLoadouts": "Ferry,AntiShip,AntiShipHeavy,Strike,StrikeHeavy,StrikeLowAlt,"
                                                         "StrikePrecision,StrikePrecisionHeavy,"
-                                                        "MNO_EU_TornadoTaurus"},
-                 **TORNADO_TAURUS},
+                                                        "MNO_EU_TornadoTaurus,MNO_EU_TornadoLJDAM"},
+                 **TORNADO_TAURUS, **TORNADO_LJDAM},
     },
     "ger_tornado_ecr": {
         "base": "am_tornado_ecr", "nation": "Germany", "since": 1996,
@@ -204,7 +225,8 @@ OWN = {
         "markings": FLANKER_MARKINGS,
         "keys": {
             "Performance": {"EmptyMass": "18400"},
-            "WeaponSystems": {"AvailableLoadouts": "AntiShipBrahMos,AirToAirAstra,AirToAir,SEAD,Strike,AntiShipHeavy"},
+            "WeaponSystems": {"AvailableLoadouts": "AntiShipBrahMos,AirToAirAstra,AirToAir,SEAD,SEADRudram,Strike,"
+                                                   "AntiShipHeavy"},
             # On the centreline between the engines, 69 m to the unit: the missile's
             # middle at y -0.0129, z -0.0135, where the Su-30SM2 mod hangs its Kh-59MK.
             "WeaponSystem1": {"BrahMosPositions": "0,-0.0055,-0.0304"},
@@ -223,6 +245,15 @@ OWN = {
                 "Station3": "mno_astra|AA-12_Hull", "Station4": "mno_astra|AA-12_Hull",
                 "Station7": "mno_astra|AA-12_Inner_R", "Station8": "mno_astra|AA-12_Inner_L"},
             "WeaponSystem2AirToAirAstra": FOUR_R73,
+            # The author's SEAD fit with the Rudram-1 in place of the Kh-31P.
+            "WeaponSystem1SEADRudram": {
+                "ReadyUpTime": "25", "CoolDownTime": "60",
+                "SubModelsToHide": "aam1,aam_c1,aam_c2,bomb1,bomb2,bomb3,bomb4,bomb5,r77_c1,r77_c2,aam_c3,aam_r27_1,"
+                                   "aku-170_f,aku-170_r,r27_2,r77_2,r77_1",
+                "Station1": "wp_aa-10c|AA-10_Mid_L", "Station2": "wp_aa-10d|AA-10_Mid_R",
+                "Station3": "mno_rudram_1|AS-17_Hull_L", "Station4": "mno_rudram_1|AS-17_Hull_R",
+                "Station7": "su_aa-12_1|AA-12_Inner_R", "Station8": "su_aa-12_1|AA-12_Inner_L"},
+            "WeaponSystem2SEADRudram": {"Station3": "wp_aa-11|R-73_Outer", "Station4": "wp_aa-11|R-73_Outer"},
         },
     },
     "ind_mig-29upg": {
@@ -286,6 +317,36 @@ OWN = {
         "squadron": "Su-35 Oum Bouaghi,Su-35", "callsign": "Fennec",
         "markings": FLANKER_MARKINGS, "keys": SU35_EXPORT,
     },
+    "alg_su-30mka": {
+        "base": "wp_su-30sm", "nation": "Algeria", "since": 2007,
+        "type": "Fighter", "name": "Su-30MKA (Algeria),Su-30MKA",
+        "description": "Algeria's main fighter, a sister of the Indian Su-30MKI with thrust-vectoring engines. Its crews "
+                       "have fired the Kh-31 at ships and at radars.",
+        "squadron": "Su-30MKA Oum Bouaghi,Su-30MKA", "callsign": "Numidia",
+        "markings": FLANKER_MARKINGS,
+        "keys": {"Performance": {"EmptyMass": "18400"},
+                 "WeaponSystems": {"AvailableLoadouts": "AirToAir,SEAD,Strike,AntiShipHeavy"}},
+    },
+    "alg_su-57e": {
+        "base": "wp_su-57", "nation": "Algeria", "since": 2025,
+        "type": "Fighter", "name": "Su-57E Felon (Algeria),Su-57E",
+        "description": "The export Su-57. Algeria is reported to have ordered 14 and to have flown the first since early "
+                       "2026, which Algiers has not confirmed. Its weapons are a what-if: the R-77M and the Kh-69 "
+                       "cruise missile offered with the type, carried inside.",
+        "squadron": "Su-57E Algerian Air Force,Su-57E", "callsign": "Djinn",
+        "markings": {"General": {"SerialnumberReferences": "AF_Serial", "EmblemReference": "Emblem"}},
+        "keys": {
+            "WeaponSystems": {"AvailableLoadouts": "AirToAir,StrikeKh69"},
+            # The Kh-35's place in the bay, the author's for a missile as deep.
+            # KH-58 is the author's Kh-58 place: his SEAD fit spells it in capitals.
+            "WeaponSystem1": {"MNO_Kh69Positions": "0,0,0.007", "KH-58Positions": "0,-0.00,0.001"},
+            "WeaponSystem1StrikeKh69": {
+                "SubModelsToHide": "rail_center,rail_inner,rail_outer", "ReadyUpTime": "30", "CoolDownTime": "30",
+                **{f"Station{n}": "mno_kh-69|MNO_Kh69" for n in (1, 2, 3, 4)}},
+            "WeaponSystem2StrikeKh69": {"Station1": "su_aa-11_LQS"},
+            "WeaponSystem3StrikeKh69": {"Station1": "su_aa-11_LQS"},
+        },
+    },
     "ir_su-35": {
         "base": "wp_su-35s", "nation": "Iran", "since": 2027,
         "type": "Fighter", "name": "Su-35 (Iran),Su-35",
@@ -293,6 +354,21 @@ OWN = {
                        "has confirmed the order.",
         "squadron": "Su-35 TFB 3 Hamadan,Su-35", "callsign": "Alvand",
         "markings": FLANKER_MARKINGS, "keys": SU35_EXPORT,
+    },
+    "ir_p-3f": {
+        "base": "usn_p-3c", "nation": "Iran", "since": 1975,
+        "type": "ASW Aircraft,Maritime Patrol", "name": "P-3F Orion (Iran),P-3F",
+        "description": "Iran bought six P-3F Orions in the 1970s and has flown them ever since, over the Strait of Hormuz "
+                       "and the Gulf of Oman. About two are left. They hunt submarines with sonobuoys and torpedoes and "
+                       "carry no anti-ship missiles.",
+        "squadron": "P-3F 71st ASW Squadron,P-3F", "callsign": "Hormuz",
+        "livery": ("aircraft/usn_p-3c/blank_grey/", "usn_p-3c_tx"),
+        "markings": {
+            "General": {"SerialnumberReferences": "Modex", "EmblemReference": "Emblem"},
+            "Squadron1": {"ResourcesEmblemFolder": "textures/Misc/", "EmblemTexture": "transparent",
+                          "ResourcesFlagFolder": "ships/materials/textures/", "FlagTexture": "flag_iran"}},
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "Empty,Ferry,ASW",
+                                   "DateBased_Torpedo_Export": "0,usn_mk44_air|1975,usn_mk46_air"}},
     },
     "plaaf_su-30mkk_blue": {
         "base": "wp_su-30m", "nation": "China", "since": 2012,
@@ -351,6 +427,29 @@ OWN_ROUNDS = {
         "keys": {"General": {"Mass": "154", "WeaponCosts": "476000", "CurrentYearCost": "1000000", "IOCDate": "2022",
                              "FOCDate": "2023"}},
     },
+    # On the Kh-31P's rails, with its figures but for the reach and the warhead.
+    "mno_rudram_1": {
+        "base": "su_as-17a",
+        "name": "Rudram-1,,ARM,India's own anti-radiation missile, tested from the Su-30MKI since 2020. It homes on radars "
+                "over a wide band and reaches at least 150 km. A what-if: its entry into service is not confirmed. "
+                "Shown with the Kh-31P's shape.",
+        "keys": {"General": {"WeaponCosts": "350000", "CurrentYearCost": "1000000", "IOCDate": "2027",
+                             "FOCDate": "2028"},
+                 "WarheadData": {"Power": "26"},
+                 "Guidance": {"MaxLaunchRange": "81", "MinLaunchAltitude": "1640", "MaxLaunchAltitude": "49200"}},
+    },
+    # The Kh-59MK2's successor. The author's Kh-59MK2 is steered by radio through a
+    # pod that reaches 54 nmi; this one finds the target area by itself.
+    "mno_kh-69": {
+        "base": "dvd_kh-59mk2",
+        "name": "Kh-69,,Land Attack,A Russian stealthy cruise missile that grew out of the Kh-59MK2 and fits the Su-57's "
+                "weapon bays. It flies low for up to 290 km. Shown with the Kh-59MK2's shape.",
+        "keys": {"General": {"Mass": "770", "WeaponCosts": "2000000", "CurrentYearCost": "2000000", "IOCDate": "2023",
+                             "FOCDate": "2024"},
+                 "Guidance": {"GuidanceType": "1", "MidCourseCorrection": "4", "Retargetable": "True",
+                              "RequiresTargetToProceed": "False", "LocalTerminalOnly": "False", "MaxVelocity": "540",
+                              "MaxLaunchRange": "157", "SeekerPassiveRange": "8"}},
+    },
     # Iran's longer-range Noor, itself from the C-802: the C-802AK at the Qader's published 200 km.
     "mno_qader": {
         "base": "plaaf_c-802ak",
@@ -360,11 +459,23 @@ OWN_ROUNDS = {
                              "FOCDate": "2014"},
                  "Guidance": {"MaxLaunchRange": "108"}},
     },
+    # Fired in GCO only, from silos the campaign itself holds (runtime/LandMissilesRules.cs): no unit carries it.
+    # No mod in the load order has a Minuteman, so the Trident lends its shape. 14,000 km, 79,432 lb and 15,000 mph:
+    # Wikipedia, LGM-30 Minuteman. The warhead is in nuclear-weapons/weapons.tsv.
+    "mno_lgm-30g": {
+        "base": "usn_trident_mw",
+        "name": "LGM-30G,Minuteman III,ICBM,The land-based intercontinental missile of the United States, in service "
+                "since 1970. About 400 stand in silos around Malmstrom, Minot and F.E. Warren Air Force Bases. "
+                "The Trident II stands in for its shape.",
+        "keys": {"General": {"Mass": "36030", "IOCDate": "1970", "FOCDate": "1970"},
+                 "Guidance": {"MaxVelocity": "13034", "MinLaunchRange": "1000", "MaxLaunchRange": "7560"}},
+    },
 }
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
                 "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)",
                 "AntiShipBrahMos": "Anti-Ship BrahMos-A", "AirToAirAstra": "Air-to-Air Astra",
-                "AirToAirR27": "Air-to-Air R-27"} | LOADOUTS_EUROPE
+                "AirToAirR27": "Air-to-Air R-27", "SEADRudram": "SEAD Rudram-1",
+                "StrikeKh69": "Standoff Strike Kh-69"} | LOADOUTS_EUROPE
 
 OWN.update(pallet_carriers.carriers(OWN["ger_a400m_rd"]))
 OWN_ROUNDS.update(pallet_carriers.ROUNDS)
@@ -410,8 +521,10 @@ def write(pack=PACK):
     names = pack / "language_en" / "aircraft_names.ini"
     text = names.read_text(encoding="utf-8") if names.exists() else ""
     for ours, a in OWN.items():
-        if not [*(ROOT / "mods-source").glob(f"*/aircraft/{a['base']}.ini")]:
-            raise SystemExit(f"own_aircraft.py: no mod has aircraft/{a['base']}.ini any more")
+        # _vanilla/original holds the game's own units.
+        if not [p for mod in ("*", "_vanilla/original")
+                for p in (ROOT / "mods-source").glob(f"{mod}/aircraft/{a['base']}.ini")]:
+            raise SystemExit(f"own_aircraft.py: neither the game nor a mod has aircraft/{a['base']}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a), encoding="utf-8")
         paint = "ResourcesLiveryFolder={}\nLiveryTexture={}\n".format(*a["livery"]) if "livery" in a else ""
         body = f"ServiceDate={a['since']}\n{paint}Nation={a['nation']}\n"

@@ -125,6 +125,8 @@ class SouthernAccess(unittest.TestCase):
     def leave_out(world, bases):
         """Take the renewed bases' forces and the new nation out of a world."""
         gone = {force["name"] for force in world["forces"] if force["base"] in bases}
+        # Iran's Orions at Bandar Abbas (27 December 2026).
+        gone |= {"Bandar Abbas P-3F Orion detachment"}
         # Nordholz's squadrons and Russia's answer to them (27 December 2026).
         gone |= {"Nordholz P-8A Poseidon (MFG 3)", "Nordholz NH90 Sea Tiger (MFG 5)",
                  "Severomorsk-3 (naval aviation) Il-38N"}
@@ -187,7 +189,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (275, 389, 67))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (275, 390, 67))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":
