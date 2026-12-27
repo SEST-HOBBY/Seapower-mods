@@ -5,6 +5,7 @@
 
 # Written by hand
 AuthorImages.cs
+BaseDamageRules.cs
 BattleAirSectionRules.cs
 CableTapSidecar.cs
 CampaignIceRules.cs

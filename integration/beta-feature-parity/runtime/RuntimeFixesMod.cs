@@ -297,6 +297,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).
 			// Acts only on the add-on's own additions, never throws.
 			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1") GroundOrderLine.Start(assembly);
+			// Default on: BaseDamage=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// battle report and campaign map as they are: a runway put out in a
+			// battle the player fought is told only under the report's Details, and
+			// the map says nothing of a struck base (BaseDamage.cs). Any DCM
+			// campaign; view only; binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "BaseDamage", "1") == "1") BaseDamage.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none

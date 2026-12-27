@@ -134,6 +134,10 @@
   "ship routes in the straits": {
    "does": "bends the list of points a route search hands back onto the middle of the strait, and leaves it as it is on a fault",
    "unchanged": []
+  },
+  "base damage in reports and on the map": {
+   "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
+   "unchanged": []
   }
  },
  "images": {
