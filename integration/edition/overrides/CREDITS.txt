@@ -27,7 +27,7 @@ SEST's runtime hooks it while the game runs. Nothing of Dynamic
 Campaign Mod is copied or shipped here: DynamicCampaignMod.dll stays
 its author's and comes from its own Workshop item.
 
-The 1210 encyclopedia pictures in ui/profiles/ are real
+The 1242 encyclopedia pictures in ui/profiles/ are real
 photographs from the MNO Gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.

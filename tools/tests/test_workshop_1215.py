@@ -1,4 +1,4 @@
-"""MNO 1.2.14: the update over the published 1.2.13 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.15: the update over the published 1.2.14 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RELEASE = ROOT / "docs/releases/1.2.14"
+RELEASE = ROOT / "docs/releases/1.2.15"
 
 
 def load(release):
@@ -18,7 +18,8 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-before = load(ROOT / "docs/releases/1.2.13")
+before = load(ROOT / "docs/releases/1.2.14")
+older_1213 = load(ROOT / "docs/releases/1.2.13")
 older_1212 = load(ROOT / "docs/releases/1.2.12")
 older_1211 = load(ROOT / "docs/releases/1.2.11")
 older_1210 = load(ROOT / "docs/releases/1.2.10")
@@ -27,41 +28,30 @@ older_128 = load(ROOT / "docs/releases/1.2.8")
 older_127 = load(ROOT / "docs/releases/1.2.7")
 older = load(ROOT / "docs/releases/1.2.5")
 older_126 = load(ROOT / "docs/releases/1.2.6")
-# Anchor Chain, Combat Cost Tracker, MORE SU-24M VARIANTS, Type 23 [OLD], Lynx [OLD], and the
-# four tools MNO has its own windows for: Contact Log, Coordinated Strike, Better TacMap, Group Manager.
-LEFT = {"3380210757", "3807187341", "3716049886", "3378409795", "3373356293",
-        "3819427362", "3806686336", "3768036424", "3818251045"}
+UNREP, UNREP_BETA, CONTROLS = "3817593145", "3864104394", "3839698527"
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.14 update over the published 1.2.13 item: files replaced, new ones added, patches for the mods that left removed."""
+    """The 1.2.15 update over the published 1.2.14 item: files replaced, new ones added, old briefing pictures removed."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
 
-    def test_the_update_lies_over_the_1213_item(self):
+    def test_the_update_lies_over_the_1214_item(self):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
-                         (4, "1.2.14", "3849057685", "1.2.13"))
+                         (4, "1.2.15", "3849057685", "1.2.14"))
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (81, 23, 3, 7081, 7101))
-        self.assertEqual(new, {
-            "MOD-LIST.txt",
-            "aircraft/usn_fa_47.ini", "aircraft/usn_fa_47_squadrons.ini",
-            "aircraft_overwrite/usn_fa_47_SEST_aar.ini", "aircraft_overwrite/usn_fa_47_SEST_review.ini",
-            "aircraft_overwrite/usaf_f_47_SEST_review.ini", "aircraft_overwrite/usn_fa_xx_SEST_review.ini",
-            "land_units_overwrite/usa_airbase_6thGEN_variants_SEST_review.ini",
-            "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini",
-            # The nine mods that left: the Wildcat of MNO's own, old ids for saves, and two
-            # patches for units that leaned on the retired Lynx and Type 23.
-            "aircraft/rn_wildcat.ini", "aircraft/rn_wildcat_squadrons.ini", "aircraft_overwrite/rn_wildcat_SEST_stat.ini",
-            "ammunition/mno_martlet.ini", "ammunition/mno_sea_venom.ini",
-            "aircraft/rn_lynx.ini", "aircraft/rn_lynx_squadrons.ini",
-            "aircraft/wp_su-24sm3.ini", "aircraft/wp_su-24sm3_squadrons.ini",
-            "vessels/rn_type23_variants.ini", "vessels/rn_type23_refit_variants.ini",
-            "vessels_overwrite/rn_type23_Reload_SEST.ini",
-            "vessels_overwrite/bra_type22b12_navy_SEST.ini", "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"})
+                         (407, 280, 44, 7101, 7337))
+        self.assertEqual(len([name for name in new if name.startswith("Gallery/images/")]), 36)
+        self.assertEqual({name for name in new if name.startswith("aircraft/")}, {
+            "aircraft/alg_su-30mka.ini", "aircraft/alg_su-30mka_squadrons.ini", "aircraft/alg_su-57e.ini",
+            "aircraft/alg_su-57e_squadrons.ini", "aircraft/ir_p-3f.ini", "aircraft/ir_p-3f_squadrons.ini"})
+        self.assertEqual({name for name in new if name.startswith("ammunition/mno_")}, {
+            "ammunition/mno_agm-84h.ini", "ammunition/mno_hacm.ini", "ammunition/mno_jp_aam5.ini", "ammunition/mno_kh-69.ini",
+            "ammunition/mno_lgm-30g.ini", "ammunition/mno_rudram_1.ini"})
+        self.assertIn("dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json", new)
 
     def test_the_old_hull_copies_stay_out_of_the_item(self):
         # The item kept whole copies of 139 hulls the pack no longer ships. Twenty of them hid
@@ -86,7 +76,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual({name for name in shipped if not (pack / name).is_file()},
                          {"ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini"})
 
-    def test_every_change_of_the_pack_since_1213_is_in_the_update(self):
+    def test_every_change_of_the_pack_since_1214_is_in_the_update(self):
         # A pack file that differs from the published one and is not listed would go up stale or
         # not at all: 1.2.4 lost its briefing card that way. The folders checked are the ones
         # whose published bytes are the builders' own output.
@@ -119,7 +109,7 @@ class UpdateTests(unittest.TestCase):
             self.assertIn(unit, world["values"])
         self.assertIn("[spa_ha-200]", rebuild.payload("systems/sest_aircraft_costs.ini").decode("utf-8"))
         self.assertIn("[spa_cal_03in]", rebuild.payload("systems/sest_weapon_costs.ini").decode("utf-8"))
-        for unit in ("usn_fa_47", "usaf_f_47_aurora"):
+        for unit in ("usn_fa_47", "usaf_f_47_aurora", "alg_su-30mka", "alg_su-57e", "ir_p-3f"):
             self.assertIn(unit, world["values"])
         sold = json.dumps(world["catalogue"])
         self.assertIn('"usn_fa_47"', sold)
@@ -127,20 +117,22 @@ class UpdateTests(unittest.TestCase):
             self.assertNotIn(f'"{hidden}"', sold)
         self.assertIn("[usn_fa_47]", rebuild.payload("systems/sest_aircraft_costs.ini").decode("utf-8"))
         switches = rebuild.payload("plugins/sest_runtime.ini").decode("utf-8").replace("\r\n", "\n")
-        for name in ("ShippingCanals", "CanalLimits", "WorldLift", "WorldLandWar", "WorldUnitLists", "BaseDamage",
+        for name in ("BaseAlerts", "WorldMovesOn", "WorldNeutralsJoin", "WorldLandMissiles", "NuclearRelease", "EditorHangarList",
+                     "WorldTutorial", "WorldHullPrices", "CanalWaypoints", "WorldPlaces", "DecoyRounds", "WorldAllSaves",
+                     "WorldWeatherMap", "MissionStorms", "NetworkGuidance", "ShippingCanals", "CanalLimits", "WorldLift", "WorldLandWar", "WorldUnitLists", "BaseDamage",
                      "AircraftGrouping", "GalleryLink", "PalletStrikes", "SalvosFlyOn"):
             self.assertIn(f"\n{name}=1", switches)
 
-    def test_the_load_order_is_the_old_one_without_the_nine_mods_that_left(self):
-        # Everything that stays keeps its place, so nothing changes which file wins; the paste-in
-        # profile now has the name the Mod Manager's own offer has.
-        now, was = (text.replace("\r\n", "\n") for text in (rebuild.payload("LOAD-ORDER.txt").decode("utf-8"),
-                                                            older_1211.payload("LOAD-ORDER.txt").decode("utf-8")))
-        entries = [re.findall(r"^Mod\d+Directory=(\d+)$", text, re.M) for text in (now, was)]
-        self.assertEqual(len(entries[0]), 214)
-        self.assertEqual(entries[0], [item for item in entries[1] if item not in LEFT])
-        self.assertEqual(len(entries[1]) - len(entries[0]), len(LEFT))
-        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=214\n", now)
+    def test_the_load_order_is_the_old_one_with_unrep_beta(self):
+        # Everything keeps its place, so nothing else changes which file wins. UNREP Beta stands
+        # above the regular item: MNO Loader runs the copy that is higher in the list.
+        now, was = (rebuild.payload("LOAD-ORDER.txt").decode("utf-8").replace("\r\n", "\n"), older_1211.payload("LOAD-ORDER.txt").decode("utf-8"))
+        entries = re.findall(r"^Mod\d+Directory=(\d+)$", now, re.M)
+        self.assertEqual(len(entries), 215)
+        self.assertLess(entries.index(UNREP_BETA), min(entries.index(CONTROLS), entries.index(UNREP)))
+        rest = [item for item in entries if item != UNREP_BETA]
+        self.assertEqual(rest, [item for item in re.findall(r"^Mod\d+Directory=(\d+)\r?$", was, re.M) if item in rest])
+        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=215\n", now)
         self.assertNotIn("LoadOrderProfile_MNO 1.", now)
 
     def test_a_save_with_a_unit_of_the_mods_that_left_still_loads(self):
@@ -154,7 +146,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_mod_list_is_in_the_item_and_names_every_required_mod(self):
         text = rebuild.payload("MOD-LIST.txt").decode("utf-8")
-        self.assertIn("1.2.14", text)
+        self.assertIn("1.2.15", text)
         order = rebuild.payload("LOAD-ORDER.txt").decode("utf-8")
         for item in re.findall(r"^Mod\d+Directory=(\d+)", order, re.M):
             if item not in ("3857664985", "3849057685"):     # MNO Loader and MNO themselves
@@ -163,11 +155,19 @@ class UpdateTests(unittest.TestCase):
     def test_the_hidden_fighters_still_load(self):
         # Careers and missions save unit ids: the two are hidden, never deleted.
         for name in ("usaf_f_47", "usn_fa_xx"):
-            self.assertIn(f"aircraft_overwrite/{name}_SEST_review.ini", self.files)
+            self.assertIn(f"aircraft_overwrite/{name}_SEST_review.ini", rebuild.expected())
 
-    def test_only_patches_for_the_mods_that_left_are_removed(self):
+    def test_only_pictures_and_old_value_patches_are_removed(self):
         for name in self.manifest["delete"]:
-            self.assertRegex(name, r"_overwrite/(rn_type23|rn_lynx|rn_sea|wp_su-24sm3)", name)
+            self.assertRegex(name, r"_briefing/sest_(rec|banner)_\w+\.png$|^ammunition_overwrite/wp_(as-6|ss-n-(19|3|7|9))_SEST_stat\.ini$", name)
+
+    def test_no_briefing_names_a_picture_that_left(self):
+        item = rebuild.expected()
+        pack = ROOT / "integration/dist/SEST_Integration"
+        for name in (name for name in self.files if name.endswith("_briefing/BriefingText_en.xml")):
+            folder = name.rsplit("/", 1)[0]
+            for picture in set(re.findall(r"sest_(?:rec|banner)_\w+(?:\.png)?", (pack / name).read_text(encoding="utf-8"))):
+                self.assertIn(f"{folder}/{picture.removesuffix('.png')}.png", item)
 
     def test_every_navy_has_seven_painted_officers(self):
         faces = [name for name in rebuild.expected() if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
@@ -201,9 +201,9 @@ class UpdateTests(unittest.TestCase):
         source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
         version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
         readme = rebuild.payload("plugins/SEST_RUNTIME_README.txt").decode("utf-8")
-        self.assertTrue(readme.startswith(f"MNO 1.2.14 | WHAT CHANGED (Runtime {version})"))
+        self.assertTrue(readme.startswith(f"MNO 1.2.15 | WHAT CHANGED (Runtime {version})"))
         self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", rebuild.payload("plugins/README.txt").decode("utf-8"))
-        self.assertIn("Description=MNO 1.2.14. ", rebuild.payload("_info.ini").decode("utf-8"))
+        self.assertIn("Description=MNO 1.2.15. ", rebuild.payload("_info.ini").decode("utf-8"))
 
     def test_the_runtime_knows_dynamic_campaign_mod_107(self):
         images = json.loads((ROOT / "data/dcm-images.json").read_bytes())
@@ -217,7 +217,7 @@ class UpdateTests(unittest.TestCase):
 
 
 class PublishedItemTests(unittest.TestCase):
-    """What the published items hold, read from the 1.2.5 to 1.2.13 records."""
+    """What the published items hold, read from the 1.2.5 to 1.2.14 records."""
 
     def setUp(self):
         self.manifest, self.files = older.manifest()
@@ -231,11 +231,11 @@ class PublishedItemTests(unittest.TestCase):
         self.assertEqual((len(added), len(set(self.files) & set(published)), len(self.manifest["delete"])), (40, 238, 6))
         self.assertEqual((len(older.expected()), len(older_126.expected()), len(older_127.expected()), len(older_128.expected()),
                           len(older_129.expected()), len(older_1210.expected()), len(older_1211.expected()),
-                          len(older_1212.expected()), len(before.expected())),
-                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081))
+                          len(older_1212.expected()), len(older_1213.expected()), len(before.expected())),
+                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081, 7101))
 
-    def test_the_126_to_1213_files_keep_their_published_bytes(self):
-        for release in (older_126, older_127, older_128, older_129, older_1210, older_1211, older_1212, before):
+    def test_the_126_to_1214_files_keep_their_published_bytes(self):
+        for release in (older_126, older_127, older_128, older_129, older_1210, older_1211, older_1212, older_1213, before):
             _, files = release.manifest()
             for name, digest in files.items():
                 if name in ("_info.ini", "Gallery/specs.js") or name.startswith("plugins/") and not name.endswith(".dll"):
