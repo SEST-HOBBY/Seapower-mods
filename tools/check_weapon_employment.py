@@ -155,6 +155,10 @@ def unit_txt(f, depth=0):
     index = {name: i for i, (name, _h, _b) in enumerate(merged)}
     for name, header, body in _sections(t.replace("\r\n", "\n"))[1]:
         if name not in index:
+            # a base whose last line has no newline (am_tornado_ids_95) would
+            # otherwise run into this section's header and hide it
+            if merged and not merged[-1][2].endswith("\n"):
+                merged[-1] = (*merged[-1][:2], merged[-1][2] + "\n")
             index[name] = len(merged)
             merged.append((name, header, body if body.endswith("\n") else body + "\n"))
             continue

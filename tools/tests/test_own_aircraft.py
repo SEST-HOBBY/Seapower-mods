@@ -14,10 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "integration/world-sandbox"
 PACK = HERE / "SEST_World_Campaign"
-sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign")]
+sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration"), str(ROOT / "tools")]
 import build_dynamic_campaign as b  # noqa: E402
+import check_weapon_employment  # noqa: E402
 import own_aircraft  # noqa: E402
 import pallet_carriers  # noqa: E402
+import preflight  # noqa: E402
+from common.effective_ini import effective  # noqa: E402
 
 FAMM = ROOT / "mods-source/3849836588"
 
@@ -75,7 +78,16 @@ class OwnAircraftTests(unittest.TestCase):
             for p in patches:
                 mine = ours[p.name.replace(a["base"], uid, 1)].read_text(encoding="utf-8").split("\n")
                 self.assertEqual(mine[0], f"#!extend aircraft/{uid}.ini")
-                self.assertEqual(mine[2:], p.read_text(encoding="utf-8").split("\n")[1:])
+                rest = p.read_text(encoding="utf-8").split("\n", 1)[1]
+                self.assertEqual("\n".join(mine[2:]), own_aircraft.without_our_keys(rest, a.get("keys", {})))
+
+    def test_a_copied_patch_does_not_undo_our_own_keys(self):
+        # The game reads the patch first, and the first value of a key wins.
+        patch = "# note\n\n[WeaponSystems]\nAvailableLoadouts=A,B\nLoadoutDate_B=2026\n[Performance]\nMaxG=2.5\n"
+        ours = {"WeaponSystems": {"AvailableLoadouts": "A"}, "Performance": {"MaxG": "2.5"}}
+        self.assertEqual(own_aircraft.without_our_keys(patch, ours),
+                         patch.replace("AvailableLoadouts=A,B\n", ""))
+        self.assertEqual(own_aircraft.without_our_keys(patch, {}), patch)
 
     def test_the_poseidon_takes_off_within_its_maximum_weight(self):
         patch = (PACK / "aircraft_overwrite/ger_p-8a_SEST_stat.ini").read_text(encoding="utf-8")
@@ -187,6 +199,47 @@ class OwnAircraftTests(unittest.TestCase):
             self.assertEqual(int(keys["AmmoPoints"]), count * int(of("AmmoPoints")) + 500, uid)
             # A box still above its descent distance would never start down.
             self.assertGreaterEqual(float(keys.get("SeaSkimmingStartDistToTarget", 600)), float(of("MaxLaunchRange")))
+
+    def test_what_the_game_reads_offers_the_european_fits(self):
+        """Every European fit, as the game assembles the aircraft: on the list, named, and
+        made of rounds, racks and stations that exist. The game reads patches first, so a
+        list in one of them would hide ours."""
+        names = (PACK / "language_en/loadout_names.ini").read_text(encoding="utf-8")
+        seen = set()
+        for uid, a in own_aircraft.OWN.items():
+            eff = effective(f"aircraft/{uid}.ini")
+            listed = eff.get("WeaponSystems", "AvailableLoadouts").split(",")
+            wanted = a.get("keys", {}).get("WeaponSystems", {}).get("AvailableLoadouts")
+            if wanted:
+                self.assertEqual(listed, wanted.split(","), uid)
+            for fit in (f for f in listed if f.startswith("MNO_EU_")):
+                seen.add(fit)
+                self.assertIn(f"\n{fit}=", names)
+                for n in (1, 2):
+                    table = eff.data[f"WeaponSystem{n}"]
+                    for key, value in eff.data.get(f"WeaponSystem{n}{fit}", {}).items():
+                        if not re.fullmatch(r"Station\d+", key):
+                            continue
+                        store, _, rack = value.partition("|")
+                        self.assertIn(key, table, f"{uid} {fit}")
+                        if rack:
+                            self.assertIn(f"{rack}Positions", table, f"{uid} {fit}")
+                        if not store.startswith("DateBased_"):
+                            self.assertIsNotNone(effective(f"ammunition/{store}.ini"), store)
+        self.assertEqual(seen, set(own_aircraft.LOADOUTS_EUROPE))
+
+    def test_the_german_tornado_keeps_clear_of_cluster_munitions(self):
+        fits = effective("aircraft/ger_tornado_ids.ini").get("WeaponSystems", "AvailableLoadouts").split(",")
+        self.assertIn("MNO_EU_TornadoTaurus", fits)
+        self.assertFalse({"AntiArmor", "AntiRunway"} & set(fits))
+
+    def test_the_checkers_read_an_alias_with_its_base(self):
+        """The base of the German Tornado ends without a newline, which hid our first section
+        from the weapon check; the F-35B's by-year AMRAAM is declared in the base file only."""
+        text = check_weapon_employment.unit_txt(PACK / "aircraft/ger_tornado_ids.ini")
+        self.assertIn("1MNO_EU_TornadoTaurus", dict(check_weapon_employment.weapon_blocks(text)))
+        text = (PACK / "aircraft/raf_f-35b.ini").read_text(encoding="utf-8")
+        self.assertIn("DateBased_AMRAAM=", preflight.alias_bases(text))
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]

@@ -33,9 +33,13 @@ it: re-check the recipe).
   drop     [(weapon system, station)] removed.
   keys     {(weapon system, key): value or None} other keys in the copy
            (None deletes, e.g. a SubModelsToHide that hid pylons now used).
+  racks    {(weapon system, rack): position} a rack the hardpoint table lacks,
+           for a store that hangs lower than the one it replaces.
   year     LoadoutDate_ (service entry): the flight deck offers it only from
            that year on.
 """
+
+from review_europe import LOADOUTS_EUROPE
 
 F100_PW_229 = ("Pratt & Whitney F100 (Wikipedia, engine specifications: F100-PW-229 "
                "17,800 lbf dry, 29,160 lbf reheat, bypass 0.36)",
@@ -252,4 +256,4 @@ LOADOUTS = [
          base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
          why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, ahead of four AGM-88G AARGM-ER, with AIM-9X, AIM-120D-3 and a tank.",
          sources=[MALDN_NAVY, MALDN_GS]),
-]
+] + LOADOUTS_EUROPE

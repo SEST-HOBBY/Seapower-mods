@@ -45,6 +45,7 @@ import sys
 from pathlib import Path
 
 import pallet_carriers
+from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_TAURUS
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
@@ -71,6 +72,12 @@ OWN = {
                        "at Buechel, where the first are due in 2027.",
         "squadron": "F-35A TaktLwG 33,F-35A", "callsign": "Eifel",
         "livery": ("assets/models/vehicle/aircraft/f-35/textures/", "f-35a_tex.png"),
+        # The base unit's fits, and the JASSM-ER Germany ordered for this aircraft.
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "AirToAirStealth,AirToAir,StrikeStealth,Strike,"
+                                                        "StrikeLongRangeStealth,StrikeLongRange,AntiShip,AntiShipHeavy,"
+                                                        "Intercept260Stealth,Intercept260,Intercept260Beast,Malice424,"
+                                                        "MNO_EU_F35A_JASSM"},
+                 **F35A_JASSM},
     },
     "ger_tornado_ids": {
         "base": "am_tornado_ids_95", "nation": "Germany", "since": 1995,
@@ -82,7 +89,9 @@ OWN = {
         # submunition dispenser, and Germany had destroyed its cluster
         # munitions by 25 November 2015 (its declaration to the Convention).
         "keys": {"WeaponSystems": {"AvailableLoadouts": "Ferry,AntiShip,AntiShipHeavy,Strike,StrikeHeavy,StrikeLowAlt,"
-                                                        "StrikePrecision,StrikePrecisionHeavy"}},
+                                                        "StrikePrecision,StrikePrecisionHeavy,"
+                                                        "MNO_EU_TornadoTaurus"},
+                 **TORNADO_TAURUS},
     },
     "ger_tornado_ecr": {
         "base": "am_tornado_ecr", "nation": "Germany", "since": 1996,
@@ -135,7 +144,7 @@ OWN = {
             "WeaponSystem1StrikeRapidDragonBox": {"Station1": "usaf_rd_box12|RDBOX12"},
         },
     },
-}
+} | EUROPE
 
 # Rounds of ours, each an alias of an author's with the keys that differ.
 OWN_ROUNDS = {
@@ -157,7 +166,7 @@ OWN_ROUNDS = {
     },
 }
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
-                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"}
+                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"} | LOADOUTS_EUROPE
 
 OWN.update(pallet_carriers.carriers(OWN["ger_a400m_rd"]))
 OWN_ROUNDS.update(pallet_carriers.ROUNDS)
@@ -273,6 +282,25 @@ def base_patches(base):
                   if p.parts[-4] != "dist")
 
 
+def without_our_keys(text, keys):
+    """A patch's text without the lines that give one of our own keys another value.
+    The game reads a patch before the unit file and keeps the first value it finds,
+    so a copied line would otherwise win over ours."""
+    ours = {(section.lower(), key.lower()): str(value).strip()
+            for section, pairs in keys.items() for key, value in pairs.items()}
+    section, kept = "", []
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if stripped.startswith("[") and "]" in stripped:
+            section = stripped[1:stripped.index("]")].strip().lower()
+        elif "=" in stripped and not stripped.startswith(("#", ";", "//")):
+            key, value = (part.strip() for part in stripped.split("=", 1))
+            if ours.get((section, key.lower()), value) != value:
+                continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def write_patches(pack=PACK):
     """The base units' patches again, each under our id. Returns the files."""
     out = pack / "aircraft_overwrite"
@@ -286,6 +314,7 @@ def write_patches(pack=PACK):
             line, rest = path.read_text(encoding="utf-8").split("\n", 1)
             if line != f"#!extend aircraft/{a['base']}.ini":
                 raise SystemExit(f"own_aircraft.py: {path.name} does not start with the line expected: {line}")
+            rest = without_our_keys(rest, a.get("keys", {}))
             target = out / path.name.replace(a["base"], ours, 1)
             target.write_text(f"#!extend aircraft/{ours}.ini\n# {path.name} again for {ours}, an alias of {a['base']} "
                               f"(integration/world-sandbox/own_aircraft.py --patches).\n{rest}", encoding="utf-8")
