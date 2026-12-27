@@ -1,6 +1,6 @@
 # Modern Naval Operations — playtest guide
 
-**Current public release: MNO 1.2.12.** Use the Workshop version and current load order, rather than the old SEST installation/sync instructions.
+**Current public release: MNO 1.2.13.** Use the Workshop version and current load order, rather than the old SEST installation/sync instructions.
 
 ## Current setup and acceptance checklist
 

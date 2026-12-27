@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.13
 
-Draft, not posted. They go up with the update, after the play test on both game versions. The change note is `STEAM-CHANGE-NOTE.txt`.
+Posted 27 December 2026, 10:09 to 10:15 UTC, and compared with the public pages. The change note is `STEAM-CHANGE-NOTE.txt`.
 
 Required Items, the collection's list, MNO Loader's page, the collection topic and the pinned load order topic do not change: they stand in `docs/releases/1.2.11/STEAM-PAGES.md`.
 
@@ -85,9 +85,9 @@ https://steamcommunity.com/workshop/filedetails/discussion/3849057685/3587627281
 
     [b]New in 1.2.13: what to know and what to report[/b]
     [list]
-    [*][b]Contacts window, strike planner, map layers:[/b] each stays off while the Workshop mod it replaces runs. Untick Contact Log, Coordinated Strike Tool or Better TacMap in the Mod Manager, then restart. All three stay Required Items for now.
+    [*][b]Contacts window, strike planner, map layers:[/b] each stays off while the Workshop mod it replaces runs. Untick Contact Log, Coordinated Strike Tool or Better TacMap in the Mod Manager, then restart. Not yet tried in a battle. All three stay Required Items for now.
     [*][b]Formation Manager:[/b] the title-bar button goes Enhanced UI, MNO UI, Stock UI. The see-through background is off while the window is popped out.
-    [*][b]New loadouts:[/b] weapon positions were worked out from the models. Tell us, with a screenshot, if a missile floats or sits inside a wing.
+    [*][b]New loadouts:[/b] not yet flown in our play test; weapon positions were worked out from the models. Tell us, with a screenshot, if a missile floats or sits inside a wing.
     [*][b]Stand-ins:[/b] missiles on pallets look like JASSM-ERs until they leave the box. Some new types fly in another country's paint or in plain grey, because no mod has theirs. Some fits are plausible for 2028 rather than in service.
     [/list]
 
