@@ -458,7 +458,7 @@ internal static class NativeCombatSurface
 	{
 		if (scroll != null)
 		{
-			scroll.ScrollToVerticalOffset(Math.Max(0f, Math.Min(scroll.ScrollableHeight, scroll.VerticalOffset - (float)e.Delta * 0.4f)));
+			scroll.ScrollToVerticalOffset(Math.Max(0f, Math.Min(scroll.ScrollableHeight, scroll.VerticalOffset - (float)e.Delta * 0.4f * MenuWheel.Step)));
 		}
 		e.Handled = true;
 	}
