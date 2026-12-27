@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "be909ae24e7012a9cd8aaac969b9efd73896aedde2338de54cb5e3485158ff91",
-    "SEST.ContactsFix.dll": "b402f44252dc08c3b159a021a26d7da4674799b22b24e738d23ad615dfe116fc",
-    "SEST.IdentifyDataPaths.dll": "35bed4f93a114a305a9662d203633a57cc07f3cebd322580a1d2df73b4b7c424"
+    "SEST.RuntimeFixes.dll": "c2291532e24c5e16ce7f15ced1f0405e9d62f97c9fb5a3e0dad0011743df3473",
+    "SEST.ContactsFix.dll": "8021c25e5d4de9a4d3e173172fd73c293039f54aec19872bb298301a29e7514a",
+    "SEST.IdentifyDataPaths.dll": "2573de4544fd40605480e2da5521c9d2148bd3365bbea451615f0663d023f4b3"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -120,6 +120,8 @@
     "integration/beta-feature-parity/runtime/MapTools.cs": "d9c335b7992689bcfb22d6b7bcef49b2e422896300d7d74a5932082b6296d7f7",
     "integration/beta-feature-parity/runtime/MapToolsRules.cs": "5a895a4c55566e96fdb27b2e4e3c1e9d836f1914e0eac483ffefb5d9a440e6fe",
     "integration/beta-feature-parity/runtime/MenuFit.cs": "93213e63fb7bb8b56c998d9ff62285aa35b96ec23195c98c4b1c1dc966eed260",
+    "integration/beta-feature-parity/runtime/MenuWheel.cs": "8b2baddfdcefe5d5d5ee9c9dd7284ce39f1691fc972bc7f04ff26eaa5aed023f",
+    "integration/beta-feature-parity/runtime/MenuWheelRules.cs": "a68891f017c49122ea859e04cd1da1358c889758b2da44ca355e8377821d01d9",
     "integration/beta-feature-parity/runtime/Metoc.cs": "dfd316a941396ffc68795833af60adcc22d9eb05b93c3b763d7ad99b93c9463f",
     "integration/beta-feature-parity/runtime/MetocLive.cs": "b9dfb47c334a0da5c4291915738ca2fc96db8c31029f566908ff666457f147f9",
     "integration/beta-feature-parity/runtime/MetocService.cs": "66ace1d9850f46e5512f66948143e71df6f0b37f764e9912eb484cb4e8139181",
@@ -134,7 +136,7 @@
     "integration/beta-feature-parity/runtime/MnoToolsRules.cs": "1eb31e451ff5774fc2f1a066e3ba9231f23c926497cfc8986beafb2010c5e3aa",
     "integration/beta-feature-parity/runtime/MnoWindow.cs": "80a7a72a45e28f0a7c68bc010f948347dafcd34cd6b8e720049b597deed51d0f",
     "integration/beta-feature-parity/runtime/ModifierRegistry.cs": "cd343b723f56d0b486e2a744ff33907ce71c73196d56ab611a58636ee095ca4c",
-    "integration/beta-feature-parity/runtime/NativeCombatSurface.cs": "a90b9a7e92df254ba50de578e62eff6184bd76c4242b8000b6279eb76f644af8",
+    "integration/beta-feature-parity/runtime/NativeCombatSurface.cs": "877cca4d32beed0b2a4ebfc186bf7ef469862082d5ec71e4b82f6071c8042920",
     "integration/beta-feature-parity/runtime/NativeCostTypography.cs": "e98e13e94f87ee3b11c409015d1b8ed68287581973ea1ce73a3c9a05e15dbf90",
     "integration/beta-feature-parity/runtime/NuclearBlast.cs": "2d557c95f67ae121b38d15daf10eee57e20ded5acc8b4fe77761b1bb4d5e02c6",
     "integration/beta-feature-parity/runtime/NuclearRules.cs": "70a1d0b4ec467df26f7d76ffd42393eb65ac5d71632dac39f8e715b2ee599bc0",
@@ -149,7 +151,7 @@
     "integration/beta-feature-parity/runtime/RangeMemo.cs": "eecec0cc0edcd286c54e637a8271811e40a567e0baac70eebb5d5618872e3951",
     "integration/beta-feature-parity/runtime/RangeMemoRules.cs": "24d1316fa22472ecf2cf4c58e3f5b7cfd29dac6b88c8ec8763a4a6ce87fbbb35",
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
-    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "77a9bbe3eae6fb77a5814290bc8a275994cb90b4ec43fa886830ed2fb05ebf8a",
+    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "eee84c3a10728c32790117d23f87a162080f4f9ff80e8b417315d3082a23dcca",
     "integration/beta-feature-parity/runtime/SeaIceAntarcticData.g.cs": "3c09d8bed523e5f67cedf86acd9e179ef9379247e2532782c46dc412c0932d3a",
     "integration/beta-feature-parity/runtime/SeaIceArcticData.g.cs": "533e94bc4e1fff3631a306b5156039eb4aa5af031c7a183e26e792b6099446ab",
     "integration/beta-feature-parity/runtime/SeaIceBattle.cs": "8c9824032a41046ffef52b12f1ce3ca69d66750635b3dd41e21e3b4d0d49b276",
@@ -183,7 +185,7 @@
     "integration/beta-feature-parity/runtime/TaskForceDebrief.cs": "447119f59ba71963becd452a4389ec6630e7f0d50daf8f2df1e28fc8c9f02050",
     "integration/beta-feature-parity/runtime/TerrainClearance.cs": "b4349ddfd276758c2dcfc199f7818a8b22469615ee212f35886c550510539f4b",
     "integration/beta-feature-parity/runtime/TerrainLookup.cs": "9e98c32e643e4f9b060abd22f3210b6ec32c3978d2f4811b436de8085b005c7a",
-    "integration/beta-feature-parity/runtime/ToolUi.cs": "7aa49b022fe41f2cc2928af8481a697f22627478be0ad58f74c425fe728669f0",
+    "integration/beta-feature-parity/runtime/ToolUi.cs": "3c81f49ec9ea8c76c41850a64431993e131a159ce2f7e40a30dd02ac8096380e",
     "integration/beta-feature-parity/runtime/TopoCampaignMap.cs": "998c69d6ef78639d75fb686ea571c3d7a0be755a5b4199cdf7361addf90b1a95",
     "integration/beta-feature-parity/runtime/TopoCampaignRules.cs": "7e6e0913c0d19d0503a2fad07022293312bfeea09c41c591a4ae64ef35b6b1ac",
     "integration/beta-feature-parity/runtime/TowedSensorGuard.cs": "0ec64102f362631062636794768ef34d777bdb08c708a34b2b7fd383b592ccec",

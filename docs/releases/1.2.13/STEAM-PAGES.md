@@ -18,7 +18,7 @@ Required Items, the collection's list, MNO Loader's page, the collection topic a
     [*][b]New loadouts for twenty nations:[/b] cruise missile pallets, Taurus, Storm Shadow and Meteor for Europe, BrahMos-A for India, LRASM for Australia, new types for Japan and South Korea.
     [*][b]GCO:[/b] a Career start at Nordholz, Germany.
     [*][b]MNO's own contacts window[/b] (Ctrl+F6), [b]strike planner[/b] (Ctrl+F8) and [b]map layers[/b]: untick Contact Log, Coordinated Strike Tool or Better TacMap to use them.
-    [*][b]Formation Manager:[/b] a third layout with drag and drop.
+    [*][b]Formation Manager:[/b] a third layout with drag and drop. [b]Mouse wheel[/b] fixed in menus.
     [*]Nothing to do: the load order and MNO Loader stay as they are.
     [/list]
     [b]New in 1.2.12:[/b] sea ice and weather in the mission editor, 308 painted commanders, pop-outs fixed.

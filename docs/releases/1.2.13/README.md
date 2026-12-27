@@ -15,7 +15,8 @@ Never publish this folder, the update files or the development tree as a whole W
 | India, Vietnam, Indonesia, Algeria, Iran and China: eight types, BrahMos-A, Astra and Qader, MiG-29SMT and F-4E fits | PR 122; `own_aircraft.py`, `review_data.py` |
 | Australia, Japan and South Korea: LRASM, JASSM-ER, AIM-260, JSM, Taurus, Meteor and IRIS-T fits, five new types | PR 123; `own_pacific.py`, `review_pacific.py` |
 | GCO: Career start at Nordholz; German P-8A, F-35A, Tornado IDS and ECR | PRs 112 and 114 |
-| Contacts window (Ctrl+F6), strike planner (Ctrl+F8), map layers | Runtime 1.24.0, PR 118 |
+| Contacts window (Ctrl+F6), strike planner (Ctrl+F8), map layers | Runtime 1.25.0, PR 118 |
+| Mouse wheel in menus | `MenuWheel.cs`, PR 125 |
 | Formation Manager: MNO UI layout | `integration/beta-feature-parity/ui/FormationBoard*.cs`, PR 115 |
 | Northern Watch and P-8A fixes from the 1.2.12 play test | PR 113 |
 | [CT] UNREP Beta (3864104394) recognised | `UnrepHandoff.cs`, PR 116 |

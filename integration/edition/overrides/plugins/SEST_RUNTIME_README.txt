@@ -1,4 +1,4 @@
-MNO 1.2.13 | WHAT CHANGED (Runtime 1.24.0)
+MNO 1.2.13 | WHAT CHANGED (Runtime 1.25.0)
 Contacts window (Ctrl+F6): every contact in one list. Sort by any column, filter, see the
 details and which of your units can reach a contact (ContactsWindow). Strike planner
 (Ctrl+F8): weapons of several units arrive at one contact together or in turn
@@ -7,6 +7,9 @@ approach, all off at first (MapTools). Each stays off while Contact Log, Coordin
 Tool or Better TacMap runs; 0 turns it off, 2 keeps it on beside the other mod.
 Formation Manager: the title-bar button also offers MNO UI, a compact layout with drag and
 drop to join, split and merge formations and a see-through background.
+Mouse wheel in menus: a list with nothing to scroll no longer stops the page around it, and a
+notch moves about three rows instead of one and a half (MenuWheel=0 turns this off,
+MenuWheelStep sets the step).
 After action report: a win no longer lists "Lose none of the ships" as In Progress.
 [CT] UNREP Beta (Workshop 3864104394) takes over replenishment like the regular item.
 
