@@ -48,6 +48,7 @@ Global Command Operations has 275 bases, 389 forces and 67 patrols and land fron
 | Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time |
 | Missile pallets in GCO | Rapid Dragon and MNO's own pallets cross the campaign map at the missiles' own speed, and every missile in a box counts |
 | Missiles in flight and battles | Missiles on the campaign map fly on by the time your battle took, instead of waiting where they were |
+| Decoys in settled battles | MALD decoys draw fire but do no damage in battles the campaign settles for you |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
 | MNO Gallery while planning | The campaign's Encyclopedia entry, the MNO Gallery buttons on the menus before a battle, or Ctrl+F1: opens in your browser, on the other screen if you have two. Shift+click on the campaign's entry opens the game's own encyclopedia |
 | Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |

@@ -156,6 +156,10 @@
    "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
    "unchanged": []
   },
+  "decoys without a warhead": {
+   "does": "takes the warhead off a missile whose own file says it has none, when DCM gave it the usual one",
+   "unchanged": []
+  },
   "missiles in flight after a battle": {
    "does": "moves the missiles on the campaign map along their route by the hours a played battle took, with the campaign's own movement, never to the target itself",
    "unchanged": []

@@ -9,7 +9,7 @@
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
 # on the report's front page and on the campaign map; missiles dropped in pallets
-# in DCM's strikes, and missiles in flight moving on by a battle's time; command of friendly forces
+# in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); and MNO's
