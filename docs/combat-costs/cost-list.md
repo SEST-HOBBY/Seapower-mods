@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2656 | 2656 | 2656 |
+| weapon | 2661 | 2661 | 2661 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1063 | 1063 | 1063 |
+| aircraft | 1065 | 1065 | 1065 |
 | land | 629 | 629 | 629 |
 
-Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No acquisition-point field was used as USD.
+Preserved 7853 pre-existing usable price fields. Filled 3161 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -640,9 +640,13 @@ Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No 
 | `mm_otomat_mk2e` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_sclar_he` | Rocket | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_si270_tipo_i` | Torpedo | 10000 | 220000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `mno_agm-84h` | ASM | 1300000 | 2500000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_astra` | AAM | 476000 | 1000000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_brahmos_a` | ASM | 2240000 | 3830000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_hacm` | ASM | 6720000 | 8700000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_jp_aam5` | AAM | 400000 | 400000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_jp_type25_air` | ASM | 4370000 | 5650000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_kh-69` | ASM | 2000000 | 2000000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_ko_cheonryong` | ASM | 940000 | 1750000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_martlet` | ASM | 60000 | 110000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_qader` | ASM | 1167165 | 2000000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
@@ -652,6 +656,7 @@ Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No 
 | `mno_rd_box_scalp6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_stormshadow6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_taurus6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_rudram_1` | ASM | 350000 | 1000000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_sea_venom` | ASM | 305000 | 1060000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mq28_aim-120c7` | AAM | 835000 | 1380000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote) | counted |
 | `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
@@ -3840,7 +3845,9 @@ Preserved 7839 pre-existing usable price fields. Filled 3161 missing fields. No 
 | `ace_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote) | counted |
 | `adf_ah-1g` | Aircraft | 1100000 | 11200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `adf_ah-64e` | Aircraft | 12000000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `alg_su-30mka` | Aircraft | 35000000 | 70000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_su-30sm); current: existing usable value preserved (reviewed catalog mapping: wp_su-30sm) | counted |
 | `alg_su-35` | Aircraft | 47000000 | 85000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_su-35s); current: existing usable value preserved (reviewed catalog mapping: wp_su-35s) | counted |
+| `alg_su-57e` | Aircraft | 65000000 | 100000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_su-57); current: existing usable value preserved (reviewed catalog mapping: wp_su-57) | counted |
 | `am_f104g` | Aircraft | 2000000 | 16000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `am_f104s` | Aircraft | 2000000 | 16000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `am_f104sasa` | Aircraft | 2000000 | 16000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

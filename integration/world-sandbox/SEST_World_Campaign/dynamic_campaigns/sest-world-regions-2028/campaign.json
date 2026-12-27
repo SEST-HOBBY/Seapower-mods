@@ -12826,7 +12826,9 @@
     "rn_type23_refit": 154,
     "rn_lynx": 44,
     "wp_su-24sm3": 85,
-    "alg_su-35": 145
+    "alg_su-35": 145,
+    "alg_su-30mka": 125,
+    "alg_su-57e": 185
   },
   "catalogue": [
     {
@@ -24676,6 +24678,20 @@
     },
     {
       "unit": "alg_su-35",
+      "side": "red",
+      "nation": "Algeria",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "alg_su-30mka",
+      "side": "red",
+      "nation": "Algeria",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "alg_su-57e",
       "side": "red",
       "nation": "Algeria",
       "tier": 0,
