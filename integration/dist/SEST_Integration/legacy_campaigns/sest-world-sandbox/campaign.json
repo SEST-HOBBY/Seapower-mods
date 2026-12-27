@@ -7435,8 +7435,11 @@
     "fr_vsr700": 20,
     "ger_a400m_airdroop-para": 46,
     "ger_a400m_tankers": 92,
+    "ger_f-35a": 185,
     "ger_nh90_tth": 68,
     "ger_p-8a": 156,
+    "ger_tornado_ecr": 89,
+    "ger_tornado_ids": 56,
     "gre_m2k-5_bg": 110,
     "gre_m2k-5_mk2": 110,
     "gre_m2k-5_mk2_late": 110,
@@ -15343,6 +15346,13 @@
       "aircraft": true
     },
     {
+      "unit": "ger_f-35a",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "ger_nh90_tth",
       "side": "blue",
       "nation": "Germany",
@@ -15351,6 +15361,20 @@
     },
     {
       "unit": "ger_p-8a",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ger_tornado_ecr",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ger_tornado_ids",
       "side": "blue",
       "nation": "Germany",
       "tier": 0,

@@ -101,6 +101,12 @@ ALLOW = {
         "dead data: the FQF-2500 magazines hold Ammunition1_Count=0 of a round "
         "no mod ships (plan_f3200a), and no weapon system references them - in "
         "the Fujian mod's file and in the PLAN Pack's Fujian alike",
+    ("ger_tornado_ids", "am_kb44"):
+        "only in the AntiArmor and AntiRunway fits, which the German Tornado does "
+        "not offer: own_aircraft.py leaves both out of its AvailableLoadouts",
+    ("ger_tornado_ids", "am_stabo"):
+        "only in the AntiArmor and AntiRunway fits, which the German Tornado does "
+        "not offer: own_aircraft.py leaves both out of its AvailableLoadouts",
     "plan_z-9d (3775128499/aircraft) loadout 'Transport'":
         "a transport fit carries no weapons by design",
 }

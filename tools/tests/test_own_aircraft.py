@@ -44,12 +44,32 @@ class OwnAircraftTests(unittest.TestCase):
 
     def test_each_is_an_alias_sold_to_its_nation_at_its_base_unit_s_price(self):
         for uid, a in own_aircraft.OWN.items():
-            self.assertEqual((PACK / f"aircraft/{uid}.ini").read_text(encoding="utf-8"),
-                             f"#!alias aircraft/{a['base']}.ini\n")
+            text = (PACK / f"aircraft/{uid}.ini").read_text(encoding="utf-8")
+            self.assertEqual(text, own_aircraft.unit_text(a))
+            self.assertTrue(text.startswith(f"#!alias aircraft/{a['base']}.ini\n"))
+            fits = re.search(r"^AvailableLoadouts=([^\n#/]*)", b.text_of(a["base"]), re.M)[1].strip().split(",")
+            self.assertLessEqual(set(a.get("loadouts", fits[0]).split(",")), set(fits))
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]
             self.assertEqual([r["nation"] for r in rows], [a["nation"]])
             self.assertEqual(self.world["values"][uid], self.world["values"][a["base"]])
             self.assertIn(f"[{uid}]", (PACK / "language_en/aircraft_names.ini").read_text(encoding="utf-8"))
+
+    def test_mno_s_patches_to_the_base_reach_the_alias(self):
+        # The game reads an alias target as shipped, so each patch is needed under our id too.
+        for uid, a in own_aircraft.OWN.items():
+            patches = own_aircraft.base_patches(a["base"])
+            self.assertTrue(patches, a["base"])
+            ours = {p.name: p for p in (PACK / "aircraft_overwrite").glob(f"{uid}_SEST_*.ini")}
+            self.assertEqual(set(ours), {p.name.replace(a["base"], uid, 1) for p in patches})
+            for p in patches:
+                mine = ours[p.name.replace(a["base"], uid, 1)].read_text(encoding="utf-8").split("\n")
+                self.assertEqual(mine[0], f"#!extend aircraft/{uid}.ini")
+                self.assertEqual(mine[2:], p.read_text(encoding="utf-8").split("\n")[1:])
+
+    def test_the_luftwaffe_s_strike_aircraft_are_for_sale_and_for_the_start(self):
+        mine = {r["unit"] for r in self.world["catalogue"] if r["nation"] == "Germany" and r.get("aircraft")}
+        self.assertLessEqual({"ger_p-8a", "ger_f-35a", "ger_tornado_ids", "ger_tornado_ecr",
+                              "eu_ef2000_fgr4_late"}, mine)
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]

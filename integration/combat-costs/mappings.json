@@ -855,6 +855,21 @@
       "basis": "The same P-8A under the German Navy's flag (an alias of usn_p8); copies the author's P-8 estimate (reference 2021)"
     },
     {
+      "target": "ger_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under the Luftwaffe's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "ger_tornado_ids",
+      "source": "am_tornado_ids_95",
+      "basis": "The same Tornado IDS under the Luftwaffe's flag (an alias of am_tornado_ids_95); copies its estimate"
+    },
+    {
+      "target": "ger_tornado_ecr",
+      "source": "am_tornado_ecr",
+      "basis": "The same Tornado ECR under the Luftwaffe's flag (an alias of am_tornado_ecr); copies its estimate"
+    },
+    {
       "target": "usaf_b-21_raider",
       "basis": "B-21 Raider: the Air Force's average procurement unit cost requirement for a 100-aircraft buy, USD 550M in base-year 2010 dollars, which the Air Force restates as USD 692M in 2022 dollars (B-21 fact sheet); a cost cap, not a contract price (lot prices are classified)",
       "estimate": {
