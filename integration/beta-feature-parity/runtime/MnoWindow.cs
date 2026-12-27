@@ -80,11 +80,6 @@ internal sealed class MnoWindow
         }
     }
 
-    internal bool Visible => shown && window != null && host != null;
-
-    // The width and height the content has to itself.
-    internal float ContentWidth => host == null ? 0 : host.ActualWidth;
-
     // The markup of every tool window; the binding test reads it too.
     internal static string Markup()
     {
@@ -211,6 +206,7 @@ internal sealed class MnoWindow
 
     internal void Close()
     {
+        if (NoesisTeardown.InProgress) { Forget(); return; }
         if (!shown) return;
         shown = false;
         if (!PopOutBridge.Contains(Model) && window != null) Save();
@@ -227,6 +223,4 @@ internal sealed class MnoWindow
         home = null;
         root = null;
     }
-
-    internal static void ForgetAll() { foreach (var w in all) w.Forget(); }
 }

@@ -147,7 +147,7 @@ internal static class TacticalPicture
         if (kt >= 0.5) { r.Knots = kt; r.Course = TacticalRules.Bearing(ve, vn); }
         if (v.Altitude.HasValue && (kind == ContactKind.Air || kind == ContactKind.Helicopter || kind == ContactKind.Missile))
             r.Feet = v.Altitude.Value.Value.Estimate * TacticalRules.FeetPerUnit;
-        if (from == null || !v.PositionEstimate.HasValue) return r;
+        if (from == null || !v.KnownUnityPosition.HasValue) return r;
         Relative(from._geoPosition, v.Position.Value, out r.Bearing, out r.Range, out r.East, out r.North);
         OwnMotion(from, out double oe, out double on);
         if (kt >= 0.5 && TacticalRules.Closest(r.East, r.North, ve - oe, vn - on, out double s, out double nm)) { r.ClosestSeconds = s; r.ClosestNm = nm; }
@@ -181,7 +181,7 @@ internal static class TacticalPicture
         return string.Join(", ", names);
     }
 
-    private static bool Weapon(AmmunitionParameters ap)
+    internal static bool Weapon(AmmunitionParameters ap)
     {
         switch (ap._type)
         {
@@ -202,7 +202,7 @@ internal static class TacticalPicture
     }
 
     // An aircraft on deck or in a hangar has no shot.
-    private static bool Placed(ObjectBase u) => !u.IsAirUnit || u._geoPosition._height > 0 && u.getVelocityInKnots() > 1;
+    private static bool Placed(ObjectBase u) => u is Aircraft a ? a._isInFlight : !(u is Helicopter h) || h._isInFlight;
 
     // Every weapon of one unit that fits the target, best first (in range,
     // then the longest reach). The game's own answers, as its attack menu asks.
@@ -220,12 +220,39 @@ internal static class TacticalPicture
         return o.OrderByDescending(r => r.InRange).ThenByDescending(r => r.MaxNm).ToList();
     }
 
+    // The game's own answer: no open guidance channel asked for, the first land
+    // in the way ends it, exact flight. The public beta's method has one
+    // argument more than the default version's (a trailing rangeOnly), so it is
+    // called by what it has.
+    private static System.Reflection.MethodInfo ranges;
+    private static object[] rangeArguments;
+    internal static void Bind()
+    {
+        var found = typeof(ObjectBase).GetMethods(Api.All).Where(m => m.Name == "GetMaxEngagementRanges").ToList();
+        if (found.Count != 1) throw new MissingMethodException("ObjectBase.GetMaxEngagementRanges, " + found.Count + " found");
+        var p = found[0].GetParameters();
+        if (found[0].ReturnType != typeof(ObjectBase.EngagementRange) || p.Length < 5 || p[0].ParameterType != typeof(ObjectBase) || p[1].ParameterType != typeof(Ammunition) ||
+            p[2].ParameterType != typeof(bool) || p[3].ParameterType != typeof(bool) || p[4].ParameterType != typeof(bool) || p.Skip(5).Any(x => !x.IsOptional))
+            throw new MissingMethodException("ObjectBase.GetMaxEngagementRanges with the reviewed arguments");
+        rangeArguments = new object[p.Length];
+        rangeArguments[2] = false; rangeArguments[3] = true; rangeArguments[4] = true;
+        for (int i = 5; i < p.Length; i++) rangeArguments[i] = p[i].ParameterType == typeof(bool) ? (object)false : null;
+        ranges = found[0];
+    }
+
+    private static ObjectBase.EngagementRange Ranges(ObjectBase shooter, ObjectBase target, Ammunition ammo)
+    {
+        rangeArguments[0] = target; rangeArguments[1] = ammo;
+        try { return (ObjectBase.EngagementRange)ranges.Invoke(shooter, rangeArguments); }
+        finally { rangeArguments[0] = rangeArguments[1] = null; }
+    }
+
     internal static ReachRow Shot(ObjectBase shooter, Vehicle target, string ammoId)
     {
         var ammo = shooter.getAmmunitionByName(ammoId);
         if (ammo?._ap == null) return null;
         var ap = ammo._ap;
-        var e = shooter.GetMaxEngagementRanges(target.Object, ammo, false, true, true);
+        var e = Ranges(shooter, target.Object, ammo);
         double max = Math.Min(e.KinematicRange, Math.Min(e.SensorRange, e.TerrainRange)) * TacticalRules.NmPerUnit;
         Relative(shooter._geoPosition, target.Position.Value, out _, out double nm, out double east, out double north);
         var r = new ReachRow
