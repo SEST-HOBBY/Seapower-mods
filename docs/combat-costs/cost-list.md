@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2650 | 2650 | 2650 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1028 | 1028 | 1028 |
+| aircraft | 1029 | 1029 | 1029 |
 | land | 629 | 629 | 629 |
 
-Preserved 7760 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7762 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4150,6 +4150,7 @@ Preserved 7760 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `ger_a400m_tankers` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_nh90` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_nh90_tth` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ger_p-8a` | Aircraft | 148000000 | 170000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_p8); current: existing usable value preserved (reviewed catalog mapping: usn_p8) | counted |
 | `ger_sea_lynx_mk88` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `gre_m2k-5_bg` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `gre_m2k-5_mk2` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

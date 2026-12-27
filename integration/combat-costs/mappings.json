@@ -850,6 +850,11 @@
       "basis": "Same P-8A Poseidon type; copies the author's P-8 estimate (reference 2021)"
     },
     {
+      "target": "ger_p-8a",
+      "source": "usn_p8",
+      "basis": "The same P-8A under the German Navy's flag (an alias of usn_p8); copies the author's P-8 estimate (reference 2021)"
+    },
+    {
       "target": "usaf_b-21_raider",
       "basis": "B-21 Raider: the Air Force's average procurement unit cost requirement for a 100-aircraft buy, USD 550M in base-year 2010 dollars, which the Air Force restates as USD 692M in 2022 dollars (B-21 fact sheet); a cost cap, not a contract price (lot prices are classified)",
       "estimate": {

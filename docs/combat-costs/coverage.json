@@ -5826,6 +5826,10 @@
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
       },
+      "ger_p-8a": {
+        "AircraftCosts": "148000000",
+        "CurrentYearCost": "170000000"
+      },
       "haf_f-16d_b52a": {
         "AircraftCosts": "18800000",
         "CurrentYearCost": "60000000"
@@ -15055,6 +15059,17 @@
       "fields": {
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_p-8a",
+      "source": "usn_p8",
+      "origin": "mapping",
+      "basis": "The same P-8A under the German Navy's flag (an alias of usn_p8); copies the author's P-8 estimate (reference 2021)",
+      "fields": {
+        "AircraftCosts": "148000000",
+        "CurrentYearCost": "170000000"
       }
     },
     {
@@ -85626,12 +85641,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1028,
-      "historical_known": 1028,
-      "current_known": 1028,
-      "sest_eligible": 39,
-      "sest_historical_known": 39,
-      "sest_current_known": 39,
+      "eligible": 1029,
+      "historical_known": 1029,
+      "current_known": 1029,
+      "sest_eligible": 40,
+      "sest_historical_known": 40,
+      "sest_current_known": 40,
       "unknown": []
     },
     "land": {
@@ -196525,6 +196540,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ger_p-8a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_p-8a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "148000000",
+        "current": "170000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_p8",
+          "current": "reviewed catalog mapping: usn_p8"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_p8; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ger_sea_lynx_mk88",
         "owner": "3575847216",
         "path": "mods-source/3575847216/aircraft/ger_sea_lynx_mk88.ini",
@@ -238820,7 +238859,7 @@
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7760,
+    "known_fields_preserved": 7762,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -238911,7 +238950,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1026,
+      "Aircraft": 1027,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

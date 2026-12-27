@@ -92,6 +92,7 @@ t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
+t WorldAirStartTests "$here/WorldAirStartTests.cs"
 t WorldBattleCommandTests "$here/WorldBattleCommandTests.cs"
 t WorldSideChoiceTests "$here/WorldSideChoiceTests.cs"
 t WorldSidesTests "$here/WorldSidesTests.cs"
@@ -204,6 +205,8 @@ run world-service-and-strike-bindings mono "$out/WorldOperationsTests.exe" "$fla
 run world-battle-preparation-and-exit mono "$out/WorldBattleFlowTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run runtime-mission-awards mono "$out/MissionAwardsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run world-restation-and-start-chart mono "$out/WorldRestationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-air-starts mono "$out/WorldAirStartTests.exe" "$flat" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-battle-command mono "$out/WorldBattleCommandTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"

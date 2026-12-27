@@ -7436,6 +7436,7 @@
     "ger_a400m_airdroop-para": 46,
     "ger_a400m_tankers": 92,
     "ger_nh90_tth": 68,
+    "ger_p-8a": 156,
     "gre_m2k-5_bg": 110,
     "gre_m2k-5_mk2": 110,
     "gre_m2k-5_mk2_late": 110,
@@ -15343,6 +15344,13 @@
     },
     {
       "unit": "ger_nh90_tth",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ger_p-8a",
       "side": "blue",
       "nation": "Germany",
       "tier": 0,

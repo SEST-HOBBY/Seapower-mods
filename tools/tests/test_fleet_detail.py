@@ -21,6 +21,7 @@ SPEC = re.compile(r"^(\S+)(?: x(\d+))?(?: named (.+))?$")
 
 sys.path.insert(0, str(HERE))
 import fleet_detail  # noqa: E402
+import own_aircraft  # noqa: E402
 
 
 # The layer was balanced on the values of the world as published up to MNO
@@ -33,6 +34,8 @@ BALANCED_ON = json.loads((ROOT / "docs/releases/1.2.4/update/dynamic_campaigns/s
 
 
 def balance_value(world, unit):
+    # An own-flag aircraft is another author's under a new id: it weighs the same.
+    unit = own_aircraft.OWN.get(unit, {}).get("base", unit)
     return BALANCED_ON.get(unit, world["values"][unit])
 
 

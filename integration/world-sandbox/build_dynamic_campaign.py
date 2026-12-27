@@ -1503,9 +1503,14 @@ def report_text(report):
 
 
 def main():
+    # First, because the catalogue is read off the packs on disk: the aircraft
+    # GCO's nations fly under an id of MNO's own.
+    write_legacy_aircraft_compatibility()
+    import own_aircraft
+    own_aircraft.write()
+    bp._INDEX = None    # read the packs again, those files included
     campaign, report = compose()
     write_legacy_hull_compatibility()
-    write_legacy_aircraft_compatibility()
     import coastal_batteries
     coastal_batteries.write()
     CAMPAIGN_DIR.mkdir(parents=True, exist_ok=True)

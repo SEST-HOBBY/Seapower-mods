@@ -263,6 +263,12 @@ NEW_FORCES = [
          units=["usaf_f-15e_SE x12"], flank=True),
     dict(name="RAF Mildenhall tankers (351st ARS)", base="ops_usa_mildenhall", type="Air",
          units=["usaf_kc-46a_boom x4"], flank=True),
+    # The German Navy's air base, empty until 27 Dec 2026: MFG 3's Poseidons (eight
+    # on order, the last due by 2029; own_aircraft.py) and MFG 5's NH90 Sea Tigers.
+    dict(name="Nordholz P-8A Poseidon (MFG 3)", base="ops_deu_nordholz", type="Air",
+         units=["ger_p-8a x6"], flank=True),
+    dict(name="Nordholz NH90 Sea Tiger (MFG 5)", base="ops_deu_nordholz", type="Air",
+         units=["de_nh90 x4"], flank=True),
     # Russia's answer: the Northern Fleet's MiG-31BM interceptors at Monchegorsk
     # and the Tu-22M3 regiment at Shaykovka (Tu-22M drawn by the collection's
     # wp_tu-22m2, as at Kamenny Ruchey).
@@ -270,6 +276,10 @@ NEW_FORCES = [
          units=["wp_mig-31bm x12"], flank=True),
     dict(name="Shaykovka Tu-22M Backfire", base="ops_rus_shaykovka", type="Air",
          units=["wp_tu-22m2 x6"], flank=True),
+    # And its answer to Nordholz's Poseidons: Northern Fleet Il-38Ns (their own
+    # field, Severomorsk-1, is not one of GCO's bases).
+    dict(name="Severomorsk-3 (naval aviation) Il-38N", base="home_rus_severomorsk3", type="Air",
+         units=["wp_il-38N x2"], flank=True),
 ]
 
 
