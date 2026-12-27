@@ -183,7 +183,8 @@ class CompatibilityBuild(unittest.TestCase):
         # author's entry is never replaced: SEST's figures for them are kept beside his in
         # integration/combat-costs/superseded-by-author.json.
         # 27 Dec 2026: + the Spanish Navy mod's HA-200 and HA-220.
-        self.assertEqual(count, 232)
+        # 27 Dec 2026: + the RAAF C-17A missile carrier (the C-17A figure again).
+        self.assertEqual(count, 233)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

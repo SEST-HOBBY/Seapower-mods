@@ -168,6 +168,9 @@ MODERN_AAM = {"dts_aim-120c_w": "dts_aim-120d-3_w", "dts_aim-120c": "dts_aim-120
               "dts_aim-9m": "dts_aim-9x", "usn_aim-9l": "dts_aim-9x",
               "usn_aim-7m": "dts_aim-120d-3"}
 
+AC130J_AFSOC = ("AFSOC fact sheet, AC-130J Ghostrider (read through search results, 27 Dec 2026)",
+                "https://www.afsoc.af.mil/About-Us/Fact-Sheets/Display/Article/2547234/ac-130j-ghostrider/")
+
 LOADOUTS = [
     # ---- USAF F-15E Strike Eagle (3553116604) - its 12 fits stop at AIM-7M, AIM-9L
     # ---- and AIM-120C; today's jet carries these.
@@ -219,6 +222,12 @@ LOADOUTS = [
              "sonobuoys. The ASW fit hides the wing pylons; this one needs them.",
          sources=[P8_NAVY, P8_TWZ]),
     # ---- US Navy Super Hornets (U.S. Navy 2027 airframe, SEST forks) - ADM-160N
+    # ---- AC-130J: the author's one fit hangs eight Hellfires under the wings.
+    dict(aircraft="usaf_ac-130j", key="MNO_AC130J_SDB", name="Strike GBU-39×8 / AGM-176×10",
+         base="Default", swap={"usa_agm-114k": "usn_gbu-39"}, heavy=True, year=2017,
+         why="In service: the Small Diameter Bomb is one of the Ghostrider's standard weapons. Eight "
+             "go where the author hangs the Hellfires, one BRU-61 rack of four under each wing.",
+         sources=[AC130J_AFSOC]),
     # ---- MALD-N (3855256787, a required item since 17 Dec 2026). The mod's own
     # ---- two fits name US Naval Aviation's stations, which this airframe does not
     # ---- have, so they stay hidden; these put the MALD-N where this airframe's

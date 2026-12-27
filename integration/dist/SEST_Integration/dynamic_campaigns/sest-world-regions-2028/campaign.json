@@ -11231,6 +11231,7 @@
     "fab_c-95": 21,
     "fr_a330_mrtt": 100,
     "fr_a400m_airdroop-para": 46,
+    "fr_a400m_rd": 50,
     "fr_a400m_sf": 46,
     "fr_a400m_tankers": 92,
     "fr_aliaca": 14,
@@ -11449,6 +11450,7 @@
     "plaaf_wz-7_r7": 56,
     "plaaf_y-20b": 46,
     "plaaf_y-20b_albm": 141,
+    "plaaf_y-20b_rd": 50,
     "plaaf_y-9dz": 216,
     "plaaf_y-9jz": 216,
     "plaaf_y-9lg": 216,
@@ -11509,6 +11511,7 @@
     "raaf_ap-3c": 104,
     "raaf_b707": 46,
     "raaf_b707_tanker": 60,
+    "raaf_c-17a_rd": 50,
     "raaf_e-7a": 484,
     "raaf_ea-18g": 145,
     "raaf_ea-18g_2026": 145,
@@ -11559,6 +11562,7 @@
     "ran_uh-60m": 46,
     "ran_wessex_has31a": 51,
     "ran_westlandseaking": 42,
+    "rf_il-76md_rd": 50,
     "rn_buccaneer_s1": 46,
     "rn_buccaneer_s2": 46,
     "rn_buccaneer_s2b": 60,
@@ -11621,6 +11625,7 @@
     "sp_nh90_mspt": 68,
     "sp_nh90_tth": 68,
     "spa_a400m_airdroop-para": 46,
+    "spa_a400m_rd": 50,
     "spa_a400m_tankers": 92,
     "spa_ab212": 32,
     "spa_ab212v1": 32,
@@ -11667,6 +11672,7 @@
     "uae_m2k_dad": 75,
     "uae_m2k_ead": 75,
     "uae_m2k_rad": 75,
+    "uk_a400m_rd": 50,
     "uk_a400m_tankers": 92,
     "uk_ah_mk_1": 56,
     "usa_a-10a": 60,
@@ -15986,6 +15992,13 @@
       "aircraft": true
     },
     {
+      "unit": "raaf_c-17a_rd",
+      "side": "blue",
+      "nation": "Australia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "raaf_ea-18g",
       "side": "blue",
       "nation": "Australia",
@@ -17039,6 +17052,13 @@
       "side": "blue",
       "nation": "France",
       "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "fr_a400m_rd",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0,
       "aircraft": true
     },
     {
@@ -18434,6 +18454,13 @@
       "aircraft": true
     },
     {
+      "unit": "uk_a400m_rd",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "uk_ah_mk_1",
       "side": "blue",
       "nation": "UK",
@@ -18797,6 +18824,13 @@
     },
     {
       "unit": "sp_nh90_tth",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "spa_a400m_rd",
       "side": "blue",
       "nation": "Spain",
       "tier": 0,
@@ -22058,6 +22092,13 @@
       "aircraft": true
     },
     {
+      "unit": "plaaf_y-20b_rd",
+      "side": "red",
+      "nation": "China",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "plaaf_yl-2",
       "side": "red",
       "nation": "China",
@@ -23291,6 +23332,13 @@
     },
     {
       "unit": "msdvd_tu-214r_F",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rf_il-76md_rd",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

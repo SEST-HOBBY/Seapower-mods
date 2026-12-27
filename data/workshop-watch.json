@@ -3824,10 +3824,10 @@
    "unit": "usaf_ac-130j",
    "supplier": "3559495372",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/usaf_ac-130j_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/usaf_ac-130j_SEST_review.ini"
    ]
   },
   "aircraft/usaf_b-1b_dts": {
@@ -3888,6 +3888,25 @@
    "examples": [
     "aircraft_overwrite/usaf_b-52o_SEST_aar.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_c-17a_rd": {
+   "unit": "usaf_c-17a_rd",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/usaf_c-17a_rd_pallets_SEST.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_c-17a_rd_squadrons": {
+   "unit": "usaf_c-17a_rd_squadrons",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usaf_c-17a_rd_squadrons_SEST.ini"
    ]
   },
   "aircraft/usaf_e-3g": {
@@ -4058,6 +4077,25 @@
    "examples": [
     "aircraft_overwrite/usaf_kc-46a_warp_SEST_aar.ini",
     "aircraft_overwrite/usaf_kc-46a_warp_SEST_stat.ini"
+   ]
+  },
+  "aircraft/usaf_mc-130j_rd": {
+   "unit": "usaf_mc-130j_rd",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/usaf_mc-130j_rd_pallets_SEST.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/usaf_mc-130j_rd_squadrons": {
+   "unit": "usaf_mc-130j_rd_squadrons",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usaf_mc-130j_rd_squadrons_SEST.ini"
    ]
   },
   "aircraft/usaf_mq-9_er": {
@@ -7269,13 +7307,43 @@
     "aircraft/ger_a400m_rd.ini"
    ]
   },
+  "ammunition/usaf_rd_box158b": {
+   "unit": "usaf_rd_box158b",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/raaf_c-17a_rd.ini",
+    "aircraft_overwrite/usaf_c-17a_rd_pallets_SEST.ini"
+   ]
+  },
   "ammunition/usaf_rd_box158b6": {
    "unit": "usaf_rd_box158b6",
    "supplier": "3849836588",
    "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/ger_a400m_rd.ini",
+    "aircraft_overwrite/usaf_mc-130j_rd_pallets_SEST.ini"
+   ]
+  },
+  "ammunition/usaf_rd_box158c": {
+   "unit": "usaf_rd_box158c",
+   "supplier": "3849836588",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft/raaf_c-17a_rd.ini",
+    "aircraft_overwrite/usaf_c-17a_rd_pallets_SEST.ini"
+   ]
+  },
+  "ammunition/usaf_rd_box158c6": {
+   "unit": "usaf_rd_box158c6",
+   "supplier": "3849836588",
+   "mno_copy": false,
    "uses": 1,
    "examples": [
-    "aircraft/ger_a400m_rd.ini"
+    "aircraft_overwrite/usaf_mc-130j_rd_pallets_SEST.ini"
    ]
   },
   "ammunition/usaf_tank_300_f16": {
@@ -7357,8 +7425,9 @@
    "unit": "usn_agm-176",
    "supplier": "3559495372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/usaf_ac-130j_SEST_review.ini",
     "ammunition_overwrite/usn_agm-176_SEST_stat.ini"
    ]
   },
@@ -7869,6 +7938,15 @@
    "examples": [
     "aircraft/usn_fa-18e.ini",
     "aircraft/usn_fa-18f.ini"
+   ]
+  },
+  "ammunition/usn_gbu-39": {
+   "unit": "usn_gbu-39",
+   "supplier": "3737267013",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usaf_ac-130j_SEST_review.ini"
    ]
   },
   "ammunition/usn_gbu-53": {
@@ -16281,15 +16359,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usaf_c-17a_rd": {
-   "unit": "usaf_c-17a_rd",
-   "supplier": "3849836588",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "aircraft/usaf_f_47": {
    "unit": "usaf_f_47",
    "supplier": "3413868677",
@@ -16302,15 +16371,6 @@
   "aircraft/usaf_hh-3": {
    "unit": "usaf_hh-3",
    "supplier": "3373960386",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/usaf_mc-130j_rd": {
-   "unit": "usaf_mc-130j_rd",
-   "supplier": "3849836588",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -20176,8 +20236,8 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3500,
-  "units_from_required_items": 1993,
+  "units_named": 3523,
+  "units_from_required_items": 1999,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },
