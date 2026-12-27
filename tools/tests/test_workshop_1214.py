@@ -52,7 +52,16 @@ class UpdateTests(unittest.TestCase):
             "aircraft_overwrite/usn_fa_47_SEST_aar.ini", "aircraft_overwrite/usn_fa_47_SEST_review.ini",
             "aircraft_overwrite/usaf_f_47_SEST_review.ini", "aircraft_overwrite/usn_fa_xx_SEST_review.ini",
             "land_units_overwrite/usa_airbase_6thGEN_variants_SEST_review.ini",
-            "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini"})
+            "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini",
+            # The nine mods that left: the Wildcat of MNO's own, old ids for saves, and two
+            # patches for units that leaned on the retired Lynx and Type 23.
+            "aircraft/rn_wildcat.ini", "aircraft/rn_wildcat_squadrons.ini", "aircraft_overwrite/rn_wildcat_SEST_stat.ini",
+            "ammunition/mno_martlet.ini", "ammunition/mno_sea_venom.ini",
+            "aircraft/rn_lynx.ini", "aircraft/rn_lynx_squadrons.ini",
+            "aircraft/wp_su-24sm3.ini", "aircraft/wp_su-24sm3_squadrons.ini",
+            "vessels/rn_type23_variants.ini", "vessels/rn_type23_refit_variants.ini",
+            "vessels_overwrite/rn_type23_Reload_SEST.ini",
+            "vessels_overwrite/bra_type22b12_navy_SEST.ini", "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"})
 
     def test_the_old_hull_copies_stay_out_of_the_item(self):
         # The item kept whole copies of 139 hulls the pack no longer ships. Twenty of them hid
