@@ -88,6 +88,19 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
   that one call; the ships left behind keep their commander.
   `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
   move on a Career state built with DCM's own `CommandTree.Sync`.
+- MNO's own Formation Manager layout (27 December, owner's request; not yet
+  played). `ui/FormationBoard*.cs` put compact cards and tiles into the game's
+  own Formation Manager window: type filters, Compact / Detail, Fold all, Form
+  up, Detach, Rejoin, Lead, Free / Tight / Hold, EMCON, and drag and drop to
+  join, reorder, split and merge formations (merging two asks first). The
+  title-bar button goes Enhanced UI, MNO UI, Stock UI; Enhanced stays the
+  default while Group Manager is installed, and without it the window opens in
+  MNO UI. Written from the window's behaviour and the game's own classes:
+  Group Manager has no licence, so none of its code was opened or used. Its
+  grouping of aircraft symbols on the map is not replaced. An error turns the
+  layout off and gives the game's window back. `FormationBoardTests` covers
+  the rules, the control texts and every game member the code names, on
+  0.9.3-261116 and the beta; it does not draw the window.
 - Friendly forces in GCO battles (26 December, owner's request, after a battle
   off Cyprus lost through Israeli boats and F-16s that took no orders from the
   player). In a Career, DCM marks every unit of the player's side outside his own command

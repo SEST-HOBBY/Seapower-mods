@@ -12,7 +12,7 @@
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, UNREP handoff,
 # ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
-# wheel scripts on the Stingray only, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# wheel scripts on the Stingray only, MNO's own Formation Manager layout, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather, gridded weather data sets and the sensors' weather in DCM
@@ -87,6 +87,7 @@ t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
 t LocalWeatherTests "$here/LocalWeatherTests.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t HookTests "$here/HookTests.cs"
+t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRules.cs" "$beta/ui/FormationModeState.cs"
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
@@ -277,6 +278,7 @@ run sensor-weather mono "$out/SensorWeatherTests.exe" "$flat" "$out/SEST.Runtime
 echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPopOut.dll" | cut -d' ' -f1)"
 run native-bindings mono "$out/NativeBindingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll" "$ws"
+run mno-formation-layout mono "$out/FormationBoardTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"

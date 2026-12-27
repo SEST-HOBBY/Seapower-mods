@@ -134,6 +134,7 @@ namespace Sest.UiFixes
                 }
                 Timed("Contacts surface", ContactsSurfaceFix.Install);
                 Timed("formation UI", FormationUiMode.Install);
+                Timed("MNO formation layout", FormationBoard.Install);
                 Timed("performance", PerformanceReview.Install);
                 Timed("refinements", UiRefinements.Install);
                 Timed("terrain cleanup", TerrainCleanup.Install);
