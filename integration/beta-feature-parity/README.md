@@ -682,6 +682,16 @@ took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
 step lands them. Aircraft, ships and the clock stay as DCM has them.
 `SalvosFlyOn=0` leaves it out. Both in `tests/PalletStrikesTests.cs`.
 
+`runtime/MissileNetwork.cs` (rules and weapon list in `MissileNetworkRules.cs`) tells
+modern missiles in flight where their target is while their side holds it live. The
+game shares every contact across a side already; its missiles do not read that
+picture. A look every 2 s of game time writes the three values the launcher's own
+link writes (`InitialTargetGeoPosition`, `_lastKnownTargetVelocity`,
+`_lostGuidanceTime`); the missile's code has no hook. Sources, limits and cost:
+`docs/network-guidance.md`. `NetworkGuidance=0` leaves it out.
+`tests/MissileNetworkTests.cs` takes other versions' `Seapower-Scripts.dll` as
+further arguments and checks every member the feature uses against each.
+
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
 (<what moved>)", "GCO nation choice: this line-up was refused ..." with DCM's
