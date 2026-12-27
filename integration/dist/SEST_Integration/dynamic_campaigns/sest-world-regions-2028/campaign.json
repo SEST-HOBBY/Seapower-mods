@@ -11888,6 +11888,7 @@
     "usn_fa_18d_rsa": 95,
     "usn_fa_18e_rsa": 125,
     "usn_fa_18f_rsa": 125,
+    "usn_fa_47": 300,
     "usn_ForpostR705": 15,
     "usn_fury_escort": 60,
     "usn_fury_ew": 74,
@@ -15327,6 +15328,13 @@
     },
     {
       "unit": "usn_fa_18f_rsa",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usn_fa_47",
       "side": "blue",
       "nation": "US",
       "tier": 0,

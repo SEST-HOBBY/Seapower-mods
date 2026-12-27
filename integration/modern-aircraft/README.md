@@ -59,8 +59,9 @@ MNO's F-47 on 27 Dec 2026. `review_f47.py` holds everything about it:
   on that mod's sixth-generation air base (`FILES`).
 
 The same author's Navy fighter, the F/A-38A Specter (`usn_fa_xx`), is hidden the
-same way at the owner's word. The F-35C takes its place on that author's air base
-and late United States-class carrier.
+same way at the owner's word. MNO's own F/A-47 (`usn_fa_47`) takes its place on
+that author's air base and late United States-class carrier: a what-if, the same
+Aurora fitted for carriers, in `integration/world-sandbox/own_us_navy.py`.
 
 The files of both are not changed and they still load, because careers and
 missions save their ids. The world campaign no longer sells them but keeps their prices

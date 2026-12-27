@@ -302,7 +302,7 @@ def select_model(kind, uid, sections):
         if name in ("shared_settings", "profile_"): return "none", None
         if "satellite" in name: return "satellite", None
         if re.search(r"balloon", name): return "small_uav", 200000
-        if re.search(r"f[-_]?47|fa[-_]?xx|j[-_]?36|j[-_]?50|yf[-_]?23|su[-_]?47|jh[-_]?[26]|j9$", name): return "future_fighter", None
+        if re.search(r"fa?[-_]?47|fa[-_]?xx|j[-_]?36|j[-_]?50|yf[-_]?23|su[-_]?47|jh[-_]?[26]|j9$", name): return "future_fighter", None
         # MQ-25 Stingray (carrier tanker UAV) and WZ-7 Soaring Dragon (HALE) are large UAVs, not fighters.
         if re.search(r"mq[-_]?4|mq[-_]?25|triton|global.?hawk|rq[-_]?4|rq[-_]?180|wz[-_]?7", name): return "large_uav", None
         if re.search(r"fury|loyal|wingman|mq[-_]?28|xq[-_]?", name): return "loyal_wingman", None
