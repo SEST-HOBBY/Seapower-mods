@@ -43,7 +43,7 @@ class UpdateTests(unittest.TestCase):
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (407, 280, 44, 7101, 7337))
+                         (448, 321, 44, 7101, 7378))
         self.assertEqual(len([name for name in new if name.startswith("Gallery/images/")]), 36)
         self.assertEqual({name for name in new if name.startswith("aircraft/")}, {
             "aircraft/alg_su-30mka.ini", "aircraft/alg_su-30mka_squadrons.ini", "aircraft/alg_su-57e.ini",

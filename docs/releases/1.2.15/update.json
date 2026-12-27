@@ -1,5 +1,5 @@
 {
-  "_comment": "MNO 1.2.15 as an update of the published MNO 1.2.14 Workshop item 3849057685. files: the 407 files 1.2.15 writes (280 of them new), with their SHA-256. delete: 44. baseline: the 1.2.14 bytes of the ones it replaces and removes.",
+  "_comment": "MNO 1.2.15 as an update of the published MNO 1.2.14 Workshop item 3849057685. files: the 448 files 1.2.15 writes (321 of them new), with their SHA-256. delete: 44. baseline: the 1.2.14 bytes of the ones it replaces and removes.",
   "format": 4,
   "release": "1.2.15",
   "item": "3849057685",
@@ -11,7 +11,7 @@
     },
     {
       "path": "CREDITS.txt",
-      "sha256": "0bb58af9bd8639d574d17d670b4cd76dd6b3e25c66357d040a8d928ce3f41e94"
+      "sha256": "2418ecf1bf8fdec570b124865f2ced2cdf065796bb3b17f50d77bb456e5c9724"
     },
     {
       "path": "DISTRIBUTION-SCOPE.txt",
@@ -846,6 +846,18 @@
       "sha256": "5f3dc90f79a04e2f5907d90c8b712013b61b70259cff7ce189ddac50d67b272d"
     },
     {
+      "path": "campaigns/sest-northern-watch/missions/Northern Watch 01 - The Bear Gap_briefing/sest_rec_red_vishnya.png",
+      "sha256": "9b159831b3cdc1e56eb828ed335e0e9d4a511875209030a70e7a633d65be2893"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/missions/Northern Watch 03 - The Coast Road_briefing/sest_rec_red_lada.png",
+      "sha256": "a5ff746d07d9d066e7f3acdb08bfffdf89f900caf27c4d02149b459da7afe31a"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/missions/Northern Watch 04 - Under the Gap_briefing/sest_rec_red_vishnya.png",
+      "sha256": "9b159831b3cdc1e56eb828ed335e0e9d4a511875209030a70e7a633d65be2893"
+    },
+    {
       "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
       "sha256": "a38064f1b5d9b7b7fd27ec9a3ef57072ab2317a869b7bed193a726e674c59e98"
     },
@@ -866,6 +878,14 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "campaigns/sest-red-line/missions/Red Line 04 - The Order to Withdraw_briefing/sest_banner_red_liaoning.png",
+      "sha256": "1fcd7e62fe6c7fdc54ec52f7d205eda6bbbe02614be2f51f06a9259491564e31"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 04 - The Order to Withdraw_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
       "sha256": "61942891c0ed69b9a96197e31eb07bb300e852b89baf8ae5cda169ff9da191f1"
     },
@@ -882,6 +902,10 @@
       "sha256": "f7e9a4b07de086aac1cc55044688c1be78a0e1b9b99f60cf4b49c79e852b72af"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 04 - Macquarie Passage_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
       "sha256": "f46a1d5e9975bed8894928a4d499ad8ffe711f24a259f203c492c1a33ec53e53"
     },
@@ -892,6 +916,10 @@
     {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_903a_chaohu.png",
       "sha256": "806fc99735c0686953fb0435d472407944e50248877b6bab600e17ae291bfe41"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 07 - Beneath the South_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
     },
     {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
@@ -918,12 +946,24 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
       "sha256": "adb5b4c14fd5ab57156404cfab170a60d55cc2697d9fe561de71cf88587879d2"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/sest_banner_red_liaoning.png",
+      "sha256": "1fcd7e62fe6c7fdc54ec52f7d205eda6bbbe02614be2f51f06a9259491564e31"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/sest_rec_red2_056a_huangshi.png",
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
     },
     {
       "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
@@ -946,6 +986,10 @@
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait_briefing/BriefingText_en.xml",
       "sha256": "b4212c2bdbbf3ee0c5ff479669cf46341f9931108209fcf354a5ea31b1f66e2d"
     },
@@ -966,6 +1010,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
       "sha256": "0f6ca76d96fffcbd0c3fd30d47c4e9a7bd7ddf2ef77a34d553310bb8a733e75e"
     },
@@ -982,6 +1030,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
       "sha256": "3ea572a237477900d1ad1aa91528cdcc92a98567fdab2259aac242ece71fbd73"
     },
@@ -996,6 +1048,10 @@
     {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_056a_huangshi.png",
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
     },
     {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
@@ -1026,6 +1082,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
       "sha256": "1e1964511a08a928466bf4ff27397e25afefafbfaa24c31ef592d1e2a436488b"
     },
@@ -1048,6 +1108,22 @@
     {
       "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/sest_rec_red2_039a_sail.png",
       "sha256": "3a4b8815a4cdc53f2daa7a095f62b726c7833939cfb98342a87254f78a9256ed"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 04 - The Quiet Passenger_briefing/sest_rec_red_song.png",
+      "sha256": "fd2db5ca063504e4a7c99cb4eeaffa5c98172e97385392a58f79f69441081915"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch O1 - The Missing Beacon_briefing/sest_rec_red_delvar.png",
+      "sha256": "59510bee31be6bf9582e3481984f6d4402feeb1624d1bf37ef24651cb2168210"
     },
     {
       "path": "campaigns/sest-southern-watch/missions/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
@@ -1110,6 +1186,18 @@
       "sha256": "ed236bd38dfede31c70924778f697e013741a704fd3eef53d7ae92d0403c63ff"
     },
     {
+      "path": "missions/Northern Watch/Northern Watch 01 - The Bear Gap_briefing/sest_rec_red_vishnya.png",
+      "sha256": "9b159831b3cdc1e56eb828ed335e0e9d4a511875209030a70e7a633d65be2893"
+    },
+    {
+      "path": "missions/Northern Watch/Northern Watch 03 - The Coast Road_briefing/sest_rec_red_lada.png",
+      "sha256": "a5ff746d07d9d066e7f3acdb08bfffdf89f900caf27c4d02149b459da7afe31a"
+    },
+    {
+      "path": "missions/Northern Watch/Northern Watch 04 - Under the Gap_briefing/sest_rec_red_vishnya.png",
+      "sha256": "9b159831b3cdc1e56eb828ed335e0e9d4a511875209030a70e7a633d65be2893"
+    },
+    {
       "path": "missions/Red Line/Red Line 01 - Trailing Contact_briefing/BriefingText_en.xml",
       "sha256": "e7d3fa55f29079f316103e51b69256a1a022df325b43323403e08c01cc6d2935"
     },
@@ -1126,6 +1214,14 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "missions/Red Line/Red Line 04 - The Order to Withdraw_briefing/sest_banner_red_liaoning.png",
+      "sha256": "1fcd7e62fe6c7fdc54ec52f7d205eda6bbbe02614be2f51f06a9259491564e31"
+    },
+    {
+      "path": "missions/Red Line/Red Line 04 - The Order to Withdraw_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
       "sha256": "61942891c0ed69b9a96197e31eb07bb300e852b89baf8ae5cda169ff9da191f1"
     },
@@ -1138,6 +1234,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "missions/Southern Reach/Southern Reach 04 - Macquarie Passage_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
+    },
+    {
       "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
       "sha256": "f46a1d5e9975bed8894928a4d499ad8ffe711f24a259f203c492c1a33ec53e53"
     },
@@ -1148,6 +1248,10 @@
     {
       "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_903a_chaohu.png",
       "sha256": "806fc99735c0686953fb0435d472407944e50248877b6bab600e17ae291bfe41"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 07 - Beneath the South_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
     },
     {
       "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
@@ -1174,12 +1278,24 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
       "sha256": "3c818feb1895deb548d4f18bdb2c2561d36d1f200f95b34d68506f039babf232"
     },
     {
+      "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/sest_banner_red_liaoning.png",
+      "sha256": "1fcd7e62fe6c7fdc54ec52f7d205eda6bbbe02614be2f51f06a9259491564e31"
+    },
+    {
       "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/sest_rec_red2_056a_huangshi.png",
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
     },
     {
       "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
@@ -1202,6 +1318,14 @@
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
     },
     {
+      "path": "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage_briefing/sest_rec_red_su24mp.png",
+      "sha256": "1de12af9f34c56d56eb642e33d55fd174242150ca6a63170228d89ec9bc9f9b1"
+    },
+    {
       "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/BriefingText_en.xml",
       "sha256": "6e8a05d30562e608c9c01e35629a79b900805bd639dc880c185ea2a26119a0b1"
     },
@@ -1216,6 +1340,22 @@
     {
       "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/sest_rec_red2_039a_sail.png",
       "sha256": "3a4b8815a4cdc53f2daa7a095f62b726c7833939cfb98342a87254f78a9256ed"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 04 - The Quiet Passenger_briefing/sest_rec_red_song.png",
+      "sha256": "fd2db5ca063504e4a7c99cb4eeaffa5c98172e97385392a58f79f69441081915"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 07 - Long Way Home_briefing/sest_rec_red_il78_b.png",
+      "sha256": "84b40067775ec0e00de26e08579102ced87075bf2cbcaf5a06ac0b783133ebc1"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 11 - Fujian's Shadow_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch O1 - The Missing Beacon_briefing/sest_rec_red_delvar.png",
+      "sha256": "59510bee31be6bf9582e3481984f6d4402feeb1624d1bf37ef24651cb2168210"
     },
     {
       "path": "missions/Southern Watch/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
@@ -1258,6 +1398,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
       "sha256": "f54a978740c0c49a035b12d283c7d6fd75c904c7b8f1729569a0f16462226e95"
     },
@@ -1274,6 +1418,10 @@
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
     },
     {
+      "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
+    },
+    {
       "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
       "sha256": "891402e8f91099c89e90e23093ab9a7974be14f27305375903f44f749fc6803f"
     },
@@ -1288,6 +1436,10 @@
     {
       "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_056a_huangshi.png",
       "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
     },
     {
       "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
@@ -1316,6 +1468,10 @@
     {
       "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_red2_j15_pair.png",
       "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_red_liaoning.png",
+      "sha256": "67939272eb885333c1f6f5f392ffb05c76d14ab9c13bada7dcb55952136abd63"
     },
     {
       "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
@@ -1400,6 +1556,14 @@
     {
       "path": "ui/profiles/ir_su-35.png",
       "sha256": "6c3af859d96a98858a0f1296a5f446b0b45f18f90c8eafc250a97033e5460405"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-11bg.png",
+      "sha256": "2626eeac0ea9b681cfe221f9752ab1855f1ca60091e168845693506dd2aa2923"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-11bgh.png",
+      "sha256": "2626eeac0ea9b681cfe221f9752ab1855f1ca60091e168845693506dd2aa2923"
     },
     {
       "path": "ui/profiles/plaaf_j-7ii.png",

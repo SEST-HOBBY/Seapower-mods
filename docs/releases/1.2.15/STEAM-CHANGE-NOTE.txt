@@ -10,7 +10,7 @@ Modern Naval Operations 1.2.15 | A GCO tutorial, a world that moves on, neutral 
 - Canals and straits in battle: order a ship to the other side and the turns are set for you; its formation follows in single file.
 - Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6, AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch while a modern unit of their side still sees it. The enemy's do the same.
 - Destroyed bases: a line in every campaign, scenario and GCO battle when an air base, port, bridge or oil rig is destroyed or a runway is out, and a list in the closing report.
-- Russian, Chinese and Iranian weapons: 150 figures corrected from published sources, real loads for Kuznetsov, Varyag, Admiral Nakhimov, the Song and the Chinese Kilo, and 36 new real photos.
+- Russian, Chinese and Iranian weapons: 150 figures corrected from published sources, real loads for Kuznetsov, Varyag, Admiral Nakhimov, the Song and the Chinese Kilo, and 36 new real photos. Mission briefings that had an empty place for a picture (Liaoning, Il-78, Song and others) show it now.
 - More partner loadouts: SLAM-ER on the F-15K and the Turkish F-16, GBU-54 on the F-15K, KF-21 and German Tornado, HACM for Australia, AAM-5 for Japan, Rudram-1 for India, and Algeria's Su-30MKA and Su-57E.
 - The mission editor no longer offers hidden aircraft such as the F-47A Talon for a hangar. The MNO Gallery button is on the main menu from the start.
 - One more Required Item: [CT] UNREP Beta (213 mods). It sits above the regular [CT] UNREP, which stays.

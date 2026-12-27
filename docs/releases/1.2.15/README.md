@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.15
 
-An update of Workshop item 3849057685, over the published 1.2.14: 407 files are written, 280 of them new, and 44 are removed; the item then has 7,337 files. MNO Loader stays 1.2.4, so Keel asks no question. One Required Item joins: [CT] UNREP Beta (3864104394; owner, 27 Dec: "It is standard. Should be included as standard."). The item asks for 214 (213 mods and MNO Loader) and the collection holds 215. In the load order it stands above Controls & Settings and the regular [CT] UNREP: on the default version Keel leaves its plugins out and the regular one runs, on the stable Public Beta MNO Loader runs the higher one.
+An update of Workshop item 3849057685, over the published 1.2.14: 448 files are written, 321 of them new, and 44 are removed; the item then has 7,378 files. MNO Loader stays 1.2.4, so Keel asks no question. One Required Item joins: [CT] UNREP Beta (3864104394; owner, 27 Dec: "It is standard. Should be included as standard."). The item asks for 214 (213 mods and MNO Loader) and the collection holds 215. In the load order it stands above Controls & Settings and the regular [CT] UNREP: on the default version Keel leaves its plugins out and the regular one runs, on the stable Public Beta MNO Loader runs the higher one.
 
 @PUBLISHED@
 
@@ -32,6 +32,8 @@ The owner's list of 27 December 2026, 15:13 UTC, 18 points:
 | 18 Figures and photos of Russian, Chinese and Iranian units | PR 147, `integration/stat-fixes/extra-fixes.tsv`, `integration/gallery/commons` |
 
 The Runtime is 1.27.0. No author's file, model or texture is copied: the new aircraft and rounds are aliases of the authors' own units. The 36 new photos are Wikimedia Commons pictures with their credits in `Gallery/PHOTO_CREDITS.txt`. The 44 files that leave are 39 briefing pictures whose place a new photo takes, and five value patches for older Soviet missiles, which use the game's own current files again.
+
+A check new in this release found 39 briefing pictures that eighteen missions name and that never went up: photos of the Liaoning, the Il-78, the Song, a Vishnya and others, all reviewed Wikimedia Commons pictures. They are in this update, so those places in the briefings are filled.
 
 ## Files
 
