@@ -13,7 +13,7 @@ that map, or in the game's battle terrain, or both:
 
 | Passage | Campaign routes | Battle terrain | Way through, before and now (nm) |
 |---|---|---|---|
-| Suez Canal | closed | open (the game's own cut) | 12,256 to 132 |
+| Suez Canal | closed | the game's own cut, closed to ships | 12,256 to 132 |
 | Panama Canal | closed | not there, nor Gatun Lake | 10,526 to 78 |
 | Kiel Canal | closed | not there | 469 to 96 |
 | Corinth Canal | closed | not there | 374 to 40 |
@@ -32,6 +32,10 @@ Puget Sound, St Lawrence and others. Still closed, and small: the Cape Cod and
 Chesapeake and Delaware canals, the Beagle Channel, San Francisco Bay,
 Hamburg, Yugorsky Shar and Matochkin Shar.
 
+"Battle terrain: open" means open to ships. A battle lays its own ground over the
+game's heights, 930 m from point to point, turned and smoothed, and a canal one
+point wide closes on it. That is so for the game's own cut at Suez as well.
+
 A second obstacle: GCO's map ends in the Pacific at 100 to 102 west, and DCM
 plans no route over that edge. San Diego could not have used Panama.
 
@@ -44,9 +48,36 @@ plans no route over that edge. San Diego could not have used Panama.
   campaign, not from the save.
 - **Terrain** (`runtime/Straits.cs`): the missing points become water while the
   game loads its tiles, on the zoomed-in maps and in battle: five tiles, 586
-  points for the canals. Canals are 15 m deep, one or two points (900 m each) wide, at
-  sea level and without locks. No game file is changed. `ShippingCanals=0` leaves
-  this and the two route parts below out; the campaign's own passages stay.
+  points for the canals, at sea level and without locks. No game file is changed.
+  `ShippingCanals=0` leaves this and the two route parts below out; the
+  campaign's own passages stay.
+- **Room for ships in a battle** (owner, 27 December: "are we sure that they are
+  wide enough for ships to get through or path through?"; the first version of
+  this change was not). Suez, Panama, Kiel, Corinth, the Little Belt, the Kanmon
+  Strait and the Goulet de Brest are now also added to the game's own terrain edits
+  (2,989 points, `CanalChannels`), about 1 km wide. Real canals are 25 to 300 m
+  wide; the game's ground cannot show that. Measured with
+  `integration/straits/check_battle.py`, a copy of the game's steps, for battles at
+  12 chance places round each: the free width with 12 m of water, a carrier's draught.
+
+  | Passage | Game alone | With the change |
+  |---|---|---|
+  | Suez Canal | 0 m | 1,204 to 1,236 m |
+  | Panama Canal | 0 m | 769 to 831 m |
+  | Kiel Canal | 0 m | 831 to 978 m |
+  | Corinth Canal | 0 m | 655 to 832 m |
+  | Little Belt | 0 m | 899 to 1,207 m |
+  | Kanmon Strait | 0 m | 1,089 to 1,244 m |
+  | Goulet de Brest | 0 to 1,177 m | 1,176 to 1,522 m |
+  | Bosporus | 307 to 437 m | 343 to 486 m |
+  | Dardanelles | 1,080 to 1,391 m | 1,465 to 2,163 m |
+  | Kola Bay, Oresund, Magellan | 1,177 m or more | the same |
+
+- **Finding the way in a battle.** The game has none for ships, here or anywhere:
+  they sail straight from waypoint to waypoint, and stop where they touch the
+  ground. A canal needs a waypoint at each bend (Kiel has about 30 small ones,
+  Panama 11, Suez 6, Corinth 3), and ships in single file, because a wide
+  formation does not fit.
 - **Routes** (`runtime/StraitsRoutes.cs`): kept on the middle of the water.
 - **The map's edge** (`runtime/CanalRoutes.cs`): a ship's route crosses it where
   that is shorter. Supply lines do not: DCM would draw them across the world.
@@ -102,7 +133,9 @@ on the bounds, regions and straits.
    coast, over the Pacific edge without a line across the world, and through Panama.
 4. Order a carrier group the same way: it goes round, with one message.
 5. Send a group through Suez and one through Kiel; they keep to the water.
-6. A battle in or beside Panama or Kiel: water, banks and frame rate look right.
+6. A battle in or beside Suez, Panama or Kiel: `Player.log` has "Shipping canals: 2989
+   points of battle ground set"; water, banks and frame rate look right, and a
+   destroyer with a waypoint at each bend sails through without a stop.
 7. An older GCO save loads, and its groups can be sent through.
 
 ## Text for the next version's section of the change notes
@@ -111,6 +144,7 @@ on the bounds, regions and straits.
     Strait, the Strait of Magellan and the ways into Severomorsk and Brest are open in Global
     Command Operations, for both sides and for supply routes. San Diego reaches Panama
     directly. Ships too big for Panama, Kiel or Corinth go round, and you are told why.
+    In battles the canals, Suez among them, are now wide enough for ships.
     Shoreline: GSHHG, Wessel and Smith.
 
 Sources for the sizes and rules: Panama Canal Authority (vessel requirements);

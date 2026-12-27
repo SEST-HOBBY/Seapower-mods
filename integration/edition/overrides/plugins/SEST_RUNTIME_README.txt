@@ -6,6 +6,8 @@ the game's terrain and routes). San Diego reaches Panama directly. A group with 
 big for Panama, Kiel or Corinth goes round, and you are told why: no aircraft carrier fits
 Panama. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
 Japan (CanalLimits=0 lets every ship through).
+In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
+straight from waypoint to waypoint there: set one at each bend, and send them in single file.
 Global Command Operations, landings and airlift: amphibious ships of every navy land troops,
 and every supply depot with an airfield in reach has transports, also in campaigns you have
 already started (WorldLift=0 keeps Dynamic Campaign Mod's own airlift).

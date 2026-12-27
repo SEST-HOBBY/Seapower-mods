@@ -606,7 +606,10 @@ game's terrain heights as it loads them, for the maps and for battle.
 `runtime/StraitsRoutes.cs` keeps DCM's ship routes on that water, and
 `runtime/CanalRoutes.cs` takes them over the edge of GCO's map in the Pacific and
 round a canal that a ship is too big for or that an enemy holds. The points
-come from `integration/straits` (`StraitsData.g.cs`). `TurkishStraits=0`,
+come from `integration/straits` (`StraitsData.g.cs`). In a battle the canals are
+also added to the game's own terrain edits, a kilometre wide, because a battle's
+ground closes a narrower one (its own cut at Suez too);
+`integration/straits/check_battle.py` measures the room for ships. `TurkishStraits=0`,
 `ShippingCanals=0` and `CanalLimits=0` leave each out. `tests/StraitsTests.cs`,
 `tests/StraitsRoutesTests.cs` and `tests/CanalRoutesTests.cs` cover them.
 
