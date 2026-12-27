@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2650 | 2650 | 2650 |
+| weapon | 2651 | 2651 | 2651 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1032 | 1032 | 1032 |
+| aircraft | 1033 | 1033 | 1033 |
 | land | 629 | 629 | 629 |
 
-Preserved 7768 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -640,6 +640,7 @@ Preserved 7768 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `mm_otomat_mk2e` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_sclar_he` | Rocket | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_si270_tipo_i` | Torpedo | 10000 | 220000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `mno_rd_box_taurus6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mq28_aim-120c7` | AAM | 835000 | 1380000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote) | counted |
 | `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
 | `mq28_gbu-12d` | Bomb | 16000 | 38000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote) | counted |
@@ -4147,6 +4148,7 @@ Preserved 7768 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `fr_super_etendard_modernise` | Aircraft | 6500000 | 33300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_vsr700` | Aircraft | 1500000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_a400m_airdroop-para` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `ger_a400m_rd` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (reviewed catalog mapping: ger_a400m_airdroop-para); current: existing usable value preserved (reviewed catalog mapping: ger_a400m_airdroop-para) | counted |
 | `ger_a400m_tankers` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `ger_nh90` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

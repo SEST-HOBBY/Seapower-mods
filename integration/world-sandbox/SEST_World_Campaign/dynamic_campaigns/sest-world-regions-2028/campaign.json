@@ -11292,6 +11292,7 @@
     "fr_super_etendard_modernise": 60,
     "fr_vsr700": 20,
     "ger_a400m_airdroop-para": 46,
+    "ger_a400m_rd": 50,
     "ger_a400m_tankers": 92,
     "ger_f-35a": 185,
     "ger_nh90_tth": 68,
@@ -19190,6 +19191,13 @@
     },
     {
       "unit": "eu_ef2000_fgr4_late",
+      "side": "blue",
+      "nation": "Germany",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ger_a400m_rd",
       "side": "blue",
       "nation": "Germany",
       "tier": 0,

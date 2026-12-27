@@ -5826,6 +5826,10 @@
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
       },
+      "ger_a400m_rd": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
+      },
       "ger_f-35a": {
         "AircraftCosts": "121200000",
         "CurrentYearCost": "92000000"
@@ -15071,6 +15075,17 @@
       "fields": {
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_a400m_rd",
+      "source": "ger_a400m_airdroop-para",
+      "origin": "mapping",
+      "basis": "The same A400M with missile pallets (an alias of ger_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price",
+      "fields": {
+        "AircraftCosts": "150000000",
+        "CurrentYearCost": "190000000"
       }
     },
     {
@@ -85668,12 +85683,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2650,
-      "historical_known": 2650,
-      "current_known": 2650,
-      "sest_eligible": 158,
-      "sest_historical_known": 158,
-      "sest_current_known": 158,
+      "eligible": 2651,
+      "historical_known": 2651,
+      "current_known": 2651,
+      "sest_eligible": 159,
+      "sest_historical_known": 159,
+      "sest_current_known": 159,
       "unknown": []
     },
     "vessel": {
@@ -85686,12 +85701,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1032,
-      "historical_known": 1032,
-      "current_known": 1032,
-      "sest_eligible": 43,
-      "sest_historical_known": 43,
-      "sest_current_known": 43,
+      "eligible": 1033,
+      "historical_known": 1033,
+      "current_known": 1033,
+      "sest_eligible": 44,
+      "sest_historical_known": 44,
+      "sest_current_known": 44,
       "unknown": []
     },
     "land": {
@@ -103353,6 +103368,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rd_box_taurus6",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rd_box_taurus6.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "10550000",
+        "current": "10550000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -196513,6 +196552,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ger_a400m_rd",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_a400m_rd.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "150000000",
+        "current": "190000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ger_a400m_airdroop-para",
+          "current": "reviewed catalog mapping: ger_a400m_airdroop-para"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ger_a400m_airdroop-para; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ger_a400m_tankers",
         "owner": "3758943352",
         "path": "mods-source/3758943352/aircraft/ger_a400m_tankers.ini",
@@ -238976,12 +239039,12 @@
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7768,
+    "known_fields_preserved": 7772,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 426,
+      "ASM": 427,
       "AAM": 281,
       "Rocket": 43,
       "Pod": 270,
@@ -239067,7 +239130,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1030,
+      "Aircraft": 1031,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

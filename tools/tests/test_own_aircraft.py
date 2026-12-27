@@ -48,11 +48,15 @@ class OwnAircraftTests(unittest.TestCase):
             self.assertEqual(text, own_aircraft.unit_text(a))
             self.assertTrue(text.startswith(f"#!alias aircraft/{a['base']}.ini\n"))
             fits = re.search(r"^AvailableLoadouts=([^\n#/]*)", b.text_of(a["base"]), re.M)[1].strip().split(",")
-            ours = a.get("keys", {}).get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
-            self.assertLessEqual(set(ours.split(",")), set(fits))
+            keys = a.get("keys", {})
+            ours = keys.get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
+            added = {s.removeprefix("WeaponSystem1") for s in keys if re.fullmatch(r"WeaponSystem1[A-Z]\w+", s)}
+            # The author's own Empty fit need not be on the author's list.
+            self.assertLessEqual(set(ours.split(",")), set(fits) | added | {"Empty"})
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]
             self.assertEqual([r["nation"] for r in rows], [a["nation"]])
-            self.assertEqual(self.world["values"][uid], self.world["values"][a["base"]])
+            if "Role" not in keys.get("AI", {}):
+                self.assertEqual(self.world["values"][uid], self.world["values"][a["base"]])
             self.assertIn(f"[{uid}]", (PACK / "language_en/aircraft_names.ini").read_text(encoding="utf-8"))
 
     def test_mno_s_patches_to_the_base_reach_the_alias(self):
@@ -80,6 +84,29 @@ class OwnAircraftTests(unittest.TestCase):
         mine = {r["unit"] for r in self.world["catalogue"] if r["nation"] == "Germany" and r.get("aircraft")}
         self.assertLessEqual({"ger_p-8a", "ger_f-35a", "ger_tornado_ids", "ger_tornado_ecr",
                               "eu_ef2000_fgr4_late"}, mine)
+
+    def test_the_missile_carrier_drops_boxes_that_exist_at_places_that_exist(self):
+        a = own_aircraft.OWN["ger_a400m_rd"]
+        bay = a["keys"]["WeaponSystem1"]
+        loads = a["keys"]["WeaponSystems"]["AvailableLoadouts"].split(",")
+        named = "".join(p.read_text(encoding="utf-8", errors="replace")
+                        for p in [*(ROOT / "mods-source/3849836588/language_en").glob("loadout_names.ini"),
+                                  PACK / "language_en/loadout_names.ini"])
+        for load in loads[:-1]:
+            box, places = a["keys"][f"WeaponSystem1{load}"]["Station1"].split("|")
+            self.assertIn(f"{places}Positions", bay)
+            self.assertIn(f"\n{load}=", named)
+            self.assertTrue((PACK / f"ammunition/{box}.ini").is_file()
+                            or (ROOT / f"mods-source/3849836588/ammunition/{box}.ini").is_file(), box)
+        # The same class of aircraft as the FAMM mod's MC-130J, and priced like it.
+        self.assertEqual(self.world["values"]["ger_a400m_rd"], self.world["values"]["usaf_mc-130j_rd"])
+
+    def test_the_taurus_box_fires_no_farther_than_its_missile(self):
+        for a in own_aircraft.OWN_ROUNDS.values():
+            text = next((ROOT / "mods-source").glob(f"*/ammunition/{a['round']}.ini")).read_text(encoding="utf-8")
+            for key in ("MinLaunchRange", "MaxLaunchRange", "LandAttackCapability"):
+                ours = next(k[key] for k in a["keys"].values() if key in k)
+                self.assertEqual(re.search(rf"^{key}=([^\s/]+)", text, re.M)[1], ours, key)
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]

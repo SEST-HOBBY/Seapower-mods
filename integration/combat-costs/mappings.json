@@ -870,6 +870,11 @@
       "basis": "The same Tornado ECR under the Luftwaffe's flag (an alias of am_tornado_ecr); copies its estimate"
     },
     {
+      "target": "ger_a400m_rd",
+      "source": "ger_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of ger_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
       "target": "usaf_b-21_raider",
       "basis": "B-21 Raider: the Air Force's average procurement unit cost requirement for a 100-aircraft buy, USD 550M in base-year 2010 dollars, which the Air Force restates as USD 692M in 2022 dollars (B-21 fact sheet); a cost cap, not a contract price (lot prices are classified)",
       "estimate": {
