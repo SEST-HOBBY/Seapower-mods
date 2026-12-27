@@ -7,7 +7,8 @@ using SeaPower;
 namespace Sest.RuntimeFixes;
 
 // UNREP handoff, default on (owner, 18-19 Dec 2026, after AGM-114's message
-// about [CT] UNREP, Workshop 3817593145: MNO stands down where [CT] UNREP
+// about [CT] UNREP, Workshop 3817593145, and since 27 Dec 2026 its separate
+// [CT] UNREP Beta, 3864104394: MNO stands down where [CT] UNREP
 // covers a ship, so a player running both has one supply system, not two).
 //
 // MNO's SEST Replenishment At Sea turns on the game's own supply system on
@@ -117,7 +118,7 @@ internal static class UnrepHandoff
 		{
 			UnrepHandoffRules.Mode mode = UnrepHandoffRules.ParseMode(option);
 			List<string> folders = mode != UnrepHandoffRules.Mode.Off && File.Exists(usersettingsPath)
-				? UnrepHandoffRules.EnabledFolders(File.ReadAllLines(usersettingsPath), UnrepHandoffRules.UnrepWorkshopId)
+				? UnrepHandoffRules.UnrepFolders(File.ReadAllLines(usersettingsPath))
 				: new List<string>();
 			UnrepHandoffRules.Decision decision = UnrepHandoffRules.Decide(mode, folders.Count > 0);
 			if (!decision.Active)
@@ -142,7 +143,7 @@ internal static class UnrepHandoff
 			waitLogged = false;
 			Api.Hooks(LoaderMethod(game), typeof(UnrepHandoff), "BeforeLoadSupply", null, HarmonyId);
 			active = true;
-			Api.Log("UNREP handoff on: " + decision.Reason + (ships.Count == 0 ? "" : " (only " + string.Join(", ", ships) + ")"));
+			Api.Log("UNREP handoff on (" + string.Join(", ", folders) + "): " + decision.Reason + (ships.Count == 0 ? "" : " (only " + string.Join(", ", ships) + ")"));
 		}
 		catch (Exception error)
 		{
