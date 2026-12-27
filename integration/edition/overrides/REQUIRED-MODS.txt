@@ -7,7 +7,7 @@ Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against;
 MOD-LIST.txt says what each mod is for and what changed.
 
-221 Workshop items. The first group each supply a file a mission or
+212 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -38,6 +38,16 @@ In 1.2.10 S-300PMU2, Modern Radars and BUK-M3 left as well: their
 author merged them into THE REDFOR MOD.
 In 1.2.11 two add-ons of Dynamic Campaign Mod join: DCM: Expanded
 Ground Forces (3847479552) and DCM Construction Extension (3849094699).
+In 1.2.14 nine more left, and you can unsubscribe from them. MNO has
+its own windows now for Contact Log (3819427362, Ctrl+F6), Coordinated
+Strike Tool (3806686336, Ctrl+F8), Better TacMap (3768036424, map
+layers) and Group Manager (3818251045, Formation Manager); they wait
+while the old mod is on, so keep one if you prefer it. Keel does the job
+of Anchor Chain (3380210757), the Euromod Anchorchain Expansion Pack
+includes Combat Cost Tracker (3807187341), and THE REDFOR MOD includes
+MORE SU-24M VARIANTS (3716049886). The two Royal Navy mods their author
+marks [OLD], Type 23 (3378409795) and Lynx (3373356293), are replaced by
+Euromod - Modern British Navy and MNO's own Wildcat.
 
 Workshop id   supplies                         mod
 
@@ -139,7 +149,6 @@ Workshop id   supplies                         mod
 3390330875    a unit a mission places          Modern US Navy
 3456859157    a hull variant in use            Mogami-class Frigate
 3485917612    a unit a mission places          Moloti's Armed Merchantmen
-3716049886    a unit a mission places          MORE SU-24M VARIANTS
 3810611344    a unit a mission places          MV-75 Cheyenne II
 3595014060    a model a unit draws             NATO E-3A Sentry
 3603367264    a unit a mission places          NATO Ground Enhancement Series 2: Artillery
@@ -163,8 +172,6 @@ Workshop id   supplies                         mod
 3413868677    a unit a mission places          Red Storm Arsenal
 3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
 3455404959    a hull variant in use            Royal Australian Defence Forces
-3378409795    a hull variant in use            Royal Navy Type 23 'Duke Class' Frigate [OLD]
-3373356293    a unit a mission places          Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
 3796113927    a unit a mission places          RQ-180 White Bat Airframe
 3603306548    a unit a mission places          Russian Ground Enhancement Series 1: Artillery
 3597650470    a hull variant in use            Russian Navy 21
@@ -212,18 +219,16 @@ above says it cannot run without them, in its own description or
 in what data/mod-catalog.json records of it. Skipping one breaks
 the mod that asked for it.
 
-3380210757    required by another mod          Anchor Chain
-                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
                                                  asked for by: ADM-160-N MALD-N, Euromod - Modern Royal Australian Navy Mod, Modern US Navy
 3835527459    required by another mod          R.A.T.S. Keel
-                                                 asked for by: ADM-160-N MALD-N, Boeing MQ-28A & MQ-28N Ghost Bat, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV
+                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 3491248180    required by another mod          The Royal Navy
                                                  asked for by: Royal Australian Defence Forces
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (17), and left in the order
+Also enabled while this was built (12), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
@@ -233,15 +238,10 @@ UNREP runs on both game versions, TRAM on the default one only.
 3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
 3774105087    library                          Automatic SAR
-3768036424    library                          Better TacMap
-3807187341    library                          Combat Cost Tracker
-3819427362    library                          Contact Log
 3839698527    library                          Controls & Settings
-3806686336    library                          Coordinated Strike Tool
 3849094699    library                          DCM Construction Extension
 3847479552    library                          DCM: Expanded Ground Forces
 3813157776    library                          Dynamic Campaign Mod
-3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded
 3432592449    shadowed                         Nimitz Expanded
 3843688859    library                          R.A.T.S. Rigging

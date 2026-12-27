@@ -1,0 +1,552 @@
+{
+  "_comment": "MNO 1.2.14 as an update of the published MNO 1.2.13 Workshop item 3849057685. files: the 77 files 1.2.14 writes (23 of them new), with their SHA-256. delete: 3. baseline: the 1.2.13 bytes of the ones it replaces and removes.",
+  "format": 4,
+  "release": "1.2.14",
+  "item": "3849057685",
+  "over": "1.2.13",
+  "files": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "1d3747a6cc364a2ffef0c463750e2743972ca080917b89fd7c853c38850de926"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "3dbbe146663def5fdd21afd7958aed14f6d4737efa0cfae143914616dfab72f7"
+    },
+    {
+      "path": "CROSS-DECK.txt",
+      "sha256": "9179ef9348f7671e91b428616ea6de9cd414607d1169709863438a318d4b64db"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "a861d4106faf28e579032fc6e2f3f3cd974cf42c58f1f8cc64594a0efa07db8a"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "8a0dcc0121ff4338ddd4863223bfeefba32dc2ab1eded38aeb10195d7b97d706"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "f290463af6b0a92082b5cd4bde5445ce789a43721b60acf43a5de0e89c61f293"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "46e6357ce710a0cf0c82b4af8041f81a5cc1f73858660445fc382623572be572"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "8b4bbc37b4376537247497f2151e9fbbd2b7298b6393a269dcfd39d8c98b6b82"
+    },
+    {
+      "path": "REQUIRED-MODS.txt",
+      "sha256": "2ca036016917a04e7d2d5bfd555f72a62a6a21154db56afac65f20198fd012a1"
+    },
+    {
+      "path": "RIBBONS.txt",
+      "sha256": "285da32163733d0bdf19243f876e3c4fd49fe548ed7007f1dd4bda523eb8551a"
+    },
+    {
+      "path": "SEST-PROFILES.txt",
+      "sha256": "ae70339169e5cd4046152b76fa05f037a4e1bb39f304b1f95507f09b19ba0210"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "844120fa54796c7b68dd80cf8afc232998570d14b5b1c9082c0caf59be4d76de"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "1080bded3a8a7e2bdbddf6a215802a6787e5cb42fc7cda404000bdefba01334b"
+    },
+    {
+      "path": "aircraft/rn_lynx.ini",
+      "sha256": "cbde41dedbebe1ad1066e07f2dae9447e45d2a3faf56be7226062b214c4b1c5e"
+    },
+    {
+      "path": "aircraft/rn_lynx_squadrons.ini",
+      "sha256": "66d17aed9458385edf4f68142439edbbec05ff51293f32d6a1a62c7bacaa4c46"
+    },
+    {
+      "path": "aircraft/rn_wildcat.ini",
+      "sha256": "89dda95a662b986046b8514a8c725fae5a4084161a29dc3fd6409ce91e978c4a"
+    },
+    {
+      "path": "aircraft/rn_wildcat_squadrons.ini",
+      "sha256": "88908336af0eab28f529b89a912b26de0a0b31bfe60f05aec95640714a1eef8b"
+    },
+    {
+      "path": "aircraft/usn_fa_47.ini",
+      "sha256": "8792a2af5a55fa4760404ab7742a7b619afe500fe0085db798b4afc2fa3f4ac9"
+    },
+    {
+      "path": "aircraft/usn_fa_47_squadrons.ini",
+      "sha256": "5b26721295198708349ba2b94de92bee8d57883aa285f5d4413bb51ffcfef7b7"
+    },
+    {
+      "path": "aircraft/wp_su-24sm3.ini",
+      "sha256": "007b3783f09a0d47fed38e9ea10de61eb07c1b722375a2ecb58fd630b2f09752"
+    },
+    {
+      "path": "aircraft/wp_su-24sm3_squadrons.ini",
+      "sha256": "8f02093dff394eacec694009a834f8eb7f956c3e51a8a920f4084ca2151813bf"
+    },
+    {
+      "path": "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini",
+      "sha256": "f22684d3a0566c829a2fa5850b60145f4af413fa49219f5f0b1224c34c666544"
+    },
+    {
+      "path": "aircraft_overwrite/rn_wildcat_SEST_stat.ini",
+      "sha256": "e3213857ace530ffca2116fbc413f23011221b69ea2a1fbe362e4ee6ef46023b"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_f_47_SEST_review.ini",
+      "sha256": "e8071f528bc9e91ff8510dbd1172b90463f7a8077b448ceff7debd7951850756"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_f_47_aurora_SEST_aar.ini",
+      "sha256": "3c9d05c5e5a3ae5ccfb2827bc50e487a63953dbd03494950d58ba28e6885a4e1"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini",
+      "sha256": "0ee97631ca779cd04d7bc9a5a6db0d59aac3a86684ad05993c3cf91419f53218"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa_47_SEST_aar.ini",
+      "sha256": "7a2291f251f09be343acdda56f6715776d4974a27166f0cbbf269495462ad323"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa_47_SEST_review.ini",
+      "sha256": "9c02c3cd4d53fcdcfe7dc9f369cb3b85d63464bdf2a620c51cf0a21d76cfd05b"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa_xx_SEST_review.ini",
+      "sha256": "a801fd6c683435e38ff674ecb799237639671aec5dd05c8662a5dcd8593e8e4c"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24m2_SEST_stat.ini",
+      "sha256": "a8c4a942e1ad6c04bae1c36fc77fa724b2ecbb983c664ba59087377b20268f14"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24m2_squadrons_RU_SEST.ini",
+      "sha256": "c48fea24964050a9b51c69ec6f3c9843a7ebf4643d7f4a724421a9ac8e43ff12"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24mp_SEST_stat.ini",
+      "sha256": "1004fe4671566225e05c45218844a57dc40dcd0bc2f34b65fee453422e82978c"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24sm3_SEST_stat.ini",
+      "sha256": "482b3c0ee6501e92818cca0ef8c356235457db124e49af9ad5246fa59bc0889c"
+    },
+    {
+      "path": "ammunition/mno_martlet.ini",
+      "sha256": "a04170482833e1e25e567429c5905127d7ea240192c07f4fe33bdef4c6c9b91d"
+    },
+    {
+      "path": "ammunition/mno_sea_venom.ini",
+      "sha256": "9a157275fa1260b34eeb6756fbdbfef20d9851e0f870ef7a35083dae2848a440"
+    },
+    {
+      "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+      "sha256": "b321648c2c9f78efdfedd685544d14cbc636a7e84373b0ca7ce0b89818d838ec"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "4312cbfe9cd668fa0ceb5e12195d78634b8777ac3252b5a602242e752f54a568"
+    },
+    {
+      "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+      "sha256": "dc113516e23145a47c8ae0ebbd50bca0a0ac582a526ac3cd1f0aa93ca71ca748"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+      "sha256": "e23347e14bd8f445d991cbbdaf320dca492fe1175d959c5eff454a2ec3205182"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+      "sha256": "02653908452439a2461152762d4e58acf7f38c64fb1b70a25aecc080b4684015"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+      "sha256": "579135f31f48003f6feccdd7d2a8eca0e211a6ac881b3bdbe84a2007a29ddd48"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "435dc35fc4ecbb821451d74b46f5f1fe316e9892ca743d9a50b993805c6aeab7"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+      "sha256": "6589db06890904d96db3ac17092bde7b1fb4f9917fb0f70dc0a03acec1301950"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+      "sha256": "e2208ee76a8ec4f02aa43c29c65b3ba6580317f21ddc9d7df229bc5fb289862d"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+      "sha256": "58a44f6a15162bfc43d3a646130e6f317894d4bf5f63c81b715472e169617906"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sectors.bin",
+      "sha256": "1e5a75d4316cbc467c59dcb5b166fa53c0e2e654bd694969840988282b270ca3"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "8f87a42ad9182572983b5ed3afb479afe02aae89dc2f4bee35af1e0b4b11b3f3"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "96f6e7b5f515e05d18822e1e97c990d7232cc4ad9564923ab3ef3ea1ba118b5b"
+    },
+    {
+      "path": "land_units_overwrite/usa_airbase_6thGEN_variants_SEST_review.ini",
+      "sha256": "98f05e37b2e7c65e9022a0e37f70f8541c000e7c5d16d3d6e9795bbeb8f8d0fe"
+    },
+    {
+      "path": "language_en/aircraft_names.ini",
+      "sha256": "fe62d2de7b7d08b6eb6fdece57f20128ee17656c96c5e42df337ea1d697d491f"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "3a62fcbbe583dbc7c64628abcad6c5cac9e9ed92409f1868c1dc58f69adb88a6"
+    },
+    {
+      "path": "language_en/vessel_names.ini",
+      "sha256": "8b7a0d74725bbe5cdc4474697608452562e4c6f71a47cbbc66761b6ac66f405b"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "852550a93473f5bcd965f9621a8216ce16a5504b1eebebb11b0c2201e8d58387"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+      "sha256": "9fc7b7b891dcf631f3146d183a50c16e1a5f6f245ac2d4dd9b7616b5adbf3f62"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage_briefing/BriefingText_en.xml",
+      "sha256": "2a01867a8f7ff90b052a98d3e9ab9a5cca617932887971631399df51287506fa"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "6400a28000dc9bbdb367b26558726292bee862ab51863e96c21e99f608bc205d"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "30c4d526989d42094b03b2ec60563e8dff069cbde02c488c0b014ff2854739c9"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "5ae1c23d1f054a5e7d14dbfdae2232fe3a1d73888ec10512edac6f498def57e7"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "642683209ad9251cc8c95a2d90cdb3930c250d5d265c6d864adf3b98bf35c955"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "04106bcca3bf6d030ce7acdfa14da44eef1a934fcf580777c7ad0a31b1416b22"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "545fa363b32ce45e875ac28b03ddc695555a92e43e77b497d1a393fc3176fb00"
+    },
+    {
+      "path": "systems/combatsystems.ini",
+      "sha256": "d027f05d55ebf4c9e7c73bf2bb5cb92a9ce930795e3a85070f704514b9061d51"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "2589116fb62976523a9d4559a6129b357645fb8b3d3a7eb23ad8230b961c27a9"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "b23133eca357e6e0183aa9c31bdf2c34d1a29ea8d91e90ba46028cb8a50893d2"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "71ec96c077cf021f771785b9ef4fc0d66d00d84b153513a509e4f2dd1b5d948d"
+    },
+    {
+      "path": "systems/weapons.ini",
+      "sha256": "952122dbf2946b96effd4a1ba2c711e41f1e91abb899191c915477c65e20af24"
+    },
+    {
+      "path": "vessels/rn_type23.ini",
+      "sha256": "bc1064620b63340948bea8ca0260f6fefa63447c2630410136e8eb6c32587030"
+    },
+    {
+      "path": "vessels/rn_type23_refit.ini",
+      "sha256": "2842364b63a4d525334028edec97046ddbb3aba05ab7c017e208269e3b53c7f4"
+    },
+    {
+      "path": "vessels/rn_type23_refit_variants.ini",
+      "sha256": "a3d8f41ae55ac66ba75a7887cedcf2682c233e78e87023e33d01f1fb1f9367d1"
+    },
+    {
+      "path": "vessels/rn_type23_variants.ini",
+      "sha256": "e47a45fe5c7d73d904b3599899888cf171fb316e128140b2679cdd86bffa387b"
+    },
+    {
+      "path": "vessels_overwrite/bra_type22b12_navy_SEST.ini",
+      "sha256": "716328fe27375d294579034a800ad151e8b31540a79bfa4d3fcbeabd9162b3c7"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_CrossDeck_SEST.ini",
+      "sha256": "c64084c1af6402c22450d7d43f1d080da5dcc8b911026075ef4bff23f0226bcf"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_Reload_SEST.ini",
+      "sha256": "1c2b99916f348440dd116f0de5484103a42c67ca306b7685993ec77dd3015e3f"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_SEST_stat.ini",
+      "sha256": "862f4939001f070346c96e1099b903d9b698230f182febca6fb1b9adac9b3517"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_refit_CrossDeck_SEST.ini",
+      "sha256": "631e9c79166232c6736ab93b6d89a875638b46aa195d3ed75c4705a640e6c053"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_refit_Reload_SEST.ini",
+      "sha256": "4d7a08edb6c4b655bb17ba6db4d9d3f2842e242ff09ec9fec3c4ff93dea61d7b"
+    },
+    {
+      "path": "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini",
+      "sha256": "17832171b04926e972cff8f00c6b6c3a1f6c712b16d3afda8c2ddfb884113652"
+    }
+  ],
+  "delete": [
+    "ammunition_overwrite/rn_seaceptor_SEST_stat.ini",
+    "ammunition_overwrite/rn_seaskua_SEST_stat.ini",
+    "vessels_overwrite/rn_type23_refit_CombatSystems_SEST.ini"
+  ],
+  "baseline": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "c2688e0f9857e567f282e08dd58dac1de5cdb05083d718e85999122616586c45"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "0f541fac789721226f3c8b908f90b7d119ad95c2cbc0cd96d2005ce2cae00742"
+    },
+    {
+      "path": "CROSS-DECK.txt",
+      "sha256": "0a38c7ab410ec29f4803ce83ab90d420fb2da022217036378067da0d9e7ebb7b"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "012767536c179ff22fd5f419f4990c10ddc489e454a6e2197ad1880e3f3f5780"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "cde1c03e53c760dde454a0ea8d9a3a02212763b7b27ac43d57461ccfe416a48b"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "2e619bf97cf073701d7bc6dbc075c8754dfad27810228abf74c9d95f114b3c53"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "782c494f864f90e0f18198fbe3018389a04202f405b8243f637970691c943130"
+    },
+    {
+      "path": "REQUIRED-MODS.txt",
+      "sha256": "74b13a9b7d48308a62f4124e1d402b648d4e43f2198e9e53825fa2dda4ef52cf"
+    },
+    {
+      "path": "RIBBONS.txt",
+      "sha256": "7e3a5429bfc2225f488a8450122543affffbbca8b7c92fffc755db97ddbe5c4d"
+    },
+    {
+      "path": "SEST-PROFILES.txt",
+      "sha256": "471b3e934af15e96713fd030c4fd7a1bc70a5b4b8c064719248c17bc094a8dc7"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "3cb598d30e95ff98d1436f4d2ecb0ccc891d2fc1cbae8c30d1184671610ae5e1"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "0b55c68f7bcea93d1340aeb5ae645e01b2eba51ae7411ce70d77c1b4275a50f4"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_f_47_aurora_SEST_aar.ini",
+      "sha256": "93d4041c2cd86752bda4e070bb355908d1a51a06bf5cff64dee32c01e7c0a5ad"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini",
+      "sha256": "a1d6eb23b69aef54845338661b134983b8cfd25f01a4148316368ae1064450f9"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24m2_SEST_stat.ini",
+      "sha256": "8fd20950863afc5ee40c8402ca62dd93cea32f59546c5af7e6ef028d24c72287"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24m2_squadrons_RU_SEST.ini",
+      "sha256": "5d03b9d12d021058c27b7732d5b86bad06d2472cca0142c01ff540802fe5b30e"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24mp_SEST_stat.ini",
+      "sha256": "2663ef6e444ee09d0d75243faf286e0f38fdb81d49f3ed0cac2c3dd72cb832af"
+    },
+    {
+      "path": "aircraft_overwrite/wp_su-24sm3_SEST_stat.ini",
+      "sha256": "358290a02a04a195271e47619a215aa79e4542bc581b61ea58b26d6cc8b1f4b5"
+    },
+    {
+      "path": "ammunition_overwrite/rn_seaceptor_SEST_stat.ini",
+      "sha256": "ddcd83a9ab7bc1831662a2b145066647741f348e9c245ff69d012fe12e53c83f"
+    },
+    {
+      "path": "ammunition_overwrite/rn_seaskua_SEST_stat.ini",
+      "sha256": "4e09cd4ba3e1520838294c8cfd5701ef77dbd2b0b9853b16fced1df9b0f3c04c"
+    },
+    {
+      "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+      "sha256": "4c398e6c7cd2e212714776f74d7fac540621cca4501a268a259d39f2bba37fe9"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "ebf182d88d022ca089d780516baf57c463cd908631dff1bc76e164ec63a31fc1"
+    },
+    {
+      "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+      "sha256": "27feb1471a4e1fd39329115aca57155be45ee0c1bc201f1d6d66d9adf0372050"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+      "sha256": "f5497ae3f9022eefb2d733c489cfac21ffcdebb22bda08adfce506d7bbd2728d"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+      "sha256": "c1f77a37591bf554658d4890fd27d5f2c1e80457a1c298dbc6a99f3ce8953456"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+      "sha256": "c76ade972903ab7c4f9d05c30889f89e974277b980da9a38e0da6812c1990259"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "c2c692572907e8f5427708970acc029fe505e6786a045ff4ce6726a52ab74f7c"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
+      "sha256": "0a9ff5d8815298388883b3e2f0101b86f6aab6f8fdc2e7fa07e27aaa7c4f8008"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_cells.bin",
+      "sha256": "743c646ba7b7d5c192f3171bb08ce8af18beb84b29987d18cb8d5dfedd1b3220"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/land_raster.bin",
+      "sha256": "b5dc589cb46f479dff60065a691b71ff570c7de131b95eeef4c8de523da979b7"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sectors.bin",
+      "sha256": "97254cae773ac86e828910c41f3301ed5f0e7fa66154ae6121022a8531baaa97"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "2f85015f91abbb5f5d5e79ce1471e5de27ef8b5b639a004343f75e72260f05be"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "8bf1241ff83d9f6ad85399c13be51a9c370a33081a08d618cd7e51a7cb8a6d36"
+    },
+    {
+      "path": "language_en/aircraft_names.ini",
+      "sha256": "180c0fedd000811b8a3839228ee2d4a11ab06d79661e5c4a62432c44f161ad98"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "4f574f4e9638c0648dc5aec93f700bf6d422c0c5dfbcfb2e096fb33a5683ebb4"
+    },
+    {
+      "path": "language_en/vessel_names.ini",
+      "sha256": "a6c3fd37f12249bacedef30684c50002546da380b8da59020577dc5fc9859277"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "433b563b7f630cd2179ba0e9049888566fb2c83fe01c0738116ab8e54034573b"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+      "sha256": "275aab0aafb58a5c46a65e3f0723abfbc73c70bf142070b1feb7656154148ac0"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage_briefing/BriefingText_en.xml",
+      "sha256": "8cdf5b4656f06bfbc3ee72156c12f8cc39360f7ae6947003d2991a4bceaa48ca"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "c75141f157a3c772e7743dcc96c7d70a34ccf041b756e4ade407e64c3ae0005b"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "8021c25e5d4de9a4d3e173172fd73c293039f54aec19872bb298301a29e7514a"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "2573de4544fd40605480e2da5521c9d2148bd3365bbea451615f0663d023f4b3"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "c2291532e24c5e16ce7f15ced1f0405e9d62f97c9fb5a3e0dad0011743df3473"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "8fb0cf55a6548965cfdcee03655dedd5f9d8a02cbcfc92a09b8042827b9c139d"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "dfc7ff58b76a130eddc9e26e41834e4f287bcbb8b312cf1da894f64acdbb2acd"
+    },
+    {
+      "path": "systems/combatsystems.ini",
+      "sha256": "87d44080531eac2fa56f89cb30126a5343718f9a6899dc7d55163c04701d3018"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "9f0c3afff194707e7dbf18e2d10b9aaf73c04e2c1f960d1f27c0cba426f0bdbb"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "4a31f20a5c6beb3a45b736d2be919e7790083b9715a78c1e3050d0629213a8f3"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "e0eff681ab6c3c330f108c3f2612ff3c18fe5e93435c2a13310eabe942c0b3e8"
+    },
+    {
+      "path": "systems/weapons.ini",
+      "sha256": "499aff604d04a84a4c5eefaeba5d45bebbb690b360dc1312cb60c7d5ff0463e3"
+    },
+    {
+      "path": "vessels/rn_type23.ini",
+      "sha256": "bb9ffff602c76ddaf65ac61829d708884cda6f75d83baccef3a086775f3db0ff"
+    },
+    {
+      "path": "vessels/rn_type23_refit.ini",
+      "sha256": "2943f4908b138865fca774b5921a44713785d7045c302be1ee1ab06c3b6e545b"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_CrossDeck_SEST.ini",
+      "sha256": "4cf67bc63b16cf2e781dff59e55cb9f1a33b91bf0b41af3d2feffd2e23d8f813"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_SEST_stat.ini",
+      "sha256": "36822e023b49979cbc205f528a10fd546ec4d4eb84372493e5df5a154b9dc6c0"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_refit_CombatSystems_SEST.ini",
+      "sha256": "ce9ae76beec1b3a7679022d0768c4b91172c46bf655c04c7a3300e90d1a6126c"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_refit_CrossDeck_SEST.ini",
+      "sha256": "b1ca000af6c5119c691ccc4eff1faf74710b355901e023570cf4f9b3236300d2"
+    },
+    {
+      "path": "vessels_overwrite/rn_type23_refit_Reload_SEST.ini",
+      "sha256": "e340c850be828dd763fe0cd20fb4e8dc7f5ed428261f4c9874e3e411bbb5aa6e"
+    }
+  ]
+}

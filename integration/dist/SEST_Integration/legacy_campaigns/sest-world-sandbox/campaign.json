@@ -6717,8 +6717,6 @@
     "rn_ssn_trafalgar": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_valiant": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_warspite": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
-    "rn_type23_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lpd_fearless": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_09": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -7729,7 +7727,6 @@
     "rn_buccaneer_s2b": 60,
     "rn_canberra": 47,
     "rn_frs1": 46,
-    "rn_lynx": 44,
     "rn_lynx_has2": 44,
     "rn_lynx_has3": 44,
     "rn_merlin_hm1": 74,
@@ -8065,7 +8062,6 @@
     "wp_su-24m": 85,
     "wp_su-24m2": 85,
     "wp_su-24mp": 85,
-    "wp_su-24sm3": 85,
     "wp_su-25": 60,
     "wp_su-25sm3": 60,
     "wp_su-27": 110,
@@ -8518,8 +8514,6 @@
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
-    "rn_type23": 137,
-    "rn_type23_refit": 154,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
@@ -14272,18 +14266,6 @@
       "tier": 1
     },
     {
-      "unit": "rn_type23",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
-      "unit": "rn_type23_refit",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 1
-    },
-    {
       "unit": "rn_cv_invincible_refit",
       "side": "blue",
       "nation": "UK",
@@ -14481,13 +14463,6 @@
     },
     {
       "unit": "rn_frs1",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "rn_lynx",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -20065,13 +20040,6 @@
     },
     {
       "unit": "wp_su-24mp",
-      "side": "red",
-      "nation": "Russia",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "wp_su-24sm3",
       "side": "red",
       "nation": "Russia",
       "tier": 0,

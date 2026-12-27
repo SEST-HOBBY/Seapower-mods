@@ -2,20 +2,14 @@
 # into the list players see. Names come from LOAD-ORDER.txt. Columns, separated by tabs:
 #   Workshop id, group (tools/make_mod_list.py GROUPS), MNO version it joined in ('-' = since 1.0 or 1.1),
 #   author as shown on Steam, what it is for (one or two short sentences for a player)
-3380210757	tools	-	PrimerGuided	Starts older code mods; Keel now does that job, and this item stays for the mods that still name it.
 3784474738	shared	-	Chevron 9	Shared code of the Euromod packs: hull damage, missile stages, smoke and well decks.
 3789188689	china	-	misaka	Chinese missiles for the fleet and shore batteries: DF-15, DF-21, DF-26, YJ-18, YJ-20, HHQ-9C, HQ-19 and more.
 3606134711	tools	-	L963	Lets you build and save your own aircraft and ship loadouts.
-3768036424	tools	-	Bananaduck	Tactical map helpers: closest point of approach, contact age and more. MNO has its own map layers, which wait while this one runs.
-3818251045	tools	-	DiMkA	A compact formation window with grouped aircraft on the map. MNO has its own grouping, which waits while this one runs.
-3819427362	tools	-	Steam user "null"	A sortable list of every contact you hold. MNO has its own contacts window, which waits while this one runs.
 3843688859	tools	-	Kanalratte (R.A.T.S.)	The shared part that every R.A.T.S. mod needs.
 3835527459	tools	-	Kanalratte (R.A.T.S.)	The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe.
 3826122523	tools	-	Kanalratte (R.A.T.S.)	Land heights and sea depths on the tactical map.
 3826396311	tools	-	Kanalratte (R.A.T.S.)	Moves the game's windows out onto a second monitor.
 3833019654	tools	-	Kanalratte (R.A.T.S.)	A sensor board and sensor pictures for your own units.
-3807187341	tools	-	Chevron 9	Counts what a battle costs in weapons and losses, and holds the price lists for MNO's F11 window.
-3806686336	tools	-	Bungalow	Plans strikes so that weapons from several shooters arrive together. MNO has its own strike planner, which waits while this one runs.
 3774105087	tools	-	AlbertKJ	Sends helicopters to pick up survivors on their own.
 3790594162	tools	-	Yoshi	Extra radio calls for identifying and challenging ships and aircraft.
 3813157776	campaign	-	Bungalow	The campaign engine. Global Command Operations (GCO) runs on it.
@@ -73,7 +67,6 @@
 3678767059	world	-	BerdoSerra	The Brazilian navy and its aircraft, with São Paulo and Atlântico.
 3807164392	world	-	MackerelPurpura	The Indian navy: Kolkata and Visakhapatnam destroyers and more.
 3812454152	pacific	-	MackerelPurpura	South Korean-built frigates of the Philippine navy: Jose Rizal and Miguel Malvar.
-3378409795	europe	-	Brother Munro	Royal Navy Type 23 frigates, early and refitted.
 3590477166	usa	-	Steam user "2154545636"	The MH-60R Seahawk.
 3737267013	usa	-	misaka	US naval aircraft and helicopters: SH-60B, SH-60F, HH-60H, MH-60R and more.
 3433957933	usa	-	ManeuverWarfare	Virginia, Seawolf and Ohio-class submarines.
@@ -127,7 +120,6 @@
 3799742828	russia	-	ManeuverWarfare	The MiG-31, with the Kinzhal carrier MiG-31K.
 3659742367	russia	-	Steam user "2154545636"	The MiG-35.
 3513571010	russia	-	MyGo!!!!!鼓手椎名立希	The Mi-24 attack helicopter.
-3716049886	russia	-	SKIBIDI_RIZZLER123	More versions of the Su-24M.
 3806466625	usa	-	NNN38	The V-22 Osprey for the US Marines and Japan, and a submarine-hunting prototype.
 3810611344	usa	-	Alpine	The MV-75 Cheyenne II tiltrotor.
 3681873198	shared	-	misaka	Pickup trucks, some armed.
@@ -160,7 +152,6 @@
 3715323261	russia	-	SKIBIDI_RIZZLER123	The Tu-95MS with Kh-101 stealth cruise missiles.
 3468959181	usa	-	ManeuverWarfare	The U-2, and a Chinese high-altitude balloon.
 3478767194	usa	-	plasm@n	The VH-3D presidential helicopter.
-3373356293	europe	-	Brother Munro	Royal Navy Lynx and Wildcat helicopters.
 3782020901	china	-	ManeuverWarfare	The Y-20 transport, its tanker version and the KJ-3000 radar aircraft.
 3796349767	usa	-	Alpine	The YF-23 as it might have entered service.
 3601891050	shared	-	FallschimJager705	Small reconnaissance drones: Orlan-10, Forpost-R, RQ-7 and quadcopters.

@@ -26,7 +26,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PRICE_LISTS = (ROOT / "mods-source" / "3807187341" / "systems" / "aircraftcosts.ini",
+PRICE_LISTS = (ROOT / "mods-source" / "3784474738" / "systems" / "aircraftcosts.ini",
                ROOT / "integration" / "combat-costs" / "SEST_Combat_Costs" / "systems"
                / "sest_aircraft_costs.ini")
 

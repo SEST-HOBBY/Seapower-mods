@@ -70,7 +70,7 @@ Keel replaces the old SETUP route. "SETUP - double-click me.cmd", the SEST
 beta feature commands and the Anchor Chain preloader are no longer part
 of this item, and nothing in it installs files into the game's folders
 (Keel keeps MNO Loader's adapted copies in Keel's own cache).
-- Keep R.A.T.S. Sensor Views (3833019654) in slot 14. Disable the
+- Keep R.A.T.S. Sensor Views (3833019654) in slot 10. Disable the
   five discontinued Sensor View items if still present.
 - Switch the old Modern Naval Operations item (3812461539) off in the
   Mod Manager, or unsubscribe from it.

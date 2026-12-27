@@ -175,7 +175,6 @@
 | `rfn_m15at` | weapon | 350000 | 600000 | existing usable value preserved | existing usable value preserved |
 | `rfn_mtt` | weapon | 350000 | 600000 | existing usable value preserved | existing usable value preserved |
 | `rfn_pk10_chaff` | weapon | 1000 | 3500 | existing usable value preserved | existing usable value preserved |
-| `rn_jezebel` | weapon | 400 | 1567 | existing usable value preserved | existing usable value preserved |
 | `rn_squid_shell` | weapon | 1200 | 4200 | existing usable value preserved | existing usable value preserved |
 | `rn_ssq-906g` | weapon | 842 | 1567 | existing usable value preserved | existing usable value preserved |
 | `rn_ssq-926` | weapon | 842 | 1567 | existing usable value preserved | existing usable value preserved |
@@ -377,4 +376,4 @@
 | `wp_upk_23-250` | weapon | 3500 | 18000 | existing usable value preserved | existing usable value preserved |
 | `yf23_aim424_internal` | weapon | 4200000 | 4500000 | catalog comparator estimate | catalog comparator estimate |
 
-Retired references (no installed mod defines them any more): `pla_akd-10-z21`, `pla_akk-90a-z21`, `pla_z21`, `z21_type-70_launcher`, `z21_type-70_rocket`.
+Retired references (no installed mod defines them any more): `pla_akd-10-z21`, `pla_akk-90a-z21`, `pla_z21`, `rn_jezebel`, `z21_type-70_launcher`, `z21_type-70_rocket`.

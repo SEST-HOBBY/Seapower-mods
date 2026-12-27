@@ -560,7 +560,7 @@ def render_complete(kind,result):
 
 def render_config(root,result):
     """Expose priced expendables; retain the captured mode/currency/position."""
-    path=Path(root)/"mods-source/3807187341/systems/combatcosts/config.ini"
+    path=Path(root)/"mods-source/3784474738/systems/combatcosts/config.ini"
     base=costs.read_ini(path).get("weaponcategories",{}).get("order","")
     categories=[x.strip() for x in base.split(",") if x.strip()]
     for category in ("Gun","Decoy","Sonobuoy","Fuel tank","Pod","Other"):

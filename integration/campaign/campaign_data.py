@@ -148,12 +148,6 @@ DAMAGE_STATE = None
 # Mods with nothing a mission can name. The builder rejects an excuse that has
 # become untrue, so this list can only shrink.
 EXCUSES = {
-    "anchor-chain": (
-        "library", "ships one file, `_info.ini` - the dependency marker other "
-        "mods list; there is nothing to place"),
-    "coordinated-strike-tool": (
-        "library", "a time-on-target planner (F8) with no data files; it "
-        "applies to every mission and no mission may depend on it"),
     "identify-expanded": (
         "library", "identification and challenge orders (hail, warn, redirect, "
         "stop, surrender) run through Anchor Chain; its data is five IFF sensor "
@@ -169,19 +163,7 @@ EXCUSES = {
         "language strings); no unit or round a mission can name. The campaign "
         "reads it through the survivor reward, CSARPointModifier: what a "
         "helicopter or ship picks up is paid at every debrief"),
-    "better-tacmap": (
-        "library", "player interface - ships `settings.cfg` and nothing else"),
-    "formation-manager-replacement": (
-        "library", "compact formation UI and aircraft map grouping through Anchor Chain; "
-        "no unit or ammunition a mission can place"),
-    "combat-cost-tracker": (
-        "library", "USD expenditure and equipment-loss overlay through Anchor Chain; "
-        "its cost catalogs apply to all missions and do not alter purchase points"),
     # Code mods of the 28 Oct 2026 export, in the order on the owner's decision.
-    "contact-log": (
-        "library", "player interface - a sortable contact-log window run through "
-        "Anchor Chain; its export is one `_info.ini`, no unit, round or system a "
-        "mission can name, and no SEST mission may depend on it"),
     "sea-power-topographic-map": (
         "library", "player interface - land heights and sea depths on the tactical "
         "map, run through Anchor Chain; it ships `_info.ini` and a licence, nothing "
@@ -224,11 +206,6 @@ EXCUSES = {
         "library", "one `#!extend` per nuclear round: blast radius, power and "
         "explosion from the yield of the real warhead, one rule for all; it "
         "places nothing and adds no unit, round or loadout"),
-    "SEST_World_Campaign": (
-        "library", "a campaign for the Dynamic Campaign Mod, under `dynamic_campaigns/`; "
-        "the Task Force Mode campaigns place nothing from it, and its own units are "
-        "checked against this load order by integration/world-sandbox/"
-        "check_dynamic_campaign.py on every build"),
     "SEST_Gallery": (
         "library", "an offline photo gallery under `Gallery/` that the player "
         "opens in a web browser; the briefings' recognition photos are read "
@@ -3074,10 +3051,10 @@ MISSIONS.append(dict(
         # Her deck's own group is a Wildcat and a Sea King; the Sea King left
         # service in 2018 and Richmond Flight below is her one helicopter, so
         # the deck carries nothing else (20 Oct 2026).
-        U("blue", "rn-type23-old", "rn_type23_refit", "escort",
+        U("blue", "euromod-british", "rn_ff_type23", "escort",
           name="HMS Richmond", air_group=[]),
         U("blue", "euromod-british", "rn_merlin_hm2", "helo", name="Duncan Flight"),
-        U("blue", "rn-lynx-has3-old", "rn_wildcat", "helo",
+        U("blue", "SEST_World_Campaign", "rn_wildcat", "helo",
           name="Richmond Flight"),
         # Each flight on a deck whose AircraftSupported names it: Merlin on
         # the Type 45, Wildcat on the Type 23, the Mk88 on Sachsen, the NH90
@@ -3109,7 +3086,7 @@ MISSIONS.append(dict(
         U("red", "mig-35", "wp_mig-35", "red_air", name="Fulcrum-F 22",
           loadout="AntiShip",
           route=[(-11.6, 125.0, 28000), (-12.0, 124.6, 28000)], telegraph=3),
-        U("red", "more-su-24m-variants", "wp_su-24mp", "red_air",
+        U("red", "the-redfor-mod", "wp_su-24mp", "red_air",
           name="Fencer recon", weapons="Hold",
           route=[(-11.5, 125.1, 28000), (-12.0, 124.7, 28000)], telegraph=3),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_curtin", "home",

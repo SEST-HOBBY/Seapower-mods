@@ -137,7 +137,6 @@ MODERN_SOURCES = {
     "3630495619": "Euromod - Cold War Spanish Navy",
     "3789208859": "Euromod - South Korea Navy",
     "3456859157": "Mogami-class Frigate",
-    "3378409795": "Modern Royal Navy (Type 23)",
     "3417801942": "Chinese Navy (PLAN)",
     "3775128499": "PLAN Pack",
     "3597650470": "Russian Navy 21",

@@ -186,11 +186,6 @@
         "CurrentYearCost": "1020",
         "Category": "Sonobuoy"
       },
-      "rn_stingray_ship": {
-        "WeaponCosts": "1190000",
-        "CurrentYearCost": "1190000",
-        "Category": "Torpedo"
-      },
       "roc_tc-2n": {
         "WeaponCosts": "535000",
         "CurrentYearCost": "1200000",
@@ -1382,7 +1377,13 @@
       "mno_ko_cheonryong": {
         "Category": "ASM"
       },
+      "mno_martlet": {
+        "Category": "ASM"
+      },
       "mno_qader": {
+        "Category": "ASM"
+      },
+      "mno_sea_venom": {
         "Category": "ASM"
       },
       "mq28_aim-120c7": {
@@ -63245,6 +63246,46 @@
     },
     {
       "kind": "weapon",
+      "target": "mno_martlet",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1925239",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2025,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mno_qader",
       "origin": "completion",
       "source": null,
@@ -63261,6 +63302,46 @@
         "basis": "anti-ship missile complete-round proxy",
         "source_id": "policy",
         "historical_year": 2014,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_sea_venom",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
         "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1000000",
@@ -68944,64 +69025,6 @@
       },
       "prior_origin": null,
       "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "rn_stingray_ship",
-      "origin": "completion",
-      "source": null,
-      "basis": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-      "fields": {
-        "WeaponCosts": "1190000",
-        "CurrentYearCost": "1190000",
-        "Category": "Torpedo"
-      },
-      "completion": {
-        "model": "modern_light_torpedo",
-        "historical": "1190000",
-        "current": "3000000",
-        "category": "Torpedo",
-        "source": null,
-        "basis": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "confidence": "CPI backcast of checked current price",
-        "current_low": "1500000",
-        "current_high": "6000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "CPI backcast of checked current price",
-        "current": "existing usable value preserved"
-      },
-      "prior_origin": "estimate",
-      "sources": [
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia (See also)",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Mark 54 lightweight torpedo - Wikipedia (infobox; Senate Report 113-44)",
-          "url": "https://en.wikipedia.org/wiki/Mark_54_lightweight_torpedo"
-        },
-        {
-          "title": "Federal Reserve Bank of Minneapolis: Consumer Price Index, 1913-",
-          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
-        },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
@@ -86454,30 +86477,30 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2661,
-      "historical_known": 2661,
-      "current_known": 2661,
-      "sest_eligible": 169,
-      "sest_historical_known": 169,
-      "sest_current_known": 169,
+      "eligible": 2656,
+      "historical_known": 2656,
+      "current_known": 2656,
+      "sest_eligible": 171,
+      "sest_historical_known": 171,
+      "sest_current_known": 171,
       "unknown": []
     },
     "vessel": {
       "eligible": 1152,
       "historical_known": 1152,
       "current_known": 1152,
-      "sest_eligible": 51,
-      "sest_historical_known": 51,
-      "sest_current_known": 51,
+      "sest_eligible": 52,
+      "sest_historical_known": 52,
+      "sest_current_known": 52,
       "unknown": []
     },
     "aircraft": {
       "eligible": 1063,
       "historical_known": 1063,
       "current_known": 1063,
-      "sest_eligible": 74,
-      "sest_historical_known": 74,
-      "sest_current_known": 74,
+      "sest_eligible": 77,
+      "sest_historical_known": 77,
+      "sest_current_known": 77,
       "unknown": []
     },
     "land": {
@@ -104241,6 +104264,30 @@
       },
       {
         "kind": "weapon",
+        "id": "mno_martlet",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_martlet.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "60000",
+        "current": "110000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "mno_qader",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_qader.ini",
@@ -104392,6 +104439,30 @@
         "type": "Missile",
         "historical": "10550000",
         "current": "10550000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_sea_venom",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_sea_venom.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "305000",
+        "current": "1060000",
         "field_methods": {
           "historical": "existing usable value preserved",
           "current": "existing usable value preserved"
@@ -117983,30 +118054,6 @@
       },
       {
         "kind": "weapon",
-        "id": "rn_jezebel",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/ammunition/rn_jezebel.ini",
-        "category": "Sonobuoys",
-        "type": "Sonobuoy",
-        "historical": "400",
-        "current": "1567",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "rn_jezebel_rack",
         "owner": "3491248180",
         "path": "mods-source/3491248180/ammunition/rn_jezebel_rack.ini",
@@ -118251,30 +118298,6 @@
       },
       {
         "kind": "weapon",
-        "id": "rn_martlet",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/ammunition/rn_martlet.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "305000",
-        "current": "1060000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "rn_mk13_1000lb",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/rn_mk13_1000lb.ini",
@@ -118344,30 +118367,6 @@
         "type": "AirDepthCharge",
         "historical": "1500",
         "current": "9000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "rn_nsm",
-        "owner": "3378409795",
-        "path": "mods-source/3378409795/ammunition/rn_nsm.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "1860000",
-        "current": "2710000",
         "field_methods": {
           "historical": "existing usable value preserved",
           "current": "existing usable value preserved"
@@ -118881,30 +118880,6 @@
       },
       {
         "kind": "weapon",
-        "id": "rn_seaceptor",
-        "owner": "3378409795",
-        "path": "mods-source/3378409795/ammunition/rn_seaceptor.ini",
-        "category": "SAM",
-        "type": "Missile",
-        "historical": "970000",
-        "current": "1290000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "rn_seadart",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/ammunition/rn_seadart.ini",
@@ -118977,30 +118952,6 @@
       },
       {
         "kind": "weapon",
-        "id": "rn_seaskua",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/ammunition/rn_seaskua.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "305000",
-        "current": "1060000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "rn_seaslug_mk2",
         "owner": "SEST_Replenishment",
         "path": "integration/replenishment/SEST_Replenishment/ammunition/rn_seaslug_mk2.ini",
@@ -119025,33 +118976,9 @@
       },
       {
         "kind": "weapon",
-        "id": "rn_seavenom",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/ammunition/rn_seavenom.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "305000",
-        "current": "1060000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
         "id": "rn_seawolf",
-        "owner": "3378409795",
-        "path": "mods-source/3378409795/ammunition/rn_seawolf.ini",
+        "owner": "vanilla",
+        "path": "mods-source/_vanilla/original/ammunition/rn_seawolf.ini",
         "category": "SAM",
         "type": "Missile",
         "historical": "75000",
@@ -119644,44 +119571,6 @@
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
         "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "rn_stingray_ship",
-        "owner": "3378409795",
-        "path": "mods-source/3378409795/ammunition/rn_stingray_ship.ini",
-        "category": "Torpedo",
-        "type": "Torpedo",
-        "historical": "1190000",
-        "current": "1190000",
-        "field_methods": {
-          "historical": "CPI backcast of checked current price",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-          "current": "SEST checked research: Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown"
-        },
-        "completion": {
-          "model": "modern_light_torpedo",
-          "historical": "1190000",
-          "current": "3000000",
-          "category": "Torpedo",
-          "source": null,
-          "basis": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-          "confidence": "CPI backcast of checked current price",
-          "current_low": "1500000",
-          "current_high": "6000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "CPI backcast of SEST's checked current price; IOC unknown, 2026 proxy",
-        "historical_reference_year": 2026,
         "current_low": null,
         "current_high": null
       },
@@ -177778,8 +177667,8 @@
       {
         "kind": "vessel",
         "id": "rn_type23",
-        "owner": "SEST_Replenishment",
-        "path": "integration/replenishment/SEST_Replenishment/vessels/rn_type23.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/rn_type23.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "206000000",
@@ -177802,8 +177691,8 @@
       {
         "kind": "vessel",
         "id": "rn_type23_refit",
-        "owner": "3378409795",
-        "path": "mods-source/3378409795/vessels/rn_type23_refit.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/vessels/rn_type23_refit.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "206000000",
@@ -206394,8 +206283,8 @@
       {
         "kind": "aircraft",
         "id": "rn_lynx",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/aircraft/rn_lynx.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rn_lynx.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -207032,8 +206921,8 @@
       {
         "kind": "aircraft",
         "id": "rn_wildcat",
-        "owner": "3373356293",
-        "path": "mods-source/3373356293/aircraft/rn_wildcat.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rn_wildcat.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "31800000",
@@ -216014,8 +215903,8 @@
       {
         "kind": "aircraft",
         "id": "wp_su-24m2",
-        "owner": "3716049886",
-        "path": "mods-source/3716049886/aircraft/wp_su-24m2.ini",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/aircraft/wp_su-24m2.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "20000000",
@@ -216038,8 +215927,8 @@
       {
         "kind": "aircraft",
         "id": "wp_su-24mp",
-        "owner": "3716049886",
-        "path": "mods-source/3716049886/aircraft/wp_su-24mp.ini",
+        "owner": "3732654992",
+        "path": "mods-source/3732654992/aircraft/wp_su-24mp.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "20000000",
@@ -216062,8 +215951,8 @@
       {
         "kind": "aircraft",
         "id": "wp_su-24sm3",
-        "owner": "3716049886",
-        "path": "mods-source/3716049886/aircraft/wp_su-24sm3.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/wp_su-24sm3.ini",
         "category": "Aircraft",
         "type": "Aircraft",
         "historical": "20000000",
@@ -240793,21 +240682,21 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1461,
+      "weapon": 1460,
       "vessel": 218,
       "aircraft": 252,
       "land": 1231
     },
-    "known_fields_preserved": 7848,
+    "known_fields_preserved": 7839,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 436,
+      "ASM": 434,
       "AAM": 282,
       "Rocket": 43,
       "Pod": 270,
-      "SAM": 343,
+      "SAM": 342,
       "ATGM": 46,
       "Ignore": 32,
       "Other": 79,
@@ -240816,9 +240705,9 @@
       "Bomb": 137,
       "ARM": 50,
       "ASW": 72,
-      "Torpedo": 242,
+      "Torpedo": 241,
       "Sonobuoy": 16,
-      "Sonobuoys": 60,
+      "Sonobuoys": 59,
       "ICBM": 8,
       "SS": 59,
       "Fishing": 23,

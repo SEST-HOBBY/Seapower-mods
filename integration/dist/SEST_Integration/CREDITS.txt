@@ -442,9 +442,6 @@ listed whatever the percentage: they are still that author's.
        90%  land_units/sest_uav_forward_variants.ini from raaf_small_base_late_variants.ini
        96%  vessels/rfn_aor_pashin.ini from idn_vt_uda.ini
 
-  Royal Navy Type 23 'Duke Class' Frigate [OLD]  (workshop 3378409795)
-      100%  vessels/rn_type23.ini
-
   Russian Navy 21  (workshop 3597650470)
       100%  ammunition/rfn_3m14.ini
       100%  ammunition/rfn_3m54.ini
@@ -457,6 +454,7 @@ listed whatever the percentage: they are still that author's.
        98%  vessels/tha_aor_chula.ini
 
   THE REDFOR MOD  (workshop 3732654992)
+      100%  aircraft/wp_su-24sm3_squadrons.ini from wp_su-24m2_squadrons.ini
        99%  land_units/wp_buk-m3.ini
        99%  land_units/wp_bukslave.ini
 

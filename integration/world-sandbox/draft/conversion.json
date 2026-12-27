@@ -8617,8 +8617,8 @@
     "aircraft": 20
    },
    "blue UK": {
-    "ships": 54,
-    "aircraft": 49
+    "ships": 52,
+    "aircraft": 48
    },
    "blue Norway": {
     "ships": 8,
@@ -8726,7 +8726,7 @@
    },
    "red Russia": {
     "ships": 125,
-    "aircraft": 114
+    "aircraft": 113
    },
    "red Iran": {
     "ships": 12,
@@ -9420,7 +9420,6 @@
   "rn_buccaneer_s2b": "Role Fighter, late third generation",
   "rn_canberra": "Role Bomber, catalogue price USD 14.0M (x0.61)",
   "rn_frs1": "Role Fighter, third generation",
-  "rn_lynx": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "rn_lynx_has2": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "rn_lynx_has3": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "rn_merlin_hm1": "Role ASW, catalogue price USD 67.5M (x1.89)",
@@ -9756,7 +9755,6 @@
   "wp_su-24m": "Role Bomber, catalogue price USD 50.0M (x1.09)",
   "wp_su-24m2": "Role Bomber, catalogue price USD 50.0M (x1.09)",
   "wp_su-24mp": "Role Bomber, catalogue price USD 50.0M (x1.09)",
-  "wp_su-24sm3": "Role Bomber, catalogue price USD 50.0M (x1.09)",
   "wp_su-25": "Role Fighter, late third generation",
   "wp_su-25sm3": "Role Fighter, late third generation",
   "wp_su-27": "Role Fighter, upgraded fourth generation",
@@ -10209,8 +10207,6 @@
   "rn_ssn_trafalgar": "Displacement 5200 t",
   "rn_ssn_valiant": "Displacement 4500 t",
   "rn_ssn_warspite": "Displacement 6000 t",
-  "rn_type23": "Displacement 4130 t",
-  "rn_type23_refit": "Displacement 4900 t",
   "rnn_ffg_karel": "Displacement 3320 t",
   "rnn_ffg_karel_mlu": "Displacement 3320 t",
   "rnn_ffg_Van_Galen": "Displacement 6650 t",
@@ -10614,8 +10610,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1832,
-  "values": 1834,
+  "catalogue": 1828,
+  "values": 1830,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

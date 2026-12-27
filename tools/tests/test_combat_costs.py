@@ -28,10 +28,10 @@ def load(path):
 def tree(root, files):
     """Write {relative path: text} under root: a minimal synthetic install."""
     base = {"data/mod-catalog.json": '{"local_packs": []}',
-            "data/load-order.tokens.txt": "1\n3807187341\n",
-            "mods-source/3807187341/systems/weaponcosts.ini": "",
-            "mods-source/3807187341/systems/vesselcosts.ini": "",
-            "mods-source/3807187341/systems/aircraftcosts.ini": ""}
+            "data/load-order.tokens.txt": "1\n3784474738\n",
+            "mods-source/3784474738/systems/weaponcosts.ini": "",
+            "mods-source/3784474738/systems/vesselcosts.ini": "",
+            "mods-source/3784474738/systems/aircraftcosts.ini": ""}
     for rel, text in {**base, **files}.items():
         path = Path(root) / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -144,7 +144,7 @@ class CompatibilityBuild(unittest.TestCase):
 
     def test_existing_author_entries_are_not_replaced_even_if_blank(self):
         for kind, info in KINDS.items():
-            original = read_ini(ROOT / "mods-source/3807187341/systems" / (info[1] + ".ini"))
+            original = read_ini(ROOT / "mods-source/3784474738/systems" / (info[1] + ".ini"))
             self.assertFalse(set(original) & set(self.result["extensions"][kind]))
 
     def test_generated_prices_are_exactly_source_catalog_values(self):
@@ -153,7 +153,7 @@ class CompatibilityBuild(unittest.TestCase):
                 continue    # SEST's own figure; checked against mappings.json below
             kind = entry["kind"]
             historical = KINDS[kind][2]
-            source = read_ini(ROOT / "mods-source/3807187341/systems" / (KINDS[kind][1] + ".ini"))
+            source = read_ini(ROOT / "mods-source/3784474738/systems" / (KINDS[kind][1] + ".ini"))
             for field in (historical, "CurrentYearCost"):
                 wanted = source[entry["source"].casefold()].get(field.casefold(), "") if entry["source"] else ""
                 self.assertEqual(entry["fields"][field], wanted, entry["target"])
@@ -185,7 +185,8 @@ class CompatibilityBuild(unittest.TestCase):
         # 27 Dec 2026: + the Spanish Navy mod's HA-200 and HA-220.
         # 27 Dec 2026: + the RAAF C-17A missile carrier (the C-17A figure again).
         # 27 Dec 2026: + Japan's F-2A test wing (the F-2A figure again).
-        self.assertEqual(count, 234)
+        # 27 Dec 2026: - the old Royal Navy Type 23 mod's Sting Ray, which left with it (1.2.14).
+        self.assertEqual(count, 233)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")
@@ -193,7 +194,7 @@ class CompatibilityBuild(unittest.TestCase):
         mapped = {(kind, item["target"].casefold()) for kind in KINDS for item in self.mappings.get(kind, [])}
         for item in record["items"]:
             kind, uid = item["kind"], item["target"].casefold()
-            author = read_ini(ROOT / "mods-source/3807187341/systems" / (KINDS[kind][1] + ".ini"))
+            author = read_ini(ROOT / "mods-source/3784474738/systems" / (KINDS[kind][1] + ".ini"))
             with self.subTest(item=uid):
                 self.assertIn(uid, author)
                 self.assertNotIn((kind, uid), mapped)
@@ -212,7 +213,7 @@ class CompatibilityBuild(unittest.TestCase):
         # which prices it, so the research record that kept it unknown has gone.
         self.assertFalse([m for m in self.mappings["aircraft"] if m["target"] == "plaaf_j36"])
         self.assertFalse([i for i in self.research["items"] if i["target"] == "plaaf_j36"])
-        author = read_ini(ROOT / "mods-source/3807187341/systems/aircraftcosts.ini")["plaaf_j-36"]
+        author = read_ini(ROOT / "mods-source/3784474738/systems/aircraftcosts.ini")["plaaf_j-36"]
         self.assertEqual(self.result["extensions"]["aircraft"]["plaaf_j36"],
                          {"AircraftCosts": author["aircraftcosts"], "CurrentYearCost": author["currentyearcost"]})
 
@@ -223,7 +224,7 @@ class CompatibilityBuild(unittest.TestCase):
         # The LS-500, the air-dropped Mk 54 and Mk 46 were SEST's mapping and estimates of
         # 24 Oct. Since his 23 Dec 2026 update the author prices all three, so nothing of
         # SEST's is shipped for them (former figures: superseded-by-author.json).
-        author = read_ini(ROOT / "mods-source/3807187341/systems/weaponcosts.ini")
+        author = read_ini(ROOT / "mods-source/3784474738/systems/weaponcosts.ini")
         estimates = {e["target"] for e in self.result["entries"] if e.get("estimate")}
         for uid in ("plaaf_ls-500", "usn_mk54_air", "usn_mk46_air"):
             self.assertTrue(price(author[uid]["currentyearcost"]), uid)
@@ -252,12 +253,12 @@ class CompatibilityBuild(unittest.TestCase):
         # Until 23 Dec 2026 the author's usn_aim-424, ran_ffh_anzac and ran_ssg_collins were
         # blank and these three stayed unknown. He prices them now: SEST's AIM-424 copies his
         # pair through its reviewed mapping, and the two RAN hulls are his own entries.
-        author = read_ini(ROOT / "mods-source/3807187341/systems/weaponcosts.ini")["usn_aim-424"]
+        author = read_ini(ROOT / "mods-source/3784474738/systems/weaponcosts.ini")["usn_aim-424"]
         fields = self.result["extensions"]["weapon"]["sest_aim-424"]
         self.assertEqual((fields["WeaponCosts"], fields["CurrentYearCost"]),
                          (author["weaponcosts"], author["currentyearcost"]))
         self.assertTrue(price(fields["CurrentYearCost"]))
-        vessels = read_ini(ROOT / "mods-source/3807187341/systems/vesselcosts.ini")
+        vessels = read_ini(ROOT / "mods-source/3784474738/systems/vesselcosts.ini")
         for uid in ("ran_ffh_anzac", "ran_ssg_collins"):
             self.assertTrue(price(vessels[uid]["currentyearcost"]), uid)
             self.assertNotIn(uid, self.result["extensions"]["vessel"])
@@ -281,7 +282,7 @@ class CompatibilityBuild(unittest.TestCase):
 
     def test_actual_ran_airframe_and_arrw_values(self):
         # The author took the RAN Romeo's figures into his own list on 23 Dec 2026.
-        ran = read_ini(ROOT / "mods-source/3807187341/systems/aircraftcosts.ini")["ran_mh-60r"]
+        ran = read_ini(ROOT / "mods-source/3784474738/systems/aircraftcosts.ini")["ran_mh-60r"]
         self.assertEqual((ran["aircraftcosts"], ran["currentyearcost"]), ("33800000", "56200000"))
         self.assertNotIn("ran_mh-60r", self.result["extensions"]["aircraft"])
         arrw = self.result["extensions"]["weapon"]["usn_arrw"]
@@ -305,7 +306,7 @@ class CompatibilityBuild(unittest.TestCase):
     def test_normalization_does_not_choose_between_conflicting_prices(self):
         with tempfile.TemporaryDirectory() as temp:
             root = tree(temp, {"mods-source/1/ammunition/foobar.ini": "[General]\nType=Missile\n"})
-            catalogs = root / "mods-source/3807187341/systems"
+            catalogs = root / "mods-source/3784474738/systems"
             (catalogs / "weaponcosts.ini").write_text("[foo-bar]\nWeaponCosts=10\n[foo_bar]\nWeaponCosts=20\n")
             result = build(root, {})
             self.assertNotIn("foobar", result["extensions"]["weapon"])
@@ -390,7 +391,7 @@ class ResearchedEstimates(unittest.TestCase):
         self.assertEqual(estimate_fields("vessel", ESTIMATE)["VesselCosts"], "100000000")
 
     def test_an_author_entry_still_wins_over_an_estimate(self):
-        (self.root / "mods-source/3807187341/systems/vesselcosts.ini").write_text(
+        (self.root / "mods-source/3784474738/systems/vesselcosts.ini").write_text(
             "[test_frigate]\nVesselCosts=\nCurrentYearCost=\n")
         result = build(self.root, {"vessel": [ESTIMATE]})
         self.assertNotIn("test_frigate", result["extensions"]["vessel"])

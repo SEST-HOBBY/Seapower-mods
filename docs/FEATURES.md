@@ -4,7 +4,7 @@
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 223 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 214 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
 
 Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 
@@ -24,7 +24,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
 | Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
-| F11 without a known tracker | F11 opens MNO's own cost window also when Combat Cost Tracker is off or is a version MNO does not know yet. The full prices still come from the tracker author's lists; without that mod MNO's own lists price a part and the rest shows ?. | Both, not yet played |
+| F11 without a known tracker | F11 opens MNO's own cost window also when no Combat Cost Tracker runs (the Euromod Anchorchain Expansion Pack brings one), or one MNO does not know yet. The full prices still come from the tracker author's lists; without that mod MNO's own lists price a part and the rest shows ?. | Both, not yet played |
 | F11 cost window to click on | A card for each side (click for only that side), buttons for weapons, ships, aircraft, land units and stores, columns to sort by, headings that open and close, the game's names instead of ids, and the mouse wheel anywhere over it. A campaign shows its battles one by one or added up. | Both, not yet played |
 | Aircraft groups on the map | Zoomed out, the aircraft of one formation share a symbol with a count, sooner than in the plain game. Select one of the wingmen and the flight opens again. | Both, not yet played |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |

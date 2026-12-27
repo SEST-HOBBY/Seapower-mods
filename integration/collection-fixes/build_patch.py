@@ -1944,7 +1944,7 @@ def build_carried_vessel_names():
 #                         mod hull that declares no combat system.
 
 # Four aircraft mods (Tu-95MS, MORE SU24M VARIANTS, KC-135 Stratotanker,
-# Su-30SM2) each ship a 213-section copy of the game's systems/weapons.ini
+# Su-30SM2; the second and the last have left MNO since) each ship a 213-section copy of the game's systems/weapons.ini
 # whose only addition is [SA-26]; the four copies are byte-identical on every
 # shared section. The copy predates 0.8.3, so 67 of its sections differed from
 # the 0.8.3 game by keys the game ADDED (the CIWS model on AK630, MK15 and
@@ -1962,7 +1962,7 @@ def build_carried_vessel_names():
 # 13 Nov 2026 two definitions are compared by their keys, not their comments
 # (keyed): three sections the copies word differently in a comment only are
 # no longer restated.
-STALE_VANILLA_COPIES = ("3715323261", "3716049886", "3722749887", "3762023575")
+STALE_VANILLA_COPIES = ("3715323261", "3722749887", "3762023575")
 
 # The same in systems/combatsystems.ini, which 0.9.0 (11 Nov 2026) made
 # matter. Euromod's Modern Royal Australian Navy mod and Royal Australian
@@ -2154,7 +2154,6 @@ EXTENDS = {
     # profile until someone makes that call.
     "usn_cvn_nimitz_2000s": "SEST_SSDS_Carrier", "usn_cvn_nimitz_2000s_adou": "SEST_SSDS_Carrier",
     "ko_ddg-991": "SEST_AEGIS_BL9", "ko_ffg-818": "SEST_CMS_Compact_Enhanced",
-    "rn_type23_refit": "SEST_CMS_SeaCeptor",
 }
 # Mod copies of vanilla hulls that dropped vanilla's block: they get vanilla's
 # own profile, read from vanilla's file.
@@ -4408,6 +4407,22 @@ NAVY_KEYS = {
          ("WeaponSystem2", "AssociatedSensors", "SensorSystem5,SensorSystem6,SensorSystem8",
           "SensorSystem4,SensorSystem5,SensorSystem6",
           "the Formidable's list, one place out: it left out the main radar and named the sonar")]),
+    # Two units that borrowed a part of a Royal Navy mod its author has retired
+    # ([OLD], out of MNO's required list in 1.2.14).
+    "vessels/bra_type22b12.ini": (
+        "3678767059",
+        "Her search radar was defined only by the Workshop item Royal Navy Type 23 'Duke Class' "
+        "Frigate [OLD] (3378409795), which MNO no longer requires. The game's own Broadsword, the "
+        "class she was bought from, has the same radar under this name.",
+        [("SensorSystem2", "SystemName", "Type968", "Type967_968", "the game's name for the radar")]),
+    "aircraft/de_sea_lynx_mk88.ini": (
+        "3455931957",
+        "Its sonobuoy was defined only by the Workshop item Royal Navy Westland Lynx HAS.3 Kitbash "
+        "[OLD] (3373356293), which MNO no longer requires. The Euromod's SSQ-904 is the same kind of "
+        "passive buoy.",
+        [("WeaponSystem1Empty", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the Euromod's buoy"),
+         ("WeaponSystem1ASW", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same"),
+         ("WeaponSystem1AntiShip", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same")]),
 }
 # Variants a hull's file does not have, copied key for key from its [Variant1]
 # but for the year: target -> [(section, ServiceDate)].
@@ -4416,11 +4431,11 @@ NAVY_STUB_SUFFIX = "_navy_SEST.ini"
 
 
 def build_navy_stubs():
-    """vessels_overwrite/<uid>_navy_SEST.ini for NAVY_KEYS."""
-    out_dir = OUT / "vessels_overwrite"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for stale in out_dir.glob(f"*{NAVY_STUB_SUFFIX}"):
-        stale.unlink()
+    """<kind>_overwrite/<uid>_navy_SEST.ini for NAVY_KEYS."""
+    for kind in ("vessels", "aircraft"):
+        (OUT / f"{kind}_overwrite").mkdir(parents=True, exist_ok=True)
+        for stale in (OUT / f"{kind}_overwrite").glob(f"*{NAVY_STUB_SUFFIX}"):
+            stale.unlink()
     made = []
     for rel, (mod, note, rows) in NAVY_KEYS.items():
         if top_provider(rel) != mod:
@@ -4461,7 +4476,7 @@ def build_navy_stubs():
         order = [n for n in bodies if n in keep] + [n for n in keep if n not in bodies]
         for section in order:
             lines += ["", f"[{section}]"] + keep[section]
-        (out_dir / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (OUT / f"{Path(rel).parts[0]}_overwrite" / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         made.append(uid)
     return made
 

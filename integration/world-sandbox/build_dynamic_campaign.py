@@ -65,24 +65,30 @@ except ImportError:                            # pragma: no cover
 
 CAMPAIGN_ID = "sest.world_sandbox_2028"
 
-# The Chilean Workshop update on 24 October 2026 renamed this class. Old
-# Dynamic Campaign Mod saves can still refer to its earlier unit id.
-# Keep the legacy definition loadable, but never sell both ids as two ships.
-LEGACY_HULL_ALIASES = {"ch_ffg_jvh": "ch_ffg_jacob_van_heemskerck"}
-# Euromod - Modern Indian Navy (3807164392) renamed all four of its hulls on
-# 17 Dec 2026 "to abide by base-game standards". Same ships, same variant
-# numbers (Variant1 is the lead ship in both), so GCO careers saved before the
-# rename keep their Indian destroyers and frigates through an alias.
-LEGACY_HULL_ALIASES |= {
-    "ins_d-63": "ins_ddg_kolkata",
-    "ins_d-66": "ins_ddg_visakhapatnam",
-    "ins_F-33": "ins_ffg_nilgiri",
-    "ins_F-47": "ins_ffg_shivalik",
-}
-# US Naval Aviation renamed its HH-60H on 25 October 2026. The same
-# treatment: new campaigns name the current id (RETARGET), and saves made
-# before the rename keep their helicopters through an alias.
-LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h"}
+# The unit ids that only old saves name, and the units they are now.
+from legacy_units import (LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES, LEGACY_HULL_SHIPS,   # noqa: E402
+                          LEGACY_SQUADRONS)
+
+
+def renumbered(legacy, variants, names):
+    """The new hull's variants file and name section with the retired hull's ships
+    in the retired hull's order (LEGACY_HULL_SHIPS); unchanged for the others."""
+    ships = LEGACY_HULL_SHIPS.get(legacy)
+    if not ships:
+        return variants, names
+    blocks = dict(re.findall(r"(?ms)^\[(Variant\d+)\][^\n]*\n(.*?)(?=^\[|\Z)", variants))
+    called = dict(re.findall(r"(?m)^(Variant\d+)=(.*?)\s*$", names))
+    head = re.sub(r"(?m)^NumberOfVariants=\d+", f"NumberOfVariants={len(ships)}",
+                  variants[:re.search(r"(?m)^\[Variant", variants).start()]).rstrip("\n")
+    out, listed = [head], []
+    for n, ship in enumerate(ships, 1):
+        found = [key for key, name in called.items() if name.split(",")[-1].strip() == ship]
+        if len(found) != 1 or found[0] not in blocks:
+            sys.exit(f"legacy save compatibility: {legacy}'s {ship} is not one ship of the new hull")
+        out.append(f"[Variant{n}]\n{blocks[found[0]].rstrip()}")
+        listed.append(f"Variant{n}={called[found[0]]}")
+    kept = [line for line in names.rstrip("\n").split("\n") if not re.match(r"Variant\d+=", line)]
+    return "\n\n".join(out) + "\n", "\n".join(kept + listed) + "\n"
 
 
 def write_legacy_hull_compatibility():
@@ -126,8 +132,9 @@ def write_legacy_hull_compatibility():
         hull_out.write_text(alias, encoding="utf-8")
         # Copy the two named variants: variant files are not guaranteed to
         # follow #!alias in every engine path, unlike vessel definitions.
-        variants_out.write_text(bp.read(variant_source).replace("\r\n", "\n").rstrip() + "\n",
-                                encoding="utf-8")
+        variants, name_section = renumbered(
+            legacy, bp.read(variant_source).replace("\r\n", "\n").rstrip() + "\n", name_section)
+        variants_out.write_text(variants, encoding="utf-8")
         sections.append(f"[{legacy}]\n{name_section.rstrip()}\n")
     # One file for every alias: written per alias, the last one won and the
     # others' hulls lost their names.
@@ -136,6 +143,24 @@ def write_legacy_hull_compatibility():
         names_out.write_text("\n".join(sections), encoding="utf-8")
     else:
         names_out.unlink(missing_ok=True)
+
+
+def counted_round(legacy, squadrons, names):
+    """The new aircraft's squadrons file and name section with as many squadrons
+    as the retired one had (LEGACY_SQUADRONS); unchanged for the others."""
+    blocks = re.findall(r"(?ms)^\[Squadron\d+\][^\n]*\n(.*?)(?=^\[|\Z)", squadrons)
+    called = re.findall(r"(?m)^Squadron\d+=(.*?)\s*$", names)
+    want = LEGACY_SQUADRONS.get(legacy, 0)
+    if want <= len(blocks):
+        return squadrons, names
+    if len(called) != len(blocks):
+        sys.exit(f"legacy save compatibility: {legacy}'s squadrons and their names do not match")
+    squadrons = re.sub(r"(?m)^NumberOfSquadrons=\d+", f"NumberOfSquadrons={want}", squadrons).rstrip("\n") + "\n"
+    names = names.rstrip("\n") + "\n"
+    for n in range(len(blocks) + 1, want + 1):
+        squadrons += f"\n[Squadron{n}]\n{blocks[(n - 1) % len(blocks)].rstrip()}\n"
+        names += f"Squadron{n}={called[(n - 1) % len(blocks)]}\n"
+    return squadrons, names
 
 
 def write_legacy_aircraft_compatibility():
@@ -160,9 +185,10 @@ def write_legacy_aircraft_compatibility():
             sys.exit(f"legacy save compatibility: missing name for {current}")
         unit_out.parent.mkdir(parents=True, exist_ok=True)
         unit_out.write_text(f"#!alias aircraft/{current}.ini\n", encoding="utf-8")
-        squadrons_out.write_text(bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n",
-                                 encoding="utf-8")
-        sections.append(f"[{legacy}]\n{match.group(1).rstrip()}\n")
+        squadrons, name = counted_round(legacy, bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n",
+                                        match.group(1).rstrip() + "\n")
+        squadrons_out.write_text(squadrons, encoding="utf-8")
+        sections.append(f"[{legacy}]\n{name}")
     if sections:
         names_out.parent.mkdir(parents=True, exist_ok=True)
         names_out.write_text("\n".join(sections), encoding="utf-8")

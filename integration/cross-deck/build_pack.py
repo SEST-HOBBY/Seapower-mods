@@ -81,6 +81,13 @@ sys.path.insert(0, str(ROOT / "integration" / "mission-seeds"))
 from refine_civ_traffic import load_order  # noqa: E402
 sys.path.insert(0, str(ROOT / "integration"))
 from common import nation_stubs  # noqa: E402
+sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
+from legacy_units import LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES  # noqa: E402
+from own_aircraft import OWN  # noqa: E402
+
+# This pack's aircraft and old-save ids are read from their source tables: it
+# builds after this one, so on --from-scratch its files do not exist yet.
+LATER = "SEST_World_Campaign"
 
 INFO_INI = """\
 [Language_en]
@@ -218,7 +225,7 @@ def providers():
     for token in load_order():
         if token.startswith("SEST_"):
             for pack in sorted((ROOT / "integration").glob("*/SEST_*")):
-                if pack.parent.name != "dist" and pack != OUT:
+                if pack.parent.name != "dist" and pack != OUT and pack.name != LATER:
                     out.append((pack.name, pack))
         elif (MODS / token).is_dir():
             out.append((token, MODS / token))
@@ -278,6 +285,10 @@ def nation(kind, uid):
     Each section reads SEST's #!extend Nation stub first, as the game does
     (SEST Collection Fixes' Russian registrations: common/nation_stubs.py);
     no stubbed unit is allied, so no deck or family changes on it."""
+    if kind == "aircraft" and uid in OWN:
+        return OWN[uid]["nation"].lower()
+    if kind == "aircraft":
+        uid = LEGACY_AIRCRAFT_ALIASES.get(uid, uid)
     rel = f"{kind}/{uid}_{'squadrons' if kind == 'aircraft' else 'variants'}.ini"
     table = winning_file(rel)
     if table:
@@ -295,8 +306,9 @@ def nation(kind, uid):
 
 
 def aircraft_exists(uid):
-    f = winning_file(f"aircraft/{uid}.ini")
-    return f is not None
+    if uid in OWN:
+        return True
+    return winning_file(f"aircraft/{LEGACY_AIRCRAFT_ALIASES.get(uid, uid)}.ini") is not None
 
 
 def every_vessel_id():
@@ -386,6 +398,10 @@ def plan():
             adds[CAMPAIGN_FITS] = campaign_adds
         if adds:
             out.append((uid, owner_of(f), n, sec, current, adds))
+    # An old save's hull is an alias of one of these, and the game reads an
+    # alias's base without the patches to it: the old id needs its own.
+    by_uid = {row[0]: row for row in out}
+    out += [(legacy, *by_uid[now][1:]) for legacy, now in LEGACY_HULL_ALIASES.items() if now in by_uid]
     return out
 
 

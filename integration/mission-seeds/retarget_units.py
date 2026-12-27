@@ -90,6 +90,12 @@ RETARGET = {
     "ins_d-66": "ins_ddg_visakhapatnam",
     "ins_F-33": "ins_ffg_nilgiri",
     "ins_F-47": "ins_ffg_shivalik",
+    # Left MNO's required list in 1.2.14, retired by their authors; see
+    # build_dynamic_campaign.py LEGACY_HULL_ALIASES.
+    "rn_type23": "rn_ff_type23_early",
+    "rn_type23_refit": "rn_ff_type23",
+    "rn_lynx": "rn_sea_lynx_has3",
+    "wp_su-24sm3": "wp_su-24m2",
 }
 
 # (retired unit id, its variant) -> the variant of the RETARGET replacement

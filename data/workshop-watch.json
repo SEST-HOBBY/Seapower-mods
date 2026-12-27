@@ -500,11 +500,6 @@
    "title": "Moloti's Armed Merchantmen"
   },
   {
-   "id": "3716049886",
-   "supplies": "a unit a mission places",
-   "title": "MORE SU-24M VARIANTS"
-  },
-  {
    "id": "3810611344",
    "supplies": "a unit a mission places",
    "title": "MV-75 Cheyenne II"
@@ -618,16 +613,6 @@
    "id": "3455404959",
    "supplies": "a hull variant in use",
    "title": "Royal Australian Defence Forces"
-  },
-  {
-   "id": "3378409795",
-   "supplies": "a hull variant in use",
-   "title": "Royal Navy Type 23 'Duke Class' Frigate [OLD]"
-  },
-  {
-   "id": "3373356293",
-   "supplies": "a unit a mission places",
-   "title": "Royal Navy Westland Lynx HAS.3 Kitbash [OLD]"
   },
   {
    "id": "3796113927",
@@ -835,11 +820,6 @@
    "title": "YF-23 Black Widow II"
   },
   {
-   "id": "3380210757",
-   "supplies": "required by another mod",
-   "title": "Anchor Chain"
-  },
-  {
    "id": "3784474738",
    "supplies": "required by another mod",
    "title": "Euromod - Anchorchain Expansion Pack"
@@ -870,29 +850,9 @@
    "title": "Automatic SAR"
   },
   {
-   "id": "3768036424",
-   "supplies": "library",
-   "title": "Better TacMap"
-  },
-  {
-   "id": "3807187341",
-   "supplies": "library",
-   "title": "Combat Cost Tracker"
-  },
-  {
-   "id": "3819427362",
-   "supplies": "library",
-   "title": "Contact Log"
-  },
-  {
    "id": "3839698527",
    "supplies": "library",
    "title": "Controls & Settings"
-  },
-  {
-   "id": "3806686336",
-   "supplies": "library",
-   "title": "Coordinated Strike Tool"
   },
   {
    "id": "3849094699",
@@ -908,11 +868,6 @@
    "id": "3813157776",
    "supplies": "library",
    "title": "Dynamic Campaign Mod"
-  },
-  {
-   "id": "3818251045",
-   "supplies": "library",
-   "title": "Group Manager"
   },
   {
    "id": "3790594162",
@@ -1817,10 +1772,10 @@
    "unit": "de_sea_lynx_mk88",
    "supplier": "3455931957",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/de_sea_lynx_mk88_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"
    ]
   },
   "aircraft/dts_saab_ge": {
@@ -5066,7 +5021,7 @@
   },
   "aircraft/wp_su-24m2": {
    "unit": "wp_su-24m2",
-   "supplier": "3716049886",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 3,
    "examples": [
@@ -5076,7 +5031,7 @@
   },
   "aircraft/wp_su-24m2_squadrons": {
    "unit": "wp_su-24m2_squadrons",
-   "supplier": "3716049886",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -5085,22 +5040,12 @@
   },
   "aircraft/wp_su-24mp": {
    "unit": "wp_su-24mp",
-   "supplier": "3716049886",
+   "supplier": "3732654992",
    "mno_copy": false,
    "uses": 3,
    "examples": [
     "aircraft_overwrite/wp_su-24mp_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/wp_su-24sm3": {
-   "unit": "wp_su-24sm3",
-   "supplier": "3716049886",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "aircraft_overwrite/wp_su-24sm3_SEST_aar.ini",
-    "aircraft_overwrite/wp_su-24sm3_SEST_stat.ini"
    ]
   },
   "aircraft/wp_su-25": {
@@ -6848,22 +6793,13 @@
     "ammunition_overwrite/rn_sea_skua_SEST_stat.ini"
    ]
   },
-  "ammunition/rn_seaceptor": {
-   "unit": "rn_seaceptor",
-   "supplier": "3378409795",
+  "ammunition/rn_ssq-904": {
+   "unit": "rn_ssq-904",
+   "supplier": "3629144864",
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "ammunition_overwrite/rn_seaceptor_SEST_stat.ini"
-   ]
-  },
-  "ammunition/rn_seaskua": {
-   "unit": "rn_seaskua",
-   "supplier": "3373356293",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "ammunition_overwrite/rn_seaskua_SEST_stat.ini"
+    "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"
    ]
   },
   "ammunition/rok_saam-400k": {
@@ -9042,7 +8978,7 @@
    "unit": "bra_type22b12",
    "supplier": "3678767059",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/bra_type22b12_Reload_SEST.ini"
@@ -15121,7 +15057,7 @@
    "unit": "rn_ff_type23",
    "supplier": "3599752717",
    "mno_copy": false,
-   "uses": 16,
+   "uses": 17,
    "examples": [
     "campaigns/sest-northern-watch/missions/Northern Watch 01 - The Bear Gap.ini",
     "campaigns/sest-northern-watch/missions/Northern Watch 02 - Cable Ground.ini"
@@ -15204,15 +15140,6 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/rn_lph_ocean_asw_13_CrossDeck_SEST.ini"
-   ]
-  },
-  "aircraft/rn_lynx": {
-   "unit": "rn_lynx",
-   "supplier": "3373356293",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/rn_lynx_has2": {
@@ -15334,26 +15261,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "vessels/rn_type23": {
-   "unit": "rn_type23",
-   "supplier": "3378409795",
-   "mno_copy": true,
-   "uses": 3,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/rn_type23_CrossDeck_SEST.ini"
-   ]
-  },
-  "vessels/rn_type23_refit": {
-   "unit": "rn_type23_refit",
-   "supplier": "3378409795",
-   "mno_copy": false,
-   "uses": 5,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini"
-   ]
-  },
   "aircraft/rn_wasp_has1": {
    "unit": "rn_wasp_has1",
    "supplier": "3373960386",
@@ -15387,16 +15294,6 @@
    "mno_copy": false,
    "uses": 1,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/rn_wildcat": {
-   "unit": "rn_wildcat",
-   "supplier": "3373356293",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "campaigns/sest-northern-watch/player_task_force_roster.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -20462,11 +20359,11 @@
   }
  },
  "stats": {
-  "required_items": 221,
-  "units_named": 3616,
-  "units_from_required_items": 2021,
+  "required_items": 212,
+  "units_named": 3614,
+  "units_from_required_items": 2015,
   "names_that_are_not_units": 211,
-  "suppliers": 195
+  "suppliers": 192
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
@@ -20567,7 +20464,6 @@
   "3390330875": "Modern US Navy",
   "3456859157": "Mogami-class Frigate",
   "3485917612": "Moloti's Armed Merchantmen",
-  "3716049886": "MORE SU-24M VARIANTS",
   "3810611344": "MV-75 Cheyenne II",
   "3595014060": "NATO E-3A Sentry",
   "3603367264": "NATO Ground Enhancement Series 2: Artillery",
@@ -20591,8 +20487,6 @@
   "3413868677": "Red Storm Arsenal",
   "3571718093": "Road Mobile ICBMs (Topol-M, DF-41)",
   "3455404959": "Royal Australian Defence Forces",
-  "3378409795": "Royal Navy Type 23 'Duke Class' Frigate [OLD]",
-  "3373356293": "Royal Navy Westland Lynx HAS.3 Kitbash [OLD]",
   "3796113927": "RQ-180 White Bat Airframe",
   "3603306548": "Russian Ground Enhancement Series 1: Artillery",
   "3597650470": "Russian Navy 21",
@@ -20634,22 +20528,16 @@
   "3526982088": "XIAN JH-7A (歼轰-7A 飞豹)",
   "3782020901": "Y-20 / KJ-3000",
   "3796349767": "YF-23 Black Widow II",
-  "3380210757": "Anchor Chain",
   "3784474738": "Euromod - Anchorchain Expansion Pack",
   "3835527459": "R.A.T.S. Keel",
   "3491248180": "The Royal Navy",
   "3851022357": "[CT] TRAM",
   "3817593145": "[CT] UNREP",
   "3774105087": "Automatic SAR",
-  "3768036424": "Better TacMap",
-  "3807187341": "Combat Cost Tracker",
-  "3819427362": "Contact Log",
   "3839698527": "Controls & Settings",
-  "3806686336": "Coordinated Strike Tool",
   "3849094699": "DCM Construction Extension",
   "3847479552": "DCM: Expanded Ground Forces",
   "3813157776": "Dynamic Campaign Mod",
-  "3818251045": "Group Manager",
   "3790594162": "Identify Expanded",
   "3432592449": "Nimitz Expanded",
   "3843688859": "R.A.T.S. Rigging",

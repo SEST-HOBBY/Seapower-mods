@@ -20,10 +20,10 @@ across every campaign in the pack.
   3605013271    a unit a mission places          RE-power: the resupply mod
   3506979898    a weapon a loadout hangs         Shenyang J-16A (歼-16A 潜龙)
   3737267013    a weapon a loadout hangs         United States Naval Aviation
-  3380210757    required by another mod          Anchor Chain
-                                                   asked for by: PLA & PLAN & PLAAF AEP
   3789208859    required by another mod          Euromod-South Korea Navy
                                                    asked for by: Euromod - Modern Indian Navy
+  3835527459    required by another mod          R.A.T.S. Keel
+                                                   asked for by: PLA & PLAN & PLAAF AEP
   3413868677    required by another mod          Red Storm Arsenal
                                                    asked for by: Pakistani Pack
   3470643173    required by another mod          Type 12 SSM-ER Anti-Ship Missile System
@@ -40,7 +40,7 @@ Naval Operations (Workshop item 3849057685); there is nothing more to subscribe 
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (231): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (222): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -64,7 +64,6 @@ shared file wins for the mods above.
   3821992229    B-21 Raider
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
-  3768036424    Better TacMap
   3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3602046770    Boeing P-8 Poseidon
@@ -79,10 +78,7 @@ shared file wins for the mods above.
   3858093696    Civil Airliners Mega Pack
   3806197116    Civilian AS350 Ecureuil/AStar MOD
   3628201887    Clemenceau-class Aircraft Carrier
-  3807187341    Combat Cost Tracker
-  3819427362    Contact Log
   3839698527    Controls & Settings
-  3806686336    Coordinated Strike Tool
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor
   3558173926    David's Sling
@@ -131,7 +127,6 @@ shared file wins for the mods above.
   3412480633    Ground Upgrade: IFV
   3410473695    Ground Upgrade: MBT
   3508275114    Ground Upgrade: SPAA
-  3818251045    Group Manager
   3384079999    Humpback Whale
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
   3790594162    Identify Expanded
@@ -172,7 +167,6 @@ shared file wins for the mods above.
   3592460366    Modern US Airbase
   3390330875    Modern US Navy
   3456859157    Mogami-class Frigate
-  3716049886    MORE SU-24M VARIANTS
   3810611344    MV-75 Cheyenne II
   3595014060    NATO E-3A Sentry
   3603367264    NATO Ground Enhancement Series 2: Artillery
@@ -186,7 +180,6 @@ shared file wins for the mods above.
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
   3399699218    Project 2498 Zyetseth Class Assault Vessel
-  3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01
@@ -196,8 +189,6 @@ shared file wins for the mods above.
   3769142422    Rebuilt J-16 / J-16D
   3571718093    Road Mobile ICBMs (Topol-M, DF-41)
   3455404959    Royal Australian Defence Forces
-  3378409795    Royal Navy Type 23 'Duke Class' Frigate [OLD]
-  3373356293    Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
   3796113927    RQ-180 White Bat Airframe
   3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3603306548    Russian Ground Enhancement Series 1: Artillery

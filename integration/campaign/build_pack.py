@@ -10431,16 +10431,22 @@ def catalog_requires(mid):
     four the catalog carried with no recorded source - Royal Australian
     Defence Forces' EUROMOD-Armada de Chile and Custom Loadout Editor, The
     Royal Navy's Italian Navy Mod and the Pakistani Pack's Anchor Chain - are
-    marked inferred since 12 Nov 2026 (review of 11 Nov 2026)."""
+    marked inferred since 12 Nov 2026 (review of 11 Nov 2026).
+
+    A need of a retired mod that names its successor (`superseded_by`) is a
+    need of the successor: a mod that asks for Anchor Chain gets Keel, which
+    carries it (MNO 1.2.14)."""
     data = catalog()
     by_id = {m["id"]: m for m in data["mods"]}
     slug_to_ws = {m["id"]: str(m["workshop_id"]) for m in data["mods"] if m.get("workshop_id")}
+    now = {str(m["workshop_id"]): slug_to_ws[m["superseded_by"]] for m in data["mods"] if m.get("superseded_by")}
     out = []
     for entry in (by_id.get(mid) or {}).get("requires") or []:
         m = re.match(r"^\s*([\w.-]+)\s*(?:\((.*)\))?\s*$", str(entry), re.S)
         if not m or re.search(r"presum|infer", m.group(2) or "", re.I):
             continue
         token = m.group(1) if m.group(1).isdigit() else slug_to_ws.get(m.group(1))
+        token = now.get(token, token)
         if token and token not in out:
             out.append(token)
     return out
@@ -10477,6 +10483,14 @@ def prerequisites(need, rest, missing=()):
     index = {}
     for row in need + rest:
         index[_squash(row[1])] = row
+    # A description that asks for a retired mod asks for its successor.
+    by_slug = {m["id"]: m for m in catalog()["mods"]}
+    for m in catalog()["mods"]:
+        successor = by_slug.get(m.get("superseded_by"))
+        if successor:
+            found = next((r for r in need + rest if r[5] == str(successor["workshop_id"])), None)
+            if found:
+                index.setdefault(_squash(m["title"]), found)
     # Spelled out because they are not in the load order to be derived from:
     # a dependency this collection does not carry is exactly the one a player
     # is most likely to be missing. Empty since 19 Oct 2026: SeaLifter, the

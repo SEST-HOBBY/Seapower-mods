@@ -558,6 +558,8 @@ Some decks also take the exact aircraft one campaign flies from them, for exampl
 
 ### 5.8 Coordinated Strike Tool refinements
 
+**Not required since 1.2.14:** MNO has its own strike planner (Ctrl+F8). This section is for players who keep Coordinated Strike Tool.
+
 **What it does.** Coordinated Strike Tool's **F8** planner keeps its author's own controls and launch logic. SEST only changes how it looks and adds information:
 
 - shared SEST colours and easier-to-read sections;
@@ -643,12 +645,14 @@ The Live .ini indicator means specifications were compiled from the release data
 | Key | What it does | Comes from |
 |---|---|---|
 | **F11** | World Operations on the GCO map; cost windows in a mission | SEST (reviewed builds) |
-| **F8** | Coordinated Strike planner | Coordinated Strike Tool (a Required Item) |
+| **Ctrl+F6** | MNO's contacts window | MNO; waits while Contact Log runs |
+| **Ctrl+F8** | MNO's strike planner | MNO; waits while Coordinated Strike Tool runs |
+| **F8** | Coordinated Strike planner | Coordinated Strike Tool (not required since 1.2.14) |
 | **F6** | Topographic Map | Sea Power Topographic Map (a Required Item) |
 | **Ctrl+F9** | Quick Load, where SEST's UI companion is active and your Quick Load key was plain F9 | SEST moves the game's own key |
 | **Ctrl+F1** | Opens the MNO Gallery in your browser from the menus and the campaign map (section 5.10) | MNO |
 
-**Contact Log keys.** If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
+**Contact Log keys** (only if you keep that mod; MNO does not need it since 1.2.14). If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
 
 **Other UI changes.**
 
@@ -658,7 +662,7 @@ The Live .ini indicator means specifications were compiled from the release data
 
 R.A.T.S. Sensor Views uses `Ctrl+Insert` for the board, `Ctrl+PageUp` for the scope, `Ctrl+PageDown` for sonar, `Ctrl+Shift+PageUp` for sensor lines and `Ctrl+Shift+PageDown` for coverage; you can change them on its options page.
 
-**Group Manager: ground units and bases (stable Public Beta).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
+**Group Manager: ground units and bases (stable Public Beta, only if you keep Group Manager; MNO does not need it since 1.2.14).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
 
 ### 5.12 Working with other code mods
 

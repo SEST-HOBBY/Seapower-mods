@@ -23,8 +23,13 @@ battle report, its message opens that report, and struck bases are marked on the
 map with the hours left (BaseDamage=0 turns this off).
 F11 combat costs: a window to click on. A card for each side, buttons for weapons, ships,
 aircraft, land units and stores, columns that sort, headings that open and close. It opens
-without Combat Cost Tracker too, or with a version of it MNO does not know; prices come from
-that mod, so without it the window shows none.
+without a Combat Cost Tracker too, or with a version of it MNO does not know. The prices
+come from the tracker in the Euromod Anchorchain Expansion Pack; the separate Combat Cost
+Tracker item is not needed any more.
+Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the campaign map
+at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
+turns this off). Missiles in flight on the campaign map fly on by the time your battle took
+(SalvosFlyOn=0 turns this off).
 Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
 with a count. The entry is under Layers and waits while Group Manager runs
 (AircraftGrouping, AircraftGroupingPixels).
