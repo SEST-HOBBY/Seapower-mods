@@ -9,7 +9,7 @@ cross-mod fixes, corrected unit and weapon figures, campaigns and missions, buil
 
 - **Standard** uses 223 entries including MNO Loader, MNO and 221 Workshop items. [Required Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) covers the standard setup.
 - **Land warfare** in Global Command Operations comes with two Required Items: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) (buy divisions and send them to a front) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) (build bases, power plants and defences). Start a new campaign to use them.
-- **Campaigns**: Global Command Operations, the world campaign for Dynamic Campaign Mod (271 bases, 389 forces, 67 patrols) and six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+- **Campaigns**: Global Command Operations, the world campaign for Dynamic Campaign Mod (275 bases, 389 forces, 67 patrols) and six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 - **Offline encyclopedia** opens from the installed mod folder via `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. No local server or Python is needed.
 - **Weather data sets**: missions can play weather by place and time from a file made with `tools/fetch_weather_grid.py`. [Guide](docs/mno/WEATHER-DATA-SETS.md).
 - **Steam texts as published**: [docs/releases/1.2.13/STEAM-PAGES.md](docs/releases/1.2.13/STEAM-PAGES.md). **Building the plugins**: [BUILD-FROM-SOURCE.md](BUILD-FROM-SOURCE.md).

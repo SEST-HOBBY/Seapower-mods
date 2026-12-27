@@ -80,6 +80,7 @@ class SouthernAccess(unittest.TestCase):
         # batteries for sale (26 December 2026, coastal_batteries.py): left out of
         # the comparison, then checked for what they are.
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        # The harbours of the land war come with apply_land above, on both sides here.
         added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}
         self.assertEqual({b["id"] for b in built["bases"]} - {b["id"] for b in published["bases"]}, added)
         self.assertEqual({n for side in built["sides"] for n in side["nations"]}
@@ -171,7 +172,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (271, 389, 67))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (275, 389, 67))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":

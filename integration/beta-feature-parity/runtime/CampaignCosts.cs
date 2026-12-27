@@ -39,6 +39,13 @@ internal static class CampaignCosts
 			Details.Add(text);
 			DetailRows.Add(new CostReportLine(kind, text));
 		}
+
+		// A value the player steps through with two arrows (Land war page).
+		internal void AddChoice(string label, string value, Action<int> step)
+		{
+			Details.Add(label + ": " + value);
+			DetailRows.Add(new CostReportLine(label + ": " + value, step));
+		}
 	}
 
 	private sealed class Side

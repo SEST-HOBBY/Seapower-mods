@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -76,6 +77,38 @@ class LandWarfareTests(unittest.TestCase):
         campaign['bases'] = [base for base in campaign['bases'] if base['id'] != port]
         with self.assertRaises(ValueError):
             land.apply_land(campaign)
+
+    def test_every_front_can_be_reached_by_sea(self):
+        """Each side needs a naval base on a front's own shore, or no division sent
+        by ship gets there; Karelia has no shore of Blue's, so its troops go by land."""
+        bases = {b['id']: b for b in self.campaign['bases']}
+        for key, front in land.fronts(self.data).items():
+            near = [p for p in front['ports']['blue'] if land.front_at(self.data, bases[p]['lat'], bases[p]['lon']) == key]
+            with self.subTest(front=key):
+                self.assertTrue(near or key == 'karelia')
+        for port, harbour in land.harbours(self.data).items():
+            with self.subTest(port=port):
+                self.assertTrue(bases[bases[port]['supplyFrom']]['depot'])
+                self.assertFalse([f for f in self.campaign['forces'] if port in json.dumps(f)], 'no ships of its own')
+
+    def test_a_harbour_in_the_wrong_place_is_refused(self):
+        def problems(change):
+            data = copy.deepcopy(self.data)
+            change(data['harbours']['home_pol_gdynia'])
+            return land.check_land(data) + land.check_campaign(self.campaign, data)
+        self.assertEqual(problems(lambda h: None), [])
+        self.assertTrue(problems(lambda h: h.update(at=[24.6, 121.87])))
+        self.assertTrue(problems(lambda h: h.update({'from': 'home_rus_severomorsk'})))
+        self.assertTrue(problems(lambda h: h.update({'from': 'no_such_base'})))
+
+    def test_american_divisions_embark_at_ports_the_campaign_has(self):
+        """runtime/LandWarRules.cs names them; DCM would take Bahrain, the first by name."""
+        code = (ROOT / 'integration/beta-feature-parity/runtime/LandWarRules.cs').read_text(encoding='utf-8')
+        named = re.findall(r'"(us[ap]_\w+)"', code)
+        self.assertEqual(len(named), 2)
+        bases = {b['id']: b for b in self.campaign['bases']}
+        for port in named:
+            self.assertEqual((bases[port]['nation'], bases[port]['kind']), ('US', 'NavalBase'), port)
 
     def test_apply_changes_the_land_war_and_the_ground_forces_only(self):
         data = copy.deepcopy(self.campaign)

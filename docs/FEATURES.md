@@ -30,7 +30,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 
 ## Campaign play
 
-Global Command Operations has 268 bases, 378 forces and 66 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+Global Command Operations has 275 bases, 389 forces and 67 patrols and land fronts in Korea, the High North, Karelia and the Baltic. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
@@ -42,6 +42,7 @@ Global Command Operations has 268 bases, 378 forces and 66 patrols and a land fr
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
+| Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

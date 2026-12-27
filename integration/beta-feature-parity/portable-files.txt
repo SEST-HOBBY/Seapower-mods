@@ -32,6 +32,7 @@ IceShelfRules.cs
 IcebergField.cs
 IniSaveRules.cs
 InventoryLedger.cs
+LandWarRules.cs
 LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs

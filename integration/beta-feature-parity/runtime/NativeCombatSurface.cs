@@ -353,7 +353,7 @@ internal static class NativeCombatSurface
                 if (worldTabs != null)
                 {
                     worldTabs.Children.Clear();
-                    string[] labels = { "Overview", "Forces", "Combat Costs", "Service" };
+                    string[] labels = WorldOperations.Tabs;
                     for (int i = 0; i < labels.Length; i++)
                     {
                         int index = i;

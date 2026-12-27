@@ -705,6 +705,43 @@ checked against the game's code; no blast has been seen in the game yet.
 simulation without Unity, with stand-in units and an all-sea map, through a save
 and a load.
 
+## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
+
+Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.
+MNO adds what neither DCM nor Expanded Ground Forces does, beside both:
+
+- **Reinforcements on their days.** DCM counts a named group's days from the
+  opening of its front and sends its first division at that moment, so all
+  thirteen groups of GCO came within the first hour. "3 in 9 days" now arrive on
+  days 3, 6 and 9, one "in 14 days" on day 14. Written is DCM's own saved start
+  of the count (`FrontReinforcementState.WaveFrom`), before `LandBattle.Wave`
+  first looks at it. What has arrived in a campaign already begun stays.
+- **The next free division is the player's choice.** Blue raises one every two
+  days, Red every three, in a fixed order of nations. On the page the player sets
+  nation, kind and front; `LandBattle.ProduceFor` then calls DCM's own `Produced`
+  with them. The choice stays until it is changed. A mechanised, marine or
+  airborne division takes 1.25 times as long as infantry, armour 1.5. Where it
+  cannot be met DCM's order goes on and the page says why. Not in a Career, where
+  the army decides, and not for the computer's side.
+- **American divisions embark at home.** DCM ships from a nation's first main
+  base by name, for the US Bahrain. Fronts between 100 W and 70 E are served from
+  Norfolk, the others from Puget Sound, or the other one when the first is lost.
+- **F11, Land war.** For each front fought: who attacks, the ground, own supply
+  and what brings it, bases in danger, and what ships and aircraft can do about
+  it; then the next free division, the reinforcements with their dates and the
+  divisions at sea. Of the enemy it tells what DCM's Fronts window tells in the
+  fog of war, and never his reinforcements. It shows in every DCM campaign with a
+  land war; the choice and the dates are GCO's.
+
+Expanded Ground Forces buys divisions besides and leaves these alone. When a mod
+patches `ProduceFor` or `Produced` itself, the choice is closed and the page says
+so. The choice is kept in the score's record in the save (`land`), so it needs
+`WorldScore`. A fault switches it off with a log line, and DCM's rules apply. Off:
+`WorldLandWar=0`.
+
+`tests/LandWarTests.cs` runs it in DCM's own simulation on GCO's land map, from
+both sides, through a save and a load. Not seen in the game yet.
+
 ## DCM's commander book for GCO (`runtime/WorldCommanderBook.cs`)
 
 Dynamic Campaign Mod 1.0.4 reads a campaign's navies, traits and portraits

@@ -73,10 +73,12 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
+    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war" };
+
     // Selecting the open tab again refreshes it (Forces is a snapshot).
     internal static void SelectTab(int value)
     {
-        if (value < 0 || value > 3) return;
+        if (value < 0 || value >= Tabs.Length) return;
         Tab = value; report = null; nextView = 0;
     }
 
@@ -523,6 +525,9 @@ internal static class WorldOperations
             case 3:
                 b.Append('|').Append(ledger.Revision).Append('|').Append(ledger.ReadOnly);
                 break;
+            case 4:
+                b.Append('|').Append(WorldLandWar.Signature(state));
+                break;
         }
         return b.ToString();
     }
@@ -535,12 +540,13 @@ internal static class WorldOperations
         v.Notes[0] = "Campaign credits and USD catalogue estimates are separate. Orders and purchases stay in the native campaign panels.";
         v.Notes[1] = "Service record belongs to this profile and coalition across saves. Native commander records and saves are unchanged.";
         v.Notes[2] = "";
-        v.AddSummary(CostLineKind.Basis, "Coalition " + side + " | " + new[] { "Overview", "Forces", "Combat Costs", "Service" }[Tab]);
+        v.AddSummary(CostLineKind.Basis, "Coalition " + side + " | " + Tabs[Tab]);
         switch (Tab) {
             case 0: Overview(v); break;
             case 1: Forces(v); break;
             case 2: Costs(v); break;
             case 3: Service(v); break;
+            case 4: LandWar(v); break;
         }
         return v;
     }
@@ -706,6 +712,20 @@ internal static class WorldOperations
                 game.CompletedAt = new DateTime(ticks);
         }
         return games;
+    }
+
+    // LandWarRules.cs has the page; WorldLandWar.cs reads it.
+    private static void LandWar(CampaignCosts.CostView v)
+    {
+        v.Notes[0] = "Air support, strikes and convoys are ordered in Dynamic Campaign Mod's own windows; its Fronts window has the map.";
+        v.Notes[1] = "What is said of the enemy is what our troops and reconnaissance see.";
+        var war = WorldLandWar.Read(Prop(session, "Sim"), out string reason);
+        if (war == null) { v.AddDetail(CostLineKind.Body, reason); return; }
+        LandWarRules.Page(war, v.AddSummary, v.AddDetail, v.AddChoice, change =>
+        {
+            WorldScore.Change(state, s => change(s.Land));
+            report = null; nextView = 0;
+        });
     }
 
     private static void Service(CampaignCosts.CostView v)
