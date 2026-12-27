@@ -20,6 +20,9 @@ turns through it are set for you. Its formation follows in single file and takes
 again behind it (CanalWaypoints=0 turns this off).
 Global Command Operations, saved games: Continue and Load on the first page have the saves of
 every choice of nations (WorldAllSaves=0 turns this off).
+Destroyed bases: in every campaign, single mission and GCO battle a line says when an air base,
+port, bridge, oil rig or other fixed site is destroyed, or a runway is out, whose it was and its
+name. The report at the end lists them (BaseAlerts=0 turns this off).
 Messages about a strike on a base open that strike's report, yours and the enemy's.
 Decoy missiles such as MALD draw fire and do no damage in battles the campaign settles for
 you (DecoyRounds=0 turns this off).
