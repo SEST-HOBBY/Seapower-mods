@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.12: 437 files are written, 150 of them new, and none is removed; the item then has 7,081 files. MNO Loader stays 1.2.4, so Keel asks no question. The Required Items (222), the collection (223) and the load order stay as they are; the profile in LOAD-ORDER.txt keeps the name "MNO 1.2.11".
 
-**Not published yet.** It goes to Steam after a play test on both game versions.
+Published on Steam 27 December 2026, 10:09 UTC, through the game's own uploader. The uploader could not measure ger_ffg_f126_ffbnw and rnn_ddg_zeven, because their authors' files name a model part that is not there; both keep their earlier sizes. It measured four new files, so in the live item these carry sizes the repository's copies do not: `aircraft/idn_su-30mk2.ini`, `aircraft/plaaf_su-30mkk_blue.ini`, `aircraft/vn_su-30mk2.ini` and `ammunition/mno_brahmos_a.ini`.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.12 item with the changed files laid over it.
 
@@ -32,3 +32,26 @@ No author's file, model or texture is copied: the new aircraft and rounds are al
     python3 docs/releases/1.2.13/rebuild.py --item-list FILE
 
 `build-receipt.json` names the sources and the three plugins as built (.NET SDK 8.0.428, MNO Loader 1.2.4). The same tool chain rebuilt 1.2.12's three plugins byte for byte first.
+
+## Play test
+
+27 December 2026, 223 mods in the recommended order, both game versions, with the files listed here. This was a short check: the owner chose to do the longer play test after publication.
+
+On the stable Public Beta (261216b):
+
+| Checked | Result |
+|---|---|
+| Start | 116 code mods run, none fails |
+| Northern Watch 03 | Loads and runs; no error from MNO in the log |
+| P-8A Poseidon | Ordered from 15,000 ft to 300 ft: levels off at about 310 ft and holds it for a minute while it circles and slows to 238 kn. In 1.2.12 it sank to 24 ft |
+| Formation Manager | The button switches to MNO UI; cards, tiles and filters draw, and the see-through step works |
+| Mouse wheel | One notch moves the Scenarios list about four rows |
+| Contacts window, strike planner, map layers | Stay off beside Contact Log, Coordinated Strike Tool and Better TacMap, as meant |
+
+On the default version (261116):
+
+| Checked | Result |
+|---|---|
+| Start | 112 code mods run; the same five authors' parts fail as with 1.2.12 (four of JMSDF Fleet, MV-22 Deck Operations) |
+
+Not played before publication: the new loadouts and aircraft, the pallet drops, the Career start at Nordholz, MNO's contacts window, strike planner and map layers in use, a torpedo attack by the P-8A, and [CT] UNREP Beta beside MNO.

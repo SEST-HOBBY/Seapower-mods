@@ -57,7 +57,7 @@ builds from the same inputs give the same bytes.
 
 ## Expected results
 
-### MNO 1.2.13 (being tested, not published yet)
+### MNO 1.2.13 (published 27 December 2026)
 
 SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.13/build-receipt.json`.
 
