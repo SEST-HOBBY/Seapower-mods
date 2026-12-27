@@ -1,0 +1,2369 @@
+{
+  "_comment": "MNO 1.2.15 as an update of the published MNO 1.2.14 Workshop item 3849057685. files: the 407 files 1.2.15 writes (280 of them new), with their SHA-256. delete: 44. baseline: the 1.2.14 bytes of the ones it replaces and removes.",
+  "format": 4,
+  "release": "1.2.15",
+  "item": "3849057685",
+  "over": "1.2.14",
+  "files": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "327e45f50454f1fb59e4745dff13445f02c43623d9a958ff6bffd1ac357b4f5d"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "e1723a9e4d651cda6fc2740170a9e57f4fdb5be3c81258a1e92be346e6360c2d"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "b61a68e885336f32da625f2eca32a127c4ed7c0908191918ffef92fb6fd70f4f"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "df1f2377770aa1588a1c2a572b3b25c4037cf4ceaad7e70fd2c65c8ae9434112"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_j11b_commons.jpg",
+      "sha256": "0dc2cb63f6b2bad4e65c2115cceb2e491f5cc4c2b4ea35b002c0f2500f47f13f"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_j15_pair_commons.jpg",
+      "sha256": "4eb05df07c6dd009aab2a6c76b2fa819c42f1e53f33158b10b9c7d447db3c0c2"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_j15_six_commons.jpg",
+      "sha256": "b33c23c7bb6399b39b04713f0305fb510bc0572f325c7c9936360c6587d926c8"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_j7ii_commons.jpg",
+      "sha256": "a0626703497be52dbdf06696f6162d33a0fc77ccea8c1f3b831554cf6fbd007a"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_j7iii_commons.jpg",
+      "sha256": "bbf34bb7691061adfeb7d27da57529f6200f1ed718d3b141f7c525c5f1dad464"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_kj500a_commons.jpg",
+      "sha256": "96793144820225877673fed8b5f4996be42970f2c4b4c55a9c4c6de9dfeb435f"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_mig29ub7_commons.jpg",
+      "sha256": "037ebcabbd6d4eb070f37bc575c32b26ee17ce28a436077f9dab199834a7a0a4"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_tu95k_commons.jpg",
+      "sha256": "fd94d03edeabe914060290144c36306dc09a86e7d46935ea84e6a440798ea5b3"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_wz10_commons.jpg",
+      "sha256": "851a7dab01662187f4899eb58b7a418b7833fdd1c7fc712d475ff5cdba16eada"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_y9dz_commons.jpg",
+      "sha256": "ce8d984bd6aa256ce691a951ebd2cecc7da4057be53fbbdb6560e2afe958219a"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_z18j_commons.jpg",
+      "sha256": "e34d4b5ee03783989594d0d76113549a9df11f38d572be3f4ba92e5ff47e14a0"
+    },
+    {
+      "path": "Gallery/images/aircraft/red2_z8j_commons.jpg",
+      "sha256": "2e5d66e99662ec09d314fbf83cae48e0a499626d1661c054ae3b5ac5e874448e"
+    },
+    {
+      "path": "Gallery/images/ships/red2_051_nanjing_commons.jpg",
+      "sha256": "5c5957de8e7c0db06ae5a9c55beeeef71e1b7e9d573826b4435c294e00f07391"
+    },
+    {
+      "path": "Gallery/images/ships/red2_051d_zunyi_commons.jpg",
+      "sha256": "66a9efa4a0328a0952579da7736211ff2e8e946684771b90c6f24d0fe1713c88"
+    },
+    {
+      "path": "Gallery/images/ships/red2_052d_guiyang_commons.jpg",
+      "sha256": "a0724030a9dd239df83e6bcabe324123f46340ca0e51f86e67f4c164b781d268"
+    },
+    {
+      "path": "Gallery/images/ships/red2_052d_nanjing_commons.jpg",
+      "sha256": "4031a26823ee534f0abcc0983fb7fc0a05e46fe6699e9bae82e761c4e28a5276"
+    },
+    {
+      "path": "Gallery/images/ships/red2_052d_shaoxing_commons.jpg",
+      "sha256": "f80716d9e455f2d6cf4872cc66d2d152e2ec34efd902c3ba10a2a9bf0042f556"
+    },
+    {
+      "path": "Gallery/images/ships/red2_052d_taiyuan_commons.jpg",
+      "sha256": "091d9db656d8719e3d8723480302851fe94068fcc8dbe53b54f3c0e47b4a392a"
+    },
+    {
+      "path": "Gallery/images/ships/red2_054_maanshan_commons.jpg",
+      "sha256": "fae02f067bf4a397f7452429a8ae463dbb16463594cbc92e40a0d85e26cc474c"
+    },
+    {
+      "path": "Gallery/images/ships/red2_056a_huangshi_commons.jpg",
+      "sha256": "9d852e53d6930da921db0a8fd058f8a125c1d34f07414fd08e52532698ac36bb"
+    },
+    {
+      "path": "Gallery/images/ships/red2_903a_chaohu_commons.jpg",
+      "sha256": "0eb408ff8ab00f566853a8f17b0259bd82f971f35aa6444dc9281684993cdada"
+    },
+    {
+      "path": "Gallery/images/ships/red2_baku_commons.jpg",
+      "sha256": "e8cb85790f55efc42d8a33e57dbb4d21b85101819687817465ca20f4c2c54251"
+    },
+    {
+      "path": "Gallery/images/ships/red2_buyanm3_commons.jpg",
+      "sha256": "ec657fc9a8f544853d7a90dd72bc8bfed5505337bb6afc1cbed3087a9faa3952"
+    },
+    {
+      "path": "Gallery/images/ships/red2_hainan_commons.jpg",
+      "sha256": "b7b4b29f7acbed29a19e27a73185dda56258e6467d50cff3466ca65c91007fff"
+    },
+    {
+      "path": "Gallery/images/ships/red2_jiangdong_commons.jpg",
+      "sha256": "86be56ac7ccfb69ebbf1624f0eddc233999f35474e31fae1a1cab3193582ceb6"
+    },
+    {
+      "path": "Gallery/images/ships/red2_kaivan_commons.jpg",
+      "sha256": "ca74bcee8639685202c57441841ed6fb7ab6fa165b1b8907f35fcf3bbeb37d6d"
+    },
+    {
+      "path": "Gallery/images/ships/red2_parvin_commons.jpg",
+      "sha256": "e5aebc851940187cf709ae3a7eb0d3bf1e7c9a70272e8179874e99465e057889"
+    },
+    {
+      "path": "Gallery/images/ships/red2_rogov_commons.jpg",
+      "sha256": "5a9e99766defc2b173c4d4d5a4670ac3d070580045f51b19b1df6aa43a57f417"
+    },
+    {
+      "path": "Gallery/images/ships/red2_tarantul2_commons.jpg",
+      "sha256": "bf2db842e3a8ffb039b6d34e440ccd92cd7c41411a7ef19ab12451a67660ed0f"
+    },
+    {
+      "path": "Gallery/images/ships/red2_type021_commons.jpg",
+      "sha256": "1de470dafea8d08b69964b1bcb08e63690336d3dc3ec9c254c8a89a587afb54a"
+    },
+    {
+      "path": "Gallery/images/ships/red2_yukan_commons.jpg",
+      "sha256": "a76321b738aa8bff54a8cca3e7fb7efcd4f90f5f62c75068ea5ba3bda85b5580"
+    },
+    {
+      "path": "Gallery/images/submarines/red2_039a_sail_commons.jpg",
+      "sha256": "2472c37eb4d9aea21f8fae7ce5d52397333bee4ed999f1f51300a004586dd0ae"
+    },
+    {
+      "path": "Gallery/images/submarines/red2_borei_commons.jpg",
+      "sha256": "2c676c6bb3ada814e7f8687fb86ebe82e2a49b858776277cace0ab01bd6993d2"
+    },
+    {
+      "path": "Gallery/images/submarines/red2_romeo_pzs50_commons.jpg",
+      "sha256": "e8dfbbbc387b7c9035c0da6be62e7441f3cde74c12640941d42e38fdd6185035"
+    },
+    {
+      "path": "Gallery/images/submarines/red2_type033_commons.jpg",
+      "sha256": "5129ef5f403e20243a565386f8ebe6394fdf230d60c44aec4ffd4bcda22d5087"
+    },
+    {
+      "path": "Gallery/images/submarines/red2_victor1_commons.jpg",
+      "sha256": "ad86dc1c59035fc765751bde675e48038d10ad9d64180ef1e32e5e63809f38f1"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "d5eda84f595c8b2c653b207c740c0c87a33697238a73d5d6a81fa6abbcc0fd5f"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "d539c191955a568ebb0476320d0464dccba50c9069a437a6e72b2a7992824133"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "c12e6362235679d78d9545f196aed4857cb4810ea46bf7dfd9b4fa1dcbcba3cf"
+    },
+    {
+      "path": "REQUIRED-MODS.txt",
+      "sha256": "9212e947f1f23a1043cd7de3400bb11d9d96920310bca28b7a3ed82ae33b101b"
+    },
+    {
+      "path": "SEST-PROFILES.txt",
+      "sha256": "8e1384bccf9d81ae4ef08d97ada37d1e7f7aa819e732fa13a30ee02d0f654a6b"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "79f4db8a31c96b462e4b4d5562c2789f4d05b9ca2eccfc4d5f57729424922ee0"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "e4c5be48bd870e8ebd3e6e057a982c97b3a450910f4920f7102cbd692c4c052e"
+    },
+    {
+      "path": "aircraft/alg_su-30mka.ini",
+      "sha256": "450c7bc9d54a086165338626c1c96b77fce95783c8210c0e8d828ca433932cb0"
+    },
+    {
+      "path": "aircraft/alg_su-30mka_squadrons.ini",
+      "sha256": "994eb4d992bbc58bf003d1426f9121f1805932260a07e86151ff8f1a8da196e6"
+    },
+    {
+      "path": "aircraft/alg_su-57e.ini",
+      "sha256": "d4cd71eba954d6c0d3800222cba3019c61241a1d76ecda031e0957c803a89e03"
+    },
+    {
+      "path": "aircraft/alg_su-57e_squadrons.ini",
+      "sha256": "3cd833b7f738cc935d5130e2f14b27a247bc7272fad0ec7badfe1c71b51bc26c"
+    },
+    {
+      "path": "aircraft/ger_tornado_ids.ini",
+      "sha256": "3b0fe564afd9f5d5c38ddf3fb930af8e8116349e87abbecd2ceeba808b246109"
+    },
+    {
+      "path": "aircraft/ind_su-30mki.ini",
+      "sha256": "2012ff407426f9bce2c0823650a6eae42f59dee85c1a046bb6d47474babc32f2"
+    },
+    {
+      "path": "aircraft/ir_p-3f.ini",
+      "sha256": "6c918307e49cf36a4e3505598b934bb7803285517c3d20f7ff031fdba9068697"
+    },
+    {
+      "path": "aircraft/ir_p-3f_squadrons.ini",
+      "sha256": "4c06658e74be8773b32213d5906301949e166f3a8b3cf58abdc26fa4a4c99c05"
+    },
+    {
+      "path": "aircraft/jasdf_f-15jsi.ini",
+      "sha256": "a3a4d9b1f67c6ca0018c9ced3c7efb96770897506edcd9176f7e26be0ae4eb02"
+    },
+    {
+      "path": "aircraft/rok_f15k_plus.ini",
+      "sha256": "081927cdbf5f059e070ccbf7796eefaec5ecbcbc9bbf4cb342c36e15db02bdd2"
+    },
+    {
+      "path": "aircraft/rok_kf21_blk2.ini",
+      "sha256": "5bd58fd81a584145eb6ed74e6f87c20f6530d676550feaf799971a61ddd62f96"
+    },
+    {
+      "path": "aircraft_overwrite/alg_su-30mka_SEST_stat.ini",
+      "sha256": "20f28d00127280d4cf20b6487e39478f86fd24f2d048723c9539c7b387d22e01"
+    },
+    {
+      "path": "aircraft_overwrite/alg_su-57e_SEST_aar.ini",
+      "sha256": "91d7d915ffa3e02126411b3c3636645e8390cbbc99e8c61f1aba27eee75d1a5b"
+    },
+    {
+      "path": "aircraft_overwrite/alg_su-57e_SEST_stat.ini",
+      "sha256": "5ba8fb9ff97eaa3c6f429641e4b30bce6acb8ea9641f745dc7aacc4aa2607a8f"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_review.ini",
+      "sha256": "e795970cf303fc6a419fba6dfb52209617d3716dc7ef7055a3904b057e941a83"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-15jsi_SEST_review.ini",
+      "sha256": "5f9fd14c6a1c7e896ad69ba4893fb9ea6b4349fea87fcb038ee0bd76ffc4c653"
+    },
+    {
+      "path": "aircraft_overwrite/raaf_fa-18f_SEST_review.ini",
+      "sha256": "64aa910f19a53cf47697e1fe2f79b487b50d994de1af75ad263836d1e151b232"
+    },
+    {
+      "path": "aircraft_overwrite/rok_f15k_SEST_review.ini",
+      "sha256": "8a30f750366c4f702aa74ed5a727b910026a33c419ea48c0105f001d2a0aec68"
+    },
+    {
+      "path": "aircraft_overwrite/rok_f15k_plus_SEST_review.ini",
+      "sha256": "6fa2c4ef9d9b23a3cd383f55c2bb3e7bbf7cde1d0140088942ac775470283559"
+    },
+    {
+      "path": "aircraft_overwrite/tuaf_f-16c_SEST_review.ini",
+      "sha256": "c5efdf73b2ce5e40ed00e6bbc46b90d52fbf107b2924a49d1be7cdf1c8ca481d"
+    },
+    {
+      "path": "ammunition/mno_agm-84h.ini",
+      "sha256": "326882b904a28796a3032e537fd312a431d0c5d71c16b6c4005072e8d685cab9"
+    },
+    {
+      "path": "ammunition/mno_hacm.ini",
+      "sha256": "48357b4ba4c49bd0ed0f1024fda79f1770c2d2de093dbda259f50fb79ab54128"
+    },
+    {
+      "path": "ammunition/mno_jp_aam5.ini",
+      "sha256": "4f16a000efe2c035d9498126187e45ad1c80445ddbda549e812b948ad04cd8bc"
+    },
+    {
+      "path": "ammunition/mno_kh-69.ini",
+      "sha256": "5d4479adb1a8a48b2edbdd5a605f1b7538fcb023c8ea15b477302659363fce96"
+    },
+    {
+      "path": "ammunition/mno_lgm-30g.ini",
+      "sha256": "c26dcdbee92fc7dff4fc4580c821424129340f8aec3a221daf51c31629b646b6"
+    },
+    {
+      "path": "ammunition/mno_rudram_1.ini",
+      "sha256": "4c88c3437b1efd0ec040dee0d94b1a6ee8b7390c9ff10a0d9add9733651c88e1"
+    },
+    {
+      "path": "ammunition/wp_65-76.ini",
+      "sha256": "b21cd6bc6ec76cf9e9bc1ceaf49045c05a93d5f5026ba7a70b8ff3360999d778"
+    },
+    {
+      "path": "ammunition/wp_aa-10a.ini",
+      "sha256": "577f453b116598b15a50738ab9b47541d585b86a1fccea49a901cbde3d055bcb"
+    },
+    {
+      "path": "ammunition/wp_aa-11.ini",
+      "sha256": "57be340df931658642355f38739c5c219c403d16f290117968e88dfc09e51b80"
+    },
+    {
+      "path": "ammunition/wp_as-14a.ini",
+      "sha256": "c315686d884bd24945df8fe86cdcb7278a96682fb70d977d15f749271831aace"
+    },
+    {
+      "path": "ammunition/wp_as-2.ini",
+      "sha256": "7123af88295d4a9e660d23e917322c39a505a88c3cf06fe56fb209835d2f4d45"
+    },
+    {
+      "path": "ammunition/wp_as-4.ini",
+      "sha256": "3edb7ea32d31fbff9a50780d0a8164fcb3b3cf5e07eb4a3e1b79458567f13a2c"
+    },
+    {
+      "path": "ammunition/wp_as-4b.ini",
+      "sha256": "c19d2d277ef69b932f09ebdb4a97cf30ff1a4b3529ed1a8288d8e6e2cbbf106e"
+    },
+    {
+      "path": "ammunition/wp_as-6.ini",
+      "sha256": "2535b4fc4c506264d91426de03bcbae559dfb60cf96349c464a45df263b3f64b"
+    },
+    {
+      "path": "ammunition/wp_rbk-250.ini",
+      "sha256": "e8279ae18999f951256bdf22dbbee829d9daab7c785fb11451e1dd7727686510"
+    },
+    {
+      "path": "ammunition/wp_ss-n-12.ini",
+      "sha256": "e92a62b5bae1b0d3b500e8def73633c6372dda05a3300b5a852abf11f91f3b4f"
+    },
+    {
+      "path": "ammunition/wp_ss-n-19.ini",
+      "sha256": "a3cfe986972afa1b4613fd59c1340921aac6419e5162e6ebea1159cf3fb235f2"
+    },
+    {
+      "path": "ammunition/wp_ss-n-3.ini",
+      "sha256": "cabcf15fcd1a4b0e8404d261b5d6911e9ca3f0ecb0a71650bbdac27eec237db0"
+    },
+    {
+      "path": "ammunition/wp_ss-n-7.ini",
+      "sha256": "600136786158ca1ecdcb4b68c4522f5fae39c0c3d01c5d01f6d6a75a2be3a521"
+    },
+    {
+      "path": "ammunition/wp_ss-n-9.ini",
+      "sha256": "3fd54bff5a2c09752fd622ff2b2b4a1c3d7f780ec060f3f600708a0485a1fc5d"
+    },
+    {
+      "path": "ammunition_overwrite/3m22_SEST_stat.ini",
+      "sha256": "cfa617ab6857ee0dd68fc70ced548b6fd2430dba6f0d397f6a0a4824eb91b9d3"
+    },
+    {
+      "path": "ammunition_overwrite/ir_kowsar_SEST_stat.ini",
+      "sha256": "2c0d55910a0524919db5e0443530f0b6ad2ee2b09ccb01be166ba9a48f45ca0f"
+    },
+    {
+      "path": "ammunition_overwrite/jt_akf98a_SEST_stat.ini",
+      "sha256": "46b7e438bb3874dbf9c9bb47940453e277286c530284772ae45f3cb170b7030a"
+    },
+    {
+      "path": "ammunition_overwrite/jt_cj20_SEST_stat.ini",
+      "sha256": "75bf3543972cd1749ef4527752081a8707c6ae6887ccd4161b3f1b3988273a7c"
+    },
+    {
+      "path": "ammunition_overwrite/jt_cm400akg_SEST_stat.ini",
+      "sha256": "e37919b9212366ebc0da5c4896d921158cd21488b34ec9a22fab663f073cd7f2"
+    },
+    {
+      "path": "ammunition_overwrite/jt_ls6_500_SEST_stat.ini",
+      "sha256": "4c6ce85e9d971425e35ffa9700d19573605cbdcb65f4a3a8623dd3558a75c584"
+    },
+    {
+      "path": "ammunition_overwrite/jt_yj12_SEST_stat.ini",
+      "sha256": "df35351546da7c554a318457d7c6540d77e957820990b2db28263a3c1a1c8b25"
+    },
+    {
+      "path": "ammunition_overwrite/jt_yj91_SEST_stat.ini",
+      "sha256": "11bbe7d83fc078cf91fbd3da13e2ab77be845cdc4fc0ef268aeef4555c41040c"
+    },
+    {
+      "path": "ammunition_overwrite/ka52k_kh-31a_SEST_stat.ini",
+      "sha256": "1f3028ff8ebedc38e648b672e35e2734eab7c326c57ab3a129ce509795589191"
+    },
+    {
+      "path": "ammunition_overwrite/ka52k_kh-31p_SEST_stat.ini",
+      "sha256": "a32c926e42f8318ee1fd4b158bcdf939876413ab8d1249caec67e4edddab2be2"
+    },
+    {
+      "path": "ammunition_overwrite/kh-101_SEST_stat.ini",
+      "sha256": "d70a626613c92d44c56868e7cd4dfb6a5e5ca58bc5d55c3db6a247e346a4d4c2"
+    },
+    {
+      "path": "ammunition_overwrite/kh-555_SEST_stat.ini",
+      "sha256": "928f85105711dbc68b6e968545f7f7594d4d62266a7d9fea413d272f75e9a0e0"
+    },
+    {
+      "path": "ammunition_overwrite/kh-555s_SEST_stat.ini",
+      "sha256": "ba31d188c710895c20465b2304ee1be28250f3c74a9553c031cca6233e10a7c6"
+    },
+    {
+      "path": "ammunition_overwrite/mno_lgm-30g_SEST_nuclear.ini",
+      "sha256": "4724733e508fbab0a8372f5065916530a47bc2f5df971e0bc1e658df68c61523"
+    },
+    {
+      "path": "ammunition_overwrite/ods_emad_SEST_stat.ini",
+      "sha256": "dcbc858227d3971a29ebde05e6fd896469563a038176411e1dce7146cf460de1"
+    },
+    {
+      "path": "ammunition_overwrite/ods_scud_SEST_stat.ini",
+      "sha256": "5702f8677bc13f96f7fe5bc12600fa59b6035212231e9c1b9c61409637cad06b"
+    },
+    {
+      "path": "ammunition_overwrite/ods_sejjil_SEST_stat.ini",
+      "sha256": "ec2ec73a30ccaba34cb8577382478d58471df6abf8d8d907cb7e0eb4d7b46b12"
+    },
+    {
+      "path": "ammunition_overwrite/pla_c-602_SEST_stat.ini",
+      "sha256": "3b6f369994a292570fe4d1c2e2b8e0efd156cdebdf2c48b973c558ed38c6efef"
+    },
+    {
+      "path": "ammunition_overwrite/pla_cj-100_SEST_stat.ini",
+      "sha256": "fc2cba0a1757a63f6d907008c0e0754422fb0e3e0d03add44056656b62c093d8"
+    },
+    {
+      "path": "ammunition_overwrite/pla_cj-10_SEST_stat.ini",
+      "sha256": "96d3f3f68f77902a7342f598217c9e3ac37bb86d344d7f8b820fca4d7259da4e"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-10a_SEST_stat.ini",
+      "sha256": "dc6243ed1d3f94978506a6addc4d01254e4a6d7bfba28148dd57ca8e5ef17c1b"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-15b_SEST_stat.ini",
+      "sha256": "9b57859e530f960abead7cb0c50932f6187341da9de7042d53a02782d94d3445"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-21c_SEST_stat.ini",
+      "sha256": "e55298315b8ea75deb4700039fa6e532f400046e72507879ca783e1d54fed097"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-21d_SEST_stat.ini",
+      "sha256": "d0640ffdcd4c1934fcfe4600d368a46785c3cdeeb11d489d414c8cd0b27bb053"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-26b_ground_SEST_stat.ini",
+      "sha256": "bb018672c609dd9530ac44594ff0b2256ef3d10df219678dffdf6330216de1ba"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-26b_ship_SEST_stat.ini",
+      "sha256": "72125c59bb87c2dba13d52c405b3a841b931c103aaac15a38752c5f4779e130a"
+    },
+    {
+      "path": "ammunition_overwrite/pla_hq-16a_SEST_stat.ini",
+      "sha256": "1732315a4a3323deef74409427e73915376e2832d1764d800c0d2898b0635c20"
+    },
+    {
+      "path": "ammunition_overwrite/pla_hq-16b_SEST_stat.ini",
+      "sha256": "13c217353474fc2db4e29741bca47aafd1b16c64e9d2d08a4be6291b664f5b56"
+    },
+    {
+      "path": "ammunition_overwrite/pla_hq-9_SEST_stat.ini",
+      "sha256": "d877b7631d47c0cd1f59c9cf6e4d86590227b799bd388994496381d9201aa95f"
+    },
+    {
+      "path": "ammunition_overwrite/pla_kd-88_SEST_stat.ini",
+      "sha256": "832eb872126b37b57f8cdf76ba8e3e5b573faca4f35f7610187d122ecf6adbf2"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-12b_SEST_stat.ini",
+      "sha256": "1f7f3a1be728164febfb04f39fb63902b1ed5ced6a86499ce00a821c646580d5"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-18_mw_SEST_stat.ini",
+      "sha256": "8a25d8ef2e44d9c50f462572f539b0259d3882ac565f6bac641259804a180b7b"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-62_SEST_stat.ini",
+      "sha256": "10f6059fa823b763977da2ba65170a25876547c441eca28aa470be9f1af4aee0"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-83_SEST_stat.ini",
+      "sha256": "3df88c28102b725a56ce00ff0c5eb4e9f6b3503ee1fb7da627d5e309bfd68f7a"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-83_mw_SEST_stat.ini",
+      "sha256": "10aa8ad3a36a4596698cef9f11d6cbab9af3507bc3d68e7297f53c044a57a5ea"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_akf-98_SEST_stat.ini",
+      "sha256": "ea451c49ead69ac4c62793ea2d6c17aa96c62acc145401dc1f1d81f35cea9450"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_akf-98a_SEST_stat.ini",
+      "sha256": "5bd7fbffcfa040ec7dcead0391ee32616c1e3967d998bc512116c7b6c292c4ec"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_cj-20_SEST_stat.ini",
+      "sha256": "76b292cb391898bf9104b5f7c5badb414dc5ba55ea24bf4e9a436682adc9807a"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_cm-400akg_SEST_stat.ini",
+      "sha256": "6bb08c6a075470e2a84e5a55003092c85030c5ab1d20b46868fc1bfb07800560"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_cm401_SEST_stat.ini",
+      "sha256": "ec139dc74d3b635ee63b69944afb3d5528bf30ec1a1a0f38190c03205dc1419c"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_kab-1500kr_SEST_stat.ini",
+      "sha256": "b0199b5b1a14ea7b89bf18f0d9531ebd55898a0fafb71c3048903fe7ce1dfd20"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_kd-88_SEST_stat.ini",
+      "sha256": "f02a6dbc3f3af83f0dbbc5e3cd233e09fcecff3a94413e65c9821d79a9fdfb24"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_ls-500_SEST_stat.ini",
+      "sha256": "2c82c0d2d129f4c0b265c7d1815f77c96ac4cba17bd942359ee9c722ce0574c5"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_ls-6_500_SEST_stat.ini",
+      "sha256": "fe30f13da3ec762d72632ccdf782af537c6ab4a71fe82a558b86d19028c324d4"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_ls-6_500_lqs_SEST_stat.ini",
+      "sha256": "7cfabcbb6fc4ac48d4482b2773eec65764a2c488c2ffbd914f492c1e7377ae05"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_ls-6_500_zc_SEST_stat.ini",
+      "sha256": "71bc97dc1aa039ce008d2df610e059142733a9c8ba6917c7edc70cc13541187e"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_pl-17_SEST_stat.ini",
+      "sha256": "6dd8a9d7ca5926d3e1257f1df1d0126121d6aa2a046ec751a78fc245968e6da2"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_pl-17_lqs_SEST_stat.ini",
+      "sha256": "b5e06202b0d783341263fb082bfe8fb8f156396bf3e857311ec0cfcfff83c9e7"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-12_SEST_stat.ini",
+      "sha256": "09bd38beb87547c164090d8a900551847853b5d5dd70c900af59d5ef3f189ea9"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-21_lqs_SEST_stat.ini",
+      "sha256": "550286dd4994f6323ab295b5c1f39d7f51b2507e169b3e16f1f81953e7610d38"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-83_SEST_stat.ini",
+      "sha256": "448739f1a4abdfe1c89ec72b4701cd9d1ea1bec32632208bffde8375c81c9b28"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-91_ayone_SEST_stat.ini",
+      "sha256": "24bfce7490dcfb66dce7af23b84e7efe55213e8d1a50038ebdf8eb30818327b0"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-91_l111_SEST_stat.ini",
+      "sha256": "ab7afd8c56309a8d49b7e50f91b61b1fb720ddf550388cc207b5dc6595dd857e"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-91_l112_SEST_stat.ini",
+      "sha256": "86f64fa4e9420943658480f125553657cefca6064bb72e68f08ad6b329be5b07"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-91_l113_SEST_stat.ini",
+      "sha256": "1fa5a13c98ae5fd5cd2d7a72458c8c6061f255a37a2dd96e51c246e8bf1407e4"
+    },
+    {
+      "path": "ammunition_overwrite/plan_cj-10_SEST_stat.ini",
+      "sha256": "7f1300e5e71a5044905c57da1f44f24f37e58acdb8a8dfe9ec97f6dbdd849e5a"
+    },
+    {
+      "path": "ammunition_overwrite/plan_cj10k_SEST_stat.ini",
+      "sha256": "8fa6cd69fa8070e2cc57f16d2acc89463c225e5d016224ec13795f61aae94738"
+    },
+    {
+      "path": "ammunition_overwrite/plan_cj_10a_SEST_stat.ini",
+      "sha256": "66da91d65a780473366f99a83b4c1520466b5df74077bfa2c4673b9c944bdcbc"
+    },
+    {
+      "path": "ammunition_overwrite/plan_hhq_9a_SEST_stat.ini",
+      "sha256": "95503d2c0a5d65f6fdb7a06f6531266fa8f12a5f0b57621cfe2981c065af5109"
+    },
+    {
+      "path": "ammunition_overwrite/plan_hq-16_SEST_stat.ini",
+      "sha256": "67fc3ad4f68f55f874a9841821c0c013defc628eb1c074888a88307f566d45fe"
+    },
+    {
+      "path": "ammunition_overwrite/plan_hq16_SEST_stat.ini",
+      "sha256": "7900bbb6bfedcf9ccc458ca16ccc392ef41673a21792708fadfa2f81b8514604"
+    },
+    {
+      "path": "ammunition_overwrite/plan_hq16fe_SEST_stat.ini",
+      "sha256": "171f5443e98db77ca4014ca2052f7b4fc817c9581d8333d0054af0f931e09d59"
+    },
+    {
+      "path": "ammunition_overwrite/plan_pl-15_SEST_stat.ini",
+      "sha256": "481a31fd18698dc34b2736d2fc595583fc6b830eb6014fc592e6438850ee726c"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj-12a_SEST_stat.ini",
+      "sha256": "7bb183f2ea526aacf00409bda9f31e3fdebb3c10f28d1326e0cc1fb5ee2a76fd"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj-18_SEST_stat.ini",
+      "sha256": "def0627122e3424b2125750ca8f701813a3722c43217e33592a2f9f67c10f352"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj-18a_SEST_stat.ini",
+      "sha256": "982f5a79816886351ccae96018afad266f90e2b28bc4baf3964e56c0518cdda5"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj-62_SEST_stat.ini",
+      "sha256": "ac984899c7c91f7b442f98cfc004194ac5736c6ff0303a117bfe57cd4dbf3fbd"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj12_air_SEST_stat.ini",
+      "sha256": "cb5bc3fd26816aad30f95da4be039fb6ec01ef47951874c672556f6a37eb6eb2"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj12_land_SEST_stat.ini",
+      "sha256": "959bd8700793cc15b3ef9514a19a46c6c89b03b9f9460eca72143d6690abd64d"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj12_ship_SEST_stat.ini",
+      "sha256": "8166f27f0a030bbeab5d910123019984a770b7d287faa8ba568bde158f8b0a65"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj18_SEST_stat.ini",
+      "sha256": "86e13462e8dbe32b4f489327032809430eb932bbc071a2d22bc046593896b1e9"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj18_sub_SEST_stat.ini",
+      "sha256": "44fd0c5f087fdf09e928f2a0a8471b542dcb40181c9718d6db569e19382bb5d8"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj_20_SEST_stat.ini",
+      "sha256": "d4ece2723db8564428ea9df109a771ebb4cbf71e94589655529d4245057dd432"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj_62_SEST_stat.ini",
+      "sha256": "7715d14b9edf3cd2d6e39e8a996b13fded916f405ea0ae8daa87d10702c083bb"
+    },
+    {
+      "path": "ammunition_overwrite/red_x-59mk_SEST_stat.ini",
+      "sha256": "65a0112c3aeeb761c595db54e8be16f7be9a2a2e1c6a0e412951e3e9df686e6b"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_3m14_SEST_stat.ini",
+      "sha256": "f908e4d7d0ba375b4a02ce861c6b3ce540ba481282aba611023505a2626d4dbd"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_3m22_SEST_stat.ini",
+      "sha256": "521c7840cb1d5da17a47ce96ca6c1c17fd7bc8476af1ad996e22f728cce6ea4d"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_3m24_SEST_stat.ini",
+      "sha256": "de5db35136f929f7f31fb378a40705dc8490fc3a59534ea2c458d8f29ae34380"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_3m24ud_SEST_stat.ini",
+      "sha256": "109139fe8ea511600b97b46eedcf8bcfb4d5e73ea15dbf55f3739e8b973dcc25"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_3m54_SEST_stat.ini",
+      "sha256": "9e152f909a45252f260c979d1d672d35e4aff4288412a7867e1471628f3221e9"
+    },
+    {
+      "path": "ammunition_overwrite/rfn_9m331m_SEST_stat.ini",
+      "sha256": "6e6db4bc212c6277edcde815d80189234c352e47d304c98911a17e26f3db0d3d"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-14_lqs_SEST_stat.ini",
+      "sha256": "a245ef6986a4a568561e46d56fbc9956a8ff922fff28d5bd778738f0167f633c"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-17a_SEST_stat.ini",
+      "sha256": "f0d0dfb5827af4bf5d075279cec6ab779d3bc17343b7e5f8b95b71f4621acab0"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-18_SEST_stat.ini",
+      "sha256": "70da640436dd5a3c43007fe13e22583b761de881047eead1d43f26be8be6ae27"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-18a_lqs_SEST_stat.ini",
+      "sha256": "7a6d94a50bb1b1ac2d43ae29581244cae053e4339e0284e101f2fd79ecf4feda"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-20_SEST_stat.ini",
+      "sha256": "1a0ffbbd82708b13e4b5b007c0b256138a83e94ba0f93d155240b875a3c39c75"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-20_lqs_SEST_stat.ini",
+      "sha256": "d941a71a035683f06095642df840060c15975cd09f47eb721559bcddc3f96304"
+    },
+    {
+      "path": "ammunition_overwrite/su_kab-1500kr_SEST_stat.ini",
+      "sha256": "df07b2b522a1fe807b9aafd3a6f9582f9015e605ea2904e084cd72ef8e66afc8"
+    },
+    {
+      "path": "ammunition_overwrite/su_kh-35_SEST_stat.ini",
+      "sha256": "464740e58fe17ffd30c6dceaabb5ecbc4bd44314e1ded27558b13ff150ae61d9"
+    },
+    {
+      "path": "ammunition_overwrite/su_kh-35_lqs_SEST_stat.ini",
+      "sha256": "44bfe86eb8d5493fb045c34edcc0a8ecb2d896d65b574ee60fa1049413eff737"
+    },
+    {
+      "path": "ammunition_overwrite/su_kh-59m_SEST_stat.ini",
+      "sha256": "f0fed2df592ba1d142fd9f30cb69564ec4009c9e02abbac000076ed2096ff3d5"
+    },
+    {
+      "path": "ammunition_overwrite/su_kh31p_SEST_stat.ini",
+      "sha256": "346f9753c8d17ba8b3891c40ea266d5ee41ba11e3f58e9cba48dc93f8122bb7f"
+    },
+    {
+      "path": "ammunition_overwrite/su_kh35_SEST_stat.ini",
+      "sha256": "d5b772d1005817a9d96eed9440fb4240b4f3770fccb944a1580b4c26bdae2bb0"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3m14k_mw_SEST_stat.ini",
+      "sha256": "ffea09583a1acc35eb3347002e9e3c38dfb759c0673aa633121d83338c3126ff"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3m22_mw_SEST_stat.ini",
+      "sha256": "5c9e8c3ba7225b6a913d220d96fd4c83c0150c4d8069ae9be6680c9881ad1e28"
+    },
+    {
+      "path": "ammunition_overwrite/wp_9k720_clu_SEST_stat.ini",
+      "sha256": "70a53e543c94931234f22dab72d06193fe3ae0d5d93ea1b3ff2b67f9326acf69"
+    },
+    {
+      "path": "ammunition_overwrite/wp_9k720_he_SEST_stat.ini",
+      "sha256": "f6ee849150c55f9ad969aed015fed51a3ac084f309de6ce9347d9aa034b76f35"
+    },
+    {
+      "path": "ammunition_overwrite/wp_9k720_nuke_SEST_stat.ini",
+      "sha256": "21e13cf79f38510135a8a8088f9b45b08a97fee2ad5b40ab64db0f4b02c79331"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-11a_lqs_SEST_stat.ini",
+      "sha256": "7d033e7e2bac933fecb1eb96ce83122a3fccbd314aa98a72e38a36ea8b6ce0de"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-14_SEST_stat.ini",
+      "sha256": "70d289a93a7d93422e3994da81cace8f4b68508ce2c71f65f90b9e30a487481c"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-17_SEST_stat.ini",
+      "sha256": "2f7bcbed81e5985f14cb3a65bd884c7c4d2eeb2dd3f51af1234b359bfa479f83"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-17a_SEST_stat.ini",
+      "sha256": "81b30d189e2799aecd616e26bccde6a8b05813a37fc20fedfa87888f72b5de2a"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-17a_l111_SEST_stat.ini",
+      "sha256": "864af6ac7ded3d43cd07bcb35fd8efde26e57835405eaeabe31d29ec7a18c305"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-17a_l112_SEST_stat.ini",
+      "sha256": "43a805068df611a79af74d24d5359f87b2bcc7968162f788f1ea88af1f77193b"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-17a_l113_SEST_stat.ini",
+      "sha256": "ba58b377e035de908c392a9167f8e8647249a4e0b89c60f027bc33402663b334"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as_17p_SEST_stat.ini",
+      "sha256": "1a3bb6aab18869629347e2c3ae6edce47f21e541b344508b61efc70582da4b0d"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as_18_SEST_stat.ini",
+      "sha256": "45f4182fdeda508c22c31e245607551bae6ad1c32d2350c165123289fe6ea53e"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as_20_SEST_stat.ini",
+      "sha256": "dd806557d39713b4b6d830e91a8d8f196b457938faf510bb6bbab913b8163001"
+    },
+    {
+      "path": "ammunition_overwrite/wp_k-47m2_kinzhal_SEST_stat.ini",
+      "sha256": "780e4494fe89d9d82a520282e9f3397ccf730daef8035b2d201fe2a1cb37763c"
+    },
+    {
+      "path": "ammunition_overwrite/wp_kab-500kr_SEST_stat.ini",
+      "sha256": "66c0378c8787ffe770bdbbac6aed7e426e7b54ecfd846a315cc26acf7926f3fe"
+    },
+    {
+      "path": "ammunition_overwrite/wp_kab-500kr_lqs_SEST_stat.ini",
+      "sha256": "437a2c27e2e58fc35e1883146be3a625c2a2e065c7b9b4a8c6b10e1c342fb45a"
+    },
+    {
+      "path": "ammunition_overwrite/wp_kab_1500kr_SEST_stat.ini",
+      "sha256": "f82df92200d166d8d9a38379422b22f88de4bbac41ba210cddec50289d3cb1a6"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r_360_neptune_SEST_stat.ini",
+      "sha256": "1b94e8fde338369701ca5493662cde682f62f6384f04689fd4108ea387d4305a"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-26_SEST_stat.ini",
+      "sha256": "e7aeb472c67082abe052c0aaa1f70d3a11b42ee3415937cecb84fd10f65bc2ea"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-25_SEST_stat.ini",
+      "sha256": "31494acf7d9241cef5928e7b521822a9e9613d411dd51ceefb3ff9dc078c3abf"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-26a_mw_SEST_stat.ini",
+      "sha256": "968ca8b28340ca96a9f02e010f36eba56e951256b700f894024809277f80844e"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-27a_mw_SEST_stat.ini",
+      "sha256": "b019b123197df0451dd3158f571d1d0b70dbce40ee2781eab8f4413b4e659687"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss_n_25_SEST_stat.ini",
+      "sha256": "0c1fb6bac23d4f46e12bc189e7ea2ed4fd416af137e42311f12a61d7b7b75e8c"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss_n_27_SEST_stat.ini",
+      "sha256": "6ad206184df960ea086ea711b9364a43683e8d21c1862332ca33d2ded6da424d"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss_n_30a_SEST_stat.ini",
+      "sha256": "8266d8c3015557bbaf351bfa06bea820a1d191bde9d541cdadfd922ab0d67e4e"
+    },
+    {
+      "path": "ammunition_overwrite/wp_tochka_SEST_stat.ini",
+      "sha256": "20260633a967824245d9c7a22c00f19543069a0755727d2c61867c57a08b5880"
+    },
+    {
+      "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+      "sha256": "bd6db4465da3550c9199acefad29ea293c63bfe5de2c84b7239ffcea3ae8bc1a"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "5f3dc90f79a04e2f5907d90c8b712013b61b70259cff7ce189ddac50d67b272d"
+    },
+    {
+      "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+      "sha256": "a38064f1b5d9b7b7fd27ec9a3ef57072ab2317a869b7bed193a726e674c59e98"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact_briefing/BriefingText_en.xml",
+      "sha256": "07b90f2beb23a014ca1686ff1c5b8ad2590d2b0bf81db94e536e26e8b42e8105"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact_briefing/sest_rec_red2_type021.png",
+      "sha256": "6103eb129306aff827360ff993c7692dfd6c23c919f2e013838fafbd15a505d0"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture_briefing/BriefingText_en.xml",
+      "sha256": "575bfc74ff0f3989e09e2a5fb05834152ffba114a3182f4f6e499d498b01fb1f"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
+      "sha256": "61942891c0ed69b9a96197e31eb07bb300e852b89baf8ae5cda169ff9da191f1"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/sest_banner_red2_j15_pair.png",
+      "sha256": "fd73230bdd87353a83d4c63bc30d93383dbf0ac0da4e36b2d32af6f9dadb1f95"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+      "sha256": "f7e9a4b07de086aac1cc55044688c1be78a0e1b9b99f60cf4b49c79e852b72af"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
+      "sha256": "f46a1d5e9975bed8894928a4d499ad8ffe711f24a259f203c492c1a33ec53e53"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_903a_chaohu.png",
+      "sha256": "806fc99735c0686953fb0435d472407944e50248877b6bab600e17ae291bfe41"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
+      "sha256": "7222b2d48a23626bf0e431448282559c8871706a07a04a16d47980ed3914169b"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/sest_banner_red2_056a_huangshi.png",
+      "sha256": "31a941c3f816f6002956debb042f7a333fef542d43d513532fbc24958e7cc084"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/BriefingText_en.xml",
+      "sha256": "21f478a3513356efa24352c72aa06b8d1a30f8771c357654a0958fdc708dab9f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
+      "sha256": "adb5b4c14fd5ab57156404cfab170a60d55cc2697d9fe561de71cf88587879d2"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
+      "sha256": "c474c67e6657412e235ce11cf74057f233e04352c5458685a03b78cabe26fcc9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/BriefingText_en.xml",
+      "sha256": "981aed7312e529f24e3bcdda2f53d0599a488108d14dd6636553a33072dda863"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait_briefing/BriefingText_en.xml",
+      "sha256": "b4212c2bdbbf3ee0c5ff479669cf46341f9931108209fcf354a5ea31b1f66e2d"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+      "sha256": "4840a5b8d5d6b16340cf0b578a610ec7ef97c377d29bf8815a45481ccdad58ef"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_red2_j15_pair.png",
+      "sha256": "fd73230bdd87353a83d4c63bc30d93383dbf0ac0da4e36b2d32af6f9dadb1f95"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
+      "sha256": "0f6ca76d96fffcbd0c3fd30d47c4e9a7bd7ddf2ef77a34d553310bb8a733e75e"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/BriefingText_en.xml",
+      "sha256": "2bbd00e1381c4a7fe80df7571f82a74c659a15e09548ba78b8144577fb80a2e5"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
+      "sha256": "3ea572a237477900d1ad1aa91528cdcc92a98567fdab2259aac242ece71fbd73"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_red2_052d_shaoxing.png",
+      "sha256": "9a5c3bbfaecb705fec4116acaeb3dd68f35e9f851ce349d48ef7958beeae0543"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
+      "sha256": "ab51af4147b6b5d171eaae10258ba8d8afcbad0fbeb685406bc8f5b9a2af222a"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority_briefing/BriefingText_en.xml",
+      "sha256": "e368a1a7cf1e6a06b70e553d3b7090fbb2431cdfa4847d88bbbcf8f85dcfcf4d"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority_briefing/sest_banner_p8a.png",
+      "sha256": "771fad015c8d577a748d5d4b5e5661ba284e43d834f72f278ea1c6aeeb356533"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/BriefingText_en.xml",
+      "sha256": "b8535d67636c55dcbf11c4750705a93899265f3512ea195ec4030d62ec48a95e"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
+      "sha256": "1e1964511a08a928466bf4ff27397e25afefafbfaa24c31ef592d1e2a436488b"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_anzac.png",
+      "sha256": "6a6c53aca235690aba84c764ee748b49f52d97a4b98eb22a58c8ff017c2a2bd0"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+      "sha256": "34128507a902a008cf9c5f14421cda91725e0c6cc07157119bc4462b1fcb14de"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/BriefingText_en.xml",
+      "sha256": "858bec09621f43fd7f9c9b5704a86d8e3ed1d0d7368e5446449258436c05aa83"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/sest_rec_red2_039a_sail.png",
+      "sha256": "3a4b8815a4cdc53f2daa7a095f62b726c7833939cfb98342a87254f78a9256ed"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
+      "sha256": "a887cb82f73b2490e7e7ad8b2ff87772ba5c3663bff1615da17af4fd5b5e2474"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch O9 - Viper Zero_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+      "sha256": "21676e46b815c3a549f2c8fca425cbfae8066ef31eb5b49af9414d6399fee728"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/BriefingText_en.xml",
+      "sha256": "7e9302d845377d6c8115598b4182cc4c6a7dd819a743ea8d5e9a4f1f416b33fe"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "460d08e3526aefdb4a356ce71f7faa1eb6cceecb3f53d0928b839a9ce032b4ed"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+      "sha256": "776925e20a823bb27dd6a804750defcaafe7ef588aab010c0d7556172616ac1d"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "52d154be03f7397181455ba71c7d5e03256d02ffdde1c20b362b2291e05097a0"
+    },
+    {
+      "path": "gco_briefing/GCO-BRIEFING-CREDITS.txt",
+      "sha256": "929f224b48df15d7496c714976511e8d4367a8e36b2ce7df2031bb28ed7006e7"
+    },
+    {
+      "path": "gco_briefing/banners.bin",
+      "sha256": "5ecfba5485865526bfcc8fa9ff9f1afbe51a34c713ad243d4ac74236f105cabe"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "190144416533bab2a67c1e7cfe8d0005a9d2d2af8c9f8463704faea0bd740329"
+    },
+    {
+      "path": "language_en/aircraft_names.ini",
+      "sha256": "72560f8d107693efbfa50b68796f86a59a033399e49819b9868bc13cf12e6c9c"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "b9e8cb5cf9548eceb4a3d2f1d51861b90faea12db01f219667d54756a04d448a"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "ed236bd38dfede31c70924778f697e013741a704fd3eef53d7ae92d0403c63ff"
+    },
+    {
+      "path": "missions/Red Line/Red Line 01 - Trailing Contact_briefing/BriefingText_en.xml",
+      "sha256": "e7d3fa55f29079f316103e51b69256a1a022df325b43323403e08c01cc6d2935"
+    },
+    {
+      "path": "missions/Red Line/Red Line 01 - Trailing Contact_briefing/sest_rec_red2_type021.png",
+      "sha256": "6103eb129306aff827360ff993c7692dfd6c23c919f2e013838fafbd15a505d0"
+    },
+    {
+      "path": "missions/Red Line/Red Line 03 - The Other Picture_briefing/BriefingText_en.xml",
+      "sha256": "515a18e30dd5743b3178b43ceb20429f386401fc23ad1c5badacbe9e62c2b82d"
+    },
+    {
+      "path": "missions/Red Line/Red Line 03 - The Other Picture_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
+      "sha256": "61942891c0ed69b9a96197e31eb07bb300e852b89baf8ae5cda169ff9da191f1"
+    },
+    {
+      "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/sest_banner_red2_j15_pair.png",
+      "sha256": "fd73230bdd87353a83d4c63bc30d93383dbf0ac0da4e36b2d32af6f9dadb1f95"
+    },
+    {
+      "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
+      "sha256": "f46a1d5e9975bed8894928a4d499ad8ffe711f24a259f203c492c1a33ec53e53"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/sest_rec_red2_903a_chaohu.png",
+      "sha256": "806fc99735c0686953fb0435d472407944e50248877b6bab600e17ae291bfe41"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
+      "sha256": "27af25fa202190565bfe62088d9216ad2b703ff73036236291b9e97724596849"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/sest_banner_red2_056a_huangshi.png",
+      "sha256": "31a941c3f816f6002956debb042f7a333fef542d43d513532fbc24958e7cc084"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/BriefingText_en.xml",
+      "sha256": "c6324005babca392a98b58962d3e172e6f8e8633ebbcfc26ff9537ec07652fd3"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
+      "sha256": "3c818feb1895deb548d4f18bdb2c2561d36d1f200f95b34d68506f039babf232"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
+      "sha256": "f153e2d52d64c242bda7e5a62e5a53c38fd3b83dd5f79ec49aee04cda36e0c05"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/BriefingText_en.xml",
+      "sha256": "bcc770e3abf2db48d9a0e8ba10d9497677dd6207c13be1d5dd59664d05c97bd6"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/BriefingText_en.xml",
+      "sha256": "6e8a05d30562e608c9c01e35629a79b900805bd639dc880c185ea2a26119a0b1"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/sest_rec_red2_tu95k.png",
+      "sha256": "b6198380492baff2115017bb9c4fcd8fa6ac1b5e1b1a5b799ee7431cf1efbcc8"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/BriefingText_en.xml",
+      "sha256": "0bc911add0439542a379249dfb6ecc9b377a0ae0e70a9848e53478cdf2563e46"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/sest_rec_red2_039a_sail.png",
+      "sha256": "3a4b8815a4cdc53f2daa7a095f62b726c7833939cfb98342a87254f78a9256ed"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
+      "sha256": "a887cb82f73b2490e7e7ad8b2ff87772ba5c3663bff1615da17af4fd5b5e2474"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch O9 - Viper Zero_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/BriefingText_en.xml",
+      "sha256": "96db7c79e875e9fea17392d937140a42afa96cb8c3292b1769a77f4afd592af5"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 02 - Cook Strait_briefing/BriefingText_en.xml",
+      "sha256": "752db9253802d2e0ea319b927d0a1bd395dd730452108db2e67d39eb9c8d6142"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 02 - Cook Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+      "sha256": "57b20febda793522d4162bbd1b28cfd1befb7b988840b13f31cf397176b944fe"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_red2_j15_pair.png",
+      "sha256": "fd73230bdd87353a83d4c63bc30d93383dbf0ac0da4e36b2d32af6f9dadb1f95"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
+      "sha256": "f54a978740c0c49a035b12d283c7d6fd75c904c7b8f1729569a0f16462226e95"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/BriefingText_en.xml",
+      "sha256": "3e4655eea0459d3283916e51f50907b9d258bbe39393f15f9744495fc44d77f9"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
+      "sha256": "891402e8f91099c89e90e23093ab9a7974be14f27305375903f44f749fc6803f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_red2_052d_shaoxing.png",
+      "sha256": "9a5c3bbfaecb705fec4116acaeb3dd68f35e9f851ce349d48ef7958beeae0543"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
+      "sha256": "908e6571d193e920797026c9d4fa3cf5590f7049dbfba422023b3002c404fb9f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority_briefing/BriefingText_en.xml",
+      "sha256": "137a42331a292f043752a33e8a5f511c4a9030dc1b84f3b426f8032412ba7a96"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority_briefing/sest_banner_p8a.png",
+      "sha256": "771fad015c8d577a748d5d4b5e5661ba284e43d834f72f278ea1c6aeeb356533"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/BriefingText_en.xml",
+      "sha256": "ad9fe62675bd5171ec5413c67b5d7c1afe02a31881f55311e7590fd3dd5798a1"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_red2_052d_shaoxing.png",
+      "sha256": "e4e9ff252efd8393d33a9b4710c1a9349ec5babaad3d51a58cca4c1915fd21ae"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_red2_j15_pair.png",
+      "sha256": "137b0fd5d7bf7b3d937a766e3f7bdf298cc85fc497e89cba55cc73f18f7923a9"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
+      "sha256": "d12e20eab6541b16ff54aaed47907c1bae6524d5b0a25678f0bd77a2546470ce"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_anzac.png",
+      "sha256": "6a6c53aca235690aba84c764ee748b49f52d97a4b98eb22a58c8ff017c2a2bd0"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_rec_red2_056a_huangshi.png",
+      "sha256": "7ffe2e570ada8703a2b65c8e66b627bd0aca6fa98532145c9e707f348963309f"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "82053cbc87a4a9c90451340d25f32b0f1a1d3c4102df360a38a9a7b3317ce9e7"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "7fea44bc7ce0a524343fdfc3ad48fca5c2868e03268a26d47cee50f9b1f7e337"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "a488d112a2da01b293c814662c66f1645f872ff80480542556238cd5cf1a9d20"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "9317025620ebd8c3a67d4203eaf99e883856c1eb54d16ed4bd74f3793bf6d087"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "da67fa0828e2f2750eb4b426817c205eb70549560c939eb774125aeed4b108e1"
+    },
+    {
+      "path": "plugins/editor-places/air-bases.ini",
+      "sha256": "4365464446fe7a558be511396dde7e4b5f7313b93a2f39e28d27ab3fb5669549"
+    },
+    {
+      "path": "plugins/editor-places/cities.ini",
+      "sha256": "2a9ecc1d76b90e26a90d06a309dfdf981cdf9c8b9b6f0eaa4226f9cc6b6bc5f2"
+    },
+    {
+      "path": "plugins/editor-places/naval-bases.ini",
+      "sha256": "06168c428f34250297b8c530d95ed11188ff96b5cc9c5a89f8d4ff593fe05da5"
+    },
+    {
+      "path": "plugins/editor-places/points.ini",
+      "sha256": "eebf9d2947c2eb7edb01deb7763bdb0b17b6ad6a447a88eb8615eb1498e20658"
+    },
+    {
+      "path": "plugins/editor-places/world-ports.ini",
+      "sha256": "2c2bd2e5a36fc86209eaf0f7638dd8b1294c76e51220c4cb80c822c6c5ca9e0e"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "5960ad8f27fa28fb9508deee6b7e00f8fcd46fe8806018e05bd4baceae202cf7"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "58f46646df52ead1182bdd380ea940daed0f587c5538b6aa7d5784be86bb47b6"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "4835d5bf554b2658faca27b1fa622c7170660a58010472e12cfbde5d6b3463b6"
+    },
+    {
+      "path": "ui/profiles/alg_su-35.png",
+      "sha256": "6c3af859d96a98858a0f1296a5f446b0b45f18f90c8eafc250a97033e5460405"
+    },
+    {
+      "path": "ui/profiles/ir_pt_kaivan.png",
+      "sha256": "d487839728e654fb6754dd60c7eb927d51537c7d34bbb01a4f4a67630be8c26c"
+    },
+    {
+      "path": "ui/profiles/ir_pt_parvin.png",
+      "sha256": "70a642299a73e81e0ee43140a4b75b6657bd951d8ba76b639d4b09fa854a99cd"
+    },
+    {
+      "path": "ui/profiles/ir_ptg_kaivan.png",
+      "sha256": "d487839728e654fb6754dd60c7eb927d51537c7d34bbb01a4f4a67630be8c26c"
+    },
+    {
+      "path": "ui/profiles/ir_su-35.png",
+      "sha256": "6c3af859d96a98858a0f1296a5f446b0b45f18f90c8eafc250a97033e5460405"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-7ii.png",
+      "sha256": "cf1387726774cf2941f935bd479fd9adf691048fc47d66a9b78c5b23666b1553"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-7iiia.png",
+      "sha256": "88ceb08d93d7aa45dac49444e6d9a6f6d8e0f97e3550da98bf74556692fa1065"
+    },
+    {
+      "path": "ui/profiles/plaaf_kj-500a.png",
+      "sha256": "bc3b0aef9aff20ecb0132caded55ba4618b7526a8a4921410d01a42298d7d1c0"
+    },
+    {
+      "path": "ui/profiles/plaaf_su-30mkk_blue.png",
+      "sha256": "e46d5e51f2f7eb801ef4997e42df15d2c418eac59e14380457ecb8e2dbc0c14e"
+    },
+    {
+      "path": "ui/profiles/plaaf_wz-10.png",
+      "sha256": "bc0fc41faf4573f5db31ac28d398696ec11d29c4ac25a51bd70fc082e315893d"
+    },
+    {
+      "path": "ui/profiles/plaaf_y-20b_rd.png",
+      "sha256": "0a774faca9e6597b1db90fa54d52672659957d1437d9756d8a7c1bc13ba23d58"
+    },
+    {
+      "path": "ui/profiles/plaaf_y-9dz.png",
+      "sha256": "ef3dc71d774b6c11d241d091e70df3400c610c706b23486a2ca09b84f239df65"
+    },
+    {
+      "path": "ui/profiles/plan_aor_type903a.png",
+      "sha256": "fb4185423debc28e78ff14c2a6cf262332386e4b3e2b85b0164167fb2abfa75b"
+    },
+    {
+      "path": "ui/profiles/plan_dd_luda1.png",
+      "sha256": "d8fb484186a78282079b0431363ba885ae4f3f2ee5fc41dfa7b215d3fb4a525a"
+    },
+    {
+      "path": "ui/profiles/plan_ddg_luda_typ_051d.png",
+      "sha256": "0f42ce01a5c675f29cdb39d0299be8d7c8c9918be6be7aa4d6b9610e71284ee7"
+    },
+    {
+      "path": "ui/profiles/plan_ddg_type_052D_rsa.png",
+      "sha256": "4587a012bb800debe47de6410df11abd1db3f59d1c417e06b54ace8931a10227"
+    },
+    {
+      "path": "ui/profiles/plan_ffg_jiangdong.png",
+      "sha256": "b20652c287e029b067ba5f835d241c371bdd41c292ee82158a33c00d0b986d06"
+    },
+    {
+      "path": "ui/profiles/plan_ffg_type_054_rsa.png",
+      "sha256": "180d39f42a4983a24ce9863b51c432e429f543e2ff38563f51bb9e524c0b5ddc"
+    },
+    {
+      "path": "ui/profiles/plan_j-15.png",
+      "sha256": "829ca7e68bce4955eab718e9716c3b947b482e3cb83e02e7a55129559c85a389"
+    },
+    {
+      "path": "ui/profiles/plan_j-15a.png",
+      "sha256": "829ca7e68bce4955eab718e9716c3b947b482e3cb83e02e7a55129559c85a389"
+    },
+    {
+      "path": "ui/profiles/plan_j-15dt.png",
+      "sha256": "6fd8562bcbe58f35dc112e377aa7f175bdab3b61154f27e10b3ab027e3bed3aa"
+    },
+    {
+      "path": "ui/profiles/plan_j-15t.png",
+      "sha256": "ca128b782eb795fdd2c053385c952c455dda78b65aae674c64b5defc46fe6ece"
+    },
+    {
+      "path": "ui/profiles/plan_k_type_037.png",
+      "sha256": "0030fd076d2ed1dc72b6c7c43ac05e95672b047af6fc3ea00d667ce164cf5838"
+    },
+    {
+      "path": "ui/profiles/plan_ka-28_pg.png",
+      "sha256": "7eb0f15305152dda89b130cbd3bcacb7cdc1b2beebf567acd947dfbcd0d156d6"
+    },
+    {
+      "path": "ui/profiles/plan_kj500a.png",
+      "sha256": "bc3b0aef9aff20ecb0132caded55ba4618b7526a8a4921410d01a42298d7d1c0"
+    },
+    {
+      "path": "ui/profiles/plan_lst_yukan.png",
+      "sha256": "efce529221111471d82ec6b01f4c4ef9dbf1c10e696f91b45c15b713e304c2ab"
+    },
+    {
+      "path": "ui/profiles/plan_ptg_type_021.png",
+      "sha256": "6e8dd80b2d72598e55a54a37635a330ce961d650fade433361a9faadd4dde30f"
+    },
+    {
+      "path": "ui/profiles/plan_ss_romeo.png",
+      "sha256": "9adaabda6cc03828fa7c2235f336b3bc77736e9f73617fd2d376b339acc523f6"
+    },
+    {
+      "path": "ui/profiles/plan_ss_type_039a.png",
+      "sha256": "c95d7aa2fc593e5dcf76e5a7b36bbcf50d6d895e7cdfb04ffedac8816ff56b3b"
+    },
+    {
+      "path": "ui/profiles/plan_ss_type_039b.png",
+      "sha256": "5ed75b94efac6e08ff66f5405f222f6dbeb0971f433abfabaf7a72b558a7177b"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p1.png",
+      "sha256": "4587a012bb800debe47de6410df11abd1db3f59d1c417e06b54ace8931a10227"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p2_1.png",
+      "sha256": "d2742cdb422a9a190f94c3030a47c028d742cb00e8cc9945c8a2fc7b22058129"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p2_2.png",
+      "sha256": "363b41c2c95c6ac8a32828d43e493422b39ed91f876922f35a672e58ec778cee"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p3.png",
+      "sha256": "e74e010f0a307d13ed18bbba67766c3ca4294147b957f228f7406219ea16cad0"
+    },
+    {
+      "path": "ui/profiles/plan_type_054_p1.png",
+      "sha256": "180d39f42a4983a24ce9863b51c432e429f543e2ff38563f51bb9e524c0b5ddc"
+    },
+    {
+      "path": "ui/profiles/plan_type_056a.png",
+      "sha256": "c76db28a1b6c9fa849634132bc27ec349293564107475bca8cba83d63ec51d57"
+    },
+    {
+      "path": "ui/profiles/plan_z-18j.png",
+      "sha256": "b1af00f0792ef747e34e94a3adad5600cede0ce52c6a9680ce8e44e0a7913cc0"
+    },
+    {
+      "path": "ui/profiles/plan_z-18ja.png",
+      "sha256": "b1af00f0792ef747e34e94a3adad5600cede0ce52c6a9680ce8e44e0a7913cc0"
+    },
+    {
+      "path": "ui/profiles/plan_z-18y_pg.png",
+      "sha256": "95c5db3fd9c5d71316ee1fb0e23d5d37452609446f9f600ced1b91c4d74d0007"
+    },
+    {
+      "path": "ui/profiles/plan_z-8j.png",
+      "sha256": "7373f1192991193a4949a0b8601a1acb9639475cb3dabfa30805ece4512b07a1"
+    },
+    {
+      "path": "ui/profiles/plan_z-9d_pg.png",
+      "sha256": "2da264be955b1af164ea475b2a12f748ee94eb72c47de784c470ee813c78c1fe"
+    },
+    {
+      "path": "ui/profiles/planaf_j-15.png",
+      "sha256": "829ca7e68bce4955eab718e9716c3b947b482e3cb83e02e7a55129559c85a389"
+    },
+    {
+      "path": "ui/profiles/rf_il-76md_rd.png",
+      "sha256": "2610a5d8c0ab711bcb241909061e18e4647d47a28067e3a5023df0ff41dd340b"
+    },
+    {
+      "path": "ui/profiles/rfn_cvt_21631.png",
+      "sha256": "a67007667dc11c4d3d0129c79846c18eb2aa5850bc87c4dada2d3f1b56db3853"
+    },
+    {
+      "path": "ui/profiles/vn_su-30mk2.png",
+      "sha256": "9eabe74ac8ed5c9868fb47a368b47f8d6d3c4fb7cdecd47003c7544747f594c6"
+    },
+    {
+      "path": "ui/profiles/wp_bdk_ivan_rogov90s.png",
+      "sha256": "c3249eb773a14901e466d3fb622627446da80576d8a67cbde027f5a88c64201b"
+    },
+    {
+      "path": "ui/profiles/wp_mig-29_9-12.png",
+      "sha256": "af541c85dcd1db758ba74cd3fe66d12cedc336f8fda371010b82afcdb7fd7776"
+    },
+    {
+      "path": "ui/profiles/wp_mig-29ub_9-51.png",
+      "sha256": "86c441efd57754b726424e1d40125c314c9552d32d3c41943cc5e47c5a29b621"
+    },
+    {
+      "path": "ui/profiles/wp_ptg_tarantul.png",
+      "sha256": "b478c92a1fb5d23743e9c47c717676ad1c505a7acbf76f9b9ab89bb990b9393e"
+    },
+    {
+      "path": "ui/profiles/wp_skr_krivak4.png",
+      "sha256": "5599b9ee23ae2c99617f80acce0498970cd3f8ca778cf5aee92f3b0b4d5c07a1"
+    },
+    {
+      "path": "ui/profiles/wp_ss_romeo.png",
+      "sha256": "525c3b832f4cb2e36dda775bf152b6ee8fed2a693dcae01e01aaa5f06b4c6eb1"
+    },
+    {
+      "path": "ui/profiles/wp_ssbn_borei.png",
+      "sha256": "e461ca279a1f45453b4aa98071d29e41863548f5348e31a44d3a0f7ad7c47c01"
+    },
+    {
+      "path": "ui/profiles/wp_ssn_victor1.png",
+      "sha256": "0fe3f09b901d6d1f31c28707bb8ebe29d7fa85477edc1817dedc621cca4c6239"
+    },
+    {
+      "path": "ui/profiles/wp_takr_baku.png",
+      "sha256": "845c21b0de4651d3e4ce72cf012ff8c5020a2d1b9be252a50d2e1c9a2b9aabfc"
+    },
+    {
+      "path": "ui/profiles/wp_tu-95_bearg.png",
+      "sha256": "2d9f1f32eca920dfbd6015982dbe67799b0d99c1804c381624b63a7dcc346c26"
+    },
+    {
+      "path": "ui/profiles/wp_tu95k.png",
+      "sha256": "2d9f1f32eca920dfbd6015982dbe67799b0d99c1804c381624b63a7dcc346c26"
+    },
+    {
+      "path": "vessels_overwrite/plan_ss_kilo_SEST_stat.ini",
+      "sha256": "ee10056570ff00129d3aa42294434e4c6039153ae524bba483bdac154868f5a9"
+    },
+    {
+      "path": "vessels_overwrite/plan_ss_type_039_SEST_stat.ini",
+      "sha256": "40cc231e2ee1b199e29e5340b7b642a50bb95e3e36c0b8ef60b9d47a4fce4aa5"
+    },
+    {
+      "path": "vessels_overwrite/ru_cv_kuznetsov_SEST_stat.ini",
+      "sha256": "4d8db8a49b10c5482eb52fc08c2ce10fe6fdeb3a48d091a0e0df10bb7a10ff34"
+    },
+    {
+      "path": "vessels_overwrite/ru_cv_varyag_SEST_stat.ini",
+      "sha256": "57443626d0ca2dc4482db710c17093ca24a37b39ad540f4c7f56bd40fbe6f8f2"
+    },
+    {
+      "path": "vessels_overwrite/usn_ssn_los_angeles_111e_fit_dates_SEST.ini",
+      "sha256": "fb9e574d89af3ab187ade34c52befdc202c1d7fb87433389b283873b2f6607bd"
+    },
+    {
+      "path": "vessels_overwrite/wp_rkr_admiral_nakhimov_refit_Reload_SEST.ini",
+      "sha256": "1bd78218c9041232ba0c2dc98b0b48523c5e41e54ca897229751998a0789c8e4"
+    },
+    {
+      "path": "vessels_overwrite/wp_rkr_admiral_nakhimov_refit_SEST_stat.ini",
+      "sha256": "171b53ed91afe95576c58bebaff82776669070d40de9819107220127f6846f58"
+    }
+  ],
+  "delete": [
+    "ammunition_overwrite/wp_as-6_SEST_stat.ini",
+    "ammunition_overwrite/wp_ss-n-19_SEST_stat.ini",
+    "ammunition_overwrite/wp_ss-n-3_SEST_stat.ini",
+    "ammunition_overwrite/wp_ss-n-7_SEST_stat.ini",
+    "ammunition_overwrite/wp_ss-n-9_SEST_stat.ini",
+    "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/sest_banner_mogami.png",
+    "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/sest_rec_type903.png",
+    "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/sest_banner_p8a.png",
+    "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_j15d.png",
+    "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_ka31.png",
+    "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/sest_rec_okean_agi.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_j15d.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_ka31.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_mq4c.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_j15d.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority_briefing/sest_banner_anzac.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_j15d.png",
+    "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_type054a.png",
+    "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/sest_rec_mh60r.png",
+    "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_jh7a.png",
+    "missions/Red Line/Red Line O2 - The Ships from the North_briefing/sest_banner_mogami.png",
+    "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/sest_rec_type903.png",
+    "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/sest_banner_p8a.png",
+    "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_j15d.png",
+    "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_ka31.png",
+    "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/sest_rec_okean_agi.png",
+    "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/sest_rec_tu95.png",
+    "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/sest_rec_mh60r.png",
+    "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_jh7a.png",
+    "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_j15d.png",
+    "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_ka31.png",
+    "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_mq4c.png",
+    "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_j15d.png",
+    "missions/Tasman Shield/Tasman Shield 10B - Southern Priority_briefing/sest_banner_anzac.png",
+    "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+    "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_j15d.png",
+    "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_type054a.png"
+  ],
+  "baseline": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "1d3747a6cc364a2ffef0c463750e2743972ca080917b89fd7c853c38850de926"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "3dbbe146663def5fdd21afd7958aed14f6d4737efa0cfae143914616dfab72f7"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "a861d4106faf28e579032fc6e2f3f3cd974cf42c58f1f8cc64594a0efa07db8a"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "8a0dcc0121ff4338ddd4863223bfeefba32dc2ab1eded38aeb10195d7b97d706"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "2e8b6cb6a1c456dfb33ee234387f76fa25fb71bbc3c1428c1772f276d109a49a"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "46e6357ce710a0cf0c82b4af8041f81a5cc1f73858660445fc382623572be572"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "8b4bbc37b4376537247497f2151e9fbbd2b7298b6393a269dcfd39d8c98b6b82"
+    },
+    {
+      "path": "REQUIRED-MODS.txt",
+      "sha256": "2ca036016917a04e7d2d5bfd555f72a62a6a21154db56afac65f20198fd012a1"
+    },
+    {
+      "path": "SEST-PROFILES.txt",
+      "sha256": "ae70339169e5cd4046152b76fa05f037a4e1bb39f304b1f95507f09b19ba0210"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "844120fa54796c7b68dd80cf8afc232998570d14b5b1c9082c0caf59be4d76de"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "1080bded3a8a7e2bdbddf6a215802a6787e5cb42fc7cda404000bdefba01334b"
+    },
+    {
+      "path": "aircraft/ger_tornado_ids.ini",
+      "sha256": "ebf6e19c791220a9786b882c343fc6fb3cb5dd7c650148c136ded8617c403025"
+    },
+    {
+      "path": "aircraft/ind_su-30mki.ini",
+      "sha256": "ba58c479895a87e0f85a4d9695f03bd8785c07622d4ba7d375d856a3d5c43fd1"
+    },
+    {
+      "path": "aircraft/jasdf_f-15jsi.ini",
+      "sha256": "458371d0d8debe47fe5469bdf4c6be8060d448efa91a6352f28bf17893d9dab7"
+    },
+    {
+      "path": "aircraft/rok_f15k_plus.ini",
+      "sha256": "e62524f3541c76340424f149912cc99eebf33f4901ee2e62a1bb59106282e95f"
+    },
+    {
+      "path": "aircraft/rok_kf21_blk2.ini",
+      "sha256": "a5d6b59fa6f0c70b024aa425216d95094aff59ee02c3a5538b4a0356bfa1a436"
+    },
+    {
+      "path": "aircraft_overwrite/raaf_fa-18f_SEST_review.ini",
+      "sha256": "7108144184ebaefbbeade15390471c868251a7a49ee19cb717509491e2f0d786"
+    },
+    {
+      "path": "aircraft_overwrite/rok_f15k_SEST_review.ini",
+      "sha256": "3957eb8165c53fc03981cf78fcbdfda949ef0e9d17e5c90690e53f8e29681eb7"
+    },
+    {
+      "path": "aircraft_overwrite/rok_f15k_plus_SEST_review.ini",
+      "sha256": "86b5cf21639ff35479a7ff48eb31acd39848ec5444a658a8c1098bcd7b643132"
+    },
+    {
+      "path": "ammunition/wp_ss-n-12.ini",
+      "sha256": "dbc3bc805f0021ee5ea0c96ba7ec69b6a46342965efc22c727122ff13b828d88"
+    },
+    {
+      "path": "ammunition/wp_ss-n-19.ini",
+      "sha256": "d5a54f8e66f17625fdaf8917b3f862848c1f3af459e3ec667f41d35bcacf404e"
+    },
+    {
+      "path": "ammunition_overwrite/kh-101_SEST_stat.ini",
+      "sha256": "5edbf3326c52c715889f1fba998f729ec7dfac4490e1c49acd9754e622a8323b"
+    },
+    {
+      "path": "ammunition_overwrite/pla_cj-10_SEST_stat.ini",
+      "sha256": "f6afd6200770144954a3750344e98c94d8180b34644b2fdcdfb29c38c1b145f6"
+    },
+    {
+      "path": "ammunition_overwrite/pla_kd-88_SEST_stat.ini",
+      "sha256": "6bb2a160857a3ebc476a868371391db2c04884ee25dcdbf3bab1e85b0568b41b"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-83_SEST_stat.ini",
+      "sha256": "fcaf4e6fe5f32212c9b4e366147f9a9bddaf2c406adeaa35334c313e6094f7f2"
+    },
+    {
+      "path": "ammunition_overwrite/pla_yj-83_mw_SEST_stat.ini",
+      "sha256": "745555e85e62ed6e179930ed4b478829bb8151da73f006a97673988fbfb6caaa"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_yj-91_ayone_SEST_stat.ini",
+      "sha256": "22929622f89bebafab4dfa56c02dcfe25567c50ed2a6b10145b25a4a5bbecdcc"
+    },
+    {
+      "path": "ammunition_overwrite/plan_cj-10_SEST_stat.ini",
+      "sha256": "3a35070fee9e991f8de02e165aa73ff38d45f2a8d93191b85c37d89f874f428c"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj-62_SEST_stat.ini",
+      "sha256": "4789d2a2852e945192b86923c80a582e7e0c7f5f80a4bf78f902c535860cd6c1"
+    },
+    {
+      "path": "ammunition_overwrite/plan_yj_62_SEST_stat.ini",
+      "sha256": "2ad612dd0be7b01e2476677994a698c9f1e062f836b1c33e7556bdefcace69f9"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-18_SEST_stat.ini",
+      "sha256": "e4cdebbb9b72be60062061679757ddaebd8bb09780a54d04563eb959caeb5f0f"
+    },
+    {
+      "path": "ammunition_overwrite/su_as-18a_lqs_SEST_stat.ini",
+      "sha256": "53dfd1b04a6db6d91f915a2acc0126dbf0c2bef4d6f78b274c6e3ef5adc1aae6"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-6_SEST_stat.ini",
+      "sha256": "047ba9fecd502b6d16d1a19f5dcc05e7b7ba5008c3e2455ebb79c45ed28796e0"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as_18_SEST_stat.ini",
+      "sha256": "2549b44405a10f3d16a1b47307b296c161be95f718c980376e8e310664ea9c94"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-19_SEST_stat.ini",
+      "sha256": "fbd834ebf3ec7d9efa681fafcc95da7bbd7b788392bbe8c4b16228988914dbb9"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-3_SEST_stat.ini",
+      "sha256": "f4dd165ef1c7712874f9a132efa2cc5bc5c2721e7f8b738824cb443ce3ba5408"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-7_SEST_stat.ini",
+      "sha256": "9d05e4ec97b4e2b652fc7fa9764e45f962a2fe0da88e7df6605427469112fc82"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-n-9_SEST_stat.ini",
+      "sha256": "d3662e8891a8da87ed108e838c45ce2808858d1e91b32b581a6b176a3795a453"
+    },
+    {
+      "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+      "sha256": "b321648c2c9f78efdfedd685544d14cbc636a7e84373b0ca7ce0b89818d838ec"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "4312cbfe9cd668fa0ceb5e12195d78634b8777ac3252b5a602242e752f54a568"
+    },
+    {
+      "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+      "sha256": "dc113516e23145a47c8ae0ebbd50bca0a0ac582a526ac3cd1f0aa93ca71ca748"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 01 - Trailing Contact_briefing/BriefingText_en.xml",
+      "sha256": "8be5f0a9e33133b2fbaab1b3ceb0ad830a36c671d56485bdc9fb884d55cca81b"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line 03 - The Other Picture_briefing/BriefingText_en.xml",
+      "sha256": "8ea5409deaadb7c2207022c69ed2d6869b4083ee43636ce32241f6e9af0cfc09"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
+      "sha256": "318001b09b8ef01000e9a1a652a8be478d5efa7c333bea2b1be6fb7459267efc"
+    },
+    {
+      "path": "campaigns/sest-red-line/missions/Red Line O2 - The Ships from the North_briefing/sest_banner_mogami.png",
+      "sha256": "64659f5c99f1769a29b6fe08dd467e6af0cbf9cea19dc2091ad0d136416f896f"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+      "sha256": "e23347e14bd8f445d991cbbdaf320dca492fe1175d959c5eff454a2ec3205182"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
+      "sha256": "eb8568b53a8628e90a13a89fe8f2f81d47bf922d59fa798ebfbc8795b39c7e33"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 05 - Empty Horizon_briefing/sest_rec_type903.png",
+      "sha256": "a2f8b989d743b6d515072a3a482c31794a8815a81508441f276a1f7f477096e4"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
+      "sha256": "ac9eb153d2596ccfec80974b9919efafcc0ee866cd7db9c7a70152ed90c596d9"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 08 - The Gateway_briefing/sest_banner_p8a.png",
+      "sha256": "771fad015c8d577a748d5d4b5e5661ba284e43d834f72f278ea1c6aeeb356533"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/BriefingText_en.xml",
+      "sha256": "bdebb02239705bfb773dba3577b758b6f98bf29fb342ea4403d74df8ccf74e1c"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 09 - Cold Route_briefing/sest_rec_ka31.png",
+      "sha256": "9492f58a6402dc6280ce3c1ed46a58e8040016b8d0bbcd36ec4c0cf5c054ba50"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
+      "sha256": "240e77ed52419105c08c9d38c94f11e4778614e7fa2021704f1d524c977db478"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
+      "sha256": "0b42bf099e1e204cf8e4430c98c3168f161d3f5b2722d47cb5258d6378e52a00"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/BriefingText_en.xml",
+      "sha256": "489d115c9cf3c4d4af0a772d6ca52bfa2fb2b71466ee7b4758c68db0b33a1409"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Southern Reach 12 - Turning North_briefing/sest_rec_okean_agi.png",
+      "sha256": "555af05f3bdda72de0c3b46be756aceefd4031a763adc1401fc4628ce1bd4888"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 02 - Cook Strait_briefing/BriefingText_en.xml",
+      "sha256": "ce7d1a8646476c3944a5625c6a635641921409115e99e4839efbfc73d79dbf74"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+      "sha256": "5992d575562f4c5d40969f8a48e6803a32fc354d99ad5d4f7be3bc66fd604b1b"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_j15d.png",
+      "sha256": "df1e407ff211bb5be9b2805d28b1c67edb9e2d73e69e83b07a6c6c437eb154de"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_ka31.png",
+      "sha256": "9492f58a6402dc6280ce3c1ed46a58e8040016b8d0bbcd36ec4c0cf5c054ba50"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
+      "sha256": "e66527cbabc8d40770e1ecdfb39e8df26a7fba97cbe2281852014babd91cb735"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/BriefingText_en.xml",
+      "sha256": "6e248824bce4e70441039f235c4cfca3b3c323af71201586afa187d97b4858c2"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_mq4c.png",
+      "sha256": "b3a9dceb997b20cdd9feec2809c97e8945d6c66c6235bb00216eb67b8e8876f4"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
+      "sha256": "264e589521c80acdb8a0318dc2bbc016d77ae0986c8820f78dc8fb1722cdc0bf"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "4a4d034e33cc9eda1babcf2bab512d783fdfc2b9e00be2d637e2214e9f9e4581"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
+      "sha256": "b7c2711e4b47e060a10ba91ac2117f3e5a538acb04931369fd8d9d597db796cf"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority_briefing/BriefingText_en.xml",
+      "sha256": "9d1e0c84998b56c9ac7cfc457392a4bf9a8d7884dd3eea7b08d6f9410ba3542d"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 10B - Southern Priority_briefing/sest_banner_anzac.png",
+      "sha256": "6a6c53aca235690aba84c764ee748b49f52d97a4b98eb22a58c8ff017c2a2bd0"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/BriefingText_en.xml",
+      "sha256": "9cb0e573aa31e6a73b127566fae00ab8220f60555615d9447532e95068febddb"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11 - Approaches_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
+      "sha256": "1157d8cd4c6b2d312aa2289de642c245944d3f0542dab5bbf9ac5d042240305a"
+    },
+    {
+      "path": "campaigns/sest-southern-reach/missions/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_type054a.png",
+      "sha256": "521900d42a94dfb9b1a90a3833e473789e100e58f20f87f2e11f9485222ba46a"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+      "sha256": "02653908452439a2461152762d4e58acf7f38c64fb1b70a25aecc080b4684015"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/BriefingText_en.xml",
+      "sha256": "7deccf0ca1c6aca1b7cd86c3ea6ab57660387afb1d89f943b0bc8ee78cc69391"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway_briefing/sest_rec_mh60r.png",
+      "sha256": "44d66c0da307e4e8639a13d72391db8a0dd3f306884ac54d08f6c36032d1842e"
+    },
+    {
+      "path": "campaigns/sest-southern-watch/missions/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
+      "sha256": "081c1830b4ec5b80a2862fb9810bb82eb864bb8e2ac9c9f2490eba9f78e853e6"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+      "sha256": "579135f31f48003f6feccdd7d2a8eca0e211a6ac881b3bdbe84a2007a29ddd48"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/BriefingText_en.xml",
+      "sha256": "ef0de5fb89c046e99fb3aecf1a0a2dab4e1c7a9a0d3bf3e27a79fb855b0b47a6"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "campaigns/sest-sulu-line/missions/Sulu Line 07 - Balabac Strait_briefing/sest_rec_jh7a.png",
+      "sha256": "f1ecabcff74c256bf0be127979476c532992206b6966858ce14974acb9de4dda"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "a64411070611054c7758040b8568e3bce1b1dc037a4ab04ddaa120693be700f8"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "8f87a42ad9182572983b5ed3afb479afe02aae89dc2f4bee35af1e0b4b11b3f3"
+    },
+    {
+      "path": "gco_briefing/GCO-BRIEFING-CREDITS.txt",
+      "sha256": "8f813ed5e409592d72dc318586cd3f09604da627bea3032bd6eccd29b84dc5b2"
+    },
+    {
+      "path": "gco_briefing/banners.bin",
+      "sha256": "f690319c041dad0a4bc5de116d0f3b9d5a6163653d60c2ed6a17f97d12c526ce"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "96f6e7b5f515e05d18822e1e97c990d7232cc4ad9564923ab3ef3ea1ba118b5b"
+    },
+    {
+      "path": "language_en/aircraft_names.ini",
+      "sha256": "fe62d2de7b7d08b6eb6fdece57f20128ee17656c96c5e42df337ea1d697d491f"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "3a62fcbbe583dbc7c64628abcad6c5cac9e9ed92409f1868c1dc58f69adb88a6"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "36867a8cc038a5dc849a42f261b9110f8eeba3cabf0278efe9f0a016dd02783b"
+    },
+    {
+      "path": "missions/Red Line/Red Line 01 - Trailing Contact_briefing/BriefingText_en.xml",
+      "sha256": "31663e7ca211d549b67bfc4185967cddefad1fd161bc992693c21f54aa7eb6b4"
+    },
+    {
+      "path": "missions/Red Line/Red Line 03 - The Other Picture_briefing/BriefingText_en.xml",
+      "sha256": "38f07806ff346fd69cada0d764aa9990c390b68da341b067bb242bf7328e9867"
+    },
+    {
+      "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/BriefingText_en.xml",
+      "sha256": "318001b09b8ef01000e9a1a652a8be478d5efa7c333bea2b1be6fb7459267efc"
+    },
+    {
+      "path": "missions/Red Line/Red Line O2 - The Ships from the North_briefing/sest_banner_mogami.png",
+      "sha256": "64659f5c99f1769a29b6fe08dd467e6af0cbf9cea19dc2091ad0d136416f896f"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/BriefingText_en.xml",
+      "sha256": "eb8568b53a8628e90a13a89fe8f2f81d47bf922d59fa798ebfbc8795b39c7e33"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 05 - Empty Horizon_briefing/sest_rec_type903.png",
+      "sha256": "a2f8b989d743b6d515072a3a482c31794a8815a81508441f276a1f7f477096e4"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/BriefingText_en.xml",
+      "sha256": "9228a27e9328a04831833abac53d427a7688c055616b67c73d5242d03dd9c112"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 08 - The Gateway_briefing/sest_banner_p8a.png",
+      "sha256": "771fad015c8d577a748d5d4b5e5661ba284e43d834f72f278ea1c6aeeb356533"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/BriefingText_en.xml",
+      "sha256": "8e68efb0a7d408ab2a3ad769b907bf599c5235bcccc9b93bfafe7248b9f3ef44"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 09 - Cold Route_briefing/sest_rec_ka31.png",
+      "sha256": "9492f58a6402dc6280ce3c1ed46a58e8040016b8d0bbcd36ec4c0cf5c054ba50"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 10 - Southern Line_briefing/BriefingText_en.xml",
+      "sha256": "1a24e58564031669984188c84e7b6536c8f70c2d1d47f07ad2225dcb10f720ec"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 11 - Last Ship South_briefing/BriefingText_en.xml",
+      "sha256": "3c975402af65dff3f527b065147f05ae5ed37d0bd1c3435e686fae5aa5df197c"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/BriefingText_en.xml",
+      "sha256": "443880cd09943266cad49500e46ba976bcdb41424ef0a5b914178cd6e2e83717"
+    },
+    {
+      "path": "missions/Southern Reach/Southern Reach 12 - Turning North_briefing/sest_rec_okean_agi.png",
+      "sha256": "555af05f3bdda72de0c3b46be756aceefd4031a763adc1401fc4628ce1bd4888"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/BriefingText_en.xml",
+      "sha256": "7cdda1daab61ecc66e04dd66cfc8060ec99d504d4dcd2a98cc7123ec54d896f5"
+    },
+    {
+      "path": "missions/Southern Watch - Dispatches/Southern Watch D7 - Before the Lifeline_briefing/sest_rec_tu95.png",
+      "sha256": "5d14c3a267a31194dcb631e4ef3990f6011567a3ea46ddff3ab4148d5e0a7d09"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/BriefingText_en.xml",
+      "sha256": "375693142aef46f35b0f4b681ed18b270888c6f0d5cfb556ca7e34ce65576f16"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch 02 - Steel Highway_briefing/sest_rec_mh60r.png",
+      "sha256": "44d66c0da307e4e8639a13d72391db8a0dd3f306884ac54d08f6c36032d1842e"
+    },
+    {
+      "path": "missions/Southern Watch/Southern Watch O9 - Viper Zero_briefing/BriefingText_en.xml",
+      "sha256": "081c1830b4ec5b80a2862fb9810bb82eb864bb8e2ac9c9f2490eba9f78e853e6"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/BriefingText_en.xml",
+      "sha256": "58b2c24cdef13857a3fb5298558e67dff0efddfea8ff7c8b2c52d5d4b485b7f9"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "missions/Sulu Line/Sulu Line 07 - Balabac Strait_briefing/sest_rec_jh7a.png",
+      "sha256": "f1ecabcff74c256bf0be127979476c532992206b6966858ce14974acb9de4dda"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 02 - Cook Strait_briefing/BriefingText_en.xml",
+      "sha256": "c60c9bb26dd118e14414d117adcc3f204f95d5203886afae7b995d723e08e26b"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/BriefingText_en.xml",
+      "sha256": "9636283e394932468d4aad5542b4a71b51dd88e4b671b209dced9d064747dd5b"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_banner_j15d.png",
+      "sha256": "df1e407ff211bb5be9b2805d28b1c67edb9e2d73e69e83b07a6c6c437eb154de"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 04 - Tasman Crossing_briefing/sest_rec_ka31.png",
+      "sha256": "9492f58a6402dc6280ce3c1ed46a58e8040016b8d0bbcd36ec4c0cf5c054ba50"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 06 - Bass Strait_briefing/BriefingText_en.xml",
+      "sha256": "bb3be45df26790c2c5963546ac003c7c218e2ac4b740d71b50eab6fc080f9073"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/BriefingText_en.xml",
+      "sha256": "787446c5430cfe4b51072dd70d664b795b7e3333d1fbd65d87c2cee5723fdfac"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 07 - Southern Air Bridge_briefing/sest_rec_mq4c.png",
+      "sha256": "b3a9dceb997b20cdd9feec2809c97e8945d6c66c6235bb00216eb67b8e8876f4"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/BriefingText_en.xml",
+      "sha256": "3bece9c20b7b3b59ea361055c4c0e98f1fa1d672aaffc36d91790442af89a99a"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_banner_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "4a4d034e33cc9eda1babcf2bab512d783fdfc2b9e00be2d637e2214e9f9e4581"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 09 - The Southern Convoy_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10A - Northern Priority_briefing/BriefingText_en.xml",
+      "sha256": "08a2c9d983b23430fb8a0f71c6ddc6950f385f3c4ac256fe5d5063a40533b494"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority_briefing/BriefingText_en.xml",
+      "sha256": "dd2a96a7dd558b305f11df79e03314ae1f426854499a272549e04c01ce6308e2"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 10B - Southern Priority_briefing/sest_banner_anzac.png",
+      "sha256": "6a6c53aca235690aba84c764ee748b49f52d97a4b98eb22a58c8ff017c2a2bd0"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/BriefingText_en.xml",
+      "sha256": "1d6debc00e4036f811f4ac6723a4a662f5b5e709705677faf780a8e1900d651e"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_g24_ships_type_052d_destroyer_jiaozuo_163_class_ph.png",
+      "sha256": "d9d2bab62b2ef93835d60944c1762447b272bf58fea8bc610cffaa78ea81067c"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11 - Approaches_briefing/sest_rec_j15d.png",
+      "sha256": "a73b67113a6d45b620316d08117a2fc30a71270f7ff95ac508de6b4ce7c6b644"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/BriefingText_en.xml",
+      "sha256": "c9c3dd1e701d09ef85927b720eeef0747f0ae98466c017be1915970354c70b2f"
+    },
+    {
+      "path": "missions/Tasman Shield/Tasman Shield 11A - The Twelve-Mile Line_briefing/sest_banner_type054a.png",
+      "sha256": "521900d42a94dfb9b1a90a3833e473789e100e58f20f87f2e11f9485222ba46a"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "6400a28000dc9bbdb367b26558726292bee862ab51863e96c21e99f608bc205d"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "30c4d526989d42094b03b2ec60563e8dff069cbde02c488c0b014ff2854739c9"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "5ae1c23d1f054a5e7d14dbfdae2232fe3a1d73888ec10512edac6f498def57e7"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "642683209ad9251cc8c95a2d90cdb3930c250d5d265c6d864adf3b98bf35c955"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "04106bcca3bf6d030ce7acdfa14da44eef1a934fcf580777c7ad0a31b1416b22"
+    },
+    {
+      "path": "plugins/editor-places/air-bases.ini",
+      "sha256": "808d2d4652638947b62daf3ed0b352c6aae82af2cd5411743a1b8a7c33b7fdf1"
+    },
+    {
+      "path": "plugins/editor-places/cities.ini",
+      "sha256": "b04655ee5e251c773fa74e349a693d959ab3c9bb825ebbed078f14d6bd346b0f"
+    },
+    {
+      "path": "plugins/editor-places/naval-bases.ini",
+      "sha256": "d47e20a6577c8f23b5fc29dbea65aacd9fccc8821ccaf57f836d55080aa943cb"
+    },
+    {
+      "path": "plugins/editor-places/points.ini",
+      "sha256": "d0416882e15bc35160b47bb9c8766f0749e92661af2c8d432c6faa838a3c9cf0"
+    },
+    {
+      "path": "plugins/editor-places/world-ports.ini",
+      "sha256": "455a68b46bf57e7ae32c9d1627b218bbba93971bfafc122ccc531a3765c36408"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "545fa363b32ce45e875ac28b03ddc695555a92e43e77b497d1a393fc3176fb00"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "b23133eca357e6e0183aa9c31bdf2c34d1a29ea8d91e90ba46028cb8a50893d2"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "71ec96c077cf021f771785b9ef4fc0d66d00d84b153513a509e4f2dd1b5d948d"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-7ii.png",
+      "sha256": "e77a2057f498aae3943b5b2cbb94026e6ed7a2baafae3b0b7c70dc86d17f1b82"
+    },
+    {
+      "path": "ui/profiles/plaaf_j-7iiia.png",
+      "sha256": "e77a2057f498aae3943b5b2cbb94026e6ed7a2baafae3b0b7c70dc86d17f1b82"
+    },
+    {
+      "path": "ui/profiles/plaaf_kj-500a.png",
+      "sha256": "031593e78a370ecfb6c510c51ed1fa89494c06d3f6ce25260c7ccb61b05b0e3b"
+    },
+    {
+      "path": "ui/profiles/plaaf_y-9dz.png",
+      "sha256": "6fae47de2520f6c93c4fae698f769e6263a7ebc3c2db103e911cd3353ab4bbbd"
+    },
+    {
+      "path": "ui/profiles/plan_aor_type903a.png",
+      "sha256": "223c25b8bcfde0d3e4c41be92646454a02e309cfca0ff70aff12a2b33a8e6a5f"
+    },
+    {
+      "path": "ui/profiles/plan_dd_luda1.png",
+      "sha256": "4baf5c6962c332b9ef1ab9ce7488b916389f00a5ff211103142fed3f2986d293"
+    },
+    {
+      "path": "ui/profiles/plan_ddg_luda_typ_051d.png",
+      "sha256": "4baf5c6962c332b9ef1ab9ce7488b916389f00a5ff211103142fed3f2986d293"
+    },
+    {
+      "path": "ui/profiles/plan_ddg_type_052D_rsa.png",
+      "sha256": "b98ca6ad22b188252f9010531740437b5846de8d232af0a4f9a53d1380c2e487"
+    },
+    {
+      "path": "ui/profiles/plan_ffg_type_054_rsa.png",
+      "sha256": "be08256b2205527eb63ab33fac49c262ac155db7df2d7caeb2b824e9ca1adc92"
+    },
+    {
+      "path": "ui/profiles/plan_kj500a.png",
+      "sha256": "031593e78a370ecfb6c510c51ed1fa89494c06d3f6ce25260c7ccb61b05b0e3b"
+    },
+    {
+      "path": "ui/profiles/plan_ptg_type_021.png",
+      "sha256": "4e4bfbda0f2906876a861e8454d00f4debbcf482d562c95bc09b20f855d9899d"
+    },
+    {
+      "path": "ui/profiles/plan_ss_type_039a.png",
+      "sha256": "5ed75b94efac6e08ff66f5405f222f6dbeb0971f433abfabaf7a72b558a7177b"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p1.png",
+      "sha256": "b98ca6ad22b188252f9010531740437b5846de8d232af0a4f9a53d1380c2e487"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p2_1.png",
+      "sha256": "b98ca6ad22b188252f9010531740437b5846de8d232af0a4f9a53d1380c2e487"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p2_2.png",
+      "sha256": "b98ca6ad22b188252f9010531740437b5846de8d232af0a4f9a53d1380c2e487"
+    },
+    {
+      "path": "ui/profiles/plan_type_052d_p3.png",
+      "sha256": "b98ca6ad22b188252f9010531740437b5846de8d232af0a4f9a53d1380c2e487"
+    },
+    {
+      "path": "ui/profiles/plan_type_054_p1.png",
+      "sha256": "be08256b2205527eb63ab33fac49c262ac155db7df2d7caeb2b824e9ca1adc92"
+    },
+    {
+      "path": "ui/profiles/plan_type_056a.png",
+      "sha256": "d685005bb0a19c1c2503005eb36ea1413b69157245349063f4df7898f49c83c8"
+    },
+    {
+      "path": "ui/profiles/plan_z-18j.png",
+      "sha256": "95c5db3fd9c5d71316ee1fb0e23d5d37452609446f9f600ced1b91c4d74d0007"
+    },
+    {
+      "path": "ui/profiles/plan_z-18ja.png",
+      "sha256": "95c5db3fd9c5d71316ee1fb0e23d5d37452609446f9f600ced1b91c4d74d0007"
+    },
+    {
+      "path": "ui/profiles/wp_ptg_tarantul.png",
+      "sha256": "dbc84e58b75aaf41168a0f4ca48532d9e83bda0f89e77498fe36bfc14888e2db"
+    },
+    {
+      "path": "ui/profiles/wp_ssn_victor1.png",
+      "sha256": "01d8377921e40547c2042c0bc0a104ff6339d6905d388865bf64543eee15ccc1"
+    },
+    {
+      "path": "ui/profiles/wp_takr_baku.png",
+      "sha256": "b497424e66a891be14fac81822bef4ddb500a8d3ede906481b54837735330cb1"
+    },
+    {
+      "path": "vessels_overwrite/wp_rkr_admiral_nakhimov_refit_Reload_SEST.ini",
+      "sha256": "5bdea5dc92bac72b42d321a52f8bf48b523a86ded0f49b3f5a73bf23236a582c"
+    }
+  ]
+}
