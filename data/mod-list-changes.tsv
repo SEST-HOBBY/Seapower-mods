@@ -1,0 +1,27 @@
+# What changed in MNO's mod list, beside the mods that joined (data/mod-list.tsv has their version).
+# tools/make_mod_list.py puts these lines under "What changed". Columns, separated by tabs:
+#   MNO version, Workshop id, name, what a player should know
+# A mod that is no longer in LOAD-ORDER.txt is shown as left; one that still is, as a note about that mod.
+1.1	3774746803	Z-21	Removed from the Workshop by its author.
+1.2	3499239964	[DEPRECATED] E-7A Wedgetail	Retired by the author. MNO's E-7A comes from Euromod - Modern Royal Australian Navy Mod.
+1.2	3403661005	[DEPRECATED] S-70B-2 Seahawk	Retired by the author. MNO builds its own Seahawk.
+1.2	3569219326	ISKANDER-K	Now inside THE REDFOR MOD.
+1.2	3636213685	wp_sattelite_center	Now inside THE REDFOR MOD.
+1.2.4	3681748718	ISKANDER-M	Now inside THE REDFOR MOD.
+1.2.4	3673908868	Tu-16N	Now inside THE REDFOR MOD.
+1.2.4	3762023575	Su-30SM2	Now inside THE REDFOR MOD.
+1.2.4	3587091564	3M25 Meteorit	Now inside THE REDFOR MOD.
+1.2.4	3835631007	Saab JAS 39 Gripen (A and C)	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3853598658	MQ-9B LoyalEye	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3829171147	Tridon Mk 2	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3832576339	RBS 15 KA	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3836364774	UndE 23	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3840452782	Giraffe 4A	Now inside the Swedish Armed Forces - Combined pack. Do not run both.
+1.2.4	3709961172	The Second Northern War	Not used by MNO. Only for playing that campaign.
+1.2.4	3759042728	Mare Nostrum '28	Not used by MNO. Only for playing that campaign.
+1.2.4	3779799226	Operation STEADFAST LANTERN	Not used by MNO. Only for playing that campaign.
+1.2.4	3731931836	Prithvi TBM	Not used by MNO.
+1.2.4	3556629790	ICBM silos	Not used by MNO.
+1.2.10	3652906664	S-300PMU2	Now inside THE REDFOR MOD.
+1.2.10	3551621846	Soviet and Russian modern radars	Now inside THE REDFOR MOD.
+1.2.10	3564792549	BUK-M3	Now inside THE REDFOR MOD.
