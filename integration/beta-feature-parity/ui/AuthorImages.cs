@@ -13,6 +13,7 @@ internal static class AuthorImages
     internal static readonly string[] SeaPowerPopOut = {
         "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb", // 2.0.1 (reviewed 2026-12-02)
         "2cbf932b42cd3771fae5ab9444c107d8f8f47eb173657b31fd68618edb71848d", // 2.1.0 (reviewed 2026-12-15)
+        "1911146adfb7af9ee03e0fc47dc836dd1bcfb4a356f50041d99ee537680e50b8", // 2.1.1 (reviewed 2026-12-27)
     };
 
     // Sea Power Group Manager (Workshop 3818251045): UI Follow-up: Formation UI mode, timing observations; Runtime: pop-out bridge (formation window)
@@ -58,11 +59,13 @@ internal static class AuthorImages
     // R.A.T.S. Rigging (Workshop 3843688859): UI Follow-up: timing observations only
     internal static readonly string[] SeaPowerRigging = {
         "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b", // 1.0.1 (reviewed 2026-11-28)
+        "554398c208c476ca83ff3f95234e8fcbc981d8529e77d97095dc5f16de65a450", // 1.0.1, copy in Pop-Out Windows 2.1.1 and Topographic Map 1.8.2 (reviewed 2026-12-27)
     };
 
     // R.A.T.S. Topographic Map (Workshop 3826122523): UI Follow-up: timing observations only
     internal static readonly string[] SeaPowerTopo = {
         "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c", // 1.8.1 (reviewed 2026-11-28)
+        "e135929b307bda7422bd967dd6c843a1b02a43df62cd0a68476d0e1899e5772b", // 1.8.2 (reviewed 2026-12-27)
     };
 
     // Euromod - Anchorchain Expansion Pack (UI worker probe) (Workshop 3784474738): UI Follow-up: timing observations only (no longer published from 15 Dec 2026)
