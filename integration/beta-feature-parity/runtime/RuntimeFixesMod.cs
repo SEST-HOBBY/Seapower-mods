@@ -306,6 +306,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ships for the computer's landings (WorldLift.cs). Transports a depot
 			// already has stay in the save. Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "WorldLift", "1") == "1") WorldLift.Start(assembly);
+			// Default on: WorldLandWar=0 in [Runtime] leaves the land war of Global
+			// Command Operations as Dynamic Campaign Mod runs it: named
+			// reinforcements begin to arrive in the first hour, the next free
+			// division is DCM's choice, American ones embark at Bahrain, and F11
+			// has no Land war page (WorldLandWar.cs). The choice is kept with the
+			// score (WorldScore). Binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "WorldLandWar", "1") == "1") WorldLandWar.Start(assembly);
 			// Default on: GroundForcesWindows=0 in [Runtime] leaves the windows of
 			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).

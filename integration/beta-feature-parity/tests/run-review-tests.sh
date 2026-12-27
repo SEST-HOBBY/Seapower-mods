@@ -8,7 +8,9 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); command of friendly forces
-# in GCO battles; the sorting and the years of GCO's unit lists; and MNO's
+# in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
+# from both sides (reinforcement days, the player's next division, its port, the
+# Land war page); and MNO's
 # METOC, Tacview additions, patch census, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the Turkish Straits' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
@@ -105,6 +107,7 @@ t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
@@ -233,6 +236,10 @@ run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFi
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+for side in blue red; do
+    run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$side"
+done
 run world-start-pages mono "$out/WorldStartPagesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

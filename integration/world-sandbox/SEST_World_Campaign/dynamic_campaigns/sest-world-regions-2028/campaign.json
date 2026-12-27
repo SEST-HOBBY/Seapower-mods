@@ -4432,6 +4432,54 @@
         "lat": -69.399,
         "lon": 76.372
       }
+    },
+    {
+      "id": "home_pol_gdynia",
+      "name": "Gdynia Naval Base",
+      "side": "blue",
+      "nation": "Poland",
+      "kind": "NavalBase",
+      "lat": 54.54,
+      "lon": 18.55,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_deu_wilhelmshaven"
+    },
+    {
+      "id": "home_twn_suao",
+      "name": "Su'ao Naval Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "NavalBase",
+      "lat": 24.595,
+      "lon": 121.868,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_phl_subic"
+    },
+    {
+      "id": "home_jpn_hakodate",
+      "name": "JMSDF Hakodate Base",
+      "side": "blue",
+      "nation": "Japan",
+      "kind": "NavalBase",
+      "lat": 41.785,
+      "lon": 140.72,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_jpn_kure"
+    },
+    {
+      "id": "home_jpn_katsuren",
+      "name": "JMSDF Okinawa Base (Katsuren)",
+      "side": "blue",
+      "nation": "Japan",
+      "kind": "NavalBase",
+      "lat": 26.3,
+      "lon": 127.91,
+      "income": 1,
+      "homeland": true,
+      "supplyFrom": "home_jpn_kure"
     }
   ],
   "labels": [
@@ -31311,6 +31359,7 @@
         ],
         "ports": {
           "blue": [
+            "home_pol_gdynia",
             "home_swe_karlskrona"
           ],
           "red": [
@@ -31804,7 +31853,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_twn_suao"
+          ],
           "red": [
             "home_chn_zhanjiang",
             "chn_zhejiang_ningbo_naval_base"
@@ -31991,7 +32042,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_jpn_hakodate"
+          ],
           "red": [
             "home_rus_vladivostok"
           ]
@@ -32088,7 +32141,9 @@
           }
         ],
         "ports": {
-          "blue": [],
+          "blue": [
+            "home_jpn_katsuren"
+          ],
           "red": [
             "chn_zhejiang_ningbo_naval_base"
           ]

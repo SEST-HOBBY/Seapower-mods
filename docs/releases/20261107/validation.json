@@ -7,7 +7,7 @@
   "ui_version": "1.6.0",
   "world": {
     "name": "Global Command Operations (GCO)",
-    "bases": 271,
+    "bases": 275,
     "added_airfields": 40,
     "reviewed_existing_airfields": 37,
     "forces": 389,
