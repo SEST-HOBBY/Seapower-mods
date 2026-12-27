@@ -122,8 +122,8 @@ internal static class LandWarRules
         internal List<Port> Ports = new List<Port>();
         internal List<string> TheirPorts = new List<string>();
         internal bool AirOrder, AirReach;
-        internal int Aircraft;
-        internal DateTime AirUntil;
+        internal int Aircraft, AirCounts = AirFull; // on it; how many count, 0 where another mod sets that
+        internal DateTime AirUntil;             // default: support that stands, with no end
     }
 
     internal sealed class Group { internal string Name, Front; internal int Arrived, Count; internal DateTime Next; internal double After; internal bool Open, Waiting; }
@@ -150,6 +150,10 @@ internal static class LandWarRules
 
     internal const int AirFull = 8;             // aircraft over a front that count, DCM's own limit
     internal const double GoodPort = 0.95;
+
+    // An order's end for the page. Expanded Ground Forces keeps an order for air
+    // support open on every front for years: that one has no end to tell.
+    internal static DateTime AirEnd(DateTime now, DateTime deadline) => (deadline - now).TotalDays > 365 ? default : deadline;
 
     internal static string Percent(double share) => Math.Round(100 * Math.Max(0, Math.Min(1, share))).ToString("0", CultureInfo.InvariantCulture) + "%";
     internal static string Day(DateTime at) => at.ToString("d MMM", CultureInfo.InvariantCulture);
@@ -197,8 +201,9 @@ internal static class LandWarRules
         else if (f.Supply < GoodPort && thin != null) can.Add("Clear the sea lane into " + thin.Name + ": it brings " + Percent(thin.Brings) + " of what it should.");
         else if (best.From != null && without < f.Supply - 0.05) can.Add("Keep the sea lane into " + best.Name + " open: without it supply falls to " + Percent(without) + ".");
         if (f.AirOrder)
-            can.Add("Air support order until " + Hour(f.AirUntil) + ": " + Math.Min(f.Aircraft, AirFull) + " of " + AirFull + " aircraft that count are on it" +
-                (f.Aircraft >= AirFull ? "." : f.AirReach ? ". More are in reach (AIR OPS)." : ". No other aircraft of ours reach it: bring a carrier closer."));
+            can.Add((f.AirUntil == default ? "Standing air support" : "Air support order until " + Hour(f.AirUntil)) + ": " +
+                (f.AirCounts == 0 ? f.Aircraft + " of our aircraft are on it" : Math.Min(f.Aircraft, f.AirCounts) + " of " + f.AirCounts + " aircraft that count are on it") +
+                (f.AirCounts > 0 && f.Aircraft >= f.AirCounts ? "." : f.AirReach ? ". More are in reach (AIR OPS)." : ". No other aircraft of ours reach it: bring a carrier closer."));
         else if (!f.AirReach) can.Add("No aircraft of ours reach this front. A carrier closer in could, once the Admiralty orders air support.");
         if (f.TheirPorts.Count > 0) can.Add("The enemy is supplied through " + Joined(f.TheirPorts.Count > 3 ? f.TheirPorts.Take(3).Concat(new[] { (f.TheirPorts.Count - 3) + " more" }) : f.TheirPorts) + ": raid the convoys there.");
         return can;

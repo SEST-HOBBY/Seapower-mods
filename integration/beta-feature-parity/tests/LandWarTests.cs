@@ -164,6 +164,13 @@ static class LandWarTests
             Same(((string[])Rule("Embark", "US", lon))[0], first);
         Check(Rule("Embark", "UK", 22.0) == null, "only the US ships from a table");
 
+        object air = New(R("LandWarRules").GetNestedType("Front", All));
+        Set(air, "AirOrder", true); Set(air, "Aircraft", 9); Set(air, "AirUntil", Rule("AirEnd", open, open.AddDays(3)));
+        string Told() => ((IEnumerable<string>)Rule("Fleet", air)).Single(l => l.Contains("ir support"));
+        Same(Told(), "Air support order until 4 Mar 00:00: 8 of 8 aircraft that count are on it.");
+        Set(air, "AirCounts", 0); Set(air, "AirReach", true); Set(air, "AirUntil", Rule("AirEnd", open, open.AddDays(3650)));
+        Same(Told(), "Standing air support: 9 of our aircraft are on it. More are in reach (AIR OPS).");
+
         object wish = New(R("LandWish"));
         var nations = new List<string> { "Japan", "US" };
         Func<string, IList<string>> kinds = n => n == "US" ? new[] { "infantry", "armour" } : new[] { "infantry", "marines" };
@@ -180,6 +187,14 @@ static class LandWarTests
         Check(!(bool)Get(wish, "Set"), "one more step is DCM's own turn");
         again = On(R("LandWish"), null, "Load", new Dictionary<string, object>());
         Check(!(bool)Get(again, "Set") && Get(again, "Front") == null, "a record without a wish");
+    }
+
+    // As Expanded Ground Forces does it: an order for air support on every front, open for ten years.
+    static void Standing(object __instance, string __0, string __1, ref object __result)
+    {
+        if (__result != null) return;
+        __result = New(T("Core.State.AdmiraltyOrder"));
+        Set(__result, "SideId", __0); Set(__result, "SiteFrontId", __1); Set(__result, "Deadline", Now.AddDays(3650));
     }
 
     static void Main(string[] args)
@@ -291,7 +306,14 @@ static class LandWarTests
         Check(Math.Abs((double)Get(Production(side), "Progress") + 0.4) < 1e-6, "the price is still to pay");
         Check((DateTime)Get(((IDictionary)Get(Record, "Reinforcements"))[(string)Get(first, "name")], "WaveFrom") == kept, "the days are kept");
         Advance(1);
-        Page();
+        Check(!Page().Any(l => l.Contains("ir support order until") || l.Contains("Standing air support")), "no order for air support, none told");
+
+        // Beside a mod that keeps air support standing on every front.
+        var orderOn = T("Core.Sim.FrontSupports").GetMethods(All).Single(m => m.Name == "OrderOn");
+        new HarmonyLib.Harmony("land-war-tests").Patch(orderOn, postfix: new HarmonyLib.HarmonyMethod(typeof(LandWarTests).GetMethod(nameof(Standing), All)));
+        page = Page();
+        Has(page, "Standing air support: 0 of our aircraft are on it");
+        Check(!page.Any(l => l.Contains("order until") || l.Contains("aircraft that count")), "no end and no limit where another mod sets them");
         Check(!(bool)R("WorldLandWar").GetField("stopped", All).GetValue(null) && !(bool)R("WorldLandWar").GetField("pageTold", All).GetValue(null), "nothing failed on the way");
         Console.WriteLine("LandWarTests " + side + ": " + checks + " checks passed");
     }
