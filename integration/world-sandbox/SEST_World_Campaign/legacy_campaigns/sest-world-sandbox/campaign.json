@@ -7879,7 +7879,6 @@
     "usaf_f-5a": 30,
     "usaf_f-5e": 30,
     "usaf_f_15c_2040c": 145,
-    "usaf_f_47": 300,
     "usaf_f_47_aurora": 300,
     "usaf_hh-3": 25,
     "usaf_kc-10": 83,
@@ -8901,7 +8900,8 @@
     "wp_tavkr_ulyanovsk": 977,
     "wp_vt_akademik_pashin": 314,
     "wp_vt_boris_chilikin": 458,
-    "wp_vt_kazbek": 347
+    "wp_vt_kazbek": 347,
+    "usaf_f_47": 300
   },
   "catalogue": [
     {
@@ -10820,13 +10820,6 @@
     },
     {
       "unit": "usaf_f_15c_2040c",
-      "side": "blue",
-      "nation": "US",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "usaf_f_47",
       "side": "blue",
       "nation": "US",
       "tier": 0,

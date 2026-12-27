@@ -46,6 +46,23 @@ loadout section. Japan's and South Korea's own-flag aircraft are in
 `integration/world-sandbox/own_pacific.py`. `tools/tests/test_pacific_loadouts.py`
 reads all of them as the game does.
 
+## The F-47
+
+The owner chose the F-47 Aurora (`usaf_f_47_aurora`, Workshop 3862178424) as
+MNO's F-47 on 27 Dec 2026. `review_f47.py` holds everything about it:
+
+- the bay stations, weapons, sensors, stealth, weight, thrust, speed and range for
+  2028, with what is official and what is an estimate;
+- the encyclopedia text (`DESCRIPTIONS`);
+- the other F-47, Red Storm Arsenal's F-47A Talon (`usaf_f_47`): hidden from the
+  encyclopedia and the mission editor with `HideIn`, and replaced by the Aurora
+  on that mod's sixth-generation air base (`FILES`).
+
+The Talon's own files are not changed and it still loads, because careers and
+missions save its id. The world campaign no longer sells it but keeps its price
+(`STILL_PRICED` in `integration/world-sandbox/build_dynamic_campaign.py`).
+`tools/tests/test_f47.py` checks all of this.
+
 ## Step speeds are computed in 0.9.3
 
 The Loiter, Cruise and Max steps the flight deck shows are computed. The game

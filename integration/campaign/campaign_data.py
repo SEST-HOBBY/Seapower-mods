@@ -398,8 +398,8 @@ EXCUSES = {
         "external", "the Hellenic Navy, outside the authored missions' theatres; the world "
         "campaign bases it at Salamis"),
     "sixth-gen-f47": (
-        "external", "a fictional F-47 fighter beside the one MNO already flies; no authored "
-        "mission names it"),
+        "external", "the F-47 Aurora, which the world campaign sells and Red Storm Arsenal's "
+        "sixth-generation air base flies; no authored mission names it"),
     "whales-dolphins": (
         "external", "whales, dolphins and porpoises (`bio_` ids) for the mission editor and "
         "its own four missions; no authored mission places one"),

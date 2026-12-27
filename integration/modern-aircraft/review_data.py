@@ -298,7 +298,11 @@ LOADOUTS = [
          sources=[QADER_WIKI, QADER_F4]),
 ] + LOADOUTS_EUROPE
 
-# Fits kept in files of their own, one per region.
-from review_pacific import LOADOUTS as PACIFIC_LOADOUTS, UNIT_KEYS  # noqa: E402
+# Fits kept in files of their own: one per region, one for the F-47.
+from review_pacific import LOADOUTS as PACIFIC_LOADOUTS, UNIT_KEYS as PACIFIC_KEYS  # noqa: E402
+import review_f47  # noqa: E402
 
-LOADOUTS += PACIFIC_LOADOUTS
+LOADOUTS += PACIFIC_LOADOUTS + review_f47.LOADOUTS
+UNIT_KEYS = {**PACIFIC_KEYS, **review_f47.UNIT_KEYS}
+FLIGHT_DATA |= review_f47.FLIGHT_DATA
+DESCRIPTIONS, FILES = review_f47.DESCRIPTIONS, review_f47.FILES

@@ -8598,7 +8598,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 263,
-    "aircraft": 186
+    "aircraft": 185
    },
    "blue Australia": {
     "ships": 48,
@@ -9570,7 +9570,6 @@
   "usaf_f-5a": "Role Fighter, second generation",
   "usaf_f-5e": "Role Fighter, second generation",
   "usaf_f_15c_2040c": "Role Fighter, generation 4.5, AESA radar",
-  "usaf_f_47": "Role Fighter, sixth generation",
   "usaf_f_47_aurora": "Role Fighter, sixth generation",
   "usaf_hh-3": "Role Transport, catalogue price USD 19.7M (x1.07)",
   "usaf_kc-10": "Role Tanker, catalogue price USD 150.0M (x1.38), SEST choice (the winning file says Role Airliner)",
@@ -10592,7 +10591,8 @@
   "wp_tavkr_ulyanovsk": "Displacement 75000 t",
   "wp_vt_akademik_pashin": "Displacement 14000 t",
   "wp_vt_boris_chilikin": "Displacement 24460 t",
-  "wp_vt_kazbek": "Displacement 16250 t"
+  "wp_vt_kazbek": "Displacement 16250 t",
+  "usaf_f_47": "Role Fighter, sixth generation; no longer for sale, priced for running careers"
  },
  "counts": {
   "register_rows": 318,
@@ -10613,7 +10613,7 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1833,
+  "catalogue": 1832,
   "values": 1833,
   "lanes_kept": 11,
   "lanes_authored": 11,

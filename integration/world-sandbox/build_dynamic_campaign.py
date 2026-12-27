@@ -447,7 +447,22 @@ def water_point(lat, lon, radii=(25, 40, 60, 90, 130, 180)):
 # Navy squadron. The register keeps the id its research named and every other
 # campaign keeps its own units: only this builder swaps, in resolve() and in
 # the buy list.
-WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027"}
+#
+# The F-47 (owner, 27 Dec 2026): the F-47 Aurora is brought up to 2028 and the
+# F-47A Talon, put together from base-game parts, makes way for it. MNO hides
+# the Talon from the encyclopedia and the mission editor as well
+# (integration/modern-aircraft/review_f47.py).
+WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora"}
+SUBSTITUTION_REASON = {
+    "usn_p_8a": "2028 Poseidon model corrected from usn_p_8a (P-3 geometry)",
+    "usaf_f_47": "F-47 Aurora in place of usaf_f_47 (base-game parts)",
+}
+
+# Replaced types a running career may own: earlier versions sold them. They keep
+# their line in "values", because without one Dynamic Campaign Mod falls back to
+# a role price (about 50 points for a 300-point fighter) for losses and repairs.
+# They are not in the catalogue, so nobody can buy another.
+STILL_PRICED = ("usaf_f_47",)
 
 
 def substitute(uid):
@@ -483,7 +498,7 @@ def resolve(uid):
     never kept as registered, whatever file answers to it (renamed())."""
     replacement = substitute(uid)
     if replacement:
-        return replacement, f"2028 Poseidon model corrected from {uid} (P-3 geometry)"
+        return replacement, SUBSTITUTION_REASON[uid]
     current = renamed(uid)
     if current is None and bp.unit_file(uid)[1] is not None:
         return uid, "as registered"
@@ -1354,6 +1369,10 @@ def compose():
         elif values[u] > 800:
             e["days"] = 20
         catalogue.append(e)
+    for u in STILL_PRICED:
+        if bp.unit_file(u)[1] is not None:
+            values[u], value_basis[u] = value_of(u)
+            value_basis[u] += "; no longer for sale, priced for running careers"
     report["arsenal"] = dict(arsenal_report, catalogue_by_side_nation={
         f"{s} {n}": {"ships": sum(1 for u, sn in buyable.items() if sn == (s, n) and not is_air(u)),
                      "aircraft": sum(1 for u, sn in buyable.items() if sn == (s, n) and is_air(u))}

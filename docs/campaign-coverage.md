@@ -207,7 +207,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `sensor-view-euromod` | Sensor View - Euromod support | `library` | Sensor View's Euromod SATCOM add-on, code only | - |
 | `sensor-view-extendedguidance` | Sensor View - ExtendedGuidance support | `library` | Sensor View's ExtendedGuidance add-on, code only; held with ExtendedGuidance, which the SEST profile keeps off | - |
 | `shahed-136-zero-two` | Shahed-136 Kamikaze Drone (Geran-2) | `unit` | shahed_tel_black | Rig Seventeen |
-| `sixth-gen-f47` | 六代机补全计划 (F-47) | `external` | a fictional F-47 fighter beside the one MNO already flies; no authored mission names it | - |
+| `sixth-gen-f47` | 六代机补全计划 (F-47) | `external` | the F-47 Aurora, which the world campaign sells and Red Storm Arsenal's sixth-generation air base flies; no authored mission names it | - |
 | `small-medium-uav-series` | Small and Medium-Sized UAV Series [WIP] (中小型无人机系列) | `unit` | sest_uav_forward deck / usn_rq7705 | Rig Seventeen |
 | `south-korean-land-units` | South Korean Land Unit Pack | `external` | South Korean armour, artillery and air defence for the world campaign's land war; no authored mission names it | - |
 | `steelfin` | Steelfin | `unit` | usa_steelfin_launcher | Ballistic Shield |

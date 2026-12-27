@@ -65,7 +65,7 @@ for uid in sys.argv[2:]:
 register = json.loads(b.REGISTER.read_text(encoding="utf-8"))
 quantity = {f"{p['world_id']} {r['asset_id']}": b.quantity(r)
             for p in register["packages"] for r in p["forces"]}
-json.dump({"substitutions": b.WORLD_UNIT_SUBSTITUTIONS, "units": units, "quantity": quantity},
+json.dump({"substitutions": b.WORLD_UNIT_SUBSTITUTIONS, "still_priced": b.STILL_PRICED, "units": units, "quantity": quantity},
           sys.stdout)
 """
 
@@ -126,10 +126,10 @@ class WorldPoseidonModelTests(unittest.TestCase):
                 self.assertEqual(source, shipped)
                 bought = [e["unit"] for e in source["catalogue"]]
                 placed = {u for f in source["forces"] for u in unit_counts(f)}
-                # Every unit for sale has a value and every value is for sale:
-                # the catalogue and the value table are the same set of ids.
+                # Every unit for sale has a value and every value is for sale,
+                # except a replaced type a running career may still own.
                 self.assertEqual(len(bought), len(set(bought)))
-                self.assertEqual(set(bought), set(source["values"]))
+                self.assertEqual(set(bought), set(source["values"]) - set(self.facts["still_priced"]))
                 self.assertEqual(bought.count(CURRENT), 1)
                 entry = next(e for e in source["catalogue"] if e["unit"] == CURRENT)
                 self.assertEqual((entry["side"], entry.get("aircraft")), ("blue", True))
