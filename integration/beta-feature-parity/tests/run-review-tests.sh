@@ -126,6 +126,7 @@ csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dl
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t BaseDamageTests "$here/BaseDamageTests.cs"
+t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
@@ -260,6 +261,7 @@ run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.Ru
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
+run base-alerts env -u MONO_PATH mono "$out/BaseAlertTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run airfield-preparation env -u MONO_PATH mono "$out/AirfieldPreparationTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns"

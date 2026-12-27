@@ -557,6 +557,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// 1.27, default on (owner, 27 Dec 2026): BaseAlerts=0 in [Runtime] turns
+			// off the line when a base is destroyed, in every mission and its reports
+			// (BaseAlerts.cs, BaseAlertRules.cs). Binds the game on its own.
+			BaseAlerts.Start(assembly, Policy.TextOption(lines, "BaseAlerts", "1") == "1");
 			// 1.19, default on (owner, 25 Dec 2026): AirfieldPreparation=0 in
 			// [Runtime] leaves a campaign mission's planning screen as the game
 			// makes it. On, the aircraft a mission gives the player's airfields

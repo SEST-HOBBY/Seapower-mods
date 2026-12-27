@@ -533,6 +533,18 @@ rebuilt for red|blue" per click; "GCO side choice unavailable; Dynamic Campaign
 Mod's own start page retained: ..." once on any failure, after which DCM's
 page is used.
 
+## Destroyed bases, in every mission
+
+`runtime/BaseAlerts.cs` (words and saved form in `BaseAlertRules.cs`) tells the
+player when an air base, port, installation, bridge or oil rig is destroyed, and
+when an air base stands but its runway is out. The game shows no line for either.
+It is told in the mission's alert line with a link to the base, listed in the
+closing report, kept in a save (`SESTBasesHit` in each side's section) and in a
+Task Force campaign's debrief (the same key in the mission's debrief section; the
+game ignores it without MNO). Launchers, radars, guns and vehicles are not told.
+`BaseAlerts=0` leaves it out. `tests/BaseAlertTests.cs` checks it in the game's
+own classes on both game versions; the line on the screen is not covered.
+
 ## The player's own Red and Blue (`runtime/WorldSidesRules.cs`)
 
 Under the COMMAND row, "Choose nations" lists GCO's 43 nations; each is Blue,
