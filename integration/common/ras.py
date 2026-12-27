@@ -222,15 +222,15 @@ METER_EXEMPT = {}
 # not refilled from a supply truck during a battle, so it loses nothing real.
 METER_LAND_IGNORED = {"usa_lrhw"}
 
-# Three rounds whose vanilla AmmoPoints and SupplyCategory are stripped by
-# lower-priority stats stubs. Restore the vanilla bytes at tier 0. The former
-# Mogami usn_rgm-84d restoration was retired with the 7 Nov author update.
+# A round whose vanilla AmmoPoints and SupplyCategory are stripped by a
+# lower-priority stats stub. Restore the vanilla bytes at tier 0. The former
+# Mogami usn_rgm-84d restoration was retired with the 7 Nov author update, and
+# the P-500 and P-700 (wp_ss-n-12, wp_ss-n-19) on 27 Dec 2026: SEST Collection
+# Fixes now ships the game's whole files over the stale copies.
 RESTORE_ROUNDS = {
     # 7 Nov capture: Mogami retired its usn_rgm-84d override; vanilla
     # supplies the priced round, so no restoration is shipped for it.
     "usn_agm-84d": "3430135740",    # drops 1350 / Harpoon
-    "wp_ss-n-12": "3395022688",     # drops 7740 / SovietAdvancedASM
-    "wp_ss-n-19": "3395022688",     # drops 21000 / SovietAdvancedASM
 }
 
 

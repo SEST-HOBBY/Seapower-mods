@@ -1255,6 +1255,72 @@ STALE_VANILLA_FILES = {
         "2432 kt. It loads since the Shenyang J-11 mod (3436170138), whose copy\n"
         "outranked it, left the Workshop on 12 Nov 2026. Every R-27 carrier\n"
         "reads it."),
+    # The Soviet heavy weapons (27 Dec 2026). The Tu-95MS mod carries copies of
+    # eleven conventional game weapons from before the supply system, changed for
+    # the damage model of that time: "all munitions with VeryLarge impact size more
+    # power but Large impact size" (its own description). The game has since given
+    # them a power on the scale of their published warhead, the VeryLarge impact,
+    # armour, a measured radar size, seeker and warhead reliability and a price.
+    # The 18 Dec stat fixes cut the copies' Power to the published warhead and left
+    # the smaller impact, so these rounds hit weaker than the game means them to.
+    # The mod's own weapons (wp_as-15*, damage.ini) are not touched.
+    "ammunition/wp_as-2.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The K-10S: Power 92 with a VeryLarge impact for 153 and Large, jammed more\n"
+        "easily than later missiles as in the game, and a price."),
+    "ammunition/wp_as-4.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The Kh-22: 2,400 kn for 2,160, Power 93 with a VeryLarge impact, armour,\n"
+        "seeker and warhead reliability, and a price. Every Tu-22M and Tu-22K in the\n"
+        "game and most of the modded ones fire it."),
+    "ammunition/wp_as-4b.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The Kh-22 anti-ship variant, as wp_as-4."),
+    "ammunition/wp_as-6.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The KSR-5, as wp_as-4: armour, the slower turn and the game's price."),
+    "ammunition/wp_65-76.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The 650 mm wake homer: the game's two speed settings (35 kn to 54 nm, 50 kn\n"
+        "to 27 nm) for one, Power 94 with a VeryLarge impact, and a price."),
+    "ammunition/wp_rbk-250.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The cluster bomb: Power 16 per hit for 53, and a price."),
+    "ammunition/wp_ss-n-3.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-5/P-6/P-35 family: Power 95 with a VeryLarge impact, armour and a price."),
+    "ammunition/wp_ss-n-7.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-70 Ametist: as wp_ss-n-3."),
+    "ammunition/wp_ss-n-9.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-120 Malakhit: as wp_ss-n-3."),
+    "ammunition/wp_ss-n-12.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-500 Bazalt: groups of 16, home-on-jam, armour, evasion and the low\n"
+        "last leg the copy lacks, Power 95 with a VeryLarge impact, price and supply\n"
+        "category (SEST Replenishment put only those two back until 27 Dec 2026)."),
+    "ammunition/wp_ss-n-19.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-700 Granit: 1,100 kn for 970, groups of 24, a 35 nm seeker with\n"
+        "home-on-jam, armour and evasion, Power 82 with a VeryLarge impact, price and\n"
+        "supply category (as wp_ss-n-12)."),
+    # Three more Russian rounds whose loaded copy is older than the game's own.
+    "ammunition/wp_aa-10a.ini": (
+        ("3416372890", "3672072359"), "ApplyKinematics",
+        "The R-27R of MIG-29A & F-16A is from before the kinematics model: 27 nm for\n"
+        "the game's 43 and no typical launch figures. The R-27ER and ET above are\n"
+        "the game's since November, so the long and the basic missile now follow\n"
+        "the same rules."),
+    "ammunition/wp_aa-11.ini": (
+        ("3416372890", "3672072359"), "TypicalFiringAlt",
+        "The R-73 of MIG-29A & F-16A is headed 'REQUIRES STATS REVISION': 10.8 nm for\n"
+        "the game's 16.2 (the published 30 km), 20 s of flight for 30, no limit on\n"
+        "turn load. Every Fulcrum and Flanker reads it."),
+    "ammunition/wp_as-14a.ini": (
+        ("3451166840",), "AmmoPoints",
+        "The SU-25 mod's Kh-29L has no AmmoPoints, Power 75 with a SemiSmall impact\n"
+        "for the game's 54 and Large (317 kg warhead)."),
     # Not a round: the game's mini-map settings. The copy is the 0.8.7 file
     # byte for byte, so it carries nothing of the mod's own and hid nothing
     # until 0.9.0 added a key to the game's.
