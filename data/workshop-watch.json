@@ -7377,10 +7377,10 @@
    "unit": "usn_agm-84n",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usn_p8.ini",
-    "aircraft_overwrite/usn_p8_SEST_review.ini"
+    "aircraft_overwrite/ger_p-8a_SEST_review.ini"
    ]
   },
   "ammunition/usn_agm-88": {
@@ -7999,10 +7999,10 @@
    "unit": "usn_mk54_air",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/ran_mh-60r.ini",
-    "aircraft_overwrite/usn_p8_SEST_review.ini"
+    "aircraft_overwrite/ger_p-8a_SEST_review.ini"
    ]
   },
   "ammunition/usn_mk54_ship": {
@@ -8137,17 +8137,17 @@
    "unit": "usn_ssq-101",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usn_p8.ini",
-    "aircraft_overwrite/usn_p8_SEST_review.ini"
+    "aircraft_overwrite/ger_p-8a_SEST_review.ini"
    ]
   },
   "ammunition/usn_ssq-53f": {
    "unit": "usn_ssq-53f",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/ran_mh-60r.ini",
     "aircraft/usn_p8.ini"
@@ -8166,7 +8166,7 @@
    "unit": "usn_ssq-62e",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/ran_mh-60r.ini",
     "aircraft/usn_p8.ini"
@@ -8185,10 +8185,10 @@
    "unit": "usn_ssq-77c",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usn_p8.ini",
-    "aircraft_overwrite/usn_p8_SEST_review.ini"
+    "aircraft_overwrite/ger_p-8a_SEST_review.ini"
    ]
   },
   "ammunition/usn_tank_1200_f-18": {
@@ -20158,7 +20158,7 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3488,
+  "units_named": 3495,
   "units_from_required_items": 1991,
   "names_that_are_not_units": 196,
   "suppliers": 195

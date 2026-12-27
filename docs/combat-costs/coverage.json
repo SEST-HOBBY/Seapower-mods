@@ -5826,9 +5826,21 @@
         "AircraftCosts": "6500000",
         "CurrentYearCost": "33300000"
       },
+      "ger_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "ger_p-8a": {
         "AircraftCosts": "148000000",
         "CurrentYearCost": "170000000"
+      },
+      "ger_tornado_ecr": {
+        "AircraftCosts": "18000000",
+        "CurrentYearCost": "55000000"
+      },
+      "ger_tornado_ids": {
+        "AircraftCosts": "18000000",
+        "CurrentYearCost": "55000000"
       },
       "haf_f-16d_b52a": {
         "AircraftCosts": "18800000",
@@ -15063,6 +15075,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "ger_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under the Luftwaffe's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "ger_p-8a",
       "source": "usn_p8",
       "origin": "mapping",
@@ -15070,6 +15093,28 @@
       "fields": {
         "AircraftCosts": "148000000",
         "CurrentYearCost": "170000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_tornado_ecr",
+      "source": "am_tornado_ecr",
+      "origin": "mapping",
+      "basis": "The same Tornado ECR under the Luftwaffe's flag (an alias of am_tornado_ecr); copies its estimate",
+      "fields": {
+        "AircraftCosts": "18000000",
+        "CurrentYearCost": "55000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_tornado_ids",
+      "source": "am_tornado_ids_95",
+      "origin": "mapping",
+      "basis": "The same Tornado IDS under the Luftwaffe's flag (an alias of am_tornado_ids_95); copies its estimate",
+      "fields": {
+        "AircraftCosts": "18000000",
+        "CurrentYearCost": "55000000"
       }
     },
     {
@@ -85641,12 +85686,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1029,
-      "historical_known": 1029,
-      "current_known": 1029,
-      "sest_eligible": 40,
-      "sest_historical_known": 40,
-      "sest_current_known": 40,
+      "eligible": 1032,
+      "historical_known": 1032,
+      "current_known": 1032,
+      "sest_eligible": 43,
+      "sest_historical_known": 43,
+      "sest_current_known": 43,
       "unknown": []
     },
     "land": {
@@ -196492,6 +196537,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ger_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ger_nh90",
         "owner": "3575847216",
         "path": "mods-source/3575847216/aircraft/ger_nh90.ini",
@@ -196582,6 +196651,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ger_tornado_ecr",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_tornado_ecr.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18000000",
+        "current": "55000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: am_tornado_ecr",
+          "current": "reviewed catalog mapping: am_tornado_ecr"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: am_tornado_ecr; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ger_tornado_ids",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_tornado_ids.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18000000",
+        "current": "55000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: am_tornado_ids_95",
+          "current": "reviewed catalog mapping: am_tornado_ids_95"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: am_tornado_ids_95; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -238859,7 +238976,7 @@
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7762,
+    "known_fields_preserved": 7768,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -238950,7 +239067,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1027,
+      "Aircraft": 1030,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

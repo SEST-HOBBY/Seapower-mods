@@ -70,6 +70,11 @@ AFTER_EVERY_PACK = (
     # builder runs again here, before the steps that read the built campaign.
     ("aircraft values from the built price list (SEST_World_Campaign, built again)",
      "integration/world-sandbox/build_dynamic_campaign.py"),
+    # GCO's own-flag aircraft are aliases, which the game reads without the
+    # patches to the unit they are made from. Those patches come from packs
+    # that build after SEST_World_Campaign (refuelling, stat fixes, loadouts).
+    ("base units' patches for GCO's own-flag aircraft",
+     "integration/world-sandbox/own_aircraft.py", "--patches"),
     # The unit rules (integration/unit-rules) reach every unit of every pack,
     # and SEST_Replenishment's builder writes their patches. Packs that build
     # after it ship units too. SEST_World_Campaign has to build after it,
