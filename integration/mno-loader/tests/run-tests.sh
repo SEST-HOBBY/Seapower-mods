@@ -36,7 +36,7 @@ for f in "$managed"/*.dll "$core"/*.dll "$plugins/AnchorChain.Preloader.dll"; do
 done
 
 refargs=()
-for n in mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UnityEngine \
+for n in mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UniRx UnityEngine \
     UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule; do refargs+=("-r:$managed/$n.dll"); done
 refargs+=("-r:$core/0Harmony.dll" "-r:$core/BepInEx.dll" "-r:$core/Mono.Cecil.dll" "-r:$plugins/AnchorChain.Preloader.dll")
 switches=(-nostdlib -noconfig -deterministic -optimize+ -langversion:12 -platform:anycpu -nologo -warn:0)

@@ -88,7 +88,7 @@ def main():
     # facades cannot resolve Harmony's mscorlib System.Reflection.Emit.Label.
     names = ['mscorlib.dll', 'netstandard.dll', 'System.dll', 'System.Core.dll',
              'System.Xml.dll', 'System.Numerics.dll', 'Seapower-Scripts.dll',
-             'Noesis.NoesisGUI.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
+             'Noesis.NoesisGUI.dll', 'UniRx.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
              'UnityEngine.IMGUIModule.dll', 'UnityEngine.InputLegacyModule.dll',
              'UnityEngine.ParticleSystemModule.dll']
     references = [managed / n for n in names]

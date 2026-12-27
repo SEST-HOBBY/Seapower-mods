@@ -38,6 +38,9 @@ Global Command Operations has 268 bases, 378 forces and 66 patrols and a land fr
 | Set topographic lighting | Ctrl+Alt+D for day, N for night or A to follow stock |
 | Show mission weather | Open Layers and enable weather. Hover over a front for details. |
 | Filter land rows in Group Manager | Ground units and Bases and installations buttons (left-click toggles); Ctrl+Alt+G or Layers for all land rows |
+| MNO's contacts window (next update) | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
+| MNO's strike planner (next update) | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
+| MNO's map tools (next update) | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

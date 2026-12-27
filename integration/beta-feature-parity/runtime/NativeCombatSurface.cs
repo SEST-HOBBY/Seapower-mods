@@ -87,7 +87,7 @@ internal static class NativeCombatSurface
 
 	internal static bool Ready => startup.Ready && !NoesisTeardown.InProgress;
 
-	internal static bool IsMouseOver => shown && window != null && window.IsVisible && window.IsMouseOver;
+	internal static bool IsMouseOver => shown && window != null && window.IsVisible && window.IsMouseOver || MnoWindow.AnyMouseOver;
 
 	// The public beta (0.9.3-261216) and the default version (0.9.3-261116). Their
 	// code differs in one method only, NoesisMediaPlayer's constructor, which opens

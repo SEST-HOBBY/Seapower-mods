@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.23.0";
+	internal const string Version = "1.24.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -619,6 +619,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// small panel switches both, steps the time and places weather
 			// (EditorWeatherMap.cs, EditorMapRules.cs). 0 leaves the editor's map alone.
 			EditorWeatherMap.Start(assembly, Policy.TextOption(lines, "EditorWeatherMap", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "in house refined iterations of some
+			// code mods"): MNO's own contacts window, strike planner and tactical
+			// map layers (MnoTools.cs). 1 stands aside while the author's mod of
+			// the same kind runs, 2 runs beside it, 0 is off.
+			MnoTools.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback));
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
