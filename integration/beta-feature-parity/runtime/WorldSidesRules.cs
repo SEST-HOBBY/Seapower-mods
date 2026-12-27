@@ -17,11 +17,11 @@ namespace Sest.RuntimeFixes;
 // line-up in a folder of their own and a save always opens with the sides it
 // was played with. Order may only ever be added to at its end.
 //
-// A neutral nation takes no part: its bases, forces and shipyard list are not
+// A neutral nation takes no part until it joins (WorldSidesJoin.cs): its bases, forces and shipyard list are not
 // in the campaign, only its name on the map. Dynamic Campaign Mod knows two
 // sides and treats every side but the player's as the enemy, so neutrals
 // cannot be a third side in it.
-internal static class WorldSidesRules
+internal static partial class WorldSidesRules
 {
     internal const string Blue = "blue", Red = "red", Neutral = "neutral";
     internal static readonly string[] Sides = { Blue, Red, Neutral };
@@ -56,6 +56,8 @@ internal static class WorldSidesRules
     private static readonly string[] Majors = { "US", "UK", "Japan", "Australia", "France", "India", "South_Korea", "China", "Russia", "Iran", "Pakistan", "North_Korea" };
 
     internal static string Name(string nation) => Names.TryGetValue(nation, out var n) ? n : nation.Replace('_', ' ');
+
+    private static string NeutralLabel(string nation) => Name(nation) + " (neutral)";
 
     // ---- The line-up and its code -------------------------------------
 
@@ -135,7 +137,7 @@ internal static class WorldSidesRules
         var own = Own(root);
         var worth = Worth(root, lineup);
         root["id"] = id;
-        root["description"] = "October 2028. A war at sea between the sides you chose, from the Arctic ice to the Antarctic coast. Nations left neutral take no part.\n\nA hypothetical scenario: alignments, access and forces are the player's and the design's assumptions. Requires the MNO collection.";
+        root["description"] = "October 2028. A war at sea between the sides you chose, from the Arctic ice to the Antarctic coast. Nations left neutral stay out of it unless one side wins them over.\n\nA hypothetical scenario: alignments, access and forces are the player's and the design's assumptions. Requires the MNO collection.";
 
         foreach (var side in Rows(root, "sides"))
         {
@@ -257,7 +259,7 @@ internal static class WorldSidesRules
             foreach (string nation in own.Keys.Where(n => SideOf(n, lineup) == null))
             {
                 var home = all.Where(b => S(b, "nation") == nation).OrderByDescending(b => (Flag(b, "homeland") ? 2 : 0) + (Flag(b, "depot") ? 1 : 0)).FirstOrDefault();
-                if (home != null) labels.Add(new Dictionary<string, object> { ["text"] = Name(nation) + " (neutral)", ["lat"] = home["lat"], ["lon"] = home["lon"], ["fontSize"] = 16.0 });
+                if (home != null) labels.Add(new Dictionary<string, object> { ["text"] = NeutralLabel(nation), ["lat"] = home["lat"], ["lon"] = home["lon"], ["fontSize"] = 16.0 });
             }
     }
 

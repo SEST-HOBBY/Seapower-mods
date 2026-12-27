@@ -174,6 +174,7 @@ internal static class WorldScore
     // For WorldNuclear.cs, whose record travels with this one. Changes go
     // through Change: under the lock, and the player hears of opinions.
     internal static CampaignScore ScoreOf(object state) => Of(state)?.Score;
+    internal static string SideOfMover(object mover) => moverSide.GetValue(mover) as string;
 
     internal static void Change(object state, Action<CampaignScore> change)
     {
@@ -197,6 +198,7 @@ internal static class WorldScore
         foreach (object s in (IEnumerable)sides.GetValue(definition))
             foreach (string nation in (List<string>)sideNations.GetValue(s)) lineup[nation] = sideId.GetValue(s) as string;
         w.Ports = map.Value.Where(p => map.Key.ContainsKey(p.Nation) && !lineup.ContainsKey(p.Nation)).ToList();
+        foreach (string n in w.Score.Opinions.Keys.Where(lineup.ContainsKey).ToList()) w.Score.Opinions.Remove(n);
         foreach (string n in w.Ports.Select(p => p.Nation).Distinct())
             if (!w.Score.Opinions.ContainsKey(n)) w.Score.Opinions[n] = CampaignScore.Start(n, map.Key, lineup);
     }
@@ -409,7 +411,7 @@ internal static class WorldScore
                 {
                     // One pass however long the step: DCM itself steps in minutes.
                     w.Score.Day = at.Date;
-                    if (w.Ports.Count > 0) { Watched(w, state, () => w.Score.NextDay(Flags(w, state))); Pay(w, state); }
+                    if (w.Ports.Count > 0) { Watched(w, state, () => w.Score.NextDay(Flags(w, state))); Pay(w, state); Muster(w, state, at.Date); }
                 }
             }
         }
@@ -467,6 +469,26 @@ internal static class WorldScore
         }
     }
 
+    // Who is about to join the war, who thinks better of it, and who joins now:
+    // WorldNeutrals.cs brings those in at the next quiet moment.
+    private static void Muster(World w, object state, DateTime day)
+    {
+        if (!WorldNeutrals.Joining) return;
+        string player = playerSide.GetValue(state) as string;
+        var was = w.Score.Ready.ToDictionary(p => p.Key, p => p.Value.Key);
+        var due = w.Score.Muster(day, WorldNeutrals.May(state), out var ready, out var cooled);
+        foreach (var g in ready.GroupBy(n => w.Score.Ready[n].Key))
+        {
+            string when = day.AddDays(CampaignScore.JoinDays).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture), names = CampaignScore.Listed(g), verb = g.Count() == 1 ? " is" : " are";
+            Tell(state, g.Key == player
+                ? names + verb + " ready to join the war on our side, from " + when + " on, as long as we keep the goodwill."
+                : names + verb + " ready to join the war on the enemy's side, from " + when + " on. Our warships off the coast, with none of the enemy's there, win goodwill back.", notice);
+        }
+        foreach (var g in cooled.GroupBy(n => was[n]))
+            Tell(state, CampaignScore.Listed(g) + (g.Count() == 1 ? " stays" : " stay") + " out of the war after all" + (g.Key == player ? ", and will not join us for now." : ", and will not join the enemy for now."), notice);
+        WorldNeutrals.Due(state, due);
+    }
+
     // Tells the player of every country whose standing a change moved.
     private static void Watched(World w, object state, Action change)
     {
@@ -482,6 +504,7 @@ internal static class WorldScore
         }
     }
 
+    internal static void Say(object state, string words) => Tell(state, words, notice);
     private static void Tell(object state, string words, object level) =>
         tell.Invoke(state, new[] { playerSide.GetValue(state), words, otherKind, level, null, 0 });
 
@@ -539,12 +562,19 @@ internal static class WorldScore
             lines.Add("Counted since " + s.Since.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) + ".");
             lines.AddRange(WorldNuclear.Report(state, side));
             if (s.Recent.Count > 0) { lines.Add("#WHAT COUNTED LATELY"); lines.AddRange(s.Recent); }
+            lines.AddRange(WorldNeutrals.Report(state, side));
             if (s.Opinions.Count == 0) return lines;
             lines.Add("#NEUTRAL COUNTRIES  |  WHAT THEY THINK OF US, -100 TO +100");
             int pay = s.Pay(side);
             foreach (var g in s.Opinions.Keys.OrderByDescending(n => s.Opinion(n, side)).GroupBy(n => CampaignScore.Standing(s.Opinion(n, side))))
                 lines.Add(char.ToUpperInvariant(g.Key[0]) + g.Key.Substring(1) + ": " + string.Join(", ", g.Select(n => WorldSidesRules.Name(n) + " " + CampaignScore.Signed(s.Opinion(n, side)))));
             lines.Add("From +40 a country reports enemy ships off its coast and sends credits (" + pay + " a day now; not in a Career). Sinking neutral ships costs its goodwill; warships off its ports, with no enemy there, win it.");
+            if (WorldNeutrals.Joining)
+            {
+                foreach (var p in s.Ready)
+                    lines.Add(WorldSidesRules.Name(p.Key) + " is ready to join " + (p.Value.Key == side ? "us" : "the enemy") + " from " + p.Value.Value.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture) + " on.");
+                lines.Add("A country at " + CampaignScore.Signed(CampaignScore.JoinAt) + " or more for " + CampaignScore.JoinDays + " days joins the war on our side, with its bases, ships and aircraft; at " + CampaignScore.Signed(-CampaignScore.JoinAt) + " it joins the enemy.");
+            }
         }
         return lines;
     }
