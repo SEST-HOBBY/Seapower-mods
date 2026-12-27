@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "MnoTools", "AircraftGrouping" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);

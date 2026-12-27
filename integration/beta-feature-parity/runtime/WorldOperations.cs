@@ -686,6 +686,8 @@ internal static class WorldOperations
         if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "The profile service record is read-only because its saved format could not be validated; the file is kept unchanged. Costs below use this save's battle reports.");
         v.AddDetail(CostLineKind.Basis, completed.Count + " manual battle reports in this campaign save | " + games.Count + " with SEST itemised cost history. Dynamic Campaign Mod keeps a save's latest 100 battle reports; reloaded attempts use the latest record for the same engagement.");
         var costs = CampaignCosts.PricedCampaignView(games, MapPrices());
+        v.Sheets = costs.Sheets;
+        v.Lead = v.DetailRows.Count == 0 ? costs.Lead : string.Join(" | ", v.DetailRows.Where(r => r.Kind == CostLineKind.Body || r.Text.StartsWith("Campaign budget", StringComparison.Ordinal)).Select(r => r.Text)) + "\n" + costs.Lead;
         foreach (var row in costs.SummaryRows) v.AddSummary(row.Kind, row.Text);
         foreach (var row in costs.DetailRows) v.AddDetail(row.Kind, row.Text);
         v.Notes[0] = "USD totals cover SEST-recorded manual battles in this campaign save. Earlier campaigns of this world and coalition count towards the profile Service record only. Older and auto-resolved battles may lack itemised USD evidence.";
