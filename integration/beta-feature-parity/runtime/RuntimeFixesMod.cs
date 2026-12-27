@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.24.0";
+	internal const string Version = "1.25.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -54,6 +54,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// 1.19, default on: a message on the main menu when MNO Loader did
 			// not finish at this start (LoaderCheck.cs). LoaderCheck=0: off.
 			LoaderCheck.Start(assembly, Policy.TextOption(lines, "LoaderCheck", "1") == "1", GameBuilds.IsReviewed(text));
+			// Default on (owner, 27 Dec 2026: "across the board, the scroll wheel
+			// doesn't really work inside a menu or a screen"): a list that has
+			// nothing to scroll hands the wheel to the page around it, and a
+			// notch goes MenuWheelStep times as far (MenuWheel.cs,
+			// MenuWheelRules.cs). MenuWheel=0 keeps the game's own wheel.
+			MenuWheel.Start(Policy.TextOption(lines, "MenuWheel", "1") == "1", Policy.TextOption(lines, "MenuWheelStep", "2"));
             try { MapPreferences.Install(assembly); } catch (Exception e) { Api.LogFailure("map preferences inactive", e); }
 			// Beta only: both default to on when the pack's options file predates them.
 			if (Policy.TextOption(lines, "ModifierRegistry", "1") == "1")
