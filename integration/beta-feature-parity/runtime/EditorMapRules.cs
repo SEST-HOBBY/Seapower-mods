@@ -48,21 +48,31 @@ internal static class EditorLand
     }
 }
 
+// One patch of the ice fill: its outline (every side two cells share taken
+// out, so the drawing has no seams), and the same cells one by one for a patch
+// the globe's limb cuts, where only the cells in front of it are drawn.
+internal sealed class EditorIceBlock
+{
+    internal List<List<double[]>> Outline;
+    internal readonly List<List<double[]>> Cells = new List<List<double[]>>();
+}
+
 // The lines and fill of one or two ice grids, ready to project.
 internal sealed class EditorIcePicture
 {
     internal readonly List<List<double[]>> Edge = new List<List<double[]>>(), Heavy = new List<List<double[]>>();
-    internal readonly List<List<double[]>>[] Bands = Enumerable.Range(0, IceMapStyle.BandFloors.Length).Select(_ => new List<List<double[]>>()).ToArray();
+    internal readonly List<EditorIceBlock>[] Bands = Enumerable.Range(0, IceMapStyle.BandFloors.Length).Select(_ => new List<EditorIceBlock>()).ToArray();
     internal int DateKey;
     internal IceMapGrid Grid;      // the view's grid; null: the whole world
-    internal int Vertices => Edge.Concat(Heavy).Concat(Bands.SelectMany(b => b)).Sum(l => l.Count);
+    internal int Vertices => Edge.Concat(Heavy).Concat(Bands.SelectMany(b => b).SelectMany(b => b.Outline)).Sum(l => l.Count);
 }
 
 internal static class EditorIce
 {
     // From this cell size up the view is wide enough for the whole world at once.
     internal const double WorldFrom = 1.0;
-    internal const double WorldCellLat = 1.0, WorldCellLon = 2.0, WorldRun = 12.0, WorldRunStep = 4.0;
+    internal const double WorldCellLat = 0.5, WorldCellLon = 1.0;
+    private const int BlockRows = 20, BlockCols = 30, RunCells = 4;
 
     // Does the picture still serve this view on this date?
     internal static bool Serves(EditorIcePicture p, double s, double n, double w, double e, DateTime date)
@@ -80,15 +90,15 @@ internal static class EditorIce
         if (rows > 0 && cellLat < WorldFrom)
         {
             p.Grid = new IceMapGrid(south, west, cellLat, cellLon, rows, cols, date);
-            Add(p, p.Grid, edge, heavy, IceMapGeometry.MaxRunDegrees, 1.0);
+            Add(p, p.Grid, edge, heavy);
         }
         else
             foreach (double from in new[] { 40.0, -80.0 })
-                Add(p, new IceMapGrid(from, -180, WorldCellLat, WorldCellLon, from > 0 ? 50 : 40, 180, date), edge, heavy, WorldRun, WorldRunStep);
+                Add(p, new IceMapGrid(from, -180, WorldCellLat, WorldCellLon, from > 0 ? 100 : 80, 360, date), edge, heavy);
         return p;
     }
 
-    private static void Add(EditorIcePicture p, IceMapGrid g, double edge, double heavy, double run, double step)
+    private static void Add(EditorIcePicture p, IceMapGrid g, double edge, double heavy)
     {
         if (g.MaxPercent < edge) return;
         g.Land = new bool[g.Rows * g.Cols];
@@ -96,8 +106,102 @@ internal static class EditorIce
             for (int c = 0; c < g.Cols; c++) g.Land[r * g.Cols + c] = EditorLand.At(g.LatOf(r) + g.CellLat / 2, g.LonOf(c) + g.CellLon / 2);
         p.Edge.AddRange(IceMapGeometry.Contour(g, edge));
         if (heavy > edge) p.Heavy.AddRange(IceMapGeometry.Contour(g, heavy));
-        var bands = IceMapGeometry.Fill(g, edge, run, step);
-        for (int i = 0; i < bands.Length; i++) p.Bands[i].AddRange(bands[i]);
+        for (int r = 0; r < g.Rows; r += BlockRows)
+            for (int c = 0; c < g.Cols; c += BlockCols) Fill(p, g, edge, r, Math.Min(g.Rows, r + BlockRows), c, Math.Min(g.Cols, c + BlockCols));
+    }
+
+    // The fill of one patch of cells, by band: the cells IceMapGeometry.Fill
+    // draws, with the same clipping at the ice edge.
+    private static void Fill(EditorIcePicture p, IceMapGrid g, double edge, int r0, int r1, int c0, int c1)
+    {
+        var blocks = new EditorIceBlock[p.Bands.Length];
+        var sides = new Dictionary<(long, long), List<double[][]>>[p.Bands.Length];
+        void Put(int band, List<double[]> ring)
+        {
+            if (sides[band] == null) { sides[band] = new Dictionary<(long, long), List<double[][]>>(); blocks[band] = new EditorIceBlock(); }
+            for (int i = 0; i < ring.Count; i++) Side(sides[band], ring[i], ring[(i + 1) % ring.Count]);
+        }
+        for (int r = r0; r < r1; r++)
+        {
+            int runBand = -1, runStart = c0;
+            for (int c = c0; c <= c1; c++)
+            {
+                int band = -1;
+                if (c < c1 && !g.IsLand(r, c))
+                {
+                    int over = (g.At(r, c) >= edge ? 1 : 0) + (g.At(r, c + 1) >= edge ? 1 : 0) + (g.At(r + 1, c) >= edge ? 1 : 0) + (g.At(r + 1, c + 1) >= edge ? 1 : 0);
+                    if (over == 4)
+                    {
+                        band = IceMapStyle.Band(g.CellMean(r, c), edge);
+                        Put(band, new List<double[]> { Corner(g, r, c), Corner(g, r, c + 1), Corner(g, r + 1, c + 1), Corner(g, r + 1, c) });
+                    }
+                    else if (over > 0)
+                    {
+                        var poly = IceMapGeometry.FillCell(g, r, c, edge);
+                        if (poly.Count >= 3)
+                        {
+                            Put(0, poly[poly.Count - 1] == poly[0] ? poly.GetRange(0, poly.Count - 1) : poly);
+                            blocks[0].Cells.Add(poly);
+                        }
+                    }
+                }
+                if (band == runBand && (runBand < 0 || c - runStart < RunCells)) continue;
+                if (runBand >= 0) blocks[runBand].Cells.Add(IceMapGeometry.Run(g, r, runStart, c, g.CellLon));
+                runBand = band; runStart = c;
+            }
+        }
+        for (int i = 0; i < blocks.Length; i++)
+        {
+            if (blocks[i] == null) continue;
+            blocks[i].Outline = Rings(sides[i]);
+            p.Bands[i].Add(blocks[i]);
+        }
+    }
+
+    private static double[] Corner(IceMapGrid g, int r, int c) => new[] { g.LatOf(r), g.LonOf(c) };
+    private static long Key(double[] q) => (long)Math.Round((q[0] + 90) * 1e6) * 1000000000L + (long)Math.Round((q[1] + 360) * 1e6);
+
+    // A side drawn once each way lies between two cells and goes.
+    private static void Side(Dictionary<(long, long), List<double[][]>> sides, double[] a, double[] b)
+    {
+        long ka = Key(a), kb = Key(b);
+        if (ka == kb) return;
+        if (sides.TryGetValue((kb, ka), out var back))
+        {
+            back.RemoveAt(back.Count - 1);
+            if (back.Count == 0) sides.Remove((kb, ka));
+            return;
+        }
+        if (!sides.TryGetValue((ka, kb), out var there)) sides[(ka, kb)] = there = new List<double[][]>(1);
+        there.Add(new[] { a, b });
+    }
+
+    // The sides left, end to end as closed rings. All cells turn the same way,
+    // so a hole's ring turns the other way and stays empty.
+    private static List<List<double[]>> Rings(Dictionary<(long, long), List<double[][]>> sides)
+    {
+        var from = new Dictionary<long, Stack<double[][]>>();
+        foreach (var side in sides.Values.SelectMany(l => l))
+        {
+            if (!from.TryGetValue(Key(side[0]), out var at)) from[Key(side[0])] = at = new Stack<double[][]>(1);
+            at.Push(side);
+        }
+        var rings = new List<List<double[]>>();
+        foreach (long start in from.Keys.ToList())
+            while (from[start].Count > 0)
+            {
+                var ring = new List<double[]> { from[start].Peek()[0] };
+                long at = start;
+                do
+                {
+                    if (!from.TryGetValue(at, out var next) || next.Count == 0) break;
+                    var side = next.Pop();
+                    ring.Add(side[1]);
+                    at = Key(side[1]);
+                } while (at != start);
+                rings.Add(ring);
+            }
+        return rings;
     }
 }
 

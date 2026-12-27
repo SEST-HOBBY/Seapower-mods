@@ -34,12 +34,32 @@ static class EditorMapTests
         Check(EditorLand.At(65, 110) == EditorLand.At(65, 470) && EditorLand.At(72, 320), "longitudes wrap");
     }
 
-    static double Area(EditorIcePicture p, bool north) => p.Bands.SelectMany(b => b).Where(r => r[0][0] > 0 == north).Sum(r =>
+    static IEnumerable<List<double[]>> Cells(EditorIcePicture p) => p.Bands.SelectMany(b => b).SelectMany(b => b.Cells);
+    static double Signed(List<double[]> r)   // million km2, holes turn the other way
     {
         double a = 0;
         for (int i = 0; i + 1 < r.Count; i++) a += (r[i + 1][1] - r[i][1]) * (Math.Sin(r[i][0] * Math.PI / 180) + Math.Sin(r[i + 1][0] * Math.PI / 180));
-        return Math.Abs(a) / 2 * Math.PI / 180 * 6371 * 6371 / 1e6;   // million km2
-    });
+        return a / 2 * Math.PI / 180 * 6371 * 6371 / 1e6;
+    }
+    static double Area(EditorIcePicture p, bool north) => Cells(p).Where(r => r[0][0] > 0 == north).Sum(r => Math.Abs(Signed(r)));
+
+    // Each patch's outline holds the same ice as its cells, closed and without a side drawn twice.
+    static void Outlines(EditorIcePicture p, string what)
+    {
+        string K(double[] q) => q[0].ToString("0.#####", CultureInfo.InvariantCulture) + "," + q[1].ToString("0.#####", CultureInfo.InvariantCulture);
+        foreach (var block in p.Bands.SelectMany(b => b))
+        {
+            double cells = block.Cells.Sum(r => Math.Abs(Signed(r))), outline = Math.Abs(block.Outline.Sum(Signed));
+            Check(Math.Abs(cells - outline) < 1e-6 + 1e-3 * cells, what + ": an outline holds its cells, " + outline + " for " + cells);
+            var sides = new HashSet<string>();
+            foreach (var ring in block.Outline)
+            {
+                Check(ring.Count >= 4 && K(ring[0]) == K(ring[ring.Count - 1]), what + ": an outline is closed");
+                for (int i = 0; i + 1 < ring.Count; i++) sides.Add(K(ring[i]) + " " + K(ring[i + 1]));
+            }
+            Check(!sides.Any(s => { var h = s.Split(' '); return sides.Contains(h[1] + " " + h[0]); }), what + ": no side is drawn both ways");
+        }
+    }
 
     static string ice;
     static void Ice()
@@ -55,21 +75,23 @@ static class EditorMapTests
         Check(nm > 10 && nm < 18 && ns > 2 && ns < 8 && ss > 12 && ss < 23 && sm < 6, "the ice covers about what it does on Earth: " + ice);
         Check(march.Grid == null && march.Edge.Count > 0 && march.Heavy.Count > 0, "the whole world at once, with its edge and heavy pack");
         Check(today.Vertices < 30000, "few enough points to follow a turning globe: " + today.Vertices);
-        foreach (var ring in march.Bands.SelectMany(b => b)) Check(ring.All(q => Math.Abs(q[0]) >= 40 && Math.Abs(q[0]) <= 90), "ice only in polar water");
+        foreach (var ring in Cells(march)) Check(ring.All(q => Math.Abs(q[0]) >= 40 && Math.Abs(q[0]) <= 90), "ice only in polar water");
         int onLand = 0, all = 0;
-        foreach (var ring in march.Bands.SelectMany(b => b))
-            for (double w = Math.Floor(ring.Min(q => q[1]) / 2 + 1e-9) * 2; w < ring.Max(q => q[1]) - 1e-9; w += EditorIce.WorldCellLon)   // each cell of a run, by its middle
+        foreach (var ring in Cells(march))
+            for (double w = Math.Floor(ring.Min(q => q[1]) + 1e-9); w < ring.Max(q => q[1]) - 1e-9; w += EditorIce.WorldCellLon)   // each cell of a run, by its middle
             {
                 all++;
-                if (EditorLand.At(Math.Floor(ring.Average(q => q[0])) + 0.5, w + 1)) onLand++;
+                if (EditorLand.At(Math.Floor((ring.Min(q => q[0]) + 1e-9) * 2) / 2 + 0.25, w + 0.5)) onLand++;
             }
         Check(all > 2000 && onLand == 0, onLand + " of " + all + " cells filled lie on land");
+        Outlines(march, "March"); Outlines(today, "December");
 
         Check(EditorIce.Serves(march, S, N, W, E, D(2028, 3, 10).AddHours(5)), "the same day keeps its picture");
         Check(!EditorIce.Serves(march, S, N, W, E, D(2028, 3, 11)), "another day needs its own");
         Check(!EditorIce.Serves(null, S, N, W, E, D(2028, 3, 11)), "nothing drawn yet");
         var near = EditorIce.Picture(74, 80, 20, 40, D(2028, 3, 10), 10, 60);
         Check(near.Grid != null && near.Grid.CellLat < EditorIce.WorldFrom && near.Grid.Land != null, "close in, the view's own finer grid with land left out");
+        Outlines(near, "close in");
         Check(EditorIce.Serves(near, 74.2, 80.2, 20.5, 40.5, D(2028, 3, 10)), "a small pan keeps it");
         Check(!EditorIce.Serves(near, 60, 66, 20, 40, D(2028, 3, 10)) && !EditorIce.Serves(near, S, N, W, E, D(2028, 3, 10)) && !EditorIce.Serves(march, 74, 80, 20, 40, D(2028, 3, 10)), "a far pan or a zoom does not");
         var tropics = EditorIce.Picture(5, 25, 100, 130, D(2028, 3, 10), 10, 60);
@@ -209,7 +231,7 @@ static class EditorMapTests
         var text = new StringBuilder();
         void Put(string name, List<List<double[]>> lines) { foreach (var l in lines) text.AppendLine(name + " " + string.Join(" ", l.Select(q => q[0].ToString("0.###", CultureInfo.InvariantCulture) + "," + q[1].ToString("0.###", CultureInfo.InvariantCulture)))); }
         var p = EditorIce.Picture(-90, 90, -180, 180, date, 10, 60);
-        for (int i = 0; i < p.Bands.Length; i++) Put("band" + i, p.Bands[i]);
+        for (int i = 0; i < p.Bands.Length; i++) Put("band" + i, p.Bands[i].SelectMany(b => b.Outline).ToList());
         Put("edge", p.Edge); Put("heavy", p.Heavy);
         foreach (string n in new[] { "Rain", "Thunder", "Fog", "Gale" }) Put(n, of(n));
         File.WriteAllText(file, text.ToString());

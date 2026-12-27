@@ -1,0 +1,476 @@
+{
+ "_comment": "MNO 1.2.12 as an update of the published MNO 1.2.11 Workshop item 3849057685. files: the 65 files 1.2.12 writes (14 of them new), with their SHA-256. delete: none. baseline: the 1.2.11 bytes of the ones it replaces.",
+ "format": 4,
+ "release": "1.2.12",
+ "item": "3849057685",
+ "over": "1.2.11",
+ "files": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "76bb2c9792f9fa99df6b150eea792e901ba60b7d01b75e904e45ad5deac2a31c"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "0f0ad6d2abfa6c8dd911a6340fa63d8a38dce6ab5a9742704143347be580e657"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "eb097f7451dece55a8785b733393db5f46e70ad67462ceb291752c94b5c0f874"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "6a1ad9793633d07c86f89b1cc75c40d1c38c76ff6af2f90c768b724eb4213d8a"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "865cb461b8e623019265090c0fac24bcfc49a094b64fa550ef216ea36fd13e88"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "5a43012eae39176e261a0b299497ec461ac3551bb179f9aeb48c5112dabaef11"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "5ae100b0c6dc3a1ba934661eac327c782fe2a19549cd3879d596690c3575d99b"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "e21782138cb630c25ad35476f23081d13d04850a7c734fc167c9748e33faccf9"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "e03e986e323fd3b7318e8de15f16737caccbf7d28cdfe22a17fcac253e3c3bf1"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "2c684aefcfca99c736324cb0916675c7c5623a1894ac5cafec9c0f5bbc5e39f9"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "f6fb239c9c04673e4794a045bd8e0cfad3aa82083cd93ca4d2e115c88fc0bfa3"
+  },
+  {
+   "path": "gco_commanders/mno_belgian_04.jpg",
+   "sha256": "4dc01a2e2feff4c0ec084ba17061241e568dccf74792e8a7d444578351ac58f7"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_02.jpg",
+   "sha256": "3a8bcdb3115365c432949fcd929f6900a74fb37cd9f2a69a785a0bd58aeb17f8"
+  },
+  {
+   "path": "gco_commanders/mno_indonesian_07.jpg",
+   "sha256": "a0a232a9e1389f4bdeb60c5188f6aaf554d9168ece7a12146ee752e760963904"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_01.jpg",
+   "sha256": "d7a2823ad1c761534115c6d16b5e626dae42ba99cae332a0134328efce74e0c4"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_02.jpg",
+   "sha256": "bc960852f8e1ececc577185ad19f67f6188ad3a839790ac229dd4c04064608b6"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_03.jpg",
+   "sha256": "11e0880cee8c70d20e2750797d7f1e66b68f3de799a3945f4df3b4bc0bd43124"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_04.jpg",
+   "sha256": "8862bb4b04d9beef4a089e18e7abaa65db7f996a4c63ac54530a0248eada8808"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_01.jpg",
+   "sha256": "2dc18f16791a727fc733bf1695a1afbba084a20db81c1e88bb44a15d6d004222"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_02.jpg",
+   "sha256": "24da0f991750d8b93db2522d338006056b3b3729976847f7b7bb5368a953d275"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_03.jpg",
+   "sha256": "88d4e9768d29b2976fa765183bfb6b9d637b6183b2bd9825e1eebb578f85f223"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_04.jpg",
+   "sha256": "64c2d2434b6824ad63537ff59f367f5b1099eeb163c63786e70818f6bc6e6628"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_05.jpg",
+   "sha256": "70d87568e6df2ce4f8a7af31a2eebad77eddf422d34d37f4b8b17dd0362a8209"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_06.jpg",
+   "sha256": "6bcb1d3f98ec6030a7a09defeb5266ac8ebf3ff3e992ff385480a2c3a216ca6e"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_07.jpg",
+   "sha256": "26b0500ae8401d6ca132caec5211d2d4ee188ed3a21a4e92e3bd1c18650840e3"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_01.jpg",
+   "sha256": "c7c637e3f30a3392114a7c2c5f92fb958c9318c6e12079ee7cce9abea5446866"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_02.jpg",
+   "sha256": "d89eba7242201c2bde93b712ce382ea43a26f6f6a9ae566fc897bd145361b9f0"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_03.jpg",
+   "sha256": "c9538e72417b6881ec513e48d8f138f91fee359a48888ede96717cd6c3b80226"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_04.jpg",
+   "sha256": "507a99bf48fd8c0ecfc457bc791f6008816c47a86272c3ee8156ed8729853c0f"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_05.jpg",
+   "sha256": "0db8eb8a5c302bdbc4042d3cb7fa781d73af4252a0c095a1be772ba01ddb70c9"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_06.jpg",
+   "sha256": "62404aaa69d902e4a235e622b040f05c7002015496c056152caade61a62ab9d6"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_07.jpg",
+   "sha256": "561ee30f66c2f173703e18be367792d4ba0a7dda41f06841566cf2291edbef0f"
+  },
+  {
+   "path": "gco_commanders/mno_kuwaiti_03.jpg",
+   "sha256": "181dcc492aebeaf300125b3b562eace313a546cb82fddd502bd8804aaeef4b72"
+  },
+  {
+   "path": "gco_commanders/mno_kuwaiti_06.jpg",
+   "sha256": "b12fdb89000eab48f48d2441988f44326da48b23731708841b5dc8d6c8b880a6"
+  },
+  {
+   "path": "gco_commanders/mno_kuwaiti_07.jpg",
+   "sha256": "e503de82bb6e33def7aadd7caa90b6c93f1a47b224e161eec1ae89792dfe3c01"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_06.jpg",
+   "sha256": "734c09def68e48613008d3dd6560f921b9ed298c9af2651d79e96665f76cf119"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_07.jpg",
+   "sha256": "ac603e806245bc885ac2f8cb1ad2fd059bb4e7b3a8569ade26c7f44f286d6864"
+  },
+  {
+   "path": "gco_commanders/mno_plan_05.jpg",
+   "sha256": "4310b43afcc3dd1fc42af6a68c953c3df2f27b12f40c33110d7c7ba88994a04c"
+  },
+  {
+   "path": "gco_commanders/mno_qatari_01.jpg",
+   "sha256": "ecfdac53b27812621189d9cb09bcc2fdae23a5380963e43b5308a96545d93f24"
+  },
+  {
+   "path": "gco_commanders/mno_qatari_06.jpg",
+   "sha256": "61409fdfb2871a96d8b8d7cf457c63e73a42ec8dab7a447d5ffede47b0dd5957"
+  },
+  {
+   "path": "gco_commanders/mno_qatari_07.jpg",
+   "sha256": "7bae7f29bdf8751a8533898b1d75a2da2a62d9b3550cdeee5aea7afc87c143c8"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_01.jpg",
+   "sha256": "b5ffd5daacd810cdd4b6cb3397b544c20c5f359c8607585fc848a630e29d9ac9"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_02.jpg",
+   "sha256": "58d0a05ef17d28fb5de8ba1630d7a6ed0aa373b96b87187e25e9538961fd73bd"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_03.jpg",
+   "sha256": "c4e2e994ff6d0268aaa50de57be09b77543aa2d878e8c7ddc152036f21c36318"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_04.jpg",
+   "sha256": "1c97142d2d72b24944b0ca9fadd228017b771a3031771db47c5e9deb89e8fa06"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_05.jpg",
+   "sha256": "3fe099a55f873c291e620942e838b63c3c36761ccafbef2d51308607d0581e32"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_06.jpg",
+   "sha256": "fb35ae62b00d5cab14a093265dbfe264be49b0f31b4bfeed22f206d6b41ec33b"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_07.jpg",
+   "sha256": "a480aa775978f73c71fb1a76328ed9de23a5a7be18fd96a52c4d48a0763818a0"
+  },
+  {
+   "path": "gco_commanders/mno_saudi_06.jpg",
+   "sha256": "0901f69bf981e70f3049170aa665eaee10225da5ddfd49a689e4064ea992ee86"
+  },
+  {
+   "path": "gco_commanders/mno_saudi_07.jpg",
+   "sha256": "8c93db23c5cedbf65dda4d1d6c83e8a3eb165f6b29a4399c4f62fdfa3907462e"
+  },
+  {
+   "path": "gco_commanders/mno_uae_01.jpg",
+   "sha256": "0132ea730c8e4615090e9b72160a3502ab5a85a40e204035eeaf05f1f65cfb18"
+  },
+  {
+   "path": "gco_commanders/mno_uae_06.jpg",
+   "sha256": "bcdb83da77d8923585db76740504b14060d201dcb77833001ba067871230447c"
+  },
+  {
+   "path": "gco_commanders/mno_uae_07.jpg",
+   "sha256": "58a26ecba73d9f4f086a34a1d88703478ca4de348bff3199642710716dd846bb"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "75bc2363b12ce92f35b782226160074393a6bc4f7668b0e458d213083654f9cb"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "a6ecbd12e715a291eef5b1e209115d2715c0dff3f8137b63104f467f12e05a8e"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "8205b01bec07801b5e4aecf6cff180c4f115a80273394ad8f77385171ab839f9"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "e8ada63433c5b131ff0e43679ec68c34bcc6fa683f5fed377036632df2961025"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "2f59a55369eef72b7876235163ca7a650e69a1a8c9ce37fee0e397b9f2a7ace1"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "3eccb8adfa12d3d1b0015eeb2bd0065ebeb720ebeb7fa24fabb6e1b13e6283d4"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "de5d58258879b26a3fd71a50af2045d727558529ddcba63807763eb77959a18c"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "920a7310ce635279f464fdeeca64d8901dcead3d60f110add0a26cdcd0d8e066"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "6cf9e6514ce374ff83ee56b8dc48d2f1c3238e559804cc91436ae14e9bb5d64f"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "20c1342f7f14387b66137a0b2c674c18cdc62e2ed916225c7c56e61f36e949c2"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "714e1d5bd1250417f4d2be067ea10b92ba4d7767b7d58adfab96fa19cb79fd0f"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "74cbead6c62a368289b29dda207878de9679549daf3a37ef6aeea4083eda184c"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "1cd1de4aa0ead47a6a96137830335a35e6fb90f19eb3f8f4214ba36f8a5b726c"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "a84e479e949c23aae5fdba94cea39ac9f7c8f8db39cc3c5dbf74c917a486d14b"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "be66def49a2a31cca920554bd34a0450d18c5d17245fe98680efa375e72186c0"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "e9edc6a4b0cc6faed74350f80a646b0d380b9cb9a84a739309c6ef2da290a45b"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "a7144e5c98dfeb2d9a229859a99e83fddadb51d94e91e7b9d02a0c7ffed6f753"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "754b5703dfabf69d84bea9e372139968822d08464e0be49c65294b9948894d26"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "52410f9be52806c8b3684b8d33c6d575083399669c463a9db451a016ef6280c8"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "6c87496a3a0f846d6c5105c3a835279b77fcf6f08bf7e1adc2de6a13361ac951"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "65db1ee626dd15aa4b31613b7783d651f8d3b78bb9902d0f059f05f2314113b0"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "93b4ae699cfd9f3fee3e8d2f2d7187e2f5b5e97f87cbb6576e770fc5c4300779"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "cb6aa621ff34b9d6913e2eedfea8f2b9f885d8b4287dff293a0084db04d9e36a"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_02.jpg",
+   "sha256": "09b4c7628563bb13030f804047ab756af796d6d79bb98397f5541e9e0bdbaa8b"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_02.jpg",
+   "sha256": "6061e875d01957d0f620c660ece7120ee3e8a23ad034679ebf794c5e91f17c30"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_03.jpg",
+   "sha256": "47c439b07a5ec4d5e225a8c90e8965632438f6591ac71e1a089abca44deb4dfc"
+  },
+  {
+   "path": "gco_commanders/mno_iranian_04.jpg",
+   "sha256": "95a6ac58f3b1fa37007444f04ba5bb0b670b6687890fdeea0f907b18e61d180a"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_01.jpg",
+   "sha256": "be1d85f3ccbc27379f4ac94f95489bf11ccac6341a8458d5a11aa136e3c1c581"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_02.jpg",
+   "sha256": "e81c4639f6d03e4e8467960b4c2b46e56f9fa8e8fb5ca7b781a63775f6847024"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_03.jpg",
+   "sha256": "f54aaab423dfbbc240ddd1558ba9bf7b6353418fc723b81899be6570878302cd"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_04.jpg",
+   "sha256": "6a091dfd6a1c3fce5536a2c88d0d13e562d0ebd4658bbdc3adaa30f388662f79"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_05.jpg",
+   "sha256": "e0e6913fef9343bf281234ab64fa17aa3f605a3005edefa0ad1a5d717a1275bd"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_06.jpg",
+   "sha256": "087fa20a3bd203427d6aafcd442cbe16c66b25d54c093cf1518974cb1c1af11e"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_07.jpg",
+   "sha256": "91666241d59b82c27f240fe9fedb91f2295945637c860ba464361a973c1785f1"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_01.jpg",
+   "sha256": "c5ab9a2f41a1876cc7fab44d798a94ece5b0a794e4696577d7df7295c40828cc"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_02.jpg",
+   "sha256": "96c6e4cd2f4412897fd8ecc73366fb1d3dfb8bf2b5fb9b66c5718681aae4b42c"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_03.jpg",
+   "sha256": "36402472c36cf88dbe0f50a21b28070a193be389a096b805303471f24fea2965"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_04.jpg",
+   "sha256": "2ca3b2bb8d77c3adcae94c1e5217b8ac532823e15c35ec702ce580cdaa8ac163"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_05.jpg",
+   "sha256": "971758e1693580b3aaebbf046c19720dddcf27a5a71951fc34a0f52b20adaaf4"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_06.jpg",
+   "sha256": "b57a35611b83f1c8a1a136257ad43e2dfac36680bf7d4c34337931a002a43dd7"
+  },
+  {
+   "path": "gco_commanders/mno_kpan_07.jpg",
+   "sha256": "dbc323fdaaad12984e0a6b8703d35c648ec16051c3f874d308160d4df893fa61"
+  },
+  {
+   "path": "gco_commanders/mno_kuwaiti_06.jpg",
+   "sha256": "44c6085ce3ccfa45f8b04329a83db1c88896839732a4a20cfeca4354e8500d8c"
+  },
+  {
+   "path": "gco_commanders/mno_kuwaiti_07.jpg",
+   "sha256": "bb5c2b0a88eeda0a165a7ca584dfa19768e2c682d0c00cdcf78aaed8ca3a397b"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_06.jpg",
+   "sha256": "e54165e1a31c80b05b621ec1afd166408b428645f62786be8bfc3e312733c5f7"
+  },
+  {
+   "path": "gco_commanders/mno_plan_05.jpg",
+   "sha256": "634bbfbaf2f3ecfa1ac1713408c487e26eb873d09e26a5f23d24820f1523950e"
+  },
+  {
+   "path": "gco_commanders/mno_qatari_06.jpg",
+   "sha256": "9c365b0691400ab71f1e9b8bcc47ceb7eab8c9fef23e2a8da732e877f4b69090"
+  },
+  {
+   "path": "gco_commanders/mno_qatari_07.jpg",
+   "sha256": "1e2161c59efc7b151e6ad7a85b495e257bb18c508c17e193c2e9dc8acc0d3d40"
+  },
+  {
+   "path": "gco_commanders/mno_saudi_06.jpg",
+   "sha256": "60871113ad9c6142f01de43afc4d70ef9e60ea066b2a836caafa097b2d62884b"
+  },
+  {
+   "path": "gco_commanders/mno_saudi_07.jpg",
+   "sha256": "c98c829a0c468714fc3aa669643dbec488575346ec11611fcf0876e6487c2889"
+  },
+  {
+   "path": "gco_commanders/mno_uae_06.jpg",
+   "sha256": "a3d2613aeccfe34c9d76c877b900cabed894ddca252b530f19848530b2d1b295"
+  },
+  {
+   "path": "gco_commanders/mno_uae_07.jpg",
+   "sha256": "4ee0845ef169858f3449f77abf67e0824887e5d4ce5e114cc15e75d387cc1e2f"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "becf82e44c5c9e5e01368ebef366d1a3604acecd52c7a8f47bc13bd28519457b"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "dc19afa669fd39a23d79f431efb796829d6b2da0d67587720a24505e4c47c8ca"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "55e0d05a860bb159940f0543f2227a731387234e39cc630e0c646538e58ec8f8"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "d486eb0995cfe4a0ae0da5f9c0fddc2e9c83bbf06e020781fdb7070419d7b51c"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "0df5e3b29a5b03c4a3caa7340a7d725593a153b448e50f01b2aa035376cdfe49"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "33f2c4ca2914fb4145150e1b7869398022e52ae56f5fdaf32a5ec1941f88ba3f"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "f57c2299f92b7ae7bbcb6a7dd8174081ecb0cc76df1cbee7faa7ef0de58edfac"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "ca78b1ceba6f3fac00a15e9c36f8d386069e62b9b3c485cb0b8da554f05f328b"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "f85ce1b8f91ab23215cac00f7c917832e0e63396fa59bbf624bea8b5390e05c0"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "8d531b9f43c108aa4a2399d8bbc7d446b0ba8f614c089a6855e98c3dde667db0"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "b5ed3dc7a652496254f8aa2f35fb39a6d908dd5df847962c5f4953c8c5e46f79"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "840884afe92dde637276ecbc0b3255642eb842c69806639297f14fbf64062091"
+  }
+ ]
+}

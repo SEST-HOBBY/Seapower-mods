@@ -1,10 +1,9 @@
 # Weather in the mission editor
 
 WX symbols are in MNO since 1.2.7. The editor's own ice and weather map (the
-next section) is for the update after 1.2.11 and has not been run in the game
-yet: what is said of it comes from the review tests under Mono
-(`editor-sea-ice-and-weather`, `placed-weather`) and from reading the game's
-code (0.9.3-261216b).
+next section) is in MNO since 1.2.12, on the stable Public Beta (played on
+0.9.3-261216b, 27 December 2026; review tests `editor-sea-ice-and-weather` and
+`placed-weather`).
 
 The owner's ask (25 Dec 2026): bring MNO's weather into the scenario editor,
 in a way that is effective, enjoyable and realistic. His choices the same day:

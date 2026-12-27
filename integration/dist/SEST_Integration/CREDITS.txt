@@ -39,7 +39,7 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
 map data (naturalearthdata.com, public domain).
 
-The 294 painted commander portraits in gco_commanders were
+The 308 painted commander portraits in gco_commanders were
 generated with Google Gemini by SocRefleX27 / SEST-DEV. The
 officers are invented and show no real person.
 

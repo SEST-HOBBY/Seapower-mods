@@ -8625,7 +8625,7 @@
    },
    "blue Spain": {
     "ships": 43,
-    "aircraft": 32
+    "aircraft": 34
    },
    "blue Germany": {
     "ships": 26,
@@ -9461,6 +9461,8 @@
   "spa_f104g": "Role Fighter, second generation",
   "spa_f1c": "Role Fighter, third generation",
   "spa_f1e": "Role Fighter, third generation",
+  "spa_ha-200": "Role Bomber, catalogue price USD 1.9M (x0.50)",
+  "spa_ha-220": "Role Attack, catalogue price USD 1.9M (x0.50)",
   "spa_md500": "Role ASW, catalogue price USD 2.2M (x0.50)",
   "spa_mirage_iii": "Role Fighter, second generation",
   "spa_p-3a": "Role MPA, catalogue price USD 70.0M (x1.17)",
@@ -10577,8 +10579,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1798,
-  "values": 1798,
+  "catalogue": 1800,
+  "values": 1800,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

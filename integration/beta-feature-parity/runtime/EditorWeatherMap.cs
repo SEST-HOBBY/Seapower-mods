@@ -627,13 +627,27 @@ internal static class EditorWeatherMap
                 if (rings != null) foreach (var ring in rings) IceMapGeometry.AppendRing(data, ring, project, jump);
                 path.Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString()) { FillRule = Noesis.FillRule.Nonzero };
             }
+            // The fill of a band: each patch as one outline, or cell by cell where the globe's limb cuts it.
+            void Fill(Noesis.Path path, List<EditorIceBlock> blocks)
+            {
+                var data = new StringBuilder();
+                if (blocks != null)
+                    foreach (var block in blocks)
+                    {
+                        int before = data.Length;
+                        if (block.Outline.All(ring => IceMapGeometry.AppendRing(data, ring, project, jump))) continue;
+                        data.Length = before;
+                        foreach (var ring in block.Cells) IceMapGeometry.AppendRing(data, ring, project, jump);
+                    }
+                path.Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString()) { FillRule = Noesis.FillRule.Nonzero };
+            }
             void Lines(Noesis.Path path, IEnumerable<List<double[]>> lines)
             {
                 var data = new StringBuilder();
                 if (lines != null) foreach (var line in lines) StormMapGeometry.AppendPolyline(data, line, project, jump);
                 path.Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString());
             }
-            for (int i = 0; i < band.Length; i++) Rings(band[i], showIce ? ice?.Bands[i] : null);
+            for (int i = 0; i < band.Length; i++) Fill(band[i], showIce ? ice?.Bands[i] : null);
             Lines(heavy, showIce ? ice?.Heavy : null);
             Lines(edge, showIce ? ice?.Edge : null);
             Rings(worldRain, showWorld ? world?.Rain : null);
