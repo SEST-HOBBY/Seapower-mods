@@ -135,19 +135,19 @@ def shoreline(folder, window):
     return unary_union(level[1]).difference(unary_union(level[2]))
 
 
-def channel(way, heights, c0, r0):
-    """Points of the game's terrain edits within CHANNEL_M of the way, where land or shallows are near."""
+def channel(way, heights, c0, r0, wide=CHANNEL_M):
+    """Points of the game's terrain edits within this many metres of the way, where land or shallows are near."""
     made = {}
     for (lat1, lon1), (lat2, lon2) in zip(way, way[1:]):
         east, north = METRES * math.cos(math.radians((lat1 + lat2) / 2)), METRES
         dx, dy = (lon2 - lon1) * east, (lat2 - lat1) * north
-        x0, x1 = ((lon + 180) * 240 - 2 for lon in (min(lon1, lon2) - CHANNEL_M / east, max(lon1, lon2) + CHANNEL_M / east))
-        y0, y1 = ((90 - lat) * 240 - 2 for lat in (max(lat1, lat2) + CHANNEL_M / north, min(lat1, lat2) - CHANNEL_M / north))
+        x0, x1 = ((lon + 180) * 240 - 2 for lon in (min(lon1, lon2) - wide / east, max(lon1, lon2) + wide / east))
+        y0, y1 = ((90 - lat) * 240 - 2 for lat in (max(lat1, lat2) + wide / north, min(lat1, lat2) - wide / north))
         for y in range(math.ceil(y0), math.floor(y1) + 1):
             for x in range(math.ceil(x0), math.floor(x1) + 1):
                 px, py = ((x + 2) / 240 - 180 - lon1) * east, (90 - (y + 2) / 240 - lat1) * north
                 along = min(1, max(0, (px * dx + py * dy) / (dx * dx + dy * dy)))
-                if math.hypot(px - along * dx, py - along * dy) > CHANNEL_M:
+                if math.hypot(px - along * dx, py - along * dy) > wide:
                     continue
                 # The same place between the points of the height grid.
                 right, down = (x + 1) / 2 - c0, (y + 1) / 2 - r0

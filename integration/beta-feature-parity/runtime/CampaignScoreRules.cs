@@ -16,7 +16,8 @@ namespace Sest.RuntimeFixes;
 // world war then score alike.
 //
 // An opinion runs from -100 (Red's friend) to +100 (Blue's friend). DCM knows
-// two sides, so a friendly country gives credits and reports; it never fights.
+// two sides, so a friendly country gives credits and reports. One that stays a
+// partner for some days joins the war on that side (Muster, WorldNeutrals.cs).
 internal sealed class CampaignScore
 {
     internal const string Blue = "blue", Red = "red";
@@ -29,6 +30,7 @@ internal sealed class CampaignScore
     internal const double NeutralShip = -40, NeutralBoat = -20;
     internal const double CoastBattle = -5, CoastWon = 10;
     internal const double FriendDay = 2;
+    internal const double Ally = 50;             // a neutral country that joins the war on the side
     internal const double NuclearFirst = -300, NuclearMissile = -50; // the side that uses them, first of all and for each
 
     // Opinions.
@@ -39,21 +41,25 @@ internal sealed class CampaignScore
     internal const double Friend = 40, Partner = 75;
     internal const int FriendPay = 10, PartnerPay = 20, PayLimit = 100;
     internal const double CoastNm = 100, OutcryNm = 300, FlagNm = 60, ReportNm = 150;
+    // Joining the war: a country at JoinAt (WorldNeutralsJoinAt) says so and comes in JoinDays later unless it
+    // falls below; no more than JoinMost at a time, JoinGap days apart.
+    internal static double JoinAt = Partner;
+    internal const int JoinDays = 3, JoinGap = 3, JoinMost = 2;
     private const int Lines = 12;
 
     internal sealed class Tally
     {
         // Lost and Arrived are shares of the side's own need, with the tonnes beside them.
-        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First;
+        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies;
         internal double[] All
         {
-            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First };
+            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies };
             set
             {
                 double V(int i) => i < value.Length ? value[i] : 0;
                 Lost = V(0); LostT = V(1); Arrived = V(2); ArrivedT = V(3); Destroyed = V(4);
                 Ships = V(5); Boats = V(6); Coast = V(7); CoastWins = V(8); FriendDays = V(9);
-                Taken = V(10); Abandoned = V(11); Nuclear = V(12); First = V(13);
+                Taken = V(10); Abandoned = V(11); Nuclear = V(12); First = V(13); Allies = V(14);
             }
         }
     }
@@ -61,6 +67,9 @@ internal sealed class CampaignScore
     internal readonly Dictionary<string, Tally> Sides = new Dictionary<string, Tally> { [Blue] = new Tally(), [Red] = new Tally() };
     internal readonly SortedDictionary<string, double> Opinions = new SortedDictionary<string, double>(StringComparer.Ordinal);
     internal readonly List<string> Recent = new List<string>();
+    // Countries about to join: the side, and the day they do.
+    internal readonly SortedDictionary<string, KeyValuePair<string, DateTime>> Ready = new SortedDictionary<string, KeyValuePair<string, DateTime>>(StringComparer.Ordinal);
+    internal DateTime LastJoin;
     internal DateTime Since, Day, Watch;
     internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
     internal LandWish Land = new LandWish(); // the player's wish for free divisions (LandWarRules.cs), kept with it
@@ -91,6 +100,7 @@ internal sealed class CampaignScore
         Add("Battles off neutral coasts: " + t.Coast + ", won " + t.CoastWins, CoastBattle * t.Coast + CoastWon * t.CoastWins);
         Add("Nuclear missiles used by us: " + t.Nuclear + (t.First > 0 ? ", and used first" : ""), NuclearMissile * t.Nuclear + NuclearFirst * t.First);
         Add("Neutral countries on our side: " + t.FriendDays.ToString("0", CultureInfo.InvariantCulture) + " country-days", FriendDay * t.FriendDays);
+        Add("Neutral countries that joined the war with us: " + t.Allies, Ally * t.Allies);
         return parts;
     }
 
@@ -205,6 +215,38 @@ internal sealed class CampaignScore
         foreach (string side in Sides.Keys) Sides[side].FriendDays += Friends(side).Count;
     }
 
+    // ---- Joining the war ---------------------------------------------------
+
+    // One day: who has become ready to join, who no longer is, and who comes in
+    // today. may: whether a country can go to war on a side at all.
+    internal List<string> Muster(DateTime day, Func<string, string, bool> may, out List<string> ready, out List<string> cooled)
+    {
+        cooled = new List<string>(); ready = new List<string>();
+        foreach (string n in Ready.Keys.ToList())
+            if (Opinion(n, Ready[n].Key) < JoinAt || !may(n, Ready[n].Key)) { cooled.Add(n); Ready.Remove(n); }
+        foreach (string n in Opinions.Keys)
+        {
+            string side = Opinions[n] >= JoinAt ? Blue : Opinions[n] <= -JoinAt ? Red : null;
+            if (side == null || Ready.ContainsKey(n) || !may(n, side)) continue;
+            ready.Add(n);
+        }
+        foreach (string n in ready) Ready[n] = new KeyValuePair<string, DateTime>(Opinions[n] > 0 ? Blue : Red, day.AddDays(JoinDays));
+        cooled = cooled.Where(n => !Ready.ContainsKey(n)).ToList();
+        if (day < LastJoin.AddDays(JoinGap)) return new List<string>();
+        return Ready.Where(p => p.Value.Value <= day).OrderBy(p => p.Value.Value).ThenByDescending(p => Math.Abs(Opinions[p.Key])).ThenBy(p => p.Key, StringComparer.Ordinal)
+            .Take(JoinMost).Select(p => p.Key).ToList();
+    }
+
+    // It is in the war: no opinion any more, and a gain for its side.
+    internal void Join(string nation, string side, DateTime at)
+    {
+        Ready.Remove(nation); Opinions.Remove(nation);
+        LastJoin = at.Date;
+        if (!Sides.TryGetValue(side, out var t)) return;
+        t.Allies++;
+        Note(at, WorldSidesRules.Name(nation) + " joined the war", side, Ally);
+    }
+
     internal List<string> Friends(string side) => Opinions.Keys.Where(n => Opinion(n, side) >= Friend).ToList();
     internal int Pay(string side) => Math.Min(PayLimit, Friends(side).Sum(n => Opinion(n, side) >= Partner ? PartnerPay : FriendPay));
 
@@ -234,7 +276,8 @@ internal sealed class CampaignScore
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
-        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["land"] = Land.Save()
+        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["land"] = Land.Save(),
+        ["ready"] = Ready.ToDictionary(p => p.Key, p => (object)new List<object> { p.Value.Key, Text(p.Value.Value) }), ["lastJoin"] = Text(LastJoin)
     };
 
     internal static CampaignScore Load(Dictionary<string, object> kept)
@@ -246,6 +289,10 @@ internal sealed class CampaignScore
         score.Recent.AddRange(((List<object>)kept["recent"]).Cast<string>().Take(Lines));
         if (kept.TryGetValue("nuclear", out object nuclear)) score.Nuclear = NuclearRules.Load((Dictionary<string, object>)nuclear);
         if (kept.TryGetValue("land", out object land)) score.Land = LandWish.Load((Dictionary<string, object>)land);
+        if (kept.TryGetValue("ready", out object ready))
+            foreach (var p in (Dictionary<string, object>)ready)
+                if (p.Value is List<object> call && call.Count == 2) score.Ready[p.Key] = new KeyValuePair<string, DateTime>((string)call[0], Time(call[1]));
+        if (kept.TryGetValue("lastJoin", out object last)) score.LastJoin = Time(last);
         return score;
     }
 

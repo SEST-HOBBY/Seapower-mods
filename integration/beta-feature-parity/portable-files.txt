@@ -5,6 +5,7 @@
 
 # Written by hand
 AuthorImages.cs
+BaseAlertRules.cs
 BaseDamageRules.cs
 BattleAirSectionRules.cs
 CableTapSidecar.cs
@@ -41,6 +42,7 @@ MapCursorRules.cs
 Metoc.cs
 MetocLive.cs
 MissionEndRules.cs
+MissionStormRules.cs
 MissionWeatherMapRules.cs
 MissionWeatherRules.cs
 PalletStrikesRules.cs
@@ -63,6 +65,7 @@ UnitYearsTable.cs
 UnrepHandoffRules.cs
 WeatherGridRules.cs
 WeatherGrids.cs
+WeatherPictureRules.cs
 WorldShipyardYears.cs
 ZoneSensorRules.cs
 

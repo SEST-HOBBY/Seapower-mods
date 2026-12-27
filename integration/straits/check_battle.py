@@ -7,8 +7,8 @@ December 2026: "are we sure that they are wide enough for ships to get through")
 A battle does not use the height grid as it is. The game (0.9.3) turns it into a
 flat map around the battle's centre, 930 m from point to point, puts a point
 between each two, smooths the low ground, and lays the terrain edits over that:
-its own chunk_*.dat files, then the "channel" of canals.json (Straits.cs). A ship
-stops where its hull meets that ground. This repeats those steps from the game's
+its own chunk_*.dat files, then the "channel" of canals.json and turns.json
+(Straits.cs). A ship stops where its hull meets that ground. This repeats those steps from the game's
 code for battles at chance places within 1.5 degrees, and finds the widest way
 from sea to sea with DRAUGHT metres of water. --game measures the game alone.
 Exits with 1 when a passage leaves less than LEAST metres.
@@ -161,7 +161,9 @@ def widest(heights, step, start, end):
     return round(2 * low)
 
 
-def measure(folder, way, water, edits, battles):
+def grounds(folder, way, water, edits, battles, seed=1):
+    """The ground around a way in battles at chance places: each battle's map and its mesh, whose
+    first point is point (i, j) of that map's corners; two mesh points to each of the map's."""
     lats, lons = np.array(way).T
     south, north, west, east = lats.min() - 0.05, lats.max() + 0.05, lons.min() - 0.08, lons.max() + 0.08
     heights, c0, r0 = terrain(folder, west - 0.15, south - 0.15, east + 0.15, north + 0.15)
@@ -169,8 +171,8 @@ def measure(folder, way, water, edits, battles):
     for x, y, metres in water:
         if 0 <= y - r0 < heights.shape[0] and 0 <= x - c0 < heights.shape[1]:
             heights[y - r0, x - c0] = min(metres, heights[y - r0, x - c0])
-    chance = np.random.default_rng(1)
-    middle, found = way[len(way) // 2], []
+    chance = np.random.default_rng(seed)
+    middle = way[len(way) // 2]
     for _ in range(battles):
         battle = Battle(middle[0] + chance.uniform(-1.5, 1.5), middle[1] + chance.uniform(-2.5, 2.5), float(chance.choice([150, 300, 600, 2500])))
         box = np.array([(a, b) for a in (south, (south + north) / 2, north) for b in (west, (west + east) / 2, east)])
@@ -180,26 +182,42 @@ def measure(folder, way, water, edits, battles):
         lat, lon = battle.place(i * battle.step - battle.extent, j * battle.step - battle.extent)
         mesh = ground(ndimage.map_coordinates(heights, [(90 - lat) / STEP - 0.5 - r0, (lon + 180) / STEP - 0.5 - c0], order=1, mode="nearest"))
         i, j = np.meshgrid(i0 + np.arange(mesh.shape[1]) / 2, j0 + np.arange(mesh.shape[0]) / 2)
-        mesh = laid(mesh, *battle.place(i * battle.step - battle.extent, j * battle.step - battle.extent), edits)
+        yield battle, laid(mesh, *battle.place(i * battle.step - battle.extent, j * battle.step - battle.extent), edits), i0, j0
+
+
+def measure(folder, way, water, edits, battles):
+    lats, lons = np.array(way).T
+    found = []
+    for battle, mesh, i0, j0 in grounds(folder, way, water, edits, battles):
         x, y = ((v + battle.extent) / battle.step for v in battle.flat(lats[[0, -1]], lons[[0, -1]]))
-        found.append(widest(mesh, battle.step / battle.stretch(*middle) / 2, *((2 * (b - j0), 2 * (a - i0)) for a, b in zip(x, y))))
+        found.append(widest(mesh, battle.step / battle.stretch(*way[len(way) // 2]) / 2, *((2 * (b - j0), 2 * (a - i0)) for a, b in zip(x, y))))
     return found
+
+
+def passages():
+    """Every strait and canal: name, its way as traced, the points set to water, its channel in a battle."""
+    straits = json.loads((HERE / "straits.json").read_text(encoding="utf-8"))["straits"]
+    canals = json.loads((HERE / "canals.json").read_text(encoding="utf-8"))["passages"]
+    turns = HERE / "turns.json"
+    more = {p["name"]: p.get("channel", []) for p in json.loads(turns.read_text(encoding="utf-8"))["passages"]} if turns.is_file() else {}
+    return ([(s["name"], fairway(s), s["water"], more.get(s["name"], [])) for s in straits]
+            + [(p["name"], p["way"], p["water"], p.get("channel", [])) for p in canals])
+
+
+def widened(own, channel):
+    """The game's own terrain edits with a channel over them, as Straits.cs adds it."""
+    return {**own, **{(x, y): min(float(deepened(np.float64(m))), own.get((x, y), 0)) for x, y, m in channel}}
 
 
 def main():
     words = [a for a in sys.argv[1:] if a != "--game"]
     folder, battles, alone = Path(words[0]), int(words[1]) if len(words) > 1 else 12, "--game" in sys.argv
     own = game_edits(folder)
-    straits = json.loads((HERE / "straits.json").read_text(encoding="utf-8"))["straits"]
-    canals = json.loads((HERE / "canals.json").read_text(encoding="utf-8"))["passages"]
     short = []
-    for name, way, water, channel in ([(s["name"], fairway(s), s["water"], []) for s in straits]
-                                      + [(p["name"], p["way"], p["water"], p.get("channel", [])) for p in canals]):
-        edits = dict(own)
+    for name, way, water, channel in passages():
+        edits = dict(own) if alone else widened(own, channel)
         if alone:
             water = []
-        else:
-            edits.update({(x, y): min(float(deepened(np.float64(m))), own.get((x, y), 0)) for x, y, m in channel})
         found = measure(folder, way, water, edits, battles if name != "Strait of Magellan" else 2)
         print(f"{name}: {min(found)} to {max(found)} m in {len(found)} battles", flush=True)
         if min(found) < LEAST:

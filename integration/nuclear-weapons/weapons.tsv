@@ -36,3 +36,4 @@ wp_3bv3	3BV3 152 mm shell	2.5	1	all	2.5 kt; commonly published figure, not check
 wp_ss-n-12_350kt	P-500 Bazalt, nuclear	350	1	none	350 kt, Euromod's own name for the round
 wp_ss-n-19_500kt	P-700 Granit, nuclear	500	1	none	500 kt, Euromod's own name for the round
 ru_rs28_sarmat	RS-28 Sarmat	500	1	fast	500 kt, the yield its author (Workshop 3859980738) names; the real missile carries up to 16 warheads (Wikipedia, RS-28 Sarmat), this round delivers one
+mno_lgm-30g	LGM-30G Minuteman III	300	1	all	one W87, 300 kt, or one W78, 335 to 350 kt (Wikipedia, W87 and LGM-30 Minuteman); the lower

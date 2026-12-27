@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "row": { "name": "Tutorial", "line": "Learn the world war off Crete, one order at a time." },
+  "name": "Global Command Operations: Tutorial",
+  "description": "October 2028. Learn the world war off the coast of Crete in short lessons, about an hour and a half in all, in Global Command Operations' own world.\n\nYou command the United States and its partners. The lessons use a handful of ships and aircraft at Souda Bay against two Russian footholds in Libya, and they open one order at a time. The enemy waits until you are done.\n\nAfter the last lesson the war begins in earnest and it is yours. The tutorial keeps its own saved games: a war you have running is not touched.",
+  "view": { "lat": 34.2, "lon": 23.6, "pixelsPerDegree": 60.0 },
+  "story": {
+    "opening": {
+      "blue": {
+        "situation": [
+          "1 October 2028. The war at sea reaches from the Arctic to the Antarctic coast, and everything the coalition has is under your command.",
+          "Your lessons are set in the eastern Mediterranean. At Souda Bay in Crete lie Surface Action Group Gravely, Landing Group Bataan and the Hellenic escort Spetsai. Patrol aircraft and F-15EX fighters stand on the airfield beside the harbour."
+        ],
+        "enemy": [
+          "Russia holds the port of Tobruk and the airfield of Al-Khadim in Libya, some 200 miles south of Crete.",
+          "Enemy forces everywhere stay where they are until your lessons end."
+        ],
+        "intent": ["Learn to sail, search, fight, strike, land and supply.", "Then take the whole war in hand."]
+      }
+    }
+  },
+  "removeForces": ["Naval Support Activity Souda Bay P-8A Poseidon (2027)", "Russian Tobruk coastal escort"],
+  "forces": [
+    {
+      "name": "Surface Action Group Gravely",
+      "side": "blue",
+      "base": "med_souda_bay_nsa",
+      "type": "Surface",
+      "units": ["usn_ddg_burke_f2a_099_late named DDG-107 Gravely", "usn_ddg_burke_f3_125 named DDG-129 Jeremiah Denton"]
+    },
+    {
+      "name": "Landing Group Bataan",
+      "side": "blue",
+      "base": "med_souda_bay_nsa",
+      "type": "Surface",
+      "units": ["usn_lhd_wasp named LHD-5 Bataan"]
+    },
+    {
+      "name": "Hellenic Escort Spetsai",
+      "side": "blue",
+      "base": "med_souda_bay_nsa",
+      "type": "Surface",
+      "nation": "Greece",
+      "units": ["hn_ffg_hydra_modern named HS Spetsai (F-453)"]
+    },
+    {
+      "name": "VP-10 Detachment",
+      "side": "blue",
+      "base": "med_souda_bay_nsa_air",
+      "type": "Air",
+      "units": ["usn_p8_2027 x3"]
+    },
+    {
+      "name": "123rd Fighter Squadron Detachment",
+      "side": "blue",
+      "base": "med_souda_bay_nsa_air",
+      "type": "Air",
+      "units": ["usaf_f-15ex_SEII x8"]
+    },
+    {
+      "name": "157th Fighter Squadron Detachment",
+      "side": "blue",
+      "base": "home_pol_lask",
+      "type": "Air",
+      "units": ["usaf_f-16cm-bl52d x8"]
+    }
+  ],
+  "lessons": {
+    "title": "GCO Tutorial",
+    "start": {
+      "heading": "Learn the world war",
+      "sub": "Lessons off the coast of Crete, then the whole war",
+      "lines": [
+        "You need no experience with dynamic campaigns. Every lesson explains itself.",
+        "Orders are handed to you one by one, and the enemy's fleets wait until you have finished.",
+        "Then the truce ends, and you can play the war on from there."
+      ],
+      "count": "{n} short lessons in about an hour and a half. Saved games of your other wars are left alone."
+    },
+    "groups": {
+      "gravely": "Surface Action Group Gravely",
+      "bataan": "Landing Group Bataan",
+      "spetsai": "Hellenic Escort Spetsai"
+    },
+    "squadrons": {
+      "vp10": "VP-10 Detachment",
+      "eagles": "123rd Fighter Squadron Detachment",
+      "vipers": "157th Fighter Squadron Detachment"
+    },
+    "lost": "{name} is lost, so the lesson goes on without this part.",
+    "contact": {
+      "name": "Tobruk Missile Boats",
+      "side": "red",
+      "home": "reg_rus_tobruk",
+      "units": ["wp_ptg_tarantul x2"],
+      "lat": 33.9,
+      "lon": 25.5,
+      "placedAt": "search",
+      "homeAfter": "battle",
+      "searcher": "vp10"
+    },
+    "steps": [
+      {
+        "id": "world",
+        "title": "The world map",
+        "text": "This is the whole war on one globe, with ice at both ends. Everything drawn in blue answers to you. For now you stay in one corner of it, the sea between Crete and Libya. Hold the left mouse button and drag to move the map, and zoom with the wheel. The orange brackets mark Souda Bay, your harbour for these lessons.",
+        "short": "look round the globe, then press UNDERSTOOD",
+        "opens": ["panel.tools"],
+        "tasks": [
+          { "text": "Zoom out until you see the whole globe, then come back to Crete", "done": "note:view" },
+          { "text": "Your situation report is open at the left. Read it and press UNDERSTOOD", "done": "sitrep" }
+        ],
+        "bases": ["med_souda_bay_nsa"]
+      },
+      {
+        "id": "time",
+        "title": "The clock",
+        "text": "Nothing moves until you let time run. Space starts and stops it, and so does Play at the top right. The + and - next to it set the pace, from x1 up to x3000. You miss nothing at high speed, because time stops whenever there is a contact or a decision for you. FAST-FORWARD, which skips whole days, is yours after the last lesson.",
+        "short": "let time run, try another pace, and stop it again",
+        "opens": ["clock"],
+        "tasks": [
+          { "text": "Let time run with Space or Play", "done": "clockRan" },
+          { "text": "Try another pace with + and -", "done": "speed" },
+          { "text": "Stop the clock", "done": "paused" }
+        ]
+      },
+      {
+        "id": "sail",
+        "title": "Put to sea",
+        "text": "Ships in port wait inside their base. Open Souda Bay, look at its Ships tab and send Surface Action Group Gravely out with Sortie. From then on the group is on the map. Click it, then right-click the place where it should go. It plots its own course round land, so for a point south of Crete it rounds the western cape. In a storm nobody leaves harbour, and the group sails as soon as the sea allows it.",
+        "short": "sail Surface Action Group Gravely to the orange ring",
+        "opens": ["sortie:{gravely}", "group:{gravely}", "order:course", "map.waypoint"],
+        "tasks": [
+          { "text": "Double-click Souda Bay to open its window", "done": "note:base:med_souda_bay_nsa" },
+          { "text": "Send Surface Action Group Gravely to sea: Ships tab, Sortie", "done": "atSea:{gravely}" },
+          { "text": "Click the group on the map, then right-click a point in the orange ring", "done": "course:{gravely}" },
+          { "text": "Let time run until the group is there", "done": "inMark:{gravely}" }
+        ],
+        "mark": { "lat": 34.85, "lon": 23.3, "nm": 15, "label": "SAIL HERE" },
+        "bases": ["med_souda_bay_nsa"],
+        "names": ["{gravely}"]
+      },
+      {
+        "id": "weather",
+        "title": "Weather and ice",
+        "text": "The seas have their seasons here. Monsoons, Atlantic gales and typhoons come and go, and in the far north the pack ice will close the Northern Sea Route a few weeks from now. High waves slow your ships and stop flying from decks, and rain or fog can hide a target from you. WEATHER in the bottom bar opens the weather panel. Its Satellite picture has clouds, rain and snow in one view, the other layers show wind, waves, fog and storms, and the timeline runs three days ahead. The ice needs no button. It is on the map.",
+        "short": "check the weather off Crete and the Arctic ice",
+        "opens": ["bar.weather"],
+        "tasks": [
+          { "text": "Press WEATHER in the bottom bar and point at the sea south of Crete", "done": "note:window:weather" },
+          { "text": "Turn the globe north and find the edge of the Arctic ice", "done": "note:arctic" }
+        ]
+      },
+      {
+        "id": "search",
+        "title": "Search",
+        "text": "Two Russian missile boats are out from Tobruk, too far off for your ships to see. A P-8A Poseidon can find them, because from its height it picks up a ship about 250 miles away. Double-click the airfield next to Souda Bay, and on its Aircraft tab press AIR OPS at the P-8A. Set the ASW loadout, set How many to 1 and confirm with LAUNCH. Arming takes a while. Once the aircraft is up, its search is ordered under MISSION.",
+        "short": "search the orange ring with a P-8A",
+        "opens": ["airops:med_souda_bay_nsa_air", "launch:{vp10}", "ready:{vp10}", "loadout:usn_p8_2027:ASW", "squadron:{vp10}", "bar.mission", "order:search", "order:keep"],
+        "tasks": [
+          { "text": "At the Souda Bay airfield, launch one P-8A of VP-10 and let time run until it flies", "done": "launched:{vp10}" },
+          { "text": "Click the P-8A and order its search in the orange ring: MISSION, Search an area, Order search", "done": "search:{vp10}" }
+        ],
+        "mark": { "lat": 33.9, "lon": 25.3, "nm": 40, "label": "SEARCH HERE" },
+        "bases": ["med_souda_bay_nsa_air"],
+        "names": ["{vp10}"]
+      },
+      {
+        "id": "battle",
+        "title": "First battle",
+        "text": "Now bring Surface Action Group Gravely to the boats. Where they meet, time stops and a window opens. Its Briefing tells you who is there on both sides, and DEPLOY › leads to your three choices. PLAY BATTLE saves the campaign and gives you command of the fight in Sea Power itself. Auto-resolve leaves the fight to your staff, at the odds it names. Avoid tries to slip away, which can go wrong. Any other force near enough stands under Can join, and a tick brings it along.",
+        "short": "meet the missile boats and settle the contact",
+        "opens": ["loadout:usn_p8_2027:AntiShip"],
+        "tasks": [
+          { "text": "Wait for the P-8A's report: it puts the two missile boats on the map", "done": "found" },
+          { "text": "Send Surface Action Group Gravely towards the boats and let time run until they meet", "done": "contact" },
+          { "text": "Go through the Briefing, then DEPLOY ›", "done": "note:deploy" },
+          { "text": "Pick PLAY BATTLE, Auto-resolve or Avoid, and bring the contact to its end", "done": "settled" }
+        ],
+        "names": ["{gravely}"],
+        "battleControls": [
+          "Sea Power waits on a preparation list. Nothing moves before you press Start preparation.",
+          "Put every ship on Weapons Free first, and switch on the formation's air search radar. A ship left on Hold will not even shoot at a missile coming for it.",
+          "You can stop time or let it run faster with the buttons at the top. Click a contact to learn what it is and to engage it.",
+          "F11 counts, in dollars, what the fight costs both sides while it goes on.",
+          "Wait until no enemy missile is in the air before you press Esc and End battle, because the ones still coming count against you."
+        ],
+        "endings": {
+          "fought": "That was your first battle, and Messages keeps its report. Everything damaged, sunk or fired is gone from the campaign too. If you fought it yourself, the rest of the war has moved on by as long as you fought.",
+          "avoided": "Both sides went their own way. The window gives the chance of that beforehand, and with bad luck there is a battle after all.",
+          "gone": "The missile boats are out of the picture, and there is nothing left to fight here."
+        }
+      },
+      {
+        "id": "costs",
+        "title": "What it cost",
+        "text": "Every missile has a price, and MNO keeps the books. F11 on the campaign map opens World Operations. Its Combat Costs tab adds up, in dollars, what the battles you played yourself spent and destroyed. The Overview tab shows the command stage you have reached and the score of both coalitions. With your own choice of nations it also shows what neutral countries think of you. Nobody sends you the bill: the yard asks for points, not dollars.",
+        "short": "press F11, read Combat Costs, then Overview",
+        "opens": [],
+        "tasks": [
+          { "text": "Open World Operations with F11 and look at Combat Costs", "done": "note:f11:costs" },
+          { "text": "Go to the Overview tab", "done": "note:f11:overview" }
+        ]
+      },
+      {
+        "id": "intel",
+        "title": "Intelligence",
+        "text": "The map shows what your side knows, which is not always what is there. Reports come from ships, aircraft, satellites and allies, and every report ages. The Intelligence window keeps them all. Satellites says when one passes next and which waters it will see. Order of battle has every enemy base with what was last seen there. Your next target is the airfield of Al-Khadim, so find out what is known about it.",
+        "short": "find out what is known about Al-Khadim",
+        "opens": ["panel.intel"],
+        "tasks": [
+          { "text": "Press the eye on the left bar for Intelligence", "done": "note:intel" },
+          { "text": "On the Satellites tab, find your next pass", "done": "note:intel.satellites" },
+          { "text": "On the Order of battle tab, click Al-Khadim", "done": "note:intel.base:reg_rus_alkhadim" }
+        ],
+        "bases": ["reg_rus_alkhadim"]
+      },
+      {
+        "id": "strike",
+        "title": "Air strike",
+        "text": "Al-Khadim is guarded, so hit it from outside its reach. The F-15EX carries the JASSM-ER, a cruise missile that flies the last few hundred miles alone. Its loadout is called StrikeJASSM, and without a strike loadout an aircraft cannot be sent against a base at all. Missiles that get past the defences close the runway for hours or days and hit what is parked there. The map then shows the closed runway and how many hours it will stay closed.",
+        "short": "strike Al-Khadim with four F-15EX from Souda Bay",
+        "opens": ["launch:{eagles}", "ready:{eagles}", "loadout:usaf_f-15ex_SEII:StrikeJASSM", "squadron:{eagles}", "order:strike:reg_rus_alkhadim"],
+        "tasks": [
+          { "text": "At the Souda Bay airfield, open AIR OPS for the F-15EX. Set StrikeJASSM, set How many to 4 and press LAUNCH", "done": "launched:{eagles}" },
+          { "text": "Click the flight on the map and give it the target: MISSION, Strike, Strike a base, Al-Khadim, Order", "done": "strikeOrdered:{eagles}:reg_rus_alkhadim" },
+          { "text": "Let time run until the missiles have arrived and the report is in", "done": "struck:{eagles}:reg_rus_alkhadim" }
+        ],
+        "bases": ["med_souda_bay_nsa_air", "reg_rus_alkhadim"],
+        "names": ["{eagles}"],
+        "endings": {
+          "struck": "The missiles have arrived. Click the strike's message in Messages to see what was shot down and what was hit. Close the airfields near a landing first, because nothing takes off from a closed runway.",
+          "lost": "Al-Khadim was not hit, and you lost aircraft on the way. Send more of them next time, or use a missile with a longer reach.",
+          "back": "The flight is home, and Al-Khadim was not struck. You can send it again at any time. Once it flies, it needs the order Strike a base."
+        }
+      },
+      {
+        "id": "landing",
+        "title": "The landing",
+        "text": "Tobruk is the port you take today. Landing Group Bataan has three battalions aboard, and Invade sends them. Expect two fights. The first comes about 50 miles out, where the port's guns, missiles and ships try to stop you. Four hours later, and within 20 miles, the troops go in, and Tobruk falls when nobody is left to defend it. Put Surface Action Group Gravely in front with Cover a landing, so that your warships meet the enemy before the transports do.",
+        "short": "take Tobruk with Landing Group Bataan",
+        "opens": ["sortie:{bataan}", "group:{bataan}", "order:invade:reg_rus_tobruk", "order:coverlanding:{bataan}"],
+        "tasks": [
+          { "text": "Send Landing Group Bataan to sea from Souda Bay", "done": "atSea:{bataan}" },
+          { "text": "Click Landing Group Bataan, right-click Tobruk and choose Invade", "done": "invading:{bataan}:reg_rus_tobruk" },
+          { "text": "Click Surface Action Group Gravely and order MISSION, Escort and cover, Cover a landing for Landing Group Bataan", "done": "covering:{gravely}:{bataan}" },
+          { "text": "Win the fight off the coast, then the one on land", "done": "landed:{bataan}:reg_rus_tobruk" }
+        ],
+        "bases": ["med_souda_bay_nsa", "reg_rus_tobruk"],
+        "names": ["{bataan}", "{gravely}"],
+        "endings": {
+          "taken": "Tobruk has fallen. Your ships, stores and defences can move in now, and the loss costs the enemy war will.",
+          "gone": "Landing Group Bataan was sunk, and Tobruk stays Russian. A landing needs warships ahead of it and closed enemy runways around it.",
+          "empty": "The troops did not get through, and the ships are empty. They load new battalions while they lie in one of your ports.",
+          "called": "The attack was broken off with the troops still aboard. You can try Tobruk again: choose Invade when the odds are better."
+        }
+      },
+      {
+        "id": "supply",
+        "title": "Supply and canals",
+        "text": "A base can only give what ships have brought to it. Souda Bay gets its fuel and weapons from Naval Station Rota in Spain, by sea through Gibraltar and past Sicily. The crate on the left bar opens Logistics, with the sea lanes, their losses and the stock of each base. A warship that covers a lane keeps its merchant ships alive. Ships use the Suez, Panama, Kiel and Corinth canals and the Turkish Straits on their own, and one too big for a canal takes the long way round.",
+        "short": "read Souda Bay's stock, then cover a sea lane",
+        "opens": ["panel.convoys", "sortie:{spetsai}", "group:{spetsai}", "order:coverlane"],
+        "tasks": [
+          { "text": "Open Logistics and look at its Overview tab", "done": "note:logistics" },
+          { "text": "Find Souda Bay on the Bases tab and see what it has in stock", "done": "note:logistics.base:med_souda_bay_nsa" },
+          { "text": "Send the Hellenic Escort Spetsai to sea from Souda Bay", "done": "atSea:{spetsai}" },
+          { "text": "Click it and order MISSION, Escort and cover, Cover a lane. The lane at the top of the list is the nearest", "done": "coverLane:{spetsai}:{vp10}:med_rota_naval_station:med_akrotiri_raf" }
+        ],
+        "bases": ["med_souda_bay_nsa"],
+        "names": ["{spetsai}"],
+        "asides": { "patrol": "The Hellenic Escort Spetsai is lost. A P-8A can do its work: launch one of VP-10 and order Cover a lane." }
+      },
+      {
+        "id": "land",
+        "title": "The land war",
+        "text": "Seven land fronts belong to this war, among them the Baltic, Korea and Taiwan. Who advances depends on divisions, on supply and on the aircraft above. The Fronts window has the state of each. FRONT SUPPORT, found in AIR OPS, gives a squadron to a front. You order it a single time, and it flies there each day while the order lasts. On the Land war tab of World Operations (F11) you also say which division goes up next. No front moves before your lessons are over.",
+        "short": "send the F-16s at Lask to the Baltic front",
+        "opens": ["panel.fronts", "airops:home_pol_lask", "frontsupport:{vipers}"],
+        "tasks": [
+          { "text": "Open Fronts on the left bar and find the Baltic front", "done": "note:fronts" },
+          { "text": "At Lask in Poland, open AIR OPS for the F-16CM, press FRONT SUPPORT, choose the Baltic front and confirm with ASSIGN", "done": "frontSupport:{vipers}" }
+        ],
+        "bases": ["home_pol_lask"],
+        "names": ["{vipers}"],
+        "endings": { "noOrder": "No front had an order for air support just now, so you skip this part. The Admiralty gives such orders during the war." },
+        "asides": { "airSupport": "An order for air support over the Baltic front is in, so the F-16s can go." },
+        "airSupport": "baltic"
+      },
+      {
+        "id": "yard",
+        "title": "The Shipyard",
+        "text": "Losses are made good in the Shipyard, for points. You pay with the order, and the ship joins you in a port some days later. Better classes open up as your renown grows. Look at what a ship carries before you look at what it costs, because one destroyer with modern missiles can outlast three old hulls. The lowest price today is {price} points, for the {cheapest}.",
+        "short": "order your first ship in the Shipyard",
+        "opens": ["panel.shipyard", "yard.order:ships"],
+        "tasks": [
+          { "text": "Press the factory on the left bar for the Shipyard", "done": "note:shipyard" },
+          { "text": "Choose a class on the Ships tab, for example the {cheapest}, and press Order", "done": "ordered" }
+        ],
+        "endings": { "none": "Nothing in the yard was open to you just now, so the lesson ends here." },
+        "released": "For your first order the staff adds {n} points to your account."
+      },
+      {
+        "id": "war",
+        "title": "How the war is won",
+        "text": "You do not have to conquer the world. Each coalition has a war will, and the side whose will breaks has lost. Sunk ships and captured ports push it down, and so does time, for both. WAR WILL on the top bar opens Victory, where you can see why it moved. One warning: nuclear missiles, in silos and in submarines, are locked today, but a side that is losing badly or has been hit by one gets them released. The Nuclear tab under F11 shows where that stands.",
+        "short": "open Victory and see what moves the war will",
+        "opens": ["panel.victory"],
+        "tasks": [
+          { "text": "Click WAR WILL on the top bar", "done": "note:victory" },
+          { "text": "On the war-will page, look at the chart, at What moved it and at the worth of each base", "done": "note:victory.warwill" }
+        ]
+      }
+    ],
+    "lastPage": {
+      "title": "The war is yours",
+      "text": "You know the orders now. Free play ends the truce: the enemy's fronts, fleets and aircraft start to act, on the Easy setting, and you command the whole coalition with nothing locked. FAST-FORWARD works, and the Admiralty sends its first offers. If you would rather begin small, leave and pick New game on the first page of Global Command Operations. There you can start a Career with a few ships, command either coalition as Theatre Commander, or choose the nations of both sides yourself and see neutral countries join in.",
+      "button": "Free play"
+    }
+  }
+}

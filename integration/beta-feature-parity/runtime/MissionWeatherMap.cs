@@ -34,10 +34,12 @@ internal static class MissionWeatherMap
     internal const int LayerNumber = 612;
     internal const string CanvasName = "SestMissionWeatherMap";
     private const double CheckEvery = 0.5, ProjectEvery = 0.05, RebuildGameSeconds = 15, MaxHalfNm = 600, Pad = 0.25;
-    private const int MaxLabels = 0;
+    // Only a storm is named on the map; the rest is in the cursor's readout.
+    private const int MaxLabels = 12;
 
     private static bool installed, stopped, diagnostics;
     private static object layer;
+    private static bool listed;     // whether the entry stands in the Layers menu now
     private static WeakReference mapRef, lastRejected, attachFor;
     private static volatile int heldRendered;   // System.Environment.TickCount of the held map's last render
     private const int HeldRenderedMs = 2000;
@@ -57,9 +59,10 @@ internal static class MissionWeatherMap
     private static MissionWeatherPicture last;
 
     // What the layer starts shown for: a weather data set, or weather the
-    // mission's author placed in the editor (WX symbols); null for neither.
+    // mission's author placed in the editor (WX symbols),
+    // or a storm that crosses the map; null for none of them.
     private static object ShowsFor(MissionWeatherField f) =>
-        f == null ? null : f.Spec.Backdrop != null ? f.Spec.Backdrop.Grid : f.Spec.Placed.Count > 0 ? (object)f.Spec : null;
+        f == null ? null : f.Spec.Backdrop != null ? f.Spec.Backdrop.Grid : f.Spec.AuthorsWeather || f.Storms.Count > 0 ? (object)f.Spec : null;
 
     private static double Now => (double)Stopwatch.GetTimestamp() / Stopwatch.Frequency;
 
@@ -162,6 +165,8 @@ internal static class MissionWeatherMap
                 if (shownByData && TacticalMapHost.Visible(layer)) TacticalMapHost.SetVisible(layer, false);
                 shownFor = null; shownByData = false;
             }
+            // Only while a mission's own weather plays: a campaign battle has the campaign's storms there.
+            if (layer != null && listed != running) { TacticalMapHost.Listed(layer, running); listed = running; }
             if (map == null || !running)
             {
                 overlay?.Show(false);
@@ -190,7 +195,7 @@ internal static class MissionWeatherMap
             {
                 shownFor = data;
                 shownByData = !TacticalMapHost.Visible(layer) && TacticalMapHost.SetVisible(layer, true);
-                if (shownByData) Api.Log("mission weather map: " + (field.Spec.Backdrop != null ? "a weather data set plays" : "weather is placed") + " in this mission: the layer starts shown (its rain, storm and fog areas); the Layers menu switches it off");
+                if (shownByData) Api.Log("mission weather map: " + (field.Spec.Backdrop != null ? "a weather data set plays" : field.Spec.AuthorsWeather ? "weather is placed" : "a storm crosses the map") + " in this mission: the layer starts shown (its rain, storm and fog areas); the Layers menu switches it off");
             }
             else if (shownByData && !TacticalMapHost.Visible(layer)) shownByData = false;   // the player switched it off
             bool on = layer != null && TacticalMapHost.Visible(layer);
@@ -212,7 +217,7 @@ internal static class MissionWeatherMap
             {
                 nextReport = now + 30;
                 var p = last;
-                Api.Log("mission weather map: " + (p == null ? "nothing in view" : p.Showers + " shower(s), " + p.Thunderstorms + " thunderstorm(s), " + p.Fog + " fog bank(s), " + p.Fronts + " front(s), " +
+                Api.Log("mission weather map: " + (p == null ? "nothing in view" : p.Showers + " shower(s), " + p.Thunderstorms + " thunderstorm(s), " + p.Fog + " fog bank(s), " + p.Fronts + " front(s), " + p.Storms + " storm(s), " +
                         p.Points + " points" + (p.LeftOut > 0 ? ", " + p.LeftOut + " cell(s) left out" : "")) + "; " + pictures + " picture(s), " + redraws + " redraw(s), last " +
                         lastRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms, max " + maxRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms");
             }
@@ -261,6 +266,7 @@ internal static class MissionWeatherMap
         foreach (var l in picture.Labels)
         {
             if (g.Labels.Count >= MaxLabels) break;
+            if (l.Kind != MapShapeKind.StormCore && l.Kind != MapShapeKind.StormMarks) continue;
             if (MissionWeather.FieldToGeo(l.EastNm, l.NorthNm, out double lat, out double lon)) g.Labels.Add(new GeoLabel { Kind = l.Kind, Text = l.Text, Lat = lat, Lon = lon });
         }
         geo = g; last = picture;
@@ -287,6 +293,8 @@ internal static class MissionWeatherMap
         // Drawing order (bottom first) and look of each kind.
         private static readonly (MapShapeKind kind, Noesis.Color stroke, float thickness, string dashes, Noesis.Color fill)[] Looks =
         {
+            (MapShapeKind.StormRain, C(90, 175, 255, 0.35), 0.8f, null, C(70, 160, 255, 0.10)),
+            (MapShapeKind.StormGale, C(255, 200, 90, 0.75), 1.2f, null, default),
             (MapShapeKind.Fog, C(205, 210, 220, 0.55), 1.0f, null, C(190, 195, 205, 0.20)),
             (MapShapeKind.Shower, C(90, 175, 255, 0.75), 1.2f, null, C(70, 160, 255, 0.16)),
             (MapShapeKind.Thunder, C(255, 160, 50, 0.90), 1.6f, null, C(255, 150, 40, 0.18)),
@@ -294,6 +302,10 @@ internal static class MissionWeatherMap
             (MapShapeKind.FrontAhead, C(80, 150, 255, 0.50), 1.4f, "4 3", default),
             (MapShapeKind.Front, C(111, 170, 213, 0.52), 1.1f, null, default),
             (MapShapeKind.FrontPips, default, 0f, null, C(60, 130, 255, 0.95)),
+            (MapShapeKind.StormFront, C(80, 150, 255, 0.85), 1.6f, null, default),
+            (MapShapeKind.StormTrack, C(255, 255, 255, 0.80), 1.4f, "4 3", default),
+            (MapShapeKind.StormCore, C(255, 80, 60, 0.95), 1.6f, null, C(255, 80, 40, 0.20)),
+            (MapShapeKind.StormMarks, C(255, 255, 255, 0.95), 1.4f, null, C(10, 14, 20, 0.80)),
         };
 
         internal static Overlay Attach(MapControl.MapBase map)
@@ -411,8 +423,8 @@ internal static class MissionWeatherMap
                 }
                 var label = g.Labels[i];
                 t.Text = label.Text;
-                t.FontSize = label.Kind == MapShapeKind.FrontAhead ? 11 : 12;
-                t.Opacity = label.Kind == MapShapeKind.FrontAhead ? 0.75f : 1f;
+                t.FontSize = label.Kind == MapShapeKind.StormMarks ? 11 : 12;
+                t.Opacity = label.Kind == MapShapeKind.StormMarks ? 0.85f : 1f;
                 Noesis.Canvas.SetLeft(t, (float)(x + 8));
                 Noesis.Canvas.SetTop(t, (float)(y + 6));
                 t.Visibility = Noesis.Visibility.Visible;

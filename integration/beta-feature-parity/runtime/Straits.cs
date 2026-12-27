@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using SeaPower;
@@ -27,7 +28,8 @@ namespace Sest.RuntimeFixes;
 // smoothed, which closes a canal one point wide. Its own terrain edits come on
 // top of that, by latitude and longitude; its cut at Suez is one, a single point
 // wide, and closes as well. So the canals and the narrow straits are also added
-// to the game's edits as it reads them, a kilometre wide (CanalChannels).
+// to the game's edits as it reads them, a kilometre wide (CanalChannels), and the
+// narrows of the Bosporus at their real 700 m (StraitChannels).
 // integration/straits/check_battle.py measures what that leaves for ships.
 //
 // A point that is already deeper keeps its depth, and a bank point that is
@@ -57,6 +59,8 @@ internal static class Straits
 	private static readonly HashSet<string> told = new HashSet<string>();
 
 	private static int failed;
+
+	private static int[] channels = StraitsData.StraitChannels.Concat(StraitsData.CanalChannels).ToArray();
 
 	internal static IEnumerable<string> Tiles => tiles.Keys;
 
@@ -99,7 +103,7 @@ internal static class Straits
 		{
 			Api.LogFailure("Straits and canals: open in battle only, the maps show the game's own heights", error);
 		}
-		if (!canals) return;
+		channels = (straits ? StraitsData.StraitChannels : new int[0]).Concat(canals ? StraitsData.CanalChannels : new int[0]).ToArray();
 		try
 		{
 			Api.Postfix(Edits(game, layers), typeof(Straits), nameof(BattleGround), HarmonyId);
@@ -122,8 +126,8 @@ internal static class Straits
 	{
 		try
 		{
-			__result = Widened(__result, StraitsData.CanalChannels);
-			Api.Log("Shipping canals: " + StraitsData.CanalChannels.Length / 3 + " points of battle ground set");
+			__result = Widened(__result, channels);
+			Api.Log("Shipping canals: " + channels.Length / 3 + " points of battle ground set");
 		}
 		catch (Exception error)
 		{

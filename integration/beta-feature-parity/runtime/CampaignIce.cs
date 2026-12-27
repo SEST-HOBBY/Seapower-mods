@@ -493,6 +493,7 @@ internal static class CampaignIce
         if (mapStopped || __result == null) return;
         try
         {
+            if (WorldWeatherMap.Painted(__result)) return;   // the ice is in it already, under the cloud
             int n = Composite(__0, __result);
             if (n <= 0) return;
             int count = System.Threading.Interlocked.Increment(ref FramesComposited);
@@ -516,6 +517,30 @@ internal static class CampaignIce
         if (raster.MaxPercent < CampaignIceStyle.EdgePercent) return 0;
         bool[] water = request == null ? null : (bool[])rWater.GetValue(request);
         return raster.Composite(pixels, water);
+    }
+
+    // The ice alone in a picture's own size, for MNO's satellite picture, which
+    // lays its cloud over it (WorldWeatherMap.cs); null without ice or with the
+    // ice switched off. The last one is kept: an hour's picture asks for the
+    // same day's ice.
+    private static byte[] under;
+    private static IceRaster underOf;
+    private static readonly object underGate = new object();
+
+    internal static byte[] Under(double south, double west, double cell, int width, int height, DateTime utc, bool[] water)
+    {
+        if (!installed || mapStopped || stopped) return null;
+        try
+        {
+            var raster = FrameRasters.Get(south, west, cell, width, height, utc);
+            if (raster.MaxPercent < CampaignIceStyle.EdgePercent) return null;
+            lock (underGate)
+            {
+                if (!ReferenceEquals(raster, underOf)) { under = raster.Paint(water != null && water.Length == width * height ? water : null); underOf = raster; }
+                return under;
+            }
+        }
+        catch (Exception ex) { StopMap("campaign ice map stopped; " + Unchanged, ex); return null; }
     }
 
     // ---- Map: the ice alone, with the weather layer off ----

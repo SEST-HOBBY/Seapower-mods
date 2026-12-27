@@ -252,6 +252,12 @@ NEW_FORCES = [
          units=["wp_tu-142m x2"]),
     dict(name="Yelizovo (Kamchatka) Il-38N", base="home_rus_yelizovo", type="Air",
          units=["wp_il-38N x3"]),
+    # --- Red: Iran ------------------------------------------------------------------------
+    # The two P-3F Orions left (own_aircraft.py). They live at Shiraz; here they fly
+    # from Bandar Abbas, whose air base had no aircraft and whose Career start is
+    # told to cover the Hormuz lane (27 Dec 2026).
+    dict(name="Bandar Abbas P-3F Orion detachment", base="ops_irn_bandar_abbas_air", type="Air",
+         units=["ir_p-3f x2"]),
     # --- Inside the Northern Flank box (flank=True): in GCO and in Northern Flank -------
     # USAF in England: the 48th Fighter Wing's two F-15E squadrons at Lakenheath
     # (the collection has no USAF F-35A, so its 493rd and 495th are not drawn)

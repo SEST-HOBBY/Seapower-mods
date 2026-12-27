@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.26.0";
+	internal const string Version = "1.27.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -199,6 +199,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				// Default on: WorldNationSides=0 in [Runtime] leaves out the
 				// nation list below that choice (WorldSidesRules.cs).
 				WorldSideChoice.Nations = Policy.TextOption(lines, "WorldNationSides", "1") == "1";
+				// Default on: WorldAllSaves=0 leaves the first page with the saves
+				// of the sides it stands on (WorldSavedGames.cs).
+				WorldSavedGames.Wanted = Policy.TextOption(lines, "WorldAllSaves", "1") == "1";
 				WorldSideChoice.Start(assembly);
 			}
 			// Default on: WorldStartPages=0 in [Runtime] leaves Dynamic Campaign
@@ -217,6 +220,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldUnitLists.Start(assembly);
 			}
+			// Default on: WorldHullPrices=0 in [Runtime] leaves the ship prices of
+			// Global Command Operations as Dynamic Campaign Mod works them out:
+			// most modern hulls at 1 point (WorldHullPrices.cs).
+			if (Policy.TextOption(lines, "WorldHullPrices", "1") == "1") WorldHullPrices.Start(assembly);
+			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
+			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
 			// Campaign Mod draws it, base names printed over each other where
@@ -277,12 +287,27 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// each side (WorldScore.cs, shown with F11). Binds DCM on its own,
 			// never throws into it.
 			if (Policy.TextOption(lines, "WorldScore", "1") == "1") WorldScore.Start(assembly);
+			// Default on: WorldNeutralsJoin=0 in [Runtime] keeps neutral countries
+			// out of a Global Command Operations war with the player's own sides;
+			// on, one that stays a side's partner joins it (WorldNeutrals.cs, needs
+			// WorldScore). Always started: a save in which one has joined opens
+			// only through it. Binds DCM on its own, never throws into it.
+			WorldNeutrals.On = Policy.TextOption(lines, "WorldNeutralsJoin", "1") == "1";
+			// WorldNeutralsJoinAt: the opinion it needs, 10 to 100.
+			if (int.TryParse(Policy.TextOption(lines, "WorldNeutralsJoinAt", "75"), out int joinAt)) CampaignScore.JoinAt = Math.Max(10, Math.Min(100, joinAt));
+			WorldNeutrals.Start(assembly);
 			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
 			// of a Global Command Operations campaign be fired as Dynamic
 			// Campaign Mod fires any land-attack missile, from the first day. On,
 			// they are locked until the war escalates, and then devastate, cost
 			// and are answered (WorldNuclear.cs). Needs WorldScore for release;
 			// without it they stay locked. Binds DCM on its own.
+			// Default on: NuclearRelease=0 keeps them locked for good, on both
+			// sides: a campaign without nuclear strikes.
+			NuclearRules.Never = Policy.TextOption(lines, "NuclearRelease", "1") == "0";
+			// Default on: WorldLandMissiles=0 leaves nuclear missiles there to
+			// the submarines, without silos and launchers ashore (LandMissiles.cs).
+			WorldNuclear.LandSites = Policy.TextOption(lines, "WorldLandMissiles", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
@@ -335,6 +360,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
 			// battle took (SalvosFlyOn.cs). Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "SalvosFlyOn", "1") == "1") SalvosFlyOn.Start(assembly);
+			// Default on: WorldMovesOn=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// clock, ships and aircraft waiting while the player fights a battle.
+			// On, its clock runs on by the time the battle took before the
+			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
+			// Default on: DecoyRounds=0 in [Runtime] leaves Dynamic Campaign Mod
+			// giving a decoy (MALD) the warhead of an ordinary missile in the
+			// battles it settles itself (DecoyRounds.cs).
+			if (Policy.TextOption(lines, "DecoyRounds", "1") == "1") DecoyRounds.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none
@@ -459,6 +493,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				CampaignIce.Start(assembly, lines);
 			}
+			// 1.27, default on: WorldWeatherMap=0 in [Runtime] leaves Dynamic
+			// Campaign Mod's weather panel with its own six pictures. On, a
+			// seventh, "Satellite", shows cloud, rain by its rate, snow and
+			// night in one image (WorldWeatherMap.cs). Binds DCM on its own,
+			// never throws. WorldWeatherMapDiagnostics=1 logs every picture.
+			WorldWeatherMap.Start(assembly, lines);
 			// 1.9, default on: Metoc=0 in [Runtime] leaves out the METOC forecast.
 			// On, every mission gets one forecast, from the best source it has:
 			// Dynamic Campaign Mod's weather model in a DCM battle, else a cached
@@ -506,8 +546,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// storm, fog, snow or an area of scattered showers that moves as its
 			// label says, and "WX detailed", "WX historical" and "WX single"
 			// switch the mission's weather (PlacedWeatherRules.cs); 0 ignores them.
+			// MissionStorms=1 (default): on a day whose weather has a tropical
+			// cyclone or a deep low about, one may cross the map while the
+			// mission is played, with its winds, seas, rain and cloud, its track
+			// on the tactical map and in METOC's forecast (MissionStormRules.cs);
+			// 0 leaves out all but the ones an author placed ("WX typhoon").
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
+				MissionWeather.StormsWanted = Policy.TextOption(lines, "MissionStorms", "1") == "1";
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
 					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1",
 					Policy.TextOption(lines, "PlacedWeather", "1") == "1");
@@ -557,6 +603,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// MissionEndRules.cs). Every mission, DCM battles included; binds the
 			// game on its own and fails closed with one log line.
 			MissionEndChoice.Start(assembly, Policy.TextOption(lines, "MissionEndChoice", "1") == "1");
+			// 1.27, default on (owner, 27 Dec 2026): BaseAlerts=0 in [Runtime] turns
+			// off the line when a base is destroyed, in every mission and its reports
+			// (BaseAlerts.cs, BaseAlertRules.cs). Binds the game on its own.
+			BaseAlerts.Start(assembly, Policy.TextOption(lines, "BaseAlerts", "1") == "1");
 			// 1.19, default on (owner, 25 Dec 2026): AirfieldPreparation=0 in
 			// [Runtime] leaves a campaign mission's planning screen as the game
 			// makes it. On, the aircraft a mission gives the player's airfields
@@ -583,6 +633,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the same target (RangeMemo.cs, RangeMemoRules.cs). RangeMemo=0 =
 			// every one worked out; the time it takes is logged either way.
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
+			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
+			// missiles with a link in flight follow the live contacts of their
+			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0
+			// = guided as the game has it, and no hook goes in. Never throws.
+			MissileNetwork.Start(assembly, Policy.TextOption(lines, "NetworkGuidance", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
 			// or Istanbul's passage; 27 Dec: "a lot of the other major shipping
 			// canals are not there or able to be traversed"): the straits and the
@@ -595,6 +650,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// over the map's edge, and round a canal too small for a ship or in
 			// an enemy's waters (CanalRoutes.cs; CanalLimits=0 lets every ship through).
 			StraitsRoutes.Start(assembly, straits, canals, Policy.TextOption(lines, "CanalLimits", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "MNO sets the turns through Suez, Panama
+			// and the others for you in battles"): CanalWaypoints.cs, CanalWaypointsRules.cs.
+			// CanalWaypoints=0 = every waypoint is the player's. Never throws.
+			CanalWaypoints.Start(assembly, Policy.TextOption(lines, "CanalWaypoints", "1") == "1", straits, canals);
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the
@@ -668,6 +727,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// small panel switches both, steps the time and places weather
 			// (EditorWeatherMap.cs, EditorMapRules.cs). 0 leaves the editor's map alone.
 			EditorWeatherMap.Start(assembly, Policy.TextOption(lines, "EditorWeatherMap", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "the last trace of the other F-47,
+			// which still shows in the editor's air base hangar list"): the
+			// editor's menu of aircraft for a hangar leaves out what is hidden
+			// from the editor (EditorHangarList.cs). 0 = the game's own list.
+			EditorHangarList.Start(assembly, Policy.TextOption(lines, "EditorHangarList", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "canal and upgraded world map for
+			// everything like the bases in mission editor etc."): the canals, and
+			// the editor's bases, places and MNO's sea names, on the planning maps,
+			// the editor's, GCO's and the battle's (WorldPlaces.cs,
+			// WorldPlacesRules.cs). WorldPlaces=canals draws the canals only, 0 nothing.
+			WorldPlaces.Start(assembly, Policy.TextOption(lines, "WorldPlaces", "1"), fullName, straits, canals);
 			// Default on (owner, 27 Dec 2026: "in house refined iterations of some
 			// code mods"): MNO's own contacts window, strike planner and tactical
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of

@@ -17,8 +17,9 @@ namespace Sest.RuntimeFixes;
 // hours fought), each salvo, of either side, moves on along its route by those
 // hours, with DCM's own Movement.Advance. It stops a mile short at most, so a
 // strike due in the meantime lands in DCM's own next step, in its own way, and
-// not in the middle of the battle's result. The clock, aircraft, ships and
-// battles settled without the player stay as DCM has them.
+// not in the middle of the battle's result. Battles settled without the player
+// stay as DCM has them. With WorldMovesOn.cs the clock itself runs on and takes
+// the missiles along; only what it leaves of the battle's time is flown here.
 //
 // For every DCM campaign; every member is checked first; on a fault the
 // missiles wait, as in DCM alone, with one log line.
@@ -87,7 +88,18 @@ internal static class SalvosFlyOn
         if (stopped || __4 || !(__2 > 0) || __2 > 24) return;
         try
         {
-            foreach (object salvo in (IEnumerable)salvos.GetValue(state.GetValue(__instance)))
+            object war = state.GetValue(__instance);
+            if (!WorldMovesOn.Takes(war)) Move(war, __2);
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    internal static void Move(object war, double hours)
+    {
+        if (!installed || stopped || !(hours > 0)) return;
+        try
+        {
+            foreach (object salvo in (IEnumerable)salvos.GetValue(war))
             {
                 object from = position.GetValue(salvo);
                 double left = 0, knots = (double)speed.Invoke(null, new[] { salvo });
@@ -98,8 +110,8 @@ internal static class SalvosFlyOn
                     from = to;
                 }
                 if (knots <= 0 || left <= ShortNm) continue;
-                double flown = (double)advance.Invoke(null, new[] { salvo, Math.Min(__2, (left - ShortNm) / knots) });
-                Api.Log("missiles in flight: " + name.GetValue(salvo) + "'s flew " + flown.ToString("0") + " nm on during the battle (" + (__2 * 60).ToString("0") + " min), " + (left - flown).ToString("0") + " nm to go");
+                double flown = (double)advance.Invoke(null, new[] { salvo, Math.Min(hours, (left - ShortNm) / knots) });
+                Api.Log("missiles in flight: " + name.GetValue(salvo) + "'s flew " + flown.ToString("0") + " nm on during the battle (" + (hours * 60).ToString("0") + " min), " + (left - flown).ToString("0") + " nm to go");
             }
         }
         catch (Exception ex) { Stop(ex); }
