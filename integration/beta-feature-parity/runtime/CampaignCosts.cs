@@ -26,6 +26,12 @@ internal static class CampaignCosts
 
 		internal readonly string[] Notes = new string[3] { "+ ? = missing prices or quantities, including older saves and deck stock pools.", "Estimates cover expended weapons, destroyed platforms and their remaining stores.", "Crew, repairs, fuel burn, cargo and damage to surviving units are excluded." };
 
+		// The same costs for the board (CostBoardRules): one sheet for each
+		// battle, latest first. Null where the text rows are the report.
+		internal List<CostSheet> Sheets;
+
+		internal string Lead;
+
 		internal string[] Lines => Summary.Concat(Details).Concat(Notes).ToArray();
 
 		internal void AddSummary(CostLineKind kind, string text)
@@ -589,6 +595,46 @@ internal static class CampaignCosts
 		return side;
 	}
 
+	// One battle for the board: the ledgers' rows with the game's names, and
+	// the same amounts as the text report.
+	internal static CostSheet Sheet(CombatGameRecord game, CombatPrices prices, string key, string when, Func<string, string, string> name)
+	{
+		CostSheet sheet = new CostSheet { Key = key, Title = Clip(game.Name, 120), When = when };
+		foreach (CombatSideRecord raw in game.Sides)
+		{
+			if (raw.Name != "Player" && raw.Name != "Enemy") continue;
+			Side side = PriceRaw(raw, prices);
+			CostSideSheet to = new CostSideSheet { Side = raw.Name };
+			CombatAmount[] amounts = { side.Weapons, side.Ships, side.Air, side.Land, side.Stores };
+			for (int i = 0; i < amounts.Length; i++) to.Amounts[i].Merge(amounts[i]);
+			Rounds(to, CostGroup.Weapons, raw.Spent, prices, name);
+			Rounds(to, CostGroup.Stores, raw.Stores, prices, name);
+			foreach (KeyValuePair<string, long> item in raw.Platforms.Ammo)
+			{
+				int at = item.Key.IndexOf(':');
+				string kind = at < 1 ? null : item.Key.Substring(0, at), reference = item.Key.Substring(at + 1);
+				if (item.Value <= 0 || kind != "vessel" && kind != "aircraft" && kind != "land") continue;
+				CombatPrice price = Price(prices, kind, reference, kind == "vessel" ? "vessels" : kind == "aircraft" ? "aircraft" : "land_units");
+				if (price.Ignored) continue;
+				to.Entries.Add(new CostEntry { Group = kind == "vessel" ? CostGroup.Ships : kind == "aircraft" ? CostGroup.Aircraft : CostGroup.Land, Reference = reference, Name = name(kind, reference), Count = item.Value, Each = price.Amount, Source = price.Source });
+			}
+			sheet.Sides.Add(to);
+		}
+		return sheet;
+	}
+
+	private static void Rounds(CostSideSheet to, CostGroup group, InventoryLedger ledger, CombatPrices prices, Func<string, string, string> name)
+	{
+		foreach (KeyValuePair<string, long> item in ledger.Ammo)
+		{
+			if (item.Value <= 0) continue;
+			CombatPrice price = Price(prices, "weapon", item.Key, "ammunition");
+			if (price.Ignored) continue;
+			bool deck = item.Key.StartsWith(DeckStockRules.Prefix, StringComparison.OrdinalIgnoreCase);
+			to.Entries.Add(new CostEntry { Group = group, Reference = item.Key, Name = name("weapon", item.Key) + (deck ? " (deck stock, est.)" : ""), Count = item.Value, Each = price.Amount, Source = price.Source });
+		}
+	}
+
 	private static string Basis(CombatPrices prices)
 	{
 		return "USD estimates | " + ((!prices.Current) ? "Reference-year catalog prices" : ("Catalog year: " + prices.Basis));
@@ -661,6 +707,9 @@ internal static class CampaignCosts
 			}
 			list.Add(new CostReportLine(CostLineKind.Time, "   Completed: " + ((!item.CompletedAt.HasValue) ? "Not recorded" : item.CompletedAt.Value.ToString("d MMM yyyy HH:mm'Z'", CultureInfo.InvariantCulture))));
 		}
+		costView.Sheets = games.OrderByDescending((CombatGameRecord g) => g.MissionIndex).Select((CombatGameRecord g) => Sheet(g, combatPrices, g.Id ?? g.Source + ":" + g.MissionIndex,
+			g.CompletedAt.HasValue ? g.CompletedAt.Value.ToString("d MMM yyyy HH:mm'Z'", CultureInfo.InvariantCulture) : "", CostNames.Of)).ToList();
+		costView.Lead = Lead(combatPrices);
 		costView.AddSummary(CostLineKind.Basis, Basis(combatPrices) + " | " + games.Count + " completed mission" + ((games.Count != 1) ? "s" : string.Empty) + ".");
 		string[] array = new string[2] { "Player", "Enemy" };
 		foreach (string text in array)
@@ -823,6 +872,8 @@ internal static class CampaignCosts
 			costView.AddSummary(CostLineKind.Body, "Enable Combat Cost Tracker and restart to load prices.");
 			return costView;
 		}
+		costView.Sheets = new List<CostSheet> { Sheet(game, combatPrices, "live", "", CostNames.Of) };
+		costView.Lead = Lead(combatPrices);
 		costView.AddSummary(CostLineKind.Basis, Basis(combatPrices));
 		foreach (CombatSideRecord side2 in game.Sides)
 		{
@@ -911,10 +962,24 @@ internal static class CampaignCosts
 		return Data(openVirtual.Invoke(null, new object[4] { folder, name, name, false }));
 	}
 
-    internal static CombatPrices Catalogue() => Prices();
+	// Without Combat Cost Tracker's lists: MNO's own, which price only what the
+	// tracker does not. What they lack counts as "?".
+    internal static CombatPrices Catalogue()
+	{
+		ownWillDo = true;
+		try { return Prices(); }
+		finally { ownWillDo = false; }
+	}
+
+	// Read inside Prices, which keeps its shape (no arguments, two returns):
+	// UI Follow-up's CostCatalogueCache rewrites that method. Game thread only.
+	private static bool ownWillDo;
+
+	private static string Lead(CombatPrices prices) => (prices.OwnOnly ? "Only MNO's own prices: switch on Combat Cost Tracker and restart for the full lists (? = no price). " : "") + Basis(prices);
 
 	private static CombatPrices Prices()
 	{
+		bool ownOnly = false;
 		Dictionary<string, Dictionary<string, Dictionary<string, string>>> dictionary = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
 		string[] array = new string[3] { "weapon", "vessel", "aircraft" };
 		foreach (string text in array)
@@ -922,7 +987,8 @@ internal static class CampaignCosts
 			dictionary[text] = Catalog(text + "costs");
 			if (CombatPrices.Section(dictionary[text], "Costs").Count == 0)
 			{
-				return null;
+				if (!ownWillDo) return null;
+				ownOnly = true;
 			}
 		}
 		dictionary["land"] = Catalog("sest_land_costs");
@@ -943,7 +1009,7 @@ internal static class CampaignCosts
 				true
 			});
 			return CombatPrices.Section(Data(ini), "General");
-		}, ownLists);
+		}, ownLists) { OwnOnly = ownOnly };
 	}
 
 	private static CombatPrice Price(CombatPrices prices, string kind, string reference, string folder, string type = null)

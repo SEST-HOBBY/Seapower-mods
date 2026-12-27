@@ -11,7 +11,7 @@
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); and MNO's
-# METOC, Tacview additions, patch census, mission end choice, airfields' own
+# METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the straits' and canals' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, MNO's own Formation Manager layout, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
@@ -95,6 +95,7 @@ t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRul
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
+t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
 t WorldAirStartTests "$here/WorldAirStartTests.cs"
@@ -306,6 +307,7 @@ run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.Runti
 run mno-formation-layout mono "$out/FormationBoardTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run cost-board mono "$out/CostBoardTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"
 echo "$passed passed, $failed failed"
 [ $failed -eq 0 ]
