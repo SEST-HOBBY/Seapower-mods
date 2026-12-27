@@ -632,6 +632,10 @@ A ribbon you already hold is not granted again. `MissionAwards=0` turns these of
 2. Double-click **Open MNO Encyclopedia.cmd** or open **Gallery/gallery.html** in your browser. The complete installation works offline. Leave the neighbouring image folders in place.
 3. Browse aircraft, ships, land units, sensors and weapons. The release includes 747 photographs and 1,141 portrait paths. A class photo can stand in for an exact unit. The Gallery credits list sources and licences.
 
+**From inside the game, before a battle.** The Encyclopedia entry in the left bar of a dynamic campaign (Global Command Operations and every other Dynamic Campaign Mod campaign) opens the Gallery in your browser. Shift+click on it opens the game's own encyclopedia. The main menu, Scenarios, Campaigns, Instant Action, the mission briefing, the mission editor and the Task Force campaigns have an **MNO Gallery** button, and Ctrl+F1 opens it on all of these screens and on the campaign start pages. With two or more screens the browser window goes to the screen the game is not on. In exclusive full screen the game minimises when the browser opens; choose a borderless window in the game's options to keep both in view. In `plugins\sest_runtime.ini`, `GalleryLink=0` turns all of this off, `GalleryKey` changes the key and `GalleryScreen=0` leaves the window where the browser opens it.
+
+This part is built and checked outside the game, awaiting PC confirmation.
+
 The Live .ini indicator means specifications were compiled from the release data. Changing a local mod will not update those values. Task Force and GCO prices use their respective campaign rules.
 
 ### 5.11 Keys and UI changes
@@ -642,6 +646,7 @@ The Live .ini indicator means specifications were compiled from the release data
 | **F8** | Coordinated Strike planner | Coordinated Strike Tool (a Required Item) |
 | **F6** | Topographic Map | Sea Power Topographic Map (a Required Item) |
 | **Ctrl+F9** | Quick Load, where SEST's UI companion is active and your Quick Load key was plain F9 | SEST moves the game's own key |
+| **Ctrl+F1** | Opens the MNO Gallery in your browser from the menus and the campaign map (section 5.10) | MNO |
 
 **Contact Log keys.** If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
 

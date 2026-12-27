@@ -636,6 +636,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of
 			// the same kind runs, 2 runs beside it, 0 is off.
 			MnoTools.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback));
+			// Default on (owner, 27 Dec 2026: "can we make this encyclopedia link
+			// open potentially the HTML for the gallery so that I can go onto the
+			// second screen while we're planning?"): the campaign's Encyclopedia
+			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
+			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
+			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;
